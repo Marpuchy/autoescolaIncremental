@@ -315,7 +315,235 @@ function estacio() {
   return { defs, layers };
 }
 
-const rooms = { i: estacio() };
+// =====================================================================================================================
+// Cúpula de kelp (Forestal): una cúpula de vidre posada al fons de la mar. Les parets i el sostre són vidre amb nervis de
+// metall verdós; a fora, el bosc de kelp es mou, entren raigs de sol i passa un banc de peixos. Terra d'arena amb
+// ones, roques i petxines. L'Oblit hi ha deixat taques de petroli al vidre.
+function cupula() {
+  const layers = [], add = (svg, spot) => layers.push({ svg, ...(spot || {}) });
+  const LEAF = "#5ab04a", KELP = "#6a8a2a", SAND = "#d8c08a", CO = "#ff7a6a", AM = "#ffc23f", CY = "#7fe8ff", PK = "#ff8ab8";
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  // ---- l'aigua de fora (tot el fons), el kelp, els raigs i els peixos: es veu a través del vidre
+  {
+    let s = `<rect x="-1600" y="-900" width="4800" height="2700" fill="url(#ak-water)"/>`;
+    s += [-200, 300, 760, 1180, 1650].map((x, i) => `<path class="ab-ray" style="animation-delay:${-i * 1.7}s" d="M${x - 50} -100 L${x + 50} -100 L${x + 280} 900 L${x + 40} 900 Z" fill="#e8ffd8" opacity="0.07"/>`).join("");
+    // kelp llunyà (petit, fosc) i pròxim (gran, als costats)
+    const stalk = (x, y0, h, w, c, op) => { const d = `M${r(x)} ${r(y0)} C${r(x - 30)} ${r(y0 - h * 0.33)} ${r(x + 30)} ${r(y0 - h * 0.66)} ${r(x - 8)} ${r(y0 - h)}`;
+      let t = `<path d="${d}" stroke="${c}" stroke-width="${w}" fill="none" stroke-linecap="round" opacity="${op}"/>`;
+      for (let k = 1; k < 7; k++) { const yy = y0 - h * k / 7, side = k % 2 ? 1 : -1; t += `<path d="M${r(x)} ${r(yy)} q${r(side * w * 3)} ${r(-w * 1.5)} ${r(side * w * 5)} ${r(-w * 4)}" stroke="${c}" stroke-width="${r(w * 0.9)}" fill="none" stroke-linecap="round" opacity="${op}"/>`; }
+      return `<g class="ab-kelp" style="animation-delay:${(-rnd() * 6).toFixed(1)}s; transform-origin:${r(x)}px ${r(y0)}px">${t}</g>`; };
+    for (let i = 0; i < 16; i++) s += stalk(380 + i * 55 + rnd() * 30, 640, 260 + rnd() * 200, 4, "#2a5a3a", 0.6);
+    for (const [x, h] of [[60, 900], [200, 760], [1400, 820], [1540, 940], [-60, 700], [1660, 700]]) s += stalk(x, 960, h, 10, KELP, 0.85);
+    s += `<g class="ab-school">${Array.from({ length: 12 }, (_, i) => `<path transform="translate(${r((i % 4) * 26 + rnd() * 10)} ${r(Math.floor(i / 4) * 18 + rnd() * 8)})" d="M6 0 Q14 -5 22 0 Q14 5 6 0 Z M6 0 l-6 -4 v8 Z" fill="#d8f0e8" opacity="0.6"/>`).join("")}</g>`;
+    add(s);
+  }
+  // ---- la cúpula: vidre (parets i sostre) amb nervis, sòcol de metall i terra d'arena
+  {
+    let s = "";
+    const glass = `fill="#bff4ff" opacity="0.05"`;
+    s += poly([[-W, H, 0], [W, H, 0], [W, H, BACK], [-W, H, BACK]], glass) + poly([[-W, 0, 0], [-W, 0, BACK], [-W, H, BACK], [-W, H, 0]], glass) + poly([[W, 0, 0], [W, 0, BACK], [W, H, BACK], [W, H, 0]], glass) + wallRect(-W, 0, W, H, glass);
+    // taques de petroli damunt del vidre (l'Oblit), amb el reflex irisat
+    for (const [x, y, k] of [[-2.4, 3.6, 1], [3.6, 3.9, 0.8], [1.4, 4.2, 0.6]]) { const [px, py] = P(x, y, BACK), sc = cam.scale(BACK) * k;
+      s += `<path transform="translate(${r(px)} ${r(py)})" d="M${r(-sc * 0.5)} 0 Q${r(-sc * 0.45)} ${r(-sc * 0.3)} 0 ${r(-sc * 0.28)} Q${r(sc * 0.5)} ${r(-sc * 0.32)} ${r(sc * 0.45)} ${r(sc * 0.05)} Q${r(sc * 0.3)} ${r(sc * 0.4)} ${r(-sc * 0.1)} ${r(sc * 0.3)} Q${r(-sc * 0.55)} ${r(sc * 0.25)} ${r(-sc * 0.5)} 0 Z" fill="#0c0a08" opacity="0.8"/>
+        <path transform="translate(${r(px)} ${r(py)})" d="M${r(-sc * 0.3)} ${r(-sc * 0.05)} Q0 ${r(-sc * 0.16)} ${r(sc * 0.3)} 0" stroke="url(#ak-sheen)" stroke-width="3" fill="none" opacity="0.6"/>
+        <path transform="translate(${r(px + sc * 0.2)} ${r(py + sc * 0.3)})" d="M0 0 q-3 ${r(sc * 0.2)} 0 ${r(sc * 0.3)}" stroke="#0c0a08" stroke-width="5" stroke-linecap="round" opacity="0.7"/>`; }
+    // nervis: verticals i horitzontals al fons i als costats, i arcs al sostre
+    const rib = `stroke="#4a7a6a" stroke-width="5" stroke-linecap="round"`, rib2 = `stroke="#8ac8b0" stroke-width="1.5" opacity="0.6"`;
+    let n = "";
+    for (let x = -W; x <= W + 0.01; x += 1.5) n += line([x, 0, BACK], [x, H, BACK], rib) + line([x, H, BACK], [x, H, 0.2], rib);
+    for (const y of [1.6, 3.2]) n += line([-W, y, BACK], [W, y, BACK], rib) + line([-W, y, 0.2], [-W, y, BACK], rib) + line([W, y, 0.2], [W, y, BACK], rib);
+    for (let z = 1.5; z < BACK; z += 1.5) n += line([-W, 0, z], [-W, H, z], rib) + line([W, 0, z], [W, H, z], rib) + line([-W, H, z], [W, H, z], rib);
+    s += n + `<g ${rib2}>${n.replace(/stroke="[^"]*" stroke-width="5"/g, "")}</g>`;
+    // sòcol de metall al voltant (on el vidre toca terra)
+    s += box({ x0: -W, x1: W, y0: 0, y1: 0.3, z0: BACK - 0.08, z1: BACK }, { front: "#2a4a44", top: "#3a6a5e" });
+    s += box({ x0: -W, x1: -W + 0.08, y0: 0, y1: 0.3, z0: 0.3, z1: BACK }, { side: "#2a4a44", top: "#3a6a5e" }) + box({ x0: W - 0.08, x1: W, y0: 0, y1: 0.3, z0: 0.3, z1: BACK }, { side: "#2a4a44", top: "#3a6a5e" });
+    // terra d'arena amb ones, roquetes i petxines
+    s += poly([[-W + 0.08, 0.001, 0], [W - 0.08, 0.001, 0], [W - 0.08, 0.001, BACK - 0.08], [-W + 0.08, 0.001, BACK - 0.08]], `fill="url(#ak-sand)"`);
+    let w = "";
+    for (let z = 1.0; z < BACK - 0.3; z += 0.55) { const pts = Array.from({ length: 31 }, (_, i) => { const x = -W + 0.1 + i * (2 * W - 0.2) / 30; return P(x, 0.002, z + Math.sin(x * 2.2 + z) * 0.08); });
+      w += `<polyline points="${pts.map(p => p.map(r).join(",")).join(" ")}" fill="none" stroke="#b89a62" stroke-width="${r(cam.scale(z) * 0.012)}" opacity="0.6"/>`; }
+    s += w;
+    for (let i = 0; i < 26; i++) { const x = -W + 0.4 + rnd() * (2 * W - 0.8), z = 0.8 + rnd() * 7.6, [px, py] = P(x, 0, z), k = cam.scale(z) / 100;
+      if (Math.abs(x) < 1.5 && Math.abs(z - 4.6) < 0.9) continue;
+      s += i % 3 ? `<ellipse cx="${r(px)}" cy="${r(py)}" rx="${r(k * (6 + rnd() * 8))}" ry="${r(k * 3)}" fill="#8a8470" opacity="0.8"/>`
+        : `<path transform="translate(${r(px)} ${r(py)}) scale(${(k / 3).toFixed(2)})" d="M0 0 L-6 -8 Q0 -12 6 -8 Z" fill="#f0d8c8" stroke="#c8a088" stroke-width="1"/>`; }
+    add(s);
+  }
+  // ---- compoa d'eixida (paret esquerra, al mig, on era la porta de la sala del bosc): porta redona de la cúpula amb un ull de bou
+  {
+    let s = "";
+    const dB = { x0: -W - 0.01, x1: -W, y0: 0.05, y1: 2.3, z0: 4.3, z1: 5.5 };
+    const df = face(dB, "right");
+    const oval = k => Array.from({ length: 41 }, (_, i) => { const a = i / 40 * Math.PI * 2; return [0.5 + Math.cos(a) * 0.5 * k, 0.5 + Math.sin(a) * 0.5 * k]; });
+    s += `<path d="${pathOn(df, oval(1.15))} Z" fill="#2a4a44"/><path d="${pathOn(df, oval(1))} Z" fill="url(#ak-door)" stroke="#8ac8b0" stroke-width="3"/>`;
+    for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2, [bx, by] = P(...df(0.5 + Math.cos(a) * 0.55, 0.5 + Math.sin(a) * 0.55)); s += `<circle cx="${r(bx)}" cy="${r(by)}" r="2.6" fill="#c8a050"/>`; }
+    const win = Array.from({ length: 25 }, (_, i) => { const a = i / 24 * Math.PI * 2; return [0.5 + Math.cos(a) * 0.16, 0.32 + Math.sin(a) * 0.1]; });
+    s += `<path d="${pathOn(df, win)} Z" fill="#3a8a8a" stroke="#c8a050" stroke-width="3"/>`;
+    s += `<path d="${pathOn(df, [[0.38, 0.62], [0.62, 0.62]])}" stroke="#c8a050" stroke-width="6" stroke-linecap="round"/>`;
+    const sp = (u, v) => P(...df(u, v));
+    const SIGN = `<g transform="translate(34 14)"><rect x="-34" y="-14" width="68" height="28" rx="3" fill="#1e9e4a" stroke="#fff" stroke-width="1.5"/>
+      <path d="M-26 0 H-12 M-17 -6 L-11 0 L-17 6" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="12" y="-10" width="14" height="20" fill="none" stroke="#fff" stroke-width="2.4"/><circle cx="2" cy="-6" r="3" fill="#fff"/>
+      <path d="M1 -2 L-1 6 M-1 2 L-5 4 M1 0 L6 2" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g>`;
+    s += `<g transform="${cam.affine(sp(0.12, -0.2), sp(0.88, -0.2), sp(0.12, -0.06), 68, 28)}">${SIGN}</g>`;
+    add(s, { spot: "exit", title: "Compoa de la cúpula: tornar", hit: bbox([...corners(dB), df(0.5, -0.2)]) });
+  }
+  // ---- portal dels mons: un arc de corall a la paret del fons, amb la corrent que gira dins
+  {
+    let s = "";
+    const PX = -2.5, PZ = 7.7, [cx, cy] = P(PX, 2.9 * 0.48, PZ), sc = cam.scale(PZ), rx = 0.72 * sc, ry = 2.9 * 0.42 * sc;
+    s += `<path d="${ellipseOnFloor(PX, PZ, 1.1, 0.35)}" fill="#000" opacity="0.25"/>`;
+    s += `<ellipse cx="${r(cx)}" cy="${r(cy)}" rx="${r(rx * 1.5)}" ry="${r(ry * 1.3)}" fill="url(#ak-portal-glow)"/>`;
+    s += `<ellipse class="sl-portal-fill" cx="${r(cx)}" cy="${r(cy)}" rx="${r(rx)}" ry="${r(ry)}" fill="url(#ak-portal)"/>`;
+    s += `<g class="sl-swirl" style="transform-origin:${r(cx)}px ${r(cy)}px">${[0.8, 0.58, 0.36].map((k, i) =>
+      `<ellipse cx="${r(cx)}" cy="${r(cy)}" rx="${r(rx * k)}" ry="${r(ry * k)}" fill="none" stroke="${i % 2 ? "#e6fff4" : "#7fe8c8"}" stroke-width="3" stroke-dasharray="${16 + i * 8} ${14 + i * 6}" opacity="0.7"/>`).join("")}</g>`;
+    // el marc: boles i branques de corall de tres colors al voltant (de baix a dalt, fins a l'arc)
+    let c = "";
+    for (let i = 0; i <= 26; i++) { const a = Math.PI * (0.5 + i / 26 * 2), x = cx + Math.cos(a) * rx * 1.08, y = cy + Math.sin(a) * ry * 1.05, col = [CO, PK, "#ffa24a"][i % 3], rr = sc * (0.13 + (i % 4) * 0.025);
+      c += `<circle cx="${r(x)}" cy="${r(y)}" r="${r(rr)}" fill="${col}"/><circle cx="${r(x - rr * 0.3)}" cy="${r(y - rr * 0.3)}" r="${r(rr * 0.35)}" fill="#fff" opacity="0.25"/>`;
+      if (i % 5 === 2) c += `<path d="M${r(x)} ${r(y)} q${r(Math.cos(a) * sc * 0.4)} ${r(Math.sin(a) * sc * 0.3)} ${r(Math.cos(a) * sc * 0.55)} ${r(Math.sin(a) * sc * 0.5 - sc * 0.15)}" stroke="${col}" stroke-width="${r(sc * 0.07)}" fill="none" stroke-linecap="round"/>`; }
+    s += c + neon(`M${r(cx - rx)} ${r(cy)} A${r(rx)} ${r(ry)} 0 1 1 ${r(cx + rx)} ${r(cy)} A${r(rx)} ${r(ry)} 0 1 1 ${r(cx - rx)} ${r(cy)}`, "#7fe8c8", 3);
+    add(s, { spot: "worlds", title: "Arc de corall: anar a un món (combat)", hit: [r(cx - rx * 1.2), r(cy - ry * 1.2), r(rx * 2.4), r(ry * 2.4 + 20)], portal: [r(cx), r(cy), r(rx), r(ry)] });
+  }
+  // ---- cristall de les millores dins d'una cloïssa gegant oberta (dreta, al fons)
+  {
+    let s = "";
+    const x = 2.6, z = 7.4, k = cam.scale(z) / 100, [bx, by] = P(x, 0, z);
+    s += `<ellipse cx="${r(bx)}" cy="${r(by)}" rx="${r(64 * k)}" ry="${r(14 * k)}" fill="#000" opacity="0.3"/>`;
+    // valva de dalt (oberta, darrere), valva de baix (davant), amb les costelles
+    const shell = (flip) => { const d = flip ? "M-56 0 Q-58 -60 0 -78 Q58 -60 56 0 Z" : "M-56 0 Q-50 30 0 34 Q50 30 56 0 Z";
+      let t = `<path d="${d}" fill="${flip ? "#c8a8d8" : "#e8d0e8"}" stroke="#8a6a9a" stroke-width="2"/>`;
+      for (let i = -3; i <= 3; i++) t += flip ? `<path d="M0 -6 L${i * 16} ${-62 + Math.abs(i) * 8}" stroke="#8a6a9a" stroke-width="1.6" opacity="0.6"/>` : `<path d="M0 30 L${i * 15} ${2}" stroke="#8a6a9a" stroke-width="1.6" opacity="0.6"/>`;
+      return t; };
+    s += `<g transform="translate(${r(bx)} ${r(by - 30 * k)}) scale(${k.toFixed(3)})">${shell(true)}<ellipse cx="0" cy="-2" rx="50" ry="10" fill="#f6eaf2"/></g>`;
+    const [cx, cy] = P(x, 1.0, z), kk = cam.scale(z) / 110;
+    s += `<ellipse cx="${r(cx)}" cy="${r(cy + 10 * k)}" rx="${r(50 * k)}" ry="${r(60 * k)}" fill="${LEAF}" opacity="0.12"/>`;
+    s += `<g class="sl-crystal" transform="translate(${r(cx)} ${r(cy)}) scale(${kk.toFixed(3)})"><g class="sl-bob">%CRYSTAL%</g></g>`;
+    s += `<g transform="translate(${r(bx)} ${r(by - 30 * k)}) scale(${k.toFixed(3)})">${shell(false)}</g>`;
+    add(s, { spot: "upgrades", title: "Cristall de la cloïssa: millores (vida, maná, saber)", hit: bbox([[x - 0.6, 0, z], [x + 0.6, 0, z], [x, 2.3, z]]) });
+  }
+  // ---- roca de les petxines (paret dreta, on era la prestatgeria del bosc): apuntar el que has estudiat. Nínxols amb petxines i farcells d'algues
+  {
+    let s = "";
+    const shB = { x0: W - 0.55, x1: W, y0: 0, y1: 3.2, z0: 3.0, z1: 6.3 };
+    const sf = face(shB, "left");
+    const rock = [[0, 1], [0.02, 0.5], [0.1, 0.18], [0.3, 0.04], [0.55, 0], [0.8, 0.08], [0.95, 0.3], [1, 0.65], [0.98, 1]];
+    s += `<path d="${pathOn(sf, rock)} Z" fill="#4a5a58" stroke="#2a3836" stroke-width="3"/>`;
+    s += `<path d="${pathOn(sf, [[0.08, 0.3], [0.3, 0.12], [0.55, 0.08]])}" stroke="#6a7a76" stroke-width="5" fill="none" opacity="0.6"/>`;
+    // algues que pengen de dalt de la roca
+    for (const u of [0.2, 0.45, 0.7]) s += `<path class="ab-kelp" style="transform-origin:${r(P(...sf(u, 0.08))[0])}px ${r(P(...sf(u, 0.08))[1])}px" d="${pathOn(sf, [[u, 0.08], [u + 0.03, 0.16], [u - 0.01, 0.24]])}" stroke="${LEAF}" stroke-width="5" fill="none" stroke-linecap="round"/>`;
+    const niches = [[0.12, 0.3], [0.42, 0.24], [0.7, 0.32], [0.14, 0.58], [0.44, 0.62], [0.72, 0.58], [0.2, 0.84], [0.52, 0.86], [0.78, 0.84]];
+    niches.forEach(([u, v], i) => {
+      s += `<path d="${pathOn(sf, Array.from({ length: 17 }, (_, q) => { const a = q / 16 * Math.PI * 2; return [u + 0.09 + Math.cos(a) * 0.09, v + Math.sin(a) * 0.07]; }))} Z" fill="#1e2a28"/>`;
+      if (i === 4) return; // aquest nínxol té l'apunt que brilla (davall)
+      const [px, py] = P(...sf(u + 0.09, v + 0.04)), k = cam.scale(4.6) / 100;
+      s += i % 3 === 0 ? `<g transform="translate(${r(px)} ${r(py)}) scale(${(k * 0.9).toFixed(2)})"><path d="M0 0 L-12 -14 Q0 -22 12 -14 Z" fill="#f0d8c8" stroke="#c8a088" stroke-width="1.4"/><path d="M0 0 L-6 -16 M0 0 L0 -19 M0 0 L6 -16" stroke="#c8a088" stroke-width="1"/></g>`
+        : i % 3 === 1 ? `<g transform="translate(${r(px)} ${r(py)}) scale(${(k * 0.9).toFixed(2)})"><path d="M-10 0 Q-12 -14 0 -18 Q12 -14 10 0 Z" fill="#e8b0a0"/><path d="M-6 -4 Q0 -14 6 -4" stroke="#c87a6a" stroke-width="1.4" fill="none"/></g>`
+        : `<g transform="translate(${r(px)} ${r(py - 6 * k)}) scale(${(k * 0.9).toFixed(2)})"><path d="M0 -14 L4 -4 L14 -4 L6 3 L9 13 L0 7 L-9 13 L-6 3 L-14 -4 L-4 -4 Z" fill="#ff8a5a" stroke="#c8582a" stroke-width="1.4"/></g>`;
+    });
+    // l'apunt d'estudi: una pissarreta de busseig que brilla al nínxol del mig
+    const [u, v] = niches[4];
+    s += poly([sf(u - 0.01, v - 0.08), sf(u + 0.19, v - 0.08), sf(u + 0.19, v + 0.08), sf(u - 0.01, v + 0.08)], `fill="${LEAF}" opacity="0.25" filter="url(#ab-soft)"`);
+    s += quad(sf, u + 0.02, v - 0.05, u + 0.16, v + 0.05, `fill="#f4f4ec"`);
+    for (let i = 0; i < 3; i++) s += line(sf(u + 0.04, v - 0.03 + i * 0.025), sf(u + 0.04 + (i % 2 ? 0.06 : 0.09), v - 0.03 + i * 0.025), `stroke="#1f9e5c" stroke-width="1.6"`);
+    add(s, { spot: "study", title: "Roca de les petxines: apuntar el que has estudiat (pergamins d'invocació)", hit: bbox(corners(shB)) });
+  }
+  // ---- faristol de fusta de naufragi (esquerra, davant): el grimori
+  {
+    let g = "";
+    const x = -2.3, z = 2.5;
+    g += shadow({ x0: x - 0.3, x1: x + 0.3, z0: z - 0.25, z1: z + 0.25 }, 0.1, 0.3);
+    g += box({ x0: x - 0.07, x1: x + 0.07, y0: 0, y1: 0.95, z0: z - 0.06, z1: z + 0.06 }, { front: "#7a6a52", side: "#5a4e3c" });
+    g += box({ x0: x - 0.26, x1: x + 0.18, y0: 0, y1: 0.07, z0: z - 0.18, z1: z + 0.16 }, { front: "#7a6a52", side: "#5a4e3c", top: "#9a8a6a" });
+    const [hx, hy] = P(x + 0.07, 0.5, z - 0.06); g += `<circle cx="${r(hx)}" cy="${r(hy)}" r="3" fill="#3a2a1a"/>`; // un clau rovellat
+    const pl = slanted({ x, z, top: 0.95, w: 0.62, h: 0.44, tilt: 32 });
+    g += poly([pl(0, 0, -0.02), pl(1, 0, -0.02), pl(1, 1, -0.02), pl(0, 1, -0.02)], `fill="#9a8a6a"`);
+    g += poly([pl(0.08, 0.1), pl(0.92, 0.1), pl(0.92, 0.9), pl(0.08, 0.9)], `fill="#2a5a3a"`);
+    g += poly([pl(0.1, 0.13, 0.015), pl(0.495, 0.13, 0.02), pl(0.495, 0.87, 0.02), pl(0.1, 0.87, 0.015)], `fill="#efe6d0"`);
+    g += poly([pl(0.505, 0.13, 0.02), pl(0.9, 0.13, 0.015), pl(0.9, 0.87, 0.015), pl(0.505, 0.87, 0.02)], `fill="#efe6d0"`);
+    g += `<path d="${pathOn(pl, [[0.3, 0.75], [0.3, 0.3]])} M${P(...pl(0.17, 0.52, 0.02)).map(r).join(" ")} L${P(...pl(0.43, 0.52, 0.02)).map(r).join(" ")}" stroke="#2a7a4a" stroke-width="3"/>`;
+    for (let i = 0; i < 6; i++) g += `<path d="${pathOn(pl, [[0.56, 0.78 - i * 0.1], [0.56 + (i % 3 === 2 ? 0.2 : 0.3), 0.78 - i * 0.1]])}" stroke="#8a9a7a" stroke-width="1.6"/>`;
+    const [gx, gy] = P(x, 1.2, z), gk = cam.scale(z) / 100;
+    g += `<ellipse cx="${r(gx)}" cy="${r(gy)}" rx="${r(62 * gk)}" ry="${r(34 * gk)}" fill="${LEAF}" opacity="0.14"/>`;
+    add(g, { spot: "grimori", title: "Grimori: les teues criatures i l'equip", hit: bbox([[x - 0.3, 0, z - 0.2], [x + 0.3, 0, z + 0.2], [x, 1.6, z]]) });
+  }
+  // ---- pissarra de busseig clavada en un pal (dreta): el bestiari, amb el dibuix d'una bossa de plàstic i un llapis
+  {
+    let s = "";
+    const x = 3.0, z = 2.7;
+    s += shadow({ x0: x - 0.2, x1: x + 0.2, z0: z - 0.15, z1: z + 0.15 }, 0.06, 0.3);
+    s += box({ x0: x - 0.05, x1: x + 0.05, y0: 0, y1: 1.05, z0: z - 0.04, z1: z + 0.04 }, { front: "#7a6a52", side: "#5a4e3c" });
+    s += `<path d="${ellipseOnFloor(x, z, 0.2, 0.12)}" fill="#b89a62" opacity="0.6"/>`;
+    const pl = slanted({ x, z, top: 0.95, w: 0.46, h: 0.56, tilt: 70 });
+    const A = cam.affine(P(...pl(0, 1)), P(...pl(1, 1)), P(...pl(0, 0)), 100, 120);
+    s += `<g transform="${A}"><rect x="0" y="0" width="100" height="120" rx="8" fill="#f4f4ec" stroke="#ffb020" stroke-width="5"/><circle cx="50" cy="10" r="4" fill="#c8c8c0"/>
+      <path d="M30 40 Q28 70 36 92 Q50 98 64 92 Q72 70 70 40 Q50 46 30 40 Z M36 40 Q34 28 42 26 M64 40 Q66 28 58 26" fill="none" stroke="#2a4a6a" stroke-width="3"/>
+      <path d="M38 96 q-2 10 2 16 M50 98 v14 M62 96 q2 10 -2 16" stroke="#2a4a6a" stroke-width="2.4" fill="none"/>
+      <path d="M14 20 h20 M14 28 h14" stroke="#8a8a80" stroke-width="2.4"/><path d="M80 100 l10 -10 M78 102 l3 -1 -1 3" stroke="#c84a2a" stroke-width="4" stroke-linecap="round"/></g>`;
+    const [px, py] = P(...pl(1, 0.1)); s += `<path d="M${r(px)} ${r(py)} q12 30 2 60" stroke="#e8e0c8" stroke-width="2" fill="none"/>`;
+    add(s, { spot: "bestiary", title: "Pissarra de busseig: les distraccions que has vist", hit: bbox([[x - 0.3, 0, z - 0.2], [x + 0.3, 0, z + 0.2], [x, 1.6, z]]) });
+  }
+  // ---- cercle d'anemones (centre): invocar criatures. Les anemones fan rotlle i al mig sura una bombolla de llum
+  {
+    let s = "";
+    const z = 4.6;
+    s += `<path d="${ellipseOnFloor(0, z, 1.25, 0.6)}" fill="${PK}" opacity="0.08"/>`;
+    s += `<g class="sl-runes">${neon(ellipseOnFloor(0, z, 1.05, 0.5), PK, 2)}</g>`;
+    // anemona: peu curt i ample, i una corona de tentacles que s'obrin cap als costats i cap amunt (es mouen)
+    const anem = (col) => `<ellipse cx="0" cy="0" rx="11" ry="3.6" fill="#000" opacity="0.25"/><path d="M-7 0 Q-8 -3 -6 -6 H6 Q8 -3 7 0 Z" fill="${col}"/><ellipse cx="0" cy="-6" rx="6" ry="2" fill="#5a1a2a" opacity="0.5"/>
+      <g class="ab-anem">${Array.from({ length: 15 }, (_, i) => { const a = -Math.PI * (0.06 + i * 0.063), L = 9 + (i % 3) * 2, ex = Math.cos(a) * L, ey = -6 + Math.sin(a) * L * 0.8;
+        return `<path d="M${r(Math.cos(a) * 3)} -6 Q${r(ex * 0.6)} ${r(ey - 3)} ${r(ex)} ${r(ey)}" stroke="${col}" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="${r(ex)}" cy="${r(ey)}" r="1.1" fill="#fff" opacity="0.6"/>`; }).join("")}</g>`;
+    const ring = Array.from({ length: 10 }, (_, i) => { const a = i / 10 * Math.PI * 2; return [Math.cos(a) * 1.15, z + Math.sin(a) * 0.55, i]; }).sort((p, q) => q[1] - p[1]);
+    for (const [x, zz, i] of ring) { const [px, py] = P(x, 0, zz), k = cam.scale(zz) / 100; s += `<g transform="translate(${r(px)} ${r(py)}) scale(${(k * 1.5).toFixed(2)})"><g style="animation-delay:${-i * 0.4}s">${anem([PK, "#ff9a5a", "#c58cff", CO][i % 4])}</g></g>`; }
+    const [px, py] = P(0, 0.75, z), k = cam.scale(z) / 100;
+    s += `<g transform="translate(${r(px)} ${r(py)}) scale(${k.toFixed(3)})"><g class="sl-bob"><circle r="34" fill="${PK}" opacity="0.12"/><circle r="22" fill="#bff4ff" opacity="0.18" stroke="#e6fff4" stroke-width="1.6"/>
+      <path d="M-10 -12 Q-4 -18 4 -16" stroke="#fff" stroke-width="3" fill="none" opacity="0.6" stroke-linecap="round"/><circle r="7" fill="${PK}" opacity="0.8"/><circle r="3" fill="#fff"/></g></g>`;
+    add(s, { spot: "gacha", title: "Cercle d'anemones: invocar criatures amb pergamins", hit: bbox([[-1.25, 0, z - 0.6], [1.25, 0, z + 0.6], [0, 1.5, z]]) });
+  }
+  // ---- l'estudiant (dreta, davant), damunt d'una clapa d'arena fina amb petxines
+  {
+    const [sx, sy] = P(1.5, 0, 2.3), k = cam.scale(2.3) / 100;
+    let rug = `<path d="${ellipseOnFloor(1.5, 2.32, 0.6, 0.4)}" fill="#e8d6a8"/>`;
+    for (const [dx, dz] of [[-0.45, -0.1], [0.42, 0.18], [0.3, -0.3]]) { const [qx, qy] = P(1.5 + dx, 0, 2.32 + dz); rug += `<path transform="translate(${r(qx)} ${r(qy)}) scale(${(k / 2.2).toFixed(2)})" d="M0 0 L-8 -10 Q0 -16 8 -10 Z" fill="#f6dccc" stroke="#c8a088" stroke-width="1.2"/>`; }
+    rug += `<ellipse cx="${r(sx)}" cy="${r(sy)}" rx="${r(46 * k)}" ry="${r(10 * k)}" fill="#000" opacity="0.3"/>`;
+    add(`${rug}<g transform="translate(${r(sx)} ${r(sy)}) scale(${k.toFixed(3)})"><g transform="translate(-50 -101)">%STUDENT%</g></g>`,
+      { spot: "student", title: "Estudiant: artefactes", hit: [r(sx - 60 * k), r(sy - 112 * k), r(120 * k), r(120 * k)] });
+  }
+  // ---- nansa de pescador (esquerra, davant): correu i préstecs. Una nansa de vímet damunt d'una roca; la carta treu el
+  // cap per la boca i la boieta del pal (td-mailbox-flag) s'alça quan hi ha correu nou
+  {
+    let s = "";
+    const x = -1.43, z = 1.8;
+    s += shadow({ x0: x - 0.32, x1: x + 0.32, z0: z - 0.22, z1: z + 0.22 }, 0.06, 0.3);
+    s += box({ x0: x - 0.3, x1: x + 0.3, y0: 0, y1: 0.16, z0: z - 0.2, z1: z + 0.2 }, { front: "#5a6662", side: "#4a5652", top: "#6a7672" });
+    const [cx, cy] = P(x, 0.4, z - 0.2), k = cam.scale(z - 0.2) / 100;
+    // la nansa: un cos de vímet ovalat, tombat, amb la boca d'embut cap a nosaltres
+    s += `<g transform="translate(${r(cx)} ${r(cy)}) scale(${k.toFixed(3)})">
+      <path d="M-30 -22 Q0 -34 30 -22 Q40 0 30 22 Q0 32 -30 22 Q-40 0 -30 -22 Z" fill="#b8925a" stroke="#7a5a2a" stroke-width="2"/>
+      ${[-20, -10, 0, 10, 20].map(xx => `<path d="M${xx} -28 Q${xx * 1.25} 0 ${xx} 28" stroke="#7a5a2a" stroke-width="1.6" fill="none"/>`).join("")}
+      ${[-14, -4, 6, 16].map(yy => `<path d="M-34 ${yy} Q0 ${yy - 4} 34 ${yy}" stroke="#d8b27a" stroke-width="1.4" fill="none"/>`).join("")}
+      <ellipse cx="0" cy="0" rx="13" ry="10" fill="#3a2a14"/><ellipse cx="0" cy="0" rx="13" ry="10" fill="none" stroke="#d8b27a" stroke-width="3"/>
+      <g class="td-mailbox-letter"><rect x="-8" y="-14" width="16" height="11" fill="#fffaf0" stroke="#c9b48a" stroke-width="1"/><path d="M-8 -14 L0 -8 L8 -14" fill="none" stroke="#c9b48a" stroke-width="1.2"/></g>
+      <path d="M-26 -24 Q-36 -50 -10 -58" stroke="#e8e0c8" stroke-width="1.6" fill="none"/></g>`;
+    // pal i boieta (es plega quan no hi ha res; s'alça amb correu nou)
+    const [fx, fy] = P(x + 0.28, 0.16, z);
+    s += `<g class="td-mailbox-flag" style="transform-origin:${r(fx)}px ${r(fy)}px">` + box({ x0: x + 0.27, x1: x + 0.29, y0: 0.16, y1: 0.85, z0: z - 0.01, z1: z + 0.01 }, { front: "#c8b080", side: "#a89060" });
+    const [bx, by] = P(x + 0.28, 0.85, z), bk = cam.scale(z);
+    s += `<ellipse cx="${r(bx)}" cy="${r(by)}" rx="${r(bk * 0.06)}" ry="${r(bk * 0.075)}" fill="#ff6a2a" stroke="#c8501a" stroke-width="2"/><path d="M${r(bx - bk * 0.04)} ${r(by - bk * 0.05)} Q${r(bx)} ${r(by - bk * 0.1)} ${r(bx + bk * 0.04)} ${r(by - bk * 0.05)}" fill="#7a2a10"/><ellipse cx="${r(bx - bk * 0.02)}" cy="${r(by - bk * 0.02)}" rx="${r(bk * 0.012)}" ry="${r(bk * 0.02)}" fill="#fff" opacity="0.5"/></g>`;
+    add(s, { spot: "mail", title: "Nansa: correu i préstecs", hit: bbox([[x - 0.32, 0, z - 0.2], [x + 0.32, 0.95, z - 0.2], [x - 0.32, 0.95, z], [x + 0.32, 0, z + 0.2]]) });
+  }
+  const defs = `<filter id="ab-soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="6"/></filter><linearGradient id="ak-water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a7a7a"/><stop offset="0.6" stop-color="#14504e"/><stop offset="1" stop-color="#0a3030"/></linearGradient>
+    <linearGradient id="ak-sand" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b8a072"/><stop offset="1" stop-color="${SAND}"/></linearGradient>
+    <linearGradient id="ak-door" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a6a5e"/><stop offset="1" stop-color="#2a4a44"/></linearGradient>
+    <linearGradient id="ak-sheen" x1="0" x2="1"><stop offset="0" stop-color="#4ad8ff"/><stop offset="0.5" stop-color="#c89aff"/><stop offset="1" stop-color="#7fd49c"/></linearGradient>
+    <radialGradient id="ak-portal"><stop offset="0" stop-color="#ffffff" stop-opacity="0.9"/><stop offset="0.25" stop-color="#9ff0d8"/><stop offset="0.7" stop-color="#1a7a6a"/><stop offset="1" stop-color="#06302c"/></radialGradient>
+    <radialGradient id="ak-portal-glow"><stop offset="0" stop-color="#7fe8c8" stop-opacity="0.3"/><stop offset="1" stop-color="#7fe8c8" stop-opacity="0"/></radialGradient>
+    <radialGradient id="ak-vignette" gradientUnits="userSpaceOnUse" cx="800" cy="450" r="1150"><stop offset="0.5" stop-color="#000" stop-opacity="0"/><stop offset="0.8" stop-color="#021412" stop-opacity="0.55"/></radialGradient>`;
+  add(`<rect x="-1600" y="-900" width="4800" height="2700" fill="url(#ak-vignette)" pointer-events="none"/>`);
+  return { defs, layers };
+}
+
+const rooms = { i: estacio(), f: cupula() };
 const out = `// GENERAT per tools/sala-abisme.js (no l'edites a mà: canvia l'escena allà i torna a executar-lo)
 // Sales de l'Abisme (acte 2), amb els mateixos punts que les de la Terra. %STUDENT% i %CRYSTAL%: com a td-lobby-art.js.
 const TD_ABYSS_I_ART = ${JSON.stringify(rooms.i)};

@@ -127,8 +127,11 @@ Cada món porta un enemic nou temàtic i un cap amb nom amb habilitat pròpia (a
   `tdbReefBackground` (Forestal: escull, posidònia, corals, peixos, raigs de sol, petroli). Món 1: tancat (30/11).
 
 ## Sales de l'Abisme (`tools/sala-abisme.js` → `js/data/td-abyss-art.js`)
-Mateixos punts i llocs que les sales de la Terra; `TD_ROOMS.abi/abf` les fan servir (`TD_ABYSS_F_ART` pendent: mentre
-siga `null`, la Cúpula usa l'art del bosc). Estació del Silenci: xapa reblada, ulls de bou amb peixos, cables pel terra
+Cada una copia la distribució de la sala d'abans de la mateixa persona (l'Estació, la de la sala d'estudi; la Cúpula, la
+del bosc); `TD_ROOMS.abi/abf` les fan servir. Cúpula de kelp: parets i sostre de vidre amb nervis, kelp, raigs i peixos a
+fora, taques de petroli al vidre, terra d'arena; arc de corall (mons), cercle d'anemones (invocar), roca de les petxines
+(estudi), faristol de fusta de naufragi (grimori), pissarra de busseig (bestiari), cristall dins d'una cloïssa, nansa
+de pescador amb boieta (correu) i compoa redona (eixida). Estació del Silenci: xapa reblada, ulls de bou amb peixos, cables pel terra
 amb polsos de llum, llums apagades per l'Oblit; escotilla d'immersió (mons), esfera de fibra (invocar), armari de
 cintes (estudi), consola (grimori), sonar (bestiari), cristall en un tub de pressió, boia de missatges (correu; el llum
 de l'antena és la bandereta), escotilla amb volant (eixida). Animacions `.ab-*` a `td.css`.

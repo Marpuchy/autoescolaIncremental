@@ -1750,3 +1750,11 @@ body.tdb-away .tdb-slide, body.tdb-away .tdb-wind, body.tdb-away .tdb-grass { an
 .td-mailbox.has-news .td-mailbox-flag.ab-lamp { opacity: 1; filter: none; animation: ab-lamp 1.6s ease-in-out infinite; }
 @keyframes ab-lamp { 50% { opacity: 0.45; } }
 @media (prefers-reduced-motion: reduce) { .td-mailbox.has-news .td-mailbox-flag.ab-lamp { animation: none; } }
+.ab-kelp { transform-box: view-box; animation: ab-kelp 6s ease-in-out infinite alternate; }
+@keyframes ab-kelp { from { transform: rotate(-2.5deg); } to { transform: rotate(2.5deg); } }
+.ab-ray { animation: tdb-ray 7s ease-in-out infinite alternate; }
+.ab-school { animation: ab-school 36s linear infinite; }
+@keyframes ab-school { from { transform: translate(-200px, 120px); } to { transform: translate(1800px, 40px); } }
+.ab-anem { transform-box: fill-box; transform-origin: 50% 100%; animation: ab-anem 3.6s ease-in-out infinite alternate; }
+@keyframes ab-anem { from { transform: rotate(-4deg) scaleY(0.96); } to { transform: rotate(4deg) scaleY(1.04); } }
+@media (prefers-reduced-motion: reduce) { .ab-kelp, .ab-ray, .ab-school, .ab-anem { animation: none; } }
