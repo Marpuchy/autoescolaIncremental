@@ -677,7 +677,8 @@ TD_WORLDS.push(
 // Un món s'obri quan s'ha superat el d'abans (needs)
 // Un món s'obri quan el d'abans arriba a l'onada 50 (o, de les partides d'abans de les 100 onades, si ja l'havies superat)
 const tdWorldShut = w => !!w.needs && !(typeof td !== "undefined" && (td.worlds?.[w.needs]?.clears > 0 || td.worlds?.[w.needs]?.best >= TD_IDLE.openAt));
-// Com més avançat el món, més vida lleven al cristall les que hi arriben: +25 % per món (el 6, ×2,25)
-const TD_LIVES_PER_WORLD = 0.25;
+// Com més avançat el món, més vida lleven al cristall les que hi arriben: +25 % per món (el 6, ×2,25). A més, les
+// distraccions normals (no els caps ni els gegants) en lleven més com més avançada l'onada: +1 cada 50 onades (×3 a la 100)
+const TD_LIVES_PER_WORLD = 0.25, TD_LIVES_WAVE = 50;
 const tdLivesMult = w => 1 + TD_LIVES_PER_WORLD * (tdWorldNum(w) - 1);
 const tdWorldNum = w => TD_WORLDS.filter(o => o.mode === w.mode).findIndex(o => o.id === (w.base || w).id) + 1; // per id: el món 6 canvia d'objecte en canviar el camí

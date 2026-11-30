@@ -2185,7 +2185,7 @@ function tdbUpdate(dt) {
       // l'estol de Spam (estornells): si n'arriben prou junts, cada un lleva el doble; les còpies del Fork bomb, la meitat
       const flock = e.def.flock && tdb.enemies.filter(o => o !== e && o.type === e.type && o.hp > 0 && e.dist - o.dist < e.def.flock.near).length >= e.def.flock.min;
       if (flock) { const [cx, cy] = tdbS(...tdb.world.crystal); tdbNumber(cx, cy - 70, "×2", "#ff6a6a", true); }
-      if (!tdb.god) tdb.lives -= Math.max(1, Math.round((tdb.idle && (e.def.boss || e.def.giant) ? TD_IDLE.bossLives : e.def.lives) * (e.livesK || 1) * (flock ? 2 : 1)));
+      if (!tdb.god) tdb.lives -= Math.max(1, Math.round((tdb.idle && (e.def.boss || e.def.giant) ? TD_IDLE.bossLives : e.def.lives * (e.def.boss || e.def.giant ? 1 : 1 + tdb.wave / TD_LIVES_WAVE)) * (e.livesK || 1) * (flock ? 2 : 1) * tdLivesMult(tdb.world)));
       $("tdb-student")?.classList.add("hurt");
       setTimeout(() => $("tdb-student")?.classList.remove("hurt"), 500);
       if (tdb.lives <= 0) { tdb.lives = 0; if (tdb.idle) tdbWaveLost(); else tdbFinish(false); return; }

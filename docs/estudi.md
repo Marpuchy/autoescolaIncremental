@@ -46,7 +46,7 @@ Detalle de la parte de estudio (tower defense gacha). El resumen y las reglas qu
 
 ## Combate
 
-- Vida que quitan al cristal: `lives` de la distracción × `tdLivesMult` (+25 % por cada mundo de la sala: mundo 1 ×1, mundo 6 ×2,25; `TD_LIVES_PER_WORLD`, desde el 30/11), redondeado y como mínimo 1.
+- Vida que quitan al cristal: `lives` de la distracción (las normales, además, × (1 + oleada/50): ×3 en la 100, `TD_LIVES_WAVE`; jefes y gigantes no) × `tdLivesMult` (+25 % por cada mundo de la sala: mundo 1 ×1, mundo 6 ×2,25; `TD_LIVES_PER_WORLD`, desde el 30/11), redondeado y como mínimo 1.
 
 - Fuera de los mundos de 100 oleadas, un jefe que llega al cristal lo rompe (`tdbShatter`); en los de 100, jefes y gigantes quitan 10 vidas (`TD_IDLE.bossLives`).
 - **Límite de criaturas iguales en el mapa** (`TD_PLACE_LIMIT`: común 4, rara 3, épica 3, legendaria 2, mítica y MH 1; `tdbFull`); antes, pagando 5.000 de maná (`TD_UP5_COST`, `tdbBuyUp5`, botón «◆5» en el selector o en el panel de una criatura al máximo) las criaturas de ese mundo se pueden potenciar hasta ◆◆◆◆◆ (`tdb.up5`, en el snapshot; `upgradeMult` 1 / 1,35 / 1,75 / 2,2 / 2,7); después, pagando 10.000 (`TD_LIMIT_DOUBLE_COST`) el límite se dobla en ese mundo (`tdb.dbl`, va en el snapshot). La demo no tiene límite.
