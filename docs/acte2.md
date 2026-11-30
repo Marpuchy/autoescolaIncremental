@@ -1,6 +1,8 @@
 # Acte 2 · El sistema solar (primer planeta: l'Abisme)
 
-Esborrany del pla (30/11/2026). Res d'açò està fet encara: primer el revisa l'usuari.
+Pla aprovat per l'usuari el 30/11/2026.
+
+**Estat:** fase 1 feta: `td.a2`, el sistema solar per la finestra de l'habitació, el lore, la tria de la Matrícula i el diari de bord. Codi a `js/td/act2.js`. Només es veu a la versió de proves (`TD_ACT2_LIVE = false`) i quan has passat el món 6 de la teua sala.
 
 ## Idea
 
@@ -57,7 +59,7 @@ Cada món porta un enemic nou temàtic i un cap amb nom amb habilitat pròpia (a
 
 ### Criatures (gacha abissal)
 
-- **Quantes:** 4 per camp, és a dir, rara, èpica, llegendària i mítica: 32 en total. A més, 2 comunes per sala, com a l'acte 1 (a confirmar).
+- **Quantes:** 4 per camp (rara, èpica, llegendària i mítica), 32 en total. En 2 camps de cada sala, triats a l'atzar, la rara és comuna (decisió de l'usuari): **Informàtica**, Programació i Lògica; **Forestal**, Quadern de camp (pin) i Conservació (cns). Així continua havent-hi 4 criatures per camp.
 - **Habilitats:** totes noves, cap repetida de l'acte 1. Moltes juguen amb les mecàniques dels mons, per exemple:
   - una que aprofita els corrents per a llançar més lluny;
   - una que rebenta bombolles;

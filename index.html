@@ -128,9 +128,13 @@
       <button data-room="dgt"><span class="lplate">L</span><span>Autoescola</span></button>
       <button data-room="study">💻<span>Informàtica</span></button>
       <button data-room="forestal">🎒<span>Forestal</span></button>
+      <button data-room="space" hidden>🪐<span>Sistema solar</span></button>
       <button data-room="settings">⚙️<span>Ajustos</span></button>
     </nav>
   </div>
+
+  <!-- SISTEMA SOLAR (acte 2, js/td/act2.js): s'hi va per la finestra de l'habitació -->
+  <div id="space" hidden></div>
 
   <!-- JOC D'ESTUDI (tower defense gacha): sala (js/td/lobby.js) i combat (js/td/battle.js). S'hi entra per l'ordinador de l'habitació. -->
   <div id="td-lobby" class="td-screen" hidden>
@@ -346,6 +350,7 @@
   <script src="js/td/battle.js"></script>
   <script src="js/td/lobby.js"></script>
   <script src="js/td/share.js"></script>
+  <script src="js/td/act2.js"></script>
   <script src="js/td/dev.js"></script>
   <script src="js/cloud.js"></script>
   <script src="js/main.js"></script>

@@ -15,6 +15,10 @@ function openRoom() {
   document.body.classList.add("room-open");
   setPlace("room");
   renderRoom();
+  // la finestra només es pot tocar quan ja es pot viatjar (abans, cap pista)
+  const sp = tdA2Open();
+  document.querySelectorAll('[data-room="space"]').forEach(b => { b.hidden = !sp; b.style.display = sp ? "" : "none"; });
+  $("room-art-space")?.classList.toggle("hub-art", sp);
 }
 function closeRoom() {
   $("room").hidden = true;
@@ -32,6 +36,7 @@ function goRoomSpot(name) {
     closeRoom(); openHub(); return;
   }
   if (name === "settings") { openSettings(); return; }                // la vitrina: ajustos
+  if (name === "space") { if (tdA2Open()) tdOpenSpace(); return; }     // la finestra: el sistema solar (acte 2)
   if (name === "study") { closeRoom(); tdOpenLobby("informatic"); }     // l'ordinador: sala d'estudi d'Informàtica
   if (name === "forestal") { closeRoom(); tdOpenLobby("forestal"); }  // la motxilla: sala del bosc de Forestal
 }

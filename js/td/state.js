@@ -41,6 +41,7 @@ function tdNewState() {
     mhComp: null,                                     // la compensació del canvi (saber i punts per sala), per a recollir al correu
     loan: null,
     loan2: null,                                      // segon buit de préstec (s'obri en passar el món 6 de la teua sala)
+    a2: { carry: {}, arrived: {} },                   // acte 2 (js/td/act2.js): la Matrícula que s'emporta cada sala i on ha arribat
   };
 }
 
@@ -164,6 +165,7 @@ function tdLoad(fromRaw = null) { // fromRaw: una partida que no és la d'este d
     td.record = tdCleanRecord(td.record, !data.record);
     td.loan = tdCleanLoan(td.loan);
     td.loan2 = tdCleanLoan(td.loan2);
+    td.a2 = tdCleanA2(td.a2);
     if (td.loan2 && td.loan?.def === td.loan2.def) td.loan2 = null;
     // un artefacte per espai
     td.equipped = td.equipped.filter((id, i, a) => td.artifacts[id] && a.findIndex(o => tdArtSlot(o) === tdArtSlot(id)) === i).slice(0, TD_ARTIFACT_SLOTS);
@@ -405,7 +407,7 @@ const tdMhMail = () => td.mhComp ? [{ id: "mh-copies-2026-11", date: "24/11/2026
   gift: { saber: td.mhComp.saber, stelles: td.mhComp.points }, local: true }] : [];
 // (els del codi amb who: només per a eixa persona; el perfil comú de proves els veu tots)
 const tdMailForMe = m => !m.who || typeof cloudWho !== "function" || [m.who, "comu"].includes(cloudWho());
-const tdMailList = () => [...tdMhMail(), ...tdCloudMail, ...TD_MAIL.filter(tdMailForMe)];
+const tdMailList = () => [...(typeof tdA2Mail === "function" ? tdA2Mail() : []), ...tdMhMail(), ...tdCloudMail, ...TD_MAIL.filter(tdMailForMe)];
 // Els pergamins d'un missatge: un número (de cada camp) o per camps ({ alg: 10 }); fins a 100 de cada
 const tdMailScrolls = m => { const g = m.gift?.pergamins;
   const list = typeof g === "object" && g ? Object.entries(g) : g ? Object.keys(TD_SUBJECTS).map(s => [s, g]) : [];

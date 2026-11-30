@@ -56,7 +56,9 @@ const WHITE = { front: "#f4f2ec", side: "#e2dfd6", top: "#fbfaf6", bottom: "#d8d
   s += poly([[xm + 0.06, y1 - 0.14, BACK], [xm + 0.13, y1 - 0.14, BACK], [xm + 0.06, y1 - 0.4, BACK]], `fill="#ffffff" opacity="0.12"`);
   s += wallRect(xm - 0.02, y0, xm + 0.02, y1, `fill="#fbfbf8"`);                                 // muntant del mig
   s += wallRect(x0 - 0.06, y0 - 0.07, x1 + 0.06, y0 - 0.03, `fill="#f0eee8"`);                  // ampit
-  add(s);
+  // la finestra també és un punt: en passar el món 6, per ella es viatja pel sistema solar (acte 2, js/td/act2.js)
+  const [hx, hy] = P(x0, y1, BACK), [hx1, hy1] = P(x1, y0, BACK);
+  add(s, { spot: "space", title: "Finestra: el sistema solar", hit: [r(hx), r(hy), r(hx1 - hx), r(hy1 - hy)] });
 }
 
 let pcSvg = "";

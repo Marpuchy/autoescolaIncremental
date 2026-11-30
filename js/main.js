@@ -71,6 +71,7 @@ initHub();
 initRoom();
 initTdLobby();
 initTdBattle();
+initTdSpace();
 checkItemRewards(false); // partides d'abans: si ja havien derrotat un cap que dona equipament, el reben ara
 initDevConsole();
 initTdDev();
