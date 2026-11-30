@@ -1442,7 +1442,7 @@ function tdbSky(t, dt) {
   const S = TD_DEFENDERS[t.id].sky, ab = t.stats.ability, [tx, ty] = tdbTPos(t);
   for (const e of tdb.enemies) {
     if (e.hp <= 0 || e.convertT) continue;
-    const inside = Math.hypot(...tdbPos(e).map((v, i) => v - [tx, ty][i])) <= t.stats.range;
+    const inside = Math.hypot(...tdbPos(e).map((v, i) => v - [tx, ty][i])) <= t.stats.range * (S.radius || 1); // l'anella arriba més lluny que les plomes
     if (inside) { e.sky = Math.max(e.skyT > 0 ? e.sky : 0, S.mark * ab); e.skySlow = Math.min(0.6, S.slow * ab); e.skyT = 0.25; }
     else if (e.skyT > 0) e.skyT -= dt;
     e.el?.classList.toggle("sky", e.skyT > 0);
