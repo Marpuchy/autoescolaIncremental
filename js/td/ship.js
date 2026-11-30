@@ -30,6 +30,7 @@ function tdShipGo(roomId) {
   const R = SHIP_ART.rooms[roomId];
   if (!R) return;
   tdShipRoom = roomId;
+  setPlace("nau:" + roomId);
   $("ship-title").textContent = `🚀 La nau · ${R.name}`;
   const hits = [];
   // sala de trofeus: a cada vitrina, el Cor d'aquell planeta, si ja l'has salvat (entre el pedestal i el vidre)

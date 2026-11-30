@@ -69,6 +69,7 @@ function tdOpenSpace() {
   if (typeof closeRoom === "function") closeRoom();
   $("space").hidden = false;
   document.body.classList.add("space-open");
+  setPlace("espai");
   tdRenderSpace();
   const t0 = performance.now();
   const spin = now => { // els planetes giren al voltant del sol

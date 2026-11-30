@@ -91,7 +91,12 @@ function restorePlace(place) {
   const auto = place === "dgt" || place === "carretera";
   if (auto && cloudWho() && !cloudCanWrite("autoescola") && !cloudViewing("autoescola")) return;
   if (auto) { closeRoom(); if (place === "dgt") openHub(); else setPlace("carretera"); }
-  else if (place === "td-informatic" || place === "td-forestal") tdOpenLobby(place.slice(3));
+  // les sales d'estudi (també les de l'Abisme), la nau i el mapa de l'espai (acte 2) només si l'acte 2 continua obert
+  else if (place?.startsWith("td-")) { const [room, from] = place.slice(3).split("@");
+    if (!TD_ROOMS[room] || (TD_MODE_BASE[room] || from === "nau") && !tdA2Open()) return;
+    tdFromShip = from === "nau"; tdOpenLobby(room); }
+  else if (place?.startsWith("nau:") && tdA2Open()) { closeRoom(); tdOpenShip(place.slice(4)); }
+  else if (place === "espai" && tdA2Open()) tdOpenSpace();
 }
 requestAnimationFrame(loop);
 

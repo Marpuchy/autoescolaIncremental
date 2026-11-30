@@ -138,6 +138,10 @@ de l'antena és la bandereta), escotilla amb volant (eixida). Animacions `.ab-*`
 Cada sala de l'Abisme té el seu cristall (`TD_UP_ROOMS`: les millores d'`abi`/`abf` no són les de la Terra). La boia
 de missatges és una boia de senyals (flotador, torreta, llum `ab-lamp` que s'encén amb correu nou).
 
+## F5
+En recarregar es torna on s'estava (`setPlace`/`restorePlace`, `sessionStorage`): `td-<sala>` (amb `@nau` si s'hi va entrar
+des de la nau, per a tornar-hi), `nau:<habitació>` i `espai`. Les de l'acte 2, només si `tdA2Open()`.
+
 ## Com es construïx (per a gastar pocs tokens)
 
 Per ordre, una part acabada abans de començar la següent, carregant la skill que toca en cada fase:
