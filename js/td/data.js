@@ -78,7 +78,7 @@ const TD_LIMIT_DOUBLE_COST = 10000;
 // Es guarda amb l'onada (tdb.up5, va en el snapshot). El ×2 de límit ix després d'este.
 const TD_UP5_COST = 5000;
 // I quan s'ha passat l'onada 100 del món 5 de la sala (Servidor Abissal / El Cor del Bosc), després del ×2: pagant
-// 15.000, sense límit de criatures iguals en aquell món (tdb.nolim, en el snapshot)
+// 15.000, sense límit de criatures iguals en aquell món ni de millores ◆ (tdb.nolim, en el snapshot)
 const TD_NOLIMIT_COST = 15000;
 const tdNoLimitOpen = mode => (td.worlds?.[mode === "forestal" ? 105 : 5]?.clears || 0) > 0;
 const TD_PITY = { epic: 30, llegendari: 50, mitic: 200 }; // garantia per camp: èpic a la tirada 30, llegendari a la 50, mític a la 200
@@ -475,6 +475,11 @@ const TD_BATTLE = {
   lives: 20, startMana: 100, upgradeCost: [0.8, 1.2, 1.8, 2.6], upgradeMult: [1, 1.35, 1.75, 2.2, 2.7], sellBack: 0.6,
   wavePause: 5, waveBonusSaber: 8, worldBonusSaber: 300, projSpeed: 950,
 };
+// Millores dins del combat (◆): les 5 primeres segons TD_BATTLE; sense límit (amb els 15.000 de «sense límit»), cada ◆ més
+// costa un 40 % més que l'anterior i suma +0,5 al multiplicador
+const tdUpCost = i => i < TD_BATTLE.upgradeCost.length ? TD_BATTLE.upgradeCost[i] : TD_BATTLE.upgradeCost.at(-1) * 1.4 ** (i - TD_BATTLE.upgradeCost.length + 1);
+const tdUpMult = i => i < TD_BATTLE.upgradeMult.length ? TD_BATTLE.upgradeMult[i] : TD_BATTLE.upgradeMult.at(-1) + 0.5 * (i - TD_BATTLE.upgradeMult.length + 1);
+const TD_UP_INF = 999;
 // Mons idle de 100 onades (com l'autoescola: no es perd mai el progrés). Les distraccions no donen maná: es guanya en passar
 // cada onada (waveMana: base + per onada, ×(1 + 8 % per nivell de Concentració)). Si una onada es perd, es torna a fer tal com
 // havia començat (criatures, maná). Cada 10 onades, una distracció gegant; els caps amb nom ixen a la 30 i a la 50 (cadascun

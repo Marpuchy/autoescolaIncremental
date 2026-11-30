@@ -116,6 +116,7 @@ function tdbRestore(snap) {
   tdb.lives = tdbMaxLives();
   tdbBuildView();
   for (const [slot, id, up, spent] of snap.towers) tdbPut(slot, id, up, spent);
+  tdbPruneTeam();
   tdb.started = true;
   tdb.pause = 3;
   if (!$("td-battle").hidden) { tdbRenderDeck(); tdbCloseBottom(); }
@@ -123,7 +124,7 @@ function tdbRestore(snap) {
 }
 function tdbPut(slot, id, up = 0, spent = 0) { // una criatura, sense pagar-la ni animació (en tornar a una onada)
   if (!TD_DEFENDERS[id] || !tdb.world.slots[slot] || tdb.towers[slot]) return;
-  const t = { uid: ++tdb.uid, slot, id, up: Math.max(0, Math.min(tdb.up5 ? 4 : 2, up | 0)), cd: 0.3, shots: 0, stacks: 0, sleepT: 0, side: 0, spent: spent || TD_DEFENDERS[id].cost, burst: 0 };
+  const t = { uid: ++tdb.uid, slot, id, up: Math.max(0, Math.min(tdbUpMax(), up | 0)), cd: 0.3, shots: 0, stacks: 0, sleepT: 0, side: 0, spent: spent || TD_DEFENDERS[id].cost, burst: 0 };
   t.stats = tdStats(id, t.up);
   tdb.towers[slot] = t;
   tdbDrawTower(t);
@@ -173,7 +174,7 @@ function tdResumeActive() {
 function tdOpenBattle(worldId = 1, background = false) {
   const world = TD_WORLDS.find(w => w.id === worldId && !w.soon);
   if (!world || tdWorldShut(world)) return;
-  if (tdb && (tdb.world.base || tdb.world).id === worldId && tdb.idle) { if (!background) tdbShow(); return; } // ja està en marxa: només es mira
+  if (tdb && (tdb.world.base || tdb.world).id === worldId && tdb.idle) { tdbPruneTeam(); if (!background) tdbShow(); return; } // ja està en marxa: només es mira
   if (!tdTeam(world.mode).length) { toast("Tria almenys una criatura per a l'equip (al grimori)", "bad"); return; }
   if (tdb) tdStopBattle(); // un món en marxa cada vegada
   tdb = {
@@ -675,7 +676,7 @@ function tdbDrawTower(t) {
   const [x, y] = tdbS(...tdb.world.slots[t.slot]);
   t.el = el("g", { class: `tdb-tower rar-${TD_DEFENDERS[t.id].rar}`, "data-slot": t.slot, transform: `translate(${x} ${y})` }, $("tdb-towers"));
   t.el.innerHTML = tdCreatureSvg(t.id).replace("<svg ", `<svg x="-62" y="${TDB_TOWER_Y}" width="124" height="124" `) +
-    `<text class="tdb-tower-lvl" y="62" text-anchor="middle">${"◆".repeat(t.up + 1)}</text><text class="tdb-zz" x="30" y="-70" opacity="0">Zz</text>`;
+    `<text class="tdb-tower-lvl" y="62" text-anchor="middle">${tdbDiamonds(t.up)}</text><text class="tdb-zz" x="30" y="-70" opacity="0">Zz</text>`;
   t.svg = t.el.querySelector(".tdc");
   t.svg.style.setProperty("--regrow", `${tdRegrowTime(t.id)}s`);
   if (t.charge) t.svg.style.setProperty("--q", (t.charge / TD_DEFENDERS[t.id].charge.max).toFixed(3));
@@ -721,8 +722,9 @@ function tdbRefreshStats() {
   if (!tdb?.towers || tdb.demo) return;
   for (const t of Object.values(tdb.towers)) tdbApplyBuff(t); // el dibuix no canvia: només dany, ritme, abast… (i la millora del Montecarlo, si en té)
 }
-const tdbUpMax = () => tdb.up5 ? 4 : 2; // ◆◆◆, o ◆◆◆◆◆ si s'han pagat els 5.000
-const tdbUpCost = t => t.up >= tdbUpMax() ? null : Math.round(TD_DEFENDERS[t.id].cost * TD_BATTLE.upgradeCost[t.up]);
+const tdbUpMax = () => tdb.nolim ? TD_UP_INF : tdb.up5 ? 4 : 2; // ◆◆◆, ◆◆◆◆◆ amb els 5.000, sense límit amb els 15.000
+const tdbUpCost = t => t.up >= tdbUpMax() ? null : Math.round(TD_DEFENDERS[t.id].cost * tdUpCost(t.up));
+const tdbDiamonds = up => up < 5 ? "◆".repeat(up + 1) : `◆${up + 1}`;
 function tdbBuyUp5() {
   if (tdb.up5 || !tdb.idle || tdb.mana < TD_UP5_COST) return;
   tdb.mana -= TD_UP5_COST; tdb.up5 = true;
@@ -739,6 +741,18 @@ function tdbUpgrade(t) {
   tdbAuraMarks();
   if (["line", "bridge"].includes(TD_DEFENDERS[t.id].role)) tdbRelines(); // més abast: potser arriba a més trams
   tdbFx("summon", ...tdbS(...tdb.world.slots[t.slot]), "#ffe27a");
+}
+// Les criatures del camp que ja no són a l'equip (l'has canviat mentre el món anava sol) ixen del camp i et tornen tot el
+// maná que hi havies gastat; t'ho diu
+function tdbPruneTeam() {
+  if (!tdb) return;
+  const deck = tdDeck(tdb.world.mode), out = Object.values(tdb.towers).filter(t => !deck.includes(t.id));
+  if (!out.length) return;
+  let back = 0;
+  for (const t of out) { back += t.spent; tdbSell(t); tdb.mana += t.spent - Math.round(t.spent * TD_BATTLE.sellBack); }
+  toast(`${[...new Set(out.map(t => TD_DEFENDERS[t.id].name))].join(", ")} ja no ${out.length > 1 ? "són" : "és"} a l'equip: fora del camp de «${(tdb.world.base || tdb.world).name}» (+${fmtNum(back)} de maná)`, "good");
+  if (!$("td-battle").hidden) { tdbRenderDeck(); tdbCloseBottom(); }
+  tdbHud();
 }
 function tdbSell(t) {
   tdb.mana += Math.round(t.spent * TD_BATTLE.sellBack);
@@ -2693,7 +2707,7 @@ function tdbTowerPanel() {
   const t = tdb.selectedTower, d = TD_DEFENDERS[t.id], cost = tdbUpCost(t);
   const p = $("tdb-panel");
   const html = `<div class="tdb-panel-art rar-${d.rar}">${tdCreatureSvg(t.id)}</div>
-    <div class="tdb-panel-info"><strong>${d.name}</strong> <span class="td-stars">${"★".repeat(t.stats.stars)}</span> · Nv. ${t.stats.level} · ${"◆".repeat(t.up + 1)}
+    <div class="tdb-panel-info"><strong>${d.name}</strong> <span class="td-stars">${"★".repeat(t.stats.stars)}</span> · Nv. ${t.stats.level} · ${tdbDiamonds(t.up)}
       <div class="muted">⚔️ ${tdDmgText(t.id, t.stats.dmg)} · ⏱ ${t.stats.rate.toFixed(1)}/s · 🎯 ${Math.round(t.stats.range)}</div><div class="tdb-panel-desc">${d.desc}</div></div>
     <div class="tdb-panel-btns">
       ${cost != null ? `<button data-tp="up" ${tdb.mana < cost ? "disabled" : ""}>⬆ Potenciar · 🔮 ${cost}</button>`

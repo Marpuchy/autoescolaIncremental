@@ -701,6 +701,7 @@ function tdToggleTeam(id) {
   if (td.team.includes(id)) {
     if (mine.length <= 1) { toast("Cal almenys una criatura a l'equip", "bad"); return; }
     td.team = td.team.filter(t => t !== id);
+    if (tdb?.world.mode === tdModeOf(id)) tdbPruneTeam(); // si el món va sol, ix del camp ara
   } else {
     if (mine.length >= tdTeamMax(tdModeOf(id))) { toast(`L'equip ja té ${tdTeamMax(tdModeOf(id))} criatures: trau-ne una abans`, "bad"); return; }
     td.team.push(id);

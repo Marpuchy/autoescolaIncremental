@@ -47,6 +47,9 @@ Detalle de la parte de estudio (tower defense gacha). El resumen y las reglas qu
 
 ## Combate
 
+- Mejoras ◆ dentro del combate: ◆◆◆ normal, ◆◆◆◆◆ con los 5.000 (`up5`) y **sin límite** con los 15.000 de «sense límit» (`nolim`; `tdbUpMax` = `TD_UP_INF`). Pasadas las 5, cada ◆ cuesta un 40 % más (`tdUpCost`) y suma +0,5 al multiplicador (`tdUpMult`); se ven como «◆6», «◆7»… (`tdbDiamonds`).
+- Si quitas del equipo una criatura que está puesta en un mundo que va solo, sale del campo y te devuelve todo su maná, con aviso (`tdbPruneTeam`: al quitarla, al volver al mundo y al restaurar la oleada).
+
 - **Estadística de daño** (botón 📊 de la barra, `tdbStats`, `#tdb-statsbox`): ranking del daño de cada criatura desde que empezaste el mundo, con barra, número y %. Se suma en `tdbDamage` (`tdb.dmg[id]`, solo lo que de verdad quita), se guarda en la foto de cada oleada (`snap.dmg`, limpiada en `okSnap`) y se refresca cada segundo mientras está abierta.
 
 - Vida que quitan al cristal: `lives` de la distracción (las normales, además, × (1 + oleada/50): ×3 en la 100, `TD_LIVES_WAVE`; jefes y gigantes no) × `tdLivesMult` (`TD_LIVES_WORLD` por mundo: 1, 2,25, 4,5, 6,75, 9, 11,25; desde el 30/11), redondeado y como mínimo 1.

@@ -151,7 +151,7 @@ function tdLoad(fromRaw = null) { // fromRaw: una partida que no és la d'este d
     if (td.mhComp && !(td.mhComp.saber >= 0 && typeof td.mhComp.points === "object")) td.mhComp = null;
     // mons: només números i criatures que existixen (la partida pot vindre del núvol)
     const okSnap = s => s && Number.isInteger(s.wave) && s.wave >= 1 && s.wave <= TD_IDLE.waves && Array.isArray(s.towers)
-      ? { wave: s.wave, mana: Math.max(0, Number(s.mana) || 0), towers: s.towers.filter(t => Array.isArray(t) && Number.isInteger(t[0]) && t[0] >= 0 && t[0] < 20 && TD_DEFENDERS[t[1]]).map(t => [t[0], t[1], Math.max(0, Math.min(s.up5 === true ? 4 : 2, t[2] | 0)), Math.max(0, Number(t[3]) || 0)]), ...(s.dbl === true ? { dbl: true } : {}), ...(s.up5 === true ? { up5: true } : {}), ...(s.nolim === true ? { nolim: true } : {}), ...(Number.isInteger(s.layout) && s.layout >= 0 && s.layout < 5 ? { layout: s.layout } : {}),
+      ? { wave: s.wave, mana: Math.max(0, Number(s.mana) || 0), towers: s.towers.filter(t => Array.isArray(t) && Number.isInteger(t[0]) && t[0] >= 0 && t[0] < 20 && TD_DEFENDERS[t[1]]).map(t => [t[0], t[1], Math.max(0, Math.min(s.nolim === true ? TD_UP_INF : s.up5 === true ? 4 : 2, t[2] | 0)), Math.max(0, Number(t[3]) || 0)]), ...(s.dbl === true ? { dbl: true } : {}), ...(s.up5 === true ? { up5: true } : {}), ...(s.nolim === true ? { nolim: true } : {}), ...(Number.isInteger(s.layout) && s.layout >= 0 && s.layout < 5 ? { layout: s.layout } : {}),
         ...(s.dmg && typeof s.dmg === "object" ? { dmg: Object.fromEntries(Object.entries(s.dmg).filter(([k, v]) => TD_DEFENDERS[k] && Number.isFinite(v) && v > 0).map(([k, v]) => [k, Math.round(v)])) } : {}) } : null;
     for (const [k, w] of Object.entries(td.worlds)) {
       if (!w || typeof w !== "object") { delete td.worlds[k]; continue; }
@@ -279,7 +279,7 @@ function tdStats(id, up = 0) {
   const d = TD_DEFENDERS[id], o = td.owned[id] || loan || { level: 1 };
   const stars = loan ? loan.stars : Math.max(1, tdStars(id));
   // cada nivell +7 % de dany i cada estrela +15 % (+5 % de velocitat): a Nv25 ★5, uns 3,9 × el dany de Nv1 ★1
-  const dmgMult = (1 + 0.07 * (o.level - 1)) * (1 + 0.15 * (stars - 1)) * TD_BATTLE.upgradeMult[up] * (1 + tdArtBonus("dmg"));
+  const dmgMult = (1 + 0.07 * (o.level - 1)) * (1 + 0.15 * (stars - 1)) * tdUpMult(up) * (1 + tdArtBonus("dmg"));
   return {
     dmg: d.dmg * dmgMult,
     rate: d.rate * (1 + 0.05 * (stars - 1)) * (1 + tdArtBonus("rate")),
