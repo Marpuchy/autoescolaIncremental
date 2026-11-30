@@ -1675,8 +1675,19 @@ function tdbMycLink(t, e) {
     m.linkAt[t.uid] = tdb.time;
     tdbDamage(e, m.stats.dmg * L.mult * tdbAuraMult(m), m);
     const [ex, ey] = tdbS(...tdbPos(e));
-    tdbFx("ring", ex, ey - e.size * 0.2, TD_GLOW.cns, 26);
+    tdbFx("ring", ex, ey - e.size * 0.2, TD_GLOW.cns, 34);
+    tdbMycThread(t, [ex, ey - e.size * 0.3]);
   }
+}
+// El fil de fong del colp: de la criatura que ha pegat (on siga: el dron i l'àguila, on volen) fins a la distracció
+function tdbMycThread(t, [x1, y1]) {
+  const layer = $("tdb-fx");
+  if (!layer || !tdbFxOn()) return;
+  let [x0, y0] = tdbS(...tdbTPos(t));
+  if (t.alt) y0 -= tdb.portrait ? t.alt : Math.min(t.alt, Math.max(0, y0 - 90)); // els que volen: des d'on es veuen
+  const mx = (x0 + x1) / 2, my = Math.max(y0, y1) + 40;
+  const g = el("path", { class: "tdb-mycthread", d: `M${x0.toFixed(1)} ${y0.toFixed(1)} Q${mx.toFixed(1)} ${my.toFixed(1)} ${x1.toFixed(1)} ${y1.toFixed(1)}`, pathLength: 100 }, layer);
+  setTimeout(() => g.remove(), 600);
 }
 // Ecoducte: el pont creua el tram de camí que més li queda dins de l'abast; les que hi passen per davall paguen
 function tdbPlaceBridge(t) {

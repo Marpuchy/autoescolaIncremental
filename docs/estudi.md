@@ -92,6 +92,8 @@ Detalle de la parte de estudio (tower defense gacha). El resumen y las reglas qu
 
 ## Errores ya arreglados (no repetir)
 
+- Xarxa del Bosc con el dron y el águila: sí contaban, pero el dron (2,6 tiros/s) perdía un tercio por la espera de 0,5 s (ahora 0,3) y no se veía nada desde donde vuelan. Ahora cada golpe enlazado dibuja un hilo de hongo desde la criatura que pega, esté donde esté (`tdbMycThread`), hasta la distracción (30/11).
+
 - Las auras con elemento (Pi Mare: natura) miran también el segundo elemento (`tdbHasEl`): el Ós de la mel es físic + natura y no recibía las raíces (30/11).
 
 - **Ids reutilizados**: `matriu` era una criatura retirada en `TD_MERGED` (se fundía con el Vector) y luego se usó para la Matriu inversa: al recargar, la MH se convertía en Vector y el Determinant ya se había gastado. Arreglado el 30/11: fuera de `TD_MERGED` (y `TD_MERGED` nunca toca un id que exista ahora) y una migración única (`td.matriuFix`) que devuelve la Matriu inversa a quien tenga la receta y ya no el Determinant (las copias del Vector, a puntos). **Nunca volver a usar un id retirado** (mirar `TD_MERGED` antes de crear una criatura).

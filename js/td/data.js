@@ -201,7 +201,7 @@ const TD_DEFENDERS = {
                  special: { every: 12, type: "invert", dur: 2 },
                  desc: "El vector i el determinant, en una matriu. Llança els seus dos claudàtors, que travessen tot el que troben en línia recta; si a una li queda menys d'un 15 % de vida, l'elimina (det = 0). Cada 12 tirs, A⁻¹: les del seu abast caminen cap enrere 2 s." },
   xarxa:       { subj: "cns", rar: "mh", name: "Xarxa del Bosc", dmg: 22, rate: 0.9, range: 300, cost: 160, role: "link", alt: true, regrow: 1,
-                 link: { radius: 9999, mult: 0.6, cd: 0.5 }, special: { every: 10, type: "spores", mult: 2.4, slow: 0.35, dur: 2.5, all: true },
+                 link: { radius: 9999, mult: 0.6, cd: 0.3 }, special: { every: 10, type: "spores", mult: 2.4, slow: 0.35, dur: 2.5, all: true },
                  desc: "La micorriza, feta bosc: tres bolets i una xarxa de fongs que arriba a totes les criatures del mapa. Quan qualsevol d'elles pega, el fong també hi fa mal. Cada 10 tirs, esporada a tot el bosc: totes les distraccions de l'abast de cada criatura, colpejades i més lentes." },
   // Món 5: evolucions (criatura + pedra). El Compilador es fa màquina virtual; l'Anellador, àguila imperial
   vm:          { subj: "prg", rar: "mh", name: "Màquina virtual", dmg: 30, rate: 0.65, range: 300, cost: 170, role: "aoe", aoe: 90,
