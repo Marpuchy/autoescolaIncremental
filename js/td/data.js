@@ -211,7 +211,7 @@ const TD_DEFENDERS = {
                  special: { every: 10, type: "screech", dur: 1.2 },
                  desc: "L'Anellador, fet àguila: la reina del cel s'enlaira de la seua roca i plana fent voltes grans al voltant de la distracció més avançada. Llança plomes de les ales, molt lluny, a la més forta; i totes les distraccions d'una zona encara més gran al seu voltant duen l'anella (+35 % de dany de totes les criatures) i, mentre ella vola damunt, van un 25 % més lentes. Cada 10 atacs, un xiscle: totes les marcades es queden quietes 1,2 s." },
   // Món 6: el Sumador es fa Sumatori; el Contrafoc, Brigada forestal
-  sumatori:    { subj: "alg", rar: "mh", name: "Sumatori Σ", dmg: 14, rate: 1.6, range: 290, cost: 160, role: "ramp", alt: true, regrow: 0.5,
+  sumatori:    { subj: "alg", rar: "mh", name: "Sumatori Σ", dmg: 7, rate: 4, range: 290, cost: 160, role: "ramp", alt: true, regrow: 0.3,
                  ramp: { step: 0.2, max: 6 }, sigma: { blast: 7, radius: 150 },
                  desc: "El Sumador, fet sumatori: llança els + menuts dels braços, com abans, i com més seguits pega a la mateixa distracció, més forts (+20 % cada colp; si en canvia, conserva la meitat). La Σ del mig es fa gran a cada colp i, quan en du 6 seguits, la llança: on cau, un colp enorme en tota la zona. Després torna a créixer." },
   brigada:     { subj: "mnt", rar: "mh", name: "Brigada forestal", dmg: 20, rate: 1, range: 330, cost: 170, role: "line", line: { dps: 3, width: 70, len: 150 },
@@ -398,11 +398,11 @@ Object.assign(TD_ARTIFACTS, {
                 desc: lvl => `Una bola de cristall amb un remolí blau de les profunditats, que l'ajolot sosté amb la pota. +${Math.round(0.15 * tdArtMult(lvl) * 100)} % de dany a caps i gegants.` },
   molsa:      { name: "Pell de molsa", icon: "🍀", slot: "pell", boss: "forkbomb", world: 105, stat: "waveMana", value: 0.1, skin: "molsa",
                 desc: lvl => `La granoteta es cobrix de molsa verda i suau, com les pedres del Cor del Bosc. +${Math.round(0.1 * tdArtMult(lvl) * 100)} % de maná per onada.` },
-  // Món 6 (el Tribunal / la tempesta): la túnica estelada de l'ajolot i la corona de lliris de mar de la granoteta
+  // Món 6 (el Tribunal / la tempesta): la túnica estelada de l'ajolot i el bastó de lliris de mar de la granoteta
   tunica:     { name: "Túnica estelada", icon: "🌌", slot: "pell", boss: "tribunal", world: 6, stat: "waveMana", value: 0.15, skin: "tunica",
                 desc: lvl => `Una túnica de mag blau nit amb estreles i vores d'or, com les del tribunal. +${Math.round(0.15 * tdArtMult(lvl) * 100)} % de maná per onada.` },
-  lliris:     { name: "Corona de lliris de mar", icon: "🌼", slot: "cap", boss: "tribunal", world: 106, stat: "waveMana", value: 0.15,
-                desc: lvl => `Lliris blancs de les dunes entre les fulles de la corona. +${Math.round(0.15 * tdArtMult(lvl) * 100)} % de maná per onada.` },
+  lliris:     { name: "Bastó de lliris de mar", icon: "🌼", slot: "ma", boss: "tribunal", world: 106, stat: "waveMana", value: 0.15,
+                desc: lvl => `Una branca de fusta de platja amb un ram de lliris blancs de les dunes a dalt. +${Math.round(0.15 * tdArtMult(lvl) * 100)} % de maná per onada.` },
   fona:       { name: "Fona de vímet", icon: "🪃", slot: "ma", boss: "deadline", world: 103, stat: "rate", value: 0.12,
                 desc: lvl => `Una fona de vímet trenat, amb una pedreta de riu a punt. +${Math.round(0.12 * tdArtMult(lvl) * 100)} % de velocitat d'atac.` },
 });
