@@ -210,6 +210,13 @@ const TD_DEFENDERS = {
   aguila:      { subj: "pin", rar: "mh", name: "Àguila imperial", dmg: 26, rate: 0.9, range: 440, cost: 170, role: "sky", alt: true, fly: 230, height: 140, circle: { r: 170, speed: 1.1 }, sky: { mark: 0.35, slow: 0.25, radius: 1.3 },
                  special: { every: 10, type: "screech", dur: 1.2 },
                  desc: "L'Anellador, fet àguila: la reina del cel s'enlaira de la seua roca i plana fent voltes grans al voltant de la distracció més avançada. Llança plomes de les ales, molt lluny, a la més forta; i totes les distraccions d'una zona encara més gran al seu voltant duen l'anella (+35 % de dany de totes les criatures) i, mentre ella vola damunt, van un 25 % més lentes. Cada 10 atacs, un xiscle: totes les marcades es queden quietes 1,2 s." },
+  // Món 6: el Sumador es fa Sumatori; el Contrafoc, Brigada forestal
+  sumatori:    { subj: "alg", rar: "mh", name: "Sumatori Σ", dmg: 14, rate: 1.6, range: 290, cost: 160, role: "ramp", alt: true, regrow: 0.5,
+                 ramp: { step: 0.2, max: 6 }, sigma: { blast: 7, radius: 150 },
+                 desc: "El Sumador, fet sumatori: llança els + menuts dels braços, com abans, i com més seguits pega a la mateixa distracció, més forts (+20 % cada colp; si en canvia, conserva la meitat). La Σ del mig es fa gran a cada colp i, quan en du 6 seguits, la llança: on cau, un colp enorme en tota la zona. Després torna a créixer." },
+  brigada:     { subj: "mnt", rar: "mh", name: "Brigada forestal", dmg: 20, rate: 1, range: 330, cost: 170, role: "line", line: { dps: 3, width: 70, len: 150 },
+                 front: { len: 380, speed: 170, dps: 4 }, special: { every: 6, type: "front" },
+                 desc: "El Contrafoc amb la brigada: fa la mateixa creu de línies de foc fins als carrers del seu abast. Cada 6 atacs, de cada línia ix un front de foc que avança pel camí cap a l'entrada i crema un tros llarg (380) al seu pas." },
   spaghetti:   { subj: "prg", rar: "mh", name: "Codi Spaghetti", dmg: 35, rate: 1.1, range: 300, cost: 160, role: "bounce", bounces: 4, random: true, randDmg: [0.1, 1], alt: true, projSpeed: 0.55,
                  slow: 0.3, slowDur: 1.5, special: { every: 12, type: "goto", upTo: 0.85 },
                  desc: "L'If/else, quan el codi se n'ix de mare. Llança els caps dels fideus, que reboten entre 4 distraccions a l'atzar, i cada colp fa un dany a l'atzar (entre el 10 % i el 100 % del seu) i les deixen enredades (més lentes). Cada 12 tirs, GOTO: la distracció més avançada salta a un lloc a l'atzar del seu camí (pot tocar-li davant o darrere)." },
@@ -226,6 +233,8 @@ const TD_FORGE = {
   xarxa:     { world: 104, evolve: "micorriza", key: "💎 Pedra de la micorriza" },
   vm:        { world: 5, evolve: "compilador", key: "💎 Pedra de la màquina virtual" },
   aguila:    { world: 105, evolve: "anellador", key: "💎 Pedra de l'àguila imperial" },
+  sumatori:  { world: 6, evolve: "sumador", key: "💎 Pedra del sumatori" },
+  brigada:   { world: 106, evolve: "contrafoc", key: "💎 Pedra de la brigada forestal" },
 };
 
 // Distraccions (enemics). lore: la descripció del bestiari (amb gràcia, com al compendi de l'autoescola); desc: què fa.
@@ -317,12 +326,12 @@ const TD_DEFENDER_ELEMENT = {
   pi: "natura", anells: "natura", contrafoc: "foc", carrasca: "natura",
   bruixola: "fisic", samara: "fisic", anellador: "fisic", projecte: "arca",
   dron: "fisic", pimare: "natura", quantic: "electric", spaghetti: "arca", turing: "electric", os: "fisic", matriu: "buit", xarxa: "natura",
-  vm: "buit", aguila: "fisic",
+  vm: "buit", aguila: "fisic", sumatori: "buit", brigada: "foc",
   veritat: "electric", grans: "buit", quantif: "arca", montecarlo: "arca",
   gla: "fisic", micorriza: "natura", ecoducte: "fisic", microreserva: "natura",
 };
 // Les Matrícules d'Honor tenen dos elements: cada colp fa la meitat del dany amb cadascun
-const TD_DEFENDER_ELEMENT2 = { dron: "electric", pimare: "arca", quantic: "buit", spaghetti: "foc", turing: "arca", os: "natura", matriu: "arca", xarxa: "arca", vm: "arca", aguila: "natura" };
+const TD_DEFENDER_ELEMENT2 = { dron: "electric", pimare: "arca", quantic: "buit", spaghetti: "foc", turing: "arca", os: "natura", matriu: "arca", xarxa: "arca", vm: "arca", aguila: "natura", sumatori: "arca", brigada: "natura" };
 for (const [id, d] of Object.entries(TD_DEFENDERS)) { d.el = TD_DEFENDER_ELEMENT[id] || "fisic"; if (TD_DEFENDER_ELEMENT2[id]) d.el2 = TD_DEFENDER_ELEMENT2[id]; }
 // weak: feble a; strong: forta contra; why: per què (al bestiari)
 const TD_ENEMY_ELEMENTS = {

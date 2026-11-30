@@ -29,12 +29,12 @@ function tdShareLocal(who) { try { const d = JSON.parse(localStorage.getItem(tdS
 function tdShareStore() {
   if (!tdShareTest() || !tdShareOn()) return;
   const owned = Object.fromEntries(Object.entries(td.owned).filter(([id]) => tdModeOf(id) === tdLoanRoom()));
-  try { localStorage.setItem(tdShareKey(tdShareWho()), JSON.stringify({ share: td.share, loan: td.loan, owned })); } catch {}
+  try { localStorage.setItem(tdShareKey(tdShareWho()), JSON.stringify({ share: td.share, loan: td.loan, loan2: td.loan2, owned })); } catch {}
 }
 function tdShareRestore() {
   if (!tdShareTest() || !tdShareOn()) return;
   const d = tdShareLocal(tdShareWho());
-  td.share = tdCleanShare(d?.share); td.loan = tdCleanLoan(d?.loan); // sense res guardat: buit (la partida local pot ser d'un altre perfil)
+  td.share = tdCleanShare(d?.share); td.loan = tdCleanLoan(d?.loan); td.loan2 = tdCleanLoan(d?.loan2); // sense res guardat: buit (la partida local pot ser d'un altre perfil)
 }
 
 async function tdShareFetch(force = false) {
@@ -66,9 +66,9 @@ const tdShareMine = () => Object.keys(td.owned).filter(id => tdModeOf(id) === td
 // havia demanat, se'm posa sola al buit. Torna si ha canviat alguna cosa.
 function tdShareSync() {
   let changed = false;
-  if (td.loan && td.loan.from === cloudOther()) {
-    const c = tdShareOtherCreature(td.loan.def);
-    if (c && (c.level !== td.loan.level || c.stars !== td.loan.stars)) { Object.assign(td.loan, c); changed = true; }
+  for (const L of tdLoans()) if (L.from === cloudOther()) {
+    const c = tdShareOtherCreature(L.def);
+    if (c && (c.level !== L.level || c.stars !== L.stars)) { Object.assign(L, c); changed = true; }
   }
   const asked = new Set(td.share.out.filter(m => m.k === "ask").map(m => m.n));
   for (const m of tdShareOut()) if (m.k === "give" && asked.has(m.re) && !td.share.done.includes(m.n)) {
@@ -77,9 +77,18 @@ function tdShareSync() {
   }
   return changed;
 }
+// On va la que t'arriba: al buit lliure; si els dos estan plens (o només n'hi ha un), substituïx la més antiga
+const tdShareSlotFor = def => {
+  if (td.loan?.def === def) return "loan";
+  if (td.loan2?.def === def) return "loan2";
+  if (!td.loan) return "loan";
+  if (!tdLoan2Open()) return "loan";
+  if (!td.loan2) return "loan2";
+  return (td.loan.t || 0) <= (td.loan2.t || 0) ? "loan" : "loan2";
+};
 function tdShareTake(m) {
   const c = tdShareOtherCreature(m.def) || { level: 1, stars: 1 };
-  td.loan = tdCleanLoan({ def: m.def, from: cloudOther(), ...c, t: Date.now() });
+  td[tdShareSlotFor(m.def)] = tdCleanLoan({ def: m.def, from: cloudOther(), ...c, t: Date.now() });
   td.share.done = [...td.share.done, m.n].slice(-80);
 }
 
@@ -119,7 +128,8 @@ function tdShareAction(btn) {
     case "refuse": if (m?.k === "ask") { tdShareSend({ k: "no", re: n }); done(); } break;
     case "accept":
       if (!m || m.k !== "give") break;
-      if (td.loan && !confirm(`Ja tens prestada ${TD_DEFENDERS[td.loan.def].name}. La canvies per ${TD_DEFENDERS[m.def].name}?`)) break;
+      { const sl = tdShareSlotFor(m.def), old = td[sl];
+        if (old && old.def !== m.def && !confirm(`Ja tens prestada ${TD_DEFENDERS[old.def].name}${sl === "loan2" || tdLoan2Open() ? " (la que fa més temps)" : ""}. La canvies per ${TD_DEFENDERS[m.def].name}?`)) break; }
       tdShareTake(m); tdSave();
       toast(`🤝 ${TD_DEFENDERS[m.def].name} ja és al teu buit de préstec`, "good"); break;
     case "reject": case "ok": done(); break;
@@ -138,7 +148,7 @@ function tdShareHtml() {
   if (!tdShareOn()) return `<p class="muted">${tdViewingOf ? "Els préstecs es fan des de la teua sala." : "Tria qui eres (als ajustos de la vitrina) per a poder prestar-vos criatures."}</p>`;
   const other = tdShareOtherName(), D = TD_DEFENDERS;
   if (!tdShareOther) { tdShareFetch(true).then(() => { if ($("td-card").dataset.panel === "mail") tdRenderPanel(); }); return `<p class="muted">Mirant el correu de ${other}…</p>`; }
-  const inbox = tdShareInbox(), pend = tdSharePending(), loan = td.loan;
+  const inbox = tdShareInbox(), pend = tdSharePending(), loans = tdLoans();
   const btn = (act, n, label, cls = "") => `<button class="small ${cls}" data-share="${act}" data-n="${n}">${label}</button>`;
   const item = m => {
     if (m.k === "ask") { const o = td.owned[m.def];
@@ -150,15 +160,11 @@ function tdShareHtml() {
     const ask = td.share.out.find(x => x.n === m.re);
     return `<li><span class="td-share-note">😕 ${other} no et pot deixar ${ask ? D[ask.def].name : "la criatura"}.</span><span class="td-share-btns">${btn("ok", m.n, "D'acord", "secondary")}</span></li>`;
   };
-  const list = tdSharePick === "ask" ? tdShareOtherList().filter(id => id !== loan?.def && !pend.some(x => x.k === "ask" && x.def === id))
+  const list = tdSharePick === "ask" ? tdShareOtherList().filter(id => !tdLoanOf(id) && !pend.some(x => x.k === "ask" && x.def === id))
     .map(id => { const c = tdShareOtherCreature(id); return `<button class="td-share-pick" data-share="ask" data-def="${id}">${tdShareCard(id, c.level, c.stars)}</button>`; })
     : tdSharePick === "give" ? tdShareMine().map(id => `<button class="td-share-pick" data-share="give" data-def="${id}">${tdShareCard(id, td.owned[id].level, tdStars(id))}</button>`) : [];
   return `<div class="td-share">
-    <div class="td-share-slot"><span class="td-share-label">🤝 Buit de préstec</span>
-      ${tdShareAltar(loan?.def)}
-      ${loan ? `<div><strong>${D[loan.def].name}</strong> ${tdElemTag(D[loan.def].el, D[loan.def].el2)}<span class="muted"> · Nv. ${loan.level} ${"★".repeat(loan.stars)}</span></div>
-        <span class="td-share-what">De ${PLAYERS[loan.from].name}. La pots posar als teus mons fins que la canvies per una altra.</span>`
-        : `<span class="muted">L'altar està buit. Demana-li una criatura a ${other} o accepta la que et deixe.</span>`}</div>
+    <div class="td-share-slots">${tdShareSlotHtml(td.loan, 1)}${tdShareSlotHtml(td.loan2, 2)}</div>
     ${tdShareOther.ok ? "" : `<p class="muted">⚠️ Sense connexió: no es pot veure el que t'ha enviat ${other}.</p>`}
     ${inbox.length ? `<ul class="td-share-list">${inbox.map(item).join("")}</ul>` : ""}
     <div class="td-share-acts">
@@ -170,6 +176,17 @@ function tdShareHtml() {
   </div>`;
 }
 
+// Un buit de préstec (el segon, tancat fins que passes l'onada 100 del món 6 de la teua sala)
+function tdShareSlotHtml(loan, n) {
+  const D = TD_DEFENDERS, other = tdShareOtherName();
+  if (n === 2 && !tdLoan2Open()) return `<div class="td-share-slot locked"><span class="td-share-label">🔒 Segon buit</span>
+    <span class="muted">S'obri quan passes l'onada ${TD_IDLE.waves} de «${TD_WORLDS.find(w => w.id === (tdLoanRoom() === "forestal" ? 106 : 6))?.name}».</span></div>`;
+  return `<div class="td-share-slot"><span class="td-share-label">🤝 Buit de préstec${tdLoan2Open() ? ` ${n}` : ""}</span>
+      ${tdShareAltar(loan?.def)}
+      ${loan ? `<div><strong>${D[loan.def].name}</strong> ${tdElemTag(D[loan.def].el, D[loan.def].el2)}<span class="muted"> · Nv. ${loan.level} ${"★".repeat(loan.stars)}</span></div>
+        <span class="td-share-what">De ${PLAYERS[loan.from].name}. La pots posar als teus mons fins que la canvies per una altra.</span>`
+        : `<span class="muted">L'altar està buit. Demana-li una criatura a ${other} o accepta la que et deixe.</span>`}</div>`;
+}
 // L'altar del buit de préstec: la criatura prestada hi sura damunt (pedra arcana a Informàtica, soca amb molsa al bosc)
 function tdShareAltar(def) {
   const forest = tdLoanRoom() === "forestal";

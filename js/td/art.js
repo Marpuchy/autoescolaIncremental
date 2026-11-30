@@ -76,6 +76,13 @@ const TD_ART = {
       <g class="al">${tube("M30 22 V42 M20 32 H40", GA, 4)}</g><g class="ar">${tube("M90 22 V42 M80 32 H100", GA, 4)}</g>${sparks(GA)}`,
     proj: tube("M0 -7 V7 M-7 0 H7", GA, 3.4), throw: { l: [30, 32], r: [90, 32] },
   },
+  // Sumatori Σ: la Σ gran al mig (creix colp a colp i, plena, ix volant) i els dos + dels braços, com el Sumador
+  sumatori: {
+    svg: `${runeBase(GA)}<g class="b">${tube("M60 86 V104 M48 104 H72", GA, 5)}<circle cx="60" cy="60" r="30" fill="none" stroke="${GA}" stroke-width="1.6" stroke-dasharray="4 6" opacity="0.7"/>${core(60, 92, GA, 3.2)}</g>
+      <g class="sig">${tube("M44 38 H76 V46 M44 38 L62 60 L44 82 H76 V74", "#ff3b4e", 7)}</g>
+      <g class="al">${tube("M24 30 V50 M14 40 H34", GA, 4)}</g><g class="ar">${tube("M96 30 V50 M86 40 H106", GA, 4)}</g>${sparks(GA)}`,
+    proj: tube("M0 -7 V7 M-7 0 H7", GA, 3.4), throw: { l: [24, 40], r: [96, 40] },
+  },
   // Escalar ×2: una × que gira sense parar (més ràpid quan dispara); llança el 2 de l'exponent
   // Vector: la lletra v amb la fletxa damunt; la fletxa és la llança que travessa
   vector: {
@@ -241,6 +248,15 @@ const TD_ART = {
       ${tube("M74 60 Q92 58 94 38", "#ffc23f", 4.4)}${tube("M46 66 H68 M46 80 H68", "#ff8a3a", 2, 'opacity="0.6"')}${core(57, 88, "#ffc23f", 3.4)}</g>
       <g class="al flicker">${flama(94, 28, 1.1)}</g>${sparks("#ff8a3a")}`,
     proj: flama(0, 0, 0.9), throw: { l: [94, 28] },
+  },
+  // Brigada forestal: el bidó de la torxa de degoteig del Contrafoc i, creuat darrere, el batefocs de la brigada;
+  // la flama del broc és la que llança (i el front de foc que ix de les línies)
+  brigada: {
+    svg: `${runeBase(TD_GLOW.gold)}<g class="b">${tube("M84 104 L30 24", GB, 4.4)}<path d="M14 26 L30 10 L44 24 L28 40 Z" fill="#3a1408" stroke="#ff8a3a" stroke-width="3" stroke-linejoin="round"/>${tube("M21 27 L33 15 M27 33 L39 21", "#ff8a3a", 1.6, 'opacity="0.7"')}
+      ${tube("M40 56 H74 V102 H40 Z", "#ff3b2a", 7)}${tube("M44 56 V44 Q57 34 70 44 V56", "#ff3b2a", 4)}
+      ${tube("M74 64 Q92 62 94 42", "#ffc23f", 4.4)}${tube("M40 72 H74 M40 86 H74", "#ffc23f", 3, 'opacity="0.85"')}${core(57, 94, "#ffc23f", 3.2)}</g>
+      <g class="al flicker">${flama(94, 32, 1.1)}</g>${sparks("#ff8a3a")}`,
+    proj: flama(0, 0, 0.9), throw: { l: [94, 32] },
   },
   // Carrasca mil·lenària: tronc retorçut, capçada de fulles lobulades i arrels; la gla que penja és la que deixa caure
   carrasca: {

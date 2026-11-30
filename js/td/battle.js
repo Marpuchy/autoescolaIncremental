@@ -99,7 +99,8 @@ function tdbSnap() {
 function tdbRestore(snap) {
   for (const e of tdb.enemies) e.el?.remove();
   for (const p of tdb.projs) p.el?.remove();
-  Object.assign(tdb, { enemies: [], rumors: [], projs: [], lines: [], pulses: [], zones: [], chains: [], waves: [], hooks: [], spawnQueue: [], towers: {},
+  for (const f of tdb.fronts || []) f.el?.remove();
+  Object.assign(tdb, { enemies: [], rumors: [], fronts: [], projs: [], lines: [], pulses: [], zones: [], chains: [], waves: [], hooks: [], spawnQueue: [], towers: {},
     over: false, lost: false, won: false, shattering: false, ended: false, rushT: 0, waveRunning: false });
   const base = tdb.world.base || tdb.world;
   tdb.world = snap.wave > TD_IDLE.extAt ? tdWorldExtended(base) : base;
@@ -934,6 +935,10 @@ function tdbFire0(t) {
   const n = d.role === "multi" ? d.targets + (ab > 1 ? 1 : 0) : d.role === "swarm" ? 2 : 1;
   const targets = tdbTargets(t, n, d.role === "smart" ? "smart" : d.role === "mark" || d.role === "sky" ? "strong" : "first");
   if (!targets.length) return false;
+  if (d.sigma && t.rampOn != null) { // el Sumatori no solta la que ja està sumant mentre la tinga a l'abast
+    const keep = tdbTargets(t, 99).find(e => e.uid === t.rampOn);
+    if (keep) targets[0] = keep;
+  }
   const nextSide = d.alt ? 1 - t.side : 0, th = TD_ART[t.id].throw || {};
   if (d.role === "swarm" && !(tdbPartReady(t, "l") && tdbPartReady(t, "r"))) { // les abelles encara no han tornat
     for (const k of ["l", "r"]) if (t.parts?.[k]?.out) tdbPartGrow(t, k);
@@ -961,9 +966,10 @@ function tdbFire0(t) {
   if (d.pulseEvery && t.shots % d.pulseEvery === 0) tdbPulse(t); // el Pi Mare: un anell del tronc, a més de la pinya
   if (d.role === "line" || d.role === "bridge") return true; // ja crema sempre / el pont ja hi és: el tir només fa l'animació
   if (d.role === "ramp") { // llei dels grans nombres: com més tirs seguits a la mateixa, més fort
-    t.ramp = t.rampOn === targets[0].uid ? Math.min(d.ramp.max, (t.ramp || 0) + 1) : 0;
+    t.ramp = t.rampOn === targets[0].uid || (d.sigma && t.rampOn == null) ? Math.min(d.ramp.max, (t.ramp || 0) + 1) : d.sigma ? Math.floor((t.ramp || 0) / 2) : 0;
     t.rampOn = targets[0].uid;
     t.svg?.style.setProperty("--ramp", t.convT > 0 ? d.ramp.max : t.ramp);
+    if (d.sigma && t.ramp >= d.ramp.max) { tdbSigma(t, targets[0]); return true; } // el Sumatori: la Σ ja és gran, la llança
   }
   if (d.role === "quant") { // ∀: un colp menut a totes les del mapa · ∃: una a l'atzar, colp enorme
     if (part === "l") {
@@ -1014,6 +1020,17 @@ function tdbAim(t, target, flip = false) { // flip: la peça que dispara mira av
   t.aimA = a;
   aim.style.transform = `rotate(${a}deg)`;
 }
+// Sumatori Σ: la Σ del mig (que ha crescut colp a colp) ix volant cap a l'objectiu; on cau, colp gran a tota la zona.
+// Després el comptador torna a zero i la Σ torna a créixer al seu lloc
+function tdbSigma(t, target) {
+  const sig = t.svg?.querySelector(".sig"), r = sig?.getBoundingClientRect(), ctm = $("tdb-svg").getScreenCTM();
+  const from = r?.width && ctm ? (p => tdbM(p.x, p.y))(new DOMPoint(r.x + r.width / 2, r.y + r.height / 2).matrixTransform(ctm.inverse())) : tdbTPos(t);
+  tdbProjectile(t, target, t.stats.dmg * TD_DEFENDERS[t.id].sigma.blast * t.stats.ability, { from, sigma: true, sp: null,
+    html: tube("M-16 -22 H16 V-15 M-16 -22 L4 0 L-16 22 H16 V15", "#ff3b4e", 6) });
+  t.ramp = 0; t.rampOn = null; t.svg?.style.setProperty("--ramp", 0);
+  sig?.classList.add("gone");
+  setTimeout(() => { sig?.classList.remove("gone"); sig?.classList.add("regrow"); setTimeout(() => sig?.classList.remove("regrow"), 900); }, 1100);
+}
 function tdbProjectile(t, target, dmg, opts = {}) {
   const d = TD_DEFENDERS[t.id];
   const [sx, sy] = opts.from || tdbThrowFrom(t, opts.part || "l");
@@ -1031,11 +1048,19 @@ function tdbProjectile(t, target, dmg, opts = {}) {
   const art = TD_ART[t.id];
   p.scale = (art.projScale || 1.25) * (p.sp === "scale" ? 2 : p.sp ? 1.35 : 1);
   if (p.sp) p.el.classList.add("sp-" + p.sp); // es veu que el tir porta l'habilitat
-  p.el.innerHTML = `<g class="tdb-proj-in">${opts.part === "r" && art.projR ? art.projR : art.proj}</g>`;
+  if (p.sigma) p.scale = 1.7;
+  p.el.innerHTML = `<g class="tdb-proj-in">${opts.html || (opts.part === "r" && art.projR ? art.projR : art.proj)}</g>`;
   tdb.projs.push(p);
 }
 function tdbHit(p, e) {
   const d = p.d, ab = p.t.stats.ability;
+  if (p.sigma) { // la Σ cau: colp a tota la zona (més fort a la del mig)
+    const [ex, ey] = tdbPos(e), R = d.sigma.radius * Math.min(1.4, ab);
+    tdbFx("ring", ...tdbS(ex, ey - e.size * 0.3), "#ff3b4e", R);
+    tdbNumber(...tdbS(ex, ey - e.size - 30), "Σ", "#ff3b4e", true);
+    for (const o of tdb.enemies) if (o.hp > 0 && !o.convertT && Math.hypot(...tdbPos(o).map((v, i) => v - [ex, ey][i])) <= R) tdbDamage(o, p.dmg * tdbAuraMult(p.t) * (o === e ? 1 : 0.6), p.t, true);
+    return;
+  }
   let dmg = p.dmg * tdbAuraMult(p.t), color = TD_GLOW[d.subj] || "#fff", big = false;
   if (d.randDmg) dmg *= d.randDmg[0] + Math.random() * (d.randDmg[1] - d.randDmg[0]); // codi spaghetti: cada colp, a l'atzar (del 10 % al 100 %)
   if (d.role === "capacitor") { tdbDischarge(p.t, e, dmg); return; }
@@ -1561,6 +1586,37 @@ function tdbZone(t, type, [x, y], params = null) {
        <path d="M0 -22 C14 -24 22 -36 20 -42 C10 -40 2 -32 0 -22 Z" fill="#a8ec7a"/><ellipse cy="4" rx="10" ry="3" fill="#2a1a0c"/></g>`;
   tdb.zones.push(z);
 }
+// Brigada forestal: de cada línia de foc ix un front que avança pel camí cap a l'entrada i crema el que troba
+function tdbFront(t) {
+  const F = TD_DEFENDERS[t.id].front, ab = t.stats.ability, made = [];
+  for (const l of t.lines || []) for (const P of tdb.paths) for (const sg of P.segs) {
+    const dx = sg.x1 - sg.x0, dy = sg.y1 - sg.y0, u = ((l.x - sg.x0) * dx + (l.y - sg.y0) * dy) / (sg.len * sg.len);
+    if (u < 0 || u > 1 || Math.hypot(sg.x0 + dx * u - l.x, sg.y0 + dy * u - l.y) > 8) continue;
+    if (made.some(([x, y]) => Math.hypot(x - l.x, y - l.y) < 20)) continue; // dos camins que compartixen tram: un sol front
+    made.push([l.x, l.y]);
+    const d = sg.from + u * sg.len, g = el("g", { class: "tdb-front" }, $("tdb-lines"));
+    // una paret de flames de vora a vora del camí (com la línia), que avança
+    g.innerHTML = `<g class="tdb-front-in"><ellipse rx="26" ry="46" fill="#ff6a1a" opacity="0.28"/>` + [-36, -18, 0, 18, 36].map((y, i) => `<g transform="translate(${i % 2 ? 6 : 0} ${y}) rotate(-90)"><path class="tdb-burn-f" style="animation-delay:${-i * 0.11}s" d="M0 -30 C12 -12 12 6 0 11 C-12 6 -12 -12 0 -30 Z" fill="#ff6a1a" stroke="#ffc23f" stroke-width="2.2"/><path d="M0 -12 C4 -7 4 0 0 4 C-4 0 -4 -7 0 -12 Z" fill="#fff3c0"/></g>`).join("") + `</g>`;
+    (tdb.fronts ||= []).push({ t, P, d, end: Math.max(0, d - F.len * Math.min(1.5, ab)), speed: F.speed, dps: t.stats.dmg * F.dps * ab, el: g });
+  }
+  if (made.length) tdbNumber(...tdbS(...tdbTPos(t)).map((v, i) => v - (i ? 70 : 0)), "🔥 front!", "#ff8a3a", true);
+}
+function tdbFronts(dt) {
+  for (const f of tdb.fronts || []) {
+    f.d -= f.speed * dt;
+    const [x, y] = f.P.at(f.d), [sx, sy] = tdbS(x, y), [bx, by] = tdbS(...f.P.at(f.d + 6));
+    // les flames miren cap on va el front (cap a l'entrada); darrere deixa brases que s'apaguen
+    f.el.setAttribute("transform", `translate(${sx.toFixed(1)} ${sy.toFixed(1)}) rotate(${(Math.atan2(sy - by, sx - bx) * 180 / Math.PI).toFixed(1)})`);
+    if ((f.ember = (f.ember || 0) + f.speed * dt) > 26) {
+      f.ember = 0;
+      const em = el("ellipse", { class: "tdb-ember", cx: sx.toFixed(1), cy: sy.toFixed(1), rx: 16, ry: 30, fill: "#ff5a1a", transform: `rotate(${(Math.atan2(sy - by, sx - bx) * 180 / Math.PI).toFixed(1)} ${sx.toFixed(1)} ${sy.toFixed(1)})` }, $("tdb-lines"));
+      setTimeout(() => em.remove(), 1400);
+    }
+    for (const e of tdb.enemies) if (e.hp > 0 && !e.convertT && Math.hypot(...tdbPos(e).map((v, i) => v - [x, y][i])) < 55) tdbDamage(e, f.dps * dt, f.t, false, dt);
+    if (f.d <= f.end) { f.el.classList.add("out"); setTimeout(() => f.el.remove(), 400); f.done = true; }
+  }
+  if (tdb.fronts) tdb.fronts = tdb.fronts.filter(f => !f.done);
+}
 function tdbZones(dt) {
   for (const z of tdb.zones) {
     z.life -= dt;
@@ -1867,6 +1923,8 @@ function tdbSpecial(t, target) {
       tdbFx("ring", ex, ey - e.size * 0.45, TD_GLOW.prg, 44);
       tdbNumber(ex, ey - e.size, "virtualitzada", TD_GLOW.prg, true);
     }
+  } else if (s.type === "front") {
+    tdbFront(t);
   } else if (s.type === "screech") {
     // el xiscle de l'àguila: totes les que duen la seua anella es queden quietes
     const [tx, ty] = tdbS(...tdbTPos(t));
@@ -2084,6 +2142,7 @@ function tdbUpdate(dt) {
   if (tdb.chains?.length) tdbChains(dt);
   if (tdb.waves?.length) tdbWaves(dt);
   if (tdb.zones?.length) tdbZones(dt);
+  if (tdb.fronts?.length) tdbFronts(dt);
   // enemics
   for (const e of tdb.enemies) {
     if (e.hp <= 0) continue;
@@ -2419,6 +2478,7 @@ function tdbFinish(won, quiet = false) {
   if (won) {
     tdb.saber += TD_BATTLE.worldBonusSaber;
     tdRun(id).clears++;
+    if (tdb.idle && (id === 6 || id === 106) && tdRun(id).clears === 1 && tdLoan2Open()) toast("🤝 Desbloquejat: el segon buit de préstec (al correu de la sala)", "good");
     if (tdb.idle && (id === 5 || id === 105) && tdRun(id).clears === 1) toast(`∞ Desbloquejat: als combats d'aquesta sala, després del ×2, pots pagar ${fmtNum(TD_NOLIMIT_COST)} de maná per a posar totes les criatures iguals que vulgues`, "good");
     // onada 100: la recepta (o la pedra) de Matrícula d'Honor del món
     if (tdb.idle) for (const [k, F] of Object.entries(TD_FORGE)) if (F.world === id) {
@@ -2542,9 +2602,9 @@ function tdbRenderDeck() {
     : !tdb.nolim && tdNoLimitOpen(tdb.world.mode) ? `<button class="secondary small tdb-dbl" data-pick="nolim" ${tdb.mana < TD_NOLIMIT_COST ? "disabled" : ""} title="Sense límit de criatures iguals en aquest món">∞ límit · 🔮 ${fmtNum(TD_NOLIMIT_COST)}</button>` : "";
   $("tdb-deck").innerHTML = `<div class="tdb-pick-head"><span>Tria una criatura per al buit</span><span class="tdb-pick-tools">${dbl}<button class="secondary small tdb-peek-btn" data-pick="peek" aria-label="Veure el mapa" title="Veure el mapa">👁</button><button class="secondary small" data-pick="close" aria-label="Tancar">✕</button></span></div>
     <div class="tdb-pick-cards">${tdDeck(tdb.world.mode).map(id => {
-      const d = TD_DEFENDERS[id], lent = !td.owned[id] && td.loan?.def === id;
+      const d = TD_DEFENDERS[id], lentL = !td.owned[id] ? tdLoanOf(id) : null, lent = !!lentL;
       const n = tdbPlaced(id), lim = tdbLimit(id), full = n >= lim;
-      return `<button class="tdb-card rar-${d.rar}${tdb.pickId === id ? " sel" : ""}${tdb.mana < d.cost ? " poor" : ""}${lent ? " lent" : ""}${full ? " full" : ""}" data-card="${id}" aria-pressed="${tdb.pickId === id}" title="${d.name} · ${TD_ELEMENTS[d.el].name}${d.el2 ? " + " + TD_ELEMENTS[d.el2].name : ""}${lent ? ` · prestada per ${PLAYERS[td.loan.from].name}` : ""}">
+      return `<button class="tdb-card rar-${d.rar}${tdb.pickId === id ? " sel" : ""}${tdb.mana < d.cost ? " poor" : ""}${lent ? " lent" : ""}${full ? " full" : ""}" data-card="${id}" aria-pressed="${tdb.pickId === id}" title="${d.name} · ${TD_ELEMENTS[d.el].name}${d.el2 ? " + " + TD_ELEMENTS[d.el2].name : ""}${lent ? ` · prestada per ${PLAYERS[lentL.from].name}` : ""}">
         ${lent ? `<span class="tdb-card-lent" aria-hidden="true">🤝</span>` : ""}${tdElemDot(id)}<span class="tdb-card-art">${tdCreatureSvg(id)}</span><span class="tdb-card-name">${d.name}</span><span class="tdb-card-cost">🔮 ${d.cost}</span><span class="tdb-card-lim" title="Posades / màxim al mapa">${n}/${lim}</span></button>`;
     }).join("")}</div>${tdbPickInfo()}`;
 }

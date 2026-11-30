@@ -40,6 +40,7 @@ function tdNewState() {
     mhFix: 0,                                         // 1: ja s'han posat les Matrícules d'Honor al sistema nou (1 còpia per estrela)
     mhComp: null,                                     // la compensació del canvi (saber i punts per sala), per a recollir al correu
     loan: null,
+    loan2: null,                                      // segon buit de préstec (s'obri en passar el món 6 de la teua sala)
   };
 }
 
@@ -161,6 +162,8 @@ function tdLoad(fromRaw = null) { // fromRaw: una partida que no és la d'este d
     td.idle = { world: Number(td.idle?.world) || 0, at: Number(td.idle?.at) || 0 };
     td.record = tdCleanRecord(td.record, !data.record);
     td.loan = tdCleanLoan(td.loan);
+    td.loan2 = tdCleanLoan(td.loan2);
+    if (td.loan2 && td.loan?.def === td.loan2.def) td.loan2 = null;
     // un artefacte per espai
     td.equipped = td.equipped.filter((id, i, a) => td.artifacts[id] && a.findIndex(o => tdArtSlot(o) === tdArtSlot(id)) === i).slice(0, TD_ARTIFACT_SLOTS);
   } catch {}
@@ -196,10 +199,15 @@ function tdCleanLoan(l) {
   return { def: l.def, from: l.from, stars, level: Math.max(1, Math.min(TD_LEVEL_PER_STAR * stars, TD_LEVEL_MAX, Math.floor(Number(l.level) || 1))), t: Number(l.t) || 0 };
 }
 // La prestada es pot fer servir als mons de la sala de qui la té (no és seua: no puja de nivell ni d'estrella)
-const tdLoanFor = mode => td.loan && !td.owned[td.loan.def] && mode === tdLoanRoom() ? td.loan.def : null;
+// Dos buits: td.loan i, quan s'ha passat l'onada 100 del món 6 de la teua sala, td.loan2
+const tdLoans = () => [td.loan, td.loan2].filter(Boolean);
+const tdLoanOf = id => tdLoans().find(l => l.def === id) || null;
+const tdLoan2Open = () => (td.worlds?.[tdLoanRoom() === "forestal" ? 106 : 6]?.clears || 0) > 0;
+const tdLoansFor = mode => mode === tdLoanRoom() ? tdLoans().map(l => l.def).filter(id => !td.owned[id]) : [];
+const tdLoanFor = mode => tdLoansFor(mode)[0] || null;
 const tdLoanRoom = () => (typeof cloudWho === "function" && cloudWho() === "parella" ? "forestal" : "informatic");
 // Les criatures que es poden posar en un combat: l'equip de la carrera i, si n'hi ha, la prestada
-const tdDeck = mode => { const l = tdLoanFor(mode), t = tdTeam(mode); return l && !t.includes(l) ? [...t, l] : t; };
+const tdDeck = mode => { const t = tdTeam(mode); return [...t, ...tdLoansFor(mode).filter(l => !t.includes(l))]; };
 
 // L'equip es guarda tot junt, però cada carrera porta les seues 6 criatures
 const tdTeam = mode => td.team.filter(id => tdModeOf(id) === mode);
@@ -262,7 +270,7 @@ const tdHasArtifact = id => td.equipped.includes(id);
 const tdLevelCap = id => Math.min(TD_LEVEL_MAX, TD_LEVEL_PER_STAR * Math.max(1, tdStars(id)));
 const tdAbility = (stars, level) => 1 + 0.3 * (stars >= 3) + 0.3 * (stars >= 5) + 0.15 * TD_ABILITY_LEVELS.filter(l => level >= l).length;
 function tdStats(id, up = 0) {
-  const loan = !td.owned[id] && td.loan?.def === id ? td.loan : null; // la prestada va amb el nivell i les estrelles de l'amo
+  const loan = !td.owned[id] ? tdLoanOf(id) : null; // la prestada va amb el nivell i les estrelles de l'amo
   const d = TD_DEFENDERS[id], o = td.owned[id] || loan || { level: 1 };
   const stars = loan ? loan.stars : Math.max(1, tdStars(id));
   // cada nivell +7 % de dany i cada estrela +15 % (+5 % de velocitat): a Nv25 ★5, uns 3,9 × el dany de Nv1 ★1
@@ -367,6 +375,7 @@ function tdForge(k) {
   if (wasInTeam || tdTeam(tdModeOf(k)).length < 6) td.team.push(k);
   td.favs = td.favs.filter(id => !parts.includes(id));
   if (td.loan && parts.includes(td.loan.def)) td.loan = null;
+  if (td.loan2 && parts.includes(td.loan2.def)) td.loan2 = null;
   tdSave();
   return td.owned[k];
 }
