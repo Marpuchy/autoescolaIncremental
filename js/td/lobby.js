@@ -16,8 +16,8 @@ const TD_ROOMS = {
   informatic: { art: () => TD_LOBBY_ART, title: "📚 Sala d'estudi · Informàtica", label: "Sala d'estudi d'Informàtica" },
   forestal:   { art: () => TD_FOREST_ART, title: "🌳 Sala del bosc · Forestal", label: "Sala del bosc de Forestal" },
   // acte 2: l'Abisme (de moment, amb el dibuix de la sala base; les sales noves venen després)
-  abi:        { art: () => TD_LOBBY_ART, title: "🌊 Estació del Silenci · Informàtica", label: "L'estació de cables de l'Abisme" },
-  abf:        { art: () => TD_FOREST_ART, title: "🌊 Cúpula de kelp · Forestal", label: "La cúpula de kelp de l'Abisme" },
+  abi:        { art: () => TD_ABYSS_I_ART, title: "🌊 Estació del Silenci · Informàtica", label: "L'estació de cables de l'Abisme" },
+  abf:        { art: () => TD_ABYSS_F_ART || TD_FOREST_ART, title: "🌊 Cúpula de kelp · Forestal", label: "La cúpula de kelp de l'Abisme" },
 };
 function tdOpenLobby(room = tdRoom) {
   if (tdMatriuBack && room === "informatic") { tdMatriuBack = false; setTimeout(() => toast("🎓 S'ha arreglat l'error de la Matriu inversa: ja la tens (i les còpies del Vector, en punts d'estrella)", "good"), 600); }
