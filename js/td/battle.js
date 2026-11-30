@@ -89,7 +89,7 @@ function tdbBank() {
 // Com comença l'onada: per a repetir-la si es perd (i, després de cada múltiple de 10, per a poder-hi tornar)
 function tdbSnap() {
   const run = tdRun(tdb.world.id), snap = { wave: tdb.wave, mana: Math.floor(tdb.mana),
-    towers: Object.values(tdb.towers).map(t => [t.slot, t.id, t.up, t.spent]), ...(tdb.dbl ? { dbl: true } : {}), ...(tdb.up5 ? { up5: true } : {}), ...(tdb.nolim ? { nolim: true } : {}) };
+    towers: Object.values(tdb.towers).map(t => [t.slot, t.id, t.up, t.spent]), ...(tdb.dbl ? { dbl: true } : {}), ...(tdb.up5 ? { up5: true } : {}), ...(tdb.nolim ? { nolim: true } : {}), ...((tdb.world.base || tdb.world).layouts ? { layout: tdb.world.layoutI || 0 } : {}) };
   run.run = { ...(run.run || {}), snap, speed: tdb.speed };
   if (tdb.wave > 1 && (tdb.wave - 1) % 10 === 0) run.run.tens = snap;
   td.idle = { world: tdb.world.id, at: Date.now() };
@@ -103,7 +103,7 @@ function tdbRestore(snap) {
     over: false, lost: false, won: false, shattering: false, ended: false, rushT: 0, waveRunning: false });
   const base = tdb.world.base || tdb.world;
   tdb.world = snap.wave > TD_IDLE.extAt ? tdWorldExtended(base) : base;
-  tdb.world = tdWorldForWave(tdb.world, snap.wave); // món 6: el traçat d'aquella onada
+  tdb.world = tdWorldForWave(tdb.world, snap.wave, snap.layout | 0); // món 6: el traçat d'aquella onada
   tdb.paths = tdbWorldPaths(tdb.world).map(tdbPath);
   tdb.wave = snap.wave - 1;
   tdb.mana = snap.mana;
@@ -295,14 +295,18 @@ function tdbBuildView() {
   tdbAuraMarks(true); // en tornar a pintar el mapa (girar la pantalla), les arrels ja estan crescudes
 }
 const tdbWorldPaths = world => world.paths || [world.path];
-// Món 6: el camí canvia cada 10 onades (world.layouts). Torna el món amb el traçat de l'onada n (i ampliat si toca)
-function tdWorldForWave(world, n) {
+// Món 6: el camí canvia cada 10 onades a un dels traçats (world.layouts) a l'atzar. Torna el món amb el traçat i (i
+// ampliat si l'onada n ja ha passat la 50: el tros nou només s'afegix als camins que entren per l'esquerra de dalt)
+function tdWorldForWave(world, n, i = world.layoutI || 0) {
   const base = world.base || world;
   if (!base.layouts) return world;
-  const i = Math.floor(Math.max(0, n - 1) / 10) % base.layouts.length;
-  const w = { ...base, path: base.layouts[i], layoutI: i };
-  return world.extended || n > TD_IDLE.extAt ? tdWorldExtended(w) : w;
+  const lay = base.layouts[i], multi = Array.isArray(lay[0][0]), ext = n > TD_IDLE.extAt && !!base.ext;
+  let paths = multi ? lay : [lay];
+  if (ext) paths = paths.map(p => p[0][0] === -60 && p[0][1] === 150 ? [...base.ext.pre, ...p] : p);
+  return { ...base, base, layoutI: i, path: multi ? undefined : paths[0], paths: multi ? paths : undefined,
+    slots: ext ? [...base.slots, ...base.ext.slots] : base.slots, extended: ext };
 }
+const tdLayoutPick = (world, now) => { const n = (world.base || world).layouts.length; let i; do i = Math.floor(Math.random() * n); while (n > 1 && i === now); return i; };
 function tdbBackground(world) { return tdbBackgroundOf(world); }
 function tdbBackgroundOf(world) {
   if (world.mode === "forestal") return tdbForestBackground(world);
@@ -444,7 +448,7 @@ function tdbAbyssBackground(world) {
 // del cristall. Les coses només van on no hi ha cap dels dos traçats
 function tdbDefenseBackground(world) {
   const b = world.base || world, P = tdbWorldPaths(world);
-  const all = (b.layouts || [world.path]).map(tdbPath);
+  const all = (b.layouts || [world.path]).flatMap(L => Array.isArray(L[0][0]) ? L : [L]).map(tdbPath); // tots els traçats (n'hi ha amb diverses entrades)
   const lines = (w, attrs) => P.map(p => `<polyline points="${p.map(q => q.join(",")).join(" ")}" fill="none" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round" ${attrs}/>`).join("");
   const free = (x, y, m) => all.every(pa => { for (let d = 0; d <= pa.total; d += 20) { const [px, py] = pa.at(d); if (Math.hypot(px - x, py - y) < m + 44) return false; } return true; })
     && world.slots.every(([sx, sy]) => Math.hypot(sx - x, sy - y) > m + 55) && Math.hypot(world.student[0] - x, world.student[1] - y) > 150 && Math.hypot(world.crystal[0] - x, world.crystal[1] - y) > 110;
@@ -2320,7 +2324,7 @@ function tdbStartWave() {
   if (tdb.over || tdb.waveRunning || tdb.wave >= tdbWaveCount()) return;
   const id = (tdb.world.base || tdb.world).id;
   // passada l'onada 50, el mapa s'amplia: un tros de camí nou i 4 buits més (les criatures es queden on eren)
-  if (tdb.idle && tdb.wave >= TD_IDLE.extAt && tdb.world.ext && !tdb.world.extended) {
+  if (tdb.idle && tdb.wave >= TD_IDLE.extAt && tdb.world.ext && !tdb.world.extended && !(tdb.world.base || tdb.world).layouts) {
     tdb.world = tdWorldExtended(tdb.world);
     tdb.paths = tdbWorldPaths(tdb.world).map(tdbPath);
     tdbBuildView();
@@ -2328,8 +2332,13 @@ function tdbStartWave() {
     if (!$("td-battle").hidden) toast("🗺️ El mapa s'amplia: camí més llarg i 4 buits nous", "good");
   }
   // món 6: cada 10 onades el camí canvia al de l'altre traçat
-  const nw = tdb.idle ? tdWorldForWave(tdb.world, tdb.wave + 1) : tdb.world;
-  if (nw !== tdb.world && (nw.layoutI || 0) !== (tdb.world.layoutI || 0)) {
+  const L0 = (tdb.world.base || tdb.world).layouts;
+  const turn = L0 && tdb.idle && tdb.wave > 0 && tdb.wave % 10 === 0; // a l'onada 11, 21, 31…: un traçat nou a l'atzar
+  const nw = L0 && tdb.idle ? tdWorldForWave(tdb.world, tdb.wave + 1, turn ? tdLayoutPick(tdb.world, tdb.world.layoutI || 0) : tdb.world.layoutI || 0) : tdb.world;
+  if (L0 && nw.extended && !tdb.world.extended && !turn) { // a la 51 sense canvi de traçat: només s'amplia
+    tdb.world = nw; tdb.paths = tdbWorldPaths(tdb.world).map(tdbPath); tdbBuildView(); tdbRelines();
+    if (!$("td-battle").hidden) toast("🗺️ El mapa s'amplia: camí més llarg i 4 buits nous", "good");
+  } else if (L0 && turn) {
     tdb.world = nw;
     tdb.paths = tdbWorldPaths(tdb.world).map(tdbPath);
     tdbRelines();

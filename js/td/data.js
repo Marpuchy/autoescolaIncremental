@@ -624,12 +624,16 @@ const TD_WORLDS = [
     ],
   },
   {
-    // Món 6: la defensa del TFG. Dos traçats (layouts): cada 10 onades el camí canvia a l'altre (el tribunal mou les
-    // taules; a les dunes, el vent mou l'arena). Els buits valen per als dos; el traçat que no toca es veu de fantasma
+    // Món 6: la defensa del TFG. Cinc traçats (layouts; els que tenen diverses entrades són una llista de camins): cada 10
+    // onades el camí canvia a un altre a l'atzar (el tribunal mou les taules; a les dunes, el vent mou l'arena). Els buits
+    // valen per a tots. El traçat de cada moment es guarda amb l'onada (snap.layout)
     id: 6, mode: "informatic", name: "La Defensa del TFG", layout: "El camí canvia", hp: 2.6, mana: 220, needs: 5,
     layouts: [
       [[-60, 150], [1300, 150], [1300, 450], [300, 450], [300, 760], [1450, 760]],
+      [[[-60, 150], [760, 150], [760, 450], [1440, 450], [1440, 720]], [[-60, 760], [520, 760], [520, 450], [760, 450], [1440, 450], [1440, 720]]],
       [[-60, 150], [520, 150], [520, 760], [1000, 760], [1000, 300], [1440, 300], [1440, 720]],
+      [[[-60, 150], [1020, 150], [1020, 760], [1450, 760]], [[-60, 450], [1020, 450], [1020, 760], [1450, 760]], [[-60, 760], [1450, 760]]],
+      [[-60, 150], [265, 150], [265, 760], [760, 760], [760, 150], [1440, 150], [1440, 720]],
     ],
     path: [[-60, 150], [1300, 150], [1300, 450], [300, 450], [300, 760], [1450, 760]],
     slots: [[150, 300], [150, 600], [380, 300], [410, 620], [640, 300], [640, 600], [880, 300], [880, 600], [1220, 600], [1300, 880]],
