@@ -744,8 +744,8 @@ function tdWorldMhHtml(w) {
   const k = Object.keys(TD_FORGE).find(id => TD_FORGE[id].world === w.id);
   if (!k) return "";
   const d = TD_DEFENDERS[k], o = td.owned[k], F = TD_FORGE[k];
-  const stars = o ? tdStars(k) : 0, next = o ? TD_STAR_COPIES.find(n => n > (o.copies || 0)) : null;
-  const what = o ? (stars >= 5 && !next ? "★5: cada passada, saber" : `+1 còpia cada passada · ${o.copies}/${next} per a ★${stars + 1}`)
+  const stars = o ? tdStars(k) : 0, next = o ? tdNextStar(k) : null; // les Matrícules: 1 còpia per estrela (tdStarCopies)
+  const what = o ? (!next ? "★ màxim: cada passada, saber" : next.have >= next.need ? `Ja pots pujar-la a ★${stars + 1} (al grimori)` : `+1 còpia cada passada · ${next.have}/${next.need} per a ★${stars + 1}`)
     : td.forge.includes(k) ? (F.from ? "📜 Recepta a l'altar → Fusió" : "💎 Pedra a l'altar → Fusió") : `Onada ${TD_IDLE.waves}: ${F.from ? "📜 recepta" : "💎 pedra"}`;
   return `<div class="td-world-mh${o ? " own" : ""}" title="Matrícula d'Honor del món: ${d.name}. ${what}"><span class="td-world-mh-art">${tdCreatureSvg(k)}</span>
     <span class="td-world-mh-txt"><b>🎓 ${d.name}</b>${o ? ` <span class="td-world-mh-st">${"★".repeat(stars)}</span>` : ""}<span>${what}</span></span></div>`;

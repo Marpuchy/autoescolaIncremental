@@ -742,14 +742,14 @@ function tdbUpgrade(t) {
   if (["line", "bridge"].includes(TD_DEFENDERS[t.id].role)) tdbRelines(); // més abast: potser arriba a més trams
   tdbFx("summon", ...tdbS(...tdb.world.slots[t.slot]), "#ffe27a");
 }
-// Les criatures del camp que ja no són a l'equip (l'has canviat mentre el món anava sol) ixen del camp i et tornen tot el
-// maná que hi havies gastat; t'ho diu
+// Les criatures del camp que ja no són a l'equip (l'has canviat mentre el món anava sol) ixen del camp com si les vengueres
+// (el mateix maná que vendre-les: si no, traure-les de l'equip seria una venda al 100 %); t'ho diu
 function tdbPruneTeam() {
   if (!tdb) return;
   const deck = tdDeck(tdb.world.mode), out = Object.values(tdb.towers).filter(t => !deck.includes(t.id));
   if (!out.length) return;
   let back = 0;
-  for (const t of out) { back += t.spent; tdbSell(t); tdb.mana += t.spent - Math.round(t.spent * TD_BATTLE.sellBack); }
+  for (const t of out) { back += Math.round(t.spent * TD_BATTLE.sellBack); tdbSell(t); }
   toast(`${[...new Set(out.map(t => TD_DEFENDERS[t.id].name))].join(", ")} ja no ${out.length > 1 ? "són" : "és"} a l'equip: fora del camp de «${(tdb.world.base || tdb.world).name}» (+${fmtNum(back)} de maná)`, "good");
   if (!$("td-battle").hidden) { tdbRenderDeck(); tdbCloseBottom(); }
   tdbHud();
@@ -827,7 +827,7 @@ function tdbDamage(e, amount, src = null, big = false, tick = 0) { // tick: sego
   const k = el2 ? (tdElemMult(e.def, elem) + tdElemMult(e.def, el2)) / 2 : tdElemMult(e.def, elem);
   const color = el2 ? tdbDualFill(elem, el2) : TD_ELEMENTS[elem]?.color || "#fff";
   amount *= (1 + e.vuln) * (1 + (e.mark || 0) + (e.skyT > 0 ? e.sky : 0)) * k * (e.def.boss || e.def.giant ? 1 + tdArtBonus("bossDmg") : 1); // l'orbe abissal: més dany a caps i gegants
-  if (src && typeof src === "object" && TD_DEFENDERS[src.id]) (tdb.dmg ||= {})[src.id] = (tdb.dmg[src.id] || 0) + Math.min(amount, e.hp); // per a l'estadística
+  if (src && typeof src === "object" && TD_DEFENDERS[src.id]) (tdb.dmg ||= {})[src.id] = (tdb.dmg[src.id] || 0) + Math.max(0, Math.min(amount, e.hp)); // per a l'estadística (el que de veritat lleva)
   e.hp -= amount;
   const [x, y] = tdbS(...tdbPos(e)), cls = k > 1 ? "weak" : k < 1 ? "strong" : "";
   if (tick) { // dany continu (verí, foc): el número es mostra junt cada mig segon, no a cada fotograma

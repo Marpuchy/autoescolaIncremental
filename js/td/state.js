@@ -203,7 +203,7 @@ function tdCleanLoan(l) {
 // Dos buits: td.loan i, quan s'ha passat l'onada 100 del món 6 de la teua sala, td.loan2
 const tdLoans = () => [td.loan, td.loan2].filter(Boolean);
 const tdLoanOf = id => tdLoans().find(l => l.def === id) || null;
-const tdLoan2Open = () => (td.worlds?.[tdLoanRoom() === "forestal" ? 106 : 6]?.clears || 0) > 0;
+const tdLoan2Open = () => tdClearedIn(tdLoanRoom(), 6);
 const tdLoansFor = mode => mode === tdLoanRoom() ? tdLoans().map(l => l.def).filter(id => !td.owned[id]) : [];
 const tdLoanFor = mode => tdLoansFor(mode)[0] || null;
 const tdLoanRoom = () => (typeof cloudWho === "function" && cloudWho() === "parella" ? "forestal" : "informatic");
@@ -212,7 +212,7 @@ const tdDeck = mode => { const t = tdTeam(mode); return [...t, ...tdLoansFor(mod
 
 // L'equip es guarda tot junt, però cada carrera porta les seues 6 criatures (7 quan has passat l'onada 100 del seu món 6)
 const TD_TEAM_SIZE = 6;
-const tdTeamMax = mode => TD_TEAM_SIZE + ((td.worlds?.[mode === "forestal" ? 106 : 6]?.clears || 0) > 0 ? 1 : 0);
+const tdTeamMax = mode => TD_TEAM_SIZE + (tdClearedIn(mode, 6) ? 1 : 0);
 const tdTeam = mode => td.team.filter(id => tdModeOf(id) === mode);
 // Primera vegada en una sala: les dues criatures comunes de la carrera i 5 pergamins de cada camp
 function tdStartRoom(mode) {

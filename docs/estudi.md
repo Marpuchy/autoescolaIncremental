@@ -48,7 +48,7 @@ Detalle de la parte de estudio (tower defense gacha). El resumen y las reglas qu
 ## Combate
 
 - Mejoras ◆ dentro del combate: ◆◆◆ normal, ◆◆◆◆◆ con los 5.000 (`up5`) y **sin límite** con los 15.000 de «sense límit» (`nolim`; `tdbUpMax` = `TD_UP_INF`). Pasadas las 5, cada ◆ cuesta un 40 % más (`tdUpCost`) y suma +0,5 al multiplicador (`tdUpMult`); se ven como «◆6», «◆7»… (`tdbDiamonds`).
-- Si quitas del equipo una criatura que está puesta en un mundo que va solo, sale del campo y te devuelve todo su maná, con aviso (`tdbPruneTeam`: al quitarla, al volver al mundo y al restaurar la oleada).
+- Si quitas del equipo una criatura que está puesta en un mundo que va solo, sale del campo como si la vendieras (60 % del maná: con el 100 % quitarla del equipo sería una venta mejor), con aviso (`tdbPruneTeam`: al quitarla, al volver al mundo y al restaurar la oleada).
 
 - **Estadística de daño** (botón 📊 de la barra, `tdbStats`, `#tdb-statsbox`): ranking del daño de cada criatura desde que empezaste el mundo, con barra, número y %. Se suma en `tdbDamage` (`tdb.dmg[id]`, solo lo que de verdad quita), se guarda en la foto de cada oleada (`snap.dmg`, limpiada en `okSnap`) y se refresca cada segundo mientras está abierta.
 
@@ -98,6 +98,8 @@ Detalle de la parte de estudio (tower defense gacha). El resumen y las reglas qu
 - Arreglado de paso: al volver a una oleada guardada, las criaturas a ◆4/◆5 se quedaban en ◆3 (`tdbPut`).
 
 ## Errores ya arreglados (no repetir)
+
+- Revisión del 30/11: la estadística de daño restaba si un golpe caía sobre una distracción ya muerta (ahora `Math.max(0, …)`); la Matrícula de cada mundo contaba las copias con la tabla de las normales (ahora `tdNextStar`, 1 copia por estrella); «ha pasado la oleada 100 del mundo N de la sala» está en un solo sitio (`tdClearedIn`).
 
 - Xarxa del Bosc con el dron y el águila: sí contaban, pero el dron (2,6 tiros/s) perdía un tercio por la espera de 0,5 s (ahora 0,3) y no se veía nada desde donde vuelan. Ahora cada golpe enlazado dibuja un hilo de hongo desde la criatura que pega, esté donde esté (`tdbMycThread`), hasta la distracción (30/11).
 

@@ -80,7 +80,9 @@ const TD_UP5_COST = 5000;
 // I quan s'ha passat l'onada 100 del món 5 de la sala (Servidor Abissal / El Cor del Bosc), després del ×2: pagant
 // 15.000, sense límit de criatures iguals en aquell món ni de millores ◆ (tdb.nolim, en el snapshot)
 const TD_NOLIMIT_COST = 15000;
-const tdNoLimitOpen = mode => (td.worlds?.[mode === "forestal" ? 105 : 5]?.clears || 0) > 0;
+// Has passat l'onada 100 del món n de la sala? (els del bosc són els mateixos números + 100)
+const tdClearedIn = (mode, n) => (td.worlds?.[(mode === "forestal" ? 100 : 0) + n]?.clears || 0) > 0;
+const tdNoLimitOpen = mode => tdClearedIn(mode, 5);
 const TD_PITY = { epic: 30, llegendari: 50, mitic: 200 }; // garantia per camp: èpic a la tirada 30, llegendari a la 50, mític a la 200
 // Còpies totals per a cada estrela (★1 en traure-la; ★5 amb 11 còpies). Les que sobren es tornen saber.
 // Pujar d'estrella costa saber (a més de les còpies): base × √(valor de la raresa) × multiplicador de l'estrella
