@@ -18,7 +18,8 @@ const W = 2.0, H = 2.5, BACK = 3.4, Z = -2.6;
 // la gata i la motxilla són les mateixes que a l'habitació (tools/habitacio.js)
 const habit = fs.readFileSync(path.join(__dirname, "habitacio.js"), "utf8");
 const GUPPY = habit.match(/const GUPPY = `([\s\S]*?)`;/)[1];
-const BAG = habit.match(/const BAG = `([\s\S]*?)`;/)[1];
+// (amb ids propis, sh-*: si es feren servir els de l'habitació, que està amagada, no es pintarien)
+const BAG = habit.match(/const BAG = `([\s\S]*?)`;/)[1].replaceAll("url(#room-bag)", "url(#sh-bag)");
 
 const METAL = { front: "#9aa4b4", side: "#7a8494", top: "#b8c0cc" };
 const rect = (x0, y0, x1, y1, attrs, z = BACK) => { const [a, b] = P(x0, y1, z), [c, d] = P(x1, y0, z); return `<rect x="${r(a)}" y="${r(b)}" width="${r(c - a)}" height="${r(d - b)}" ${attrs}/>`; };
@@ -252,12 +253,12 @@ const defs = `${cam.defs}
   <linearGradient id="sh-door-s" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b8c0cc"/><stop offset="1" stop-color="#d8dee8"/></linearGradient>
   <radialGradient id="sh-space" cx="0.3" cy="0.3" r="1"><stop offset="0" stop-color="#1a2a5a"/><stop offset="1" stop-color="#05070f"/></radialGradient>
   <pattern id="sh-sisal" width="8" height="4" patternUnits="userSpaceOnUse"><rect width="8" height="4" fill="#d8c08f"/><rect y="2.6" width="8" height="1.4" fill="#b89c68"/></pattern>
-  <linearGradient id="room-bag" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#18181c"/><stop offset="0.6" stop-color="#2e2e34"/><stop offset="1" stop-color="#16161a"/></linearGradient>
+  <linearGradient id="sh-bag" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#18181c"/><stop offset="0.6" stop-color="#2e2e34"/><stop offset="1" stop-color="#16161a"/></linearGradient>
   <radialGradient id="sh-vignette" gradientUnits="userSpaceOnUse" cx="800" cy="450" r="1150"><stop offset="0.5" stop-color="#05070f" stop-opacity="0"/><stop offset="0.85" stop-color="#05070f" stop-opacity="0.45"/></radialGradient>`;
 const out = `// GENERAT per tools/nau.js (no l'edites a mà: canvia l'escena allà i torna a executar-lo)
 // Sales de la nau (acte 2) en perspectiva. Cada capa amb \`spot\` és un punt (go:sala = porta). Els \`slots\` de la sala de
 // trofeus són els buits [x, y, mida] on js/td/ship.js posa les Matrícules d'Honor.
-const SHIP_ART = ${JSON.stringify({ defs, rooms }, null, 0)};
+const SHIP_ART = ${JSON.stringify({ defs, rooms }, null, 0).replaceAll("pv-soft", "sh-soft")};
 `;
 fs.writeFileSync(path.join(__dirname, "..", "js", "data", "ship-art.js"), out);
 console.log(`js/data/ship-art.js: ${Object.keys(rooms).length} sales, ${Math.round(out.length / 1024)} KB`);
