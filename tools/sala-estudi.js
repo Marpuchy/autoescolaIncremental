@@ -4,7 +4,7 @@
 // criatures. Escriu js/data/td-lobby-art.js, que pinta js/td/lobby.js. Ús: node tools/sala-estudi.js [--preview fitxer.svg]
 // Sala: 9 m d'ample (x de -4.5 a 4.5), 4,5 m d'alt i 9 m de fons. Càmera a 1,7 m.
 // Punts: portal (mons), altar (invocar), prestatgeria (apuntar l'estudi), grimori (criatures i equip), faristol (bestiari),
-// cristall (millores), estudiant (artefactes), porta (eixida) i rellotge de sorra (reiniciar).
+// cristall (millores), estudiant (artefactes), porta (eixida) i  (el rellotge de sorra ja no hi és).
 const fs = require("fs"), path = require("path");
 const { camera, r } = require("./perspectiva");
 
@@ -160,16 +160,6 @@ add(rugSvg(-W + 0.02, -2.6, 6.75, 7.65, { base: "#1f2a4a", inner: "#2a3a66", lin
     <path d="M1 -2 L-1 6 M-1 2 L-5 4 M1 0 L6 2" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g>`;
   s += `<g transform="${cam.affine(sp(0.12, -0.2), sp(0.88, -0.2), sp(0.12, -0.06), 68, 28)}">${SIGN}</g>`;
   add(s, { spot: "exit", title: "Porta: tornar a l'habitació", hit: bbox([...corners(dB), df(0.5, -0.2)]) });
-  // rellotge de sorra damunt d'una tauleta (reiniciar sense perdre la col·lecció)
-  let h = "";
-  const tB = { x0: -2.2, x1: -1.65, y0: 0, y1: 0.75, z0: 7.3, z1: 7.85 };
-  h += shadow(tB, 0.05, 0.3) + box(tB, { front: "#2a2235", side: "#221c2c", top: "#3a3050" });
-  const [gx, gy] = P(-1.925, 0.75, 7.575), k = cam.scale(7.575) / 100;
-  h += `<g class="sl-hourglass" transform="translate(${r(gx)} ${r(gy)}) scale(${k.toFixed(3)})">
-    <rect x="-16" y="-4" width="32" height="4" rx="2" fill="${GOLD}"/><rect x="-16" y="-44" width="32" height="4" rx="2" fill="${GOLD}"/>
-    ${neon("M-12 -40 C-12 -28 0 -26 0 -22 C0 -18 -12 -16 -12 -4 M12 -40 C12 -28 0 -26 0 -22 C0 -18 12 -16 12 -4", CYAN, 1.8)}
-    <path d="M-8 -36 H8 L0 -24 Z" fill="#ffd27a"/><path d="M-9 -6 H9 L0 -14 Z" fill="#ffd27a"/></g>`;
-  add(h, { spot: "reset", title: "Rellotge de sorra: tornar a començar (sense perdre les criatures)", hit: bbox([...corners(tB), [-1.925, 1.3, 7.575]]) });
 }
 
 // ---------------------------------------------------------------- portal dels mons (paret del fons, al centre)

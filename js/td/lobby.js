@@ -1,7 +1,7 @@
 // ===== ESTUDI: SALA (lobby) =====
 // Sala arcana dibuixada (tools/sala-estudi.js → js/data/td-lobby-art.js). Cada objecte obri una finestreta:
 //   altar → invocar · escriptori → apuntar l'estudi · grimori → criatures (nivells, equip) · faristol → bestiari
-//   portal → mons · cristall → millores · estudiant → artefactes · rellotge de sorra → tornar a començar · porta → habitació
+//   portal → mons · cristall → millores · estudiant → artefactes · porta → habitació
 // Mentre s'està ací (o en combat), l'autoescola està parada.
 const tdLobbyOpen = () => !$("td-lobby").hidden;
 const tdFields = () => tdFieldsOf(tdRoom); // camps de la sala on s'està

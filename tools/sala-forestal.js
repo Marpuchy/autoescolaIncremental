@@ -165,21 +165,6 @@ const fern = (x, y, s, flip = 1) => { // falguera: fulles corbades amb folíols
   add(s, { spot: "worlds", title: "Portal del bosc: anar a un món (combat)", hit: bbox([[x - w - 0.3, 0, z], [x + w + 0.3, h * 1.1, z]]), portal: [r(cx), r(cy), r(prx), r(pry)] });
 }
 
-// ---------------------------------------------------------------- rellotge de sorra damunt d'una soca (tornar a començar)
-{
-  let s = "";
-  const x = -0.9, z = 7.5;
-  s += floorEllipse(x, z, 0.5, 0.45, `fill="#000" opacity="0.25"`);
-  s += stump(x, z, 0.32, 0.55);
-  const [gx, gy] = P(x, 0.55, z), k = cam.scale(z) / 100;
-  s += `<g class="sl-hourglass" transform="translate(${r(gx)} ${r(gy)}) scale(${k.toFixed(3)})">
-    <rect x="-17" y="-5" width="34" height="5" rx="2" fill="#7a5230"/><rect x="-17" y="-48" width="34" height="5" rx="2" fill="#7a5230"/>
-    <rect x="-15" y="-44" width="3" height="40" fill="#5a3a20"/><rect x="12" y="-44" width="3" height="40" fill="#5a3a20"/>
-    <path d="M-11 -43 C-11 -31 0 -29 0 -24 C0 -19 -11 -17 -11 -5 H11 C11 -17 0 -19 0 -24 C0 -29 11 -31 11 -43 Z" fill="#dff0e8" opacity="0.5" stroke="#a8c8b8" stroke-width="1"/>
-    <path d="M-8 -39 H8 L0 -27 Z" fill="${AMBER}"/><path d="M-9 -6 H9 L0 -14 Z" fill="${AMBER}"/>
-    <path d="M-14 -46 q-6 -8 2 -12 M14 -46 q6 -8 -2 -12" stroke="${LEAF}" stroke-width="2" fill="none"/>${leaf(-12, -58, 7, -30)}${leaf(12, -58, 7, 30)}</g>`;
-  add(s, { spot: "reset", title: "Rellotge de sorra: tornar a començar (sense perdre les criatures)", hit: bbox([[x - 0.35, 0, z], [x + 0.35, 1.3, z]]) });
-}
 
 // ---------------------------------------------------------------- cristall de les millores, agafat per les arrels d'una soca (s'encén amb les millores)
 {
