@@ -24,6 +24,16 @@ const tdDev = {
   },
   // Desbloqueja tot el joc d'estudi (les dues sales): criatures a ★5 i nivell màxim, artefactes (i pells) de cada
   // sala a nivell 5 i posats, tots els mons superats, el bestiari sencer, els camps potenciats, pergamins i saber
+  // acte 2: el món 6 de les dues sales passat i totes les Matrícules d'Honor, i directe al sistema solar
+  act2() {
+    for (const id of [6, 106]) td.worlds[id] = { ...(td.worlds[id] || {}), best: 100, clears: Math.max(1, td.worlds[id]?.clears || 0) };
+    for (const id of Object.keys(TD_DEFENDERS)) if (TD_DEFENDERS[id].rar === "mh" && !td.owned[id]) td.owned[id] = { copies: 1, level: 1, stars: 1 };
+    tdSave();
+    setDevOpen(false);
+    if (!$("td-lobby").hidden) tdCloseLobby();
+    if (tdb && !$("td-battle").hidden) tdCloseBattle(false);
+    tdOpenSpace();
+  },
   unlockAll() {
     td.forge = Object.keys(TD_FORGE); // les de Matrícula d'Honor no: totes les receptes i pedres, per a fusionar-les a l'altar
     for (const id of Object.keys(TD_DEFENDERS)) {
@@ -87,7 +97,7 @@ function initTdDev() {
       <button class="small" data-tddev="perg">+10 📜</button><button class="small" data-tddev="perg100">+100 📜</button>
       <button class="small" data-tddev="saber">+1.000 ✨</button></div>
     <div class="dev-row"><button class="small" data-tddev="unlock">🔓 Desbloquejar tot</button><button class="small" data-tddev="all">Totes les criatures</button><button class="small" data-tddev="stars">★5 a totes</button>
-      <button class="small" data-tddev="arts">Artefactes</button></div>
+      <button class="small" data-tddev="arts">Artefactes</button><button class="small" data-tddev="act2">🪐 Acte 2</button></div>
     <div class="dev-row">Combat <button class="small" data-tddev="mana">+500 🔮</button><button class="small" data-tddev="god">Cristall invencible</button>
       <button class="small" data-tddev="win">Guanyar onada</button></div>
     <div class="dev-row">Onada <input type="number" id="td-dev-wave" min="1" max="10" value="5"><button class="small" data-tddev="wave">Anar</button>
@@ -96,7 +106,7 @@ function initTdDev() {
   $("dev-console").insertBefore(sec, $("dev-info"));
   const acts = {
     perg: () => tdDev.pergamins(10), perg100: () => tdDev.pergamins(100), saber: () => tdDev.saber(1000),
-    all: () => tdDev.allCreatures(1), unlock: tdDev.unlockAll, stars: tdDev.maxStars, arts: tdDev.allArtifacts,
+    all: () => tdDev.allCreatures(1), unlock: tdDev.unlockAll, stars: tdDev.maxStars, arts: tdDev.allArtifacts, act2: tdDev.act2,
     mana: () => tdDev.mana(500), god: () => tdDev.god(!(tdb && tdb.god)), win: tdDev.winWave,
     wave: () => tdDev.gotoWave(Number($("td-dev-wave").value)), wipe: tdDev.wipe,
     export: () => { const t = tdDev.export(); $("dev-save").value = t; navigator.clipboard?.writeText(t).then(() => toast("📋 Partida d'estudi copiada"), () => {}); },
