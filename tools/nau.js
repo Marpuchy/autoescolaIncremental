@@ -115,11 +115,15 @@ room("control", "Sala de control", C.control, (add) => {
   ch += box({ x0: cx - 0.3, x1: cx + 0.3, y0: 0.55, y1: 1.25, z0: cz - 0.3, z1: cz - 0.22 }, { front: "#2e3a52", side: "#232c40", top: "#3a4a6a" });
   ch += quad(face({ x0: cx - 0.3, x1: cx + 0.3, y0: 0.55, y1: 1.25, z0: cz - 0.3, z1: cz - 0.22 }, "front"), 0.42, 0.1, 0.58, 0.9, `fill="#f2c200" opacity="0.7"`);
   add(ch);
+  // la motxilla (→ sala del bosc de Forestal), a la primera sala, a l'altre costat de la cadira
+  const [bx, bz] = [-0.8, 2.1];
+  add(`<ellipse cx="${r(P(bx, 0, bz)[0])}" cy="${r(P(bx, 0, bz)[1])}" rx="${r(cam.scale(bz) * 0.3)}" ry="${r(cam.scale(bz) * 0.07)}" fill="#3cc46a" opacity="0.18"/>`
+    + figure(`<g transform="scale(1.3)">${BAG}</g>`, bx, 0, bz), { spot: "bag", title: "Motxilla: sala del bosc (Forestal)", hit: bbox([[bx - 0.3, 0, bz], [bx + 0.3, 0.75, bz]]) });
   doorTo(add, "l", 0.9, 1.9, "estar", "sala d'estar", C.estar);
   doorLocked(add, "r", 0.9, 1.9);
 });
 
-// ---------------------------------------------------------------- sala d'estar: la gata, la motxilla i l'escotilla
+// ---------------------------------------------------------------- sala d'estar: la gata i l'escotilla
 room("estar", "Sala d'estar", C.estar, (add) => {
   // escotilla redona al fons (→ mapa del sistema solar)
   const [hx, hy] = P(0, 1.05, BACK), k = cam.scale(BACK) / 100;
@@ -152,10 +156,6 @@ room("estar", "Sala d'estar", C.estar, (add) => {
   const cushion = Array.from({ length: 20 }, (_, i) => { const a = i / 20 * Math.PI * 2; return P(-0.5 + Math.cos(a) * 0.42, 0.06, 1.3 + Math.sin(a) * 0.26).map(r).join(","); }).join(" ");
   add(`<polygon points="${cushion}" fill="#7a5ab8"/>` + figure(`<g transform="scale(1.7)"><g class="sh-cat">${GUPPY}</g><text class="sh-zz" x="-8" y="-24" font-size="10" font-weight="800" fill="#bfe4ff">z</text></g>`, -0.5, 0.08, 1.3),
     { spot: "cat", title: "La gata", hit: bbox([[-0.95, 0, 1.3], [-0.05, 0.5, 1.3]]) });
-  // la motxilla (→ sala del bosc de Forestal)
-  const [bx, bz] = [1.15, 1.75];
-  add(`<ellipse cx="${r(P(bx, 0, bz)[0])}" cy="${r(P(bx, 0, bz)[1])}" rx="${r(cam.scale(bz) * 0.3)}" ry="${r(cam.scale(bz) * 0.07)}" fill="#3cc46a" opacity="0.18"/>`
-    + figure(`<g transform="scale(1.3)">${BAG}</g>`, bx, 0, bz), { spot: "bag", title: "Motxilla: sala del bosc (Forestal)", hit: bbox([[bx - 0.3, 0, bz], [bx + 0.3, 0.75, bz]]) });
   doorTo(add, "l", 0.9, 1.9, "hivernacle", "hivernacle", C.hivernacle);
   doorTo(add, "r", 0.9, 1.9, "control", "sala de control", C.control);
 });

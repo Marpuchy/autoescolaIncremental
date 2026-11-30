@@ -4,7 +4,7 @@ Pla aprovat per l'usuari el 30/11/2026.
 
 **Estat:** fase 1 feta: `td.a2`, el sistema solar per la finestra de l'habitació, el lore, la tria de la Matrícula i el diari de bord. Codi a `js/td/act2.js`. Cada òrbita està en el seu propi pla (`tilt` i `rot`, `tdOrbitAt`). **La nau** (`js/td/ship.js`, dibuix generat per `tools/nau.js` → `js/data/ship-art.js`): aparcada al mapa. Per dins, cada sala és una escena en perspectiva i s'hi passa per portes detallades: rètol del color de la sala on du; les tancades, amb franges grogues i llum roig.
   - **Control:** finestral, consola i pantalles (→ Informàtica). Porta a la sala d'estar i una de tancada.
-  - **Sala d'estar:** escotilla (→ mapa), torre de la gata, la Guppy, sofà al fons amb els dos braços i la motxilla recolzada (→ Forestal).
+  - **Sala d'estar:** escotilla (→ mapa), torre de la gata, la Guppy i sofà al fons amb els dos braços. La motxilla (→ Forestal) és a la sala de control, al costat de la cadira.
   - **Hivernacle:** plantes de veritat que es toquen i ensenyen una fitxa (`SHIP_PLANTS`): carrasca, pi blanc, margalló, romer, farigola, llentiscle i un tanc amb kelp gegant.
   - **Sala de trofeus:** sis vitrines, una per planeta (`slotAfter`), amb el **Cor** de cada planeta salvat (`TD_HEARTS`, `tdHeartSvg`). El de la Terra te'l confien els savis quan has superat les 100 onades dels 6 mons de la teua sala (`tdPlanetDone`), amb un missatge al correu. Fins llavors no es pot passar a l'acte 2 (ni a cap planeta següent). Portes al fons.
   - **On es torna:** en eixir d'una sala d'estudi es torna on s'havia entrat. Si ja vius a l'acte 2, per defecte és la nau (`tdGoHome`, `tdFromShip`).

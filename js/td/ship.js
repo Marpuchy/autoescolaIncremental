@@ -1,7 +1,7 @@
 // ===== LA NAU (acte 2) =====
 // La base de Marc i Alba: aparcada al mapa del sistema solar (js/td/act2.js). Per dins, cada sala és una escena en
-// perspectiva, com l'habitació, i es passa d'una a l'altra per les portes: control (l'ordinador → Informàtica) ⇄ sala
-// d'estar (la gata, la motxilla → Forestal i l'escotilla → mapa) ⇄ hivernacle ⇄ sala de trofeus (les Matrícules d'Honor
+// perspectiva, com l'habitació, i es passa d'una a l'altra per les portes: control (l'ordinador → Informàtica i la motxilla → Forestal) ⇄ sala
+// d'estar (la gata i l'escotilla → mapa) ⇄ hivernacle ⇄ sala de trofeus (les Matrícules d'Honor
 // que tens). Dues portes més, encara tancades.
 
 // la nau, menuda, al mapa (es pot tocar)
