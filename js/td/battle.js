@@ -1784,6 +1784,7 @@ function tdbSpecial(t, target) {
     const [tx, ty] = tdbS(...tdbTPos(t));
     tdbFx("ring", tx, ty - 60, "#ffd27a", t.stats.range * 0.9);
     tdbNumber(tx, ty - 110, "xiscle!", "#ffd27a", true);
+    t.svg?.classList.add("cry"); setTimeout(() => t.svg?.classList.remove("cry"), 700); // obri el bec
     for (const e of tdb.enemies) if (e.hp > 0 && e.skyT > 0) e.stunT = Math.max(e.stunT, s.dur * ab);
   } else if (s.type === "convert") {
     const weak = tdbTargets(t, 20).filter(e => !e.def.boss).sort((a, b) => a.hp - b.hp)[0]; // (els gegants, sí: ja no moren en acabar)
@@ -2071,7 +2072,7 @@ function tdbUpdate(dt) {
     if (t.buff && (t.buff.left -= dt) <= 0) { t.buff = null; tdbApplyBuff(t); }
     if (t.convT > 0 && (t.convT -= dt) <= 0) t.svg?.style.setProperty("--ramp", t.ramp || 0);
     if (TD_DEFENDERS[t.id].role === "buffer" && (t.buffT = (t.buffT ?? TD_DEFENDERS[t.id].buff.every) - dt) <= 0 && (tdb.waveRunning || tdb.demo)) { t.buffT = TD_DEFENDERS[t.id].buff.every; tdbRoll(t, TD_DEFENDERS[t.id].buff.n); }
-    if (TD_DEFENDERS[t.id].role === "drone") tdbDrone(t, dt);
+    if (TD_DEFENDERS[t.id].role === "drone" || TD_DEFENDERS[t.id].role === "sky") tdbDrone(t, dt); // el dron i l'àguila volen
     if (TD_DEFENDERS[t.id].role === "sky") tdbSky(t, dt);
     if (TD_DEFENDERS[t.id].role === "capacitor") { tdbCapacitor(t, dt); continue; } // no dispara: es carrega
     if (TD_DEFENDERS[t.id].role === "walker") { tdbWalker(t, dt); continue; } // l'ós: ix a córrer pel camí
