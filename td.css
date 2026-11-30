@@ -1758,3 +1758,11 @@ body.tdb-away .tdb-slide, body.tdb-away .tdb-wind, body.tdb-away .tdb-grass { an
 .ab-anem { transform-box: fill-box; transform-origin: 50% 100%; animation: ab-anem 3.6s ease-in-out infinite alternate; }
 @keyframes ab-anem { from { transform: rotate(-4deg) scaleY(0.96); } to { transform: rotate(4deg) scaleY(1.04); } }
 @media (prefers-reduced-motion: reduce) { .ab-kelp, .ab-ray, .ab-school, .ab-anem { animation: none; } }
+/* la bombolla del cercle d'anemones: s'infla i es desinfla al ritme del pergamí de les altres sales */
+.ab-orb { transform-box: fill-box; transform-origin: 50% 50%; animation: ab-orb 8s ease-in-out infinite; }
+@keyframes ab-orb { 0%, 12%, 92%, 100% { transform: scale(0.35); } 28%, 76% { transform: scale(1); } }
+.ab-orb-glow { transform-box: fill-box; transform-origin: 50% 50%; animation: ab-orb-glow 8s ease-in-out infinite; }
+@keyframes ab-orb-glow { 0%, 12%, 92%, 100% { opacity: 0.05; transform: scale(0.5); } 28%, 76% { opacity: 0.16; transform: scale(1); } }
+.ab-orb-ring { transform-box: fill-box; transform-origin: 50% 50%; animation: ab-orb-ring 5s linear infinite; }
+@keyframes ab-orb-ring { from { transform: rotate(0); } to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .ab-orb, .ab-orb-glow, .ab-orb-ring { animation: none; } }

@@ -461,7 +461,11 @@ function cupula() {
     g += poly([pl(0.08, 0.1), pl(0.92, 0.1), pl(0.92, 0.9), pl(0.08, 0.9)], `fill="#2a5a3a"`);
     g += poly([pl(0.1, 0.13, 0.015), pl(0.495, 0.13, 0.02), pl(0.495, 0.87, 0.02), pl(0.1, 0.87, 0.015)], `fill="#efe6d0"`);
     g += poly([pl(0.505, 0.13, 0.02), pl(0.9, 0.13, 0.015), pl(0.9, 0.87, 0.015), pl(0.505, 0.87, 0.02)], `fill="#efe6d0"`);
-    g += `<path d="${pathOn(pl, [[0.3, 0.75], [0.3, 0.3]])} M${P(...pl(0.17, 0.52, 0.02)).map(r).join(" ")} L${P(...pl(0.43, 0.52, 0.02)).map(r).join(" ")}" stroke="#2a7a4a" stroke-width="3"/>`;
+    // a la pàgina esquerra, un cavallet de mar i una petxina dibuixats a tinta (les criatures del grimori)
+    const ink = (pts, w = 2.4, c = "#2a6a5a") => `<path d="${pathOn(pl, pts.map(([u, v]) => [u, v]))}" stroke="${c}" stroke-width="${w}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+    g += ink([[0.26, 0.8], [0.3, 0.82], [0.33, 0.78], [0.3, 0.72], [0.27, 0.62], [0.29, 0.5], [0.33, 0.42], [0.32, 0.33], [0.28, 0.28], [0.25, 0.32], [0.28, 0.36]]); // cavallet
+    g += ink([[0.26, 0.8], [0.2, 0.79]], 2) + ink([[0.3, 0.6], [0.34, 0.62], [0.33, 0.55]], 1.6);
+    g += ink([[0.36, 0.22], [0.4, 0.32], [0.44, 0.22], [0.36, 0.22]], 2, "#a8603a") + ink([[0.4, 0.22], [0.4, 0.3]], 1.4, "#a8603a"); // petxina
     for (let i = 0; i < 6; i++) g += `<path d="${pathOn(pl, [[0.56, 0.78 - i * 0.1], [0.56 + (i % 3 === 2 ? 0.2 : 0.3), 0.78 - i * 0.1]])}" stroke="#8a9a7a" stroke-width="1.6"/>`;
     const [gx, gy] = P(x, 1.2, z), gk = cam.scale(z) / 100;
     g += `<ellipse cx="${r(gx)}" cy="${r(gy)}" rx="${r(62 * gk)}" ry="${r(34 * gk)}" fill="${LEAF}" opacity="0.14"/>`;
@@ -496,8 +500,11 @@ function cupula() {
     const ring = Array.from({ length: 10 }, (_, i) => { const a = i / 10 * Math.PI * 2; return [Math.cos(a) * 1.15, z + Math.sin(a) * 0.55, i]; }).sort((p, q) => q[1] - p[1]);
     for (const [x, zz, i] of ring) { const [px, py] = P(x, 0, zz), k = cam.scale(zz) / 100; s += `<g transform="translate(${r(px)} ${r(py)}) scale(${(k * 1.5).toFixed(2)})"><g style="animation-delay:${-i * 0.4}s">${anem([PK, "#ff9a5a", "#c58cff", CO][i % 4])}</g></g>`; }
     const [px, py] = P(0, 0.75, z), k = cam.scale(z) / 100;
-    s += `<g transform="translate(${r(px)} ${r(py)}) scale(${k.toFixed(3)})"><g class="sl-bob"><circle r="34" fill="${PK}" opacity="0.12"/><circle r="22" fill="#bff4ff" opacity="0.18" stroke="#e6fff4" stroke-width="1.6"/>
-      <path d="M-10 -12 Q-4 -18 4 -16" stroke="#fff" stroke-width="3" fill="none" opacity="0.6" stroke-linecap="round"/><circle r="7" fill="${PK}" opacity="0.8"/><circle r="3" fill="#fff"/></g></g>`;
+    s += `<g transform="translate(${r(px)} ${r(py)}) scale(${k.toFixed(3)})"><g class="sl-bob"><circle class="ab-orb-glow" r="38" fill="${PK}" opacity="0.14"/>
+      <g class="ab-orb"><circle r="22" fill="#bff4ff" opacity="0.18" stroke="#e6fff4" stroke-width="1.6"/><path d="M-10 -12 Q-4 -18 4 -16" stroke="#fff" stroke-width="3" fill="none" opacity="0.6" stroke-linecap="round"/>
+        <g class="ab-orb-ring"><ellipse rx="27" ry="7" fill="none" stroke="${PK}" stroke-width="1.6" stroke-dasharray="10 8" opacity="0.8"/></g>
+        <circle r="8" fill="#f6eaf2"/><circle cx="-2.5" cy="-2.5" r="2.6" fill="#fff"/><circle r="8" fill="none" stroke="${PK}" stroke-width="1.2" opacity="0.6"/></g>
+      ${[-12, 2, 14].map((xx, i) => `<circle class="ab-bub" style="animation-delay:${-i * 1.3}s" cx="${xx}" cy="-24" r="${2 + (i % 2)}" fill="none" stroke="#e6fff4" stroke-width="1"/>`).join("")}</g></g>`;
     add(s, { spot: "gacha", title: "Cercle d'anemones: invocar criatures amb pergamins", hit: bbox([[-1.25, 0, z - 0.6], [1.25, 0, z + 0.6], [0, 1.5, z]]) });
   }
   // ---- l'estudiant (dreta, davant), damunt d'una clapa d'arena fina amb petxines
@@ -516,15 +523,29 @@ function cupula() {
     const x = -1.43, z = 1.8;
     s += shadow({ x0: x - 0.32, x1: x + 0.32, z0: z - 0.22, z1: z + 0.22 }, 0.06, 0.3);
     s += box({ x0: x - 0.3, x1: x + 0.3, y0: 0, y1: 0.16, z0: z - 0.2, z1: z + 0.2 }, { front: "#5a6662", side: "#4a5652", top: "#6a7672" });
-    const [cx, cy] = P(x, 0.4, z - 0.2), k = cam.scale(z - 0.2) / 100;
-    // la nansa: un cos de vímet ovalat, tombat, amb la boca d'embut cap a nosaltres
-    s += `<g transform="translate(${r(cx)} ${r(cy)}) scale(${k.toFixed(3)})">
-      <path d="M-30 -22 Q0 -34 30 -22 Q40 0 30 22 Q0 32 -30 22 Q-40 0 -30 -22 Z" fill="#b8925a" stroke="#7a5a2a" stroke-width="2"/>
-      ${[-20, -10, 0, 10, 20].map(xx => `<path d="M${xx} -28 Q${xx * 1.25} 0 ${xx} 28" stroke="#7a5a2a" stroke-width="1.6" fill="none"/>`).join("")}
-      ${[-14, -4, 6, 16].map(yy => `<path d="M-34 ${yy} Q0 ${yy - 4} 34 ${yy}" stroke="#d8b27a" stroke-width="1.4" fill="none"/>`).join("")}
-      <ellipse cx="0" cy="0" rx="13" ry="10" fill="#3a2a14"/><ellipse cx="0" cy="0" rx="13" ry="10" fill="none" stroke="#d8b27a" stroke-width="3"/>
-      <g class="td-mailbox-letter"><rect x="-8" y="-14" width="16" height="11" fill="#fffaf0" stroke="#c9b48a" stroke-width="1"/><path d="M-8 -14 L0 -8 L8 -14" fill="none" stroke="#c9b48a" stroke-width="1.2"/></g>
-      <path d="M-26 -24 Q-36 -50 -10 -58" stroke="#e8e0c8" stroke-width="1.6" fill="none"/></g>`;
+    // la nansa, en perspectiva: cercles de vímet de davant (boca) cap al fons, una mica més estreta al darrere
+    // l'eix va en diagonal (la boca mira cap a nosaltres i una mica a la dreta) perquè es veja el cos de la nansa
+    const Y = 0.36, ZA = z - 0.24, ZB = z + 0.42, XA = x + 0.14, XB = x - 0.22, RA = 0.19, RB = 0.13, N = 14;
+    const ringAt = t => { const zz = ZA + (ZB - ZA) * t, rr = RA + (RB - RA) * t, [px, py] = P(XA + (XB - XA) * t, Y, zz), sc = cam.scale(zz); return { px, py, R: rr * sc, zz }; };
+    const rings = Array.from({ length: N }, (_, i) => ringAt(1 - i / (N - 1))); // del fons cap al davant
+    // ombra i cos: cercles plens del fons cap al davant (fan el volum), amb les vores de vímet
+    for (const [i, q] of rings.entries()) s += `<circle cx="${r(q.px)}" cy="${r(q.py)}" r="${r(q.R)}" fill="${i % 2 ? "#a8824a" : "#b8925a"}"/>`;
+    // vergues llargues (del fons fins a la boca), només les de dalt i els costats (les de baix no es veuen)
+    const back = rings[0], front = rings[N - 1];
+    for (let j = 0; j < 12; j++) { const a = Math.PI * (1.05 + j / 11 * 0.9) - Math.PI / 2 - Math.PI / 2;
+      s += `<path d="M${r(back.px + Math.cos(a) * back.R)} ${r(back.py + Math.sin(a) * back.R)} L${r(front.px + Math.cos(a) * front.R)} ${r(front.py + Math.sin(a) * front.R)}" stroke="#7a5a2a" stroke-width="1.6" opacity="0.8"/>`; }
+    // cèrcols (anelles) de la nansa
+    for (const t of [0.15, 0.55, 0.95]) { const q = ringAt(t); s += `<path d="M${r(q.px - q.R)} ${r(q.py)} A${r(q.R)} ${r(q.R)} 0 0 1 ${r(q.px + q.R)} ${r(q.py)}" stroke="#d8b27a" stroke-width="${r(q.R * 0.09)}" fill="none"/>`; }
+    // la boca: anell gruixut i l'embut que s'enfonsa cap dins (cercles cada vegada més menuts i foscos)
+    const mouth = ringAt(0);
+    s += `<circle cx="${r(mouth.px)}" cy="${r(mouth.py)}" r="${r(mouth.R)}" fill="#8a6a3a" stroke="#d8b27a" stroke-width="${r(mouth.R * 0.1)}"/>`;
+    for (const [t, k2, c] of [[0.1, 0.75, "#6a4a22"], [0.22, 0.52, "#4a3216"], [0.34, 0.3, "#2a1c0c"]]) { const q = ringAt(t); s += `<circle cx="${r(q.px)}" cy="${r(q.py)}" r="${r(q.R * k2)}" fill="${c}"/>`; }
+    for (let j = 0; j < 10; j++) { const a = j / 10 * Math.PI * 2, q = ringAt(0.34); s += `<path d="M${r(mouth.px + Math.cos(a) * mouth.R * 0.95)} ${r(mouth.py + Math.sin(a) * mouth.R * 0.95)} L${r(q.px + Math.cos(a) * q.R * 0.3)} ${r(q.py + Math.sin(a) * q.R * 0.3)}" stroke="#c8a060" stroke-width="1.3" opacity="0.8"/>`; }
+    // la carta, que treu el cap per la boca
+    const lk = mouth.R / 20;
+    s += `<g class="td-mailbox-letter"><g transform="translate(${r(mouth.px)} ${r(mouth.py - mouth.R * 0.35)}) scale(${lk.toFixed(3)})"><rect x="-8" y="-11" width="16" height="11" fill="#fffaf0" stroke="#c9b48a" stroke-width="1"/><path d="M-8 -11 L0 -5 L8 -11" fill="none" stroke="#c9b48a" stroke-width="1.2"/></g></g>`;
+    // la corda de la boieta
+    s += `<path d="M${r(mouth.px + mouth.R * 0.7)} ${r(mouth.py - mouth.R * 0.7)} Q${r(mouth.px + mouth.R * 1.3)} ${r(mouth.py - mouth.R * 1.6)} ${r(P(x + 0.28, 0.8, z)[0])} ${r(P(x + 0.28, 0.8, z)[1])}" stroke="#e8e0c8" stroke-width="1.6" fill="none"/>`;
     // pal i boieta (es plega quan no hi ha res; s'alça amb correu nou)
     const [fx, fy] = P(x + 0.28, 0.16, z);
     s += `<g class="td-mailbox-flag" style="transform-origin:${r(fx)}px ${r(fy)}px">` + box({ x0: x + 0.27, x1: x + 0.29, y0: 0.16, y1: 0.85, z0: z - 0.01, z1: z + 0.01 }, { front: "#c8b080", side: "#a89060" });
