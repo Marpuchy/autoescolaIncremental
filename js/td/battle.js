@@ -1405,13 +1405,15 @@ function tdbUntrap(e) {
   g.classList.add("off"); // les arrels es retiren / la resina es trenca
   setTimeout(() => g.remove(), 300);
 }
+// Té eixe element (el primer o el segon: l'Ós de la mel és físic i natura)
+const tdbHasEl = (id, el) => TD_DEFENDERS[id].el === el || TD_DEFENDERS[id].el2 === el;
 // Carrasca: les criatures del voltant (no ella mateixa) fan més dany
 function tdbAuraMult(t) {
   let m = 1;
   const [x, y] = tdb.world.slots[t.slot];
   for (const o of Object.values(tdb.towers)) {
     const a = TD_DEFENDERS[o.id].aura;
-    if (a && o !== t && (!a.el || TD_DEFENDERS[t.id].el === a.el) && Math.hypot(tdb.world.slots[o.slot][0] - x, tdb.world.slots[o.slot][1] - y) <= a.radius) m += a.dmg * Math.min(1.5, o.stats.ability);
+    if (a && o !== t && (!a.el || tdbHasEl(t.id, a.el)) && Math.hypot(tdb.world.slots[o.slot][0] - x, tdb.world.slots[o.slot][1] - y) <= a.radius) m += a.dmg * Math.min(1.5, o.stats.ability);
   }
   return m;
 }
@@ -1432,7 +1434,7 @@ function tdbAuraMarks(instant = false) {
     if (!a) continue;
     const [cx, cy] = tdbS(...tdb.world.slots[c.slot]);
     for (const o of Object.values(tdb.towers)) {
-      if (o === c || (a.el && TD_DEFENDERS[o.id].el !== a.el) || Math.hypot(...tdb.world.slots[o.slot].map((v, i) => v - tdb.world.slots[c.slot][i])) > a.radius) continue;
+      if (o === c || (a.el && !tdbHasEl(o.id, a.el)) || Math.hypot(...tdb.world.slots[o.slot].map((v, i) => v - tdb.world.slots[c.slot][i])) > a.radius) continue;
       const key = `${c.uid}-${o.uid}`;
       keep.add(key);
       if (layer.querySelector(`[data-roots="${key}"]`)) continue;

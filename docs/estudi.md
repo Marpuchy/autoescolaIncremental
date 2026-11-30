@@ -46,7 +46,7 @@ Detalle de la parte de estudio (tower defense gacha). El resumen y las reglas qu
 
 ## Combate
 
-- Vida que quitan al cristal: `lives` de la distracción (las normales, además, × (1 + oleada/50): ×3 en la 100, `TD_LIVES_WAVE`; jefes y gigantes no) × `tdLivesMult` (+25 % por cada mundo de la sala: mundo 1 ×1, mundo 6 ×2,25; `TD_LIVES_PER_WORLD`, desde el 30/11), redondeado y como mínimo 1.
+- Vida que quitan al cristal: `lives` de la distracción (las normales, además, × (1 + oleada/50): ×3 en la 100, `TD_LIVES_WAVE`; jefes y gigantes no) × `tdLivesMult` (`TD_LIVES_WORLD` por mundo: 1, 2,25, 4,5, 6,75, 9, 11,25; desde el 30/11), redondeado y como mínimo 1.
 
 - Fuera de los mundos de 100 oleadas, un jefe que llega al cristal lo rompe (`tdbShatter`); en los de 100, jefes y gigantes quitan 10 vidas (`TD_IDLE.bossLives`).
 - **Límite de criaturas iguales en el mapa** (`TD_PLACE_LIMIT`: común 4, rara 3, épica 3, legendaria 2, mítica y MH 1; `tdbFull`); antes, pagando 5.000 de maná (`TD_UP5_COST`, `tdbBuyUp5`, botón «◆5» en el selector o en el panel de una criatura al máximo) las criaturas de ese mundo se pueden potenciar hasta ◆◆◆◆◆ (`tdb.up5`, en el snapshot; `upgradeMult` 1 / 1,35 / 1,75 / 2,2 / 2,7); después, pagando 10.000 (`TD_LIMIT_DOUBLE_COST`) el límite se dobla en ese mundo (`tdb.dbl`, va en el snapshot). La demo no tiene límite.
@@ -89,6 +89,8 @@ Detalle de la parte de estudio (tower defense gacha). El resumen y las reglas qu
 - Arreglado de paso: al volver a una oleada guardada, las criaturas a ◆4/◆5 se quedaban en ◆3 (`tdbPut`).
 
 ## Errores ya arreglados (no repetir)
+
+- Las auras con elemento (Pi Mare: natura) miran también el segundo elemento (`tdbHasEl`): el Ós de la mel es físic + natura y no recibía las raíces (30/11).
 
 - **Ids reutilizados**: `matriu` era una criatura retirada en `TD_MERGED` (se fundía con el Vector) y luego se usó para la Matriu inversa: al recargar, la MH se convertía en Vector y el Determinant ya se había gastado. Arreglado el 30/11: fuera de `TD_MERGED` (y `TD_MERGED` nunca toca un id que exista ahora) y una migración única (`td.matriuFix`) que devuelve la Matriu inversa a quien tenga la receta y ya no el Determinant (las copias del Vector, a puntos). **Nunca volver a usar un id retirado** (mirar `TD_MERGED` antes de crear una criatura).
 - Al cerrar o recargar la página, lo guardado en los últimos 4 s no subía a la nube (`pagehide` solo borraba la espera): ahora se sube con `keepalive` (`cloudPending`).
