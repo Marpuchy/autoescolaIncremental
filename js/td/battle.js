@@ -303,13 +303,7 @@ function tdWorldForWave(world, n) {
   const w = { ...base, path: base.layouts[i], layoutI: i };
   return world.extended || n > TD_IDLE.extAt ? tdWorldExtended(w) : w;
 }
-function tdbBackground(world) {
-  const b = world.base || world, ghost = b.layouts ? b.layouts.filter((_, i) => i !== (world.layoutI || 0)).map(L => {
-    const pts = [...(world.extended && world.ext?.pre ? world.ext.pre : []), ...L].map(q => q.join(",")).join(" ");
-    return `<polyline class="tdb-ghost" points="${pts}" fill="none" stroke="#fff" stroke-width="70" stroke-linejoin="round" stroke-linecap="round" opacity="0.05"/>
-      <polyline points="${pts}" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="6 18" stroke-linejoin="round" opacity="0.25"/>`; }).join("") : "";
-  return tdbBackgroundOf(world) + ghost; // l'altre traçat del món 6 es veu de fantasma: per a pensar on posar les criatures
-}
+function tdbBackground(world) { return tdbBackgroundOf(world); }
 function tdbBackgroundOf(world) {
   if (world.mode === "forestal") return tdbForestBackground(world);
   if ((world.base || world).id === 6) return tdbDefenseBackground(world);
@@ -2280,6 +2274,23 @@ function tdbEnemyAbility(e, dt) {
     if (e.shiftT >= d.shift.every) { e.shiftT = 0; tdbShift(e); }
   }
 }
+// Món 6: tempesta que tapa el mapa mentre el camí canvia (el nou no s'avisa: es veu quan s'esvaix). A les dunes,
+// arena; a la sala del TFG, una ventada de fulls. El dibuix es refà al moment més tapat
+function tdbStorm() {
+  const forest = tdb.world.mode === "forestal", box = $("td-battle");
+  box.querySelector(".tdb-storm")?.remove();
+  const st = document.createElement("div");
+  st.className = `tdb-storm${forest ? " sand" : " paper"}`;
+  let parts = "";
+  for (let i = 0; i < 70; i++) {
+    const y = Math.random() * 100, d = (0.5 + Math.random() * 0.9).toFixed(2), dl = (Math.random() * 0.9).toFixed(2), sz = forest ? 2 + Math.random() * 5 : 10 + Math.random() * 14;
+    parts += `<i style="top:${y.toFixed(1)}%;--d:${d}s;--dl:${dl}s;--s:${sz.toFixed(1)}px;--r:${Math.round(Math.random() * 360)}deg"></i>`;
+  }
+  st.innerHTML = `<div class="tdb-storm-fog"></div>${parts}`;
+  box.appendChild(st);
+  setTimeout(() => { if (tdb) { tdbBuildView(); tdbRelines(); } }, 900);
+  setTimeout(() => st.remove(), 2200);
+}
 // Cada membre del Tribunal du damunt la icona de l'element al qual és feble, i el cos d'eixe color
 function tdbTrioTag(e) {
   const E = TD_ELEMENTS[e.def.weak];
@@ -2321,9 +2332,9 @@ function tdbStartWave() {
   if (nw !== tdb.world && (nw.layoutI || 0) !== (tdb.world.layoutI || 0)) {
     tdb.world = nw;
     tdb.paths = tdbWorldPaths(tdb.world).map(tdbPath);
-    tdbBuildView();
     tdbRelines();
-    if (!$("td-battle").hidden) toast(tdb.world.mode === "forestal" ? "🌬️ El vent ha mogut l'arena: el camí canvia!" : "🪑 El tribunal ha mogut les taules: el camí canvia!", "good");
+    if ($("td-battle").hidden) tdbBuildView();
+    else tdbStorm(); // una tempesta d'arena (de papers, al TFG) tapa la pantalla i, quan s'esvaix, el camí ja és l'altre
   }
   tdb.wave++;
   tdb.started = true;
