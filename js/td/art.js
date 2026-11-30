@@ -744,6 +744,20 @@ const TD_ARTIFACT_WEAR = {
       ${[[94, 22, -40], [113, 20, 30], [118, 68, 50], [96, 108, -60]].map(([x, y, r]) => `<path d="M${x - 7} ${y} Q${x} ${y - 6} ${x + 7} ${y} Q${x} ${y + 6} ${x - 7} ${y} Z" fill="#6fbf4a" transform="rotate(${r} ${x} ${y})"/>`).join("")}
       <g class="llavor"><circle cx="104" cy="28" r="10" fill="#b8ff7a" opacity="0.25"/><circle cx="104" cy="28" r="4.5" fill="#d8ffb0"/><circle cx="104" cy="28" r="2" fill="#fff"/></g></g>
       <ellipse cx="105" cy="124" rx="11" ry="7.5" fill="#4fa64d" transform="rotate(-12 105 124)"/>`, hides: ["hand-r"] },
+  // Pell de molsa (món 5 del bosc): coixinets de molsa pel cap i el cos (boletes verdes de dos tons amb fils clars), uns
+  // brotets amb dues fulles, una falguera menuda, un bolet i gotes de rosada que brillen
+  molsa: { back: (() => {
+    const tuft = (x, y, k) => `<g transform="translate(${x} ${y}) scale(${k})">${[[-7, 1, 5], [-2, -3, 6], [4, -2, 5.5], [8, 2, 4.5], [0, 3, 5], [-5, 4, 4]].map(([a, b, r]) => `<circle cx="${a}" cy="${b + 1.4}" r="${r}" fill="#2f5418"/>`).join("")}
+      ${[[-7, 1, 5], [-2, -3, 6], [4, -2, 5.5], [8, 2, 4.5], [0, 3, 5], [-5, 4, 4]].map(([a, b, r]) => `<circle cx="${a}" cy="${b}" r="${r}" fill="#7aa83e"/><circle cx="${a - r * 0.3}" cy="${b - r * 0.35}" r="${r * 0.4}" fill="#a8d060" opacity="0.8"/>`).join("")}
+      ${[[-6, -2], [0, -7], [6, -5], [3, 0]].map(([a, b]) => `<path d="M${a} ${b} l-1 -5 M${a} ${b} l2 -4" stroke="#c8ec7a" stroke-width="0.9" stroke-linecap="round"/><circle cx="${a - 1}" cy="${b - 5.6}" r="0.9" fill="#e8ff9a"/>`).join("")}</g>`;
+    const brot = (x, y, r) => `<g transform="translate(${x} ${y}) rotate(${r})"><path d="M0 0 V-10" stroke="#5a8a2a" stroke-width="1.6" stroke-linecap="round"/>
+      <path d="M0 -8 C-6 -10 -8 -15 -6 -17 C-2 -15 0 -12 0 -8 Z M0 -9 C6 -11 8 -16 6 -18 C2 -16 0 -13 0 -9 Z" fill="#9ad65a"/></g>`;
+    const gota = (x, y) => `<g class="tw tw1"><ellipse cx="${x}" cy="${y}" rx="2.2" ry="2.6" fill="#dff8ff" opacity="0.85"/><circle cx="${x - 0.7}" cy="${y - 0.9}" r="0.7" fill="#fff"/></g>`;
+    return `<g class="molsa-tex">${tuft(70, 47, 0.75)}${tuft(20, 84, 0.8)}${tuft(122, 86, 0.8)}${tuft(26, 122, 0.95)}${tuft(116, 124, 0.9)}
+      ${brot(72, 42, 6)}${brot(18, 80, -16)}${brot(120, 120, 14)}
+      <g transform="translate(12 108) rotate(-24)"><path d="M0 0 Q2 -10 0 -20" stroke="#4f7a24" stroke-width="1.4" fill="none"/>${[-4, -8, -12, -16].map((y, i) => `<path d="M0 ${y} q-6 -1 -${7 - i} -4 M0 ${y} q6 -1 ${7 - i} -4" stroke="#8ac84e" stroke-width="2" fill="none" stroke-linecap="round"/>`).join("")}</g>
+      <g transform="translate(128 84)"><path d="M0 0 V-6" stroke="#f0e4c8" stroke-width="2.4"/><path d="M-6 -5 Q0 -13 6 -5 Z" fill="#c8743a"/><circle cx="-2" cy="-8" r="0.9" fill="#ffe4c0"/></g>
+      ${gota(78, 50)}${gota(26, 90)}${gota(32, 126)}${gota(110, 128)}</g>`; })() },
   // pell de bolet: les pigues blanques de l'amanita (els colors canvien amb frogSkin)
   setes: { back: `<g fill="#fff6e8">${[[52, 84, 4.5], [86, 80, 3.5], [100, 100, 5], [38, 108, 4], [104, 124, 3.5], [30, 124, 3], [70, 76, 2.8], [28, 58, 3.2], [108, 56, 3], [44, 50, 2.4], [96, 48, 2.4]]
       .map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}"/>`).join("")}</g>` },
