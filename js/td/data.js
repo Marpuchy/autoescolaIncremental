@@ -725,11 +725,12 @@ TD_WORLDS.push(
 // distraccions van k vegades més ràpid (k > 1, a favor) o més lentes (k < 1, en contra); es veuen fletxes a l'aigua
 TD_WORLDS.push(
   { id: 201, mode: "abi", name: "Corrents del Silenci", layout: "Corrents", hp: 1, mana: 0, abyss: true,
-    path: [[-60, 150], [1300, 150], [1300, 430], [300, 430], [300, 710], [1460, 710]],
-    currents: [[120, 900, 1.6], [1500, 2400, 0.55], [2900, 3700, 1.6]],
-    slots: [[420, 290], [720, 290], [1020, 290], [1450, 290], [160, 570], [600, 570], [900, 570], [1200, 570], [760, 840], [1120, 840]],
-    crystal: [1500, 710], student: [110, 790],
-    ext: { pre: [[-360, 960], [-160, 960], [-160, 150]], slots: [[-290, 330], [-290, 690], [-40, 300], [-40, 560]], view: [-400, -100, 2020, 1136] },
+    // entra per la dreta i baixa en diagonals (com l'aigua quan s'enfonsa) fins al cristall, a baix a l'esquerra
+    path: [[1660, 110], [1080, 110], [620, 330], [1180, 520], [700, 760], [160, 760]],
+    currents: [[40, 560, 1.6], [1110, 1660, 0.55], [1740, 2200, 1.6]],
+    slots: [[620, 190], [940, 310], [1300, 250], [460, 340], [620, 470], [850, 600], [1300, 640], [420, 620], [980, 820], [440, 880]],
+    crystal: [120, 760], student: [1490, 800],
+    ext: { pre: [[1960, 960], [1760, 960], [1760, 110]], slots: [[1890, 330], [1890, 690], [1640, 300], [1640, 560]], view: [-20, -100, 2020, 1136] },
     waves: [
       [["interf", 8, 0.9]],
       [["interf", 10, 0.8], ["procrastinacio", 2, 2.2]],
@@ -745,6 +746,12 @@ TD_WORLDS.push(
   },
 );
 TD_WORLDS.push({ ...TD_WORLDS.find(w => w.id === 201), id: 301, mode: "abf", name: "Corrents de la Marea Negra",
+  // entra per l'esquerra, puja a la cresta de l'escull, baixa en diagonal i acaba en un ganxo fins al cristall
+  path: [[-60, 470], [260, 170], [720, 170], [980, 720], [1420, 720], [1420, 300], [1180, 300]],
+  currents: [[0, 430, 1.6], [920, 1500, 0.55], [1960, 2360, 1.6]],
+  slots: [[300, 340], [560, 300], [480, 50], [690, 430], [1090, 590], [1240, 460], [1240, 850], [860, 840], [1560, 520], [1200, 150]],
+  crystal: [1140, 300], student: [110, 800],
+  ext: { pre: [[-360, 960], [-160, 960], [-160, 470]], slots: [[-290, 330], [-290, 690], [-40, 300], [-40, 620]], view: [-400, -100, 2020, 1136] },
   waves: TD_WORLDS.find(w => w.id === 201).waves.map(w => w.map(([t, n, g]) => [{ interf: "bossa", cabletrencat: "tacaoli", murena: "xarxafantasma" }[t] || t, n, g])) });
 
 // Un món s'obri quan s'ha superat el d'abans (needs)
