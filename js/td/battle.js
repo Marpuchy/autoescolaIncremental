@@ -89,7 +89,7 @@ function tdbBank() {
 // Com comença l'onada: per a repetir-la si es perd (i, després de cada múltiple de 10, per a poder-hi tornar)
 function tdbSnap() {
   const run = tdRun(tdb.world.id), snap = { wave: tdb.wave, mana: Math.floor(tdb.mana),
-    towers: Object.values(tdb.towers).map(t => [t.slot, t.id, t.up, t.spent]), ...(tdb.dbl ? { dbl: true } : {}), ...(tdb.up5 ? { up5: true } : {}) };
+    towers: Object.values(tdb.towers).map(t => [t.slot, t.id, t.up, t.spent]), ...(tdb.dbl ? { dbl: true } : {}), ...(tdb.up5 ? { up5: true } : {}), ...(tdb.nolim ? { nolim: true } : {}) };
   run.run = { ...(run.run || {}), snap, speed: tdb.speed };
   if (tdb.wave > 1 && (tdb.wave - 1) % 10 === 0) run.run.tens = snap;
   td.idle = { world: tdb.world.id, at: Date.now() };
@@ -107,6 +107,7 @@ function tdbRestore(snap) {
   tdb.wave = snap.wave - 1;
   tdb.mana = snap.mana;
   tdb.dbl = !!snap.dbl;
+  tdb.nolim = !!snap.nolim;
   tdb.up5 = !!snap.up5;
   tdb.lives = tdbMaxLives();
   tdbBuildView();
@@ -613,7 +614,7 @@ function tdbThrowFrom(t, side) {
   return tdbM(sx - 62 + (ax + 6) * k, sy + TDB_TOWER_Y + (ay + 10) * k);
 }
 // Límit de criatures iguals al mapa (TD_PLACE_LIMIT, el doble si s'ha pagat); la demostració del grimori no en té
-const tdbLimit = id => (TD_PLACE_LIMIT[TD_DEFENDERS[id].rar] || 1) * (tdb.dbl ? 2 : 1);
+const tdbLimit = id => tdb.nolim ? Infinity : (TD_PLACE_LIMIT[TD_DEFENDERS[id].rar] || 1) * (tdb.dbl ? 2 : 1);
 const tdbPlaced = id => Object.values(tdb.towers).filter(t => t.id === id).length;
 const tdbFull = id => !tdb.demo && tdbPlaced(id) >= tdbLimit(id);
 function tdbPlace(slot, id) {
@@ -719,7 +720,7 @@ function tdbDamage(e, amount, src = null, big = false, tick = 0) { // tick: sego
   const elem = tdbElOf(src), el2 = src && typeof src === "object" ? TD_DEFENDERS[src.id]?.el2 : null;
   const k = el2 ? (tdElemMult(e.def, elem) + tdElemMult(e.def, el2)) / 2 : tdElemMult(e.def, elem);
   const color = el2 ? tdbDualFill(elem, el2) : TD_ELEMENTS[elem]?.color || "#fff";
-  amount *= (1 + e.vuln) * (1 + (e.mark || 0)) * k * (e.def.boss || e.def.giant ? 1 + tdArtBonus("bossDmg") : 1); // l'orbe abissal: més dany a caps i gegants
+  amount *= (1 + e.vuln) * (1 + (e.mark || 0) + (e.skyT > 0 ? e.sky : 0)) * k * (e.def.boss || e.def.giant ? 1 + tdArtBonus("bossDmg") : 1); // l'orbe abissal: més dany a caps i gegants
   e.hp -= amount;
   const [x, y] = tdbS(...tdbPos(e)), cls = k > 1 ? "weak" : k < 1 ? "strong" : "";
   if (tick) { // dany continu (verí, foc): el número es mostra junt cada mig segon, no a cada fotograma
@@ -843,7 +844,7 @@ function tdbFire(t) {
 function tdbFire0(t) {
   const d = TD_DEFENDERS[t.id], ab = t.stats.ability;
   const n = d.role === "multi" ? d.targets + (ab > 1 ? 1 : 0) : d.role === "swarm" ? 2 : 1;
-  const targets = tdbTargets(t, n, d.role === "smart" ? "smart" : d.role === "mark" ? "strong" : "first");
+  const targets = tdbTargets(t, n, d.role === "smart" ? "smart" : d.role === "mark" || d.role === "sky" ? "strong" : "first");
   if (!targets.length) return false;
   const nextSide = d.alt ? 1 - t.side : 0, th = TD_ART[t.id].throw || {};
   if (d.role === "swarm" && !(tdbPartReady(t, "l") && tdbPartReady(t, "r"))) { // les abelles encara no han tornat
@@ -1435,6 +1436,18 @@ function tdbMarkJump(e) {
   tdbBolt(tdbS(x, y - e.size * 0.45), tdbS(...tdbPos(next[0])).map((v, i) => v - (i ? next[0].size * 0.45 : 0)), "#d8dde6");
   tdbMark(next[0], e.mark);
 }
+// Àguila imperial: totes les de l'abast duen la seua anella (més dany de totes) i van més lentes mentre vola damunt
+function tdbSky(t, dt) {
+  if (t.lock) return;
+  const S = TD_DEFENDERS[t.id].sky, ab = t.stats.ability, [tx, ty] = tdbTPos(t);
+  for (const e of tdb.enemies) {
+    if (e.hp <= 0 || e.convertT) continue;
+    const inside = Math.hypot(...tdbPos(e).map((v, i) => v - [tx, ty][i])) <= t.stats.range;
+    if (inside) { e.sky = Math.max(e.skyT > 0 ? e.sky : 0, S.mark * ab); e.skySlow = Math.min(0.6, S.slow * ab); e.skyT = 0.25; }
+    else if (e.skyT > 0) e.skyT -= dt;
+    e.el?.classList.toggle("sky", e.skyT > 0);
+  }
+}
 function tdbSlow(e, amount, dur) { e.slowMult = Math.min(e.slowMult, 1 - amount); e.slowT = Math.max(e.slowT, dur); }
 // Resistència: la banda de color s'estreny al voltant de la distracció i hi queda mentre la frena (es lleva en acabar)
 function tdbBand(e, color) {
@@ -1755,6 +1768,23 @@ function tdbSpecial(t, target) {
       e.stunT = Math.max(e.stunT, s.dur * ab); e.vuln = Math.max(e.vuln, s.vuln); e.vulnT = s.vulnDur * ab;
     }
     tdbNumber(...tdbS(tx, ty - 120), "λ · diagonalitzat", TD_GLOW.myth, true);
+  } else if (s.type === "vm") {
+    // la màquina virtual: les més fluixes de l'abast (no els caps) entren dins d'una finestra i lluiten per tu
+    const [tx, ty] = tdbTPos(t);
+    for (const e of tdbTargets(t, 20).filter(e => !e.def.boss && !e.def.giant && !e.convertT).sort((a, b) => a.hp - b.hp).slice(0, s.n)) { // ni caps ni gegants
+      e.convertT = Infinity; e.vm = { dps: s.dps * ab * (t.stats.dmg / TD_DEFENDERS.vm.dmg), drain: s.drain };
+      e.el.classList.add("converted", "vm");
+      const [ex, ey] = tdbS(...tdbPos(e));
+      tdbBolt(tdbS(tx, ty - 40), [ex, ey - e.size * 0.45], TD_GLOW.prg);
+      tdbFx("ring", ex, ey - e.size * 0.45, TD_GLOW.prg, 44);
+      tdbNumber(ex, ey - e.size, "virtualitzada", TD_GLOW.prg, true);
+    }
+  } else if (s.type === "screech") {
+    // el xiscle de l'àguila: totes les que duen la seua anella es queden quietes
+    const [tx, ty] = tdbS(...tdbTPos(t));
+    tdbFx("ring", tx, ty - 60, "#ffd27a", t.stats.range * 0.9);
+    tdbNumber(tx, ty - 110, "xiscle!", "#ffd27a", true);
+    for (const e of tdb.enemies) if (e.hp > 0 && e.skyT > 0) e.stunT = Math.max(e.stunT, s.dur * ab);
   } else if (s.type === "convert") {
     const weak = tdbTargets(t, 20).filter(e => !e.def.boss).sort((a, b) => a.hp - b.hp)[0]; // (els gegants, sí: ja no moren en acabar)
     if (weak) {
@@ -1970,7 +2000,13 @@ function tdbUpdate(dt) {
       e.convertT -= dt;
       e.dist = Math.max(0, e.dist - 70 * dt);
       const [x, y] = tdbPos(e);
-      for (const o of tdb.enemies) if (o !== e && o.hp > 0 && !o.convertT && Math.hypot(...tdbPos(o).map((v, i) => v - [x, y][i])) < 50) tdbDamage(o, 30 * dt, "arca"); // el compilat: dany de codi
+      let touch = 0;
+      for (const o of tdb.enemies) if (o !== e && o.hp > 0 && !o.convertT && Math.hypot(...tdbPos(o).map((v, i) => v - [x, y][i])) < 50) { touch++; tdbDamage(o, (e.vm ? e.vm.dps : 30) * dt, e.vm ? "buit" : "arca"); } // el compilat: dany de codi
+      if (e.vm) { // la virtualitzada lluita fins que se li acaba la vida (en perd sempre un poc, i més com més en toca)
+        e.hp -= e.maxHp * e.vm.drain * dt * (1 + touch * 0.5);
+        if (e.hpBar) e.hpBar.setAttribute("width", (50 * Math.max(0, e.hp) / e.maxHp).toFixed(1));
+        if (e.hp <= 0) { tdbKill(e); continue; }
+      }
       // en acabar, torna a ser una distracció (abans moria: els gegants queien d'un colp)
       if (e.convertT <= 0) { e.convertT = 0; e.el.classList.remove("converted"); }
       continue;
@@ -1982,7 +2018,7 @@ function tdbUpdate(dt) {
     }
     if (e.stunT > 0) continue;
     if (e.revT > 0) e.revT -= dt; // A⁻¹: camina cap enrere
-    e.dist += (e.revT > 0 ? -0.8 : 1) * e.def.speed * tdbSpeedMult(e) * e.slowMult * (tdb.rushT > 0 ? 1.35 : 1) * (1 - tdArtBonus("slowAll")) * dt;
+    e.dist += (e.revT > 0 ? -0.8 : 1) * e.def.speed * tdbSpeedMult(e) * e.slowMult * (e.skyT > 0 ? 1 - e.skySlow : 1) * (tdb.rushT > 0 ? 1.35 : 1) * (1 - tdArtBonus("slowAll")) * dt;
     if (e.dist >= tdbP(e).total) {
       e.hp = 0;
       e.el.remove();
@@ -2036,6 +2072,7 @@ function tdbUpdate(dt) {
     if (t.convT > 0 && (t.convT -= dt) <= 0) t.svg?.style.setProperty("--ramp", t.ramp || 0);
     if (TD_DEFENDERS[t.id].role === "buffer" && (t.buffT = (t.buffT ?? TD_DEFENDERS[t.id].buff.every) - dt) <= 0 && (tdb.waveRunning || tdb.demo)) { t.buffT = TD_DEFENDERS[t.id].buff.every; tdbRoll(t, TD_DEFENDERS[t.id].buff.n); }
     if (TD_DEFENDERS[t.id].role === "drone") tdbDrone(t, dt);
+    if (TD_DEFENDERS[t.id].role === "sky") tdbSky(t, dt);
     if (TD_DEFENDERS[t.id].role === "capacitor") { tdbCapacitor(t, dt); continue; } // no dispara: es carrega
     if (TD_DEFENDERS[t.id].role === "walker") { tdbWalker(t, dt); continue; } // l'ós: ix a córrer pel camí
     t.cd -= dt;
@@ -2240,6 +2277,7 @@ function tdbFinish(won, quiet = false) {
   if (won) {
     tdb.saber += TD_BATTLE.worldBonusSaber;
     tdRun(id).clears++;
+    if (tdb.idle && (id === 5 || id === 105) && tdRun(id).clears === 1) toast(`∞ Desbloquejat: als combats d'aquesta sala, després del ×2, pots pagar ${fmtNum(TD_NOLIMIT_COST)} de maná per a posar totes les criatures iguals que vulgues`, "good");
     // onada 100: la recepta (o la pedra) de Matrícula d'Honor del món
     if (tdb.idle) for (const [k, F] of Object.entries(TD_FORGE)) if (F.world === id) {
       if (!td.forge.includes(k)) { td.forge.push(k); toast(`${F.key}! Ves a l'altar → Fusió`, "good"); }
@@ -2291,7 +2329,7 @@ function tdbRender() {
     const ang = p.dir ? Math.atan2(p.dir[1], p.dir[0]) : p.ang || 0;
     const rot = (ang * 180 / Math.PI + (tdb.portrait ? 90 : 0)) || 0;
     // les peces simètriques (+, punts, ×) no giren; les fletxes i llances, sí
-    const turn = ["vector", "ifelse", "determinant", "compilador", "bruixola"].includes(p.t.id) ? rot : 0;
+    const turn = ["vector", "ifelse", "determinant", "compilador", "bruixola", "aguila"].includes(p.t.id) ? rot : 0;
     p.el.setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${turn.toFixed(0)}) scale(${p.scale})`);
   }
   for (const t of Object.values(tdb.towers)) {
@@ -2344,6 +2382,7 @@ function tdbHud() {
   document.querySelectorAll("#tdb-deck [data-card]").forEach(c => c.classList.toggle("poor", tdb.mana < TD_DEFENDERS[c.dataset.card].cost));
   const dblBtn = document.querySelector('#tdb-deck [data-pick="dbl"]'); if (dblBtn) dblBtn.disabled = tdb.mana < TD_LIMIT_DOUBLE_COST;
   const up5Btn = document.querySelector('#tdb-deck [data-pick="up5"]'); if (up5Btn) up5Btn.disabled = tdb.mana < TD_UP5_COST;
+  const nlBtn = document.querySelector('#tdb-deck [data-pick="nolim"]'); if (nlBtn) nlBtn.disabled = tdb.mana < TD_NOLIMIT_COST;
   const pb = document.querySelector("#tdb-deck [data-place]");
   if (pb && tdb.pickId && pb.disabled !== tdb.mana < TD_DEFENDERS[tdb.pickId].cost) $("tdb-deck").querySelector(".tdb-pick-info").outerHTML = tdbPickInfo();
   if (tdb.selectedTower) tdbTowerPanel();
@@ -2355,7 +2394,8 @@ function tdbHud() {
 function tdbRenderDeck() {
   // primer ◆5 (5.000) i, després, ×2 de límit (10.000)
   const dbl = !tdb.idle ? "" : !tdb.up5 ? `<button class="secondary small tdb-dbl" data-pick="up5" ${tdb.mana < TD_UP5_COST ? "disabled" : ""} title="Les criatures d'aquest món es poden potenciar fins a ◆◆◆◆◆">◆5 · 🔮 ${fmtNum(TD_UP5_COST)}</button>`
-    : !tdb.dbl ? `<button class="secondary small tdb-dbl" data-pick="dbl" ${tdb.mana < TD_LIMIT_DOUBLE_COST ? "disabled" : ""} title="Dobla quantes criatures iguals es poden posar en aquest món">×2 límit · 🔮 ${fmtNum(TD_LIMIT_DOUBLE_COST)}</button>` : "";
+    : !tdb.dbl ? `<button class="secondary small tdb-dbl" data-pick="dbl" ${tdb.mana < TD_LIMIT_DOUBLE_COST ? "disabled" : ""} title="Dobla quantes criatures iguals es poden posar en aquest món">×2 límit · 🔮 ${fmtNum(TD_LIMIT_DOUBLE_COST)}</button>`
+    : !tdb.nolim && tdNoLimitOpen(tdb.world.mode) ? `<button class="secondary small tdb-dbl" data-pick="nolim" ${tdb.mana < TD_NOLIMIT_COST ? "disabled" : ""} title="Sense límit de criatures iguals en aquest món">∞ límit · 🔮 ${fmtNum(TD_NOLIMIT_COST)}</button>` : "";
   $("tdb-deck").innerHTML = `<div class="tdb-pick-head"><span>Tria una criatura per al buit</span><span class="tdb-pick-tools">${dbl}<button class="secondary small tdb-peek-btn" data-pick="peek" aria-label="Veure el mapa" title="Veure el mapa">👁</button><button class="secondary small" data-pick="close" aria-label="Tancar">✕</button></span></div>
     <div class="tdb-pick-cards">${tdDeck(tdb.world.mode).map(id => {
       const d = TD_DEFENDERS[id], lent = !td.owned[id] && td.loan?.def === id;
@@ -2481,6 +2521,11 @@ function initTdBattle() {
     if (ev.target.closest('[data-pick="close"]')) { tdbCloseBottom(); return; }
     if (ev.target.closest('[data-pick="peek"]')) { ev.currentTarget.closest(".tdb-bottom").classList.add("peek"); return; }
     if (ev.target.closest('[data-pick="up5"]')) { tdbBuyUp5(); tdbRenderDeck(); return; }
+    if (ev.target.closest('[data-pick="nolim"]')) {
+      if (tdb.nolim || !tdb.dbl || tdb.mana < TD_NOLIMIT_COST) return;
+      tdb.mana -= TD_NOLIMIT_COST; tdb.nolim = true;
+      toast("∞ Ja pots posar totes les criatures iguals que vulgues en aquest món", "good"); tdbRenderDeck(); tdbHud(); return;
+    }
     if (ev.target.closest('[data-pick="dbl"]')) {
       if (tdb.dbl || tdb.mana < TD_LIMIT_DOUBLE_COST) return;
       tdb.mana -= TD_LIMIT_DOUBLE_COST; tdb.dbl = true;

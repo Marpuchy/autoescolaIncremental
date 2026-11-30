@@ -68,6 +68,10 @@ const TD_LIMIT_DOUBLE_COST = 10000;
 // Abans del ×2 de límit: pagant 5.000 de maná, les criatures d'aquell món es poden potenciar fins a ◆◆◆◆◆ (normalment, ◆◆◆).
 // Es guarda amb l'onada (tdb.up5, va en el snapshot). El ×2 de límit ix després d'este.
 const TD_UP5_COST = 5000;
+// I quan s'ha passat l'onada 100 del món 5 de la sala (Servidor Abissal / El Cor del Bosc), després del ×2: pagant
+// 15.000, sense límit de criatures iguals en aquell món (tdb.nolim, en el snapshot)
+const TD_NOLIMIT_COST = 15000;
+const tdNoLimitOpen = mode => (td.worlds?.[mode === "forestal" ? 105 : 5]?.clears || 0) > 0;
 const TD_PITY = { epic: 30, llegendari: 50, mitic: 200 }; // garantia per camp: èpic a la tirada 30, llegendari a la 50, mític a la 200
 // Còpies totals per a cada estrela (★1 en traure-la; ★5 amb 11 còpies). Les que sobren es tornen saber.
 // Pujar d'estrella costa saber (a més de les còpies): base × √(valor de la raresa) × multiplicador de l'estrella
@@ -197,6 +201,13 @@ const TD_DEFENDERS = {
   xarxa:       { subj: "cns", rar: "mh", name: "Xarxa del Bosc", dmg: 22, rate: 0.9, range: 300, cost: 160, role: "link", alt: true, regrow: 1,
                  link: { radius: 9999, mult: 0.6, cd: 0.5 }, special: { every: 10, type: "spores", mult: 2.4, slow: 0.35, dur: 2.5, all: true },
                  desc: "La micorriza, feta bosc: tres bolets i una xarxa de fongs que arriba a totes les criatures del mapa. Quan qualsevol d'elles pega, el fong també hi fa mal. Cada 10 tirs, esporada a tot el bosc: totes les distraccions de l'abast de cada criatura, colpejades i més lentes." },
+  // Món 5: evolucions (criatura + pedra). El Compilador es fa màquina virtual; l'Anellador, àguila imperial
+  vm:          { subj: "prg", rar: "mh", name: "Màquina virtual", dmg: 30, rate: 0.65, range: 300, cost: 170, role: "aoe", aoe: 90,
+                 special: { every: 8, type: "vm", n: 2, dps: 45, drain: 0.1 },
+                 desc: "El Compilador, ara amb un ordinador dins d'un altre. Dany en zona amb els claudàtors. Cada 8 atacs virtualitza les 2 distraccions més fluixes (ni caps ni gegants): dins de la màquina virtual lluiten a favor teu, tornant pel camí i fent mal a les que toquen, fins que se'ls acaba la vida (en perden un 10 % per segon)." },
+  aguila:      { subj: "pin", rar: "mh", name: "Àguila imperial", dmg: 26, rate: 0.9, range: 320, cost: 170, role: "sky", alt: true, sky: { mark: 0.35, slow: 0.25 },
+                 special: { every: 10, type: "screech", dur: 1.2 },
+                 desc: "L'Anellador, fet àguila: la reina del cel vola en cercles damunt del seu buit. Totes les distraccions del seu abast duen l'anella (+35 % de dany de totes les criatures) i, mentre ella vola damunt, van un 25 % més lentes. Llança plomes de les ales a la més forta. Cada 10 atacs, un xiscle: totes les marcades es queden quietes 1,2 s." },
   spaghetti:   { subj: "prg", rar: "mh", name: "Codi Spaghetti", dmg: 35, rate: 1.1, range: 300, cost: 160, role: "bounce", bounces: 4, random: true, randDmg: [0.1, 1], alt: true, projSpeed: 0.55,
                  slow: 0.3, slowDur: 1.5, special: { every: 12, type: "goto", upTo: 0.85 },
                  desc: "L'If/else, quan el codi se n'ix de mare. Llança els caps dels fideus, que reboten entre 4 distraccions a l'atzar, i cada colp fa un dany a l'atzar (entre el 10 % i el 100 % del seu) i les deixen enredades (més lentes). Cada 12 tirs, GOTO: la distracció més avançada salta a un lloc a l'atzar del seu camí (pot tocar-li davant o darrere)." },
@@ -211,6 +222,8 @@ const TD_FORGE = {
   os:        { world: 103, from: ["rusc", "canya"], key: "📜 Recepta de l'ós de la mel" },
   matriu:    { world: 4, from: ["vector", "determinant"], key: "📜 Recepta de la matriu inversa" },
   xarxa:     { world: 104, evolve: "micorriza", key: "💎 Pedra de la micorriza" },
+  vm:        { world: 5, evolve: "compilador", key: "💎 Pedra de la màquina virtual" },
+  aguila:    { world: 105, evolve: "anellador", key: "💎 Pedra de l'àguila imperial" },
 };
 
 // Distraccions (enemics). lore: la descripció del bestiari (amb gràcia, com al compendi de l'autoescola); desc: què fa.
@@ -295,11 +308,12 @@ const TD_DEFENDER_ELEMENT = {
   pi: "natura", anells: "natura", contrafoc: "foc", carrasca: "natura",
   bruixola: "fisic", samara: "fisic", anellador: "fisic", projecte: "arca",
   dron: "fisic", pimare: "natura", quantic: "electric", spaghetti: "arca", turing: "electric", os: "fisic", matriu: "buit", xarxa: "natura",
+  vm: "buit", aguila: "fisic",
   veritat: "electric", grans: "buit", quantif: "arca", montecarlo: "arca",
   gla: "fisic", micorriza: "natura", ecoducte: "fisic", microreserva: "natura",
 };
 // Les Matrícules d'Honor tenen dos elements: cada colp fa la meitat del dany amb cadascun
-const TD_DEFENDER_ELEMENT2 = { dron: "electric", pimare: "arca", quantic: "buit", spaghetti: "foc", turing: "arca", os: "natura", matriu: "arca", xarxa: "arca" };
+const TD_DEFENDER_ELEMENT2 = { dron: "electric", pimare: "arca", quantic: "buit", spaghetti: "foc", turing: "arca", os: "natura", matriu: "arca", xarxa: "arca", vm: "arca", aguila: "natura" };
 for (const [id, d] of Object.entries(TD_DEFENDERS)) { d.el = TD_DEFENDER_ELEMENT[id] || "fisic"; if (TD_DEFENDER_ELEMENT2[id]) d.el2 = TD_DEFENDER_ELEMENT2[id]; }
 // weak: feble a; strong: forta contra; why: per què (al bestiari)
 const TD_ENEMY_ELEMENTS = {

@@ -915,6 +915,38 @@ const OSO = (x, y, k = 1) => `<g transform="translate(${x} ${y}) scale(${k})">
   <circle cx="24" cy="-34" r="4" fill="#3a2414" stroke="#e8a64a" stroke-width="2"/><circle cx="36" cy="-34" r="4" fill="#3a2414" stroke="#e8a64a" stroke-width="2"/>
   <ellipse cx="39" cy="-21" rx="5" ry="4" fill="#c8862a"/><circle cx="43" cy="-22" r="1.8" fill="#1a0c06"/></g></g>`;
 Object.assign(TD_ART, {
+  // Màquina virtual: un monitor que en té un altre dins (i dins d'aquell, un altre de menut: recursió), amb la roda
+  // dentada del Compilador damunt; els claudàtors < > dels costats són el que llança
+  vm: {
+    svg: `${runeBase(GMH)}<g class="b"><rect x="32" y="40" width="56" height="44" rx="5" fill="#140a10"/>${tube("M37 40 H83 Q88 40 88 45 V79 Q88 84 83 84 H37 Q32 84 32 79 V45 Q32 40 37 40 Z", GMH, 3.4)}
+      ${tube("M44 50 H76 V74 H44 Z", GP, 2.2)}${tube("M52 56 H68 V68 H52 Z", "#fff3c0", 1.6)}<rect x="57" y="60" width="6" height="4" fill="#fff3c0" opacity="0.8"/>
+      ${tube("M60 84 V96 M48 98 H72", GMH, 3)}
+      <g class="gear" style="transform-origin:60px 29px"><circle cx="60" cy="29" r="8" fill="none" stroke="${TD_GLOW.gold}" stroke-width="4.4" stroke-dasharray="3 2.2"/><circle cx="60" cy="29" r="4.4" fill="none" stroke="#fff" stroke-width="1.6"/></g>
+      ${core(60, 62, GMH, 2.2)}</g>
+      <g class="al">${tube("M24 50 L14 62 L24 74", GP, 4.5)}</g><g class="ar">${tube("M96 50 L106 62 L96 74", GP, 4.5)}</g>${sparks(GMH)}`,
+    proj: tube("M4 -12 L-6 0 L4 12", GP, 4.5), projR: tube("M-4 -12 L6 0 L-4 12", GP, 4.5), throw: { l: [19, 62], r: [101, 62] },
+  },
+  // Àguila imperial: l'àguila vista des de baix amb les ales obertes, que vola en cercles damunt del seu buit (al bec, el
+  // collar de l'anellador); a baix, la seua ombra a terra i la roca on s'atura. Les plomes de les puntes de les ales
+  // (una a cada costat) són el que llança
+  aguila: {
+    svg: `${runeBase(GMH)}<g class="b"><ellipse class="sky-shadow" cx="60" cy="106" rx="20" ry="4" fill="#000" opacity="0.35"/>
+      <path d="M44 106 Q46 96 54 94 Q66 92 74 98 Q78 104 76 106 Z" fill="#3a2a20" stroke="${GB}" stroke-width="2"/>
+      <g class="fly"><g class="wings">
+        <path d="M57 46 C46 40 30 37 14 40 L8 44 L15 45 L9 49 L17 49 L12 53 L20 53 L17 57 C28 60 44 61 56 62 Z" fill="#2a1a10" stroke="${TD_GLOW.gold}" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M63 46 C74 40 90 37 106 40 L112 44 L105 45 L111 49 L103 49 L108 53 L100 53 L103 57 C92 60 76 61 64 62 Z" fill="#2a1a10" stroke="${TD_GLOW.gold}" stroke-width="2.2" stroke-linejoin="round"/>
+        ${tube("M24 46 L44 52 M30 52 L46 56 M96 46 L76 52 M90 52 L74 56", "#ffd27a", 1.2, 'opacity="0.6"')}</g>
+        <path d="M60 34 C67 36 68 44 66 50 L64 70 L60 74 L56 70 L54 50 C52 44 53 36 60 34 Z" fill="#3a2414" stroke="${TD_GLOW.gold}" stroke-width="2.2"/>
+        <path d="M55 70 L52 82 L56 80 L60 84 L64 80 L68 82 L65 70 Z" fill="#5a3a20" stroke="${TD_GLOW.gold}" stroke-width="1.6" stroke-linejoin="round"/>
+        <path d="M53 44 Q60 40 67 44 Q60 47 53 44 Z" fill="#fff3d8" opacity="0.85"/>
+        <ellipse cx="60" cy="30" rx="6.5" ry="7" fill="#c8963a" stroke="${TD_GLOW.gold}" stroke-width="1.8"/>
+        <path d="M57.5 25 Q60 16 63 22 Q62 25 60 26 Z" fill="#ffc23f" stroke="#8a5a1a" stroke-width="0.8"/>
+        ${anella(60, 58, 0.36)}${core(60, 50, GMH, 1.8)}
+        <g class="al">${tube("M10 42 L0 38", "#ffd27a", 3)}</g><g class="ar">${tube("M110 42 L120 38", "#ffd27a", 3)}</g></g></g>${sparks(GMH)}`,
+    proj: `<path d="M-12 0 Q0 -5 12 0 Q0 5 -12 0 Z" fill="#ffd27a" stroke="${TD_GLOW.gold}" stroke-width="1.4"/><path d="M-10 0 H12" stroke="#5a3a1a" stroke-width="1.2"/>`, throw: { l: [5, 40], r: [115, 40] },
+  },
+});
+Object.assign(TD_ART, {
   // Matriu inversa: dos claudàtors grans amb les entrades de la matriu i el −1 a dalt; els claudàtors són el que llança
   matriu: {
     svg: `${runeBase(GMH)}<g class="b">${[[48, 52, "a"], [72, 52, "b"], [48, 76, "c"], [72, 76, "d"]].map(([x, y, t]) => glif(x, y, t, "#fff3c0", 14)).join("")}

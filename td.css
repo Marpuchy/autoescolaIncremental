@@ -1533,3 +1533,18 @@ body.tdb-away #tdb-svg .tdb-zone.flower .tdb-flowers > g { animation: none; }
 .orbe .remoli { animation: td-spin 5s linear infinite; }
 body.tdb-away .tdb-kelp, body.tdb-away .tdb-jelly > *, body.tdb-away .tdb-bubble, body.tdb-away .tdb-sap, body.tdb-away .tdb-heartbeat { animation-play-state: paused; }
 @media (prefers-reduced-motion: reduce) { .tdb-kelp, .tdb-jelly > *, .tdb-bubble, .tdb-sap, .tdb-heartbeat, .orbe .remoli { animation: none; } }
+
+/* Màquina virtual: la roda gira; les virtualitzades, dins d'una finestra de codi (vora cian discontínua) */
+.tdc-vm .gear { animation: td-spin 4s linear infinite; }
+.tdb-enemy.vm > svg { filter: drop-shadow(0 0 6px #4ad8ff) hue-rotate(150deg); }
+.tdb-enemy.vm::after { content: none; }
+/* Àguila imperial: vola en cercles petits damunt del buit, bat les ales i la seua ombra la seguix; les marcades duen un
+   halo daurat */
+.tdc-aguila .fly { transform-box: view-box; transform-origin: 60px 54px; animation: td-eagle 5s linear infinite; }
+.tdc-aguila .wings { transform-box: view-box; transform-origin: 60px 52px; animation: td-wings 1.4s ease-in-out infinite; }
+.tdc-aguila .sky-shadow { transform-box: view-box; transform-origin: 60px 106px; animation: td-eagle-sh 5s linear infinite; }
+@keyframes td-eagle { 0% { transform: rotate(0deg) translateX(9px) rotate(0deg); } 100% { transform: rotate(360deg) translateX(9px) rotate(-360deg); } }
+@keyframes td-eagle-sh { 0% { transform: rotate(0deg) translateX(9px) rotate(0deg) scaleY(1); } 100% { transform: rotate(360deg) translateX(9px) rotate(-360deg); } }
+@keyframes td-wings { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(0.82); } }
+.tdb-enemy.sky > svg { filter: drop-shadow(0 0 5px #ffd27a); }
+@media (prefers-reduced-motion: reduce) { .tdc-aguila .fly, .tdc-aguila .wings, .tdc-aguila .sky-shadow, .tdc-vm .gear { animation: none; } }
