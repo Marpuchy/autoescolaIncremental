@@ -95,7 +95,7 @@ function tdDemoBoot() {
   if (d.role === "capacitor") main.charge = 0.5;
   if (d.role === "bridge") main.crossed = Math.floor(d.special.every / 2);
   if (d.role === "buffer") main.buffT = d.buff.every / 2;
-  if (d.sigma) { main.ramp = Math.floor(d.ramp.max / 2); main.svg?.style.setProperty("--ramp", main.ramp); }
+  if (d.sigma) { main.sig = Math.floor(d.sigma.every / 2); main.svg?.style.setProperty("--ramp", main.sig); }
   // les distraccions passen en grups, una vegada i una altra (com a la primera onada)
   const [group, every] = scene.spawn, gap = scene.gap || 0.4;
   let next = 0;

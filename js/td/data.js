@@ -221,8 +221,8 @@ const TD_DEFENDERS = {
                  desc: "L'Anellador, fet àguila: la reina del cel s'enlaira de la seua roca i plana fent voltes grans al voltant de la distracció més avançada. Llança plomes de les ales, molt lluny, a la més forta; i totes les distraccions d'una zona encara més gran al seu voltant duen l'anella (+35 % de dany de totes les criatures) i, mentre ella vola damunt, van un 25 % més lentes. Cada 10 atacs, un xiscle: totes les marcades es queden quietes 1,2 s." },
   // Món 6: el Sumador es fa Sumatori; el Contrafoc, Brigada forestal
   sumatori:    { subj: "alg", rar: "mh", name: "Sumatori Σ", dmg: 7, rate: 4, range: 290, cost: 160, role: "ramp", alt: true, regrow: 0.3,
-                 ramp: { step: 0.2, max: 6 }, sigma: { blast: 7, radius: 150 },
-                 desc: "El Sumador, fet sumatori: llança els + menuts dels braços, com abans, i com més seguits pega a la mateixa distracció, més forts (+20 % cada colp; si en canvia, conserva la meitat). La Σ del mig es fa gran a cada colp i, quan en du 6 seguits, la llança: on cau, un colp enorme en tota la zona. Després torna a créixer." },
+                 ramp: { step: 0.2, max: 1000 }, sigma: { every: 6, blast: 7, radius: 150 },
+                 desc: "El Sumador, fet sumatori: llança els + menuts dels braços, com abans, i com més seguits pega a la mateixa distracció, més forts, sense límit (+20 % cada colp; si en canvia, conserva la meitat): és una mata-tancs. La Σ del mig es fa gran a cada colp i, cada 6, la llança: on cau, un colp enorme en tota la zona (que també suma el que porta acumulat). Després torna a créixer, i el dany acumulat no es perd." },
   brigada:     { subj: "mnt", rar: "mh", name: "Brigada forestal", dmg: 20, rate: 1, range: 330, cost: 170, role: "line", line: { dps: 3, width: 70, len: 150 },
                  front: { len: 380, speed: 170, dps: 4 }, special: { every: 6, type: "front" },
                  desc: "El Contrafoc amb la brigada: fa la mateixa creu de línies de foc fins als carrers del seu abast. Cada 6 atacs, de cada línia ix un front de foc que avança pel camí cap a l'entrada i crema un tros llarg (380) al seu pas." },

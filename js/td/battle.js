@@ -972,8 +972,11 @@ function tdbFire0(t) {
   if (d.role === "ramp") { // llei dels grans nombres: com més tirs seguits a la mateixa, més fort
     t.ramp = t.rampOn === targets[0].uid || (d.sigma && t.rampOn == null) ? Math.min(d.ramp.max, (t.ramp || 0) + 1) : d.sigma ? Math.floor((t.ramp || 0) / 2) : 0;
     t.rampOn = targets[0].uid;
-    t.svg?.style.setProperty("--ramp", t.convT > 0 ? d.ramp.max : t.ramp);
-    if (d.sigma && t.ramp >= d.ramp.max) { tdbSigma(t, targets[0]); return true; } // el Sumatori: la Σ ja és gran, la llança
+    if (d.sigma) { // el Sumatori: el dany no para de pujar contra la mateixa; la Σ creix a part i, plena, la llança (sense reiniciar el dany)
+      t.sig = (t.sig || 0) + 1;
+      t.svg?.style.setProperty("--ramp", Math.min(6, t.sig));
+      if (t.sig >= d.sigma.every) { tdbSigma(t, targets[0]); return true; }
+    } else t.svg?.style.setProperty("--ramp", t.convT > 0 ? d.ramp.max : t.ramp);
   }
   if (d.role === "quant") { // ∀: un colp menut a totes les del mapa · ∃: una a l'atzar, colp enorme
     if (part === "l") {
@@ -1024,14 +1027,15 @@ function tdbAim(t, target, flip = false) { // flip: la peça que dispara mira av
   t.aimA = a;
   aim.style.transform = `rotate(${a}deg)`;
 }
-// Sumatori Σ: la Σ del mig (que ha crescut colp a colp) ix volant cap a l'objectiu; on cau, colp gran a tota la zona.
-// Després el comptador torna a zero i la Σ torna a créixer al seu lloc
+// Sumatori Σ: la Σ del mig (que ha crescut colp a colp) ix volant cap a l'objectiu; on cau, colp gran a tota la zona
+// (també multiplicat pel dany acumulat). Després la Σ torna a créixer al seu lloc; el dany acumulat no es perd
 function tdbSigma(t, target) {
   const sig = t.svg?.querySelector(".sig"), r = sig?.getBoundingClientRect(), ctm = $("tdb-svg").getScreenCTM();
   const from = r?.width && ctm ? (p => tdbM(p.x, p.y))(new DOMPoint(r.x + r.width / 2, r.y + r.height / 2).matrixTransform(ctm.inverse())) : tdbTPos(t);
-  tdbProjectile(t, target, t.stats.dmg * TD_DEFENDERS[t.id].sigma.blast * t.stats.ability, { from, sigma: true, sp: null,
+  const D = TD_DEFENDERS[t.id];
+  tdbProjectile(t, target, t.stats.dmg * D.sigma.blast * t.stats.ability * (1 + D.ramp.step * (t.ramp || 0)), { from, sigma: true, sp: null,
     html: tube("M-16 -22 H16 V-15 M-16 -22 L4 0 L-16 22 H16 V15", "#ff3b4e", 6) });
-  t.ramp = 0; t.rampOn = null; t.svg?.style.setProperty("--ramp", 0);
+  t.sig = 0; t.svg?.style.setProperty("--ramp", 0); // la Σ torna a créixer; el dany acumulat (t.ramp) es queda
   sig?.classList.add("gone");
   setTimeout(() => { sig?.classList.remove("gone"); sig?.classList.add("regrow"); setTimeout(() => sig?.classList.remove("regrow"), 900); }, 1100);
 }
