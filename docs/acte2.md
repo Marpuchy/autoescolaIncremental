@@ -132,6 +132,8 @@ siga `null`, la Cúpula usa l'art del bosc). Estació del Silenci: xapa reblada,
 amb polsos de llum, llums apagades per l'Oblit; escotilla d'immersió (mons), esfera de fibra (invocar), armari de
 cintes (estudi), consola (grimori), sonar (bestiari), cristall en un tub de pressió, boia de missatges (correu; el llum
 de l'antena és la bandereta), escotilla amb volant (eixida). Animacions `.ab-*` a `td.css`.
+Cada sala de l'Abisme té el seu cristall (`TD_UP_ROOMS`: les millores d'`abi`/`abf` no són les de la Terra). La boia
+de missatges és una boia de senyals (flotador, torreta, llum `ab-lamp` que s'encén amb correu nou).
 
 ## Com es construïx (per a gastar pocs tokens)
 

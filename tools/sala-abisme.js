@@ -69,7 +69,7 @@ function estacio() {
       s += `<circle cx="${r(px)}" cy="${r(py)}" r="${r(rr * 1.25)}" fill="#2a3a50" stroke="#3a5068" stroke-width="3"/>`;
       for (let i = 0; i < 10; i++) { const a = i / 10 * Math.PI * 2; s += `<circle cx="${r(px + Math.cos(a) * rr * 1.12)}" cy="${r(py + Math.sin(a) * rr * 1.12)}" r="2.6" fill="#5a7088"/>`; }
       s += `<circle cx="${r(px)}" cy="${r(py)}" r="${r(rr)}" fill="url(#ab-deep)"/>`;
-      s += `<g clip-path="url(#ab-clip${cx < 0 ? "l" : "r"})"><g class="ab-fish" style="animation-delay:${cx < 0 ? 0 : -5}s">${[0, 1, 2].map(i => `<path transform="translate(${r(px - rr + i * 22)} ${r(py - 10 + i * 12)})" d="M0 0 Q8 -5 16 0 Q8 5 0 0 Z M16 0 l6 -4 v8 Z" fill="${i % 2 ? CY : VI}" opacity="0.7"/>`).join("")}</g>
+      s += `<g clip-path="url(#ab-clip${cx < 0 ? "l" : "r"})"><g class="ab-fish" style="animation-delay:${cx < 0 ? 0 : -5}s">${[0, 1, 2].map(i => `<path transform="translate(${r(px - rr + i * 22)} ${r(py - 10 + i * 12)})" d="M6 0 Q14 -5 22 0 Q14 5 6 0 Z M6 0 l-6 -4 v8 Z" fill="${i % 2 ? CY : VI}" opacity="0.7"/>`).join("")}</g>
         ${[0, 1, 2, 3].map(i => `<circle class="ab-bub" style="animation-delay:${-i * 1.1}s" cx="${r(px - rr * 0.5 + i * rr * 0.3)}" cy="${r(py + rr * 0.6)}" r="${2 + (i % 2)}" fill="none" stroke="#bff4ff" stroke-width="1.2"/>`).join("")}</g>`;
       s += `<path d="M${r(px - rr * 0.6)} ${r(py - rr * 0.55)} Q${r(px - rr * 0.2)} ${r(py - rr * 0.85)} ${r(px + rr * 0.3)} ${r(py - rr * 0.75)}" stroke="#fff" stroke-width="3" fill="none" opacity="0.25" stroke-linecap="round"/>`;
     }
@@ -148,7 +148,7 @@ function estacio() {
     s += `<ellipse cx="${r(cx + rx * 1.55)}" cy="${r(cy)}" rx="${r(rx * 0.32)}" ry="${r(ry * 1.08)}" fill="#34465c" stroke="#5a7088" stroke-width="3"/>`;
     s += `<rect x="${r(cx + rx * 1.12)}" y="${r(cy - 8)}" width="${r(rx * 0.3)}" height="16" rx="4" fill="#5a7088"/>`;
     // llums d'immersió (verda: es pot baixar)
-    for (const [dx, c] of [[-0.5, GR], [0.5, AM]]) s += `<circle class="sl-glyph" cx="${r(cx + dx * rx)}" cy="${r(cy - ry * 1.28)}" r="7" fill="${c}"/>`;
+    for (const [dx, c] of [[-0.5, GR], [0.5, AM]]) s += `<circle cx="${r(cx + dx * rx)}" cy="${r(cy - ry * 1.28)}" r="7" fill="${c}"/>`;
     // escaló de metall
     s += box({ x0: -1.4, x1: 1.4, y0: 0, y1: 0.18, z0: BACK - 0.6, z1: BACK }, { front: "#2a3446", top: "#3a4a5e", side: "#222a38" });
     add(s, { spot: "worlds", title: "Escotilla d'immersió: anar a un món (combat)", hit: [r(cx - rx * 1.2), r(cy - ry * 1.2), r(rx * 2.4), r(ry * 2.4 + 20)], portal: [r(cx), r(cy), r(rx), r(ry)] });
@@ -225,12 +225,15 @@ function estacio() {
     s += box({ x0: x - 0.25, x1: x + 0.25, y0: 0, y1: 0.06, z0: z - 0.2, z1: z + 0.2 }, { front: "#2a3446", side: "#222a38", top: "#3a4a5e" });
     const pl = slanted({ x, z, top: 1.0, w: 0.58, h: 0.5, tilt: 55 });
     s += poly([pl(0, 0), pl(1, 0), pl(1, 1), pl(0, 1)], `fill="#3a4a5e"`);
-    const circ = (k, du = 0) => Array.from({ length: 41 }, (_, i) => { const a = i / 40 * Math.PI * 2; return [0.5 + Math.cos(a) * 0.4 * k, 0.5 + Math.sin(a) * 0.4 * k]; });
-    s += `<path d="${pathOn(pl, circ(1))} Z" fill="#06201a" stroke="${GR}" stroke-width="2"/>`;
-    for (const k of [0.66, 0.33]) s += `<path d="${pathOn(pl, circ(k))} Z" fill="none" stroke="${GR}" stroke-width="1.2" opacity="0.5"/>`;
-    const [sx, sy] = P(...pl(0.5, 0.5, 0.01)), [ex, ey] = P(...pl(0.9, 0.5, 0.01));
-    s += `<g class="ab-sweep" style="transform-origin:${r(sx)}px ${r(sy)}px"><path d="M${r(sx)} ${r(sy)} L${r(ex)} ${r(ey)}" stroke="${GR}" stroke-width="3"/></g>`;
-    for (const [u, v] of [[0.32, 0.62], [0.66, 0.36], [0.58, 0.7]]) { const [dx, dy] = P(...pl(u, v, 0.01)); s += `<circle class="sl-glyph" cx="${r(dx)}" cy="${r(dy)}" r="4" fill="${RD}"/>`; }
+    // la pantalla es dibuixa en un quadrat de 100 × 100 posat damunt del pla inclinat: així l'escombrada gira dins del
+    // cercle (en perspectiva) i no se n'ix
+    const A = cam.affine(P(...pl(0, 1, 0.01)), P(...pl(1, 1, 0.01)), P(...pl(0, 0, 0.01)), 100, 100);
+    s += `<g transform="${A}"><circle cx="50" cy="50" r="40" fill="#06201a" stroke="${GR}" stroke-width="2"/>
+      <circle cx="50" cy="50" r="26.4" fill="none" stroke="${GR}" stroke-width="1.2" opacity="0.5"/><circle cx="50" cy="50" r="13.2" fill="none" stroke="${GR}" stroke-width="1.2" opacity="0.5"/>
+      <path d="M50 10 V90 M10 50 H90" stroke="${GR}" stroke-width="0.8" opacity="0.35"/>
+      <g><path d="M50 50 L50 10 A40 40 0 0 1 78.3 21.7 Z" fill="${GR}" opacity="0.18"/><path d="M50 50 L50 10" stroke="${GR}" stroke-width="2.4" stroke-linecap="round"/>
+        <animateTransform attributeName="transform" type="rotate" from="0 50 50" to="360 50 50" dur="3s" repeatCount="indefinite"/></g>
+      ${[[32, 38], [66, 64], [58, 30]].map(([u, v]) => `<circle cx="${u}" cy="${v}" r="3.2" fill="${RD}"/>`).join("")}</g>`;
     add(s, { spot: "bestiary", title: "Sonar: les distraccions que has vist", hit: bbox([[x - 0.3, 0, z - 0.2], [x + 0.3, 0, z + 0.2], [x, 1.6, z]]) });
   }
   // ---- esfera de fibra (centre del terra): invocar criatures. Anells al terra i una esfera de cables de llum que sura
@@ -258,33 +261,41 @@ function estacio() {
     add(`${rug}<g transform="translate(${r(sx)} ${r(sy)}) scale(${k.toFixed(3)})"><g transform="translate(-50 -101)">%STUDENT%</g></g>`,
       { spot: "student", title: "Estudiant: artefactes", hit: [r(sx - 60 * k), r(sy - 112 * k), r(120 * k), r(120 * k)] });
   }
-  // ---- boia de missatges (esquerra, davant): correu i préstecs. La bandereta (td-mailbox-flag) és el llum de l'antena,
-  // que s'alça quan hi ha res de nou, i el missatge (td-mailbox-letter) treu el cap per la ranura
+  // ---- boia de missatges (esquerra, davant): correu i préstecs. Una boia de senyals de debò: el flotador redó a franges
+  // damunt del terra, la torreta de tres potes i el llum de dalt. El llum (td-mailbox-flag + ab-lamp) s'encén quan hi ha
+  // correu nou i la carta (td-mailbox-letter) treu el cap per la trapa del flotador
   {
     let s = "";
-    const x = -1.43, z = 1.8, R0 = 0.15;
-    s += shadow({ x0: x - 0.3, x1: x + 0.3, z0: z - 0.25, z1: z + 0.25 }, 0.05, 0.3);
-    // cos de la boia: cilindre a franges (taronja i blanc) fet de cares, i la cúpula de dalt
-    const cyl = (y0, y1, c, cs) => { let t = ""; const N = 14;
-      for (let i = 0; i < N; i++) { const a0 = Math.PI * i / N, a1 = Math.PI * (i + 1) / N, lit = 0.4 + 0.5 * Math.sin((a0 + a1) / 2 + 0.5);
-        const q = (a, yy) => [x - R0 * Math.cos(a), yy, z - R0 * Math.sin(a)];
-        t += poly([q(a0, y0), q(a1, y0), q(a1, y1), q(a0, y1)], `fill="${c}" stroke="${c}" stroke-width="0.6"`) + poly([q(a0, y0), q(a1, y0), q(a1, y1), q(a0, y1)], `fill="#fff" opacity="${(lit * 0.18).toFixed(2)}"`); }
+    const x = -1.43, z = 1.8, R0 = 0.2, N = 18;
+    s += shadow({ x0: x - 0.26, x1: x + 0.26, z0: z - 0.22, z1: z + 0.22 }, 0.06, 0.35);
+    // franja de flotador: anell entre y0 i y1 amb radis r0 (baix) i r1 (dalt); només la meitat de davant (es veu)
+    const ring = (y0, y1, r0, r1, c) => { let t = "";
+      for (let i = 0; i < N; i++) { const a0 = Math.PI * i / N, a1 = Math.PI * (i + 1) / N, lit = 0.35 + 0.55 * Math.sin((a0 + a1) / 2 + 0.5);
+        const q = (a, yy, rr) => [x - rr * Math.cos(a), yy, z - rr * Math.sin(a)];
+        const pts = [q(a0, y0, r0), q(a1, y0, r0), q(a1, y1, r1), q(a0, y1, r1)];
+        t += poly(pts, `fill="${c}" stroke="${c}" stroke-width="0.8"`) + poly(pts, `fill="#fff" opacity="${(lit * 0.2).toFixed(2)}"`); }
       return t; };
-    s += cyl(0, 0.2, "#c8501a") + cyl(0.2, 0.4, "#e8e0d0") + cyl(0.4, 0.62, "#e8641e") + cyl(0.62, 0.7, "#2a3446");
-    const [tx, ty] = P(x, 0.7, z - R0), [tx2] = P(x + R0, 0.7, z);
-    s += `<ellipse cx="${r(tx)}" cy="${r(ty)}" rx="${r(tx2 - tx)}" ry="${r((tx2 - tx) * 0.35)}" fill="#3a4a5e"/>`;
-    // ranura del missatge al davant
-    const fr = face({ x0: x - 0.12, x1: x + 0.12, y0: 0.46, y1: 0.52, z0: z - R0 - 0.005, z1: z - R0 }, "front");
-    s += quad(fr, 0, 0, 1, 1, `fill="#120e16"`);
-    const cf = face({ x0: x - 0.07, x1: x + 0.07, y0: 0.5, y1: 0.6, z0: z - R0 - 0.01, z1: z - R0 - 0.005 }, "front"), cp = (u, v) => P(...cf(u, v)).map(r).join(" ");
+    // el flotador: més ample al mig, com una boia de veres
+    s += ring(0, 0.08, 0.14, R0, "#a83a14") + ring(0.08, 0.2, R0, R0, "#e8641e") + ring(0.2, 0.3, R0, R0, "#f0ece0") + ring(0.3, 0.38, R0, 0.13, "#e8641e");
+    const [tx, ty] = P(x, 0.38, z), [tx2] = P(x + 0.13, 0.38, z);
+    s += `<ellipse cx="${r(tx)}" cy="${r(ty)}" rx="${r(tx2 - tx)}" ry="${r((tx2 - tx) * 0.3)}" fill="#c8501a"/>`;
+    // trapa de la carta, al davant del flotador (a la franja blanca), i la carta que en trau el cap
+    const fr = face({ x0: x - 0.08, x1: x + 0.08, y0: 0.215, y1: 0.285, z0: z - R0 - 0.004, z1: z - R0 }, "front");
+    s += quad(fr, 0, 0, 1, 1, `fill="#2a3446" stroke="#5a7088" stroke-width="1.2"`) + quad(fr, 0.12, 0.35, 0.88, 0.6, `fill="#0e141e"`);
+    const cf = face({ x0: x - 0.06, x1: x + 0.06, y0: 0.25, y1: 0.33, z0: z - R0 - 0.008, z1: z - R0 - 0.005 }, "front"), cp = (u, v) => P(...cf(u, v)).map(r).join(" ");
     s += `<g class="td-mailbox-letter">${quad(cf, 0, 0, 1, 1, `fill="#fffaf0" stroke="#c9b48a" stroke-width="1"`)}<path d="M${cp(0, 0)} L${cp(0.5, 0.55)} L${cp(1, 0)}" fill="none" stroke="#c9b48a" stroke-width="1.2"/></g>`;
-    // antena amb el llum (la bandereta): ajagut quan no hi ha res, dret i encés quan hi ha correu
-    const [ax, ay] = P(x, 0.7, z);
-    s += `<g class="td-mailbox-flag" style="transform-origin:${r(ax)}px ${r(ay)}px">` +
-      box({ x0: x - 0.012, x1: x + 0.012, y0: 0.7, y1: 1.1, z0: z - 0.012, z1: z + 0.012 }, { front: "#9aa8b8", side: "#7a8898" });
-    const [lx, ly] = P(x, 1.13, z);
-    s += `<circle cx="${r(lx)}" cy="${r(ly)}" r="${r(cam.scale(z) * 0.05)}" fill="${RD}"/><circle cx="${r(lx)}" cy="${r(ly)}" r="${r(cam.scale(z) * 0.1)}" fill="${RD}" opacity="0.25"/></g>`;
-    add(s, { spot: "mail", title: "Boia de missatges: correu i préstecs", hit: bbox([[x - 0.3, 0, z - 0.25], [x + 0.3, 1.2, z - 0.25], [x - 0.3, 1.2, z], [x + 0.3, 0, z + 0.25]]) });
+    // torreta: tres potes que s'ajunten davall del llum, amb un anell a mitja altura
+    const top = 0.95;
+    for (const a of [Math.PI * 0.15, Math.PI * 0.5, Math.PI * 0.85]) s += line([x - 0.11 * Math.cos(a), 0.38, z - 0.11 * Math.sin(a)], [x - 0.035 * Math.cos(a), top, z - 0.035 * Math.sin(a)], `stroke="#c8501a" stroke-width="${r(cam.scale(z) * 0.018)}" stroke-linecap="round"`);
+    const mid = Array.from({ length: 13 }, (_, i) => { const a = Math.PI * i / 12; return P(x - 0.075 * Math.cos(a), 0.66, z - 0.075 * Math.sin(a)); });
+    s += `<polyline points="${mid.map(p => p.map(r).join(",")).join(" ")}" fill="none" stroke="#e8641e" stroke-width="${r(cam.scale(z) * 0.014)}"/>`;
+    // llum: carcassa i vidre; el vidre és el que s'encén (ab-lamp) quan hi ha correu
+    const [lx, ly] = P(x, top + 0.06, z), lk = cam.scale(z);
+    s += `<rect x="${r(lx - lk * 0.05)}" y="${r(ly + lk * 0.02)}" width="${r(lk * 0.1)}" height="${r(lk * 0.04)}" rx="2" fill="#2a3446"/>`;
+    s += `<g class="td-mailbox-flag ab-lamp"><circle cx="${r(lx)}" cy="${r(ly)}" r="${r(lk * 0.12)}" fill="${RD}" opacity="0.22"/><circle cx="${r(lx)}" cy="${r(ly)}" r="${r(lk * 0.045)}" fill="${RD}"/>
+      <circle cx="${r(lx - lk * 0.015)}" cy="${r(ly - lk * 0.015)}" r="${r(lk * 0.012)}" fill="#fff" opacity="0.8"/></g>`;
+    s += `<rect x="${r(lx - lk * 0.035)}" y="${r(ly - lk * 0.07)}" width="${r(lk * 0.07)}" height="${r(lk * 0.025)}" rx="2" fill="#2a3446"/>`;
+    add(s, { spot: "mail", title: "Boia de missatges: correu i préstecs", hit: bbox([[x - 0.26, 0, z - 0.22], [x + 0.26, 1.1, z - 0.22], [x - 0.26, 1.1, z], [x + 0.26, 0, z + 0.22]]) });
   }
   const [cl] = [P(-3.0, 2.7, BACK)], [cr] = [P(3.0, 2.7, BACK)], rr = cam.scale(BACK) * 0.55;
   const defs = `

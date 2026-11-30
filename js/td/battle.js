@@ -485,7 +485,7 @@ function tdbReefBackground(world) {
       <path transform="translate(${f(x)} ${f(y)})" d="M-30 -4 Q0 -14 30 -2" stroke="url(#tdb-sheen)" stroke-width="4" fill="none" opacity="0.6"/>`).join("");
   // un banc de peixos que travessa el fons
   const fish = `<g class="tdb-school">${Array.from({ length: 14 }, (_, i) => { const x = (i % 5) * 34 + rnd() * 14, y = Math.floor(i / 5) * 26 + rnd() * 10;
-    return `<path transform="translate(${f(x)} ${f(y)})" d="M0 0 Q12 -8 24 0 Q12 8 0 0 Z M24 0 l8 -6 v12 Z" fill="#cfe8e0" opacity="0.55"/>`; }).join("")}</g>`;
+    return `<path transform="translate(${f(x)} ${f(y)})" d="M8 0 Q20 -8 32 0 Q20 8 8 0 Z M8 0 l-8 -6 v12 Z" fill="#cfe8e0" opacity="0.55"/>`; }).join("")}</g>`;
   const rays = [200, 620, 1080, 1460].map((x, i) => `<path class="tdb-ray" style="animation-delay:${-i * 2}s" d="M${x - 60} -200 L${x + 60} -200 L${x + 260} 1100 L${x + 20} 1100 Z" fill="#e8ffd8" opacity="0.06"/>`).join("");
   const bubbles = Array.from({ length: 22 }, () => `<circle class="tdb-bubble" style="animation-delay:${(-rnd() * 9).toFixed(1)}s; animation-duration:${(7 + rnd() * 6).toFixed(1)}s" cx="${f(-300 + rnd() * 2200)}" cy="${f(700 + rnd() * 500)}" r="${(2 + rnd() * 4).toFixed(1)}" fill="none" stroke="#e6fff4" stroke-width="1.4" opacity="0.5"/>`).join("");
   const [cx, cy] = world.crystal;

@@ -30,7 +30,7 @@ function tdOpenLobby(room = tdRoom) {
     if (!tdFields().includes(tdSubj)) tdSubj = tdFields()[0];
     if (tdViewingOf) return;
     tdUseRoomArtifacts(tdBase(tdRoom));
-    tdUseRoomUpgrades(tdBase(tdRoom));
+    tdUseRoomUpgrades(tdRoom); // cada sala, el seu cristall (també les de l'Abisme)
     if (!TD_MODE_BASE[tdRoom] && tdStartRoom(tdRoom)) toast(`🎁 Benvinguda: dues criatures i 5 pergamins de cada camp`, "good");
   };
   settle();

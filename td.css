@@ -1745,3 +1745,8 @@ body.tdb-away .tdb-slide, body.tdb-away .tdb-wind, body.tdb-away .tdb-grass { an
 .ab-reel { transform-box: fill-box; transform-origin: 50% 50%; animation: ab-spin 6s linear infinite; }
 @keyframes ab-spin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .ab-fish, .ab-bub, .ab-pulse, .ab-flicker, .ab-sweep, .ab-spin, .ab-reel { animation: none; } }
+/* la boia de l'Abisme: el llum no gira com la bandereta, s'encén */
+.td-mailbox .td-mailbox-flag.ab-lamp { transform: none; opacity: 0.2; filter: grayscale(1); transition: opacity 0.4s; }
+.td-mailbox.has-news .td-mailbox-flag.ab-lamp { opacity: 1; filter: none; animation: ab-lamp 1.6s ease-in-out infinite; }
+@keyframes ab-lamp { 50% { opacity: 0.45; } }
+@media (prefers-reduced-motion: reduce) { .td-mailbox.has-news .td-mailbox-flag.ab-lamp { animation: none; } }

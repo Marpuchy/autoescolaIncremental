@@ -105,11 +105,11 @@ function tdLoad(fromRaw = null) { // fromRaw: una partida que no és la d'este d
     }
     td.team = td.team.filter(id => td.owned[id]).filter((id, i, a) => a.slice(0, i).filter(o => tdModeOf(o) === tdModeOf(id)).length < tdTeamMax(tdModeOf(id)));
     // cristalls: cada sala el seu. Les partides d'abans tenien unes millores per a tot: són de la sala on es jugava
-    if (!["informatic", "forestal"].includes(data.upRoom)) td.upRoom = td.artRoom;
+    if (!TD_UP_ROOMS.includes(data.upRoom)) td.upRoom = td.artRoom;
     if (!td.upBank || typeof td.upBank !== "object") td.upBank = {};
     const okUps = u => Object.fromEntries(Object.keys(TD_UPGRADES).map(id => [id, Math.max(0, Math.min(TD_UPGRADES[id].max, Math.floor(Number(u?.[id]) || 0)))]));
     td.upgrades = okUps(td.upgrades);
-    for (const k of Object.keys(td.upBank)) { if (k === td.upRoom || !["informatic", "forestal"].includes(k)) delete td.upBank[k]; else td.upBank[k] = okUps(td.upBank[k]); }
+    for (const k of Object.keys(td.upBank)) { if (k === td.upRoom || !TD_UP_ROOMS.includes(k)) delete td.upBank[k]; else td.upBank[k] = okUps(td.upBank[k]); }
     for (const [m, n] of Object.entries(td.stelles)) if (!TD_POINTS[m] || !(n >= 0)) delete td.stelles[m];
     td.favs = td.favs.filter(id => TD_DEFENDERS[id]);
     // bestiari: les menudes que naixen d'una altra (abans no es registraven): si has vist la mare, també les has vistes
@@ -454,6 +454,8 @@ function tdSortRoomArtifacts() {
   td.equipped = td.equipped.filter(id => td.artifacts[id]);
 }
 // En entrar a una sala, el cristall és el d'eixa sala: es guarden les millores de l'altra i es trauen les seues
+// sales amb cristall propi: les dues de la Terra i les dues de l'Abisme (el cristall de l'Abisme no és el de la Terra)
+const TD_UP_ROOMS = ["informatic", "forestal", "abi", "abf"];
 function tdUseRoomUpgrades(room) {
   if (td.upRoom === room) return;
   td.upBank[td.upRoom] = td.upgrades;
