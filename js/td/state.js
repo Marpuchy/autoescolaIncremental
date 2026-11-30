@@ -40,8 +40,7 @@ function tdNewState() {
     mhFix: 0,                                         // 1: ja s'han posat les Matrícules d'Honor al sistema nou (1 còpia per estrela)
     mhComp: null,                                     // la compensació del canvi (saber i punts per sala), per a recollir al correu
     loan: null,
-    loan2: null,
-    bag: null,                                        // motxilla: un artefacte més, de qualsevol espai (s'obri amb el món 6 de la sala)                                      // segon buit de préstec (s'obri en passar el món 6 de la teua sala)
+    loan2: null,                                      // segon buit de préstec (s'obri en passar el món 6 de la teua sala)
   };
 }
 
@@ -102,9 +101,8 @@ function tdLoad(fromRaw = null) { // fromRaw: una partida que no és la d'este d
       if (!b || typeof b !== "object" || k === td.artRoom) { delete td.artBank[k]; continue; }
       b.artifacts = b.artifacts && typeof b.artifacts === "object" ? b.artifacts : {};
       b.equipped = Array.isArray(b.equipped) ? b.equipped.filter(id => b.artifacts[id]) : [];
-      b.bag = b.artifacts[b.bag] && !b.equipped.includes(b.bag) ? b.bag : null;
     }
-    td.team = td.team.filter(id => td.owned[id]).filter((id, i, a) => a.slice(0, i).filter(o => tdModeOf(o) === tdModeOf(id)).length < 6);
+    td.team = td.team.filter(id => td.owned[id]).filter((id, i, a) => a.slice(0, i).filter(o => tdModeOf(o) === tdModeOf(id)).length < tdTeamMax(tdModeOf(id)));
     // cristalls: cada sala el seu. Les partides d'abans tenien unes millores per a tot: són de la sala on es jugava
     if (!["informatic", "forestal"].includes(data.upRoom)) td.upRoom = td.artRoom;
     if (!td.upBank || typeof td.upBank !== "object") td.upBank = {};
@@ -166,7 +164,6 @@ function tdLoad(fromRaw = null) { // fromRaw: una partida que no és la d'este d
     td.record = tdCleanRecord(td.record, !data.record);
     td.loan = tdCleanLoan(td.loan);
     td.loan2 = tdCleanLoan(td.loan2);
-    td.bag = td.artifacts[td.bag] && !td.equipped.includes(td.bag) ? td.bag : null;
     if (td.loan2 && td.loan?.def === td.loan2.def) td.loan2 = null;
     // un artefacte per espai
     td.equipped = td.equipped.filter((id, i, a) => td.artifacts[id] && a.findIndex(o => tdArtSlot(o) === tdArtSlot(id)) === i).slice(0, TD_ARTIFACT_SLOTS);
@@ -213,7 +210,9 @@ const tdLoanRoom = () => (typeof cloudWho === "function" && cloudWho() === "pare
 // Les criatures que es poden posar en un combat: l'equip de la carrera i, si n'hi ha, la prestada
 const tdDeck = mode => { const t = tdTeam(mode); return [...t, ...tdLoansFor(mode).filter(l => !t.includes(l))]; };
 
-// L'equip es guarda tot junt, però cada carrera porta les seues 6 criatures
+// L'equip es guarda tot junt, però cada carrera porta les seues 6 criatures (7 quan has passat l'onada 100 del seu món 6)
+const TD_TEAM_SIZE = 6;
+const tdTeamMax = mode => TD_TEAM_SIZE + ((td.worlds?.[mode === "forestal" ? 106 : 6]?.clears || 0) > 0 ? 1 : 0);
 const tdTeam = mode => td.team.filter(id => tdModeOf(id) === mode);
 // Primera vegada en una sala: les dues criatures comunes de la carrera i 5 pergamins de cada camp
 function tdStartRoom(mode) {
@@ -268,12 +267,9 @@ function tdNextStar(id) {
   return { have: td.owned[id]?.copies || 0, need: tdStarCopies(id)[s] };
 }
 // (alguns en donen dos: stat2/value2, com la túnica estelada)
-// La motxilla (el 4t espai): s'obri en passar l'onada 100 del món 6 de la sala dels artefactes que portes
-const tdBagOpen = () => (td.worlds?.[td.artRoom === "forestal" ? 106 : 6]?.clears || 0) > 0;
-const tdWorn = () => td.bag && tdBagOpen() && !td.equipped.includes(td.bag) ? [...td.equipped, td.bag] : td.equipped;
-const tdArtBonus = stat => tdWorn().reduce((sum, id) => { const A = TD_ARTIFACTS[id];
+const tdArtBonus = stat => td.equipped.reduce((sum, id) => { const A = TD_ARTIFACTS[id];
   return sum + ((A.stat === stat ? A.value : 0) + (A.stat2 === stat ? A.value2 : 0)) * tdArtMult(td.artifacts[id]); }, 0);
-const tdHasArtifact = id => tdWorn().includes(id);
+const tdHasArtifact = id => td.equipped.includes(id);
 
 // Estadístiques d'una criatura fora del combat (nivell, estrelles i artefactes). up: nivell de millora dins del combat (0-2).
 const tdLevelCap = id => Math.min(TD_LEVEL_MAX, TD_LEVEL_PER_STAR * Math.max(1, tdStars(id)));
@@ -334,7 +330,7 @@ function tdGrant(id) {
   } else o.copies++;
   if (before === 0) td.owned[id].stars = 1;
   const after = tdStars(id);
-  if (before === 0 && tdTeam(tdModeOf(id)).length < 6) td.team.push(id);
+  if (before === 0 && tdTeam(tdModeOf(id)).length < tdTeamMax(tdModeOf(id))) td.team.push(id);
   return { id, isNew: before === 0, ready: before > 0 && tdCanAscend(id), stars: after, saber };
 }
 function tdSummon(subj, n = 1) {
@@ -381,7 +377,7 @@ function tdForge(k) {
   const wasInTeam = parts.some(id => td.team.includes(id));
   for (const id of parts) delete td.owned[id];
   td.team = td.team.filter(id => !parts.includes(id));
-  if (wasInTeam || tdTeam(tdModeOf(k)).length < 6) td.team.push(k);
+  if (wasInTeam || tdTeam(tdModeOf(k)).length < tdTeamMax(tdModeOf(k))) td.team.push(k);
   td.favs = td.favs.filter(id => !parts.includes(id));
   if (td.loan && parts.includes(td.loan.def)) td.loan = null;
   if (td.loan2 && parts.includes(td.loan2.def)) td.loan2 = null;
@@ -442,7 +438,6 @@ function tdSortRoomArtifacts() {
     delete td.artifacts[id];
   }
   td.equipped = td.equipped.filter(id => td.artifacts[id]);
-  if (!td.artifacts[td.bag]) td.bag = null;
 }
 // En entrar a una sala, el cristall és el d'eixa sala: es guarden les millores de l'altra i es trauen les seues
 function tdUseRoomUpgrades(room) {
@@ -455,9 +450,9 @@ function tdUseRoomUpgrades(room) {
 }
 function tdUseRoomArtifacts(room) {
   if (td.artRoom === room) { tdSortRoomArtifacts(); return; }
-  td.artBank[td.artRoom] = { artifacts: td.artifacts, equipped: td.equipped, bag: td.bag };
+  td.artBank[td.artRoom] = { artifacts: td.artifacts, equipped: td.equipped };
   const b = td.artBank[room] || { artifacts: {}, equipped: [] };
-  td.artifacts = b.artifacts; td.equipped = b.equipped; td.bag = b.bag || null;
+  td.artifacts = b.artifacts; td.equipped = b.equipped;
   delete td.artBank[room];
   td.artRoom = room;
   tdSortRoomArtifacts();

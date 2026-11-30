@@ -650,16 +650,16 @@ function tdBeastPages(id) {
       ${e.why ? `<p class="tdbook-text muted">${e.why}</p>` : ""}`];
 }
 function tdTeamPages() {
-  const team = tdTeam(tdRoom), slots = Array.from({ length: 6 }, (_, i) => team[i]);
+  const team = tdTeam(tdRoom), max = tdTeamMax(tdRoom), slots = Array.from({ length: TD_TEAM_SIZE + 1 }, (_, i) => i < max ? team[i] || null : false);
   // les preferides, primer; després, per assignatura i raresa
   const owned = Object.keys(TD_DEFENDERS).filter(id => td.owned[id] && tdModeOf(id) === tdRoom)
     .filter(id => tdTeamFilter === "all" || (tdTeamFilter === "fav" ? td.favs.includes(id) : TD_DEFENDERS[id].subj === tdTeamFilter))
     .sort((a, b) => (td.favs.includes(b) - td.favs.includes(a)) || TD_TEAM_SORTS[tdTeamSort][1](a, b) || TD_DEFENDERS[a].name.localeCompare(TD_DEFENDERS[b].name));
   if (!["all", "fav", ...tdFields()].includes(tdTeamFilter)) tdTeamFilter = "all";
   const filters = [["all", "Totes"], ["fav", "★ Preferides"], ...tdFields().map(s => [s, `${TD_SUBJECTS[s].icon} ${TD_SUBJECTS[s].short}`])];
-  return [`<h3 class="tdbook-name">Equip</h3><p class="tdbook-text muted">Les 6 criatures que portes al combat. Toca'n una per a traure-la.</p>
+  return [`<h3 class="tdbook-name">Equip</h3><p class="tdbook-text muted">Les ${max} criatures que portes al combat. Toca'n una per a traure-la.</p>
       <div class="tdbook-team">${slots.map(id => id ? `<button class="tdbook-tslot rar-${TD_DEFENDERS[id].rar}" data-team="${id}" title="Traure ${TD_DEFENDERS[id].name} · ${TD_ELEMENTS[TD_DEFENDERS[id].el].name}">${tdElemDot(id)}${tdCreatureSvg(id)}<span>${TD_DEFENDERS[id].name}</span><span class="tdbook-cost">🔮 ${TD_DEFENDERS[id].cost}</span></button>`
-        : `<div class="tdbook-tslot empty">+</div>`).join("")}</div>`,
+        : id === false ? `<div class="tdbook-tslot empty locked" title="S'obri quan passes l'onada ${TD_IDLE.waves} del món 6 d'aquesta sala">🔒<small>Món 6</small></div>` : `<div class="tdbook-tslot empty">+</div>`).join("")}</div>`,
     `<h3 class="tdbook-name">Les teues criatures</h3>
       <div class="tdbook-filters">${filters.map(([f, l]) => `<button class="tdbook-filter${tdTeamFilter === f ? " on" : ""}" data-filter="${f}">${l}</button>`).join("")}</div>
       <div class="tdbook-filters tdbook-sorts"><span class="muted">Ordenar:</span>${Object.entries(TD_TEAM_SORTS).map(([k, [l]]) => `<button class="tdbook-filter${tdTeamSort === k ? " on" : ""}" data-tsort="${k}" aria-pressed="${tdTeamSort === k}">${l}</button>`).join("")}</div>
@@ -702,7 +702,7 @@ function tdToggleTeam(id) {
     if (mine.length <= 1) { toast("Cal almenys una criatura a l'equip", "bad"); return; }
     td.team = td.team.filter(t => t !== id);
   } else {
-    if (mine.length >= 6) { toast("L'equip ja té 6 criatures: trau-ne una abans", "bad"); return; }
+    if (mine.length >= tdTeamMax(tdModeOf(id))) { toast(`L'equip ja té ${tdTeamMax(tdModeOf(id))} criatures: trau-ne una abans`, "bad"); return; }
     td.team.push(id);
   }
   tdSave();
@@ -854,39 +854,29 @@ function tdTeamMailHtml() {
 
 // ---- estudiant (artefactes)
 let tdEquipSlot = ""; // espai triat a la finestra de l'estudiant (buit: el primer de la sala)
-const TD_BAG_SLOT = { id: "bag", icon: "🎒", name: "Motxilla" };
 function tdStudentHtml() {
-  const slots = [...tdEquipSlots(), TD_BAG_SLOT], slot = slots.find(x => x.id === tdEquipSlot) || slots[0];
-  const worn = sid => sid === "bag" ? (tdBagOpen() ? td.bag : null) : td.equipped.find(id => tdArtSlot(id) === sid);
-  const bag = slot.id === "bag", open = tdBagOpen();
-  // a la motxilla va qualsevol artefacte que no portes posat (dona el seu efecte, però no es veu a l'estudiant)
-  const own = Object.keys(td.artifacts).filter(id => bag ? !td.equipped.includes(id) : tdArtSlot(id) === slot.id);
-  const cur = worn(slot.id), on = id => bag ? td.bag === id : td.equipped.includes(id);
-  const sixth = TD_WORLDS.find(w => w.id === (td.artRoom === "forestal" ? 106 : 6));
+  const slots = tdEquipSlots(), slot = slots.find(x => x.id === tdEquipSlot) || slots[0];
+  const worn = sid => td.equipped.find(id => tdArtSlot(id) === sid);
+  const own = Object.keys(td.artifacts).filter(id => tdArtSlot(id) === slot.id);
+  const cur = worn(slot.id);
   return `<div class="td-inv">
     <div class="td-inv-stage"><div class="td-inv-student">${tdStudentSvg(td.equipped)}</div>
-      ${slots.map((x, i) => { const id = worn(x.id), lock = x.id === "bag" && !open;
-        return `<button class="td-inv-slot td-inv-slot-${i}${x.id === slot.id ? " selected" : ""}${id ? "" : " empty"}${lock ? " locked" : ""}" data-eslot="${x.id}">
-          <span class="td-inv-slot-item">${lock ? "🔒" : id ? TD_ARTIFACTS[id].icon : x.icon}</span><span class="td-inv-slot-name">${x.name}</span></button>`; }).join("")}</div>
+      ${slots.map((x, i) => { const id = worn(x.id);
+        return `<button class="td-inv-slot td-inv-slot-${i}${x.id === slot.id ? " selected" : ""}${id ? "" : " empty"}" data-eslot="${x.id}">
+          <span class="td-inv-slot-item">${id ? TD_ARTIFACTS[id].icon : x.icon}</span><span class="td-inv-slot-name">${x.name}</span></button>`; }).join("")}</div>
     <div class="td-inv-side"><h3>${slot.icon} ${slot.name}</h3>
-      ${bag && !open ? `<p class="muted">S'obri quan passes l'onada ${TD_IDLE.waves} de «${sixth?.name}». Hi podràs dur un artefacte més, de qualsevol espai: dona el seu efecte encara que no es veja.</p>`
-        : own.length ? `<div class="td-inv-items">${own.map(id => { const a = TD_ARTIFACTS[id];
-        return `<button class="td-inv-item${on(id) ? " equipped" : ""}" data-${bag ? "bag" : "equip"}="${id}" aria-pressed="${on(id)}" title="${on(id) ? "Llevar" : "Posar"}">
+      ${own.length ? `<div class="td-inv-items">${own.map(id => { const a = TD_ARTIFACTS[id], on = td.equipped.includes(id);
+        return `<button class="td-inv-item${on ? " equipped" : ""}" data-equip="${id}" aria-pressed="${on}" title="${on ? "Llevar" : "Posar"}">
           <span class="td-inv-icon">${a.icon}</span><span><strong>${a.name}</strong> <span class="muted">Nv. ${td.artifacts[id]}</span>
-          <span class="td-inv-desc">${a.desc(td.artifacts[id])}</span></span>${on(id) ? `<span class="td-inv-check">✔ ${bag ? "A la motxilla" : "Posat"}</span>` : ""}</button>`; }).join("")}</div>`
-        : `<p class="muted">${bag ? "Tots els teus artefactes ja els portes posats." : "Encara no tens res per a aquest espai."}</p>`}
-      ${cur || (bag && !open) ? "" : own.length ? `<p class="muted">Toca un artefacte per a ${bag ? "guardar-lo a la motxilla" : "posar-lo"}.</p>` : ""}
-      <p class="td-hint">${bag ? "La motxilla suma l'efecte d'un artefacte més (per exemple, un segon bastó)." : "Els caps dels mons deixen artefactes; si en tornes a derrotar un, el seu puja de nivell (fins al 5). Milloren totes les criatures."}</p></div></div>`;
-}
-function tdToggleBag(id) {
-  if (!td.artifacts[id] || !tdBagOpen()) return;
-  td.bag = td.bag === id ? null : id;
-  tdSave(); tdRenderPanel();
+          <span class="td-inv-desc">${a.desc(td.artifacts[id])}</span></span>${on ? `<span class="td-inv-check">✔ Posat</span>` : ""}</button>`; }).join("")}</div>`
+        : `<p class="muted">Encara no tens res per a aquest espai.</p>`}
+      ${cur ? "" : own.length ? `<p class="muted">Toca un artefacte per a posar-lo.</p>` : ""}
+      <p class="td-hint">Els caps dels mons deixen artefactes; si en tornes a derrotar un, el seu puja de nivell (fins al 5). Milloren totes les criatures.</p></div></div>`;
 }
 function tdToggleEquip(id) {
   if (!td.artifacts[id]) return;
   if (td.equipped.includes(id)) td.equipped = td.equipped.filter(a => a !== id);
-  else { td.equipped = [...td.equipped.filter(a => tdArtSlot(a) !== tdArtSlot(id)), id]; if (td.bag === id) td.bag = null; } // canvia el de l'espai
+  else td.equipped = [...td.equipped.filter(a => tdArtSlot(a) !== tdArtSlot(id)), id]; // canvia el de l'espai
   tdSave();
   tdRenderPanel();
   // l'estudiant es canvia a l'acte (pell i peces), a la sala i al combat que va en marxa, sense haver de recarregar
@@ -966,7 +956,6 @@ function initTdLobby() {
     else if (ds.play) { tdClosePanel(); tdOpenBattle(Number(ds.play)); }
     else if (ds.up) { if (tdBuyUpgrade(ds.up)) { tdRenderPanel(); tdRenderLobby(); document.querySelector(".td-card .td-crys")?.classList.add("flash"); } }
     else if (ds.equip) tdToggleEquip(ds.equip);
-    else if (ds.bag) tdToggleBag(ds.bag);
     else if (ds.buy) { const r = tdBuyCopy(ds.buy); if (r) { toast(`${TD_POINTS[tdModeOf(ds.buy)].icon} +1 còpia de ${TD_DEFENDERS[ds.buy].name}${r.saber ? ` (al màxim: +${r.saber} ✨)` : ""}`, "good"); tdRenderPanel(); } }
     else if (ds.mail) { if (tdClaimMail(ds.mail)) { toast("🎁 Regal recollit!", "good"); tdRenderPanel(); tdLobbyHud(); tdMailboxFlag(); } }
     else if (ds.ascend) { if (tdAscend(ds.ascend)) { toast(`⭐ ${TD_DEFENDERS[ds.ascend].name} puja a ★${tdStars(ds.ascend)}!`, "good"); tdRenderPanel(); } }

@@ -2495,7 +2495,10 @@ function tdbFinish(won, quiet = false) {
   if (won) {
     tdb.saber += TD_BATTLE.worldBonusSaber;
     tdRun(id).clears++;
-    if (tdb.idle && (id === 6 || id === 106) && tdRun(id).clears === 1 && tdLoan2Open()) toast("🤝 Desbloquejat: el segon buit de préstec (al correu de la sala)", "good");
+    if (tdb.idle && (id === 6 || id === 106) && tdRun(id).clears === 1) {
+      toast("👥 Desbloquejat: un 7é buit a l'equip d'aquesta sala (al grimori)", "good");
+      if (tdLoan2Open()) toast("🤝 Desbloquejat: el segon buit de préstec (al correu de la sala)", "good");
+    }
     if (tdb.idle && (id === 5 || id === 105) && tdRun(id).clears === 1) toast(`∞ Desbloquejat: als combats d'aquesta sala, després del ×2, pots pagar ${fmtNum(TD_NOLIMIT_COST)} de maná per a posar totes les criatures iguals que vulgues`, "good");
     // onada 100: la recepta (o la pedra) de Matrícula d'Honor del món
     if (tdb.idle) for (const [k, F] of Object.entries(TD_FORGE)) if (F.world === id) {

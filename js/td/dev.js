@@ -32,7 +32,7 @@ const tdDev = {
       o.copies = Math.max(o.copies, tdMaxCopies(id));
       o.stars = TD_STAR_COPIES.length; o.level = TD_LEVEL_MAX;
     }
-    for (const m of Object.keys(TD_POINTS)) for (const id of Object.keys(TD_DEFENDERS)) if (td.owned[id] && tdModeOf(id) === m && tdTeam(m).length < 6 && !td.team.includes(id)) td.team.push(id);
+    for (const m of Object.keys(TD_POINTS)) for (const id of Object.keys(TD_DEFENDERS)) if (td.owned[id] && tdModeOf(id) === m && tdTeam(m).length < tdTeamMax(m) && !td.team.includes(id)) td.team.push(id);
     for (const id of Object.keys(TD_ARTIFACTS)) td.artifacts[id] = 5;
     tdSortRoomArtifacts();
     const equip = arts => Object.keys(arts).filter((id, i, a) => a.findIndex(o => tdArtSlot(o) === tdArtSlot(id)) === i);
