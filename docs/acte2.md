@@ -2,7 +2,7 @@
 
 Pla aprovat per l'usuari el 30/11/2026.
 
-**Estat:** fase 1 feta: `td.a2`, el sistema solar per la finestra de l'habitació, el lore, la tria de la Matrícula i el diari de bord. Codi a `js/td/act2.js`. Només es veu a la versió de proves (`TD_ACT2_LIVE = false`) i quan has passat el món 6 de la teua sala.
+**Estat:** fase 1 feta: `td.a2`, el sistema solar per la finestra de l'habitació, el lore, la tria de la Matrícula i el diari de bord. Codi a `js/td/act2.js`. Cada òrbita està en el seu propi pla (`tilt` i `rot`, `tdOrbitAt`). **La nau** (`js/td/ship.js`): aparcada al mapa; en tall, amb dos pisos. Dalt, la sala de control (l'ordinador → Informàtica), l'hivernacle i una sala tancada. Baix, la sala d'estar (la gata i la motxilla → Forestal, i l'escotilla → mapa), la sala de trofeus (les Matrícules d'Honor que tens, en prestatges) i una altra sala tancada. Només es veu a la versió de proves (`TD_ACT2_LIVE = false`) i quan has passat el món 6 de la teua sala.
 
 ## Idea
 

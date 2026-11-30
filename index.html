@@ -135,6 +135,17 @@
 
   <!-- SISTEMA SOLAR (acte 2, js/td/act2.js): s'hi va per la finestra de l'habitació -->
   <div id="space" hidden></div>
+  <!-- LA NAU (acte 2, js/td/ship.js): la base, aparcada al mapa del sistema solar -->
+  <div id="ship" hidden>
+    <div class="hub-top tdsp-top"><h2>🚀 La nau</h2><button class="small secondary" data-shipspot="exit">🪐 Mapa del sistema solar</button></div>
+    <div id="ship-scene"></div>
+    <nav class="hub-actions room-actions" aria-label="Llocs de la nau">
+      <button data-shipspot="pc">💻<span>Informàtica</span></button>
+      <button data-shipspot="bag">🎒<span>Forestal</span></button>
+      <button data-shipspot="cat">🐈<span>La gata</span></button>
+      <button data-shipspot="exit">🪐<span>Mapa</span></button>
+    </nav>
+  </div>
 
   <!-- JOC D'ESTUDI (tower defense gacha): sala (js/td/lobby.js) i combat (js/td/battle.js). S'hi entra per l'ordinador de l'habitació. -->
   <div id="td-lobby" class="td-screen" hidden>
@@ -351,6 +362,7 @@
   <script src="js/td/lobby.js"></script>
   <script src="js/td/share.js"></script>
   <script src="js/td/act2.js"></script>
+  <script src="js/td/ship.js"></script>
   <script src="js/td/dev.js"></script>
   <script src="js/cloud.js"></script>
   <script src="js/main.js"></script>
