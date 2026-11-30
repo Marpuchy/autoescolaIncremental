@@ -148,7 +148,23 @@ function setDevOpen(open) {
   devSettings.open = open;
   $("dev-console").hidden = !open;
   applyDevSettings();
-  if (open) { $("dev-level").value = state.level; refreshDevInfo(); }
+  if (open) { $("dev-level").value = state.level; refreshDevInfo(); devApplyPlace(); }
+}
+// La consola només mostra el que toca on estàs: l'autoescola (carretera i DGT), l'estudi (sales, combat, l'habitació) o
+// l'acte 2 (sistema solar i nau). Les seccions porten data-ctx: all, auto o study (la d'estudi també val per a l'acte 2)
+function devPlace() {
+  const shown = id => $(id) && !$(id).hidden;
+  if (shown("space") || shown("ship")) return "act2";
+  if (shown("td-battle") || shown("td-lobby")) return "study";
+  if (shown("room")) return "room";
+  return "auto";
+}
+function devApplyPlace() {
+  const place = devPlace();
+  for (const sec of $("dev-console").querySelectorAll("[data-ctx]")) {
+    const c = sec.dataset.ctx;
+    sec.hidden = !(c === "all" || (c === "auto" && place === "auto") || (c === "study" && place !== "auto"));
+  }
 }
 
 function refreshDevInfo() {
@@ -178,16 +194,16 @@ function initDevConsole() {
   panel.hidden = true;
   panel.innerHTML = `
     <div class="dev-head">🛠 Consola de desenvolupador <button class="small secondary" data-dev="close">✕</button></div>
-    <div class="dev-section"><div class="dev-row"><button class="small" data-dev="unlock-everything">🔓 Desbloquejar-ho TOT (autoescola i estudi)</button>
+    <div class="dev-section" data-ctx="all"><div class="dev-row"><button class="small" data-dev="unlock-everything">🔓 Desbloquejar-ho TOT (autoescola i estudi)</button>
       <button class="small secondary" data-dev="unlock-all">🔓 Només l'autoescola</button></div></div>
-    <div class="dev-section">
+    <div class="dev-section" data-ctx="auto">
       <label><input type="checkbox" id="dev-autopass"> Aprovar exàmens sols</label>
       <label><input type="checkbox" id="dev-god"> Invulnerable</label>
       <div class="dev-row">Velocitat
         ${[1, 2, 5, 10].map(s => `<button class="small secondary" data-speed="${s}">${s}×</button>`).join("")}
       </div>
     </div>
-    <div class="dev-section">
+    <div class="dev-section" data-ctx="auto">
       <div class="dev-row">💰
         <button class="small" data-dev="money-1k">+1.000</button>
         <button class="small" data-dev="money-1m">+1 M</button>
@@ -198,7 +214,7 @@ function initDevConsole() {
         <button class="small lbtn" data-dev="l-100">+100</button>
       </div>
     </div>
-    <div class="dev-section">
+    <div class="dev-section" data-ctx="auto">
       <div class="dev-row">Nivell <input type="number" id="dev-level" min="1" value="1"><button class="small" data-dev="goto">Anar</button></div>
       <div class="dev-row">
         <button class="small" data-dev="boss">Cap de l'escenari</button>
@@ -211,7 +227,7 @@ function initDevConsole() {
         <button class="small" data-dev="max-upgrades">Millores al màxim</button>
       </div>
     </div>
-    <div class="dev-section">
+    <div class="dev-section" data-ctx="auto">
       <div class="dev-row">🎒 ${Object.entries(ITEMS).map(([id, it]) => `<button class="small secondary" data-item="${id}">${it.name}</button>`).join("")}</div>
       <div class="dev-row">
         <button class="small" data-dev="all-items">Tots els objectes</button>
@@ -219,7 +235,7 @@ function initDevConsole() {
       </div>
       <div class="dev-row">📀 <button class="small" data-dev="dvd">Logo de la tele al racó</button></div>
     </div>
-    <div class="dev-section">
+    <div class="dev-section" data-ctx="auto">
       <div class="dev-row">Partida
         <button class="small" data-dev="export">Exportar</button>
         <button class="small" data-dev="import">Importar</button>
@@ -227,8 +243,11 @@ function initDevConsole() {
       </div>
       <textarea id="dev-save" rows="3" spellcheck="false" placeholder="Enganxa ací una partida (JSON) i prem Importar"></textarea>
     </div>
-    <div class="dev-section muted" id="dev-info"></div>`;
+    <div class="dev-section muted" id="dev-info" data-ctx="auto"></div>`;
   document.body.appendChild(panel);
+  // si canvies de lloc amb la consola oberta, s'adapta
+  const mo = new MutationObserver(() => { if (!panel.hidden) devApplyPlace(); });
+  for (const id of ["room", "space", "ship", "td-lobby", "td-battle", "hub"]) if ($(id)) mo.observe($(id), { attributes: true, attributeFilter: ["hidden"] });
 
   $("dev-autopass").checked = devSettings.autoPassExams;
   $("dev-god").checked = devSettings.godMode;

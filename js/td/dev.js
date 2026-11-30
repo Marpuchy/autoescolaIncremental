@@ -93,6 +93,7 @@ function initTdDev() {
   if (typeof DEV_ENABLED === "undefined" || !DEV_ENABLED || !$("dev-console")) return;
   const sec = document.createElement("div");
   sec.className = "dev-section";
+  sec.dataset.ctx = "study"; // a les sales d'estudi, al combat, a l'habitació i a l'acte 2 (no a l'autoescola)
   sec.innerHTML = `<div class="dev-row"><strong>📚 Estudi</strong>
       <button class="small" data-tddev="perg">+10 📜</button><button class="small" data-tddev="perg100">+100 📜</button>
       <button class="small" data-tddev="saber">+1.000 ✨</button></div>
