@@ -1766,3 +1766,6 @@ body.tdb-away .tdb-slide, body.tdb-away .tdb-wind, body.tdb-away .tdb-grass { an
 .ab-orb-ring { transform-box: fill-box; transform-origin: 50% 50%; animation: ab-orb-ring 5s linear infinite; }
 @keyframes ab-orb-ring { from { transform: rotate(0); } to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .ab-orb, .ab-orb-glow, .ab-orb-ring { animation: none; } }
+.av-up path { animation: av-up 1.2s ease-in-out infinite; }
+@keyframes av-up { 0%, 100% { opacity: 0.2; } 50% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .av-up path { animation: none; } }

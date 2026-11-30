@@ -138,6 +138,11 @@ de l'antena és la bandereta), escotilla amb volant (eixida). Animacions `.ab-*`
 Cada sala de l'Abisme té el seu cristall (`TD_UP_ROOMS`: les millores d'`abi`/`abf` no són les de la Terra). La boia
 de missatges és una boia de senyals (flotador, torreta, llum `ab-lamp` que s'encén amb correu nou).
 
+## Vestíbul de l'Abisme
+«Baixar a l'Abisme» porta al vestíbul (`TD_ABYSS_HALL_ART`, es pinta amb el codi de la nau: `tdShipGo("abisme")`). Des
+d'ací es viatja: porta morada → Estació del Silenci (`sala:abi`), porta verda → Cúpula de kelp (`sala:abf`), ascensor →
+sala de control de la nau (`go:control`). En eixir d'una sala de l'Abisme es torna al vestíbul.
+
 ## F5
 En recarregar es torna on s'estava (`setPlace`/`restorePlace`, `sessionStorage`): `td-<sala>` (amb `@nau` si s'hi va entrar
 des de la nau, per a tornar-hi), `nau:<habitació>` i `espai`. Les de l'acte 2, només si `tdA2Open()`.

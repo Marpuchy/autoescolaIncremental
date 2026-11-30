@@ -564,14 +564,108 @@ function cupula() {
   return { defs, layers };
 }
 
-const rooms = { i: estacio(), f: cupula() };
+// =====================================================================================================================
+// Vestíbul de l'Abisme: on s'arriba en baixar de la nau i des d'on es viatja. Al fons, dues portes estanques: la morada
+// (Estació del Silenci, Informàtica) i la verda (Cúpula de kelp, Forestal); al mig, el tub de l'ascensor que puja a la
+// nau. Dues línies de colors al terra porten a cada porta. Ulls de bou amb l'aigua i peixos als costats.
+function vestibul() {
+  const layers = [], add = (svg, spot) => layers.push({ svg, ...(spot || {}) });
+  const VI = "#9d6bff", GR = "#3fdc8a", CY = "#4ad8ff", AM = "#ffc23f";
+  {
+    let s = "";
+    s += poly([[-W, H, 0], [W, H, 0], [W, H, BACK], [-W, H, BACK]], `fill="#0a1220"`);
+    s += poly([[-W, 0, 0], [-W, 0, BACK], [-W, H, BACK], [-W, H, 0]], `fill="url(#av-wall-s)"`) + poly([[W, 0, 0], [W, 0, BACK], [W, H, BACK], [W, H, 0]], `fill="url(#av-wall-s)"`);
+    s += wallRect(-W, 0, W, H, `fill="url(#av-wall-b)"`);
+    let j = "";
+    for (let y = 0.9; y < H; y += 0.9) { j += line([-W, y, BACK], [W, y, BACK]); j += line([-W, y, 0.3], [-W, y, BACK]); j += line([W, y, 0.3], [W, y, BACK]); }
+    for (let z = 1.5; z < BACK; z += 1.5) { j += line([-W, 0, z], [-W, H, z]); j += line([W, 0, z], [W, H, z]); }
+    s += `<g stroke="#1c2c40" stroke-width="2">${j}</g>`;
+    s += poly([[-W, 0, 0], [W, 0, 0], [W, 0, BACK], [-W, 0, BACK]], `fill="url(#av-floor)"`);
+    let f = "";
+    for (let x = -W; x <= W + 0.01; x += 1.125) f += line([x, 0, 0.6], [x, 0, BACK]);
+    for (let z = 1.2; z < BACK; z += 1.125) f += line([-W, 0, z], [W, 0, z]);
+    s += `<g stroke="#1e2e44" stroke-width="2">${f}</g>`;
+    // ulls de bou a les parets laterals, amb l'aigua i peixos
+    for (const [side, z0] of [[-1, 2.6], [-1, 5.2], [1, 2.6], [1, 5.2]]) {
+      const fr = face({ x0: side * W, x1: side * W + 0.01, y0: 1.7, y1: 2.9, z0, z1: z0 + 1.2 }, side < 0 ? "right" : "left");
+      const c = k => Array.from({ length: 33 }, (_, i) => { const a = i / 32 * Math.PI * 2; return [0.5 + Math.cos(a) * 0.5 * k, 0.5 + Math.sin(a) * 0.5 * k]; });
+      s += `<path d="${pathOn(fr, c(1.25))} Z" fill="#2a3a50" stroke="#3a5068" stroke-width="3"/><path d="${pathOn(fr, c(1))} Z" fill="url(#ab-deep)"/>`;
+      const [fx, fy] = P(...fr(0.5, 0.5)), k = cam.scale(z0 + 0.6) / 100;
+      s += `<g transform="translate(${r(fx)} ${r(fy)}) scale(${k.toFixed(2)})"><path class="ab-fishbob" d="M-6 0 Q2 -5 10 0 Q2 5 -6 0 Z M-6 0 l-6 -4 v8 Z" fill="${CY}" opacity="0.6" transform="scale(${side})"/></g>`;
+    }
+    // línies de colors del terra: del davant cap a cada porta
+    const lane = (x1, c) => tube(bez([0, 0.004, 0.4], [x1 * 0.2, 0.004, 3], [x1, 0.004, 5], [x1, 0.004, BACK - 0.1], 24), 0.18, `fill="${c}" opacity="0.55"`);
+    s += lane(-1.9, VI) + lane(1.9, GR);
+    // llums del sostre (una l'ha apagada l'Oblit)
+    for (const [x, z, on] of [[-1.6, 3, 1], [1.6, 3, 1], [0, 6, 0], [-1.6, 7.5, 1], [1.6, 7.5, 1]]) {
+      s += box({ x0: x - 0.4, x1: x + 0.4, y0: H - 0.06, y1: H, z0: z - 0.12, z1: z + 0.12 }, { front: "#2a3446", side: "#2a3446", bottom: on ? "#dff6ff" : "#1a2230" });
+    }
+    add(s);
+  }
+  // les dues portes estanques del fons; cadascuna amb el seu color, un pictograma i la llum del marc
+  const doorAt = (x, c, pict, spot, title) => {
+    let s = "";
+    const dB = { x0: x - 0.7, x1: x + 0.7, y0: 0, y1: 2.5, z0: BACK - 0.02, z1: BACK };
+    const df = face(dB, "front");
+    s += quad(df, -0.08, -0.06, 1.08, 1, `fill="#2a3446"`);
+    s += neon(pathOn(df, [[-0.04, 1], [-0.04, -0.03], [1.04, -0.03], [1.04, 1]]), c, 3);
+    s += quad(df, 0, 0, 0.495, 1, `fill="url(#av-door)"`) + quad(df, 0.505, 0, 1, 1, `fill="url(#av-door)"`);
+    s += quad(df, 0, 0.42, 1, 0.5, `fill="${c}" opacity="0.85"`); // franja de color
+    for (const v of [0.12, 0.88]) for (const u of [0.06, 0.94]) { const [bx, by] = P(...df(u, v)); s += `<circle cx="${r(bx)}" cy="${r(by)}" r="3" fill="#7a90a8"/>`; }
+    // ull de bou de la porta, amb el pictograma
+    const win = Array.from({ length: 33 }, (_, i) => { const a = i / 32 * Math.PI * 2; return [0.5 + Math.cos(a) * 0.2, 0.24 + Math.sin(a) * 0.11]; });
+    s += `<path d="${pathOn(df, win)} Z" fill="#081422" stroke="${c}" stroke-width="3"/>`;
+    const [wx, wy] = P(...df(0.5, 0.24)), k = cam.scale(BACK) / 100;
+    s += `<g transform="translate(${r(wx)} ${r(wy)}) scale(${(k * 0.9).toFixed(2)})">${pict}</g>`;
+    // llum damunt de la porta
+    const [lx, ly] = P(...df(0.5, -0.06));
+    s += `<rect x="${r(lx - 22)}" y="${r(ly - 7)}" width="44" height="10" rx="5" fill="${c}"/><rect x="${r(lx - 40)}" y="${r(ly - 4)}" width="80" height="34" fill="${c}" opacity="0.08"/>`;
+    add(s, { spot, title, hit: bbox([...corners(dB)]) });
+  };
+  doorAt(-1.9, VI, `<rect x="-14" y="-14" width="28" height="28" rx="3" fill="none" stroke="${VI}" stroke-width="3"/><rect x="-6" y="-6" width="12" height="12" fill="${VI}"/>
+    <path d="M-8 -14 v-6 M0 -14 v-6 M8 -14 v-6 M-8 14 v6 M0 14 v6 M8 14 v6 M-14 -8 h-6 M-14 0 h-6 M-14 8 h-6 M14 -8 h6 M14 0 h6 M14 8 h6" stroke="${VI}" stroke-width="2.4"/>`,
+    "sala:abi", "Porta morada: l'Estació del Silenci (Informàtica)");
+  doorAt(1.9, GR, `<path d="M0 22 C-2 8 -14 0 -10 -16 C0 -10 6 -4 4 8 M0 22 C4 10 14 6 12 -8 C4 -4 0 2 2 14" fill="none" stroke="${GR}" stroke-width="3" stroke-linecap="round"/>
+    <path d="M-10 -16 q4 12 4 24 M12 -8 q-4 10 -8 20" stroke="${GR}" stroke-width="1.6" fill="none" opacity="0.7"/>`,
+    "sala:abf", "Porta verda: la Cúpula de kelp (Forestal)");
+  // el tub de l'ascensor (al mig del fons): puja a la nau
+  {
+    let s = "";
+    const z = BACK - 0.6, x0 = -0.55, x1 = 0.55;
+    s += `<path d="${ellipseOnFloor(0, z, 0.7, 0.35)}" fill="${CY}" opacity="0.12"/>`;
+    s += box({ x0: -0.65, x1: 0.65, y0: 0, y1: 0.15, z0: z - 0.4, z1: z + 0.4 }, { front: "#2a3446", side: "#222a38", top: "#3a4a5e" });
+    const [gx0, gy0] = P(x0, H, z), [gx1, gy1] = P(x1, 0.15, z);
+    s += `<rect x="${r(gx0)}" y="${r(gy0)}" width="${r(gx1 - gx0)}" height="${r(gy1 - gy0)}" fill="${CY}" opacity="0.07" stroke="#9fe8ff" stroke-width="2" stroke-opacity="0.5"/>`;
+    // la càpsula, esperant
+    const [cx, cy] = P(0, 1.1, z), k = cam.scale(z) / 100;
+    s += `<g transform="translate(${r(cx)} ${r(cy)}) scale(${k.toFixed(3)})"><rect x="-42" y="-90" width="84" height="150" rx="38" fill="#3a4a5e" stroke="#5a7088" stroke-width="3"/>
+      <rect x="-28" y="-70" width="56" height="70" rx="26" fill="#081422" stroke="${CY}" stroke-width="2"/><path d="M-28 -36 h56" stroke="${CY}" stroke-width="1" opacity="0.5"/>
+      <rect x="-42" y="20" width="84" height="8" fill="${AM}" opacity="0.7"/></g>`;
+    // fletxes que pugen (cap a la nau)
+    s += `<g class="av-up">${[0, 1, 2].map(i => { const [ax, ay] = P(0, 2.6 + i * 0.5, z); return `<path d="M${r(ax - 14)} ${r(ay + 8)} L${r(ax)} ${r(ay - 6)} L${r(ax + 14)} ${r(ay + 8)}" stroke="${CY}" stroke-width="4" fill="none" stroke-linecap="round" style="animation-delay:${-i * 0.4}s"/>`; }).join("")}</g>`;
+    s += `<path d="M${r(gx0 + 6)} ${r(gy0 + 20)} V${r(gy1 - 10)}" stroke="#fff" stroke-width="3" opacity="0.2"/>`;
+    add(s, { spot: "go:control", title: "Ascensor: pujar a la nau", hit: [r(gx0 - 10), r(P(0, 3.6, z)[1]), r(gx1 - gx0 + 20), r(gy1 - P(0, 3.6, z)[1])] });
+  }
+  const defs = `<linearGradient id="av-wall-b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0e1a2a"/><stop offset="1" stop-color="#18263a"/></linearGradient>
+    <linearGradient id="av-wall-s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c1626"/><stop offset="1" stop-color="#142034"/></linearGradient>
+    <linearGradient id="av-floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#101a28"/><stop offset="1" stop-color="#1a2638"/></linearGradient>
+    <linearGradient id="av-door" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3a4e66"/><stop offset="1" stop-color="#2c3c52"/></linearGradient>
+    <radialGradient id="ab-deep" cx="0.4" cy="0.35"><stop offset="0" stop-color="#1a5a7a"/><stop offset="0.7" stop-color="#062236"/><stop offset="1" stop-color="#020c16"/></radialGradient>
+    <radialGradient id="av-vignette" gradientUnits="userSpaceOnUse" cx="800" cy="450" r="1150"><stop offset="0.5" stop-color="#000" stop-opacity="0"/><stop offset="0.8" stop-color="#000814" stop-opacity="0.6"/></radialGradient>`;
+  add(`<rect x="-1600" y="-900" width="4800" height="2700" fill="url(#av-vignette)" pointer-events="none"/>`);
+  return { name: "Vestíbul de l'Abisme", defs, layers };
+}
+
+const rooms = { i: estacio(), f: cupula(), h: vestibul() };
 const out = `// GENERAT per tools/sala-abisme.js (no l'edites a mà: canvia l'escena allà i torna a executar-lo)
 // Sales de l'Abisme (acte 2), amb els mateixos punts que les de la Terra. %STUDENT% i %CRYSTAL%: com a td-lobby-art.js.
 const TD_ABYSS_I_ART = ${JSON.stringify(rooms.i)};
-${rooms.f ? `const TD_ABYSS_F_ART = ${JSON.stringify(rooms.f)};` : "const TD_ABYSS_F_ART = null; // encara per dibuixar"}
+const TD_ABYSS_F_ART = ${JSON.stringify(rooms.f)};
+// el vestíbul es pinta com una sala més de la nau (js/td/ship.js, «abisme»)
+const TD_ABYSS_HALL_ART = ${JSON.stringify(rooms.h)};
 `;
 fs.writeFileSync(path.join(__dirname, "..", "js", "data", "td-abyss-art.js"), out);
-for (const k of ["i", "f"]) {
+for (const k of ["i", "f", "h"]) {
   const pi = process.argv.indexOf("--preview-" + k);
   if (pi > 0 && rooms[k]) fs.writeFileSync(process.argv[pi + 1], `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900"><defs>${rooms[k].defs}</defs>${rooms[k].layers.map(l => l.svg.replace("%STUDENT%", '<rect width="100" height="108" fill="#3fdc8a" opacity="0.5"/>').replace("%CRYSTAL%", '<path d="M0 -40 L20 0 L0 40 L-20 0 Z" fill="#4ad8ff"/>')).join("")}</svg>`);
 }

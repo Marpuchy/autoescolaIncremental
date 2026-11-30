@@ -148,7 +148,7 @@ function initTdSpace() {
       tdSave();
       toast(`🚀 Eixim de la Terra amb ${TD_DEFENDERS[tdSpacePick].name}. Mira el correu: el diari de bord.`, "good");
       tdSpaceSel = "abisme"; tdRenderSpace();
-    } else if (act === "enter") { $("space").hidden = true; document.body.classList.remove("space-open"); cancelAnimationFrame(tdSpaceRaf); tdFromShip = true; tdOpenLobby(tdA2Abyss()); }
+    } else if (act === "enter") { $("space").hidden = true; document.body.classList.remove("space-open"); cancelAnimationFrame(tdSpaceRaf); tdFromShip = true; tdOpenShip("abisme"); } // al vestíbul: des d'ací es va a cada sala
   });
   $("space").addEventListener("keydown", ev => {
     if ((ev.key === "Enter" || ev.key === " ") && ev.target.closest("[data-ship]")) { ev.preventDefault(); tdOpenShip(); return; }

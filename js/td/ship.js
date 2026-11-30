@@ -19,19 +19,21 @@ function tdShipIcon() {
 
 // ---- l'interior: cada sala és una escena en perspectiva (tools/nau.js → js/data/ship-art.js); les portes porten d'una a l'altra
 let tdShipRoom = "control";
-const TD_SHIP_BTN = { pc: "💻 Informàtica", bag: "🎒 Forestal", cat: "🐈 La gata", exit: "🪐 Mapa", lock: "🔒 Tancada", plant: null, case: null };
+const TD_SHIP_BTN = { "sala:abi": "🟣 Estació del Silenci", "sala:abf": "🟢 Cúpula de kelp", pc: "💻 Informàtica", bag: "🎒 Forestal", cat: "🐈 La gata", exit: "🪐 Mapa", lock: "🔒 Tancada", plant: null, case: null };
 function tdOpenShip(roomId = "control") {
   $("space").hidden = true; cancelAnimationFrame(tdSpaceRaf); document.body.classList.remove("space-open");
   $("ship").hidden = false;
   document.body.classList.add("ship-open");
   tdShipGo(roomId);
 }
+// «abisme» és el vestíbul del planeta de l'Abisme (tools/sala-abisme.js): es pinta igual que una sala de la nau
+const tdShipArt = id => id === "abisme" ? TD_ABYSS_HALL_ART : SHIP_ART.rooms[id];
 function tdShipGo(roomId) {
-  const R = SHIP_ART.rooms[roomId];
+  const R = tdShipArt(roomId);
   if (!R) return;
   tdShipRoom = roomId;
   setPlace("nau:" + roomId);
-  $("ship-title").textContent = `🚀 La nau · ${R.name}`;
+  $("ship-title").textContent = roomId === "abisme" ? `🌊 L'Abisme · Vestíbul` : `🚀 La nau · ${R.name}`;
   const hits = [];
   // sala de trofeus: a cada vitrina, el Cor d'aquell planeta, si ja l'has salvat (entre el pedestal i el vidre)
   const item = k => { const pl = TD_PLANETS[k].id; if (!tdHeartHave(pl)) return ""; const [x, y, w] = R.slots[k];
@@ -43,11 +45,11 @@ function tdShipGo(roomId) {
     hits.push(`<rect class="hub-hit${l.spot === "lock" ? " locked" : ""}" data-shipspot="${l.spot}" data-art="${i}" tabindex="0" role="button" aria-label="${l.title}" x="${x}" y="${y}" width="${w}" height="${h}" fill="transparent"><title>${l.title}</title></rect>`);
     return `<g class="hub-art" id="ship-art-${i}">${l.svg}${after}</g>`;
   }).join("");
-  $("ship-scene").innerHTML = `<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet" aria-label="${R.name}"><defs>${SHIP_ART.defs}</defs>${layers}${hits.join("")}</svg>`;
+  $("ship-scene").innerHTML = `<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet" aria-label="${R.name}"><defs>${SHIP_ART.defs}${R.defs || ""}</defs>${layers}${hits.join("")}</svg>`;
   $("ship-info").hidden = true;
   $("ship-scene").classList.remove("sh-in"); void $("ship-scene").offsetWidth; $("ship-scene").classList.add("sh-in"); // entrar per la porta
   // al mòbil: els mateixos punts, en botons
-  $("ship-actions").innerHTML = R.layers.filter(l => l.spot && TD_SHIP_BTN[l.spot.split(":")[0]] !== null).map(l => `<button data-shipspot="${l.spot}">${l.spot.startsWith("go:") ? `🚪<span>${SHIP_ART.rooms[l.spot.slice(3)].name}</span>` : TD_SHIP_BTN[l.spot].replace(" ", "<span>") + "</span>"}</button>`).join("");
+  $("ship-actions").innerHTML = R.layers.filter(l => l.spot && TD_SHIP_BTN[l.spot.split(":")[0]] !== null).map(l => `<button data-shipspot="${l.spot}">${l.spot.startsWith("go:") ? (roomId === "abisme" ? `⬆️<span>La nau</span>` : `🚪<span>${SHIP_ART.rooms[l.spot.slice(3)].name}</span>`) : TD_SHIP_BTN[l.spot].replace(" ", "<span>") + "</span>"}</button>`).join("");
 }
 function tdCloseShip(toMap = true) {
   $("ship").hidden = true;
@@ -59,6 +61,7 @@ function tdShipSpot(id) {
   // a l'acte 2, l'ordinador i la motxilla porten a les sales de l'Abisme (les de la Terra, des de l'habitació)
   else if (id === "pc") { tdFromShip = true; tdCloseShip(false); tdOpenLobby(tdA2Home() ? "abi" : "informatic"); }
   else if (id === "bag") { tdFromShip = true; tdCloseShip(false); tdOpenLobby(tdA2Home() ? "abf" : "forestal"); }
+  else if (id.startsWith("sala:")) { tdFromShip = true; tdCloseShip(false); tdOpenLobby(id.slice(5)); } // les portes del vestíbul de l'Abisme
   else if (id.startsWith("plant:")) tdShipInfo(SHIP_PLANTS[id.slice(6)]);
   else if (id.startsWith("case:")) { const p = TD_PLANETS.find(x => x.id === id.slice(5));
     tdShipInfo(tdHeartHave(p.id) ? TD_HEARTS[p.id] : { name: "Vitrina buida", sci: p.hidden ? "???" : p.name, text: ["Quan salves este planeta, ací guardaràs el seu Cor."] }); }
