@@ -89,7 +89,8 @@ function tdbBank() {
 // Com comença l'onada: per a repetir-la si es perd (i, després de cada múltiple de 10, per a poder-hi tornar)
 function tdbSnap() {
   const run = tdRun(tdb.world.id), snap = { wave: tdb.wave, mana: Math.floor(tdb.mana),
-    towers: Object.values(tdb.towers).map(t => [t.slot, t.id, t.up, t.spent]), ...(tdb.dbl ? { dbl: true } : {}), ...(tdb.up5 ? { up5: true } : {}), ...(tdb.nolim ? { nolim: true } : {}), ...((tdb.world.base || tdb.world).layouts ? { layout: tdb.world.layoutI || 0 } : {}) };
+    towers: Object.values(tdb.towers).map(t => [t.slot, t.id, t.up, t.spent]), ...(tdb.dbl ? { dbl: true } : {}), ...(tdb.up5 ? { up5: true } : {}), ...(tdb.nolim ? { nolim: true } : {}), ...((tdb.world.base || tdb.world).layouts ? { layout: tdb.world.layoutI || 0 } : {}),
+    dmg: Object.fromEntries(Object.entries(tdb.dmg || {}).map(([k, v]) => [k, Math.round(v)])) };
   run.run = { ...(run.run || {}), snap, speed: tdb.speed };
   if (tdb.wave > 1 && (tdb.wave - 1) % 10 === 0) run.run.tens = snap;
   td.idle = { world: tdb.world.id, at: Date.now() };
@@ -108,6 +109,7 @@ function tdbRestore(snap) {
   tdb.paths = tdbWorldPaths(tdb.world).map(tdbPath);
   tdb.wave = snap.wave - 1;
   tdb.mana = snap.mana;
+  tdb.dmg = { ...(snap.dmg || {}) };
   tdb.dbl = !!snap.dbl;
   tdb.nolim = !!snap.nolim;
   tdb.up5 = !!snap.up5;
@@ -181,7 +183,7 @@ function tdOpenBattle(worldId = 1, background = false) {
     lives: TD_BATTLE.lives + 3 * td.upgrades.vida, mana: TD_BATTLE.startMana + (world.mana || 0) + 20 * td.upgrades.mana,
     saber: 0, kills: 0, enemies: [], towers: {}, projs: [], selected: null, selectedTower: null,
     speed: 1, over: false, time: 0, rushT: 0, uid: 0, artifactsWon: [], bossesSeen: new Set(),
-    god: false, lines: [], pulses: [], zones: [], idle: tdIdleWorld(world), bank: 0,
+    god: false, lines: [], pulses: [], zones: [], idle: tdIdleWorld(world), bank: 0, dmg: {},
   };
   const run = tdb.idle && tdRun(world.id).run;
   if (run?.snap) { tdb.speed = tdbSpeeds().includes(run.speed) ? run.speed : 1; tdbRestore(run.snap); }
@@ -204,6 +206,7 @@ function tdbShow() {
   tdbSpeedBtn();
   $("tdb-end").hidden = !(tdb.over && tdb.won);
   if ($("tdb-bestiary")) $("tdb-bestiary").hidden = true;
+  if ($("tdb-statsbox")) $("tdb-statsbox").hidden = true;
 }
 // Eixir del combat: als mons de 100 onades continua en segon pla (el portal de la sala el deixa veure)
 function tdCloseBattle(toLobby = true) {
@@ -810,6 +813,7 @@ function tdbDamage(e, amount, src = null, big = false, tick = 0) { // tick: sego
   const k = el2 ? (tdElemMult(e.def, elem) + tdElemMult(e.def, el2)) / 2 : tdElemMult(e.def, elem);
   const color = el2 ? tdbDualFill(elem, el2) : TD_ELEMENTS[elem]?.color || "#fff";
   amount *= (1 + e.vuln) * (1 + (e.mark || 0) + (e.skyT > 0 ? e.sky : 0)) * k * (e.def.boss || e.def.giant ? 1 + tdArtBonus("bossDmg") : 1); // l'orbe abissal: més dany a caps i gegants
+  if (src && typeof src === "object" && TD_DEFENDERS[src.id]) (tdb.dmg ||= {})[src.id] = (tdb.dmg[src.id] || 0) + Math.min(amount, e.hp); // per a l'estadística
   e.hp -= amount;
   const [x, y] = tdbS(...tdbPos(e)), cls = k > 1 ? "weak" : k < 1 ? "strong" : "";
   if (tick) { // dany continu (verí, foc): el número es mostra junt cada mig segon, no a cada fotograma
@@ -2562,6 +2566,7 @@ function tdbRender() {
   tdbHud();
 }
 function tdbHud() {
+  if ($("tdb-statsbox") && !$("tdb-statsbox").hidden && tdb.time - (tdb.statsAt || 0) >= 1) { tdb.statsAt = tdb.time; tdbStats(false); }
   $("tdb-world").textContent = `${tdWorldNum(tdb.world)}. ${tdb.world.name}`;
   $("tdb-wave").textContent = `${Math.max(1, tdb.wave)} / ${tdbWaveCount()}`;
   const bank = $("tdb-bank"), lost = $("tdb-lost");
@@ -2718,7 +2723,26 @@ function tdbBestiary() {
     }).join("")}</div></div>`;
   box.hidden = false;
 }
+// Estadística: quant de dany ha fet cada criatura en aquest món (des que el vas començar; es guarda amb l'onada)
+function tdbStats(toggle = true) {
+  const box = $("tdb-statsbox");
+  if (toggle && !box.hidden) { box.hidden = true; return; }
+  const rows = Object.entries(tdb.dmg || {}).filter(([id, v]) => TD_DEFENDERS[id] && v > 0).sort((a, b) => b[1] - a[1]);
+  const total = rows.reduce((a, [, v]) => a + v, 0) || 1, top = rows[0]?.[1] || 1;
+  const placed = id => Object.values(tdb.towers).filter(t => t.id === id).length;
+  box.innerHTML = `<div class="td-card tdb-best-card tdb-stats-card" role="dialog" aria-label="Dany per criatura"><button class="small secondary hub-card-close" data-best="close" aria-label="Tancar">✕</button>
+    <h2>📊 Dany en ${(tdb.world.base || tdb.world).name}</h2><p class="muted">Tot el dany que ha fet cada criatura des que vas començar el món (onada ${Math.max(1, tdb.wave)}).</p>
+    ${rows.length ? `<ol class="tdb-stats-list">${rows.map(([id, v], i) => { const d = TD_DEFENDERS[id];
+      return `<li class="rar-${d.rar}"><span class="tdb-stats-pos">${i + 1}</span><span class="tdb-stats-art">${tdCreatureSvg(id)}</span>
+        <span class="tdb-stats-main"><span class="tdb-stats-name"><strong>${d.name}</strong>${placed(id) > 1 ? ` <span class="muted">×${placed(id)}</span>` : ""}</span>
+        <span class="tdb-stats-bar"><i style="width:${(v / top * 100).toFixed(1)}%"></i></span></span>
+        <span class="tdb-stats-num"><strong>${fmtNum(Math.round(v))}</strong><span class="muted">${Math.round(v / total * 100)} %</span></span></li>`; }).join("")}</ol>`
+      : `<p class="muted">Encara cap criatura ha fet dany.</p>`}</div>`;
+  box.hidden = false;
+}
 function initTdBattle() {
+  $("tdb-statsbox").addEventListener("click", ev => { if (ev.target === ev.currentTarget || ev.target.closest('[data-best="close"]')) $("tdb-statsbox").hidden = true; });
+  $("tdb-stats").addEventListener("click", () => tdbStats());
   $("tdb-bestiary").addEventListener("click", ev => { if (ev.target === ev.currentTarget || ev.target.closest('[data-best="close"]')) $("tdb-bestiary").hidden = true; });
   $("tdb-svg").addEventListener("click", tdbClickMap);
   $("tdb-deck").addEventListener("click", ev => {

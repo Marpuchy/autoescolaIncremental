@@ -1603,3 +1603,19 @@ body.tdb-away .tdb-slide, body.tdb-away .tdb-wind, body.tdb-away .tdb-grass { an
 @keyframes td-front-flick { from { transform: scaleY(0.85) scaleX(1.05); } to { transform: scaleY(1.15) scaleX(0.92); } }
 .tdb-ember { pointer-events: none; opacity: 0; animation: td-ember 1.4s ease-out; }
 @keyframes td-ember { from { opacity: 0.45; } to { opacity: 0; } }
+/* Estadística de dany del món (com el bestiari, en una llista amb barres) */
+#tdb-statsbox { position: absolute; inset: 0; z-index: 6; display: grid; place-items: center; background: rgba(5, 7, 12, 0.6); padding: 12px; }
+#tdb-statsbox[hidden] { display: none; }
+.tdb-stats-card { max-width: 560px; }
+.tdb-stats-card > p { margin: -4px 0 10px; font-size: 0.8rem; }
+.tdb-stats-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.tdb-stats-list li { display: grid; grid-template-columns: 1.6em 44px 1fr auto; gap: 8px; align-items: center; padding: 6px 8px; border-radius: 10px; background: #141826; border: 1px solid #2c3350; }
+.tdb-stats-pos { color: #aab3c0; font-weight: 700; text-align: center; }
+.tdb-stats-list li:first-child .tdb-stats-pos { color: #ffd27a; }
+.tdb-stats-art svg { width: 44px; height: 44px; display: block; }
+.tdb-stats-main { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.tdb-stats-name { font-size: 0.85rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tdb-stats-bar { height: 8px; border-radius: 4px; background: #222a40; overflow: hidden; }
+.tdb-stats-bar i { display: block; height: 100%; border-radius: 4px; background: linear-gradient(90deg, #7a5cff, #ffd27a); transition: width 0.4s ease; }
+.tdb-stats-num { display: flex; flex-direction: column; align-items: flex-end; font-size: 0.82rem; line-height: 1.2; }
+.tdb-stats-num .muted { font-size: 0.72rem; }

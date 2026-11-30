@@ -46,6 +46,8 @@ Detalle de la parte de estudio (tower defense gacha). El resumen y las reglas qu
 
 ## Combate
 
+- **Estadística de daño** (botón 📊 de la barra, `tdbStats`, `#tdb-statsbox`): ranking del daño de cada criatura desde que empezaste el mundo, con barra, número y %. Se suma en `tdbDamage` (`tdb.dmg[id]`, solo lo que de verdad quita), se guarda en la foto de cada oleada (`snap.dmg`, limpiada en `okSnap`) y se refresca cada segundo mientras está abierta.
+
 - Vida que quitan al cristal: `lives` de la distracción (las normales, además, × (1 + oleada/50): ×3 en la 100, `TD_LIVES_WAVE`; jefes y gigantes no) × `tdLivesMult` (`TD_LIVES_WORLD` por mundo: 1, 2,25, 4,5, 6,75, 9, 11,25; desde el 30/11), redondeado y como mínimo 1.
 
 - Fuera de los mundos de 100 oleadas, un jefe que llega al cristal lo rompe (`tdbShatter`); en los de 100, jefes y gigantes quitan 10 vidas (`TD_IDLE.bossLives`).
