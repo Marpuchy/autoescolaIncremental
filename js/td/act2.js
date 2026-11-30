@@ -21,6 +21,7 @@ function tdCleanA2(a) {
   return out;
 }
 const tdA2Carry = (mode = tdA2Room()) => td.a2?.taken?.terra?.[mode] || null;
+const tdA2Abyss = () => tdA2Room() === "forestal" ? "abf" : "abi"; // la sala de l'Abisme de qui juga
 const tdA2Home = () => tdA2Open() && !!td.a2.arrived[tdA2Room()]; // ja vivim a la nau
 
 // Tornar «a casa» des d'una sala d'estudi o del mapa: a la nau si s'hi viu (o si s'hi ha entrat), si no a l'habitació
@@ -146,7 +147,7 @@ function initTdSpace() {
       tdSave();
       toast(`🚀 Eixim de la Terra amb ${TD_DEFENDERS[tdSpacePick].name}. Mira el correu: el diari de bord.`, "good");
       tdSpaceSel = "abisme"; tdRenderSpace();
-    } else if (act === "enter") toast("🛠 La sala de l'Abisme encara s'està construint", "");
+    } else if (act === "enter") { $("space").hidden = true; document.body.classList.remove("space-open"); cancelAnimationFrame(tdSpaceRaf); tdFromShip = true; tdOpenLobby(tdA2Abyss()); }
   });
   $("space").addEventListener("keydown", ev => {
     if ((ev.key === "Enter" || ev.key === " ") && ev.target.closest("[data-ship]")) { ev.preventDefault(); tdOpenShip(); return; }

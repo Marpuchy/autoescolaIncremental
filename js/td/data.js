@@ -27,10 +27,14 @@ const TD_SUBJECTS = {
   cns: { name: "Conservació", short: "Conservació", icon: "🦋", mode: "forestal",
          classes: ["Gestió de la conservació del medi natural"] },
 };
-const tdFieldsOf = mode => Object.keys(TD_SUBJECTS).filter(s => TD_SUBJECTS[s].mode === mode);
+// Sales de l'acte 2 (docs/acte2.md): l'Abisme d'Informàtica (abi) i el de Forestal (abf). Fan servir els mateixos camps
+// (i els mateixos pergamins) que la seua sala base, però tenen les seues criatures, el seu equip i els seus mons
+const TD_MODE_BASE = { abi: "informatic", abf: "forestal" };
+const tdBase = m => TD_MODE_BASE[m] || m;
+const tdFieldsOf = mode => Object.keys(TD_SUBJECTS).filter(s => TD_SUBJECTS[s].mode === tdBase(mode));
 // Temps que tarda a tornar a créixer la peça que llança una criatura (regrow a la seua fitxa; per defecte 0,7 s)
 const tdRegrowTime = id => TD_DEFENDERS[id].regrow || 0.7;
-const tdModeOf = id => TD_SUBJECTS[TD_DEFENDERS[id].subj].mode;
+const tdModeOf = id => TD_DEFENDERS[id].mode || TD_SUBJECTS[TD_DEFENDERS[id].subj].mode;
 
 // Punts d'estrella (espores al bosc): els dona una tirada quan el camp no té criatura d'aquella raresa (no tots tenen
 // les cinc) i, a vegades (TD_POINT_SWAP), una tirada per davall de llegendari en lloc de la còpia. Quants: TD_POINT_GAIN.
@@ -83,7 +87,7 @@ const TD_UP5_COST = 5000;
 // 15.000, sense límit de criatures iguals en aquell món ni de millores ◆ (tdb.nolim, en el snapshot)
 const TD_NOLIMIT_COST = 15000;
 // Has passat l'onada 100 del món n de la sala? (els del bosc són els mateixos números + 100)
-const tdClearedIn = (mode, n) => (td.worlds?.[(mode === "forestal" ? 100 : 0) + n]?.clears || 0) > 0;
+const tdClearedIn = (mode, n) => (td.worlds?.[({ informatic: 0, forestal: 100, abi: 200, abf: 300 }[mode] || 0) + n]?.clears || 0) > 0;
 const tdNoLimitOpen = mode => tdClearedIn(mode, 5);
 const TD_PITY = { epic: 30, llegendari: 50, mitic: 200 }; // garantia per camp: èpic a la tirada 30, llegendari a la 50, mític a la 200
 // Còpies totals per a cada estrela (★1 en traure-la; ★5 amb 11 còpies). Les que sobren es tornen saber.
@@ -307,6 +311,25 @@ const TD_ENEMIES = {
   rumor:          { name: "Rumor", hp: 70, speed: 44, lives: 2, mana: 6, saber: 3, size: 80, rumor: { radius: 150, mult: 1.4 },
                     lore: "«Diuen que l'examen serà molt més difícil». Ningú sap d'on ve, però tothom s'afanya quan el sent: mentre corre, totes les del voltant van més de pressa.",
                     desc: "Mentre viu, les distraccions que té a prop (150) van un 40 % més ràpid." },
+  // Acte 2 · Abisme, món 1 (Corrents). Informàtica: el Silenci; Forestal: la Marea Negra (enemics propis, no disfresses)
+  interf:         { name: "Interferència", hp: 40, speed: 92, lives: 1, mana: 5, saber: 2, size: 76, flicker: { dur: 0.5 },
+                    lore: "Un peix fet de soroll estàtic. Viu als cables submarins i es menja el senyal: on passa, les pantalles fan neu.",
+                    desc: "Quan rep un colp, parpelleja: durant mig segon no se li pot tornar a fer mal." },
+  bossa:          { name: "Bossa de plàstic", hp: 44, speed: 72, lives: 1, mana: 5, saber: 2, size: 80, drift: { mult: 2 },
+                    lore: "Sura com una medusa i les tortugues se la mengen per error. La Marea Negra n'escampa milers.",
+                    desc: "Es deixa dur per les corrents: l'efecte de les corrents li fa el doble (a favor, molt més ràpida)." },
+  cabletrencat:   { name: "El Cable trencat", hp: 2600, speed: 24, lives: 15, mana: 110, saber: 90, size: 150, boss: true, spark: { every: 4, radius: 180, dur: 1 },
+                    lore: "Un cable submarí partit que s'arrossega pel fons traient espurnes. Per ell ja no passa cap missatge: només el Silenci.",
+                    desc: "Cada 4 s trau espurnes: les criatures de prop (180) es queden parades 1 s." },
+  murena:         { name: "La Murena del Silenci", hp: 3200, speed: 30, lives: 20, mana: 120, saber: 100, size: 160, boss: true, dive: { at: 0.5, jump: 360 },
+                    lore: "Viu a les escletxes de la fosa i ix d'on menys t'ho esperes. Diuen que es va menjar el primer cable que va arribar a l'Abisme.",
+                    desc: "Quan perd la meitat de la vida, s'amaga a l'escletxa i ix de colp molt més avant (360)." },
+  tacaoli:        { name: "La Taca d'oli", hp: 2600, speed: 22, lives: 15, mana: 110, saber: 90, size: 150, boss: true, oil: { every: 1.2, dur: 6, mult: 1.3, radius: 60 },
+                    lore: "Una taca de petroli que s'arrossega per l'aigua com si fora viva. Per on passa, ho deixa tot negre i relliscós.",
+                    desc: "Va deixant oli pel camí: les distraccions que hi passen van un 30 % més ràpid durant 6 s." },
+  xarxafantasma:  { name: "La Xarxa fantasma", hp: 3200, speed: 26, lives: 20, mana: 120, saber: 100, size: 160, boss: true, net: { every: 7, dur: 5, radius: 240 },
+                    lore: "Una xarxa de pesca perduda que continua pescant sola. Fa anys que ningú la tira, però no para d'atrapar.",
+                    desc: "Cada 7 s llança la xarxa damunt de la criatura més pròxima (240): no dispara durant 5 s." },
   tribunal:       { name: "El Tribunal", hp: 1300, speed: 24, lives: 15, mana: 120, saber: 100, size: 120, boss: true, trio: ["electric", "foc", "natura"],
                     lore: "President, secretari i vocal. Cada un pregunta d'una cosa diferent: si només t'has preparat una part, n'hi ha dos que no et creuen. Arriben junts i no se'n va cap fins que no els convences a tots.",
                     desc: "Ix en tres, cada un feble a un element diferent (la icona de damunt). Fan falta criatures de tres elements." },
@@ -365,6 +388,12 @@ const TD_ENEMY_ELEMENTS = {
   spam:           { weak: "natura", strong: "electric", why: "Desconnectar i eixir a l'aire lliure buida la safata; amb més corrent, en canvi, n'entren més." },
   forkbomb:       { weak: "buit", strong: "arca", why: "Un procés que no fa res (el buit) el deixa sense res a copiar; la màgia només li dona més memòria." },
   rumor:          { weak: "arca", strong: "electric", why: "Un encanteri de veritat el desfà; per més corrent que hi passe (més missatges), més s'escampa." },
+  interf:         { weak: "natura", strong: "electric", why: "El soroll elèctric no li fa res (n'està fet); la vida de veritat, en canvi, l'apaga." },
+  bossa:          { weak: "foc", strong: "fisic", why: "El plàstic es fon amb el foc; els colps, en canvi, només el fan voleiar." },
+  cabletrencat:   { weak: "natura", strong: "electric", why: "Les algues el cobrixen i l'apaguen; la corrent elèctrica, al contrari, el desperta." },
+  murena:         { weak: "arca", strong: "fisic", why: "Un encanteri la fa eixir de l'escletxa; a colps, s'hi amaga més." },
+  tacaoli:        { weak: "natura", strong: "foc", why: "Hi ha bacteris que es mengen el petroli; el foc només l'escampa." },
+  xarxafantasma:  { weak: "foc", strong: "natura", why: "El niló es fon; entre les algues, s'enreda encara més." },
   tribunal:       { why: "Són tres: cada un és feble a un element diferent (elèctric, foc i natura), el que du damunt del cap, i fort contra un altre." },
   diumenge:       { weak: "arca", strong: "natura", why: "Un encanteri de concentració l'escurça; ni eixir a passejar el salva." },
 };
@@ -433,7 +462,7 @@ const TD_EQUIP_SLOTS_AXO = [
   { id: "ma",        icon: "✋", name: "Mà" },
   { id: "pell",      icon: "🎨", name: "Pell" },
 ];
-const tdEquipSlots = () => typeof tdRoom !== "undefined" && tdRoom === "forestal" ? TD_EQUIP_SLOTS : TD_EQUIP_SLOTS_AXO;
+const tdEquipSlots = () => typeof tdRoom !== "undefined" && tdBase(tdRoom) === "forestal" ? TD_EQUIP_SLOTS : TD_EQUIP_SLOTS_AXO;
 const tdArtSlot = id => TD_ARTIFACTS[id]?.slot;
 
 // Millores del cristall (es paguen amb saber)
@@ -537,7 +566,7 @@ const TD_FOREST_ENEMIES = {
   diumenge:       { look: "Llop de la lluna",
                     lore: "Ix quan es fa fosc el diumenge i udola a la lluna: els deures que no has fet, l'examen de dilluns… Quan udola, tot el bosc arranca a córrer." },
 };
-const tdEnemy = id => (typeof tdRoom !== "undefined" && tdRoom === "forestal" && TD_FOREST_ENEMIES[id]) ? { ...TD_ENEMIES[id], ...TD_FOREST_ENEMIES[id] } : TD_ENEMIES[id];
+const tdEnemy = id => (typeof tdRoom !== "undefined" && tdBase(tdRoom) === "forestal" && TD_FOREST_ENEMIES[id]) ? { ...TD_ENEMIES[id], ...TD_FOREST_ENEMIES[id] } : TD_ENEMIES[id];
 
 const TD_WORLDS = [
   {
@@ -692,6 +721,32 @@ TD_WORLDS.push(
   { ...TD_WORLDS[4], id: 105, mode: "forestal", name: "El Cor del Bosc", needs: 104, hp: 2.2, heart: true }, // la mateixa espiral cap al cor de l'arbre més vell, entre arrels que brillen
   { ...TD_WORLDS[5], id: 106, mode: "forestal", name: "Les Dunes", needs: 105, hp: 2.4, dunes: true }, // els mateixos dos traçats, entre dunes que el vent mou
 );
+// ---- Acte 2 · Abisme, món 1: Corrents (201 Informàtica, 301 Forestal). currents: [d0, d1, k] trams del camí on les
+// distraccions van k vegades més ràpid (k > 1, a favor) o més lentes (k < 1, en contra); es veuen fletxes a l'aigua
+TD_WORLDS.push(
+  { id: 201, mode: "abi", name: "Corrents del Silenci", layout: "Corrents", hp: 1, mana: 0, abyss: true,
+    path: [[-60, 150], [1300, 150], [1300, 430], [300, 430], [300, 710], [1460, 710]],
+    currents: [[120, 900, 1.6], [1500, 2400, 0.55], [2900, 3700, 1.6]],
+    slots: [[420, 290], [720, 290], [1020, 290], [1450, 290], [160, 570], [600, 570], [900, 570], [1200, 570], [760, 840], [1120, 840]],
+    crystal: [1500, 710], student: [110, 790],
+    ext: { pre: [[-360, 960], [-160, 960], [-160, 150]], slots: [[-290, 330], [-290, 690], [-40, 300], [-40, 560]], view: [-400, -100, 2020, 1136] },
+    waves: [
+      [["interf", 8, 0.9]],
+      [["interf", 10, 0.8], ["procrastinacio", 2, 2.2]],
+      [["interf", 8, 0.7], ["scroll", 4, 1.4]],
+      [["notificacio", 10, 0.6], ["interf", 6, 0.8]],
+      [["interf", 8, 0.8], ["cabletrencat", 1, 1], ["procrastinacio", 3, 2]],
+      [["scroll", 8, 1], ["interf", 8, 0.7]],
+      [["procrastinacio", 5, 1.6], ["interf", 12, 0.5]],
+      [["interf", 10, 0.6], ["scroll", 6, 0.9], ["procrastinacio", 4, 1.6]],
+      [["notificacio", 14, 0.4], ["interf", 10, 0.6], ["procrastinacio", 6, 1.4]],
+      [["interf", 14, 0.5], ["murena", 1, 1], ["scroll", 6, 1], ["procrastinacio", 5, 1.5]],
+    ],
+  },
+);
+TD_WORLDS.push({ ...TD_WORLDS.find(w => w.id === 201), id: 301, mode: "abf", name: "Corrents de la Marea Negra",
+  waves: TD_WORLDS.find(w => w.id === 201).waves.map(w => w.map(([t, n, g]) => [{ interf: "bossa", cabletrencat: "tacaoli", murena: "xarxafantasma" }[t] || t, n, g])) });
+
 // Un món s'obri quan s'ha superat el d'abans (needs)
 // Un món s'obri quan el d'abans arriba a l'onada 50 (o, de les partides d'abans de les 100 onades, si ja l'havies superat)
 const tdWorldShut = w => !!w.needs && !(typeof td !== "undefined" && (td.worlds?.[w.needs]?.clears > 0 || td.worlds?.[w.needs]?.best >= TD_IDLE.openAt));

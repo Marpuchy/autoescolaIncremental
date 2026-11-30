@@ -210,7 +210,9 @@ const tdLoansFor = mode => mode === tdLoanRoom() ? tdLoans().map(l => l.def).fil
 const tdLoanFor = mode => tdLoansFor(mode)[0] || null;
 const tdLoanRoom = () => (typeof cloudWho === "function" && cloudWho() === "parella" ? "forestal" : "informatic");
 // Les criatures que es poden posar en un combat: l'equip de la carrera i, si n'hi ha, la prestada
-const tdDeck = mode => { const t = tdTeam(mode); return [...t, ...tdLoansFor(mode).filter(l => !t.includes(l))]; };
+const tdDeck = mode => { const t = tdTeam(mode);
+  if (TD_MODE_BASE[mode]) { const c = typeof tdA2Carry === "function" ? tdA2Carry(tdBase(mode)) : null; return c ? [c, ...t.filter(x => x !== c)] : t; } // l'Abisme: la Matrícula ferida, sempre
+  return [...t, ...tdLoansFor(mode).filter(l => !t.includes(l))]; };
 
 // L'equip es guarda tot junt, però cada carrera porta les seues 6 criatures (7 quan has passat l'onada 100 del seu món 6)
 const TD_TEAM_SIZE = 6;
@@ -219,7 +221,7 @@ const tdTeam = mode => td.team.filter(id => tdModeOf(id) === mode);
 // Primera vegada en una sala: les dues criatures comunes de la carrera i 5 pergamins de cada camp
 function tdStartRoom(mode) {
   const fields = tdFieldsOf(mode);
-  if (Object.keys(td.owned).some(id => fields.includes(TD_DEFENDERS[id].subj))) return false;
+  if (Object.keys(td.owned).some(id => fields.includes(TD_DEFENDERS[id].subj) && tdModeOf(id) === mode)) return false;
   for (const f of fields) {
     td.pergamins[f] = (td.pergamins[f] || 0) + 5;
     const c = tdPool(f, "comu")[0];
@@ -247,7 +249,7 @@ function tdStars(id) {
 // Còpies que ja no serveixen (les de les criatures que s'han fusionat): es tornen punts d'estrella (espores al bosc),
 // tants com el valor de la seua raresa per còpia
 function tdCopiesToPoints(id, n) {
-  const mode = tdModeOf(id), pts = Math.max(0, n | 0) * TD_RARITIES[TD_DEFENDERS[id].rar].value;
+  const mode = tdBase(tdModeOf(id)), pts = Math.max(0, n | 0) * TD_RARITIES[TD_DEFENDERS[id].rar].value; // (l'Abisme fa servir els punts de la seua sala base)
   if (pts) td.stelles[mode] = (td.stelles[mode] || 0) + pts;
   return pts;
 }
@@ -282,8 +284,10 @@ function tdStats(id, up = 0) {
   const stars = loan ? loan.stars : Math.max(1, tdStars(id));
   // cada nivell +7 % de dany i cada estrela +15 % (+5 % de velocitat): a Nv25 ★5, uns 3,9 × el dany de Nv1 ★1
   const dmgMult = (1 + 0.07 * (o.level - 1)) * (1 + 0.15 * (stars - 1)) * tdUpMult(up) * (1 + tdArtBonus("dmg"));
+  // la Matrícula ferida de l'acte 2: a l'Abisme fa la meitat de mal (i no té especial: tdbSpecial)
+  const wounded = typeof tdb !== "undefined" && tdb?.world && TD_MODE_BASE[tdb.world.mode] && typeof tdA2Carry === "function" && id === tdA2Carry(tdBase(tdb.world.mode));
   return {
-    dmg: d.dmg * dmgMult,
+    dmg: d.dmg * dmgMult * (wounded ? 0.5 : 1),
     rate: d.rate * (1 + 0.05 * (stars - 1)) * (1 + tdArtBonus("rate")),
     range: d.range * (1 + tdArtBonus("range")),
     ability: tdAbility(stars, o.level), // ★3, ★5 i els nivells 10 i 20 milloren l'habilitat (durades, zones, objectius)
@@ -314,7 +318,9 @@ function tdRollRarity(subj) {
   return rar;
 }
 function tdPool(subj, rar) {
-  return Object.keys(TD_DEFENDERS).filter(id => TD_DEFENDERS[id].subj === subj && TD_DEFENDERS[id].rar === rar);
+  // (només les de la sala on s'està: l'Abisme té les seues)
+  const room = typeof tdRoom !== "undefined" ? tdRoom : null;
+  return Object.keys(TD_DEFENDERS).filter(id => TD_DEFENDERS[id].subj === subj && TD_DEFENDERS[id].rar === rar && (!room || tdModeOf(id) === room));
 }
 // Dona una còpia d'una criatura. Torna què ha passat (nova, puja d'estrela, saber per les sobrants)
 function tdGrant(id) {
@@ -387,7 +393,7 @@ function tdForge(k) {
   return td.owned[k];
 }
 function tdBuyCopy(id) {
-  const mode = tdModeOf(id), price = tdCopyPrice(id);
+  const mode = tdBase(tdModeOf(id)), price = tdCopyPrice(id);
   if (!tdCanBuyCopy(id) || (td.stelles[mode] || 0) < price) return null;
   td.stelles[mode] -= price;
   const r = tdGrant(id);

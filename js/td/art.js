@@ -308,6 +308,47 @@ const TD_ART = {
 // viewBox 0 0 100 100, base a y ≈ 96
 const TD_ENEMY_GLOW = { rumor: "#ff9ad8", tribunal: "#ffd27a", spam: "#b8ff4a", forkbomb: "#ff7a2f", videojoc: "#7a5cff", ransomware: "#ff3b4e", reels: "#ff5ab0", deadline: "#ff8a3a", notificacio: "#ffb347", procrastinacio: "#c7a4ff", son: "#7fb8ff", scroll: "#ff8a6a", meme: "#ffd23f", series: "#ff5a4a", diumenge: "#7fb8ff" };
 const TD_ENEMY_ART = {
+  // ---- Abisme (acte 2), món 1. De perfil miren a l'esquerra
+  // Interferència: un peix fet de soroll estàtic (ratlles grises que tremolen) amb el contorn de senyal elèctric
+  interf: `<ellipse cx="50" cy="96" rx="26" ry="3.5" fill="#bfe4ff" opacity="0.2"/>
+    <path d="M18 52 Q40 26 70 44 L88 30 L84 52 L88 74 L70 60 Q40 78 18 52 Z" fill="#1a1e28"/>
+    <g class="legs-a">${[36, 42, 48, 54, 60, 66].map((y, i) => `<path d="M${24 + (i % 2) * 6} ${y} H${64 - (i % 3) * 4}" stroke="${["#aab3c0", "#e6e6e6", "#6b7480"][i % 3]}" stroke-width="2.4" stroke-dasharray="${3 + i % 3} ${2 + (i % 2) * 2}"/>`).join("")}</g>
+    ${tube("M18 52 Q40 26 70 44 L88 30 L84 52 L88 74 L70 60 Q40 78 18 52 Z", "#7fd1ff", 2.6)}<circle cx="28" cy="48" r="3.4" fill="#7fd1ff"/>`,
+  // Bossa de plàstic: sura com una medusa; les nanses a dalt i tires de plàstic penjant
+  bossa: `<ellipse cx="50" cy="96" rx="24" ry="3.5" fill="#fff" opacity="0.15"/>
+    <g class="legs-a"><path d="M30 58 Q26 72 32 86 M42 60 Q40 76 46 90 M56 60 Q60 76 54 88 M68 58 Q74 70 68 84" stroke="#e8eef6" stroke-width="3" fill="none" opacity="0.7" stroke-linecap="round"/></g>
+    <path d="M26 58 Q22 30 36 22 H64 Q78 30 74 58 Q50 66 26 58 Z" fill="#eef4fb" opacity="0.75" stroke="#c8d4e2" stroke-width="2"/>
+    <path d="M36 22 Q34 8 44 10 Q48 16 46 24 M64 22 Q66 8 56 10 Q52 16 54 24" stroke="#c8d4e2" stroke-width="3" fill="none"/>
+    <path d="M34 30 Q40 44 36 54 M60 30 Q56 44 62 54" stroke="#fff" stroke-width="2" opacity="0.7" fill="none"/>`,
+  // El Cable trencat: un tram de cable submarí gruixut que s'arrossega; el cap partit treu espurnes i fils de coure
+  cabletrencat: `<ellipse cx="50" cy="96" rx="40" ry="4" fill="#ffe27a" opacity="0.18"/>
+    <path d="M92 70 C78 92 60 60 44 76 C32 88 22 78 20 64" stroke="#1a1e28" stroke-width="20" fill="none" stroke-linecap="round"/>
+    <path d="M92 70 C78 92 60 60 44 76 C32 88 22 78 20 64" stroke="#3a4250" stroke-width="12" fill="none" stroke-linecap="round"/>
+    ${[78, 62, 46, 32].map(x => `<path d="M${x} 66 v20" stroke="#f2c200" stroke-width="2" opacity="0.6"/>`).join("")}
+    <g class="legs-a"><path d="M20 62 l-10 -8 M20 62 l-12 2 M20 62 l-8 10 M20 62 l-2 -12" stroke="#e8964a" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M8 50 l4 6 -6 2 5 6 M4 66 l6 2 -4 5 6 3" stroke="#ffe27a" stroke-width="2.2" fill="none"/></g><circle cx="20" cy="62" r="6" fill="#ffe27a" opacity="0.5"/>`,
+  // La Murena del Silenci: el cap i el coll llarg que ixen ondulant, la boca oberta amb dents, verd fosc amb taques
+  murena: `<ellipse cx="50" cy="96" rx="40" ry="4" fill="#4ad8ff" opacity="0.15"/>
+    <path d="M96 88 C80 92 74 70 62 72 C52 74 52 90 40 88 C30 86 30 64 22 58" stroke="#2a4a3a" stroke-width="22" fill="none" stroke-linecap="round"/>
+    ${[[84, 86], [66, 74], [48, 86], [34, 72]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3" fill="#c8d860" opacity="0.7"/>`).join("")}
+    <path d="M30 60 Q14 40 4 50 L18 58 L4 62 Q14 74 30 66 Z" fill="#2a4a3a"/><path d="M6 51 L18 58 L6 61" fill="#4a0a14"/>
+    <path d="M8 52 l3 3 3 -3 3 3 M8 61 l3 -3 3 3 3 -3" stroke="#fff" stroke-width="1.4" fill="none"/>
+    <circle cx="22" cy="50" r="3.6" fill="#e6f0a0"/><circle cx="21" cy="50" r="1.6" fill="#1a1e28"/>
+    <path d="M40 46 Q60 40 74 52" stroke="#3a6a4a" stroke-width="4" fill="none"/>`,
+  // La Taca d'oli: una taca negra de petroli que s'arrossega, amb reflexos irisats i gotes
+  tacaoli: `<ellipse cx="50" cy="96" rx="44" ry="4" fill="#000" opacity="0.3"/>
+    <path d="M8 88 Q4 66 20 58 Q22 40 42 42 Q54 28 70 40 Q92 42 90 64 Q98 80 86 90 Z" fill="#0e0c0a"/>
+    <path d="M24 64 Q40 54 56 62 Q70 70 82 62" stroke="url(#td-oil-sheen)" stroke-width="5" fill="none" opacity="0.8"/>
+    <path d="M34 50 Q46 44 58 50" stroke="#7a5ac8" stroke-width="3" fill="none" opacity="0.6"/>
+    <g class="legs-a"><path d="M18 90 q-2 6 2 8 M60 90 q-2 7 2 9" stroke="#0e0c0a" stroke-width="5" stroke-linecap="round"/></g>
+    <defs><linearGradient id="td-oil-sheen" x1="0" x2="1"><stop offset="0" stop-color="#4ad8ff"/><stop offset="0.5" stop-color="#c89aff"/><stop offset="1" stop-color="#7fd49c"/></linearGradient></defs>`,
+  // La Xarxa fantasma: una xarxa de pesca perduda, mig transparent, amb boies taronja i un ham
+  xarxafantasma: `<ellipse cx="50" cy="96" rx="40" ry="4" fill="#bfe4ff" opacity="0.15"/>
+    <path d="M10 30 Q50 14 90 30 L82 84 Q50 96 18 84 Z" fill="#bfe4ff" opacity="0.08"/>
+    <g opacity="0.75">${[0, 1, 2, 3, 4, 5].map(i => `<path d="M${10 + i * 2} ${30 + i * 10} Q50 ${16 + i * 13} ${90 - i * 2} ${30 + i * 10}" stroke="#d8e4f0" stroke-width="1.6" fill="none"/>`).join("")}
+    ${[0, 1, 2, 3, 4, 5, 6].map(i => `<path d="M${14 + i * 12} 26 Q${16 + i * 11} 60 ${20 + i * 10} 88" stroke="#d8e4f0" stroke-width="1.6" fill="none"/>`).join("")}</g>
+    <g class="legs-a">${[[14, 28], [38, 20], [62, 20], [86, 28]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="7" ry="5" fill="#ff8a1f" stroke="#c8641a" stroke-width="1.4"/>`).join("")}</g>
+    <path d="M50 88 v8 q0 4 -4 4 q-4 0 -4 -4" stroke="#aab3c0" stroke-width="2.4" fill="none"/>`,
   // Rumor: una bafarada de còmic amb els tres punts (algú està escrivint…) i les ones del xiuxiueig que s'escampen
   rumor: `<ellipse cx="50" cy="96" rx="26" ry="4" fill="#ff9ad8" opacity="0.22"/>
     <g class="ring" style="transform-origin:50px 52px">${tube("M14 34 Q6 52 14 70 M86 34 Q94 52 86 70", "#ff9ad8", 2, 'opacity="0.55"')}</g>
@@ -769,7 +810,7 @@ const TD_FROG_SKINS = { setes: { "#6cc96a": "#cf4a34", "#4fa64d": "#a3342a", "#d
 // Estudiant amb els artefactes posats. attrs: atributs extra de l'<svg> (posició i mida dins d'un altre SVG)
 let tdAxoUid = 0;
 function tdStudentSvg(equipped = [], attrs = "") {
-  const druid = typeof tdRoom !== "undefined" && tdRoom === "forestal"; // al bosc, l'Alba (granoteta druida)
+  const druid = typeof tdRoom !== "undefined" && tdBase(tdRoom) === "forestal"; // al bosc, l'Alba (granoteta druida)
   if (!druid) { // a Informàtica, en Marc (ajolot)
     // el que va a la pell (la túnica) es pinta primer: el bastó o l'orbe i la mà queden per damunt
     const w = [...equipped].sort((a, b) => (TD_ARTIFACTS[b]?.slot === "pell") - (TD_ARTIFACTS[a]?.slot === "pell")).map(id => TD_AXO_WEAR[id]).filter(Boolean), skin = equipped.map(id => TD_ARTIFACTS[id]?.skin).find(Boolean);
@@ -809,7 +850,7 @@ function tdCreatureSvg(id, extraClass = "") {
   return `<svg viewBox="-6 -10 132 132" class="tdc tdc-${id} ${extraClass}" aria-hidden="true" overflow="visible">${TD_ART[id].svg}</svg>`;
 }
 function tdEnemySvg(id) {
-  const forest = typeof tdRoom !== "undefined" && tdRoom === "forestal" && typeof TD_FOREST_ENEMY_ART !== "undefined" && TD_FOREST_ENEMY_ART[id];
+  const forest = typeof tdRoom !== "undefined" && tdBase(tdRoom) === "forestal" && typeof TD_FOREST_ENEMY_ART !== "undefined" && TD_FOREST_ENEMY_ART[id];
   return `<svg viewBox="0 0 100 100" class="tde tde-${id}${forest ? " forest" : ""}" aria-hidden="true" overflow="visible">${forest || TD_ENEMY_ART[id]}</svg>`;
 }
 

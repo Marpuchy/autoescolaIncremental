@@ -1711,3 +1711,14 @@ body.tdb-away .tdb-slide, body.tdb-away .tdb-wind, body.tdb-away .tdb-grass { an
 .sh-exhibit { animation: sh-float 3s ease-in-out infinite alternate; }
 @keyframes sh-float { from { transform: translateY(2px); } to { transform: translateY(-4px); } }
 .sh-heart-glow { animation: tdsp-sun 2.4s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: center; }
+/* ===== Abisme (acte 2) ===== */
+.tdb-current { animation: tdb-current 1.4s linear infinite; }
+@keyframes tdb-current { from { transform: translateX(-12px); opacity: 0; } 30% { opacity: 0.8; } to { transform: translateX(14px); opacity: 0; } }
+.tdb-enemy.flick { animation: tdb-flick 0.12s steps(2) infinite; }
+@keyframes tdb-flick { 50% { opacity: 0.35; } }
+.tdb-enemy.dive { opacity: 0.2; transition: opacity 0.6s; }
+.tdb-oil { opacity: 0.55; animation: tdb-oil 1s ease-out; }
+@keyframes tdb-oil { from { transform: scale(0.3); opacity: 0; } }
+.tdb-tower.netted .tdc { filter: grayscale(0.7) brightness(0.7); }
+.tdb-tower.netted::after { content: ""; }
+.tdb-tower.wounded .tdc { filter: saturate(0.35) brightness(0.75) sepia(0.35); }

@@ -15,6 +15,9 @@ let tdRoom = "informatic";
 const TD_ROOMS = {
   informatic: { art: () => TD_LOBBY_ART, title: "📚 Sala d'estudi · Informàtica", label: "Sala d'estudi d'Informàtica" },
   forestal:   { art: () => TD_FOREST_ART, title: "🌳 Sala del bosc · Forestal", label: "Sala del bosc de Forestal" },
+  // acte 2: l'Abisme (de moment, amb el dibuix de la sala base; les sales noves venen després)
+  abi:        { art: () => TD_LOBBY_ART, title: "🌊 Estació del Silenci · Informàtica", label: "L'estació de cables de l'Abisme" },
+  abf:        { art: () => TD_FOREST_ART, title: "🌊 Cúpula de kelp · Forestal", label: "La cúpula de kelp de l'Abisme" },
 };
 function tdOpenLobby(room = tdRoom) {
   if (tdMatriuBack && room === "informatic") { tdMatriuBack = false; setTimeout(() => toast("🎓 S'ha arreglat l'error de la Matriu inversa: ja la tens (i les còpies del Vector, en punts d'estrella)", "good"), 600); }
@@ -22,18 +25,19 @@ function tdOpenLobby(room = tdRoom) {
   tdRoom = TD_ROOMS[room] ? room : "informatic";
   setPlace("td-" + tdRoom);
   const sb = document.querySelector('#td-lobby [data-td="student"]'); // icona de l'estudiant: ajolot (Marc) o granoteta (Alba)
-  if (sb?.firstChild) sb.firstChild.textContent = tdRoom === "forestal" ? "🐸" : "🎓";
+  if (sb?.firstChild) sb.firstChild.textContent = tdBase(tdRoom) === "forestal" ? "🐸" : "🎓";
   const settle = () => {
     if (!tdFields().includes(tdSubj)) tdSubj = tdFields()[0];
     if (tdViewingOf) return;
-    tdUseRoomArtifacts(tdRoom);
-    tdUseRoomUpgrades(tdRoom);
-    if (tdStartRoom(tdRoom)) toast(`🎁 Benvinguda: dues criatures i 5 pergamins de cada camp`, "good");
+    tdUseRoomArtifacts(tdBase(tdRoom));
+    tdUseRoomUpgrades(tdBase(tdRoom));
+    if (!TD_MODE_BASE[tdRoom] && tdStartRoom(tdRoom)) toast(`🎁 Benvinguda: dues criatures i 5 pergamins de cada camp`, "good");
   };
   settle();
-  cloudTdEnter(tdRoom).then(() => { settle(); cloudVisitBanner(); if (tdLobbyOpen()) tdRenderLobby(); return Promise.all([tdShareFetch(), typeof cloudMail === "function" && cloudMail()]); }).then(() => tdMailboxFlag());
+  cloudTdEnter(tdBase(tdRoom)).then(() => { settle(); cloudVisitBanner(); if (tdLobbyOpen()) tdRenderLobby(); return Promise.all([tdShareFetch(), typeof cloudMail === "function" && cloudMail()]); }).then(() => tdMailboxFlag());
   $("td-lobby").hidden = false;
-  $("td-lobby").classList.toggle("forest", tdRoom === "forestal");
+  $("td-lobby").classList.toggle("forest", tdBase(tdRoom) === "forestal");
+  $("td-lobby").classList.toggle("abyss", !!TD_MODE_BASE[tdRoom]);
   $("td-lobby-top").querySelector("h2").textContent = TD_ROOMS[tdRoom].title;
   document.body.classList.add("td-open");
   tdRenderLobby();
@@ -49,7 +53,7 @@ function tdRenderLobby() {
   const student = tdStudentSvg(td.equipped, `x="0" y="0" width="100" height="105"`);
   // el cristall de la sala és el mateix que el de la finestra de millores: s'encén igual
   const ups = Object.keys(TD_UPGRADES), frac = ups.reduce((a, id) => a + td.upgrades[id], 0) / ups.reduce((a, id) => a + TD_UPGRADES[id].max, 0);
-  const crystal = (tdRoom === "forestal" ? tdJadeSvg : tdCrystalSvg)(frac).replace("<svg ", `<svg x="-42" y="-64" width="84" height="114" `);
+  const crystal = (tdBase(tdRoom) === "forestal" ? tdJadeSvg : tdCrystalSvg)(frac).replace("<svg ", `<svg x="-42" y="-64" width="84" height="114" `);
   const spots = [];
   const ART = TD_ROOMS[tdRoom].art();
   const layers = ART.layers.map(l => {
@@ -73,14 +77,14 @@ function tdPortalLive([cx, cy, rx, ry]) {
   const vb = $("tdb-svg").getAttribute("viewBox").split(" ").map(Number);
   const k = Math.max(2 * rx / vb[2], 2 * ry / vb[3]) * 1.05; // omplir l'el·lipse
   // sense el fons del combat (pesa molt): només el camí, i damunt el joc (#tdb-play), que es pinta poques vegades per segon
-  const paths = tdbWorldPaths(tdb.world).map(p => `<polyline points="${p.map(q => (tdb.portrait ? [900 - q[1], q[0]] : q).join(",")).join(" ")}" fill="none" stroke="${tdRoom === "forestal" ? "#4a3824" : "#24304e"}" stroke-width="80" stroke-linejoin="round" stroke-linecap="round"/>`).join("");
+  const paths = tdbWorldPaths(tdb.world).map(p => `<polyline points="${p.map(q => (tdb.portrait ? [900 - q[1], q[0]] : q).join(",")).join(" ")}" fill="none" stroke="${tdBase(tdRoom) === "forestal" ? "#4a3824" : "#24304e"}" stroke-width="80" stroke-linejoin="round" stroke-linecap="round"/>`).join("");
   return `<defs><clipPath id="td-portal-clip"><ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}"/></clipPath></defs>
-    <g class="td-portal-live" clip-path="url(#td-portal-clip)"><rect x="${cx - rx}" y="${cy - ry}" width="${2 * rx}" height="${2 * ry}" fill="${tdRoom === "forestal" ? "#0c140c" : "#0b0e14"}"/>
+    <g class="td-portal-live" clip-path="url(#td-portal-clip)"><rect x="${cx - rx}" y="${cy - ry}" width="${2 * rx}" height="${2 * ry}" fill="${tdBase(tdRoom) === "forestal" ? "#0c140c" : "#0b0e14"}"/>
       <g transform="translate(${cx} ${cy}) scale(${k.toFixed(4)}) translate(${-(vb[0] + vb[2] / 2)} ${-(vb[1] + vb[3] / 2)})">${paths}<use href="#tdb-play"/></g></g>`;
 }
 function tdLobbyHud() {
   $("td-saber").textContent = fmtNum(Math.floor(td.saber));
-  const P = TD_POINTS[tdRoom], pts = td.stelles[tdRoom] || 0;
+  const P = TD_POINTS[tdBase(tdRoom)], pts = td.stelles[tdBase(tdRoom)] || 0;
   $("td-perg").innerHTML = tdFields().map(s => `<span title="Pergamins de ${TD_SUBJECTS[s].name}">${tdScrollSvg(s)} <strong>${td.pergamins[s]}</strong></span>`).join("") +
     (pts ? `<span title="${P.name}: compren còpies al grimori">${P.icon} <strong>${pts}</strong></span>` : "");
 }
@@ -98,7 +102,7 @@ function tdSpot(name) {
   $("td-card").dataset.panel = name;
   if (name === "mail") Promise.all([tdShareFetch(true), typeof cloudMail === "function" && cloudMail(true)]).then(() => { if ($("td-card").dataset.panel === "mail" && !$("td-dialog").hidden) tdRenderPanel(); }); // el correu, sempre al dia
   if (name === "grimori" || name === "bestiary") tdBook = { tab: name === "grimori" ? tdSubj : "best", page: 0 };
-  $("td-card-title").textContent = (tdRoom === "forestal" && TD_PANELS_FOREST[name]) || TD_PANELS[name];
+  $("td-card-title").textContent = (tdBase(tdRoom) === "forestal" && TD_PANELS_FOREST[name]) || TD_PANELS[name];
   $("td-dialog").hidden = false;
   tdRenderPanel();
   $("td-card-close").focus();
@@ -208,7 +212,7 @@ function tdForgeHtml() {
     <div class="td-fg-altar ${st}"><div class="td-fg-runes" aria-hidden="true"></div>
       <div class="td-fg-row">${ing(parts[0])}<b class="td-fg-sign">${sign}</b>${out}<b class="td-fg-sign">${sign}</b>${F.evolve ? gem : ing(parts[1])}</div>
       <div class="td-fg-act">${act}</div></div>
-    <p class="td-fg-hint muted">Les ingredients desapareixen i queda la nova amb ★1; les seues còpies es tornen ${TD_POINTS[tdRoom].name}. Cada vegada que tornes a passar l'onada ${TD_IDLE.waves} del seu món, una còpia més.</p>
+    <p class="td-fg-hint muted">Les ingredients desapareixen i queda la nova amb ★1; les seues còpies es tornen ${TD_POINTS[tdBase(tdRoom)].name}. Cada vegada que tornes a passar l'onada ${TD_IDLE.waves} del seu món, una còpia més.</p>
     <div class="td-fg-list" role="list" aria-label="Receptes">${list.map(card).join("")}</div></div>`;
 }
 // Cerimònia de la fusió (més gran que la de les mítiques): les ingredients es desmunten peça a peça (cada traç d'energia
@@ -218,7 +222,7 @@ function tdForgeAnim(k) {
   const F = TD_FORGE[k], parts = tdForgeParts(k);
   if (!tdForge(k)) return;
   tdClosePanel();
-  if (tdForgePoints) setTimeout(() => toast(`${TD_POINTS[tdModeOf(k)].icon} Les còpies que sobraven: +${tdForgePoints} ${TD_POINTS[tdModeOf(k)].name}`, "good"), 600);
+  if (tdForgePoints) setTimeout(() => toast(`${TD_POINTS[tdBase(tdModeOf(k))].icon} Les còpies que sobraven: +${tdForgePoints} ${TD_POINTS[tdBase(tdModeOf(k))].name}`, "good"), 600);
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const box = document.createElement("div");
   box.id = "td-forge-show";
@@ -306,7 +310,7 @@ function tdGachaHtml() {
   return tabs + tdSummonHtml();
 }
 function tdSummonHtml() {
-  const s = tdSubj, F = TD_SUBJECTS[s], p = td.pity[s] || { epic: 0, llegendari: 0, mitic: 0 }, n = td.pergamins[s] || 0, P = TD_POINTS[tdRoom];
+  const s = tdSubj, F = TD_SUBJECTS[s], p = td.pity[s] || { epic: 0, llegendari: 0, mitic: 0 }, n = td.pergamins[s] || 0, P = TD_POINTS[tdBase(tdRoom)];
   const ord = ["comu", "rar", "epic", "llegendari", "mitic"]; // el que pot eixir, de menys a més rar
   const pool = Object.entries(TD_DEFENDERS).filter(([id, d]) => d.subj === s && d.rar !== "mh" && !tdForgedInto(id)).sort((a, b) => ord.indexOf(a[1].rar) - ord.indexOf(b[1].rar));
   const R = tdRates(s), boost = !!td.boost[s], pct = x => String(+(x * 100).toFixed(1)).replace(".", ",") + " %";
@@ -491,7 +495,7 @@ function tdStudyHtml() {
 }
 // El llibre del registre, davall de les assignatures: en tocar-lo s'obri la coberta i ix el registre (abans era un faristol de la sala)
 function tdRecordBookHtml() {
-  const forest = tdRoom === "forestal", R = td.record;
+  const forest = tdBase(tdRoom) === "forestal", R = td.record;
   const n = tdFields().reduce((a, s) => a + Object.values(R.acts[s] || {}).reduce((x, y) => x + y, 0), 0);
   return `<button class="td-recbook${forest ? " forest" : ""}" data-recbook="1" title="Obri el registre: tot el que has estudiat">
     <span class="td-recbook-pages"></span><span class="td-recbook-cover"><span class="td-recbook-ic">${forest ? "🌿" : "📒"}</span>
@@ -548,7 +552,7 @@ function tdBookList(kind, tab) {
 function tdBookHtml(kind) {
   const tabs = kind === "bestiary" ? [] : [...tdFields().map(s => [s, `${TD_SUBJECTS[s].icon} ${TD_SUBJECTS[s].short}`]), ["team", "⚔️ Equip"]];
   const tab = kind === "bestiary" ? "best" : tdBook.tab;
-  const theme = kind === "bestiary" ? (tdRoom === "forestal" ? "best forest" : "best") : tab;
+  const theme = kind === "bestiary" ? (tdBase(tdRoom) === "forestal" ? "best forest" : "best") : tab;
   let left, right, nav = "";
   if (tab === "team") [left, right] = tdTeamPages();
   else {
@@ -611,7 +615,7 @@ function tdCreaturePages(id) {
         <div class="tdbook-rar" style="color:${r.color}">${r.name}</div><div class="tdbook-stars">${tdStarStr(st.stars)}</div>
         <div class="tdbook-prog" title="Còpies per a la següent estrela"><div style="width:${next ? Math.min(100, 100 * next.have / next.need) : 100}%"></div>
           <span>${next ? `${next.have} / ${next.need}` : "MÀX"}</span></div>
-        ${tdCanBuyCopy(id) ? `<button class="secondary small tdbook-buy" data-buy="${id}" ${(td.stelles[tdModeOf(id)] || 0) < tdCopyPrice(id) ? "disabled" : ""} title="Tens ${td.stelles[tdModeOf(id)] || 0} ${TD_POINTS[tdModeOf(id)].name}">+1 còpia · ${TD_POINTS[tdModeOf(id)].icon} ${tdCopyPrice(id)}</button>` : ""}
+        ${tdCanBuyCopy(id) ? `<button class="secondary small tdbook-buy" data-buy="${id}" ${(td.stelles[tdBase(tdModeOf(id))] || 0) < tdCopyPrice(id) ? "disabled" : ""} title="Tens ${td.stelles[tdBase(tdModeOf(id))] || 0} ${TD_POINTS[tdModeOf(id)].name}">+1 còpia · ${TD_POINTS[tdModeOf(id)].icon} ${tdCopyPrice(id)}</button>` : ""}
         ${next && next.have >= next.need ? `<button class="tdbook-ascend" data-ascend="${id}" ${td.saber < tdAscendCost(id) ? "disabled" : ""}>⭐ Pujar a ★${st.stars + 1} · ✨ ${fmtNum(tdAscendCost(id))}</button>` : ""}</div></div>
       <iframe class="tdbook-arena" src="tddemo.html?d=${id}" title="Demostració: ${d.name} en combat" tabindex="-1" loading="lazy"></iframe></div>`,
     `<p class="tdbook-text">${d.desc}</p>${d.rar === "mh" ? `<p class="tdbook-text muted">Matrícula d'Honor: ${tdForgeHow(id)}.</p>` : ""}
@@ -634,7 +638,7 @@ function tdBeastIndexPages(list) {
       <span class="tdbook-idx-dots"></span><span class="tdbook-idx-pg">${i + 2}</span></button></li>`;
   };
   return [`<div class="tdbook-intro"><div class="tdbook-intro-icon">🔔</div><h3 class="tdbook-name">Bestiari</h3>
-      <p class="tdbook-text">${tdRoom === "forestal" ? "Les distraccions de sempre (notificacions, son, procrastinació…), però al bosc es disfressen de bestioles i plantes. Cada una té el seu truc." : "Les distraccions que intenten arribar al cristall mentre estudies: notificacions, son, procrastinació… Cada una té el seu truc."}</p>
+      <p class="tdbook-text">${tdBase(tdRoom) === "forestal" ? "Les distraccions de sempre (notificacions, son, procrastinació…), però al bosc es disfressen de bestioles i plantes. Cada una té el seu truc." : "Les distraccions que intenten arribar al cristall mentre estudies: notificacions, son, procrastinació… Cada una té el seu truc."}</p>
       <p class="tdbook-text muted">Una pàgina s'escriu sola la primera vegada que una t'ataca. Els caps apareixen a les onades 5 i 10 i deixen artefactes.</p>
       <p class="tdbook-intro-count">N'has vist <strong>${seen}</strong> de <strong>${list.length}</strong></p></div>`,
     `<h3 class="tdbook-name">Índex</h3><ol class="tdbook-index">${list.map(row).join("")}</ol>`];
@@ -821,15 +825,15 @@ function tdUpgradesHtml() {
   const total = ids.reduce((s, id) => s + td.upgrades[id], 0), max = ids.reduce((s, id) => s + TD_UPGRADES[id].max, 0);
   const node = (id, i) => {
     const u = TD_UPGRADES[id], lvl = td.upgrades[id], full = lvl >= u.max, cost = tdUpgradeCost(id);
-    const jade = t => tdRoom === "forestal" ? t.replace(/Cristall/g, "Jade").replace(/cristall/g, "jade") : t; // al bosc, el cristall és el jade
-    return `<div class="td-cnode td-cnode-${i}"><div class="td-cnode-head"><span class="td-up-icon">${tdRoom === "forestal" && u.icon === "💎" ? "🟢" : u.icon}</span><strong>${jade(u.name)}</strong></div>
+    const jade = t => tdBase(tdRoom) === "forestal" ? t.replace(/Cristall/g, "Jade").replace(/cristall/g, "jade") : t; // al bosc, el cristall és el jade
+    return `<div class="td-cnode td-cnode-${i}"><div class="td-cnode-head"><span class="td-up-icon">${tdBase(tdRoom) === "forestal" && u.icon === "💎" ? "🟢" : u.icon}</span><strong>${jade(u.name)}</strong></div>
       <div class="td-cnode-bar"><div style="width:${100 * lvl / u.max}%"></div><span>${lvl} / ${u.max}</span></div>
       <div class="muted">${jade(u.desc)}${lvl ? ` · ara ${jade(u.per(lvl))}` : ""}</div>
       ${full ? "" : `<div class="td-cnode-next">Següent: ${jade(u.per(lvl + 1))} <span title="Quant puja respecte del que ja tens: cada nivell suma el mateix, però com més en tens, menys es nota">(${lvl ? `+${tdUpGain(id, lvl)} % més` : "el primer"})</span></div>`}
       <button data-up="${id}" ${full || td.saber < cost ? "disabled" : ""}>${full ? "Màxim" : `✨ ${fmtNum(cost)}`}</button></div>`;
   };
-  return `<p class="td-hint">Millores permanents amb el saber dels mons: cada una encén ${tdRoom === "forestal" ? "el jade" : "el cristall"}. Tens ✨ <strong>${fmtNum(Math.floor(td.saber))}</strong>.</p>
-    <div class="td-crystal-menu">${node(ids[0], 0)}<div class="td-crystal-core">${(tdRoom === "forestal" ? tdJadeSvg : tdCrystalSvg)(total / max)}<div class="td-crystal-pct">${Math.round(100 * total / max)} %</div></div>${ids.slice(1).map((id, i) => node(id, i + 1)).join("")}</div>`;
+  return `<p class="td-hint">Millores permanents amb el saber dels mons: cada una encén ${tdBase(tdRoom) === "forestal" ? "el jade" : "el cristall"}. Tens ✨ <strong>${fmtNum(Math.floor(td.saber))}</strong>.</p>
+    <div class="td-crystal-menu">${node(ids[0], 0)}<div class="td-crystal-core">${(tdBase(tdRoom) === "forestal" ? tdJadeSvg : tdCrystalSvg)(total / max)}<div class="td-crystal-pct">${Math.round(100 * total / max)} %</div></div>${ids.slice(1).map((id, i) => node(id, i + 1)).join("")}</div>`;
 }
 
 // ---- correu (la bústia de cada sala): préstecs amb l'altra persona (js/td/share.js) i missatges de l'equip
@@ -963,7 +967,7 @@ function initTdLobby() {
     else if (ds.play) { tdClosePanel(); tdOpenBattle(Number(ds.play)); }
     else if (ds.up) { if (tdBuyUpgrade(ds.up)) { tdRenderPanel(); tdRenderLobby(); document.querySelector(".td-card .td-crys")?.classList.add("flash"); } }
     else if (ds.equip) tdToggleEquip(ds.equip);
-    else if (ds.buy) { const r = tdBuyCopy(ds.buy); if (r) { toast(`${TD_POINTS[tdModeOf(ds.buy)].icon} +1 còpia de ${TD_DEFENDERS[ds.buy].name}${r.saber ? ` (al màxim: +${r.saber} ✨)` : ""}`, "good"); tdRenderPanel(); } }
+    else if (ds.buy) { const r = tdBuyCopy(ds.buy); if (r) { toast(`${TD_POINTS[tdBase(tdModeOf(ds.buy))].icon} +1 còpia de ${TD_DEFENDERS[ds.buy].name}${r.saber ? ` (al màxim: +${r.saber} ✨)` : ""}`, "good"); tdRenderPanel(); } }
     else if (ds.mailopen) {
       tdMailOpen = tdMailOpen === ds.mailopen ? null : ds.mailopen;
       const m = tdMailList().find(x => x.id === tdMailOpen);

@@ -90,6 +90,40 @@ Cada món porta un enemic nou temàtic i un cap amb nom amb habilitat pròpia (a
 - **On és:** a la sala nova (un periscopi o un mapa estel·lar) i a la habitació de l'acte 1, que fa de «Terra».
 - **Com és:** planetes que giren al voltant d'un sol. Els que no estan oberts ixen tapats i amb cadenat.
 
+## Decisions per a l'Abisme (30/11)
+
+- **Sales:** sales noves dibuixades (estació de cables de Marc, cúpula de kelp d'Alba).
+- **Pergamins:** compartits entre actes.
+- **Equip i criatures:** a part. A l'Abisme només hi ha les seues criatures més la Matrícula ferida.
+- **Ordre de treball:** primer el món 1 jugable.
+- **Modes nous:** `abi` (Abisme · Informàtica) i `abf` (Abisme · Forestal), amb `tdBase()` per a la temàtica de la sala base. Els mons són el 201 (abi) i el 301 (abf).
+- **Món 1 (Corrents):**
+  - **Enemics:** l'Interferència (Informàtica) i la Bossa de plàstic (Forestal).
+  - **Caps a l'onada 30:** el Cable trencat (Informàtica) i la Taca d'oli (Forestal).
+  - **Caps a l'onada 50:** la Murena del Silenci (Informàtica) i la Xarxa fantasma (Forestal).
+- **Primers defenders (un per camp):**
+  - **Hipocamp integral ∫** (alg, rara): acumula l'«àrea» i la descarrega.
+  - **Coral git** (prg, comú): *branch* i *merge*.
+  - **Tremolosa transistor** (maq, rara): amplifica la veïna.
+  - **Estrella de mar graf** (dad, comú): el mal es propaga pel graf.
+  - **Repoblació de posidònia** (mnt, rara): brots que creixen i es fan defenses.
+  - **Boia del transecte** (pin, comú): cinta que anota i fa que totes peguen més.
+  - **Banc de peixos** (fau, rara): més fort com més distraccions hi ha.
+  - **Boia de reserva marina** (cns, comú): zona que afebleix.
+
+## Fet: l'Abisme, món 1 (motor)
+- Modes `abi`/`abf` (`TD_MODE_BASE`, `tdBase`): sales «Estació del Silenci» i «Cúpula de kelp» (de moment amb l'art de la
+  Terra), equip i criatures a banda; estrelles i punts compartits amb la sala base. «Baixar a l'Abisme» (targeta del
+  planeta) i el PC/motxilla de la nau quan ja s'ha arribat porten ací.
+- Mons 201 (`abi`, Corrents del Silenci) i 301 (`abf`, Corrents de la Marea Negra): `currents: [[des, fins, mult]]`
+  sobre el camí base (`tdbCurrentAt`, fletxes animades `tdbCurrentsArt`; blaves a favor, taronja en contra).
+- Enemics: `interf` (parpelleig: 0,5 s sense rebre colps), `bossa` (corrents ×2). Caps: `cabletrencat` (espurnes
+  que paren criatures), `murena` (a mitja vida es capbussa i ix 360 més avant), `tacaoli` (taques d'oli que acceleren),
+  `xarxafantasma` (atrapa la criatura més pròxima). Dibuixos a `TD_ENEMY_ART`.
+- La Matrícula d'Honor que t'endus va sempre al deck (`tdDeck`), ferida: meitat de mal, sense especial
+  (`t.wounded`), dessaturada. Sense criatures de l'Abisme encara: és l'única que es pot posar.
+- Fons: `tdbAbyssBackground` (Forestal: roques amb kelp i bidons de petroli en lloc de racks).
+
 ## Com es construïx (per a gastar pocs tokens)
 
 Per ordre, una part acabada abans de començar la següent, carregant la skill que toca en cada fase:

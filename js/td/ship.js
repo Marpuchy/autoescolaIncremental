@@ -55,8 +55,9 @@ function tdCloseShip(toMap = true) {
 }
 function tdShipSpot(id) {
   if (id.startsWith("go:")) tdShipGo(id.slice(3));
-  else if (id === "pc") { tdFromShip = true; tdCloseShip(false); tdOpenLobby("informatic"); }
-  else if (id === "bag") { tdFromShip = true; tdCloseShip(false); tdOpenLobby("forestal"); }
+  // a l'acte 2, l'ordinador i la motxilla porten a les sales de l'Abisme (les de la Terra, des de l'habitació)
+  else if (id === "pc") { tdFromShip = true; tdCloseShip(false); tdOpenLobby(tdA2Home() ? "abi" : "informatic"); }
+  else if (id === "bag") { tdFromShip = true; tdCloseShip(false); tdOpenLobby(tdA2Home() ? "abf" : "forestal"); }
   else if (id.startsWith("plant:")) tdShipInfo(SHIP_PLANTS[id.slice(6)]);
   else if (id.startsWith("case:")) { const p = TD_PLANETS.find(x => x.id === id.slice(5));
     tdShipInfo(tdHeartHave(p.id) ? TD_HEARTS[p.id] : { name: "Vitrina buida", sci: p.hidden ? "???" : p.name, text: ["Quan salves este planeta, ací guardaràs el seu Cor."] }); }

@@ -102,6 +102,9 @@ Detalle de la parte de estudio (tower defense gacha). El resumen y las reglas qu
 
 - Se subieron las flojas (no se bajaron las fuertes): Matriu 44→80, Spaghetti 35→65, Àguila 26→44, Dron 9→12, Xarxa 22→30. Con el bot de daño: Matriu 94 %, Spaghetti 90 %, Dron 84 %, Xarxa 80 %, Àguila 79 % de la mediana (las de apoyo, algo por debajo). El Ós (194 %) y el Sumatori (289 %, mata-tanques) se quedaron altos a propósito.
 
+## Acte 2 (sistema solar, nau, Abisme)
+Todo en `docs/acte2.md`. Modos `abi`/`abf` (`tdBase` da la sala base); mundos 201 y 301; MH herida en `tdDeck`.
+
 ## Errores ya arreglados (no repetir)
 
 - Revisión del 30/11: la estadística de daño restaba si un golpe caía sobre una distracción ya muerta (ahora `Math.max(0, …)`); la Matrícula de cada mundo contaba las copias con la tabla de las normales (ahora `tdNextStar`, 1 copia por estrella); «ha pasado la oleada 100 del mundo N de la sala» está en un solo sitio (`tdClearedIn`).
