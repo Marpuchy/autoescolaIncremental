@@ -99,10 +99,11 @@ function tdbSnap() {
 function tdbRestore(snap) {
   for (const e of tdb.enemies) e.el?.remove();
   for (const p of tdb.projs) p.el?.remove();
-  Object.assign(tdb, { enemies: [], projs: [], lines: [], pulses: [], zones: [], chains: [], waves: [], hooks: [], spawnQueue: [], towers: {},
+  Object.assign(tdb, { enemies: [], rumors: [], projs: [], lines: [], pulses: [], zones: [], chains: [], waves: [], hooks: [], spawnQueue: [], towers: {},
     over: false, lost: false, won: false, shattering: false, ended: false, rushT: 0, waveRunning: false });
   const base = tdb.world.base || tdb.world;
   tdb.world = snap.wave > TD_IDLE.extAt ? tdWorldExtended(base) : base;
+  tdb.world = tdWorldForWave(tdb.world, snap.wave); // món 6: el traçat d'aquella onada
   tdb.paths = tdbWorldPaths(tdb.world).map(tdbPath);
   tdb.wave = snap.wave - 1;
   tdb.mana = snap.mana;
@@ -119,7 +120,7 @@ function tdbRestore(snap) {
 }
 function tdbPut(slot, id, up = 0, spent = 0) { // una criatura, sense pagar-la ni animació (en tornar a una onada)
   if (!TD_DEFENDERS[id] || !tdb.world.slots[slot] || tdb.towers[slot]) return;
-  const t = { uid: ++tdb.uid, slot, id, up: Math.max(0, Math.min(2, up | 0)), cd: 0.3, shots: 0, stacks: 0, sleepT: 0, side: 0, spent: spent || TD_DEFENDERS[id].cost, burst: 0 };
+  const t = { uid: ++tdb.uid, slot, id, up: Math.max(0, Math.min(tdb.up5 ? 4 : 2, up | 0)), cd: 0.3, shots: 0, stacks: 0, sleepT: 0, side: 0, spent: spent || TD_DEFENDERS[id].cost, burst: 0 };
   t.stats = tdStats(id, t.up);
   tdb.towers[slot] = t;
   tdbDrawTower(t);
@@ -294,8 +295,24 @@ function tdbBuildView() {
   tdbAuraMarks(true); // en tornar a pintar el mapa (girar la pantalla), les arrels ja estan crescudes
 }
 const tdbWorldPaths = world => world.paths || [world.path];
+// Món 6: el camí canvia cada 10 onades (world.layouts). Torna el món amb el traçat de l'onada n (i ampliat si toca)
+function tdWorldForWave(world, n) {
+  const base = world.base || world;
+  if (!base.layouts) return world;
+  const i = Math.floor(Math.max(0, n - 1) / 10) % base.layouts.length;
+  const w = { ...base, path: base.layouts[i], layoutI: i };
+  return world.extended || n > TD_IDLE.extAt ? tdWorldExtended(w) : w;
+}
 function tdbBackground(world) {
+  const b = world.base || world, ghost = b.layouts ? b.layouts.filter((_, i) => i !== (world.layoutI || 0)).map(L => {
+    const pts = [...(world.extended && world.ext?.pre ? world.ext.pre : []), ...L].map(q => q.join(",")).join(" ");
+    return `<polyline class="tdb-ghost" points="${pts}" fill="none" stroke="#fff" stroke-width="70" stroke-linejoin="round" stroke-linecap="round" opacity="0.05"/>
+      <polyline points="${pts}" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="6 18" stroke-linejoin="round" opacity="0.25"/>`; }).join("") : "";
+  return tdbBackgroundOf(world) + ghost; // l'altre traçat del món 6 es veu de fantasma: per a pensar on posar les criatures
+}
+function tdbBackgroundOf(world) {
   if (world.mode === "forestal") return tdbForestBackground(world);
+  if ((world.base || world).id === 6) return tdbDefenseBackground(world);
   if (world.id === 2) return tdbLabBackground(world);
   if ((world.base || world).id === 3) return tdbServerBackground(world);
   if ((world.base || world).id === 4) return tdbCloudBackground(world);
@@ -428,6 +445,46 @@ function tdbAbyssBackground(world) {
     ${jelly}${bubbles}
     <rect x="-1600" y="-900" width="4800" height="2700" fill="url(#tdb-vig)" pointer-events="none"/>`;
 }
+// La Defensa del TFG: la sala d'actes vista des de dalt. Parquet, una catifa roja que fa de camí, files de cadires del
+// públic, el projector amb la diapositiva que brilla, i la taula del tribunal (tres cadires i tres micròfons) al costat
+// del cristall. Les coses només van on no hi ha cap dels dos traçats
+function tdbDefenseBackground(world) {
+  const b = world.base || world, P = tdbWorldPaths(world);
+  const all = (b.layouts || [world.path]).map(tdbPath);
+  const lines = (w, attrs) => P.map(p => `<polyline points="${p.map(q => q.join(",")).join(" ")}" fill="none" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round" ${attrs}/>`).join("");
+  const free = (x, y, m) => all.every(pa => { for (let d = 0; d <= pa.total; d += 20) { const [px, py] = pa.at(d); if (Math.hypot(px - x, py - y) < m + 44) return false; } return true; })
+    && world.slots.every(([sx, sy]) => Math.hypot(sx - x, sy - y) > m + 55) && Math.hypot(world.student[0] - x, world.student[1] - y) > 150 && Math.hypot(world.crystal[0] - x, world.crystal[1] - y) > 110;
+  let seed = 83;
+  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  let planks = "";
+  for (let y = -900; y <= 1800; y += 36) { const off = ((y / 36) % 3) * 70; for (let x = -1600 - off; x <= 3200; x += 210) planks += `<rect x="${x}" y="${y}" width="208" height="34" rx="2" fill="${["#2a1c12", "#2f2015", "#271a10"][Math.abs((x + y) / 2 | 0) % 3]}"/>`; }
+  const chair = (x, y) => `<g transform="translate(${x} ${y})"><rect x="-14" y="-12" width="28" height="24" rx="4" fill="#3a1a22"/><rect x="-14" y="-16" width="28" height="7" rx="3" fill="#5a2a34"/></g>`;
+  let chairs = "";
+  for (let i = 0, n = 0; i < 1200 && n < 26; i++) { const x = -200 + rnd() * 2000, y = -100 + rnd() * 1100; if (!free(x, y, 18)) continue; n++; chairs += chair(Math.round(x / 40) * 40, Math.round(y / 40) * 40); }
+  // la taula del tribunal (tres micròfons i tres cadires), dalt a la dreta si hi cap; si no, al primer lloc lliure
+  let table = "";
+  for (const [x, y] of [[1180, 60], [1500, 470], [760, 880], [100, 880], [1560, 300]]) if (free(x, y, 70)) {
+    table = `<g transform="translate(${x} ${y})"><rect x="-130" y="-26" width="260" height="52" rx="6" fill="#000" opacity="0.4" transform="translate(8 12)"/>
+      <rect x="-130" y="-26" width="260" height="52" rx="6" fill="#5a3a20" stroke="#8a5a30" stroke-width="3"/>
+      ${[-80, 0, 80].map(dx => `<circle cx="${dx}" cy="-40" r="16" fill="#1a2a44"/><path d="M${dx} -14 v-6" stroke="#ccc" stroke-width="3"/><circle cx="${dx}" cy="-4" r="5" fill="#222"/><rect x="${dx - 16}" y="2" width="32" height="18" rx="2" fill="#f4f0e4" opacity="0.85"/>`).join("")}</g>`;
+    break;
+  }
+  // el projector i la pantalla amb la diapositiva («TFG» fet amb pictogrames: barres i un gràfic)
+  let screen = "";
+  for (const [x, y] of [[180, 40], [-120, 500], [1600, 880], [700, 40]]) if (free(x, y, 60)) {
+    screen = `<g transform="translate(${x} ${y})"><rect x="-120" y="-50" width="240" height="100" rx="6" fill="#0d1a2c" stroke="#4ad8ff" stroke-width="3"/><rect class="tdb-slide" x="-110" y="-40" width="220" height="80" rx="3" fill="#4ad8ff" opacity="0.18"/>
+      <path d="M-90 20 V0 M-70 20 V-14 M-50 20 V-6 M-30 20 V-24" stroke="#bff4ff" stroke-width="10"/><path d="M10 14 L40 -6 L60 4 L90 -24" stroke="#ffd27a" stroke-width="4" fill="none"/></g>`;
+    break;
+  }
+  return `<rect x="-1600" y="-900" width="4800" height="2700" fill="#1e140c"/>${planks}
+    <radialGradient id="tdb-vig" gradientUnits="userSpaceOnUse" cx="800" cy="450" r="1150"><stop offset="0.45" stop-color="#000" stop-opacity="0"/><stop offset="0.85" stop-color="#000" stop-opacity="0.6"/></radialGradient>
+    <radialGradient id="tdb-spot" gradientUnits="userSpaceOnUse" cx="1200" cy="200" r="900"><stop offset="0" stop-color="#ffe8b0" stop-opacity="0.14"/><stop offset="1" stop-color="#ffe8b0" stop-opacity="0"/></radialGradient>
+    ${chairs}${screen}${table}
+    ${lines(100, 'stroke="#000" opacity="0.35" transform="translate(8 16)"')}${lines(84, 'stroke="#6a1a24"')}${lines(70, 'stroke="#8a2430"')}
+    ${lines(60, 'stroke="#c8963a" stroke-dasharray="2 14" opacity="0.5"')}${lines(4, 'stroke="#ffd27a" stroke-dasharray="10 26" opacity="0.45" class="tdb-flow"')}
+    <rect x="-1600" y="-900" width="4800" height="2700" fill="url(#tdb-spot)"/>
+    <rect x="-1600" y="-900" width="4800" height="2700" fill="url(#tdb-vig)" pointer-events="none"/>`;
+}
 function tdbServerBackground(world) {
   const P = tdbWorldPaths(world), PP = P.map(tdbPath);
   const lines = (w, attrs) => P.map(p => `<polyline points="${p.map(q => q.join(",")).join(" ")}" fill="none" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round" ${attrs}/>`).join("");
@@ -463,7 +520,8 @@ function tdbForestBackground(world) {
   const pine = world.id === 102; // la Pineda: terra de pinassa, pinyes i capçades de pi
   const river = !!world.river; // el Riu: un riu creua el mapa i el sender el passa per ponts de fusta
   const burnt = !!world.burnt; // la Muntanya Cremada: terra de cendra, troncs negres, brases que brillen, fum i brots nous
-  const heart = !!world.heart; // el Cor del Bosc: arrels enormes que brillen i van cap al mig, on batega el cor de l'arbre
+  const heart = !!world.heart;
+  const dunes = !!world.dunes; // Les Dunes: arena, crestes de duna, borró i lliris de mar, i ratlles de vent que passen // el Cor del Bosc: arrels enormes que brillen i van cap al mig, on batega el cor de l'arbre
   const P = tdbWorldPaths(world), PP = P.map(tdbPath), lines = (w, attrs) => P.map(p => `<polyline points="${p.map(q => q.join(",")).join(" ")}" fill="none" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round" ${attrs}/>`).join("");
   // lluny del camí i dels buits (per a no tapar res amb la decoració)
   const free = (x, y, m = 70) => PP.every(pa => { for (let d = 0; d <= pa.total; d += 20) { const [px, py] = pa.at(d); if (Math.hypot(px - x, py - y) < m) return false; } return true; })
@@ -505,10 +563,10 @@ function tdbForestBackground(world) {
   return `<rect x="-1600" y="-900" width="4800" height="2700" fill="#0c140c"/>
     <radialGradient id="tdb-vig" gradientUnits="userSpaceOnUse" cx="800" cy="450" r="1150"><stop offset="0.45" stop-color="#000" stop-opacity="0"/><stop offset="0.85" stop-color="#000" stop-opacity="0.6"/></radialGradient>
     <radialGradient id="tdb-moon" gradientUnits="userSpaceOnUse" cx="1100" cy="250" r="900"><stop offset="0" stop-color="#9fd0ff" stop-opacity="0.08"/><stop offset="1" stop-color="#9fd0ff" stop-opacity="0"/></radialGradient>
-    ${burnt ? tdbAsh() : `${moss}<g>${leaves}</g>`}${river ? tdbRiver(PP) : ""}${heart ? tdbHeartRoots(world) : ""}
-    ${lines(100, 'stroke="#1a120a" opacity="0.6"')}${lines(84, `stroke="${pine ? "#4a3420" : "#3a2c1c"}"`)}${lines(56, `stroke="${pine ? "#5e4428" : "#4a3824"}" opacity="0.7"`)}
+    ${dunes ? tdbSand() : burnt ? tdbAsh() : `${moss}<g>${leaves}</g>`}${river ? tdbRiver(PP) : ""}${heart ? tdbHeartRoots(world) : ""}
+    ${lines(100, 'stroke="#1a120a" opacity="0.6"')}${lines(84, `stroke="${dunes ? "#8a7048" : pine ? "#4a3420" : "#3a2c1c"}"`)}${lines(56, `stroke="${dunes ? "#a08458" : pine ? "#5e4428" : "#4a3824"}" opacity="0.7"`)}
     ${lines(3, 'stroke="#6a5234" stroke-dasharray="4 26" opacity="0.6"')}
-    ${river ? tdbBridgesArt(PP) : ""}${pebbles}${burnt ? tdbBurntDeco(free) : `${roots}${deco}${crowns}`}
+    ${river ? tdbBridgesArt(PP) : ""}${pebbles}${dunes ? tdbDuneDeco(free) : burnt ? tdbBurntDeco(free) : `${roots}${deco}${crowns}`}
     <rect x="-1600" y="-900" width="4800" height="2700" fill="url(#tdb-moon)" pointer-events="none"/>
     <g class="tdb-fflies">${flies}</g>
     <rect x="-1600" y="-900" width="4800" height="2700" fill="url(#tdb-vig)" pointer-events="none"/>`;
@@ -530,6 +588,31 @@ function tdbHeartRoots(world) {
       <path class="tdb-sap" style="animation-delay:${(-i * 0.37).toFixed(2)}s" d="${d}" stroke="#d8ff8a" stroke-width="2" fill="none" stroke-linecap="round" stroke-dasharray="3 55" opacity="0.7"/>`; }).join("");
   return `<radialGradient id="tdb-heart" gradientUnits="userSpaceOnUse" cx="${cx}" cy="${cy}" r="420"><stop offset="0" stop-color="#ffd27a" stop-opacity="0.35"/><stop offset="0.5" stop-color="#8aff6a" stop-opacity="0.1"/><stop offset="1" stop-color="#8aff6a" stop-opacity="0"/></radialGradient>
     ${roots}<circle class="tdb-heartbeat" cx="${cx}" cy="${cy}" r="420" fill="url(#tdb-heart)" style="transform-origin:${cx}px ${cy}px"/>`;
+}
+// Les Dunes: arena clara amb crestes de duna (ombra a un costat), petjades i ratlles de vent que passen
+function tdbSand() {
+  let seed = 71;
+  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const ridges = Array.from({ length: 22 }, () => { const x = -600 + rnd() * 2800, y = -300 + rnd() * 1500, w = 160 + rnd() * 260;
+    return `<path d="M${(x - w).toFixed(0)} ${y.toFixed(0)} Q${x.toFixed(0)} ${(y - 40 - rnd() * 40).toFixed(0)} ${(x + w).toFixed(0)} ${y.toFixed(0)}" stroke="#c8a878" stroke-width="5" fill="none" opacity="0.7"/>
+      <path d="M${(x - w).toFixed(0)} ${y.toFixed(0)} Q${x.toFixed(0)} ${(y - 30).toFixed(0)} ${(x + w).toFixed(0)} ${y.toFixed(0)} Q${x.toFixed(0)} ${(y + 30).toFixed(0)} ${(x - w).toFixed(0)} ${y.toFixed(0)} Z" fill="#9a7a4c" opacity="0.35"/>`; }).join("");
+  const wind = Array.from({ length: 16 }, (_, i) => `<path class="tdb-wind" style="animation-delay:${(-rnd() * 5).toFixed(1)}s" d="M${(-300 + rnd() * 2000).toFixed(0)} ${(rnd() * 900).toFixed(0)} q60 -10 120 0 t120 0" stroke="#fff4e0" stroke-width="2" fill="none" opacity="0.35"/>`).join("");
+  return `<rect x="-1600" y="-900" width="4800" height="2700" fill="#b8956a"/>
+    ${Array.from({ length: 40 }, () => `<ellipse cx="${(-600 + rnd() * 2800).toFixed(0)}" cy="${(-400 + rnd() * 1700).toFixed(0)}" rx="${(80 + rnd() * 160).toFixed(0)}" ry="${(30 + rnd() * 60).toFixed(0)}" fill="${rnd() < 0.5 ? "#a8845a" : "#c8a678"}" opacity="0.6"/>`).join("")}
+    ${ridges}<g class="tdb-winds">${wind}</g>`;
+}
+// borró de duna (mates d'herba llarga que el vent tomba), lliris de mar blancs i alguna petxina
+function tdbDuneDeco(free) {
+  let seed = 73, out = "";
+  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  for (let i = 0, n = 0; i < 600 && n < 26; i++) {
+    const x = Math.round(-100 + rnd() * 1800), y = Math.round(-40 + rnd() * 980);
+    if (!free(x, y, 50)) continue; n++;
+    if (n % 4 === 0) out += `<g transform="translate(${x} ${y})"><path d="M0 0 V-18" stroke="#4a7a3a" stroke-width="2.4"/>${[0, 60, 120, 180, 240, 300].map(a => `<ellipse cx="0" cy="-26" rx="3.4" ry="8" fill="#fffaf0" transform="rotate(${a} 0 -26)"/>`).join("")}<circle cy="-26" r="4" fill="#ffd27a"/></g>`;
+    else if (n % 7 === 0) out += `<g transform="translate(${x} ${y}) rotate(${Math.round(rnd() * 360)})"><path d="M0 0 L-8 -12 Q0 -16 8 -12 Z" fill="#f4e0c8" stroke="#c8a070" stroke-width="1.2"/></g>`;
+    else out += `<g class="tdb-grass" style="animation-delay:${(-rnd() * 3).toFixed(1)}s; transform-origin:${x}px ${y}px">${[-14, -6, 0, 6, 12].map((dx, j) => `<path d="M${x + dx / 3} ${y} Q${x + dx} ${y - 20} ${x + dx * 2 + 10} ${y - 34 - j * 2}" stroke="${j % 2 ? "#6a8a3a" : "#8aa04a"}" stroke-width="2.6" fill="none" stroke-linecap="round"/>`).join("")}</g>`;
+  }
+  return out;
 }
 // La Muntanya Cremada: terra de cendra amb taques de carbó i brases que bateguen
 function tdbAsh() {
@@ -683,6 +766,13 @@ function tdbSpawn(type, dist = 0, small = false, P = null, kind = "") {
   e.hpBar = e.el.querySelector(".tdb-hp-bar");
   if (e.shield) e.el.insertAdjacentHTML("beforeend", `<g class="tdb-shieldb"><ellipse cy="${(-s * 0.45).toFixed(1)}" rx="${(s * 0.56).toFixed(1)}" ry="${(s * 0.56).toFixed(1)}" fill="#ff5ab0" opacity="0.12" stroke="#ff9ad8" stroke-width="4" stroke-dasharray="10 6"/></g>`);
   tdb.enemies.push(e);
+  if (def.rumor) (tdb.rumors ||= []).push(e);
+  if (def.trio && !tdb.trioKid) { // el Tribunal (la tempesta): ix en tres, cada un feble a un element (i fort contra el següent)
+    tdb.trioKid = true;
+    const kids = [e, tdbSpawn(type, Math.max(0, dist - 70), small, P, kind), tdbSpawn(type, Math.max(0, dist - 140), small, P, kind)];
+    tdb.trioKid = false;
+    kids.forEach((k, i) => { const weak = def.trio[i], strong = def.trio[(i + 1) % 3]; k.def = { ...k.def, weak, strong }; k.livesK = 0.5; k.trioI = i; tdbTrioTag(k); });
+  }
   if (!td.seen.includes(type)) td.seen.push(type); // també les menudes (scrolls menuts, pestanyes): van al bestiari
   if ((def.boss || def.giant) && !tdb.bossesSeen.has(`${type}${kind}${tdb.wave}`)) { tdb.bossesSeen.add(`${type}${kind}${tdb.wave}`); if (!$("td-battle").hidden) toast(`⚠️ ${def.giant ? "Gegant" : "Cap"}: ${def.name}`, "bad"); }
   return e;
@@ -2045,6 +2135,7 @@ function tdbUpdate(dt) {
     }
   }
   tdb.enemies = tdb.enemies.filter(e => e.hp > 0);
+  if (tdb.rumors) tdb.rumors = tdb.rumors.filter(e => e.hp > 0);
   // criatures
   for (const t of Object.values(tdb.towers)) {
     if (t.sleepT > 0) { t.sleepT -= dt; continue; }
@@ -2126,6 +2217,10 @@ function tdbSpeedMult(e) {
   let k = 1;
   if (d.shield && e.shield <= 0) k *= d.shield.rush;
   if (d.deadline) k *= 1 + d.deadline.max * (1 - Math.max(0, e.hp) / e.maxHp);
+  if (tdb.rumors?.length && !d.rumor) { // el Rumor (l'escarabat piloter): les del voltant van més de pressa
+    const [x, y] = tdbPos(e);
+    for (const r of tdb.rumors) if (r.hp > 0 && !r.convertT && Math.hypot(...tdbPos(r).map((v, i) => v - [x, y][i])) <= r.def.rumor.radius) { k *= r.def.rumor.mult; break; }
+  }
   return k;
 }
 function tdbEnemyAbility(e, dt) {
@@ -2185,6 +2280,14 @@ function tdbEnemyAbility(e, dt) {
     if (e.shiftT >= d.shift.every) { e.shiftT = 0; tdbShift(e); }
   }
 }
+// Cada membre del Tribunal du damunt la icona de l'element al qual és feble, i el cos d'eixe color
+function tdbTrioTag(e) {
+  const E = TD_ELEMENTS[e.def.weak];
+  const tag = el("g", { class: "tdb-shift" }, e.el);
+  tag.innerHTML = `<g class="tdb-shift-in" transform="translate(${(e.size * 0.42).toFixed(0)} ${(-e.size * 0.82).toFixed(0)})"><circle r="19" fill="#0b0f17" stroke="${E.color}" stroke-width="3"/>
+    <text y="7" text-anchor="middle" font-size="20">${E.icon}</text><title>Feble a ${E.name} i fort contra ${TD_ELEMENTS[e.def.strong].name}</title></g>`;
+  e.el.style.setProperty("--shift", E.color);
+}
 // Tria una debilitat i una fortalesa noves (diferents de les d'ara) entre els elements de les criatures; la icona de
 // damunt del cap mostra la debilitat, i el cos agafa el seu color
 function tdbShift(e) {
@@ -2212,6 +2315,15 @@ function tdbStartWave() {
     tdbBuildView();
     tdbRelines();
     if (!$("td-battle").hidden) toast("🗺️ El mapa s'amplia: camí més llarg i 4 buits nous", "good");
+  }
+  // món 6: cada 10 onades el camí canvia al de l'altre traçat
+  const nw = tdb.idle ? tdWorldForWave(tdb.world, tdb.wave + 1) : tdb.world;
+  if (nw !== tdb.world && (nw.layoutI || 0) !== (tdb.world.layoutI || 0)) {
+    tdb.world = nw;
+    tdb.paths = tdbWorldPaths(tdb.world).map(tdbPath);
+    tdbBuildView();
+    tdbRelines();
+    if (!$("td-battle").hidden) toast(tdb.world.mode === "forestal" ? "🌬️ El vent ha mogut l'arena: el camí canvia!" : "🪑 El tribunal ha mogut les taules: el camí canvia!", "good");
   }
   tdb.wave++;
   tdb.started = true;

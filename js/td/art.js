@@ -290,8 +290,22 @@ const TD_ART = {
 
 // ---------------------------------------------------------------- DISTRACCIONS: icones corruptes, en roig i colors apagats
 // viewBox 0 0 100 100, base a y ≈ 96
-const TD_ENEMY_GLOW = { spam: "#b8ff4a", forkbomb: "#ff7a2f", videojoc: "#7a5cff", ransomware: "#ff3b4e", reels: "#ff5ab0", deadline: "#ff8a3a", notificacio: "#ffb347", procrastinacio: "#c7a4ff", son: "#7fb8ff", scroll: "#ff8a6a", meme: "#ffd23f", series: "#ff5a4a", diumenge: "#7fb8ff" };
+const TD_ENEMY_GLOW = { rumor: "#ff9ad8", tribunal: "#ffd27a", spam: "#b8ff4a", forkbomb: "#ff7a2f", videojoc: "#7a5cff", ransomware: "#ff3b4e", reels: "#ff5ab0", deadline: "#ff8a3a", notificacio: "#ffb347", procrastinacio: "#c7a4ff", son: "#7fb8ff", scroll: "#ff8a6a", meme: "#ffd23f", series: "#ff5a4a", diumenge: "#7fb8ff" };
 const TD_ENEMY_ART = {
+  // Rumor: una bafarada de còmic amb els tres punts (algú està escrivint…) i les ones del xiuxiueig que s'escampen
+  rumor: `<ellipse cx="50" cy="96" rx="26" ry="4" fill="#ff9ad8" opacity="0.22"/>
+    <g class="ring" style="transform-origin:50px 52px">${tube("M14 34 Q6 52 14 70 M86 34 Q94 52 86 70", "#ff9ad8", 2, 'opacity="0.55"')}</g>
+    <path d="M22 30 H78 Q86 30 86 38 V62 Q86 70 78 70 H48 L34 84 L36 70 H22 Q14 70 14 62 V38 Q14 30 22 30 Z" fill="#2a0f20"/>
+    ${tube("M22 30 H78 Q86 30 86 38 V62 Q86 70 78 70 H48 L34 84 L36 70 H22 Q14 70 14 62 V38 Q14 30 22 30 Z", "#ff9ad8", 3.6)}
+    <g class="legs-a">${[34, 50, 66].map((x, i) => `<circle cx="${x}" cy="50" r="5" fill="#ffd8f0" opacity="${0.5 + i * 0.25}"/>`).join("")}</g>`,
+  // El Tribunal: un faristol del tribunal amb el birret de graduació damunt i el micròfon; la franja del davant pren el
+  // color de l'element al qual és feble (--shift)
+  tribunal: `<ellipse cx="50" cy="96" rx="34" ry="4.5" fill="#ffd27a" opacity="0.3"/>
+    <path d="M24 50 H76 L72 92 H28 Z" fill="#2a1a10"/>${tube("M24 50 H76 L72 92 H28 Z", "#ffd27a", 3.4)}
+    <rect x="30" y="62" width="40" height="10" rx="2" style="fill:var(--shift,#ffd27a)" opacity="0.85"/>
+    ${tube("M60 50 Q64 38 58 30", "#d8dde6", 2)}<circle cx="57" cy="29" r="4" fill="#3a3a44" stroke="#d8dde6" stroke-width="1.6"/>
+    <path d="M18 22 L50 10 L82 22 L50 34 Z" fill="#141018" stroke="#ffd27a" stroke-width="2.4" stroke-linejoin="round"/><rect x="38" y="28" width="24" height="10" rx="2" fill="#141018" stroke="#ffd27a" stroke-width="2"/>
+    <g class="tail" style="transform-origin:76px 22px">${tube("M76 22 L84 38", "#ffd27a", 1.8)}<circle cx="84" cy="40" r="3" style="fill:var(--shift,#ffd27a)"/></g>`,
   // Spam: un sobre de correu groc-verd neó amb una @ al segell, que tremola; en vénen molts alhora
   spam: `<ellipse cx="50" cy="96" rx="24" ry="3.5" fill="#b8ff4a" opacity="0.22"/>
     <g class="legs-a"><rect x="20" y="40" width="60" height="42" rx="5" fill="#141a08"/>${tube("M25 40 H75 Q80 40 80 45 V77 Q80 82 75 82 H25 Q20 82 20 77 V45 Q20 40 25 40 Z", "#b8ff4a", 3.6)}
@@ -380,6 +394,20 @@ const TD_ENEMY_ART = {
 // Mateix truc i mateix nom; al bosc pareixen bestioles i plantes (TD_FOREST_ENEMIES a data.js). viewBox 0 0 100 100, base a y ≈ 96.
 // De perfil miren a l'esquerra (cap a on van).
 const TD_FOREST_ENEMY_ART = {
+  // Escarabat piloter: de perfil, caminant cap enrere amb el cap avall i empenyent amb les potes de darrere la bola de
+  // fems (que va davant, a l'esquerra, i roda)
+  rumor: `<ellipse cx="50" cy="96" rx="34" ry="4" fill="#ff9ad8" opacity="0.18"/>
+    <g class="ring" style="transform-origin:28px 70px"><circle cx="28" cy="70" r="20" fill="#5a3a22" stroke="#c8a070" stroke-width="2.4"/>${tube("M14 64 Q28 58 42 66 M16 78 Q30 72 40 80 M22 54 L30 86", "#3a2414", 1.6, 'opacity="0.7"')}</g>
+    <g class="legs-a">${tube("M52 78 L44 72 M60 82 L58 92 M70 82 L74 92", "#1a1210", 2.6)}</g><g class="legs-b">${tube("M56 80 L52 92 M66 82 L66 92", "#1a1210", 2.6)}</g>
+    <path d="M50 72 C50 60 62 54 74 56 C84 58 90 66 88 74 C86 82 74 84 64 82 C56 81 50 78 50 72 Z" fill="#1a2a1a" stroke="#7aff9a" stroke-width="2.2"/>
+    <path d="M70 56 V82" stroke="#7aff9a" stroke-width="1.2" opacity="0.6"/>
+    <path d="M86 70 C92 70 96 74 94 80 C90 82 86 80 84 76 Z" fill="#1a2a1a" stroke="#7aff9a" stroke-width="2"/>${tube("M94 78 L98 84 M92 80 L94 86", "#7aff9a", 1.4)}`,
+  // La Tempesta: un núvol de tempesta fosc amb la pluja i un llamp; la vora pren el color de l'element al qual és feble
+  tribunal: `<ellipse cx="50" cy="96" rx="36" ry="4.5" fill="#ffd27a" opacity="0.22"/>
+    <g class="legs-a">${tube("M28 70 L24 82 M40 72 L36 86 M58 72 L54 84 M70 70 L66 82", "#8ac8ff", 2, 'opacity="0.8"')}</g>
+    <path d="M18 62 C8 62 8 48 18 46 C18 34 32 28 42 34 C46 22 66 20 72 34 C84 30 94 40 88 50 C96 54 92 64 82 64 Z" fill="#2a2e3e" stroke="var(--shift,#c8d0e0)" stroke-width="3.4" stroke-linejoin="round"/>
+    <path d="M30 50 C40 44 60 44 74 50" stroke="#4a5068" stroke-width="3" fill="none"/>
+    <g class="badge"><path d="M52 60 L44 76 H52 L46 92 L62 70 H54 L60 60 Z" fill="#ffe27a" stroke="#fff" stroke-width="1.2"/></g>`,
   // Estornell: un ocellet negre de perfil (mirant a l'esquerra) amb pigues irisades i el bec groc; bat les ales
   spam: `<ellipse cx="50" cy="96" rx="22" ry="3.5" fill="#b8ff4a" opacity="0.18"/>
     <g class="legs-a">${tube("M48 80 L46 92 M56 80 L58 92", "#e8b84a", 2)}</g>
@@ -609,6 +637,14 @@ const tdAxoSvg = (() => {
 })();
 // Artefactes posats a l'ajolot: `back` va darrere del cap (davant de les branquies) i `front`, damunt de tot
 const TD_AXO_WEAR = {
+  // Túnica estelada (món 6): una túnica de mag blau nit, amb estreles i lluna, la vora i el coll d'or i un fermall al
+  // pit; va per damunt del cos (no tapa la cara) i les potes de davant hi ixen per baix
+  tunica: { front: `<g class="tunica"><path d="M58 116 Q96 102 134 116 L146 160 Q96 172 46 160 Z" fill="#1a1f4a" stroke="#ffd27a" stroke-width="2.6" stroke-linejoin="round"/>
+      <path d="M58 116 Q96 102 134 116 Q122 124 96 126 Q70 124 58 116 Z" fill="#2a3170" stroke="#ffd27a" stroke-width="2"/>
+      <path d="M96 126 L92 166 M96 126 L100 166" stroke="#ffd27a" stroke-width="1.6" opacity="0.8"/>
+      ${[[66, 140, 3.4], [80, 152, 2.4], [118, 138, 3], [128, 152, 2.2], [108, 156, 2.6], [72, 128, 2]].map(([x, y, r], i) => `<path class="tw tw${i % 3}" d="M${x} ${y - r * 1.6} L${x + r * 0.45} ${y - r * 0.45} L${x + r * 1.6} ${y} L${x + r * 0.45} ${y + r * 0.45} L${x} ${y + r * 1.6} L${x - r * 0.45} ${y + r * 0.45} L${x - r * 1.6} ${y} L${x - r * 0.45} ${y - r * 0.45} Z" fill="#fff3c0"/>`).join("")}
+      <path d="M116 146 A7 7 0 1 0 122 156 A5.5 5.5 0 1 1 116 146 Z" fill="#ffd27a"/>
+      <circle cx="96" cy="124" r="5.5" fill="#ffd27a" stroke="#8a5a1a" stroke-width="1.4"/><circle cx="96" cy="124" r="2.4" fill="#5ad8ff"/></g>` },
   // Orbe abissal (món 5): una bola de cristall amb un remolí blau i bambolletes dins, que l'ajolot sosté amb la pota
   // de davant esquerra (alçada: el peu de terra desapareix, com amb el bastó); el remolí gira a poc a poc
   orbe: { hides: ["foot-l"], front: () => `<g class="orbe" transform="translate(-26 4)"><circle cx="66" cy="98" r="22" fill="#4ad8ff" opacity="0.16"/>
@@ -641,6 +677,11 @@ const TD_AXO_WEAR = {
 // Peces dels artefactes: `back` es pinta davall del barret (diadema), `front` damunt de tot.
 // `hides`: parts de la granoteta que deixen de veure's (la mà dreta, si l'artefacte la fa servir: només en té dues)
 const TD_ARTIFACT_WEAR = {
+  // Corona de lliris de mar (món 6 del bosc): tres lliris blancs de les dunes (sis pètals i la corona groga del mig)
+  // entre les fulles de la corona
+  lliris: { front: `<g class="lliris">${[[50, 36, 0.85, -14], [70, 27, 1, 0], [90, 36, 0.85, 14]].map(([x, y, k, r]) => `<g transform="translate(${x} ${y}) rotate(${r}) scale(${k})">
+      ${[0, 60, 120, 180, 240, 300].map(a => `<ellipse cy="-6" rx="3" ry="6.5" fill="#fffaf0" stroke="#e0d8c8" stroke-width="0.6" transform="rotate(${a})"/>`).join("")}
+      <circle r="3.6" fill="#ffd27a" stroke="#c8963a" stroke-width="0.8"/></g>`).join("")}</g>` },
   // Corona de cendra (món 4 del bosc): branquetes negres cremades entre les fulles de la corona, amb flors noves (blanques
   // i roses) que hi han tornat a nàixer
   cendra: { front: `<g class="cendra">${[[44, 40, -30], [58, 32, -10], [82, 32, 10], [96, 40, 30]].map(([x, y, r]) => `<path d="M${x} ${y} l${(r / 5).toFixed(0)} -12" stroke="#1a1412" stroke-width="3.2" stroke-linecap="round"/><path d="M${x + r / 5} ${y - 12} l-3 -4 M${x + r / 5} ${y - 12} l3 -5" stroke="#1a1412" stroke-width="2" stroke-linecap="round"/>`).join("")}

@@ -1557,3 +1557,19 @@ body.tdb-away .tdb-kelp, body.tdb-away .tdb-jelly > *, body.tdb-away .tdb-bubble
 @keyframes td-eagle-bob { 0%, 100% { transform: translateY(3px); } 50% { transform: translateY(-3px); } }
 .tdb-enemy.sky > svg { filter: drop-shadow(0 0 5px #ffd27a); }
 @media (prefers-reduced-motion: reduce) { .tdc-aguila .soar, .tdc-aguila .wnear, .tdc-aguila .wfar, .tdc-aguila .b, .tdc-vm .gear { animation: none; } }
+
+/* Món 6: la diapositiva del projector brilla; a les dunes, ratlles de vent que passen i el borró que es mou */
+.tdb-slide { animation: tdb-slide 4s ease-in-out infinite; }
+@keyframes tdb-slide { 0%, 100% { opacity: 0.14; } 50% { opacity: 0.26; } }
+.tdb-wind { animation: tdb-wind 5s linear infinite; }
+@keyframes tdb-wind { from { transform: translateX(-200px); opacity: 0; } 20% { opacity: 0.35; } 80% { opacity: 0.35; } to { transform: translateX(400px); opacity: 0; } }
+.tdb-grass { transform-box: view-box; animation: tdb-grass 3s ease-in-out infinite alternate; }
+@keyframes tdb-grass { from { transform: skewX(-6deg); } to { transform: skewX(8deg); } }
+body.tdb-away .tdb-slide, body.tdb-away .tdb-wind, body.tdb-away .tdb-grass { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .tdb-slide, .tdb-wind, .tdb-grass { animation: none; } }
+/* Rumor: les ones del xiuxiueig s'eixamplen; escarabat piloter: la bola roda; Tribunal: la borla del birret es mou */
+.tde-rumor .ring { transform-box: view-box; animation: tde-rumor 1.6s ease-out infinite; }
+@keyframes tde-rumor { from { transform: scale(0.85); opacity: 1; } to { transform: scale(1.25); opacity: 0; } }
+.tde-rumor.forest .ring { animation: td-spin 1.4s linear infinite reverse; opacity: 1; }
+.tde-tribunal .tail { transform-box: view-box; animation: tde-tassel 1.8s ease-in-out infinite alternate; }
+@keyframes tde-tassel { from { transform: rotate(-12deg); } to { transform: rotate(10deg); } }

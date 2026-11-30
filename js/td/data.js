@@ -281,6 +281,13 @@ const TD_ENEMIES = {
   forkbomb:       { name: "Fork bomb", hp: 2400, speed: 26, lives: 15, mana: 120, saber: 100, size: 150, boss: true, fork: { gens: 2 },
                     lore: "Un procés que es copia a si mateix, i les còpies es tornen a copiar, fins que l'ordinador es penja. Si no l'acabes ràpid, n'hi ha quatre.",
                     desc: "Quan perd la meitat de la vida es dividix en dos (amb la vida que li queda cada un), i cada còpia es torna a dividir una vegada més." },
+  // Món 6: el Rumor (al bosc, l'escarabat piloter) accelera les del voltant; el Tribunal (la tempesta) ix en tres
+  rumor:          { name: "Rumor", hp: 70, speed: 44, lives: 2, mana: 6, saber: 3, size: 80, rumor: { radius: 150, mult: 1.4 },
+                    lore: "«Diuen que l'examen serà molt més difícil». Ningú sap d'on ve, però tothom s'afanya quan el sent: mentre corre, totes les del voltant van més de pressa.",
+                    desc: "Mentre viu, les distraccions que té a prop (150) van un 40 % més ràpid." },
+  tribunal:       { name: "El Tribunal", hp: 1300, speed: 24, lives: 15, mana: 120, saber: 100, size: 120, boss: true, trio: ["electric", "foc", "natura"],
+                    lore: "President, secretari i vocal. Cada un pregunta d'una cosa diferent: si només t'has preparat una part, n'hi ha dos que no et creuen. Arriben junts i no se'n va cap fins que no els convences a tots.",
+                    desc: "Ix en tres, cada un feble a un element diferent (la icona de damunt). Fan falta criatures de tres elements." },
   diumenge:       { name: "Diumenge a la nit", hp: 2200, speed: 28, lives: 20, mana: 120, saber: 100, size: 160, boss: true, rush: { every: 4, mult: 1.35, dur: 2 },
                     lore: "La nit que tot ho accelera: els deures que no has fet, l'examen de dilluns, l'agenda en blanc. Quan arriba, ja vas tard.",
                     desc: "Cada 4 s accelera tots els enemics un 35 % durant 2 s." },
@@ -335,6 +342,8 @@ const TD_ENEMY_ELEMENTS = {
   ransomware:     { weak: "arca", strong: "fisic", why: "Només un encanteri de desxifrat el desfà; a colps contra l'ordinador no es recupera res." },
   spam:           { weak: "natura", strong: "electric", why: "Desconnectar i eixir a l'aire lliure buida la safata; amb més corrent, en canvi, n'entren més." },
   forkbomb:       { weak: "buit", strong: "arca", why: "Un procés que no fa res (el buit) el deixa sense res a copiar; la màgia només li dona més memòria." },
+  rumor:          { weak: "arca", strong: "electric", why: "Un encanteri de veritat el desfà; per més corrent que hi passe (més missatges), més s'escampa." },
+  tribunal:       { why: "Són tres: cada un és feble a un element diferent (elèctric, foc i natura), el que du damunt del cap, i fort contra un altre." },
   diumenge:       { weak: "arca", strong: "natura", why: "Un encanteri de concentració l'escurça; ni eixir a passejar el salva." },
 };
 for (const [id, e] of Object.entries(TD_ENEMIES)) Object.assign(e, TD_ENEMY_ELEMENTS[id] || {});
@@ -380,6 +389,11 @@ Object.assign(TD_ARTIFACTS, {
                 desc: lvl => `Una bola de cristall amb un remolí blau de les profunditats, que l'ajolot sosté amb la pota. +${Math.round(0.15 * tdArtMult(lvl) * 100)} % de dany a caps i gegants.` },
   molsa:      { name: "Pell de molsa", icon: "🍀", slot: "pell", boss: "forkbomb", world: 105, stat: "waveMana", value: 0.1, skin: "molsa",
                 desc: lvl => `La granoteta es cobrix de molsa verda i suau, com les pedres del Cor del Bosc. +${Math.round(0.1 * tdArtMult(lvl) * 100)} % de maná per onada.` },
+  // Món 6 (el Tribunal / la tempesta): la túnica estelada de l'ajolot i la corona de lliris de mar de la granoteta
+  tunica:     { name: "Túnica estelada", icon: "🌌", slot: "pell", boss: "tribunal", world: 6, stat: "waveMana", value: 0.15, skin: "tunica",
+                desc: lvl => `Una túnica de mag blau nit amb estreles i vores d'or, com les del tribunal. +${Math.round(0.15 * tdArtMult(lvl) * 100)} % de maná per onada.` },
+  lliris:     { name: "Corona de lliris de mar", icon: "🌼", slot: "cap", boss: "tribunal", world: 106, stat: "waveMana", value: 0.15,
+                desc: lvl => `Lliris blancs de les dunes entre les fulles de la corona. +${Math.round(0.15 * tdArtMult(lvl) * 100)} % de maná per onada.` },
   fona:       { name: "Fona de vímet", icon: "🪃", slot: "ma", boss: "deadline", world: 103, stat: "rate", value: 0.12,
                 desc: lvl => `Una fona de vímet trenat, amb una pedreta de riu a punt. +${Math.round(0.12 * tdArtMult(lvl) * 100)} % de velocitat d'atac.` },
 });
@@ -489,6 +503,10 @@ const TD_FOREST_ENEMIES = {
                     lore: "Un sol estornell és un ocellet de res. Però a l'hivern arriben a milers, fent dibuixos al cel, i quan baixen tots alhora no deixen ni una oliva." },
   forkbomb:       { look: "La plaga",
                     lore: "Un escarabat perforador que fa galeries per davall de l'escorça. Quan el ferixes, ix un altre del forat; i d'aquell, un altre. Com més tardes, més arbres." },
+  rumor:          { look: "Escarabat piloter",
+                    lore: "Fa rodar la seua bola de fems duna avall i no para. On passa, totes les altres bestioles corren darrere d'ell, com si sabera alguna cosa que elles no saben." },
+  tribunal:       { look: "La Tempesta",
+                    lore: "Vent, pluja i llamp: tres núvols que avancen junts damunt de les dunes. Cadascun s'apaga amb una cosa diferent; si només en pares un, els altres dos et passen per damunt." },
   diumenge:       { look: "Llop de la lluna",
                     lore: "Ix quan es fa fosc el diumenge i udola a la lluna: els deures que no has fet, l'examen de dilluns… Quan udola, tot el bosc arranca a córrer." },
 };
@@ -605,7 +623,31 @@ const TD_WORLDS = [
       [["notificacio", 14, 0.35], ["forkbomb", 1, 1], ["spam", 16, 0.18], ["videojoc", 6, 1]],
     ],
   },
-  { id: 6, mode: "informatic", name: "La Defensa del TFG", layout: "El camí canvia", soon: true },
+  {
+    // Món 6: la defensa del TFG. Dos traçats (layouts): cada 10 onades el camí canvia a l'altre (el tribunal mou les
+    // taules; a les dunes, el vent mou l'arena). Els buits valen per als dos; el traçat que no toca es veu de fantasma
+    id: 6, mode: "informatic", name: "La Defensa del TFG", layout: "El camí canvia", hp: 2.6, mana: 220, needs: 5,
+    layouts: [
+      [[-60, 150], [1300, 150], [1300, 450], [300, 450], [300, 760], [1450, 760]],
+      [[-60, 150], [520, 150], [520, 760], [1000, 760], [1000, 300], [1440, 300], [1440, 720]],
+    ],
+    path: [[-60, 150], [1300, 150], [1300, 450], [300, 450], [300, 760], [1450, 760]],
+    slots: [[150, 300], [150, 600], [380, 300], [410, 620], [640, 300], [640, 600], [880, 300], [880, 600], [1220, 600], [1300, 880]],
+    crystal: [1500, 760], student: [1530, 60],
+    ext: { pre: [[-360, 960], [-160, 960], [-160, 150]], slots: [[-290, 330], [-290, 690], [-40, 330], [-40, 560]], view: [-400, -100, 2020, 1136] },
+    waves: [
+      [["notificacio", 10, 0.5], ["rumor", 2, 2]],
+      [["rumor", 3, 1.6], ["spam", 10, 0.2]],
+      [["procrastinacio", 4, 1.5], ["rumor", 3, 1.4]],
+      [["reels", 4, 1.3], ["rumor", 4, 1.3]],
+      [["meme", 6, 0.9], ["rumor", 3, 1.2], ["scroll", 6, 0.8]],
+      [["pestanyes", 4, 1.7], ["rumor", 4, 1.2], ["videojoc", 3, 1.4]],
+      [["son", 6, 1], ["rumor", 4, 1.1], ["spam", 12, 0.2]],
+      [["rumor", 6, 1], ["reels", 6, 1]],
+      [["scroll", 8, 0.7], ["rumor", 5, 1], ["procrastinacio", 4, 1.3]],
+      [["notificacio", 14, 0.35], ["tribunal", 1, 1], ["rumor", 6, 1], ["videojoc", 6, 1]],
+    ],
+  },
 ];
 // Mons del bosc: el primer té el mateix traçat i les mateixes onades que la Biblioteca, però és un sender entre arrels
 // (fons a tdbBackground). Les distraccions són les mateixes, dibuixades com a coses del bosc (TD_FOREST_ENEMIES).
@@ -617,9 +659,9 @@ TD_WORLDS.push(
 
 
   { ...TD_WORLDS[4], id: 105, mode: "forestal", name: "El Cor del Bosc", needs: 104, hp: 2.2, heart: true }, // la mateixa espiral cap al cor de l'arbre més vell, entre arrels que brillen
-  { id: 106, mode: "forestal", name: "Les Dunes", layout: "El vent empeny", soon: true },
+  { ...TD_WORLDS[5], id: 106, mode: "forestal", name: "Les Dunes", needs: 105, hp: 2.4, dunes: true }, // els mateixos dos traçats, entre dunes que el vent mou
 );
 // Un món s'obri quan s'ha superat el d'abans (needs)
 // Un món s'obri quan el d'abans arriba a l'onada 50 (o, de les partides d'abans de les 100 onades, si ja l'havies superat)
 const tdWorldShut = w => !!w.needs && !(typeof td !== "undefined" && (td.worlds?.[w.needs]?.clears > 0 || td.worlds?.[w.needs]?.best >= TD_IDLE.openAt));
-const tdWorldNum = w => TD_WORLDS.filter(o => o.mode === w.mode).indexOf(w.base || w) + 1;
+const tdWorldNum = w => TD_WORLDS.filter(o => o.mode === w.mode).findIndex(o => o.id === (w.base || w).id) + 1; // per id: el món 6 canvia d'objecte en canviar el camí
