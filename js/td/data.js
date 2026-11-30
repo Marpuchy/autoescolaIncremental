@@ -83,7 +83,9 @@ const TD_MH_COPIES = [1, 2, 3, 4, 5];
 // Criatures. dmg: dany per atac · rate: atacs per segon · range: abast · cost: maná per a posar-la
 // role: què fa a més del dany (vegeu js/td/battle.js). Tots els defensors fan dany.
 // Criatures retirades (menys varietat, més qualitat): les còpies que en tenies passen a la de la mateixa raresa
-const TD_MERGED = { escalar: "sumador", transposada: "vector", comentari: "puntcoma", bucle: "ifelse", matriu: "vector", recursio: "ifelse" };
+// (matriu també era una criatura retirada que anava al Vector; el seu id es va tornar a fer servir per a la Matriu inversa
+// i la convertia en Vector en carregar: ja no hi és. Els id retirats no es tornen a fer servir mai.)
+const TD_MERGED = { escalar: "sumador", transposada: "vector", comentari: "puntcoma", bucle: "ifelse", recursio: "ifelse" };
 const TD_DEFENDERS = {
   // ---- Matemàtiques
   sumador:     { subj: "alg", rar: "comu", name: "Sumador", dmg: 6, rate: 1.6, range: 230, cost: 30, role: "single", alt: true,

@@ -52,21 +52,23 @@ async function cloudMail(force = false) {
 }
 
 // ---- pujar: cada vegada que es guarda en local (amb un poc d'espera per no pujar a cada fotograma)
-const cloudTimers = {};
+const cloudTimers = {}, cloudPending = {};
 function cloudSaved(game, json) {
   if (!cloudProd() || !cloudCanWrite(game) || cloudViewing(game) || PLAYERS[cloudWho()].test) return;
   clearTimeout(cloudTimers[game]);
-  cloudTimers[game] = setTimeout(() => cloudPush(game, json), 4000);
+  cloudPending[game] = json;
+  cloudTimers[game] = setTimeout(() => { delete cloudPending[game]; cloudPush(game, json); }, 4000);
 }
-async function cloudPush(game, json) {
+async function cloudPush(game, json, keepalive = false) {
   try {
-    const t = await cloudFetch("/rest/v1/rpc/save_game", { method: "POST", body: JSON.stringify({ p_player: cloudWho(), p_game: game, p_data: JSON.parse(json) }) });
+    const t = await cloudFetch("/rest/v1/rpc/save_game", { method: "POST", keepalive, body: JSON.stringify({ p_player: cloudWho(), p_game: game, p_data: JSON.parse(json) }) });
     localStorage.setItem(`estudi-nuvol-${game}`, String(Date.parse(t) || Date.now()));
     cloudStatus = `☁️ Guardat al núvol (${new Date().toLocaleTimeString()})`;
   } catch { cloudStatus = "⚠️ No s'ha pogut guardar al núvol (es tornarà a provar)"; }
 }
 // en tancar o amagar la pàgina, puja el que quede pendent
-addEventListener("pagehide", () => { for (const g of Object.keys(cloudTimers)) { clearTimeout(cloudTimers[g]); } });
+// (abans només s'esborrava l'espera i el canvi dels últims segons no arribava mai al núvol: p. ej. forjar i fer F5)
+addEventListener("pagehide", () => { for (const g of Object.keys(cloudTimers)) { clearTimeout(cloudTimers[g]); if (cloudPending[g]) { cloudPush(g, cloudPending[g], true); delete cloudPending[g]; } } });
 
 // ---- baixar en obrir: si al núvol hi ha una versió més nova que la d'este dispositiu, es posa i es recarrega.
 // En una versió experimental, la primera vegada es copia la partida real (i ja no es torna a tocar el núvol).

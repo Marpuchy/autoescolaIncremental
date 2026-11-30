@@ -25,6 +25,7 @@ Reúne lo que el usuario ha ido pidiendo criatura a criatura. Seguir el orden y 
   - `projSpeed`: velocidad del proyectil (las cosas que planean o caen, lentas: 0,25–0,4).
   - `regrow`: segundos que tarda en volver a crecer la pieza lanzada (por defecto 0,7; nada de animaciones rápidas).
 - Si se quita una criatura: `TD_MERGED` (las copias pasan a otra) y no se cambia ninguna clave guardada.
+- **Id nuevo: comprobar que no está en `TD_MERGED`** (ids retirados). Reutilizar uno borra la criatura al recargar (pasó con la Matriu inversa).
 
 ## 3. Dibujo (`js/td/art.js`, `TD_ART`): seguir también la skill `dibujo-sprites`
 - Estilo: símbolos de su asignatura en neón sobre fondo oscuro; en el bosque, bioluminiscencia (hoja, ámbar, madera).

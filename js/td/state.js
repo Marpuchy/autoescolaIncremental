@@ -36,6 +36,7 @@ function tdNewState() {
     // els exàmens amb la nota i els dies que s'ha estudiat. No es perd en reiniciar.
     record: { acts: {}, exams: [], days: [] },
     forge: [],                                        // receptes i pedres de Matrícula d'Honor guanyades (id de TD_FORGE)
+    matriuFix: 0,                                     // 1: ja s'ha tornat la Matriu inversa a qui la va perdre (veure tdLoad)
     mhFix: 0,                                         // 1: ja s'han posat les Matrícules d'Honor al sistema nou (1 còpia per estrela)
     mhComp: null,                                     // la compensació del canvi (saber i punts per sala), per a recollir al correu
     loan: null,
@@ -44,6 +45,7 @@ function tdNewState() {
 
 let td = tdNewState();
 let tdSavingSuspended = false;
+let tdMatriuBack = false; // s'ha tornat la Matriu inversa en carregar (avís a la sala)
 
 function tdSave() {
   if (tdSavingSuspended) return;
@@ -70,6 +72,7 @@ function tdLoad(fromRaw = null) { // fromRaw: una partida que no és la d'este d
     for (const k of Object.keys(td.boost)) if (!TD_SUBJECTS[k] || td.boost[k] !== true) delete td.boost[k];
     // criatures retirades: les seues còpies se sumen a la de la mateixa raresa i assignatura
     for (const [old, to] of Object.entries(TD_MERGED)) {
+      if (TD_DEFENDERS[old]) continue; // un id que existix ara (no es convertix mai una criatura d'ara)
       const o = td.owned[old];
       if (!o || typeof o !== "object") continue;
       const t = td.owned[to] || (td.owned[to] = { copies: 0, level: 1 });
@@ -118,6 +121,17 @@ function tdLoad(fromRaw = null) { // fromRaw: una partida que no és la d'este d
       tdCopiesToPoints(id, td.owned[id].copies || 0);
       delete td.owned[id];
       td.team = td.team.filter(x => x !== id); td.favs = td.favs.filter(x => x !== id);
+    }
+    // La Matriu inversa es perdia en recarregar (el seu id era el d'una criatura retirada i es convertia en un Vector):
+    // a qui la va forjar (té la recepta i ja no té el Determinant) se li torna, una sola vegada
+    if (!td.matriuFix) {
+      if (td.forge.includes("matriu") && !td.owned.matriu && !td.owned.determinant) {
+        td.owned.matriu = { copies: 1, level: Math.min(Math.max(1, Number(td.owned.vector?.level) || 1), TD_LEVEL_PER_STAR), stars: 1 };
+        if (td.owned.vector) { tdCopiesToPoints("vector", td.owned.vector.copies || 0); delete td.owned.vector; }
+        td.team = td.team.map(x => x === "vector" ? "matriu" : x); td.favs = td.favs.filter(x => x !== "vector"); // al seu lloc de l'equip
+        tdMatriuBack = true;
+      }
+      td.matriuFix = 1;
     }
     // Matrícules d'Honor al sistema nou (una sola vegada): totes a una còpia i ★1 (i el nivell, fins al de ★1). Per cada
     // estrela que tenien de més de ★1: 1 M de saber i 10 punts d'estrella / espores per estrela, que es recullen al correu
