@@ -1,0 +1,92 @@
+# Acte 2 · El sistema solar (primer planeta: l'Abisme)
+
+Esborrany del pla (30/11/2026). Res d'açò està fet encara: primer el revisa l'usuari.
+
+## Idea
+
+- Els 6 mons del joc d'estudi actual són l'**acte 1**: allà s'han presentat les fusions i les evolucions.
+- A l'**acte 2** es viatja per un **sistema solar**. Hi ha un menú de planetes per a canviar de món i cada planeta té 6 mons.
+- **Primer planeta: l'Abisme.** L'últim serà la **Invasió creuada**: màquines que envaïxen el bosc i un fong que envaïx els ordinadors. Els del mig es decidiran més avant.
+- **Personatges:** els mateixos (l'ajolot de Marc i la granoteta d'Alba).
+- **Canvia:** la temàtica, la sala, els mons, les criatures i els enemics.
+- **No canvia:** els camps d'estudi (alg, prg, maq, dad · mnt, pin, fau, cns), però «fusionats amb l'abisme». Els pergamins segueixen eixint **només d'estudiar**.
+
+## Lore (el fil entre planetes)
+
+- **L'Oblit.** Les distraccions de l'acte 1 (notificacions, procrastinació, reels…) no eren el mal de debò: eren l'avantguarda de l'**Oblit**, una força que viatja pel sistema solar menjant-se el que se sap. On passa, la gent oblida, les màquines perden les dades i els boscos perden la memòria de com créixer.
+- **Per què se'n van de la Terra.** En acabar el món 6, el Tribunal / la Tempesta confessa (en el missatge final) que l'Oblit ja ha arribat a altres planetes. Cada planeta guarda un tros del **Saber**, i si els perd tots, la Terra també oblidarà.
+- **La nau.** Marc i Alba hi viatgen junts. La nau té dos mòduls: el de Marc, amb la sala de control, els cables i els ordinadors, i el d'Alba, amb l'hivernacle, les mostres i el laboratori. En cada planeta, cada mòdul es transforma en la seua sala (a l'Abisme, l'estació de cables i la cúpula de kelp). Per això cada u segueix tenint la seua sala, però viatgen plegats.
+- **La Matrícula ferida.** Només una criatura aguanta el salt. Arriba ferida per l'Oblit, amb una forma diferent, sense recordar la seua habilitat. Planeta a planeta va recordant qui era; per això es restaura i es tematitza.
+- **Cada planeta, una cara de l'Oblit.** L'Oblit no té forma pròpia: pren la de cada planeta.
+  - A l'**Abisme** és el **Silenci** (Informàtica), que es menja el senyal, i la **Marea Negra** (Forestal), que ofega la vida.
+  - Els planetes del mig, cadascun amb la seua cara (per decidir).
+  - A l'últim, la **Invasió creuada**, es veu el seu origen: l'Oblit enfronta la natura i la màquina, perquè les màquines oblidin per què existixen i els boscos oblidin com créixer, i es menja el que queda de les dues. Allà Marc i Alba lluiten junts: la Informàtica salva el bosc i la natura salva les màquines.
+- **Com s'explica.** Amb un missatge del correu en arribar a cada planeta (el «diari de bord» de la nau), unes línies al menú del sistema solar per a cada planeta, i el bestiari, que explica de quina cara de l'Oblit ve cada enemic.
+
+## Partida (no trencar res)
+
+- **Tot va dins de `td`**, en un camp nou: `td.a2`. Així es guarda i puja al núvol igual, i l'acte 1 no es toca.
+- **Contingut:** `a2.planet`, `a2.worlds`, `a2.owned`, `a2.team`, `a2.carry` i el que calga.
+- **Claus:** no es canvien `TD_SAVE_KEY` ni cap clau de l'acte 1.
+- **Ids nous:** les criatures noves porten ids nous, comprovant que no estiguen a `TD_MERGED`. Els mons de l'Abisme són els 201-206 (Informàtica) i els 301-306 (Forestal).
+- **Tornar a l'acte 1:** sempre es pot, des del menú del sistema solar (l'acte 1 és «la Terra»).
+
+## L'Abisme
+
+**El mal**
+- **Informàtica · el Silenci:** criatures de la fosa que es mengen el senyal dels cables submarins.
+- **Forestal · la Marea Negra:** petroli i plàstic que es mouen sols i ofeguen el bosc de kelp i l'escull.
+
+**Sales noves**
+- **Marc:** la sala de control d'una estació de cables submarins, amb finestres a la fosa.
+- **Alba:** una cúpula d'investigació enmig d'un bosc de kelp.
+- Totes dues es fan amb el motor de perspectiva, com la habitació.
+
+### Mons (una mecànica pròpia per món, que no repetix les de l'acte 1)
+
+| # | Mecànica (proposta) | Què passa |
+|---|---|---|
+| 1 | **Corrents** | Trams del camí amb corrent: les distraccions hi van més ràpid o més lentes, i els projectils que hi passen es desvien. |
+| 2 | **Bombolles** | Fumaroles que trauen columnes de bombolles. La distracció que hi entra puja i es queda surant uns segons; algunes criatures rebenten les bombolles i fan mal en zona. |
+| 3 | **Foscor** | Tot fosc menys unes zones de bioluminescència que s'encenen i s'apaguen. Només es pot disparar al que està il·luminat. |
+| 4 | **Marea** | Cada poques onades puja o baixa la marea: els buits de baix queden submergits (les criatures no aquàtiques hi van més lentes). |
+| 5 | **Pressió** | Com més avança una distracció pel camí (més fons), més blindatge porta, si no la trenca una criatura «de pressió». |
+| 6 | **La Fosa** | Món final: el camí baixa en espiral cap a la fosa i torna a eixir tot el que s'ha vist. Hi ha el cap gran (el Leviatan del Silenci / la Marea viva). |
+
+Cada món porta un enemic nou temàtic i un cap amb nom amb habilitat pròpia (a les onades 30 i 50), com a l'acte 1.
+
+### Criatures (gacha abissal)
+
+- **Quantes:** 4 per camp, és a dir, rara, èpica, llegendària i mítica: 32 en total. A més, 2 comunes per sala, com a l'acte 1 (a confirmar).
+- **Habilitats:** totes noves, cap repetida de l'acte 1. Moltes juguen amb les mecàniques dels mons, per exemple:
+  - una que aprofita els corrents per a llançar més lluny;
+  - una que rebenta bombolles;
+  - una que fa llum en la foscor;
+  - una amfíbia per a la marea;
+  - una que trenca blindatges de pressió.
+- **Com es fan:** se'n proposen 2-3 idees per criatura i l'usuari tria (skill `crear-defensor`), per camps i a poc a poc.
+
+### La Matrícula d'Honor que t'emportes
+
+- **Quina:** en entrar a l'Abisme se'n tria una de l'acte 1. Hi arriba en **fase bàsica**: amb una **forma diferent** (coberta de corall i rovell, apagada).
+- **Com funciona:** fa el mateix però més fluix, **sense habilitat especial** i és **obligatòria a l'equip**: té un buit fix que no es pot traure.
+- **Restauració:** cada món de l'Abisme que passes li torna alguna cosa, fins que al món 6 recupera la seua forma abissal completa:
+  - **Mons 1 i 2:** dany i ritme.
+  - **Mons 3 i 4:** estreles i abast.
+  - **Món 5:** l'habilitat especial, ja tematitzada (versió abissal).
+  - **Món 6:** la forma abissal completa, amb un dibuix nou.
+
+### Menú del sistema solar
+
+- **On és:** a la sala nova (un periscopi o un mapa estel·lar) i a la habitació de l'acte 1, que fa de «Terra».
+- **Com és:** planetes que giren al voltant d'un sol. Els que no estan oberts ixen tapats i amb cadenat.
+
+## Com es construïx (per a gastar pocs tokens)
+
+Per ordre, una part acabada abans de començar la següent, carregant la skill que toca en cada fase:
+
+1. **Estat i navegació:** `td.a2`, el menú del sistema solar, l'entrada des de la habitació i la tria de la Matrícula.
+2. **Sala de l'Abisme de cada u:** `frontend-design` + `dibujo-sprites`.
+3. **Món 1:** mecànica dels corrents, fons, enemic i cap (`nueva-zona` adaptada).
+4. **Criatures, per camps:** `crear-defensor` (proposta → tria → dibuix → combat → demo).
+5. **Món 2 i següents**, i les restauracions de la Matrícula.
