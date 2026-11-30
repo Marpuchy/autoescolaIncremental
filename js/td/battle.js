@@ -1821,7 +1821,15 @@ function tdbDrone(t, dt) {
   const d = TD_DEFENDERS[t.id], home = tdb.world.slots[t.slot];
   if (t.fx == null) [t.fx, t.fy] = home;
   const e = tdb.enemies.filter(tdbVisible).sort((a, b) => b.dist - a.dist)[0];
-  const [gx, gy] = e ? tdbPos(e) : home;
+  let [gx, gy] = e ? tdbPos(e) : home;
+  // l'àguila no es queda quieta damunt: fa voltes grans al voltant de la més avançada (el centre es mou amb ella), com
+  // un ocell que plana; el gir canvia de sentit de tant en tant
+  if (d.circle && e) {
+    t.orbDir ??= 1;
+    if (Math.random() < dt / 9) t.orbDir *= -1;
+    t.orbA = (t.orbA || 0) + t.orbDir * d.circle.speed * dt;
+    gx += Math.cos(t.orbA) * d.circle.r; gy += Math.sin(t.orbA) * d.circle.r * 0.62;
+  }
   const dx = gx - t.fx, dy = gy - t.fy, dd = Math.hypot(dx, dy), step = d.fly * dt;
   if (dd > 1) { const k = Math.min(1, step / dd); t.fx += dx * k; t.fy += dy * k; }
   t.tilt = dd > 4 ? Math.max(-14, Math.min(14, dx / Math.max(dd, 1) * 14)) : 0; // s'inclina cap on va

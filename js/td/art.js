@@ -927,33 +927,37 @@ Object.assign(TD_ART, {
     proj: tube("M4 -12 L-6 0 L4 12", GP, 4.5), projR: tube("M-4 -12 L6 0 L-4 12", GP, 4.5), throw: { l: [19, 62], r: [101, 62] },
   },
   // Àguila imperial: la roca amb l'anella es queda al buit (d'ací es millora) i l'àguila (.fly) s'enlaira i vola, com el
-  // dron, damunt de la distracció més avançada, fent cercles (.soar). De perfil, mirant a l'esquerra (es gira cap on va):
-  // cos fosc, clatell daurat, la taca blanca de l'espatla de l'àguila imperial, bec ganxut, cua en ventall i les urpes
-  // recollides. Les dues ales baten mentre vola (la de davant, gran; la de darrere, més fosca i menuda); quan es posa a
-  // la roca les plega. En el xiscle obri el bec. Les plomes de les puntes de les ales (.al/.ar) són el que llança
+  // dron, damunt de la distracció més avançada, fent cercles (.soar). De perfil, mirant a l'esquerra (es gira cap on va),
+  // amb les proporcions d'una àguila: cap pla i menut amb la cella marcada i el clatell daurat, bec gros i ganxut (cera
+  // groga, punta fosca), cos llarg, les «calces» de plomes a les potes i les urpes grogues, cua ampla i ales llargues amb
+  // els dits de les primàries cap amunt i enrere. Les ales baten amunt i avall (giren sobre la línia de l'espatla: ixen
+  // per damunt del cos i baixen per davall); quan es posa a la roca les plega. Les plomes de la punta (.al/.ar) són el que llança
   aguila: {
     svg: `${runeBase(GMH)}<path d="M40 108 Q42 96 52 93 Q64 90 74 95 Q82 100 80 108 Z" fill="#3a2a20" stroke="${GB}" stroke-width="2"/>
       ${anella(60, 100, 0.5)}
-      <g class="fly"><ellipse class="fly-shadow" cx="60" cy="108" rx="30" ry="5" fill="#000" opacity="0.3"/><g class="soar"><g class="b">
-        <g class="wing wfar"><path d="M64 52 C66 36 74 22 88 12 C88 18 86 22 92 20 C90 26 88 28 94 28 C90 34 86 38 90 40 C82 46 74 50 66 56 Z" fill="#1a1008" stroke="#c8963a" stroke-width="1.6" stroke-linejoin="round" opacity="0.85"/>
-          <g class="ar">${tube("M88 12 L92 7", "#ffd27a", 2.4)}</g></g>
-        <g class="tail"><path d="M86 58 L106 52 L108 58 L104 60 L108 64 L104 66 L106 70 L86 64 Z" fill="#4a3018" stroke="${TD_GLOW.gold}" stroke-width="1.6" stroke-linejoin="round"/>
-          ${tube("M90 60 L104 56 M90 62 L104 62 M90 63 L103 68", "#ffd27a", 0.8, 'opacity="0.5"')}</g>
-        <path d="M34 54 C38 46 50 44 64 48 C76 51 86 54 90 60 C84 66 72 70 58 70 C46 70 36 64 34 54 Z" fill="#241408" stroke="${TD_GLOW.gold}" stroke-width="2"/>
-        ${tube("M50 62 Q60 66 74 64", "#ffd27a", 1, 'opacity="0.4"')}
-        <g class="legs"><path d="M58 68 L56 76 M64 68 L64 76" stroke="#c8963a" stroke-width="3" stroke-linecap="round"/>
-          ${tube("M53 77 L56 76 L59 77 M61 77 L64 76 L67 77", "#ffc23f", 1.6)}</g>
-        <path d="M36 50 C34 44 38 38 44 38 C50 38 54 42 54 48 C50 52 42 54 36 50 Z" fill="#d8a848" stroke="${TD_GLOW.gold}" stroke-width="1.6"/>
-        <circle cx="41" cy="44" r="2.2" fill="#fff"/><circle cx="40.6" cy="44" r="1.2" fill="#000"/>${tube("M38 42 L44 41", "#3a2414", 1.2)}
-        <g class="beak"><path d="M37 44 C32 44 28 46 28 50 C30 49 32 48 35 49 L37 48 Z" fill="#ffc23f" stroke="#8a5a1a" stroke-width="0.8"/></g>
-        <path class="beak-open" d="M37 44 C32 43 28 44 27 47 L35 47 Z M37 49 C33 50 30 52 29 54 L36 50 Z" fill="#ffc23f" stroke="#8a5a1a" stroke-width="0.8" opacity="0"/>
-        <g class="wing wnear"><path d="M54 52 C54 34 46 18 30 6 C30 12 32 16 26 14 C28 20 30 22 24 22 C28 28 32 32 28 34 C36 42 44 48 52 56 Z" fill="#2a1a10" stroke="${TD_GLOW.gold}" stroke-width="2" stroke-linejoin="round"/>
-          <path d="M53 50 C51 40 46 32 38 24 C40 34 44 42 50 52 Z" fill="#4a3018"/>
-          <path d="M50 50 Q54 46 56 50 Q53 54 50 50 Z" fill="#f4ecd8"/>
-          ${tube("M30 10 L40 26 M27 16 L38 30 M26 23 L36 34", "#ffd27a", 0.9, 'opacity="0.55"')}
-          <g class="al">${tube("M30 6 L26 1", "#ffd27a", 2.4)}</g></g>
-        ${anella(60, 72, 0.3)}${core(64, 56, GMH, 1.6)}</g></g></g>${sparks(GMH)}`,
-    proj: `<path d="M-12 0 Q-2 -6 12 0 Q-2 6 -12 0 Z" fill="#ffd27a" stroke="${TD_GLOW.gold}" stroke-width="1.4"/><path d="M-11 0 H12" stroke="#5a3a1a" stroke-width="1.2"/>${tube("M-4 -3 L-8 -1 M0 -3 L-4 -1 M-4 3 L-8 1 M0 3 L-4 1", "#5a3a1a", 0.6)}`, throw: { l: [28, 3], r: [90, 9] },
+      <g class="fly"><ellipse class="fly-shadow" cx="60" cy="108" rx="34" ry="5" fill="#000" opacity="0.3"/><g class="soar"><g class="b">
+        <g class="wing wfar"><path d="M52 52 C56 40 62 30 68 24 C78 16 90 10 102 6 L99 12 L107 12 L101 17 L108 19 L101 22 L106 26 L97 27 C92 36 86 46 78 54 Z" fill="#1a0f08" stroke="#a87a30" stroke-width="1.6" stroke-linejoin="round"/>
+          <g class="ar">${tube("M102 6 L108 2", "#ffd27a", 2.2)}</g></g>
+        <path d="M86 56 L108 52 L111 58 L109 64 L111 69 L88 64 Z" fill="#3a2414" stroke="${TD_GLOW.gold}" stroke-width="1.6" stroke-linejoin="round"/>
+        ${tube("M92 58 L108 56 M92 60 L109 61 M92 62 L108 66", "#ffd27a", 0.8, 'opacity="0.45"')}
+        <path d="M30 52 C32 46 42 44 56 46 C70 48 82 52 90 58 C84 66 70 70 56 70 C44 70 34 64 30 52 Z" fill="#2a1608" stroke="${TD_GLOW.gold}" stroke-width="2"/>
+        ${tube("M40 62 Q56 68 76 64 M44 56 Q58 60 72 58", "#8a5a28", 1.2, 'opacity="0.55"')}
+        <path d="M54 66 C52 72 54 78 58 80 L66 80 C68 76 68 70 66 66 Z" fill="#3a2414" stroke="${TD_GLOW.gold}" stroke-width="1.4"/>
+        ${tube("M58 80 L56 85 M61 80 L60 86 M64 80 L65 85", "#ffc23f", 2)}${tube("M56 85 L54 87 M60 86 L59 88 M65 85 L64 87", "#1a1008", 1.4)}
+        <path d="M22 50 C20 42 26 36 34 36 C40 36 44 40 44 46 C46 50 42 54 36 55 C30 56 24 55 22 50 Z" fill="#c8963a" stroke="${TD_GLOW.gold}" stroke-width="1.6"/>
+        <path d="M34 36 C40 37 46 42 48 50 C44 52 42 52 40 50 Z" fill="#e8c060" opacity="0.8"/>
+        <circle cx="29" cy="44" r="2.4" fill="#ffd27a"/><circle cx="28.6" cy="44" r="1.3" fill="#000"/>${tube("M25 41.4 Q29 39.6 33 41.6", "#2a1608", 1.6)}
+        <g class="beak"><path d="M24 44 C18 43 13 46 12 51 C13 53 15 52 16 50.6 C18 49.4 21 50 24 50.6 Z" fill="#ffc23f" stroke="#8a5a1a" stroke-width="0.8"/>
+          <path d="M14.4 47.4 C12.6 48.8 12 51 12.6 52.6 C14 52 14.6 50.6 15.6 49.8 Z" fill="#3a2414"/><path d="M22 45 L25 44.2 L25 50.6 L22 50 Z" fill="#ffe27a"/></g>
+        <path class="beak-open" d="M24 44 C18 42 13 43 11 47 L22 47.6 Z M23 50 C19 51 15 53 13 56 L23 52 Z" fill="#ffc23f" stroke="#8a5a1a" stroke-width="0.8" opacity="0"/>
+        <path d="M62 52 Q66 48 70 51 Q66 55 62 52 Z" fill="#f4ecd8"/>
+        <g class="wing wnear"><path d="M44 54 C48 40 54 30 60 24 C70 14 84 8 98 2 L95 9 L104 8 L97 14 L105 15 L97 20 L103 23 L93 25 C88 34 80 46 72 56 Z" fill="#2a1608" stroke="${TD_GLOW.gold}" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M48 52 C52 42 58 34 66 28 C64 38 62 46 60 54 Z" fill="#4a2e14"/>
+          ${tube("M64 26 L80 22 M60 32 L82 30 M58 40 L80 38 M56 48 L76 46", "#ffd27a", 0.9, 'opacity="0.5"')}
+          <path d="M72 56 L70 52 L66 55 L64 51 L60 54 L58 50 L54 53 L50 50 L46 54" fill="none" stroke="${TD_GLOW.gold}" stroke-width="1.2" opacity="0.7"/>
+          <g class="al">${tube("M98 2 L104 -3", "#ffd27a", 2.2)}</g></g>
+        ${core(56, 60, GMH, 1.6)}${anella(62, 76, 0.26)}</g></g></g>${sparks(GMH)}`,
+    proj: `<path d="M-12 0 Q-2 -6 12 0 Q-2 6 -12 0 Z" fill="#ffd27a" stroke="${TD_GLOW.gold}" stroke-width="1.4"/><path d="M-11 0 H12" stroke="#5a3a1a" stroke-width="1.2"/>${tube("M-4 -3 L-8 -1 M0 -3 L-4 -1 M-4 3 L-8 1 M0 3 L-4 1", "#5a3a1a", 0.6)}`, throw: { l: [101, 0], r: [105, 4] },
   },
 });
 Object.assign(TD_ART, {

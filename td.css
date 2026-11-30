@@ -1539,23 +1539,21 @@ body.tdb-away .tdb-kelp, body.tdb-away .tdb-jelly > *, body.tdb-away .tdb-bubble
 .tdb-enemy.vm > svg { filter: drop-shadow(0 0 6px #4ad8ff) hue-rotate(150deg); }
 .tdb-enemy.vm::after { content: none; }
 /* Àguila imperial (de perfil): el grup .fly el mou el JS (com el dron) i la gira cap on va; dins, .soar fa cercles
-   petits; mentre vola, les dues ales baten (la de darrere, un poc desfasada) i el cos puja i baixa al compàs; posada a la
-   roca (.landed), les plega; en el xiscle obri el bec */
-.tdc-aguila .soar { transform-box: view-box; transform-origin: 60px 56px; animation: td-eagle 4.5s linear infinite; }
-.tdc-aguila .wnear { transform-box: view-box; transform-origin: 54px 52px; animation: td-wing-near 0.9s ease-in-out infinite; }
-.tdc-aguila .wfar { transform-box: view-box; transform-origin: 64px 52px; animation: td-wing-far 0.9s ease-in-out infinite; animation-delay: -0.08s; }
-.tdc-aguila .b { transform-box: view-box; animation: td-eagle-bob 0.9s ease-in-out infinite; }
-.tdc-aguila .tail { transform-box: view-box; transform-origin: 88px 60px; animation: td-eagle-tail 4.5s ease-in-out infinite; }
-.tdc-aguila .landed .wnear { animation: none; transform: rotate(62deg) scaleY(0.55); }
-.tdc-aguila .landed .wfar { animation: none; transform: rotate(-58deg) scaleY(0.5); }
+   petits. Les ales baten amunt i avall: giren sobre la línia de l'espatla (scaleY: amunt per damunt del cos, avall per
+   davall), la de darrere un poc desfasada i menys oberta; el cos puja quan les ales baixen. A la roca (.landed), plegades */
+.tdc-aguila .soar { transform-box: view-box; transform-origin: 60px 56px; animation: td-eagle 6s linear infinite; }
+.tdc-aguila .wnear { transform-box: view-box; transform-origin: 58px 54px; animation: td-wing-near 0.85s cubic-bezier(.45, 0, .55, 1) infinite; }
+.tdc-aguila .wfar { transform-box: view-box; transform-origin: 64px 52px; animation: td-wing-far 0.85s cubic-bezier(.45, 0, .55, 1) infinite; animation-delay: -0.06s; }
+.tdc-aguila .b { transform-box: view-box; animation: td-eagle-bob 0.85s cubic-bezier(.45, 0, .55, 1) infinite; }
+.tdc-aguila .landed .wnear { animation: none; transform: scaleY(0.22); }
+.tdc-aguila .landed .wfar { animation: none; transform: scaleY(0.18); }
 .tdc-aguila .landed .b, .tdc-aguila .landed .soar { animation: none; }
 .tdc-aguila .beak { transition: opacity 0.1s; }
 .tdc-aguila.cry .beak { opacity: 0; }
 .tdc-aguila.cry .beak-open { opacity: 1; }
 @keyframes td-eagle { from { transform: rotate(0deg) translateX(10px) rotate(0deg); } to { transform: rotate(360deg) translateX(10px) rotate(-360deg); } }
-@keyframes td-wing-near { 0%, 100% { transform: rotate(-8deg) scaleY(1); } 50% { transform: rotate(70deg) scaleY(0.7); } }
-@keyframes td-wing-far { 0%, 100% { transform: rotate(8deg) scaleY(1); } 50% { transform: rotate(-64deg) scaleY(0.7); } }
-@keyframes td-eagle-bob { 0%, 100% { transform: translateY(2px); } 50% { transform: translateY(-3px); } }
-@keyframes td-eagle-tail { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(5deg); } }
+@keyframes td-wing-near { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(-0.75); } }
+@keyframes td-wing-far { 0%, 100% { transform: scaleY(0.9); } 50% { transform: scaleY(-0.5); } }
+@keyframes td-eagle-bob { 0%, 100% { transform: translateY(3px); } 50% { transform: translateY(-3px); } }
 .tdb-enemy.sky > svg { filter: drop-shadow(0 0 5px #ffd27a); }
-@media (prefers-reduced-motion: reduce) { .tdc-aguila .soar, .tdc-aguila .wnear, .tdc-aguila .wfar, .tdc-aguila .b, .tdc-aguila .tail, .tdc-vm .gear { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .tdc-aguila .soar, .tdc-aguila .wnear, .tdc-aguila .wfar, .tdc-aguila .b, .tdc-vm .gear { animation: none; } }
