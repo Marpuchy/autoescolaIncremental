@@ -263,7 +263,9 @@ function tdNextStar(id) {
   if (s >= TD_STAR_COPIES.length) return null;
   return { have: td.owned[id]?.copies || 0, need: tdStarCopies(id)[s] };
 }
-const tdArtBonus = stat => td.equipped.reduce((sum, id) => sum + (TD_ARTIFACTS[id].stat === stat ? TD_ARTIFACTS[id].value * tdArtMult(td.artifacts[id]) : 0), 0);
+// (alguns en donen dos: stat2/value2, com la túnica estelada)
+const tdArtBonus = stat => td.equipped.reduce((sum, id) => { const A = TD_ARTIFACTS[id];
+  return sum + ((A.stat === stat ? A.value : 0) + (A.stat2 === stat ? A.value2 : 0)) * tdArtMult(td.artifacts[id]); }, 0);
 const tdHasArtifact = id => td.equipped.includes(id);
 
 // Estadístiques d'una criatura fora del combat (nivell, estrelles i artefactes). up: nivell de millora dins del combat (0-2).

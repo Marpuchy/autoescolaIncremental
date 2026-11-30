@@ -399,10 +399,10 @@ Object.assign(TD_ARTIFACTS, {
   molsa:      { name: "Pell de molsa", icon: "🍀", slot: "pell", boss: "forkbomb", world: 105, stat: "waveMana", value: 0.1, skin: "molsa",
                 desc: lvl => `La granoteta es cobrix de molsa verda i suau, com les pedres del Cor del Bosc. +${Math.round(0.1 * tdArtMult(lvl) * 100)} % de maná per onada.` },
   // Món 6 (el Tribunal / la tempesta): la túnica estelada de l'ajolot i el bastó de lliris de mar de la granoteta
-  tunica:     { name: "Túnica estelada", icon: "🌌", slot: "pell", boss: "tribunal", world: 6, stat: "waveMana", value: 0.15, skin: "tunica",
-                desc: lvl => `Una túnica de mag blau nit amb estreles i vores d'or, com les del tribunal. +${Math.round(0.15 * tdArtMult(lvl) * 100)} % de maná per onada.` },
-  lliris:     { name: "Bastó de lliris de mar", icon: "🌼", slot: "ma", boss: "tribunal", world: 106, stat: "waveMana", value: 0.15,
-                desc: lvl => `Una branca de fusta de platja amb un ram de lliris blancs de les dunes a dalt. +${Math.round(0.15 * tdArtMult(lvl) * 100)} % de maná per onada.` },
+  tunica:     { name: "Túnica estelada", icon: "🌌", slot: "pell", boss: "tribunal", world: 6, stat: "waveMana", value: 0.15, stat2: "saber", value2: 0.15, skin: "tunica",
+                desc: lvl => `Una túnica de mag blau nit amb estreles i vores d'or, com les del tribunal. +${Math.round(0.15 * tdArtMult(lvl) * 100)} % de maná per onada i +${Math.round(0.15 * tdArtMult(lvl) * 100)} % de saber.` },
+  lliris:     { name: "Bastó de lliris de mar", icon: "🌼", slot: "ma", boss: "tribunal", world: 106, stat: "waveMana", value: 0.15, stat2: "saber", value2: 0.15,
+                desc: lvl => `Un bastó alt de fusta de platja amb una perla de lluna entre lliris blancs de les dunes. +${Math.round(0.15 * tdArtMult(lvl) * 100)} % de maná per onada i +${Math.round(0.15 * tdArtMult(lvl) * 100)} % de saber.` },
   fona:       { name: "Fona de vímet", icon: "🪃", slot: "ma", boss: "deadline", world: 103, stat: "rate", value: 0.12,
                 desc: lvl => `Una fona de vímet trenat, amb una pedreta de riu a punt. +${Math.round(0.12 * tdArtMult(lvl) * 100)} % de velocitat d'atac.` },
 });
@@ -677,4 +677,7 @@ TD_WORLDS.push(
 // Un món s'obri quan s'ha superat el d'abans (needs)
 // Un món s'obri quan el d'abans arriba a l'onada 50 (o, de les partides d'abans de les 100 onades, si ja l'havies superat)
 const tdWorldShut = w => !!w.needs && !(typeof td !== "undefined" && (td.worlds?.[w.needs]?.clears > 0 || td.worlds?.[w.needs]?.best >= TD_IDLE.openAt));
+// Com més avançat el món, més vida lleven al cristall les que hi arriben: +25 % per món (el 6, ×2,25)
+const TD_LIVES_PER_WORLD = 0.25;
+const tdLivesMult = w => 1 + TD_LIVES_PER_WORLD * (tdWorldNum(w) - 1);
 const tdWorldNum = w => TD_WORLDS.filter(o => o.mode === w.mode).findIndex(o => o.id === (w.base || w).id) + 1; // per id: el món 6 canvia d'objecte en canviar el camí

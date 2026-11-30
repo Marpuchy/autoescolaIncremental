@@ -659,14 +659,16 @@ const TD_AXO_WEAR = {
     // la capa, darrere del cos: ix pels costats i acaba un poc més avall, amb el folre morat
     back: `<g class="tunica-capa"><path d="M58 104 Q40 122 36 150 Q96 162 156 150 Q152 122 134 104 Z" fill="#141a3e" stroke="#ffd27a" stroke-width="2.2" stroke-linejoin="round"/>
       <path d="M44 146 Q96 156 148 146 L150 150 Q96 160 42 150 Z" fill="#6b4fd0" opacity="0.8"/></g>`,
-    // el vestit: comença just davall de la barbeta (seguint la vora del cap), s'eixampla un poc i deixa veure les potes
+    // el vestit: comença just davall de la barbeta (seguint la vora del cap), s'eixampla un poc; les potes de davant
+  // es tornen a pintar damunt (si un altre artefacte n'alça una, l'amaga ací també)
     front: `<g class="tunica"><path d="M60 106 Q96 130 132 106 L140 144 Q96 151 52 144 Z" fill="#1f2558" stroke="#ffd27a" stroke-width="2.4" stroke-linejoin="round"/>
       <path d="M60 106 Q96 130 132 106" fill="none" stroke="#ffd27a" stroke-width="4" stroke-linecap="round"/>
       <path d="M96 118 V148" stroke="#ffd27a" stroke-width="1.6" opacity="0.75"/>
       <path d="M53 140 Q96 147 139 140" fill="none" stroke="#ffd27a" stroke-width="1.4" opacity="0.6"/>
       ${[[70, 128, 3], [80, 139, 2.2], [122, 126, 2.4], [62, 116, 1.8], [112, 138, 2.6]].map(([x, y, r], i) => `<path class="tw tw${i % 3}" d="M${x} ${y - r * 1.6} L${x + r * 0.45} ${y - r * 0.45} L${x + r * 1.6} ${y} L${x + r * 0.45} ${y + r * 0.45} L${x} ${y + r * 1.6} L${x - r * 0.45} ${y + r * 0.45} L${x - r * 1.6} ${y} L${x - r * 0.45} ${y - r * 0.45} Z" fill="#fff3c0"/>`).join("")}
       <path d="M126 130 A6 6 0 1 0 131 139 A4.6 4.6 0 1 1 126 130 Z" fill="#ffd27a"/>
-      <circle cx="96" cy="118" r="5" fill="#ffd27a" stroke="#8a5a1a" stroke-width="1.4"/><circle cx="96" cy="118" r="2.2" fill="#5ad8ff"/></g>` },
+      <circle cx="96" cy="118" r="5" fill="#ffd27a" stroke="#8a5a1a" stroke-width="1.4"/><circle cx="96" cy="118" r="2.2" fill="#5ad8ff"/></g>
+      ${[[78, "l"], [114, "r"]].map(([x, k]) => `<path class="foot-${k}" d="M${x + 12.5} 149 A12.5 9.5 0 1 0 ${x - 12.5} 149 A12.5 9.5 0 1 0 ${x + 12.5} 149 Z" fill="${TD_AXO_SKINS.leucistic.body}"/>`).join("")}` },
   // Orbe abissal (món 5): una bola de cristall amb un remolí blau i bambolletes dins, que l'ajolot sosté amb la pota
   // de davant esquerra (alçada: el peu de terra desapareix, com amb el bastó); el remolí gira a poc a poc
   orbe: { hides: ["foot-l"], front: () => `<g class="orbe" transform="translate(-26 4)"><circle cx="66" cy="98" r="22" fill="#4ad8ff" opacity="0.16"/>
@@ -699,16 +701,24 @@ const TD_AXO_WEAR = {
 // Peces dels artefactes: `back` es pinta davall del barret (diadema), `front` damunt de tot.
 // `hides`: parts de la granoteta que deixen de veure's (la mà dreta, si l'artefacte la fa servir: només en té dues)
 const TD_ARTIFACT_WEAR = {
-  // Bastó de lliris de mar (món 6 del bosc): una branca de fusta de platja (blanquinosa i polida per la mar) amb un ram
-  // de tres lliris de mar a dalt (sis pètals blancs i la corona groga del mig); la mà dreta l'agafa (com el bastó de la natura)
-  lliris: { front: `<g class="basto-lliris"><path d="M104 158 Q100 124 106 92 Q110 70 104 48" stroke="#a89a84" stroke-width="6" fill="none" stroke-linecap="round"/>
-      <path d="M104.6 152 Q101 124 106.6 94 Q109 76 105 56" stroke="#e8dfcc" stroke-width="2" fill="none" stroke-linecap="round"/>
-      <path d="M104 48 Q94 40 92 30 M104 48 Q116 42 118 32 M105 52 V34" stroke="#7a9a4a" stroke-width="2.4" fill="none" stroke-linecap="round"/>
-      ${[[92, 28, 0.8, -18], [118, 30, 0.8, 18], [105, 22, 1, 0]].map(([x, y, k, r]) => `<g class="lliri" transform="translate(${x} ${y}) rotate(${r}) scale(${k})">
-        ${[0, 60, 120, 180, 240, 300].map(a => `<ellipse cy="-7" rx="3.2" ry="7.5" fill="#fffaf0" stroke="#d8cfbc" stroke-width="0.7" transform="rotate(${a})"/>`).join("")}
-        <circle r="4.2" fill="#ffe27a" stroke="#c8963a" stroke-width="0.9"/><circle r="1.6" fill="#fff6c8"/></g>`).join("")}
-      <circle cx="105" cy="26" r="16" fill="#fff6c8" opacity="0.18"/></g>
-      <ellipse cx="102" cy="140" rx="12" ry="7" fill="#4fa64d"/>` },
+  // Bastó de lliris de mar (món 6 del bosc): bastó alt de fusta de platja retorçuda (blanca i polida per la mar) amb
+  // cintes d'or; a dalt, dues branques fan un arc que sosté una perla de lluna que brilla, envoltada de cinc lliris de mar
+  // (sis pètals blancs i la corona groga) i dues petxines; espurnes al voltant. La mà dreta l'agafa
+  lliris: { front: (() => { const L = (x, y, k, r) => `<g transform="translate(${x} ${y}) rotate(${r}) scale(${k})">
+        ${[0, 60, 120, 180, 240, 300].map(a => `<path d="M0 -2 C-4 -6 -3.6 -12 0 -15 C3.6 -12 4 -6 0 -2 Z" fill="#fffaf0" stroke="#d8cfbc" stroke-width="0.7" transform="rotate(${a})"/>`).join("")}
+        <circle r="4" fill="#ffe27a" stroke="#c8963a" stroke-width="0.9"/>${[0, 72, 144, 216, 288].map(a => `<path d="M0 0 L0 -6" stroke="#c8963a" stroke-width="0.8" transform="rotate(${a})"/>`).join("")}</g>`;
+    return `<g class="basto-lliris"><circle cx="105" cy="16" r="30" fill="#bfe9ff" opacity="0.16"/>
+      <path d="M104 160 Q98 128 105 98 Q111 74 104 50" stroke="#9a8c74" stroke-width="7" fill="none" stroke-linecap="round"/>
+      <path d="M104.8 154 Q99.6 128 106 100 Q111 78 105.4 56" stroke="#efe6d2" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+      <path d="M100 120 Q108 112 101 104 M108 92 Q100 84 108 76" stroke="#ffd27a" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+      <path d="M104 50 Q86 40 88 20 Q90 4 104 0 Q120 4 122 20 Q124 40 106 50" stroke="#9a8c74" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <path d="M104 50 Q88 40 90 20 Q92 6 104 2" stroke="#efe6d2" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+      <g class="perla"><circle cx="105" cy="24" r="13" fill="#bfe9ff" opacity="0.35"/><circle cx="105" cy="24" r="8" fill="#eaf6ff" stroke="#9ad0f0" stroke-width="1.4"/>
+        <circle cx="102" cy="21" r="2.6" fill="#fff"/></g>
+      ${L(86, 14, 0.75, -20)}${L(124, 14, 0.75, 20)}${L(105, -4, 0.9, 0)}${L(90, 44, 0.6, -40)}${L(120, 44, 0.6, 40)}
+      <path d="M96 58 q-4 -8 4 -8 q8 0 4 8 z" fill="#ffd9c8" stroke="#c89a8a" stroke-width="0.8"/><path d="M112 60 q-4 -8 4 -8 q8 0 4 8 z" fill="#ffd9c8" stroke="#c89a8a" stroke-width="0.8"/>
+      ${[[78, 8], [132, 4], [80, 38], [134, 36], [106, -20]].map(([x, y], i) => `<path class="tw tw${i % 3}" d="M${x} ${y - 4} L${x + 1} ${y - 1} L${x + 4} ${y} L${x + 1} ${y + 1} L${x} ${y + 4} L${x - 1} ${y + 1} L${x - 4} ${y} L${x - 1} ${y - 1} Z" fill="#fff6c8"/>`).join("")}</g>
+      <ellipse cx="101" cy="124" rx="11" ry="7.5" fill="#4fa64d" transform="rotate(-12 101 124)"/>`; })(), hides: ["hand-r"] },
   // Corona de cendra (món 4 del bosc): branquetes negres cremades entre les fulles de la corona, amb flors noves (blanques
   // i roses) que hi han tornat a nàixer
   cendra: { front: `<g class="cendra">${[[44, 40, -30], [58, 32, -10], [82, 32, 10], [96, 40, 30]].map(([x, y, r]) => `<path d="M${x} ${y} l${(r / 5).toFixed(0)} -12" stroke="#1a1412" stroke-width="3.2" stroke-linecap="round"/><path d="M${x + r / 5} ${y - 12} l-3 -4 M${x + r / 5} ${y - 12} l3 -5" stroke="#1a1412" stroke-width="2" stroke-linecap="round"/>`).join("")}
@@ -719,7 +729,7 @@ const TD_ARTIFACT_WEAR = {
   fona: { front: `<g class="fona"><path d="M104 150 L104 118 M104 118 Q96 106 92 92 M104 118 Q112 106 116 92" stroke="#8a6438" stroke-width="7" fill="none" stroke-linecap="round"/>
       <path d="M104 148 L104 120 M101 136 l6 -4 M101 128 l6 -4 M96 104 l5 -2 M108 102 l5 2" stroke="#c89a5a" stroke-width="2" fill="none" stroke-linecap="round"/>
       <path d="M92 92 Q104 112 116 92" stroke="#3a2a1a" stroke-width="2" fill="none"/><ellipse cx="104" cy="104" rx="5.5" ry="4" fill="#9aa4ae" stroke="#5a6470" stroke-width="1.4"/></g>
-      <ellipse cx="103" cy="140" rx="12" ry="7" fill="#4fa64d"/>` },
+      <ellipse cx="104" cy="128" rx="11" ry="7.5" fill="#4fa64d" transform="rotate(-12 104 128)"/>`, hides: ["hand-r"] },
   // Banyes de cervatell (món 2 del bosc): dues banyetes curtes amb una forqueta, de vellut, que ixen d'entre les fulles
   // de la corona; van darrere de la corona perquè la base quede tapada per les fulles
   banyes: { back: `<g class="banyes">${[-1, 1].map(k => { const x = 70 + k * 18;
@@ -733,7 +743,7 @@ const TD_ARTIFACT_WEAR = {
       <path d="M104 40 Q96 34 96 24 M104 40 Q113 32 111 22 M102 80 Q110 76 116 70" stroke="#6b4a2a" stroke-width="3" fill="none" stroke-linecap="round"/>
       ${[[94, 22, -40], [113, 20, 30], [118, 68, 50], [96, 108, -60]].map(([x, y, r]) => `<path d="M${x - 7} ${y} Q${x} ${y - 6} ${x + 7} ${y} Q${x} ${y + 6} ${x - 7} ${y} Z" fill="#6fbf4a" transform="rotate(${r} ${x} ${y})"/>`).join("")}
       <g class="llavor"><circle cx="104" cy="28" r="10" fill="#b8ff7a" opacity="0.25"/><circle cx="104" cy="28" r="4.5" fill="#d8ffb0"/><circle cx="104" cy="28" r="2" fill="#fff"/></g></g>
-      <ellipse cx="102" cy="140" rx="12" ry="7" fill="#4fa64d"/>` },
+      <ellipse cx="105" cy="124" rx="11" ry="7.5" fill="#4fa64d" transform="rotate(-12 105 124)"/>`, hides: ["hand-r"] },
   // pell de bolet: les pigues blanques de l'amanita (els colors canvien amb frogSkin)
   setes: { back: `<g fill="#fff6e8">${[[52, 84, 4.5], [86, 80, 3.5], [100, 100, 5], [38, 108, 4], [104, 124, 3.5], [30, 124, 3], [70, 76, 2.8], [28, 58, 3.2], [108, 56, 3], [44, 50, 2.4], [96, 48, 2.4]]
       .map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}"/>`).join("")}</g>` },
@@ -747,10 +757,11 @@ let tdAxoUid = 0;
 function tdStudentSvg(equipped = [], attrs = "") {
   const druid = typeof tdRoom !== "undefined" && tdRoom === "forestal"; // al bosc, l'Alba (granoteta druida)
   if (!druid) { // a Informàtica, en Marc (ajolot)
-    const w = equipped.map(id => TD_AXO_WEAR[id]).filter(Boolean), skin = equipped.map(id => TD_ARTIFACTS[id]?.skin).find(Boolean);
+    // el que va a la pell (la túnica) es pinta primer: el bastó o l'orbe i la mà queden per damunt
+    const w = [...equipped].sort((a, b) => (TD_ARTIFACTS[b]?.slot === "pell") - (TD_ARTIFACTS[a]?.slot === "pell")).map(id => TD_AXO_WEAR[id]).filter(Boolean), skin = equipped.map(id => TD_ARTIFACTS[id]?.skin).find(Boolean);
     const part = x => typeof x === "function" ? x() : x || "";
     let art = tdAxoSvg(skin).replace("%BACK%", w.map(x => part(x.back)).join("")).replace("%FRONT%", w.map(x => part(x.front)).join(""));
-    for (const cls of w.flatMap(x => x.hides || [])) art = art.replace(new RegExp(`<path class="${cls}"[^>]*/>`), "");
+    for (const cls of w.flatMap(x => x.hides || [])) art = art.replace(new RegExp(`<path class="${cls}"[^>]*/>`, "g"), "");
     // les peces pintades amb el color de l'ajolot (la mà que agafa el bastó) agafen el de la pell que porta
     if (skin && TD_AXO_SKINS[skin]) for (const k of ["body", "body2", "shade"]) art = art.split(TD_AXO_SKINS.leucistic[k]).join(TD_AXO_SKINS[skin][k]);
     // ids únics per dibuix: si n'hi ha dos a la pàgina (la sala, amagada, i el combat), el retall de la boca no es perd
