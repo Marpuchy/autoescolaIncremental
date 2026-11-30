@@ -418,7 +418,7 @@
 .tdbook-nav { display: flex; justify-content: center; align-items: center; gap: 16px; padding-top: 10px; color: #e6e6e6; min-height: 38px; }
 .tdbook-turn { background: rgba(255, 255, 255, 0.12); color: #fff; border: 0; width: 44px; height: 34px; }
 .tdbook-num { font-weight: 800; }
-.tdbook-team { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; width: 100%; }
+.tdbook-team { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; width: 100%; }
 .tdbook-tslot { aspect-ratio: 1; border-radius: 12px; background: radial-gradient(circle, #1a2033, #07090f 75%); border: 2px solid var(--rc, #6b7480); display: flex; flex-direction: column; align-items: center; justify-content: center; color: #e6e6e6; padding: 4px; min-width: 0; }
 .tdbook-tslot svg { width: 70%; height: 70%; }
 .tdbook-tslot span { font-size: 0.7rem; font-weight: 700; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
