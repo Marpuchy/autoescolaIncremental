@@ -290,8 +290,19 @@ const TD_ART = {
 
 // ---------------------------------------------------------------- DISTRACCIONS: icones corruptes, en roig i colors apagats
 // viewBox 0 0 100 100, base a y ≈ 96
-const TD_ENEMY_GLOW = { videojoc: "#7a5cff", ransomware: "#ff3b4e", reels: "#ff5ab0", deadline: "#ff8a3a", notificacio: "#ffb347", procrastinacio: "#c7a4ff", son: "#7fb8ff", scroll: "#ff8a6a", meme: "#ffd23f", series: "#ff5a4a", diumenge: "#7fb8ff" };
+const TD_ENEMY_GLOW = { spam: "#b8ff4a", forkbomb: "#ff7a2f", videojoc: "#7a5cff", ransomware: "#ff3b4e", reels: "#ff5ab0", deadline: "#ff8a3a", notificacio: "#ffb347", procrastinacio: "#c7a4ff", son: "#7fb8ff", scroll: "#ff8a6a", meme: "#ffd23f", series: "#ff5a4a", diumenge: "#7fb8ff" };
 const TD_ENEMY_ART = {
+  // Spam: un sobre de correu groc-verd neó amb una @ al segell, que tremola; en vénen molts alhora
+  spam: `<ellipse cx="50" cy="96" rx="24" ry="3.5" fill="#b8ff4a" opacity="0.22"/>
+    <g class="legs-a"><rect x="20" y="40" width="60" height="42" rx="5" fill="#141a08"/>${tube("M25 40 H75 Q80 40 80 45 V77 Q80 82 75 82 H25 Q20 82 20 77 V45 Q20 40 25 40 Z", "#b8ff4a", 3.6)}
+    ${tube("M22 44 L50 66 L78 44", "#e4ff9a", 2.6)}<circle cx="68" cy="34" r="10" fill="#ff4a5a"/>${glyphText(68, 38.5, 13, "@", "#fff")}</g>`,
+  // Fork bomb: una bomba rodona amb la metxa encesa, i dins un arbre de processos que es ramifica (cada node en fa dos)
+  forkbomb: `<ellipse cx="50" cy="96" rx="34" ry="4.5" fill="#ff7a2f" opacity="0.3"/>
+    <circle cx="48" cy="60" r="32" fill="#1a0e08"/>${tube("M48 28 A32 32 0 1 1 47.9 28", "#ff7a2f", 4)}
+    <rect x="42" y="20" width="12" height="10" rx="2" fill="#3a2a20" stroke="#ff7a2f" stroke-width="2"/>
+    ${tube("M48 20 Q52 8 62 8 Q70 8 72 2", "#c8a07a", 2.4)}<g class="badge"><circle cx="72" cy="2" r="6" fill="#ffc23f" opacity="0.6"/><circle cx="72" cy="2" r="3" fill="#fff"/></g>
+    ${tube("M48 44 V54 M48 54 L36 64 M48 54 L60 64 M36 64 L30 76 M36 64 L42 76 M60 64 L54 76 M60 64 L66 76", "#ffb07a", 2.2)}
+    ${[[48, 44], [36, 64], [60, 64], [30, 76], [42, 76], [54, 76], [66, 76]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3.4" fill="#ffd8b0"/>`).join("")}`,
   notificacio: `<ellipse cx="50" cy="96" rx="16" ry="3.5" fill="${TD_GLOW.bad}" opacity="0.25"/>
     ${tube("M30 70 C34 62 32 50 34 42 C37 30 63 30 66 42 C68 50 66 62 70 70 Z M44 78 Q50 84 56 78", "#ffb347", 4.6)}
     <g class="badge"><circle cx="70" cy="30" r="16" fill="${TD_GLOW.bad}" opacity="0.25"/><circle cx="70" cy="30" r="11" fill="${TD_GLOW.bad}"/>
@@ -369,6 +380,21 @@ const TD_ENEMY_ART = {
 // Mateix truc i mateix nom; al bosc pareixen bestioles i plantes (TD_FOREST_ENEMIES a data.js). viewBox 0 0 100 100, base a y ≈ 96.
 // De perfil miren a l'esquerra (cap a on van).
 const TD_FOREST_ENEMY_ART = {
+  // Estornell: un ocellet negre de perfil (mirant a l'esquerra) amb pigues irisades i el bec groc; bat les ales
+  spam: `<ellipse cx="50" cy="96" rx="22" ry="3.5" fill="#b8ff4a" opacity="0.18"/>
+    <g class="legs-a">${tube("M48 80 L46 92 M56 80 L58 92", "#e8b84a", 2)}</g>
+    <path d="M30 62 C30 50 42 44 56 48 C70 52 78 62 82 70 L92 74 L80 76 C72 82 56 84 44 80 C34 77 30 70 30 62 Z" fill="#141018" stroke="#5a6a8a" stroke-width="2"/>
+    <g class="ant"><path d="M46 58 C54 46 70 46 76 56 C68 60 56 62 46 58 Z" fill="#241c30" stroke="#8a7aff" stroke-width="1.6"/></g>
+    ${[[40, 66, "#7affd0"], [50, 72, "#c58cff"], [60, 70, "#7affd0"], [44, 56, "#c58cff"], [66, 64, "#ffd84a"]].map(([x, y, c]) => `<circle cx="${x}" cy="${y}" r="1.8" fill="${c}"/>`).join("")}
+    <path d="M30 60 L18 63 L30 66 Z" fill="#ffc23f"/><circle cx="36" cy="58" r="2.2" fill="#fff"/><circle cx="36" cy="58" r="1" fill="#000"/>`,
+  // La plaga: un escarabat perforador gros (vist des de dalt), negre amb reflexos, i les galeries que fa a l'escorça
+  forkbomb: `<ellipse cx="50" cy="96" rx="36" ry="4.5" fill="#ff7a2f" opacity="0.25"/>
+    ${tube("M10 88 Q20 80 18 70 Q16 60 26 56 M90 88 Q80 80 82 70 Q84 60 74 56", "#8a5a30", 2.4, 'opacity="0.6"')}
+    <g class="legs-a">${tube("M32 50 L18 44 M30 64 L14 66 M34 78 L20 86", "#3a2a20", 3)}</g><g class="legs-b">${tube("M68 50 L82 44 M70 64 L86 66 M66 78 L80 86", "#3a2a20", 3)}</g>
+    <ellipse cx="50" cy="66" rx="20" ry="26" fill="#1a1210" stroke="#ff7a2f" stroke-width="2.4"/>
+    <path d="M50 42 V92" stroke="#ff7a2f" stroke-width="1.6" opacity="0.7"/><path d="M38 54 Q44 50 46 58 M62 54 Q56 50 54 58" stroke="#ffb07a" stroke-width="1.4" fill="none" opacity="0.6"/>
+    <ellipse cx="50" cy="36" rx="11" ry="9" fill="#241814" stroke="#ff7a2f" stroke-width="2"/>
+    <g class="ant">${tube("M44 30 Q38 20 32 18 M56 30 Q62 20 68 18", "#ffb07a", 1.8)}</g><circle cx="45" cy="34" r="1.6" fill="#ffc23f"/><circle cx="55" cy="34" r="1.6" fill="#ffc23f"/>`,
   // Cuc de llum: l'abdomen s'encén i s'apaga com la llumeta del mòbil; ales de baix, antenes
   notificacio: `<ellipse cx="50" cy="96" rx="16" ry="3.5" fill="#d8ff6a" opacity="0.25"/>
     <g class="badge"><ellipse cx="62" cy="62" rx="20" ry="16" fill="#d8ff6a" opacity="0.28"/><ellipse cx="62" cy="62" rx="12" ry="9" fill="#efffb0" stroke="#d8ff6a" stroke-width="3"/></g>
@@ -583,6 +609,13 @@ const tdAxoSvg = (() => {
 })();
 // Artefactes posats a l'ajolot: `back` va darrere del cap (davant de les branquies) i `front`, damunt de tot
 const TD_AXO_WEAR = {
+  // Orbe abissal (món 5): una bola de cristall amb un remolí blau i bambolletes dins, que l'ajolot sosté amb la pota
+  // de davant esquerra (alçada: el peu de terra desapareix, com amb el bastó); el remolí gira a poc a poc
+  orbe: { hides: ["foot-l"], front: () => `<g class="orbe" transform="translate(-26 4)"><circle cx="66" cy="98" r="22" fill="#4ad8ff" opacity="0.16"/>
+      <circle cx="66" cy="98" r="15" fill="#06223a" stroke="#7fe8ff" stroke-width="2.4"/>
+      <g class="remoli" style="transform-origin:66px 98px; transform-box:view-box"><path d="M66 98 m-9 0 a9 9 0 1 1 9 9 a6 6 0 1 1 -6 -6 a3 3 0 1 1 3 3" stroke="#4ad8ff" stroke-width="2" fill="none" stroke-linecap="round"/></g>
+      <circle cx="60" cy="92" r="3.4" fill="#fff" opacity="0.7"/><circle cx="72" cy="104" r="1.4" fill="#bff4ff"/><circle cx="62" cy="106" r="1" fill="#bff4ff"/></g>
+      <ellipse cx="40" cy="120" rx="11" ry="9" fill="${TD_AXO_SKINS.leucistic.body}"/>` },
   // Pell de núvol: la textura, borrallons de núvol (cercles junts amb l'ombra blava a baix) pel cap i el cos
   nuvol: { front: `<g class="nuvol-tex" opacity="0.75">${[[44, 74, 0.9], [148, 74, 0.9], [40, 96, 0.7], [152, 96, 0.7], [78, 120, 0.8], [116, 124, 0.85], [96, 138, 0.7]].map(([x, y, k]) =>
       `<g transform="translate(${x} ${y}) scale(${k})"><path d="M-14 4 C-18 4 -18 -3 -13 -3 C-13 -9 -5 -10 -3 -5 C-1 -11 8 -11 9 -5 C14 -6 16 0 13 4 Z" fill="#ffffff" stroke="#c4d6f6" stroke-width="1.2"/><path d="M-13 4 Q0 1 13 4" stroke="#9fb8e6" stroke-width="1.2" fill="none"/></g>`).join("")}</g>` },
@@ -638,7 +671,8 @@ const TD_ARTIFACT_WEAR = {
       .map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}"/>`).join("")}</g>` },
 };
 // Pells de la granoteta: color original → nou (cos, potes, panxa, somriure)
-const TD_FROG_SKINS = { setes: { "#6cc96a": "#cf4a34", "#4fa64d": "#a3342a", "#d4f5b5": "#f6e6c8", "#2c5e2c": "#5a1a10" } };
+const TD_FROG_SKINS = { setes: { "#6cc96a": "#cf4a34", "#4fa64d": "#a3342a", "#d4f5b5": "#f6e6c8", "#2c5e2c": "#5a1a10" },
+  molsa: { "#6cc96a": "#5a8a34", "#4fa64d": "#3f6a24", "#d4f5b5": "#cfe4a0", "#2c5e2c": "#1f3a12" } }; // pell de molsa (món 5 del bosc)
 
 // Estudiant amb els artefactes posats. attrs: atributs extra de l'<svg> (posició i mida dins d'un altre SVG)
 let tdAxoUid = 0;

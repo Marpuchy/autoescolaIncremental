@@ -1518,3 +1518,18 @@ body.tdb-away #tdb-svg .tdb-zone.flower .tdb-flowers > g { animation: none; }
   .td-fg-list { grid-template-columns: 1fr 1fr; } .td-fg-mini { width: 26px; height: 26px; } .td-fg-mini.out { width: 30px; height: 30px; }
 }
 @media (prefers-reduced-motion: reduce) { .td-fg-art, .td-fg-sign, .td-fg-go, .td-fg-runes { animation: none; } }
+
+/* Servidor Abissal: algues de fibra, medusos, bambolles; Cor del Bosc: saba que corre i el cor que batega; orbe que gira */
+.tdb-kelp { transform-box: view-box; animation: tdb-kelp 6s ease-in-out infinite alternate; }
+@keyframes tdb-kelp { from { transform: rotate(-2.5deg); } to { transform: rotate(2.5deg); } }
+.tdb-jelly > * { animation: tdb-jelly 3.2s ease-in-out infinite; }
+@keyframes tdb-jelly { 0%, 100% { transform: translateY(0) scaleY(1); } 50% { transform: translateY(-14px) scaleY(0.88); } }
+.tdb-bubble { animation: tdb-bubble 9s linear infinite; }
+@keyframes tdb-bubble { from { transform: translateY(0); opacity: 0; } 10% { opacity: 0.45; } to { transform: translateY(-1100px); opacity: 0; } }
+.tdb-sap { animation: tdb-sap 3s linear infinite; }
+@keyframes tdb-sap { to { stroke-dashoffset: -116; } } /* gotes de saba que corren cap al cor */
+.tdb-heartbeat { transform-box: view-box; animation: tdb-heartbeat 1.6s ease-in-out infinite; }
+@keyframes tdb-heartbeat { 0%, 100% { transform: scale(0.94); opacity: 0.8; } 15% { transform: scale(1.04); opacity: 1; } 30% { transform: scale(0.97); } 45% { transform: scale(1.02); } }
+.orbe .remoli { animation: td-spin 5s linear infinite; }
+body.tdb-away .tdb-kelp, body.tdb-away .tdb-jelly > *, body.tdb-away .tdb-bubble, body.tdb-away .tdb-sap, body.tdb-away .tdb-heartbeat { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .tdb-kelp, .tdb-jelly > *, .tdb-bubble, .tdb-sap, .tdb-heartbeat, .orbe .remoli { animation: none; } }

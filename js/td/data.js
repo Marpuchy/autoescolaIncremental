@@ -157,8 +157,8 @@ const TD_DEFENDERS = {
   anells:      { subj: "mnt", rar: "epic", name: "Anells del tronc", dmg: 5, rate: 1.6, range: 230, cost: 60, role: "pulse", pulse: 620,
                  special: { every: 12, type: "freeze", radius: 120, dur: 1.2 },
                  desc: "Li ixen anells grans del centre que s'eixamplen fins a l'abast i fan mal a tot el que travessen. Ataca molt sovint, amb poc dany. Cada 12 atacs, la resina deixa enganxada la zona 1,2 s." },
-  contrafoc:   { subj: "mnt", rar: "llegendari", name: "Contrafoc", dmg: 16, rate: 1, range: 300, cost: 120, role: "line", line: { dps: 3, width: 70, len: 150, max: 3, touch: 190 },
-                 desc: "No dispara: a cada tram de camí que té a l'abast hi deixa una línia de foc que el travessa i crema sempre (només els trams que toquen la seua plataforma: entre dos, dues; envoltada per tres costats, tres). Tria bé el lloc." },
+  contrafoc:   { subj: "mnt", rar: "llegendari", name: "Contrafoc", dmg: 16, rate: 1, range: 300, cost: 120, role: "line", line: { dps: 3, width: 70, len: 150 },
+                 desc: "No dispara: a cada tram de camí que té a l'abast hi deixa una línia de foc que el travessa i crema sempre (fa una creu: cada braç va fins al primer carrer dins de l'abast i hi posa una línia, com a molt quatre). Tria bé el lloc." },
   carrasca:    { subj: "mnt", rar: "mitic", name: "Carrasca mil·lenària", dmg: 26, rate: 0.9, range: 320, cost: 150, role: "single",
                  aura: { radius: 340, dmg: 0.3 }, special: { every: 14, type: "root", radius: 150, dur: 1.5 },
                  desc: "Les criatures que té a prop fan un 30 % més de dany. Cada 14 atacs deixa caure una gla: brollen arrels que atrapen els enemics 1,5 s." },
@@ -259,6 +259,13 @@ const TD_ENEMIES = {
   ransomware:     { name: "Ransomware", hp: 2600, speed: 24, lives: 15, mana: 120, saber: 100, size: 156, boss: true, lock: { every: 5, hp: 0.2 },
                     lore: "T'ha xifrat els apunts i et demana un rescat. Mentre no li baixes la vida, la criatura que ha bloquejat no pot fer res.",
                     desc: "Bloqueja una criatura a l'atzar (cadenat): no ataca fins que el Ransomware perd un 20 % de vida. Després en bloqueja una altra." },
+  // Món 5: l'Spam (al bosc, l'estornell) arriba en estols; el Fork bomb (la plaga) es dividix quan perd la meitat de vida
+  spam:           { name: "Spam", hp: 14, speed: 100, lives: 1, mana: 2, saber: 1, size: 56, flock: { near: 170, min: 3 },
+                    lore: "«Has guanyat un iPhone!». Un correu no fa res; el problema és que mai en ve un de sol: arriben a centenars, tots alhora, i t'omplin la safata.",
+                    desc: "Ve en estols de molts, molt fluixos. Si n'arriben 4 o més junts al cristall, cada un lleva el doble." },
+  forkbomb:       { name: "Fork bomb", hp: 2400, speed: 26, lives: 15, mana: 120, saber: 100, size: 150, boss: true, fork: { gens: 2 },
+                    lore: "Un procés que es copia a si mateix, i les còpies es tornen a copiar, fins que l'ordinador es penja. Si no l'acabes ràpid, n'hi ha quatre.",
+                    desc: "Quan perd la meitat de la vida es dividix en dos (amb la vida que li queda cada un), i cada còpia es torna a dividir una vegada més." },
   diumenge:       { name: "Diumenge a la nit", hp: 2200, speed: 28, lives: 20, mana: 120, saber: 100, size: 160, boss: true, rush: { every: 4, mult: 1.35, dur: 2 },
                     lore: "La nit que tot ho accelera: els deures que no has fet, l'examen de dilluns, l'agenda en blanc. Quan arriba, ja vas tard.",
                     desc: "Cada 4 s accelera tots els enemics un 35 % durant 2 s." },
@@ -310,6 +317,8 @@ const TD_ENEMY_ELEMENTS = {
   deadline:       { weak: "electric", strong: "natura", why: "Una nit amb l'energia a tope la tomba; anar a passejar per a despejar-se no fa més que acostar-la." },
   videojoc:       { weak: "fisic", strong: "electric", why: "Desendolla la consola d'un colp i s'acaba; amb més corrent, en canvi, encara juga més." },
   ransomware:     { weak: "arca", strong: "fisic", why: "Només un encanteri de desxifrat el desfà; a colps contra l'ordinador no es recupera res." },
+  spam:           { weak: "natura", strong: "electric", why: "Desconnectar i eixir a l'aire lliure buida la safata; amb més corrent, en canvi, n'entren més." },
+  forkbomb:       { weak: "buit", strong: "arca", why: "Un procés que no fa res (el buit) el deixa sense res a copiar; la màgia només li dona més memòria." },
   diumenge:       { weak: "arca", strong: "natura", why: "Un encanteri de concentració l'escurça; ni eixir a passejar el salva." },
 };
 for (const [id, e] of Object.entries(TD_ENEMIES)) Object.assign(e, TD_ENEMY_ELEMENTS[id] || {});
@@ -350,6 +359,11 @@ Object.assign(TD_ARTIFACTS, {
                 desc: lvl => `L'ajolot es torna blanc i blau cel, amb la pell de cotó de núvol. +${Math.round(0.1 * tdArtMult(lvl) * 100)} % de maná a cada onada.` },
   cendra:     { name: "Corona de cendra", icon: "🌸", slot: "cap", boss: "ransomware", world: 104, stat: "dmg", value: 0.1,
                 desc: lvl => `Branquetes cremades i flors que han tornat a nàixer després del foc. +${Math.round(0.1 * tdArtMult(lvl) * 100)} % de dany.` },
+  // Món 5 (el Fork bomb / la plaga): l'orbe abissal de l'ajolot i la pell de molsa de la granoteta
+  orbe:       { name: "Orbe abissal", icon: "🔮", slot: "ma", boss: "forkbomb", world: 5, stat: "bossDmg", value: 0.15,
+                desc: lvl => `Una bola de cristall amb un remolí blau de les profunditats, que l'ajolot sosté amb la pota. +${Math.round(0.15 * tdArtMult(lvl) * 100)} % de dany a caps i gegants.` },
+  molsa:      { name: "Pell de molsa", icon: "🍀", slot: "pell", boss: "forkbomb", world: 105, stat: "waveMana", value: 0.1, skin: "molsa",
+                desc: lvl => `La granoteta es cobrix de molsa verda i suau, com les pedres del Cor del Bosc. +${Math.round(0.1 * tdArtMult(lvl) * 100)} % de maná per onada.` },
   fona:       { name: "Fona de vímet", icon: "🪃", slot: "ma", boss: "deadline", world: 103, stat: "rate", value: 0.12,
                 desc: lvl => `Una fona de vímet trenat, amb una pedreta de riu a punt. +${Math.round(0.12 * tdArtMult(lvl) * 100)} % de velocitat d'atac.` },
 });
@@ -455,6 +469,10 @@ const TD_FOREST_ENEMIES = {
                     lore: "Corre per la cendra fent salts llarguíssims: ara la veus allà, ara ja és molt més avant. No para quieta ni un moment." },
   ransomware:     { look: "La processionària",
                     lore: "Una filera d'erugues que baixa del pi. Teixix un niu de seda damunt d'una criatura i la deixa embolicada fins que li fas prou mal a la filera." },
+  spam:           { look: "Estornell",
+                    lore: "Un sol estornell és un ocellet de res. Però a l'hivern arriben a milers, fent dibuixos al cel, i quan baixen tots alhora no deixen ni una oliva." },
+  forkbomb:       { look: "La plaga",
+                    lore: "Un escarabat perforador que fa galeries per davall de l'escorça. Quan el ferixes, ix un altre del forat; i d'aquell, un altre. Com més tardes, més arbres." },
   diumenge:       { look: "Llop de la lluna",
                     lore: "Ix quan es fa fosc el diumenge i udola a la lluna: els deures que no has fet, l'examen de dilluns… Quan udola, tot el bosc arranca a córrer." },
 };
@@ -549,7 +567,29 @@ const TD_WORLDS = [
       [["notificacio", 16, 0.35], ["ransomware", 1, 1], ["videojoc", 8, 0.9], ["pestanyes", 4, 1.5]],
     ],
   },
-  { id: 5, mode: "informatic", name: "Servidor Abissal", layout: "Doble entrada", soon: true },
+  {
+    // Món 5: el servidor abissal, al fons del mar. Un camí en espiral cap a dins: el cristall és al mig, i molts buits
+    // queden entre dues o tres voltes (premia triar bé on posar les criatures d'àrea i el Contrafoc)
+    id: 5, mode: "informatic", name: "Servidor Abissal", layout: "Espiral", hp: 2.4, mana: 200, needs: 4,
+    path: [[-60, 110], [1480, 110], [1480, 790], [140, 790], [140, 290], [1300, 290], [1300, 610], [340, 610], [340, 450], [730, 450]],
+    slots: [[400, 180], [800, 180], [1200, 180], [240, 520], [1390, 430], [520, 680], [1000, 680], [560, 350], [1000, 420], [520, 510]],
+    crystal: [800, 450], student: [1170, 362], // l'estudiant, dins de l'espiral, a la dreta del cristall
+    // a la 50, el camí ve de més lluny: baixa per l'esquerra des de dalt
+    ext: { pre: [[-360, 960], [-160, 960], [-160, 110]], slots: [[-290, 330], [-290, 690], [-40, 300], [-40, 560]], view: [-400, -100, 2020, 1136] },
+    waves: [
+      [["spam", 8, 0.25], ["notificacio", 8, 0.6]],
+      [["spam", 10, 0.22], ["videojoc", 3, 1.6]],
+      [["procrastinacio", 4, 1.6], ["spam", 10, 0.22]],
+      [["reels", 4, 1.4], ["spam", 12, 0.2]],
+      [["meme", 6, 0.9], ["spam", 12, 0.2], ["scroll", 6, 0.8]],
+      [["pestanyes", 4, 1.8], ["spam", 14, 0.2]],
+      [["son", 6, 1], ["spam", 14, 0.18], ["videojoc", 4, 1.3]],
+      [["spam", 16, 0.18], ["reels", 6, 1]],
+      [["scroll", 8, 0.7], ["spam", 16, 0.18], ["procrastinacio", 4, 1.3]],
+      [["notificacio", 14, 0.35], ["forkbomb", 1, 1], ["spam", 16, 0.18], ["videojoc", 6, 1]],
+    ],
+  },
+  { id: 6, mode: "informatic", name: "La Defensa del TFG", layout: "El camí canvia", soon: true },
 ];
 // Mons del bosc: el primer té el mateix traçat i les mateixes onades que la Biblioteca, però és un sender entre arrels
 // (fons a tdbBackground). Les distraccions són les mateixes, dibuixades com a coses del bosc (TD_FOREST_ENEMIES).
@@ -560,7 +600,8 @@ TD_WORLDS.push(
   { ...TD_WORLDS[3], id: 104, mode: "forestal", name: "La Muntanya Cremada", needs: 103, hp: 1.25, burnt: true }, // els dos camins entre troncs cremats i brases
 
 
-  { id: 105, mode: "forestal", name: "El Cor del Bosc", layout: "Doble entrada", soon: true },
+  { ...TD_WORLDS[4], id: 105, mode: "forestal", name: "El Cor del Bosc", needs: 104, hp: 2.2, heart: true }, // la mateixa espiral cap al cor de l'arbre més vell, entre arrels que brillen
+  { id: 106, mode: "forestal", name: "Les Dunes", layout: "El vent empeny", soon: true },
 );
 // Un món s'obri quan s'ha superat el d'abans (needs)
 // Un món s'obri quan el d'abans arriba a l'onada 50 (o, de les partides d'abans de les 100 onades, si ja l'havies superat)
