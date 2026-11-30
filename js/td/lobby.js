@@ -650,7 +650,7 @@ function tdBeastPages(id) {
       ${e.why ? `<p class="tdbook-text muted">${e.why}</p>` : ""}`];
 }
 function tdTeamPages() {
-  const team = tdTeam(tdRoom), max = tdTeamMax(tdRoom), slots = Array.from({ length: TD_TEAM_SIZE + 1 }, (_, i) => i < max ? team[i] || null : false);
+  const team = tdTeam(tdRoom), max = tdTeamMax(tdRoom), slots = Array.from({ length: max }, (_, i) => team[i] || null);
   // les preferides, primer; després, per assignatura i raresa
   const owned = Object.keys(TD_DEFENDERS).filter(id => td.owned[id] && tdModeOf(id) === tdRoom)
     .filter(id => tdTeamFilter === "all" || (tdTeamFilter === "fav" ? td.favs.includes(id) : TD_DEFENDERS[id].subj === tdTeamFilter))
@@ -659,7 +659,7 @@ function tdTeamPages() {
   const filters = [["all", "Totes"], ["fav", "★ Preferides"], ...tdFields().map(s => [s, `${TD_SUBJECTS[s].icon} ${TD_SUBJECTS[s].short}`])];
   return [`<h3 class="tdbook-name">Equip</h3><p class="tdbook-text muted">Les ${max} criatures que portes al combat. Toca'n una per a traure-la.</p>
       <div class="tdbook-team">${slots.map(id => id ? `<button class="tdbook-tslot rar-${TD_DEFENDERS[id].rar}" data-team="${id}" title="Traure ${TD_DEFENDERS[id].name} · ${TD_ELEMENTS[TD_DEFENDERS[id].el].name}">${tdElemDot(id)}${tdCreatureSvg(id)}<span>${TD_DEFENDERS[id].name}</span><span class="tdbook-cost">🔮 ${TD_DEFENDERS[id].cost}</span></button>`
-        : id === false ? `<div class="tdbook-tslot empty locked" title="S'obri quan passes l'onada ${TD_IDLE.waves} del món 6 d'aquesta sala">🔒<small>Món 6</small></div>` : `<div class="tdbook-tslot empty">+</div>`).join("")}</div>`,
+        : `<div class="tdbook-tslot empty">+</div>`).join("")}</div>`,
     `<h3 class="tdbook-name">Les teues criatures</h3>
       <div class="tdbook-filters">${filters.map(([f, l]) => `<button class="tdbook-filter${tdTeamFilter === f ? " on" : ""}" data-filter="${f}">${l}</button>`).join("")}</div>
       <div class="tdbook-filters tdbook-sorts"><span class="muted">Ordenar:</span>${Object.entries(TD_TEAM_SORTS).map(([k, [l]]) => `<button class="tdbook-filter${tdTeamSort === k ? " on" : ""}" data-tsort="${k}" aria-pressed="${tdTeamSort === k}">${l}</button>`).join("")}</div>

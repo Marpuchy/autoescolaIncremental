@@ -1631,7 +1631,5 @@ body.tdb-away .tdb-slide, body.tdb-away .tdb-wind, body.tdb-away .tdb-grass { an
 .td-world-mh-txt b { color: #ffd0d6; font-size: 0.78rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .td-world-mh-st { color: #ffc23f; letter-spacing: -1px; }
 @media (max-width: 700px) { .td-world { flex-wrap: wrap; } .td-world-mh { width: 100%; order: 3; } }
-.tdbook-tslot.locked { flex-direction: column; opacity: 0.55; border-style: dashed; font-size: 1.2rem; }
-.tdbook-tslot.locked small { font-size: 0.62rem; color: #aab3c0; }
 /* amb el 7é buit de l'equip (i els préstecs), totes les cartes en una fila: es fan un poc més estretes */
 .tdb-pick-cards { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
