@@ -26,7 +26,7 @@ const tdDev = {
   // sala a nivell 5 i posats, tots els mons superats, el bestiari sencer, els camps potenciats, pergamins i saber
   // acte 2: el món 6 de les dues sales passat i totes les Matrícules d'Honor, i directe al sistema solar
   act2() {
-    for (const id of [6, 106]) td.worlds[id] = { ...(td.worlds[id] || {}), best: 100, clears: Math.max(1, td.worlds[id]?.clears || 0) };
+    for (const id of [1, 2, 3, 4, 5, 6, 101, 102, 103, 104, 105, 106]) td.worlds[id] = { ...(td.worlds[id] || {}), best: 100, clears: Math.max(1, td.worlds[id]?.clears || 0) };
     for (const id of Object.keys(TD_DEFENDERS)) if (TD_DEFENDERS[id].rar === "mh" && !td.owned[id]) td.owned[id] = { copies: 1, level: 1, stars: 1 };
     tdSave();
     setDevOpen(false);

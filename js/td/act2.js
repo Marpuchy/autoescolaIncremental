@@ -5,7 +5,7 @@
 // De moment (fase 1: el sistema solar i la nau) només a la versió de proves: a la web publicada no s'obri fins que l'acte 2 estiga fet.
 const TD_ACT2_LIVE = false;
 const tdA2Room = () => tdLoanRoom(); // la sala de qui juga: Marc, Informàtica; Alba, Forestal
-const tdA2Open = () => (TD_ACT2_LIVE || (typeof cloudProd === "function" && !cloudProd())) && tdClearedIn(tdA2Room(), 6);
+const tdA2Open = () => (TD_ACT2_LIVE || (typeof cloudProd === "function" && !cloudProd())) && tdPlanetDone(tdA2Room()); // els 6 mons de la Terra, amb les 100 onades
 
 // td.a2 = { taken: { planeta: { sala: Matrícula } }, arrived: { sala: true } }. El que t'endus d'un planeta es tria en
 // eixir-ne i s'exposa a la seua vitrina de la nau; el de la Terra és la Matrícula ferida que t'acompanya a l'Abisme

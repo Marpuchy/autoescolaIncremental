@@ -69,7 +69,7 @@ function tdShipSpot(id) {
 const TD_HEARTS = {
   terra: { name: "El Cor de la Terra", sci: "Te'l van confiar els savis de la Terra", text: ["Un cristall en forma de cor amb tota la Terra dins: els mars, els boscos i les arrels que la sostenen.", "Guarda el Saber que vau salvar als sis mons. Mentre el tingueu a la nau, la Terra no oblidarà.", "Els savis van dir que cada planeta en té un, i que l'Oblit els busca tots."] },
 };
-const tdHeartHave = pl => pl === "terra" && typeof tdClearedIn === "function" && tdClearedIn(tdA2Room(), 6);
+const tdHeartHave = pl => pl === "terra" && typeof tdPlanetDone === "function" && tdPlanetDone(tdA2Room());
 function tdHeartSvg(pl) {
   if (pl !== "terra") return "";
   return `<circle r="56" fill="#7fffd0" opacity="0.12"/><circle r="44" fill="#7fffd0" opacity="0.12" class="sh-heart-glow"/>

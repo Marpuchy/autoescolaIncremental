@@ -6,7 +6,7 @@ Pla aprovat per l'usuari el 30/11/2026.
   - **Control:** finestral, consola i pantalles (→ Informàtica). Porta a la sala d'estar i una de tancada.
   - **Sala d'estar:** escotilla (→ mapa), torre de la gata, la Guppy, sofà al fons amb els dos braços i la motxilla recolzada (→ Forestal).
   - **Hivernacle:** plantes de veritat que es toquen i ensenyen una fitxa (`SHIP_PLANTS`): carrasca, pi blanc, margalló, romer, farigola, llentiscle i un tanc amb kelp gegant.
-  - **Sala de trofeus:** sis vitrines, una per planeta (`slotAfter`), amb el **Cor** de cada planeta salvat (`TD_HEARTS`, `tdHeartSvg`). El de la Terra te'l confien els savis en acabar el món 6 de la teua sala, amb un missatge al correu. Portes al fons.
+  - **Sala de trofeus:** sis vitrines, una per planeta (`slotAfter`), amb el **Cor** de cada planeta salvat (`TD_HEARTS`, `tdHeartSvg`). El de la Terra te'l confien els savis quan has superat les 100 onades dels 6 mons de la teua sala (`tdPlanetDone`), amb un missatge al correu. Fins llavors no es pot passar a l'acte 2 (ni a cap planeta següent). Portes al fons.
   - **On es torna:** en eixir d'una sala d'estudi es torna on s'havia entrat. Si ja vius a l'acte 2, per defecte és la nau (`tdGoHome`, `tdFromShip`).
 - **La Matrícula que t'endus es tria en EIXIR del planeta** (a la fitxa de la Terra, «Eixir de la Terra amb…»): `td.a2.taken[planeta][sala]`. No s'exposa: a les vitrines només hi van els Cors.
 - **La Invasió creuada no es veu** (ni al mapa ni als botons) fins que s'òbriga (`hidden`).

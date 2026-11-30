@@ -88,6 +88,8 @@ const TD_UP5_COST = 5000;
 const TD_NOLIMIT_COST = 15000;
 // Has passat l'onada 100 del món n de la sala? (els del bosc són els mateixos números + 100)
 const tdClearedIn = (mode, n) => (td.worlds?.[({ informatic: 0, forestal: 100, abi: 200, abf: 300 }[mode] || 0) + n]?.clears || 0) > 0;
+// un planeta (una sala) està acabat quan s'han superat les 100 onades dels seus 6 mons: només llavors es pot passar d'acte
+const tdPlanetDone = mode => [1, 2, 3, 4, 5, 6].every(n => tdClearedIn(mode, n));
 const tdNoLimitOpen = mode => tdClearedIn(mode, 5);
 const TD_PITY = { epic: 30, llegendari: 50, mitic: 200 }; // garantia per camp: èpic a la tirada 30, llegendari a la 50, mític a la 200
 // Còpies totals per a cada estrela (★1 en traure-la; ★5 amb 11 còpies). Les que sobren es tornen saber.
