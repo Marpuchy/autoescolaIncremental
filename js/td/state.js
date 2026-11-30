@@ -40,7 +40,8 @@ function tdNewState() {
     mhFix: 0,                                         // 1: ja s'han posat les Matrícules d'Honor al sistema nou (1 còpia per estrela)
     mhComp: null,                                     // la compensació del canvi (saber i punts per sala), per a recollir al correu
     loan: null,
-    loan2: null,                                      // segon buit de préstec (s'obri en passar el món 6 de la teua sala)
+    loan2: null,
+    bag: null,                                        // motxilla: un artefacte més, de qualsevol espai (s'obri amb el món 6 de la sala)                                      // segon buit de préstec (s'obri en passar el món 6 de la teua sala)
   };
 }
 
@@ -101,6 +102,7 @@ function tdLoad(fromRaw = null) { // fromRaw: una partida que no és la d'este d
       if (!b || typeof b !== "object" || k === td.artRoom) { delete td.artBank[k]; continue; }
       b.artifacts = b.artifacts && typeof b.artifacts === "object" ? b.artifacts : {};
       b.equipped = Array.isArray(b.equipped) ? b.equipped.filter(id => b.artifacts[id]) : [];
+      b.bag = b.artifacts[b.bag] && !b.equipped.includes(b.bag) ? b.bag : null;
     }
     td.team = td.team.filter(id => td.owned[id]).filter((id, i, a) => a.slice(0, i).filter(o => tdModeOf(o) === tdModeOf(id)).length < 6);
     // cristalls: cada sala el seu. Les partides d'abans tenien unes millores per a tot: són de la sala on es jugava
@@ -164,6 +166,7 @@ function tdLoad(fromRaw = null) { // fromRaw: una partida que no és la d'este d
     td.record = tdCleanRecord(td.record, !data.record);
     td.loan = tdCleanLoan(td.loan);
     td.loan2 = tdCleanLoan(td.loan2);
+    td.bag = td.artifacts[td.bag] && !td.equipped.includes(td.bag) ? td.bag : null;
     if (td.loan2 && td.loan?.def === td.loan2.def) td.loan2 = null;
     // un artefacte per espai
     td.equipped = td.equipped.filter((id, i, a) => td.artifacts[id] && a.findIndex(o => tdArtSlot(o) === tdArtSlot(id)) === i).slice(0, TD_ARTIFACT_SLOTS);
@@ -265,9 +268,12 @@ function tdNextStar(id) {
   return { have: td.owned[id]?.copies || 0, need: tdStarCopies(id)[s] };
 }
 // (alguns en donen dos: stat2/value2, com la túnica estelada)
-const tdArtBonus = stat => td.equipped.reduce((sum, id) => { const A = TD_ARTIFACTS[id];
+// La motxilla (el 4t espai): s'obri en passar l'onada 100 del món 6 de la sala dels artefactes que portes
+const tdBagOpen = () => (td.worlds?.[td.artRoom === "forestal" ? 106 : 6]?.clears || 0) > 0;
+const tdWorn = () => td.bag && tdBagOpen() && !td.equipped.includes(td.bag) ? [...td.equipped, td.bag] : td.equipped;
+const tdArtBonus = stat => tdWorn().reduce((sum, id) => { const A = TD_ARTIFACTS[id];
   return sum + ((A.stat === stat ? A.value : 0) + (A.stat2 === stat ? A.value2 : 0)) * tdArtMult(td.artifacts[id]); }, 0);
-const tdHasArtifact = id => td.equipped.includes(id);
+const tdHasArtifact = id => tdWorn().includes(id);
 
 // Estadístiques d'una criatura fora del combat (nivell, estrelles i artefactes). up: nivell de millora dins del combat (0-2).
 const tdLevelCap = id => Math.min(TD_LEVEL_MAX, TD_LEVEL_PER_STAR * Math.max(1, tdStars(id)));
@@ -352,8 +358,8 @@ function tdSummon(subj, n = 1) {
 }
 
 // Comprar una còpia amb punts d'estrella (o espores): qualsevol criatura de la carrera menys la mítica
-const tdCopyPrice = id => TD_RARITIES[TD_DEFENDERS[id].rar].value * TD_POINT_COPY;
-const tdCanBuyCopy = id => !["mitic", "mh"].includes(TD_DEFENDERS[id].rar) && td.owned[id]?.copies < TD_STAR_COPIES[TD_STAR_COPIES.length - 1];
+const tdCopyPrice = id => TD_DEFENDERS[id].rar === "mitic" ? TD_MYTHIC_COPY : TD_RARITIES[TD_DEFENDERS[id].rar].value * TD_POINT_COPY;
+const tdCanBuyCopy = id => TD_DEFENDERS[id].rar !== "mh" && (TD_DEFENDERS[id].rar !== "mitic" || !!td.owned[id]) && td.owned[id]?.copies < TD_STAR_COPIES[TD_STAR_COPIES.length - 1];
 
 // ---------------------------------------------------------------- Matrícula d'Honor: fusions i evolució (TD_FORGE)
 // La criatura de Matrícula d'Honor en què s'ha convertit una altra (si la tens): les còpies d'esta van a aquella
@@ -436,6 +442,7 @@ function tdSortRoomArtifacts() {
     delete td.artifacts[id];
   }
   td.equipped = td.equipped.filter(id => td.artifacts[id]);
+  if (!td.artifacts[td.bag]) td.bag = null;
 }
 // En entrar a una sala, el cristall és el d'eixa sala: es guarden les millores de l'altra i es trauen les seues
 function tdUseRoomUpgrades(room) {
@@ -448,9 +455,9 @@ function tdUseRoomUpgrades(room) {
 }
 function tdUseRoomArtifacts(room) {
   if (td.artRoom === room) { tdSortRoomArtifacts(); return; }
-  td.artBank[td.artRoom] = { artifacts: td.artifacts, equipped: td.equipped };
+  td.artBank[td.artRoom] = { artifacts: td.artifacts, equipped: td.equipped, bag: td.bag };
   const b = td.artBank[room] || { artifacts: {}, equipped: [] };
-  td.artifacts = b.artifacts; td.equipped = b.equipped;
+  td.artifacts = b.artifacts; td.equipped = b.equipped; td.bag = b.bag || null;
   delete td.artBank[room];
   td.artRoom = room;
   tdSortRoomArtifacts();

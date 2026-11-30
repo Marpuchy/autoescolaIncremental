@@ -42,6 +42,7 @@ const TD_POINTS = {
   forestal:   { name: "espores", one: "espora", icon: "🍄" },
 };
 const TD_POINT_COPY = 5;
+const TD_MYTHIC_COPY = 1000; // una còpia d'una mítica que ja tens (al grimori), amb estreles / espores
 
 // Correu de la sala: missatges de l'equip, sobretot per a compensar errors del joc. Cada un es recull una vegada per
 // partida (td.mail guarda els recollits). gift.pergamins: tants de cada camp (de les dues sales). Els nous, a dalt.
