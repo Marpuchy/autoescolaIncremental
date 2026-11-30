@@ -403,7 +403,9 @@ const tdMailEsc = t => String(t ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;",
 const tdMhMail = () => td.mhComp ? [{ id: "mh-copies-2026-11", date: "24/11/2026", from: "L'equip de l'estudi", title: "Canvi a les Matrícules d'Honor",
   text: "Ara les Matrícules d'Honor pugen d'estrella amb una còpia per estrela, i cada vegada que tornes a passar l'onada 100 del seu món te'n dona una. Les teues han tornat a ★1; ací tens la compensació per les estrelles que tenien.",
   gift: { saber: td.mhComp.saber, stelles: td.mhComp.points }, local: true }] : [];
-const tdMailList = () => [...tdMhMail(), ...tdCloudMail, ...TD_MAIL];
+// (els del codi amb who: només per a eixa persona; el perfil comú de proves els veu tots)
+const tdMailForMe = m => !m.who || typeof cloudWho !== "function" || [m.who, "comu"].includes(cloudWho());
+const tdMailList = () => [...tdMhMail(), ...tdCloudMail, ...TD_MAIL.filter(tdMailForMe)];
 const tdMailNew = () => tdMailList().filter(m => !td.mail.includes(m.id));
 function tdClaimMail(id) {
   const m = tdMailList().find(x => x.id === id);

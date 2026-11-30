@@ -50,6 +50,10 @@ const TD_MAIL = [
   { id: "perdo-2026-11", date: "23/11/2026", from: "L'equip de l'estudi", title: "Perdó pels errors",
     text: "Hi ha hagut uns quants errors (estrelles que pujaven soles, el ×2 que no anava, el llibre que botava i armes massa fortes). Ja estan arreglats. Ací tens uns pergamins per les molèsties!",
     gift: { pergamins: 10 } },
+  // who: només per a una persona (marc / parella); sense who, per a tots
+  { id: "matriu-2026-11", date: "30/11/2026", who: "marc", from: "L'equip de l'estudi", title: "Perdó per la Matriu inversa",
+    text: "La Matriu inversa tenia un error: en recarregar el joc desapareixia, i també les criatures que havies fusionat per a fer-la. Ja està arreglat i te l'hem tornada. Ací tens una recompensa per les molèsties!",
+    gift: { pergamins: 20, saber: 100000 } },
 ];
 
 // Raresa: probabilitat de la invocació (el mític no ix mai: només amb un 8 o més a l'examen final)
