@@ -1688,7 +1688,16 @@ body.tdb-away .tdb-slide, body.tdb-away .tdb-wind, body.tdb-away .tdb-grass { an
 @keyframes tdsh-tail { from { transform: rotate(-6deg); } to { transform: rotate(8deg); } }
 .tdsh-zz { animation: tdsh-zz 2.6s ease-in-out infinite; }
 @keyframes tdsh-zz { 0% { opacity: 0; transform: translate(0, 0); } 40% { opacity: 1; } 100% { opacity: 0; transform: translate(10px, -22px); } }
-#tdsh-cat.purr { animation: tdsh-purr 0.6s ease-in-out 3; transform-box: fill-box; transform-origin: center bottom; }
+.sh-cat { transform-box: fill-box; transform-origin: center bottom; }
+.sh-cat.purr { animation: tdsh-purr 0.6s ease-in-out 3; }
 @keyframes tdsh-purr { 50% { transform: scale(1.05, 0.94); } }
+.sh-zz { animation: tdsh-zz 2.6s ease-in-out infinite; }
+.sh-led { animation: tdsp-tw 1.4s ease-in-out infinite alternate; }
+.sh-strip { animation: sh-strip 3s ease-in-out infinite alternate; }
+@keyframes sh-strip { from { opacity: 0.65; } to { opacity: 1; } }
+.sh-leaf { transform-box: fill-box; transform-origin: center bottom; animation: sh-leaf 3.4s ease-in-out infinite alternate; }
+@keyframes sh-leaf { from { transform: rotate(-1.5deg); } to { transform: rotate(1.5deg); } }
+#ship-scene.sh-in svg { animation: sh-in 0.35s ease-out; }
+@keyframes sh-in { from { opacity: 0; transform: scale(1.06); } to { opacity: 1; transform: none; } }
 #ship-scene { display: flex; align-items: center; justify-content: center; background: #070912; }
 #ship .hub-actions button { font-size: 1.6rem; }
