@@ -41,13 +41,21 @@ const WHITE = { front: "#f4f2ec", side: "#e2dfd6", top: "#fbfaf6", bottom: "#d8d
 }
 
 // ---------------------------------------------------------------- finestra (paret del fons del racó)
+// Per la finestra es veu la Vall d'Alba (el fons de l'escenari 7 de l'autoescola, img/escenari-7.svg: camps, ametlers,
+// la masia i el Penyagolosa), retallat al vidre; la persiana està pujada (una franja a dalt) i hi ha un reflex al vidre
 {
   let s = "";
-  const x0 = 0.55, x1 = 1.45, y0 = 0.95, y1 = 2.2;
+  const x0 = 0.55, x1 = 1.45, y0 = 0.95, y1 = 2.2, xm = (x0 + x1) / 2;
+  const [ax, ay] = P(x0, y1, BACK), [bx, by] = P(x1, y0, BACK);
   s += wallRect(x0 - 0.05, y0 - 0.05, x1 + 0.05, y1 + 0.05, `fill="#fbfbf8"`);
-  s += wallRect(x0, y0, x1, 1.3, `fill="#9cc77a"`) + wallRect(x0, 1.3, x1, y1, `fill="#e8e6df"`);
-  for (let y = 1.34; y < y1; y += 0.06) s += line([x0, y, BACK], [x1, y, BACK], `stroke="#d4d1c8" stroke-width="1"`);
-  s += wallRect((x0 + x1) / 2 - 0.02, y0, (x0 + x1) / 2 + 0.02, y1, `fill="#fbfbf8"`);
+  // només el paisatge: de dalt fins abans de la carretera de l'escenari (y < 700 dels 900), centrat en el Penyagolosa
+  s += `<svg x="${r(ax)}" y="${r(ay)}" width="${r(bx - ax)}" height="${r(by - ay)}" viewBox="520 40 560 650" preserveAspectRatio="xMidYMax slice"><image href="img/escenari-7.svg" width="1600" height="900"/></svg>`;
+  s += wallRect(x0, y1 - 0.12, x1, y1, `fill="#e8e6df"`);                                       // persiana pujada
+  for (let y = y1 - 0.1; y < y1; y += 0.04) s += line([x0, y, BACK], [x1, y, BACK], `stroke="#d4d1c8" stroke-width="1"`);
+  s += poly([[x0 + 0.05, y1 - 0.14, BACK], [x0 + 0.2, y1 - 0.14, BACK], [x0 + 0.05, y0 + 0.4, BACK]], `fill="#ffffff" opacity="0.16"`); // reflex
+  s += poly([[xm + 0.06, y1 - 0.14, BACK], [xm + 0.13, y1 - 0.14, BACK], [xm + 0.06, y1 - 0.4, BACK]], `fill="#ffffff" opacity="0.12"`);
+  s += wallRect(xm - 0.02, y0, xm + 0.02, y1, `fill="#fbfbf8"`);                                 // muntant del mig
+  s += wallRect(x0 - 0.06, y0 - 0.07, x1 + 0.06, y0 - 0.03, `fill="#f0eee8"`);                  // ampit
   add(s);
 }
 
