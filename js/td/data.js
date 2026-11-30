@@ -193,7 +193,7 @@ const TD_DEFENDERS = {
                  desc: "Com el projecte, que ajunta tots els mòduls: cada 3 atacs fa l'habilitat especial d'una altra criatura del mapa, un 50 % més forta." },
   // ---- Matrícula d'Honor (vermelles): una per món, a l'onada 100. Les fusions ajunten dues criatures (desapareixen i
   // queda la nova); l'evolució en transforma una amb la pedra del món. No ixen a l'altar (TD_FORGE, js/td/state.js)
-  dron:        { subj: "pin", rar: "mh", name: "Dron de mostreig", dmg: 9, rate: 2.6, range: 170, cost: 160, role: "drone", fly: 240, height: 150, alt: true,
+  dron:        { subj: "pin", rar: "mh", name: "Dron de mostreig", dmg: 12, rate: 2.6, range: 170, cost: 160, role: "drone", fly: 240, height: 150, alt: true,
                  special: { every: 10, type: "scan", radius: 200, vuln: 0.3, dur: 4 },
                  desc: "La brúixola i els prismàtics, junts en el dron que inventaria el bosc. Ix del seu buit i vola per tot el mapa damunt de la distracció més avançada; dispara de pressa els flaixos de les dues lents. Cada 10 tirs, escaneja: les del con queden marcades (reben un 30 % més de dany i es veuen encara que s'amaguen)." },
   pimare:      { subj: "mnt", rar: "mh", name: "Pi Mare", dmg: 18, rate: 1.2, range: 300, cost: 170, role: "single", alt: true, pulseEvery: 3, pulse: 620,
@@ -208,17 +208,17 @@ const TD_DEFENDERS = {
   os:          { subj: "fau", rar: "mh", name: "Ós de la mel", dmg: 100, rate: 1, range: 300, cost: 160, role: "walker",
                  walker: { speed: 170, reach: 560, rest: 2, bite: 0.45, radius: 70, poison: { dps: 0.5, dur: 3 } }, special: { every: 12, type: "growl", push: 140, stun: 0.6, radius: 200 },
                  desc: "La mel del rusc i la canya de pescar l'han fet eixir del bosc. Ix del cau, corre pel camí en contra de les distraccions i les mossega (la mel les enverina); després torna al cau i descansa menjant mel. Cada 12 mossos, grunyit: les del voltant reculen i es queden parades." },
-  matriu:      { subj: "alg", rar: "mh", name: "Matriu inversa", dmg: 44, rate: 0.55, range: 440, cost: 160, role: "pierce", alt: true, regrow: 1.2, execute: 0.15, projSpeed: 1.3,
+  matriu:      { subj: "alg", rar: "mh", name: "Matriu inversa", dmg: 80, rate: 0.55, range: 440, cost: 160, role: "pierce", alt: true, regrow: 1.2, execute: 0.15, projSpeed: 1.3,
                  special: { every: 12, type: "invert", dur: 2 },
                  desc: "El vector i el determinant, en una matriu. Llança els seus dos claudàtors, que travessen tot el que troben en línia recta; si a una li queda menys d'un 15 % de vida, l'elimina (det = 0). Cada 12 tirs, A⁻¹: les del seu abast caminen cap enrere 2 s." },
-  xarxa:       { subj: "cns", rar: "mh", name: "Xarxa del Bosc", dmg: 22, rate: 0.9, range: 300, cost: 160, role: "link", alt: true, regrow: 1,
+  xarxa:       { subj: "cns", rar: "mh", name: "Xarxa del Bosc", dmg: 30, rate: 0.9, range: 300, cost: 160, role: "link", alt: true, regrow: 1,
                  link: { radius: 9999, mult: 0.6, cd: 0.3 }, special: { every: 10, type: "spores", mult: 2.4, slow: 0.35, dur: 2.5, all: true },
                  desc: "La micorriza, feta bosc: tres bolets i una xarxa de fongs que arriba a totes les criatures del mapa. Quan qualsevol d'elles pega, el fong també hi fa mal. Cada 10 tirs, esporada a tot el bosc: totes les distraccions de l'abast de cada criatura, colpejades i més lentes." },
   // Món 5: evolucions (criatura + pedra). El Compilador es fa màquina virtual; l'Anellador, àguila imperial
   vm:          { subj: "prg", rar: "mh", name: "Màquina virtual", dmg: 30, rate: 0.65, range: 300, cost: 170, role: "aoe", aoe: 90,
                  special: { every: 8, type: "vm", n: 2, dps: 45, drain: 0.1 },
                  desc: "El Compilador, ara amb un ordinador dins d'un altre. Dany en zona amb els claudàtors. Cada 8 atacs virtualitza les 2 distraccions més fluixes (ni caps ni gegants): dins de la màquina virtual lluiten a favor teu, tornant pel camí i fent mal a les que toquen, fins que se'ls acaba la vida (en perden un 10 % per segon)." },
-  aguila:      { subj: "pin", rar: "mh", name: "Àguila imperial", dmg: 26, rate: 0.9, range: 440, cost: 170, role: "sky", alt: true, fly: 230, height: 140, circle: { r: 170, speed: 1.1 }, sky: { mark: 0.35, slow: 0.25, radius: 1.3 },
+  aguila:      { subj: "pin", rar: "mh", name: "Àguila imperial", dmg: 44, rate: 0.9, range: 440, cost: 170, role: "sky", alt: true, fly: 230, height: 140, circle: { r: 170, speed: 1.1 }, sky: { mark: 0.35, slow: 0.25, radius: 1.3 },
                  special: { every: 10, type: "screech", dur: 1.2 },
                  desc: "L'Anellador, fet àguila: la reina del cel s'enlaira de la seua roca i plana fent voltes grans al voltant de la distracció més avançada. Llança plomes de les ales, molt lluny, a la més forta; i totes les distraccions d'una zona encara més gran al seu voltant duen l'anella (+35 % de dany de totes les criatures) i, mentre ella vola damunt, van un 25 % més lentes. Cada 10 atacs, un xiscle: totes les marcades es queden quietes 1,2 s." },
   // Món 6: el Sumador es fa Sumatori; el Contrafoc, Brigada forestal
@@ -228,7 +228,7 @@ const TD_DEFENDERS = {
   brigada:     { subj: "mnt", rar: "mh", name: "Brigada forestal", dmg: 20, rate: 1, range: 330, cost: 170, role: "line", line: { dps: 3, width: 70, len: 150 },
                  front: { len: 380, speed: 170, dps: 4 }, special: { every: 6, type: "front" },
                  desc: "El Contrafoc amb la brigada: fa la mateixa creu de línies de foc fins als carrers del seu abast. Cada 6 atacs, de cada línia ix un front de foc que avança pel camí cap a l'entrada i crema un tros llarg (380) al seu pas." },
-  spaghetti:   { subj: "prg", rar: "mh", name: "Codi Spaghetti", dmg: 35, rate: 1.1, range: 300, cost: 160, role: "bounce", bounces: 4, random: true, randDmg: [0.1, 1], alt: true, projSpeed: 0.55,
+  spaghetti:   { subj: "prg", rar: "mh", name: "Codi Spaghetti", dmg: 65, rate: 1.1, range: 300, cost: 160, role: "bounce", bounces: 4, random: true, randDmg: [0.1, 1], alt: true, projSpeed: 0.55,
                  slow: 0.3, slowDur: 1.5, special: { every: 12, type: "goto", upTo: 0.85 },
                  desc: "L'If/else, quan el codi se n'ix de mare. Llança els caps dels fideus, que reboten entre 4 distraccions a l'atzar, i cada colp fa un dany a l'atzar (entre el 10 % i el 100 % del seu) i les deixen enredades (més lentes). Cada 12 tirs, GOTO: la distracció més avançada salta a un lloc a l'atzar del seu camí (pot tocar-li davant o darrere)." },
 };
