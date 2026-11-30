@@ -122,10 +122,9 @@ Cada món porta un enemic nou temàtic i un cap amb nom amb habilitat pròpia (a
   `xarxafantasma` (atrapa la criatura més pròxima). Dibuixos a `TD_ENEMY_ART`.
 - La Matrícula d'Honor que t'endus va sempre al deck (`tdDeck`), ferida: meitat de mal, sense especial
   (`t.wounded`), dessaturada. Sense criatures de l'Abisme encara: és l'única que es pot posar.
-- Cada sala té el seu traçat i el seu bioma. 201: entra per la dreta i baixa en diagonals; fons `tdbCableBackground`
-  (plaques de circuit, cables submarins amb polsos de llum, repetidors, sonar al cristall). 301: entra per l'esquerra,
-  cresta, diagonal i ganxo fins al cristall; fons `tdbReefBackground` (escull: arena, posidònia, corals, estrelles,
-  banc de peixos, raigs de sol i taques de petroli). El fons del món 5 (`tdbAbyssBackground`) queda com era.
+- Mateix traçat a 201 i 301 (entra per l'esquerra, cresta, diagonal i ganxo fins al cristall); el que canvia és el
+  bioma: `tdbCableBackground` (Informàtica: circuits, cables submarins amb llum, repetidors, sonar) i
+  `tdbReefBackground` (Forestal: escull, posidònia, corals, peixos, raigs de sol, petroli). Món 1: tancat (30/11).
 
 ## Com es construïx (per a gastar pocs tokens)
 
