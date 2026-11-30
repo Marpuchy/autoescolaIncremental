@@ -1825,6 +1825,7 @@ function tdbDrone(t, dt) {
   const dx = gx - t.fx, dy = gy - t.fy, dd = Math.hypot(dx, dy), step = d.fly * dt;
   if (dd > 1) { const k = Math.min(1, step / dd); t.fx += dx * k; t.fy += dy * k; }
   t.tilt = dd > 4 ? Math.max(-14, Math.min(14, dx / Math.max(dd, 1) * 14)) : 0; // s'inclina cap on va
+  if (Math.abs(dx) > 3) t.face = dx < 0 ? 1 : -1; // l'àguila (de perfil, mira a l'esquerra) es gira cap on va
   // alçada: s'enlaira quan ix a caçar i aterra a la plataforma quan torna; dispara des de dalt cap avall
   const want = e || Math.hypot(t.fx - home[0], t.fy - home[1]) > 30 ? d.height : 0;
   t.alt = (t.alt || 0) + Math.sign(want - (t.alt || 0)) * Math.min(Math.abs(want - (t.alt || 0)), 260 * dt);
@@ -2340,7 +2341,9 @@ function tdbRender() {
       if (fly) {
         const [hx, hy] = tdbS(...tdb.world.slots[t.slot]), [x, y] = tdbS(t.fx, t.fy), k = 124 / 132;
         const alt = tdb.portrait ? (t.alt || 0) : Math.min(t.alt || 0, Math.max(0, y - 90)); // que no se'n vaja per dalt de la pantalla
-        fly.setAttribute("transform", `translate(${((x - hx) / k).toFixed(1)} ${((y - hy - alt) / k).toFixed(1)}) rotate(${(t.tilt || 0).toFixed(1)} 60 60)`);
+        const side = TD_DEFENDERS[t.id].role === "sky" ? ` translate(60 0) scale(${t.face || 1} 1) translate(-60 0)` : ""; // l'àguila, de perfil, mira cap on va
+        fly.setAttribute("transform", `translate(${((x - hx) / k).toFixed(1)} ${((y - hy - alt) / k).toFixed(1)}) rotate(${((t.tilt || 0) * (side ? 0.4 : 1)).toFixed(1)} 60 60)${side}`);
+        if (side) fly.classList.toggle("landed", (t.alt || 0) < 12); // a la roca, amb les ales plegades
         fly.querySelector(".fly-shadow")?.setAttribute("transform", `translate(0 ${(alt / k).toFixed(1)}) scale(${(1 - Math.min(0.5, alt / 400)).toFixed(2)})`);
       }
     }
