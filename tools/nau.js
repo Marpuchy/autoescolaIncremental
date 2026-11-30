@@ -209,8 +209,8 @@ room("hivernacle", "Hivernacle", C.hivernacle, (add) => {
 
 // ---------------------------------------------------------------- sala de trofeus
 room("trofeus", "Sala de trofeus", C.trofeus, (add, extra) => {
-  // vitrines al llarg de la sala, una per planeta (en l'ordre de TD_PLANETS): s'hi exposa el que t'endus de cada planeta
-  // en eixir-ne (la Matrícula d'Honor triada). ship.js hi posa la criatura entre el pedestal i el vidre (`slotAfter`)
+  // vitrines al llarg de la sala, una per planeta (en l'ordre de TD_PLANETS): s'hi guarda el Cor de cada planeta que salves
+  // (el de la Terra te'l confien els savis en acabar-la). ship.js el posa entre el pedestal i el vidre (`slotAfter`)
   const PLANETS = ["terra", "abisme", "p3", "p4", "p5", "invasio"], COL = ["#3cc46a", "#4ad8ff", "#6b7480", "#6b7480", "#6b7480", "#6b7480"];
   const spots = { terra: [-1.45, 2.7], abisme: [1.45, 2.7], p3: [-1.45, 1.7], p4: [1.45, 1.7], p5: [-1.45, 0.7], invasio: [1.45, 0.7] };
   const order = PLANETS.map((id, k) => ({ id, k, x: spots[id][0], z: spots[id][1] })).sort((a, b) => b.z - a.z || Math.abs(b.x) - Math.abs(a.x));
@@ -230,7 +230,7 @@ room("trofeus", "Sala de trofeus", C.trofeus, (add, extra) => {
     s += box({ ...gl, y1: 0.77 }, { top: "#3a4250" });
     const [cx, cy] = P(v.x, 0.77, v.z), sz = cam.scale(v.z) * 0.44;
     extra.slots[v.k] = [r(cx - sz / 2), r(cy - sz * 0.98), r(sz)];
-    const n = add(s, { spot: `case:${v.id}`, title: "Vitrina", hit: bbox([[v.x - w / 2, 0, v.z], [v.x + w / 2, 1.5, v.z]]) });
+    const n = add(s, { spot: `case:${v.id}`, title: "Vitrina del Cor del planeta", hit: bbox([[v.x - w / 2, 0, v.z], [v.x + w / 2, 1.5, v.z]]) });
     layersSlot(extra, n, v.k);
     // el vidre, damunt de la criatura (i el sostre de la vitrina)
     let g = box(gl, { front: "#bfefff", side: "#9ad0f0" }, `opacity="0.13"`) + box({ ...gl, y0: 1.48 }, { front: "#3a4250", side: "#2b313b", top: "#4b5361" });

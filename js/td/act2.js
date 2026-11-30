@@ -109,11 +109,12 @@ function tdSpaceCard() {
   if (p.id === "terra") {
     if (!carry) { // en eixir de la Terra es tria què t'endus
       const mine = Object.keys(TD_DEFENDERS).filter(id => TD_DEFENDERS[id].rar === "mh" && td.owned[id] && tdModeOf(id) === room);
-      act = `<h4>Abans d'eixir, què t'endus?</h4><p class="muted">Només una Matrícula d'Honor aguanta el salt. Arribarà ferida per l'Oblit: amb una altra forma, més fluixa i sense la seua habilitat especial, i sempre a l'equip. Planeta a planeta recordarà qui era. A la nau, tindrà la vitrina de la Terra.</p>
+      act = `<h4>Abans d'eixir, què t'endus?</h4><p class="muted">Només una Matrícula d'Honor aguanta el salt. Arribarà ferida per l'Oblit: amb una altra forma, més fluixa i sense la seua habilitat especial, i sempre a l'equip. Planeta a planeta recordarà qui era. </p>
         ${mine.length ? `<div class="tdsp-mh">${mine.map(id => `<button class="tdsp-mh-pick${tdSpacePick === id ? " sel" : ""}" data-space="pick" data-id="${id}" aria-pressed="${tdSpacePick === id}">${tdCreatureSvg(id)}<span>${TD_DEFENDERS[id].name}</span></button>`).join("")}</div>
           <button data-space="go" ${tdSpacePick ? "" : "disabled"}>🚀 Eixir de la Terra${tdSpacePick ? ` amb ${TD_DEFENDERS[tdSpacePick].name}` : ""}</button>`
           : `<p class="muted">Encara no tens cap Matrícula d'Honor d'aquesta sala.</p>`}`;
-    } else act = `<p>🎓 T'has endut <strong>${TD_DEFENDERS[carry].name}</strong>. Està a la vitrina de la Terra, a la sala de trofeus de la nau.</p>`;
+    } else act = `<p>🎓 T'has endut <strong>${TD_DEFENDERS[carry].name}</strong>.</p>`;
+    act = `<p>💚 Els savis de la Terra t'han confiat <strong>el Cor de la Terra</strong>: està a la seua vitrina, a la sala de trofeus de la nau.</p>` + act;
   } else if (p.id === "abisme") {
     act = carry ? `<p>🎓 T'acompanya <strong>${TD_DEFENDERS[carry].name}</strong>, ferida per l'Oblit.</p><button data-space="enter">🌊 Baixar a l'Abisme</button>`
       : `<p class="muted">Primer has d'eixir de la Terra.</p><button class="secondary" data-planet="terra">🌍 Anar a la Terra</button>`;
@@ -124,9 +125,11 @@ function tdSpaceCard() {
 }
 
 // En arribar a un planeta, el diari de bord de la nau (un missatge del correu, sense regal)
-const tdA2Mail = () => typeof td !== "undefined" && td.a2?.arrived?.[tdA2Room()] ? [{ id: "a2-abisme-diari", date: "", from: "Diari de bord de la nau", title: "Arribada a l'Abisme",
+const tdA2Mail = () => [...(typeof td !== "undefined" && tdA2Open() ? [{ id: "a2-cor-terra", date: "", from: "Els savis de la Terra", title: "El Cor de la Terra",
+  text: "Has acabat els sis mons i l'Oblit ha recular. Però nosaltres sabem que no s'ha rendit: ha anat a buscar els altres planetes.\nEt confiem el Cor de la Terra, on dorm tot el que vau salvar. Guarda'l a la nau i no el perdes: si l'Oblit el troba, la Terra ho oblidarà tot.\nCada planeta té el seu Cor. Salva'ls.", local: true }] : []),
+  ...(typeof td !== "undefined" && td.a2?.arrived?.[tdA2Room()] ? [{ id: "a2-abisme-diari", date: "", from: "Diari de bord de la nau", title: "Arribada a l'Abisme",
   text: "Hem eixit de la Terra. Les distraccions que vam fer recular als sis mons només eren l'avantguarda de l'Oblit, la força que es menja el que se sap; el Tribunal ens ho va confessar abans de desfer-se.\nLa nau té dos mòduls: el meu i el teu. En cada planeta es transformen en una sala. Ací, a l'Abisme, l'Oblit té dues cares: el Silenci, als cables submarins, i la Marea Negra, al bosc de kelp.\nNomés una Matrícula d'Honor ha aguantat el salt, i ha arribat ferida. Si salvem els mons d'este planeta, recordarà qui era.",
-  local: true }] : [];
+  local: true }] : [])];
 
 function initTdSpace() {
   $("space").addEventListener("click", ev => {

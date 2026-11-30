@@ -32,9 +32,9 @@ function tdShipGo(roomId) {
   tdShipRoom = roomId;
   $("ship-title").textContent = `🚀 La nau · ${R.name}`;
   const hits = [];
-  // sala de trofeus: a cada vitrina, el que t'has endut d'aquell planeta (entre el pedestal i el vidre)
-  const room = tdA2Room(), item = k => { const id = td.a2.taken[TD_PLANETS[k].id]?.[room]; if (!id) return ""; const [x, y, w] = R.slots[k];
-    return `<g class="sh-exhibit">${tdCreatureSvg(id).replace("<svg ", `<svg x="${x}" y="${y}" width="${w}" height="${w}" `)}</g>`; };
+  // sala de trofeus: a cada vitrina, el Cor d'aquell planeta, si ja l'has salvat (entre el pedestal i el vidre)
+  const item = k => { const pl = TD_PLANETS[k].id; if (!tdHeartHave(pl)) return ""; const [x, y, w] = R.slots[k];
+    return `<g class="sh-exhibit"><svg x="${x}" y="${y}" width="${w}" height="${w}" viewBox="-60 -60 120 120">${tdHeartSvg(pl)}</svg></g>`; };
   const layers = R.layers.map((l, i) => {
     const after = R.slotAfter?.[i] != null ? item(R.slotAfter[i]) : "";
     if (!l.spot) return l.svg + after;
@@ -58,12 +58,24 @@ function tdShipSpot(id) {
   else if (id === "pc") { tdFromShip = true; tdCloseShip(false); tdOpenLobby("informatic"); }
   else if (id === "bag") { tdFromShip = true; tdCloseShip(false); tdOpenLobby("forestal"); }
   else if (id.startsWith("plant:")) tdShipInfo(SHIP_PLANTS[id.slice(6)]);
-  else if (id.startsWith("case:")) { const p = TD_PLANETS.find(x => x.id === id.slice(5)), m = td.a2.taken[p.id]?.[tdA2Room()];
-    tdShipInfo(m ? { name: `Vitrina · ${p.name}`, sci: TD_DEFENDERS[m].name, text: [`El que et vas endur ${p.id === "terra" ? "de la Terra" : `de ${p.name}`}.`, TD_DEFENDERS[m].desc] }
-      : { name: "Vitrina buida", sci: p.hidden ? "???" : p.name, text: ["Quan n'isques, ací s'exposarà el que t'endus d'aquell planeta."] }); }
+  else if (id.startsWith("case:")) { const p = TD_PLANETS.find(x => x.id === id.slice(5));
+    tdShipInfo(tdHeartHave(p.id) ? TD_HEARTS[p.id] : { name: "Vitrina buida", sci: p.hidden ? "???" : p.name, text: ["Quan salves este planeta, ací guardaràs el seu Cor."] }); }
   else if (id === "exit") tdCloseShip();
   else if (id === "cat") { const c = document.querySelector("#ship-scene .sh-cat"); c?.classList.remove("purr"); void c?.getBBox(); c?.classList.add("purr"); toast("🐈 Mrrrr… (la gata també ha vingut)", ""); }
   else if (id === "lock") toast("🔒 Esta porta encara no s'obri", "bad");
+}
+// Els Cors dels planetes: el de la Terra te'l confien els savis en acabar el món 6 de la teua sala (la resta, més avant)
+const TD_HEARTS = {
+  terra: { name: "El Cor de la Terra", sci: "Te'l van confiar els savis de la Terra", text: ["Un cristall en forma de cor amb tota la Terra dins: els mars, els boscos i les arrels que la sostenen.", "Guarda el Saber que vau salvar als sis mons. Mentre el tingueu a la nau, la Terra no oblidarà.", "Els savis van dir que cada planeta en té un, i que l'Oblit els busca tots."] },
+};
+const tdHeartHave = pl => pl === "terra" && typeof tdClearedIn === "function" && tdClearedIn(tdA2Room(), 6);
+function tdHeartSvg(pl) {
+  if (pl !== "terra") return "";
+  return `<circle r="56" fill="#7fffd0" opacity="0.12"/><circle r="44" fill="#7fffd0" opacity="0.12" class="sh-heart-glow"/>
+    <path d="M0 40 C-50 8 -52 -30 -26 -38 C-12 -42 -4 -32 0 -24 C4 -32 12 -42 26 -38 C52 -30 50 8 0 40 Z" fill="#2a7ad8" stroke="#bfefff" stroke-width="3"/>
+    <path d="M-30 -20 q10 -12 22 -4 q-4 14 -18 18 q-8 0 -4 -14 Z M6 -10 q16 -8 24 4 q-8 14 -22 12 Z M-14 12 q10 -4 16 4 q-6 10 -14 8 Z" fill="#3cc46a"/>
+    <path d="M0 40 v10 M0 46 q-8 4 -12 10 M0 46 q8 4 12 10" stroke="#8a6438" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M-30 -30 q6 -6 14 -4" stroke="#fff" stroke-width="4" fill="none" opacity="0.5" stroke-linecap="round"/>`;
 }
 // Fitxa d'una planta de l'hivernacle (o d'una vitrina): nom, nom científic i unes quantes coses curioses
 const SHIP_PLANTS = {

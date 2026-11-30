@@ -1710,3 +1710,4 @@ body.tdb-away .tdb-slide, body.tdb-away .tdb-wind, body.tdb-away .tdb-grass { an
 .sh-kelp { transform-box: fill-box; transform-origin: center bottom; animation: sh-leaf 2.6s ease-in-out infinite alternate; }
 .sh-exhibit { animation: sh-float 3s ease-in-out infinite alternate; }
 @keyframes sh-float { from { transform: translateY(2px); } to { transform: translateY(-4px); } }
+.sh-heart-glow { animation: tdsp-sun 2.4s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: center; }
