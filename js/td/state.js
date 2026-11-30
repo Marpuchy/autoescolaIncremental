@@ -406,11 +406,15 @@ const tdMhMail = () => td.mhComp ? [{ id: "mh-copies-2026-11", date: "24/11/2026
 // (els del codi amb who: només per a eixa persona; el perfil comú de proves els veu tots)
 const tdMailForMe = m => !m.who || typeof cloudWho !== "function" || [m.who, "comu"].includes(cloudWho());
 const tdMailList = () => [...tdMhMail(), ...tdCloudMail, ...TD_MAIL.filter(tdMailForMe)];
+// Els pergamins d'un missatge: un número (de cada camp) o per camps ({ alg: 10 }); fins a 100 de cada
+const tdMailScrolls = m => { const g = m.gift?.pergamins;
+  const list = typeof g === "object" && g ? Object.entries(g) : g ? Object.keys(TD_SUBJECTS).map(s => [s, g]) : [];
+  return list.filter(([s]) => TD_SUBJECTS[s]).map(([s, n]) => [s, Math.max(0, Math.min(100, n | 0))]).filter(([, n]) => n > 0); };
 const tdMailNew = () => tdMailList().filter(m => !td.mail.includes(m.id));
 function tdClaimMail(id) {
   const m = tdMailList().find(x => x.id === id);
   if (!m || td.mail.includes(id)) return false;
-  if (m.gift?.pergamins) for (const s of Object.keys(TD_SUBJECTS)) td.pergamins[s] += Math.max(0, Math.min(100, m.gift.pergamins | 0));
+  for (const [s, n] of tdMailScrolls(m)) td.pergamins[s] += n;
   if (m.gift?.saber) td.saber += Math.max(0, m.local ? m.gift.saber : Math.min(1e6, m.gift.saber | 0));
   if (m.local && m.gift?.stelles) for (const [mode, n] of Object.entries(m.gift.stelles)) if (TD_POINTS[mode]) td.stelles[mode] = (td.stelles[mode] || 0) + Math.max(0, n | 0);
   td.mail.push(id);
