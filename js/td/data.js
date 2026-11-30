@@ -47,6 +47,8 @@ const TD_MYTHIC_COPY = 1000; // una còpia d'una mítica que ja tens (al grimori
 // Correu de la sala: missatges de l'equip, sobretot per a compensar errors del joc. Cada un es recull una vegada per
 // partida (td.mail guarda els recollits). gift.pergamins: tants de cada camp (de les dues sales). Els nous, a dalt.
 const TD_MAIL = [
+  { id: "pegat-2026-11-30", date: "30/11/2026", from: "L'equip de l'estudi", title: "Notes del pegat (30/11)",
+    text: "Novetats:\n• Món 6: el camí canvia a l'atzar amb una tempesta (5 traçats, alguns amb diverses entrades), nous enemics (Rumor, Tres a la vegada) i, a l'onada 100, la Matrícula d'Honor (Sumatori Σ / Brigada forestal), el 7é buit de l'equip i el segon buit de préstec.\n• Al portal, cada món mostra la seua Matrícula d'Honor i les còpies que falten.\n• 📊 al combat: el dany que ha fet cada criatura en el món.\n• Amb els 15.000 de «sense límit», les millores ◆ tampoc tenen límit.\n• Les mítiques que ja tens es poden pujar amb 1.000 estreles / espores per còpia.\n• Túnica estelada i Bastó de lliris de mar: +15 % de maná i +15 % de saber. Pell de molsa redibuixada. La granoteta alça la mà quan agafa un bastó o la fona.\n• Per la finestra de l'habitació es veu la Vall d'Alba.\n• El correu ara es pot plegar.\n\nBalanç:\n• El cristall rep més mal com més avançat és el món i l'onada.\n• Pugen l'Ós de la mel, la Matriu inversa, el Codi Spaghetti, l'Àguila imperial, el Dron i la Xarxa del Bosc.\n\nArreglat:\n• Les arrels del Pi Mare arriben a l'Ós.\n• La Xarxa del Bosc es veu amb el dron i l'àguila.\n• Si traus una criatura de l'equip amb el món en marxa, ix del camp.\n• La Màquina virtual llança per torns les dues fletxes (‹ i ›)." },
   { id: "perdo-2026-11", date: "23/11/2026", from: "L'equip de l'estudi", title: "Perdó pels errors",
     text: "Hi ha hagut uns quants errors (estrelles que pujaven soles, el ×2 que no anava, el llibre que botava i armes massa fortes). Ja estan arreglats. Ací tens uns pergamins per les molèsties!",
     gift: { pergamins: 10 } },
@@ -215,7 +217,7 @@ const TD_DEFENDERS = {
                  link: { radius: 9999, mult: 0.6, cd: 0.3 }, special: { every: 10, type: "spores", mult: 2.4, slow: 0.35, dur: 2.5, all: true },
                  desc: "La micorriza, feta bosc: tres bolets i una xarxa de fongs que arriba a totes les criatures del mapa. Quan qualsevol d'elles pega, el fong també hi fa mal. Cada 10 tirs, esporada a tot el bosc: totes les distraccions de l'abast de cada criatura, colpejades i més lentes." },
   // Món 5: evolucions (criatura + pedra). El Compilador es fa màquina virtual; l'Anellador, àguila imperial
-  vm:          { subj: "prg", rar: "mh", name: "Màquina virtual", dmg: 30, rate: 0.65, range: 300, cost: 170, role: "aoe", aoe: 90,
+  vm:          { subj: "prg", rar: "mh", name: "Màquina virtual", dmg: 30, rate: 0.65, range: 300, cost: 170, role: "aoe", aoe: 90, alt: true,
                  special: { every: 8, type: "vm", n: 2, dps: 45, drain: 0.1 },
                  desc: "El Compilador, ara amb un ordinador dins d'un altre. Dany en zona amb els claudàtors. Cada 8 atacs virtualitza les 2 distraccions més fluixes (ni caps ni gegants): dins de la màquina virtual lluiten a favor teu, tornant pel camí i fent mal a les que toquen, fins que se'ls acaba la vida (en perden un 10 % per segon)." },
   aguila:      { subj: "pin", rar: "mh", name: "Àguila imperial", dmg: 44, rate: 0.9, range: 440, cost: 170, role: "sky", alt: true, fly: 230, height: 140, circle: { r: 170, speed: 1.1 }, sky: { mark: 0.35, slow: 0.25, radius: 1.3 },

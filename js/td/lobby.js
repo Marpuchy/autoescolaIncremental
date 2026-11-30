@@ -841,16 +841,22 @@ function tdMailHtml() {
     <button class="td-tab${tab === "mail" ? " on" : ""}" data-mtab="mail">✉️ Missatges${dot(gifts)}</button></div>${tab === "loans" ? tdShareHtml() : tdTeamMailHtml()}`;
 }
 // missatges de l'equip amb regals (es recullen una vegada)
+let tdMailOpen = null; // el missatge obert del correu (els altres, plegats)
+const tdMailHasGift = m => !!(tdMailScrolls(m).length || m.gift?.saber || (m.local && m.gift?.stelles && Object.values(m.gift.stelles).some(n => n > 0)));
 function tdTeamMailHtml() {
   const fields = Object.keys(TD_SUBJECTS).filter(s => tdFields().includes(s));
   const E = tdMailEsc; // els del núvol venen de la base de dades: sempre escapats
-  return `<div class="td-mail">${tdMailList().map(m => { const got = td.mail.includes(m.id); return `<article class="td-mail-item${got ? " read" : ""}">
-    <div class="td-mail-head"><span class="td-mail-ic">${got ? "📭" : "📬"}</span><div><strong>${E(m.title)}</strong><div class="muted">${E(m.from)} · ${E(m.date)}</div></div></div>
-    <p>${E(m.text)}</p>
-    ${m.gift?.pergamins || m.gift?.saber || m.gift?.stelles ? `<div class="td-mail-gift">🎁 ${[...tdMailScrolls(m).filter(([s]) => typeof m.gift.pergamins === "object" || fields.includes(s)).map(([s, n]) => `${tdScrollSvg(s)} ${n} de ${TD_SUBJECTS[s].short}`),
+  // plegats: només el títol; en tocar-ne un s'obri (i, si no porta regal, ja queda llegit)
+  return `<div class="td-mail">${tdMailList().map(m => { const got = td.mail.includes(m.id), open = tdMailOpen === m.id, gift = tdMailHasGift(m);
+    return `<article class="td-mail-item${got ? " read" : ""}${open ? " open" : ""}">
+    <button class="td-mail-head" data-mailopen="${E(m.id)}" aria-expanded="${open}"><span class="td-mail-ic">${got ? "📭" : "📬"}</span>
+      <span class="td-mail-ttl"><strong>${E(m.title)}</strong><span class="muted">${E(m.from)} · ${E(m.date)}</span></span>
+      ${!got ? `<span class="td-mail-new">${gift ? "🎁" : "Nou"}</span>` : ""}<span class="td-mail-arrow" aria-hidden="true">${open ? "▴" : "▾"}</span></button>
+    ${open ? `<div class="td-mail-body"><p>${E(m.text).replace(/\n/g, "<br>")}</p>
+    ${gift ? `<div class="td-mail-gift">🎁 ${[...tdMailScrolls(m).filter(([s]) => typeof m.gift.pergamins === "object" || fields.includes(s)).map(([s, n]) => `${tdScrollSvg(s)} ${n} de ${TD_SUBJECTS[s].short}`),
       ...(m.gift.saber ? [`✨ ${fmtNum(Math.round(Number(m.gift.saber) || 0))} de saber`] : []),
-      ...(m.local && m.gift.stelles ? Object.entries(m.gift.stelles).filter(([k, n]) => TD_POINTS[k] && n > 0).map(([k, n]) => `${TD_POINTS[k].icon} ${n | 0} ${TD_POINTS[k].name}`) : [])].join(" · ")}</div>` : ""}
-    ${got ? `<div class="muted">✔ Recollit</div>` : tdViewingOf ? `<div class="muted">És la partida de l'altra persona</div>` : `<button data-mail="${E(m.id)}">Recollir</button>`}</article>`; }).join("") || `<p class="muted">No tens cap missatge.</p>`}</div>`;
+      ...(m.local && m.gift.stelles ? Object.entries(m.gift.stelles).filter(([k, n]) => TD_POINTS[k] && n > 0).map(([k, n]) => `${TD_POINTS[k].icon} ${n | 0} ${TD_POINTS[k].name}`) : [])].join(" · ")}</div>
+    ${got ? `<div class="muted">✔ Recollit</div>` : tdViewingOf ? `<div class="muted">És la partida de l'altra persona</div>` : `<button data-mail="${E(m.id)}">Recollir</button>`}` : ""}</div>` : ""}</article>`; }).join("") || `<p class="muted">No tens cap missatge.</p>`}</div>`;
 }
 
 // ---- estudiant (artefactes)
@@ -958,6 +964,12 @@ function initTdLobby() {
     else if (ds.up) { if (tdBuyUpgrade(ds.up)) { tdRenderPanel(); tdRenderLobby(); document.querySelector(".td-card .td-crys")?.classList.add("flash"); } }
     else if (ds.equip) tdToggleEquip(ds.equip);
     else if (ds.buy) { const r = tdBuyCopy(ds.buy); if (r) { toast(`${TD_POINTS[tdModeOf(ds.buy)].icon} +1 còpia de ${TD_DEFENDERS[ds.buy].name}${r.saber ? ` (al màxim: +${r.saber} ✨)` : ""}`, "good"); tdRenderPanel(); } }
+    else if (ds.mailopen) {
+      tdMailOpen = tdMailOpen === ds.mailopen ? null : ds.mailopen;
+      const m = tdMailList().find(x => x.id === tdMailOpen);
+      if (m && !tdViewingOf && !tdMailHasGift(m) && tdClaimMail(m.id)) { tdLobbyHud(); tdMailboxFlag(); } // sense regal: llegit en obrir-lo
+      tdRenderPanel();
+    }
     else if (ds.mail) { if (tdClaimMail(ds.mail)) { toast("🎁 Regal recollit!", "good"); tdRenderPanel(); tdLobbyHud(); tdMailboxFlag(); } }
     else if (ds.ascend) { if (tdAscend(ds.ascend)) { toast(`⭐ ${TD_DEFENDERS[ds.ascend].name} puja a ★${tdStars(ds.ascend)}!`, "good"); tdRenderPanel(); } }
     else if (ds.eslot) { tdEquipSlot = ds.eslot; tdRenderPanel(); }
