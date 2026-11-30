@@ -2,7 +2,14 @@
 
 Pla aprovat per l'usuari el 30/11/2026.
 
-**Estat:** fase 1 feta: `td.a2`, el sistema solar per la finestra de l'habitació, el lore, la tria de la Matrícula i el diari de bord. Codi a `js/td/act2.js`. Cada òrbita està en el seu propi pla (`tilt` i `rot`, `tdOrbitAt`). **La nau** (`js/td/ship.js`, dibuix generat per `tools/nau.js` → `js/data/ship-art.js`): aparcada al mapa. Per dins, cada sala és una escena en perspectiva, com l'habitació, i s'hi passa per portes detallades. Cada porta porta damunt un rètol del color de la sala on du, i les tancades tenen franges grogues i el llum roig. Les sales es connecten així: control (l'ordinador → Informàtica) ⇄ sala d'estar (la gata, la motxilla → Forestal i l'escotilla → mapa) ⇄ hivernacle ⇄ sala de trofeus (els prestatges amb les Matrícules d'Honor que tens, als `slots`). Hi ha dues portes tancades: a control i a trofeus.
+**Estat:** fase 1 feta: `td.a2`, el sistema solar per la finestra de l'habitació, el lore, la tria de la Matrícula i el diari de bord. Codi a `js/td/act2.js`. Cada òrbita està en el seu propi pla (`tilt` i `rot`, `tdOrbitAt`). **La nau** (`js/td/ship.js`, dibuix generat per `tools/nau.js` → `js/data/ship-art.js`): aparcada al mapa. Per dins, cada sala és una escena en perspectiva i s'hi passa per portes detallades: rètol del color de la sala on du; les tancades, amb franges grogues i llum roig.
+  - **Control:** finestral, consola i pantalles (→ Informàtica). Porta a la sala d'estar i una de tancada.
+  - **Sala d'estar:** escotilla (→ mapa), torre de la gata, la Guppy, sofà al fons amb els dos braços i la motxilla recolzada (→ Forestal).
+  - **Hivernacle:** plantes de veritat que es toquen i ensenyen una fitxa (`SHIP_PLANTS`): carrasca, pi blanc, margalló, romer, farigola, llentiscle i un tanc amb kelp gegant.
+  - **Sala de trofeus:** sis vitrines, una per planeta (`slotAfter`), amb el que t'has endut de cada un. Portes al fons.
+  - **On es torna:** en eixir d'una sala d'estudi es torna on s'havia entrat. Si ja vius a l'acte 2, per defecte és la nau (`tdGoHome`, `tdFromShip`).
+- **El que t'endus es tria en EIXIR del planeta** (a la fitxa de la Terra, «Eixir de la Terra amb…»): `td.a2.taken[planeta][sala]`.
+- **La Invasió creuada no es veu** (ni al mapa ni als botons) fins que s'òbriga (`hidden`).
 
 ## Idea
 

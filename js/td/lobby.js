@@ -93,7 +93,7 @@ const TD_PANELS = {
 // al bosc, alguns punts tenen un altre nom
 const TD_PANELS_FOREST = { record: "📒 Quadern de camp", student: "🐸 Estudiant", upgrades: "🟢 Jade", gacha: "🌱 Altar d'invocació", worlds: "🌳 Portal dels mons" };
 function tdSpot(name) {
-  if (name === "exit") { tdCloseLobby(); openRoom(); return; }
+  if (name === "exit") { tdCloseLobby(); tdGoHome(); return; } // on s'havia entrat: la nau o l'habitació
   if (name === "reset") { if (tdViewingOf) { toast("👀 És la partida de l'altra persona: no es pot reiniciar", "bad"); return; } tdAskRestart(); return; }
   $("td-card").dataset.panel = name;
   if (name === "mail") Promise.all([tdShareFetch(true), typeof cloudMail === "function" && cloudMail(true)]).then(() => { if ($("td-card").dataset.panel === "mail" && !$("td-dialog").hidden) tdRenderPanel(); }); // el correu, sempre al dia
@@ -909,7 +909,7 @@ function initTdLobby() {
   scene.addEventListener("keydown", ev => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); activate(ev); } });
   const highlight = (ev, on) => { const s = ev.target.closest?.(".hub-hit"); if (s) $(`td-art-${s.dataset.td}`)?.classList.toggle("hot", on); };
   for (const [type, on] of [["pointerover", true], ["pointerout", false], ["focusin", true], ["focusout", false]]) scene.addEventListener(type, ev => highlight(ev, on));
-  $("btn-td-home").addEventListener("click", () => { tdCloseLobby(); openRoom(); });
+  $("btn-td-home").addEventListener("click", () => { tdCloseLobby(); tdGoHome(); });
   $("td-card-close").addEventListener("click", tdClosePanel);
   $("td-dialog").addEventListener("click", ev => { if (ev.target === $("td-dialog")) tdClosePanel(); });
   $("td-summon").addEventListener("click", tdsTap);

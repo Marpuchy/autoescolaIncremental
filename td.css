@@ -1701,3 +1701,12 @@ body.tdb-away .tdb-slide, body.tdb-away .tdb-wind, body.tdb-away .tdb-grass { an
 @keyframes sh-in { from { opacity: 0; transform: scale(1.06); } to { opacity: 1; transform: none; } }
 #ship-scene { display: flex; align-items: center; justify-content: center; background: #070912; }
 #ship .hub-actions button { font-size: 1.6rem; }
+#ship-info { position: absolute; inset: 0; z-index: 5; display: grid; place-items: center; background: rgba(5, 7, 12, 0.55); padding: 12px; }
+#ship-info[hidden] { display: none; }
+.sh-info-card { position: relative; max-width: 440px; padding: 18px 20px; background: #2b313b; border-radius: 10px; border: 1px solid #4b5361; }
+.sh-info-card h3 { margin: 0 32px 2px 0; }
+.sh-info-sci { margin: 0 0 8px; color: #aab3c0; font-style: italic; }
+.sh-info-card ul { margin: 0; padding-left: 18px; line-height: 1.5; }
+.sh-kelp { transform-box: fill-box; transform-origin: center bottom; animation: sh-leaf 2.6s ease-in-out infinite alternate; }
+.sh-exhibit { animation: sh-float 3s ease-in-out infinite alternate; }
+@keyframes sh-float { from { transform: translateY(2px); } to { transform: translateY(-4px); } }

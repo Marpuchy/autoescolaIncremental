@@ -37,6 +37,7 @@ function goRoomSpot(name) {
   }
   if (name === "settings") { openSettings(); return; }                // la vitrina: ajustos
   if (name === "space") { if (tdA2Open()) tdOpenSpace(); return; }     // la finestra: el sistema solar (acte 2)
+  if (name === "study" || name === "forestal") tdFromShip = false;     // s'hi entra des de l'habitació: s'hi torna
   if (name === "study") { closeRoom(); tdOpenLobby("informatic"); }     // l'ordinador: sala d'estudi d'Informàtica
   if (name === "forestal") { closeRoom(); tdOpenLobby("forestal"); }  // la motxilla: sala del bosc de Forestal
 }

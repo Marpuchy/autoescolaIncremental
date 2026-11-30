@@ -19,7 +19,7 @@ function tdShipIcon() {
 
 // ---- l'interior: cada sala és una escena en perspectiva (tools/nau.js → js/data/ship-art.js); les portes porten d'una a l'altra
 let tdShipRoom = "control";
-const TD_SHIP_BTN = { pc: "💻 Informàtica", bag: "🎒 Forestal", cat: "🐈 La gata", exit: "🪐 Mapa", lock: "🔒 Tancada" };
+const TD_SHIP_BTN = { pc: "💻 Informàtica", bag: "🎒 Forestal", cat: "🐈 La gata", exit: "🪐 Mapa", lock: "🔒 Tancada", plant: null, case: null };
 function tdOpenShip(roomId = "control") {
   $("space").hidden = true; cancelAnimationFrame(tdSpaceRaf); document.body.classList.remove("space-open");
   $("ship").hidden = false;
@@ -32,19 +32,21 @@ function tdShipGo(roomId) {
   tdShipRoom = roomId;
   $("ship-title").textContent = `🚀 La nau · ${R.name}`;
   const hits = [];
+  // sala de trofeus: a cada vitrina, el que t'has endut d'aquell planeta (entre el pedestal i el vidre)
+  const room = tdA2Room(), item = k => { const id = td.a2.taken[TD_PLANETS[k].id]?.[room]; if (!id) return ""; const [x, y, w] = R.slots[k];
+    return `<g class="sh-exhibit">${tdCreatureSvg(id).replace("<svg ", `<svg x="${x}" y="${y}" width="${w}" height="${w}" `)}</g>`; };
   const layers = R.layers.map((l, i) => {
-    if (!l.spot) return l.svg + (R.slotsAt === i + 1 ? "%TROPHIES%" : "");
+    const after = R.slotAfter?.[i] != null ? item(R.slotAfter[i]) : "";
+    if (!l.spot) return l.svg + after;
     const [x, y, w, h] = l.hit;
     hits.push(`<rect class="hub-hit${l.spot === "lock" ? " locked" : ""}" data-shipspot="${l.spot}" data-art="${i}" tabindex="0" role="button" aria-label="${l.title}" x="${x}" y="${y}" width="${w}" height="${h}" fill="transparent"><title>${l.title}</title></rect>`);
-    return `<g class="hub-art" id="ship-art-${i}">${l.svg}</g>`;
+    return `<g class="hub-art" id="ship-art-${i}">${l.svg}${after}</g>`;
   }).join("");
-  // sala de trofeus: les Matrícules d'Honor que tens, als prestatges
-  const mh = R.slots ? Object.keys(TD_DEFENDERS).filter(id => TD_DEFENDERS[id].rar === "mh" && td.owned[id]).slice(0, R.slots.length) : [];
-  const trophies = mh.map((id, i) => { const [x, y, w] = R.slots[i]; return tdCreatureSvg(id).replace("<svg ", `<svg x="${x}" y="${y}" width="${w}" height="${w}" `); }).join("");
-  $("ship-scene").innerHTML = `<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet" aria-label="${R.name}"><defs>${SHIP_ART.defs}</defs>${layers.replace("%TROPHIES%", trophies)}${hits.join("")}</svg>`;
+  $("ship-scene").innerHTML = `<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet" aria-label="${R.name}"><defs>${SHIP_ART.defs}</defs>${layers}${hits.join("")}</svg>`;
+  $("ship-info").hidden = true;
   $("ship-scene").classList.remove("sh-in"); void $("ship-scene").offsetWidth; $("ship-scene").classList.add("sh-in"); // entrar per la porta
   // al mòbil: els mateixos punts, en botons
-  $("ship-actions").innerHTML = R.layers.filter(l => l.spot).map(l => `<button data-shipspot="${l.spot}">${l.spot.startsWith("go:") ? `🚪<span>${SHIP_ART.rooms[l.spot.slice(3)].name}</span>` : TD_SHIP_BTN[l.spot].replace(" ", "<span>") + "</span>"}</button>`).join("");
+  $("ship-actions").innerHTML = R.layers.filter(l => l.spot && TD_SHIP_BTN[l.spot.split(":")[0]] !== null).map(l => `<button data-shipspot="${l.spot}">${l.spot.startsWith("go:") ? `🚪<span>${SHIP_ART.rooms[l.spot.slice(3)].name}</span>` : TD_SHIP_BTN[l.spot].replace(" ", "<span>") + "</span>"}</button>`).join("");
 }
 function tdCloseShip(toMap = true) {
   $("ship").hidden = true;
@@ -53,13 +55,35 @@ function tdCloseShip(toMap = true) {
 }
 function tdShipSpot(id) {
   if (id.startsWith("go:")) tdShipGo(id.slice(3));
-  else if (id === "pc") { tdCloseShip(false); tdOpenLobby("informatic"); }
-  else if (id === "bag") { tdCloseShip(false); tdOpenLobby("forestal"); }
+  else if (id === "pc") { tdFromShip = true; tdCloseShip(false); tdOpenLobby("informatic"); }
+  else if (id === "bag") { tdFromShip = true; tdCloseShip(false); tdOpenLobby("forestal"); }
+  else if (id.startsWith("plant:")) tdShipInfo(SHIP_PLANTS[id.slice(6)]);
+  else if (id.startsWith("case:")) { const p = TD_PLANETS.find(x => x.id === id.slice(5)), m = td.a2.taken[p.id]?.[tdA2Room()];
+    tdShipInfo(m ? { name: `Vitrina · ${p.name}`, sci: TD_DEFENDERS[m].name, text: [`El que et vas endur ${p.id === "terra" ? "de la Terra" : `de ${p.name}`}.`, TD_DEFENDERS[m].desc] }
+      : { name: "Vitrina buida", sci: p.hidden ? "???" : p.name, text: ["Quan n'isques, ací s'exposarà el que t'endus d'aquell planeta."] }); }
   else if (id === "exit") tdCloseShip();
   else if (id === "cat") { const c = document.querySelector("#ship-scene .sh-cat"); c?.classList.remove("purr"); void c?.getBBox(); c?.classList.add("purr"); toast("🐈 Mrrrr… (la gata també ha vingut)", ""); }
   else if (id === "lock") toast("🔒 Esta porta encara no s'obri", "bad");
 }
+// Fitxa d'una planta de l'hivernacle (o d'una vitrina): nom, nom científic i unes quantes coses curioses
+const SHIP_PLANTS = {
+  carrasca: { name: "Carrasca", sci: "Quercus ilex subsp. rotundifolia", text: ["L'arbre del bosc mediterrani: de fulla perenne, dura i, quan és jove, amb punxes.", "Les seues glans alimenten senglars, gaigs i esquirols.", "Si es crema, rebrota de la soca: per això aguanta tant."] },
+  pi: { name: "Pi blanc", sci: "Pinus halepensis", text: ["El pi més abundant del País Valencià: aguanta molt bé la sequera.", "Moltes pinyes no s'obrin fins que les escalfa un incendi; aleshores solten els pinyons i el bosc torna a nàixer.", "Té la capçada clara i l'escorça grisa."] },
+  margallo: { name: "Margalló", sci: "Chamaerops humilis", text: ["L'única palmera autòctona d'Europa.", "Fulles en ventall i un cor tendre, el palmito, que antigament es menjava.", "Aguanta la sequera i torna a brotar després del foc."] },
+  romer: { name: "Romer", sci: "Salvia rosmarinus", text: ["Arbust aromàtic amb fulles estretes que perden poca aigua.", "Floreix (blau pàl·lid) quasi tot l'any: les abelles en fan la mel de romer.", "Abans es deia Rosmarinus officinalis."] },
+  farigola: { name: "Farigola", sci: "Thymus vulgaris", text: ["Mata menuda i aromàtica de terrenys secs i pedregosos.", "Té timol, que és antisèptic: per això s'usa en infusions i a la cuina.", "Floreix en primavera amb flors menudes blanques o rosades."] },
+  llentiscle: { name: "Llentiscle", sci: "Pistacia lentiscus", text: ["Arbust perenne de la màquia, amb les fulles fetes de parells de folíols.", "Els fruits són roigs i després es tornen negres.", "D'ell s'obté una resina aromàtica, el màstic."] },
+  kelp: { name: "Kelp gegant", sci: "Macrocystis pyrifera", text: ["Una alga bruna que pot créixer fins a mig metre en un dia i passar dels 40 metres.", "Unes boies plenes de gas la mantenen dreta dins de l'aigua.", "Forma boscos submarins plens de vida, com els de l'Abisme."] },
+};
+function tdShipInfo(info) {
+  if (!info) return;
+  const box = $("ship-info");
+  box.innerHTML = `<div class="td-card sh-info-card" role="dialog" aria-label="${info.name}"><button class="small secondary hub-card-close" data-shipinfo="close" aria-label="Tancar">✕</button>
+    <h3>${info.name}</h3><p class="sh-info-sci">${info.sci}</p><ul>${info.text.map(t => `<li>${t}</li>`).join("")}</ul></div>`;
+  box.hidden = false;
+}
 function initTdShip() {
+  $("ship-info").addEventListener("click", ev => { if (ev.target === ev.currentTarget || ev.target.closest('[data-shipinfo="close"]')) $("ship-info").hidden = true; });
   const act = ev => { const s = ev.target.closest("[data-shipspot]"); if (s) tdShipSpot(s.dataset.shipspot); };
   $("ship").addEventListener("click", act);
   $("ship").addEventListener("keydown", ev => { if (ev.key === "Enter" || ev.key === " ") { if (ev.target.closest("[data-shipspot]")) { ev.preventDefault(); act(ev); } } else if (ev.key === "Escape") tdCloseShip(); });

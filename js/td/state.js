@@ -41,7 +41,7 @@ function tdNewState() {
     mhComp: null,                                     // la compensació del canvi (saber i punts per sala), per a recollir al correu
     loan: null,
     loan2: null,                                      // segon buit de préstec (s'obri en passar el món 6 de la teua sala)
-    a2: { carry: {}, arrived: {} },                   // acte 2 (js/td/act2.js): la Matrícula que s'emporta cada sala i on ha arribat
+    a2: { taken: {}, arrived: {} },                   // acte 2 (js/td/act2.js): el que t'endus de cada planeta i on has arribat
   };
 }
 
