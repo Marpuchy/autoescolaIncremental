@@ -124,7 +124,9 @@ Cada món porta un enemic nou temàtic i un cap amb nom amb habilitat pròpia (a
 - **Fases** (`tdA2Phase(mode)`, `TD_MH_PHASES`): per mons superats a la sala. 0 «Per adaptar» (al principi; com una
   comuna: `role: "single"`, sense especial, 30 % del mal) · 1 «Adaptant-se» (món 1; 55 %) · 2 «Despertada» (món 2; torna
   la seua habilitat, sense especial; 80 %) · 3 «Potenciada» (món 3; com l'original, amb especial; 100 %) · 4 «Abissal»
-  (món 5, perquè el 6 es jugue al màxim; 130 %, segon element, nom i especial abissals: `TD_MH_ABYSS[id].phase4`).
+  (130 %, segon element, nom i especial abissals: `TD_MH_ABYSS[id].phase4`). La 4 no arriba sola: en superar el món 5
+  et donen la **Gemma de l'Abisme** (`tdA2Gem`) i s'ha d'imbuir l'arma des de la seua pàgina del grimori (`tdA2Imbue`:
+  animació de la gemma que cau dins i revela la forma abissal); queda guardat a `td.a2.imbued[sala]` (abi/abf).
   `tdMhApply()` posa a `TD_DEFENDERS`/`TD_ART` la forma de la fase (guarda les originals a `TD_DEF_ORIG`/`TD_ART_ORIG`)
   i les torna fora de l'Abisme; es crida en entrar a una sala, obrir un combat o el grimori, i a la demostració
   (`tddemo.html?d=…&w=fase`). `tdWoundOf(id)` dona la fase (o null). Dibuixos a mà de les 5 fases: `TD_MH_FORMS` (art.js);

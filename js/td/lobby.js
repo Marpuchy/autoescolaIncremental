@@ -24,6 +24,7 @@ function tdOpenLobby(room = tdRoom) {
   if (typeof roomOpen === "function" && roomOpen()) closeRoom();
   tdRoom = TD_ROOMS[room] ? room : "informatic";
   tdMhApply();
+  if (typeof tdA2Gem === "function" && tdA2Gem(tdRoom)) setTimeout(() => toast("💎 Tens la Gemma de l'Abisme: obri el grimori i imbueix la teua Matrícula"), 600);
   setPlace("td-" + tdRoom + (tdFromShip ? "@nau" : "")); // (@nau: s'hi ha entrat des de la nau, i s'hi torna)
   const sb = document.querySelector('#td-lobby [data-td="student"]'); // icona de l'estudiant: ajolot (Marc) o granoteta (Alba)
   if (sb?.firstChild) sb.firstChild.textContent = tdBase(tdRoom) === "forestal" ? "🐸" : "🎓";
@@ -629,7 +630,9 @@ function tdWoundHtml(id, r) {
   const state = `<p class="tdbook-text" style="color:${ph.color}"><strong>${p >= 3 ? "" : `Fase ${p} · `}${ph.name}</strong>: ${Math.round(ph.mult * 100)} % del mal, ${what}.${next && p < 3 ? ` Següent fase en superar el món ${next.worlds} de l'Abisme.` : ""}</p>`;
   const test = cloudProd() ? "" : `<div class="tdbook-wtest"><span class="muted">🧪 Proves · fase:</span>${TD_MH_PHASES.map((f, n) => `<button class="tdbook-filter${p === n ? " on" : ""}" data-wlvl="${n}" title="${f.name}" style="--fc:${f.color}">${n}</button>`).join("")}
       ${carry ? `<span class="muted">· és la que t'has endut</span>` : `<button class="tdbook-filter" data-wcarry="${id}">Endur-me-la</button>`}</div>`;
-  return state + test;
+  const gem = carry && tdA2Gem(tdRoom) ? `<button class="tdbook-imbue" data-imbue="1">💎 Imbuir amb la Gemma de l'Abisme</button>
+    <p class="tdbook-text muted">Has superat el món 5: la gemma que t'han donat encaixa en aquesta arma.</p>` : "";
+  return state + gem + test;
 }
 // la categoria que es mostra (a l'Abisme, la Matrícula de la Terra en té una per fase, verdosa i grisenca; l'abissal, lila)
 function tdShownRar(id) {
@@ -1010,6 +1013,7 @@ function initTdLobby() {
     else if (ds.up) { if (tdBuyUpgrade(ds.up)) { tdRenderPanel(); tdRenderLobby(); document.querySelector(".td-card .td-crys")?.classList.add("flash"); } }
     else if (ds.equip) tdToggleEquip(ds.equip);
     else if (ds.wlvl != null && !cloudProd()) { tdA2TestLvl = Number(ds.wlvl); tdRenderPanel(); } // (proves: l'estat de la Matrícula ferida)
+    else if (ds.imbue) tdA2Imbue(tdRoom);
     else if (ds.wcarry && !cloudProd()) { ((td.a2.taken.terra ||= {})[tdBase(tdRoom)] = ds.wcarry); tdSave(); tdRenderPanel(); tdRenderLobby(); }
     else if (ds.buy) { const r = tdBuyCopy(ds.buy); if (r) { toast(`${TD_POINTS[tdBase(tdModeOf(ds.buy))].icon} +1 còpia de ${TD_DEFENDERS[ds.buy].name}${r.saber ? ` (al màxim: +${r.saber} ✨)` : ""}`, "good"); tdRenderPanel(); } }
     else if (ds.mailopen) {

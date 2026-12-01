@@ -10,8 +10,9 @@ const tdA2Open = () => (TD_ACT2_LIVE || (typeof cloudProd === "function" && !clo
 // td.a2 = { taken: { planeta: { sala: Matrícula } }, arrived: { sala: true } }. El que t'endus d'un planeta es tria en
 // eixir-ne i s'exposa a la seua vitrina de la nau; el de la Terra és la Matrícula ferida que t'acompanya a l'Abisme
 function tdCleanA2(a) {
-  const out = { taken: {}, arrived: {} };
+  const out = { taken: {}, arrived: {}, imbued: {} };
   if (!a || typeof a !== "object") return out;
+  for (const m of Object.keys(TD_MODE_BASE)) if (a.imbued?.[m] === true) out.imbued[m] = true; // (la Gemma de l'Abisme ja usada, per sala)
   const taken = a.taken && typeof a.taken === "object" ? a.taken : { terra: a.carry || {} }; // (la primera versió guardava carry)
   for (const [pl, byMode] of Object.entries(taken)) {
     if (!TD_PLANETS.some(p => p.id === pl) || !byMode || typeof byMode !== "object") continue;
@@ -23,10 +24,30 @@ function tdCleanA2(a) {
 const tdA2Carry = (mode = tdA2Room()) => td.a2?.taken?.terra?.[mode] || null;
 // La fase de la Matrícula a una sala de l'Abisme (0–4, TD_MH_PHASES), pels mons superats. En proves es tria (tdA2TestLvl)
 let tdA2TestLvl = null;
+// La fase 4 (abissal) no arriba sola: en superar el món 5 et donen la Gemma de l'Abisme, i s'ha d'imbuir l'arma amb ella
 function tdA2Phase(mode) {
   if (tdA2TestLvl != null && !cloudProd()) return tdA2TestLvl;
   const n = [1, 2, 3, 4, 5, 6].filter(w => tdClearedIn(mode, w)).length;
-  return TD_MH_PHASES.reduce((p, ph, i) => n >= ph.worlds ? i : p, 0);
+  return td.a2?.imbued?.[mode] ? 4 : TD_MH_PHASES.reduce((p, ph, i) => i < 4 && n >= ph.worlds ? i : p, 0);
+}
+const tdA2Gem = mode => !!TD_MODE_BASE[mode] && tdClearedIn(mode, 5) && !td.a2?.imbued?.[mode] && !!tdA2Carry(tdBase(mode)); // la tens i encara no l'has usada
+// Imbuir: la gemma entra a l'arma i es fa la forma abissal (amb una animació que la revela)
+function tdA2Imbue(mode) {
+  if (!tdA2Gem(mode) && !(tdA2TestLvl != null && !cloudProd())) return;
+  const id = tdA2Carry(tdBase(mode));
+  (td.a2.imbued ||= {})[mode] = true; if (!cloudProd()) tdA2TestLvl = null;
+  tdSave(); tdMhApply();
+  const ov = document.createElement("div");
+  ov.className = "td-imbue"; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-label", "La Gemma de l'Abisme");
+  ov.innerHTML = `<div class="tdim-stage"><div class="tdim-old">${tdFormSvg(id, 3)}</div><div class="tdim-new">${tdFormSvg(id, 4)}</div>
+    <svg class="tdim-gem" viewBox="-20 -26 40 52" aria-hidden="true"><path d="M0 -24 L16 -6 L0 24 L-16 -6 Z" fill="#2a1060" stroke="#a98bff" stroke-width="2.4"/><path d="M-16 -6 H16 M0 -24 L-6 -6 L0 24 L6 -6 Z" fill="none" stroke="#5ff0ff" stroke-width="1.4"/><circle cx="-5" cy="-12" r="2.4" fill="#fff"/></svg>
+    <div class="tdim-flash"></div></div>
+    <h3 class="tdim-name">${TD_DEFENDERS[id].name}</h3><p class="tdim-text">La Gemma de l'Abisme s'ha fos amb l'arma: ja no és de la Terra, és de les fosses.</p>
+    <button class="tdim-ok">Continuar</button>`;
+  document.body.append(ov);
+  const close = () => { ov.remove(); tdRenderPanel?.(); tdRenderLobby?.(); };
+  ov.querySelector(".tdim-ok").addEventListener("click", close);
+  setTimeout(() => ov.querySelector(".tdim-ok")?.focus(), 2600);
 }
 const tdA2Abyss = () => tdA2Room() === "forestal" ? "abf" : "abi"; // la sala de l'Abisme de qui juga
 const tdA2Home = () => tdA2Open() && !!td.a2.arrived[tdA2Room()]; // ja vivim a la nau
