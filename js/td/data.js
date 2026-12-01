@@ -246,6 +246,12 @@ const TD_DEFENDERS = {
   coralgit:    { mode: "abi", subj: "prg", rar: "comu", name: "Coral git", dmg: 6, rate: 1.3, range: 220, cost: 30, role: "split", depth: 1, splits: 2, alt: true,
                  merge: { every: 4, mult: 2.2 },
                  desc: "Un corall que creix com un graf de git. Llança els commits de les puntes de les branques: en tocar, el commit fa una branca i es dividix en dos que van a les distraccions del costat. Cada 4 tirs fa un merge: el commit no es dividix i pega el doble." },
+  tremolosa:   { mode: "abi", subj: "maq", rar: "rar", name: "Tremolosa transistor", dmg: 6, rate: 1.0, range: 220, cost: 50, role: "amp", alt: true, projSpeed: 0.9,
+                 amp: { mult: 0.45, radius: 250 },
+                 desc: "Una tremolosa (la rajada elèctrica) amb un transistor dibuixat al disc. Amplifica el senyal: es connecta amb un cable a la criatura del costat que més mal fa i li puja el dany un 45 %. Ella mateixa dispara les espurnes dels òrgans elèctrics de les ales." },
+  estrellagraf:{ mode: "abi", subj: "dad", rar: "comu", name: "Estrella de mar graf", dmg: 5, rate: 1.1, range: 220, cost: 30, role: "graph", alt: true,
+                 graph: { edge: 150, decay: 0.5, depth: 2, max: 6 },
+                 desc: "Una estrella de mar feta de nodes i arestes. Llança els nodes de les puntes dels braços: el colp es propaga pel graf, de la distracció tocada a les del costat (la meitat) i a les del costat d'aquestes (la quarta part)." },
 };
 // Com s'aconseguixen les de Matrícula d'Honor: a l'onada 100 del món (world) es guanya la recepta o la pedra
 const TD_FORGE = {
@@ -374,7 +380,7 @@ const TD_DEFENDER_ELEMENT = {
   vm: "buit", aguila: "fisic", sumatori: "buit", brigada: "foc",
   veritat: "electric", grans: "buit", quantif: "arca", montecarlo: "arca",
   gla: "fisic", micorriza: "natura", ecoducte: "fisic", microreserva: "natura",
-  hipocamp: "buit", coralgit: "arca",
+  hipocamp: "buit", coralgit: "arca", tremolosa: "electric", estrellagraf: "arca",
 };
 // Les Matrícules d'Honor tenen dos elements: cada colp fa la meitat del dany amb cadascun
 const TD_DEFENDER_ELEMENT2 = { dron: "electric", pimare: "arca", quantic: "buit", spaghetti: "foc", turing: "arca", os: "natura", matriu: "arca", xarxa: "arca", vm: "arca", aguila: "natura", sumatori: "arca", brigada: "natura" };

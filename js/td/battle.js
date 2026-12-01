@@ -1266,6 +1266,24 @@ function tdbHit(p, e) {
       .forEach(([o]) => { tdbBolt(tdbS(x, y - e.size * 0.45), tdbS(...tdbPos(o)).map((v, i) => v - (i ? o.size * 0.45 : 0)), TD_GLOW.prg); tdbProjectile(p.t, o, dmg * 0.6, { from: [x, y], depth: p.depth - 1 }); });
   }
   if (d.role === "chain") tdbChain(p.t, e, dmg, p.sp === "overload");
+  if (d.role === "graph") tdbGraph(p.t, e, dmg);
+}
+// Estrella de mar graf: el colp es propaga pel graf (recorregut en amplada): de la distracció tocada a les del costat
+// (a menys de «edge»), amb la meitat de mal, i d'aquestes a les seues, amb la quarta part. Es veuen les arestes i els nodes.
+function tdbGraph(t, e, dmg) {
+  const G = TD_DEFENDERS[t.id].graph, seen = new Set([e]), g = el("g", { class: "tdb-graph" }, $("tdb-fx"));
+  let front = [e], f = 1, s = "";
+  for (let depth = 0; depth < G.depth && seen.size < G.max; depth++) {
+    f *= G.decay; const next = [];
+    for (const a of front) { const pa = tdbPos(a);
+      for (const o of tdb.enemies) { if (seen.size >= G.max) break;
+        if (seen.has(o) || !tdbVisible(o) || Math.hypot(...tdbPos(o).map((v, i) => v - pa[i])) > G.edge) continue;
+        seen.add(o); next.push(o); tdbDamage(o, dmg * f, t);
+        const [x0, y0] = tdbS(pa[0], pa[1] - a.size * 0.45), [x1, y1] = tdbS(...tdbPos(o)).map((v, i) => v - (i ? o.size * 0.45 : 0));
+        s += `<line x1="${x0.toFixed(1)}" y1="${y0.toFixed(1)}" x2="${x1.toFixed(1)}" y2="${y1.toFixed(1)}"/><circle cx="${x1.toFixed(1)}" cy="${y1.toFixed(1)}" r="${depth ? 5 : 7}"/>`; } }
+    front = next;
+  }
+  g.innerHTML = s; setTimeout(() => g.remove(), 500);
 }
 // ---- màquina
 // Bobina de Tesla: el raig salta de la distracció tocada a la més pròxima (sense repetir), perdent força a cada salt.
@@ -1557,8 +1575,19 @@ function tdbAuraMult(t) {
   for (const o of Object.values(tdb.towers)) {
     const a = TD_DEFENDERS[o.id].aura;
     if (a && o !== t && (!a.el || tdbHasEl(t.id, a.el)) && Math.hypot(tdb.world.slots[o.slot][0] - x, tdb.world.slots[o.slot][1] - y) <= a.radius) m += a.dmg * Math.min(1.5, o.stats.ability);
+    if (TD_DEFENDERS[o.id].amp && tdbAmpOf(o) === t) m += TD_DEFENDERS[o.id].amp.mult * Math.min(1.5, o.stats.ability); // la Tremolosa
   }
   return m;
+}
+// Tremolosa transistor: amplifica una sola criatura, la del costat (dins de l'abast del cable) que més mal fa per segon
+function tdbAmpOf(o) {
+  const A = TD_DEFENDERS[o.id].amp, [x, y] = tdb.world.slots[o.slot];
+  let best = null, bv = 0;
+  for (const t of Object.values(tdb.towers)) {
+    if (t === o || TD_DEFENDERS[t.id].amp || Math.hypot(tdb.world.slots[t.slot][0] - x, tdb.world.slots[t.slot][1] - y) > A.radius) continue;
+    const v = t.stats.dmg * t.stats.rate; if (v > bv) { bv = v; best = t; }
+  }
+  return best;
 }
 // Les criatures que reben l'aura brillen de verd (es recalcula en posar o vendre)
 // Les arrels de la Carrasca ixen de terra fins a les criatures del voltant i s'hi lliguen; mentre hi estan, aquelles
@@ -1585,6 +1614,17 @@ function tdbAuraMarks(instant = false) {
       const g = el("g", { class: `tdb-auraroots${instant ? " grown" : ""}`, "data-roots": key }, layer);
       g.innerHTML = [-1, 1].map(s => `<path d="M${cx} ${y0} Q${mx + s * 18} ${my + s * 26} ${ox} ${y1} q${s * 14} -6 ${s * 6} -18 q${-s * 10} -8 ${-s * 18} 2" pathLength="100" class="tdb-auraroot"/>`).join("");
     }
+  }
+  // Tremolosa: un cable elèctric (en zig-zag, amb el corrent que hi corre) de la seua base a la criatura que amplifica
+  for (const m of Object.values(tdb.towers)) {
+    if (!TD_DEFENDERS[m.id].amp) continue;
+    const o = tdbAmpOf(m); if (!o) continue;
+    const key = `a${m.uid}-${o.uid}`; keep.add(key);
+    if (layer.querySelector(`[data-roots="${key}"]`)) continue;
+    const [cx, cy] = tdbS(...tdb.world.slots[m.slot]), [ox, oy] = tdbS(...tdb.world.slots[o.slot]), y0 = cy + 34, y1 = oy + 34;
+    const n = 9, pts = Array.from({ length: n + 1 }, (_, i) => { const t = i / n, x = cx + (ox - cx) * t, y = y0 + (y1 - y0) * t, z = i % n ? (i % 2 ? 9 : -9) : 0, L = Math.hypot(ox - cx, y1 - y0) || 1; return `${(x - (y1 - y0) / L * z).toFixed(1)},${(y + (ox - cx) / L * z).toFixed(1)}`; });
+    const g = el("g", { class: `tdb-auraroots tdb-amp${instant ? " grown" : ""}`, "data-roots": key }, layer);
+    g.innerHTML = `<polyline points="${pts.join(" ")}" pathLength="100" class="tdb-auraroot"/><polyline points="${pts.join(" ")}" class="tdb-ampflow"/>`;
   }
   // Micorriza: la xarxa de fongs, de la seua base a la de cada criatura connectada (fils lila, com d'arrels)
   for (const m of Object.values(tdb.towers)) {
@@ -2018,7 +2058,8 @@ function tdbSpecial(t, target) {
     const boost = s.boost * ab;
     tdbNumber(...tdbS(tx, ty - 120), o ? `🧩 ${TD_DEFENDERS[o.id].name}` : "🧩 projecte", TD_GLOW.myth, true);
     if (!o) { tdbDamage(target, t.stats.dmg * 3 * boost, t, true); return; }
-    const od = TD_DEFENDERS[o.id], fake = { ...o, slot: t.slot, svg: null, echo: s.boost, stats: { ...t.stats, dmg: o.stats.dmg, ability: o.stats.ability * s.boost } };
+    const od = TD_DEFENDERS[o.id], fake = { ...o, slot: t.slot, svg: null, lineFrom: null, lines: null, // (sense el braç de terra cremada del Contrafoc: la línia temporal no ix de cap plataforma)
+      echo: s.boost, stats: { ...t.stats, dmg: o.stats.dmg, ability: o.stats.ability * s.boost } };
     tdbBolt(tdbS(...tdb.world.slots[o.slot]).map((v, i) => v - (i ? 60 : 0)), tdbS(tx, ty - 60), TD_GLOW.myth);
     if (od.special && od.special.type !== "echo") tdbSpecial(fake, target);
     else if (od.role === "line") { // una línia de foc de 4 s que travessa el camí davant de l'objectiu

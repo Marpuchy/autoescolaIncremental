@@ -152,6 +152,11 @@ t'has endut hi surt ferida. Els punts d'estrella són els de la sala base (`tdBa
   1 + 0,9·àrea (fins a ×6); la panxa brilla (`--area`). Bot: 101 % de la mediana de rares.
 - **Coral git** (`coralgit`, prg, comú, arcà): corall en forma de graf de git; llança els commits de les puntes. Rol
   `split` (en tocar es dividix en 2 al 60 %) i `merge` (cada 4 tirs: no es dividix i pega ×2,2).
+- **Tremolosa transistor** (`tremolosa`, maq, rar, elèctric): rajada vista de dalt amb un transistor al disc; llança
+  els llamps dels òrgans elèctrics. `amp`: un cable en zig-zag (`tdbAmpOf`, a `tdbAuraMarks`) fins a la criatura del
+  costat amb més dany per segon (radi 250), que fa +45 % (`tdbAuraMult`). Sola fa poc (30 % al bot): és de suport.
+- **Estrella de mar graf** (`estrellagraf`, dad, comú, arcà): nodes i arestes; llança els nodes de les puntes. `graph`
+  (`tdbGraph`): el colp es propaga per amplada a les distraccions a menys de 150 (×0,5 i després ×0,25, fins a 6). Bot 108 %.
 
 ## Vestíbul de l'Abisme
 «Baixar a l'Abisme» porta al vestíbul (`TD_ABYSS_HALL_ART`, es pinta amb el codi de la nau: `tdShipGo("abisme")`). Des

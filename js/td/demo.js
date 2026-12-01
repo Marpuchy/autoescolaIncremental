@@ -18,6 +18,8 @@ const TD_DEMO_U = [[1640, 300], [330, 300], [330, 640], [1760, 640]];           
 // allies: les amigues; spawn: [distraccions que ixen juntes, segons entre grups]; gap: segons entre les d'un grup.
 const TD_DEMO_SCENES = {
   default:   { view: [420, 150, 720, 500], path: TD_DEMO_ROAD, slots: [[640, 320]], spawn: [["notificacio"], 1.3] },
+  amp:       { view: [420, 150, 720, 500], path: TD_DEMO_ROAD, slots: [[600, 320], [790, 320]], allies: ["hipocamp"], spawn: [["notificacio", "notificacio", "procrastinacio"], 3], gap: 0.6 }, // el cable fins a la del costat
+  graph:     { view: [420, 150, 720, 500], path: TD_DEMO_ROAD, slots: [[620, 320]], spawn: [["notificacio", "notificacio", "notificacio", "notificacio", "notificacio"], 3.2], gap: 0.25 },
   integral:  { view: [420, 150, 720, 500], path: TD_DEMO_ROAD, slots: [[640, 320]], spawn: [["procrastinacio", "notificacio"], 3.6], gap: 0.9 }, // les lentes acumulen més àrea
   split:     { view: [420, 150, 720, 500], path: TD_DEMO_ROAD, slots: [[620, 320]], spawn: [["notificacio", "notificacio", "notificacio", "notificacio"], 3.4], gap: 0.3 },
   pierce:    { view: [200, 150, 720, 500], path: TD_DEMO_ROAD, slots: [[380, 330]], spawn: [["notificacio", "notificacio", "notificacio", "notificacio"], 3.6], gap: 0.3 },

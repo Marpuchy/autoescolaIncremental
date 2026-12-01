@@ -83,6 +83,28 @@ const TD_ART = {
       <g class="al">${tube("M34 48 H54 V56 H34 Z", GA, 2.6)}</g><g class="ar">${tube("M34 66 H57 V74 H34 Z", GA, 2.6)}</g>${sparks(GA)}`,
     proj: tube("M-11 -4 H11 V4 H-11 Z", GA, 2.6), throw: { l: [44, 52], r: [45, 70] },
   },
+  // Tremolosa transistor: la rajada elèctrica vista de dalt (disc redó, cua curta amb dues aletes). Al disc, el símbol
+  // del transistor (cercle, base, col·lector i emissor amb la fletxa). A cada costat, un òrgan elèctric en forma de
+  // llamp (les peces que llança).
+  tremolosa: {
+    svg: `${runeBase(GQ)}<g class="b">${tube("M18 58 C20 38 40 32 60 32 C80 32 100 38 102 58 C100 74 80 82 60 82 C40 82 20 74 18 58 Z", GQ, 6)}
+        ${tube("M60 82 V112", GQ, 3.4)}${tube("M60 92 l-7 6 M60 92 l7 6 M60 104 l-5 5 M60 104 l5 5", GQ, 2.4)}
+        <circle cx="60" cy="57" r="14" fill="none" stroke="${GQ}" stroke-width="2.4"/>${tube("M45 57 H53 M53 49 V65 M53 52 L65 46 V40 M53 62 L65 68 V74", GQ, 2.2)}
+        <path d="M60 66 L65 68 L61 71" fill="${GQ}"/></g>
+      <g class="al">${tube("M30 48 L36 56 L31 58 L37 68", "#ffe27a", 3)}</g><g class="ar">${tube("M90 48 L84 56 L89 58 L83 68", "#ffe27a", 3)}</g>${sparks(GQ)}`,
+    proj: tube("M-3 -10 L3 -2 L-2 0 L4 10", "#ffe27a", 3), throw: { l: [33, 58], r: [87, 58] },
+  },
+  // Estrella de mar graf: els cinc braços són arestes del node del mig a cinc nodes; les puntes veïnes també es connecten
+  // (un pentàgon). Els nodes de les puntes dels dos braços de dalt són els que llança.
+  estrellagraf: (() => { const C = TD_GLOW.dad, P = [0, 1, 2, 3, 4].map(i => { const a = -Math.PI / 2 + i * Math.PI * 2 / 5; return [60 + Math.cos(a) * 36, 64 + Math.sin(a) * 36]; });
+    const f = v => v.toFixed(1), node = ([x, y], r = 6) => `<circle cx="${f(x)}" cy="${f(y)}" r="${r}" fill="#1a1608" stroke="${C}" stroke-width="2.6"/><circle cx="${f(x)}" cy="${f(y)}" r="2.2" fill="#fff"/>`;
+    return {
+      svg: `${runeBase(C)}<g class="b"><path d="${P.map(([x, y], i) => `M60 64 Q${f((60 + x) / 2 + (i % 2 ? 5 : -5))} ${f((64 + y) / 2)} ${f(x)} ${f(y)}`).join(" ")}" stroke="${C}" stroke-width="9" fill="none" stroke-linecap="round" opacity="0.35"/>
+          ${P.map(([x, y]) => tube(`M60 64 L${f(x)} ${f(y)}`, C, 3.4)).join("")}${tube(`M${P.map(([x, y]) => `${f(x)} ${f(y)}`).join(" L")} Z`, C, 1.6, 'opacity="0.6"')}
+          ${node([60, 64], 8)}${[P[0], P[2], P[3]].map(p => node(p)).join("")}</g>
+        <g class="al">${node(P[4])}</g><g class="ar">${node(P[1])}</g>${sparks(C)}`,
+      proj: `<circle r="10" fill="${C}" opacity="0.2"/><circle r="6" fill="#1a1608" stroke="${C}" stroke-width="2.6"/><circle r="2.2" fill="#fff"/>`, throw: { l: P[4], r: P[1] },
+    }; })(),
   // Coral git: un corall que creix com un graf de git. El tronc amb els commits (nodes), una branca a cada costat que
   // ix d'un commit, i la de la dreta torna a ajuntar-se (merge). Les puntes de les branques són els commits que llança.
   // Pòlips menuts al llarg de les branques (el toc de corall).

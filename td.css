@@ -1771,3 +1771,13 @@ body.tdb-away .tdb-slide, body.tdb-away .tdb-wind, body.tdb-away .tdb-grass { an
 @media (prefers-reduced-motion: reduce) { .av-up path { animation: none; } }
 /* Hipocamp integral: l'àrea de la panxa s'encén amb el que ha acumulat */
 .tdc .area { opacity: calc(0.06 + var(--area, 0) * 0.5); transition: opacity 0.2s; }
+/* Tremolosa transistor: el cable cap a la criatura amplificada, amb el corrent que hi corre */
+.tdb-amp .tdb-auraroot { stroke: #5ad8ff; }
+.tdb-ampflow { fill: none; stroke: #ffe27a; stroke-width: 3; stroke-dasharray: 6 26; stroke-linecap: round; animation: tdb-ampflow 0.8s linear infinite; }
+@keyframes tdb-ampflow { to { stroke-dashoffset: -32; } }
+/* Estrella de mar graf: les arestes i els nodes per on es propaga el colp */
+.tdb-graph line { stroke: #f5d04a; stroke-width: 3; opacity: 0.85; }
+.tdb-graph circle { fill: #1a1608; stroke: #f5d04a; stroke-width: 2.6; }
+.tdb-graph { animation: tdb-graph 0.5s ease-out forwards; }
+@keyframes tdb-graph { to { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .tdb-ampflow { animation: none; } }
