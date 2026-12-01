@@ -948,16 +948,18 @@ function tdbDamage(e, amount, src = null, big = false, tick = 0) { // tick: sego
 // Esclats propis de les criatures de l'Abisme (cada un amb el seu dibuix i la seua animació a td.css)
 // El col·lapse abissal (Processador abissal): l'esquer s'encén, s'obri un remolí d'aigua fosca amb venes de llum que
 // gira cap a dins, i cada distracció de l'abast és arrossegada un tros cap al xip per un llamp-corrent i es queda parada
-function tdbAbyssCollapse(t, s, ab, x, y, sx, sy) {
+// lite (la fase 3, Potenciada): el mateix color però només l'abast (sense remolí ni partícules), sense arrossegar, i fa un poc de mal
+function tdbAbyssCollapse(t, s, ab, x, y, sx, sy, lite = false) {
   const R = t.stats.range * (s.area || 1), Rs = tdbS(x + R, y)[0] - sx;
-  tdbBurst("abyss", sx, sy - 40, Rs, "#a98bff");
+  tdbBurst(lite ? "abyssLite" : "abyss", sx, sy - 40, Rs, "#a98bff");
   t.svg?.classList.remove("collapse"); void t.svg?.getBoundingClientRect(); t.svg?.classList.add("collapse");
   for (const e of tdb.enemies) if (tdbVisible(e) && Math.hypot(...tdbPos(e).map((v, i) => v - [x, y][i])) <= R) {
     e.stunT = Math.max(e.stunT, s.stun * ab); e.el?.classList.add("collapsed"); setTimeout(() => e.el?.classList.remove("collapsed"), 900);
-    e.dist = Math.max(0, e.dist - 40); // (el remolí l'arrossega cap enrere)
+    if (lite) tdbDamage(e, t.stats.dmg * 0.6, t); // (un poc de mal)
+    else e.dist = Math.max(0, e.dist - 40); // (el remolí l'arrossega cap enrere)
     tdbBolt([sx, sy - 74], tdbS(...tdbPos(e)).map((v, i) => v - (i ? e.size * 0.45 : 0)), "#a98bff");
   }
-  tdbNumber(...tdbS(x, y - 130), "⟨ψ| abisme", "#a98bff", true);
+  tdbNumber(...tdbS(x, y - 130), lite ? "⟨ψ| col·lapse" : "⟨ψ| abisme", "#a98bff", true);
 }
 function tdbBurst(kind, x, y, r, color, rot = 0) { // rot: graus (els que tenen direcció, com el ping del Catxalot)
   const g = el("g", { class: `tdb-burst ${kind}`, transform: `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${rot.toFixed(1)})` }, $("tdb-fx"));
@@ -965,6 +967,7 @@ function tdbBurst(kind, x, y, r, color, rot = 0) { // rot: graus (els que tenen 
   g.style.setProperty("--r", r);
   g.innerHTML = {
     // el Processador abissal: remolí d'aigua fosca (espirals que giren cap a dins), venes de llum i un quadrat-qubit que s'enfonsa
+    abyssLite: `<circle r="${r}" fill="#0a0620" opacity="0.45" class="bz-zone"/><circle r="${r}" fill="none" stroke="${color}" stroke-width="7" class="bz-edge"/>`,
     abyss: `<circle r="${r}" fill="#0a0620" opacity="0.55" class="bz-zone"/><circle r="${r}" fill="none" stroke="${color}" stroke-width="8" class="bz-edge"/>
       <g class="bz-swirl">${n(6, (i, a) => `<path d="M0 0 Q${(Math.cos(a) * r * 0.5).toFixed(0)} ${(Math.sin(a) * r * 0.5).toFixed(0)} ${(Math.cos(a + 1.2) * r).toFixed(0)} ${(Math.sin(a + 1.2) * r).toFixed(0)}" fill="none" stroke="${i % 2 ? "#5ff0ff" : color}" stroke-width="5" stroke-linecap="round" opacity="0.85"/>`)}</g>
       <g class="bz-qsq"><rect x="-34" y="-34" width="68" height="68" rx="8" fill="none" stroke="#5ff0ff" stroke-width="5"/><rect x="-22" y="-22" width="44" height="44" rx="6" fill="none" stroke="${color}" stroke-width="4"/></g>
@@ -989,7 +992,7 @@ function tdbBurst(kind, x, y, r, color, rot = 0) { // rot: graus (els que tenen 
     // el Pop de Taylor (crítica): la Σ gegant que es forma i esclata en anells
     sigma: `<text class="bz-sig" font-size="${(r * 0.9).toFixed(0)}" font-weight="900" fill="${color}" text-anchor="middle" dy="0.35em">Σ</text>` + [0.5, 0.8, 1].map((k, i) => `<circle r="${(r * k).toFixed(0)}" fill="none" stroke="${color}" stroke-width="3" class="bz-wave" style="animation-delay:${i * 0.08}s"/>`).join(""),
   }[kind];
-  setTimeout(() => g.remove(), kind === "inf" || kind === "abyss" ? 1300 : 1000);
+  setTimeout(() => g.remove(), kind === "inf" || kind === "abyss" || kind === "abyssLite" ? 1300 : 1000);
 }
 // Balena big data: amb prou dades, un bolcat que colpeja totes les distraccions del mapa
 function tdbData(b) {
@@ -2366,6 +2369,7 @@ function tdbSpecial(t, target) {
   } else if (s.type === "collapse") { // el qubit col·lapsa: un quadrat de llum ix del xip, un llamp a cada distracció i es queden parades
     const [x, y] = tdbTPos(t), [sx, sy] = tdbS(x, y);
     if (s.abyss) { tdbAbyssCollapse(t, s, ab, x, y, sx, sy); return; }
+    if (TD_DEFENDERS[t.id].phase === 3) { tdbAbyssCollapse(t, s, ab, x, y, sx, sy, true); return; } // (potenciada: ja del color de l'abissal, només l'abast)
     const g = el("g", { class: "tdb-collapse", transform: `translate(${sx} ${sy - 50})` }, $("tdb-fx"));
     g.innerHTML = [0, 1, 2].map(i => `<rect class="tdb-collapse-sq" x="-40" y="-40" width="80" height="80" rx="6" fill="none" stroke="${i % 2 ? "#5ad8ff" : TD_DEFENDERS[t.id].phase != null ? "#9a8cff" : "#ff3b4e"}" stroke-width="5" style="animation-delay:${i * 0.12}s"/>`).join("")
       + `<circle r="26" fill="#fff" class="tdb-collapse-core"/>`;

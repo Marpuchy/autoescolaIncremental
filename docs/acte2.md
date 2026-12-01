@@ -130,7 +130,8 @@ Cada món porta un enemic nou temàtic i un cap amb nom amb habilitat pròpia (a
   (`tddemo.html?d=…&w=fase`). `tdWoundOf(id)` dona la fase (o null). Dibuixos a mà de les 5 fases: `TD_MH_FORMS` (art.js);
   si una Matrícula encara no en té, es fan servir filtres (`ph-generic`).
   Transició suau: de fase en fase el dibuix gira cap al rombe abissal (0°, 9°, 20°, 33°, 45°) i els colors van del gris
-  verdós al lila (algues → tentacles, aletes i esquer a la 3). El raig també (`TD_MH_PHASES[].bolt`), i el col·lapse de la 3 ja és lila.
+  verdós al lila (algues → tentacles, aletes i esquer a la 3). El raig també (`TD_MH_PHASES[].bolt`), i el col·lapse de la 3 ja és del lila de l'abissal però només amb l'abast (`tdbAbyssCollapse(..., lite)`, esclat
+  `abyssLite`, sense remolí ni partícules ni arrossegar) i fa un poc de mal (60 % del dany).
 - **Fetes:** Processador quàntic (fases 0–4; la 4 amb aigua, raig de 7 salts i el col·lapse abissal `tdbAbyssCollapse`:
   remolí que arrossega cap enrere i para 0,9 s, esclat `abyss`). Falten les altres 11 Matrícules.
 - **Proves** (no `cloudProd()`): al grimori de l'Abisme surten totes les Matrícules de la sala base; a la fitxa hi ha un

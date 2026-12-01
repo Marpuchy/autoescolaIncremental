@@ -50,7 +50,7 @@ const TD_MH_ABYSS = {
       "Ha arribat a l'Abisme apagat: el xip s'ha esquerdat, el rellotge s'ha parat i el qubit ja no gira. Només llança una espurna de càrrega, com qualsevol criatura comuna.",
       "S'hi acostuma: se li enganxen percebes i algues, l'aigua torna a fer brillar el circuit i un cristall de quars torna a girar. Fa més mal, però encara dispara a una sola distracció.",
       "Desperta: el rellotge torna a fer tic i el raig torna a saltar de distracció en distracció (cada 4 tics, el doble). Encara no recorda el col·lapse.",
-      "Potenciada: el corall li fa de corona i el plàncton de l'Abisme li carrega els cristalls. Torna el col·lapse: cada 10 tirs, tot el que hi ha fins a quasi el doble de l'abast es queda parat.",
+      "Potenciada: el corall li fa de corona i el plàncton de l'Abisme li carrega els cristalls. Torna el col·lapse, ja del lila de l'Abisme: cada 10 tirs, tot el que hi ha fins a quasi el doble de l'abast rep un poc de mal i es queda parat.",
       "Fusionada amb l'Abisme: el xip s'ha fet de pedra fosca amb venes de llum, les potes són tentacles i la bola de càrrega penja d'un esquer, com els peixos de les fosses. Electricitat i aigua: el raig salta més vegades i el col·lapse abissal arrossega tot el que pilla cap a un remolí fosc i el deixa parat més estona." ],
     phase4: { chain: { jumps: 7, falloff: 0.88, radius: 240 }, special: { every: 10, type: "collapse", stun: 0.9, area: 2.1, abyss: true } } },
 };
