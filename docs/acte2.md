@@ -143,7 +143,10 @@ Cada món porta un enemic nou temàtic i un cap amb nom amb habilitat pròpia (a
   Pi Mare → **Mare del kelp** (`pmForm(p)`: el pi s'apaga mentre creix el kelp; pinyes → vesícules; anells del color de
   la fase; el2 `aigua`; aura +35 %; la 3, arrels lila amb un poc de mal; la 4, **bosc de kelp** `tdbKelpTrap`: tiges que
   ixen per tot el radi (320), atrapen 2 s, arrosseguen enrere i fan mal ×2,4).
-  Falten les altres 8 Matrícules (Alba: os, aguila, brigada; Marc: turing, matriu, vm, sumatori, spaghetti).
+  Ós de la mel → **Ós d'aigua** (tardígrad, `osForm(p)`/`tardOso`: el cos es fa de segments, 4 → 6 → 8 potes amb urpes, el
+  morro es fa tub; cau → gruta amb cristalls; el2 `ombra`; la 3, grunyit lila amb un poc de mal; la 4, **criptobiosi**
+  `tdbTunRoll`: una bola que rodola pel camí cap a l'entrada (front amb `roll`), aparta, para i fa mal ×2 a cada una).
+  Falten les altres 7 Matrícules (Alba: aguila, brigada; Marc: turing, matriu, vm, sumatori, spaghetti).
 - **Proves** (no `cloudProd()`): al grimori de l'Abisme surten totes les Matrícules de la sala base; a la fitxa hi ha un
   triador de fase 0–4 (`tdA2TestLvl`, només en memòria) i «Endur-me-la» per canviar la que t'has endut.
   (`t.wounded`), dessaturada. Sense criatures de l'Abisme encara: és l'única que es pot posar.

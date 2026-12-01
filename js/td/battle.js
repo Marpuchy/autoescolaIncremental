@@ -961,6 +961,23 @@ function tdbAbyssCollapse(t, s, ab, x, y, sx, sy, lite = false) {
   }
   tdbNumber(...tdbS(x, y - 130), lite ? "⟨ψ| col·lapse" : "⟨ψ| abisme", "#a98bff", true);
 }
+// La criptobiosi de l'Ós d'aigua: es fa una bola de cutícula (el «tun» dels tardígrads) i rodola pel camí cap a
+// l'entrada; la primera vegada que toca cada distracció, l'aparta enrere, la deixa parada i li fa mal
+function tdbTunRoll(t, s, x, y) {
+  const R = s.roll; let best = null;
+  for (const P of tdb.paths) for (const sg of P.segs) {
+    const dx = sg.x1 - sg.x0, dy = sg.y1 - sg.y0, u = Math.max(0, Math.min(1, ((x - sg.x0) * dx + (y - sg.y0) * dy) / (sg.len * sg.len)));
+    const dd = Math.hypot(sg.x0 + dx * u - x, sg.y0 + dy * u - y);
+    if (!best || dd < best.dd) best = { P, d: sg.from + u * sg.len, dd };
+  }
+  if (!best) return;
+  const g = el("g", { class: "tdb-front tdb-roll" }, $("tdb-lines"));
+  g.innerHTML = `<g class="tdb-front-in"><ellipse rx="40" ry="40" fill="#a98bff" opacity="0.18"/><g class="roll-ball"><circle r="26" fill="#1c0e44" stroke="#b48cff" stroke-width="4"/>
+    ${[0, 1, 2, 3].map(i => `<path d="M${-22 + i * 11} -14 Q${-24 + i * 11} 0 ${-22 + i * 11} 14" stroke="#5ff0ff" stroke-width="2" fill="none" opacity="0.8"/>`).join("")}
+    <circle cx="-8" cy="-10" r="4" fill="#5ff0ff" opacity="0.7"/><circle cx="10" cy="8" r="3" fill="#a98bff"/></g></g>`;
+  (tdb.fronts ||= []).push({ t, P: best.P, d: best.d, end: Math.max(0, best.d - R.len), speed: R.speed, dps: 0, el: g, wind: true, roll: R, hit: new Set() });
+  tdbNumber(...tdbS(x, y - 90), "🫧 criptobiosi", "#5ff0ff", true);
+}
 // L'atrapada de la Mare del kelp: a la fase 3, arrels lila al voltant de la tocada amb un poc de mal; a la 4, bosc de kelp:
 // de terra ixen tiges de kelp que onegen per tot el radi, atrapen, el corrent les arrossega enrere i fan mal
 function tdbKelpTrap(t, s, ab, x, y, r, lite) {
@@ -2139,7 +2156,10 @@ function tdbFronts(dt) {
       const em = el("ellipse", { class: "tdb-ember", cx: sx.toFixed(1), cy: sy.toFixed(1), rx: 16, ry: 30, fill: "#ff5a1a", transform: `rotate(${(Math.atan2(sy - by, sx - bx) * 180 / Math.PI).toFixed(1)} ${sx.toFixed(1)} ${sy.toFixed(1)})` }, $("tdb-lines"));
       setTimeout(() => em.remove(), 1400);
     }
-    for (const e of tdb.enemies) if (e.hp > 0 && !e.convertT && Math.hypot(...tdbPos(e).map((v, i) => v - [x, y][i])) < 55) tdbDamage(e, f.dps * dt, f.t, false, dt);
+    if (f.roll) { for (const e of tdb.enemies) if (e.hp > 0 && !f.hit.has(e) && tdbVisible(e) && Math.hypot(...tdbPos(e).map((v, i) => v - [x, y][i])) < 60) { // (la bola de l'Ós d'aigua)
+      f.hit.add(e); e.dist = Math.max(0, e.dist - f.roll.push); e.stunT = Math.max(e.stunT, f.roll.stun); tdbDamage(e, f.t.stats.dmg * f.roll.mult, f.t, true);
+      const [ex, ey] = tdbS(...tdbPos(e)); tdbBurst("lum", ex, ey - e.size * 0.45, 24, "#a98bff"); } }
+    else for (const e of tdb.enemies) if (e.hp > 0 && !e.convertT && Math.hypot(...tdbPos(e).map((v, i) => v - [x, y][i])) < 55) tdbDamage(e, f.dps * dt, f.t, false, dt);
     if (f.d <= f.end) { f.el.classList.add("out"); setTimeout(() => f.el.remove(), 400); f.done = true; }
   }
   if (tdb.fronts) tdb.fronts = tdb.fronts.filter(f => !f.done);
@@ -2306,7 +2326,7 @@ function tdbWalker(t, dt) {
       e.dot = Math.max(e.dotT > 0 ? e.dot : 0, t.stats.dmg * W.poison.dps); e.dotT = Math.max(e.dotT, W.poison.dur); e.poison = true; e.dotEl = "natura";
       t.svg?.classList.remove("bite"); void t.svg?.getBoundingClientRect(); t.svg?.classList.add("bite");
       t.shots++;
-      if (t.shots % D.special.every === 0) tdbSpecial(t, e);
+      if (D.special && t.shots % D.special.every === 0) tdbSpecial(t, e);
     }
   }
 }
@@ -2329,7 +2349,14 @@ function tdbSpecial(t, target) {
     return;
   }
   if (s.type === "growl") { // l'ós grunyix: les del voltant reculen pel camí i es queden parades un moment
-    const [x, y] = t.w ? [t.w.x, t.w.y] : tdbPos(target);
+    const [x, y] = t.w ? [t.w.x, t.w.y] : tdbPos(target), ph = TD_DEFENDERS[t.id].phase;
+    if (s.roll) { tdbTunRoll(t, s, x, y); return; } // (l'Ós d'aigua: criptobiosi)
+    if (ph === 3) { // (potenciada: lila, només l'abast, i un poc de mal)
+      const [sx, sy] = tdbS(x, y - 30); tdbBurst("abyssLite", sx, sy, tdbS(x + s.radius, y)[0] - tdbS(x, y)[0], "#a98bff");
+      for (const e of tdb.enemies) if (tdbVisible(e) && Math.hypot(...tdbPos(e).map((v, i) => v - [x, y][i])) <= s.radius) { e.dist = Math.max(0, e.dist - s.push); e.stunT = Math.max(e.stunT, s.stun); tdbDamage(e, t.stats.dmg * 0.6, t); }
+      tdbNumber(...tdbS(x, y - 90), "🐻 grrr!", "#a98bff", true);
+      return;
+    }
     tdbFx("ring", ...tdbS(x, y - 30), "#e8a64a", s.radius);
     for (const e of tdb.enemies) if (tdbVisible(e) && Math.hypot(...tdbPos(e).map((v, i) => v - [x, y][i])) <= s.radius) { e.dist = Math.max(0, e.dist - s.push); e.stunT = Math.max(e.stunT, s.stun); }
     tdbNumber(...tdbS(x, y - 90), "🐻 grrr!", "#e8a64a", true);

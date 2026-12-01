@@ -69,6 +69,14 @@ const TD_MH_ABYSS = {
       "Potenciada: el pi quasi ha desaparegut darrere de dues tiges de kelp lila amb vesícules enceses, i els anells del tronc brillen. Torna l'atrapada, ja del lila de l'Abisme: les del voltant de la tocada queden atrapades i reben un poc de mal.",
       "Fusionada amb l'Abisme: un kelp gegant de tres tiges que onegen, ple de vesícules de llum, que naix d'un tronc fet tapís brillant. Natura i aigua: les seues arrels arriben més fort (+35 %) i, cada 12 atacs, bosc de kelp: les fulles atrapen tot el que hi ha en un radi molt gran, el corrent les arrossega cap enrere i reben mal." ],
     phase4: { aura: { radius: 380, dmg: 0.35, el: "natura" }, special: { every: 12, type: "root", radius: 320, dur: 2, abyss: true } } },
+  os: { el2: "ombra", name: "Ós d'aigua",
+    desc: [
+      "Ha arribat a l'Abisme xop i rendit: no té forces per eixir del cau. Només llança una gota de mel des de dins, com qualsevol criatura comuna.",
+      "S'hi acostuma: li ixen brànquies al coll, el pelatge se li fa llis i el cau s'omple d'algues. Fa més mal, però encara no ix a córrer.",
+      "Desperta: el cos se li allarga en segments, li ixen sis potes amb urpes i el morro es fa un tub. Torna a eixir del cau, corre pel camí i mossega. Encara no recorda el grunyit.",
+      "Potenciada: ja quasi és un tardígrad, translúcid i lila, de huit potes, i el cau brilla. Torna el grunyit, ja del lila de l'Abisme: les del voltant reculen, es queden parades i reben un poc de mal.",
+      "Fusionada amb l'Abisme: un ós d'aigua gegant, el tardígrad que aguanta fins a les fosses, amb llums pel cos i un cau de cristalls. Físic i ombra: cada 12 mossos, criptobiosi: s'arrebossa en una bola de cutícula i rodola pel camí cap a l'entrada, apartant i fent mal a tot el que troba." ],
+    phase4: { walker: { speed: 190, reach: 600, rest: 1.6, bite: 0.45, radius: 80, poison: { dps: 0.6, dur: 3 } }, special: { every: 12, type: "growl", push: 140, stun: 0.6, radius: 200, abyss: true, roll: { len: 520, speed: 360, push: 90, stun: 0.5, mult: 2 } } } },
   xarxa: { el2: "llum", name: "Tapís de les fosses",
     desc: [
       "Ha arribat a l'Abisme pansida: els tres bolets s'han ajupit, els barrets han caigut i la xarxa de fongs s'ha trencat. Només llança una espora apagada, com qualsevol criatura comuna.",

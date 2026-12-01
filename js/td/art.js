@@ -1688,3 +1688,48 @@ function pmForm(p) {
     proj: B(0, 0), throw: slots[1] ? { l: slots[0], r: slots[1], pulse: [60, 97] } : { l: slots[0], pulse: [60, 97] } };
 }
 TD_MH_FORMS.pimare = [0, 1, 2, 3, 4].map(pmForm);
+
+// ---- Ós de la mel a l'Abisme: d'ós xop a Ós d'aigua (un tardígrad gegant; fases 0–4). El cos es va allargant i fent de
+// segments, li ixen més potes (4 → 6 → 8, amb urpes), les orelles es fan menudes i el morro es torna el tub de la boca;
+// el pelatge es fa cutícula translúcida. El cau es fa una gruta i l'olla de mel, un pot de llum. Del gris al lila
+const OS_E = ["#a8a090", "#7ac8c0", "#8a9cff", "#a07cff", "#b48cff"], OS_F = ["#2a241c", "#1a2a2c", "#1a1c40", "#221246", "#1c0e44"];
+function tardOso(x, y, k, p) {
+  const E = OS_E[p], F = OS_F[p], len = [0, 2, 6, 10, 14][p], seg = [0, 0, 2, 3, 4][p], legs = [4, 4, 6, 8, 8][p];
+  const body = `M${-24 - len} -6 C${-26 - len} -22 -10 -30 6 -28 C18 -27 26 -20 26 -8 L26 0 H${-24 - len} Z`;
+  const segs = seg ? tube(Array.from({ length: seg }, (_, i) => { const sx = 18 - (i + 1) * (44 + len) / (seg + 1); return `M${sx.toFixed(1)} -26 Q${(sx - 3).toFixed(1)} -14 ${sx.toFixed(1)} -2`; }).join(" "), E, 1.2, 'opacity="0.7"') : "";
+  const xs = Array.from({ length: legs / 2 }, (_, i) => 16 - i * (40 + len) / (legs / 2 - 0.5));
+  const claws = p >= 2 ? ` m-2 0 l-2 3 m4 -3 l0 3 m0 -3 l2 3` : "";
+  const legA = xs.filter((_, i) => i % 2 === 0).map(x => `M${x.toFixed(1)} -4 V8${claws}`).join(" "), legB = xs.filter((_, i) => i % 2).map(x => `M${(x + 6).toFixed(1)} -4 V8${claws}`).join(" ");
+  const ears = p <= 1 ? `<circle cx="24" cy="-34" r="4" fill="${F}" stroke="${E}" stroke-width="2"/><circle cx="36" cy="-34" r="4" fill="${F}" stroke="${E}" stroke-width="2"/>`
+    : p === 2 ? `<circle cx="26" cy="-33" r="2.4" fill="${F}" stroke="${E}" stroke-width="1.6"/><circle cx="35" cy="-33" r="2.4" fill="${F}" stroke="${E}" stroke-width="1.6"/>` : "";
+  const snout = p <= 1 ? `<ellipse cx="39" cy="-21" rx="5" ry="4" fill="${p ? "#4f8a88" : "#8a7a60"}"/><circle cx="43" cy="-22" r="1.8" fill="#1a0c06"/>`
+    : `<path d="M38 -26 C46 -28 50 -24 50 -20 C50 -16 46 -14 38 -16 Z" fill="${F}" stroke="${E}" stroke-width="2"/><circle cx="50" cy="-20" r="${p >= 3 ? 2.6 : 1.8}" fill="${p >= 3 ? AB_CYAN : "#c8d0ff"}"/>
+      ${p >= 3 ? tube("M44 -23 L49 -21 M44 -17 L49 -19", AB_CYAN, 0.9) : ""}`;
+  const gills = p === 1 || p === 2 ? tube("M20 -26 l3 -2 M18 -22 l3 -2 M16 -18 l3 -2", p === 1 ? "#7ac8c0" : "#8a9cff", 1.1) : "";
+  const glow = p >= 3 ? `<path d="${body}" fill="${AB_VIO}" opacity="0.18"/>${tube(`M${-18 - len} -14 Q0 -22 20 -14`, AB_CYAN, 1, 'opacity="0.6" class="ph-veins"')}
+    ${p >= 4 ? `<g class="ph-plank">${[-30, -18, -6, 6, 18].map((sx, i) => `<circle cx="${sx}" cy="${-17 + (i % 2) * 4}" r="1.8" fill="${i % 2 ? AB_VIO : AB_CYAN}" style="animation-delay:-${i * 0.4}s"/>`).join("")}</g>
+      <path d="${body}" fill="none" stroke="${AB_CYAN}" stroke-width="5" opacity="0.18"/>` : ""}` : "";
+  return `<g transform="translate(${x} ${y}) scale(${k})">
+    <path d="${body}" fill="${F}" opacity="${p >= 3 ? 0.85 : 1}"/>${glow}${tube(`M${-24 - len} -6 C${-26 - len} -22 -10 -30 6 -28 C18 -27 26 -20 26 -8`, E, 2.6)}${segs}
+    <g class="os-legs"><g class="legs-a">${tube(legA, E, 3.4)}</g><g class="legs-b">${tube(legB, p ? E : "#8a8070", 3.4)}</g></g>
+    <g class="os-head"><circle cx="30" cy="-24" r="${p >= 3 ? 10 : 11}" fill="${F}"/>${tube(`M30 -24 m-${p >= 3 ? 10 : 11} 0 a${p >= 3 ? 10 : 11} ${p >= 3 ? 10 : 11} 0 1 0 ${p >= 3 ? 20 : 22} 0 a${p >= 3 ? 10 : 11} ${p >= 3 ? 10 : 11} 0 1 0 -${p >= 3 ? 20 : 22} 0`, E, 2.4)}
+    ${ears}${snout}${gills}</g></g>`;
+}
+const osDrop = p => (x, y) => `<g><circle cx="${x}" cy="${y}" r="${8 + p}" fill="${p ? OS_E[p] : "#a8a090"}" opacity="0.25"/><path d="M${x} ${y - 7} C${x + 5} ${y - 1} ${x + 6} ${y + 5} ${x} ${y + 6} C${x - 6} ${y + 5} ${x - 5} ${y - 1} ${x} ${y - 7} Z" fill="${p >= 3 ? "#eafdff" : p ? "#d8f0e8" : "#c8b890"}" stroke="${p >= 3 ? AB_VIO : p ? OS_E[p] : "#8a7a60"}" stroke-width="1.8"/></g>`;
+function osForm(p) {
+  const E = OS_E[p], dark = ["#1a1610", "#12201e", "#121430", "#160c34", "#100828"][p];
+  const cave = `<path d="M10 104 C8 70 30 46 58 46 C86 46 104 70 104 104 Z" fill="${dark}"/>${tube("M10 104 C8 70 30 46 58 46 C86 46 104 70 104 104", p ? (p >= 3 ? "#7a4bff" : E) : "#8a7a60", 3)}
+    ${p >= 2 ? tube("M22 70 l-6 -6 M30 56 l-4 -8 M86 56 l4 -8 M96 72 l6 -6", p >= 3 ? AB_VIO : E, 1.8) : ""}
+    <path d="M34 104 C34 82 46 70 58 70 C70 70 80 82 80 104 Z" fill="#06040a"/>${p >= 3 ? `<path d="M34 104 C34 82 46 70 58 70 C70 70 80 82 80 104 Z" fill="${AB_VIO}" class="ph-soft"/>` : ""}
+    ${p >= 4 ? [[24, 92, 8], [92, 70, 6], [18, 80, 5], [70, 52, 5]].map(([x, y, h], i) => `<path d="M${x} ${y} l${h * 0.4} ${-h} l${h * 0.4} ${h} Z" fill="${i % 2 ? AB_CYAN : AB_VIO}" opacity="0.85"/><circle cx="${x + h * 0.4}" cy="${y - h * 0.4}" r="${h}" fill="${AB_CYAN}" opacity="0.15"/>`).join("") : ""}`;
+  const pot = p >= 2 ? `<g class="pot"><path d="M88 86 H106 L104 104 H90 Z" fill="${p >= 3 ? "#3a1e8a" : "#2a3a8a"}" opacity="0.85" stroke="${p >= 3 ? AB_CYAN : "#8fb0ff"}" stroke-width="2"/><circle cx="97" cy="95" r="${p >= 3 ? 4 : 3}" fill="${p >= 3 ? AB_CYAN : "#c8d8ff"}"/><circle cx="97" cy="95" r="8" fill="${p >= 3 ? AB_CYAN : "#8fb0ff"}" opacity="0.25" class="ph-lureglow"/><path d="M86 86 H108" stroke="${p >= 3 ? AB_CYAN : "#8fb0ff"}" stroke-width="3"/></g>`
+    : `<g class="pot"><path d="M88 86 H106 L104 104 H90 Z" fill="${p ? "#3a5a4a" : "#4a3a20"}" stroke="${p ? "#7ac8c0" : "#a08a50"}" stroke-width="2"/><path d="M86 86 H108" stroke="${p ? "#7ac8c0" : "#a08a50"}" stroke-width="3"/>${p ? abBarnacle(92, 100, 2.2) : ""}</g>`;
+  const base = p >= 3 ? `<g class="ph-vortex"><ellipse cx="60" cy="108" rx="${34 + p * 3}" ry="8" fill="#1a0e3a" opacity="0.55"/><ellipse cx="60" cy="108" rx="${34 + p * 3}" ry="8" fill="none" stroke="${AB_VIO}" stroke-width="1.6" stroke-dasharray="10 6" class="ph-vd"/></g>` : runeBase(p ? E : AB_GREY);
+  const D = osDrop(p);
+  return { cls: `ph${p}`, svg: `${base}<g class="b">${cave}${pot}${core(58, 58, p >= 3 ? AB_CYAN : p ? E : "#a8a090", 2.4)}${p === 1 ? tube("M14 100 C10 92 16 88 12 80", "#4f9a88", 1.8) : ""}</g>
+    <g class="walk">${tardOso(42, 98, p >= 4 ? 0.9 : 0.78, p)}</g>${p >= 1 && p <= 2 ? abBubbles("#c8e8f0") : ""}
+    ${p >= 3 ? `<g class="ph-motes">${[[14, 40], [104, 44], [22, 84], [100, 80]].map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="1.8" fill="${i % 2 ? AB_VIO : AB_CYAN}" style="animation-delay:-${i * 0.6}s"/>`).join("")}</g>` : ""}
+    ${p <= 1 ? `<g class="al">${D(82, 66)}</g>` : ""}`,
+    proj: D(0, 0), throw: p <= 1 ? { l: [82, 66] } : { c: [58, 80] } };
+}
+TD_MH_FORMS.os = [0, 1, 2, 3, 4].map(osForm);

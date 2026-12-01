@@ -1991,3 +1991,8 @@ body.tdb-away .tdb-slide, body.tdb-away .tdb-wind, body.tdb-away .tdb-grass { an
 @keyframes kt-grow { 0% { transform: scaleY(0); opacity: 1; } 30% { transform: scaleY(1) rotate(-6deg); } 55% { transform: rotate(6deg); } 80% { transform: rotate(-4deg); opacity: 1; } 100% { transform: rotate(0); opacity: 0; } }
 .tdb-kelptrap.lite .kt-root { stroke-dasharray: 200; animation: kt-root 0.9s ease-out forwards; }
 @keyframes kt-root { from { stroke-dashoffset: 200; opacity: 1; } 60% { stroke-dashoffset: 0; opacity: 1; } to { opacity: 0; } }
+.tdc .ph-soft { animation: ph-soft 2.6s ease-in-out infinite; opacity: 0.2; }
+@keyframes ph-soft { 0%, 100% { opacity: 0.12; } 50% { opacity: 0.3; } }
+/* la criptobiosi de l'Ós d'aigua: la bola rodola */
+.tdb-roll .roll-ball { animation: roll-spin 0.5s linear infinite reverse; }
+@keyframes roll-spin { to { transform: rotate(360deg); } }
