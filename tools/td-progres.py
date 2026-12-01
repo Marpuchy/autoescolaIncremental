@@ -8,7 +8,8 @@ Serveix per a vore si el món és un mur o massa fàcil, i si pujar de nivell le
     python tools/td-progres.py --mon=2    (el món 2 de cada sala)
     python tools/td-progres.py --temps=3600   (segons de joc com a molt per etapa; per defecte 5400)
 Cada etapa juga el món de 100 onades fins que perd dues vegades la mateixa onada: dona la millor onada.
-    python tools/td-progres.py forestal   (només una)
+    python tools/td-progres.py forestal   (només una; també les de l'Abisme: abi, abf)
+    python tools/td-progres.py abf --mon=3 --etapes=4,5   (només algunes etapes)
     python tools/td-progres.py forestal --equip=pi,bruixola,anells,rusc   (un equip fix en totes les etapes)
 No toca cap partida real: navegador nou i local (versió de proves), no escriu al núvol.
 """
@@ -20,6 +21,7 @@ URL = (ROOT / "index.html").as_uri()
 ROOMS = [a for a in sys.argv[1:] if not a.startswith("--")] or ["informatic", "forestal"]
 WORLD = next((int(a.split("=")[1]) for a in sys.argv[1:] if a.startswith("--mon=")), 1)  # quin món de la sala (1, 2…)
 EQUIP = next((a.split("=")[1].split(",") for a in sys.argv[1:] if a.startswith("--equip=")), [])  # equip fix (ids), en lloc del triat sol
+ETAPES = next((a.split("=")[1].split(",") for a in sys.argv[1:] if a.startswith("--etapes=")), [])  # quines etapes (1-5), per a anar més de pressa
 MAXT = next((int(a.split("=")[1]) for a in sys.argv[1:] if a.startswith("--temps=")), 5400)  # segons de joc com a molt per tirada
 # (nom, nivell, estrelles, quines raresas té l'equip)
 STAGES = [
@@ -90,7 +92,8 @@ def main():
         for mode in ROOMS:
             print(f"\n== {mode} · món {WORLD} ==")
             print(f"{'moment':40} {'onada':>7} {'min':>5} {'saber':>8}")
-            for name, lvl, st, rars in STAGES:
+            for n, (name, lvl, st, rars) in enumerate(STAGES, 1):
+                if ETAPES and str(n) not in ETAPES: continue
                 r = pg.evaluate(RUN_JS, [mode, lvl, st, rars, WORLD, MAXT, EQUIP])
                 print(f"{name:40} {r['wave']:>3} /100 {r['min']:>5} {r['saber']:>8}", flush=True)
         if errs:

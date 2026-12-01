@@ -392,3 +392,27 @@ poc menys; les de curt, un poc més). Les de zona (posidònia, escullera, tala, 
 prova les infla una mica; les que marquen o fan pegar més (Secchi, Boia del transecte) i el Corredor (+ peix de l'aliada),
 un poc per davall. Totes les de l'Abisme queden entre el 86 % i el 116 % del seu objectiu; les de suport (Tremolosa, Boia
 de reserva) no compten. Les de la Terra no s'han tocat.
+
+## Fet: l'Abisme, mons 2 i 3 (1/12)
+- **Món 1**: dos llocs per a criatures eixien tallats (un a dalt, tapat per la barra, i un a la dreta, fora de la vista en
+  1440): ara a [160, 140] i [1300, 600].
+- **Món 2 · Bombolles** (202 «Fumaroles del Silenci», 302 «Les Bombolles de la Marea»; hp ×1,1, maná +80): dues U.
+  `world.bubbles: [d, cada, encesa]`: fumaroles a la vora del camí (`tdbBubblesDraw`, capa `tdb-lines`) que trauen una
+  columna de bombolles; la distracció que hi passa (no caps ni gegants) sura parada 2,6 s (`e.floatT`, `.floating`) i, si
+  li peguen mentre sura, la bombolla esclata: +30 % de mal i el 40 % a les del voltant (80) (`tdbDamage`). `tdbBubbles`.
+  - Estació: **Paquet perdut** (`paquet`, `retry`: 1 de cada 8 colps es retransmet 50 més avant), caps **El Router caigut**
+    (`lag`: les criatures de prop disparen a la meitat 3 s; `t.lagT`) i **La Fumarola del Silenci** (`bubbleShield`: 4 del
+    voltant amb una bombolla que para un colp, reaprofita `e.shield`).
+  - Cúpula: **Llauna** (`llauna`, es partix en dues anelles; n'ixen la meitat), caps **La Bombona** (`blast`: en caure, les
+    del voltant +50 % de velocitat 4 s, `e.boostT`) i **L'Illa de plàstic** (`healPct`: les del voltant recuperen un 3 %/s).
+- **Món 3 · Foscor** (203 «La Fosa fosca», 303 «La Fosa de la Marea Negra»; hp ×1,2, maná +120): ziga-zaga ample. Foscor
+  `TD_DARK_PLAN[3] = [[0.2, 0.45], [0.6, 0.85]]` i taques de bioluminescència (`world.glows: [fracció, radi, cada, encesa,
+  desfasament]`, `tdbGlowsOn`, que fan llum mentre estan enceses). A la Cúpula, els raigs també aclarixen.
+  - Estació: **Senyal fantasma** (`senyal`, `darkRush`: a les fosques +50 %), caps **L'Apagada** (`blackout`: 3,5 s sense llums
+    de criatures, `tdb.blackoutT`) i **El Rap de la fosa** (`lure`: l'esquer deixa sense disparar la criatura més pròxima).
+  - Cúpula: **Cuc de quitrà** (`cuc`, `tar`: foscor al seu voltant, 85; n'ixen la meitat), caps **La Marea negra**
+    (`darkAll`: mentre viu, tot el camí a fosques; `#tdb-dark.all`) i **El Calamar de petroli** (`ink`: 2 criatures sense
+    disparar 3 s).
+- Proves (`python tools/td-progres.py abi|abf --mon=N --etapes=...`): amb l'equip final es passen els tres mons a les dues
+  sales (100/100, 99/100); amb l'equip «a mitjan» arriben més lluny que els mons 2 i 3 de la Terra.
+- `tools/td-progres.py` accepta `--etapes=1,3,5` per a anar més de pressa.

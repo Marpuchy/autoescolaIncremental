@@ -353,7 +353,7 @@ const TD_DEFENDERS = {
                  slow: 0.3, slowDur: 1.5, special: { every: 12, type: "goto", upTo: 0.85 },
                  desc: "L'If/else, quan el codi se n'ix de mare. Llança els caps dels fideus, que reboten entre 4 distraccions a l'atzar, i cada colp fa un dany a l'atzar (entre el 10 % i el 100 % del seu) i les deixen enredades (més lentes). Cada 12 tirs, GOTO: la distracció més avançada salta a un lloc a l'atzar del seu camí (pot tocar-li davant o darrere)." },
   // ---- ACTE 2, l'Abisme (Estació del Silenci, Informàtica): mode "abi". Les mateixes assignatures, fusionades amb la mar
-  hipocamp:    { mode: "abi", subj: "alg", rar: "rar", name: "Hipocamp integral", dmg: 6.2, rate: 0.85, range: 270, cost: 55, role: "integral", alt: true, regrow: 0.9, projSpeed: 0.5,
+  hipocamp:    { mode: "abi", subj: "alg", rar: "rar", name: "Hipocamp integral", dmg: 6.8, rate: 0.85, range: 270, cost: 55, role: "integral", alt: true, regrow: 0.9, projSpeed: 0.5,
                  integral: { k: 0.9, max: 6 },
                  desc: "Un cavallet de mar amb forma de ∫. Va sumant l'àrea de cada distracció: el temps que passa dins del seu abast (la panxa s'il·lumina). Llança una de les barres de Riemann de la panxa a la que n'ha acumulat més, i li descarrega tota l'àrea de colp (fins a ×6). Contra les que van lentes, demolidor." },
   coralgit:    { mode: "abi", subj: "prg", rar: "comu", name: "Coral git", dmg: 6.4, rate: 1.3, range: 220, cost: 30, role: "split", depth: 1, splits: 2, alt: true,
@@ -370,7 +370,7 @@ const TD_DEFENDERS = {
   poptaylor:   { light: { r: 170 }, mode: "abi", subj: "alg", rar: "llegendari", name: "Pop de Taylor", dmg: 20, rate: 0.75, range: 300, cost: 120, role: "taylor", projSpeed: 0.9,
                  taylor: { terms: 8, crit: 4, radius: 70 },
                  desc: "Una medusa (diuen que és un pop) amb els huit tentacles fets dels huit termes d'una sèrie de Taylor. Cada tentacle emet una ona de so cap a una distracció diferent, que esclata en zona (i el tentacle s'il·lumina); quan els huit han sumat el seu terme, l'aproximació és exacta i la següent ona és crítica (×4). A l'Abisme brilla sempre: al seu voltant, el camí fosc queda il·luminat i s'hi veu tot." },
-  leviatan:    { seesDark: true, darkBonus: 1.5, mode: "abi", subj: "alg", rar: "mitic", name: "Leviatan del límit", dmg: 8.6, rate: 0.8, range: 300, cost: 150, role: "limit",
+  leviatan:    { seesDark: true, darkBonus: 1.5, mode: "abi", subj: "alg", rar: "mitic", name: "Leviatan del límit", dmg: 10, rate: 0.8, range: 300, cost: 150, role: "limit",
                  limit: { k: 0.5, max: 0.9, at: 5, vuln: 1.5 }, scales: { n: 8, blast: 1.3, radius: 260, regrow: 2.5 },
                  desc: "Una serp de mar enroscada com el lim x→∞. Les distraccions dins del seu abast s'acosten al límit: com més temps hi passen, més s'acosten a la velocitat 0 (sense arribar-hi mai). Les que hi passen 5 segons arriben al límit i reben dos vegades i mitja més de mal. Dispara d'una en una les huit escates del cos; quan se'n queda sense, fa un gran esclat al seu voltant i li tornen a créixer. Fet de foscor, veu les que s'amaguen a l'ombra i els pega un 50 % més fort." },
   cranctry:    { mode: "abi", subj: "prg", rar: "epic", name: "Cranc try/catch", dmg: 48, rate: 0.9, range: 260, cost: 80, role: "catch", alt: true,
@@ -388,7 +388,7 @@ const TD_DEFENDERS = {
   turbina:     { mode: "abi", subj: "maq", rar: "llegendari", name: "Turbina mareomotriu", dmg: 27, rate: 0.6, range: 280, cost: 120, role: "tidal",
                  tidal: { mult: 1.6, mana: 2, speed: 260, len: 420, dps: 2.8 },
                  desc: "Una turbina que mou la marea. Si té una corrent dins del seu abast, les pales giren més i pega un 60 % més. Cada volta fa una ona de vent que naix al camí (dins del seu abast) i hi corre cap a l'entrada, colpejant tot el que troba; i genera 2 de maná." },
-  catxalot:    { seesDark: true, mode: "abi", subj: "maq", rar: "mitic", name: "Catxalot sonar", dmg: 22, rate: 0.55, range: 620, cost: 150, role: "sonar",
+  catxalot:    { seesDark: true, mode: "abi", subj: "maq", rar: "mitic", name: "Catxalot sonar", dmg: 34, rate: 0.55, range: 620, cost: 150, role: "sonar",
                  desc: "Un catxalot amb el cap ple de sonar. Cada tir és un ping que revela totes les distraccions; l'ona de so va cap a la més llunyana travessant totes les que troba pel camí: com més lluny, més mal (fins al doble). Amb el sonar troba les distraccions encara que estiguen a fosques." },
   pallasso:    { mode: "abi", subj: "dad", rar: "epic", name: "Peix pallasso k-means", dmg: 18, rate: 0.8, range: 280, cost: 80, role: "kmeans", alt: true,
                  kmeans: { radius: 90, splash: 0.6 },
@@ -400,7 +400,7 @@ const TD_DEFENDERS = {
                  learn: { per: 0.15, max: 3 },
                  desc: "Un calamar gegant amb una xarxa neuronal dins del mantell. Fa una ona (com la brama del cérvol, però molt més curta) que colpeja totes les distraccions de l'abast. Aprén: cada distracció que mata li ensenya com és la seua classe, i en este món li fa un 15 % més de mal a eixa classe per cada una (fins a +300 %). La seua ona encén el camí fosc per on passa." },
   // ---- ACTE 2, l'Abisme (Cúpula de kelp, Forestal): mode "abf"
-  posidonia:   { mode: "abf", subj: "mnt", rar: "rar", name: "Repoblació de posidònia", dmg: 5.5, rate: 0.6, range: 250, cost: 55, role: "seedbed", alt: true, projSpeed: 0.35, regrow: 1.2,
+  posidonia:   { mode: "abf", subj: "mnt", rar: "rar", name: "Repoblació de posidònia", dmg: 6, rate: 0.6, range: 250, cost: 55, role: "seedbed", alt: true, projSpeed: 0.35, regrow: 1.2,
                  seedbed: { radius: 55, dps: 0.7, dur: 9, max: 3, slow: 0.15 },
                  desc: "Una mata de posidònia: fulles llargues que ixen d'un rizoma. Llança les olives de mar (els seus fruits) al camí; on cauen, en brota una mata nova que creix i fueteja tot el que hi passa per damunt (fins a 3 mates alhora)." },
   boiatransecte:{ mode: "abf", subj: "pin", rar: "comu", name: "Boia del transecte", dmg: 10, rate: 1.2, range: 240, cost: 30, role: "transect", alt: true,
@@ -416,7 +416,7 @@ const TD_DEFENDERS = {
   talakelp:    { mode: "abf", subj: "mnt", rar: "llegendari", name: "Tala selectiva de kelp", dmg: 22, rate: 0.75, range: 300, cost: 120, role: "kelpnet", projSpeed: 0.55, regrow: 1,
                  kelpnet: { radius: 60, dur: 4.5, max: 3, slow: 0.3, stun: 1, hitMult: 0.18 }, special: { every: 8, type: "tala", n: 3 },
                  desc: "Un bosc de kelp que es gestiona bé: la falç de la tala selectiva talla una fronda i la deixa caure al camí com una xarxa; la primera vegada que una distracció hi passa, s'hi enreda (parada 1 s) i rep el colp; després, la xarxa encara frena. Cada 8 talls, tala: tres frondes cauen en fila per davant de la més avançada." },
-  barrera:     { mode: "abf", subj: "mnt", rar: "mitic", name: "Gran Barrera de corall", dmg: 20, rate: 0.6, range: 300, cost: 150, role: "coral", projSpeed: 0.5, regrow: 1.1,
+  barrera:     { mode: "abf", subj: "mnt", rar: "mitic", name: "Gran Barrera de corall", dmg: 26, rate: 0.6, range: 300, cost: 150, role: "coral", projSpeed: 0.5, regrow: 1.1,
                  coral: { radius: 65, dur: 45, max: 5, slow: 0.2, dps: 0.18, grow: 0.5, growMax: 4 }, special: { every: 10, type: "fresa", mult: 2.4, radius: 1.7 },
                  desc: "Un tros de la Gran Barrera: corall cervell, corall banyes de cérvol i ventalls. Llança branques de corall al camí i, on cauen, hi arrela un corall que fa mal a tot el que el creua; si tira on ja n'hi ha, el fa créixer i pega més (fins a 5 coralls). Cada 10 tirs, la fresa: tots els coralls deixen anar els ous alhora, un esclat que fa molt de mal al seu voltant, i creixen." },
   // ---- Cúpula: Fauna (èpica, llegendària i mítica)
@@ -426,14 +426,14 @@ const TD_DEFENDERS = {
   taurobalena: { mode: "abf", subj: "fau", rar: "llegendari", name: "Tauró balena", dmg: 36, rate: 0.5, range: 280, cost: 125, role: "filter",
                  filter: { n: 2, swallow: 0.3, pull: 30 }, special: { every: 7, type: "glup", n: 5, swallow: 0.5 },
                  desc: "El peix més gran del mar, i només menja plàncton: es gira cap on hi ha menjar, obri la boca de bat a bat i ho xucla tot. Xucla les 2 distraccions més pròximes: les arrossega un poc cap a ell i les fa mal; les menudes (no caps ni gegants) que es queden amb menys d'un 30 % de vida se les empassa senceres. Cada 7 xuclades, un glop enorme: fins a 5, i s'empassa les que tenen menys de la meitat." },
-  gambapistola:{ mode: "abf", subj: "fau", rar: "mitic", name: "Gamba pistola", dmg: 21, rate: 1.6, range: 240, cost: 150, role: "punch", projSpeed: 3,
+  gambapistola:{ mode: "abf", subj: "fau", rar: "mitic", name: "Gamba pistola", dmg: 24, rate: 1.6, range: 240, cost: 150, role: "punch", projSpeed: 3,
                  punch: { bubble: 0.8, radius: 50, delay: 0.12, crit: 0.2, critMult: 2.2 }, special: { every: 14, type: "cavitacio", mult: 2.5, stun: 1, width: 55, len: 1.5 },
                  desc: "Una gamba menuda amb una pinça enorme. Es gira cap a la distracció, obri la pinça i la tanca de colp: l'aigua ix disparada tan de pressa que fa una bombolla de cavitació. Cada tret pega dues vegades: el raig d'aigua i, un instant després, la bombolla que esclata i fa mal al voltant. Un de cada 5 trets, més o menys, és crític: el doble i un poc més, i la bombolla és més gran. Cada 14 trets, una ona de cavitació en línia recta: una filera de bombolles que esclaten una darrere l'altra, pegant fort i deixant parades les que toca." },
   // ---- Cúpula: Quadern de camp (èpica, llegendària i mítica)
   secchi:      { mode: "abf", subj: "pin", rar: "epic", name: "Disc de Secchi", dmg: 18, rate: 0.8, range: 280, cost: 75, role: "secchi", projSpeed: 0.35, regrow: 1.1,
                  secchi: { radius: 52, dur: 3.2, max: 2, vuln: 0.3, light: 110, slow: 0 },
                  desc: "El disc blanc i negre que es baixa amb una corda per a mesurar la transparència de l'aigua. El deixa caure damunt de la distracció més avançada: on toca, l'aigua es fa clara (una columna de llum de 3 s que il·lumina la foscor) i el que hi està rep un 30 % més de mal." },
-  ctd:         { mode: "abf", subj: "pin", rar: "llegendari", name: "Roseta CTD", dmg: 25, rate: 0.6, range: 300, cost: 125, role: "thermo", projSpeed: 0.4, regrow: 1.2,
+  ctd:         { mode: "abf", subj: "pin", rar: "llegendari", name: "Roseta CTD", dmg: 26, rate: 0.6, range: 300, cost: 125, role: "thermo", projSpeed: 0.4, regrow: 1.2,
                  thermo: { radius: 48, dur: 4.5, max: 2, slow: 0.45, stun: 0.01, hitMult: 0.12, zdps: 0.012 }, special: { every: 6, type: "termo", speed: 130, dur: 3 },
                  desc: "La sonda que mesura salinitat, temperatura i profunditat, dins d'una roseta d'ampolles. La deixa caure al camí, davant de la distracció més avançada, i on toca s'obri una termoclina: una cortina d'aigua freda de vora a vora del camí. La que la creua rep un colp i va molt més lenta mentre hi està (com a molt 2 cortines). Cada 6 caigudes, les cortines avancen pel camí en contra de les distraccions i les tornen a gelar." },
   rov:         { light: { walker: true, r: 150 }, mode: "abf", subj: "pin", rar: "mitic", name: "ROV Nereida", dmg: 44, rate: 1, range: 300, cost: 150, role: "walker",
@@ -545,6 +545,46 @@ const TD_ENEMIES = {
   xarxafantasma:  { name: "La Xarxa fantasma", hp: 3200, speed: 26, lives: 20, mana: 120, saber: 100, size: 160, boss: true, net: { every: 7, dur: 5, radius: 240 },
                     lore: "Una xarxa de pesca perduda que continua pescant sola. Fa anys que ningú la tira, però no para d'atrapar.",
                     desc: "Cada 7 s llança la xarxa damunt de la criatura més pròxima (240): no dispara durant 5 s." },
+  // Abisme, món 2 (Bombolles). Estació: el Paquet perdut, el Router caigut, la Fumarola del Silenci. Cúpula: la Llauna,
+  // la Bombona, l'Illa de plàstic
+  paquet:         { name: "Paquet perdut", hp: 44, speed: 82, lives: 1, mana: 5, saber: 2, size: 74, retry: { chance: 0.12, jump: 50 },
+                    lore: "Un paquet de dades que s'ha perdut pel cable. No arriba mai on ha d'arribar, però tampoc es rendix: si el pares, el tornen a enviar.",
+                    desc: "Quan rep un colp, de vegades (1 de cada 8, més o menys) es retransmet: desapareix i torna a aparéixer un poc més avant (50)." },
+  llauna:         { name: "Llauna", hp: 46, speed: 62, lives: 1, mana: 6, saber: 3, size: 80, splitInto: "scrollet",
+                    lore: "Una llauna de refresc rovellada que roda pel fons. Quan la trenques, se'n solten les anelles.",
+                    desc: "Quan cau, se'n solten dues anelles que continuen pel camí." },
+  router:         { name: "El Router caigut", hp: 2500, speed: 24, lives: 15, mana: 110, saber: 90, size: 150, boss: true, lag: { every: 6, radius: 260, dur: 3, mult: 0.5 },
+                    lore: "Un router que va caure al fons quan van posar el cable. Encara té els llums encesos, i encara va lent.",
+                    desc: "Cada 6 s fa «lag»: les criatures de prop (260) disparen a la meitat de ritme durant 3 s." },
+  fumarolasil:    { name: "La Fumarola del Silenci", hp: 3000, speed: 28, lives: 20, mana: 120, saber: 100, size: 160, boss: true, bubbleShield: { every: 5, radius: 220, n: 4 },
+                    lore: "Una fumarola que camina. Pel seu fum negre ix el Silenci, i les seues bombolles no deixen passar cap senyal.",
+                    desc: "Cada 5 s embolica 4 distraccions del voltant (220) en una bombolla: el colp següent que reben no els fa res." },
+  bombona:        { name: "La Bombona", hp: 2500, speed: 26, lives: 15, mana: 110, saber: 90, size: 150, boss: true, blast: { radius: 240, dur: 4, mult: 1.5 },
+                    lore: "Una bombona de busseig abandonada, plena d'aire a pressió. Si esclata, l'aigua ho empenta tot.",
+                    desc: "Quan cau, esclata: les distraccions del voltant (240) van un 50 % més ràpid durant 4 s." },
+  illa:           { name: "L'Illa de plàstic", hp: 3000, speed: 22, lives: 20, mana: 120, saber: 100, size: 165, boss: true, healPct: { radius: 220, pct: 0.03 },
+                    lore: "Milers de bosses, ampolles i taps que la Marea Negra ha ajuntat. Sura, creix i dona refugi a tot el que fa mal.",
+                    desc: "Mentre viu, les distraccions del voltant (220) recuperen un 3 % de la vida cada segon." },
+  // Abisme, món 3 (Foscor). Estació: el Senyal fantasma, l'Apagada, el Rap de la fosa. Cúpula: el Cuc de quitrà, la
+  // Marea negra, el Calamar de petroli
+  senyal:         { name: "Senyal fantasma", hp: 40, speed: 66, lives: 1, mana: 5, saber: 2, size: 74, darkRush: 1.5,
+                    lore: "Un senyal que ningú va enviar. A la llum quasi no es mou; a les fosques, corre.",
+                    desc: "A les fosques va un 50 % més ràpid." },
+  cuc:            { name: "Cuc de quitrà", hp: 60, speed: 58, lives: 1, mana: 6, saber: 3, size: 80, tar: { radius: 85 },
+                    lore: "Un cuc fet de quitrà que s'arrossega pel fons. Allà on va, l'aigua es torna negra.",
+                    desc: "Va envoltat de foscor: les distraccions que té a prop (85) s'amaguen encara que el camí no estiga a fosques (si no les il·lumina res)." },
+  apagada:        { name: "L'Apagada", hp: 2500, speed: 24, lives: 15, mana: 110, saber: 90, size: 150, boss: true, blackout: { every: 9, dur: 3.5 },
+                    lore: "Un tall de llum que camina. On passa, s'apaga tot: les pantalles, els focus i les ganes d'estudiar.",
+                    desc: "Cada 9 s fa una apagada: durant 3,5 s, les llums de les criatures (i els focus) no il·luminen res." },
+  rap:            { name: "El Rap de la fosa", hp: 3000, speed: 28, lives: 20, mana: 120, saber: 100, size: 165, boss: true, lure: { every: 7, radius: 300, dur: 2.5 },
+                    lore: "Un peix enorme de la fosa amb una llumeta penjada del cap. Qui la mira, ja no pot deixar de mirar-la.",
+                    desc: "Cada 7 s encén l'esquer: la criatura més pròxima (300) se'l queda mirant i no dispara durant 2,5 s." },
+  mareanegra:     { name: "La Marea negra", hp: 2500, speed: 22, lives: 15, mana: 110, saber: 90, size: 155, boss: true, darkAll: true,
+                    lore: "Una onada de petroli que avança per tot el fons. Mentre és viva, no hi ha racó de l'Abisme on entre la llum del sol.",
+                    desc: "Mentre viu, tot el camí és a fosques (només s'hi veu el que il·lumina alguna criatura)." },
+  calamar:        { name: "El Calamar de petroli", hp: 3000, speed: 26, lives: 20, mana: 120, saber: 100, size: 165, boss: true, ink: { every: 6, n: 2, radius: 300, dur: 3 },
+                    lore: "Un calamar que en lloc de tinta llança petroli. On el tira, no s'hi veu res.",
+                    desc: "Cada 6 s tira petroli a les 2 criatures més pròximes (300): no disparen durant 3 s." },
   tribunal:       { name: "El Tribunal", hp: 1300, speed: 24, lives: 15, mana: 120, saber: 100, size: 120, boss: true, trio: ["electric", "foc", "natura"],
                     lore: "President, secretari i vocal. Cada un pregunta d'una cosa diferent: si només t'has preparat una part, n'hi ha dos que no et creuen. Arriben junts i no se'n va cap fins que no els convences a tots.",
                     desc: "Ix en tres, cada un feble a un element diferent (la icona de damunt). Fan falta criatures de tres elements." },
@@ -616,6 +656,18 @@ const TD_ENEMY_ELEMENTS = {
   bossa:          { weak: "foc", strong: "aigua", why: "El plàstic es fon amb el foc; l'aigua, en canvi, només la fa surar més lluny." },
   cabletrencat:   { weak: "aigua", strong: "electric", why: "L'aigua salada li fa curtcircuit i l'apaga; la corrent elèctrica, al contrari, el desperta." },
   murena:         { weak: "arca", strong: "fisic", why: "Un encanteri la fa eixir de l'escletxa; a colps, s'hi amaga més." },
+  paquet:         { weak: "arca", strong: "electric", why: "La màgia el desordena i ja no sap tornar-se a enviar; el corrent, en canvi, li dona més força." },
+  llauna:         { weak: "electric", strong: "fisic", why: "El metall conduïx: una descàrrega la travessa sencera; a colps, només s'abonyega." },
+  router:         { weak: "aigua", strong: "electric", why: "L'aigua salada li fa curtcircuit; la corrent el torna a engegar." },
+  fumarolasil:    { weak: "llum", strong: "foc", why: "La llum travessa el seu fum; el foc, en canvi, l'alimenta." },
+  bombona:        { weak: "fisic", strong: "aigua", why: "Un bon colp la fa esclatar abans d'hora; l'aigua no li fa res, hi està feta." },
+  illa:           { weak: "foc", strong: "aigua", why: "El plàstic es fon; l'aigua només la fa surar més." },
+  senyal:         { weak: "llum", strong: "ombra", why: "La llum el fa visible i el desfà; a l'ombra, s'hi troba com a casa." },
+  cuc:            { weak: "llum", strong: "ombra", why: "La llum asseca el quitrà; l'ombra el fa més espés." },
+  apagada:        { weak: "electric", strong: "ombra", why: "El corrent torna la llum; l'ombra només la fa més llarga." },
+  rap:            { weak: "llum", strong: "aigua", why: "Una llum més forta que la seua l'enlluerna; a l'aigua, és el rei." },
+  mareanegra:     { weak: "natura", strong: "aigua", why: "Els bacteris es mengen el petroli; l'aigua no el dilueix." },
+  calamar:        { weak: "foc", strong: "ombra", why: "El foc encén el seu petroli; a les fosques, s'amaga encara millor." },
   tacaoli:        { weak: "natura", strong: "aigua", why: "Hi ha bacteris que es mengen el petroli; l'aigua no el dilueix: hi sura per damunt." },
   xarxafantasma:  { weak: "foc", strong: "natura", why: "El niló es fon; entre les algues, s'enreda encara més." },
   tribunal:       { why: "Són tres: cada un és feble a un element diferent (elèctric, foc i natura), el que du damunt del cap, i fort contra un altre." },
@@ -971,7 +1023,7 @@ TD_WORLDS.push(
     // diagonal i acaba en un ganxo fins al cristall
     path: [[-60, 470], [260, 170], [720, 170], [980, 720], [1420, 720], [1420, 300], [1180, 300]],
     currents: [[0, 430, 1.6], [920, 1500, 0.55], [1960, 2360, 1.6]],
-    slots: [[300, 340], [560, 300], [480, 50], [690, 430], [1090, 590], [1240, 460], [1240, 850], [860, 840], [1560, 520], [1200, 150]],
+    slots: [[300, 340], [560, 300], [160, 140], [690, 430], [1090, 590], [1240, 460], [1240, 850], [860, 840], [1300, 600], [1200, 150]],
     crystal: [1140, 300], student: [110, 800],
     ext: { pre: [[-360, 960], [-160, 960], [-160, 470]], slots: [[-290, 330], [-290, 690], [-40, 300], [-40, 620]], view: [-400, -100, 2020, 1136] },
     waves: [
@@ -990,6 +1042,57 @@ TD_WORLDS.push(
 );
 TD_WORLDS.push({ ...TD_WORLDS.find(w => w.id === 201), id: 301, mode: "abf", name: "Corrents de la Marea Negra", // mateix traçat, un altre fons
   waves: TD_WORLDS.find(w => w.id === 201).waves.map(w => w.map(([t, n, g]) => [{ interf: "bossa", cabletrencat: "tacaoli", murena: "xarxafantasma" }[t] || t, n, g])) });
+// ---- Abisme, món 2: Bombolles (202 Informàtica, 302 Forestal). bubbles: [d, cada, encesa] fumaroles al costat del camí
+// (a la distància d del camí): cada «cada» segons trauen una columna de bombolles durant «encesa» segons; la distracció
+// que hi entra queda surant (parada) uns segons, i si li peguen mentre sura, la bombolla esclata i fa mal al voltant
+TD_WORLDS.push(
+  { id: 202, mode: "abi", name: "Fumaroles del Silenci", layout: "Bombolles", needs: 201, hp: 1.1, mana: 80, abyss: true,
+    // dues U: baixa, puja, baixa i acaba al cristall de la dreta
+    path: [[-60, 250], [400, 250], [400, 650], [800, 650], [800, 250], [1180, 250], [1180, 640], [1390, 640]],
+    bubbles: [[620, 6, 2.4], [1460, 7, 2.6], [2240, 6.5, 2.4]],
+    slots: [[210, 430], [210, 650], [600, 380], [600, 540], [600, 820], [600, 150], [990, 420], [990, 620], [990, 150], [1380, 430]],
+    crystal: [1430, 640], student: [110, 830],
+    waves: [
+      [["paquet", 8, 0.9]],
+      [["paquet", 10, 0.8], ["procrastinacio", 2, 2.2]],
+      [["paquet", 8, 0.7], ["interf", 6, 0.9]],
+      [["notificacio", 10, 0.6], ["paquet", 6, 0.8]],
+      [["paquet", 8, 0.8], ["router", 1, 1], ["procrastinacio", 3, 2]],
+      [["scroll", 8, 1], ["paquet", 8, 0.7]],
+      [["procrastinacio", 5, 1.6], ["paquet", 12, 0.5]],
+      [["paquet", 10, 0.6], ["interf", 8, 0.7], ["procrastinacio", 4, 1.6]],
+      [["notificacio", 14, 0.4], ["paquet", 10, 0.6], ["procrastinacio", 6, 1.4]],
+      [["paquet", 14, 0.5], ["fumarolasil", 1, 1], ["scroll", 6, 1], ["procrastinacio", 5, 1.5]],
+    ],
+  },
+);
+TD_WORLDS.push({ ...TD_WORLDS.find(w => w.id === 202), id: 302, mode: "abf", name: "Les Bombolles de la Marea", needs: 301,
+  waves: TD_WORLDS.find(w => w.id === 202).waves.map(w => w.map(([t, n, g]) => t === "paquet" ? ["llauna", Math.ceil(n / 2), g * 1.6] : [{ interf: "bossa", router: "bombona", fumarolasil: "illa" }[t] || t, n, g])) }); // (la llauna es partix en dues: en ixen la meitat)
+// ---- Abisme, món 3: Foscor (203 Informàtica, 303 Forestal). Quasi tot el camí és a fosques (TD_DARK_PLAN[3]); hi ha
+// taques de bioluminescència que s'encenen i s'apaguen (glows: [fracció del camí, radi, cada, encesa, desfasament])
+TD_WORLDS.push(
+  { id: 203, mode: "abi", name: "La Fosa fosca", layout: "Foscor", needs: 202, hp: 1.2, mana: 120, abyss: true,
+    // un ziga-zaga ample de dalt a baix
+    path: [[-60, 170], [1240, 170], [1240, 470], [360, 470], [360, 760], [1440, 760]],
+    glows: [[0.26, 130, 7, 4, 0], [0.38, 130, 6, 3.5, 2], [0.66, 130, 7, 4, 4], [0.8, 130, 6, 3.5, 1]],
+    slots: [[140, 320], [320, 320], [660, 320], [1000, 320], [1400, 320], [180, 620], [620, 620], [960, 620], [1300, 620]],
+    crystal: [1480, 760], student: [110, 830],
+    waves: [
+      [["senyal", 8, 0.9]],
+      [["senyal", 10, 0.8], ["procrastinacio", 2, 2.2]],
+      [["senyal", 8, 0.7], ["paquet", 5, 0.9]],
+      [["notificacio", 10, 0.6], ["senyal", 6, 0.8]],
+      [["senyal", 8, 0.8], ["apagada", 1, 1], ["procrastinacio", 3, 2]],
+      [["scroll", 8, 1], ["senyal", 8, 0.7]],
+      [["procrastinacio", 5, 1.6], ["senyal", 12, 0.5]],
+      [["senyal", 10, 0.6], ["interf", 8, 0.7], ["procrastinacio", 4, 1.6]],
+      [["notificacio", 14, 0.4], ["senyal", 10, 0.6], ["paquet", 6, 1]],
+      [["senyal", 14, 0.5], ["rap", 1, 1], ["scroll", 6, 1], ["procrastinacio", 5, 1.5]],
+    ],
+  },
+);
+TD_WORLDS.push({ ...TD_WORLDS.find(w => w.id === 203), id: 303, mode: "abf", name: "La Fosa de la Marea Negra", needs: 302,
+  waves: TD_WORLDS.find(w => w.id === 203).waves.map(w => w.map(([t, n, g]) => t === "senyal" ? ["cuc", Math.ceil(n / 2), g * 1.6] : t === "paquet" ? ["llauna", Math.ceil(n / 2), g * 1.6] : [{ interf: "bossa", apagada: "mareanegra", rap: "calamar" }[t] || t, n, g])) }); // (el cuc amaga les del voltant: en ixen menys)
 
 // Un món s'obri quan s'ha superat el d'abans (needs)
 // Un món s'obri quan el d'abans arriba a l'onada 50 (o, de les partides d'abans de les 100 onades, si ja l'havies superat)

@@ -2302,3 +2302,30 @@ body.tdb-away .tdb-slide, body.tdb-away .tdb-wind, body.tdb-away .tdb-grass { an
 .tdb-proj.echo { filter: drop-shadow(0 0 5px #7fe8a8) drop-shadow(0 0 2px #fff); }
 .tdb-migra .sc-spin { animation: sc-spin 1.5s ease-in forwards; }
 @keyframes sc-spin { 0% { transform: scale(0.2) rotate(0); opacity: 0; } 20% { opacity: 1; } 60% { transform: scale(1) rotate(220deg); opacity: 1; } 100% { transform: scale(1.8) rotate(340deg); opacity: 0; } }
+/* Abisme: món 2 (Bombolles) i món 3 (Foscor) */
+.tdb-vent .vent-col { opacity: 0; transition: opacity 0.4s; }
+.tdb-vent.on .vent-col { opacity: 1; }
+.tdb-vent .vent-col circle { animation: vent-bub 1.4s linear infinite; }
+@keyframes vent-bub { from { transform: translateY(20px); opacity: 0; } 20% { opacity: 1; } to { transform: translateY(-110px); opacity: 0; } }
+.tdb-vent.on .vent-mouth { animation: vent-glow 0.6s ease-in-out infinite alternate; }
+@keyframes vent-glow { to { opacity: 1; fill: #ffd27a; } }
+.tdb-enemy.floating > :not(.tdb-hp):not(.tdb-hp-bar) { animation: float-up 2.6s ease-in-out forwards; }
+@keyframes float-up { 0% { transform: none; } 25% { transform: translateY(-46px) rotate(-8deg); } 75% { transform: translateY(-52px) rotate(8deg); } 100% { transform: none; } }
+.tdb-enemy.floating::after { content: ""; }
+.tdb-enemy.floating { filter: drop-shadow(0 0 6px #bff4ff); }
+.tdb-tower.lagged, .tdb-tower.lured, .tdb-tower.inked { filter: grayscale(0.6) brightness(0.7); }
+.tdb-tower.inked { filter: brightness(0.35); }
+.tdb-tower.lured { filter: drop-shadow(0 0 8px #ffe27a) brightness(0.8); }
+#tdb-svg.blackout #tdb-lights { opacity: 0; }
+#tdb-svg.blackout .tdb-dark-band { opacity: 0.75; }
+.tdb-dark-allband { opacity: 0 !important; transition: opacity 0.6s; }
+#tdb-dark.all .tdb-dark-allband { opacity: 0.6 !important; }
+.tdb-glow .gl-halo { fill: #5ff0ff; opacity: 0; transition: opacity 0.6s; }
+.tdb-glow .gl-dot { fill: #9affea; opacity: 0.15; transition: opacity 0.6s; }
+.tdb-glow.on .gl-halo { opacity: 0.12; }
+.tdb-glow.on .gl-dot { opacity: 0.95; animation: gl-dot 2s ease-in-out infinite alternate; }
+@keyframes gl-dot { to { transform: translateY(-6px); } }
+.tdb-lure path { animation: lure 0.9s ease-out forwards; }
+@keyframes lure { from { stroke-dashoffset: 40; } to { stroke-dashoffset: 0; opacity: 0; } }
+.tdb-ink circle { animation: ink-splat 0.9s ease-out forwards; transform-box: fill-box; transform-origin: center; }
+@keyframes ink-splat { from { transform: scale(0.2); } 30% { transform: scale(1.1); } to { opacity: 0; } }

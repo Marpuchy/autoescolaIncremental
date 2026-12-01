@@ -301,14 +301,14 @@ function tdbBuildView() {
   for (const p of tdb.projs) if (p.el) $("tdb-proj").append(p.el);
   for (const z of tdb.zones || []) if (z.el) $("tdb-lines").append(z.el);
   tdbAuraMarks(true); // en tornar a pintar el mapa (girar la pantalla), les arrels ja estan crescudes
-  tdbDarkDraw();
+  tdbDarkDraw(); tdb.vents = null; tdbBubblesDraw();
 }
 // ---------------------------------------------------------------- la foscor de l'Abisme
 // Des del món 3 de l'Abisme, alguns trams del camí són a fosques: les distraccions que hi passen s'amaguen (no es veuen
 // i no s'hi pot disparar) llevat que les il·lumine una criatura de llum (la Medusa de Taylor, la Boia de reserva, la
 // Tremolosa en pegar, l'ona del Kraken, les formes abissals de llum). El Catxalot les troba igualment amb el sonar, i el
 // Leviatan (ombra) les veu i els pega més fort. Els trams: TD_DARK_PLAN (fraccions del camí, segons el món)
-const TD_DARK_PLAN = { 3: [[0.4, 0.6]], 4: [[0.24, 0.4], [0.58, 0.76]], 5: [[0.2, 0.4], [0.55, 0.8]], 6: [[0.14, 0.32], [0.44, 0.62], [0.72, 0.88]] };
+const TD_DARK_PLAN = { 3: [[0.2, 0.45], [0.6, 0.85]], 4: [[0.24, 0.4], [0.58, 0.76]], 5: [[0.2, 0.4], [0.55, 0.8]], 6: [[0.14, 0.32], [0.44, 0.62], [0.72, 0.88]] };
 function tdbDarkRanges() {
   const w = tdb.world.base || tdb.world, n = w.id % 100;
   const plan = w.demoDark || (TD_MODE_BASE[w.mode] && TD_DARK_PLAN[n]); // (als mons 3-6 de l'Abisme; a la demostració, només
@@ -323,7 +323,13 @@ function tdbDarkDraw() {
   tdb.reefRays = !!(tdb.world.base || tdb.world).abyss && tdBase(tdb.world.mode) === "forestal"; // (els raigs de la Cúpula fan clarianes)
   const strips = tdb.dark.map((rs, i) => rs.map(([d0, d1]) => { const P = tdb.paths[i], n = Math.max(2, Math.ceil((d1 - d0) / 20));
     const pts = Array.from({ length: n + 1 }, (_, k) => tdbS(...P.at(d0 + (d1 - d0) * k / n)).map(v => v.toFixed(0)).join(",")).join(" ");
-    return `<polyline points="${pts}" class="tdb-dark-band"/><polyline points="${pts}" class="tdb-dark-core"/><polyline points="${pts}" class="tdb-dark-mist"/>`; }).join("")).join("");
+    return `<polyline points="${pts}" class="tdb-dark-band"/><polyline points="${pts}" class="tdb-dark-core"/><polyline points="${pts}" class="tdb-dark-mist"/>`; }).join("")).join("")
+    // (tot el camí, per a quan la Marea negra ho enfosquix tot: només es veu amb la classe .all)
+    + tdb.paths.map(P => { const n = Math.max(2, Math.ceil(P.total / 20)), pts = Array.from({ length: n + 1 }, (_, k) => tdbS(...P.at(P.total * k / n)).map(v => v.toFixed(0)).join(",")).join(" ");
+      return `<polyline points="${pts}" class="tdb-dark-band tdb-dark-allband"/>`; }).join("")
+    // les taques de bioluminescència (s'encenen i s'apaguen)
+    + ((tdb.world.base || tdb.world).glows || []).map(([f, r], k) => { const P = tdb.paths[0], q = P.at(P.total * f), [gx, gy] = tdbS(...q), rs = Math.abs(tdbS(q[0] + r, q[1])[0] - gx) || r;
+      return `<g class="tdb-glow" id="tdb-glow-${k}" transform="translate(${gx.toFixed(0)} ${gy.toFixed(0)})"><circle r="${rs.toFixed(0)}" class="gl-halo"/>${Array.from({ length: 9 }, (_, j) => `<circle cx="${(Math.cos(j * 2.4) * rs * 0.6).toFixed(0)}" cy="${(Math.sin(j * 2.4) * rs * 0.35).toFixed(0)}" r="${3 + j % 3}" class="gl-dot" style="animation-delay:-${(j * 0.3).toFixed(1)}s"/>`).join("")}</g>`; }).join("");
   layer.innerHTML = `<defs><radialGradient id="tdb-lightg"><stop offset="0" stop-color="#000"/><stop offset="0.65" stop-color="#000"/><stop offset="1" stop-color="#fff"/></radialGradient>
     <mask id="tdb-darkmask" maskUnits="userSpaceOnUse" x="-4000" y="-4000" width="10000" height="10000"><rect x="-4000" y="-4000" width="10000" height="10000" fill="#fff"/><g id="tdb-lights"></g></mask></defs>
     <g mask="url(#tdb-darkmask)">${strips}</g>`;
@@ -331,8 +337,40 @@ function tdbDarkDraw() {
 const tdbSeesDark = t => !!t && !!TD_DEFENDERS[t.id]?.seesDark; // (el Catxalot amb el sonar, el Leviatan d'ombra)
 const tdbCanHit = (e, t) => tdbVisible(e) || (tdbSeesDark(t) && e.dark && tdbSeeable(e));
 // la llum: d'on ve i quant d'abast (en coordenades del mapa)
+// Món 2 (Bombolles): les fumaroles de la vora del camí trauen columnes de bombolles; la distracció que hi entra se'n
+// va amunt i sura parada uns segons (si li peguen, esclata: tdbDamage). Els caps no suren
+function tdbBubblesDraw() {
+  const B = (tdb.world.base || tdb.world).bubbles; if (!B || !tdb.paths?.length) return;
+  const P = tdb.paths[0], layer = $("tdb-lines");
+  tdb.vents = B.map(([d, per, on], k) => {
+    const [x, y] = P.at(d), [x2, y2] = P.at(Math.min(P.total, d + 6)), [sx, sy] = tdbS(x, y), [sx2, sy2] = tdbS(x2, y2), L = Math.hypot(sx2 - sx, sy2 - sy) || 1, nx = -(sy2 - sy) / L, ny = (sx2 - sx) / L;
+    const vx = sx + nx * 72, vy = sy + ny * 72; // la fumarola, a un costat del camí
+    const g = el("g", { class: "tdb-vent" }, layer);
+    g.innerHTML = `<path d="M${(vx - 26).toFixed(0)} ${(vy + 14).toFixed(0)} L${(vx - 10).toFixed(0)} ${(vy - 16).toFixed(0)} L${(vx + 10).toFixed(0)} ${(vy - 16).toFixed(0)} L${(vx + 26).toFixed(0)} ${(vy + 14).toFixed(0)} Z" fill="#2a2a30" stroke="#4a4a54" stroke-width="2"/>
+      <ellipse cx="${vx.toFixed(0)}" cy="${(vy - 16).toFixed(0)}" rx="10" ry="4" fill="#ff7a3a" opacity="0.7" class="vent-mouth"/>
+      <g class="vent-col" transform="translate(${sx.toFixed(0)} ${sy.toFixed(0)})"><ellipse rx="56" ry="32" fill="#bff4ff" opacity="0.3" stroke="#e6fbff" stroke-width="2" stroke-dasharray="4 6"/>${Array.from({ length: 16 }, (_, j) => `<circle cx="${((j * 37) % 90 - 45).toFixed(0)}" cy="${(-((j * 23) % 90)).toFixed(0)}" r="${5 + j % 5}" fill="#e6fbff" fill-opacity="0.15" stroke="#e6fbff" stroke-width="2" style="animation-delay:-${(j * 0.17).toFixed(2)}s"/>`).join("")}</g>`;
+    return { d, per, on, off: k * 1.7, el: g, x, y };
+  });
+}
+function tdbBubbles(dt) {
+  if (!tdb.vents) return;
+  for (const v of tdb.vents) {
+    const lit = ((tdb.time || 0) + v.off) % v.per < v.on; v.el.classList.toggle("on", lit);
+    if (!lit) continue;
+    for (const e of tdb.enemies) if (e.hp > 0 && !e.def.boss && !e.def.giant && !(e.floatT > 0) && !(e.floated ||= new Set()).has(v) && tdbP(e) === tdb.paths[0] && Math.abs(e.dist - v.d) < 40) {
+      e.floated.add(v); e.floatT = 2.6; e.stunT = Math.max(e.stunT, 2.6); e.el?.classList.add("floating"); }
+  }
+  for (const e of tdb.enemies) if (e.floatT > 0 && (e.floatT -= dt) <= 0) e.el?.classList.remove("floating");
+}
+// les taques de bioluminescència del món: [fracció, radi, cada, encesa, desfasament] → llum mentre estan enceses
+function tdbGlowsOn() {
+  const G = (tdb.world.base || tdb.world).glows; if (!G || !tdb.paths?.length) return [];
+  return G.map(([f, r, per, on, off], k) => { const lit = ((tdb.time || 0) + off) % per < on; document.getElementById(`tdb-glow-${k}`)?.classList.toggle("on", lit);
+    return lit ? [...tdb.paths[0].at(tdb.paths[0].total * f), r] : null; }).filter(Boolean);
+}
 function tdbLightsNow() {
-  const L = [];
+  const L = [...tdbGlowsOn()];
+  if (tdb.blackoutT > 0) return L; // l'Apagada: les llums de les criatures no fan res
   for (const t of Object.values(tdb.towers)) {
     const d = TD_DEFENDERS[t.id], li = d.light || (d.abyss && d.el2 === "llum" ? { r: 180 } : null);
     if (li?.walker) { if (t.w) L.push([t.w.x, t.w.y, li.r]); }
@@ -347,9 +385,13 @@ function tdbDarkUpdate(dt) {
   if (tdb.flashes?.length) { for (const f of tdb.flashes) f.t -= dt; tdb.flashes = tdb.flashes.filter(f => f.t > 0); }
   if (!tdb.dark) { for (const e of tdb.enemies) if (e.dark) { e.dark = false; e.el?.classList.remove("in-dark"); } return; }
   const L = tdbLightsNow();
+  // la Marea negra (mentre viu, tot el camí a fosques) i el Cuc de quitrà (foscor al seu voltant)
+  const all = tdb.enemies.some(o => o.hp > 0 && o.def.darkAll), tars = tdb.enemies.filter(o => o.hp > 0 && o.def.tar);
+  if (all !== !!tdb.darkAllOn) { tdb.darkAllOn = all; $("tdb-dark")?.classList.toggle("all", all); }
   for (const e of tdb.enemies) {
     const i = Math.max(0, tdb.paths.indexOf(tdbP(e))), [x, y] = tdbPos(e);
-    const dark = e.hp > 0 && (tdb.dark[i] || []).some(([a, b]) => e.dist >= a && e.dist <= b) && !L.some(([lx, ly, r]) => Math.hypot(x - lx, y - ly) <= r) && !(tdb.reefRays && tdbInRay(...tdbS(x, y)));
+    const inDark = all || (tdb.dark[i] || []).some(([a, b]) => e.dist >= a && e.dist <= b) || tars.some(o => Math.hypot(...tdbPos(o).map((v, k) => v - [x, y][k])) <= o.def.tar.radius);
+    const dark = e.hp > 0 && inDark && !L.some(([lx, ly, r]) => Math.hypot(x - lx, y - ly) <= r) && !(tdb.reefRays && tdbInRay(...tdbS(x, y)));
     if (dark !== !!e.dark) { e.dark = dark; e.el?.classList.toggle("in-dark", dark); }
   }
   const g = $("tdb-lights"); if (!g) return;
@@ -987,6 +1029,17 @@ function tdbDamage(e, amount, src = null, big = false, tick = 0) { // tick: sego
     if (e.flickT > 0) return;
     e.flickT = e.def.flicker.dur; e.el?.classList.add("flick");
   }
+  if (e.def.retry && !tick && Math.random() < e.def.retry.chance) { // el Paquet perdut: es retransmet un poc més avant
+    const [x0, y0] = tdbS(...tdbPos(e)); tdbFx("ring", x0, y0 - e.size * 0.4, "#7fd1ff", 34);
+    e.dist = Math.min(tdbP(e).total - 60, e.dist + e.def.retry.jump); e.el?.classList.remove("warped"); void e.el?.getBoundingClientRect(); e.el?.classList.add("warped");
+    tdbNumber(x0, y0 - e.size - 20, "↻", "#7fd1ff"); return;
+  }
+  if (e.floatT > 0 && !tick && amount > 0) { // surava dins d'una bombolla (món 2): esclata i fa mal al voltant
+    e.floatT = 0; e.stunT = 0; e.el?.classList.remove("floating");
+    const [x, y] = tdbPos(e), [sx, sy] = tdbS(x, y); tdbBurst("cavit", sx, sy - e.size * 0.6, 70, "#bff4ff");
+    for (const o of tdb.enemies) if (o !== e && o.hp > 0 && Math.hypot(...tdbPos(o).map((v, k) => v - [x, y][k])) <= 80) tdbDamage(o, amount * 0.4, src, false, 0.0001);
+    amount *= 1.3;
+  }
   if (e.shield > 0 && !tick) { // l'escut dels Reels (la closca del cranc) para el colp; el dany continu el travessa
     const [x, y] = tdbS(...tdbPos(e));
     if (--e.shield <= 0) { e.el?.querySelector(".tdb-shieldb")?.remove(); tdbNumber(x, y - e.size, "💔", "#ff9ad8", true); tdbFx("ring", x, y - e.size * 0.45, "#ff9ad8", 50); }
@@ -1287,6 +1340,8 @@ function tdbKill(e, byTower) {
   tdb.mana += (tdb.idle ? 0 : e.def.mana) + (byTower ? TD_DEFENDERS[byTower.id].manaOnKill || 0 : 0);
   tdb.saber += e.def.saber * TD_DIFFICULTY.saber * (1 + 0.1 * td.upgrades.saber + tdArtBonus("saber")) * (tdb.idle && tdb.wave > TD_IDLE.extAt ? TD_IDLE.lateSaber : 1);
   if (e.def.splitInto) for (const off of [-18, 18]) tdbSpawn(e.def.splitInto, Math.max(0, e.dist + off), false, tdbP(e));
+  if (e.def.blast) { const B = e.def.blast, [x, y] = tdbPos(e), [sx, sy] = tdbS(x, y); tdbBurst("cavit", sx, sy - 40, B.radius * 0.6, "#ffe27a"); tdbNumber(sx, sy - 120, "💥", "#ffe27a", true);
+    for (const o of tdb.enemies) if (o !== e && o.hp > 0 && Math.hypot(...tdbPos(o).map((v, k) => v - [x, y][k])) <= B.radius) o.boostT = B.dur; }
   if (e.mark) tdbMarkJump(e);
   if (e.def.boss) tdbBossDown(e.type);
 }
@@ -3111,6 +3166,8 @@ function tdbLoop(now) {
 }
 function tdbUpdate(dt) {
   tdb.time += dt;
+  if (tdb.blackoutT > 0 && (tdb.blackoutT -= dt) <= 0) $("tdb-svg")?.classList.remove("blackout");
+  tdbBubbles(dt);
   tdbDarkUpdate(dt);
   // coses que han de passar d'ací a un moment, en temps de joc (p. ej. els blocs de l'Stack Overflow quan arriben)
   if (tdb.later?.length) { const now = tdb.later.filter(l => l.at <= tdb.time); tdb.later = tdb.later.filter(l => l.at > tdb.time); now.forEach(l => l.fn()); }
@@ -3238,7 +3295,7 @@ function tdbUpdate(dt) {
     if (TD_DEFENDERS[t.id].role === "async") tdbPromLights(t);
     if (TD_DEFENDERS[t.id].role === "catch") tdbTryCatch(t, dt);
     if (TD_DEFENDERS[t.id].role === "crowd") t.svg?.style.setProperty("--crowd", Math.min(1, tdb.enemies.length / 25).toFixed(2));
-    t.cd -= dt;
+    t.cd -= dt * (t.lagT > 0 ? t.lagMult : 1); if (t.lagT > 0) t.lagT -= dt; // (el «lag» del Router caigut)
     if (t.cd <= 0 && tdbFire(t)) t.cd = 1 / t.stats.rate;
     else if (t.cd < 0) t.cd = 0;
   }
@@ -3290,6 +3347,8 @@ function tdbSpeedMult(e) {
   const cur = tdbCurrentAt(e);
   if (cur) k *= d.drift ? Math.max(0.25, 1 + (cur - 1) * d.drift.mult) : cur; // la bossa de plàstic, el doble
   if (e.oilT > 0) k *= tdEnemy("tacaoli").oil.mult;
+  if (e.boostT > 0) k *= tdEnemy("bombona").blast.mult; // l'esclat de la Bombona
+  if (d.darkRush && e.dark) k *= d.darkRush; // el Senyal fantasma, a les fosques
   if (tdb.rumors?.length && !d.rumor) { // el Rumor (l'escarabat piloter): les del voltant van més de pressa
     const [x, y] = tdbPos(e);
     for (const r of tdb.rumors) if (r.hp > 0 && !r.convertT && Math.hypot(...tdbPos(r).map((v, i) => v - [x, y][i])) <= r.def.rumor.radius) { k *= r.def.rumor.mult; break; }
@@ -3335,6 +3394,37 @@ function tdbEnemyAbility(e, dt) {
     e.netT = (e.netT || 0) + dt;
     if (e.netT >= d.net.every) { e.netT = 0; const t = near(d.net.radius).sort((a, b) => a[1] - b[1])[0]?.[0];
       if (t) { t.sleepT = Math.max(t.sleepT, d.net.dur); t.netT = d.net.dur; t.el.classList.add("netted"); setTimeout(() => t.el?.classList.remove("netted"), d.net.dur * 1000); } }
+  }
+  if (e.boostT > 0) e.boostT -= dt;
+  if (d.lag) { // el Router caigut: «lag», les criatures de prop disparen a la meitat de ritme
+    e.lagE = (e.lagE || 0) + dt;
+    if (e.lagE >= d.lag.every) { e.lagE = 0; const [sx, sy] = tdbS(...tdbPos(e)); tdbFx("ring", sx, sy - e.size * 0.3, "#7fd1ff", d.lag.radius);
+      for (const [t] of near(d.lag.radius)) { t.lagT = d.lag.dur; t.lagMult = d.lag.mult; t.el?.classList.add("lagged"); setTimeout(() => t.el?.classList.remove("lagged"), d.lag.dur * 1000); } }
+  }
+  if (d.bubbleShield) { // la Fumarola del Silenci: embolica les del voltant en una bombolla que para un colp
+    e.bsT = (e.bsT || 0) + dt;
+    if (e.bsT >= d.bubbleShield.every) { e.bsT = 0; const [x, y] = tdbPos(e);
+      tdb.enemies.filter(o => o !== e && o.hp > 0 && !(o.shield > 0) && Math.hypot(...tdbPos(o).map((v, k) => v - [x, y][k])) <= d.bubbleShield.radius).slice(0, d.bubbleShield.n).forEach(o => {
+        o.shield = 1; const s2 = o.size; o.el?.insertAdjacentHTML("beforeend", `<g class="tdb-shieldb bubble"><ellipse cy="${(-s2 * 0.45).toFixed(1)}" rx="${(s2 * 0.6).toFixed(1)}" ry="${(s2 * 0.6).toFixed(1)}" fill="#bff4ff" opacity="0.18" stroke="#e6fbff" stroke-width="3"/><circle cx="${(-s2 * 0.2).toFixed(1)}" cy="${(-s2 * 0.75).toFixed(1)}" r="${(s2 * 0.08).toFixed(1)}" fill="#fff" opacity="0.8"/></g>`); }); }
+  }
+  if (d.healPct) { // l'Illa de plàstic: les del voltant recuperen vida
+    const [x, y] = tdbPos(e);
+    for (const o of tdb.enemies) if (o !== e && o.hp > 0 && !o.convertT && Math.hypot(...tdbPos(o).map((v, k) => v - [x, y][k])) < d.healPct.radius) o.hp = Math.min(o.maxHp, o.hp + o.maxHp * d.healPct.pct * dt);
+  }
+  if (d.blackout) { // l'Apagada: apaga les llums de les criatures uns segons
+    e.boT = (e.boT || 0) + dt;
+    if (e.boT >= d.blackout.every) { e.boT = 0; tdb.blackoutT = d.blackout.dur; $("tdb-svg")?.classList.add("blackout"); const [sx, sy] = tdbS(...tdbPos(e)); tdbNumber(sx, sy - e.size - 30, "💡✖", "#ffe27a", true); }
+  }
+  if (d.lure || d.ink) { // el Rap (l'esquer) i el Calamar (petroli): criatures que no disparen uns segons
+    const A = d.lure || d.ink, key = d.lure ? "lureT" : "inkT";
+    e[key] = (e[key] || 0) + dt;
+    if (e[key] >= A.every) { e[key] = 0; const [ex, ey] = tdbS(...tdbPos(e));
+      for (const [t] of near(A.radius).sort((a, b) => a[1] - b[1]).slice(0, A.n || 1)) {
+        t.sleepT = Math.max(t.sleepT, A.dur); const cls = d.lure ? "lured" : "inked"; t.el?.classList.add(cls); setTimeout(() => t.el?.classList.remove(cls), A.dur * 1000);
+        const [tx, ty] = tdbS(...tdb.world.slots[t.slot]), g = el("g", { class: d.lure ? "tdb-lure" : "tdb-ink" }, $("tdb-fx"));
+        g.innerHTML = d.lure ? `<path d="M${ex} ${ey - e.size * 0.8} Q${(ex + tx) / 2} ${Math.min(ey, ty) - 120} ${tx} ${ty - 50}" stroke="#ffe27a" stroke-width="2" stroke-dasharray="3 7" fill="none"/><circle cx="${tx}" cy="${ty - 50}" r="16" fill="#ffe27a" opacity="0.5"/>`
+          : `<path d="M${ex} ${ey - e.size * 0.5} Q${(ex + tx) / 2} ${Math.min(ey, ty) - 100} ${tx} ${ty - 40}" stroke="#14100a" stroke-width="10" fill="none" stroke-linecap="round" opacity="0.8"/><circle cx="${tx}" cy="${ty - 40}" r="34" fill="#14100a" opacity="0.75"/>`;
+        setTimeout(() => g.remove(), 900); } }
   }
   if (d.heal) {
     const [x, y] = tdbPos(e);
