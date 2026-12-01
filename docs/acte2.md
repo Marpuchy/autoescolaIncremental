@@ -173,7 +173,7 @@ Estació, èpiques, llegendàries i mítiques (triades per l'usuari, 1/12):
 - **Pop de Taylor** (`poptaylor`, alg, llegendària, aigua; aspecte de medusa): `taylor`: cada tentacle (`.arm`, s'encén) llança
   una ona de so (`p.wave`) a una distracció nova que esclata en zona (r 70, ×0,7); amb 8 termes, crítica ×4.
 - **Leviatan del límit** (`leviatan`, alg, mítica, ombra (foscor abissal: sempre ×2, per això dmg 12); nada sempre fent el ∞: traç amb `stroke-dashoffset`, cap i 8 escates
-  `.sc0–7` amb `animateMotion`; dispara les escates d'una en una i, sense, esclata ×2 (r 150) i tornen a créixer en 2,5 s; `d.scales`): `limit` (`tdbLimitField`): dins de l'abast, velocitat
+  `.sc0–7` amb `animateMotion`; dispara les escates d'una en una i, sense, gran esclat ×1,3 (r 260, es veu la zona sencera) i tornen a créixer en 2,5 s; `d.scales`): `limit` (`tdbLimitField`): dins de l'abast, velocitat
   1/(1+0,5·t) (com a molt −90 %); amb 5 s, «lim → 0»: ×2,5 de mal (`vuln` 1,5).
 - **Cranc try/catch** (`cranctry`, prg, èpica, arcà): `catch` (`tdbTryCatch`): cada 14 s torna 600 enrere la que està a
   menys de 160 del cristall (no caps).

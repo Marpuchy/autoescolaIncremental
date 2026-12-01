@@ -951,8 +951,9 @@ function tdbBurst(kind, x, y, r, color) {
   g.style.setProperty("--r", r);
   g.innerHTML = {
     // el Leviatan: un ∞ de foscor que s'eixampla i les huit escates que ixen disparades cap a fora
-    inf: `<circle r="${r}" fill="#2a1a5a" opacity="0.35" class="bz-flash"/><path class="bz-inf" d="M0 0 C-${r * 0.3} -${r * 0.4} -${r * 0.8} -${r * 0.4} -${r * 0.8} 0 C-${r * 0.8} ${r * 0.4} -${r * 0.3} ${r * 0.4} 0 0 C${r * 0.3} -${r * 0.4} ${r * 0.8} -${r * 0.4} ${r * 0.8} 0 C${r * 0.8} ${r * 0.4} ${r * 0.3} ${r * 0.4} 0 0" fill="none" stroke="${color}" stroke-width="8"/>` +
-      n(8, (i, a) => `<g style="--dx:${(Math.cos(a) * r).toFixed(0)}px;--dy:${(Math.sin(a) * r).toFixed(0)}px" class="bz-shard"><path transform="rotate(${(a * 180 / Math.PI).toFixed(0)})" d="M-7 -9 L9 0 L-7 9 Z" fill="#c58cff" stroke="#fff" stroke-width="1.2"/></g>`),
+    inf: `<circle r="${r}" fill="#1a0e3a" opacity="0.45" class="bz-zone"/><circle r="${r}" fill="none" stroke="#c58cff" stroke-width="10" class="bz-edge"/><circle r="${r}" fill="none" stroke="#fff" stroke-width="3" class="bz-edge"/>
+      <circle r="${r}" fill="#2a1a5a" opacity="0.35" class="bz-flash"/><path class="bz-inf" d="M0 0 C-${r * 0.3} -${r * 0.4} -${r * 0.8} -${r * 0.4} -${r * 0.8} 0 C-${r * 0.8} ${r * 0.4} -${r * 0.3} ${r * 0.4} 0 0 C${r * 0.3} -${r * 0.4} ${r * 0.8} -${r * 0.4} ${r * 0.8} 0 C${r * 0.8} ${r * 0.4} ${r * 0.3} ${r * 0.4} 0 0" fill="none" stroke="${color}" stroke-width="8"/>` +
+      n(8, (i, a) => `<g style="--dx:${(Math.cos(a) * r).toFixed(0)}px;--dy:${(Math.sin(a) * r).toFixed(0)}px" class="bz-shard"><path transform="rotate(${(a * 180 / Math.PI).toFixed(0)}) scale(2)" d="M-7 -9 L9 0 L-7 9 Z" fill="#c58cff" stroke="#fff" stroke-width="1.2"/></g>`),
     // la Balena: un brollador de bits que puja i cau, i una ona de dades
     data: `<circle r="${r}" fill="none" stroke="${color}" stroke-width="5" class="bz-wave"/>` + n(14, (i, a) => `<text class="bz-bit" style="--dx:${(Math.cos(a) * r * 0.8).toFixed(0)}px;--dy:${(Math.sin(a) * r * 0.5 - 40).toFixed(0)}px;animation-delay:${(i * 0.03).toFixed(2)}s" font-size="22" font-weight="800" fill="${color}" text-anchor="middle">${i % 2}</text>`),
     // el Bernat: la brossa ix volant de la paperera (boles de paper) amb el símbol de reciclar que gira
@@ -969,7 +970,7 @@ function tdbBurst(kind, x, y, r, color) {
     // el Pop de Taylor (crítica): la Σ gegant que es forma i esclata en anells
     sigma: `<text class="bz-sig" font-size="${(r * 0.9).toFixed(0)}" font-weight="900" fill="${color}" text-anchor="middle" dy="0.35em">Σ</text>` + [0.5, 0.8, 1].map((k, i) => `<circle r="${(r * k).toFixed(0)}" fill="none" stroke="${color}" stroke-width="3" class="bz-wave" style="animation-delay:${i * 0.08}s"/>`).join(""),
   }[kind];
-  setTimeout(() => g.remove(), 1000);
+  setTimeout(() => g.remove(), kind === "inf" ? 1300 : 1000);
 }
 // Balena big data: amb prou dades, un bolcat que colpeja totes les distraccions del mapa
 function tdbData(b) {
@@ -1252,7 +1253,7 @@ function tdbFire0(t) {
     if (t.scRegrow > 0) return false;
     t.sc = t.sc ?? S.n;
     if (t.sc <= 0) {
-      const [x, y] = tdbTPos(t); tdbBurst("inf", ...tdbS(x, y - 50), S.radius, "#8e7dff"); tdbNumber(...tdbS(x, y - 140), "∞ esclat!", TD_GLOW.alg, true);
+      const [x, y] = tdbTPos(t), k = tdbS(x + 1, y)[0] - tdbS(x, y)[0]; tdbBurst("inf", ...tdbS(x, y - 50), S.radius * k, "#8e7dff"); // (en unitats de pantalla: es veu fins on arriba) tdbNumber(...tdbS(x, y - 140), "∞ esclat!", TD_GLOW.alg, true);
       for (const e of tdb.enemies) if (e.hp > 0 && Math.hypot(...tdbPos(e).map((v, i) => v - [x, y][i])) <= S.radius) tdbDamage(e, t.stats.dmg * S.blast, t, true);
       t.sc = S.n; t.scRegrow = S.regrow; t.svg?.querySelectorAll(".sc").forEach(g => { g.classList.remove("gone"); g.classList.add("regrow"); });
       setTimeout(() => t.svg?.querySelectorAll(".sc").forEach(g => g.classList.remove("regrow")), S.regrow * 1000);

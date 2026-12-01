@@ -1893,3 +1893,9 @@ body.tdb-away .tdb-slide, body.tdb-away .tdb-wind, body.tdb-away .tdb-grass { an
 .tdb-windprev polyline { animation: tdb-windprev 1.2s linear infinite; }
 @keyframes tdb-windprev { to { stroke-dashoffset: 24; } }
 @media (prefers-reduced-motion: reduce) { .tdb-windprev polyline { animation: none; } }
+/* Leviatan: la zona de l'esclat es veu sencera (s'enfosquix i la vora arriba fins on fa mal) */
+.tdb-burst .bz-zone { animation: bz-zone 1.2s ease-out forwards; transform-box: fill-box; transform-origin: center; }
+@keyframes bz-zone { from { transform: scale(0.1); opacity: 0.6; } 35% { transform: scale(1); opacity: 0.5; } to { transform: scale(1); opacity: 0; } }
+.tdb-burst .bz-edge { animation: bz-edge 1.2s cubic-bezier(.2, .8, .3, 1) forwards; transform-box: fill-box; transform-origin: center; }
+@keyframes bz-edge { from { transform: scale(0.1); opacity: 1; } 35% { transform: scale(1); opacity: 1; } to { transform: scale(1.04); opacity: 0; } }
+.tdb-burst.inf .bz-inf { stroke-width: 14; }
