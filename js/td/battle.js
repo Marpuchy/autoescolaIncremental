@@ -1732,10 +1732,12 @@ function tdbClearMarine(t) {
   if (t.zone) { t.zone.life = 0; t.zone.el.remove(); t.zone = null; }
   t.tape?.el?.remove(); t.tape = null;
 }
-// el transecte anota (marca) tota distracció que creua la cinta
+// el transecte anota (marca) tota distracció que creua la cinta, i la cinta l'entrebanca (la frena mentre la creua)
 function tdbTapes() {
-  for (const t of Object.values(tdb.towers)) if (t.tape) for (const e of tdb.enemies)
-    if (e.hp > 0 && !e.mark && tdbLineDist(t.tape, ...tdbPos(e)) <= t.tape.half) tdbMark(e, TD_DEFENDERS[t.id].transect.mark * Math.min(1.5, t.stats.ability));
+  for (const t of Object.values(tdb.towers)) if (t.tape) { const T = TD_DEFENDERS[t.id].transect;
+    for (const e of tdb.enemies) if (e.hp > 0 && tdbLineDist(t.tape, ...tdbPos(e)) <= t.tape.half) {
+      tdbSlow(e, T.slow, T.slowDur);
+      if (!e.mark) tdbMark(e, T.mark * Math.min(1.5, t.stats.ability)); } }
 }
 function tdbPlaceLine(t) {
   const L = TD_DEFENDERS.contrafoc.line;

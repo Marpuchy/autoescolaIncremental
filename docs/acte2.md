@@ -162,7 +162,7 @@ Cúpula de kelp (`abf`):
 - **Repoblació de posidònia** (`posidonia`, mnt, rar, natura): llança olives de mar; on cauen brota una mata (zona
   `posidonia`, fins a 3 per criatura) que fueteja el que hi passa. Bot 119 % (de zona: inflat).
 - **Boia del transecte** (`boiatransecte`, pin, comú, físic): estén una cinta mètrica a través del camí (`tdbPlaceMarine`,
-  el primer creuament com el Contrafoc); qui la creua queda marcat (+20 % de mal de tots, `tdbTapes` → `tdbMark`). Tira
+  el primer creuament com el Contrafoc); qui la creua va a la meitat de velocitat (0,8 s) i queda marcat (+20 % de mal de tots, `tdbTapes` → `tdbMark`). Tira
   flotadors. Bot 52 % + la marca.
 - **Banc de peixos** (`bancpeixos`, fau, rar, natura): +8 % de mal per distracció viva al mapa (fins a +250 %); la bola
   gira i s'infla (`--crowd`). Bot 63 % amb 14 (puja a les onades plenes).
