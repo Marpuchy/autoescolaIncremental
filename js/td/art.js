@@ -1733,3 +1733,47 @@ function osForm(p) {
     proj: D(0, 0), throw: p <= 1 ? { l: [82, 66] } : { c: [58, 80] } };
 }
 TD_MH_FORMS.os = [0, 1, 2, 3, 4].map(osForm);
+
+// ---- Àguila imperial a l'Abisme: d'àguila xopa a Àguila de mar (la rajada que es diu així; fases 0–4). A la 0 i la 1 és
+// l'àguila de sempre posada a la roca amb les ales plegades (grisa i xopa; després amb aletes a les puntes); de la 2 en
+// avant ja és una rajada que nada: el bec es fa el morro de la rajada, les ales són aletes llargues que baten, cua de
+// fuet; a la 3 i la 4, taques de llum i, a la 4, banyes de manta i la punta de la cua encesa. Del gris al lila
+const AG_E = ["#a8a090", "#7ac8c0", "#8a9cff", "#a07cff", "#b48cff"], AG_F = ["#1c1812", "#12201e", "#141838", "#1a0e40", "#140838"];
+function agEagle(p) { // l'àguila de la fase 0–1, a partir del dibuix original: recolorida, posada, xopa
+  const map = p === 0 ? { [TD_GLOW.gold]: "#a8a090", "#ffd27a": "#c8c0a8", "#ffc23f": "#b0a888", "#c8963a": "#8a8270", "#e8c060": "#a8a090", "#a87a30": "#7a7466", [GB]: "#6a6458", [GMH]: AB_GREY, "#8a5a28": "#5a564c", "#4a2e14": "#2e2a24" }
+    : { [TD_GLOW.gold]: "#7ac8c0", "#ffd27a": "#bfeee8", "#ffc23f": "#8fd8d0", "#c8963a": "#5aa8a0", "#e8c060": "#7ac8c0", "#a87a30": "#4f8a88", [GB]: "#4f7a70", [GMH]: "#4fd8c8", "#8a5a28": "#3a6a66", "#4a2e14": "#1e3a38" };
+  let svg = TD_ART.aguila.svg;
+  for (const [a, b] of Object.entries(map)) svg = svg.split(a).join(b);
+  svg = svg.replace('<g class="fly">', '<g class="fly landed">').replace(/<g class="sparks">[\s\S]*$/, "");
+  const extra = p === 0 ? tube("M30 60 l0 6 M44 64 l0 5 M70 62 l0 6", "#8fb8c8", 1.2, 'opacity="0.7"')
+    : `${tube("M98 2 C104 6 106 12 102 16 M102 6 C108 10 110 16 106 20", "#4fd8c8", 1.6)}${abBarnacle(46, 104, 2.4)}${abKelp(84, 22, "#4f9a88", 0.3)}`;
+  return svg + extra + (p ? abBubbles("#c8e8f0") : "");
+}
+const agSpine = p => `<path d="M-12 0 Q-2 -5 12 0 Q-2 5 -12 0 Z" fill="${p >= 3 ? "#eafdff" : "#dfe4ff"}" stroke="${AG_E[p]}" stroke-width="1.4"/>${p >= 4 ? `<circle r="7" fill="${AB_CYAN}" opacity="0.3"/>` : ""}<path d="M-11 0 H12" stroke="${p >= 3 ? AB_VIO : "#5a6aa8"}" stroke-width="1.2"/>`;
+function agRay(p) {
+  const E = AG_E[p], F = AG_F[p], spots = p >= 3 ? (p >= 4 ? AB_CYAN : "#c8b8ff") : null;
+  const dots = (pts, r) => spots ? pts.map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${i % 2 && p >= 4 ? AB_VIO : spots}" opacity="0.9"/>`).join("") : "";
+  const far = `<g class="wing wfar"><path d="M56 50 C62 38 76 26 100 14 C96 28 88 42 76 54 Z" fill="${F}" stroke="${E}" stroke-width="1.6" stroke-linejoin="round" opacity="0.85"/>
+    <g class="ar"><path d="M100 14 L106 9" stroke="${E}" stroke-width="2.4" stroke-linecap="round"/></g></g>`;
+  const near = `<g class="wing wnear"><path d="M46 54 C52 40 66 22 98 4 C94 22 84 42 72 58 Z" fill="${F}" stroke="${E}" stroke-width="2.2" stroke-linejoin="round"/>
+    ${tube("M56 50 C64 40 76 28 92 14 M60 54 C68 44 78 34 90 24", E, 0.8, 'opacity="0.45"')}${dots([[66, 38], [76, 30], [62, 48], [84, 24]], 2)}
+    <g class="al"><path d="M98 4 L104 -1" stroke="${E}" stroke-width="2.4" stroke-linecap="round"/></g></g>`;
+  const tailEnd = p >= 4 ? `<circle cx="120" cy="66" r="3" fill="${AB_CYAN}"/><circle cx="120" cy="66" r="6" fill="${AB_CYAN}" opacity="0.3"/>` : "";
+  const horns = p >= 4 ? tube("M16 50 C10 44 10 40 14 38 M16 58 C10 62 10 66 14 68", AB_VIO, 2) : "";
+  return `<g class="fly"><ellipse class="fly-shadow" cx="60" cy="108" rx="34" ry="5" fill="#000" opacity="0.3"/><g class="soar"><g class="b">
+    ${far}
+    ${tube("M90 58 C100 60 108 62 120 66", E, 1.8)}${tailEnd}
+    <path d="M22 54 C26 46 40 44 56 46 C70 47 84 50 92 57 C84 63 70 66 56 66 C40 67 26 62 22 54 Z" fill="${F}" stroke="${E}" stroke-width="2"/>
+    ${p >= 3 ? `<path d="M30 54 C40 50 60 50 82 56" fill="none" stroke="${AB_CYAN}" stroke-width="1" opacity="0.6" class="ph-veins"/>` : ""}${dots([[40, 56], [52, 52], [64, 58], [74, 54]], 1.8)}
+    <path d="M22 54 C16 52 9 53 7 56 C9 59 16 60 22 58 Z" fill="${p >= 3 ? "#2a1a5a" : "#24305a"}" stroke="${E}" stroke-width="1.4"/>${horns}
+    <circle cx="27" cy="51.5" r="2.2" fill="${p >= 3 ? AB_CYAN : "#dfe4ff"}"/><circle cx="27" cy="51.5" r="1" fill="#000"/>
+    ${near}${core(56, 58, p >= 3 ? AB_CYAN : E, 1.6)}</g></g></g>
+    ${p >= 3 ? `<g class="ph-motes">${[[14, 30], [106, 40], [22, 88], [100, 92]].map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="1.8" fill="${i % 2 ? AB_VIO : AB_CYAN}" style="animation-delay:-${i * 0.6}s"/>`).join("")}</g>` : abBubbles("#c8d0ff")}`;
+}
+function agForm(p) {
+  if (p <= 1) return { cls: `ph${p}`, svg: agEagle(p), proj: agSpine(p).replace(/#dfe4ff/g, p ? "#bfeee8" : "#c8c0a8"), throw: TD_ART.aguila.throw };
+  const base = p >= 3 ? `<g class="ph-vortex"><ellipse cx="60" cy="108" rx="${34 + p * 3}" ry="8" fill="#1a0e3a" opacity="0.55"/><ellipse cx="60" cy="108" rx="${34 + p * 3}" ry="8" fill="none" stroke="${AB_VIO}" stroke-width="1.6" stroke-dasharray="10 6" class="ph-vd"/></g>` : runeBase(AG_E[p]);
+  const rock = `<path d="M40 108 Q42 96 52 93 Q64 90 74 95 Q82 100 80 108 Z" fill="${p >= 3 ? "#1a0e3a" : "#1c2238"}" stroke="${p >= 3 ? "#7a4bff" : AG_E[p]}" stroke-width="2"/>${p >= 3 ? abCoral(70, 96, AB_VIO, 0.5) : abBarnacle(50, 96, 2.4)}`;
+  return { cls: `ph${p}`, svg: base + rock + agRay(p), proj: agSpine(p), throw: { l: [104, -1], r: [106, 9] } };
+}
+TD_MH_FORMS.aguila = [0, 1, 2, 3, 4].map(agForm);

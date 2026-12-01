@@ -77,6 +77,14 @@ const TD_MH_ABYSS = {
       "Potenciada: ja quasi és un tardígrad, translúcid i lila, de huit potes, i el cau brilla. Torna el grunyit, ja del lila de l'Abisme: les del voltant reculen, es queden parades i reben un poc de mal.",
       "Fusionada amb l'Abisme: un ós d'aigua gegant, el tardígrad que aguanta fins a les fosses, amb llums pel cos i un cau de cristalls. Físic i ombra: cada 12 mossos, criptobiosi: s'arrebossa en una bola de cutícula i rodola pel camí cap a l'entrada, apartant i fent mal a tot el que troba." ],
     phase4: { walker: { speed: 190, reach: 600, rest: 1.6, bite: 0.45, radius: 80, poison: { dps: 0.6, dur: 3 } }, special: { every: 12, type: "growl", push: 140, stun: 0.6, radius: 200, abyss: true, roll: { len: 520, speed: 360, push: 90, stun: 0.5, mult: 2 } } } },
+  aguila: { el2: "ombra", name: "Àguila de mar",
+    desc: [
+      "Ha arribat a l'Abisme xopa: amb les plomes mullades no pot volar i es queda a la roca amb les ales plegades. Només llança una ploma des d'allí, com qualsevol criatura comuna.",
+      "S'hi acostuma: les puntes de les ales es tornen aletes, a la roca hi ha percebes i algues i el plomatge agafa el color de l'aigua. Fa més mal, però encara no s'enlaira.",
+      "Desperta: ja és una rajada, l'àguila de mar: el bec s'ha fet morro, les ales són aletes llargues i té cua de fuet. Torna a nadar fent voltes damunt de la distracció més avançada, marcant les del voltant (+35 %) i frenant-les. Encara no recorda el xiscle.",
+      "Potenciada: lila, amb taques de llum a les aletes. Torna el xiscle, ja del lila de l'Abisme: les marcades es queden quietes i reben un poc de mal.",
+      "Fusionada amb l'Abisme: una manta gegant de taques que brillen, amb banyes i la punta de la cua encesa. Físic i ombra: cada 10 atacs, l'ombra de la manta passa per tot el camí cap a l'entrada; les que tapa es queden quietes, reben mal i queden marcades." ],
+    phase4: { sky: { mark: 0.45, slow: 0.3, radius: 1.4 }, special: { every: 10, type: "screech", dur: 1.4, abyss: true, shade: { len: 900, speed: 520, stun: 1.4, mult: 1.6 } } } },
   xarxa: { el2: "llum", name: "Tapís de les fosses",
     desc: [
       "Ha arribat a l'Abisme pansida: els tres bolets s'han ajupit, els barrets han caigut i la xarxa de fongs s'ha trencat. Només llança una espora apagada, com qualsevol criatura comuna.",

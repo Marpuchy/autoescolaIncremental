@@ -146,7 +146,11 @@ Cada món porta un enemic nou temàtic i un cap amb nom amb habilitat pròpia (a
   Ós de la mel → **Ós d'aigua** (tardígrad, `osForm(p)`/`tardOso`: el cos es fa de segments, 4 → 6 → 8 potes amb urpes, el
   morro es fa tub; cau → gruta amb cristalls; el2 `ombra`; la 3, grunyit lila amb un poc de mal; la 4, **criptobiosi**
   `tdbTunRoll`: una bola que rodola pel camí cap a l'entrada (front amb `roll`), aparta, para i fa mal ×2 a cada una).
-  Falten les altres 7 Matrícules (Alba: aguila, brigada; Marc: turing, matriu, vm, sumatori, spaghetti).
+  Àguila imperial → **Àguila de mar** (`agForm(p)`: a la 0–1, l'àguila original recolorida i posada; de la 2 en avant una
+  rajada `agRay` amb aletes que baten; el2 `ombra`; marca +45 %; la 3, xiscle lila amb un poc de mal; la 4, **ombra de la
+  manta** `tdbShade`: una ombra (front amb `roll.mark`) que passa pel camí des de davant de la més avançada fins a
+  l'entrada; les que tapa, parades 1,4 s, mal ×1,6 i marcades).
+  Falten les altres 6 Matrícules (Alba: brigada; Marc: turing, matriu, vm, sumatori, spaghetti).
 - **Proves** (no `cloudProd()`): al grimori de l'Abisme surten totes les Matrícules de la sala base; a la fitxa hi ha un
   triador de fase 0–4 (`tdA2TestLvl`, només en memòria) i «Endur-me-la» per canviar la que t'has endut.
   (`t.wounded`), dessaturada. Sense criatures de l'Abisme encara: és l'única que es pot posar.

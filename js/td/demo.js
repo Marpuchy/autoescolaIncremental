@@ -82,7 +82,7 @@ const TD_DEMO_SCENES = {
   vm:        { view: [200, 150, 720, 500], path: TD_DEMO_ROAD, slots: [[380, 330]], spawn: [["notificacio", "notificacio", "notificacio", "procrastinacio", "notificacio"], 3], gap: 0.35 },
   sumatori:  { view: [600, 150, 760, 540], path: TD_DEMO_ROAD, slots: [[1000, 340]], spawn: [["procrastinacio", "procrastinacio", "notificacio"], 3.4], gap: 0.9 },
   brigada:   { view: [120, 120, 1100, 760], path: TD_DEMO_ROAD, slots: [[640, 320]], spawn: [["notificacio", "notificacio", "procrastinacio", "notificacio", "notificacio"], 3], gap: 0.5 },
-  aguila:    { view: [200, 130, 800, 560], path: TD_DEMO_ROAD, slots: [[440, 320], [700, 320]], allies: ["pi"], spawn: [["procrastinacio", "notificacio", "notificacio", "procrastinacio"], 3.4], gap: 0.6 },
+  aguila:    { view: [220, 60, 1180, 843], path: TD_DEMO_ROAD, slots: [[440, 320], [700, 320]], allies: ["pi"], spawn: [["procrastinacio", "notificacio", "notificacio", "procrastinacio"], 3.4], gap: 0.6 },
   xarxa:     { view: [300, 130, 900, 620], path: TD_DEMO_ROAD, slots: [[640, 320], [400, 320], [880, 320]], allies: ["pi", "prismatics"], spawn: [["notificacio", "notificacio", "notificacio", "procrastinacio"], 3], gap: 0.5 },
   microreserva: { path: TD_DEMO_ROAD, slots: [[640, 320]], spawn: [["notificacio", "notificacio", "notificacio"], 3], gap: 0.6 },
 };
