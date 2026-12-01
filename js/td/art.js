@@ -1822,3 +1822,94 @@ function brForm(p) {
     <g class="al flicker">${S(...at)}</g>`, proj: S(0, 0), throw: { l: at } };
 }
 TD_MH_FORMS.brigada = [0, 1, 2, 3, 4].map(brForm);
+
+// ---- Les Matrícules de Marc a l'Abisme ----
+const abBase = p => p >= 3 ? `<g class="ph-vortex"><ellipse cx="60" cy="108" rx="${32 + p * 3}" ry="8" fill="#1a0e3a" opacity="0.55"/><ellipse cx="60" cy="108" rx="${32 + p * 3}" ry="8" fill="none" stroke="${AB_VIO}" stroke-width="1.6" stroke-dasharray="10 6" class="ph-vd"/></g>` : runeBase([AB_GREY, "#6ab8c8", "#8a8cff"][p]);
+const abMotes = (pts = [[14, 40], [104, 46], [20, 84], [102, 80]]) => `<g class="ph-motes">${pts.map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="1.8" fill="${i % 2 ? AB_VIO : AB_CYAN}" style="animation-delay:-${i * 0.6}s"/>`).join("")}</g>`;
+const PH_E = ["#a8a090", "#6ac8c8", "#8a8cff", "#a07cff", "#b48cff"];
+// Màquina de Turing → Nàutil de Turing: la cinta s'enrotlla de fase en fase fins a ser la closca d'un nàutil, amb un 0 o
+// un 1 a cada cambra; el capçal es fa tentacles. Llança el 0 i l'1 (a la 0 i la 1, només el 0)
+function tuSpiral(cx, cy, R, turns, c, w, cells) {
+  const r0 = 3.2, T = turns * Math.PI * 2, b = Math.log(R / r0) / T, pt = th => [cx + r0 * Math.exp(b * th) * Math.cos(th + Math.PI), cy + r0 * Math.exp(b * th) * Math.sin(th + Math.PI) * 0.92];
+  const pts = Array.from({ length: 80 }, (_, i) => pt(T * i / 79));
+  const path = "M" + pts.map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join(" L");
+  let septa = "", glyphs = "";
+  if (cells) for (let k = 0; k < cells; k++) { const th = T - k * 0.62, [x1, y1] = pt(th), [x0, y0] = pt(th - Math.PI * 2 > 0 ? th - Math.PI * 2 : 0), [mx, my] = pt(th - 0.31), [ix, iy] = pt(Math.max(0, th - 0.31 - Math.PI * 2));
+    if (th < 0.6) break;
+    septa += `M${x0.toFixed(1)} ${y0.toFixed(1)} L${x1.toFixed(1)} ${y1.toFixed(1)} `;
+    if (th > Math.PI * 1.6) glyphs += `<text x="${((mx + ix) / 2).toFixed(1)}" y="${((my + iy) / 2 + 3).toFixed(1)}" font-size="${Math.min(9, 3 + R * 0.12).toFixed(1)}" font-weight="800" text-anchor="middle" font-family="ui-monospace, monospace" fill="${k % 3 ? "#fff" : AB_CYAN}">${"0110101101"[k % 10]}</text>`; }
+  return `<path d="${path} Z" fill="#0c0820" opacity="0.6"/>${tube(path, c, w)}${septa ? tube(septa, c, 1.1, 'opacity="0.8"') : ""}${glyphs}`;
+}
+function tuForm(p) {
+  const E = PH_E[p], G0 = p >= 3 ? AB_CYAN : p ? "#9fe8f0" : "#c8c0a8", G1 = p >= 3 ? AB_VIO : p ? "#c8a0ff" : "#a8a090";
+  let body = "";
+  if (p <= 1) {
+    body = `<g transform="rotate(${p ? 0 : -8} 60 100)"><rect x="38" y="66" width="44" height="34" rx="5" fill="${p ? "#10202a" : "#1a1612"}"/>${tube("M38 66 H82 V100 H38 Z", E, 3)}
+      <g transform="translate(52 84)">${tube("M0 0 m-7 0 a7 7 0 1 0 14 0 a7 7 0 1 0 -14 0 M0 -10 V-7 M0 7 V10 M-10 0 H-7 M7 0 H10", p ? "#8ac8c8" : "#8a8070", 2)}</g>
+      ${core(70, 84, p ? E : "#8a8070", 2.4)}${tube("M60 66 L54 56 H66 Z", p ? "#bfeee8" : "#b0a890", 2.2)}</g>
+      <g class="tape">${p ? tuSpiral(98, 46, 10, 1.1, E, 2, 0) : ""}<path d="M${p ? 18 : 14} ${p ? 40 : 46} H${p ? 90 : 96} ${p ? "" : "L106 60"}" fill="none"/>
+      <rect x="14" y="${p ? 40 : 44}" width="${p ? 76 : 80}" height="16" fill="#140c0c" transform="${p ? "" : "rotate(6 54 52)"}"/>${tube(p ? "M14 40 H90 M14 56 H90" : "M14 44 H94 M14 60 H94", E, 2, p ? "" : 'transform="rotate(6 54 52)"')}
+      ${[0, 1, 2, 3, 4, 5].map(i => `<text x="${20 + i * 13}" y="${p ? 52 : 56}" font-size="9" font-weight="800" font-family="ui-monospace, monospace" fill="${p ? "#dff" : "#a8a090"}" transform="${p ? "" : "rotate(6 54 52)"}">${"011010"[i]}</text>`).join("")}</g>
+      ${p ? abBarnacle(42, 98) + abBarnacle(78, 99, 2.4) + abKelp(104, 20, "#4f9a88", 0.4) : tube("M96 62 C100 72 94 80 98 90", "#6f7f78", 2)}`;
+  } else {
+    const R = [0, 0, 26, 34, 40][p], cy = p === 2 ? 54 : 58, turns = [0, 0, 1.3, 1.9, 2.4][p];
+    const tents = p >= 3 ? [[26, 70, -1], [30, 76, -1], [36, 80, 1], [44, 82, 1], ...(p >= 4 ? [[22, 64, -1], [48, 80, 1]] : [])].map(([x, y, s], i) =>
+      `<g class="ph-tent" style="animation-delay:-${i * 0.3}s">${tube(`M${x} ${y} C${x + s * 4} ${y + 10} ${x - s * 6} ${y + 18} ${x + s * 2} ${y + 26}`, i % 2 ? "#8a5cff" : AB_VIO, 1.8)}<circle cx="${x + s * 2}" cy="${y + 26}" r="1.4" fill="${AB_CYAN}"/></g>`).join("") : "";
+    body = (p === 2 ? `<rect x="46" y="80" width="30" height="22" rx="4" fill="#10142e"/>${tube("M46 80 H76 V102 H46 Z", E, 2.4)}${core(68, 92, E, 2)}${tube("M40 82 C38 90 42 94 40 100", "#7a6ad0", 1.6)}` : "")
+      + tents + `<g class="ph-shell">${tuSpiral(62, cy, R, turns, p >= 3 ? AB_VIO : E, p >= 4 ? 3.2 : 2.6, p >= 3 ? 12 : 8)}</g>`
+      + (p >= 3 ? `<path d="M${62 - R} ${cy - 6} C${54 - R} ${cy + 2} ${56 - R} ${cy + 14} ${64 - R} ${cy + 18}" fill="${AB_VIO}" opacity="0.35" stroke="${AB_VIO}" stroke-width="1.4"/>` : "")
+      + (p >= 4 ? `<path d="${["M", 62 - R * 0.95, cy - R * 0.4, "C", 62 - R * 0.6, cy - R * 1.05, 62 + R * 0.6, cy - R * 1.05, 62 + R * 0.95, cy - R * 0.2].join(" ")}" fill="none" stroke="${AB_CYAN}" stroke-width="1.4" opacity="0.6" class="ph-veins"/>` : "");
+  }
+  const at = p <= 1 ? [[20, 26], null] : [[20, 20], [100, 20]];
+  return { cls: `ph${p}`, svg: `${abBase(p)}<g class="b">${body}</g>${p >= 1 && p <= 2 ? abBubbles(p === 2 ? "#c8d0ff" : "#bff4ff") : ""}${p >= 3 ? abMotes() : ""}
+    <g class="al">${glif(...at[0], "0", G0, 22)}</g>${at[1] ? `<g class="ar">${glif(...at[1], "1", G1, 22)}</g>` : ""}`,
+    proj: glif(0, 0, "0", G0, 22), projR: glif(0, 0, "1", G1, 22), throw: at[1] ? { l: at[0], r: at[1] } : { l: at[0] } };
+}
+TD_MH_FORMS.turing = [0, 1, 2, 3, 4].map(tuForm);
+// Matriu inversa → Petxina inversa: els dos claudàtors es corben de fase en fase fins a ser les valves d'una cloïssa
+// gegant (amb costelles), i la perla del mig és el determinant. Llança les valves (a la 0 i la 1, només una)
+const mtValve = (k, side, c, fill) => { // side -1: la de l'esquerra (centrada en 0,0 per al tir)
+  const s = side, path = k === 0 ? `M${6 * -s} -30 H${-2 * -s} V30 H${6 * -s}` : `M${6 * -s} ${-30 - 4 * k} C${(-6 - 10 * k) * -s} ${-22 + 6 * k} ${(-6 - 10 * k) * -s} ${22 - 6 * k} ${6 * -s} ${30 + 4 * k}`;
+  const ribs = fill ? tube(Array.from({ length: 5 }, (_, i) => { const y = -22 + i * 11; return `M${6 * -s} ${(y * 0.3).toFixed(1)} L${(-10 * k) * -s + (Math.abs(y) > 15 ? 4 * -s : 0)} ${y}`; }).join(" "), c, 1, 'opacity="0.6"') : "";
+  return `${fill ? `<path d="${path} Z" fill="${fill}" opacity="0.75"/>` : ""}${tube(path, c, 4)}${ribs}`;
+};
+function mtForm(p) {
+  const k = [0, 0.25, 0.55, 0.85, 1][p], E = p ? PH_E[p] : "#a8a090", fill = p >= 3 ? (p >= 4 ? "#2a1060" : "#221050") : null;
+  const ent = p >= 3 ? "" : [[48, 52, "a"], [72, 52, "b"], [48, 76, "c"], [72, 76, "d"]].map(([x, y, t]) => glif(x, y, t, p ? "#dff" : "#a8a090", 14)).join("");
+  const pearl = p >= 3 ? `<circle cx="60" cy="64" r="${p >= 4 ? 13 : 10}" fill="${AB_VIO}" opacity="0.25" class="ph-lureglow"/><circle cx="60" cy="64" r="${p >= 4 ? 9 : 7}" fill="#eef0ff" stroke="${p >= 4 ? AB_CYAN : AB_VIO}" stroke-width="2"/>
+    <circle cx="57" cy="61" r="2.4" fill="#fff"/>${glif(60, 64, "-1", p >= 4 ? "#6a3acc" : "#5a3aa8", 8)}` : "";
+  const mantle = p >= 4 ? `<g class="ph-tent">${tube("M40 92 C46 98 52 94 56 100 C60 94 66 98 70 92 C74 98 78 96 82 92", AB_VIO, 1.6)}</g>` : "";
+  const extras = p === 1 || p === 2 ? abBarnacle(30, 96, 2.4) + abBarnacle(90, 34, 2.2) + (p === 1 ? abKelp(16, 22, "#4f9a88", 0.2) : "") : "";
+  const tilt = p === 0 ? 'transform="rotate(-10 60 64)"' : "";
+  const L = mtValve(k, -1, E, fill), R = mtValve(k, 1, E, fill);
+  return { cls: `ph${p}`, svg: `${abBase(p)}<g class="b" ${tilt}>${ent}${pearl}${mantle}${p <= 2 ? glif(92, 26, "-1", p ? E : "#8a8070", 14) : ""}${core(60, 100, p >= 3 ? AB_CYAN : E, 2.4)}${extras}</g>
+    ${p >= 1 && p <= 2 ? abBubbles(p === 2 ? "#c8d0ff" : "#bff4ff") : ""}${p >= 3 ? abMotes() : ""}
+    <g class="al"><g transform="translate(34 64)${p === 0 ? " rotate(-10)" : ""}">${L}</g></g>${p >= 2 ? `<g class="ar"><g transform="translate(86 64)">${R}</g></g>` : `<g transform="translate(86 ${p ? 64 : 74}) rotate(${p ? 0 : 50})" opacity="${p ? 0.5 : 0.4}">${R}</g>`}`,
+    proj: L, projR: R, throw: p >= 2 ? { l: [34, 64], r: [86, 64] } : { l: [34, 64] } };
+}
+TD_MH_FORMS.matriu = [0, 1, 2, 3, 4].map(mtForm);
+// Màquina virtual → Escafandre virtual: el monitor s'arredoneix de fase en fase fins a ser el casc d'un bus, amb un ull
+// de bou dins d'un altre (i dins, un altre); la roda dentada es fa la vàlvula de l'aire. Llança els claudàtors < >
+function vmForm(p) {
+  const E = PH_E[p], k = [0, 0.15, 0.45, 0.8, 1][p], w = 56 - 2 * k, h = 44 + 10 * k, rx = 5 + 22 * k, x = 60 - w / 2, y = 62 - h / 2 - 4 * k;
+  const frame = `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${p >= 3 ? "#0e0830" : p ? "#0c1a24" : "#141210"}"/>${tube(`M${x + rx} ${y} H${x + w - rx} A${rx} ${rx} 0 0 1 ${x + w} ${y + rx} V${y + h - rx} A${rx} ${rx} 0 0 1 ${x + w - rx} ${y + h} H${x + rx} A${rx} ${rx} 0 0 1 ${x} ${y + h - rx} V${y + rx} A${rx} ${rx} 0 0 1 ${x + rx} ${y} Z`, p ? E : "#8a8070", 3.4)}`;
+  const bolts = p >= 2 ? Array.from({ length: 8 }, (_, i) => { const a = i / 8 * Math.PI * 2; return `<circle cx="${(60 + Math.cos(a) * (w / 2 - 4)).toFixed(1)}" cy="${(y + h / 2 + Math.sin(a) * (h / 2 - 4)).toFixed(1)}" r="1.8" fill="${p >= 3 ? AB_CYAN : "#c8d0ff"}"/>`; }).join("") : "";
+  const cy = y + h / 2, lv = p >= 4 ? 3 : 2;
+  const inner = Array.from({ length: lv }, (_, i) => { const s = [0.58, 0.34, 0.16][i], iw = w * s, ih = h * s, irx = Math.min(iw, ih) / 2 * k + 2 * (1 - k);
+    const c = p === 0 ? (i ? "#6f7f78" : "#8a8070") : p >= 3 ? (i % 2 ? AB_CYAN : AB_VIO) : i ? "#dff" : E;
+    return `<rect x="${(60 - iw / 2).toFixed(1)}" y="${(cy - ih / 2).toFixed(1)}" width="${iw.toFixed(1)}" height="${ih.toFixed(1)}" rx="${irx.toFixed(1)}" fill="none" stroke="${c}" stroke-width="${2 - i * 0.4}"${p >= 3 ? ' class="ph-veins"' : ""} style="animation-delay:-${i * 0.4}s"/>`; }).join("");
+  const crack = p === 0 ? `<path d="M40 46 L50 58 L46 66 L56 74" fill="none" stroke="#05090a" stroke-width="1.8"/>` : "";
+  const neck = p >= 3 ? `<path d="M40 ${y + h - 2} Q60 ${y + h + 12} 80 ${y + h - 2} L84 100 H36 Z" fill="${p >= 4 ? "#1a0e40" : "#160c36"}" stroke="${E}" stroke-width="2.4"/>${tube("M40 100 H80", AB_VIO, 2)}`
+    : tube("M60 84 V96 M48 98 H72", p ? E : "#8a8070", 3);
+  const hose = p >= 3 ? `${tube(`M84 ${cy} C100 ${cy - 4} 104 ${cy + 20} 98 ${cy + 34}`, "#6a4bd8", 3)}${p >= 4 ? abBubbles("#c8f8ff") : ""}` : "";
+  const valve = p >= 3 ? `<g class="gear" style="transform-box:fill-box;transform-origin:center"><circle cx="60" cy="${y - 8}" r="7" fill="none" stroke="${AB_VIO}" stroke-width="2.4"/>${tube(`M53 ${y - 8} H67 M60 ${y - 15} V${y - 1}`, AB_VIO, 1.6)}</g>${tube(`M60 ${y - 1} V${y + 1}`, AB_VIO, 2)}`
+    : `<g class="${p ? "gear" : ""}" style="transform-box:fill-box;transform-origin:center"><circle cx="60" cy="29" r="8" fill="none" stroke="${p ? E : "#8a8070"}" stroke-width="4.4" stroke-dasharray="3 2.2"/><circle cx="60" cy="29" r="4.4" fill="none" stroke="#fff" stroke-width="1.6"/></g>`;
+  const extras = p === 1 || p === 2 ? abBarnacle(34, 86, 2.4) + abBarnacle(84, 44, 2.2) + (p === 1 ? abKelp(16, 24, "#4f9a88", 0.3) : "") : "";
+  const C = p >= 3 ? (p >= 4 ? AB_CYAN : AB_VIO) : p ? E : "#8a8070";
+  const lb = tube("M24 50 L14 62 L24 74", C, 4.5), rb = tube("M96 50 L106 62 L96 74", C, 4.5);
+  return { cls: `ph${p}`, svg: `${abBase(p)}<g class="b"${p === 0 ? ' transform="rotate(6 60 98)"' : ""}>${hose}${neck}${frame}${bolts}${inner}${crack}${valve}${core(60, cy, p >= 3 ? AB_CYAN : C, 2.2)}${extras}</g>
+    ${p >= 1 && p <= 2 ? abBubbles(p === 2 ? "#c8d0ff" : "#bff4ff") : ""}${p >= 3 ? abMotes() : ""}
+    <g class="al">${lb}</g>${p >= 2 ? `<g class="ar">${rb}</g>` : `<g opacity="0.35">${rb}</g>`}`,
+    proj: tube("M4 -12 L-6 0 L4 12", C, 4.5), projR: tube("M-4 -12 L6 0 L-4 12", C, 4.5), throw: p >= 2 ? { l: [19, 62], r: [101, 62] } : { l: [19, 62] } };
+}
+TD_MH_FORMS.vm = [0, 1, 2, 3, 4].map(vmForm);

@@ -153,7 +153,14 @@ Cada món porta un enemic nou temàtic i un cap amb nom amb habilitat pròpia (a
   Brigada forestal → **Fumarola negra** (`brForm(p)`: el bidó es cobrix de minerals fins a ser una xemeneia de roca amb
   venes de lava, cucs de tub i fum negre; línies i fronts del color de la fase (filtres `ph2`–`ph4`); el2 `aigua`; la 3,
   front lila; la 4, **erupció**: fronts de fum negre i lava (`tdb-erupt`), 560 de llarg i més forts).
-  Alba: fetes les 6. Falten les 5 de Marc (turing, matriu, vm, sumatori, spaghetti).
+  Alba: fetes les 6.
+  Màquina de Turing → **Nàutil de Turing** (`tuForm`: la cinta s'enrotlla en una closca de cambres amb 0/1, tentacles;
+  el2 `ombra`; la 3, HALT lila amb un poc de mal; la 4, **HALT de tinta** `tdbInk`: 2,5 s parades, +30 % de mal rebut i mal).
+  Matriu inversa → **Petxina inversa** (`mtForm`: els claudàtors es corben fins a ser valves amb la perla −1; el2 `aigua`;
+  la 3, A⁻¹ lila; la 4, **marea inversa**: esclat `tide`, 3 s cap enrere i mal ×1,4).
+  Màquina virtual → **Escafandre virtual** (`vmForm`: el monitor es fa casc de bus amb ulls de bou un dins de l'altre;
+  el2 `llum`; virtualitzades lila (3) o peixos de fanalet (4, `vm-abyss`), 3 i més fortes).
+  Falten Sumatori i Codi Spaghetti.
 - **Proves** (no `cloudProd()`): al grimori de l'Abisme surten totes les Matrícules de la sala base; a la fitxa hi ha un
   triador de fase 0–4 (`tdA2TestLvl`, només en memòria) i «Endur-me-la» per canviar la que t'has endut.
   (`t.wounded`), dessaturada. Sense criatures de l'Abisme encara: és l'única que es pot posar.

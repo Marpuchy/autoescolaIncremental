@@ -2006,3 +2006,15 @@ body.tdb-away .tdb-slide, body.tdb-away .tdb-wind, body.tdb-away .tdb-grass { an
 .tdb-fireline.ph4 { filter: hue-rotate(250deg) saturate(1.4) brightness(0.8) drop-shadow(0 0 6px #5ff0ff); }
 .tdb-erupt .er-smoke { transform-box: fill-box; transform-origin: center; animation: er-smoke 0.6s ease-in-out infinite alternate; }
 @keyframes er-smoke { from { transform: scale(0.85); } to { transform: scale(1.15); } }
+/* el HALT de tinta */
+.tdb-ink { pointer-events: none; }
+.tdb-ink .ink-veil { animation: ink-veil 1.8s ease-out forwards; }
+@keyframes ink-veil { 0% { opacity: 0; } 20% { opacity: 0.45; } 70% { opacity: 0.3; } 100% { opacity: 0; } }
+.tdb-ink .ink-blob { animation: ink-blob 1.6s cubic-bezier(.2, .7, .3, 1) forwards; }
+@keyframes ink-blob { from { transform: translate(0, 0) scale(0.2); opacity: 0.95; } 60% { opacity: 0.8; } to { transform: translate(var(--dx), var(--dy)) scale(1.3); opacity: 0; } }
+.tdb-ink .ink-core { animation: bz-flash 1.2s ease-out forwards; transform-box: fill-box; transform-origin: center; }
+.tdb-burst.tide .bz-tw { transform-box: fill-box; transform-origin: center; animation: bz-tw 1.1s ease-out both; }
+@keyframes bz-tw { from { transform: scale(0.15) rotate(0); opacity: 1; } to { transform: scale(1) rotate(-25deg); opacity: 0; } }
+/* les virtualitzades de l'Escafandre: lila (fase 3) i peixos de fanalet de llum (fase 4) */
+.tdb-enemy.vm.vm-lila > svg { filter: drop-shadow(0 0 6px #a98bff) hue-rotate(220deg) saturate(1.3); }
+.tdb-enemy.vm.vm-abyss > svg { filter: drop-shadow(0 0 8px #5ff0ff) drop-shadow(0 0 3px #a98bff) hue-rotate(200deg) saturate(1.5) brightness(1.15); }

@@ -1030,6 +1030,15 @@ function tdbAbyssScan(t, s, ab, x, y, r, lite) {
   }
   tdbNumber(...tdbS(x, y - 80), lite ? "📡 escaneig" : "📡 escàner de fosa", lite ? "#a98bff" : "#5ff0ff", true);
 }
+// el HALT de tinta (Nàutil de Turing): un núvol de tinta fosca s'escampa des del nàutil per tot el mapa i se'n va
+function tdbInk(x, y) {
+  if (!tdbFxOn()) return;
+  const [sx, sy] = tdbS(x, y - 50), g = el("g", { class: "tdb-ink", transform: `translate(${sx} ${sy})` }, $("tdb-fx"));
+  g.innerHTML = `<circle r="1400" fill="#0a0418" class="ink-veil"/>` + Array.from({ length: 14 }, (_, i) => { const a = i / 14 * Math.PI * 2;
+    return `<circle class="ink-blob" r="${60 + (i % 3) * 30}" fill="${i % 4 ? "#140830" : "#2a1060"}" style="--dx:${(Math.cos(a) * 620).toFixed(0)}px;--dy:${(Math.sin(a) * 380).toFixed(0)}px;animation-delay:${(i % 3) * 0.05}s"/>`; }).join("")
+    + `<g class="ink-core"><circle r="40" fill="#08040e"/><text y="10" font-size="30" font-weight="900" text-anchor="middle" fill="#5ff0ff" font-family="ui-monospace, monospace">HALT</text></g>`;
+  setTimeout(() => g.remove(), 1800);
+}
 // la Bioluminescència (Tapís de les fosses): tot el mapa s'encén un moment, de cian a lila
 function tdbLumFlash() {
   if (!tdbFxOn()) return;
@@ -1045,6 +1054,8 @@ function tdbBurst(kind, x, y, r, color, rot = 0) { // rot: graus (els que tenen 
     // la bioluminescència: un esclat de llum (estrela de raigs i un nucli blanc) damunt de cada distracció
     lumring: `<circle r="${r}" fill="${color}" class="bz-lz"/><circle r="${r}" fill="none" stroke="${color}" stroke-width="5" class="bz-edge"/><circle r="${r * 0.7}" fill="none" stroke="#a98bff" stroke-width="3" class="bz-edge"/>`,
     lum: `<circle r="${r}" fill="${color}" opacity="0.35" class="bz-flash"/><g class="bz-qsq">${n(8, (i, a) => `<path d="M0 0 L${(Math.cos(a) * r).toFixed(0)} ${(Math.sin(a) * r).toFixed(0)}" stroke="${i % 2 ? "#a98bff" : "#eafdff"}" stroke-width="3" stroke-linecap="round"/>`)}</g><circle r="9" fill="#fff" class="bz-core"/>`,
+    // la marea inversa: tres onades que s'obrin (arcs de cresta) i una ona de fons
+    tide: `<circle r="${r}" fill="${color}" class="bz-lz"/>` + [0, 1, 2].map(i => `<g class="bz-tw" style="animation-delay:${i * 0.18}s">${n(10, (j, a) => `<path d="M${(Math.cos(a) * r).toFixed(0)} ${(Math.sin(a) * r).toFixed(0)} q${(Math.cos(a + 1.57) * 18).toFixed(0)} ${(Math.sin(a + 1.57) * 18 - 10).toFixed(0)} ${(Math.cos(a + 1.57) * 36).toFixed(0)} ${(Math.sin(a + 1.57) * 36).toFixed(0)}" stroke="${j % 2 ? "#a98bff" : color}" stroke-width="5" fill="none" stroke-linecap="round"/>`)}</g>`).join(""),
     abyssLite: `<circle r="${r}" fill="#0a0620" opacity="0.45" class="bz-zone"/><circle r="${r}" fill="none" stroke="${color}" stroke-width="7" class="bz-edge"/>`,
     abyss: `<circle r="${r}" fill="#0a0620" opacity="0.55" class="bz-zone"/><circle r="${r}" fill="none" stroke="${color}" stroke-width="8" class="bz-edge"/>
       <g class="bz-swirl">${n(6, (i, a) => `<path d="M0 0 Q${(Math.cos(a) * r * 0.5).toFixed(0)} ${(Math.sin(a) * r * 0.5).toFixed(0)} ${(Math.cos(a + 1.2) * r).toFixed(0)} ${(Math.sin(a + 1.2) * r).toFixed(0)}" fill="none" stroke="${i % 2 ? "#5ff0ff" : color}" stroke-width="5" stroke-linecap="round" opacity="0.85"/>`)}</g>
@@ -1070,7 +1081,7 @@ function tdbBurst(kind, x, y, r, color, rot = 0) { // rot: graus (els que tenen 
     // el Pop de Taylor (crítica): la Σ gegant que es forma i esclata en anells
     sigma: `<text class="bz-sig" font-size="${(r * 0.9).toFixed(0)}" font-weight="900" fill="${color}" text-anchor="middle" dy="0.35em">Σ</text>` + [0.5, 0.8, 1].map((k, i) => `<circle r="${(r * k).toFixed(0)}" fill="none" stroke="${color}" stroke-width="3" class="bz-wave" style="animation-delay:${i * 0.08}s"/>`).join(""),
   }[kind];
-  setTimeout(() => g.remove(), kind === "inf" || kind === "abyss" || kind === "abyssLite" ? 1300 : 1000);
+  setTimeout(() => g.remove(), kind === "inf" || kind === "abyss" || kind === "abyssLite" || kind === "tide" ? 1400 : 1000);
 }
 // Balena big data: amb prou dades, un bolcat que colpeja totes les distraccions del mapa
 function tdbData(b) {
@@ -2357,6 +2368,17 @@ function tdbSpecial(t, target) {
     return;
   }
   if (s.type === "halt") { // HALT: totes les del mapa es queden parades
+    const ph = TD_DEFENDERS[t.id].phase;
+    if (ph >= 3) { // (a l'Abisme: lila i un poc de mal; la 4, HALT de tinta: núvol de tinta per tot el mapa, més parades i més febles)
+      if (s.abyss) tdbInk(tx, ty); else tdbBurst("abyssLite", ...tdbS(tx, ty - 60), 260, "#a98bff");
+      tdbNumber(...tdbS(tx, ty - 120), s.abyss ? "HALT 🦑" : "HALT", s.abyss ? "#5ff0ff" : "#a98bff", true);
+      for (const e of tdb.enemies.filter(tdbVisible)) {
+        e.stunT = Math.max(e.stunT, s.stun * Math.min(1.5, ab)); e.el?.classList.add("collapsed"); setTimeout(() => e.el?.classList.remove("collapsed"), 900);
+        tdbDamage(e, t.stats.dmg * (s.abyss ? 1.2 : 0.6), t);
+        if (s.vuln) { e.vuln = Math.max(e.vuln, s.vuln); e.vulnT = Math.max(e.vulnT || 0, s.stun * Math.min(1.5, ab)); }
+      }
+      return;
+    }
     tdbNumber(...tdbS(tx, ty - 120), "HALT", "#ff3b4e", true);
     for (const e of tdb.enemies.filter(tdbVisible)) { e.stunT = Math.max(e.stunT, s.stun * Math.min(1.5, ab)); e.el?.classList.add("collapsed"); setTimeout(() => e.el?.classList.remove("collapsed"), 700); }
     return;
@@ -2408,7 +2430,17 @@ function tdbSpecial(t, target) {
     return;
   }
   if (s.type === "invert") { // A⁻¹: les del seu abast caminen cap enrere uns segons
-    const [x, y] = tdb.world.slots[t.slot];
+    const [x, y] = tdb.world.slots[t.slot], ph = TD_DEFENDERS[t.id].phase;
+    if (ph >= 3) { // (a l'Abisme: lila i un poc de mal; la 4, marea inversa: onades i més mal)
+      const [sx, sy] = tdbS(x, y - 30), rs = tdbS(x + t.stats.range, y)[0] - tdbS(x, y)[0];
+      tdbBurst(s.abyss ? "tide" : "abyssLite", sx, sy, rs, s.abyss ? "#5ff0ff" : "#a98bff");
+      for (const e of tdb.enemies) if (tdbVisible(e) && Math.hypot(...tdbPos(e).map((v, i) => v - [x, y][i])) <= t.stats.range) {
+        e.revT = s.dur * Math.min(1.5, ab); e.el?.classList.remove("warped"); void e.el?.getBoundingClientRect(); e.el?.classList.add("warped");
+        tdbDamage(e, t.stats.dmg * (s.abyss ? 1.4 : 0.6), t);
+      }
+      tdbNumber(...tdbS(x, y - 120), s.abyss ? "🌊 A⁻¹" : "A⁻¹", s.abyss ? "#5ff0ff" : "#a98bff", true);
+      return;
+    }
     for (const e of tdb.enemies) if (tdbVisible(e) && Math.hypot(...tdbPos(e).map((v, i) => v - [x, y][i])) <= t.stats.range) { e.revT = s.dur * Math.min(1.5, ab); e.el?.classList.remove("warped"); void e.el?.getBoundingClientRect(); e.el?.classList.add("warped"); }
     tdbNumber(...tdbS(x, y - 120), "A⁻¹", TD_GLOW.alg, true);
     return;
@@ -2509,11 +2541,12 @@ function tdbSpecial(t, target) {
     const [tx, ty] = tdbTPos(t);
     for (const e of tdbTargets(t, 20).filter(e => !e.def.boss && !e.def.giant && !e.convertT).sort((a, b) => a.hp - b.hp).slice(0, s.n)) { // ni caps ni gegants
       e.convertT = Infinity; e.vm = { dps: s.dps * ab * (t.stats.dmg / TD_DEFENDERS.vm.dmg), drain: s.drain };
-      e.el.classList.add("converted", "vm");
+      const ph = TD_DEFENDERS[t.id].phase, vc = ph >= 4 ? "#5ff0ff" : ph >= 3 ? "#a98bff" : TD_GLOW.prg; // (a l'Abisme: lila; la 4, peixos de fanalet)
+      e.el.classList.add("converted", "vm"); if (ph >= 3) e.el.classList.add(ph >= 4 ? "vm-abyss" : "vm-lila");
       const [ex, ey] = tdbS(...tdbPos(e));
-      tdbBolt(tdbS(tx, ty - 40), [ex, ey - e.size * 0.45], TD_GLOW.prg);
-      tdbFx("ring", ex, ey - e.size * 0.45, TD_GLOW.prg, 44);
-      tdbNumber(ex, ey - e.size, "virtualitzada", TD_GLOW.prg, true);
+      tdbBolt(tdbS(tx, ty - 40), [ex, ey - e.size * 0.45], vc);
+      if (ph >= 4) tdbBurst("lum", ex, ey - e.size * 0.45, 34, vc); else tdbFx("ring", ex, ey - e.size * 0.45, vc, 44);
+      tdbNumber(ex, ey - e.size, ph >= 4 ? "🐟 virtualitzada" : "virtualitzada", vc, true);
     }
   } else if (s.type === "front") {
     tdbFront(t);
