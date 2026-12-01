@@ -58,7 +58,7 @@ function tdNewsFor(spot) {
   if (tdViewingOf) return false;
   const mine = id => td.owned[id] && (tdModeOf(id) === tdRoom || (TD_MODE_BASE[tdRoom] && typeof tdA2Carry === "function" && id === tdA2Carry(tdBase(tdRoom))));
   switch (spot) {
-    case "grimori": return Object.keys(td.owned).some(id => mine(id) && (!td.seen?.[id] || (() => { const n = tdNextStar(id); return n && n.have >= n.need && td.saber >= tdAscendCost(id); })()));
+    case "grimori": return Object.keys(td.owned).some(id => mine(id) && (!td.seenDef?.[id] || (() => { const n = tdNextStar(id); return n && n.have >= n.need && td.saber >= tdAscendCost(id); })()));
     case "gacha": return tdFields().some(s => td.pergamins[s] > 0) || Object.keys(TD_FORGE).some(k => tdModeOf(k) === tdRoom && tdCanForge(k)) || (typeof tdA2Gem === "function" && tdA2Gem(tdRoom));
     case "mail": return !!tdMailNews();
     // en acabar el món 6, la porta de la sala de la Terra brilla fins que eixes de la Terra (per la finestra de l'habitació)
@@ -619,7 +619,7 @@ function tdBookHtml(kind) {
       <button class="tdbook-turn next" data-bk="next" ${tdBook.page >= list.length - 1 ? "disabled" : ""} aria-label="Pàgina següent">▶</button>`;
   }
   return `<div class="tdbook theme-${theme}">
-    ${tabs.length ? `<div class="tdbook-tabs">${tabs.map(([t, l]) => `<button class="tdbook-tab tab-${t}${t === tab ? " on" : ""}" data-bktab="${t}">${l}${t !== "team" && kind !== "bestiary" && tdBookList(kind, t).some(id => td.owned[id] && !td.seen?.[id]) ? ' <span class="td-mail-dot">!</span>' : ""}</button>`).join("")}</div>` : ""}
+    ${tabs.length ? `<div class="tdbook-tabs">${tabs.map(([t, l]) => `<button class="tdbook-tab tab-${t}${t === tab ? " on" : ""}" data-bktab="${t}">${l}${t !== "team" && kind !== "bestiary" && tdBookList(kind, t).some(id => td.owned[id] && !td.seenDef?.[id]) ? ' <span class="td-mail-dot">!</span>' : ""}</button>`).join("")}</div>` : ""}
     <div class="tdbook-spread"><div class="tdbook-page left">${left}</div><div class="tdbook-spine"></div><div class="tdbook-page right">${right}</div></div>
     <div class="tdbook-nav">${nav}</div></div>`;
 }
@@ -640,7 +640,7 @@ function tdIndexPages(tab, list) {
   const row = (id, i) => {
     const d = TD_DEFENDERS[id], o = tdKnown(id);
     const rr = tdShownRar(id);
-    return `<li><button class="tdbook-idx${o ? "" : " unknown"}${o && !td.seen?.[id] ? " td-news" : ""}" data-goto="${i + 1}" style="--rc:${rr.color}">
+    return `<li><button class="tdbook-idx${o ? "" : " unknown"}${o && !td.seenDef?.[id] ? " td-news" : ""}" data-goto="${i + 1}" style="--rc:${rr.color}">
       <span class="tdbook-idx-name">${o ? d.name : "???"}</span><span class="tdbook-idx-rar">${rr.name}</span>
       <span class="tdbook-idx-dots"></span><span class="tdbook-idx-pg">${i + 2}</span></button></li>`;
   };
@@ -670,7 +670,7 @@ function tdShownRar(id) {
   return { ...TD_RARITIES[d.rar], wound: null };
 }
 function tdCreaturePages(id) {
-  if (td.owned[id] && !td.seen?.[id] && !tdViewingOf) { (td.seen ||= {})[id] = 1; tdSave(); } // ja l'has vista
+  if (td.owned[id] && !td.seenDef?.[id] && !tdViewingOf) { (td.seenDef ||= {})[id] = 1; tdSave(); } // ja l'has vista
   const d = TD_DEFENDERS[id], o = td.owned[id], r = tdShownRar(id);
   if (!o && tdForgedInto(id)) return tdReadPages(id); // fusionada en una Matrícula: es pot llegir, però ja no es fa servir
   if (!o) return [`<div class="tdbook-art locked" style="--rc:${r.color}"><span class="tdbook-q">?</span></div><h3 class="tdbook-name">???</h3><div class="tdbook-rar" style="color:${r.color}">${r.name}</div>`,

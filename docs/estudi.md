@@ -120,8 +120,8 @@ Todo en `docs/acte2.md`. Modos `abi`/`abf` (`tdBase` da la sala base); mundos 20
 
 ## Avisos de coses noves (`tdNewsFor(spot)`, lobby.js)
 Només tres punts de la sala (i els seus botons del mòbil) brillen un poc (classe `td-news`): el grimori (criatures que
-encara no has mirat —`td.seen`— o una estrela per pujar), l'altar (pergamins per invocar, una fusió llesta o la Gemma
-de l'Abisme) i el correu. `td.seen` es guarda a la partida; en carregar-la per primera vegada, totes les criatures
+encara no has mirat —`td.seenDef`— o una estrela per pujar), l'altar (pergamins per invocar, una fusió llesta o la Gemma
+de l'Abisme) i el correu. `td.seenDef` es guarda (a banda de `td.seen`, que és la llista del bestiari d'enemics) a la partida; en carregar-la per primera vegada, totes les criatures
 que ja tenies comptem que ja les has vistes. Al grimori, les pestanyes amb criatures noves duen «!» i a l'índex, «✨».
 
 - Correu: en ordre d'arribada, els últims primer (`tdMailAt`: data del núvol, dd/mm/aaaa o, sense data, quan va aparéixer

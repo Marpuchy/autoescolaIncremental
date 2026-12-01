@@ -22,6 +22,7 @@ function tdNewState() {
     worlds: {},                                       // id → { best: onada, clears: vegades, run: { snap, tens, speed }, scrolls: [onades amb pergamins ja donats] }
     idle: { world: 0, at: 0 },                        // el món de 100 onades que està en marxa i quan es va guardar (per al temps fora)
     seen: [],                                         // enemics vistos (bestiari)
+    seenDef: {},                                      // criatures ja mirades al grimori (per a il·luminar les noves)
     log: [],                                          // què s'ha estudiat (els 40 últims)
     daily: { date: "", alg: 0, prg: 0 },
     missions: { date: "", list: [] },                 // missions diàries (pergamins extra si es fan abans de mitjanit)
@@ -113,6 +114,7 @@ function tdLoad(fromRaw = null) { // fromRaw: una partida que no és la d'este d
     for (const [m, n] of Object.entries(td.stelles)) if (!TD_POINTS[m] || !(n >= 0)) delete td.stelles[m];
     td.favs = td.favs.filter(id => TD_DEFENDERS[id]);
     // bestiari: les menudes que naixen d'una altra (abans no es registraven): si has vist la mare, també les has vistes
+    if (!Array.isArray(td.seen)) td.seen = []; // (una versió de proves hi va guardar les criatures del grimori: ara van a seenDef)
     td.seen = td.seen.filter((id, i, a) => TD_ENEMIES[id] && a.indexOf(id) === i);
     for (const id of [...td.seen]) { const kid = TD_ENEMIES[id].splitInto || TD_ENEMIES[id].spawn?.type; if (kid && TD_ENEMIES[kid] && !td.seen.includes(kid)) td.seen.push(kid); }
     td.mail = td.mail.filter(id => typeof id === "string");
@@ -167,7 +169,10 @@ function tdLoad(fromRaw = null) { // fromRaw: una partida que no és la d'este d
     td.loan2 = tdCleanLoan(td.loan2);
     td.a2 = tdCleanA2(td.a2);
     // les criatures que ja has mirat al grimori (per a il·luminar les noves); la primera vegada, totes les que ja tenies
-    td.seen = td.seen && typeof td.seen === "object" && !Array.isArray(td.seen) ? Object.fromEntries(Object.keys(td.seen).filter(id => TD_DEFENDERS[id]).map(id => [id, 1]))
+    // (camp a banda: td.seen és el bestiari d'enemics, una llista)
+    const sd = data.seenDef && typeof data.seenDef === "object" && !Array.isArray(data.seenDef) ? data.seenDef
+      : data.seen && typeof data.seen === "object" && !Array.isArray(data.seen) ? data.seen : null;
+    td.seenDef = sd ? Object.fromEntries(Object.keys(sd).filter(id => TD_DEFENDERS[id]).map(id => [id, 1]))
       : Object.fromEntries(Object.keys(td.owned).filter(id => TD_DEFENDERS[id]).map(id => [id, 1]));
     if (td.loan2 && td.loan?.def === td.loan2.def) td.loan2 = null;
     // un artefacte per espai
