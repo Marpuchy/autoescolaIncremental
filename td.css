@@ -2093,7 +2093,7 @@ body.tdb-away .tdb-slide, body.tdb-away .tdb-wind, body.tdb-away .tdb-grass { an
 .td-forge2.imbue .td-fg-ped.out strong { text-shadow: 0 0 10px #a98bff; }
 /* la foscor de l'Abisme (del món 3): trams foscos del camí; la llum els obri (màscara amb cercles de llum) */
 #tdb-dark { pointer-events: none; }
-.tdb-dark-band { fill: none; stroke: #000; stroke-width: 150; stroke-linecap: round; stroke-linejoin: round; opacity: 0.55; } /* un filtre negre un poc transparent */
+.tdb-dark-band { fill: none; stroke: #000; stroke-width: 130; stroke-linecap: butt; stroke-linejoin: round; opacity: 0.55; } /* un filtre negre un poc transparent */
 .tdb-dark-core, .tdb-dark-mist { display: none; }
 @keyframes tdb-mist { to { stroke-dashoffset: -280; } }
 .tdb-enemy.in-dark { opacity: 0.45; transition: opacity 0.35s; } /* (amagades: no s'hi pot disparar, però s'endevinen davall de la foscor) */
@@ -2320,9 +2320,9 @@ body.tdb-away .tdb-slide, body.tdb-away .tdb-wind, body.tdb-away .tdb-grass { an
 #tdb-svg.blackout .tdb-dark-band { opacity: 0.75; }
 .tdb-dark-allband { opacity: 0 !important; transition: opacity 0.6s; }
 #tdb-dark.all .tdb-dark-allband { opacity: 0.6 !important; }
-.tdb-glow .gl-halo { fill: #5ff0ff; opacity: 0; transition: opacity 0.6s; }
+.tdb-glow .gl-halo { fill: url(#tdb-glowg); opacity: 0; transition: opacity 0.6s; }
 .tdb-glow .gl-dot { fill: #9affea; opacity: 0.15; transition: opacity 0.6s; }
-.tdb-glow.on .gl-halo { opacity: 0.12; }
+.tdb-glow.on .gl-halo { opacity: 1; }
 .tdb-glow.on .gl-dot { opacity: 0.95; animation: gl-dot 2s ease-in-out infinite alternate; }
 @keyframes gl-dot { to { transform: translateY(-6px); } }
 .tdb-lure path { animation: lure 0.9s ease-out forwards; }

@@ -335,7 +335,8 @@ function tdbDarkDraw() {
     // les taques de bioluminescència (s'encenen i s'apaguen)
     + ((tdb.world.base || tdb.world).glows || []).map(([f, r], k) => { const P = tdb.paths[0], q = P.at(tdbExtOff() + tdbBaseLen() * f), [gx, gy] = tdbS(...q), rs = Math.abs(tdbS(q[0] + r, q[1])[0] - gx) || r;
       return `<g class="tdb-glow" id="tdb-glow-${k}" transform="translate(${gx.toFixed(0)} ${gy.toFixed(0)})"><circle r="${rs.toFixed(0)}" class="gl-halo"/>${Array.from({ length: 9 }, (_, j) => `<circle cx="${(Math.cos(j * 2.4) * rs * 0.6).toFixed(0)}" cy="${(Math.sin(j * 2.4) * rs * 0.35).toFixed(0)}" r="${3 + j % 3}" class="gl-dot" style="animation-delay:-${(j * 0.3).toFixed(1)}s"/>`).join("")}</g>`; }).join("");
-  layer.innerHTML = `<defs><radialGradient id="tdb-lightg"><stop offset="0" stop-color="#000"/><stop offset="0.65" stop-color="#000"/><stop offset="1" stop-color="#fff"/></radialGradient>
+  // (la llum s'esvaïx cap a transparent, no cap a blanc: si no, la vora d'un cercle tornava a enfosquir el centre d'un altre o un raig i eixien arcs)
+  layer.innerHTML = `<defs><radialGradient id="tdb-lightg"><stop offset="0" stop-color="#000"/><stop offset="0.45" stop-color="#000"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient><radialGradient id="tdb-glowg"><stop offset="0" stop-color="#5ff0ff" stop-opacity="0.22"/><stop offset="1" stop-color="#5ff0ff" stop-opacity="0"/></radialGradient>
     <mask id="tdb-darkmask" maskUnits="userSpaceOnUse" x="-4000" y="-4000" width="10000" height="10000"><rect x="-4000" y="-4000" width="10000" height="10000" fill="#fff"/><g id="tdb-lights"></g></mask></defs>
     <g mask="url(#tdb-darkmask)">${strips}</g>`;
 }
@@ -991,6 +992,7 @@ function tdbSpawn(type, dist = 0, small = false, P = null, kind = "") {
   e.hpBar = e.el.querySelector(".tdb-hp-bar");
   if (e.shield) e.el.insertAdjacentHTML("beforeend", `<g class="tdb-shieldb"><ellipse cy="${(-s * 0.45).toFixed(1)}" rx="${(s * 0.56).toFixed(1)}" ry="${(s * 0.56).toFixed(1)}" fill="#ff5ab0" opacity="0.12" stroke="#ff9ad8" stroke-width="4" stroke-dasharray="10 6"/></g>`);
   tdb.enemies.push(e);
+  { const [x, y] = tdbS(...tdbPos(e)); e.el.setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)})`); } // ja al seu lloc: si mor abans del primer fotograma, no apareix a la cantonada (0, 0)
   if (def.rumor) (tdb.rumors ||= []).push(e);
   if (def.trio && !tdb.trioKid) { // el Tribunal (la tempesta): ix en tres, cada un feble a un element (i fort contra el següent)
     tdb.trioKid = true;
@@ -3110,9 +3112,10 @@ const tdbPartReady = (t, part) => { const P = t.parts?.[part]; return !P || (!P.
 function tdbDissolve(e) {
   const el = e.el;
   if (!tdbFxOn()) { el.remove(); return; }
+  const [x, y] = tdbS(...tdbPos(e));
+  el.setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)})`); // on ha mort, encara que no s'haja pintat mai
   el.classList.add("dying");
   setTimeout(() => el.remove(), 420);
-  const [x, y] = tdbS(...tdbPos(e));
   const c = TD_ENEMY_GLOW[e.def.art || e.type] || "#aab3c0";
   const g = tdbFx("dissolve", x, y - e.size * 0.45, c);
   if (g) g.innerHTML = Array.from({ length: e.def.boss ? 18 : 9 }, (_, i) => {
