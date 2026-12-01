@@ -2100,3 +2100,11 @@ body.tdb-away .tdb-slide, body.tdb-away .tdb-wind, body.tdb-away .tdb-grass { an
 .tdb-enemy.in-dark { opacity: 0; transition: opacity 0.35s; }
 .tdb-enemy { transition: opacity 0.35s; }
 @media (prefers-reduced-motion: reduce) { .tdb-dark-mist { animation: none; } }
+/* hi ha alguna cosa nova o per fer: el punt de la sala (i el seu botó) brilla un poc */
+.td-art.td-news { animation: td-news 2.4s ease-in-out infinite; }
+@keyframes td-news { 0%, 100% { filter: drop-shadow(0 0 2px #ffe27a66); } 50% { filter: drop-shadow(0 0 10px #ffe27a) brightness(1.12); } }
+#td-lobby button.td-news { box-shadow: 0 0 0 2px #ffe27a88, 0 0 12px #ffe27a66; animation: td-news-btn 2.4s ease-in-out infinite; }
+@keyframes td-news-btn { 50% { box-shadow: 0 0 0 2px #ffe27a, 0 0 18px #ffe27aaa; } }
+.tdbook-idx.td-news { box-shadow: inset 3px 0 0 #ffe27a; }
+.tdbook-idx.td-news .tdbook-idx-name::after { content: " ✨"; }
+@media (prefers-reduced-motion: reduce) { .td-art.td-news, #td-lobby button.td-news { animation: none; filter: drop-shadow(0 0 6px #ffe27a); } }

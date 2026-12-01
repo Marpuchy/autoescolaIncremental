@@ -116,3 +116,11 @@ Todo en `docs/acte2.md`. Modos `abi`/`abf` (`tdBase` da la sala base); mundos 20
 
 - **Ids reutilizados**: `matriu` era una criatura retirada en `TD_MERGED` (se fundía con el Vector) y luego se usó para la Matriu inversa: al recargar, la MH se convertía en Vector y el Determinant ya se había gastado. Arreglado el 30/11: fuera de `TD_MERGED` (y `TD_MERGED` nunca toca un id que exista ahora) y una migración única (`td.matriuFix`) que devuelve la Matriu inversa a quien tenga la receta y ya no el Determinant (las copias del Vector, a puntos). **Nunca volver a usar un id retirado** (mirar `TD_MERGED` antes de crear una criatura).
 - Al cerrar o recargar la página, lo guardado en los últimos 4 s no subía a la nube (`pagehide` solo borraba la espera): ahora se sube con `keepalive` (`cloudPending`).
+
+
+## Avisos de coses noves (`tdNewsFor(spot)`, lobby.js)
+Els punts de la sala (i els botons de la fila del mòbil) brillen un poc (classe `td-news`) quan hi ha alguna cosa per
+fer: grimori (criatures que encara no has mirat —`td.seen`— o una estrela per pujar), cristall/jade (millora que pots
+comprar), altar (pergamins per invocar, una fusió llesta o la Gemma de l'Abisme), estudi (repassos del dia), portal (un
+món nou sense jugar) i correu. `td.seen` es guarda a la partida; en carregar-la per primera vegada, totes les criatures
+que ja tenies comptem que ja les has vistes. Al grimori, les pestanyes amb criatures noves duen «!» i a l'índex, «✨».

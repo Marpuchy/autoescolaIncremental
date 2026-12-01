@@ -51,6 +51,22 @@ function tdCloseLobby() {
   document.body.classList.remove("td-open");
 }
 
+// Què hi ha nou o per fer a cada punt de la sala (s'il·lumina un poc el punt i el seu botó): criatures que encara no
+// has mirat, estreles per pujar, millores que pots comprar, pergamins per invocar, fusions o la gemma, estudi del dia,
+// mons nous i correu
+function tdNewsFor(spot) {
+  if (tdViewingOf) return false;
+  const mine = id => td.owned[id] && (tdModeOf(id) === tdRoom || (TD_MODE_BASE[tdRoom] && typeof tdA2Carry === "function" && id === tdA2Carry(tdBase(tdRoom))));
+  switch (spot) {
+    case "grimori": return Object.keys(td.owned).some(id => mine(id) && (!td.seen?.[id] || (() => { const n = tdNextStar(id); return n && n.have >= n.need && td.saber >= tdAscendCost(id); })()));
+    case "upgrades": return Object.keys(TD_UPGRADES).some(id => td.upgrades[id] < TD_UPGRADES[id].max && td.saber >= tdUpgradeCost(id));
+    case "gacha": return tdFields().some(s => td.pergamins[s] > 0) || Object.keys(TD_FORGE).some(k => tdModeOf(k) === tdRoom && tdCanForge(k)) || (typeof tdA2Gem === "function" && tdA2Gem(tdRoom));
+    case "study": return tdFields().some(s => tdDailyLeft(s) > 0);
+    case "worlds": return TD_WORLDS.some(w => w.mode === tdRoom && !w.soon && !tdWorldShut(w) && !td.worlds[w.id]);
+    case "mail": return !!tdMailNews();
+  }
+  return false;
+}
 function tdRenderLobby() {
   const student = tdStudentSvg(td.equipped, `x="0" y="0" width="100" height="105"`);
   // el cristall de la sala és el mateix que el de la finestra de millores: s'encén igual
@@ -65,9 +81,10 @@ function tdRenderLobby() {
     const [x, y, w, h] = l.hit;
     spots.push([w * h, `<rect class="hub-hit" data-td="${l.spot}" tabindex="0" role="button" aria-label="${l.title}" x="${x}" y="${y}" width="${w}" height="${h}" fill="transparent"><title>${l.title}</title></rect>`]);
     // la bústia (dibuixada en perspectiva amb la sala): la bandereta s'alça si hi ha alguna cosa nova
-    if (l.spot === "mail") return `<g class="hub-art td-art td-mailbox${tdMailNews() ? " has-news" : ""}" id="td-mailbox">${svg}</g>`;
-    return `<g class="hub-art td-art" id="td-art-${l.spot}">${svg}</g>`;
+    if (l.spot === "mail") return `<g class="hub-art td-art td-mailbox${tdMailNews() ? " has-news td-news" : ""}" id="td-mailbox">${svg}</g>`;
+    return `<g class="hub-art td-art${tdNewsFor(l.spot) ? " td-news" : ""}" id="td-art-${l.spot}">${svg}</g>`;
   }).join("");
+  document.querySelectorAll("#td-lobby [data-td]").forEach(b => { if (b.tagName === "BUTTON") b.classList.toggle("td-news", tdNewsFor(b.dataset.td)); }); // (la fila de botons del mòbil)
   $("td-lobby-scene").innerHTML = `<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet" aria-label="${TD_ROOMS[tdRoom].label}"><defs>${ART.defs}</defs>${layers}${spots.sort((x, y) => y[0] - x[0]).map(x => x[1]).join("")}</svg>`; // les zones menudes, damunt
   tdLobbyHud();
 }
@@ -109,7 +126,7 @@ function tdSpot(name) {
   tdRenderPanel();
   $("td-card-close").focus();
 }
-function tdClosePanel() { $("td-dialog").hidden = true; }
+function tdClosePanel() { $("td-dialog").hidden = true; if (typeof tdLobbyOpen === "function" && tdLobbyOpen()) tdRenderLobby(); } // (que s'apague el que ja s'ha vist)
 function tdRenderPanel() {
   tdMhApply(); // (la forma de la Matrícula de la Terra, si som a l'Abisme)
   const name = $("td-card").dataset.panel;
@@ -603,7 +620,7 @@ function tdBookHtml(kind) {
       <button class="tdbook-turn next" data-bk="next" ${tdBook.page >= list.length - 1 ? "disabled" : ""} aria-label="Pàgina següent">▶</button>`;
   }
   return `<div class="tdbook theme-${theme}">
-    ${tabs.length ? `<div class="tdbook-tabs">${tabs.map(([t, l]) => `<button class="tdbook-tab tab-${t}${t === tab ? " on" : ""}" data-bktab="${t}">${l}</button>`).join("")}</div>` : ""}
+    ${tabs.length ? `<div class="tdbook-tabs">${tabs.map(([t, l]) => `<button class="tdbook-tab tab-${t}${t === tab ? " on" : ""}" data-bktab="${t}">${l}${t !== "team" && kind !== "bestiary" && tdBookList(kind, t).some(id => td.owned[id] && !td.seen?.[id]) ? ' <span class="td-mail-dot">!</span>' : ""}</button>`).join("")}</div>` : ""}
     <div class="tdbook-spread"><div class="tdbook-page left">${left}</div><div class="tdbook-spine"></div><div class="tdbook-page right">${right}</div></div>
     <div class="tdbook-nav">${nav}</div></div>`;
 }
@@ -624,7 +641,7 @@ function tdIndexPages(tab, list) {
   const row = (id, i) => {
     const d = TD_DEFENDERS[id], o = td.owned[id];
     const rr = tdShownRar(id);
-    return `<li><button class="tdbook-idx${o ? "" : " unknown"}" data-goto="${i + 1}" style="--rc:${rr.color}">
+    return `<li><button class="tdbook-idx${o ? "" : " unknown"}${o && !td.seen?.[id] ? " td-news" : ""}" data-goto="${i + 1}" style="--rc:${rr.color}">
       <span class="tdbook-idx-name">${o ? d.name : "???"}</span><span class="tdbook-idx-rar">${rr.name}</span>
       <span class="tdbook-idx-dots"></span><span class="tdbook-idx-pg">${i + 2}</span></button></li>`;
   };
@@ -654,6 +671,7 @@ function tdShownRar(id) {
   return { ...TD_RARITIES[d.rar], wound: null };
 }
 function tdCreaturePages(id) {
+  if (td.owned[id] && !td.seen?.[id] && !tdViewingOf) { (td.seen ||= {})[id] = 1; tdSave(); } // ja l'has vista
   const d = TD_DEFENDERS[id], o = td.owned[id], r = tdShownRar(id);
   if (!o) return [`<div class="tdbook-art locked" style="--rc:${r.color}"><span class="tdbook-q">?</span></div><h3 class="tdbook-name">???</h3><div class="tdbook-rar" style="color:${r.color}">${r.name}</div>`,
     `<p class="tdbook-text">${d.rar === "mh" ? "Encara no la tens." : tdForgedInto(id) ? `L'has convertida en ${TD_DEFENDERS[tdForgedInto(id)].name}: les còpies que en traus van a ella.` : "Encara no has invocat aquesta criatura."}</p><p class="tdbook-text muted">${d.rar === "mh" ? `Matrícula d'Honor: ${tdForgeHow(id)} (altar → Fusió).` : d.rar === "mitic" ? `És raríssima a l'altar; segura traent un ${TD_MYTHIC_GRADE} o més a l'examen final d'una assignatura de ${TD_SUBJECTS[d.subj].name} (${TD_SUBJECTS[d.subj].classes.join(", ")}).` : `Pot eixir a l'altar, amb pergamins de ${TD_SUBJECTS[d.subj].name}.`}</p>`];

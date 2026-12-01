@@ -166,6 +166,9 @@ function tdLoad(fromRaw = null) { // fromRaw: una partida que no és la d'este d
     td.loan = tdCleanLoan(td.loan);
     td.loan2 = tdCleanLoan(td.loan2);
     td.a2 = tdCleanA2(td.a2);
+    // les criatures que ja has mirat al grimori (per a il·luminar les noves); la primera vegada, totes les que ja tenies
+    td.seen = td.seen && typeof td.seen === "object" && !Array.isArray(td.seen) ? Object.fromEntries(Object.keys(td.seen).filter(id => TD_DEFENDERS[id]).map(id => [id, 1]))
+      : Object.fromEntries(Object.keys(td.owned).filter(id => TD_DEFENDERS[id]).map(id => [id, 1]));
     if (td.loan2 && td.loan?.def === td.loan2.def) td.loan2 = null;
     // un artefacte per espai
     td.equipped = td.equipped.filter((id, i, a) => td.artifacts[id] && a.findIndex(o => tdArtSlot(o) === tdArtSlot(id)) === i).slice(0, TD_ARTIFACT_SLOTS);
