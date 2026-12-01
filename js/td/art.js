@@ -2163,11 +2163,13 @@ Object.assign(TD_ART, {
   // I la pinça blava enorme davall del cap, amb el dit de dalt (.snap) armat que es tanca de colp per a disparar
   gambapistola: {
     svg: `${runeBase(TD_RARITIES.mitic.color)}<g class="b"><g class="shrimp"><g transform="translate(76 72) scale(0.78) translate(-60 -72)">
-      <g class="fan"><path d="M96 70 C104 60 116 62 117 72 C116 82 104 86 96 78 Z" fill="#2a9ad8" stroke="#0a3a5a" stroke-width="1.6"/>
-        <path d="M100 66 l12 -2 M100 72 l15 0 M100 78 l12 3" stroke="#ff8a3a" stroke-width="1.8" stroke-linecap="round"/><path d="M92 70 L100 74 L92 78 Z" fill="#3cc46a" stroke="#145a2a" stroke-width="1.2"/>
-        <circle cx="109" cy="66" r="1.4" fill="#ffe27a"/><circle cx="109" cy="79" r="1.4" fill="#ffe27a"/></g>
-      ${[0, 1, 2, 3, 4, 5].map(i => { const x = 50 + i * 7.6; return `<path d="M${x} ${61 + i * 0.6} C${x + 4} ${59 + i * 0.6} ${x + 8} ${60 + i * 0.6} ${x + 8.6} ${62 + i * 0.6} L${x + 8.6} ${79 - i * 0.4} C${x + 6} ${82 - i * 0.4} ${x + 2} ${82 - i * 0.4} ${x} ${80 - i * 0.4} Z" fill="${i % 2 ? "#3cc46a" : "#4fd88a"}" stroke="#145a2a" stroke-width="1.2"/><path d="M${x + 2} ${64 + i * 0.6} h5" stroke="#ffe27a" stroke-width="1.3"/><circle cx="${x + 4.3}" cy="${71}" r="1.1" fill="#145a2a" opacity="0.7"/>`; }).join("")}
-      ${[54, 62, 70, 78, 86].map(x => `<path d="M${x} 80 q-2 5 0 8" stroke="#ff8a3a" stroke-width="1.6" fill="none" stroke-linecap="round"/>`).join("")}
+      ${(() => { // l'abdomen corbat cap avall (com una gamba): els segments en arc al voltant de (50, 108)
+        const C = [50, 108], R = 40, seg = (a, i) => { const r = a * Math.PI / 180, x = C[0] + R * Math.cos(r), y = C[1] + R * Math.sin(r);
+          return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(a + 90).toFixed(1)})"><path d="M-4.4 -9.6 C-1 -11 3 -11 4.6 -9 L4.6 8.6 C2.4 10.4 -2 10.4 -4.4 9 Z" fill="${i % 2 ? "#3cc46a" : "#4fd88a"}" stroke="#145a2a" stroke-width="1.2"/><path d="M-2.6 -6.6 h5.4" stroke="#ffe27a" stroke-width="1.3"/><circle cx="0" cy="1" r="1.1" fill="#145a2a" opacity="0.7"/><path d="M0 9.6 q-1.6 4 0 7" stroke="#ff8a3a" stroke-width="1.5" fill="none" stroke-linecap="round"/></g>`; };
+        const angs = [-88, -76, -64, -52, -40, -28], end = -18, r = end * Math.PI / 180;
+        return `<g transform="translate(${(C[0] + R * Math.cos(r)).toFixed(1)} ${(C[1] + R * Math.sin(r)).toFixed(1)}) rotate(${end + 90})"><g class="fan"><path d="M-2 -8 C6 -14 18 -10 19 0 C18 10 6 14 -2 8 Z" fill="#2a9ad8" stroke="#0a3a5a" stroke-width="1.6"/>
+          <path d="M3 -6 l12 -3 M3 0 l15 0 M3 6 l12 3" stroke="#ff8a3a" stroke-width="1.8" stroke-linecap="round"/><path d="M-5 -4 L3 0 L-5 4 Z" fill="#3cc46a" stroke="#145a2a" stroke-width="1.2"/>
+          <circle cx="12" cy="-7" r="1.4" fill="#ffe27a"/><circle cx="12" cy="7" r="1.4" fill="#ffe27a"/></g></g>` + angs.slice().reverse().map((a, k) => seg(a, angs.length - 1 - k)).join(""); })()}
       <path d="M26 66 C26 58 34 55 44 56 C50 57 52 60 52 64 L52 80 C46 83 36 83 30 80 C27 76 26 71 26 66 Z" fill="#2a9a4a" stroke="#145a2a" stroke-width="1.6"/>
       <path d="M30 62 C36 59 44 59 50 62" stroke="#7fe8a8" stroke-width="1.4" fill="none"/>${[[34, 66], [40, 64], [46, 67], [36, 73], [44, 74]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.2" fill="#145a2a" opacity="0.7"/>`).join("")}
       ${[38, 44, 50].map(x => `<path d="M${x} 81 l-2 8 l-3 5" stroke="#ff5a3a" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`).join("")}
