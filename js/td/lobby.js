@@ -679,8 +679,11 @@ function tdTeamPages() {
     .sort((a, b) => (td.favs.includes(b) - td.favs.includes(a)) || TD_TEAM_SORTS[tdTeamSort][1](a, b) || TD_DEFENDERS[a].name.localeCompare(TD_DEFENDERS[b].name));
   if (!["all", "fav", ...tdFields()].includes(tdTeamFilter)) tdTeamFilter = "all";
   const filters = [["all", "Totes"], ["fav", "★ Preferides"], ...tdFields().map(s => [s, `${TD_SUBJECTS[s].icon} ${TD_SUBJECTS[s].short}`])];
-  return [`<h3 class="tdbook-name">Equip</h3><p class="tdbook-text muted">Les ${max} criatures que portes al combat. Toca'n una per a traure-la.</p>
-      <div class="tdbook-team">${slots.map(id => id ? `<button class="tdbook-tslot rar-${TD_DEFENDERS[id].rar}" data-team="${id}" title="Traure ${TD_DEFENDERS[id].name} · ${TD_ELEMENTS[TD_DEFENDERS[id].el].name}">${tdElemDot(id)}${tdCreatureSvg(id)}<span>${TD_DEFENDERS[id].name}</span><span class="tdbook-cost">🔮 ${TD_DEFENDERS[id].cost}</span></button>`
+  // a l'Abisme, un buit de més sempre ple: la Matrícula que t'has endut de la Terra, ferida (encara s'ha d'adaptar)
+  const carry = TD_MODE_BASE[tdRoom] && typeof tdA2Carry === "function" ? tdA2Carry(tdBase(tdRoom)) : null;
+  const carrySlot = carry ? `<div class="tdbook-tslot rar-mh wounded" title="${TD_DEFENDERS[carry].name}: la Matrícula d'Honor de la Terra. Ve ferida i encara no s'ha adaptat a l'Abisme: fa la meitat de mal i no té habilitat especial. Sempre va a l'equip (no es pot traure).">${tdCreatureSvg(carry)}<span class="tdbook-wtag">🔧 Per adaptar</span></div>` : "";
+  return [`<h3 class="tdbook-name">Equip</h3><p class="tdbook-text muted">Les ${max} criatures que portes al combat${carry ? `, més la Matrícula de la Terra (ferida: sempre hi va)` : ""}. Toca'n una per a traure-la.</p>
+      <div class="tdbook-team${slots.length + (carry ? 1 : 0) > 6 ? " many" : ""}">${carrySlot}${slots.map(id => id ? `<button class="tdbook-tslot rar-${TD_DEFENDERS[id].rar}" data-team="${id}" title="Traure ${TD_DEFENDERS[id].name} · ${TD_ELEMENTS[TD_DEFENDERS[id].el].name}">${tdElemDot(id)}${tdCreatureSvg(id)}<span>${TD_DEFENDERS[id].name}</span><span class="tdbook-cost">🔮 ${TD_DEFENDERS[id].cost}</span></button>`
         : `<div class="tdbook-tslot empty">+</div>`).join("")}</div>`,
     `<h3 class="tdbook-name">Les teues criatures</h3>
       <div class="tdbook-filters">${filters.map(([f, l]) => `<button class="tdbook-filter${tdTeamFilter === f ? " on" : ""}" data-filter="${f}">${l}</button>`).join("")}</div>

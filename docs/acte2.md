@@ -150,6 +150,11 @@ Comunes: Coral git 102, Estrella 111, Transecte 64 (+marca i fre), Reserva 0 (su
 Cranc 76 (+catch). Llegendàries: Taylor 114, Turbina 100 (sense corrent), Bernat 61 i Balena 56 (necessiten equip:
 morts a prop / colps d'altres). Mítiques: Leviatan 117, Catxalot 121, Kraken 99 (aprén), Tortuga 90.
 
+## Equip a l'Abisme
+El buit de més (per les 100 onades del món 6) i els préstecs es queden entre mons: `tdTeamMax` i `tdLoansFor` miren la
+sala base (`tdBase`). A la pàgina «Equip» de l'Abisme hi ha un buit de més, sempre ple i que no es pot traure: la
+Matrícula de la Terra, ferida («🔧 Per adaptar»). Amb 7 o més buits, l'equip va en 4 columnes (`.many`).
+
 ## Esclats propis (`tdbBurst`)
 Les llegendàries, mítiques i Matrícules no fan servir els efectes genèrics: `inf` (Leviatan: ∞ i escates), `data`
 (Balena: brollador de bits), `gc` (Bernat: brossa i reciclar), `zap` (Anguila AC: anell de llamps), `sound` i `sigma`

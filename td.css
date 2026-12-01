@@ -1899,3 +1899,8 @@ body.tdb-away .tdb-slide, body.tdb-away .tdb-wind, body.tdb-away .tdb-grass { an
 .tdb-burst .bz-edge { animation: bz-edge 1.2s cubic-bezier(.2, .8, .3, 1) forwards; transform-box: fill-box; transform-origin: center; }
 @keyframes bz-edge { from { transform: scale(0.1); opacity: 1; } 35% { transform: scale(1); opacity: 1; } to { transform: scale(1.04); opacity: 0; } }
 .tdb-burst.inf .bz-inf { stroke-width: 14; }
+/* l'Abisme: el buit de la Matrícula ferida de la Terra (sempre ple, no es pot traure) */
+.tdbook-tslot.wounded { position: relative; cursor: default; border-style: dashed; }
+.tdbook-tslot.wounded .tdc { filter: saturate(0.35) brightness(0.75) sepia(0.35); }
+.tdbook-wtag { position: absolute; left: 50%; bottom: 2px; translate: -50% 0; font-size: 0.7rem; font-weight: 700; white-space: nowrap; background: #2b313b; color: #ffc23f; padding: 1px 6px; border-radius: 10px; }
+.tdbook-team.many { grid-template-columns: repeat(4, 1fr); } /* 7-8 buits: dues files */
