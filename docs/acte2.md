@@ -312,8 +312,8 @@ Cúpula de kelp (`abf`):
 - **Biorock** (`biorock`, cns, llegendari, elèctric): rol `biorock` (`tdbBiorock`, no tira): descàrrega (llamp) a totes les
   de l'abast; cada 10 descàrregues +5 % (fins a +50 %), i la capa blanca de calç creix (`--calc`). Especial `calcifica`
   (cada 9): ×1,5 i parades 1,2 s, blanques (`.calcified`).
-- **Corredor biològic** (`corredor`, cns, llegendari, natura): rol `corridor`: s'unix a la criatura més pròxima que no siga
-  un corredor (`tdbCorridorOf`, fins a 280; es dibuixa amb `tdbCorridorDraw` des de `tdbAuraMarks`, amb peixos que hi van i
+- **Corredor biològic** (`corredor`, cns, llegendari, natura): rol `corridor`: s'unix a la criatura més pròxima que tire (ni un altre
+  corredor ni les de `TD_CORRIDOR_NO`: les que no passen per `tdbFire` o el tir de les quals no fa res) (`tdbCorridorOf`, fins a 280; es dibuixa amb `tdbCorridorDraw` des de `tdbAuraMarks`, amb peixos que hi van i
   venen). Quan aquella tira (`tdbFire` → `tdbCorridorEcho`), un peix ix del mig del corredor cap a la mateixa distracció
   (50 %). També tira peixos ell. Especial `migra` (cada 10): un banc gran de peixos fa rotllana al corredor (`.tdb-migra`) i se'n reparteixen 8 cap a les distraccions. Els peixos del corredor brillen (`cls: "echo"`).
 - **Santuari de cetacis** (`santuari`, cns, mític, aigua): rol `song` (`tdbSong`, no tira): la mare balena geperuda (amb la filla, cara dolça) canta i
@@ -323,6 +323,10 @@ Cúpula de kelp (`abf`):
 - Balanç (td-bot): Biorock 168 % (pega a totes), Corredor 54 % sol (el seu valor és el peix de l'aliada), Santuari 99 %.
 - **Raigs de llum de la Cúpula** (`TD_REEF_RAYS`, `tdbInRay`): on els raigs del fons cauen al camí no hi ha foscor (forats a la
   màscara i les distraccions s'hi veuen).
+- **Penombra de tot el mapa** (`tdbAmbientDraw`, capa `#tdb-ambient` entre el fons i el cristall): als mons foscos (i a les
+  demostracions amb `demoDark`) tot el mapa s'enfosquix un poc, amb els forats de la mateixa màscara de llums (criatures de
+  llum, bioluminescència, raigs de la Cúpula), la vora més fosca i neu marina que cau. Més fosc amb la Marea negra i l'Apagada.
+  Les llums s'esvaïxen cap a transparent (no cap a blanc: si no, la vora d'un cercle tapava el centre d'un altre i eixien arcs).
 - **Demostració i foscor**: les criatures que tenen a veure amb la llum (`light`, `seesDark`, `secchi` o forma abissal
   de llum/ombra) porten a la demostració un tram a fosques (`world.demoDark`, per defecte `[[0.15, 0.55]]` del camí, o
   `scene.dark`). Les fases de les Matrícules (`&w=`) es mostren al fons del mar. **Sempre**: criatura nova de llum →

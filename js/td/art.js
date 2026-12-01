@@ -2326,3 +2326,15 @@ Object.assign(TD_ART, {
     proj: `<circle r="3" fill="#7fd4ff"/>`, whale: `<g transform="translate(0 0)">${HUMPBACK(1.8)}</g>`,
   },
 });
+
+// Degradats i retalls amb id dins dels dibuixos: el navegador fa servir el primer element amb eixe id del document, i si
+// és dins d'una cosa amagada (el grimori tancat, una altra sala) no el pinta i la peça ix buida (la pinça de la Gamba
+// pistola, només la vora). Es trauen dels dibuixos i es posen una sola vegada en un <svg> sempre present
+(() => {
+  const defs = {}, re = /<(linearGradient|radialGradient|clipPath)\b[^>]*\bid="([^"]+)"[^>]*>[\s\S]*?<\/\1>/g;
+  const hoist = s => typeof s === "string" ? s.replace(re, (m, tag, id) => { defs[id] ||= m; return ""; }) : s;
+  for (const a of Object.values(TD_ART)) for (const k of Object.keys(a)) a[k] = hoist(a[k]);
+  const put = () => { if (document.getElementById("td-art-defs")) return;
+    document.body.insertAdjacentHTML("afterbegin", `<svg id="td-art-defs" width="0" height="0" style="position:absolute" aria-hidden="true"><defs>${Object.values(defs).join("")}</defs></svg>`); };
+  if (document.body) put(); else document.addEventListener("DOMContentLoaded", put);
+})();

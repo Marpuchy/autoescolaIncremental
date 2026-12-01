@@ -238,6 +238,7 @@ function tdbBuildView() {
   const bg = el("g", { id: "tdb-bg", transform: tdb.portrait ? "translate(900 0) rotate(90)" : "" }, root);
   const play = el("g", { id: "tdb-play" }, root); // tot menys el fons (el portal de la sala només mostra açò)
   bg.innerHTML = tdbBackground(tdb.world);
+  el("g", { id: "tdb-ambient" }, play); // l'Abisme fosc: la penombra de tot el mapa (per damunt del fons i del camí; el cristall i les criatures, per damunt)
   // cristall
   const [cx, cy] = tdbS(...tdb.world.crystal);
   const crystal = el("g", { id: "tdb-crystal", transform: `translate(${cx} ${cy})` }, play);
@@ -322,9 +323,11 @@ function tdbDarkRanges() {
 }
 function tdbDarkDraw() {
   const layer = $("tdb-dark"); if (!layer) return;
-  layer.innerHTML = "";
+  const amb = $("tdb-ambient");
+  layer.innerHTML = ""; if (amb) amb.innerHTML = "";
   tdb.dark = tdbDarkRanges();
   if (!tdb.dark) return;
+  if (amb) tdbAmbientDraw(amb);
   tdb.reefRays = !!(tdb.world.base || tdb.world).abyss && tdBase(tdb.world.mode) === "forestal"; // (els raigs de la Cúpula fan clarianes)
   const strips = tdb.dark.map((rs, i) => rs.map(([d0, d1]) => { const P = tdb.paths[i], n = Math.max(2, Math.ceil((d1 - d0) / 20));
     const pts = Array.from({ length: n + 1 }, (_, k) => tdbS(...P.at(d0 + (d1 - d0) * k / n)).map(v => v.toFixed(0)).join(",")).join(" ");
@@ -339,6 +342,19 @@ function tdbDarkDraw() {
   layer.innerHTML = `<defs><radialGradient id="tdb-lightg"><stop offset="0" stop-color="#000"/><stop offset="0.45" stop-color="#000"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient><radialGradient id="tdb-glowg"><stop offset="0" stop-color="#5ff0ff" stop-opacity="0.22"/><stop offset="1" stop-color="#5ff0ff" stop-opacity="0"/></radialGradient>
     <mask id="tdb-darkmask" maskUnits="userSpaceOnUse" x="-4000" y="-4000" width="10000" height="10000"><rect x="-4000" y="-4000" width="10000" height="10000" fill="#fff"/><g id="tdb-lights"></g></mask></defs>
     <g mask="url(#tdb-darkmask)">${strips}</g>`;
+}
+// La penombra de tot el mapa: una capa fosca per damunt del fons i del camí (les criatures i les distraccions queden per
+// damunt) amb els forats de les llums (la mateixa màscara que la foscor del camí: les criatures de llum, la
+// bioluminescència, els raigs de la Cúpula fan clarianes al fons), la vora més fosca i la neu marina que cau
+function tdbAmbientDraw(amb) {
+  const vb = $("tdb-svg").viewBox.baseVal, [X, Y, W, H] = [vb.x, vb.y, vb.width, vb.height], seed0 = 97 + ((tdb.world.base || tdb.world).id || 0) * 131;
+  let seed = seed0; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const snow = Array.from({ length: 46 }, (_, i) => { const x = X + rnd() * W, y = Y + rnd() * H, r = 1 + rnd() * 2.2, d = 14 + rnd() * 16;
+    return `<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${r.toFixed(1)}" style="animation-duration:${d.toFixed(1)}s;animation-delay:-${(rnd() * d).toFixed(1)}s"/>`; }).join("");
+  amb.innerHTML = `<defs><radialGradient id="tdb-vign" cx="0.5" cy="0.5" r="0.72"><stop offset="0.45" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.6"/></radialGradient></defs>
+    <g mask="url(#tdb-darkmask)"><rect class="tdb-amb-shade" x="-4000" y="-4000" width="10000" height="10000"/></g>
+    <rect class="tdb-amb-vign" x="${X}" y="${Y}" width="${W}" height="${H}" fill="url(#tdb-vign)"/>
+    <g class="tdb-snow">${snow}</g>`;
 }
 const tdbSeesDark = t => !!t && !!TD_DEFENDERS[t.id]?.seesDark; // (el Catxalot amb el sonar, el Leviatan d'ombra)
 const tdbCanHit = (e, t) => tdbVisible(e) || (tdbSeesDark(t) && e.dark && tdbSeeable(e));
@@ -393,7 +409,7 @@ function tdbDarkUpdate(dt) {
   const L = tdbLightsNow();
   // la Marea negra (mentre viu, tot el camí a fosques) i el Cuc de quitrà (foscor al seu voltant)
   const all = tdb.enemies.some(o => o.hp > 0 && o.def.darkAll), tars = tdb.enemies.filter(o => o.hp > 0 && o.def.tar);
-  if (all !== !!tdb.darkAllOn) { tdb.darkAllOn = all; $("tdb-dark")?.classList.toggle("all", all); }
+  if (all !== !!tdb.darkAllOn) { tdb.darkAllOn = all; $("tdb-dark")?.classList.toggle("all", all); $("tdb-ambient")?.classList.toggle("all", all); }
   for (const e of tdb.enemies) {
     const i = Math.max(0, tdb.paths.indexOf(tdbP(e))), [x, y] = tdbPos(e);
     const inDark = all || (tdb.dark[i] || []).some(([a, b]) => e.dist >= a && e.dist <= b) || tars.some(o => Math.hypot(...tdbPos(o).map((v, k) => v - [x, y][k])) <= o.def.tar.radius);
@@ -1391,9 +1407,12 @@ function tdbFire(t) {
 }
 // Corredor biològic: s'unix a la criatura més pròxima (que no siga un altre corredor); quan aquella tira, un peix del
 // corredor ix cap a la mateixa distracció
+// (només s'unix a les que tiren: les que no disparen —es carreguen, xuclen, descarreguen al voltant, canten, estan
+// gitades al camí, ixen a caminar— o el tir de les quals no fa res —foc, pont, reserva— no tenen eco)
+const TD_CORRIDOR_NO = ["corridor", "capacitor", "filter", "biorock", "song", "trap", "walker", "line", "bridge", "reserve"];
 function tdbCorridorOf(c) {
   const C = TD_DEFENDERS[c.id].corridor, [x, y] = tdbTPos(c); let best = null, bd = C.radius;
-  for (const o of Object.values(tdb.towers)) { if (o === c || TD_DEFENDERS[o.id].role === "corridor") continue;
+  for (const o of Object.values(tdb.towers)) { if (o === c || TD_CORRIDOR_NO.includes(TD_DEFENDERS[o.id].role)) continue;
     const dd = Math.hypot(...tdbTPos(o).map((v, i) => v - [x, y][i])); if (dd <= bd) { bd = dd; best = o; } }
   return best;
 }
