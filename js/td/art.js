@@ -2199,13 +2199,20 @@ Object.assign(TD_ART, {
 // ---- Cúpula: Conservació. Biorock, Corredor biològic i Santuari de cetacis
 // la balena geperuda, de perfil mirant a l'esquerra: el cap amb els bonys, els solcs de la gola, les aletes pectorals llargues
 // i blanques i la cua. k: grandària
-const HUMPBACK = (k = 1) => `<g transform="scale(${k})"><path d="M44 0 C50 -6 54 -12 58 -16 C58 -8 56 -3 54 0 C56 3 58 8 58 16 C54 12 50 6 44 0 Z" fill="#33414f" stroke="#141a22" stroke-width="1.4" class="hb-tail"/>
-  <path d="M-46 -2 C-44 -12 -30 -16 -10 -15 C14 -14 32 -8 46 0 C34 6 14 11 -8 12 C-28 12 -42 8 -46 2 Z" fill="#33414f" stroke="#141a22" stroke-width="1.6"/>
-  <path d="M-44 3 C-30 10 -10 12 8 10 C-8 15 -30 14 -44 6 Z" fill="#c8d2dc"/>${[0, 1, 2, 3].map(i => `<path d="M${-40 + i * 7} ${5 + i * 0.6} l${14} 1" stroke="#8a96a4" stroke-width="0.9"/>`).join("")}
-  <path d="M8 -14 L16 -20 L18 -13 Z" fill="#33414f" stroke="#141a22" stroke-width="1"/>
-  ${[[-42, -6], [-38, -9], [-33, -11], [-40, -3]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.2" fill="#556270"/>`).join("")}
-  <circle cx="-30" cy="-2" r="1.5" fill="#0a0e14"/>
-  <g class="hb-fin"><path d="M-18 6 C-22 16 -28 26 -36 32 C-24 30 -14 20 -10 8 Z" fill="#e6edf4" stroke="#8a96a4" stroke-width="1"/></g></g>`;
+const HUMPBACK = (k = 1) => `<g transform="scale(${k})">
+  <g class="hb-tail"><path d="M42 -1 C47 -5 51 -10 54 -17 C57 -20 60 -19 61 -16 C58 -12 57 -6 55 -1 C57 4 58 10 61 14 C60 17 57 18 54 15 C51 9 47 4 42 1 Z" fill="#33414f" stroke="#141a22" stroke-width="1.4"/>
+    <path d="M55 -1 C57 4 58 10 61 14 C59 15 57 15 55 13 C53 9 52 4 50 1 Z" fill="#dfe6ee" opacity="0.85"/><path d="M58 -18 l1.5 2 M60 -15 l1.4 1.6 M60 13 l1.4 -1.6" stroke="#141a22" stroke-width="0.8"/></g>
+  <path d="M-46 -2 C-45 -11 -32 -16 -12 -15 C6 -14 22 -11 34 -6 C40 -3 44 -1 46 0 C40 4 26 9 6 11 C-14 13 -34 11 -44 5 C-46 3 -46 0 -46 -2 Z" fill="#33414f" stroke="#141a22" stroke-width="1.6"/>
+  <path d="M-45 3 C-34 9 -16 12 4 10 C-8 15 -30 15 -44 7 Z" fill="#dfe6ee"/>
+  ${[0, 1, 2, 3, 4, 5].map(i => `<path d="M${-42 + i * 3} ${4.5 + i * 1.2} C${-30 + i * 2} ${7 + i * 1.1} ${-14 + i} ${8 + i * 0.8} ${-2 + i * 0.5} ${8 + i * 0.6}" stroke="#8a96a4" stroke-width="0.8" fill="none"/>`).join("")}
+  <path d="M-46 0 C-40 1 -32 2 -24 1" stroke="#141a22" stroke-width="1" fill="none"/>
+  <path d="M10 -14 C13 -17 16 -19 19 -18 C18 -15 17 -13 16 -12 Z" fill="#33414f" stroke="#141a22" stroke-width="1"/><path d="M-4 -15 C0 -17 4 -17 8 -15" stroke="#141a22" stroke-width="0.8" fill="none" opacity="0.6"/>
+  ${[[-43, -5, 1.5], [-40, -8, 1.4], [-36, -10, 1.6], [-32, -12, 1.4], [-42, -1.5, 1.3], [-38, -4, 1.2], [-34, -7, 1.2]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#4a5866" stroke="#141a22" stroke-width="0.5"/>`).join("")}
+  <path d="M-22 -14 l2 -2 M-19 -14.5 l2 -2" stroke="#141a22" stroke-width="1" stroke-linecap="round"/>
+  ${[[-6, 8], [-2, 9], [14, 5], [28, -2]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.4" fill="#e6e0d0" stroke="#8a96a4" stroke-width="0.5"/>`).join("")}
+  <path d="M-30 -4 q2 -2 5 -1" stroke="#141a22" stroke-width="0.8" fill="none"/><circle cx="-28" cy="-1.5" r="1.4" fill="#0a0e14"/><circle cx="-28.4" cy="-1.9" r="0.4" fill="#fff"/>
+  <g class="hb-fin"><path d="M-24 6 C-14 14 -2 22 12 30 C14 31 15 29 13 28 C4 20 -6 12 -14 5 Z" fill="#e6edf4" stroke="#8a96a4" stroke-width="1"/>
+    ${[0.2, 0.4, 0.6, 0.8].map(t => `<circle cx="${(-24 + 36 * t).toFixed(1)}" cy="${(6 + 24 * t + 0.6).toFixed(1)}" r="1.1" fill="#c8d2dc"/>`).join("")}</g></g>`;
 Object.assign(TD_ART, {
   // Biorock: una cúpula de barres d'acer damunt de l'arena, amb el cable que puja fins a una boia amb una placa solar; el
   // corrent hi fa créixer una capa blanca de calç (com més descàrregues, més: --calc) i trossets de corall

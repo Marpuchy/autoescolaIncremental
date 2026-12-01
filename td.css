@@ -2284,7 +2284,7 @@ body.tdb-away .tdb-slide, body.tdb-away .tdb-wind, body.tdb-away .tdb-grass { an
 .tdc-santuari .mother { animation: whale-swim 4s ease-in-out infinite alternate; }
 .tdc-santuari .calf { animation: whale-swim 3s ease-in-out -1s infinite alternate; }
 @keyframes whale-swim { to { translate: -3px -4px; } }
-.tdc-santuari .hb-fin { transform-box: fill-box; transform-origin: 90% 0; animation: shark-pec 2.6s ease-in-out infinite alternate; }
+.tdc-santuari .hb-fin { transform-box: fill-box; transform-origin: 0 0; animation: shark-pec 2.6s ease-in-out infinite alternate; }
 .tdc-santuari .hb-tail { transform-box: fill-box; transform-origin: 0 50%; animation: shark-tail 1.8s ease-in-out infinite alternate; }
 .tdc-santuari.sing .mother { animation: whale-sing 1.2s ease-in-out; }
 @keyframes whale-sing { 40% { transform: rotate(-6deg); filter: drop-shadow(0 0 8px #7fd4ff); } }
