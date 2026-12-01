@@ -78,16 +78,59 @@ function room(id, name, tint, build) {
 const doorTo = (add, side, a0, a1, to, label, color) => { const d = door(side, a0, a1, color, false); add(d.svg, { spot: `go:${to}`, title: `Porta: ${label}`, hit: d.hit }); };
 const doorLocked = (add, side, a0, a1) => { const d = door(side, a0, a1, "#e0514a", true); add(d.svg, { spot: "lock", title: "Porta tancada", hit: d.hit }); };
 const SHIP_PLANT_NAMES = { carrasca: "Carrasca", pi: "Pi blanc", margallo: "Margalló", romer: "Romer", farigola: "Farigola", llentiscle: "Llentiscle", kelp: "Kelp gegant" };
-const C = { control: "#4aa8ff", estar: "#ffb36b", hivernacle: "#3cc46a", trofeus: "#f2c200" };
+const C = { control: "#4aa8ff", servidors: "#c89aff", hivernacle: "#3cc46a", trofeus: "#f2c200" };
 
 // ---------------------------------------------------------------- sala de control
+// el faristol amb el grimori de totes les criatures (→ ship.js obri el grimori de la nau)
+function lectern(add, x, z, k = 1) {
+  let l = shadow({ x0: x - 0.22 * k, x1: x + 0.22 * k, z0: z - 0.18 * k, z1: z + 0.18 * k }, 0.03, 0.25);
+  l += box({ x0: x - 0.2 * k, x1: x + 0.2 * k, y0: 0, y1: 0.05, z0: z - 0.16 * k, z1: z + 0.16 * k }, { front: "#3a2a4a", side: "#2a1e36", top: "#4a3660" });
+  l += box({ x0: x - 0.04, x1: x + 0.04, y0: 0.05, y1: 0.9 * k, z0: z - 0.04, z1: z + 0.04 }, { front: "#5a4470", side: "#43325a", top: "#6a5482" });
+  // el tauler inclinat i el llibre obert damunt (pàgines i la tapa lila que brilla)
+  const t = [[x - 0.32 * k, 0.86 * k, z + 0.16 * k], [x + 0.32 * k, 0.86 * k, z + 0.16 * k], [x + 0.32 * k, 1.04 * k, z - 0.12 * k], [x - 0.32 * k, 1.04 * k, z - 0.12 * k]];
+  l += poly(t, `fill="#4a3660" stroke="#2a1e36" stroke-width="2"`);
+  const m = (a, b, u) => a.map((v, i) => v + (b[i] - v) * u);
+  const pg = (u0, u1) => poly([m(t[0], t[1], u0), m(t[0], t[1], u1), m(t[3], t[2], u1), m(t[3], t[2], u0)].map(p => [p[0], p[1] + 0.015, p[2]]), `fill="#f4ecd8" stroke="#c8a8ff" stroke-width="1.5"`);
+  l += pg(0.08, 0.49) + pg(0.51, 0.92);
+  const [gx, gy] = P(x, 1.0 * k, z);
+  l += `<circle cx="${r(gx)}" cy="${r(gy)}" r="${r(cam.scale(z) * 0.32)}" fill="#c89aff" opacity="0.14" class="sh-glow"/>`;
+  for (const u of [0.18, 0.28, 0.38, 0.62, 0.72, 0.82]) { const a = m(m(t[0], t[1], u), m(t[3], t[2], u), 0.3), b = m(m(t[0], t[1], u + 0.06), m(t[3], t[2], u + 0.06), 0.7);
+    l += line(a, b, `stroke="#8a6ac8" stroke-width="1.4" opacity="0.6"`); }
+  add(l, { spot: "grimori", title: "Grimori de la nau: totes les criatures de tots els mons", hit: bbox([[x - 0.32 * k, 0, z], [x + 0.32 * k, 1.1 * k, z]]) });
+}
+// escotilla redona en una paret lateral (→ mapa del sistema solar)
+function hatch(add, side, zc, yc, rad) {
+  const xw = side === "r" ? W - 0.001 : -W + 0.001, ring = (rr, n = 32) => Array.from({ length: n }, (_, i) => { const a = i / n * Math.PI * 2; return [xw, yc + Math.sin(a) * rr, zc + Math.cos(a) * rr]; });
+  let h = poly(ring(rad), `fill="#3a4250"`) + poly(ring(rad * 0.88), `fill="url(#sh-door-s)"`) + poly(ring(rad * 0.34), `fill="url(#sh-space)" stroke="#2b313b" stroke-width="3"`);
+  for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4, [px, py] = P(xw, yc + Math.sin(a) * rad * 0.76, zc + Math.cos(a) * rad * 0.76); h += `<circle cx="${r(px)}" cy="${r(py)}" r="${r(cam.scale(zc) * 0.025)}" fill="#6b7480"/>`; }
+  h += poly([[xw, yc - 0.03, zc - rad * 0.5], [xw, yc + 0.03, zc - rad * 0.5], [xw, yc + 0.03, zc + rad * 0.5], [xw, yc - 0.03, zc + rad * 0.5]], `fill="#f2c200" opacity="0.85"`);
+  const pts = ring(rad).map(p => P(...p)), xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
+  add(h, { spot: "exit", title: "Escotilla: eixir al mapa del sistema solar", hit: [r(Math.min(...xs)), r(Math.min(...ys)), r(Math.max(...xs) - Math.min(...xs)), r(Math.max(...ys) - Math.min(...ys))] });
+}
+// la gata (la Guppy), dormint en un coixí redó (→ ronca si la toques)
+function cat(add, x, z) {
+  const cushion = Array.from({ length: 20 }, (_, i) => { const a = i / 20 * Math.PI * 2; return P(x + Math.cos(a) * 0.42, 0.06, z + Math.sin(a) * 0.26).map(r).join(","); }).join(" ");
+  add(`<polygon points="${cushion}" fill="#7a5ab8"/>` + figure(`<g transform="scale(1.7)"><g class="sh-cat">${GUPPY}</g><text class="sh-zz" x="-8" y="-24" font-size="10" font-weight="800" fill="#bfe4ff">z</text></g>`, x, 0.08, z),
+    { spot: "cat", title: "La gata", hit: bbox([[x - 0.45, 0, z], [x + 0.45, 0.5, z]]) });
+}
+// les dues pantalles de l'ordinador (→ la sala d'estudi d'Informàtica de l'últim planeta)
+function pcs(add, x0, y0, z) {
+  let pc = "";
+  for (const [dx, col] of [[0, "#3f7ad8"], [0.6, "#2a3a55"]]) {
+    const x = x0 + dx, b = { x0: x, x1: x + 0.5, y0: y0 + 0.1, y1: y0 + 0.46, z0: z - 0.05, z1: z };
+    pc += line([x + 0.25, y0, z - 0.02], [x + 0.25, y0 + 0.1, z - 0.02], `stroke="#2b2f35" stroke-width="6"`) + box(b, { front: "#16181c", side: "#101216", top: "#22262e" });
+    pc += quad(face(b, "front"), 0.05, 0.08, 0.95, 0.92, `fill="${col}"`);
+    pc += quad(face(b, "front"), 0.12, 0.25, 0.6, 0.32, `fill="#bfe4ff"`) + quad(face(b, "front"), 0.12, 0.45, 0.8, 0.52, `fill="#bfe4ff"`) + quad(face(b, "front"), 0.12, 0.65, 0.45, 0.72, `fill="#7fd49c"`);
+  }
+  add(pc, { spot: "pc", title: "Ordinador: la sala d'estudi d'Informàtica (de l'últim planeta)", hit: bbox([[x0 - 0.03, y0 + 0.08, z], [x0 + 1.13, y0 + 0.48, z]]) });
+}
 room("control", "Sala de control", C.control, (add) => {
   // finestral al fons: l'espai, amb el planeta on som
   let s = rect(-1.45, 0.85, 1.45, 2.25, `fill="#3a4250"`) + rect(-1.38, 0.92, 1.38, 2.18, `fill="url(#sh-space)"`);
   const [wx0, wy0] = P(-1.38, 2.18, BACK), [wx1, wy1] = P(1.38, 0.92, BACK);
   for (let i = 0; i < 40; i++) s += `<circle cx="${r(wx0 + ((i * 97) % 100) / 100 * (wx1 - wx0))}" cy="${r(wy0 + ((i * 53) % 100) / 100 * (wy1 - wy0))}" r="${(0.6 + (i % 3) * 0.5).toFixed(1)}" fill="#fff" opacity="${0.3 + (i % 5) * 0.12}"/>`;
   const [px, py] = P(0.55, 1.6, BACK);
-  s += `<circle cx="${r(px)}" cy="${r(py)}" r="58" fill="#0a2a52"/><circle cx="${r(px)}" cy="${r(py)}" r="48" fill="#0f3d70"/><path d="M${r(px - 58)} ${r(py + 6)} q29 -14 58 0 t58 0" stroke="#4ad8ff" stroke-width="3" fill="none" opacity="0.6"/><circle cx="${r(px)}" cy="${r(py)}" r="70" fill="#4ad8ff" opacity="0.1"/>`;
+  s += `<circle cx="${r(px)}" cy="${r(py)}" r="58" fill="#0a2a52"/><circle cx="${r(px)}" cy="${r(py)}" r="48" fill="#0f3d70"/><path d="M${r(px - 58)} ${r(py + 6)} q29 -14 58 0 t58 0" stroke="#4ad8ff" stroke-width="3" fill="none" opacity="0.6"/>`;
   for (const x of [-0.48, 0.48]) s += rect(x - 0.03, 0.92, x + 0.03, 2.18, `fill="#3a4250"`);
   add(s);
   // consola al llarg del fons, amb llumetes
@@ -95,67 +138,46 @@ room("control", "Sala de control", C.control, (add) => {
   let c = shadow(k, 0.04, 0.25) + box(k, { front: "#4b5361", side: "#3a4250", top: "#2b313b" });
   const top = face(k, "top");
   for (let i = 0; i < 14; i++) c += quad(top, 0.04 + i * 0.068, 0.25, 0.08 + i * 0.068, 0.38, `fill="${["#3cc46a", "#f2c200", "#4aa8ff", "#e0514a"][i % 4]}" class="sh-led" style="animation-delay:${(i * 0.37) % 2}s"`);
-  const fr = face(k, "front");
-  c += quad(fr, 0.05, 0.25, 0.95, 0.3, `fill="#2b313b"`);
+  c += quad(face(k, "front"), 0.05, 0.25, 0.95, 0.3, `fill="#2b313b"`);
   add(c);
-  // les dues pantalles (→ sala d'estudi d'Informàtica)
-  let pc = "";
-  for (const [x, col] of [[-0.42, "#3f7ad8"], [0.18, "#2a3a55"]]) {
-    const b = { x0: x, x1: x + 0.5, y0: 0.82, y1: 1.18, z0: BACK - 0.35, z1: BACK - 0.3 };
-    pc += line([x + 0.25, 0.72, BACK - 0.32], [x + 0.25, 0.82, BACK - 0.32], `stroke="#2b2f35" stroke-width="6"`) + box(b, { front: "#16181c", side: "#101216", top: "#22262e" });
-    pc += quad(face(b, "front"), 0.05, 0.08, 0.95, 0.92, `fill="${col}"`);
-    pc += quad(face(b, "front"), 0.12, 0.25, 0.6, 0.32, `fill="#bfe4ff"`) + quad(face(b, "front"), 0.12, 0.45, 0.8, 0.52, `fill="#bfe4ff"`) + quad(face(b, "front"), 0.12, 0.65, 0.45, 0.72, `fill="#7fd49c"`);
-  }
-  add(pc, { spot: "pc", title: "Ordinador: sala d'estudi d'Informàtica", hit: bbox([[-0.45, 0.8, BACK - 0.35], [0.7, 1.2, BACK - 0.35]]) });
-  // cadira del capità, d'esquena
-  const cz = 2.5, cx = 1.05;
+  // l'escotilla, a la paret dreta (al fons)
+  hatch(add, "r", 2.3, 1.05, 0.62);
+  // cadira del capità, d'esquena, davant de la consola
+  const cz = 2.3, cx = 0.1;
   let ch = shadow({ x0: cx - 0.3, x1: cx + 0.3, z0: cz - 0.3, z1: cz + 0.3 }, 0.02, 0.25);
   ch += box({ x0: cx - 0.03, x1: cx + 0.03, y0: 0, y1: 0.45, z0: cz - 0.03, z1: cz + 0.03 }, { front: "#9a9ea4" });
   ch += box({ x0: cx - 0.3, x1: cx + 0.3, y0: 0.45, y1: 0.55, z0: cz - 0.28, z1: cz + 0.22 }, { front: "#222428", side: "#1a1c20", top: "#2e3136" });
   ch += box({ x0: cx - 0.3, x1: cx + 0.3, y0: 0.55, y1: 1.25, z0: cz - 0.3, z1: cz - 0.22 }, { front: "#2e3a52", side: "#232c40", top: "#3a4a6a" });
   ch += quad(face({ x0: cx - 0.3, x1: cx + 0.3, y0: 0.55, y1: 1.25, z0: cz - 0.3, z1: cz - 0.22 }, "front"), 0.42, 0.1, 0.58, 0.9, `fill="#f2c200" opacity="0.7"`);
   add(ch);
-  // la motxilla (→ sala del bosc de Forestal), a la primera sala, a l'altre costat de la cadira
-  const [bx, bz] = [-0.8, 2.1];
-  add(`<ellipse cx="${r(P(bx, 0, bz)[0])}" cy="${r(P(bx, 0, bz)[1])}" rx="${r(cam.scale(bz) * 0.3)}" ry="${r(cam.scale(bz) * 0.07)}" fill="#3cc46a" opacity="0.18"/>`
-    + figure(`<g transform="scale(1.3)">${BAG}</g>`, bx, 0, bz), { spot: "bag", title: "Motxilla: sala del bosc (Forestal)", hit: bbox([[bx - 0.3, 0, bz], [bx + 0.3, 0.75, bz]]) });
-  doorTo(add, "l", 0.9, 1.9, "estar", "sala d'estar", C.estar);
-  doorLocked(add, "r", 0.9, 1.9);
+  // la gata, dormint al costat de la cadira, i el grimori, davant a la dreta
+  cat(add, -0.9, 1.3);
+  lectern(add, -1.45, 2.45);
+  doorTo(add, "l", 0.9, 1.9, "servidors", "sala de servidors", C.servidors);
 });
 
-// ---------------------------------------------------------------- sala d'estar: la gata i l'escotilla
-room("estar", "Sala d'estar", C.estar, (add) => {
-  // escotilla redona al fons (→ mapa del sistema solar)
-  const [hx, hy] = P(0, 1.05, BACK), k = cam.scale(BACK) / 100;
-  let h = `<circle cx="${r(hx)}" cy="${r(hy)}" r="${r(95 * k)}" fill="#3a4250"/><circle cx="${r(hx)}" cy="${r(hy)}" r="${r(84 * k)}" fill="url(#sh-door)"/>`;
-  h += `<circle cx="${r(hx)}" cy="${r(hy)}" r="${r(30 * k)}" fill="url(#sh-space)" stroke="#2b313b" stroke-width="4"/>`;
-  for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4; h += `<circle cx="${r(hx + Math.cos(a) * 72 * k)}" cy="${r(hy + Math.sin(a) * 72 * k)}" r="${r(5 * k)}" fill="#6b7480"/>`; }
-  h += `<rect x="${r(hx - 46 * k)}" y="${r(hy - 4 * k)}" width="${r(92 * k)}" height="${r(8 * k)}" rx="3" fill="#f2c200" opacity="0.8"/>`;
-  add(h, { spot: "exit", title: "Escotilla: tornar al mapa del sistema solar", hit: [r(hx - 95 * k), r(hy - 95 * k), r(190 * k), r(190 * k)] });
-  // catifa redona
-  const rug = Array.from({ length: 24 }, (_, i) => { const a = i / 24 * Math.PI * 2; return P(-0.45 + Math.cos(a) * 0.75, 0.004, 1.6 + Math.sin(a) * 0.5).map(r).join(","); }).join(" ");
-  add(`<polygon points="${rug}" fill="#c96a8a" opacity="0.85"/>`);
-  // sofà contra el fons, a la dreta de l'escotilla (lluny de les portes), amb respatller i els dos braços
-  const SF = { front: "#e08a4a", side: "#c8743a", top: "#f0a060" }, SF2 = { front: "#d07a3a", side: "#b8662c", top: "#e89a5a" };
-  const sx0 = 1.02, sx1 = 1.95, sz0 = BACK - 0.8, sz1 = BACK - 0.04;
-  let so = shadow({ x0: sx0, x1: sx1, z0: sz0, z1: sz1 }, 0.04, 0.25);
-  so += box({ x0: sx0, x1: sx1, y0: 0.42, y1: 0.9, z0: sz1 - 0.2, z1: sz1 }, SF2);                    // respatller
-  so += box({ x0: sx1 - 0.12, x1: sx1, y0: 0, y1: 0.64, z0: sz0, z1: sz1 }, SF2);                     // braç dret (darrere, des d'ací)
-  so += box({ x0: sx0 + 0.12, x1: sx1 - 0.12, y0: 0, y1: 0.42, z0: sz0, z1: sz1 - 0.2 }, SF);        // seient
-  so += box({ x0: sx0 + 0.14, x1: (sx0 + sx1) / 2 - 0.01, y0: 0.42, y1: 0.5, z0: sz0 + 0.02, z1: sz1 - 0.22 }, { front: "#f0a060", top: "#f6b070", side: "#d88a4a" });
-  so += box({ x0: (sx0 + sx1) / 2 + 0.01, x1: sx1 - 0.14, y0: 0.42, y1: 0.5, z0: sz0 + 0.02, z1: sz1 - 0.22 }, { front: "#f0a060", top: "#f6b070", side: "#d88a4a" });
-  so += box({ x0: sx0, x1: sx0 + 0.12, y0: 0, y1: 0.64, z0: sz0, z1: sz1 }, SF2);                     // braç esquerre (davant)
-  add(so);
-  // torre de la gata, al racó del fons a l'esquerra
-  const PL = { front: "#efe6d4", side: "#ddd2be", top: "#f6efe0" };
-  let t = box({ x0: -1.85, x1: -1.3, y0: 0, y1: 0.36, z0: BACK - 0.7, z1: BACK - 0.1 }, PL);
-  t += box({ x0: -1.62, x1: -1.53, y0: 0.36, y1: 1.2, z0: BACK - 0.45, z1: BACK - 0.36 }, { front: "url(#sh-sisal)", side: "url(#sh-sisal)" });
-  t += box({ x0: -1.85, x1: -1.3, y0: 0.72, y1: 0.77, z0: BACK - 0.66, z1: BACK - 0.14 }, PL) + box({ x0: -1.8, x1: -1.36, y0: 1.2, y1: 1.25, z0: BACK - 0.6, z1: BACK - 0.2 }, PL);
-  add(t);
-  // la gata (la Guppy), dormint en un coixí redó (→ ronca si la toques)
-  const cushion = Array.from({ length: 20 }, (_, i) => { const a = i / 20 * Math.PI * 2; return P(-0.5 + Math.cos(a) * 0.42, 0.06, 1.3 + Math.sin(a) * 0.26).map(r).join(","); }).join(" ");
-  add(`<polygon points="${cushion}" fill="#7a5ab8"/>` + figure(`<g transform="scale(1.7)"><g class="sh-cat">${GUPPY}</g><text class="sh-zz" x="-8" y="-24" font-size="10" font-weight="800" fill="#bfe4ff">z</text></g>`, -0.5, 0.08, 1.3),
-    { spot: "cat", title: "La gata", hit: bbox([[-0.95, 0, 1.3], [-0.05, 0.5, 1.3]]) });
+// ---------------------------------------------------------------- sala de servidors: els ordinadors i el grimori
+room("servidors", "Sala de servidors", C.servidors, (add) => {
+  // cables pel sostre
+  let cb = "";
+  for (const x of [-0.6, -0.3, 0.3, 0.6]) cb += line([x, H - 0.02, -0.5], [x, H - 0.02, BACK], `stroke="${x < 0 ? "#3a6a9a" : "#6a4a9a"}" stroke-width="3" opacity="0.7"`);
+  add(cb);
+  // armaris de servidors a les dues parets (deixant lliures les portes) i al fons, amb llumetes que parpellegen
+  const rack = (x0, x1, z0, z1, faceSide) => { const b = { x0, x1, y0: 0, y1: 2.0, z0, z1 };
+    let s = shadow(b, 0.03, 0.25) + box(b, { front: "#20242c", side: "#1a1d24", top: "#2b313b" });
+    const f = face(b, faceSide);
+    for (let i = 0; i < 9; i++) { s += quad(f, 0.06, 0.06 + i * 0.1, 0.94, 0.13 + i * 0.1, `fill="#2b313b"`);
+      for (let j = 0; j < 5; j++) s += quad(f, 0.1 + j * 0.06, 0.08 + i * 0.1, 0.13 + j * 0.06, 0.11 + i * 0.1, `fill="${["#3cc46a", "#4aa8ff", "#3cc46a", "#f2c200", "#c89aff"][(i + j) % 5]}" class="sh-led" style="animation-delay:${((i * 7 + j * 3) % 13) / 6}s"`);
+      s += quad(f, 0.55, 0.085 + i * 0.1, 0.9, 0.1 + i * 0.1, `fill="#141820"`); }
+    add(s); };
+  for (const [z0, z1] of [[2.05, 2.75]]) { rack(-W, -W + 0.55, z0, z1, "right"); rack(W - 0.55, W, z0, z1, "left"); }
+  rack(-1.45, -0.75, BACK - 0.6, BACK - 0.02, "front"); rack(0.75, 1.45, BACK - 0.6, BACK - 0.02, "front");
+  // al fons, al mig, la taula amb els dos ordinadors
+  const t = { x0: -0.65, x1: 0.65, y0: 0.72, y1: 0.78, z0: BACK - 0.6, z1: BACK - 0.1 };
+  add(shadow(t, 0.03, 0.2) + box({ x0: -0.6, x1: -0.55, y0: 0, y1: 0.72, z0: BACK - 0.55, z1: BACK - 0.5 }, METAL) + box({ x0: 0.55, x1: 0.6, y0: 0, y1: 0.72, z0: BACK - 0.55, z1: BACK - 0.5 }, METAL) + box(t, { front: "#4b5361", side: "#3a4250", top: "#5a6270" }));
+  pcs(add, -0.58, 0.78, BACK - 0.3);
+  // el grimori, al passadís
+  lectern(add, -1.0, 1.3);
   doorTo(add, "l", 0.9, 1.9, "hivernacle", "hivernacle", C.hivernacle);
   doorTo(add, "r", 0.9, 1.9, "control", "sala de control", C.control);
 });
@@ -205,7 +227,13 @@ room("hivernacle", "Hivernacle", C.hivernacle, (add) => {
   plant("farigola", -W + 0.3, 0.5, 1.2, 1.5);
   plant("romer", -W + 0.3, 0.5, 0.6, 1.5);
   pot(0.8, 1.35, 0.5); plant("pi", 0.8, 0.4, 1.35, 0.85);
-  doorTo(add, "r", 0.9, 1.9, "estar", "sala d'estar", C.estar);
+  // la motxilla (→ la sala de Forestal de l'últim planeta), a terra entre les plantes, amb molsa que se la menja per baix
+  const MOSS = `<g transform="scale(1.15)">${[[-12, -1, 7, 4], [-4, -2, 8, 5], [6, -1, 8, 4.5], [13, 0, 5, 3], [-8, -6, 5, 3.4], [4, -7, 6, 3.6], [10, -5, 4, 3]].map(([x, y, rx, ry], i) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${["#3a7a3a", "#4a8a3e", "#2f6a34"][i % 3]}"/>`).join("")}
+    ${[[-10, -8], [-2, -12], [8, -10], [12, -6], [-6, -16]].map(([x, y]) => `<path d="M${x} ${y + 6} q-2 -4 0 -${6 + (x % 3)}" stroke="#5aa04a" stroke-width="1.6" fill="none"/><circle cx="${x}" cy="${y - 1}" r="1.4" fill="#8ad06a"/>`).join("")}</g>`;
+  const [bx, bz] = [0.15, 2.35];
+  add(`<ellipse cx="${r(P(bx, 0, bz)[0])}" cy="${r(P(bx, 0, bz)[1])}" rx="${r(cam.scale(bz) * 0.3)}" ry="${r(cam.scale(bz) * 0.07)}" fill="#3cc46a" opacity="0.22"/>`
+    + figure(`<g transform="scale(1.3)">${BAG}${MOSS}</g>`, bx, 0, bz), { spot: "bag", title: "Motxilla: la sala de Forestal (de l'últim planeta)", hit: bbox([[bx - 0.3, 0, bz], [bx + 0.3, 0.75, bz]]) });
+  doorTo(add, "r", 0.9, 1.9, "servidors", "sala de servidors", C.servidors);
 });
 
 // ---------------------------------------------------------------- sala de trofeus

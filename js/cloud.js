@@ -47,7 +47,7 @@ async function cloudMail(force = false) {
     const who = cloudWho();
     tdCloudMail = (Array.isArray(rows) ? rows : []).filter(r => r && typeof r.id === "string" && (!r.to_player || r.to_player === who || PLAYERS[who]?.test))
       .map(r => ({ id: `n:${r.id}`, title: String(r.title || ""), from: String(r.sender || ""), text: String(r.body || ""),
-        date: r.created_at ? new Date(r.created_at).toLocaleDateString("ca") : "", gift: { pergamins: Number(r.gift_pergamins) || 0, saber: Number(r.gift_saber) || 0 } }));
+        date: r.created_at ? new Date(r.created_at).toLocaleDateString("ca") : "", at: r.created_at ? Date.parse(r.created_at) || 0 : 0, gift: { pergamins: Number(r.gift_pergamins) || 0, saber: Number(r.gift_saber) || 0 } }));
   } catch { /* sense connexió: es queden els que hi havia */ }
 }
 

@@ -10,7 +10,7 @@ const tdA2Open = () => (TD_ACT2_LIVE || (typeof cloudProd === "function" && !clo
 // td.a2 = { taken: { planeta: { sala: Matrícula } }, arrived: { sala: true } }. El que t'endus d'un planeta es tria en
 // eixir-ne i s'exposa a la seua vitrina de la nau; el de la Terra és la Matrícula ferida que t'acompanya a l'Abisme
 function tdCleanA2(a) {
-  const out = { taken: {}, arrived: {}, imbued: {} };
+  const out = { taken: {}, arrived: {}, imbued: {}, last: a?.last === "abisme" ? "abisme" : "terra" };
   if (!a || typeof a !== "object") return out;
   for (const m of Object.keys(TD_MODE_BASE)) if (a.imbued?.[m] === true) out.imbued[m] = true; // (la Gemma de l'Abisme ja usada, per sala)
   const taken = a.taken && typeof a.taken === "object" ? a.taken : { terra: a.carry || {} }; // (la primera versió guardava carry)
@@ -49,6 +49,8 @@ function tdA2Imbue(mode) {
   ov.querySelector(".tdim-ok").addEventListener("click", close);
   setTimeout(() => ov.querySelector(".tdim-ok")?.focus(), 2600);
 }
+// l'últim planeta on has estat (on porten l'ordinador i la motxilla de la nau)
+const tdA2Last = () => td.a2?.last === "abisme" && td.a2?.arrived?.[tdA2Room()] ? "abisme" : "terra";
 const tdA2Abyss = () => tdA2Room() === "forestal" ? "abf" : "abi"; // la sala de l'Abisme de qui juga
 const tdA2Home = () => tdA2Open() && !!td.a2.arrived[tdA2Room()]; // ja vivim a la nau
 

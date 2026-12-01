@@ -448,7 +448,19 @@ const tdMhMail = () => td.mhComp ? [{ id: "mh-copies-2026-11", date: "24/11/2026
   gift: { saber: td.mhComp.saber, stelles: td.mhComp.points }, local: true }] : [];
 // (els del codi amb who: només per a eixa persona; el perfil comú de proves els veu tots)
 const tdMailForMe = m => !m.who || typeof cloudWho !== "function" || [m.who, "comu"].includes(cloudWho());
-const tdMailList = () => [...(typeof tdA2Mail === "function" ? tdA2Mail() : []), ...tdMhMail(), ...tdCloudMail, ...TD_MAIL.filter(tdMailForMe)];
+// Els missatges, en ordre d'arribada (els últims, primer): la data del núvol, la del missatge (dd/mm/aaaa) o, si no en
+// porta (els del diari de bord), quan va aparéixer per primera vegada en aquest dispositiu
+const TD_MAIL_SEEN_KEY = "estudi-correu-arribada";
+function tdMailAt(m) {
+  if (m.at) return m.at;
+  const d = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(m.date || "");
+  if (d) return Date.UTC(+d[3], d[2] - 1, +d[1], 12);
+  let seen = {}; try { seen = JSON.parse(localStorage.getItem(TD_MAIL_SEEN_KEY) || "{}") || {}; } catch {}
+  if (!seen[m.id]) { seen[m.id] = Date.now(); try { localStorage.setItem(TD_MAIL_SEEN_KEY, JSON.stringify(seen)); } catch {} }
+  return seen[m.id];
+}
+const tdMailList = () => [...(typeof tdA2Mail === "function" ? tdA2Mail() : []), ...tdMhMail(), ...tdCloudMail, ...TD_MAIL.filter(tdMailForMe)]
+  .map((m, i) => [m, tdMailAt(m), i]).sort((a, b) => b[1] - a[1] || a[2] - b[2]).map(x => x[0]);
 // Els pergamins d'un missatge: un número (de cada camp) o per camps ({ alg: 10 }); fins a 100 de cada
 const tdMailScrolls = m => { const g = m.gift?.pergamins;
   const list = typeof g === "object" && g ? Object.entries(g) : g ? Object.keys(TD_SUBJECTS).map(s => [s, g]) : [];

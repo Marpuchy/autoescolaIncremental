@@ -23,6 +23,7 @@ function tdOpenLobby(room = tdRoom) {
   if (tdMatriuBack && room === "informatic") { tdMatriuBack = false; setTimeout(() => toast("🎓 S'ha arreglat l'error de la Matriu inversa: ja la tens (i les còpies del Vector, en punts d'estrella)", "good"), 600); }
   if (typeof roomOpen === "function" && roomOpen()) closeRoom();
   tdRoom = TD_ROOMS[room] ? room : "informatic";
+  if (td.a2 && typeof tdA2Open === "function" && tdA2Open()) { const pl = TD_MODE_BASE[tdRoom] ? "abisme" : "terra"; if (td.a2.last !== pl) { td.a2.last = pl; tdSave(); } } // (l'últim planeta on has estat)
   tdMhApply();
   if (typeof tdA2Gem === "function" && tdA2Gem(tdRoom)) setTimeout(() => toast("💎 Tens la Gemma de l'Abisme: porta-la a l'altar (Fusió) per a imbuir la teua Matrícula"), 600);
   setPlace("td-" + tdRoom + (tdFromShip ? "@nau" : "")); // (@nau: s'hi ha entrat des de la nau, i s'hi torna)
@@ -51,18 +52,14 @@ function tdCloseLobby() {
   document.body.classList.remove("td-open");
 }
 
-// Què hi ha nou o per fer a cada punt de la sala (s'il·lumina un poc el punt i el seu botó): criatures que encara no
-// has mirat, estreles per pujar, millores que pots comprar, pergamins per invocar, fusions o la gemma, estudi del dia,
-// mons nous i correu
+// Què hi ha nou o per fer (s'il·lumina un poc el punt i el seu botó). Només el grimori (criatures que encara no has
+// mirat, estreles per pujar), l'altar (pergamins, fusions, la gemma) i el correu
 function tdNewsFor(spot) {
   if (tdViewingOf) return false;
   const mine = id => td.owned[id] && (tdModeOf(id) === tdRoom || (TD_MODE_BASE[tdRoom] && typeof tdA2Carry === "function" && id === tdA2Carry(tdBase(tdRoom))));
   switch (spot) {
     case "grimori": return Object.keys(td.owned).some(id => mine(id) && (!td.seen?.[id] || (() => { const n = tdNextStar(id); return n && n.have >= n.need && td.saber >= tdAscendCost(id); })()));
-    case "upgrades": return Object.keys(TD_UPGRADES).some(id => td.upgrades[id] < TD_UPGRADES[id].max && td.saber >= tdUpgradeCost(id));
     case "gacha": return tdFields().some(s => td.pergamins[s] > 0) || Object.keys(TD_FORGE).some(k => tdModeOf(k) === tdRoom && tdCanForge(k)) || (typeof tdA2Gem === "function" && tdA2Gem(tdRoom));
-    case "study": return tdFields().some(s => tdDailyLeft(s) > 0);
-    case "worlds": return TD_WORLDS.some(w => w.mode === tdRoom && !w.soon && !tdWorldShut(w) && !td.worlds[w.id]);
     case "mail": return !!tdMailNews();
   }
   return false;
@@ -927,7 +924,8 @@ function tdTeamMailHtml() {
   const fields = Object.keys(TD_SUBJECTS).filter(s => tdFields().includes(s));
   const E = tdMailEsc; // els del núvol venen de la base de dades: sempre escapats
   // plegats: només el títol; en tocar-ne un s'obri (i, si no porta regal, ja queda llegit)
-  return `<div class="td-mail">${tdMailList().map(m => { const got = td.mail.includes(m.id), open = tdMailOpen === m.id, gift = tdMailHasGift(m);
+  const all = tdMailList();
+  return `<div class="td-mail${all.length > 5 ? " many" : ""}">${all.map(m => { const got = td.mail.includes(m.id), open = tdMailOpen === m.id, gift = tdMailHasGift(m);
     return `<article class="td-mail-item${got ? " read" : ""}${open ? " open" : ""}">
     <button class="td-mail-head" data-mailopen="${E(m.id)}" aria-expanded="${open}"><span class="td-mail-ic">${got ? "📭" : "📬"}</span>
       <span class="td-mail-ttl"><strong>${E(m.title)}</strong><span class="muted">${E(m.from)} · ${E(m.date)}</span></span>

@@ -59,7 +59,8 @@ function loop(now) {
   const dt = Math.min((now - last) / 1000, 1);
   last = now;
   // a l'habitació i al joc d'estudi l'autoescola està parada: ni combat ni pintat (no gasta recursos i en tornar seguix on estava)
-  if (roomOpen() || tdOpen()) { requestAnimationFrame(loop); return; }
+  // i fora de la Terra (la nau i el mapa del sistema solar, acte 2) tampoc no corre en segon pla
+  if (roomOpen() || tdOpen() || document.body.classList.contains("ship-open") || document.body.classList.contains("space-open")) { requestAnimationFrame(loop); return; }
   if (!examOpen()) update(dt * CONFIG.debug.speed * gameSpeed); // el combat es para mentre hi ha examen
   render();
   requestAnimationFrame(loop);

@@ -302,3 +302,16 @@ Per ordre, una part acabada abans de començar la següent, carregant la skill q
   `el2: "llum"`: Batiscaf, Tapís, Escafandre, 180); `light: { flash }` (Tremolosa: on pega, 1,2 s, `tdbFlashAt`); l'ona del
   Kraken (`light.pulse`) encén el que travessa.
 - Veuen a fosques (`seesDark`, `tdbCanHit`): el Catxalot (sonar) i el Leviatan, que a més hi fa ×1,5 (`darkBonus`).
+
+
+## La nau (sales)
+- **Control**: finestral, consola, cadira, la gata (`cat`), l'escotilla a la paret dreta (`exit` → mapa) i el grimori.
+- **Servidors** (abans sala d'estar; `estar` es redirigix a `servidors`): armaris de servidors, la taula amb els
+  ordinadors (`pc` → Informàtica) i el grimori.
+- **Hivernacle**: plantes, el tanc de kelp i la motxilla amb molsa (`bag` → Forestal).
+- **Trofeus**: les vitrines dels Cors.
+- L'ordinador i la motxilla porten a la sala de l'**últim planeta** on has estat (`td.a2.last`, «terra»/«abisme»; es
+  posa en entrar a una sala d'estudi, `tdA2Last`).
+- **Grimori de la nau** (`tdShipBook`): totes les criatures de tots els mons, per assignatura i planeta (la Terra /
+  l'Abisme); les que no tens, en ombra. Fitxa en tocar-ne una.
+- Fora de la Terra (la nau i el mapa) l'autoescola no corre en segon pla (`main.js`, com a l'habitació i al joc d'estudi).
