@@ -944,6 +944,32 @@ function tdbDamage(e, amount, src = null, big = false, tick = 0) { // tick: sego
   if (e.hp <= 0) { tdbOnKill(e, src); tdbKill(e); }
   else if (e.def.fork && (e.gen || 0) < e.def.fork.gens && e.hp <= e.maxHp / 2) tdbFork(e);
 }
+// Esclats propis de les criatures de l'Abisme (cada un amb el seu dibuix i la seua animació a td.css)
+function tdbBurst(kind, x, y, r, color) {
+  const g = el("g", { class: `tdb-burst ${kind}`, transform: `translate(${x.toFixed(1)} ${y.toFixed(1)})` }, $("tdb-fx"));
+  const n = (k, f) => Array.from({ length: k }, (_, i) => f(i, i / k * Math.PI * 2)).join("");
+  g.style.setProperty("--r", r);
+  g.innerHTML = {
+    // el Leviatan: un ∞ de foscor que s'eixampla i les huit escates que ixen disparades cap a fora
+    inf: `<circle r="${r}" fill="#2a1a5a" opacity="0.35" class="bz-flash"/><path class="bz-inf" d="M0 0 C-${r * 0.3} -${r * 0.4} -${r * 0.8} -${r * 0.4} -${r * 0.8} 0 C-${r * 0.8} ${r * 0.4} -${r * 0.3} ${r * 0.4} 0 0 C${r * 0.3} -${r * 0.4} ${r * 0.8} -${r * 0.4} ${r * 0.8} 0 C${r * 0.8} ${r * 0.4} ${r * 0.3} ${r * 0.4} 0 0" fill="none" stroke="${color}" stroke-width="8"/>` +
+      n(8, (i, a) => `<g style="--dx:${(Math.cos(a) * r).toFixed(0)}px;--dy:${(Math.sin(a) * r).toFixed(0)}px" class="bz-shard"><path transform="rotate(${(a * 180 / Math.PI).toFixed(0)})" d="M-7 -9 L9 0 L-7 9 Z" fill="#c58cff" stroke="#fff" stroke-width="1.2"/></g>`),
+    // la Balena: un brollador de bits que puja i cau, i una ona de dades
+    data: `<circle r="${r}" fill="none" stroke="${color}" stroke-width="5" class="bz-wave"/>` + n(14, (i, a) => `<text class="bz-bit" style="--dx:${(Math.cos(a) * r * 0.8).toFixed(0)}px;--dy:${(Math.sin(a) * r * 0.5 - 40).toFixed(0)}px;animation-delay:${(i * 0.03).toFixed(2)}s" font-size="22" font-weight="800" fill="${color}" text-anchor="middle">${i % 2}</text>`),
+    // el Bernat: la brossa ix volant de la paperera (boles de paper) amb el símbol de reciclar que gira
+    gc: `<g class="bz-rec"><path d="M-14 8 L0 -16 L14 8 Z" fill="none" stroke="${color}" stroke-width="4" stroke-linejoin="round"/></g>` + n(10, (i, a) => `<g class="bz-shard" style="--dx:${(Math.cos(a) * r).toFixed(0)}px;--dy:${(Math.sin(a) * r).toFixed(0)}px"><circle r="7" fill="#e8eef6" stroke="#9aa8b8" stroke-width="1.6"/></g>`),
+    // l'Anguila de corrent altern: un anell de llamps en zig-zag i espurnes
+    zap: `<path class="bz-zap" d="${n(16, (i, a) => `${i ? "L" : "M"}${(Math.cos(a) * r * (i % 2 ? 0.75 : 1)).toFixed(1)} ${(Math.sin(a) * r * (i % 2 ? 0.75 : 1)).toFixed(1)} `)}Z" fill="none" stroke="#ffe27a" stroke-width="4" stroke-linejoin="round"/>` + n(8, (i, a) => `<g class="bz-shard" style="--dx:${(Math.cos(a) * r * 1.2).toFixed(0)}px;--dy:${(Math.sin(a) * r * 1.2).toFixed(0)}px"><path d="M-3 -6 L2 -1 L-2 0 L3 6" stroke="#fff" stroke-width="2" fill="none"/></g>`),
+    // el Pop de Taylor: l'ona de so, tres arcs de cercle que s'obrin
+    sound: [0, 1, 2].map(i => `<circle r="${(r * (0.45 + i * 0.28)).toFixed(0)}" fill="none" stroke="${color}" stroke-width="${4 - i}" stroke-dasharray="${(r * 0.5).toFixed(0)} ${(r * 0.25).toFixed(0)}" class="bz-wave bz-spin" style="animation-delay:${i * 0.07}s"/>`).join(""),
+    // la Tortuga: la promesa (un hexàgon) es tanca de colp i el ⟳ gira: await
+    await: `<path class="bz-hex" d="${n(6, (i, a) => `${i ? "L" : "M"}${(Math.cos(a) * r * 0.5).toFixed(1)} ${(Math.sin(a) * r * 0.5).toFixed(1)} `)}Z" fill="${color}" fill-opacity="0.25" stroke="${color}" stroke-width="4" stroke-linejoin="round"/><text class="bz-rec" font-size="30" font-weight="900" fill="#fff" text-anchor="middle" dy="0.35em">⟳</text>`,
+    // el Catxalot: el ping del sonar, arcs cap a on mira, un darrere de l'altre
+    sonar: [0, 1, 2].map(i => `<path class="bz-ping" style="animation-delay:${i * 0.12}s" d="M${(-r * 0.2).toFixed(0)} ${(-r * 0.6).toFixed(0)} Q${(-r * 0.75).toFixed(0)} 0 ${(-r * 0.2).toFixed(0)} ${(r * 0.6).toFixed(0)}" fill="none" stroke="${color}" stroke-width="5" stroke-linecap="round"/>`).join(""),
+    // el Pop de Taylor (crítica): la Σ gegant que es forma i esclata en anells
+    sigma: `<text class="bz-sig" font-size="${(r * 0.9).toFixed(0)}" font-weight="900" fill="${color}" text-anchor="middle" dy="0.35em">Σ</text>` + [0.5, 0.8, 1].map((k, i) => `<circle r="${(r * k).toFixed(0)}" fill="none" stroke="${color}" stroke-width="3" class="bz-wave" style="animation-delay:${i * 0.08}s"/>`).join(""),
+  }[kind];
+  setTimeout(() => g.remove(), 1000);
+}
 // Balena big data: amb prou dades, un bolcat que colpeja totes les distraccions del mapa
 function tdbData(b) {
   const B = TD_DEFENDERS[b.id].bigdata;
@@ -952,7 +978,7 @@ function tdbData(b) {
   b.data = 0; b.dumping = true; tdbDataLevels(b);
   b.svg?.classList.remove("dump"); void b.svg?.getBoundingClientRect(); b.svg?.classList.add("dump");
   tdbNumber(...tdbS(...tdbTPos(b)).map((v, i) => v - (i ? 70 : 0)), "🐋 bolcat!", TD_GLOW.dad, true);
-  tdbFx("ring", ...tdbS(...tdbTPos(b)), TD_GLOW.dad, 260);
+  tdbBurst("data", ...tdbS(...tdbTPos(b)).map((v, i) => v - (i ? 50 : 0)), 200, TD_GLOW.dad);
   for (const e of [...tdb.enemies]) if (e.hp > 0) tdbDamage(e, b.stats.dmg * B.mult, b, true);
   b.dumping = false;
 }
@@ -1197,7 +1223,7 @@ function tdbFire0(t) {
     const [tx, ty] = tdbTPos(t), all = tdbTargets(t, 99), dist = e => Math.hypot(...tdbPos(e).map((v, i) => v - [tx, ty][i]));
     const tg = all.sort((a, b) => dist(b) - dist(a))[0];
     for (const e of tdb.enemies) e.revealT = Math.max(e.revealT || 0, 2);
-    tdbFx("ring", ...tdbS(tx, ty).map((v, i) => v - (i ? 50 : 0)), TD_GLOW.maq, 160);
+    tdbBurst("sonar", ...tdbS(tx, ty).map((v, i) => v - (i ? 50 : 0)), 120, TD_GLOW.maq);
     const [sx, sy] = tdbThrowFrom(t, "c"), [ex, ey] = tdbPos(tg), L = Math.hypot(ex - sx, ey - sy) || 1; // travessa tot el que troba
     tdbProjectile(t, tg, t.stats.dmg * (1 + Math.min(1, dist(tg) / t.stats.range)), { part: "c", dir: [(ex - sx) / L, (ey - sy) / L] });
     return true;
@@ -1220,7 +1246,7 @@ function tdbFire0(t) {
     if (t.scRegrow > 0) return false;
     t.sc = t.sc ?? S.n;
     if (t.sc <= 0) {
-      const [x, y] = tdbTPos(t); tdbFx("blast", ...tdbS(x, y - 50), TD_GLOW.alg, S.radius); tdbNumber(...tdbS(x, y - 140), "∞ esclat!", TD_GLOW.alg, true);
+      const [x, y] = tdbTPos(t); tdbBurst("inf", ...tdbS(x, y - 50), S.radius, "#8e7dff"); tdbNumber(...tdbS(x, y - 140), "∞ esclat!", TD_GLOW.alg, true);
       for (const e of tdb.enemies) if (e.hp > 0 && Math.hypot(...tdbPos(e).map((v, i) => v - [x, y][i])) <= S.radius) tdbDamage(e, t.stats.dmg * S.blast, t, true);
       t.sc = S.n; t.scRegrow = S.regrow; t.svg?.querySelectorAll(".sc").forEach(g => { g.classList.remove("gone"); g.classList.add("regrow"); });
       setTimeout(() => t.svg?.querySelectorAll(".sc").forEach(g => g.classList.remove("regrow")), S.regrow * 1000);
@@ -1235,7 +1261,7 @@ function tdbFire0(t) {
   if (d.role === "learn") { // el Kraken: una ona curta al seu voltant (com la brama del cérvol)
     const [x, y] = tdbTPos(t), [sx, sy] = tdbS(x, y - 40);
     const g = el("g", { class: "tdb-pulse", transform: `translate(${sx} ${sy})` }, $("tdb-fx"));
-    g.innerHTML = `<circle r="1" fill="none" stroke="${TD_GLOW.dad}" stroke-width="12" opacity="0.22"/><circle r="1" fill="none" stroke="#fff6c0" stroke-width="3"/>`;
+    g.innerHTML = `<circle r="1" fill="none" stroke="${TD_GLOW.dad}" stroke-width="12" opacity="0.22"/><circle r="1" fill="none" stroke="#fff6c0" stroke-width="2" stroke-dasharray="4 10"/><polygon class="kpoly" fill="none" stroke="${TD_GLOW.dad}" stroke-width="1.6" opacity="0.6"/>${Array.from({ length: 10 }, () => `<circle class="kn" r="5" fill="#1a1608" stroke="${TD_GLOW.dad}" stroke-width="2.4"/>`).join("")}`;
     tdb.pulses.push({ t, x, y: y - 40, r: 12, max: t.stats.range, dmg: t.stats.dmg * tdbAuraMult(t), hit: new Set(), el: g, learn: true });
     return true;
   }
@@ -1373,12 +1399,12 @@ function tdbHit(p, e) {
   if (d.role === "tape") tdbWriteBit(e, p.part === "r" ? 1 : 0, d.tape, ab);
   if (p.sprout) tdbZone(p.t, "sprout", tdbPos(e), { radius: 80, slow: 0.45, dur: 1.5 });
   if (p.wave) { // el Pop de Taylor: l'ona de so esclata en zona
-    const [ex, ey] = tdbPos(e); tdbFx("ring", ...tdbS(ex, ey - e.size * 0.45), TD_GLOW.alg, d.taylor.radius);
+    const [ex, ey] = tdbPos(e); tdbBurst(p.big ? "sigma" : "sound", ...tdbS(ex, ey - e.size * 0.45), d.taylor.radius * (p.big ? 1.3 : 1), TD_GLOW.alg);
     for (const o of tdb.enemies) if (o !== e && o.hp > 0 && Math.hypot(...tdbPos(o).map((v, i) => v - [ex, ey][i])) <= d.taylor.radius) tdbDamage(o, dmg * (p.big ? d.taylor.crit / 2 : 0.7), p.t);
   }
   if (d.role === "learn") dmg *= 1 + Math.min(d.learn.max, d.learn.per * (p.t.learn?.[e.type] || 0)); // el Kraken ja coneix eixa classe
   if (d.role === "kmeans") for (const o of tdb.enemies) if (o !== e && tdbVisible(o) && Math.hypot(...tdbPos(o).map((v, i) => v - tdbPos(e)[i])) <= d.kmeans.radius) tdbDamage(o, dmg * d.kmeans.splash, p.t);
-  if (p.gcDump) { tdbFx("ring", ...tdbS(...tdbPos(e)).map((v, i) => v - (i ? e.size * 0.45 : 0)), TD_GLOW.prg, d.gc.radius); for (const o of tdb.enemies) if (o !== e && o.hp > 0 && Math.hypot(...tdbPos(o).map((v, i) => v - tdbPos(e)[i])) <= d.gc.radius) tdbDamage(o, dmg * 0.5, p.t); }
+  if (p.gcDump) { tdbBurst("gc", ...tdbS(...tdbPos(e)).map((v, i) => v - (i ? e.size * 0.45 : 0)), d.gc.radius, TD_GLOW.prg); for (const o of tdb.enemies) if (o !== e && o.hp > 0 && Math.hypot(...tdbPos(o).map((v, i) => v - tdbPos(e)[i])) <= d.gc.radius) tdbDamage(o, dmg * 0.5, p.t); }
   if (d.role === "async") { // l'Anguila: la meitat ara, la resta queda en promesa
     e.prom = (e.prom || 0) + dmg * d.async.later; e.promSrc = p.t;
     if (!(e.promT > 0)) { e.promT = d.async.delay; e.el?.classList.add("promised"); }
@@ -1387,7 +1413,7 @@ function tdbHit(p, e) {
   if (d.role === "ac") { // l'Anguila de corrent altern: + i −; amb les dues, curtcircuit
     e.pol = (e.pol || 0) | (p.part === "r" ? 2 : 1);
     if (e.pol === 3) { e.pol = 0; const [x, y] = tdbPos(e);
-      tdbFx("ring", ...tdbS(x, y - e.size * 0.45), "#ffe27a", d.ac.radius); tdbNumber(...tdbS(x, y - e.size - 26), "⚡ curt!", "#ffe27a", true);
+      tdbBurst("zap", ...tdbS(x, y - e.size * 0.45), d.ac.radius, "#ffe27a"); tdbNumber(...tdbS(x, y - e.size - 26), "⚡ curt!", "#ffe27a", true);
       for (const o of tdb.enemies) if (o.hp > 0 && Math.hypot(...tdbPos(o).map((v, i) => v - [x, y][i])) <= d.ac.radius) tdbDamage(o, dmg * d.ac.mult, p.t, true); }
   }
   if (d.role === "seedbed") { // la posidònia: on cau l'oliva, en brota una mata (com a molt 3 de seues)
@@ -1706,7 +1732,12 @@ function tdbPulses(dt) {
   for (const p of tdb.pulses) {
     p.r += TD_DEFENDERS[p.t.id].pulse * dt;
     const k = Math.min(1, p.r / p.max);
-    for (const c of p.el.children) c.setAttribute("r", p.r.toFixed(1));
+    if (p.learn) { // el Kraken: les neurones de l'ona, en cercle, unides entre elles
+      const pts = Array.from({ length: 10 }, (_, i) => { const a = i / 10 * Math.PI * 2 + p.r / 160; return [Math.cos(a) * p.r, Math.sin(a) * p.r]; });
+      p.el.querySelectorAll(".kn").forEach((c, i) => { c.setAttribute("cx", pts[i][0].toFixed(1)); c.setAttribute("cy", pts[i][1].toFixed(1)); });
+      p.el.querySelector(".kpoly").setAttribute("points", pts.map(q => q.map(v => v.toFixed(1)).join(",")).join(" "));
+      [...p.el.children].slice(0, 2).forEach(c => c.setAttribute("r", p.r.toFixed(1)));
+    } else for (const c of p.el.children) c.setAttribute("r", p.r.toFixed(1));
     p.el.setAttribute("opacity", (1 - k * k).toFixed(2));
     for (const e of tdb.enemies) {
       if (e.hp <= 0 || e.convertT || p.hit.has(e)) continue;
@@ -2719,7 +2750,7 @@ function tdbEnemyAbility(e, dt) {
   if (e.flickT > 0 && (e.flickT -= dt) <= 0) e.el?.classList.remove("flick");
   if (e.promT > 0 && (e.promT -= dt) <= 0 && e.hp > 0) { // await: es resolen les promeses pendents
     const v = e.prom; e.prom = 0; e.el?.classList.remove("promised");
-    const [x, y] = tdbS(...tdbPos(e)); tdbNumber(x, y - e.size - 26, "await", TD_GLOW.prg, true);
+    const [x, y] = tdbS(...tdbPos(e)); tdbNumber(x, y - e.size - 26, "await", TD_GLOW.prg, true); tdbBurst("await", x, y - e.size * 0.45, 70, TD_GLOW.prg);
     tdbDamage(e, v, e.promSrc, true);
   }
   if (e.oilT > 0) e.oilT -= dt;

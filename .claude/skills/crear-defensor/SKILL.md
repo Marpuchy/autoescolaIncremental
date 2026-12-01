@@ -41,6 +41,9 @@ Reúne lo que el usuario ha ido pidiendo criatura a criatura. Seguir el orden y 
 
 ## 4. Animaciones en combate (`js/td/battle.js`, `td.css`): criaturas participativas
 - El sprite actúa, no solo flota: gira y apunta, se inclina al echar fuego, alterna piezas, retrocede…
+- **Legendarias, míticas y Matrícula d'Honor: todo con animación propia** (estallidos, ondas, golpes, idle): nada de
+  los efectos genéricos (`tdbFx("ring")`, `tdbFx("blast")`). Para estallidos, añadir un tipo a `tdbBurst` (dibujo y
+  animación en `td.css`, `.bz-*`). Raras, épicas y comunes pueden usar los genéricos.
 - **Ritmo de tiro y crecimiento (para todas)**: al lanzar, la pieza desaparece del cuerpo y vuelve a crecer
   terminando justo cuando sale el disparo siguiente (`tdbPartOut` / `tdbParts`). No se puede disparar una pieza que
   no ha acabado de crecer. El crecimiento es lento y visible.

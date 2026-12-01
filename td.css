@@ -1861,3 +1861,28 @@ body.tdb-away .tdb-slide, body.tdb-away .tdb-wind, body.tdb-away .tdb-grass { an
 .tdc-bernat .eyes { transform-box: fill-box; transform-origin: 50% 100%; animation: td-eyes 3s ease-in-out infinite; }
 @keyframes td-eyes { 0%, 70%, 100% { transform: rotate(0); } 80% { transform: rotate(-10deg); } 90% { transform: rotate(8deg); } }
 @media (prefers-reduced-motion: reduce) { .tdc-balena .tail, .tdc-bernat .legs, .tdc-bernat .eyes, .tdc-anguilasync .prom.on { animation: none; } }
+/* Esclats propis de l'Abisme (tdbBurst) */
+.tdb-burst { pointer-events: none; }
+.tdb-burst .bz-flash { animation: bz-flash 0.9s ease-out forwards; transform-box: fill-box; transform-origin: center; }
+@keyframes bz-flash { from { transform: scale(0.2); opacity: 0.7; } to { transform: scale(1.1); opacity: 0; } }
+.tdb-burst .bz-inf { animation: bz-inf 0.9s cubic-bezier(.2, .8, .3, 1) forwards; transform-box: fill-box; transform-origin: center; }
+@keyframes bz-inf { from { transform: scale(0.1) rotate(-20deg); opacity: 1; } 60% { opacity: 1; } to { transform: scale(1.25) rotate(10deg); opacity: 0; } }
+.tdb-burst .bz-shard { animation: bz-shard 0.8s cubic-bezier(.15, .8, .3, 1) forwards; }
+@keyframes bz-shard { from { transform: translate(0, 0) scale(0.6); opacity: 1; } 70% { opacity: 1; } to { transform: translate(var(--dx), var(--dy)) scale(1); opacity: 0; } }
+.tdb-burst .bz-wave { animation: bz-wave 0.8s ease-out forwards; transform-box: fill-box; transform-origin: center; }
+@keyframes bz-wave { from { transform: scale(0.1); opacity: 1; } to { transform: scale(1); opacity: 0; } }
+.tdb-burst .bz-bit { animation: bz-bit 0.95s cubic-bezier(.2, .7, .4, 1) forwards; }
+@keyframes bz-bit { from { transform: translate(0, 0); opacity: 0; } 20% { opacity: 1; } 55% { transform: translate(calc(var(--dx) * 0.6), calc(var(--dy) - 40px)); } to { transform: translate(var(--dx), calc(var(--dy) + 60px)); opacity: 0; } }
+.tdb-burst .bz-rec { animation: bz-rec 0.9s ease-out forwards; transform-box: fill-box; transform-origin: center; }
+@keyframes bz-rec { from { transform: scale(0.3) rotate(0); opacity: 1; } to { transform: scale(2) rotate(240deg); opacity: 0; } }
+.tdb-burst .bz-zap { animation: bz-zap 0.6s steps(3) forwards; transform-box: fill-box; transform-origin: center; }
+@keyframes bz-zap { 0% { transform: scale(0.4) rotate(0); opacity: 1; } 50% { transform: scale(0.9) rotate(12deg); opacity: 1; } 100% { transform: scale(1.1) rotate(-8deg); opacity: 0; } }
+.tdb-burst .bz-sig { animation: bz-sig 0.9s ease-out forwards; transform-box: fill-box; transform-origin: center; }
+@keyframes bz-sig { from { transform: scale(0.2); opacity: 0; } 30% { transform: scale(1.1); opacity: 1; } to { transform: scale(1.6); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .tdb-burst * { animation-duration: 0.01s !important; } }
+.tdb-burst .bz-spin { animation: bz-wave 0.7s ease-out forwards, bz-rot 0.7s linear; }
+@keyframes bz-rot { to { rotate: 40deg; } }
+.tdb-burst .bz-hex { animation: bz-hex 0.7s cubic-bezier(.3, 1.6, .5, 1) forwards; transform-box: fill-box; transform-origin: center; }
+@keyframes bz-hex { from { transform: scale(1.8) rotate(-30deg); opacity: 0; } 40% { transform: scale(0.9) rotate(0); opacity: 1; } to { transform: scale(1.1); opacity: 0; } }
+.tdb-burst .bz-ping { animation: bz-ping 0.7s ease-out forwards; opacity: 0; }
+@keyframes bz-ping { from { transform: translateX(0); opacity: 1; } to { transform: translateX(-70px) scale(1.4); opacity: 0; } }

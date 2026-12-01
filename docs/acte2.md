@@ -144,6 +144,12 @@ pell de la mar per sala (`TD_ABYSS_ENEMIES` a data.js, `TD_ABYSS_ENEMY_ART` a ar
 Estació: Ping, Spinner de càrrega, Medusa de pop-ups (i Pop-up menut). Cúpula: Microplàstic, Pneumàtic, Anelles de
 llauna (i Anella). `tdEnemy`/`tdEnemySvg` trien la pell segons `tdRoom`.
 
+## Esclats propis (`tdbBurst`)
+Les llegendàries, mítiques i Matrícules no fan servir els efectes genèrics: `inf` (Leviatan: ∞ i escates), `data`
+(Balena: brollador de bits), `gc` (Bernat: brossa i reciclar), `zap` (Anguila AC: anell de llamps), `sound` i `sigma`
+(Pop de Taylor), `await` (Tortuga: l'hexàgon es tanca), `sonar` (Catxalot: arcs del ping); el Kraken fa l'ona amb
+neurones unides. Estils `.bz-*` a `td.css`.
+
 ## Altar de l'Abisme
 Només les criatures de la sala (`tdSummonHtml` filtra per `tdModeOf`), i el banner va davall de l'aigua (`tdBannerSea`:
 to fosc, raigs, ones, bombolles; cables a l'Estació, kelp a la Cúpula).

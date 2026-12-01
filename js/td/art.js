@@ -136,13 +136,18 @@ const TD_ART = {
       svg: `${runeBase(GA)}<path d="${INF}" stroke="${GA}" stroke-width="2" fill="none" opacity="0.25" stroke-dasharray="3 5"/>
         <g class="b">${dash(22, GA, 0.16)}${dash(10, GA)}${dash(3, "#fff", 0.85)}
           ${Array.from({ length: 8 }, (_, k) => `<g class="sc sc${k}">${along(0.05 + k * 0.045)}<path d="M-4 -7 L5 0 L-4 7 Z" fill="#c58cff" stroke="#fff" stroke-width="1"/></g>`).join("")}
-          <g>${along(0)}<g transform="scale(1.5)">
-            <path d="M-4 -8 l-9 -9 l12 3 Z M-4 8 l-9 9 l12 -3 Z" fill="#7a5ac8" stroke="#c58cff" stroke-width="1"/>
-            <path d="M-8 -8 C0 -11 10 -8 16 -3 L22 -1 L16 1 L22 3 L16 5 C10 9 0 11 -8 8 C-10 4 -10 -4 -8 -8 Z" fill="#1a1430" stroke="${GA}" stroke-width="2" stroke-linejoin="round"/>
-            <path d="M16 -3 L14 0.6 L16 1 M16 5 L14 2.4" stroke="#fff" stroke-width="0.9" fill="none"/>
-            <path d="M-6 -8 l2 -6 l3 5 M0 -9 l3 -6 l2 6 M6 -8 l4 -5 l0 6" fill="#c58cff" stroke="#c58cff" stroke-width="0.8" stroke-linejoin="round"/>
-            <path d="M-2 -1 l4 -1 l-1 3 Z M0 5 l3 -1" stroke="#c58cff" stroke-width="0.8" fill="none" opacity="0.8"/>
-            <circle cx="8" cy="-3" r="3.2" fill="#8e7dff" opacity="0.5"/><path d="M6 -3 Q8 -6 10.5 -3 Q8 0 6 -3 Z" fill="#fff"/><path d="M8 -4.6 V-1.4" stroke="#1a1430" stroke-width="1"/></g></g>
+          <g>${along(0)}<g transform="scale(1.45)">
+            <path d="M-12 -4 C-18 -14 -26 -16 -32 -14 C-24 -12 -20 -8 -16 -3 Z M-12 4 C-18 14 -26 16 -32 14 C-24 12 -20 8 -16 3 Z" fill="#5a3ab8" stroke="#c58cff" stroke-width="1"/>
+            <path d="M-6 -8 C-12 -16 -22 -22 -30 -22 C-22 -18 -16 -12 -12 -6 Z" fill="#c58cff"/>
+            <path d="M-12 -7 C-4 -11 6 -10 12 -7 L27 -3.5 C29 -3 29 -1.2 27 -1 L12 -0.6 C4 0 -6 -1 -12 0 Z" fill="#1a1430" stroke="${GA}" stroke-width="1.6" stroke-linejoin="round"/>
+            <path d="M-11 1.6 C-4 2 6 2.4 12 2.8 L24 4 C25.5 4.4 25 6 23.6 6.2 L12 7.2 C4 8 -6 7 -11 5 Z" fill="#1a1430" stroke="${GA}" stroke-width="1.6" stroke-linejoin="round"/>
+            <path d="M-6 0 L24 2 L-6 2.4 Z" fill="#8e7dff" opacity="0.8"/>
+            ${[2, 6, 10, 14, 18, 22].map(x => `<path d="M${x} -0.8 l1.2 2.2 l1.2 -2.2 Z M${x} 3.2 l1.2 -2.2 l1.2 2.2 Z" fill="#fff"/>`).join("")}
+            <path d="M-2 -9.6 L4 -14 L5 -8.8 M8 -8.8 L14 -12 L13 -6.8" fill="#c58cff" stroke="#c58cff" stroke-width="0.8" stroke-linejoin="round"/>
+            <path d="M0 -7 Q5 -9 10 -6.6" stroke="#c58cff" stroke-width="1.2" fill="none"/>
+            <path d="M2 -6.2 Q6 -8 9 -5.6 Q6 -4 2 -6.2 Z" fill="#e8ddff"/><path d="M5.4 -7.4 L6 -4.8" stroke="#1a1430" stroke-width="0.9"/>
+            <circle cx="5.6" cy="-6" r="4.6" fill="#8e7dff" opacity="0.25"/><circle cx="24" cy="-2.6" r="0.8" fill="#c58cff"/>
+            <path d="M-10 -3 Q-6 -2 -4 -4 M-10 4 Q-6 3 -4 5" stroke="#c58cff" stroke-width="0.8" fill="none" opacity="0.8"/></g></g>
           ${glyphText(60, 112, 11, "lim", GA)}</g>${sparks(GA)}`,
       proj: `<path d="M-7 -9 L8 0 L-7 9 Z" fill="#c58cff" stroke="#fff" stroke-width="1.2"/>`, throw: { c: [60, 68] },
     }; })(),
@@ -232,7 +237,8 @@ const TD_ART = {
   // krill. La panxa és un dipòsit amb sis nivells (.lvl0–.lvl5) que s'encenen de baix a dalt amb les dades; la cua
   // (.tail) es mou. El brollador són dos bits (les peces que llança).
   balena: (() => { const C = TD_GLOW.dad;
-    const lv = Array.from({ length: 6 }, (_, i) => { const y = 78 - i * 4.4, w = 30 - Math.abs(i - 1.5) * 3; return `<rect class="lvl lvl${i}" x="${(58 - w).toFixed(1)}" y="${y.toFixed(1)}" width="${(w * 2).toFixed(1)}" height="3.6" rx="1.8" fill="${C}"/>`; }).join("");
+    const lv = [[81, 29, 55], [76.6, 22.5, 68.5], [72.2, 19, 77], [67.8, 16.5, 82.5], [63.4, 15, 87], [59, 14.5, 90]] // [y, x de la vora esquerra i dreta del cos]
+      .map(([y, x0, x1], i) => `<rect class="lvl lvl${i}" x="${x0 + 3}" y="${y}" width="${x1 - x0 - 6}" height="3.6" rx="1.8" fill="${C}"/>`).join("");
     return {
       svg: `${runeBase(C)}<g class="b"><g class="tail">${tube("M92 56 L110 42 M92 60 L112 70", C, 4)}<path d="M108 38 L114 46 L110 46 Z M110 66 L116 72 L110 74 Z" fill="${C}"/></g>
           <path d="M14 58 C20 36 72 32 94 54 C88 76 60 88 34 86 C22 84 14 74 14 58 Z" fill="#141a2a" stroke="${C}" stroke-width="3"/>
