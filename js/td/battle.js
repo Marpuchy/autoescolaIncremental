@@ -959,6 +959,9 @@ function tdbSpawn(type, dist = 0, small = false, P = null, kind = "") {
 const tdbP = e => e?.P || tdb.paths[0];
 // Posició al camí; si està enganxat a l'ham, ix del camí cap a la canya a mesura que es recull el fil
 const tdbPos = e => {
+  if (e.suck) { // xuclada pel Tauró balena: va en corba fins a la boca, cada vegada més de pressa
+    const S = e.suck, k = Math.min(1, 1 - S.left / S.total), q = k * k, u = 1 - q;
+    return [u * u * S.from[0] + 2 * u * q * S.c[0] + q * q * S.to[0], u * u * S.from[1] + 2 * u * q * S.c[1] + q * q * S.to[1]]; }
   if (!e.hooked) return tdbP(e).at(e.dist);
   const h = e.hooked, k = 1 - Math.max(0, h.left) / h.total, q = k * k * (3 - 2 * k); // suau al principi i al final
   return [h.from[0] + (h.to[0] - h.from[0]) * q, h.from[1] + (h.to[1] - h.from[1]) * q];
@@ -1394,6 +1397,11 @@ function tdbFire0(t) {
     (tdb.hooks ||= []).push({ t, p: tdb.projs[tdb.projs.length - 1], e: null });
     return true;
   }
+  if (d.role === "punch") { // la Gamba mantis es gira cap a on pega (mira a l'esquerra) i dispara la maça
+    const [hx, hy] = tdbS(...tdbTPos(t)), [ex, ey] = tdbS(...tdbPos(targets[0])), face = ex < hx ? 1 : -1;
+    const tilt = Math.max(-30, Math.min(30, Math.atan2(ey - hy, Math.abs(ex - hx)) * 180 / Math.PI));
+    const m = t.svg?.querySelector(".mantis"); if (m) m.style.transform = `scale(${face}, 1) rotate(${(-tilt).toFixed(1)}deg)`;
+  }
   if (d.aim) { // la fletxa es posa dins de la V (o l'agulla gira), s'encara a l'objectiu i dispara
     tdbAim(t, targets[0], part === "r");
     t.svg.classList.add("load");
@@ -1640,7 +1648,7 @@ function tdbHit(p, e) {
   if (d.role === "punch") { // la Gamba mantis: el puny i, un instant després, la bombolla de cavitació que esclata
     const K = d.punch, [x, y] = tdbPos(e), t = p.t, k = t.stats.dmg * K.bubble;
     (tdb.later ||= []).push({ at: tdb.time + K.delay, fn: () => {
-      const [sx, sy] = tdbS(x, y - e.size * 0.45); tdbBurst("cavit", sx, sy, K.radius, "#bff4ff"); tdbFlashAt(x, y, d.light.r, d.light.flash);
+      const [sx, sy] = tdbS(x, y - e.size * 0.45); tdbBurst("cavit", sx, sy, K.radius, "#bff4ff");
       for (const o of tdb.enemies) if (o.hp > 0 && tdbCanHit(o, t) && Math.hypot(...tdbPos(o).map((v, i) => v - [x, y][i])) <= K.radius) tdbDamage(o, k, t, false);
     } });
   }
@@ -2505,48 +2513,47 @@ function tdbElPos(n) {
   if (!m || !r.width && !r.height) return null;
   const q = new DOMPoint(r.x + r.width / 2, r.y + r.height / 2).matrixTransform(m.inverse()); return [q.x, q.y];
 }
-// Tauró balena: es gira cap a les distraccions (cap a un costat o l'altre, i s'inclina), obri la boca de bat a bat i xucla:
-// un remolí d'aigua amb plàncton fins a la boca. Les que xucla: mal i un poc arrossegades; les menudes fluixes, se les
-// empassa senceres (es veu com volen girant fins a la boca i es fan menudes). Especial «glup»: més i més fàcil
+// de coordenades de la vista a les del combat (al revés que tdbS)
+const tdbUnS = (sx, sy) => tdb.portrait ? [sy, 900 - sx] : [sx, sy];
+// Tauró balena (vist des de dalt): es gira cap a la presa, obri la boca ampla i xucla. Davant de la boca es fa un
+// remolí d'aigua que estira cap endins; les que xucla reben mal i s'acosten; les menudes fluixes se les empassa: la
+// distracció de veritat ix del camí i vola girant i encongint-se fins a la boca (e.suck). Especial «glup»: més i més fàcil
 function tdbFilter(t, dt) {
   const D = TD_DEFENDERS[t.id], F = D.filter;
   if ((t.cd -= dt) > 0) return;
   const [tx, ty] = tdbTPos(t), dist = e => Math.hypot(...tdbPos(e).map((v, i) => v - [tx, ty][i]));
-  const near = tdb.enemies.filter(e => tdbCanHit(e, t) && dist(e) <= t.stats.range).sort((a, b) => dist(a) - dist(b));
+  const near = tdb.enemies.filter(e => !e.suck && tdbCanHit(e, t) && dist(e) <= t.stats.range).sort((a, b) => dist(a) - dist(b));
   if (!near.length) { t.cd = 0; return; }
   t.cd = 1 / t.stats.rate; t.shots = (t.shots || 0) + 1;
   const S = D.special, big = S && t.shots % S.every === 0, n = big ? S.n : F.n, sw = (big ? S.swallow : F.swallow) * Math.min(1.5, t.stats.ability);
-  const prey = near.slice(0, n), [hx, hy] = tdbS(tx, ty), [px, py] = tdbS(...tdbPos(prey[0]));
-  // es gira: mira a l'esquerra (el dibuix) o a la dreta, i s'inclina cap a la presa
-  const face = px < hx ? 1 : -1, tilt = Math.max(-25, Math.min(25, Math.atan2(py - 30 - (hy - 40), Math.abs(px - hx)) * 180 / Math.PI)) * face;
-  const sh = t.svg?.querySelector(".shark");
-  if (sh) sh.style.transform = `scale(${face}, 1) rotate(${-tilt * face}deg)`;
+  const prey = near.slice(0, n), [hx, hy] = tdbS(tx, ty), cx = prey.reduce((a, e) => a + tdbS(...tdbPos(e))[0], 0) / prey.length, cy = prey.reduce((a, e) => a + tdbS(...tdbPos(e))[1], 0) / prey.length;
+  // es gira: el dibuix mira a l'esquerra (180°); ara, cap a les preses
+  const ang = Math.atan2(cy - (hy - 40), cx - hx) * 180 / Math.PI;
+  let rot = ang - 180; while (rot > 180) rot -= 360; while (rot < -180) rot += 360;
+  const sh = t.svg?.querySelector(".shark"); if (sh) sh.style.transform = `rotate(${rot.toFixed(1)}deg)`;
   t.svg?.classList.remove("gulp", "glup", "chew"); void t.svg?.getBoundingClientRect(); t.svg?.classList.add(big ? "glup" : "gulp");
-  (tdb.later ||= []).push({ at: tdb.time + 0.3, fn: () => {
-    const mouth = t.svg?.querySelector(".mouth"), [mx, my] = (mouth && tdbElPos(mouth)) || [hx - 40 * face, hy - 40];
+  (tdb.later ||= []).push({ at: tdb.time + 0.35, fn: () => {
+    const mouth = t.svg?.querySelector(".mouth"), [mx, my] = (mouth && tdbElPos(mouth)) || [hx - 40, hy - 40];
+    // el remolí davant de la boca, mirant cap a les preses
+    const vx = el("g", { class: `tdb-vortex${big ? " big" : ""}`, transform: `translate(${mx.toFixed(1)} ${my.toFixed(1)}) rotate(${ang.toFixed(1)})` }, $("tdb-fx"));
+    const L = Math.min(260, Math.hypot(cx - mx, cy - my) + 40), W = big ? 120 : 80;
+    vx.innerHTML = `<path d="M0 -8 L${L} ${-W} Q${L + 30} 0 ${L} ${W} L0 8 Z" class="vx-cone"/>` +
+      Array.from({ length: big ? 7 : 5 }, (_, i) => { const x = L * (0.2 + i * 0.14), w = Math.max(10, W * (x / L) * 0.85); return `<ellipse cx="${x.toFixed(0)}" rx="${(w * 0.3).toFixed(0)}" ry="${w.toFixed(0)}" class="vx-ring" style="animation-delay:${(-i * 0.12).toFixed(2)}s"/>`; }).join("") +
+      Array.from({ length: big ? 16 : 10 }, (_, i) => `<circle cx="${(L * (0.3 + (i * 37 % 70) / 100)).toFixed(0)}" cy="${(((i * 53) % 100) / 50 - 1) * W * 0.8}" r="${2 + i % 3}" class="vx-plk" style="animation-delay:${(i * 0.05).toFixed(2)}s"/>`).join("");
+    setTimeout(() => vx.remove(), 1100);
     let ate = 0;
     for (const e of prey) {
-      if (e.hp <= 0) continue;
-      const [ex, ey] = tdbS(...tdbPos(e)), cy = ey - e.size * 0.45, c1 = [(ex + mx) / 2 + (my - cy) * 0.25, Math.min(cy, my) - 40];
-      // el remolí: tres corrents que van de la presa a la boca, amb el plàncton
-      const g = el("g", { class: `tdb-suck${big ? " big" : ""}` }, $("tdb-fx")), path = (o) => `M${ex} ${cy + o} Q${c1[0]} ${c1[1] + o} ${mx} ${my}`;
-      g.innerHTML = `<path d="${path(0)}" class="sk-wide" stroke-width="${big ? 22 : 12}"/>` + [-16, -6, 6, 16].map((o, i) => `<path d="${path(o)}" class="sk-flow" style="animation-delay:${-i * 0.12}s"/>`).join("")
-        + Array.from({ length: big ? 10 : 6 }, (_, i) => `<circle r="${2 + (i % 3)}" class="plk" style="offset-path:path('${path(((i * 7) % 21) - 10)}');animation-delay:${(i * 0.07).toFixed(2)}s"/>`).join("");
-      setTimeout(() => g.remove(), 900);
+      if (e.hp <= 0 || e.suck) continue;
       const small = !e.def.boss && !e.def.giant;
-      if (small && (e.hp - t.stats.dmg * (1 + e.vuln)) / e.maxHp < sw) { // se l'empassa: una còpia vola girant fins a la boca
-        const ghost = el("g", { class: "tdb-swallow" }, $("tdb-fx")); const cl = e.el.cloneNode(true); cl.querySelectorAll(".tdb-hp, .tdb-hp-bar, .tdb-shieldb").forEach(n => n.remove()); ghost.appendChild(cl);
-        ghost.style.transformOrigin = `${ex}px ${ey}px`;
-        ghost.animate([{ transform: "translate(0,0) rotate(0) scale(1)" }, { transform: "translate(0,-14px) rotate(0) scale(1.35)", offset: 0.15 }, { transform: `translate(${c1[0] - ex}px, ${c1[1] + 30 - ey}px) rotate(${200 * face}deg) scale(0.9)`, offset: 0.6 },
-          { transform: `translate(${mx - ex}px, ${my - ey}px) rotate(${420 * face}deg) scale(0.05)`, opacity: 0.4 }], { duration: 900, easing: "ease-in", fill: "forwards" });
-        setTimeout(() => ghost.remove(), 950);
-        tdbKill(e, t); ate++;
+      if (small && (e.hp - t.stats.dmg * (1 + e.vuln)) / e.maxHp < sw) { // se l'empassa: la distracció vola fins a la boca
+        const from = tdbPos(e), to = tdbUnS(mx, my), c = [(from[0] + to[0]) / 2 + (to[1] - from[1]) * 0.35, (from[1] + to[1]) / 2 - (to[0] - from[0]) * 0.35];
+        e.suck = { t, from, to, c, left: 0.8, total: 0.8 }; e.el?.classList.add("sucking"); ate++;
       } else {
         e.dist = Math.max(0, e.dist - F.pull); tdbDamage(e, t.stats.dmg * (big ? 1.5 : 1), t, big);
         e.el?.classList.remove("sucked"); void e.el?.getBoundingClientRect(); e.el?.classList.add("sucked");
       }
     }
-    if (ate) setTimeout(() => { t.svg?.classList.remove("chew"); void t.svg?.getBoundingClientRect(); t.svg?.classList.add("chew"); tdbNumber(mx, my - 30, ate > 1 ? `🦈 glup ×${ate}!` : "🦈 glup!", "#7fd4ff", true); }, 600);
+    if (ate) setTimeout(() => { t.svg?.classList.remove("chew"); void t.svg?.getBoundingClientRect(); t.svg?.classList.add("chew"); tdbNumber(mx, my - 30, ate > 1 ? `🦈 glup ×${ate}!` : "🦈 glup!", "#7fd4ff", true); }, 800);
     if (big) tdbNumber(hx, hy - 120, "🦈 GLOP!", "#7fd4ff", true);
   } });
 }
@@ -3055,6 +3062,7 @@ function tdbUpdate(dt) {
       if (e.convertT <= 0) { e.convertT = 0; e.el.classList.remove("converted"); }
       continue;
     }
+    if (e.suck) { if ((e.suck.left -= dt) <= 0) { const t = e.suck.t; e.suck = null; tdbKill(e, t); } continue; } // (cap a la boca del Tauró)
     tdbEnemyAbility(e, dt);
     if (e.hooked) { // enganxat a l'ham: el fil el porta fins a la canya i, quan arriba, és pescat
       if ((e.hooked.left -= dt) <= 0) tdbCatch(e);

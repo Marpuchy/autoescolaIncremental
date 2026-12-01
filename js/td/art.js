@@ -2134,43 +2134,46 @@ Object.assign(TD_ART, {
         <g class="dorsal"><path d="M-18 -12 L-12 -26 L-8 -14 L-2 -30 L2 -14 L8 -28 L12 -13 L18 -24 L22 -10 Z" fill="#ff9a7a" fill-opacity="0.5" stroke="#a83a2a" stroke-width="1.4"/></g></g></g></g>${sparks(TD_RARITIES.epic.color)}`,
     proj: `<circle r="2" fill="#ff9a7a"/>`,
   },
-  // Tauró balena: neó cian sobre fosc, de perfil (mira a l'esquerra; es gira cap a on menja): el cap pla i ample, el
-  // tauler de taques que brillen, les escletxes de les brànquies, una rèmora i la boca que s'obri de bat a bat
+  // Tauró balena, vist des de dalt (mira a l'esquerra; es gira cap a on menja): el cap pla i ample amb la boca de vora a
+  // vora, les aletes pectorals com ales, les crestes de l'esquena i el tauler de taques i ratlles pàl·lides
   taurobalena: {
     svg: `${runeBase(TD_RARITIES.llegendari.color)}<g class="b"><g class="shark">
-      <g class="tail"><path d="M100 66 C106 58 112 46 118 38 C116 54 114 64 112 70 C116 78 118 88 120 98 C112 90 106 82 100 76 Z" fill="#0a1a2a" stroke="#5ad8ff" stroke-width="2.6" stroke-linejoin="round"/></g>
-      <path d="M62 53 C66 45 70 39 76 34 C77 42 78 48 80 55" fill="#0a1a2a" stroke="#5ad8ff" stroke-width="2.6" stroke-linejoin="round"/>
-      <path d="M6 70 C6 60 16 54 32 52 C54 49 80 52 96 60 C102 64 104 68 102 72 C96 80 80 88 58 90 C36 92 16 88 8 80 C6 77 6 73 6 70 Z" fill="#0a1a2a" stroke="#5ad8ff" stroke-width="3"/>
-      <path d="M12 80 C24 87 42 90 60 89 C76 88 90 82 100 74" stroke="#5ad8ff" stroke-width="1.6" fill="none" opacity="0.55"/>
-      ${[44, 58, 72, 86].map(x => `<path d="M${x} 56 Q${x + 3} 70 ${x} 84" stroke="#5ad8ff" stroke-width="1.2" fill="none" opacity="0.4"/>`).join("")}
-      <path d="M26 60 Q60 54 98 64" stroke="#5ad8ff" stroke-width="1.2" fill="none" opacity="0.4"/>
-      <g class="spots">${[[30, 58], [38, 64], [48, 58], [50, 70], [60, 62], [62, 76], [70, 57], [74, 70], [82, 62], [84, 76], [92, 67], [36, 74], [96, 72], [56, 84]].map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="${1.6 + (i % 3) * 0.5}" fill="#e6fbff" style="animation-delay:-${(i * 0.37).toFixed(2)}s"/>`).join("")}</g>
-      <g class="gills">${[0, 1, 2, 3, 4].map(i => `<path d="M${26 + i * 3.4} 63 q2 7 0 14" stroke="#7fffd0" stroke-width="1.6" fill="none"/>`).join("")}</g>
-      <g class="pec"><path d="M44 85 C40 93 34 100 28 104 C40 102 50 96 55 88" fill="#0a1a2a" stroke="#5ad8ff" stroke-width="2.4" stroke-linejoin="round"/></g>
-      <g class="remora"><path d="M62 93 q8 -2 16 1 q-8 3 -16 1 Z" fill="#0a1a2a" stroke="#c58cff" stroke-width="1.4"/></g>
-      <circle cx="16" cy="66" r="2.2" fill="#e6fbff"/>
-      <g class="maw"><path class="mouth" d="M5 74 C12 72 20 72 27 74 C20 76 12 76 5 74 Z" fill="#02060c" stroke="#7fffd0" stroke-width="1.6"/><path class="jaw" d="M6 75 C12 77 20 77 26 75" stroke="#5ad8ff" stroke-width="1.4" fill="none"/></g></g>
-      ${core(64, 102, TD_RARITIES.llegendari.color, 2)}</g>${sparks(TD_RARITIES.llegendari.color)}`,
+      <g class="pec pec-t"><path d="M40 52 C36 40 30 32 20 27 C34 28 48 38 56 54 Z" fill="#2e4c6a" stroke="#14283a" stroke-width="1.6"/></g>
+      <g class="pec pec-b"><path d="M40 84 C36 96 30 104 20 109 C34 108 48 98 56 82 Z" fill="#2e4c6a" stroke="#14283a" stroke-width="1.6"/></g>
+      <path d="M80 63 L88 56 L90 64 Z M80 73 L88 80 L90 72 Z" fill="#2e4c6a" stroke="#14283a" stroke-width="1.2"/>
+      <g class="tail"><path d="M98 68 C104 60 110 50 116 44 C114 54 111 62 108 68 C111 74 114 82 116 92 C110 86 104 76 98 68 Z" fill="#2e4c6a" stroke="#14283a" stroke-width="1.6"/></g>
+      <path d="M12 61 C12 52 20 47 32 46 C50 45 70 53 86 61 C94 64 99 66 102 68 C99 70 94 72 86 75 C70 83 50 91 32 90 C20 89 12 84 12 75 Z" fill="#3a5a7a" stroke="#14283a" stroke-width="2"/>
+      <path d="M30 60 C54 56 80 62 100 68 M30 76 C54 80 80 74 100 68 M28 68 H100" stroke="#5f84a8" stroke-width="1.6" fill="none"/>
+      ${[38, 48, 58, 68, 78, 88].map(x => `<path d="M${x} ${50 + (x - 30) * 0.16} Q${x + 2} 68 ${x} ${86 - (x - 30) * 0.16}" stroke="#c8d8e8" stroke-width="1" fill="none" opacity="0.5"/>`).join("")}
+      <ellipse cx="68" cy="68" rx="9" ry="2.4" fill="#2a4664" stroke="#14283a" stroke-width="1"/>
+      <g class="spots">${[[22, 58], [22, 78], [28, 52], [28, 84], [34, 64], [34, 72], [42, 54], [42, 82], [44, 62], [44, 74], [52, 57], [52, 79], [56, 64], [56, 72], [62, 59], [62, 77], [74, 62], [74, 74], [82, 65], [82, 71], [90, 66], [90, 70], [30, 58], [30, 78]].map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="${1.4 + (i % 3) * 0.4}" fill="#eef4fa"/>`).join("")}</g>
+      <circle cx="19" cy="51" r="2" fill="#0a1220"/><circle cx="19" cy="85" r="2" fill="#0a1220"/>
+      <g class="remora"><path d="M60 88 q10 1 18 -1 q-8 4 -18 1 Z" fill="#8a96a4" stroke="#4a5664" stroke-width="0.8"/></g>
+      <ellipse class="mouth" cx="13" cy="68" rx="2.2" ry="11" fill="#0a1220"/><path class="lip" d="M12 56 Q9 68 12 80" stroke="#c8d8e8" stroke-width="1.6" fill="none"/></g>
+      ${core(64, 104, TD_RARITIES.llegendari.color, 1.8)}</g>${sparks(TD_RARITIES.llegendari.color)}`,
     proj: `<circle r="3" fill="#e6fff4"/>`,
   },
-  // Gamba mantis: neó de molts colors sobre fosc, de perfil (mira a l'esquerra): els segments del cos en verd, les potes
-  // taronja, el ventall de la cua blau, els ulls en peduncles (cadascun pel seu compte) i la maça roja plegada davall del
-  // cap, que dispara
+  // Gamba mantis, de perfil (mira a l'esquerra; es gira cap a on pega): l'abdomen de segments verds amb el ventall blau i
+  // taronja de la cua, la closca, les antenes taronja amb les paletes blaves, els ulls en peduncles (cadascun pel seu
+  // compte, amb la ratlla del mig) i el braç rapinyaire plegat: el segment de dalt i l'avantbraç amb la maça, que es
+  // desplega de colp per a pegar
   gambamantis: {
     svg: `${runeBase(TD_RARITIES.mitic.color)}<g class="b"><g class="mantis">
-      <g class="fan"><path d="M92 72 C102 62 116 64 116 76 C114 88 102 90 92 84 Z" fill="#0a1a2a" stroke="#5ad8ff" stroke-width="2.4" stroke-linejoin="round"/>
-        <path d="M96 75 l14 -5 M96 79 l16 0 M96 83 l14 4" stroke="#ff8a3a" stroke-width="1.6" stroke-linecap="round"/><circle cx="106" cy="70" r="1.6" fill="#ffe27a"/><circle cx="106" cy="86" r="1.6" fill="#ffe27a"/></g>
-      <path d="M30 70 C30 62 40 58 60 58 C80 58 92 64 94 74 C82 84 50 84 30 80 Z" fill="#0a1a2a" stroke="#4fd88a" stroke-width="3"/>
-      ${[0, 1, 2, 3, 4, 5].map(i => `<path d="M${38 + i * 9} 60 Q${42 + i * 9} 70 ${38 + i * 9} 81" stroke="#4fd88a" stroke-width="1.6" fill="none" opacity="0.7"/><circle cx="${42 + i * 9}" cy="64" r="1.4" fill="${["#ff8a3a", "#5ad8ff", "#ffe27a"][i % 3]}"/>`).join("")}
-      ${[44, 54, 64, 74].map(x => `<path d="M${x} 81 l-3 12 M${x + 4} 81 l2 12" stroke="#ff8a3a" stroke-width="2.2" stroke-linecap="round"/>`).join("")}
-      <path d="M18 70 C18 61 26 57 36 59 L38 77 C30 81 20 79 18 70 Z" fill="#0a1a2a" stroke="#7fffd0" stroke-width="2.6"/>
-      <path d="M22 62 C14 50 10 42 12 32 M26 60 C24 48 26 40 30 32" stroke="#ff8a3a" stroke-width="1.6" fill="none"/>
-      <path d="M18 61 L7 55 L10 64 Z" fill="#0a1a2a" stroke="#5ad8ff" stroke-width="1.6"/>
-      <g class="eye-l"><path d="M24 60 L22 50" stroke="#7fffd0" stroke-width="2.6" stroke-linecap="round"/><ellipse cx="22" cy="46.5" rx="4.6" ry="3.6" fill="#0a1a2a" stroke="#ffe27a" stroke-width="2"/><path d="M17.6 46.5 H26.4" stroke="#ffe27a" stroke-width="1.2"/></g>
-      <g class="eye-r"><path d="M28 60 L30 50" stroke="#7fffd0" stroke-width="2.6" stroke-linecap="round"/><ellipse cx="30" cy="46.5" rx="4.6" ry="3.6" fill="#0a1a2a" stroke="#ffe27a" stroke-width="2"/><path d="M25.6 46.5 H34.4" stroke="#ffe27a" stroke-width="1.2"/></g>
-      <g class="club"><path d="M32 76 L24 86 L14 82" stroke="#ff5a3a" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-        <circle cx="13" cy="81" r="5" fill="#2a0a06" stroke="#ff8a3a" stroke-width="2.4"/><circle cx="13" cy="81" r="1.8" fill="#ffe0c0"/></g></g>
-      ${core(62, 70, TD_RARITIES.mitic.color, 1.8)}</g>${sparks(TD_RARITIES.mitic.color)}`,
+      <g class="fan"><path d="M96 70 C104 60 116 62 117 72 C116 82 104 86 96 78 Z" fill="#2a9ad8" stroke="#0a3a5a" stroke-width="1.6"/>
+        <path d="M100 66 l12 -2 M100 72 l15 0 M100 78 l12 3" stroke="#ff8a3a" stroke-width="1.8" stroke-linecap="round"/><path d="M92 70 L100 74 L92 78 Z" fill="#3cc46a" stroke="#145a2a" stroke-width="1.2"/></g>
+      ${[0, 1, 2, 3, 4, 5].map(i => { const x = 50 + i * 7.6; return `<path d="M${x} ${61 + i * 0.6} C${x + 4} ${59 + i * 0.6} ${x + 8} ${60 + i * 0.6} ${x + 8.6} ${62 + i * 0.6} L${x + 8.6} ${79 - i * 0.4} C${x + 6} ${82 - i * 0.4} ${x + 2} ${82 - i * 0.4} ${x} ${80 - i * 0.4} Z" fill="${i % 2 ? "#3cc46a" : "#4fd88a"}" stroke="#145a2a" stroke-width="1.2"/><path d="M${x + 2} ${64 + i * 0.6} h5" stroke="#ffe27a" stroke-width="1.2" opacity="0.8"/>`; }).join("")}
+      ${[54, 62, 70, 78, 86].map(x => `<path d="M${x} 80 q-2 5 0 8" stroke="#ff8a3a" stroke-width="1.6" fill="none" stroke-linecap="round"/>`).join("")}
+      <path d="M26 66 C26 58 34 55 44 56 C50 57 52 60 52 64 L52 80 C46 83 36 83 30 80 C27 76 26 71 26 66 Z" fill="#2a9a4a" stroke="#145a2a" stroke-width="1.6"/>
+      <path d="M30 62 C36 59 44 59 50 62" stroke="#7fe8a8" stroke-width="1.4" fill="none"/>
+      ${[38, 44, 50].map(x => `<path d="M${x} 81 l-2 8 l-3 5 M${x} 81" stroke="#e0402a" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`).join("")}
+      <path d="M26 64 C22 64 18 66 16 69 C18 72 22 73 27 72 Z" fill="#4fd88a" stroke="#145a2a" stroke-width="1.4"/>
+      <path d="M20 66 C12 56 8 46 10 36 M22 65 C20 52 22 44 28 38" stroke="#ff8a3a" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+      <path d="M18 68 C12 64 8 60 6 54 C10 56 16 60 20 66 Z" fill="#2a9ad8" stroke="#0a3a5a" stroke-width="1.2"/><path d="M8 56 L16 64" stroke="#ff8a3a" stroke-width="1"/>
+      <g class="eye-l"><path d="M24 64 L21 52" stroke="#3cc46a" stroke-width="2.8" stroke-linecap="round"/><ellipse cx="21" cy="49" rx="4" ry="4.6" fill="#d8e050" stroke="#5a5a0a" stroke-width="1"/><path d="M17 49 H25" stroke="#2a2a10" stroke-width="1.4"/></g>
+      <g class="eye-r"><path d="M27 64 L30 52" stroke="#3cc46a" stroke-width="2.8" stroke-linecap="round"/><ellipse cx="30" cy="49" rx="4" ry="4.6" fill="#d8e050" stroke="#5a5a0a" stroke-width="1"/><path d="M26 49 H34" stroke="#2a2a10" stroke-width="1.4"/></g>
+      <g class="arm"><path d="M30 74 L24 90" stroke="#ff5a3a" stroke-width="5" stroke-linecap="round"/><path d="M30 74 L24 90" stroke="#ffb08a" stroke-width="1.4" stroke-linecap="round"/>
+        <g class="fore"><path d="M24 90 L36 92" stroke="#ff5a3a" stroke-width="4.4" stroke-linecap="round"/><circle cx="37" cy="92" r="4.6" fill="#ff8a3a" stroke="#8a2a0a" stroke-width="1.4"/><circle cx="36" cy="91" r="1.6" fill="#ffe0c0"/><path d="M40 92 l4 -1" stroke="#ff8a3a" stroke-width="2" stroke-linecap="round"/></g></g></g>
+      ${core(62, 70, TD_RARITIES.mitic.color, 1.6)}</g>${sparks(TD_RARITIES.mitic.color)}`,
     proj: `<circle r="7" fill="#bff4ff" fill-opacity="0.2" stroke="#e6fbff" stroke-width="2"/><circle cx="-2" cy="-2" r="2" fill="#fff"/>`,
   },
 });

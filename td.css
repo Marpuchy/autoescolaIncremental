@@ -2210,25 +2210,30 @@ body.tdb-away .tdb-slide, body.tdb-away .tdb-wind, body.tdb-away .tdb-grass { an
 @keyframes esc-swim { to { transform: skewX(6deg); } }
 .tdb-burst .bz-spike { animation: bz-spike 0.45s ease-out forwards; transform-origin: 0 0; }
 @keyframes bz-spike { from { transform: scaleY(0.2); } 40% { transform: scaleY(1.1); } to { transform: scaleY(1); opacity: 0; } }
-.tdc-taurobalena .shark { transform-box: fill-box; transform-origin: 50% 60%; transition: transform 0.35s ease-in-out; }
-.tdc-taurobalena .shark > path:first-of-type, .tdc-taurobalena .b { animation: shark-swim 3.2s ease-in-out infinite alternate; }
-@keyframes shark-swim { to { translate: 0 -3px; } }
-.tdc-taurobalena .tail { transform-box: fill-box; transform-origin: 0 50%; animation: shark-tail 1.3s ease-in-out infinite alternate; }
-@keyframes shark-tail { from { transform: skewY(-8deg); } to { transform: skewY(10deg); } }
-.tdc-taurobalena .pec { transform-box: fill-box; transform-origin: 80% 0; animation: shark-pec 2.2s ease-in-out infinite alternate; }
-@keyframes shark-pec { to { transform: rotate(-10deg); } }
-.tdc-taurobalena .mouth, .tdc-taurobalena .jaw { transform-box: fill-box; transform-origin: 0 0; }
-.tdc-taurobalena :is(.gulp, .glup) .mouth, .tdc-taurobalena:is(.gulp, .glup) .mouth { animation: shark-mouth 0.95s ease-in-out; }
-.tdc-taurobalena:is(.gulp, .glup) .jaw { animation: shark-jaw 0.95s ease-in-out; }
-.tdc-taurobalena.glup .mouth { animation-duration: 1.2s; }
-@keyframes shark-mouth { 20%, 70% { transform: scale(1.3, 7); } }
-@keyframes shark-jaw { 20%, 70% { transform: translateY(9px); } }
-.tdc-taurobalena:is(.gulp, .glup) .gills path { animation: shark-gills 0.95s ease-in-out; }
-@keyframes shark-gills { 30%, 70% { stroke: #ff8aa0; stroke-width: 2.4; } }
-.tdc-taurobalena.glup .b { animation: shark-lunge 1.2s ease-in-out; }
-@keyframes shark-lunge { 25%, 60% { scale: 1.12; } }
-.tdc-taurobalena.chew .mouth { animation: shark-chew 0.5s ease-in-out 2; }
-@keyframes shark-chew { 50% { transform: scale(1, 2.5); } }
+.tdc-taurobalena .shark { transform-box: view-box; transform-origin: 60px 68px; transition: transform 0.35s ease-in-out; }
+.tdc-taurobalena .b { animation: shark-swim 3.2s ease-in-out infinite alternate; }
+@keyframes shark-swim { to { translate: 0 -2px; } }
+.tdc-taurobalena .tail { transform-box: view-box; transform-origin: 100px 68px; animation: shark-tail 1.3s ease-in-out infinite alternate; }
+@keyframes shark-tail { from { transform: rotate(-12deg); } to { transform: rotate(12deg); } }
+.tdc-taurobalena .pec-t { transform-box: view-box; transform-origin: 50px 52px; animation: shark-pec 2.2s ease-in-out infinite alternate; }
+.tdc-taurobalena .pec-b { transform-box: view-box; transform-origin: 50px 84px; animation: shark-pec 2.2s ease-in-out infinite alternate-reverse; }
+@keyframes shark-pec { to { transform: rotate(-8deg); } }
+.tdc-taurobalena .mouth { transform-box: fill-box; transform-origin: 100% 50%; }
+.tdc-taurobalena:is(.gulp, .glup) .mouth { animation: shark-mouth 1.15s ease-in-out; }
+.tdc-taurobalena.glup .mouth { animation-duration: 1.4s; }
+@keyframes shark-mouth { 15%, 75% { transform: scale(4, 1.25); } }
+.tdc-taurobalena.glup .shark > path { filter: brightness(1.15); }
+.tdc-taurobalena.chew .mouth { animation: shark-chew 0.4s ease-in-out 2; }
+@keyframes shark-chew { 50% { transform: scale(2.4, 1); } }
+.tdb-vortex .vx-cone { fill: #bff4ff; opacity: 0; animation: vx-in 1.05s ease-out forwards; }
+.tdb-vortex .vx-ring { fill: none; stroke: #e6fbff; stroke-width: 2.4; opacity: 0; animation: vx-ring 0.45s linear infinite; }
+.tdb-vortex .vx-plk { fill: #e6fff4; animation: vx-plk 0.7s ease-in forwards; }
+@keyframes vx-in { 0% { opacity: 0; } 20%, 70% { opacity: 0.16; } 100% { opacity: 0; } }
+@keyframes vx-ring { from { transform: translateX(40px); opacity: 0; } 40% { opacity: 0.7; } to { transform: translateX(-30px) scale(0.6); opacity: 0; } }
+@keyframes vx-plk { to { transform: translate(-200px, 0) scale(0.2); opacity: 0; } }
+.tdb-vortex .vx-plk { transform-box: fill-box; }
+.tdb-enemy.sucking > * { animation: sucking 0.8s ease-in forwards; }
+@keyframes sucking { 0% { transform: none; } 30% { transform: scale(1.2, 0.8) rotate(-30deg); } 100% { transform: scale(0.1) rotate(-540deg); opacity: 0.3; } }
 .tdb-suck .sk-wide { fill: none; stroke: #bff4ff; opacity: 0.1; stroke-linecap: round; animation: sk-in 0.85s ease-out forwards; }
 .tdb-suck .sk-flow { fill: none; stroke: #e6fbff; stroke-width: 2.4; stroke-dasharray: 10 16; opacity: 0.8; animation: sk-flow 0.4s linear infinite, sk-in 0.85s ease-out forwards; }
 @keyframes sk-flow { to { stroke-dashoffset: -26; } }
@@ -2239,20 +2244,23 @@ body.tdb-away .tdb-slide, body.tdb-away .tdb-wind, body.tdb-away .tdb-grass { an
 .tdb-swallow { pointer-events: none; }
 .tdb-enemy.sucked > * { animation: sucked 0.6s ease-out; }
 @keyframes sucked { 30% { transform: scale(1.2, 0.8) rotate(-6deg); } 60% { transform: scale(0.9, 1.1) rotate(4deg); } }
-.tdc-gambamantis .club { transform-box: view-box; transform-origin: 32px 76px; }
-.tdc-gambamantis.fire .club { animation: mantis-punch 0.18s ease-out; }
-@keyframes mantis-punch { 40% { transform: rotate(-70deg) translate(-6px, -4px); } }
-.tdc-gambamantis.cav .club { animation: mantis-punch 0.18s ease-out 4; }
+.tdc-gambamantis .mantis { transform-box: view-box; transform-origin: 60px 72px; transition: transform 0.2s ease-out; }
+.tdc-gambamantis .arm { transform-box: view-box; transform-origin: 30px 74px; }
+.tdc-gambamantis .fore { transform-box: view-box; transform-origin: 24px 90px; }
+.tdc-gambamantis.fire .arm { animation: mantis-arm 0.32s ease-out; }
+.tdc-gambamantis.fire .fore { animation: mantis-fore 0.32s ease-out; }
+@keyframes mantis-arm { 30% { transform: rotate(55deg); } 60% { transform: rotate(45deg); } }
+@keyframes mantis-fore { 30% { transform: rotate(150deg); } 60% { transform: rotate(140deg); } }
+.tdc-gambamantis.cav .arm { animation: mantis-arm 0.24s ease-out 4; }
+.tdc-gambamantis.cav .fore { animation: mantis-fore 0.24s ease-out 4; }
 .tdc-gambamantis .eye-l { transform-box: view-box; transform-origin: 24px 60px; animation: mantis-eye 2.6s ease-in-out infinite alternate; }
 .tdc-gambamantis .eye-r { transform-box: view-box; transform-origin: 28px 60px; animation: mantis-eye 1.9s ease-in-out -1s infinite alternate-reverse; }
 @keyframes mantis-eye { from { transform: rotate(-14deg); } to { transform: rotate(16deg); } }
-.tdc-gambamantis .fan { transform-box: fill-box; transform-origin: 0 50%; animation: shark-tail 1.6s ease-in-out infinite alternate; }
+.tdc-gambamantis .fan { transform-box: view-box; transform-origin: 94px 74px; animation: shark-tail 1.6s ease-in-out infinite alternate; }
 .tdb-burst .bz-cav { animation: bz-cav 0.4s ease-in forwards; transform-origin: 0 0; }
 @keyframes bz-cav { from { transform: scale(1); } to { transform: scale(0.08); opacity: 0.6; } }
 .tdb-burst .bz-cavflash { opacity: 0; animation: bz-cavflash 0.5s ease-out 0.3s forwards; transform-origin: 0 0; }
 @keyframes bz-cavflash { 0% { opacity: 1; transform: scale(0.2); } 100% { opacity: 0; transform: scale(1.4); } }
-@media (prefers-reduced-motion: reduce) { .tdc-taurobalena .b, .tdc-taurobalena .tail, .tdc-taurobalena .pec, .tdc-escorpora .esc-fish, .tdc-gambamantis :is(.eye-l, .eye-r, .fan) { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .tdc-taurobalena .b, .tdc-taurobalena .tail, .tdc-taurobalena .pec-t, .tdc-taurobalena .pec-b, .tdc-escorpora .esc-fish, .tdc-gambamantis :is(.eye-l, .eye-r, .fan) { animation: none; } }
 .tdb-swallow > * { filter: drop-shadow(0 0 6px #bff4ff); }
-.tdc-taurobalena .spots circle { animation: shark-spot 2.6s ease-in-out infinite alternate; }
-@keyframes shark-spot { to { opacity: 0.35; } }
-.tdc-taurobalena .shark, .tdc-gambamantis .mantis { filter: drop-shadow(0 0 3px rgba(90, 216, 255, 0.55)); }
+.tdb-enemy.sucking :is(.tdb-hp, .tdb-hp-bar, .tdb-shieldb) { display: none; }
