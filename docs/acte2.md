@@ -280,7 +280,17 @@ Cúpula de kelp (`abf`):
 - **Gran Barrera de corall** (`barrera`, mnt, mític, natura): branques de corall que arrelen en pegats (zona `coral`, fins
   a 5, 45 s) que creixen cada vegada que hi torna a pegar (`z.grow`, fins a ×4: més mal i més grans, `--g`). Especial
   `fresa`: cada pegat allibera ous (`bz-egg`) i fa mal segons el que ha crescut (`tdbFresa`).
-- Zones amb dibuix: `tdbZone(..., { html, zdps, stun })`. La demostració de les criatures `abi`/`abf` es fa al fons del mar,
+- **Disc de Secchi** (`secchi`, pin, èpic, llum): llança el disc; on toca, una columna d'aigua clara (zona `secchi`, 3,2 s,
+  fins a 2) que il·lumina la foscor (`z.light`) i fa que s'hi reba un 30 % més de mal (`z.vuln`).
+- **Roseta CTD** (`ctd`, pin, llegendari, físic): no tira projectils (`tdbCtd`): la sonda baixa i puja per la línia vertical
+  que passa per la criatura (amplada `band`, llarg l'abast) i pega a totes les que hi ha, més com més avall (fins a +80 %).
+  Especial `perfil` (cada 6): dues passades seguides que, a més, frenen.
+- **ROV Nereida** (`rov`, pin, mític, llum): rol `walker` (com l'Ós, sense verí; `walker.o` = centre del dibuix). Els focus
+  són una llum que el seguix (`light.walker`). Especial `grab` (`tdbGrab`, cada 7 pinçades): agafa la més forta, l'arrossega
+  200 enrere i la para 1,5 s.
+- Balanç (td-bot): les de zona ixen inflades (escullera 159 %, tala 195 %, barrera 145 %); Secchi 100 %; CTD i ROV per
+  davall (51 % i 80 %) perquè la prova no les afavorix (línia i córrer pel camí).
+- Zones amb dibuix: `tdbZone(..., { html, zdps, stun, hitMult, vuln, light })`. La demostració de les criatures `abi`/`abf` es fa al fons del mar,
   i la foscor només hi ha als mons 3-6 de veritat.
 
 ## Vestíbul de l'Abisme

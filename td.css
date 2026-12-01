@@ -2171,3 +2171,30 @@ body.tdb-away .tdb-slide, body.tdb-away .tdb-wind, body.tdb-away .tdb-grass { an
 .sh-heart-land { animation: heart-land 12s linear infinite; }
 @keyframes heart-land { from { translate: -20px 0; } to { translate: 20px 0; } }
 @media (prefers-reduced-motion: reduce) { .sh-heart-float, .sh-heart-land { animation: none; } }
+/* Cúpula: Quadern de camp */
+.tdc-secchi .reel, .tdc-ctd .reel { transform-box: fill-box; transform-origin: center; }
+.tdc-secchi.fire .reel { animation: reel-spin 0.6s linear; }
+.tdc-ctd.cast .reel { animation: reel-spin 0.4s linear 2; }
+@keyframes reel-spin { to { transform: rotate(360deg); } }
+.tdc-ctd .probe-home { transition: opacity 0.2s; }
+.tdc-ctd.cast .probe-home { animation: ctd-home 0.8s ease-in-out; }
+@keyframes ctd-home { 10%, 90% { opacity: 0; } }
+.tdb-ctd .ctd-probe { animation: ctd-dive 0.8s ease-in-out forwards; }
+@keyframes ctd-dive { 0% { translate: var(--ax) var(--ay); } 50% { translate: var(--bx) var(--by); } 100% { translate: var(--ax) var(--ay); } }
+.tdb-ctd.perfil line { stroke: #ffd23f; opacity: 1; }
+.tdb-zone.secchi .tdb-secchi { animation: secchi-in 0.4s ease-out both; }
+@keyframes secchi-in { from { opacity: 0; transform: translateY(-30px); } }
+.tdc-rov .rov-prop { transform-box: fill-box; transform-origin: center; }
+.tdc-rov.go .rov-prop { animation: rov-prop 0.15s linear infinite alternate; }
+@keyframes rov-prop { to { transform: scaleY(0.4); } }
+.tdc-rov.go .walk > g { animation: rov-bob 1.2s ease-in-out infinite alternate; }
+@keyframes rov-bob { to { translate: 0 -4px; } }
+.tdc-rov .rov-lamp path { animation: rov-lamp 2.4s ease-in-out infinite alternate; }
+@keyframes rov-lamp { to { opacity: 0.32; } }
+.tdc-rov .rov-jaw { transform-box: fill-box; transform-origin: 0 50%; }
+.tdc-rov.bite .rov-jaw { animation: rov-jaw 0.3s ease-out; }
+@keyframes rov-jaw { 50% { transform: scaleY(0.2); } }
+.tdc-rov.grab .rov-claw { transform-box: fill-box; transform-origin: 0 0; animation: rov-grab 0.7s ease-out; }
+@keyframes rov-grab { 40% { transform: translateX(14px) rotate(-12deg); filter: drop-shadow(0 0 6px #ffd23f); } }
+.tdc-rov.eat .rov-body { opacity: 0.95; }
+@media (prefers-reduced-motion: reduce) { .tdc-rov .rov-lamp path, .tdc-rov.go .walk > g { animation: none; } }

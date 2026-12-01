@@ -2060,3 +2060,51 @@ const TD_ZONE_ART = {
     <g class="tdb-coralp">${coralBranch(0, 6, 1.4, "#ff7a8a")}${coralBranch(-rs * 0.4, 8, 0.9, "#ffb36b")}${coralBranch(rs * 0.42, 10, 1, "#c58cff")}
     <circle cx="${-rs * 0.15}" cy="10" r="6" fill="#d8a070" stroke="#8a5a3a" stroke-width="1.2"/></g>`,
 };
+
+// ---- Cúpula: Quadern de camp. El disc de Secchi, la roseta CTD i el ROV Nereida
+const secchiDisc = (s = 1) => `<g transform="scale(${s})"><ellipse rx="16" ry="6" fill="#f4f6f8" stroke="#2a3040" stroke-width="1.6"/>
+  <path d="M0 0 L-16 0 A16 6 0 0 1 0 -6 Z M0 0 L16 0 A16 6 0 0 1 0 6 Z" fill="#1a1e26"/><circle r="1.6" fill="#ffd23f"/></g>`;
+const ctdRosette = (s = 1) => `<g transform="scale(${s})"><rect x="-13" y="-18" width="26" height="36" rx="3" fill="none" stroke="#9aa4b4" stroke-width="2.4"/>
+  ${[-9, -3, 3, 9].map(x => `<rect x="${x - 2.4}" y="-14" width="4.8" height="26" rx="2" fill="#d8dee8" stroke="#6b7480" stroke-width="0.8"/><rect x="${x - 2.4}" y="-14" width="4.8" height="4" fill="#4aa8ff"/>`).join("")}
+  <rect x="-4" y="6" width="8" height="12" rx="2" fill="#f2c200" stroke="#8a6a00" stroke-width="1"/><path d="M0 -18 V-24" stroke="#9aa4b4" stroke-width="2"/></g>`;
+// el ROV, de perfil mirant a la dreta (el gir el fa el moviment): bastidor groc, flotador, focus, propulsors i el braç de pinça
+const ROV = `<g class="rov-body"><rect x="-26" y="-22" width="52" height="14" rx="3" fill="#ffd23f" stroke="#8a6a00" stroke-width="1.6"/>
+  <rect x="-24" y="-8" width="48" height="22" rx="2" fill="#2b313b" stroke="#ffd23f" stroke-width="2.4"/><path d="M-24 3 H24 M-8 -8 V14 M8 -8 V14" stroke="#ffd23f" stroke-width="1.4"/>
+  <g class="rov-prop"><ellipse cx="-30" cy="2" rx="4" ry="8" fill="#4b5361" stroke="#9aa4b4" stroke-width="1.2"/><path d="M-30 -6 V10" stroke="#bfe8ff" stroke-width="1.4"/></g>
+  <circle cx="18" cy="-2" r="5" fill="#0a1220" stroke="#9aa4b4" stroke-width="1.4"/><circle cx="18" cy="-2" r="2.2" fill="#7fe8ff"/>
+  <g class="rov-lamp"><path d="M26 -16 L80 -30 L80 0 Z" fill="#fff6c0" opacity="0.12"/><rect x="22" y="-19" width="6" height="6" rx="1.4" fill="#fff6c0" stroke="#8a6a00" stroke-width="1"/></g>
+  <g class="rov-claw">${tube("M10 14 L22 22 L32 18", "#9aa4b4", 2.6)}<g class="rov-jaw"><path d="M32 18 l8 -5 M32 18 l8 5" stroke="#d8dee8" stroke-width="2.6" stroke-linecap="round"/></g></g>
+  <path d="M-10 -22 C-14 -40 -30 -44 -40 -40" stroke="#f2c200" stroke-width="2" fill="none" class="rov-tether"/></g>`;
+Object.assign(TD_ART, {
+  // Disc de Secchi: el carret amb la corda graduada (marques cada metre) i el disc penjant; el disc és el que tira
+  secchi: {
+    svg: `${runeBase(TD_RARITIES.epic.color)}<g class="b"><rect x="34" y="88" width="52" height="16" rx="4" fill="#3a4250" stroke="#9aa4b4" stroke-width="1.6"/>
+      <circle cx="46" cy="72" r="16" fill="#2b313b" stroke="#ffd23f" stroke-width="2.4"/><circle cx="46" cy="72" r="9" fill="none" stroke="#e6e6e6" stroke-width="3" stroke-dasharray="3 2" class="reel"/><circle cx="46" cy="72" r="2.4" fill="#ffd23f"/>
+      ${tube("M46 88 L46 104 M62 88 L74 30", "#9aa4b4", 2.4)}<path d="M74 30 L86 30" stroke="#9aa4b4" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M86 30 V62" stroke="#e6e6e6" stroke-width="1.4" stroke-dasharray="5 3" class="rope"/>
+      <path d="M86 30 Q66 36 50 58" stroke="#e6e6e6" stroke-width="1.4" fill="none" stroke-dasharray="5 3"/></g>
+      <g class="al"><g transform="translate(86 66)">${secchiDisc(1.1)}</g></g>${sparks(TD_RARITIES.epic.color)}`,
+    proj: secchiDisc(1.1), throw: { l: [86, 66] },
+  },
+  // Roseta CTD: el pal del cabrestant amb la roseta d'ampolles penjada; la sonda baixa per la línia
+  ctd: {
+    svg: `${runeBase(TD_RARITIES.llegendari.color)}<g class="b"><rect x="22" y="94" width="40" height="12" rx="3" fill="#3a4250" stroke="#9aa4b4" stroke-width="1.6"/>
+      <circle cx="42" cy="86" r="10" fill="#2b313b" stroke="#f2c200" stroke-width="2.4"/><circle cx="42" cy="86" r="5" fill="none" stroke="#e6e6e6" stroke-width="2.4" class="reel"/>
+      ${tube("M30 94 L50 24 L96 24", "#9aa4b4", 3.4)}<circle cx="96" cy="24" r="4" fill="#4b5361" stroke="#9aa4b4" stroke-width="1.4"/>
+      <path d="M96 28 V52" stroke="#e6e6e6" stroke-width="1.4" class="cable"/>
+      <g class="probe-home" transform="translate(96 72)">${ctdRosette(1)}</g>${core(42, 86, TD_RARITIES.llegendari.color, 2)}</g>${sparks(TD_RARITIES.llegendari.color)}`,
+    proj: ctdRosette(1), probe: ctdRosette(1.3),
+  },
+  // ROV Nereida: la gàbia (TMS) on descansa, el cable que el lliga a la superfície i el ROV, que ix a córrer pel camí
+  rov: {
+    svg: `${runeBase(TD_RARITIES.mitic.color)}<g class="b"><path d="M24 106 V62 H96 V106" fill="#1a1e26" stroke="#9aa4b4" stroke-width="3"/>
+      ${[40, 56, 72, 88].map(x => `<path d="M${x} 62 V106" stroke="#4b5361" stroke-width="2"/>`).join("")}<path d="M20 62 H100" stroke="#ffd23f" stroke-width="4" stroke-linecap="round"/>
+      ${tube("M60 62 V40 C60 24 40 20 30 12", "#f2c200", 2.6)}<rect x="52" y="48" width="16" height="8" rx="2" fill="#3a4250" stroke="#9aa4b4" stroke-width="1"/>
+      ${core(60, 52, TD_RARITIES.mitic.color, 2)}</g>
+      <g class="walk"><g transform="translate(60 92) scale(0.9)">${ROV}</g></g>${sparks(TD_RARITIES.mitic.color)}`,
+    proj: ctdRosette(0.6),
+  },
+});
+TD_ZONE_ART.secchi = rs => `<g class="tdb-secchi"><path d="M${-rs * 0.55} 0 L${-rs * 0.25} -420 H${rs * 0.25} L${rs * 0.55} 0 Z" fill="url(#tdb-secchig)" opacity="0.55"/>
+  <ellipse rx="${rs}" ry="${rs * 0.42}" fill="#e8f6ff" opacity="0.2" stroke="#e8f6ff" stroke-width="2"/>${secchiDisc(1.3)}
+  <linearGradient id="tdb-secchig" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#e8f6ff" stop-opacity="0.9"/><stop offset="1" stop-color="#e8f6ff" stop-opacity="0"/></linearGradient></g>`;
