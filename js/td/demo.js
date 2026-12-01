@@ -36,7 +36,7 @@ const TD_DEMO_SCENES = {
   taurobalena: { view: [400, 130, 760, 540], path: [[1260, 470], [-160, 470]], slots: [[640, 330]], spawn: [["notificacio", "notificacio", "procrastinacio", "notificacio", "notificacio"], 2.2], gap: 0.35 },
   gambapistola: { view: [420, 150, 720, 500], path: [[1260, 470], [-160, 470]], slots: [[640, 330]], spawn: [["notificacio", "notificacio", "procrastinacio", "notificacio"], 2.2], gap: 0.4 },
   biorock:   { view: [420, 150, 720, 500], path: [[1260, 470], [-160, 470]], slots: [[640, 330]], spawn: [["notificacio", "notificacio", "procrastinacio", "notificacio", "notificacio"], 2.2], gap: 0.3 },
-  corredor:  { view: [360, 130, 820, 560], path: [[1300, 470], [-160, 470]], slots: [[700, 320], [500, 330]], allies: ["bancpeixos"], spawn: [["notificacio", "notificacio", "procrastinacio", "notificacio"], 2.4], gap: 0.45 },
+  corredor:  { view: [400, 120, 720, 500], path: [[1260, 470], [-160, 470]], slots: [[720, 330], [540, 330]], allies: ["bancpeixos"], spawn: [["notificacio", "notificacio", "procrastinacio", "notificacio"], 2.4], gap: 0.45 },
   santuari:  { view: [360, 130, 820, 560], path: [[1300, 470], [-160, 470]], slots: [[640, 320]], spawn: [["notificacio", "notificacio", "procrastinacio", "notificacio", "notificacio"], 2.2], gap: 0.35 },
   secchi:    { dark: [[0.32, 0.62]], view: [420, 150, 720, 500], path: [[1260, 470], [-160, 470]], slots: [[640, 320]], spawn: [["notificacio", "procrastinacio", "notificacio"], 2.4], gap: 0.6 },
   ctd:       { view: [420, 150, 720, 500], path: [[1260, 470], [-160, 470]], slots: [[640, 320]], spawn: [["notificacio", "notificacio", "procrastinacio", "notificacio"], 2.4], gap: 0.45 },

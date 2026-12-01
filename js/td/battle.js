@@ -1341,7 +1341,8 @@ function tdbCorridorEcho(t) {
     if (TD_DEFENDERS[c.id].role !== "corridor" || tdbCorridorOf(c) !== t) continue;
     const e = tdbTargets(t, 1)[0]; if (!e) continue;
     const [tx, ty] = tdbTPos(t), [cx, cy] = tdbTPos(c);
-    tdbProjectile(c, e, c.stats.dmg * TD_DEFENDERS[c.id].corridor.echo, { from: [(tx + cx) / 2, (ty + cy) / 2 - 20], part: "c" }); // (ix del mig del corredor)
+    tdbProjectile(c, e, c.stats.dmg * TD_DEFENDERS[c.id].corridor.echo, { from: [(tx + cx) / 2, (ty + cy) / 2 - 20], part: "c", cls: "echo" }); // (ix del mig del corredor, brillant)
+    const [mx, my] = tdbS((tx + cx) / 2, (ty + cy) / 2 - 20); tdbBurst("spawn", mx, my, 24, "#7fe8a8");
   }
 }
 // dibuixa els corredors (es torna a fer en posar o vendre: tdbAuraMarks)
@@ -1612,7 +1613,7 @@ function tdbProjectile(t, target, dmg, opts = {}) {
     const len = Math.hypot(ex - sx, ey - sy) || 1;
     p.dir = [(ex - sx) / len, (ey - sy) / len];
   }
-  p.el = el("g", { class: `tdb-proj pj-${t.id}` }, $("tdb-proj"));
+  p.el = el("g", { class: `tdb-proj pj-${t.id}${opts.cls ? " " + opts.cls : ""}` }, $("tdb-proj"));
   const art = TD_ART[t.id];
   p.scale = (art.projScale || 1.25) * (p.sp === "scale" ? 2 : p.sp ? 1.35 : 1);
   if (p.sp) p.el.classList.add("sp-" + p.sp); // es veu que el tir porta l'habilitat
@@ -2705,9 +2706,14 @@ function tdbSpecial(t, target) {
   if (s.type === "termo") { tdbThermoGo(t, s); return; }
   if (s.type === "cavitacio") { tdbCavitation(t, s, target); return; }
   if (s.type === "migra") { // el Corredor: un banc de peixos que ixen alhora cap a distraccions diferents
-    const pool = tdb.enemies.filter(tdbVisible).slice(0, s.n), [tx, ty] = tdbTPos(t);
-    pool.forEach((e, i) => (tdb.later ||= []).push({ at: tdb.time + i * 0.06, fn: () => { if (e.hp > 0) tdbProjectile(t, e, t.stats.dmg * s.mult, { from: [tx + (i % 3 - 1) * 20, ty - 30], part: "c" }); } }));
-    const [hx, hy] = tdbS(tx, ty); tdbNumber(hx, hy - 110, "🐟 migració!", "#7fe8a8", true); return; }
+    // el banc: uns quants peixos ixen del corredor, fan rotllana i després es reparteixen cap a les distraccions
+    const ally = tdbCorridorOf(t), [tx, ty] = tdbTPos(t), [ox, oy] = ally ? tdbTPos(ally) : [tx, ty], c = [(tx + ox) / 2, (ty + oy) / 2 - 50], [sx, sy] = tdbS(...c);
+    const g = el("g", { class: "tdb-migra", transform: `translate(${sx.toFixed(1)} ${sy.toFixed(1)})` }, $("tdb-fx"));
+    g.innerHTML = `<g class="sc-spin">${Array.from({ length: 22 }, (_, i) => { const a = i / 22 * 360 + (i % 2) * 8, r = 40 + (i % 4) * 18; return `<g transform="rotate(${a.toFixed(0)}) translate(${r} 0) rotate(90) scale(1.7)"><path d="M10 0 q-10 -6 -20 0 q10 6 20 0 Z M-10 0 l-6 -5 v10 Z" fill="${i % 3 ? "#cfe8e0" : "#9ad8ff"}" stroke="#5a8a80" stroke-width="0.8"/><circle cx="5" cy="-1" r="1" fill="#0a1220"/></g>`; }).join("")}</g>`;
+    setTimeout(() => g.remove(), 1500);
+    const pool = tdb.enemies.filter(e => tdbVisible(e)).sort((a, b) => b.dist - a.dist), targets = Array.from({ length: s.n }, (_, i) => pool[i % Math.max(1, pool.length)]).filter(Boolean);
+    targets.forEach((e, i) => (tdb.later ||= []).push({ at: tdb.time + 0.7 + i * 0.05, fn: () => { if (e.hp > 0) tdbProjectile(t, e, t.stats.dmg * s.mult, { from: [c[0] + Math.cos(i) * 30, c[1] + Math.sin(i) * 30], part: "c", cls: "echo" }); } }));
+    tdbNumber(sx, sy - 60, "🐟 migració!", "#7fe8a8", true); return; }
   if (TD_SHOT_SPECIALS.includes(s.type)) {
     if (t.svg) { t.boostShot = s.type; return; } // la criatura: el tir d'ara porta l'habilitat
     // el Projecte (sense dibuix propi): la fa ell mateix des del seu lloc, amb l'empenta de l'eco

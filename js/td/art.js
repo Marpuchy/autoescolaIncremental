@@ -2236,7 +2236,7 @@ Object.assign(TD_ART, {
       <g class="cor-school">${[[34, 66, 1], [48, 72, 1], [62, 64, 1], [76, 70, 1], [56, 80, 1]].map(([x, y]) => `<path d="M${x} ${y} q6 -4 12 0 q-6 4 -12 0 Z M${x} ${y} l-4 -3 v6 Z" fill="#cfe8e0"/>`).join("")}</g>
       ${core(60, 96, TD_RARITIES.llegendari.color, 2)}</g>
       <g class="al"><g transform="translate(60 40)"><path d="M-6 0 q6 -4 12 0 q-6 4 -12 0 Z M-6 0 l-4 -3 v6 Z" fill="#cfe8e0"/></g></g>${sparks(TD_RARITIES.llegendari.color)}`,
-    proj: `<path d="M8 0 q-8 -5 -16 0 q8 5 16 0 Z M-8 0 l-5 -4 v8 Z" fill="#cfe8e0" stroke="#5a8a80" stroke-width="0.8"/><circle cx="4" cy="-1" r="0.9" fill="#0a1220"/>`, throw: { c: [60, 40] },
+    proj: `<path d="M8 0 q-8 -5 -16 0 q8 5 16 0 Z M-8 0 l-5 -4 v8 Z" fill="#cfe8e0" stroke="#5a8a80" stroke-width="0.8"/><circle cx="4" cy="-1" r="0.9" fill="#0a1220"/>`, projScale: 1.9, throw: { c: [60, 40] },
   },
   // Santuari de cetacis: la mare balena geperuda amb la cria al costat, damunt d'una boia del santuari; la mare canta
   santuari: {

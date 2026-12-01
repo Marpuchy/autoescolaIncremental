@@ -2299,3 +2299,6 @@ body.tdb-away .tdb-slide, body.tdb-away .tdb-wind, body.tdb-away .tdb-grass { an
 @keyframes whale-in { from { opacity: 0; } }
 .tdb-whale.out { opacity: 0; transition: opacity 0.4s; }
 @media (prefers-reduced-motion: reduce) { .tdc-corredor .posi, .tdc-corredor .cor-school, .tdc-santuari .mother, .tdc-santuari .calf, .tdc-santuari .hb-fin, .tdc-santuari .hb-tail, .tdc-santuari .notes text { animation: none; } }
+.tdb-proj.echo { filter: drop-shadow(0 0 5px #7fe8a8) drop-shadow(0 0 2px #fff); }
+.tdb-migra .sc-spin { animation: sc-spin 1.5s ease-in forwards; }
+@keyframes sc-spin { 0% { transform: scale(0.2) rotate(0); opacity: 0; } 20% { opacity: 1; } 60% { transform: scale(1) rotate(220deg); opacity: 1; } 100% { transform: scale(1.8) rotate(340deg); opacity: 0; } }
