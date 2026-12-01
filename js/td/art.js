@@ -166,7 +166,7 @@ const TD_ART = {
   // paperera, la brossa (--gc) puja fins a omplir-la. Llança boles de paper arrugat (de la boca de la paperera).
   bernat: {
     svg: `${runeBase(GP)}<g class="b"><path d="M46 52 H96 Q104 52 104 70 Q104 88 96 88 H46 Z" fill="#0f2a1c" stroke="${GP}" stroke-width="3"/>
-        <path class="gc-fill" d="M48 86 H96 Q101 86 102 78 H48 Z" fill="${GP}" opacity="0.45"/>
+        <path class="gc-fill" d="M48 86 H96 Q102 86 102 70 Q102 54 96 54 H48 Z" fill="${GP}" opacity="0.45"/>
         ${tube("M58 52 V88 M72 52 V88 M86 52 V88", GP, 1.2, 'opacity="0.4"')}<ellipse cx="46" cy="70" rx="7" ry="18" fill="#08160f" stroke="${GP}" stroke-width="3"/>
         ${tube("M74 64 l5 -7 l5 7 M86 70 l-3 7 h-8 M70 70 l3 7", GP, 1.8)}
         <g class="legs">${tube("M42 80 Q32 90 26 100 M40 76 Q28 82 20 92 M44 84 Q40 96 38 104", "#ff9a6a", 2.6)}</g>
@@ -218,9 +218,9 @@ const TD_ART = {
   // Catxalot sonar: el cap quadrat i enorme (el meló del sonar, que brilla), el cos que s'estreny i la cua. Del cap ixen
   // els arcs del sonar (no llança peça: el ping ix del cap).
   catxalot: {
-    svg: `${runeBase(GQ)}<g class="b"><path d="M18 50 C18 40 24 36 36 36 H66 C82 38 96 52 100 64 L110 56 L108 74 L100 70 C92 82 70 88 50 86 H30 C22 86 18 80 18 72 Z" fill="#0a1a2a" stroke="${GQ}" stroke-width="3"/>
+    svg: `${runeBase(GQ)}<g class="face"><g class="b"><path d="M18 50 C18 40 24 36 36 36 H66 C82 38 96 52 100 64 L110 56 L108 74 L100 70 C92 82 70 88 50 86 H30 C22 86 18 80 18 72 Z" fill="#0a1a2a" stroke="${GQ}" stroke-width="3"/>
         <path d="M22 46 C22 42 26 40 32 40 H50 C54 46 54 60 50 66 H22 Z" fill="${GQ}" opacity="0.25"/>${tube("M22 78 H40", GQ, 1.6, 'opacity="0.6"')}
-        <circle cx="48" cy="56" r="2.6" fill="#fff"/>${[0, 1, 2].map(i => `<path class="ping" style="animation-delay:${i * 0.4}s" d="M${12 - i * 6} ${46 - i * 5} Q${4 - i * 6} 58 ${12 - i * 6} ${70 + i * 5}" stroke="${GQ}" stroke-width="2.4" fill="none"/>`).join("")}</g>${sparks(GQ)}`,
+        <circle cx="48" cy="56" r="2.6" fill="#fff"/>${[0, 1, 2].map(i => `<path class="ping" style="animation-delay:${i * 0.4}s" d="M${12 - i * 6} ${46 - i * 5} Q${4 - i * 6} 58 ${12 - i * 6} ${70 + i * 5}" stroke="${GQ}" stroke-width="2.4" fill="none"/>`).join("")}<circle class="mouth" cx="16" cy="58" r="1" fill="none"/></g></g>${sparks(GQ)}`,
     proj: `<path d="M-4 -10 Q6 0 -4 10 M2 -8 Q10 0 2 8" stroke="${GQ}" stroke-width="3" fill="none" stroke-linecap="round"/>`, projScale: 2.6, throw: { c: [16, 58] },
   },
   // Peix pallasso k-means: el peix (taronja amb les franges blanques) i, dins del cos, dues creus de centroide (×), que

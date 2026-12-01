@@ -283,7 +283,7 @@ const TD_DEFENDERS = {
   balena:      { mode: "abi", subj: "dad", rar: "llegendari", name: "Balena big data", dmg: 26, rate: 0.7, range: 300, cost: 120, role: "bigdata", alt: true,
                  bigdata: { need: 100, mult: 1.5 },
                  desc: "Una balena que es menja les dades com si foren krill. Cada colp de qualsevol criatura li dona una dada; amb 100, fa un bolcat: un colp a totes les distraccions del mapa." },
-  kraken:      { mode: "abi", subj: "dad", rar: "mitic", name: "Kraken neuronal", dmg: 26, rate: 0.55, range: 230, cost: 150, role: "learn", pulse: 380,
+  kraken:      { mode: "abi", subj: "dad", rar: "mitic", name: "Kraken neuronal", dmg: 26, rate: 0.55, range: 320, cost: 150, role: "learn", pulse: 380,
                  learn: { per: 0.15, max: 3 },
                  desc: "Un calamar gegant amb una xarxa neuronal dins del mantell. Fa una ona (com la brama del cérvol, però molt més curta) que colpeja totes les distraccions de l'abast. Aprén: cada distracció que mata li ensenya com és la seua classe, i en este món li fa un 15 % més de mal a eixa classe per cada una (fins a +300 %)." },
   // ---- ACTE 2, l'Abisme (Cúpula de kelp, Forestal): mode "abf"

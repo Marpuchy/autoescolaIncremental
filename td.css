@@ -1886,3 +1886,10 @@ body.tdb-away .tdb-slide, body.tdb-away .tdb-wind, body.tdb-away .tdb-grass { an
 @keyframes bz-hex { from { transform: scale(1.8) rotate(-30deg); opacity: 0; } 40% { transform: scale(0.9) rotate(0); opacity: 1; } to { transform: scale(1.1); opacity: 0; } }
 .tdb-burst .bz-ping { animation: bz-ping 0.7s ease-out forwards; opacity: 0; }
 @keyframes bz-ping { from { transform: translateX(0); opacity: 1; } to { transform: translateX(-70px) scale(1.4); opacity: 0; } }
+/* Catxalot: es gira cap on dispara (--fx: -1 si és a la dreta; --tilt: inclinació) */
+.tdc-catxalot .face { transform-box: view-box; transform-origin: 60px 64px; transform: scaleX(var(--fx, 1)) rotate(var(--tilt, 0deg)); transition: transform 0.35s ease-out; }
+/* Turbina: la previsió de l'ona de vent al camí */
+.tdb-windprev { opacity: 0.45; pointer-events: none; }
+.tdb-windprev polyline { animation: tdb-windprev 1.2s linear infinite; }
+@keyframes tdb-windprev { to { stroke-dashoffset: 24; } }
+@media (prefers-reduced-motion: reduce) { .tdb-windprev polyline { animation: none; } }

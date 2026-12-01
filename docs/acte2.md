@@ -180,18 +180,20 @@ Estació, èpiques, llegendàries i mítiques (triades per l'usuari, 1/12):
 - **Bernat ermità recol·lector** (`bernat`, prg, llegendària, físic; ix d'una paperera tombada que s'omple): `gc`: cada mort a l'abast (`tdbOnKill`) omple la
   closca (6); plena, tir ×8 + zona.
 - **Tortuga async/await** (`anguilasync`, prg, mítica, arcà; abans era una anguila, l'id es manté; vista de dalt, cada escut
-  de la closca s'encén per promesa pendent, `tdbPromLights`): `async`: ×0,5 ara, ×1,3 en promesa; als 2,5 s, «await».
+  de la closca s'encén per promesa pendent, `tdbPromLights`): `async`: ×0,5 ara, ×1,3 en promesa; als 2,5 s, «await». Tria abans les que no tenen cap promesa pendent.
 - **Anguila de corrent altern** (`anguilaac`, maq, èpica, elèctric): `ac`: + i − (projR); amb les dues, esclat ×0,8 a la zona (r 70).
 - **Turbina mareomotriu** (`turbina`, maq, llegendària, aigua): `tidal`: no llança peces; cada volta, una ona de vent
   (`tdbWind`, als `tdb.fronts` amb `wind`) naix al punt del camí més pròxim i hi corre cap a l'entrada; ×1,6 si té corrent
-  a l'abast (`tdbTideNear`); +2 de maná per tir. La demo té corrent (`scene.currents`).
+  a l'abast (`tdbTideNear`); +2 de maná per tir. La demo té corrent (`scene.currents`). Previsió al camí d'on naix l'ona
+  i fins on arriba (`tdbWindPreview`, també en triar el buit).
 - **Catxalot sonar** (`catxalot`, maq, mítica, aigua): `sonar`: abast 620; revela totes; l'ona (gran, `projScale` 2,6)
-  va cap a la més llunyana i travessa les que troba (`dir`), fins a ×2.
+  va cap a la més llunyana i travessa les que troba (`dir`), fins a ×2. Es gira cap on dispara (`.face`, `--fx`/`--tilt`;
+  el ping ix de `.mouth`).
 - **Peix pallasso k-means** (`pallasso`, dad, èpica, arcà; les creus, dins del cos): `kmeans`: tira a la del grup més gran; ×0,6 al grup.
 - **Balena big data** (`balena`, dad, llegendària, aigua; panxa amb 6 nivells `.lvl` que s'encenen, `tdbDataLevels`): `bigdata` (`tdbData`): cada colp de qualsevol criatura, una
   dada; amb 100, colp a tot el mapa.
 - **Kraken neuronal** (`kraken`, dad, mítica, arcà; calamar gegant amb una xarxa 3-4-2 al mantell; ona curta com el
-  cérvol, `tdb.pulses` amb `learn`, abast 230): `learn`: +15 % per cada distracció d'eixa classe que ha matat
+  cérvol, `tdb.pulses` amb `learn`, abast 320): `learn`: +15 % per cada distracció d'eixa classe que ha matat
   (fins a +300 %).
 
 Cúpula de kelp (`abf`):

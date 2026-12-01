@@ -956,7 +956,8 @@ function tdbBurst(kind, x, y, r, color) {
     // la Balena: un brollador de bits que puja i cau, i una ona de dades
     data: `<circle r="${r}" fill="none" stroke="${color}" stroke-width="5" class="bz-wave"/>` + n(14, (i, a) => `<text class="bz-bit" style="--dx:${(Math.cos(a) * r * 0.8).toFixed(0)}px;--dy:${(Math.sin(a) * r * 0.5 - 40).toFixed(0)}px;animation-delay:${(i * 0.03).toFixed(2)}s" font-size="22" font-weight="800" fill="${color}" text-anchor="middle">${i % 2}</text>`),
     // el Bernat: la brossa ix volant de la paperera (boles de paper) amb el símbol de reciclar que gira
-    gc: `<g class="bz-rec"><path d="M-14 8 L0 -16 L14 8 Z" fill="none" stroke="${color}" stroke-width="4" stroke-linejoin="round"/></g>` + n(10, (i, a) => `<g class="bz-shard" style="--dx:${(Math.cos(a) * r).toFixed(0)}px;--dy:${(Math.sin(a) * r).toFixed(0)}px"><circle r="7" fill="#e8eef6" stroke="#9aa8b8" stroke-width="1.6"/></g>`),
+    gc: `<circle r="${r}" fill="${color}" opacity="0.18" class="bz-flash"/><g class="bz-rec"><path d="M-22 12 L0 -24 L22 12 Z" fill="none" stroke="${color}" stroke-width="6" stroke-linejoin="round"/><path d="M-8 -6 l8 -8 l4 8" stroke="${color}" stroke-width="4" fill="none"/></g>` +
+      n(12, (i, a) => `<g class="bz-shard" style="--dx:${(Math.cos(a) * r).toFixed(0)}px;--dy:${(Math.sin(a) * r).toFixed(0)}px">${i % 3 === 0 ? `<rect x="-6" y="-10" width="12" height="20" rx="3" fill="#9aa8b8" stroke="#e8eef6" stroke-width="1.6"/>` : i % 3 === 1 ? `<path d="M-5 -12 H5 V-6 L8 0 V12 H-8 V0 L-5 -6 Z" fill="#3fdc8a" opacity="0.8" stroke="#bff7d8" stroke-width="1.4"/>` : `<circle r="10" fill="#e8eef6" stroke="#9aa8b8" stroke-width="2"/><path d="M-5 -3 l9 4 M-2 6 l6 -8" stroke="#9aa8b8" stroke-width="1.4"/>`}</g>`),
     // l'Anguila de corrent altern: un anell de llamps en zig-zag i espurnes
     zap: `<path class="bz-zap" d="${n(16, (i, a) => `${i ? "L" : "M"}${(Math.cos(a) * r * (i % 2 ? 0.75 : 1)).toFixed(1)} ${(Math.sin(a) * r * (i % 2 ? 0.75 : 1)).toFixed(1)} `)}Z" fill="none" stroke="#ffe27a" stroke-width="4" stroke-linejoin="round"/>` + n(8, (i, a) => `<g class="bz-shard" style="--dx:${(Math.cos(a) * r * 1.2).toFixed(0)}px;--dy:${(Math.sin(a) * r * 1.2).toFixed(0)}px"><path d="M-3 -6 L2 -1 L-2 0 L3 6" stroke="#fff" stroke-width="2" fill="none"/></g>`),
     // el Pop de Taylor: l'ona de so, tres arcs de cercle que s'obrin
@@ -996,9 +997,7 @@ function tdbOnKill(e, src) {
 // Turbina mareomotriu: una ona de vent naix al punt del camí més pròxim (dins de l'abast) i hi corre cap a l'entrada
 // colpejant el que troba (va com el front de la Brigada, però és vent: tdbFronts)
 function tdbWind(t, mult) {
-  const T = TD_DEFENDERS[t.id].tidal, [tx, ty] = tdbTPos(t);
-  let best = null;
-  for (const P of tdb.paths) for (let d = 0; d <= P.total; d += 20) { const [x, y] = P.at(d), dd = Math.hypot(x - tx, y - ty); if (dd <= t.stats.range && (!best || dd < best.dd)) best = { P, d, dd }; }
+  const T = TD_DEFENDERS[t.id].tidal, best = tdbWindSpot(t);
   if (!best) return;
   const g = el("g", { class: "tdb-front wind" }, $("tdb-lines"));
   g.innerHTML = `<g class="tdb-front-in"><ellipse rx="22" ry="44" fill="#bff4ff" opacity="0.14"/>${[-30, -10, 10, 30].map((y, i) => `<path class="tdb-gust" style="animation-delay:${-i * 0.15}s" d="M14 ${y} C2 ${y - 10} -10 ${y - 4} -12 ${y + 4} C-13 ${y + 10} -4 ${y + 12} 0 ${y + 6}" fill="none" stroke="#dff6ff" stroke-width="4" stroke-linecap="round"/>`).join("")}</g>`;
@@ -1215,6 +1214,10 @@ function tdbFire0(t) {
     t.svg?.querySelectorAll(".arm").forEach((a, i) => a.classList.toggle("lit", i < t.term));
     return true;
   }
+  if (d.role === "async") { // la Tortuga: millor a una que encara no tinga cap promesa pendent
+    const tg = tdbTargets(t, 99).find(e => !(e.promT > 0)) || targets[0];
+    tdbProjectile(t, tg, t.stats.dmg, { part }); return true;
+  }
   if (d.role === "kmeans") { // el Peix pallasso: al centre del grup més gran
     const all = tdbTargets(t, 99), tg = all.sort((a, b) => near(b, d.kmeans.radius).length - near(a, d.kmeans.radius).length)[0];
     tdbProjectile(t, tg, t.stats.dmg, { part }); return true;
@@ -1224,7 +1227,9 @@ function tdbFire0(t) {
     const tg = all.sort((a, b) => dist(b) - dist(a))[0];
     for (const e of tdb.enemies) e.revealT = Math.max(e.revealT || 0, 2);
     tdbBurst("sonar", ...tdbS(tx, ty).map((v, i) => v - (i ? 50 : 0)), 120, TD_GLOW.maq);
-    const [sx, sy] = tdbThrowFrom(t, "c"), [ex, ey] = tdbPos(tg), L = Math.hypot(ex - sx, ey - sy) || 1; // travessa tot el que troba
+    { const [ex0, ey0] = tdbPos(tg), right = ex0 > tx, ang = Math.atan2(ey0 - ty, Math.abs(ex0 - tx)) * 180 / Math.PI; // es gira cap on dispara (mira a l'esquerra)
+      t.svg?.style.setProperty("--fx", right ? -1 : 1); t.svg?.style.setProperty("--tilt", `${(Math.max(-35, Math.min(35, ang)) * (right ? -1 : 1)).toFixed(0)}deg`); }
+    const [sx, sy] = tdbThrowFrom(t, "c", ".mouth"), [ex, ey] = tdbPos(tg), L = Math.hypot(ex - sx, ey - sy) || 1; // travessa tot el que troba
     tdbProjectile(t, tg, t.stats.dmg * (1 + Math.min(1, dist(tg) / t.stats.range)), { part: "c", dir: [(ex - sx) / L, (ey - sy) / L] });
     return true;
   }
@@ -1238,6 +1243,7 @@ function tdbFire0(t) {
   if (d.role === "gc" && (t.gc || 0) >= d.gc.max) { // el Bernat: la closca plena, ho llança tot
     t.gc = 0; t.svg?.style.setProperty("--gc", "0"); t.svg?.classList.remove("full");
     tdbProjectile(t, targets[0], t.stats.dmg * d.gc.mult, { part, gcDump: true, big: true });
+    tdbBurst("gc", ...tdbS(...tdbTPos(t)).map((v, i) => v - (i ? 60 : 0)), 70, TD_GLOW.prg); // la paperera es buida de colp
     tdbNumber(...tdbS(...tdbTPos(t)).map((v, i) => v - (i ? 70 : 0)), "🗑 gc()", TD_GLOW.prg, true);
     return true;
   }
@@ -1892,7 +1898,7 @@ function tdbFireSpots(slot, range) {
 // Quan el camí canvia (el mapa s'amplia), el Contrafoc torna a posar les línies
 function tdbRelines() {
   for (const t of Object.values(tdb.towers)) if (TD_DEFENDERS[t.id].role === "bridge") { t.bridge?.el?.remove(); tdbPlaceBridge(t); }
-  for (const t of Object.values(tdb.towers)) if (t.zone || t.tape) { tdbClearMarine(t); tdbPlaceMarine(t); }
+  for (const t of Object.values(tdb.towers)) if (t.zone || t.tape || t.windEl) { tdbClearMarine(t); tdbPlaceMarine(t); }
   for (const t of Object.values(tdb.towers)) if (TD_DEFENDERS[t.id].role === "line") {
     (t.lines || []).forEach(l => l.el?.remove());
     tdb.lines = tdb.lines.filter(l => !t.lines?.includes(l));
@@ -1903,6 +1909,7 @@ function tdbRelines() {
 // (el primer creuament dels braços, com el Contrafoc)
 function tdbPlaceMarine(t) {
   const d = TD_DEFENDERS[t.id];
+  if (d.role === "tidal") { tdbWindPreview(t); return; }
   if (d.role !== "reserve" && d.role !== "transect") return;
   const s = tdbFireSpots(t.slot, t.stats.range)[0];
   if (!s) return;
@@ -1915,7 +1922,26 @@ function tdbPlaceMarine(t) {
     ${Array.from({ length: Math.floor(T.len / 14) }, (_, i) => `<path d="M${-T.len / 2 + 7 + i * 14} -3 V${i % 2 ? 0 : 3}" stroke="#2a2016" stroke-width="1.6"/>`).join("")}
     ${[-1, 1].map(k => `<ellipse cx="${k * T.len / 2}" rx="9" ry="7" fill="#ff7a2a" stroke="#ffc23f" stroke-width="2"/>`).join("")}`;
 }
+// Turbina: on naixerà cada ona de vent i fins on correrà (una fletxa discontínua de vent damunt del camí)
+function tdbWindSpot(t) {
+  const [tx, ty] = tdbTPos(t); let best = null;
+  for (const P of tdb.paths) for (let d = 0; d <= P.total; d += 20) { const [x, y] = P.at(d), dd = Math.hypot(x - tx, y - ty); if (dd <= t.stats.range && (!best || dd < best.dd)) best = { P, d, dd }; }
+  return best;
+}
+function tdbWindPreview(t) {
+  t.windEl?.remove(); t.windEl = null;
+  const W = tdbWindSpot(t); if (!W) return;
+  const L = TD_DEFENDERS[t.id].tidal.len, pts = [];
+  for (let d = W.d; d >= Math.max(0, W.d - L); d -= 15) pts.push(tdbS(...W.P.at(d)).map(v => v.toFixed(1)).join(","));
+  const [ax, ay] = tdbS(...W.P.at(Math.max(0, W.d - L))), [bx, by] = tdbS(...W.P.at(Math.max(0, W.d - L) + 8)), ang = Math.atan2(ay - by, ax - bx) * 180 / Math.PI;
+  const [sx, sy] = tdbS(...W.P.at(W.d));
+  t.windEl = el("g", { class: "tdb-windprev" }, $("tdb-lines"));
+  t.windEl.innerHTML = `<polyline points="${pts.join(" ")}" fill="none" stroke="#dff6ff" stroke-width="5" stroke-dasharray="10 14" stroke-linecap="round"/>
+    <circle cx="${sx.toFixed(1)}" cy="${sy.toFixed(1)}" r="12" fill="none" stroke="#dff6ff" stroke-width="3"/>
+    <path transform="translate(${ax.toFixed(1)} ${ay.toFixed(1)}) rotate(${ang.toFixed(0)})" d="M-14 -11 L4 0 L-14 11" fill="none" stroke="#dff6ff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`;
+}
 function tdbClearMarine(t) {
+  t.windEl?.remove(); t.windEl = null;
   if (t.zone) { t.zone.life = 0; t.zone.el.remove(); t.zone = null; }
   t.tape?.el?.remove(); t.tape = null;
 }
@@ -3128,6 +3154,10 @@ function tdbPreview(id) {
       const [sx, sy] = tdbS(f.x, f.y), a = f.ang * 180 / Math.PI + (tdb.portrait ? 90 : 0), L = TD_DEFENDERS.contrafoc.line.len;
       el("path", { d: `M${-L / 2} 0 H${L / 2}`, transform: `translate(${sx} ${sy}) rotate(${a})`, class: "tdb-line-preview" }, $("tdb-range"));
     }
+  }
+  if (TD_DEFENDERS[id].role === "tidal") { // la Turbina: d'on naixerà l'ona de vent i fins on correrà
+    const fake = { id, slot: tdb.pickSlot, stats: tdStats(id) }; tdbWindPreview(fake);
+    if (fake.windEl) $("tdb-range").appendChild(fake.windEl);
   }
   const [x, y] = tdbS(...tdb.world.slots[tdb.pickSlot]);
   const g = el("g", { class: "tdb-ghost", transform: `translate(${x} ${y})` }, $("tdb-range"));
