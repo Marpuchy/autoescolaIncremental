@@ -547,7 +547,9 @@ const TD_RAR_ORDER = ["comu", "rar", "epic", "llegendari", "mitic", "mh"];
 function tdBookList(kind, tab) {
   if (kind === "bestiary") return Object.keys(TD_ENEMIES);  // les mateixes a les dues sales (al bosc, amb una altra pell)
   // (les que s'han fusionat ja no hi són)
-  return Object.keys(TD_DEFENDERS).filter(id => TD_DEFENDERS[id].subj === tab && !tdForgedInto(id)).sort((a, b) => TD_RAR_ORDER.indexOf(TD_DEFENDERS[a].rar) - TD_RAR_ORDER.indexOf(TD_DEFENDERS[b].rar));
+  // (només les de la sala on s'està: a l'Abisme, les seues i la Matrícula que t'has endut, ferida)
+  const here = id => tdModeOf(id) === tdRoom || (!!TD_MODE_BASE[tdRoom] && typeof tdA2Carry === "function" && id === tdA2Carry(tdBase(tdRoom)));
+  return Object.keys(TD_DEFENDERS).filter(id => TD_DEFENDERS[id].subj === tab && !tdForgedInto(id) && here(id)).sort((a, b) => TD_RAR_ORDER.indexOf(TD_DEFENDERS[a].rar) - TD_RAR_ORDER.indexOf(TD_DEFENDERS[b].rar));
 }
 function tdBookHtml(kind) {
   const tabs = kind === "bestiary" ? [] : [...tdFields().map(s => [s, `${TD_SUBJECTS[s].icon} ${TD_SUBJECTS[s].short}`]), ["team", "⚔️ Equip"]];
@@ -615,7 +617,7 @@ function tdCreaturePages(id) {
         <div class="tdbook-rar" style="color:${r.color}">${r.name}</div><div class="tdbook-stars">${tdStarStr(st.stars)}</div>
         <div class="tdbook-prog" title="Còpies per a la següent estrela"><div style="width:${next ? Math.min(100, 100 * next.have / next.need) : 100}%"></div>
           <span>${next ? `${next.have} / ${next.need}` : "MÀX"}</span></div>
-        ${tdCanBuyCopy(id) ? `<button class="secondary small tdbook-buy" data-buy="${id}" ${(td.stelles[tdBase(tdModeOf(id))] || 0) < tdCopyPrice(id) ? "disabled" : ""} title="Tens ${td.stelles[tdBase(tdModeOf(id))] || 0} ${TD_POINTS[tdModeOf(id)].name}">+1 còpia · ${TD_POINTS[tdModeOf(id)].icon} ${tdCopyPrice(id)}</button>` : ""}
+        ${tdCanBuyCopy(id) ? `<button class="secondary small tdbook-buy" data-buy="${id}" ${(td.stelles[tdBase(tdModeOf(id))] || 0) < tdCopyPrice(id) ? "disabled" : ""} title="Tens ${td.stelles[tdBase(tdModeOf(id))] || 0} ${TD_POINTS[tdBase(tdModeOf(id))].name}">+1 còpia · ${TD_POINTS[tdBase(tdModeOf(id))].icon} ${tdCopyPrice(id)}</button>` : ""}
         ${next && next.have >= next.need ? `<button class="tdbook-ascend" data-ascend="${id}" ${td.saber < tdAscendCost(id) ? "disabled" : ""}>⭐ Pujar a ★${st.stars + 1} · ✨ ${fmtNum(tdAscendCost(id))}</button>` : ""}</div></div>
       <iframe class="tdbook-arena" src="tddemo.html?d=${id}" title="Demostració: ${d.name} en combat" tabindex="-1" loading="lazy"></iframe></div>`,
     `<p class="tdbook-text">${d.desc}</p>${d.rar === "mh" ? `<p class="tdbook-text muted">Matrícula d'Honor: ${tdForgeHow(id)}.</p>` : ""}

@@ -325,7 +325,7 @@ function tdPool(subj, rar) {
 // Dona una còpia d'una criatura. Torna què ha passat (nova, puja d'estrela, saber per les sobrants)
 function tdGrant(id) {
   if (tdForgedInto(id)) { // ja s'ha fusionat o evolucionat: la còpia es torna punts d'estrella (espores al bosc)
-    const mode = tdModeOf(id), points = tdCopiesToPoints(id, 1);
+    const mode = tdBase(tdModeOf(id)), points = tdCopiesToPoints(id, 1);
     return { points, mode, rar: TD_DEFENDERS[id].rar, subj: TD_DEFENDERS[id].subj, from: id };
   }
   const before = tdStars(id);

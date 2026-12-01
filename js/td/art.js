@@ -69,6 +69,32 @@ const agulla = (fill, edge, x, y, rot = 0) => `<path d="M${x} ${y - 24} L${x + 7
 const fulla = (x, y, k = 1) => `<g transform="translate(${x} ${y}) scale(${k})">${tube("M-10 0 Q0 -10 10 0 Q0 10 -10 0 M-10 0 H8", GM, 2.6)}</g>`;
 
 const TD_ART = {
+  // ---------------------------------------------------------------- ACTE 2: L'ABISME (Estació del Silenci)
+  // Hipocamp integral: el cos és un ∫ (el cap dalt, amb el morro cap a la dreta; la cua cargolada a baix) amb l'aleta dorsal de ventall.
+  // A la panxa, l'àrea sota la corba: dues barres de Riemann (les peces que llança) damunt d'una zona que s'il·lumina
+  // amb l'àrea acumulada (--area, de 0 a 1). Al costat de la cua, el dx.
+  hipocamp: {
+    svg: `${runeBase(GA)}<path class="area" d="M30 40 H60 C58 56 64 74 56 92 H30 Z" fill="${GA}"/>
+      <path d="M30 40 V92" stroke="${GA}" stroke-width="1.4" stroke-dasharray="3 4" opacity="0.7"/>
+      <g class="b">${tube("M86 26 C74 14 62 22 62 38 C62 58 68 76 58 92 C52 102 40 100 41 92 C42 86 50 86 50 92", GA, 7)}
+        ${tube("M85 25 L99 31", GA, 4.6)}${tube("M70 17 l2 -7 M76 16 l4 -6", GA, 2)}
+        ${tube("M68 46 C80 44 84 52 82 62 M68 52 L80 50 M68 58 L80 58", GA, 2, 'opacity="0.85"')}
+        ${glyphText(84, 100, 13, "dx", GA)}${core(62, 40, GA, 3)}</g>
+      <g class="al">${tube("M34 48 H54 V56 H34 Z", GA, 2.6)}</g><g class="ar">${tube("M34 66 H57 V74 H34 Z", GA, 2.6)}</g>${sparks(GA)}`,
+    proj: tube("M-11 -4 H11 V4 H-11 Z", GA, 2.6), throw: { l: [44, 52], r: [45, 70] },
+  },
+  // Coral git: un corall que creix com un graf de git. El tronc amb els commits (nodes), una branca a cada costat que
+  // ix d'un commit, i la de la dreta torna a ajuntar-se (merge). Les puntes de les branques són els commits que llança.
+  // Pòlips menuts al llarg de les branques (el toc de corall).
+  coralgit: {
+    svg: `${runeBase(GP)}<g class="b">${tube("M60 104 V36", GP, 7)}${tube("M60 84 C46 80 42 68 42 52", GP, 5)}
+        ${tube("M60 76 C76 72 78 60 78 46", GP, 5)}${tube("M78 58 C80 66 72 68 60 66", GP, 3, 'opacity="0.8"')}
+        ${[[60, 92], [60, 66], [60, 42]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="6" fill="#0a1a12" stroke="${GP}" stroke-width="2.6"/><circle cx="${x}" cy="${y}" r="2.2" fill="#fff"/>`).join("")}
+        ${[[50, 78], [43, 64], [70, 72], [78, 52], [60, 54], [60, 78]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2.4" fill="#ff8ab8" opacity="0.85"/>`).join("")}</g>
+      <g class="al"><circle cx="42" cy="44" r="7" fill="#0a1a12" stroke="${GP}" stroke-width="3"/><circle cx="42" cy="44" r="2.6" fill="#fff"/></g>
+      <g class="ar"><circle cx="78" cy="38" r="7" fill="#0a1a12" stroke="${GP}" stroke-width="3"/><circle cx="78" cy="38" r="2.6" fill="#fff"/></g>${sparks(GP)}`,
+    proj: `<circle r="10" fill="${GP}" opacity="0.2"/><circle r="7" fill="#0a1a12" stroke="${GP}" stroke-width="3"/><circle r="2.6" fill="#fff"/>`, throw: { l: [42, 44], r: [78, 38] },
+  },
   // ---------------------------------------------------------------- ÀLGEBRA LINEAL (violeta)
   // Sumador: un + gran d'energia; els dos + menuts de les espatles són els que llança
   sumador: {
@@ -450,6 +476,56 @@ const TD_ENEMY_ART = {
 // ---------------------------------------------------------------- DISTRACCIONS DEL BOSC: les mateixes, disfressades
 // Mateix truc i mateix nom; al bosc pareixen bestioles i plantes (TD_FOREST_ENEMIES a data.js). viewBox 0 0 100 100, base a y ≈ 96.
 // De perfil miren a l'esquerra (cap a on van).
+// ---- Acte 2, l'Abisme: les distraccions antigues amb pell de la mar (TD_ABYSS_ENEMIES a data.js). Miren a l'esquerra.
+const SPIN = 'style="transform-box:fill-box;transform-origin:50% 50%;animation:ab-spin 2.4s linear infinite"';
+const TD_ABYSS_ENEMY_ART = {
+  abi: {
+    // Ping: peix llanterna fosc amb la boca de dents, i l'esquer davant que parpelleja verd (la llumeta del router)
+    notificacio: `<ellipse cx="50" cy="96" rx="18" ry="3.5" fill="#3fdc8a" opacity="0.25"/>
+      <path d="M24 58 Q30 38 54 40 Q74 42 76 58 L90 46 L88 70 L76 62 Q70 78 50 78 Q28 76 24 58 Z" fill="#141c2a" stroke="#4a6a8a" stroke-width="2.4"/>
+      <path d="M24 60 Q34 66 44 60 M28 61 l3 4 3 -4 3 4 3 -4" stroke="#e8f0f8" stroke-width="1.6" fill="none"/>
+      <path d="M36 42 Q30 22 16 26" stroke="#4a6a8a" stroke-width="2.4" fill="none"/><g class="badge"><circle cx="15" cy="27" r="10" fill="#3fdc8a" opacity="0.3"/><circle cx="15" cy="27" r="5" fill="#9fffc8"/></g>
+      <g class="legs-a"><path d="M54 78 l-4 8 M62 76 l2 8" stroke="#4a6a8a" stroke-width="2.4" stroke-linecap="round"/></g>`,
+    // Spinner de càrrega: un nàutil amb la closca de la roda de «carregant…» que gira, i els tentacles al davant
+    procrastinacio: `<ellipse cx="50" cy="96" rx="38" ry="4" fill="#9b6cd6" opacity="0.25"/>
+      <circle cx="58" cy="60" r="32" fill="#1e1830" stroke="#9b6cd6" stroke-width="3"/>
+      <g ${SPIN}>${Array.from({ length: 10 }, (_, i) => { const a = i / 10 * Math.PI * 2; return `<circle cx="${(58 + Math.cos(a) * 21).toFixed(1)}" cy="${(60 + Math.sin(a) * 21).toFixed(1)}" r="4.6" fill="#c7a4ff" opacity="${(0.15 + i * 0.085).toFixed(2)}"/>`; }).join("")}</g>
+      <g class="legs-a">${tube("M28 70 Q16 74 12 86 M30 76 Q22 84 22 94 M32 64 Q18 62 10 70", "#c7a4ff", 2.6)}</g>`,
+    // Medusa de pop-ups: la campana és una finestra emergent (barra de títol amb la ×) i els tentacles pengen
+    scroll: `<ellipse cx="50" cy="96" rx="24" ry="3.5" fill="#4ad8ff" opacity="0.2"/>
+      <g class="legs-a">${tube("M32 62 Q28 76 34 90 M44 62 Q42 80 48 94 M56 62 Q60 80 54 92 M68 62 Q74 74 68 88", "#7fe8ff", 2.2, 'opacity="0.8"')}</g>
+      <path d="M22 62 Q20 24 50 22 Q80 24 78 62 Z" fill="#14283a" stroke="#7fe8ff" stroke-width="3"/>
+      <path d="M26 36 H74" stroke="#7fe8ff" stroke-width="2"/><path d="M64 27 l6 6 M70 27 l-6 6" stroke="#ff5a4a" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M32 46 H64 M32 53 H56" stroke="#7fe8ff" stroke-width="2.4" opacity="0.6"/>`,
+    scrollet: `<ellipse cx="50" cy="96" rx="14" ry="3" fill="#4ad8ff" opacity="0.2"/>
+      <g class="legs-a">${tube("M42 78 Q40 86 44 92 M58 78 Q60 86 56 92", "#7fe8ff", 2, 'opacity="0.8"')}</g>
+      <path d="M34 78 Q32 56 50 54 Q68 56 66 78 Z" fill="#14283a" stroke="#7fe8ff" stroke-width="2.6"/><path d="M36 64 H64" stroke="#7fe8ff" stroke-width="1.6"/>
+      <path d="M57 58 l4 4 M61 58 l-4 4" stroke="#ff5a4a" stroke-width="2" stroke-linecap="round"/>`,
+  },
+  abf: {
+    // Microplàstic: un eixam de trossets de plàstic de colors (triangles, tapes, fils) que suren junts
+    notificacio: `<ellipse cx="50" cy="96" rx="18" ry="3.5" fill="#fff" opacity="0.15"/>
+      <g class="legs-a"><path d="M30 50 l10 -6 l2 10 Z" fill="#ff6a8a"/><rect x="50" y="40" width="10" height="7" rx="2" fill="#4ad8ff" transform="rotate(20 55 44)"/>
+      <circle cx="68" cy="58" r="5" fill="#ffd23f" stroke="#c8a020" stroke-width="1.4"/></g>
+      <g class="legs-b"><path d="M36 66 l8 -3 l-1 8 Z" fill="#7fd49c"/><rect x="56" y="66" width="8" height="5" rx="1.5" fill="#ff9a3a" transform="rotate(-25 60 68)"/>
+      <path d="M22 62 q6 -6 12 0 t10 2" stroke="#e8eef6" stroke-width="2" fill="none"/></g>
+      <circle cx="46" cy="56" r="3" fill="#c58cff"/>`,
+    // Pneumàtic: una roda vella (goma amb el dibuix) que roda pel fons, amb algues i una petxina damunt
+    procrastinacio: `<ellipse cx="50" cy="96" rx="38" ry="4" fill="#000" opacity="0.3"/>
+      <g ${SPIN}><circle cx="50" cy="62" r="33" fill="#1a1a1a" stroke="#3a3a3a" stroke-width="3"/>
+      ${Array.from({ length: 16 }, (_, i) => { const a = i / 16 * Math.PI * 2; return `<path d="M${(50 + Math.cos(a) * 28).toFixed(1)} ${(62 + Math.sin(a) * 28).toFixed(1)} L${(50 + Math.cos(a) * 33).toFixed(1)} ${(62 + Math.sin(a) * 33).toFixed(1)}" stroke="#4a4a4a" stroke-width="3"/>`; }).join("")}
+      <circle cx="50" cy="62" r="16" fill="#0c2a2c" stroke="#2a2a2a" stroke-width="3"/></g>
+      <path d="M32 34 q-4 -12 2 -20 M40 30 q2 -12 -2 -18 M62 30 q4 -10 0 -16" stroke="#5ab04a" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <path d="M66 36 L60 28 Q66 24 72 28 Z" fill="#f0d8c8" stroke="#c8a088" stroke-width="1"/>`,
+    // Anelles de llauna: les sis anelles de plàstic transparent d'un paquet de llaunes (2 × 3)
+    scroll: `<ellipse cx="50" cy="96" rx="28" ry="3.5" fill="#fff" opacity="0.15"/>
+      <g class="legs-a"><path d="M14 46 Q50 34 86 46 V72 Q50 84 14 72 Z" fill="#e8f4ff" opacity="0.12" stroke="#d8e8f4" stroke-width="1.6"/>
+      ${[24, 50, 76].map(x => [52, 68].map(y => `<ellipse cx="${x}" cy="${y}" rx="10" ry="6.5" fill="#0c2a2c" stroke="#e8f4ff" stroke-width="2.6"/>`).join("")).join("")}</g>`,
+    scrollet: `<ellipse cx="50" cy="96" rx="16" ry="3" fill="#fff" opacity="0.15"/>
+      <g class="legs-a"><path d="M30 66 Q50 58 70 66 V84 Q50 92 30 84 Z" fill="#e8f4ff" opacity="0.12" stroke="#d8e8f4" stroke-width="1.4"/>
+      ${[40, 60].map(x => `<ellipse cx="${x}" cy="75" rx="8" ry="5.5" fill="#0c2a2c" stroke="#e8f4ff" stroke-width="2.4"/>`).join("")}</g>`,
+  },
+};
 const TD_FOREST_ENEMY_ART = {
   // Escarabat piloter: de perfil, caminant cap enrere amb el cap avall i empenyent amb les potes de darrere la bola de
   // fems (que va davant, a l'esquerra, i roda)
@@ -850,8 +926,9 @@ function tdCreatureSvg(id, extraClass = "") {
   return `<svg viewBox="-6 -10 132 132" class="tdc tdc-${id} ${extraClass}" aria-hidden="true" overflow="visible">${TD_ART[id].svg}</svg>`;
 }
 function tdEnemySvg(id) {
-  const forest = typeof tdRoom !== "undefined" && tdBase(tdRoom) === "forestal" && typeof TD_FOREST_ENEMY_ART !== "undefined" && TD_FOREST_ENEMY_ART[id];
-  return `<svg viewBox="0 0 100 100" class="tde tde-${id}${forest ? " forest" : ""}" aria-hidden="true" overflow="visible">${forest || TD_ENEMY_ART[id]}</svg>`;
+  const R = typeof tdRoom !== "undefined" ? tdRoom : null, abyss = R && TD_ABYSS_ENEMY_ART[R]?.[id]; // a l'Abisme, la pell de cada sala
+  const forest = !abyss && R && tdBase(R) === "forestal" && !TD_MODE_BASE[R] && typeof TD_FOREST_ENEMY_ART !== "undefined" && TD_FOREST_ENEMY_ART[id];
+  return `<svg viewBox="0 0 100 100" class="tde tde-${id}${forest ? " forest" : ""}${abyss ? " abyss" : ""}" aria-hidden="true" overflow="visible">${abyss || forest || TD_ENEMY_ART[id]}</svg>`;
 }
 
 // ---- pergamins de cada camp: cada un és diferent (paper, corrons, cinta i segell amb el símbol del camp)

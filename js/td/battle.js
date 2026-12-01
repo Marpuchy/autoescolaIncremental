@@ -775,7 +775,7 @@ function tdbDrawTower(t) {
   t.el.innerHTML = tdCreatureSvg(t.id).replace("<svg ", `<svg x="-62" y="${TDB_TOWER_Y}" width="124" height="124" `) +
     `<text class="tdb-tower-lvl" y="62" text-anchor="middle">${tdbDiamonds(t.up)}</text><text class="tdb-zz" x="30" y="-70" opacity="0">Zz</text>`;
   t.svg = t.el.querySelector(".tdc");
-  t.wounded = !!TD_MODE_BASE[tdb.world.mode] && t.id === tdA2Carry(tdBase(tdb.world.mode)); // acte 2: ferida per l'Oblit
+  t.wounded = !!TD_MODE_BASE[tdb.world.mode] && typeof tdA2Carry === "function" && t.id === tdA2Carry(tdBase(tdb.world.mode)); // acte 2: ferida per l'Oblit
   t.el.classList.toggle("wounded", t.wounded);
   t.svg.style.setProperty("--regrow", `${tdRegrowTime(t.id)}s`);
   if (t.charge) t.svg.style.setProperty("--q", (t.charge / TD_DEFENDERS[t.id].charge.max).toFixed(3));
@@ -1128,11 +1128,29 @@ function tdbFire0(t) {
     t.pending = { target: targets[0], wait: d.aimWait || 0.26, part, sp: t.boostShot };
     return true;
   }
+  if (d.role === "integral") { // l'Hipocamp: a la que ha acumulat més àrea dins de l'abast, li descarrega tota l'àrea
+    const tg = tdbTargets(t, 99).sort((a, b) => (b.ints?.[t.slot] || 0) - (a.ints?.[t.slot] || 0))[0], A = tg.ints?.[t.slot] || 0;
+    if (tg.ints) tg.ints[t.slot] = 0;
+    const k = 1 + Math.min(A * d.integral.k, d.integral.max - 1);
+    if (k >= 2.5) tdbNumber(...tdbS(...tdbPos(tg)).map((v, i) => v - (i ? tg.size + 14 : 0)), `∫ ×${k.toFixed(1)}`, TD_GLOW.alg);
+    tdbProjectile(t, tg, t.stats.dmg * k, { part });
+    return true;
+  }
+  const merge = d.merge && t.shots % d.merge.every === 0; // el Coral git: cada 4 tirs, merge (no es dividix i pega més)
+  if (merge) { tdbProjectile(t, targets[0], t.stats.dmg * d.merge.mult, { part, depth: 0 }); tdbNumber(...tdbS(...tdbTPos(t)).map((v, i) => v - (i ? 70 : 0)), "merge", TD_GLOW.prg); return true; }
   const sprout = d.sproutEvery && t.shots % d.sproutEvery === 0; // la gla: cada 5 tirs, brota on cau
   const shoot = target => tdbProjectile(t, target, t.stats.dmg, { part, depth: d.depth || 0, bounces: d.role === "bounce" ? d.bounces + (ab > 1 ? 1 : 0) : 0, sprout });
   if (d.role === "burst") { t.burst = d.burst - 1; t.burstT = 0.12; t.burstTarget = targets[0]; shoot(targets[0]); }
   else targets.forEach(shoot);
   return true;
+}
+// Hipocamp integral: cada distracció dins de l'abast suma el temps que hi passa (l'àrea); la panxa brilla amb la més gran
+function tdbIntegrate(t, dt) {
+  const d = TD_DEFENDERS[t.id], [tx, ty] = tdbTPos(t);
+  let top = 0;
+  for (const e of tdb.enemies) if (tdbVisible(e) && Math.hypot(...tdbPos(e).map((v, i) => v - [tx, ty][i])) <= t.stats.range) {
+    const a = ((e.ints ||= {})[t.slot] = (e.ints[t.slot] || 0) + dt); if (a > top) top = a; }
+  t.svg?.style.setProperty("--area", Math.min(1, top * d.integral.k / (d.integral.max - 1)).toFixed(2));
 }
 function tdbAim(t, target, flip = false) { // flip: la peça que dispara mira avall (la meitat blanca de l'agulla)
   const aim = t.svg?.querySelector(".aim");
@@ -2373,6 +2391,7 @@ function tdbUpdate(dt) {
     if (TD_DEFENDERS[t.id].role === "sky") tdbSky(t, dt);
     if (TD_DEFENDERS[t.id].role === "capacitor") { tdbCapacitor(t, dt); continue; } // no dispara: es carrega
     if (TD_DEFENDERS[t.id].role === "walker") { tdbWalker(t, dt); continue; } // l'ós: ix a córrer pel camí
+    if (TD_DEFENDERS[t.id].role === "integral") tdbIntegrate(t, dt);
     t.cd -= dt;
     if (t.cd <= 0 && tdbFire(t)) t.cd = 1 / t.stats.rate;
     else if (t.cd < 0) t.cd = 0;

@@ -239,6 +239,13 @@ const TD_DEFENDERS = {
   spaghetti:   { subj: "prg", rar: "mh", name: "Codi Spaghetti", dmg: 65, rate: 1.1, range: 300, cost: 160, role: "bounce", bounces: 4, random: true, randDmg: [0.1, 1], alt: true, projSpeed: 0.55,
                  slow: 0.3, slowDur: 1.5, special: { every: 12, type: "goto", upTo: 0.85 },
                  desc: "L'If/else, quan el codi se n'ix de mare. Llança els caps dels fideus, que reboten entre 4 distraccions a l'atzar, i cada colp fa un dany a l'atzar (entre el 10 % i el 100 % del seu) i les deixen enredades (més lentes). Cada 12 tirs, GOTO: la distracció més avançada salta a un lloc a l'atzar del seu camí (pot tocar-li davant o darrere)." },
+  // ---- ACTE 2, l'Abisme (Estació del Silenci, Informàtica): mode "abi". Les mateixes assignatures, fusionades amb la mar
+  hipocamp:    { mode: "abi", subj: "alg", rar: "rar", name: "Hipocamp integral", dmg: 8, rate: 0.85, range: 270, cost: 55, role: "integral", alt: true, regrow: 0.9, projSpeed: 0.5,
+                 integral: { k: 0.9, max: 6 },
+                 desc: "Un cavallet de mar amb forma de ∫. Va sumant l'àrea de cada distracció: el temps que passa dins del seu abast (la panxa s'il·lumina). Llança una de les barres de Riemann de la panxa a la que n'ha acumulat més, i li descarrega tota l'àrea de colp (fins a ×6). Contra les que van lentes, demolidor." },
+  coralgit:    { mode: "abi", subj: "prg", rar: "comu", name: "Coral git", dmg: 6, rate: 1.3, range: 220, cost: 30, role: "split", depth: 1, splits: 2, alt: true,
+                 merge: { every: 4, mult: 2.2 },
+                 desc: "Un corall que creix com un graf de git. Llança els commits de les puntes de les branques: en tocar, el commit fa una branca i es dividix en dos que van a les distraccions del costat. Cada 4 tirs fa un merge: el commit no es dividix i pega el doble." },
 };
 // Com s'aconseguixen les de Matrícula d'Honor: a l'onada 100 del món (world) es guanya la recepta o la pedra
 const TD_FORGE = {
@@ -367,6 +374,7 @@ const TD_DEFENDER_ELEMENT = {
   vm: "buit", aguila: "fisic", sumatori: "buit", brigada: "foc",
   veritat: "electric", grans: "buit", quantif: "arca", montecarlo: "arca",
   gla: "fisic", micorriza: "natura", ecoducte: "fisic", microreserva: "natura",
+  hipocamp: "buit", coralgit: "arca",
 };
 // Les Matrícules d'Honor tenen dos elements: cada colp fa la meitat del dany amb cadascun
 const TD_DEFENDER_ELEMENT2 = { dron: "electric", pimare: "arca", quantic: "buit", spaghetti: "foc", turing: "arca", os: "natura", matriu: "arca", xarxa: "arca", vm: "arca", aguila: "natura", sumatori: "arca", brigada: "natura" };
@@ -568,7 +576,25 @@ const TD_FOREST_ENEMIES = {
   diumenge:       { look: "Llop de la lluna",
                     lore: "Ix quan es fa fosc el diumenge i udola a la lluna: els deures que no has fet, l'examen de dilluns… Quan udola, tot el bosc arranca a córrer." },
 };
-const tdEnemy = id => (typeof tdRoom !== "undefined" && tdBase(tdRoom) === "forestal" && TD_FOREST_ENEMIES[id]) ? { ...TD_ENEMIES[id], ...TD_FOREST_ENEMIES[id] } : TD_ENEMIES[id];
+// Acte 2, l'Abisme: les distraccions de sempre que continuen, amb una altra pell a cada sala (mateix nom i truc).
+// Cada món de l'Abisme, a més, en porta de noves (interf, bossa…). Dibuixos a TD_ABYSS_ENEMY_ART (js/td/art.js).
+const TD_ABYSS_ENEMIES = {
+  abi: {
+    notificacio:    { look: "Ping", lore: "Un peix llanterna que parpelleja com la llumeta del router: verd, verd, verd… i ja l'estàs mirant. Al fons de l'Abisme no hi ha cobertura, però els pings arriben igual, i mai venen sols." },
+    procrastinacio: { look: "Spinner de càrrega", lore: "Un nàutil amb la closca feta de la roda de «carregant…». Gira i gira i no acaba mai de carregar: ja ho farà demà. Duríssim, perquè no hi ha res a fer fins que acabe." },
+    scroll:         { look: "Medusa de pop-ups", lore: "Una medusa que és una finestra emergent. Quan la tanques, en trau dues de menudes que continuen baixant amb els tentacles penjant." },
+    scrollet:       { look: "Pop-up menut" },
+  },
+  abf: {
+    notificacio:    { look: "Microplàstic", lore: "Trossets de plàstic de colors que la corrent porta a eixams. Són tan menuts que no pareixen res, i n'hi ha a milers." },
+    procrastinacio: { look: "Pneumàtic", lore: "Una roda vella que algú va tirar a la mar fa anys i que encara roda pel fons, a poc a poc, amb les algues damunt. No hi ha qui la desfaça: tardarà segles." },
+    scroll:         { look: "Anelles de llauna", lore: "Les sis anelles de plàstic d'un paquet de llaunes. Si en tallas una, se'n separen dues parelles que continuen surant." },
+    scrollet:       { look: "Anella" },
+  },
+};
+const tdEnemySkin = id => { if (typeof tdRoom === "undefined") return null; const a = TD_ABYSS_ENEMIES[tdRoom]?.[id]; if (a) return a;
+  return tdBase(tdRoom) === "forestal" && !TD_MODE_BASE[tdRoom] ? TD_FOREST_ENEMIES[id] : null; };
+const tdEnemy = id => { const k = tdEnemySkin(id); return k ? { ...TD_ENEMIES[id], ...k } : TD_ENEMIES[id]; };
 
 const TD_WORLDS = [
   {

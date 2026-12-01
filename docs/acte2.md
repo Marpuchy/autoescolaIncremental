@@ -138,6 +138,21 @@ de l'antena és la bandereta), escotilla amb volant (eixida). Animacions `.ab-*`
 Cada sala de l'Abisme té el seu cristall (`TD_UP_ROOMS`: les millores d'`abi`/`abf` no són les de la Terra). La boia
 de missatges és una boia de senyals (flotador, torreta, llum `ab-lamp` que s'encén amb correu nou).
 
+## Distraccions a l'Abisme
+Cada món porta distraccions noves (món 1: `interf` a l'Estació, `bossa` a la Cúpula) i en continuen d'antigues amb una
+pell de la mar per sala (`TD_ABYSS_ENEMIES` a data.js, `TD_ABYSS_ENEMY_ART` a art.js; mateix nom intern i truc):
+Estació: Ping, Spinner de càrrega, Medusa de pop-ups (i Pop-up menut). Cúpula: Microplàstic, Pneumàtic, Anelles de
+llauna (i Anella). `tdEnemy`/`tdEnemySvg` trien la pell segons `tdRoom`.
+
+## Criatures de l'Abisme (mode `abi` / `abf`, `TD_DEFENDERS[id].mode`)
+El grimori, l'altar i l'equip d'una sala de l'Abisme només mostren les seues (`tdBookList`, `tdPool`); la Matrícula que
+t'has endut hi surt ferida. Els punts d'estrella són els de la sala base (`tdBase`).
+- **Hipocamp integral** (`hipocamp`, alg, rar, ∅): cos de ∫, barres de Riemann a la panxa. Rol `integral`
+  (`tdbIntegrate`): cada distracció suma el temps que passa a l'abast; tira a la que en té més i multiplica per
+  1 + 0,9·àrea (fins a ×6); la panxa brilla (`--area`). Bot: 101 % de la mediana de rares.
+- **Coral git** (`coralgit`, prg, comú, arcà): corall en forma de graf de git; llança els commits de les puntes. Rol
+  `split` (en tocar es dividix en 2 al 60 %) i `merge` (cada 4 tirs: no es dividix i pega ×2,2).
+
 ## Vestíbul de l'Abisme
 «Baixar a l'Abisme» porta al vestíbul (`TD_ABYSS_HALL_ART`, es pinta amb el codi de la nau: `tdShipGo("abisme")`). Des
 d'ací es viatja: porta morada → Estació del Silenci (`sala:abi`), porta verda → Cúpula de kelp (`sala:abf`), ascensor →
