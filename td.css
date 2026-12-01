@@ -1721,7 +1721,6 @@ body.tdb-away .tdb-slide, body.tdb-away .tdb-wind, body.tdb-away .tdb-grass { an
 @keyframes tdb-oil { from { transform: scale(0.3); opacity: 0; } }
 .tdb-tower.netted .tdc { filter: grayscale(0.7) brightness(0.7); }
 .tdb-tower.netted::after { content: ""; }
-.tdb-tower.wounded .tdc { filter: saturate(0.35) brightness(0.75) sepia(0.35); }
 .tdb-pulse { animation: tdb-pulse 4s linear infinite; }
 @keyframes tdb-pulse { from { stroke-dashoffset: 940; } to { stroke-dashoffset: 0; } }
 .tdb-sonar { animation: tdb-sonar 3.9s ease-out infinite; opacity: 0; }
@@ -1901,7 +1900,6 @@ body.tdb-away .tdb-slide, body.tdb-away .tdb-wind, body.tdb-away .tdb-grass { an
 .tdb-burst.inf .bz-inf { stroke-width: 14; }
 /* l'Abisme: el buit de la Matrícula ferida de la Terra (sempre ple, no es pot traure) */
 .tdbook-tslot.wounded { position: relative; cursor: default; border-style: dashed; }
-.tdbook-tslot.wounded .tdc { filter: saturate(0.35) brightness(0.75) sepia(0.35); }
 .tdbook-wtag { position: absolute; left: 50%; bottom: 2px; translate: -50% 0; font-size: 0.7rem; font-weight: 700; white-space: nowrap; background: #2b313b; color: #ffc23f; padding: 1px 6px; border-radius: 10px; }
 .tdbook-team.many { grid-template-columns: repeat(4, 1fr); } /* 7-8 buits: dues files */
 /* el grimori de l'Abisme: la Matrícula de la Terra ferida (verd grisenc) i el triador d'estat de les proves */
@@ -1909,3 +1907,41 @@ body.tdb-away .tdb-slide, body.tdb-away .tdb-wind, body.tdb-away .tdb-grass { an
 .tdbook-art.wounded .tdc { filter: saturate(0.35) brightness(0.8) sepia(0.3) hue-rotate(40deg); }
 .tdbook-wtest { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin: 4px 0 8px; font-size: 0.8rem; }
 .tdbook-wtest .tdbook-filter { padding: 2px 8px; }
+/* Acte 2: les fases de la Matrícula de la Terra a l'Abisme (TD_MH_FORMS) */
+.tdc.ph0 .rune, .tdc.ph0 .core { animation: none; }
+.tdc.ph1 .orbit .quartz { opacity: 0.8; }
+.tdc .ph-kelp { transform-box: fill-box; transform-origin: 50% 100%; animation: ph-kelp 3.4s ease-in-out infinite alternate; }
+@keyframes ph-kelp { from { transform: rotate(-5deg); } to { transform: rotate(5deg); } }
+.tdc .ph-bub circle { animation: ph-bub 3.2s linear infinite; }
+@keyframes ph-bub { from { transform: translateY(0); opacity: 0; } 20% { opacity: 0.9; } to { transform: translateY(-34px); opacity: 0; } }
+.tdc .ph-plank circle, .tdc .ph-motes circle { animation: ph-plank 2.4s ease-in-out infinite; }
+@keyframes ph-plank { 0%, 100% { opacity: 0.25; transform: translateY(0); } 50% { opacity: 1; transform: translateY(-5px); } }
+.tdc.ph4 .ph-vd { animation: ph-vd 2.4s linear infinite; } .tdc.ph4 .ph-vd.r { animation-direction: reverse; }
+@keyframes ph-vd { to { stroke-dashoffset: -32; } }
+.tdc.ph4 .ph-veins { animation: ph-veins 1.8s ease-in-out infinite; }
+@keyframes ph-veins { 0%, 100% { opacity: 0.45; } 50% { opacity: 1; } }
+.tdc.ph4 .ph-tent { transform-box: fill-box; transform-origin: 50% 0; animation: ph-tent 2.2s ease-in-out infinite alternate; }
+@keyframes ph-tent { from { transform: rotate(-7deg); } to { transform: rotate(7deg); } }
+.tdc.ph4 .ph-fin { transform-box: fill-box; transform-origin: center; animation: ph-fin 2.6s ease-in-out infinite; }
+@keyframes ph-fin { 50% { transform: scaleY(0.82); } }
+.tdc.ph4 .ph-lureglow { transform-box: fill-box; transform-origin: center; animation: ph-lure 1.6s ease-in-out infinite; }
+@keyframes ph-lure { 50% { transform: scale(1.35); opacity: 0.35; } }
+.tdc.ph4.collapse .b { animation: td-collapse-flash 0.6s ease-out; }
+.tdb-chain.abyss path { stroke: #a98bff !important; }
+.tdb-chain.abyss.tick path { stroke: #5ff0ff !important; }
+/* el col·lapse abissal */
+.tdb-burst.abyss .bz-swirl { transform-box: fill-box; transform-origin: center; animation: bz-swirl 1.2s cubic-bezier(.3, .6, .4, 1) forwards; }
+@keyframes bz-swirl { from { transform: scale(1.1) rotate(0); opacity: 1; } to { transform: scale(0.1) rotate(-320deg); opacity: 0; } }
+.tdb-burst.abyss .bz-qsq { transform-box: fill-box; transform-origin: center; animation: bz-qsq 1s ease-in forwards; }
+@keyframes bz-qsq { from { transform: scale(2.4) rotate(45deg); opacity: 0; } 30% { opacity: 1; } to { transform: scale(0.2) rotate(225deg); opacity: 0; } }
+.tdb-burst.abyss .bz-core { animation: bz-flash 1s ease-out forwards; transform-box: fill-box; transform-origin: center; }
+.tdb-burst.abyss .bz-mote { animation: bz-mote 1.1s ease-in forwards; }
+@keyframes bz-mote { from { transform: translate(var(--dx), var(--dy)); opacity: 1; } to { transform: translate(0, 0); opacity: 0; } }
+/* fases al grimori (el color del retrat) i triador */
+.tdbook-wtest .tdbook-filter[data-wlvl] { border-color: var(--fc); }
+.tdbook-art.wounded.ph3 .tdc, .tdbook-art.wounded.ph4 .tdc, .tdbook-art.wounded.ph2 .tdc, .tdbook-art.wounded.ph1 .tdc, .tdbook-art.wounded.ph0 .tdc { filter: none; }
+.tdbook-art.wounded.ph4 { border-style: solid !important; }
+.tdc.ph-generic.ph0, .tdc.ph-generic.ph1 { filter: saturate(0.3) brightness(0.8) sepia(0.3) hue-rotate(40deg); }
+.tdc.ph-generic.ph0 * { animation: none !important; }
+.tdc.ph-generic.ph4 { filter: hue-rotate(200deg) saturate(1.3) drop-shadow(0 0 4px #a98bff); }
+@media (prefers-reduced-motion: reduce) { .tdc .ph-kelp, .tdc .ph-bub circle, .tdc .ph-plank circle, .tdc .ph-motes circle, .tdc.ph4 .ph-vd, .tdc.ph4 .ph-veins, .tdc.ph4 .ph-tent, .tdc.ph4 .ph-fin, .tdc.ph4 .ph-lureglow { animation: none; } }

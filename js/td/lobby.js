@@ -23,6 +23,7 @@ function tdOpenLobby(room = tdRoom) {
   if (tdMatriuBack && room === "informatic") { tdMatriuBack = false; setTimeout(() => toast("🎓 S'ha arreglat l'error de la Matriu inversa: ja la tens (i les còpies del Vector, en punts d'estrella)", "good"), 600); }
   if (typeof roomOpen === "function" && roomOpen()) closeRoom();
   tdRoom = TD_ROOMS[room] ? room : "informatic";
+  tdMhApply();
   setPlace("td-" + tdRoom + (tdFromShip ? "@nau" : "")); // (@nau: s'hi ha entrat des de la nau, i s'hi torna)
   const sb = document.querySelector('#td-lobby [data-td="student"]'); // icona de l'estudiant: ajolot (Marc) o granoteta (Alba)
   if (sb?.firstChild) sb.firstChild.textContent = tdBase(tdRoom) === "forestal" ? "🐸" : "🎓";
@@ -109,6 +110,7 @@ function tdSpot(name) {
 }
 function tdClosePanel() { $("td-dialog").hidden = true; }
 function tdRenderPanel() {
+  tdMhApply(); // (la forma de la Matrícula de la Terra, si som a l'Abisme)
   const name = $("td-card").dataset.panel;
   const body = $("td-card-body");
   const html = ({ gacha: tdGachaHtml, study: tdStudyHtml, grimori: tdGrimoriHtml, bestiary: tdBestiaryHtml,
@@ -618,23 +620,20 @@ function tdIndexPages(tab, list) {
       <p class="tdbook-intro-count">En tens <strong>${have}</strong> de <strong>${list.length}</strong></p></div>`,
     `<h3 class="tdbook-name">Índex</h3><ol class="tdbook-index">${list.map(row).join("")}</ol>`];
 }
-// a l'Abisme, l'estat de la Matrícula de la Terra (i, en proves, triar-lo i triar quina t'endus)
+// a l'Abisme, la fase de la Matrícula de la Terra (i, en proves, triar-la i triar quina t'endus)
 function tdWoundHtml(id, r) {
-  const d = TD_DEFENDERS[id];
-  if (d.rar !== "mh" || !TD_MODE_BASE[tdRoom] || tdModeOf(id) !== tdBase(tdRoom)) return "";
-  const L = tdA2Restore(tdRoom), carry = tdA2Carry(tdBase(tdRoom)) === id;
-  const state = L >= 6 ? `<p class="tdbook-text" style="color:${TD_RARITIES.mh.color}">Restaurada: torna a ser una Matrícula d'Honor sencera.</p>`
-    : `<p class="tdbook-text" style="color:${r.color}"><strong>${r.name}</strong> · ${L}/6 mons de l'Abisme: fa el ${Math.round(tdWoundMult(L) * 100)} % del mal i encara no té l'especial. Cada món superat la restaura un poc.</p>`;
-  const test = cloudProd() ? "" : `<div class="tdbook-wtest"><span class="muted">🧪 Proves · estat:</span>${[0, 1, 2, 3, 4, 5, 6].map(n => `<button class="tdbook-filter${L === n ? " on" : ""}" data-wlvl="${n}" title="${n < 6 ? tdWoundTier(n).name : "Restaurada"}">${n}</button>`).join("")}
+  if (r.wound == null) return "";
+  const p = r.wound, carry = tdA2Carry(tdBase(tdRoom)) === id, ph = TD_MH_PHASES[p], next = TD_MH_PHASES[p + 1];
+  const what = ["tir normal, sense habilitat", "tir normal, sense habilitat", "habilitat, sense especial", "habilitat i especial", "forma final, amb segon element"][p];
+  const state = `<p class="tdbook-text" style="color:${ph.color}"><strong>Fase ${p} · ${ph.name}</strong>: ${Math.round(ph.mult * 100)} % del mal, ${what}.${next ? ` Següent fase en superar el món ${next.worlds} de l'Abisme.` : ""}</p>`;
+  const test = cloudProd() ? "" : `<div class="tdbook-wtest"><span class="muted">🧪 Proves · fase:</span>${TD_MH_PHASES.map((f, n) => `<button class="tdbook-filter${p === n ? " on" : ""}" data-wlvl="${n}" title="${f.name}" style="--fc:${f.color}">${n}</button>`).join("")}
       ${carry ? `<span class="muted">· és la que t'has endut</span>` : `<button class="tdbook-filter" data-wcarry="${id}">Endur-me-la</button>`}</div>`;
   return state + test;
 }
-// la categoria que es mostra (a l'Abisme, la Matrícula de la Terra ferida en té una altra, verdosa i grisenca)
+// la categoria que es mostra (a l'Abisme, la Matrícula de la Terra en té una per fase, verdosa i grisenca; l'abissal, lila)
 function tdShownRar(id) {
   const d = TD_DEFENDERS[id];
-  if (d.rar === "mh" && TD_MODE_BASE[tdRoom] && tdModeOf(id) === tdBase(tdRoom)) {
-    const L = tdA2Restore(tdRoom); if (L < 6) return { ...tdWoundTier(L), wound: L };
-  }
+  if (d.phase != null) return { ...TD_MH_PHASES[d.phase], wound: d.phase };
   return { ...TD_RARITIES[d.rar], wound: null };
 }
 function tdCreaturePages(id) {
@@ -649,7 +648,7 @@ function tdCreaturePages(id) {
     : `<button disabled>${o.level >= TD_LEVEL_MAX ? "Nivell màxim" : `Cal ★${st.stars + 1}`}</button>`;
   // pàgina esquerra: dalt (1/3) la fitxa (dibuix, nom, raresa, estreles, còpies); baix (2/3) el combat de demostració
   return [`<div class="tdbook-creature"><div class="tdbook-head">
-      <div class="tdbook-art rar-${d.rar}${r.wound != null ? " wounded" : ""}" style="${r.wound != null ? `--rc:${r.color}` : ""}">${tdCreatureSvg(id)}</div>
+      <div class="tdbook-art rar-${d.rar}${r.wound != null ? ` wounded ph${r.wound}` : ""}" style="${r.wound != null ? `--rc:${r.color}` : ""}">${tdCreatureSvg(id)}</div>
       <div class="tdbook-id"><h3 class="tdbook-name">${d.name}</h3>
         <div class="tdbook-rar" style="color:${r.color}">${r.name}</div><div class="tdbook-stars">${tdStarStr(st.stars)}</div>
         <div class="tdbook-prog" title="Còpies per a la següent estrela"><div style="width:${next ? Math.min(100, 100 * next.have / next.need) : 100}%"></div>
@@ -702,7 +701,7 @@ function tdTeamPages() {
   const filters = [["all", "Totes"], ["fav", "★ Preferides"], ...tdFields().map(s => [s, `${TD_SUBJECTS[s].icon} ${TD_SUBJECTS[s].short}`])];
   // a l'Abisme, un buit de més sempre ple: la Matrícula que t'has endut de la Terra, ferida (encara s'ha d'adaptar)
   const carry = TD_MODE_BASE[tdRoom] && typeof tdA2Carry === "function" ? tdA2Carry(tdBase(tdRoom)) : null;
-  const carrySlot = carry ? `<div class="tdbook-tslot rar-mh wounded" title="${TD_DEFENDERS[carry].name}: la Matrícula d'Honor de la Terra. Ve ferida i encara no s'ha adaptat a l'Abisme: fa la meitat de mal i no té habilitat especial. Sempre va a l'equip (no es pot traure).">${tdCreatureSvg(carry)}<span class="tdbook-wtag" style="color:${tdShownRar(carry).color}">🔧 ${tdShownRar(carry).name}</span></div>` : "";
+  const carrySlot = carry ? `<div class="tdbook-tslot rar-mh wounded" title="${TD_DEFENDERS[carry].name}: la Matrícula d'Honor de la Terra, ${tdShownRar(carry).name.toLowerCase()} a l'Abisme (fase ${tdShownRar(carry).wound ?? 4} de 4). Sempre va a l'equip (no es pot traure).">${tdCreatureSvg(carry)}<span class="tdbook-wtag" style="color:${tdShownRar(carry).color}">🔧 ${tdShownRar(carry).name}</span></div>` : "";
   return [`<h3 class="tdbook-name">Equip</h3><p class="tdbook-text muted">Les ${max} criatures que portes al combat${carry ? `, més la Matrícula de la Terra (ferida: sempre hi va)` : ""}. Toca'n una per a traure-la.</p>
       <div class="tdbook-team${slots.length + (carry ? 1 : 0) > 6 ? " many" : ""}">${carrySlot}${slots.map(id => id ? `<button class="tdbook-tslot rar-${TD_DEFENDERS[id].rar}" data-team="${id}" title="Traure ${TD_DEFENDERS[id].name} · ${TD_ELEMENTS[TD_DEFENDERS[id].el].name}">${tdElemDot(id)}${tdCreatureSvg(id)}<span>${TD_DEFENDERS[id].name}</span><span class="tdbook-cost">🔮 ${TD_DEFENDERS[id].cost}</span></button>`
         : `<div class="tdbook-tslot empty">+</div>`).join("")}</div>`,
@@ -1010,7 +1009,7 @@ function initTdLobby() {
     else if (ds.up) { if (tdBuyUpgrade(ds.up)) { tdRenderPanel(); tdRenderLobby(); document.querySelector(".td-card .td-crys")?.classList.add("flash"); } }
     else if (ds.equip) tdToggleEquip(ds.equip);
     else if (ds.wlvl != null && !cloudProd()) { tdA2TestLvl = Number(ds.wlvl); tdRenderPanel(); } // (proves: l'estat de la Matrícula ferida)
-    else if (ds.wcarry && !cloudProd()) { ((td.a2.taken.terra ||= {})[tdBase(tdRoom)] = ds.wcarry); tdSave(); tdRenderPanel(); }
+    else if (ds.wcarry && !cloudProd()) { ((td.a2.taken.terra ||= {})[tdBase(tdRoom)] = ds.wcarry); tdSave(); tdRenderPanel(); tdRenderLobby(); }
     else if (ds.buy) { const r = tdBuyCopy(ds.buy); if (r) { toast(`${TD_POINTS[tdBase(tdModeOf(ds.buy))].icon} +1 còpia de ${TD_DEFENDERS[ds.buy].name}${r.saber ? ` (al màxim: +${r.saber} ✨)` : ""}`, "good"); tdRenderPanel(); } }
     else if (ds.mailopen) {
       tdMailOpen = tdMailOpen === ds.mailopen ? null : ds.mailopen;

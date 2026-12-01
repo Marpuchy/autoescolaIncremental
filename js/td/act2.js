@@ -21,9 +21,13 @@ function tdCleanA2(a) {
   return out;
 }
 const tdA2Carry = (mode = tdA2Room()) => td.a2?.taken?.terra?.[mode] || null;
-// Com està de restaurada la Matrícula a una sala de l'Abisme: mons superats (0–6). En proves es pot triar (tdA2TestLvl)
+// La fase de la Matrícula a una sala de l'Abisme (0–4, TD_MH_PHASES), pels mons superats. En proves es tria (tdA2TestLvl)
 let tdA2TestLvl = null;
-const tdA2Restore = mode => (tdA2TestLvl != null && !cloudProd() ? tdA2TestLvl : [1, 2, 3, 4, 5, 6].filter(n => tdClearedIn(mode, n)).length);
+function tdA2Phase(mode) {
+  if (tdA2TestLvl != null && !cloudProd()) return tdA2TestLvl;
+  const n = [1, 2, 3, 4, 5, 6].filter(w => tdClearedIn(mode, w)).length;
+  return TD_MH_PHASES.reduce((p, ph, i) => n >= ph.worlds ? i : p, 0);
+}
 const tdA2Abyss = () => tdA2Room() === "forestal" ? "abf" : "abi"; // la sala de l'Abisme de qui juga
 const tdA2Home = () => tdA2Open() && !!td.a2.arrived[tdA2Room()]; // ja vivim a la nau
 

@@ -30,16 +30,30 @@ const TD_SUBJECTS = {
 // Sales de l'acte 2 (docs/acte2.md): l'Abisme d'Informàtica (abi) i el de Forestal (abf). Fan servir els mateixos camps
 // (i els mateixos pergamins) que la seua sala base, però tenen les seues criatures, el seu equip i els seus mons
 const TD_MODE_BASE = { abi: "informatic", abf: "forestal" };
-// Acte 2: la Matrícula d'Honor que t'endus de la Terra arriba a l'Abisme ferida («de fora», sense adaptar). Es va
-// restaurant amb els mons de l'Abisme que superes (0–6): pujant de categoria, fa més mal; amb els 6, torna a ser una
-// Matrícula d'Honor sencera (i recupera l'habilitat especial). Colors verdosos i grisencs.
-const TD_WOUND_TIERS = [
-  { from: 0, name: "Per adaptar", color: "#8fa89a" },
-  { from: 2, name: "Adaptant-se", color: "#9cc8a2" },
-  { from: 4, name: "Gairebé adaptada", color: "#b8e0a8" },
+// Acte 2: la Matrícula d'Honor que t'endus de la Terra arriba a l'Abisme sense adaptar i passa per 5 fases (tdA2Phase):
+// 0 com una comuna (tir normal, animacions bàsiques, poc mal) · 1 més mal i un aspecte més marí · 2 recupera la seua
+// habilitat · 3 es potencia (l'especial i les animacions pròpies) · 4 abissal: forma final, fusionada amb l'Abisme,
+// més forta, amb un segon element i l'especial amb animació nova. Fases pels mons superats a la sala (la 4, en
+// passar el món 5, perquè el 6 es jugue al màxim). Formes, textos i dades de cada una: TD_MH_ABYSS (i l'art, a art.js).
+const TD_MH_PHASES = [
+  { name: "Per adaptar", color: "#8fa89a", mult: 0.3, worlds: 0 },
+  { name: "Adaptant-se", color: "#8fc2ab", mult: 0.55, worlds: 1 },
+  { name: "Despertada", color: "#6fd6c2", mult: 0.8, worlds: 2 },
+  { name: "Potenciada", color: "#4fe3d6", mult: 1, worlds: 3 },
+  { name: "Abissal", color: "#a98bff", mult: 1.3, worlds: 5 },
 ];
-const tdWoundTier = L => [...TD_WOUND_TIERS].reverse().find(t => L >= t.from);
-const tdWoundMult = L => 0.5 + 0.5 * L / 6; // la meitat de mal sense adaptar; sencer amb els 6 mons
+// per Matrícula: el segon element de la forma abissal, el nom, la descripció de cada fase i què canvia a la 4
+const TD_MH_ABYSS = {
+  quantic: { el2: "aigua", name: "Processador abissal",
+    desc: [
+      "Ha arribat a l'Abisme apagat: el xip s'ha esquerdat, el rellotge s'ha parat i el qubit ja no gira. Només llança una espurna de càrrega, com qualsevol criatura comuna.",
+      "S'hi acostuma: se li enganxen percebes i algues, l'aigua torna a fer brillar el circuit i un cristall de quars torna a girar. Fa més mal, però encara dispara a una sola distracció.",
+      "Desperta: el rellotge torna a fer tic i el raig torna a saltar de distracció en distracció (cada 4 tics, el doble). Encara no recorda el col·lapse.",
+      "Potenciada: el corall li fa de corona i el plàncton de l'Abisme li carrega els cristalls. Torna el col·lapse: cada 10 tirs, tot el que hi ha fins a quasi el doble de l'abast es queda parat.",
+      "Fusionada amb l'Abisme: el xip s'ha fet de pedra fosca amb venes de llum, les potes són tentacles i la bola de càrrega penja d'un esquer, com els peixos de les fosses. Electricitat i aigua: el raig salta més vegades i el col·lapse abissal arrossega tot el que pilla cap a un remolí fosc i el deixa parat més estona." ],
+    phase4: { chain: { jumps: 7, falloff: 0.88, radius: 240 }, special: { every: 10, type: "collapse", stun: 0.9, area: 2.1, abyss: true } } },
+};
+const tdMhPhaseMult = p => TD_MH_PHASES[p]?.mult ?? 1;
 const tdBase = m => TD_MODE_BASE[m] || m;
 const tdFieldsOf = mode => Object.keys(TD_SUBJECTS).filter(s => TD_SUBJECTS[s].mode === tdBase(mode));
 // Temps que tarda a tornar a créixer la peça que llança una criatura (regrow a la seua fitxa; per defecte 0,7 s)

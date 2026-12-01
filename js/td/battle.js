@@ -173,6 +173,7 @@ function tdResumeActive() {
 }
 
 function tdOpenBattle(worldId = 1, background = false) {
+  tdMhApply(); // (la forma de la Matrícula de la Terra, si és l'Abisme)
   const world = TD_WORLDS.find(w => w.id === worldId && !w.soon);
   if (!world || tdWorldShut(world)) return;
   if (tdb && (tdb.world.base || tdb.world).id === worldId && tdb.idle) { tdbPruneTeam(); if (!background) tdbShow(); return; } // ja està en marxa: només es mira
@@ -776,8 +777,8 @@ function tdbDrawTower(t) {
   t.el.innerHTML = tdCreatureSvg(t.id).replace("<svg ", `<svg x="-62" y="${TDB_TOWER_Y}" width="124" height="124" `) +
     `<text class="tdb-tower-lvl" y="62" text-anchor="middle">${tdbDiamonds(t.up)}</text><text class="tdb-zz" x="30" y="-70" opacity="0">Zz</text>`;
   t.svg = t.el.querySelector(".tdc");
-  t.wounded = tdWoundOf(t.id) != null; // acte 2: ferida per l'Oblit (fins que es restaura amb els 6 mons de l'Abisme)
-  t.el.classList.toggle("wounded", t.wounded);
+  t.phase = tdWoundOf(t.id); // acte 2: la Matrícula de la Terra a l'Abisme (la forma i les dades ja són les de la fase: tdMhApply)
+  t.el.classList.toggle("wounded", t.phase != null && t.phase < 4);
   t.svg.style.setProperty("--regrow", `${tdRegrowTime(t.id)}s`);
   if (t.charge) t.svg.style.setProperty("--q", (t.charge / TD_DEFENDERS[t.id].charge.max).toFixed(3));
   for (const part of ["l", "r"]) if (t.parts?.[part]?.out) t.svg.classList.add(`thrown-${part}`);
@@ -945,11 +946,29 @@ function tdbDamage(e, amount, src = null, big = false, tick = 0) { // tick: sego
   else if (e.def.fork && (e.gen || 0) < e.def.fork.gens && e.hp <= e.maxHp / 2) tdbFork(e);
 }
 // Esclats propis de les criatures de l'Abisme (cada un amb el seu dibuix i la seua animació a td.css)
+// El col·lapse abissal (Processador abissal): l'esquer s'encén, s'obri un remolí d'aigua fosca amb venes de llum que
+// gira cap a dins, i cada distracció de l'abast és arrossegada un tros cap al xip per un llamp-corrent i es queda parada
+function tdbAbyssCollapse(t, s, ab, x, y, sx, sy) {
+  const R = t.stats.range * (s.area || 1), Rs = tdbS(x + R, y)[0] - sx;
+  tdbBurst("abyss", sx, sy - 40, Rs, "#a98bff");
+  t.svg?.classList.remove("collapse"); void t.svg?.getBoundingClientRect(); t.svg?.classList.add("collapse");
+  for (const e of tdb.enemies) if (tdbVisible(e) && Math.hypot(...tdbPos(e).map((v, i) => v - [x, y][i])) <= R) {
+    e.stunT = Math.max(e.stunT, s.stun * ab); e.el?.classList.add("collapsed"); setTimeout(() => e.el?.classList.remove("collapsed"), 900);
+    e.dist = Math.max(0, e.dist - 40); // (el remolí l'arrossega cap enrere)
+    tdbBolt([sx, sy - 74], tdbS(...tdbPos(e)).map((v, i) => v - (i ? e.size * 0.45 : 0)), "#5ff0ff");
+  }
+  tdbNumber(...tdbS(x, y - 130), "⟨ψ| abisme", "#a98bff", true);
+}
 function tdbBurst(kind, x, y, r, color, rot = 0) { // rot: graus (els que tenen direcció, com el ping del Catxalot)
   const g = el("g", { class: `tdb-burst ${kind}`, transform: `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${rot.toFixed(1)})` }, $("tdb-fx"));
   const n = (k, f) => Array.from({ length: k }, (_, i) => f(i, i / k * Math.PI * 2)).join("");
   g.style.setProperty("--r", r);
   g.innerHTML = {
+    // el Processador abissal: remolí d'aigua fosca (espirals que giren cap a dins), venes de llum i un quadrat-qubit que s'enfonsa
+    abyss: `<circle r="${r}" fill="#0a0620" opacity="0.55" class="bz-zone"/><circle r="${r}" fill="none" stroke="${color}" stroke-width="8" class="bz-edge"/>
+      <g class="bz-swirl">${n(6, (i, a) => `<path d="M0 0 Q${(Math.cos(a) * r * 0.5).toFixed(0)} ${(Math.sin(a) * r * 0.5).toFixed(0)} ${(Math.cos(a + 1.2) * r).toFixed(0)} ${(Math.sin(a + 1.2) * r).toFixed(0)}" fill="none" stroke="${i % 2 ? "#5ff0ff" : color}" stroke-width="5" stroke-linecap="round" opacity="0.85"/>`)}</g>
+      <g class="bz-qsq"><rect x="-34" y="-34" width="68" height="68" rx="8" fill="none" stroke="#5ff0ff" stroke-width="5"/><rect x="-22" y="-22" width="44" height="44" rx="6" fill="none" stroke="${color}" stroke-width="4"/></g>
+      <circle r="22" fill="#e8fdff" class="bz-core"/>` + n(10, (i, a) => `<circle class="bz-mote" r="5" fill="#5ff0ff" style="--dx:${(Math.cos(a) * r).toFixed(0)}px;--dy:${(Math.sin(a) * r).toFixed(0)}px"/>`),
     // el Leviatan: un ∞ de foscor que s'eixampla i les huit escates que ixen disparades cap a fora
     inf: `<circle r="${r}" fill="#1a0e3a" opacity="0.45" class="bz-zone"/><circle r="${r}" fill="none" stroke="#c58cff" stroke-width="10" class="bz-edge"/><circle r="${r}" fill="none" stroke="#fff" stroke-width="3" class="bz-edge"/>
       <circle r="${r}" fill="#2a1a5a" opacity="0.35" class="bz-flash"/><path class="bz-inf" d="M0 0 C-${r * 0.3} -${r * 0.4} -${r * 0.8} -${r * 0.4} -${r * 0.8} 0 C-${r * 0.8} ${r * 0.4} -${r * 0.3} ${r * 0.4} 0 0 C${r * 0.3} -${r * 0.4} ${r * 0.8} -${r * 0.4} ${r * 0.8} 0 C${r * 0.8} ${r * 0.4} ${r * 0.3} ${r * 0.4} 0 0" fill="none" stroke="${color}" stroke-width="8"/>` +
@@ -970,7 +989,7 @@ function tdbBurst(kind, x, y, r, color, rot = 0) { // rot: graus (els que tenen 
     // el Pop de Taylor (crítica): la Σ gegant que es forma i esclata en anells
     sigma: `<text class="bz-sig" font-size="${(r * 0.9).toFixed(0)}" font-weight="900" fill="${color}" text-anchor="middle" dy="0.35em">Σ</text>` + [0.5, 0.8, 1].map((k, i) => `<circle r="${(r * k).toFixed(0)}" fill="none" stroke="${color}" stroke-width="3" class="bz-wave" style="animation-delay:${i * 0.08}s"/>`).join(""),
   }[kind];
-  setTimeout(() => g.remove(), kind === "inf" ? 1300 : 1000);
+  setTimeout(() => g.remove(), kind === "inf" || kind === "abyss" ? 1300 : 1000);
 }
 // Balena big data: amb prou dades, un bolcat que colpeja totes les distraccions del mapa
 function tdbData(b) {
@@ -1499,7 +1518,7 @@ function tdbGraph(t, e, dmg) {
 const TD_CHAIN_ARC = 0.55, TD_OVER_COLOR = "#a64dff"; // la sobrecàrrega, de color violeta
 function tdbChain(t, first, dmg, over = false) {
   const d = TD_DEFENDERS[t.id], c = d.chain, S = d.special;
-  const g = el("g", { class: `tdb-chain${over ? " over" : ""}` }, $("tdb-fx"));
+  const g = el("g", { class: `tdb-chain${over ? " over" : ""}${d.abyss ? " abyss" : ""}` }, $("tdb-fx"));
   // sobrecàrrega: més salts, sense perdre força, i cada tocada queda parada un moment
   if (over) { first.stunT = Math.max(first.stunT, S.stun); tdbNumber(...tdbS(...tdbPos(first)).map((v, i) => v - (i ? first.size : 0)), "⚡ sobrecàrrega", TD_OVER_COLOR, true); }
   const tick = d.tick && t.shots % d.tick === 0; // el processador: cada 4 tics del rellotge, el raig salta el doble
@@ -2233,7 +2252,6 @@ function tdbWalker(t, dt) {
   }
 }
 function tdbSpecial(t, target) {
-  if (t.wounded) return; // la Matrícula ferida de l'Abisme no recorda la seua habilitat
   const s = TD_DEFENDERS[t.id].special, ab = t.stats.ability;
   const [tx, ty] = tdb.world.slots[t.slot];
   if (TD_SHOT_SPECIALS.includes(s.type)) {
@@ -2346,6 +2364,7 @@ function tdbSpecial(t, target) {
     tdbNumber(...tdbS(x, y - 80), "📡 escaneig", "#4fd1c5", true);
   } else if (s.type === "collapse") { // el qubit col·lapsa: un quadrat de llum ix del xip, un llamp a cada distracció i es queden parades
     const [x, y] = tdbTPos(t), [sx, sy] = tdbS(x, y);
+    if (s.abyss) { tdbAbyssCollapse(t, s, ab, x, y, sx, sy); return; }
     const g = el("g", { class: "tdb-collapse", transform: `translate(${sx} ${sy - 50})` }, $("tdb-fx"));
     g.innerHTML = [0, 1, 2].map(i => `<rect class="tdb-collapse-sq" x="-40" y="-40" width="80" height="80" rx="6" fill="none" stroke="${i % 2 ? "#5ad8ff" : "#ff3b4e"}" stroke-width="5" style="animation-delay:${i * 0.12}s"/>`).join("")
       + `<circle r="26" fill="#fff" class="tdb-collapse-core"/>`;

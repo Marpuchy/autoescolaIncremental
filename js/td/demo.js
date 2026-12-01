@@ -8,7 +8,7 @@ let tdDevSpeed = 1;                       // (de la consola dev, que ací no es 
 function toast() {}                       // a la demostració no hi ha avisos
 tdSave = () => {};                        // ni es guarda res
 const TD_DEMO_ID = new URLSearchParams(location.search).get("d");
-const TD_DEMO_WOUND = new URLSearchParams(location.search).has("w") ? Number(new URLSearchParams(location.search).get("w")) : null; // (la Matrícula ferida: el seu estat)
+const TD_DEMO_PHASE = new URLSearchParams(location.search).has("w") ? Math.max(0, Math.min(4, Number(new URLSearchParams(location.search).get("w")) | 0)) : null; // (la Matrícula a l'Abisme: la seua fase)
 
 // Camins (coordenades del mapa 1600×900). view: el tros que es veu (proporció ~1,4, com el requadre del llibre),
 // centrat en la criatura; les distraccions entren per la dreta
@@ -88,8 +88,9 @@ const TD_DEMO_SCENES = {
 };
 
 function tdDemoBoot() {
+  if (!TD_DEFENDERS[TD_DEMO_ID]) return;
+  tdMhApply();
   const d = TD_DEFENDERS[TD_DEMO_ID];
-  if (!d) return;
   tdRoom = tdModeOf(TD_DEMO_ID);
   const scene = TD_DEMO_SCENES[TD_DEMO_ID] || TD_DEMO_SCENES[d.special?.type === "align" ? "lambda" : d.role] || TD_DEMO_SCENES.default;
   const ids = [TD_DEMO_ID, ...(scene.allies || [])];

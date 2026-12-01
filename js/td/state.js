@@ -279,12 +279,36 @@ const tdHasArtifact = id => td.equipped.includes(id);
 // Estadístiques d'una criatura fora del combat (nivell, estrelles i artefactes). up: nivell de millora dins del combat (0-2).
 const tdLevelCap = id => Math.min(TD_LEVEL_MAX, TD_LEVEL_PER_STAR * Math.max(1, tdStars(id)));
 const tdAbility = (stars, level) => 1 + 0.3 * (stars >= 3) + 0.3 * (stars >= 5) + 0.15 * TD_ABILITY_LEVELS.filter(l => level >= l).length;
-// Acte 2: si és la Matrícula de la Terra a l'Abisme i encara no està restaurada, el seu nivell (0–5); si no, null
+// Acte 2: la fase (0–4) de la Matrícula de la Terra a l'Abisme (null si no ho és o no som a l'Abisme)
 function tdWoundOf(id) {
-  if (typeof TD_DEMO_WOUND === "number") return id === TD_DEMO_ID && TD_DEMO_WOUND < 6 ? TD_DEMO_WOUND : null; // (la demostració del grimori)
-  const mode = typeof tdb !== "undefined" && tdb?.world ? tdb.world.mode : typeof tdRoom !== "undefined" ? tdRoom : null;
-  if (!mode || !TD_MODE_BASE[mode] || typeof tdA2Carry !== "function" || id !== tdA2Carry(tdBase(mode))) return null;
-  const L = tdA2Restore(mode); return L < 6 ? L : null;
+  if (typeof TD_DEMO_PHASE === "number") return id === TD_DEMO_ID ? TD_DEMO_PHASE : null; // (la demostració del grimori)
+  const mode = typeof tdRoom !== "undefined" ? tdRoom : null; // (els combats de l'Abisme només s'obrin des de la seua sala)
+  if (!mode || !TD_MODE_BASE[mode] || typeof tdA2Carry !== "function" || TD_MH_ORIG(id)?.rar !== "mh" || tdModeOf(id) !== tdBase(mode)) return null;
+  return id === tdA2Carry(tdBase(mode)) || (typeof cloudProd === "function" && !cloudProd()) ? tdA2Phase(mode) : null; // (en proves, totes les de la sala)
+}
+// Posa a TD_DEFENDERS i TD_ART la forma de cada Matrícula segons la fase on estem (i torna l'original fora de l'Abisme).
+// Es crida en entrar a una sala, obrir un combat o el grimori (i a la demostració)
+const TD_DEF_ORIG = {}, TD_ART_ORIG = {};
+const TD_MH_ORIG = id => TD_DEF_ORIG[id] || TD_DEFENDERS[id];
+function tdMhApply() {
+  for (const id of Object.keys(TD_DEFENDERS)) {
+    const o = TD_MH_ORIG(id); if (o.rar !== "mh") continue;
+    TD_DEF_ORIG[id] ||= o; if (typeof TD_ART !== "undefined") TD_ART_ORIG[id] ||= TD_ART[id];
+    const p = tdWoundOf(id);
+    TD_DEFENDERS[id] = p == null ? o : tdMhPhaseDef(id, p);
+    if (typeof TD_ART !== "undefined") {
+      const forms = typeof TD_MH_FORMS !== "undefined" && TD_MH_FORMS[id];
+      TD_ART[id] = p == null ? TD_ART_ORIG[id] : forms ? forms[p] : { ...TD_ART_ORIG[id], cls: `ph${p} ph-generic` };
+    }
+  }
+}
+function tdMhPhaseDef(id, p) {
+  const o = TD_DEF_ORIG[id], ab = TD_MH_ABYSS[id] || {};
+  const desc = ab.desc?.[p] || o.desc;
+  if (p <= 1) return { subj: o.subj, rar: o.rar, mode: o.mode, name: o.name, dmg: o.dmg, rate: o.rate, range: o.range, cost: o.cost, role: "single", el: o.el, phase: p, desc }; // com una comuna
+  if (p === 2) { const d = { ...o, phase: p, desc }; delete d.special; return d; }
+  if (p === 3) return { ...o, phase: p, desc };
+  return { ...o, ...(ab.phase4 || {}), phase: p, desc, name: ab.name || o.name, el2: ab.el2 || o.el2, abyss: true };
 }
 function tdStats(id, up = 0) {
   const loan = !td.owned[id] ? tdLoanOf(id) : null; // la prestada va amb el nivell i les estrelles de l'amo
@@ -293,9 +317,9 @@ function tdStats(id, up = 0) {
   // cada nivell +7 % de dany i cada estrela +15 % (+5 % de velocitat): a Nv25 ★5, uns 3,9 × el dany de Nv1 ★1
   const dmgMult = (1 + 0.07 * (o.level - 1)) * (1 + 0.15 * (stars - 1)) * tdUpMult(up) * (1 + tdArtBonus("dmg"));
   // la Matrícula ferida de l'acte 2: a l'Abisme fa menys mal segons com està de restaurada (i no té especial: tdbSpecial)
-  const wound = tdWoundOf(id);
+  const wound = tdWoundOf(id); // (la Matrícula de la Terra a l'Abisme: segons la fase)
   return {
-    dmg: d.dmg * dmgMult * (wound != null ? tdWoundMult(wound) : 1),
+    dmg: d.dmg * dmgMult * (wound != null ? tdMhPhaseMult(wound) : 1),
     rate: d.rate * (1 + 0.05 * (stars - 1)) * (1 + tdArtBonus("rate")),
     range: d.range * (1 + tdArtBonus("range")),
     ability: tdAbility(stars, o.level), // ★3, ★5 i els nivells 10 i 20 milloren l'habilitat (durades, zones, objectius)
