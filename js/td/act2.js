@@ -21,6 +21,9 @@ function tdCleanA2(a) {
   return out;
 }
 const tdA2Carry = (mode = tdA2Room()) => td.a2?.taken?.terra?.[mode] || null;
+// Com està de restaurada la Matrícula a una sala de l'Abisme: mons superats (0–6). En proves es pot triar (tdA2TestLvl)
+let tdA2TestLvl = null;
+const tdA2Restore = mode => (tdA2TestLvl != null && !cloudProd() ? tdA2TestLvl : [1, 2, 3, 4, 5, 6].filter(n => tdClearedIn(mode, n)).length);
 const tdA2Abyss = () => tdA2Room() === "forestal" ? "abf" : "abi"; // la sala de l'Abisme de qui juga
 const tdA2Home = () => tdA2Open() && !!td.a2.arrived[tdA2Room()]; // ja vivim a la nau
 

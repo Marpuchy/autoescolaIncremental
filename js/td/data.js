@@ -30,6 +30,16 @@ const TD_SUBJECTS = {
 // Sales de l'acte 2 (docs/acte2.md): l'Abisme d'Informàtica (abi) i el de Forestal (abf). Fan servir els mateixos camps
 // (i els mateixos pergamins) que la seua sala base, però tenen les seues criatures, el seu equip i els seus mons
 const TD_MODE_BASE = { abi: "informatic", abf: "forestal" };
+// Acte 2: la Matrícula d'Honor que t'endus de la Terra arriba a l'Abisme ferida («de fora», sense adaptar). Es va
+// restaurant amb els mons de l'Abisme que superes (0–6): pujant de categoria, fa més mal; amb els 6, torna a ser una
+// Matrícula d'Honor sencera (i recupera l'habilitat especial). Colors verdosos i grisencs.
+const TD_WOUND_TIERS = [
+  { from: 0, name: "Per adaptar", color: "#8fa89a" },
+  { from: 2, name: "Adaptant-se", color: "#9cc8a2" },
+  { from: 4, name: "Gairebé adaptada", color: "#b8e0a8" },
+];
+const tdWoundTier = L => [...TD_WOUND_TIERS].reverse().find(t => L >= t.from);
+const tdWoundMult = L => 0.5 + 0.5 * L / 6; // la meitat de mal sense adaptar; sencer amb els 6 mons
 const tdBase = m => TD_MODE_BASE[m] || m;
 const tdFieldsOf = mode => Object.keys(TD_SUBJECTS).filter(s => TD_SUBJECTS[s].mode === tdBase(mode));
 // Temps que tarda a tornar a créixer la peça que llança una criatura (regrow a la seua fitxa; per defecte 0,7 s)

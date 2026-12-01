@@ -8,6 +8,7 @@ let tdDevSpeed = 1;                       // (de la consola dev, que ací no es 
 function toast() {}                       // a la demostració no hi ha avisos
 tdSave = () => {};                        // ni es guarda res
 const TD_DEMO_ID = new URLSearchParams(location.search).get("d");
+const TD_DEMO_WOUND = new URLSearchParams(location.search).has("w") ? Number(new URLSearchParams(location.search).get("w")) : null; // (la Matrícula ferida: el seu estat)
 
 // Camins (coordenades del mapa 1600×900). view: el tros que es veu (proporció ~1,4, com el requadre del llibre),
 // centrat en la criatura; les distraccions entren per la dreta

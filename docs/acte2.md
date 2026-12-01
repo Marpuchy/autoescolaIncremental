@@ -121,6 +121,12 @@ Cada món porta un enemic nou temàtic i un cap amb nom amb habilitat pròpia (a
   que paren criatures), `murena` (a mitja vida es capbussa i ix 360 més avant), `tacaoli` (taques d'oli que acceleren),
   `xarxafantasma` (atrapa la criatura més pròxima). Dibuixos a `TD_ENEMY_ART`.
 - La Matrícula d'Honor que t'endus va sempre al deck (`tdDeck`), ferida: meitat de mal, sense especial
+- **Restauració** (`tdA2Restore(mode)`): mons de l'Abisme superats en aquella sala (0–6). Categories (`TD_WOUND_TIERS`,
+  verd grisenc): 0–1 «Per adaptar» `#8fa89a`, 2–3 «Adaptant-se», 4–5 «Gairebé adaptada»; amb 6 torna a ser Matrícula
+  d'Honor (amb especial). Mal: `tdWoundMult(L) = 0,5 + 0,5·L/6`. `tdWoundOf(id)` diu si una criatura està ferida (combat,
+  tdStats). El grimori mostra la categoria a l'índex i a la fitxa, i la demostració rep l'estat (`tddemo.html?d=…&w=L`).
+- **Proves** (no `cloudProd()`): al grimori de l'Abisme surten totes les Matrícules de la sala base; a la fitxa hi ha un
+  triador d'estat 0–6 (`tdA2TestLvl`, només en memòria) i «Endur-me-la» per canviar la que t'has endut.
   (`t.wounded`), dessaturada. Sense criatures de l'Abisme encara: és l'única que es pot posar.
 - Mateix traçat a 201 i 301 (entra per l'esquerra, cresta, diagonal i ganxo fins al cristall); el que canvia és el
   bioma: `tdbCableBackground` (Informàtica: circuits, cables submarins amb llum, repetidors, sonar) i

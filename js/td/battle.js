@@ -776,7 +776,7 @@ function tdbDrawTower(t) {
   t.el.innerHTML = tdCreatureSvg(t.id).replace("<svg ", `<svg x="-62" y="${TDB_TOWER_Y}" width="124" height="124" `) +
     `<text class="tdb-tower-lvl" y="62" text-anchor="middle">${tdbDiamonds(t.up)}</text><text class="tdb-zz" x="30" y="-70" opacity="0">Zz</text>`;
   t.svg = t.el.querySelector(".tdc");
-  t.wounded = !!TD_MODE_BASE[tdb.world.mode] && typeof tdA2Carry === "function" && t.id === tdA2Carry(tdBase(tdb.world.mode)); // acte 2: ferida per l'Oblit
+  t.wounded = tdWoundOf(t.id) != null; // acte 2: ferida per l'Oblit (fins que es restaura amb els 6 mons de l'Abisme)
   t.el.classList.toggle("wounded", t.wounded);
   t.svg.style.setProperty("--regrow", `${tdRegrowTime(t.id)}s`);
   if (t.charge) t.svg.style.setProperty("--q", (t.charge / TD_DEFENDERS[t.id].charge.max).toFixed(3));

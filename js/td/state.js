@@ -279,16 +279,23 @@ const tdHasArtifact = id => td.equipped.includes(id);
 // Estadístiques d'una criatura fora del combat (nivell, estrelles i artefactes). up: nivell de millora dins del combat (0-2).
 const tdLevelCap = id => Math.min(TD_LEVEL_MAX, TD_LEVEL_PER_STAR * Math.max(1, tdStars(id)));
 const tdAbility = (stars, level) => 1 + 0.3 * (stars >= 3) + 0.3 * (stars >= 5) + 0.15 * TD_ABILITY_LEVELS.filter(l => level >= l).length;
+// Acte 2: si és la Matrícula de la Terra a l'Abisme i encara no està restaurada, el seu nivell (0–5); si no, null
+function tdWoundOf(id) {
+  if (typeof TD_DEMO_WOUND === "number") return id === TD_DEMO_ID && TD_DEMO_WOUND < 6 ? TD_DEMO_WOUND : null; // (la demostració del grimori)
+  const mode = typeof tdb !== "undefined" && tdb?.world ? tdb.world.mode : typeof tdRoom !== "undefined" ? tdRoom : null;
+  if (!mode || !TD_MODE_BASE[mode] || typeof tdA2Carry !== "function" || id !== tdA2Carry(tdBase(mode))) return null;
+  const L = tdA2Restore(mode); return L < 6 ? L : null;
+}
 function tdStats(id, up = 0) {
   const loan = !td.owned[id] ? tdLoanOf(id) : null; // la prestada va amb el nivell i les estrelles de l'amo
   const d = TD_DEFENDERS[id], o = td.owned[id] || loan || { level: 1 };
   const stars = loan ? loan.stars : Math.max(1, tdStars(id));
   // cada nivell +7 % de dany i cada estrela +15 % (+5 % de velocitat): a Nv25 ★5, uns 3,9 × el dany de Nv1 ★1
   const dmgMult = (1 + 0.07 * (o.level - 1)) * (1 + 0.15 * (stars - 1)) * tdUpMult(up) * (1 + tdArtBonus("dmg"));
-  // la Matrícula ferida de l'acte 2: a l'Abisme fa la meitat de mal (i no té especial: tdbSpecial)
-  const wounded = typeof tdb !== "undefined" && tdb?.world && TD_MODE_BASE[tdb.world.mode] && typeof tdA2Carry === "function" && id === tdA2Carry(tdBase(tdb.world.mode));
+  // la Matrícula ferida de l'acte 2: a l'Abisme fa menys mal segons com està de restaurada (i no té especial: tdbSpecial)
+  const wound = tdWoundOf(id);
   return {
-    dmg: d.dmg * dmgMult * (wounded ? 0.5 : 1),
+    dmg: d.dmg * dmgMult * (wound != null ? tdWoundMult(wound) : 1),
     rate: d.rate * (1 + 0.05 * (stars - 1)) * (1 + tdArtBonus("rate")),
     range: d.range * (1 + tdArtBonus("range")),
     ability: tdAbility(stars, o.level), // ★3, ★5 i els nivells 10 i 20 milloren l'habilitat (durades, zones, objectius)
