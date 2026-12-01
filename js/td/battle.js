@@ -311,8 +311,9 @@ function tdbBuildView() {
 const TD_DARK_PLAN = { 3: [[0.4, 0.6]], 4: [[0.24, 0.4], [0.58, 0.76]], 5: [[0.2, 0.4], [0.55, 0.8]], 6: [[0.14, 0.32], [0.44, 0.62], [0.72, 0.88]] };
 function tdbDarkRanges() {
   const w = tdb.world.base || tdb.world, n = w.id % 100;
-  if (!TD_MODE_BASE[w.mode] || !TD_DARK_PLAN[n]) return null; // (només als mons 3-6: la demostració, 999, no)
-  return tdb.paths.map(P => TD_DARK_PLAN[Math.min(6, n)].map(([a, b]) => [a * P.total, b * P.total]));
+  const plan = w.demoDark || (TD_MODE_BASE[w.mode] && TD_DARK_PLAN[n]); // (als mons 3-6 de l'Abisme; a la demostració, només
+  if (!plan) return null;                                                 //  si la criatura té a veure amb la llum o la foscor)
+  return tdb.paths.map(P => plan.map(([a, b]) => [a * P.total, b * P.total]));
 }
 function tdbDarkDraw() {
   const layer = $("tdb-dark"); if (!layer) return;

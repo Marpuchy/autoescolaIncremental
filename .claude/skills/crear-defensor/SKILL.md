@@ -63,6 +63,8 @@ Reúne lo que el usuario ha ido pidiendo criatura a criatura. Seguir el orden y 
   `TD_DEMO_SCENES` con `path` (recto o en U, entre dos tramos), `view` (vista acercada a la acción, proporción ~1,4), `slots` (la primera
   es la criatura), `allies` (otras criaturas al lado, p. ej. un Pi dentro del aura de la Carrasca), `spawn` (qué
   distracciones salen juntas y cada cuánto) y `gap`.
+- Si la criatura tiene que ver con la luz o la oscuridad (da luz, ve a oscuras, pega más a oscuras), la demo lleva
+  un tramo a oscuras (`world.demoDark`, sale solo por los campos `light`/`seesDark`/…; si no, `scene.dark`). Siempre.
 - No guarda nada (`tdSave` vacío, partida en memoria) y no carga la autoescola ni la nube.
 - Página izquierda del grimorio: arriba (1/3) dibujo, nombre, rareza, estrellas, progreso y botones de copias; abajo
   (2/3) el recuadro del combate, siempre dentro de la página.

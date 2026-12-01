@@ -290,7 +290,11 @@ Cúpula de kelp (`abf`):
   200 enrere i la para 1,5 s.
 - Balanç (td-bot): les de zona ixen inflades (escullera 159 %, tala 195 %, barrera 145 %); Secchi 100 %; CTD i ROV per
   davall (51 % i 80 %) perquè la prova no les afavorix (línia i córrer pel camí).
-- Zones amb dibuix: `tdbZone(..., { html, zdps, stun, hitMult, vuln, light })`. La demostració de les criatures `abi`/`abf` es fa al fons del mar,
+- Zones amb dibuix: `tdbZone(..., { html, zdps, stun, hitMult, vuln, light })`.
+- **Demostració i foscor**: les criatures que tenen a veure amb la llum (`light`, `seesDark`, `secchi` o forma abissal
+  de llum/ombra) porten a la demostració un tram a fosques (`world.demoDark`, per defecte `[[0.15, 0.55]]` del camí, o
+  `scene.dark`). Les fases de les Matrícules (`&w=`) es mostren al fons del mar. **Sempre**: criatura nova de llum →
+  comprovar que la demostració ensenya la foscor. La demostració de les criatures `abi`/`abf` es fa al fons del mar,
   i la foscor només hi ha als mons 3-6 de veritat.
 
 ## Vestíbul de l'Abisme
