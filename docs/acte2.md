@@ -296,18 +296,18 @@ Cúpula de kelp (`abf`):
 - **Escórpora** (`escorpora`, fau, èpic, ombra, `seesDark`): rol `trap` (`tdbLurk`, no tira): ix del forat (`.walk`,
   centre `o`) i es gita al punt del camí més pròxim; les que hi passen per damunt es punxen (cada 1/ritme s per
   distracció, `e.trapT`): la primera ×2 (`e.trapped`), a fosques ×1,5 i verí.
-- **Tauró balena** (`taurobalena`, fau, llegendari, aigua): dibuix vist des de dalt (boca ampla de vora a vora); es gira
-  cap a les preses (`.shark`, `rotate`). Rol `filter` (`tdbFilter`, no tira): obri la boca i davant es fa un remolí (con, anells
+- **Tauró balena** (`taurobalena`, fau, llegendari, aigua): de perfil, amb la boca ampla al davant del cap pla; es gira
+  cap a les preses (`.shark`: `scale(±1)` i s'inclina). Rol `filter` (`tdbFilter`, no tira): obri la boca i davant es fa un remolí (con, anells
   i plàncton que entren, `.tdb-vortex`; la boca es busca al dibuix amb `tdbElPos`). Les que no s'empassa: mal i arrossegades
   30 enrere (`.sucked`). Les menudes amb menys d'un 30 % de vida: la distracció de veritat ix del camí i vola en corba fins a
   la boca girant i encongint-se (`e.suck`, que `tdbPos` seguix; en arribar, `tdbKill`), i després mastega (`.chew`).
   Especial `glup` (cada 7): fins a 5 i s'empassa les de menys de la meitat.
-- **Gamba mantis** (`gambamantis`, fau, mític, aigua; substituïx la Medusa immortal, que no va arribar a publicar-se):
-  rol `punch`: es gira cap a on pega (`.mantis`) i desplega el braç (`.arm` + `.fore` amb la maça); cada colp, un instant
-  després, una bombolla de cavitació esclata (`bz-cav`) i fa mal al voltant (sense llum: el fogonet de cada colp feia
-  parpellejar la foscor). Especial `cavitacio` (cada 14, `tdbCavitation`): filera de 9 bombolles en línia que esclaten una
-  darrere l'altra (aquestes sí, amb fogonet), mal ×2,5 i parada 1 s.
-- Balanç (td-bot): Escórpora 142 %, Tauró 98 %, Gamba ~100 %.
+- **Gamba pistola** (`gambapistola`, fau, mític, aigua; substituïx la Medusa immortal, que no va arribar a publicar-se):
+  rol `punch`: es gira cap a on dispara (`.shrimp`) i obri i tanca de colp la pinça gran (`.snap`, el dit de dalt); el tret és
+  un raig d'aigua i, un instant després, una bombolla de cavitació esclata (`bz-cav`) i fa mal al voltant (sense llum: el
+  fogonet de cada tret feia parpellejar la foscor). Especial `cavitacio` (cada 14, `tdbCavitation`): filera de 9 bombolles
+  en línia que esclaten una darrere l'altra (aquestes sí, amb fogonet), mal ×2,5 i parada 1 s.
+- Balanç (td-bot): Escórpora 142 %, Tauró 98 %, Gamba pistola ~100 %.
 - **Raigs de llum de la Cúpula** (`TD_REEF_RAYS`, `tdbInRay`): on els raigs del fons cauen al camí no hi ha foscor (forats a la
   màscara i les distraccions s'hi veuen).
 - **Demostració i foscor**: les criatures que tenen a veure amb la llum (`light`, `seesDark`, `secchi` o forma abissal

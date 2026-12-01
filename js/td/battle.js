@@ -1397,10 +1397,10 @@ function tdbFire0(t) {
     (tdb.hooks ||= []).push({ t, p: tdb.projs[tdb.projs.length - 1], e: null });
     return true;
   }
-  if (d.role === "punch") { // la Gamba mantis es gira cap a on pega (mira a l'esquerra) i dispara la maça
+  if (d.role === "punch") { // la Gamba pistola es gira cap a on dispara (el dibuix mira a l'esquerra) i tanca la pinça de colp
     const [hx, hy] = tdbS(...tdbTPos(t)), [ex, ey] = tdbS(...tdbPos(targets[0])), face = ex < hx ? 1 : -1;
     const tilt = Math.max(-30, Math.min(30, Math.atan2(ey - hy, Math.abs(ex - hx)) * 180 / Math.PI));
-    const m = t.svg?.querySelector(".mantis"); if (m) m.style.transform = `scale(${face}, 1) rotate(${(-tilt).toFixed(1)}deg)`;
+    const m = t.svg?.querySelector(".shrimp"); if (m) m.style.transform = `scale(${face}, 1) rotate(${(-tilt).toFixed(1)}deg)`;
   }
   if (d.aim) { // la fletxa es posa dins de la V (o l'agulla gira), s'encara a l'objectiu i dispara
     tdbAim(t, targets[0], part === "r");
@@ -1645,7 +1645,7 @@ function tdbHit(p, e) {
     tdbZone(p.t, d.role, tdbPos(e), { ...P, zdps: d.role === "reef" ? p.t.stats.dmg * P.dps : 0, html: TD_ZONE_ART[d.role] });
   }
   if (d.role === "thermo") tdbThermo(p.t, e);
-  if (d.role === "punch") { // la Gamba mantis: el puny i, un instant després, la bombolla de cavitació que esclata
+  if (d.role === "punch") { // la Gamba pistola: el raig d'aigua i, un instant després, la bombolla de cavitació que esclata
     const K = d.punch, [x, y] = tdbPos(e), t = p.t, k = t.stats.dmg * K.bubble;
     (tdb.later ||= []).push({ at: tdb.time + K.delay, fn: () => {
       const [sx, sy] = tdbS(x, y - e.size * 0.45); tdbBurst("cavit", sx, sy, K.radius, "#bff4ff");
@@ -2515,7 +2515,7 @@ function tdbElPos(n) {
 }
 // de coordenades de la vista a les del combat (al revés que tdbS)
 const tdbUnS = (sx, sy) => tdb.portrait ? [sy, 900 - sx] : [sx, sy];
-// Tauró balena (vist des de dalt): es gira cap a la presa, obri la boca ampla i xucla. Davant de la boca es fa un
+// Tauró balena: es gira cap a la presa, obri la boca ampla i xucla. Davant de la boca es fa un
 // remolí d'aigua que estira cap endins; les que xucla reben mal i s'acosten; les menudes fluixes se les empassa: la
 // distracció de veritat ix del camí i vola girant i encongint-se fins a la boca (e.suck). Especial «glup»: més i més fàcil
 function tdbFilter(t, dt) {
@@ -2527,10 +2527,10 @@ function tdbFilter(t, dt) {
   t.cd = 1 / t.stats.rate; t.shots = (t.shots || 0) + 1;
   const S = D.special, big = S && t.shots % S.every === 0, n = big ? S.n : F.n, sw = (big ? S.swallow : F.swallow) * Math.min(1.5, t.stats.ability);
   const prey = near.slice(0, n), [hx, hy] = tdbS(tx, ty), cx = prey.reduce((a, e) => a + tdbS(...tdbPos(e))[0], 0) / prey.length, cy = prey.reduce((a, e) => a + tdbS(...tdbPos(e))[1], 0) / prey.length;
-  // es gira: el dibuix mira a l'esquerra (180°); ara, cap a les preses
-  const ang = Math.atan2(cy - (hy - 40), cx - hx) * 180 / Math.PI;
-  let rot = ang - 180; while (rot > 180) rot -= 360; while (rot < -180) rot += 360;
-  const sh = t.svg?.querySelector(".shark"); if (sh) sh.style.transform = `rotate(${rot.toFixed(1)}deg)`;
+  // es gira: el dibuix (de perfil) mira a l'esquerra; ara, cap al costat de les preses, i s'inclina cap a elles
+  const ang = Math.atan2(cy - (hy - 40), cx - hx) * 180 / Math.PI, face = cx < hx ? 1 : -1;
+  const tilt = Math.max(-28, Math.min(28, Math.atan2(cy - (hy - 40), Math.abs(cx - hx)) * 180 / Math.PI));
+  const sh = t.svg?.querySelector(".shark"); if (sh) sh.style.transform = `scale(${face}, 1) rotate(${(-tilt).toFixed(1)}deg)`;
   t.svg?.classList.remove("gulp", "glup", "chew"); void t.svg?.getBoundingClientRect(); t.svg?.classList.add(big ? "glup" : "gulp");
   (tdb.later ||= []).push({ at: tdb.time + 0.35, fn: () => {
     const mouth = t.svg?.querySelector(".mouth"), [mx, my] = (mouth && tdbElPos(mouth)) || [hx - 40, hy - 40];
@@ -2580,7 +2580,7 @@ function tdbLurk(t, dt) {
     const [ex, ey] = tdbS(...tdbPos(e)); tdbBurst("spike", ex, ey - 6, 26, "#ff9a7a");
   }
 }
-// Gamba mantis: l'ona de cavitació, una filera de bombolles que esclaten una darrere l'altra cap a on mira
+// Gamba pistola: l'ona de cavitació, una filera de bombolles que esclaten una darrere l'altra cap a on mira
 function tdbCavitation(t, s, target) {
   const [tx, ty] = tdbTPos(t), [ex, ey] = target ? tdbPos(target) : [tx - 100, ty], a = Math.atan2(ey - ty, ex - tx), len = t.stats.range * s.len, ab = Math.min(1.5, t.stats.ability);
   t.svg?.classList.remove("cav"); void t.svg?.getBoundingClientRect(); t.svg?.classList.add("cav");

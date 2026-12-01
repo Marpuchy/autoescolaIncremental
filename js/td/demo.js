@@ -34,7 +34,7 @@ const TD_DEMO_SCENES = {
   seedbed:   { view: [420, 150, 720, 500], path: TD_DEMO_ROAD, slots: [[640, 320]], spawn: [["notificacio", "notificacio", "procrastinacio"], 3], gap: 0.6 },
   escorpora: { view: [420, 150, 720, 500], path: [[1260, 470], [-160, 470]], slots: [[640, 330]], spawn: [["notificacio", "procrastinacio", "notificacio", "notificacio"], 2.2], gap: 0.5 },
   taurobalena: { view: [400, 130, 760, 540], path: [[1260, 470], [-160, 470]], slots: [[640, 330]], spawn: [["notificacio", "notificacio", "procrastinacio", "notificacio", "notificacio"], 2.2], gap: 0.35 },
-  gambamantis: { view: [420, 150, 720, 500], path: [[1260, 470], [-160, 470]], slots: [[640, 330]], spawn: [["notificacio", "notificacio", "procrastinacio", "notificacio"], 2.2], gap: 0.4 },
+  gambapistola: { view: [420, 150, 720, 500], path: [[1260, 470], [-160, 470]], slots: [[640, 330]], spawn: [["notificacio", "notificacio", "procrastinacio", "notificacio"], 2.2], gap: 0.4 },
   secchi:    { dark: [[0.32, 0.62]], view: [420, 150, 720, 500], path: [[1260, 470], [-160, 470]], slots: [[640, 320]], spawn: [["notificacio", "procrastinacio", "notificacio"], 2.4], gap: 0.6 },
   ctd:       { view: [420, 150, 720, 500], path: [[1260, 470], [-160, 470]], slots: [[640, 320]], spawn: [["notificacio", "notificacio", "procrastinacio", "notificacio"], 2.4], gap: 0.45 },
   walker:    { view: [380, 150, 800, 560], path: [[1300, 470], [-160, 470]], slots: [[600, 330]], spawn: [["notificacio", "procrastinacio", "notificacio", "notificacio"], 2.6], gap: 0.5 },
