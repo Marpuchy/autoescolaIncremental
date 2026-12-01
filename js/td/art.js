@@ -136,7 +136,7 @@ const TD_ART = {
       svg: `${runeBase(GA)}<path d="${INF}" stroke="${GA}" stroke-width="2" fill="none" opacity="0.25" stroke-dasharray="3 5"/>
         <g class="b">${dash(22, GA, 0.16)}${dash(10, GA)}${dash(3, "#fff", 0.85)}
           ${Array.from({ length: 8 }, (_, k) => `<g class="sc sc${k}">${along(0.05 + k * 0.045)}<path d="M-4 -7 L5 0 L-4 7 Z" fill="#c58cff" stroke="#fff" stroke-width="1"/></g>`).join("")}
-          <g>${along(0)}<g transform="scale(1.45)">
+          <g>${along(0)}<g transform="scale(0.95)">
             <path d="M-12 -4 C-18 -14 -26 -16 -32 -14 C-24 -12 -20 -8 -16 -3 Z M-12 4 C-18 14 -26 16 -32 14 C-24 12 -20 8 -16 3 Z" fill="#5a3ab8" stroke="#c58cff" stroke-width="1"/>
             <path d="M-6 -8 C-12 -16 -22 -22 -30 -22 C-22 -18 -16 -12 -12 -6 Z" fill="#c58cff"/>
             <path d="M-12 -7 C-4 -11 6 -10 12 -7 L27 -3.5 C29 -3 29 -1.2 27 -1 L12 -0.6 C4 0 -6 -1 -12 0 Z" fill="#1a1430" stroke="${GA}" stroke-width="1.6" stroke-linejoin="round"/>
