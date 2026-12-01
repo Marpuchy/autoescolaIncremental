@@ -291,3 +291,14 @@ Per ordre, una part acabada abans de començar la següent, carregant la skill q
 3. **Món 1:** mecànica dels corrents, fons, enemic i cap (`nueva-zona` adaptada).
 4. **Criatures, per camps:** `crear-defensor` (proposta → tria → dibuix → combat → demo).
 5. **Món 2 i següents**, i les restauracions de la Matrícula.
+
+
+## La foscor (mons 3–6 de l'Abisme)
+- Des del món 3, alguns trams del camí són a fosques (`TD_DARK_PLAN`: fraccions del camí; 1 tram al 3, 2 al 4 i 5, 3 al 6).
+  Es dibuixen damunt de les distraccions (`#tdb-dark`, màscara `#tdb-darkmask` amb un cercle per cada llum).
+- Les distraccions d'un tram fosc s'amaguen (`e.dark`, classe `in-dark`): `tdbVisible` les descarta, ningú no les pot
+  apuntar ni tocar. L'escaneig o el ping (`revealT`) no lleven la foscor: només la llum.
+- Llum (`tdbLightsNow`): `light: { r }` sempre (Pop/Medusa de Taylor 170, Boia de reserva 200, i les formes abissals amb
+  `el2: "llum"`: Batiscaf, Tapís, Escafandre, 180); `light: { flash }` (Tremolosa: on pega, 1,2 s, `tdbFlashAt`); l'ona del
+  Kraken (`light.pulse`) encén el que travessa.
+- Veuen a fosques (`seesDark`, `tdbCanHit`): el Catxalot (sonar) i el Leviatan, que a més hi fa ×1,5 (`darkBonus`).

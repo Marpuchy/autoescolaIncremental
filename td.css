@@ -2091,3 +2091,12 @@ body.tdb-away .tdb-slide, body.tdb-away .tdb-wind, body.tdb-away .tdb-grass { an
 .td-forge2.imbue .td-fg-sign { --mh: #5ff0ff; }
 .td-forge2.imbue .td-fg-ped.out .td-fg-stone { background: radial-gradient(ellipse at 50% 30%, #a98bff, #2a1060 55%, #0a0618 80%); box-shadow: 0 0 22px #a98bff88, 0 6px 10px #0008; }
 .td-forge2.imbue .td-fg-ped.out strong { text-shadow: 0 0 10px #a98bff; }
+/* la foscor de l'Abisme (del món 3): trams foscos del camí; la llum els obri (màscara amb cercles de llum) */
+#tdb-dark { pointer-events: none; }
+.tdb-dark-band { fill: none; stroke: #04020c; stroke-width: 150; stroke-linecap: round; stroke-linejoin: round; opacity: 0.8; }
+.tdb-dark-core { fill: none; stroke: #020108; stroke-width: 100; stroke-linecap: round; stroke-linejoin: round; opacity: 0.95; }
+.tdb-dark-mist { fill: none; stroke: #7a4bff; stroke-width: 3; stroke-dasharray: 2 26; stroke-linecap: round; opacity: 0.5; animation: tdb-mist 6s linear infinite; }
+@keyframes tdb-mist { to { stroke-dashoffset: -280; } }
+.tdb-enemy.in-dark { opacity: 0; transition: opacity 0.35s; }
+.tdb-enemy { transition: opacity 0.35s; }
+@media (prefers-reduced-motion: reduce) { .tdb-dark-mist { animation: none; } }
