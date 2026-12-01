@@ -2092,8 +2092,10 @@ Object.assign(TD_ART, {
       <circle cx="42" cy="86" r="10" fill="#2b313b" stroke="#f2c200" stroke-width="2.4"/><circle cx="42" cy="86" r="5" fill="none" stroke="#e6e6e6" stroke-width="2.4" class="reel"/>
       ${tube("M30 94 L50 24 L96 24", "#9aa4b4", 3.4)}<circle cx="96" cy="24" r="4" fill="#4b5361" stroke="#9aa4b4" stroke-width="1.4"/>
       <path d="M96 28 V52" stroke="#e6e6e6" stroke-width="1.4" class="cable"/>
-      <g class="probe-home" transform="translate(96 72)">${ctdRosette(1)}</g>${core(42, 86, TD_RARITIES.llegendari.color, 2)}</g>${sparks(TD_RARITIES.llegendari.color)}`,
-    proj: ctdRosette(1), probe: ctdRosette(1.3),
+      <g class="thermo-gauge"><rect x="68" y="92" width="34" height="12" rx="3" fill="#0a1220" stroke="#4aa8ff" stroke-width="1.4"/><path d="M72 98 h6 l3 -3 l3 6 l3 -3 h11" stroke="#7fd4ff" stroke-width="1.4" fill="none" class="trace"/></g>
+      ${core(42, 86, TD_RARITIES.llegendari.color, 2)}</g>
+      <g class="al"><g transform="translate(96 70)">${ctdRosette(1)}</g></g>${sparks(TD_RARITIES.llegendari.color)}`,
+    proj: ctdRosette(1), throw: { l: [96, 70] },
   },
   // ROV Nereida: la gàbia (TMS) on descansa, el cable que el lliga a la superfície i el ROV, que ix a córrer pel camí
   rov: {
@@ -2105,6 +2107,12 @@ Object.assign(TD_ART, {
     proj: ctdRosette(0.6),
   },
 });
+// la termoclina: una cortina d'aigua freda que travessa el camí (perpendicular), amb ones i cristallets de gel
+TD_ZONE_ART.thermo = (rs, ang) => `<g transform="rotate(${(ang + 90).toFixed(1)})"><g class="tdb-thermo">
+  <rect x="${-rs * 1.5}" y="-14" width="${rs * 3}" height="28" rx="14" fill="url(#tdb-thermog)" opacity="0.75"/>
+  ${[-8, 0, 8].map((y, i) => `<path class="th-wave" style="animation-delay:-${i * 0.4}s" d="M${-rs * 1.4} ${y} q${rs * 0.175} -5 ${rs * 0.35} 0 t${rs * 0.35} 0 t${rs * 0.35} 0 t${rs * 0.35} 0 t${rs * 0.35} 0 t${rs * 0.35} 0 t${rs * 0.35} 0 t${rs * 0.35} 0" stroke="#e6fbff" stroke-width="1.6" fill="none" opacity="0.7"/>`).join("")}
+  ${[-1, -0.4, 0.3, 0.9].map((k, i) => `<path class="th-ice" style="animation-delay:-${i * 0.5}s" d="M${k * rs} ${(i % 2 ? -6 : 6)} m-4 0 h8 m-4 -4 v8 m-3 -3 l6 6 m0 -6 l-6 6" stroke="#fff" stroke-width="1.2"/>`).join("")}
+  <linearGradient id="tdb-thermog" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4aa8ff" stop-opacity="0"/><stop offset="0.5" stop-color="#9ae0ff"/><stop offset="1" stop-color="#4aa8ff" stop-opacity="0"/></linearGradient></g></g>`;
 TD_ZONE_ART.secchi = rs => `<g class="tdb-secchi"><path d="M${-rs * 0.55} 0 L${-rs * 0.25} -420 H${rs * 0.25} L${rs * 0.55} 0 Z" fill="url(#tdb-secchig)" opacity="0.55"/>
   <ellipse rx="${rs}" ry="${rs * 0.42}" fill="#e8f6ff" opacity="0.2" stroke="#e8f6ff" stroke-width="2"/>${secchiDisc(1.3)}
   <linearGradient id="tdb-secchig" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#e8f6ff" stop-opacity="0.9"/><stop offset="1" stop-color="#e8f6ff" stop-opacity="0"/></linearGradient></g>`;

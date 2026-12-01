@@ -282,14 +282,16 @@ Cúpula de kelp (`abf`):
   `fresa`: cada pegat allibera ous (`bz-egg`) i fa mal segons el que ha crescut (`tdbFresa`).
 - **Disc de Secchi** (`secchi`, pin, èpic, llum): llança el disc; on toca, una columna d'aigua clara (zona `secchi`, 3,2 s,
   fins a 2) que il·lumina la foscor (`z.light`) i fa que s'hi reba un 30 % més de mal (`z.vuln`).
-- **Roseta CTD** (`ctd`, pin, llegendari, físic): no tira projectils (`tdbCtd`): la sonda baixa i puja per la línia vertical
-  que passa per la criatura (amplada `band`, llarg l'abast) i pega a totes les que hi ha, més com més avall (fins a +80 %).
-  Especial `perfil` (cada 6): dues passades seguides que, a més, frenen.
+- **Roseta CTD** (`ctd`, pin, llegendari, físic): llança la roseta (peça seua) al camí davant de la primera; on cau, una
+  **termoclina** (`tdbThermo`, zona `thermo`, fins a 2, 4,5 s): cortina d'aigua freda perpendicular al camí
+  (`TD_ZONE_ART.thermo(rs, angle)`) que frena un 45 %, pega una vegada a cada una que la creua (`stun` mínim + `hitMult`) i
+  un poc mentre hi està. Especial `termo` (cada 6, `tdbThermoGo`): les cortines avancen pel camí cap a l'entrada
+  (`z.move`, `z.P`, `z.d`) i tornen a pegar cada 0,5 s.
 - **ROV Nereida** (`rov`, pin, mític, llum): rol `walker` (com l'Ós, sense verí; `walker.o` = centre del dibuix). Els focus
   són una llum que el seguix (`light.walker`). Especial `grab` (`tdbGrab`, cada 7 pinçades): agafa la més forta, l'arrossega
   200 enrere i la para 1,5 s.
-- Balanç (td-bot): les de zona ixen inflades (escullera 159 %, tala 195 %, barrera 145 %); Secchi 100 %; CTD i ROV per
-  davall (51 % i 80 %) perquè la prova no les afavorix (línia i córrer pel camí).
+- Balanç (td-bot): les de zona ixen inflades (escullera 159 %, tala 195 %, barrera 145 %, CTD 205 %); Secchi 100 %; ROV
+  80 % (la prova no afavorix córrer pel camí).
 - Zones amb dibuix: `tdbZone(..., { html, zdps, stun, hitMult, vuln, light })`.
 - **Demostració i foscor**: les criatures que tenen a veure amb la llum (`light`, `seesDark`, `secchi` o forma abissal
   de llum/ombra) porten a la demostració un tram a fosques (`world.demoDark`, per defecte `[[0.15, 0.55]]` del camí, o

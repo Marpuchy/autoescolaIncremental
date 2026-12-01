@@ -1630,6 +1630,7 @@ function tdbHit(p, e) {
     if (mine.length >= P.max) { mine[0].life = 0; mine[0].el.remove(); }
     tdbZone(p.t, d.role, tdbPos(e), { ...P, zdps: d.role === "reef" ? p.t.stats.dmg * P.dps : 0, html: TD_ZONE_ART[d.role] });
   }
+  if (d.role === "thermo") tdbThermo(p.t, e);
   if (d.role === "secchi") { // el disc de Secchi: on toca, una columna d'aigua clara (llum i més mal)
     const P = d.secchi, mine = tdb.zones.filter(z => z.t === p.t && z.type === "secchi");
     if (mine.length >= P.max) { mine[0].life = 0; mine[0].el.remove(); }
@@ -2298,6 +2299,11 @@ function tdbFronts(dt) {
 function tdbZones(dt) {
   for (const z of tdb.zones) {
     z.life -= dt;
+    if (z.move && (z.move.left -= dt) > 0) { // (la termoclina que avança pel camí; cada 0,5 s pot tornar a pegar)
+      z.d = Math.max(0, Math.min(z.P.total, z.d + z.move.v * dt)); [z.x, z.y] = z.P.at(z.d);
+      const [sx, sy] = tdbS(z.x, z.y); z.el.setAttribute("transform", `translate(${sx.toFixed(1)} ${sy.toFixed(1)})`);
+      if ((z.move.reset = (z.move.reset || 0) - dt) <= 0) { z.move.reset = 0.5; z.hit.clear(); }
+    } else if (z.move) { z.move = null; z.el.classList.remove("go"); }
     if (z.boostT > 0 && (z.boostT -= dt) <= 0) z.el.classList.remove("bloom");
     for (const e of tdb.enemies) if (tdbVisible(e) && Math.hypot(...tdbPos(e).map((v, i) => v - [z.x, z.y][i])) <= z.r) {
       tdbSlow(e, z.slow, 0.25);
@@ -2464,30 +2470,21 @@ function tdbWalker(t, dt) {
     }
   }
 }
-// Roseta CTD: la sonda baixa i puja per una línia recta que passa per la criatura (de dalt a baix del mapa, dins de
-// l'abast). Pega a totes les que estan a la línia quan hi passa, més fort com més avall. t.ctd = { cd }
-function tdbCtd(t, dt) {
-  const D = TD_DEFENDERS[t.id], C = D.ctd, [tx, ty] = tdbTPos(t), R = t.stats.range;
-  if ((t.cd -= dt) > 0) return;
-  const inBand = () => tdb.enemies.filter(e => e.hp > 0 && tdbCanHit(e, t) && Math.abs(tdbPos(e)[0] - tx) <= C.band && Math.abs(tdbPos(e)[1] - ty) <= R);
-  if (!inBand().length) { t.cd = 0; return; }
-  t.cd = 1 / t.stats.rate; t.shots = (t.shots || 0) + 1;
-  const S = D.special, perfil = S && t.shots % S.every === 0, passes = perfil ? 2 : 1;
-  t.svg?.classList.remove("cast"); void t.svg?.getBoundingClientRect(); t.svg?.classList.add("cast");
-  for (let k = 0; k < passes; k++) tdb.later = [...(tdb.later || []), { at: tdb.time + k * 0.7, fn: () => {
-    const [ax, ay] = tdbS(tx, Math.max(0, ty - R)), [bx, by] = tdbS(tx, Math.min(900, ty + R));
-    const g = el("g", { class: `tdb-ctd${perfil ? " perfil" : ""}` }, $("tdb-fx"));
-    g.innerHTML = `<line x1="${ax}" y1="${ay}" x2="${bx}" y2="${by}" stroke="#bfe8ff" stroke-width="2" stroke-dasharray="4 6" opacity="0.7"/>
-      <g class="ctd-probe" style="--ax:${ax}px;--ay:${ay}px;--bx:${bx}px;--by:${by}px">${TD_ART.ctd.probe}</g>`;
-    setTimeout(() => g.remove(), 800);
-    for (const e of inBand()) {
-      const depth = Math.min(1, Math.max(0, (tdbPos(e)[1] - (ty - R)) / (2 * R))); // de dalt (0) a baix (1)
-      tdbDamage(e, t.stats.dmg * (1 + C.deep * depth) * (perfil ? 1.2 : 1), t, perfil);
-      if (perfil) tdbSlow(e, S.slow, S.dur * Math.min(1.5, t.stats.ability));
-      const [ex, ey] = tdbS(...tdbPos(e)); tdbBurst("lum", ex, ey - e.size * 0.45, 20, "#bfe8ff");
-    }
-    if (perfil && k === 0) { const [nx, ny] = tdbS(tx, ty - 90); tdbNumber(nx, ny, "📈 perfil!", "#bfe8ff", true); }
-  } }];
+// Roseta CTD: on cau la sonda (davant de la primera), una termoclina: cortina d'aigua freda que travessa el camí
+function tdbThermo(t, e) {
+  const T = TD_DEFENDERS[t.id].thermo, P = tdbP(e), d = Math.min(P.total, e.dist + 40), [x, y] = P.at(d), [x2, y2] = P.at(Math.min(P.total, d + 6));
+  const [sx, sy] = tdbS(x, y), [sx2, sy2] = tdbS(x2, y2), ang = Math.atan2(sy2 - sy, sx2 - sx) * 180 / Math.PI;
+  const mine = tdb.zones.filter(z => z.t === t && z.type === "thermo");
+  if (mine.length >= T.max) { mine[0].life = 0; mine[0].el.remove(); }
+  tdbZone(t, "thermo", [x, y], { ...T, zdps: t.stats.dmg * T.zdps, html: rs => TD_ZONE_ART.thermo(rs, ang) });
+  Object.assign(tdb.zones.at(-1), { P, d });
+  tdbBurst("tide", sx, sy, 40, "#7fd4ff");
+}
+// especial: les cortines avancen pel camí cap a l'entrada (en contra de les distraccions) i les tornen a gelar
+function tdbThermoGo(t, s) {
+  const ab = Math.min(1.5, t.stats.ability);
+  for (const z of tdb.zones.filter(z => z.t === t && z.type === "thermo")) { z.move = { v: -s.speed, left: s.dur * ab }; z.life = Math.max(z.life, s.dur * ab + 0.6); z.hit.clear(); z.el.classList.add("go"); }
+  const [tx, ty] = tdbS(...tdbTPos(t)); tdbNumber(tx, ty - 90, "🌡️ termoclina!", "#7fd4ff", true);
 }
 // El ROV agafa la més forta que veu, l'arrossega enrere pel camí i la deixa parada
 function tdbGrab(t, s) {
@@ -2507,6 +2504,7 @@ function tdbSpecial(t, target) {
   const s = TD_DEFENDERS[t.id].special, ab = t.stats.ability;
   const [tx, ty] = tdb.world.slots[t.slot];
   if (s.type === "grab") { tdbGrab(t, s); return; }
+  if (s.type === "termo") { tdbThermoGo(t, s); return; }
   if (TD_SHOT_SPECIALS.includes(s.type)) {
     if (t.svg) { t.boostShot = s.type; return; } // la criatura: el tir d'ara porta l'habilitat
     // el Projecte (sense dibuix propi): la fa ell mateix des del seu lloc, amb l'empenta de l'eco
@@ -3021,7 +3019,6 @@ function tdbUpdate(dt) {
     if (TD_DEFENDERS[t.id].role === "sky") tdbSky(t, dt);
     if (TD_DEFENDERS[t.id].role === "capacitor") { tdbCapacitor(t, dt); continue; } // no dispara: es carrega
     if (TD_DEFENDERS[t.id].role === "walker") { tdbWalker(t, dt); continue; } // l'ós i el ROV: ixen a córrer pel camí
-    if (TD_DEFENDERS[t.id].role === "ctd") { tdbCtd(t, dt); continue; } // la roseta CTD: baixa i puja per la seua línia
     if (TD_DEFENDERS[t.id].role === "integral") tdbIntegrate(t, dt);
     if (TD_DEFENDERS[t.id].role === "limit") { tdbLimitField(t, dt); if (t.scRegrow > 0) t.scRegrow -= dt; }
     if (TD_DEFENDERS[t.id].role === "async") tdbPromLights(t);
