@@ -166,13 +166,15 @@ Estació, èpiques, llegendàries i mítiques (triades per l'usuari, 1/12):
 - **Nàutil de Fibonacci** (`nautil`, alg, èpica, buit): `fib`: mal ×1, 1, 2, 3, 5, 8 (/3); el 8 travessa (`dir`).
 - **Pop de Taylor** (`poptaylor`, alg, llegendària, aigua; aspecte de medusa): `taylor`: cada tentacle (`.arm`, s'encén) llança
   una ona de so (`p.wave`) a una distracció nova que esclata en zona (r 70, ×0,7); amb 8 termes, crítica ×4.
-- **Leviatan del límit** (`leviatan`, alg, mítica, buit; nada sempre fent el ∞: traç amb `stroke-dashoffset` i el cap amb `animateMotion`): `limit` (`tdbLimitField`): dins de l'abast, velocitat
+- **Leviatan del límit** (`leviatan`, alg, mítica, buit; nada sempre fent el ∞: traç amb `stroke-dashoffset`, cap i 8 escates
+  `.sc0–7` amb `animateMotion`; dispara les escates d'una en una i, sense, esclata ×2 (r 150) i tornen a créixer en 2,5 s; `d.scales`): `limit` (`tdbLimitField`): dins de l'abast, velocitat
   1/(1+0,5·t) (com a molt −90 %); amb 5 s, «lim → 0»: ×2,5 de mal (`vuln` 1,5).
 - **Cranc try/catch** (`cranctry`, prg, èpica, arcà): `catch` (`tdbTryCatch`): cada 14 s torna 600 enrere la que està a
   menys de 160 del cristall (no caps).
-- **Bernat ermità recol·lector** (`bernat`, prg, llegendària, físic): `gc`: cada mort a l'abast (`tdbOnKill`) omple la
+- **Bernat ermità recol·lector** (`bernat`, prg, llegendària, físic; ix d'una paperera tombada que s'omple): `gc`: cada mort a l'abast (`tdbOnKill`) omple la
   closca (6); plena, tir ×8 + zona.
-- **Tortuga async/await** (`anguilasync`, prg, mítica, arcà; abans era una anguila, l'id es manté): `async`: ×0,5 ara, ×1,3 en promesa; als 2,5 s, «await».
+- **Tortuga async/await** (`anguilasync`, prg, mítica, arcà; abans era una anguila, l'id es manté; vista de dalt, cada escut
+  de la closca s'encén per promesa pendent, `tdbPromLights`): `async`: ×0,5 ara, ×1,3 en promesa; als 2,5 s, «await».
 - **Anguila de corrent altern** (`anguilaac`, maq, èpica, elèctric): `ac`: + i − (projR); amb les dues, esclat ×0,8 a la zona (r 70).
 - **Turbina mareomotriu** (`turbina`, maq, llegendària, aigua): `tidal`: no llança peces; cada volta, una ona de vent
   (`tdbWind`, als `tdb.fronts` amb `wind`) naix al punt del camí més pròxim i hi corre cap a l'entrada; ×1,6 si té corrent
@@ -180,9 +182,10 @@ Estació, èpiques, llegendàries i mítiques (triades per l'usuari, 1/12):
 - **Catxalot sonar** (`catxalot`, maq, mítica, aigua): `sonar`: abast 620; revela totes; l'ona (gran, `projScale` 2,6)
   va cap a la més llunyana i travessa les que troba (`dir`), fins a ×2.
 - **Peix pallasso k-means** (`pallasso`, dad, èpica, arcà; les creus, dins del cos): `kmeans`: tira a la del grup més gran; ×0,6 al grup.
-- **Balena big data** (`balena`, dad, llegendària, aigua): `bigdata` (`tdbData`): cada colp de qualsevol criatura, una
+- **Balena big data** (`balena`, dad, llegendària, aigua; panxa amb 6 nivells `.lvl` que s'encenen, `tdbDataLevels`): `bigdata` (`tdbData`): cada colp de qualsevol criatura, una
   dada; amb 100, colp a tot el mapa.
-- **Kraken neuronal** (`kraken`, dad, mítica, arcà; calamar gegant amb una xarxa 3-4-2 al mantell): `learn`: +15 % per cada distracció d'eixa classe que ha matat
+- **Kraken neuronal** (`kraken`, dad, mítica, arcà; calamar gegant amb una xarxa 3-4-2 al mantell; ona curta com el
+  cérvol, `tdb.pulses` amb `learn`, abast 230): `learn`: +15 % per cada distracció d'eixa classe que ha matat
   (fins a +300 %).
 
 Cúpula de kelp (`abf`):

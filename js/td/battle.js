@@ -947,9 +947,9 @@ function tdbDamage(e, amount, src = null, big = false, tick = 0) { // tick: sego
 // Balena big data: amb prou dades, un bolcat que colpeja totes les distraccions del mapa
 function tdbData(b) {
   const B = TD_DEFENDERS[b.id].bigdata;
-  b.data = (b.data || 0) + 1; b.svg?.style.setProperty("--data", Math.min(1, b.data / B.need).toFixed(2));
+  b.data = (b.data || 0) + 1; tdbDataLevels(b);
   if (b.data < B.need || b.dumping) return;
-  b.data = 0; b.dumping = true;
+  b.data = 0; b.dumping = true; tdbDataLevels(b);
   b.svg?.classList.remove("dump"); void b.svg?.getBoundingClientRect(); b.svg?.classList.add("dump");
   tdbNumber(...tdbS(...tdbTPos(b)).map((v, i) => v - (i ? 70 : 0)), "🐋 bolcat!", TD_GLOW.dad, true);
   tdbFx("ring", ...tdbS(...tdbTPos(b)), TD_GLOW.dad, 260);
@@ -1215,6 +1215,30 @@ function tdbFire0(t) {
     tdbNumber(...tdbS(...tdbTPos(t)).map((v, i) => v - (i ? 70 : 0)), "🗑 gc()", TD_GLOW.prg, true);
     return true;
   }
+  if (d.scales) { // el Leviatan: dispara les escates d'una en una; sense escates, esclata i li tornen a créixer
+    const S = d.scales;
+    if (t.scRegrow > 0) return false;
+    t.sc = t.sc ?? S.n;
+    if (t.sc <= 0) {
+      const [x, y] = tdbTPos(t); tdbFx("blast", ...tdbS(x, y - 50), TD_GLOW.alg, S.radius); tdbNumber(...tdbS(x, y - 140), "∞ esclat!", TD_GLOW.alg, true);
+      for (const e of tdb.enemies) if (e.hp > 0 && Math.hypot(...tdbPos(e).map((v, i) => v - [x, y][i])) <= S.radius) tdbDamage(e, t.stats.dmg * S.blast, t, true);
+      t.sc = S.n; t.scRegrow = S.regrow; t.svg?.querySelectorAll(".sc").forEach(g => { g.classList.remove("gone"); g.classList.add("regrow"); });
+      setTimeout(() => t.svg?.querySelectorAll(".sc").forEach(g => g.classList.remove("regrow")), S.regrow * 1000);
+      return true;
+    }
+    const k = S.n - t.sc, from = tdbThrowFrom(t, "c", `.sc${k}`);
+    t.svg?.querySelector(`.sc${k}`)?.classList.add("gone");
+    t.sc--;
+    tdbProjectile(t, targets[0], t.stats.dmg, { from, part: "c" });
+    return true;
+  }
+  if (d.role === "learn") { // el Kraken: una ona curta al seu voltant (com la brama del cérvol)
+    const [x, y] = tdbTPos(t), [sx, sy] = tdbS(x, y - 40);
+    const g = el("g", { class: "tdb-pulse", transform: `translate(${sx} ${sy})` }, $("tdb-fx"));
+    g.innerHTML = `<circle r="1" fill="none" stroke="${TD_GLOW.dad}" stroke-width="12" opacity="0.22"/><circle r="1" fill="none" stroke="#fff6c0" stroke-width="3"/>`;
+    tdb.pulses.push({ t, x, y: y - 40, r: 12, max: t.stats.range, dmg: t.stats.dmg * tdbAuraMult(t), hit: new Set(), el: g, learn: true });
+    return true;
+  }
   if (d.role === "graph") { // l'Estrella de mar: llança els 5 nodes de les puntes alhora, cadascun a una distracció
     const tg = tdbTargets(t, 5);
     for (let k = 0; k < 5; k++) tdbProjectile(t, tg[k % tg.length], t.stats.dmg, { from: tdbThrowFrom(t, "l", `.n${k}`), part: "l" });
@@ -1247,6 +1271,14 @@ function tdbLimitField(t, dt) {
       if (!e.atLim) { e.atLim = true; const [x, y] = tdbS(...tdbPos(e)); tdbNumber(x, y - e.size - 26, "lim → 0", TD_GLOW.alg, true); e.el?.classList.add("atlim"); } }
   }
 }
+// Tortuga async/await: un escut de la closca encés per cada promesa que té pendent (fins a 5)
+function tdbPromLights(t) {
+  const n = Math.min(5, tdb.enemies.filter(e => e.promT > 0 && e.promSrc === t && e.hp > 0).length);
+  if (n === t.promN) return; t.promN = n;
+  t.svg?.querySelectorAll(".prom").forEach((h, i) => h.classList.toggle("on", i < n));
+}
+// Balena: la panxa s'encén per nivells amb les dades
+const tdbDataLevels = b => b.svg?.querySelectorAll(".lvl").forEach((l, i) => l.classList.toggle("on", i < Math.floor((b.data || 0) / TD_DEFENDERS[b.id].bigdata.need * 6 + 0.001)));
 // Cranc try/catch: la que està a punt d'arribar al cristall, l'atrapa i la torna enrere (una cada tant)
 function tdbTryCatch(t, dt) {
   const C = TD_DEFENDERS[t.id].catch;
@@ -1679,7 +1711,8 @@ function tdbPulses(dt) {
     for (const e of tdb.enemies) {
       if (e.hp <= 0 || e.convertT || p.hit.has(e)) continue;
       const [ex, ey] = tdbPos(e);
-      if (Math.hypot(ex - p.x, ey - p.y) <= p.r + e.size * 0.3) { p.hit.add(e); tdbDamage(e, p.dmg, p.t); }
+      if (Math.hypot(ex - p.x, ey - p.y) <= p.r + e.size * 0.3) { p.hit.add(e); const L = p.learn && TD_DEFENDERS[p.t.id].learn; // el Kraken ja coneix eixa classe
+        tdbDamage(e, p.dmg * (L ? 1 + Math.min(L.max, L.per * (p.t.learn?.[e.type] || 0)) : 1), p.t); }
     }
     if (p.r >= p.max) p.el.remove();
   }
@@ -2609,7 +2642,8 @@ function tdbUpdate(dt) {
     if (TD_DEFENDERS[t.id].role === "capacitor") { tdbCapacitor(t, dt); continue; } // no dispara: es carrega
     if (TD_DEFENDERS[t.id].role === "walker") { tdbWalker(t, dt); continue; } // l'ós: ix a córrer pel camí
     if (TD_DEFENDERS[t.id].role === "integral") tdbIntegrate(t, dt);
-    if (TD_DEFENDERS[t.id].role === "limit") tdbLimitField(t, dt);
+    if (TD_DEFENDERS[t.id].role === "limit") { tdbLimitField(t, dt); if (t.scRegrow > 0) t.scRegrow -= dt; }
+    if (TD_DEFENDERS[t.id].role === "async") tdbPromLights(t);
     if (TD_DEFENDERS[t.id].role === "catch") tdbTryCatch(t, dt);
     if (TD_DEFENDERS[t.id].role === "crowd") t.svg?.style.setProperty("--crowd", Math.min(1, tdb.enemies.length / 25).toFixed(2));
     t.cd -= dt;

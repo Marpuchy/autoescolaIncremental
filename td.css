@@ -1840,3 +1840,24 @@ body.tdb-away .tdb-slide, body.tdb-away .tdb-wind, body.tdb-away .tdb-grass { an
 @keyframes td-krtent { 50% { transform: rotate(4deg); } }
 .tdc-kraken.learnt .b { animation: td-dump 0.7s ease-out; }
 @media (prefers-reduced-motion: reduce) { .tdc-poptaylor .b, .tdc-poptaylor .arm, .tdc-bernat.full .b, .tdc-balena .b, .tdc-catxalot .b, .tdc-balena .krill, .tdc-anguilasync .flip, .tdc-anguilasync .prom, .tdc-kraken .nrn, .tdc-kraken .tent { animation: none; } }
+/* Leviatan: les escates que dispara desapareixen; quan esclata, tornen a créixer totes */
+.tdc-leviatan .sc path { transition: opacity 0.2s; }
+.tdc-leviatan .sc.gone path { opacity: 0; }
+.tdc-leviatan .sc.regrow path { animation: td-regrow 2.5s ease-out; }
+/* Tortuga: un escut encés per promesa pendent */
+.tdc-anguilasync .prom { animation: none; transition: fill-opacity 0.3s; }
+.tdc-anguilasync .prom.on { fill-opacity: 0.55; filter: drop-shadow(0 0 3px #3fdc8a); animation: td-promon 1s ease-in-out infinite alternate; }
+@keyframes td-promon { to { fill-opacity: 0.3; } }
+/* Balena: els nivells de la panxa, apagats i encesos; la cua s'agita */
+.tdc-balena .lvl { opacity: 0.12; transition: opacity 0.25s; }
+.tdc-balena .lvl.on { opacity: 0.9; filter: drop-shadow(0 0 3px #f5d04a); }
+.tdc-balena .tail { transform-box: view-box; transform-origin: 92px 58px; animation: td-tail 1.6s ease-in-out infinite; }
+@keyframes td-tail { 50% { transform: rotate(-9deg); } }
+.tdc-balena .krill { animation: td-krill 2s linear infinite; }
+@keyframes td-krill { from { transform: translate(-10px, 4px); opacity: 0; } 30% { opacity: 1; } to { transform: translate(14px, -2px); opacity: 0; } }
+/* Bernat: potes que caminen, ulls que es mouen */
+.tdc-bernat .legs { transform-box: fill-box; transform-origin: 100% 0; animation: td-legs 0.9s ease-in-out infinite alternate; }
+@keyframes td-legs { to { transform: rotate(6deg); } }
+.tdc-bernat .eyes { transform-box: fill-box; transform-origin: 50% 100%; animation: td-eyes 3s ease-in-out infinite; }
+@keyframes td-eyes { 0%, 70%, 100% { transform: rotate(0); } 80% { transform: rotate(-10deg); } 90% { transform: rotate(8deg); } }
+@media (prefers-reduced-motion: reduce) { .tdc-balena .tail, .tdc-bernat .legs, .tdc-bernat .eyes, .tdc-anguilasync .prom.on { animation: none; } }
