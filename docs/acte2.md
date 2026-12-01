@@ -296,15 +296,15 @@ Cúpula de kelp (`abf`):
 - **Escórpora** (`escorpora`, fau, èpic, ombra, `seesDark`): rol `trap` (`tdbLurk`, no tira): ix del forat (`.walk`,
   centre `o`) i es gita al punt del camí més pròxim; les que hi passen per damunt es punxen (cada 1/ritme s per
   distracció, `e.trapT`): la primera ×2 (`e.trapped`), a fosques ×1,5 i verí.
-- **Tauró balena** (`taurobalena`, fau, llegendari, aigua): de perfil, amb la boca ampla al davant del cap pla; es gira
-  cap a les preses (`.shark`: `scale(±1)` i s'inclina). Rol `filter` (`tdbFilter`, no tira): obri la boca i davant es fa un remolí (con, anells
+- **Tauró balena** (`taurobalena`, fau, llegendari, aigua): de perfil, amb la boca ampla al davant del cap pla; gira del tot
+  cap a les preses (`.shark`, `tdbTurnTo`: apunta el cap a qualsevol angle sense quedar de panxa amunt). Rol `filter` (`tdbFilter`, no tira): obri la boca i davant es fa un remolí (con, anells
   i plàncton que entren, `.tdb-vortex`; la boca es busca al dibuix amb `tdbElPos`). Les que no s'empassa: mal i arrossegades
   30 enrere (`.sucked`). Les menudes amb menys d'un 30 % de vida: la distracció de veritat ix del camí i vola en corba fins a
   la boca girant i encongint-se (`e.suck`, que `tdbPos` seguix; en arribar, `tdbKill`), i després mastega (`.chew`).
   Especial `glup` (cada 7): fins a 5 i s'empassa les de menys de la meitat.
 - **Gamba pistola** (`gambapistola`, fau, mític, aigua; forma, colors i detalls de la galera (mantis shrimp), pinça blava enorme; el tret ix de la
   punta de la pinça, `.jet` + `tdbElPos`; substituïx la Medusa immortal, que no va arribar a publicar-se):
-  rol `punch` (20 % de crític, ×2,2 i bombolla més gran): es gira cap a on dispara (`.shrimp`) i obri i tanca de colp la pinça gran (`.snap`, el dit de dalt); el tret és
+  rol `punch` (20 % de crític, ×2,2 i bombolla més gran): gira del tot cap a on dispara (`tdbTurnTo`) (`.shrimp`) i obri i tanca de colp la pinça gran (`.snap`, el dit de dalt); el tret és
   un raig d'aigua i, un instant després, una bombolla de cavitació esclata (`bz-cav`) i fa mal al voltant (sense llum: el
   fogonet de cada tret feia parpellejar la foscor). Especial `cavitacio` (cada 14, `tdbCavitation`): filera de 9 bombolles
   en línia que esclaten una darrere l'altra (aquestes sí, amb fogonet), mal ×2,5 i parada 1 s.

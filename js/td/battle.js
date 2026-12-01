@@ -1398,9 +1398,8 @@ function tdbFire0(t) {
     return true;
   }
   if (d.role === "punch") { // la Gamba pistola es gira cap a on dispara (el dibuix mira a l'esquerra) i tanca la pinça de colp
-    const [hx, hy] = tdbS(...tdbTPos(t)), [ex, ey] = tdbS(...tdbPos(targets[0])), face = ex < hx ? 1 : -1;
-    const tilt = Math.max(-30, Math.min(30, Math.atan2(ey - hy, Math.abs(ex - hx)) * 180 / Math.PI));
-    const m = t.svg?.querySelector(".shrimp"); if (m) m.style.transform = `scale(${face}, 1) rotate(${(-tilt).toFixed(1)}deg)`;
+    const [hx, hy] = tdbS(...tdbTPos(t)), [ex, ey] = tdbS(...tdbPos(targets[0]));
+    const m = t.svg?.querySelector(".shrimp"); if (m) m.style.transform = tdbTurnTo(Math.atan2(ey - (hy - 40), ex - hx) * 180 / Math.PI);
     const jet = t.svg?.querySelector(".jet"), at = jet && tdbElPos(jet); // el tret ix de la punta de la pinça, on mire
     tdbProjectile(t, targets[0], t.stats.dmg, at ? { from: tdbUnS(...at), part: "c" } : { part: "c" });
     return true;
@@ -2517,6 +2516,9 @@ function tdbElPos(n) {
   if (!m || !r.width && !r.height) return null;
   const q = new DOMPoint(r.x + r.width / 2, r.y + r.height / 2).matrixTransform(m.inverse()); return [q.x, q.y];
 }
+// Gir complet d'un dibuix de perfil que mira a l'esquerra cap a un angle (graus, 0 = dreta): apunta el cap cap allà i, si
+// mira cap a l'esquerra, no queda de panxa amunt (la Gamba pistola i el Tauró balena)
+const tdbTurnTo = a => `rotate(${a.toFixed(1)}deg) scale(-1, ${Math.abs(a) > 90 ? -1 : 1})`;
 // de coordenades de la vista a les del combat (al revés que tdbS)
 const tdbUnS = (sx, sy) => tdb.portrait ? [sy, 900 - sx] : [sx, sy];
 // Tauró balena: es gira cap a la presa, obri la boca ampla i xucla. Davant de la boca es fa un
@@ -2532,9 +2534,8 @@ function tdbFilter(t, dt) {
   const S = D.special, big = S && t.shots % S.every === 0, n = big ? S.n : F.n, sw = (big ? S.swallow : F.swallow) * Math.min(1.5, t.stats.ability);
   const prey = near.slice(0, n), [hx, hy] = tdbS(tx, ty), cx = prey.reduce((a, e) => a + tdbS(...tdbPos(e))[0], 0) / prey.length, cy = prey.reduce((a, e) => a + tdbS(...tdbPos(e))[1], 0) / prey.length;
   // es gira: el dibuix (de perfil) mira a l'esquerra; ara, cap al costat de les preses, i s'inclina cap a elles
-  const ang = Math.atan2(cy - (hy - 40), cx - hx) * 180 / Math.PI, face = cx < hx ? 1 : -1;
-  const tilt = Math.max(-28, Math.min(28, Math.atan2(cy - (hy - 40), Math.abs(cx - hx)) * 180 / Math.PI));
-  const sh = t.svg?.querySelector(".shark"); if (sh) sh.style.transform = `scale(${face}, 1) rotate(${(-tilt).toFixed(1)}deg)`;
+  const ang = Math.atan2(cy - (hy - 40), cx - hx) * 180 / Math.PI;
+  const sh = t.svg?.querySelector(".shark"); if (sh) sh.style.transform = tdbTurnTo(ang);
   t.svg?.classList.remove("gulp", "glup", "chew"); void t.svg?.getBoundingClientRect(); t.svg?.classList.add(big ? "glup" : "gulp");
   (tdb.later ||= []).push({ at: tdb.time + 0.35, fn: () => {
     const mouth = t.svg?.querySelector(".mouth"), [mx, my] = (mouth && tdbElPos(mouth)) || [hx - 40, hy - 40];

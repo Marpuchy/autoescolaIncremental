@@ -2178,8 +2178,8 @@ Object.assign(TD_ART, {
       <path d="M18 68 C12 64 8 60 6 54 C10 56 16 60 20 66 Z" fill="#2a9ad8" stroke="#0a3a5a" stroke-width="1.2"/><path d="M8 56 L16 64" stroke="#ff8a3a" stroke-width="1"/>
       <g class="eye-l"><path d="M24 64 L21 52" stroke="#3cc46a" stroke-width="2.8" stroke-linecap="round"/><ellipse cx="21" cy="49" rx="4" ry="4.6" fill="#d8e050" stroke="#5a5a0a" stroke-width="1"/><path d="M17 49 H25" stroke="#2a2a10" stroke-width="1.4"/></g>
       <g class="eye-r"><path d="M27 64 L30 52" stroke="#3cc46a" stroke-width="2.8" stroke-linecap="round"/><ellipse cx="30" cy="49" rx="4" ry="4.6" fill="#d8e050" stroke="#5a5a0a" stroke-width="1"/><path d="M26 49 H34" stroke="#2a2a10" stroke-width="1.4"/></g>
-      <g transform="translate(-14 -2) translate(44 76) scale(1.55) translate(-44 -76)"><g class="bigclaw"><path d="M46 75 L40 79" stroke="#2a7ad8" stroke-width="5" stroke-linecap="round"/>
-        <path d="M40 70 C34 69 28 71 26 75 L26 82 C19 82 10 83 3 85 C8 87.5 16 88 26 88 C32 91 40 91 44 87 C47 82 47 73 40 70 Z" fill="#2a7ad8" stroke="#0a2a5a" stroke-width="0.8"/>
+      <g transform="translate(-14 -2) translate(44 76) scale(1.55) translate(-44 -76)"><g class="bigclaw"><linearGradient id="gp-claw" x1="0" y1="0" x2="1" y2="0"><stop offset="0.35" stop-color="#2a7ad8"/><stop offset="1" stop-color="#3cc46a"/></linearGradient><path d="M46 75 L40 79" stroke="#3cc46a" stroke-width="5" stroke-linecap="round"/>
+        <path d="M40 70 C34 69 28 71 26 75 L26 82 C19 82 10 83 3 85 C8 87.5 16 88 26 88 C32 91 40 91 44 87 C47 82 47 73 40 70 Z" fill="url(#gp-claw)" stroke="#0a2a5a" stroke-width="0.8"/>
         <path d="M41 72 C44 77 44 84 41 88" stroke="#0a2a5a" stroke-width="0.8" fill="none" opacity="0.7"/>
         <path d="M24 82.2 l-1.6 -1.6 l-1.6 1.6 l-1.6 -1.6 l-1.6 1.6 l-1.6 -1.6 l-1.6 1.6 l-1.6 -1.4 l-1.6 1.4" stroke="#e6fbff" stroke-width="1" fill="none" stroke-linejoin="round"/>
         <path d="M37 75 C32 75 29 77 28 80" stroke="#9ad0ff" stroke-width="1.8" fill="none" stroke-linecap="round" opacity="0.8"/>
