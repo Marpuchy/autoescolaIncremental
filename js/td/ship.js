@@ -22,7 +22,7 @@ let tdShipRoom = "control";
 const TD_SHIP_BTN = { "sala:abi": "🟣 Estació del Silenci", "sala:abf": "🟢 Cúpula de kelp", pc: "💻 Informàtica", bag: "🎒 Forestal", grimori: "📖 Grimori", cat: "🐈 La gata", exit: "🪐 Mapa", lock: "🔒 Tancada", plant: null, case: null };
 function tdOpenShip(roomId = "control") {
   $("space").hidden = true; cancelAnimationFrame(tdSpaceRaf); document.body.classList.remove("space-open");
-  $("ship").hidden = false;
+  $("ship").hidden = false; tdOnEarth = false;
   document.body.classList.add("ship-open");
   tdShipGo(roomId);
 }
@@ -69,21 +69,25 @@ function tdShipSpot(id) {
   else if (id.startsWith("case:")) { const p = TD_PLANETS.find(x => x.id === id.slice(5));
     tdShipInfo(tdHeartHave(p.id) ? TD_HEARTS[p.id] : { name: "Vitrina buida", sci: p.hidden ? "???" : p.name, text: ["Quan salves este planeta, ací guardaràs el seu Cor."] }); }
   else if (id === "exit") tdCloseShip();
+  else if (id === "earth") tdGoEarth();
   else if (id === "cat") { const c = document.querySelector("#ship-scene .sh-cat"); c?.classList.remove("purr"); void c?.getBBox(); c?.classList.add("purr"); toast("🐈 Mrrrr… (la gata també ha vingut)", ""); }
   else if (id === "lock") toast("🔒 Esta porta encara no s'obri", "bad");
 }
 // Els Cors dels planetes: el de la Terra te'l confien els savis en acabar el món 6 de la teua sala (la resta, més avant)
 const TD_HEARTS = {
-  terra: { name: "El Cor de la Terra", sci: "Te'l van confiar els savis de la Terra", text: ["Un cristall en forma de cor amb tota la Terra dins: els mars, els boscos i les arrels que la sostenen.", "Guarda el Saber que vau salvar als sis mons. Mentre el tingueu a la nau, la Terra no oblidarà.", "Els savis van dir que cada planeta en té un, i que l'Oblit els busca tots."] },
+  terra: { name: "El Cor de la Terra", sci: "Te'l van confiar els savis de la Terra", text: ["Un cristall facetat que sura, amb tota la Terra dins: els mars, els boscos i les arrels que la sostenen.", "Guarda el Saber que vau salvar als sis mons. Mentre el tingueu a la nau, la Terra no oblidarà.", "Els savis van dir que cada planeta en té un, i que l'Oblit els busca tots."] },
 };
 const tdHeartHave = pl => pl === "terra" && typeof tdPlanetDone === "function" && tdPlanetDone(tdA2Room());
 function tdHeartSvg(pl) {
   if (pl !== "terra") return "";
-  return `<circle r="56" fill="#7fffd0" opacity="0.12"/><circle r="44" fill="#7fffd0" opacity="0.12" class="sh-heart-glow"/>
-    <path d="M0 40 C-50 8 -52 -30 -26 -38 C-12 -42 -4 -32 0 -24 C4 -32 12 -42 26 -38 C52 -30 50 8 0 40 Z" fill="#2a7ad8" stroke="#bfefff" stroke-width="3"/>
-    <path d="M-30 -20 q10 -12 22 -4 q-4 14 -18 18 q-8 0 -4 -14 Z M6 -10 q16 -8 24 4 q-8 14 -22 12 Z M-14 12 q10 -4 16 4 q-6 10 -14 8 Z" fill="#3cc46a"/>
-    <path d="M0 40 v10 M0 46 q-8 4 -12 10 M0 46 q8 4 12 10" stroke="#8a6438" stroke-width="3" fill="none" stroke-linecap="round"/>
-    <path d="M-30 -30 q6 -6 14 -4" stroke="#fff" stroke-width="4" fill="none" opacity="0.5" stroke-linecap="round"/>`;
+  // un cristall facetat que sura (no cal que siga un cor): dins, la Terra, que gira a poc a poc; davall, les arrels que la sostenen
+  return `<circle r="56" fill="#7fffd0" opacity="0.1"/><circle r="44" fill="#7fffd0" opacity="0.12" class="sh-heart-glow"/>
+    <g class="sh-heart-float"><path d="M0 -50 L30 -22 L30 18 L0 46 L-30 18 L-30 -22 Z" fill="#5ad8ff" fill-opacity="0.3" stroke="#2a9ad8" stroke-width="3"/>
+    <clipPath id="sh-heart-clip"><circle r="21"/></clipPath><circle r="21" fill="#2a7ad8"/><g clip-path="url(#sh-heart-clip)"><g class="sh-heart-land"><path d="M-30 -8 q8 -10 18 -4 q-2 10 -14 12 Z M-2 -14 q12 -4 16 6 q-6 10 -16 8 Z M2 8 q8 -2 12 4 q-6 8 -12 6 Z M24 -6 q8 -6 14 0 q-4 10 -14 8 Z" fill="#3cc46a"/></g></g>
+    <ellipse cx="-7" cy="-8" rx="7" ry="4" fill="#fff" opacity="0.3"/>
+    <path d="M0 -50 L0 -22 M30 -22 L0 -22 L-30 -22 M0 -22 L-12 -2 M0 -22 L12 -2 M30 18 L0 46 M-30 18 L0 46" stroke="#2a9ad8" stroke-width="1.2" opacity="0.6" fill="none"/>
+    <path d="M-30 -22 L0 -50 L-12 -30 Z" fill="#fff" opacity="0.28"/></g>
+    <path d="M0 50 v6 M0 54 q-8 2 -14 8 M0 54 q8 2 14 8 M-6 56 q-2 4 -8 6" stroke="#8a6438" stroke-width="3" fill="none" stroke-linecap="round"/>`;
 }
 // Fitxa d'una planta de l'hivernacle (o d'una vitrina): nom, nom científic i unes quantes coses curioses
 const SHIP_PLANTS = {
@@ -102,33 +106,53 @@ function tdShipInfo(info) {
     <h3>${info.name}</h3><p class="sh-info-sci">${info.sci}</p><ul>${info.text.map(t => `<li>${t}</li>`).join("")}</ul></div>`;
   box.hidden = false;
 }
-// El grimori de la nau: totes les criatures de tots els mons, per assignatura (la Terra i l'Abisme). Les que no tens,
-// en ombra. En tocar-ne una, la seua fitxa
-let tdShipBookTab = null;
-function tdShipBook(subj = tdShipBookTab, show = null) {
-  const subs = Object.keys(TD_SUBJECTS);
-  subj = subs.includes(subj) ? subj : subs[0]; tdShipBookTab = subj;
-  const order = ["comu", "rar", "epic", "llegendari", "mitic", "mh"];
-  const all = Object.keys(TD_DEFENDERS).filter(id => TD_DEFENDERS[id].subj === subj && !TD_MERGED[id] && TD_ART[id]).sort((a, b) => order.indexOf(TD_DEFENDERS[a].rar) - order.indexOf(TD_DEFENDERS[b].rar));
-  const place = id => TD_MODE_BASE[TD_DEFENDERS[id].mode] ? "abisme" : "terra";
-  const card = id => { const d = TD_DEFENDERS[id], o = !!td.owned[id], r = TD_RARITIES[d.rar];
-    return `<button class="shb-card${o ? "" : " off"}" data-shbook="${id}" style="--rc:${r.color}" title="${o ? d.name : "???"}">${tdCreatureSvg(id)}<span>${o ? d.name : "???"}</span><small>${r.name}</small></button>`; };
-  const sec = (pl, label) => { const ids = all.filter(id => place(id) === pl); if (!ids.length) return "";
-    return `<h4 class="shb-sec">${label} <span class="muted">${ids.filter(id => td.owned[id]).length} / ${ids.length}</span></h4><div class="shb-grid">${ids.map(card).join("")}</div>`; };
-  let detail = "";
-  if (show && TD_DEFENDERS[show]) { const d = TD_DEFENDERS[show], o = !!td.owned[show], r = TD_RARITIES[d.rar];
-    detail = `<div class="shb-detail"><div class="shb-art${o ? "" : " off"}">${tdCreatureSvg(show)}</div><div><h3>${o ? d.name : "???"}</h3><p style="color:${r.color};font-weight:800;margin:0">${r.name} · ${TD_SUBJECTS[d.subj].name}</p>
-      <p>${o ? d.desc : "Encara no l'has trobada."}</p><button class="small secondary" data-shbook="">↩ Tornar</button></div></div>`; }
+// El grimori de la nau: el mateix llibre que el de cada sala, però amb totes les criatures de qui juga (les de la Terra i
+// les de l'Abisme), per camps. Només de lectura. Les Matrícules, amb la forma de la Terra (i, si ja s'ha imbuït, també
+// l'abissal). Les fusionades, com a desbloquejades
+let tdShipBk = { tab: null, page: 0 };
+const tdShipFields = () => { const room = tdA2Room();
+  return Object.keys(TD_SUBJECTS).filter(s => Object.keys(TD_DEFENDERS).some(id => TD_DEFENDERS[id].subj === s && tdBase(tdModeOf(id)) === room)); };
+const tdShipPlace = id => TD_MODE_BASE[tdModeOf(id)] ? 1 : 0; // 0 la Terra, 1 l'Abisme
+function tdShipBookList(tab) {
+  const room = tdA2Room();
+  return Object.keys(TD_DEFENDERS).filter(id => TD_DEFENDERS[id].subj === tab && tdBase(tdModeOf(id)) === room && TD_ART[id] && !TD_MERGED[id])
+    .sort((a, b) => tdShipPlace(a) - tdShipPlace(b) || TD_RAR_ORDER.indexOf(TD_DEFENDERS[a].rar) - TD_RAR_ORDER.indexOf(TD_DEFENDERS[b].rar));
+}
+function tdShipBook(tab = tdShipBk.tab, page = tdShipBk.page) {
+  const keep = tdRoom; tdRoom = tdA2Room(); tdMhApply(); // (les Matrícules, amb la forma de la Terra)
+  const tabs = tdShipFields(); tab = tabs.includes(tab) ? tab : tabs[0];
+  const list = ["index", ...tdShipBookList(tab)];
+  page = Math.max(0, Math.min(page, list.length - 1)); tdShipBk = { tab, page };
+  const id = list[page], f = TD_SUBJECTS[tab], planet = ["🌍 La Terra", tdA2Abyss() === "abf" ? "🌊 L'Abisme · Cúpula de kelp" : "🌊 L'Abisme · Estació del Silenci"];
+  let left, right;
+  if (id === "index") {
+    const ids = list.slice(1), have = k => ids.filter(i => tdShipPlace(i) === k), row = i => { const d = TD_DEFENDERS[i], o = tdKnown(i), rr = TD_RARITIES[d.rar];
+      return `<li><button class="tdbook-idx${o ? "" : " unknown"}" data-shgoto="${list.indexOf(i)}" style="--rc:${rr.color}"><span class="tdbook-idx-name">${o ? d.name : "???"}</span><span class="tdbook-idx-rar">${rr.name}</span>
+        <span class="tdbook-idx-dots"></span><span class="tdbook-idx-pg">${list.indexOf(i) + 1}</span></button></li>`; };
+    left = `<div class="tdbook-intro"><div class="tdbook-intro-icon">${f.icon}</div><h3 class="tdbook-name">${f.name}</h3>
+      <p class="tdbook-text">${TD_FIELD_INTRO[tab] || ""}</p><p class="tdbook-text muted">El grimori de la nau: totes les criatures d'este camp, de tots els planetes on has estat.</p>
+      ${[0, 1].map(k => have(k).length ? `<p class="tdbook-intro-count">${planet[k]}: <strong>${have(k).filter(tdKnown).length}</strong> de <strong>${have(k).length}</strong></p>` : "").join("")}</div>`;
+    right = `<h3 class="tdbook-name">Índex</h3>${[0, 1].map(k => have(k).length ? `<h4 class="tdbook-idx-sec">${planet[k]}</h4><ol class="tdbook-index">${have(k).map(row).join("")}</ol>` : "").join("")}`;
+  } else if (!tdKnown(id)) {
+    const r = TD_RARITIES[TD_DEFENDERS[id].rar];
+    left = `<div class="tdbook-art locked" style="--rc:${r.color}"><span class="tdbook-q">?</span></div><h3 class="tdbook-name">???</h3><div class="tdbook-rar" style="color:${r.color}">${r.name}</div>`;
+    right = `<p class="tdbook-text">Encara no l'has trobada.</p><p class="tdbook-text muted">${planet[tdShipPlace(id)]}.</p>`;
+  } else {
+    const ab = TD_DEFENDERS[id].rar === "mh" && tdA2Carry(tdModeOf(id)) === id && td.a2?.imbued?.[tdA2Abyss()] && typeof tdFormSvg === "function";
+    [left, right] = tdReadPages(id, { where: planet[tdShipPlace(id)], extra: ab ? `<div class="tdbook-abform" title="${TD_MH_ABYSS[id]?.name || ""}: la forma abissal">${tdFormSvg(id, 4)}<span>Forma abissal</span></div>` : "" });
+  }
+  tdRoom = keep; tdMhApply();
   const box = $("ship-info");
-  box.innerHTML = `<div class="td-card sh-info-card shb" role="dialog" aria-label="Grimori de la nau"><button class="small secondary hub-card-close" data-shipinfo="close" aria-label="Tancar">✕</button>
-    <h3>📖 Grimori de la nau</h3><p class="muted shb-sub">Totes les criatures de tots els mons, per assignatura.</p>
-    <div class="shb-tabs">${subs.map(s => `<button class="tdbook-filter${s === subj ? " on" : ""}" data-shtab="${s}">${TD_SUBJECTS[s].icon} ${TD_SUBJECTS[s].short}</button>`).join("")}</div>
-    <div class="shb-body">${detail || sec("terra", "🌍 La Terra") + sec("abisme", "🌊 L'Abisme")}</div></div>`;
+  box.innerHTML = `<div class="sh-book" role="dialog" aria-label="Grimori de la nau"><button class="small secondary hub-card-close" data-shipinfo="close" aria-label="Tancar">✕</button>
+    <div class="tdbook theme-${tab}"><div class="tdbook-tabs">${tabs.map(t => `<button class="tdbook-tab tab-${t}${t === tab ? " on" : ""}" data-shtab="${t}">${TD_SUBJECTS[t].icon} ${TD_SUBJECTS[t].short}</button>`).join("")}</div>
+    <div class="tdbook-spread"><div class="tdbook-page left">${left}</div><div class="tdbook-spine"></div><div class="tdbook-page right">${right}</div></div>
+    <div class="tdbook-nav">${page > 0 ? `<button class="secondary small tdbook-toindex" data-shgoto="0">☰ Índex</button>` : ""}<button class="tdbook-turn prev" data-shgoto="${page - 1}" ${page === 0 ? "disabled" : ""} aria-label="Pàgina anterior">◀</button>
+      <span class="tdbook-num">${page + 1} / ${list.length}</span><button class="tdbook-turn next" data-shgoto="${page + 1}" ${page >= list.length - 1 ? "disabled" : ""} aria-label="Pàgina següent">▶</button></div></div></div>`;
   box.hidden = false;
 }
 function initTdShip() {
-  $("ship-info").addEventListener("click", ev => { const t = ev.target.closest("[data-shtab]"), c = ev.target.closest("[data-shbook]");
-    if (t) tdShipBook(t.dataset.shtab); else if (c) tdShipBook(tdShipBookTab, c.dataset.shbook || null); });
+  $("ship-info").addEventListener("click", ev => { const t = ev.target.closest("[data-shtab]"), g = ev.target.closest("[data-shgoto]");
+    if (t) tdShipBook(t.dataset.shtab, 0); else if (g && !g.disabled) tdShipBook(tdShipBk.tab, +g.dataset.shgoto); });
   $("ship-info").addEventListener("click", ev => { if (ev.target === ev.currentTarget || ev.target.closest('[data-shipinfo="close"]')) $("ship-info").hidden = true; });
   const act = ev => { const s = ev.target.closest("[data-shipspot]"); if (s) tdShipSpot(s.dataset.shipspot); };
   $("ship").addEventListener("click", act);

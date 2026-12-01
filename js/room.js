@@ -14,7 +14,7 @@ function openRoom() {
   if (hubOpen()) closeHub();
   $("room").hidden = false;
   document.body.classList.add("room-open");
-  setPlace("room");
+  setPlace("room"); if (typeof tdOnEarth !== "undefined") tdOnEarth = true; // (de l'habitació, les sales tornen ací)
   renderRoom();
   // la finestra només es pot tocar quan ja es pot viatjar (abans, cap pista)
   const sp = tdA2Open();

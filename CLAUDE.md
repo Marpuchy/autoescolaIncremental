@@ -71,7 +71,7 @@ HTML + CSS + JavaScript sin dependencias ni compilación. Scripts clásicos que 
   detalle está en **`docs/estudi.md`: leerlo entero antes de tocar `js/td/`** y actualizarlo con cada cambio. Lo que no se
   puede romper nunca:
   - Partida aparte (`TD_SAVE_KEY`); no cambiar claves de campos (`alg`, `mnt`…), ids de criaturas, artefactos ni mundos.
-    Las criaturas retiradas van a `TD_MERGED`; las fusionadas desaparecen y sus copias se vuelven puntos (`tdCopiesToPoints`).
+    Las criaturas retiradas van a `TD_MERGED`; las fusionadas desaparecen del equipo y sus copias se vuelven puntos (`tdCopiesToPoints`), pero en el grimorio salen como desbloqueadas (`tdKnown`).
   - Reglas del usuario: los pergamins **solo** salen de estudiar (nunca del combate); el mítico solo con un 8+ en el final;
     en combate se gana maná y saber; cada sala (Informàtica de Marc, Forestal de Alba) tiene sus campos, equipo, mundos,
     artefactos y millores.

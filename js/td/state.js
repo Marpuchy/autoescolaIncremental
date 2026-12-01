@@ -409,6 +409,7 @@ const tdCanBuyCopy = id => TD_DEFENDERS[id].rar !== "mh" && (TD_DEFENDERS[id].ra
 // La criatura de Matrícula d'Honor en què s'ha convertit una altra (si la tens): les còpies d'esta van a aquella
 let tdForgePoints = 0; // punts que ha donat l'última fusió (per a dir-ho a la cerimònia)
 const tdForgedInto = id => Object.keys(TD_FORGE).find(k => td.owned[k] && (TD_FORGE[k].from?.includes(id) || TD_FORGE[k].evolve === id)) || null;
+const tdKnown = id => !!td.owned[id] || !!tdForgedInto(id); // (al grimori, les fusionades ixen com a desbloquejades)
 const tdForgeParts = k => TD_FORGE[k].from || [TD_FORGE[k].evolve];
 // Es pot fer si tens la recepta o la pedra (onada 100 del món) i totes les criatures que demana
 const tdCanForge = k => td.forge.includes(k) && !td.owned[k] && tdForgeParts(k).every(id => td.owned[id]);

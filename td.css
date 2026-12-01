@@ -2156,3 +2156,18 @@ body.tdb-away .tdb-slide, body.tdb-away .tdb-wind, body.tdb-away .tdb-grass { an
 .tdb-burst .bz-egg { animation: bz-egg 1.2s ease-out forwards; }
 @keyframes bz-egg { from { transform: translate(0, 0) scale(0.4); opacity: 1; } to { transform: translate(var(--dx), var(--dy)) scale(1); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .tdc-escullera .reef-fish, .tdc-barrera .reef-fish, .tdc-barrera .fan, .tdc-barrera .anemone, .tdc-barrera .eggs circle { animation: none; } }
+.sh-top-btns { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+/* grimori de la nau: el mateix llibre que el de les sales */
+#ship-info:has(.sh-book) { background: rgba(5, 7, 12, 0.88); }
+.sh-book { position: relative; width: min(1500px, 97vw); max-height: 94vh; overflow-y: auto; padding: 30px 8px 8px; }
+.sh-book .hub-card-close { position: absolute; top: 0; right: 4px; z-index: 2; }
+.tdbook-where { font-size: 0.8rem; font-weight: 700; opacity: 0.85; }
+.tdbook-fused { font-size: 0.8rem; font-weight: 800; color: var(--accent); }
+.tdbook-idx-sec { margin: 8px 0 2px; font-size: 0.9rem; color: var(--accent); width: 100%; }
+.tdbook-abform { display: flex; align-items: center; gap: 6px; font-size: 0.75rem; font-weight: 800; color: #b07aff; }
+.tdbook-abform svg { width: 54px; height: 54px; filter: drop-shadow(0 0 6px #7a3aff); }
+.sh-heart-float { animation: heart-float 4s ease-in-out infinite alternate; }
+@keyframes heart-float { to { translate: 0 -5px; } }
+.sh-heart-land { animation: heart-land 12s linear infinite; }
+@keyframes heart-land { from { translate: -20px 0; } to { translate: 20px 0; } }
+@media (prefers-reduced-motion: reduce) { .sh-heart-float, .sh-heart-land { animation: none; } }

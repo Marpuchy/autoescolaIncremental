@@ -55,10 +55,18 @@ const tdA2Abyss = () => tdA2Room() === "forestal" ? "abf" : "abi"; // la sala de
 const tdA2Home = () => tdA2Open() && !!td.a2.arrived[tdA2Room()]; // ja vivim a la nau
 
 // Tornar «a casa» des d'una sala d'estudi o del mapa: a la nau si s'hi viu (o si s'hi ha entrat), si no a l'habitació
-let tdFromShip = false;
+let tdFromShip = false, tdOnEarth = false; // (tdOnEarth: has tornat a la Terra des de la nau; d'ací, a l'habitació)
 function tdGoHome() {
-  if (tdFromShip || tdA2Home()) tdOpenShip(typeof tdShipRoom !== "undefined" ? tdShipRoom : "control");
+  if (tdFromShip || (tdA2Home() && !tdOnEarth)) tdOpenShip(typeof tdShipRoom !== "undefined" ? tdShipRoom : "control");
   else openRoom();
+}
+
+// Tornar a la Terra des de la nau o del mapa: a l'habitació (el PC i la motxilla porten a les sales de la Terra)
+function tdGoEarth() {
+  $("space").hidden = true; document.body.classList.remove("space-open"); cancelAnimationFrame(tdSpaceRaf);
+  if (typeof tdCloseShip === "function") tdCloseShip(false);
+  if (td.a2) { td.a2.last = "terra"; tdSave(); }
+  tdFromShip = false; openRoom();
 }
 
 // Planetes, de dins cap a fora. lore: el que diu el diari de bord de la nau
@@ -127,7 +135,7 @@ function tdRenderSpace() {
   const orbits = tdPlanetsShown().map(p => `<ellipse cx="800" cy="450" rx="${p.orbit}" ry="${(p.orbit * p.tilt).toFixed(1)}" transform="rotate(${p.rot} 800 450)" fill="none" stroke="${p.id === tdSpaceSel ? "#f2c200" : "#6b7480"}" stroke-width="${p.id === tdSpaceSel ? 2 : 1}" stroke-dasharray="${p.look === "unknown" ? "4 8" : "none"}" opacity="0.5"/>`).join("");
   const planets = tdPlanetsShown().map(p => `<g id="tdsp-${p.id}" class="tdsp-planet${p.id === tdSpaceSel ? " sel" : ""}" data-planet="${p.id}" tabindex="0" role="button" aria-label="${p.name}">
       ${tdPlanetSvg(p.look, p.id === "terra" ? 30 : p.id === "abisme" ? 38 : 26)}<circle r="48" fill="transparent"/></g>`).join("");
-  $("space").innerHTML = `<div class="hub-top tdsp-top"><h2>🪐 El sistema solar</h2><button class="small secondary" data-space="close">↩ Tornar ${tdA2Home() ? "a la nau" : "a l'habitació"}</button></div>
+  $("space").innerHTML = `<div class="hub-top tdsp-top"><h2>🪐 El sistema solar</h2><button class="small secondary" data-space="close">↩ Tornar ${tdA2Home() && !tdOnEarth ? "a la nau" : "a l'habitació"}</button></div>
     <div class="tdsp-body"><svg class="tdsp-map" viewBox="150 110 1300 680" preserveAspectRatio="xMidYMid meet" aria-label="Mapa del sistema solar">
       <defs><radialGradient id="tdsp-sun"><stop offset="0" stop-color="#fff6c8"/><stop offset="0.4" stop-color="#ffd23f"/><stop offset="1" stop-color="#ff8a1f" stop-opacity="0"/></radialGradient></defs>
       <rect width="1600" height="900" fill="#070912"/>${stars}${orbits}<circle class="tdsp-sun" cx="800" cy="450" r="90" fill="url(#tdsp-sun)"/><circle cx="800" cy="450" r="40" fill="#ffe27a"/>${planets}${tdShipIcon()}</svg>
@@ -145,7 +153,7 @@ function tdSpaceCard() {
         ${mine.length ? `<div class="tdsp-mh">${mine.map(id => `<button class="tdsp-mh-pick${tdSpacePick === id ? " sel" : ""}" data-space="pick" data-id="${id}" aria-pressed="${tdSpacePick === id}" title="Així serà quan s'haja adaptat a l'Abisme">${tdFormSvg(id, 3)}<span>${TD_DEFENDERS[id].name}</span></button>`).join("")}</div>
           <button data-space="go" ${tdSpacePick ? "" : "disabled"}>🚀 Eixir de la Terra${tdSpacePick ? ` amb ${TD_DEFENDERS[tdSpacePick].name}` : ""}</button>`
           : `<p class="muted">Encara no tens cap Matrícula d'Honor d'aquesta sala.</p>`}`;
-    } else act = `<p>🎓 T'has endut <strong>${TD_DEFENDERS[carry].name}</strong>.</p>`;
+    } else act = `<p>🎓 T'has endut <strong>${TD_DEFENDERS[carry].name}</strong>.</p><button class="secondary" data-space="earth">🌍 Tornar a la Terra</button>`;
     act = `<p>💚 Els savis de la Terra t'han confiat <strong>el Cor de la Terra</strong>: està a la seua vitrina, a la sala de trofeus de la nau.</p>` + act;
   } else if (p.id === "abisme") {
     act = carry ? `<p>🎓 T'acompanya <strong>${TD_DEFENDERS[carry].name}</strong>, ferida per l'Oblit.</p><button data-space="enter">🌊 Baixar a l'Abisme</button>`
@@ -171,6 +179,7 @@ function initTdSpace() {
     if (b.dataset.planet) { tdSpaceSel = b.dataset.planet; tdSpacePick = null; tdRenderSpace(); return; }
     const act = b.dataset.space;
     if (act === "close") tdCloseSpace();
+    else if (act === "earth") tdGoEarth();
     else if (act === "pick") { tdSpacePick = b.dataset.id; $("space").querySelector(".tdsp-card").innerHTML = tdSpaceCard(); }
     else if (act === "go" && tdSpacePick) {
       const room = tdA2Room();

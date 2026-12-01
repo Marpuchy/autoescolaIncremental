@@ -599,7 +599,7 @@ function tdBookList(kind, tab) {
   // (només les de la sala on s'està: a l'Abisme, les seues i la Matrícula que t'has endut, ferida)
   const here = id => tdModeOf(id) === tdRoom || (!!TD_MODE_BASE[tdRoom] && typeof tdA2Carry === "function" && (id === tdA2Carry(tdBase(tdRoom))
     || (!cloudProd() && TD_DEFENDERS[id].rar === "mh" && tdModeOf(id) === tdBase(tdRoom)))); // (en proves, totes les Matrícules de la sala)
-  return Object.keys(TD_DEFENDERS).filter(id => TD_DEFENDERS[id].subj === tab && !tdForgedInto(id) && here(id)).sort((a, b) => TD_RAR_ORDER.indexOf(TD_DEFENDERS[a].rar) - TD_RAR_ORDER.indexOf(TD_DEFENDERS[b].rar));
+  return Object.keys(TD_DEFENDERS).filter(id => TD_DEFENDERS[id].subj === tab && here(id)).sort((a, b) => TD_RAR_ORDER.indexOf(TD_DEFENDERS[a].rar) - TD_RAR_ORDER.indexOf(TD_DEFENDERS[b].rar));
 }
 function tdBookHtml(kind) {
   const tabs = kind === "bestiary" ? [] : [...tdFields().map(s => [s, `${TD_SUBJECTS[s].icon} ${TD_SUBJECTS[s].short}`]), ["team", "⚔️ Equip"]];
@@ -636,9 +636,9 @@ const TD_FIELD_INTRO = {
   cns: "Criatures de la conservació del medi: glans, fongs, passos de fauna i flora protegida. Cuiden el camí i fan créixer coses on passen les distraccions.",
 };
 function tdIndexPages(tab, list) {
-  const f = TD_SUBJECTS[tab], have = list.filter(id => td.owned[id]).length;
+  const f = TD_SUBJECTS[tab], have = list.filter(tdKnown).length;
   const row = (id, i) => {
-    const d = TD_DEFENDERS[id], o = td.owned[id];
+    const d = TD_DEFENDERS[id], o = tdKnown(id);
     const rr = tdShownRar(id);
     return `<li><button class="tdbook-idx${o ? "" : " unknown"}${o && !td.seen?.[id] ? " td-news" : ""}" data-goto="${i + 1}" style="--rc:${rr.color}">
       <span class="tdbook-idx-name">${o ? d.name : "???"}</span><span class="tdbook-idx-rar">${rr.name}</span>
@@ -672,6 +672,7 @@ function tdShownRar(id) {
 function tdCreaturePages(id) {
   if (td.owned[id] && !td.seen?.[id] && !tdViewingOf) { (td.seen ||= {})[id] = 1; tdSave(); } // ja l'has vista
   const d = TD_DEFENDERS[id], o = td.owned[id], r = tdShownRar(id);
+  if (!o && tdForgedInto(id)) return tdReadPages(id); // fusionada en una Matrícula: es pot llegir, però ja no es fa servir
   if (!o) return [`<div class="tdbook-art locked" style="--rc:${r.color}"><span class="tdbook-q">?</span></div><h3 class="tdbook-name">???</h3><div class="tdbook-rar" style="color:${r.color}">${r.name}</div>`,
     `<p class="tdbook-text">${d.rar === "mh" ? "Encara no la tens." : tdForgedInto(id) ? `L'has convertida en ${TD_DEFENDERS[tdForgedInto(id)].name}: les còpies que en traus van a ella.` : "Encara no has invocat aquesta criatura."}</p><p class="tdbook-text muted">${d.rar === "mh" ? `Matrícula d'Honor: ${tdForgeHow(id)} (altar → Fusió).` : d.rar === "mitic" ? `És raríssima a l'altar; segura traent un ${TD_MYTHIC_GRADE} o més a l'examen final d'una assignatura de ${TD_SUBJECTS[d.subj].name} (${TD_SUBJECTS[d.subj].classes.join(", ")}).` : `Pot eixir a l'altar, amb pergamins de ${TD_SUBJECTS[d.subj].name}.`}</p>`];
   const st = tdStats(id), next = tdNextStar(id), cap = tdLevelCap(id);
@@ -699,6 +700,22 @@ function tdCreaturePages(id) {
      <div class="tdbook-btns">${lvlBtn}
        <button class="secondary" data-team="${id}" title="${td.team.includes(id) ? "Traure de l'equip" : "Posar a l'equip"}">${td.team.includes(id) ? "➖" : "➕"}<span class="lbl"> Equip</span></button>
        <button class="secondary tdbook-fav${td.favs.includes(id) ? " on" : ""}" data-fav="${id}" aria-pressed="${td.favs.includes(id)}" title="Preferida: ix primer a la llista de l'equip">${td.favs.includes(id) ? "★" : "☆"}<span class="lbl"> Preferida</span></button></div>`];
+}
+// Pàgines només de lectura (les criatures fusionades i el grimori de la nau): dibuix, combat de demostració, què fa i
+// les dades. extra: més coses davall del nom (p. ex. la forma abissal d'una Matrícula)
+function tdReadPages(id, { where = "", extra = "" } = {}) {
+  const d = TD_DEFENDERS[id], o = td.owned[id], r = tdShownRar(id), into = !o && tdForgedInto(id);
+  const st = o ? tdStats(id) : null;
+  return [`<div class="tdbook-creature"><div class="tdbook-head">
+      <div class="tdbook-art rar-${d.rar}${r.wound != null ? ` wounded ph${r.wound}` : ""}" style="${r.wound != null ? `--rc:${r.color}` : ""}">${tdCreatureSvg(id)}</div>
+      <div class="tdbook-id"><h3 class="tdbook-name">${d.name}</h3><div class="tdbook-rar" style="color:${r.color}">${r.name}</div>
+        ${st ? `<div class="tdbook-stars">${tdStarStr(st.stars)}</div>` : ""}${where ? `<div class="tdbook-where">${where}</div>` : ""}
+        ${into ? `<div class="tdbook-fused">🎓 Fusionada en ${TD_DEFENDERS[into].name}</div>` : ""}${extra}</div></div>
+      <iframe class="tdbook-arena" src="tddemo.html?d=${id}${r.wound != null ? `&w=${r.wound}` : ""}" title="Demostració: ${d.name} en combat" tabindex="-1" loading="lazy"></iframe></div>`,
+    `<p class="tdbook-text">${d.desc}</p>${into ? `<p class="tdbook-text muted">La vas fusionar per a fer ${TD_DEFENDERS[into].name}: ja no es pot portar a l'equip, però ací es queda escrita.</p>` : ""}
+     <table class="tdbook-stats">${st ? `<tr><th>Nivell</th><td>${o.level}</td></tr>` : ""}<tr><th>Dany</th><td>${st ? tdDmgText(id, st.dmg) : d.dmg}</td></tr>
+       <tr><th>Velocitat</th><td>${(st ? st.rate : d.rate).toFixed(2)} / s</td></tr><tr><th>Abast</th><td>${Math.round(st ? st.range : d.range)}</td></tr>
+       <tr><th>Cost</th><td>🔮 ${d.cost}</td></tr><tr><th>Element</th><td>${tdElemTag(d.el, d.el2)}</td></tr></table>`];
 }
 // Índex del bestiari: introducció a l'esquerra i, a la dreta, les distraccions (les que no has vist, amb interrogants)
 function tdBeastIndexPages(list) {

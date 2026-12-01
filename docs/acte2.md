@@ -315,15 +315,23 @@ Per ordre, una part acabada abans de començar la següent, carregant la skill q
 
 
 ## La nau (sales)
-- **Control**: finestral, consola, cadira, la gata (`cat`) i l'escotilla a la paret dreta (`exit` → mapa).
+- **Control**: finestral, consola, cadira, la gata (`cat`) i l'escotilla, gran i centrada a la paret dreta (`exit` → mapa).
+- **🌍 Tornar a la Terra** (`tdGoEarth`, botó de dalt de la nau i a la fitxa de la Terra del mapa): a l'habitació, amb
+  `td.a2.last = "terra"`. `tdOnEarth` (es posa en obrir l'habitació, es lleva en obrir la nau) fa que l'eixida de les sales
+  d'estudi torne a l'habitació i no a la nau.
 - **Servidors** (abans sala d'estar; `estar` es redirigix a `servidors`): armaris de servidors, la taula amb els
   ordinadors (`pc` → Informàtica) i el grimori.
 - **Hivernacle**: plantes, el tanc de kelp, la motxilla amb molsa (`bag` → Forestal) i el grimori.
 - **Trofeus**: les vitrines dels Cors.
 - L'ordinador i la motxilla porten a la sala de l'**últim planeta** on has estat (`td.a2.last`, «terra»/«abisme»; es
   posa en entrar a una sala d'estudi, `tdA2Last`).
-- **Grimori de la nau** (`tdShipBook`): totes les criatures de tots els mons, per assignatura i planeta (la Terra /
-  l'Abisme); les que no tens, en ombra. Fitxa en tocar-ne una.
+- **Grimori de la nau** (`tdShipBook`): el mateix llibre que el de les sales (marcapàgines per camp, índex, una criatura
+  per doble pàgina amb el combat de demostració), però només de lectura i només amb els camps de qui juga
+  (`tdShipFields`), amb les criatures de la Terra i de l'Abisme (índex en dues seccions). Les Matrícules, amb la forma
+  de la Terra; si la que t'has endut ja està imbuïda, també la forma abissal (`.tdbook-abform`).
+- Als grimoris, les criatures **fusionades** en una Matrícula (o evolucionades) ixen com a desbloquejades (`tdKnown`), amb
+  una pàgina només de lectura (`tdReadPages`) que diu en què s'han fusionat.
+- **El Cor de la Terra** (vitrina de trofeus, `tdHeartSvg`): un cristall facetat que sura, amb la Terra dins.
 - Fora de la Terra (la nau i el mapa) l'autoescola no corre en segon pla (`main.js`, com a l'habitació i al joc d'estudi).
 - **Com s'arriba a la nau** en acabar el món 6: a la sala d'estudi de la Terra, la porta d'eixida brilla (`tdNewsFor("exit")`)
   i, a l'habitació, per la finestra es veu la nau aparcada fora (`roomShip`) i la finestra brilla fins que eixes de la Terra.

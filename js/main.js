@@ -95,7 +95,7 @@ function restorePlace(place) {
   // les sales d'estudi (també les de l'Abisme), la nau i el mapa de l'espai (acte 2) només si l'acte 2 continua obert
   else if (place?.startsWith("td-")) { const [room, from] = place.slice(3).split("@");
     if (!TD_ROOMS[room] || (TD_MODE_BASE[room] || from === "nau") && !tdA2Open()) return;
-    tdFromShip = from === "nau"; tdOpenLobby(room); }
+    tdFromShip = from === "nau"; tdOnEarth = !tdFromShip; tdOpenLobby(room); }
   else if (place?.startsWith("nau:") && tdA2Open()) { closeRoom(); tdOpenShip(place.slice(4)); }
   else if (place === "espai" && tdA2Open()) tdOpenSpace();
 }

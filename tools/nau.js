@@ -169,7 +169,7 @@ room("control", "Sala de control", C.control, (add) => {
   c += quad(face(k, "front"), 0.05, 0.25, 0.95, 0.3, `fill="#2b313b"`);
   add(c);
   // l'escotilla, a la paret dreta (al fons)
-  hatch(add, "r", 2.3, 1.05, 0.62);
+  hatch(add, "r", 1.4, 1.1, 0.82); // centrada a la paret dreta, enfront de la porta, i ben gran
   // cadira del capità, d'esquena, davant de la consola
   const cz = 2.3, cx = 0.1;
   let ch = shadow({ x0: cx - 0.3, x1: cx + 0.3, z0: cz - 0.3, z1: cz + 0.3 }, 0.02, 0.25);
