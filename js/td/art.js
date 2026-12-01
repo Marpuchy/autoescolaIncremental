@@ -1968,3 +1968,38 @@ function spForm(p) {
     proj: spHead(p, cA), projR: spHead(p, cB), throw: p >= 2 ? { l: [22, 32], r: [104, 58] } : { l: [22, 32] } };
 }
 TD_MH_FORMS.spaghetti = [0, 1, 2, 3, 4].map(spForm);
+
+// La cerimònia d'imbuir (tdA2Imbue): entre la gemma que cau i la forma abissal que apareix, cada arma té el seu efecte,
+// fet amb les seues coses (coordenades del dibuix, 0–120). Les animacions, a td.css (.ifx-<id>)
+const ifxArc = (n, f) => Array.from({ length: n }, (_, i) => f(i, i / n * Math.PI * 2)).join("");
+const TD_IMBUE_FX = {
+  // el qubit: dues òrbites que giren de pressa al voltant de la gemma i llamps lila
+  quantic: `<g class="ifx-a"><ellipse cx="60" cy="62" rx="50" ry="16" fill="none" stroke="#a98bff" stroke-width="3" stroke-dasharray="8 6"/></g><g class="ifx-b"><ellipse cx="60" cy="62" rx="16" ry="50" fill="none" stroke="#5ff0ff" stroke-width="3" stroke-dasharray="8 6"/></g>
+    <g class="ifx-c">${tube("M60 62 L30 30 L40 34 L18 10 M60 62 L96 26 L86 32 L108 6 M60 62 L92 98 L82 94 L104 114", "#a98bff", 2)}</g>`,
+  // la cinta s'enrotlla en espiral des de fora fins a la gemma, amb 0 i 1
+  turing: `<path class="ifx-draw" pathLength="100" d="M110 62 C110 20 20 14 14 60 C10 98 92 106 96 64 C100 32 36 30 34 60 C32 84 80 86 80 62 C80 46 50 46 52 62 C54 72 66 70 64 62" fill="none" stroke="#a98bff" stroke-width="4" stroke-linecap="round"/>
+    ${[[110, 50, "0"], [20, 30, "1"], [92, 98, "0"], [38, 40, "1"], [78, 74, "1"]].map(([x, y, t], i) => `<text class="ifx-pop" style="animation-delay:${1.5 + i * 0.12}s" x="${x}" y="${y}" font-size="12" font-weight="900" fill="#5ff0ff" font-family="ui-monospace, monospace">${t}</text>`).join("")}`,
+  // les dues valves es tanquen damunt de la gemma (que fa de perla)
+  matriu: `<g class="ifx-l">${tube("M58 18 C18 30 18 94 58 106", "#a98bff", 5)}</g><g class="ifx-r">${tube("M62 18 C102 30 102 94 62 106", "#a98bff", 5)}</g><circle class="ifx-pearl" cx="60" cy="62" r="10" fill="#eafdff"/>`,
+  // ulls de bou un dins de l'altre que s'acosten fins a la gemma
+  vm: ifxArc(4, i => `<rect class="ifx-zoom" style="animation-delay:${1.4 + i * 0.18}s" x="${60 - 46}" y="${62 - 46}" width="92" height="92" rx="46" fill="none" stroke="${i % 2 ? "#5ff0ff" : "#a98bff"}" stroke-width="4"/>`),
+  // de la gemma ixen les punxes de l'eriçó i la Σ
+  sumatori: ifxArc(24, (i, a) => `<path class="ifx-spine" style="animation-delay:${1.5 + (i % 6) * 0.04}s" d="M${(60 + Math.cos(a) * 12).toFixed(1)} ${(62 + Math.sin(a) * 12).toFixed(1)} L${(60 + Math.cos(a) * 56).toFixed(1)} ${(62 + Math.sin(a) * 56).toFixed(1)}" stroke="${i % 2 ? "#5ff0ff" : "#a98bff"}" stroke-width="3" stroke-linecap="round"/>`)
+    + `<text class="ifx-pop" style="animation-delay:1.9s" x="60" y="74" text-anchor="middle" font-size="34" font-weight="900" fill="#5ff0ff">Σ</text>`,
+  // els fideus s'enrotllen a la gemma i en floreixen campanetes
+  spaghetti: `<path class="ifx-draw" pathLength="100" d="M10 20 C40 30 30 60 60 62 C90 64 80 96 110 104" fill="none" stroke="#a98bff" stroke-width="4"/><path class="ifx-draw" pathLength="100" d="M110 20 C80 34 92 60 60 62 C28 64 40 96 10 104" fill="none" stroke="#5ff0ff" stroke-width="3"/>
+    ${[[30, 40], [86, 38], [34, 88], [90, 86], [60, 30], [60, 96]].map(([x, y], i) => `<path class="ifx-pop" style="animation-delay:${1.9 + i * 0.08}s" d="M${x - 7} ${y + 3} C${x - 7} ${y - 7} ${x + 7} ${y - 7} ${x + 7} ${y + 3} Z" fill="#a98bff" opacity="0.8"/>`).join("")}`,
+  // la gemma puja a la cúpula i en baixa un feix de llum
+  dron: `<path class="ifx-beam" d="M48 40 L18 118 H102 L72 40 Z" fill="#5ff0ff" opacity="0.35"/><path class="ifx-draw" pathLength="100" d="M30 46 A30 28 0 0 1 90 46" fill="none" stroke="#a98bff" stroke-width="4"/>`,
+  // de la gemma creixen tiges de kelp amb vesícules que s'encenen
+  pimare: [24, 44, 60, 76, 96].map((x, i) => `<g class="ifx-grow" style="animation-delay:${1.4 + i * 0.07}s">${tube(`M${x} 112 C${x - 8} 90 ${x + 8} 70 ${x} ${40 - (i % 2) * 14}`, i % 2 ? "#a98bff" : "#7a4bff", 3)}<circle cx="${x}" cy="${60 - (i % 2) * 10}" r="4" fill="#5ff0ff"/></g>`).join(""),
+  // l'ós es fa bola (el «tun»), fa una volta i s'obri
+  os: `<g class="ifx-roll"><circle cx="60" cy="62" r="26" fill="#1c0e44" stroke="#b48cff" stroke-width="4"/>${[0, 1, 2, 3].map(i => `<path d="M${40 + i * 11} 44 Q${38 + i * 11} 62 ${40 + i * 11} 80" stroke="#5ff0ff" stroke-width="2" fill="none"/>`).join("")}</g>`,
+  // de la gemma ixen fils de micorriza que s'encenen
+  xarxa: ifxArc(10, (i, a) => `<path class="ifx-draw" style="animation-delay:${1.4 + (i % 5) * 0.06}s" pathLength="100" d="M60 62 Q${(60 + Math.cos(a + 0.5) * 30).toFixed(0)} ${(62 + Math.sin(a + 0.5) * 30).toFixed(0)} ${(60 + Math.cos(a) * 56).toFixed(0)} ${(62 + Math.sin(a) * 56).toFixed(0)}" fill="none" stroke="${i % 2 ? "#5ff0ff" : "#a98bff"}" stroke-width="2.4"/><circle class="ifx-pop" style="animation-delay:${1.9 + (i % 5) * 0.06}s" cx="${(60 + Math.cos(a) * 56).toFixed(0)}" cy="${(62 + Math.sin(a) * 56).toFixed(0)}" r="3.4" fill="#5ff0ff"/>`),
+  // l'ombra d'una manta passa per damunt de la gemma
+  aguila: `<g class="ifx-glide"><path d="M-40 62 C-20 50 0 20 20 14 C10 40 16 54 30 62 C16 70 10 84 20 110 C0 104 -20 74 -40 62 Z" fill="#2a1060" opacity="0.85" stroke="#a98bff" stroke-width="2.4"/><path d="M30 62 H70" stroke="#a98bff" stroke-width="2"/></g>`,
+  // la gemma cau dins de la xemeneia: fum negre que puja i esquerdes de lava
+  brigada: `${[0, 1, 2, 3, 4].map(i => `<circle class="ifx-smoke" style="animation-delay:${1.4 + i * 0.1}s" cx="${60 + (i % 2 ? 6 : -6)}" cy="62" r="${10 + i * 3}" fill="#08040e" stroke="#a98bff" stroke-width="1.6"/>`).join("")}
+    <g class="ifx-c">${tube("M60 70 L54 86 L60 98 L52 112 M60 70 L70 88 L64 104", "#5ff0ff", 2)}</g>`,
+};

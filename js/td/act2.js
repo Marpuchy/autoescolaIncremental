@@ -39,13 +39,13 @@ function tdA2Imbue(mode) {
   tdSave(); tdMhApply();
   const ov = document.createElement("div");
   ov.className = "td-imbue"; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-label", "La Gemma de l'Abisme");
-  ov.innerHTML = `<div class="tdim-stage"><div class="tdim-old">${tdFormSvg(id, 3)}</div><div class="tdim-new">${tdFormSvg(id, 4)}</div>
+  ov.innerHTML = `<div class="tdim-stage"><div class="tdim-old">${tdFormSvg(id, 3)}</div><svg class="tdim-fx ifx-${id}" viewBox="-6 -10 132 132" aria-hidden="true">${TD_IMBUE_FX[id] || ""}</svg><div class="tdim-new">${tdFormSvg(id, 4)}</div>
     <svg class="tdim-gem" viewBox="-20 -26 40 52" aria-hidden="true"><path d="M0 -24 L16 -6 L0 24 L-16 -6 Z" fill="#2a1060" stroke="#a98bff" stroke-width="2.4"/><path d="M-16 -6 H16 M0 -24 L-6 -6 L0 24 L6 -6 Z" fill="none" stroke="#5ff0ff" stroke-width="1.4"/><circle cx="-5" cy="-12" r="2.4" fill="#fff"/></svg>
     <div class="tdim-flash"></div></div>
     <h3 class="tdim-name">${TD_DEFENDERS[id].name}</h3><p class="tdim-text">La Gemma de l'Abisme s'ha fos amb l'arma: ja no és de la Terra, és de les fosses.</p>
     <button class="tdim-ok">Continuar</button>`;
   document.body.append(ov);
-  const close = () => { ov.remove(); tdRenderPanel?.(); tdRenderLobby?.(); };
+  const close = () => { ov.remove(); tdRenderLobby?.(); tdSpot("grimori"); tdBook = { tab: TD_DEFENDERS[id].subj, page: tdBookList("grimori", TD_DEFENDERS[id].subj).indexOf(id) + 1 }; tdRenderPanel(); };
   ov.querySelector(".tdim-ok").addEventListener("click", close);
   setTimeout(() => ov.querySelector(".tdim-ok")?.focus(), 2600);
 }

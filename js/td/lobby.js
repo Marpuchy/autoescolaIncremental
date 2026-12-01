@@ -24,7 +24,7 @@ function tdOpenLobby(room = tdRoom) {
   if (typeof roomOpen === "function" && roomOpen()) closeRoom();
   tdRoom = TD_ROOMS[room] ? room : "informatic";
   tdMhApply();
-  if (typeof tdA2Gem === "function" && tdA2Gem(tdRoom)) setTimeout(() => toast("💎 Tens la Gemma de l'Abisme: obri el grimori i imbueix la teua Matrícula"), 600);
+  if (typeof tdA2Gem === "function" && tdA2Gem(tdRoom)) setTimeout(() => toast("💎 Tens la Gemma de l'Abisme: porta-la a l'altar (Fusió) per a imbuir la teua Matrícula"), 600);
   setPlace("td-" + tdRoom + (tdFromShip ? "@nau" : "")); // (@nau: s'hi ha entrat des de la nau, i s'hi torna)
   const sb = document.querySelector('#td-lobby [data-td="student"]'); // icona de l'estudiant: ajolot (Marc) o granoteta (Alba)
   if (sb?.firstChild) sb.firstChild.textContent = tdBase(tdRoom) === "forestal" ? "🐸" : "🎓";
@@ -200,7 +200,21 @@ const tdForgeHow = k => { const F = TD_FORGE[k], w = TD_WORLDS.find(o => o.id ==
 // Forja: al mig, l'altar amb la fusió triada (la nova damunt d'un pedestal i les ingredients als costats, unides per
 // runes); davall, totes les receptes que falten (les ja fetes desapareixen), també les tancades, amb on es guanyen.
 let tdForgeSel = null;
+// A l'Abisme, la Fusió és on s'imbueix la Matrícula amb la Gemma de l'Abisme (la forma que en ix, un misteri)
+function tdImbueHtml() {
+  const id = tdA2Carry(tdBase(tdRoom)), done = !!td.a2?.imbued?.[tdRoom], gem = tdA2Gem(tdRoom);
+  if (!id) return `<div class="td-forge2 empty"><p class="muted">No t'has endut cap Matrícula de la Terra.</p></div>`;
+  const ped = (inner, cls, label, sub = "") => `<div class="td-fg-ped ${cls}"><div class="td-fg-art">${inner}</div><div class="td-fg-stone"></div><strong>${label}</strong>${sub ? `<small>${sub}</small>` : ""}</div>`;
+  const gemSvg = `<svg viewBox="0 0 100 100" class="td-fg-gem abyss"><path d="M50 6 L86 40 L50 96 L14 40 Z" fill="#2a1060" stroke="#a98bff" stroke-width="4" stroke-linejoin="round"/><path d="M14 40 H86 M50 6 L36 40 L50 96 L64 40 Z" stroke="#5ff0ff" stroke-width="2" fill="none"/><circle cx="38" cy="26" r="4" fill="#fff"/></svg>`;
+  if (done) return `<div class="td-forge2 imbue"><div class="td-fg-altar done"><div class="td-fg-runes" aria-hidden="true"></div><div class="td-fg-row">${ped(tdFormSvg(id, 4), "out abyss", TD_DEFENDERS[id].name, "Imbuïda amb la Gemma de l'Abisme")}</div></div></div>`;
+  const act = gem ? `<button class="td-fg-go imbue" data-imbue="1">💎 Imbuir</button>` : `<span class="td-fg-note">🔒 La Gemma de l'Abisme, en superar el <strong>món 5</strong> de l'Abisme</span>`;
+  return `<div class="td-forge2 imbue"><div class="td-fg-altar ${gem ? "ready" : "locked"}"><div class="td-fg-runes" aria-hidden="true"></div>
+      <div class="td-fg-row">${ped(tdFormSvg(id, 3), `in rar-mh`, TD_DEFENDERS[id].name, "Ve de la Terra")}<b class="td-fg-sign">✦</b>${ped(`<span class="td-fg-q">?</span>`, "out unknown", "???", "Del fons de l'Abisme")}<b class="td-fg-sign">✦</b>${ped(gemSvg, `in gem abyss${gem ? "" : " missing"}`, "Gemma de l'Abisme", gem ? "La tens" : "Món 5")}</div>
+      <div class="td-fg-act">${act}</div></div>
+    <p class="td-fg-hint muted">La gemma es fon amb l'arma que t'has endut de la Terra. El que en surt només ho sap l'Abisme.</p></div>`;
+}
 function tdForgeHtml() {
+  if (TD_MODE_BASE[tdRoom]) return tdImbueHtml();
   const list = Object.keys(TD_FORGE).filter(k => tdModeOf(k) === tdRoom && !td.owned[k]);
   if (!list.length) return `<div class="td-forge2 empty"><div class="td-forge2-done">🎓</div><p><strong>Ja tens totes les Matrícules d'Honor d'aquesta sala.</strong></p>
     <p class="muted">Cada vegada que tornes a passar l'onada ${TD_IDLE.waves} del seu món, una còpia més (una còpia per estrela).</p></div>`;
@@ -324,7 +338,7 @@ function tdForgeAnim(k) {
 }
 function tdGachaHtml() {
   const tabs = `<div class="td-tabs td-altar-tabs"><button class="td-tab${tdAltarTab === "summon" ? " on" : ""}" data-atab="summon">🔮 Invocar</button>
-    <button class="td-tab${tdAltarTab === "forge" ? " on" : ""}" data-atab="forge" style="--fc:${TD_RARITIES.mh.color}">⚗️ Fusió${Object.keys(TD_FORGE).some(k => tdModeOf(k) === tdRoom && tdCanForge(k)) ? ' <span class="td-mail-dot">!</span>' : ""}</button></div>`;
+    <button class="td-tab${tdAltarTab === "forge" ? " on" : ""}" data-atab="forge" style="--fc:${TD_RARITIES.mh.color}">⚗️ Fusió${Object.keys(TD_FORGE).some(k => tdModeOf(k) === tdRoom && tdCanForge(k)) || (typeof tdA2Gem === "function" && tdA2Gem(tdRoom)) ? ' <span class="td-mail-dot">!</span>' : ""}</button></div>`;
   if (tdAltarTab === "forge") return tabs + tdForgeHtml();
   return tabs + tdSummonHtml();
 }
@@ -630,8 +644,7 @@ function tdWoundHtml(id, r) {
   const state = `<p class="tdbook-text" style="color:${ph.color}"><strong>${p >= 3 ? "" : `Fase ${p} · `}${ph.name}</strong>: ${Math.round(ph.mult * 100)} % del mal, ${what}.${next && p < 3 ? ` Següent fase en superar el món ${next.worlds} de l'Abisme.` : ""}</p>`;
   const test = cloudProd() ? "" : `<div class="tdbook-wtest"><span class="muted">🧪 Proves · fase:</span>${TD_MH_PHASES.map((f, n) => `<button class="tdbook-filter${p === n ? " on" : ""}" data-wlvl="${n}" title="${f.name}" style="--fc:${f.color}">${n}</button>`).join("")}
       ${carry ? `<span class="muted">· és la que t'has endut</span>` : `<button class="tdbook-filter" data-wcarry="${id}">Endur-me-la</button>`}</div>`;
-  const gem = carry && tdA2Gem(tdRoom) ? `<button class="tdbook-imbue" data-imbue="1">💎 Imbuir amb la Gemma de l'Abisme</button>
-    <p class="tdbook-text muted">Has superat el món 5: la gemma que t'han donat encaixa en aquesta arma.</p>` : "";
+  const gem = carry && tdA2Gem(tdRoom) ? `<p class="tdbook-text" style="color:#5ff0ff">💎 Tens la Gemma de l'Abisme: porta-la a l'altar (Fusió) per a imbuir aquesta arma.</p>` : "";
   return state + gem + test;
 }
 // la categoria que es mostra (a l'Abisme, la Matrícula de la Terra en té una per fase, verdosa i grisenca; l'abissal, lila)
@@ -1013,7 +1026,7 @@ function initTdLobby() {
     else if (ds.up) { if (tdBuyUpgrade(ds.up)) { tdRenderPanel(); tdRenderLobby(); document.querySelector(".td-card .td-crys")?.classList.add("flash"); } }
     else if (ds.equip) tdToggleEquip(ds.equip);
     else if (ds.wlvl != null && !cloudProd()) { tdA2TestLvl = Number(ds.wlvl); tdRenderPanel(); } // (proves: l'estat de la Matrícula ferida)
-    else if (ds.imbue) tdA2Imbue(tdRoom);
+    else if (ds.imbue) { tdClosePanel(); tdA2Imbue(tdRoom); }
     else if (ds.wcarry && !cloudProd()) { ((td.a2.taken.terra ||= {})[tdBase(tdRoom)] = ds.wcarry); tdSave(); tdRenderPanel(); tdRenderLobby(); }
     else if (ds.buy) { const r = tdBuyCopy(ds.buy); if (r) { toast(`${TD_POINTS[tdBase(tdModeOf(ds.buy))].icon} +1 còpia de ${TD_DEFENDERS[ds.buy].name}${r.saber ? ` (al màxim: +${r.saber} ✨)` : ""}`, "good"); tdRenderPanel(); } }
     else if (ds.mailopen) {
