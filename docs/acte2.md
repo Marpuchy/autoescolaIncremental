@@ -282,7 +282,7 @@ Cúpula de kelp (`abf`):
   `fresa`: cada pegat allibera ous (`bz-egg`) i fa mal segons el que ha crescut (`tdbFresa`).
 - **Disc de Secchi** (`secchi`, pin, èpic, llum): llança el disc; on toca, una columna d'aigua clara (zona `secchi`, 3,2 s,
   fins a 2) que il·lumina la foscor (`z.light`) i fa que s'hi reba un 30 % més de mal (`z.vuln`).
-- **Roseta CTD** (`ctd`, pin, llegendari, físic): llança la roseta (peça seua) al camí davant de la primera; on cau, una
+- **Roseta CTD** (`ctd`, pin, llegendari, elèctric): llança la roseta (peça seua) al camí davant de la primera; on cau, una
   **termoclina** (`tdbThermo`, zona `thermo`, fins a 2, 4,5 s): cortina d'aigua freda perpendicular al camí
   (`TD_ZONE_ART.thermo(rs, angle)`) que frena un 45 %, pega una vegada a cada una que la creua (`stun` mínim + `hitMult`) i
   un poc mentre hi està. Especial `termo` (cada 6, `tdbThermoGo`): les cortines avancen pel camí cap a l'entrada

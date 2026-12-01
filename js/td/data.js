@@ -563,7 +563,7 @@ const TD_DEFENDER_ELEMENT = {
   gla: "fisic", micorriza: "natura", ecoducte: "fisic", microreserva: "natura",
   hipocamp: "buit", coralgit: "arca", tremolosa: "electric", estrellagraf: "aigua",
   escullera: "fisic", talakelp: "natura", barrera: "natura",
-  secchi: "llum", ctd: "fisic", rov: "llum",
+  secchi: "llum", ctd: "electric", rov: "llum",
   posidonia: "natura", boiatransecte: "fisic", bancpeixos: "aigua", boiareserva: "buit",
   nautil: "buit", poptaylor: "aigua", leviatan: "ombra", cranctry: "arca", bernat: "fisic", anguilasync: "arca",
   anguilaac: "electric", turbina: "aigua", catxalot: "aigua", pallasso: "arca", balena: "aigua", kraken: "arca",
