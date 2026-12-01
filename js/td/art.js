@@ -1797,7 +1797,8 @@ const brShot = p => (x, y) => p === 0 ? `<g transform="translate(${x} ${y})"><ci
     ${tube("M-4 -2 L0 1 L-1 4 M2 -4 L4 0", AB_CYAN, 1.1)}<circle cx="3" cy="-3" r="2" fill="#16081c" opacity="0.8"/><circle cx="-3" cy="3" r="1.6" fill="#16081c" opacity="0.8"/></g>`;
 const brWorm = (x, y, h, c, plume) => `<g class="ph-kelp">${tube(`M${x} ${y} C${x - 2} ${y - h * 0.5} ${x + 2} ${y - h * 0.8} ${x} ${y - h}`, "#d8d0c8", 2.4)}
   <path d="M${x - 5} ${y - h} Q${x} ${y - h - 9} ${x + 5} ${y - h} Q${x} ${y - h + 3} ${x - 5} ${y - h} Z" fill="${plume}" stroke="${c}" stroke-width="1"/></g>`;
-const brSmoke = (x, y, n, c, dark) => `<g class="ph-smoke">${Array.from({ length: n }, (_, i) => `<circle cx="${x + (i % 2 ? 4 : -4)}" cy="${y - i * 10}" r="${5 + i * 2.2}" fill="${dark}" stroke="${c}" stroke-width="1" opacity="${(0.85 - i * 0.12).toFixed(2)}" style="animation-delay:-${(i * 0.5).toFixed(1)}s"/>`).join("")}</g>`;
+// el fum ix de la boca (x, y) i puja: bufades que naixen menudes, s'eixamplen i s'esvaixen, una darrere l'altra
+const brSmoke = (x, y, n, c, dark) => `<g class="ph-smoke">${Array.from({ length: n }, (_, i) => `<circle cx="${x + (i % 2 ? 3 : -3)}" cy="${y - 4}" r="${6 + (i % 3) * 1.5}" fill="${dark}" stroke="${c}" stroke-width="1" style="animation-delay:-${(i * 3 / n).toFixed(2)}s"/>`).join("")}</g>`;
 function brForm(p) {
   const E = BR_E[p], S = brShot(p);
   const base = p >= 3 ? `<g class="ph-vortex"><ellipse cx="60" cy="108" rx="${32 + p * 3}" ry="8" fill="#1a0e3a" opacity="0.55"/><ellipse cx="60" cy="108" rx="${32 + p * 3}" ry="8" fill="none" stroke="${AB_VIO}" stroke-width="1.6" stroke-dasharray="10 6" class="ph-vd"/></g>` : runeBase(p ? E : AB_GREY);

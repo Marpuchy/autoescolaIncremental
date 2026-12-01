@@ -305,13 +305,18 @@ Per ordre, una part acabada abans de començar la següent, carregant la skill q
 
 
 ## La nau (sales)
-- **Control**: finestral, consola, cadira, la gata (`cat`), l'escotilla a la paret dreta (`exit` → mapa) i el grimori.
+- **Control**: finestral, consola, cadira, la gata (`cat`) i l'escotilla a la paret dreta (`exit` → mapa).
 - **Servidors** (abans sala d'estar; `estar` es redirigix a `servidors`): armaris de servidors, la taula amb els
   ordinadors (`pc` → Informàtica) i el grimori.
-- **Hivernacle**: plantes, el tanc de kelp i la motxilla amb molsa (`bag` → Forestal).
+- **Hivernacle**: plantes, el tanc de kelp, la motxilla amb molsa (`bag` → Forestal) i el grimori.
 - **Trofeus**: les vitrines dels Cors.
 - L'ordinador i la motxilla porten a la sala de l'**últim planeta** on has estat (`td.a2.last`, «terra»/«abisme»; es
   posa en entrar a una sala d'estudi, `tdA2Last`).
 - **Grimori de la nau** (`tdShipBook`): totes les criatures de tots els mons, per assignatura i planeta (la Terra /
   l'Abisme); les que no tens, en ombra. Fitxa en tocar-ne una.
 - Fora de la Terra (la nau i el mapa) l'autoescola no corre en segon pla (`main.js`, com a l'habitació i al joc d'estudi).
+- **Com s'arriba a la nau** en acabar el món 6: a la sala d'estudi de la Terra, la porta d'eixida brilla (`tdNewsFor("exit")`)
+  i, a l'habitació, per la finestra es veu la nau aparcada fora (`roomShip`) i la finestra brilla fins que eixes de la Terra.
+- **Artefactes i pells d'un altre planeta**: es conserven, però fora del seu planeta fan la meitat (`tdArtAway`,
+  `TD_ART_AWAY`; el planeta d'un artefacte, pel món del cap que el dona: 200+ = l'Abisme). Al finestró de l'estudiant ho diu.
+- **La foscor**: un filtre negre un poc transparent damunt del camí (`.tdb-dark-band`, 55 %); les amagades s'endevinen davall.

@@ -1040,3 +1040,12 @@ body.proves::before { content: "🧪 PROVES"; position: fixed; z-index: 90; bott
 .fs-btn[hidden] { display: none; }
 
 /* ---- correu de l'habitació: el foradet de la paret amb la carta que trau el cap */
+/* acte 2: la nau a la finestra de l'habitació i la finestra que brilla fins que eixes de la Terra */
+.room-ship-fly { animation: room-ship-hover 3.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes room-ship-hover { 50% { translate: 0 -6px; } }
+#room-art-space.room-news { animation: room-news 2.4s ease-in-out infinite; }
+@keyframes room-news { 0%, 100% { filter: drop-shadow(0 0 3px #ffe27a88); } 50% { filter: drop-shadow(0 0 16px #ffe27a) brightness(1.1); } }
+button.room-news { box-shadow: 0 0 0 2px #ffe27a, 0 0 14px #ffe27aaa; }
+@media (prefers-reduced-motion: reduce) { .room-ship-fly, #room-art-space.room-news { animation: none; } }
+/* l'autoescola només es veu dins de la L (la DGT o la carretera): en passar d'una sala a una altra no s'ha de veure */
+body:not(.auto-on) > header, body:not(.auto-on) > #middle, body:not(.auto-on) > #upgrades { visibility: hidden; }

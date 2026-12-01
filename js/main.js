@@ -60,7 +60,7 @@ function loop(now) {
   last = now;
   // a l'habitació i al joc d'estudi l'autoescola està parada: ni combat ni pintat (no gasta recursos i en tornar seguix on estava)
   // i fora de la Terra (la nau i el mapa del sistema solar, acte 2) tampoc no corre en segon pla
-  if (roomOpen() || tdOpen() || document.body.classList.contains("ship-open") || document.body.classList.contains("space-open")) { requestAnimationFrame(loop); return; }
+  if (!document.body.classList.contains("auto-on") || roomOpen() || tdOpen() || document.body.classList.contains("ship-open") || document.body.classList.contains("space-open")) { requestAnimationFrame(loop); return; }
   if (!examOpen()) update(dt * CONFIG.debug.speed * gameSpeed); // el combat es para mentre hi ha examen
   render();
   requestAnimationFrame(loop);
@@ -81,7 +81,7 @@ renderTestPanel();
 renderShop();
 if (state.examPending && CONFIG.debug.autoPassExams) skipExam();
 const lastPlace = getPlace(); // on s'estava abans de recarregar (openRoom ho sobreescriu)
-if (state.examPending) showExamIntro(); // l'examen pendent no es pot evitar recarregant
+if (state.examPending) { setPlace("carretera"); showExamIntro(); } // l'examen pendent no es pot evitar recarregant (és de l'autoescola)
 else { openRoom(); if (!lastPlace || lastPlace === "room") toast("🏠 Benvingut a casa!"); } // s'entra per l'habitació (o on s'estava, més avall)
 initCloud(); // qui eres, guardar i baixar del núvol, mode visita (js/cloud.js)
 if (sessionStorage.getItem("estudi-visita-obrir") === "dgt") { sessionStorage.removeItem("estudi-visita-obrir"); if (!state.examPending) { closeRoom(); openHub(); } }

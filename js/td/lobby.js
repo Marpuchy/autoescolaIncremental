@@ -61,6 +61,8 @@ function tdNewsFor(spot) {
     case "grimori": return Object.keys(td.owned).some(id => mine(id) && (!td.seen?.[id] || (() => { const n = tdNextStar(id); return n && n.have >= n.need && td.saber >= tdAscendCost(id); })()));
     case "gacha": return tdFields().some(s => td.pergamins[s] > 0) || Object.keys(TD_FORGE).some(k => tdModeOf(k) === tdRoom && tdCanForge(k)) || (typeof tdA2Gem === "function" && tdA2Gem(tdRoom));
     case "mail": return !!tdMailNews();
+    // en acabar el món 6, la porta de la sala de la Terra brilla fins que eixes de la Terra (per la finestra de l'habitació)
+    case "exit": return !TD_MODE_BASE[tdRoom] && typeof tdA2Open === "function" && tdA2Open() && !tdA2Carry(tdBase(tdRoom));
   }
   return false;
 }
@@ -953,7 +955,7 @@ function tdStudentHtml() {
       ${own.length ? `<div class="td-inv-items">${own.map(id => { const a = TD_ARTIFACTS[id], on = td.equipped.includes(id);
         return `<button class="td-inv-item${on ? " equipped" : ""}" data-equip="${id}" aria-pressed="${on}" title="${on ? "Llevar" : "Posar"}">
           <span class="td-inv-icon">${a.icon}</span><span><strong>${a.name}</strong> <span class="muted">Nv. ${td.artifacts[id]}</span>
-          <span class="td-inv-desc">${a.desc(td.artifacts[id])}</span></span>${on ? `<span class="td-inv-check">✔ Posat</span>` : ""}</button>`; }).join("")}</div>`
+          <span class="td-inv-desc">${a.desc(td.artifacts[id])}</span>${tdArtAway(id) ? `<span class="td-inv-away">${tdArtHome(id) === "terra" ? "🌍" : "🌊"} Fora del seu planeta: fa la meitat d'efecte</span>` : ""}</span>${on ? `<span class="td-inv-check">✔ Posat</span>` : ""}</button>`; }).join("")}</div>`
         : `<p class="muted">Encara no tens res per a aquest espai.</p>`}
       ${cur ? "" : own.length ? `<p class="muted">Toca un artefacte per a posar-lo.</p>` : ""}
       <p class="td-hint">Els caps dels mons deixen artefactes; si en tornes a derrotar un, el seu puja de nivell (fins al 5). Milloren totes les criatures.</p></div></div>`;

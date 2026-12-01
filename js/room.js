@@ -6,7 +6,8 @@
 const roomOpen = () => !$("room").hidden;
 // On s'està ara (habitació, DGT, carretera o una sala d'estudi), per a tornar-hi en recarregar (F5). Només dura la pestanya.
 const PLACE_KEY = "estudi-lloc";
-function setPlace(place) { try { sessionStorage.setItem(PLACE_KEY, place); } catch {} }
+// on s'està; l'autoescola només es veu i corre dins de la L (la DGT o la carretera): a la resta, ni un moment (auto-on)
+function setPlace(place) { try { sessionStorage.setItem(PLACE_KEY, place); } catch {} document.body.classList.toggle("auto-on", place === "dgt" || place === "carretera"); }
 function getPlace() { try { return sessionStorage.getItem(PLACE_KEY); } catch { return null; } }
 
 function openRoom() {
@@ -19,6 +20,29 @@ function openRoom() {
   const sp = tdA2Open();
   document.querySelectorAll('[data-room="space"]').forEach(b => { b.hidden = !sp; b.style.display = sp ? "" : "none"; });
   $("room-art-space")?.classList.toggle("hub-art", sp);
+  // acte 2: per la finestra es veu la nau, esperant fora; fins que eixes de la Terra, la finestra (i el botó) brillen
+  const ready = sp && typeof tdA2Carry === "function" && !tdA2Carry(tdA2Room());
+  roomShip(sp);
+  $("room-art-space")?.classList.toggle("room-news", ready);
+  document.querySelectorAll('button[data-room="space"]').forEach(b => b.classList.toggle("room-news", ready));
+}
+// la nau, aparcada fora, dins del vidre de la finestra (retallada a la finestra)
+function roomShip(on) {
+  const g = $("room-art-space"); if (!g) return;
+  g.querySelector(".room-ship")?.remove();
+  const L = ROOM_ART.layers.find(l => l.spot === "space");
+  if (!on || !L) return;
+  const [x, y, w, h] = L.hit, cx = x + w * 0.55, cy = y + h * 0.42, k = w / 420;
+  const s = document.createElementNS("http://www.w3.org/2000/svg", "g");
+  s.setAttribute("class", "room-ship");
+  s.innerHTML = `<defs><clipPath id="room-ship-clip"><rect x="${x}" y="${y}" width="${w}" height="${h}"/></clipPath></defs><g clip-path="url(#room-ship-clip)">
+    <rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#0a1a3a" opacity="0.35"/>
+    <g class="room-ship-fly" transform="translate(${cx} ${cy}) scale(${k}) rotate(-8)"><ellipse rx="140" ry="80" fill="#f2c200" opacity="0.12"/>
+      <path d="M-80 0 Q-70 -32 -30 -36 H60 L90 -26 V26 L60 36 H-30 Q-70 32 -80 0 Z" fill="#c8d0dc" stroke="#6b7480" stroke-width="4"/>
+      <path d="M-30 -36 V36 M20 -36 V36" stroke="#8a94a4" stroke-width="3"/>${[-50, -5, 40].map(xx => `<circle cx="${xx}" cy="-8" r="8" fill="#4ad8ff" stroke="#2b313b" stroke-width="2"/>`).join("")}
+      <rect x="90" y="-22" width="16" height="14" fill="#6b7480"/><rect x="90" y="8" width="16" height="14" fill="#6b7480"/>
+      <path class="tdsp-ship-fire" d="M106 -15 l30 0 -30 6 Z M106 15 l30 0 -30 6 Z" fill="#ff8a1f"/><circle class="tdsp-ship-led" cx="-60" cy="20" r="4" fill="#3cc46a"/></g></g>`;
+  g.appendChild(s);
 }
 function closeRoom() {
   $("room").hidden = true;

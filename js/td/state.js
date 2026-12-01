@@ -275,8 +275,13 @@ function tdNextStar(id) {
   return { have: td.owned[id]?.copies || 0, need: tdStarCopies(id)[s] };
 }
 // (alguns en donen dos: stat2/value2, com la túnica estelada)
+// Acte 2: els artefactes (i les pells) es conserven entre planetes, però fora del seu planeta fan la meitat
+const tdArtHome = id => (TD_ARTIFACTS[id]?.world >= 200 ? "abisme" : "terra");
+const tdHerePlanet = () => typeof tdRoom !== "undefined" && TD_MODE_BASE[tdRoom] ? "abisme" : "terra";
+const tdArtAway = id => tdArtHome(id) !== tdHerePlanet();
+const TD_ART_AWAY = 0.5;
 const tdArtBonus = stat => td.equipped.reduce((sum, id) => { const A = TD_ARTIFACTS[id];
-  return sum + ((A.stat === stat ? A.value : 0) + (A.stat2 === stat ? A.value2 : 0)) * tdArtMult(td.artifacts[id]); }, 0);
+  return sum + ((A.stat === stat ? A.value : 0) + (A.stat2 === stat ? A.value2 : 0)) * tdArtMult(td.artifacts[id]) * (tdArtAway(id) ? TD_ART_AWAY : 1); }, 0);
 const tdHasArtifact = id => td.equipped.includes(id);
 
 // Estadístiques d'una criatura fora del combat (nivell, estrelles i artefactes). up: nivell de millora dins del combat (0-2).
