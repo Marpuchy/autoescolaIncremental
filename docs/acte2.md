@@ -290,7 +290,7 @@ Cúpula de kelp (`abf`):
 - **ROV Nereida** (`rov`, pin, mític, llum): rol `walker` (com l'Ós, sense verí; `walker.o` = centre del dibuix). Els focus
   són una llum que el seguix (`light.walker`). Especial `grab` (`tdbGrab`, cada 7 pinçades): agafa la més forta, l'arrossega
   200 enrere i la para 1,5 s.
-- Balanç (td-bot): les de zona ixen inflades (escullera 159 %, tala 195 %, barrera 145 %, CTD 205 %); Secchi 100 %; ROV
+- Balanç (td-bot): les de zona ixen inflades (escullera 153 %, tala 194 %, barrera 143 %, CTD 205 % ja amb l'element elèctric); Secchi 100 %; ROV
   80 % (la prova no afavorix córrer pel camí).
 - Zones amb dibuix: `tdbZone(..., { html, zdps, stun, hitMult, vuln, light })`.
 - **Escórpora** (`escorpora`, fau, èpic, ombra, `seesDark`): rol `trap` (`tdbLurk`, no tira): ix del forat (`.walk`,

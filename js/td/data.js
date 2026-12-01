@@ -434,7 +434,7 @@ const TD_DEFENDERS = {
                  secchi: { radius: 52, dur: 3.2, max: 2, vuln: 0.3, light: 110, slow: 0 },
                  desc: "El disc blanc i negre que es baixa amb una corda per a mesurar la transparència de l'aigua. El deixa caure damunt de la distracció més avançada: on toca, l'aigua es fa clara (una columna de llum de 3 s que il·lumina la foscor) i el que hi està rep un 30 % més de mal." },
   ctd:         { mode: "abf", subj: "pin", rar: "llegendari", name: "Roseta CTD", dmg: 30, rate: 0.6, range: 300, cost: 125, role: "thermo", projSpeed: 0.4, regrow: 1.2,
-                 thermo: { radius: 48, dur: 4.5, max: 2, slow: 0.45, stun: 0.01, hitMult: 0.5, zdps: 0.06 }, special: { every: 6, type: "termo", speed: 130, dur: 3 },
+                 thermo: { radius: 48, dur: 4.5, max: 2, slow: 0.45, stun: 0.01, hitMult: 0.2, zdps: 0.02 }, special: { every: 6, type: "termo", speed: 130, dur: 3 },
                  desc: "La sonda que mesura salinitat, temperatura i profunditat, dins d'una roseta d'ampolles. La deixa caure al camí, davant de la distracció més avançada, i on toca s'obri una termoclina: una cortina d'aigua freda de vora a vora del camí. La que la creua rep un colp i va molt més lenta mentre hi està (com a molt 2 cortines). Cada 6 caigudes, les cortines avancen pel camí en contra de les distraccions i les tornen a gelar." },
   rov:         { light: { walker: true, r: 150 }, mode: "abf", subj: "pin", rar: "mitic", name: "ROV Nereida", dmg: 42, rate: 1, range: 300, cost: 150, role: "walker",
                  walker: { speed: 150, reach: 620, rest: 1.8, bite: 0.4, radius: 75, o: [60, 92] }, special: { every: 7, type: "grab", push: 200, stun: 1.5, mult: 2.2, radius: 320 },
