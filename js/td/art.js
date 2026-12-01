@@ -115,23 +115,31 @@ const TD_ART = {
     proj: tube("M-6 -6 H6 V6 H-6 Z M-2 2 A3 3 0 0 1 2 -2", GA, 2.4), throw: { l: [47, 45], r: [81, 97] },
   },
   // Pop de Taylor: un cap redó amb els huit braços estesos (cada un és un terme: s'encén quan ha pegat, .arm0–7). Les
-  // puntes de dos braços (els termes xⁿ/n!) són les peces que llança.
+  // Pop de Taylor (amb aspecte de medusa): la campana amb la Σ i els huit tentacles, que són els huit termes de la
+  // sèrie (s'encenen quan han pegat, .arm0–7). No llança peces: cada tentacle emet ones de so (arcs) que esclaten en zona.
   poptaylor: {
-    svg: `${runeBase(GA)}<g class="b"><path d="M38 52 C36 26 84 26 82 52 C82 64 72 70 60 70 C48 70 38 64 38 52 Z" fill="#1a1430" stroke="${GA}" stroke-width="3"/>
-        ${glyphText(60, 54, 14, "Σ", GA)}
-        ${Array.from({ length: 8 }, (_, i) => { const x0 = 42 + i * 5.2, x1 = 14 + i * 13, c = i < 4 ? -1 : 1; return `<g class="arm arm${i}">${tube(`M${x0.toFixed(1)} 68 C${(x0 + c * 4).toFixed(1)} 82 ${(x1 - c * 6).toFixed(1)} 86 ${x1.toFixed(1)} ${100 - (i % 2) * 6}`, GA, 3)}</g>`; }).join("")}</g>
-      <g class="al">${glyphText(18, 30, 11, "xⁿ", GA)}</g><g class="ar">${glyphText(100, 30, 11, "n!", GA)}</g>${sparks(GA)}`,
-    proj: glyphText(0, 4, 13, "xⁿ", GA), throw: { l: [20, 26], r: [100, 26] },
+    svg: `${runeBase(GA)}<g class="b"><path d="M30 54 C30 22 90 22 90 54 C84 50 78 58 70 54 C64 50 56 58 50 54 C44 50 36 58 30 54 Z" fill="#1a1430" stroke="${GA}" stroke-width="3"/>
+        <path d="M38 40 C44 30 60 28 70 32" stroke="#fff" stroke-width="2.4" fill="none" opacity="0.35" stroke-linecap="round"/>${glyphText(60, 46, 13, "Σ", GA)}
+        ${Array.from({ length: 8 }, (_, i) => { const x0 = 34 + i * 7.4, w = (i % 2 ? 5 : -5); return `<g class="arm arm${i}">${tube(`M${x0.toFixed(1)} 56 C${(x0 + w).toFixed(1)} 70 ${(x0 - w).toFixed(1)} 84 ${(x0 + w * 0.6).toFixed(1)} ${100 - (i % 3) * 4}`, GA, 2.6)}</g>`; }).join("")}</g>${sparks(GA)}`,
+    proj: `<g fill="none" stroke="${GA}" stroke-linecap="round"><path d="M-2 -12 Q8 0 -2 12" stroke-width="3"/><path d="M-10 -8 Q-3 0 -10 8" stroke-width="2.4" opacity="0.7"/></g>`, throw: { c: [60, 60] },
   },
+
   // Leviatan del límit: una serp de mar que s'enrosca en un ∞ (el lim x→∞), amb el cap a dalt i aletes de vela.
-  // Les dues aletes del coll són les peces que llança.
-  leviatan: {
-    svg: `${runeBase(GA)}<g class="b">${tube("M60 70 C46 52 22 52 22 70 C22 88 46 88 60 70 C74 52 98 52 98 70 C98 88 74 88 60 70", GA, 6)}
-        ${tube("M98 70 C104 56 100 42 90 36", GA, 6)}<path d="M94 38 L84 28 L66 26 L62 31 L70 34 L64 38 L80 42 Z" fill="#1a1430" stroke="${GA}" stroke-width="2.6" stroke-linejoin="round"/><circle cx="78" cy="31" r="2.2" fill="#fff"/>${tube("M84 28 l2 -10 M90 32 l6 -8", GA, 2.2)}
-        ${glyphText(30, 106, 11, "lim", GA)}</g>
-      <g class="al">${tube("M90 46 l10 -6 l-2 10 Z", "#c58cff", 2.4)}</g><g class="ar">${tube("M96 58 l10 -2 l-6 8 Z", "#c58cff", 2.4)}</g>${sparks(GA)}`,
-    proj: tube("M-6 4 L6 -4 L4 6 Z", "#c58cff", 2.4), throw: { l: [96, 44], r: [102, 58] },
-  },
+  // Leviatan del límit: una serp de mar que no para de nadar fent un ∞ (el lim x→∞). El rastre del ∞ queda marcat; el
+  // cos és un tros del traç que hi corre i el cap el seguix (animateMotion). Les aletes del cap són les peces que llança.
+  leviatan: (() => { const INF = "M60 70 C46 52 22 52 22 70 C22 88 46 88 60 70 C74 52 98 52 98 70 C98 88 74 88 60 70";
+    return {
+      svg: `${runeBase(GA)}<path d="${INF}" stroke="${GA}" stroke-width="2" fill="none" opacity="0.25" stroke-dasharray="3 5"/>
+        <g class="b"><path d="${INF}" pathLength="100" stroke="${GA}" stroke-width="16" fill="none" opacity="0.16" stroke-dasharray="42 58" stroke-linecap="round"><animate attributeName="stroke-dashoffset" values="42;-58" dur="4s" repeatCount="indefinite"/></path>
+          <path d="${INF}" pathLength="100" stroke="${GA}" stroke-width="7" fill="none" stroke-dasharray="42 58" stroke-linecap="round"><animate attributeName="stroke-dashoffset" values="42;-58" dur="4s" repeatCount="indefinite"/></path>
+          <path d="${INF}" pathLength="100" stroke="#fff" stroke-width="2.2" fill="none" stroke-dasharray="42 58" stroke-linecap="round" opacity="0.85"><animate attributeName="stroke-dashoffset" values="42;-58" dur="4s" repeatCount="indefinite"/></path>
+          <g><animateMotion path="${INF}" dur="4s" repeatCount="indefinite" rotate="auto"/>
+            <path d="M-6 -7 L10 -4 L14 0 L10 4 L-6 7 Z" fill="#1a1430" stroke="${GA}" stroke-width="2.4" stroke-linejoin="round"/><circle cx="5" cy="-2" r="1.6" fill="#fff"/>
+            <g class="al"><path d="M-2 -7 l-6 -8 l8 2 Z" fill="#c58cff"/></g><g class="ar"><path d="M-2 7 l-6 8 l8 -2 Z" fill="#c58cff"/></g></g>
+          ${glyphText(60, 106, 11, "lim", GA)}</g>${sparks(GA)}`,
+      proj: tube("M-6 4 L6 -4 L4 6 Z", "#c58cff", 2.4), throw: { l: [60, 60], r: [60, 80] },
+    }; })(),
+
   // Cranc try/catch: el cos de cranc i les pinces són claus { }: try a l'esquerra i catch a la dreta. Llança les claus.
   cranctry: {
     svg: `${runeBase(GP)}<g class="b"><path d="M34 72 C34 56 86 56 86 72 C86 86 72 92 60 92 C48 92 34 86 34 72 Z" fill="#0f2a1c" stroke="${GP}" stroke-width="3"/>
@@ -152,14 +160,20 @@ const TD_ART = {
     proj: `<circle r="7" fill="#e8eef6" stroke="#9aa8b8" stroke-width="1.6"/><path d="M-3 -2 l6 3 M-1 4 l4 -5" stroke="#9aa8b8" stroke-width="1.2"/>`, throw: { l: [30, 34], r: [94, 30] },
   },
   // Anguila async/await: el cos llarg i ondulat acaba en una fletxa =>; damunt, les promeses (dues càpsules amb ⟳)
-  // que són les peces que llança.
-  anguilasync: {
-    svg: `${runeBase(GP)}<g class="b">${tube("M18 92 C30 70 46 100 60 78 C72 58 86 82 96 60 C100 50 98 40 92 34", GP, 6)}
-        ${tube("M84 30 L94 32 L90 42", GP, 4)}${glyphText(40, 108, 11, "await", GP)}</g>
-      <g class="al"><g transform="translate(36 46)"><rect x="-10" y="-7" width="20" height="14" rx="7" fill="#0f2a1c" stroke="${GP}" stroke-width="2"/>${glyphText(0, 4, 10, "⟳", GP)}</g></g>
-      <g class="ar"><g transform="translate(64 40)"><rect x="-10" y="-7" width="20" height="14" rx="7" fill="#0f2a1c" stroke="${GP}" stroke-width="2"/>${glyphText(0, 4, 10, "⟳", GP)}</g></g>${sparks(GP)}`,
-    proj: `<rect x="-10" y="-7" width="20" height="14" rx="7" fill="#0f2a1c" stroke="${GP}" stroke-width="2"/>${glyphText(0, 4, 10, "⟳", GP)}`, throw: { l: [36, 46], r: [64, 40] },
-  },
+  // Tortuga async/await: una tortuga marina (lenta: sempre espera) amb la closca feta de promeses (hexàgons amb ⟳).
+  // Dos hexàgons de la vora de la closca són les peces que llança (les promeses).
+  anguilasync: (() => { const hex = (x, y, r) => `M${[0, 1, 2, 3, 4, 5].map(i => { const a = Math.PI / 6 + i * Math.PI / 3; return `${(x + Math.cos(a) * r).toFixed(1)} ${(y + Math.sin(a) * r).toFixed(1)}`; }).join(" L")} Z`;
+    return {
+      svg: `${runeBase(GP)}<g class="b"><g class="flip fl">${tube("M30 62 Q12 52 8 62 Q14 72 30 70", GP, 4)}</g><g class="flip fr">${tube("M88 62 Q106 50 112 58 Q104 70 88 70", GP, 4)}</g>${tube("M40 84 Q30 98 20 98 M80 84 Q92 98 100 96", GP, 4)}
+          <path d="M22 66 C22 38 98 38 98 66 C98 84 78 92 60 92 C42 92 22 84 22 66 Z" fill="#0f2a1c" stroke="${GP}" stroke-width="3"/>
+          ${[[60, 60], [46, 70], [74, 70], [60, 80]].map(([x, y], i) => `<path class="prom" style="animation-delay:${i * 0.5}s" d="${hex(x, y, 8)}" fill="${GP}" fill-opacity="0" stroke="${GP}" stroke-width="1.8"/>`).join("")}${glyphText(60, 64, 9, "⟳", GP)}
+          <path d="M98 64 C108 60 116 64 116 70 C116 76 108 78 100 74" fill="#0f2a1c" stroke="${GP}" stroke-width="2.6"/><circle cx="108" cy="68" r="1.8" fill="#fff"/>
+          ${glyphText(60, 108, 10, "await", GP)}</g>
+        <g class="al"><path d="${hex(38, 52, 7)}" fill="#0f2a1c" stroke="${GP}" stroke-width="2.4"/>${glyphText(38, 55, 8, "⟳", GP)}</g>
+        <g class="ar"><path d="${hex(82, 52, 7)}" fill="#0f2a1c" stroke="${GP}" stroke-width="2.4"/>${glyphText(82, 55, 8, "⟳", GP)}</g>${sparks(GP)}`,
+      proj: `<path d="${hex(0, 0, 8)}" fill="#0f2a1c" stroke="${GP}" stroke-width="2.4"/>${glyphText(0, 3, 9, "⟳", GP)}`, throw: { l: [38, 52], r: [82, 52] },
+    }; })(),
+
   // Anguila de corrent altern: el cos és una ona sinusoidal de neó; dues càrregues damunt, + i − (les peces).
   anguilaac: {
     svg: `${runeBase(GQ)}<g class="b">${tube("M14 74 C24 50 34 50 44 74 C54 98 64 98 74 74 C84 50 94 50 104 70", GQ, 6)}
@@ -168,15 +182,14 @@ const TD_ART = {
       <g class="ar"><circle cx="78" cy="36" r="10" fill="#0a1a2a" stroke="${GQ}" stroke-width="2.6"/>${tube("M72 36 H84", GQ, 2.4)}</g>${sparks(GQ)}`,
     proj: `<circle r="9" fill="#0a1a2a" stroke="#ffe27a" stroke-width="2.4"/>`, projR: `<circle r="9" fill="#0a1a2a" stroke="${GQ}" stroke-width="2.4"/><path d="M-5 0 H5" stroke="${GQ}" stroke-width="2.4"/>`, throw: { l: [34, 36], r: [78, 36] },
   },
-  // Turbina mareomotriu: una torre clavada al fons amb un rotor de tres pales que gira (.rotor). Dues gotes de les
-  // puntes de les pales són les peces que llança.
+  // Turbina mareomotriu: una torre clavada al fons amb un rotor de tres pales que gira (.rotor). No llança peces: cada
+  // volta fa una ona de vent que corre pel camí (com el front de la Brigada, però de vent).
   turbina: {
     svg: `${runeBase(GQ)}<g class="b">${tube("M56 104 L58 56 H62 L64 104", GQ, 3.4)}<path d="M50 104 H70" stroke="${GQ}" stroke-width="4"/>
         <g class="rotor">${[0, 120, 240].map(r => `<path transform="rotate(${r} 60 52)" d="M60 52 C56 40 58 24 60 16 C62 24 64 40 60 52 Z" fill="#0a1a2a" stroke="${GQ}" stroke-width="2.4"/>`).join("")}</g>
         <circle cx="60" cy="52" r="6" fill="#0a1a2a" stroke="${GQ}" stroke-width="2.6"/></g>
-      <g class="al"><path d="M30 76 C26 70 30 64 32 62 C34 64 38 70 34 76 Z" fill="#7fe8ff" stroke="#bff4ff" stroke-width="1.2"/></g>
-      <g class="ar"><path d="M88 76 C84 70 88 64 90 62 C92 64 96 70 92 76 Z" fill="#7fe8ff" stroke="#bff4ff" stroke-width="1.2"/></g>${sparks(GQ)}`,
-    proj: `<path d="M0 8 C-5 2 -2 -6 0 -9 C2 -6 5 2 0 8 Z" fill="#7fe8ff" stroke="#bff4ff" stroke-width="1.2"/>`, throw: { l: [32, 70], r: [90, 70] },
+      ${sparks(GQ)}`,
+    proj: "", throw: { c: [60, 52] }, // no llança res: el rotor fa ones de vent que corren pel camí
   },
   // Catxalot sonar: el cap quadrat i enorme (el meló del sonar, que brilla), el cos que s'estreny i la cua. Del cap ixen
   // els arcs del sonar (no llança peça: el ping ix del cap).
@@ -184,36 +197,43 @@ const TD_ART = {
     svg: `${runeBase(GQ)}<g class="b"><path d="M18 50 C18 40 24 36 36 36 H66 C82 38 96 52 100 64 L110 56 L108 74 L100 70 C92 82 70 88 50 86 H30 C22 86 18 80 18 72 Z" fill="#0a1a2a" stroke="${GQ}" stroke-width="3"/>
         <path d="M22 46 C22 42 26 40 32 40 H50 C54 46 54 60 50 66 H22 Z" fill="${GQ}" opacity="0.25"/>${tube("M22 78 H40", GQ, 1.6, 'opacity="0.6"')}
         <circle cx="48" cy="56" r="2.6" fill="#fff"/>${[0, 1, 2].map(i => `<path class="ping" style="animation-delay:${i * 0.4}s" d="M${12 - i * 6} ${46 - i * 5} Q${4 - i * 6} 58 ${12 - i * 6} ${70 + i * 5}" stroke="${GQ}" stroke-width="2.4" fill="none"/>`).join("")}</g>${sparks(GQ)}`,
-    proj: `<path d="M-4 -10 Q6 0 -4 10 M2 -8 Q10 0 2 8" stroke="${GQ}" stroke-width="3" fill="none" stroke-linecap="round"/>`, throw: { c: [16, 58] },
+    proj: `<path d="M-4 -10 Q6 0 -4 10 M2 -8 Q10 0 2 8" stroke="${GQ}" stroke-width="3" fill="none" stroke-linecap="round"/>`, projScale: 2.6, throw: { c: [16, 58] },
   },
-  // Peix pallasso k-means: el peix (taronja amb les franges blanques), i a les aletes dues creus de centroide (×), que
+  // Peix pallasso k-means: el peix (taronja amb les franges blanques) i, dins del cos, dues creus de centroide (×), que
   // són les peces que llança.
   pallasso: {
     svg: `${runeBase(TD_GLOW.dad)}<g class="b"><path d="M22 64 C32 42 76 40 88 62 L104 50 L102 78 L88 68 C76 88 32 86 22 64 Z" fill="#ff8a2a" stroke="${TD_GLOW.dad}" stroke-width="2.6"/>
         <path d="M44 46 C40 56 40 72 44 82 M66 46 C62 56 62 72 66 82" stroke="#fff" stroke-width="6" fill="none"/><path d="M44 46 C40 56 40 72 44 82 M66 46 C62 56 62 72 66 82" stroke="#1a1608" stroke-width="1.4" fill="none"/>
         <circle cx="32" cy="60" r="3" fill="#1a1608"/>${[[30, 100], [48, 96], [72, 100], [90, 96]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3" fill="${TD_GLOW.dad}" opacity="0.7"/>`).join("")}</g>
-      <g class="al">${tube("M30 26 l10 10 M40 26 l-10 10", TD_GLOW.dad, 3)}</g><g class="ar">${tube("M80 26 l10 10 M90 26 l-10 10", TD_GLOW.dad, 3)}</g>${sparks(TD_GLOW.dad)}`,
-    proj: tube("M-6 -6 L6 6 M6 -6 L-6 6", TD_GLOW.dad, 3), throw: { l: [35, 31], r: [85, 31] },
+      <g class="al">${tube("M50 58 l8 8 M58 58 l-8 8", TD_GLOW.dad, 2.6)}</g><g class="ar">${tube("M72 58 l8 8 M80 58 l-8 8", TD_GLOW.dad, 2.6)}</g>${sparks(TD_GLOW.dad)}`,
+    proj: tube("M-6 -6 L6 6 M6 -6 L-6 6", TD_GLOW.dad, 3), throw: { l: [54, 62], r: [76, 62] },
   },
   // Balena big data: una balena de perfil amb la boca oberta on entren els bits (0 i 1) com si foren krill. El brollador
   // són dos bits (les peces que llança). La panxa s'omple amb les dades (--data).
   balena: {
     svg: `${runeBase(TD_GLOW.dad)}<g class="b"><path d="M14 62 C20 40 70 34 92 52 L110 40 L108 66 L94 62 C84 84 30 90 14 62 Z" fill="#141a2a" stroke="${TD_GLOW.dad}" stroke-width="3"/>
         <path class="data-fill" d="M20 70 C40 84 80 80 92 64 L20 64 Z" fill="${TD_GLOW.dad}" opacity="0.3"/>${tube("M14 62 H40", TD_GLOW.dad, 1.6, 'opacity="0.6"')}<circle cx="32" cy="54" r="2.6" fill="#fff"/>
-        ${glyphText(10, 82, 9, "0", TD_GLOW.dad)}${glyphText(4, 70, 9, "1", TD_GLOW.dad)}${glyphText(12, 96, 9, "1", TD_GLOW.dad)}</g>
+        <g class="krill">${glyphText(10, 82, 9, "0", TD_GLOW.dad)}${glyphText(4, 70, 9, "1", TD_GLOW.dad)}${glyphText(12, 96, 9, "1", TD_GLOW.dad)}</g></g>
       <g class="al">${glyphText(50, 30, 13, "0", TD_GLOW.dad)}</g><g class="ar">${glyphText(62, 22, 13, "1", TD_GLOW.dad)}</g>${sparks(TD_GLOW.dad)}`,
     proj: glyphText(0, 5, 14, "1", TD_GLOW.dad), throw: { l: [50, 26], r: [62, 18] },
   },
   // Kraken neuronal: el cap és un cervell de nodes, i els tentacles són capes d'una xarxa neuronal (nodes units per
-  // arestes) que s'encenen quan aprén. Les dues neurones de les puntes dels tentacles de dalt són les peces.
-  kraken: {
-    svg: `${runeBase(TD_GLOW.dad)}<g class="b"><path d="M36 46 C34 20 86 20 84 46 C84 60 72 66 60 66 C48 66 36 60 36 46 Z" fill="#1a1608" stroke="${TD_GLOW.dad}" stroke-width="3"/>
-        ${[[48, 38], [60, 32], [72, 38], [54, 50], [66, 50]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3" fill="${TD_GLOW.dad}"/>`).join("")}${tube("M48 38 L60 32 L72 38 M48 38 L54 50 L66 50 L72 38 M60 32 L54 50 M60 32 L66 50", TD_GLOW.dad, 1.2, 'opacity="0.7"')}
-        <g class="neuro">${[[40, 64, 20, 96], [50, 66, 40, 104], [70, 66, 80, 104], [80, 64, 100, 96]].map(([x0, y0, x1, y1]) => tube(`M${x0} ${y0} Q${(x0 + x1) / 2} ${y1 - 30} ${x1} ${y1}`, TD_GLOW.dad, 3) + `<circle cx="${x1}" cy="${y1}" r="4" fill="#1a1608" stroke="${TD_GLOW.dad}" stroke-width="2"/>`).join("")}</g></g>
-      <g class="al">${tube("M36 50 Q22 40 18 26", TD_GLOW.dad, 3)}<circle cx="18" cy="24" r="5" fill="#1a1608" stroke="${TD_GLOW.dad}" stroke-width="2.4"/></g>
-      <g class="ar">${tube("M84 50 Q98 40 102 26", TD_GLOW.dad, 3)}<circle cx="102" cy="24" r="5" fill="#1a1608" stroke="${TD_GLOW.dad}" stroke-width="2.4"/></g>${sparks(TD_GLOW.dad)}`,
-    proj: `<circle r="9" fill="${TD_GLOW.dad}" opacity="0.2"/><circle r="5" fill="#1a1608" stroke="${TD_GLOW.dad}" stroke-width="2.4"/>`, throw: { l: [18, 24], r: [102, 24] },
-  },
+  // Kraken neuronal: un calamar gegant de perfil vertical. El mantell (punxegut, amb les aletes de dalt) té dins una
+  // xarxa neuronal de tres capes (3-4-2) que s'encén; baix, sis tentacles que s'enrosquen amb ventoses de nodes. Els
+  // dos tentacles llargs de caça acaben en una neurona (les peces que llança).
+  kraken: (() => { const C = TD_GLOW.dad, L = [[[50, 30], [60, 26], [70, 30]], [[46, 42], [56, 40], [64, 40], [74, 42]], [[54, 52], [66, 52]]];
+    const edges = L[0].flatMap(a => L[1].map(b => `M${a} L${b}`)).concat(L[1].flatMap(a => L[2].map(b => `M${a} L${b}`))).join(" ");
+    return {
+      svg: `${runeBase(C)}<g class="b"><path d="M60 8 C76 18 82 36 80 58 L72 62 H48 L40 58 C38 36 44 18 60 8 Z" fill="#1a1608" stroke="${C}" stroke-width="3"/>
+          <path d="M44 22 L30 30 L42 34 M76 22 L90 30 L78 34" fill="#1a1608" stroke="${C}" stroke-width="2.4" stroke-linejoin="round"/>
+          <g class="neuro"><path d="${edges}" stroke="${C}" stroke-width="1" opacity="0.5"/>${L.flatMap((l, k) => l.map(([x, y]) => `<circle class="nrn" style="animation-delay:${k * 0.35}s" cx="${x}" cy="${y}" r="2.6" fill="${C}"/>`)).join("")}</g>
+          ${[[46, 18, 92], [52, 28, 104], [58, 44, 108], [62, 76, 108], [68, 92, 104], [74, 102, 92]].map(([x0, x1, y1], i) => `<g class="tent" style="animation-delay:${-i * 0.4}s; transform-origin:${x0}px 62px">` + tube(`M${x0} 62 C${x0} 76 ${x1} ${y1 - 22} ${x1} ${y1} q${x1 < 60 ? -6 : 6} 0 ${x1 < 60 ? -4 : 4} -6`, C, 3) + "</g>").join("")}
+          ${[[34, 84], [40, 96], [80, 96], [86, 84]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.8" fill="#fff" opacity="0.8"/>`).join("")}</g>
+        <g class="al">${tube("M48 62 C36 70 22 64 16 52", C, 2.4)}<circle cx="15" cy="50" r="5" fill="#1a1608" stroke="${C}" stroke-width="2.4"/></g>
+        <g class="ar">${tube("M72 62 C84 70 98 64 104 52", C, 2.4)}<circle cx="105" cy="50" r="5" fill="#1a1608" stroke="${C}" stroke-width="2.4"/></g>${sparks(C)}`,
+      proj: `<circle r="9" fill="${C}" opacity="0.2"/><circle r="5" fill="#1a1608" stroke="${C}" stroke-width="2.4"/>`, throw: { l: [15, 50], r: [105, 50] },
+    }; })(),
+
   // ---------------------------------------------------------------- ACTE 2: L'ABISME (Cúpula de kelp)
   // Repoblació de posidònia: una mata de fulles llargues de cinta que ixen del rizoma (amb les beines brunes de baix).
   // Dalt de tot, dues olives de mar (els fruits verds): les peces que llança.

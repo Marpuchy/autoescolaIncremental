@@ -1799,3 +1799,44 @@ body.tdb-away .tdb-slide, body.tdb-away .tdb-wind, body.tdb-away .tdb-grass { an
 .tdb-enemy.promised svg { filter: drop-shadow(0 0 6px #3fdc8a); }
 .tdb-enemy.atlim svg { filter: drop-shadow(0 0 8px #9d8bff) saturate(0.6); }
 @media (prefers-reduced-motion: reduce) { .tdc-turbina .rotor, .tdc-catxalot .ping { animation: none; } }
+/* Turbina mareomotriu: l'ona de vent que corre pel camí */
+.tdb-front.wind .tdb-gust { stroke-dasharray: 26 14; animation: tdb-gust 0.5s linear infinite; }
+@keyframes tdb-gust { to { stroke-dashoffset: -40; } }
+@media (prefers-reduced-motion: reduce) { .tdb-front.wind .tdb-gust { animation: none; } }
+/* ---- Abisme: animacions de les llegendàries i les mítiques */
+/* Pop de Taylor (medusa): la campana es contrau i s'impulsa, els tentacles onegen; l'ona de so batega mentre vola */
+.tdc-poptaylor .b { transform-box: view-box; transform-origin: 60px 54px; animation: td-jelly 2.6s ease-in-out infinite; }
+@keyframes td-jelly { 0%, 100% { transform: translateY(0) scale(1, 1); } 30% { transform: translateY(2px) scale(1.06, 0.9); } 55% { transform: translateY(-5px) scale(0.96, 1.06); } }
+.tdc-poptaylor .arm { transform-box: fill-box; transform-origin: 50% 0; animation: td-tent 2.6s ease-in-out infinite; }
+.tdc-poptaylor .arm:nth-child(odd) { animation-delay: -1.3s; }
+@keyframes td-tent { 50% { transform: rotate(5deg) scaleY(1.05); } }
+.pj-poptaylor .tdb-proj-in path { animation: td-soundw 0.35s ease-out infinite alternate; transform-box: fill-box; transform-origin: 0 50%; }
+@keyframes td-soundw { to { transform: scale(1.35); opacity: 0.6; } }
+/* Leviatan: el cos brilla més quan dispara */
+.tdc-leviatan.fire .b { filter: drop-shadow(0 0 6px #c58cff); }
+/* Bernat: les potes es mouen; amb la paperera plena, tremola d'impaciència */
+.tdc-bernat .b { transform-box: view-box; transform-origin: 60px 100px; }
+.tdc-bernat.full .b { animation: td-gcshake 0.25s steps(2) infinite; }
+@keyframes td-gcshake { 50% { transform: rotate(2deg); } }
+/* Turbina: amb corrent, el rotor gira el doble de ràpid */
+.tdc-turbina.tide .rotor { animation-duration: 1s; }
+/* Balena: sura amunt i avall, els bits entren a la boca i, en el bolcat, s'il·lumina tota */
+.tdc-balena .b, .tdc-catxalot .b { transform-box: view-box; transform-origin: 60px 64px; animation: td-swim 3.4s ease-in-out infinite; }
+@keyframes td-swim { 50% { transform: translateY(-3px) rotate(-2deg); } }
+.tdc-balena .krill { animation: td-krill 2s linear infinite; }
+@keyframes td-krill { from { transform: translate(-8px, 6px); opacity: 0; } 30% { opacity: 1; } to { transform: translate(10px, -6px); opacity: 0; } }
+.tdc-balena.dump .b { animation: td-dump 0.7s ease-out; }
+@keyframes td-dump { 30% { filter: drop-shadow(0 0 14px #f5d04a) brightness(1.6); transform: scale(1.08); } }
+/* Tortuga async/await: rema amb les aletes i les promeses de la closca s'omplin una darrere l'altra */
+.tdc-anguilasync .flip { transform-box: fill-box; animation: td-paddle 1.8s ease-in-out infinite; }
+.tdc-anguilasync .fl { transform-origin: 100% 50%; } .tdc-anguilasync .fr { transform-origin: 0 50%; animation-delay: -0.9s; }
+@keyframes td-paddle { 50% { transform: rotate(-14deg); } }
+.tdc-anguilasync .prom { animation: td-prom 2s ease-in-out infinite; }
+@keyframes td-prom { 0%, 100% { fill-opacity: 0; } 40% { fill-opacity: 0.45; } }
+/* Kraken: les neurones s'encenen capa a capa, els tentacles es mouen i, quan aprén, el mantell brilla */
+.tdc-kraken .nrn { animation: td-nrn 1.4s ease-in-out infinite; }
+@keyframes td-nrn { 0%, 100% { opacity: 0.35; } 40% { opacity: 1; } }
+.tdc-kraken .tent { animation: td-krtent 3s ease-in-out infinite; }
+@keyframes td-krtent { 50% { transform: rotate(4deg); } }
+.tdc-kraken.learnt .b { animation: td-dump 0.7s ease-out; }
+@media (prefers-reduced-motion: reduce) { .tdc-poptaylor .b, .tdc-poptaylor .arm, .tdc-bernat.full .b, .tdc-balena .b, .tdc-catxalot .b, .tdc-balena .krill, .tdc-anguilasync .flip, .tdc-anguilasync .prom, .tdc-kraken .nrn, .tdc-kraken .tent { animation: none; } }

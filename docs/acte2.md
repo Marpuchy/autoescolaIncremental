@@ -144,6 +144,10 @@ pell de la mar per sala (`TD_ABYSS_ENEMIES` a data.js, `TD_ABYSS_ENEMY_ART` a ar
 Estació: Ping, Spinner de càrrega, Medusa de pop-ups (i Pop-up menut). Cúpula: Microplàstic, Pneumàtic, Anelles de
 llauna (i Anella). `tdEnemy`/`tdEnemySvg` trien la pell segons `tdRoom`.
 
+## Altar de l'Abisme
+Només les criatures de la sala (`tdSummonHtml` filtra per `tdModeOf`), i el banner va davall de l'aigua (`tdBannerSea`:
+to fosc, raigs, ones, bombolles; cables a l'Estació, kelp a la Cúpula).
+
 ## Criatures de l'Abisme (mode `abi` / `abf`, `TD_DEFENDERS[id].mode`)
 El grimori, l'altar i l'equip d'una sala de l'Abisme només mostren les seues (`tdBookList`, `tdPool`); la Matrícula que
 t'has endut hi surt ferida. Els punts d'estrella són els de la sala base (`tdBase`).
@@ -160,24 +164,25 @@ t'has endut hi surt ferida. Els punts d'estrella són els de la sala base (`tdBa
 
 Estació, èpiques, llegendàries i mítiques (triades per l'usuari, 1/12):
 - **Nàutil de Fibonacci** (`nautil`, alg, èpica, buit): `fib`: mal ×1, 1, 2, 3, 5, 8 (/3); el 8 travessa (`dir`).
-- **Pop de Taylor** (`poptaylor`, alg, llegendària, aigua): `taylor`: cada tir a una distracció nova (braços `.arm` que
-  s'encenen); amb 8 termes, crític ×4.
-- **Leviatan del límit** (`leviatan`, alg, mítica, buit): `limit` (`tdbLimitField`): dins de l'abast, velocitat
+- **Pop de Taylor** (`poptaylor`, alg, llegendària, aigua; aspecte de medusa): `taylor`: cada tentacle (`.arm`, s'encén) llança
+  una ona de so (`p.wave`) a una distracció nova que esclata en zona (r 70, ×0,7); amb 8 termes, crítica ×4.
+- **Leviatan del límit** (`leviatan`, alg, mítica, buit; nada sempre fent el ∞: traç amb `stroke-dashoffset` i el cap amb `animateMotion`): `limit` (`tdbLimitField`): dins de l'abast, velocitat
   1/(1+0,5·t) (com a molt −90 %); amb 5 s, «lim → 0»: ×2,5 de mal (`vuln` 1,5).
 - **Cranc try/catch** (`cranctry`, prg, èpica, arcà): `catch` (`tdbTryCatch`): cada 14 s torna 600 enrere la que està a
   menys de 160 del cristall (no caps).
 - **Bernat ermità recol·lector** (`bernat`, prg, llegendària, físic): `gc`: cada mort a l'abast (`tdbOnKill`) omple la
-  closca (12); plena, tir ×8 + zona.
-- **Anguila async/await** (`anguilasync`, prg, mítica, arcà): `async`: ×0,5 ara, ×1,3 en promesa; als 2,5 s, «await».
+  closca (6); plena, tir ×8 + zona.
+- **Tortuga async/await** (`anguilasync`, prg, mítica, arcà; abans era una anguila, l'id es manté): `async`: ×0,5 ara, ×1,3 en promesa; als 2,5 s, «await».
 - **Anguila de corrent altern** (`anguilaac`, maq, èpica, elèctric): `ac`: + i − (projR); amb les dues, esclat ×0,8 a la zona (r 70).
-- **Turbina mareomotriu** (`turbina`, maq, llegendària, aigua): `tidal`: ×1,6 si té corrent a l'abast (`tdbTideNear`);
-  +2 de maná per tir.
-- **Catxalot sonar** (`catxalot`, maq, mítica, aigua): `sonar`: abast 620; revela totes i colpeja la més llunyana
-  (fins a ×2).
-- **Peix pallasso k-means** (`pallasso`, dad, èpica, arcà): `kmeans`: tira a la del grup més gran; ×0,6 al grup.
+- **Turbina mareomotriu** (`turbina`, maq, llegendària, aigua): `tidal`: no llança peces; cada volta, una ona de vent
+  (`tdbWind`, als `tdb.fronts` amb `wind`) naix al punt del camí més pròxim i hi corre cap a l'entrada; ×1,6 si té corrent
+  a l'abast (`tdbTideNear`); +2 de maná per tir. La demo té corrent (`scene.currents`).
+- **Catxalot sonar** (`catxalot`, maq, mítica, aigua): `sonar`: abast 620; revela totes; l'ona (gran, `projScale` 2,6)
+  va cap a la més llunyana i travessa les que troba (`dir`), fins a ×2.
+- **Peix pallasso k-means** (`pallasso`, dad, èpica, arcà; les creus, dins del cos): `kmeans`: tira a la del grup més gran; ×0,6 al grup.
 - **Balena big data** (`balena`, dad, llegendària, aigua): `bigdata` (`tdbData`): cada colp de qualsevol criatura, una
   dada; amb 100, colp a tot el mapa.
-- **Kraken neuronal** (`kraken`, dad, mítica, arcà): `learn`: +15 % per cada distracció d'eixa classe que ha matat
+- **Kraken neuronal** (`kraken`, dad, mítica, arcà; calamar gegant amb una xarxa 3-4-2 al mantell): `learn`: +15 % per cada distracció d'eixa classe que ha matat
   (fins a +300 %).
 
 Cúpula de kelp (`abf`):

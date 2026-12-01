@@ -140,6 +140,22 @@ function tdSubjectListHtml() {
 // ---- altar (invocar)
 // Fons temàtic de cada banner (SVG): cel del color del camp, raigs de llum, els símbols del camp de fons i, a baix,
 // el paisatge de la zona (constel·lació, terminal, circuit, pinar, mapa de camp, riu amb canyes)
+// Acte 2: al banner de l'Abisme, el fons queda davall de l'aigua (to blau fosc, raigs de llum de dalt, ones a la
+// superfície, bombolles que pugen i, als costats, cables a l'Estació o kelp a la Cúpula)
+function tdBannerSea(room) {
+  let seed = room === "abf" ? 11 : 5; const rnd = () => ((seed = (seed * 1103515245 + 12345) >>> 0) / 4294967296);
+  const forest = room === "abf";
+  const side = forest
+    ? [30, 70, 110, 690, 730, 770].map((x, i) => `<path class="ab-kelp" style="transform-origin:${x}px 300px;animation-delay:${(-i * 0.9).toFixed(1)}s" d="M${x} 300 C${x - 20} 230 ${x + 20} 170 ${x - 6} 90" stroke="#3f7a3a" stroke-width="${7 - (i % 3)}" fill="none" stroke-linecap="round" opacity="0.75"/>`).join("")
+    : [[-40, 300, 240, 180, 140, 300], [840, 300, 600, 200, 680, 300]].map(([x0, y0, x1, y1, x2, y2]) => `<path d="M${x0} ${y0} Q${x1} ${y1} ${x2} ${y2}" stroke="#20242c" stroke-width="22" fill="none"/><path class="ab-pulse" d="M${x0} ${y0} Q${x1} ${y1} ${x2} ${y2}" stroke="#4ad8ff" stroke-width="3" stroke-dasharray="30 600" fill="none"/>`).join("");
+  return `<svg class="td-banner-bg td-banner-sea" viewBox="0 0 800 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs><linearGradient id="bs-${room}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${forest ? "#0c3a3a" : "#06142a"}" stop-opacity="0.35"/><stop offset="1" stop-color="${forest ? "#021a18" : "#020814"}" stop-opacity="0.7"/></linearGradient></defs>
+    <rect width="800" height="300" fill="url(#bs-${room})"/>
+    ${[120, 330, 560].map((x, i) => `<path class="ab-ray" style="animation-delay:${-i * 2}s" d="M${x - 30} 0 H${x + 30} L${x + 130} 300 H${x + 10} Z" fill="#dff6ff" opacity="0.07"/>`).join("")}
+    <path d="M0 14 Q50 6 100 14 T200 14 T300 14 T400 14 T500 14 T600 14 T700 14 T800 14" stroke="#bff4ff" stroke-width="2" fill="none" opacity="0.35"/>
+    ${side}${Array.from({ length: 16 }, () => `<circle class="ab-bub" style="animation-delay:${(-rnd() * 4).toFixed(1)}s" cx="${(rnd() * 800).toFixed(0)}" cy="${(160 + rnd() * 140).toFixed(0)}" r="${(2 + rnd() * 4).toFixed(1)}" fill="none" stroke="#e6fff4" stroke-width="1.2" opacity="0.6"/>`).join("")}
+  </svg>`;
+}
 function tdBannerBg(s) {
   const h = TD_FIELD_HUE[s], G = TDS_GLYPHS[s] || [], c = (l, a = 1) => `hsl(${h} 70% ${l}% / ${a})`;
   let seed = [...s].reduce((a, ch) => a * 31 + ch.charCodeAt(0), 7);
@@ -312,14 +328,14 @@ function tdGachaHtml() {
 function tdSummonHtml() {
   const s = tdSubj, F = TD_SUBJECTS[s], p = td.pity[s] || { epic: 0, llegendari: 0, mitic: 0 }, n = td.pergamins[s] || 0, P = TD_POINTS[tdBase(tdRoom)];
   const ord = ["comu", "rar", "epic", "llegendari", "mitic"]; // el que pot eixir, de menys a més rar
-  const pool = Object.entries(TD_DEFENDERS).filter(([id, d]) => d.subj === s && d.rar !== "mh" && !tdForgedInto(id)).sort((a, b) => ord.indexOf(a[1].rar) - ord.indexOf(b[1].rar));
+  const pool = Object.entries(TD_DEFENDERS).filter(([id, d]) => d.subj === s && d.rar !== "mh" && !tdForgedInto(id) && tdModeOf(id) === tdRoom).sort((a, b) => ord.indexOf(a[1].rar) - ord.indexOf(b[1].rar));
   const R = tdRates(s), boost = !!td.boost[s], pct = x => String(+(x * 100).toFixed(1)).replace(".", ",") + " %";
   const small = pool.filter(([, d]) => !["llegendari", "mitic"].includes(d.rar)), feat = pool.filter(([, d]) => ["llegendari", "mitic"].includes(d.rar));
   const card = ([id, d]) => `<div class="td-banner-c rar-${d.rar}" title="${d.name} · ${TD_RARITIES[d.rar].name} · ${pct(R[d.rar])}${d.rar === "mitic" ? ` (segura amb un ${TD_MYTHIC_GRADE} o més a l'examen final)` : ""}">
     <div class="td-banner-art">${tdCreatureSvg(id)}</div><span style="color:${TD_RARITIES[d.rar].color}">${d.name}</span></div>`;
   // banner a l'estil dels gacha: a la dreta, les protagonistes (llegendàries i mítica) en gran; a l'esquerra, el títol i la resta
   return `${tdSubjTabs()}
-    <div class="td-banner${boost ? " boost" : ""}" style="--fh:${TD_FIELD_HUE[s]}">${tdBannerBg(s)}
+    <div class="td-banner${boost ? " boost" : ""}" style="--fh:${TD_FIELD_HUE[s]}">${tdBannerBg(s)}${TD_MODE_BASE[tdRoom] ? tdBannerSea(tdRoom) : ""}
       <div class="td-banner-info">
         <div class="td-banner-kicker">Invocació${boost ? `<span class="td-banner-boost" title="Has tret un ${TD_MYTHIC_GRADE} o més en un examen final: este camp té millors probabilitats per sempre">✨ Potenciat</span>` : ""}</div>
         <div class="td-banner-title">${F.icon} ${F.name}</div>

@@ -25,7 +25,7 @@ const TD_DEMO_SCENES = {
   gc:        { view: [420, 150, 720, 500], path: TD_DEMO_ROAD, slots: [[640, 320], [820, 320]], allies: ["coralgit"], spawn: [["notificacio", "notificacio", "notificacio", "notificacio"], 2], gap: 0.3 },
   async:     { view: [420, 150, 720, 500], path: TD_DEMO_ROAD, slots: [[640, 320]], spawn: [["procrastinacio", "notificacio"], 3], gap: 0.8 },
   ac:        { view: [420, 150, 720, 500], path: TD_DEMO_ROAD, slots: [[640, 320]], spawn: [["procrastinacio", "notificacio", "notificacio"], 3], gap: 0.4 },
-  tidal:     { view: [420, 150, 720, 500], path: TD_DEMO_ROAD, slots: [[640, 320]], spawn: [["notificacio", "procrastinacio"], 2.6], gap: 0.6 },
+  tidal:     { view: [420, 150, 720, 500], path: TD_DEMO_ROAD, slots: [[640, 320]], spawn: [["notificacio", "procrastinacio", "notificacio"], 2.6], gap: 0.6, currents: [[200, 1400, 1.4]] }, // amb corrent: més força
   sonar:     { view: [380, 150, 800, 560], path: TD_DEMO_ROAD, slots: [[520, 320]], spawn: [["notificacio", "notificacio", "procrastinacio"], 2.4], gap: 0.9 },
   kmeans:    { view: [420, 150, 720, 500], path: TD_DEMO_ROAD, slots: [[640, 320]], spawn: [["notificacio", "notificacio", "notificacio", "notificacio", "notificacio"], 3], gap: 0.25 },
   bigdata:   { view: [420, 150, 720, 500], path: TD_DEMO_ROAD, slots: [[640, 320], [820, 320]], allies: ["estrellagraf"], spawn: [["notificacio", "notificacio", "notificacio", "notificacio"], 2.4], gap: 0.3 },
@@ -96,7 +96,7 @@ function tdDemoBoot() {
   td.owned = Object.fromEntries(ids.map(id => [id, { copies: 1, level: 1, stars: 1 }]));
   td.team = ids.slice();
   // el món de la demostració: el cristall i l'estudiant queden fora de la vista
-  const world = { id: 999, mode: tdRoom, name: "Demostració", path: scene.path, slots: scene.slots, crystal: [-300, 470], student: [-420, 900], waves: [[]] };
+  const world = { id: 999, mode: tdRoom, name: "Demostració", path: scene.path, slots: scene.slots, crystal: [-300, 470], student: [-420, 900], waves: [[]], ...(scene.currents ? { currents: scene.currents, abyss: true } : {}) };
   TD_WORLDS.push(world);
   tdOpenBattle(999);
   // la vista s'acosta a on passa tot (el combat sencer seria massa menut dins del llibre)

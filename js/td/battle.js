@@ -950,6 +950,7 @@ function tdbData(b) {
   b.data = (b.data || 0) + 1; b.svg?.style.setProperty("--data", Math.min(1, b.data / B.need).toFixed(2));
   if (b.data < B.need || b.dumping) return;
   b.data = 0; b.dumping = true;
+  b.svg?.classList.remove("dump"); void b.svg?.getBoundingClientRect(); b.svg?.classList.add("dump");
   tdbNumber(...tdbS(...tdbTPos(b)).map((v, i) => v - (i ? 70 : 0)), "🐋 bolcat!", TD_GLOW.dad, true);
   tdbFx("ring", ...tdbS(...tdbTPos(b)), TD_GLOW.dad, 260);
   for (const e of [...tdb.enemies]) if (e.hp > 0) tdbDamage(e, b.stats.dmg * B.mult, b, true);
@@ -960,10 +961,22 @@ function tdbOnKill(e, src) {
   if (e.counted) return; e.counted = true;
   if (src && typeof src === "object" && TD_DEFENDERS[src.id]?.role === "learn") {
     const n = ((src.learn ||= {})[e.type] = (src.learn[e.type] || 0) + 1);
+    src.svg?.classList.remove("learnt"); void src.svg?.getBoundingClientRect(); src.svg?.classList.add("learnt");
     if (n <= 20) tdbNumber(...tdbS(...tdbTPos(src)).map((v, i) => v - (i ? 70 : 0)), `🧠 ${tdEnemy(e.type).look || tdEnemy(e.type).name} ×${n}`, TD_GLOW.dad);
   }
   for (const t of Object.values(tdb.towers)) { const G = TD_DEFENDERS[t.id].gc;
-    if (G && Math.hypot(...tdbPos(e).map((v, i) => v - tdbTPos(t)[i])) <= t.stats.range) { t.gc = Math.min(G.max, (t.gc || 0) + 1); t.svg?.style.setProperty("--gc", (t.gc / G.max).toFixed(2)); } }
+    if (G && Math.hypot(...tdbPos(e).map((v, i) => v - tdbTPos(t)[i])) <= t.stats.range) { t.gc = Math.min(G.max, (t.gc || 0) + 1); t.svg?.style.setProperty("--gc", (t.gc / G.max).toFixed(2)); t.svg?.classList.toggle("full", t.gc >= G.max); } }
+}
+// Turbina mareomotriu: una ona de vent naix al punt del camí més pròxim (dins de l'abast) i hi corre cap a l'entrada
+// colpejant el que troba (va com el front de la Brigada, però és vent: tdbFronts)
+function tdbWind(t, mult) {
+  const T = TD_DEFENDERS[t.id].tidal, [tx, ty] = tdbTPos(t);
+  let best = null;
+  for (const P of tdb.paths) for (let d = 0; d <= P.total; d += 20) { const [x, y] = P.at(d), dd = Math.hypot(x - tx, y - ty); if (dd <= t.stats.range && (!best || dd < best.dd)) best = { P, d, dd }; }
+  if (!best) return;
+  const g = el("g", { class: "tdb-front wind" }, $("tdb-lines"));
+  g.innerHTML = `<g class="tdb-front-in"><ellipse rx="22" ry="44" fill="#bff4ff" opacity="0.14"/>${[-30, -10, 10, 30].map((y, i) => `<path class="tdb-gust" style="animation-delay:${-i * 0.15}s" d="M14 ${y} C2 ${y - 10} -10 ${y - 4} -12 ${y + 4} C-13 ${y + 10} -4 ${y + 12} 0 ${y + 6}" fill="none" stroke="#dff6ff" stroke-width="4" stroke-linecap="round"/>`).join("")}</g>`;
+  (tdb.fronts ||= []).push({ t, P: best.P, d: best.d, end: Math.max(0, best.d - T.len), speed: T.speed, dps: t.stats.dmg * T.dps * mult, el: g, wind: true });
 }
 // Turbina mareomotriu: hi ha cap tram amb corrent dins de l'abast?
 function tdbTideNear(t) {
@@ -1171,8 +1184,8 @@ function tdbFire0(t) {
   if (d.role === "taylor") { // el Pop de Taylor: cada braç a una distracció diferent; amb els huit, crític
     t.tay ||= new Set(); t.term = t.term || 0;
     const tg = tdbTargets(t, 99).find(e => !t.tay.has(e.uid)) || targets[0];
-    if (t.term >= d.taylor.terms) { tdbProjectile(t, tg, t.stats.dmg * d.taylor.crit, { part, big: true }); tdbNumber(...tdbS(...tdbTPos(t)).map((v, i) => v - (i ? 70 : 0)), "Σ exacta!", TD_GLOW.alg, true); t.term = 0; t.tay.clear(); }
-    else { tdbProjectile(t, tg, t.stats.dmg, { part }); t.tay.add(tg.uid); t.term++; }
+    if (t.term >= d.taylor.terms) { tdbProjectile(t, tg, t.stats.dmg * d.taylor.crit, { part: "c", big: true, wave: true }); tdbNumber(...tdbS(...tdbTPos(t)).map((v, i) => v - (i ? 70 : 0)), "Σ exacta!", TD_GLOW.alg, true); t.term = 0; t.tay.clear(); }
+    else { tdbProjectile(t, tg, t.stats.dmg, { part: "c", wave: true }); t.tay.add(tg.uid); t.term++; }
     t.svg?.querySelectorAll(".arm").forEach((a, i) => a.classList.toggle("lit", i < t.term));
     return true;
   }
@@ -1185,17 +1198,19 @@ function tdbFire0(t) {
     const tg = all.sort((a, b) => dist(b) - dist(a))[0];
     for (const e of tdb.enemies) e.revealT = Math.max(e.revealT || 0, 2);
     tdbFx("ring", ...tdbS(tx, ty).map((v, i) => v - (i ? 50 : 0)), TD_GLOW.maq, 160);
-    tdbProjectile(t, tg, t.stats.dmg * (1 + Math.min(1, dist(tg) / t.stats.range)), { part: "c" });
+    const [sx, sy] = tdbThrowFrom(t, "c"), [ex, ey] = tdbPos(tg), L = Math.hypot(ex - sx, ey - sy) || 1; // travessa tot el que troba
+    tdbProjectile(t, tg, t.stats.dmg * (1 + Math.min(1, dist(tg) / t.stats.range)), { part: "c", dir: [(ex - sx) / L, (ey - sy) / L] });
     return true;
   }
   if (d.role === "tidal") { // la Turbina: amb corrent a l'abast, més forta; cada volta, maná
     t.tide ??= tdbTideNear(t);
+    t.svg?.classList.toggle("tide", t.tide); // amb corrent, el rotor gira més de pressa
     tdb.mana += d.tidal.mana;
-    tdbProjectile(t, targets[0], t.stats.dmg * (t.tide ? d.tidal.mult : 1), { part });
+    tdbWind(t, t.tide ? d.tidal.mult : 1);
     return true;
   }
   if (d.role === "gc" && (t.gc || 0) >= d.gc.max) { // el Bernat: la closca plena, ho llança tot
-    t.gc = 0; t.svg?.style.setProperty("--gc", "0");
+    t.gc = 0; t.svg?.style.setProperty("--gc", "0"); t.svg?.classList.remove("full");
     tdbProjectile(t, targets[0], t.stats.dmg * d.gc.mult, { part, gcDump: true, big: true });
     tdbNumber(...tdbS(...tdbTPos(t)).map((v, i) => v - (i ? 70 : 0)), "🗑 gc()", TD_GLOW.prg, true);
     return true;
@@ -1325,6 +1340,10 @@ function tdbHit(p, e) {
   if (d.role === "ramp") dmg *= 1 + d.ramp.step * (p.t.convT > 0 ? d.ramp.max : p.t.ramp || 0);
   if (d.role === "tape") tdbWriteBit(e, p.part === "r" ? 1 : 0, d.tape, ab);
   if (p.sprout) tdbZone(p.t, "sprout", tdbPos(e), { radius: 80, slow: 0.45, dur: 1.5 });
+  if (p.wave) { // el Pop de Taylor: l'ona de so esclata en zona
+    const [ex, ey] = tdbPos(e); tdbFx("ring", ...tdbS(ex, ey - e.size * 0.45), TD_GLOW.alg, d.taylor.radius);
+    for (const o of tdb.enemies) if (o !== e && o.hp > 0 && Math.hypot(...tdbPos(o).map((v, i) => v - [ex, ey][i])) <= d.taylor.radius) tdbDamage(o, dmg * (p.big ? d.taylor.crit / 2 : 0.7), p.t);
+  }
   if (d.role === "learn") dmg *= 1 + Math.min(d.learn.max, d.learn.per * (p.t.learn?.[e.type] || 0)); // el Kraken ja coneix eixa classe
   if (d.role === "kmeans") for (const o of tdb.enemies) if (o !== e && tdbVisible(o) && Math.hypot(...tdbPos(o).map((v, i) => v - tdbPos(e)[i])) <= d.kmeans.radius) tdbDamage(o, dmg * d.kmeans.splash, p.t);
   if (p.gcDump) { tdbFx("ring", ...tdbS(...tdbPos(e)).map((v, i) => v - (i ? e.size * 0.45 : 0)), TD_GLOW.prg, d.gc.radius); for (const o of tdb.enemies) if (o !== e && o.hp > 0 && Math.hypot(...tdbPos(o).map((v, i) => v - tdbPos(e)[i])) <= d.gc.radius) tdbDamage(o, dmg * 0.5, p.t); }
@@ -1946,7 +1965,7 @@ function tdbFronts(dt) {
     const [x, y] = f.P.at(f.d), [sx, sy] = tdbS(x, y), [bx, by] = tdbS(...f.P.at(f.d + 6));
     // les flames miren cap on va el front (cap a l'entrada); darrere deixa brases que s'apaguen
     f.el.setAttribute("transform", `translate(${sx.toFixed(1)} ${sy.toFixed(1)}) rotate(${(Math.atan2(sy - by, sx - bx) * 180 / Math.PI).toFixed(1)})`);
-    if ((f.ember = (f.ember || 0) + f.speed * dt) > 26) {
+    if (!f.wind && (f.ember = (f.ember || 0) + f.speed * dt) > 26) { // (el vent no deixa brases)
       f.ember = 0;
       const em = el("ellipse", { class: "tdb-ember", cx: sx.toFixed(1), cy: sy.toFixed(1), rx: 16, ry: 30, fill: "#ff5a1a", transform: `rotate(${(Math.atan2(sy - by, sx - bx) * 180 / Math.PI).toFixed(1)} ${sx.toFixed(1)} ${sy.toFixed(1)})` }, $("tdb-lines"));
       setTimeout(() => em.remove(), 1400);
@@ -2933,7 +2952,7 @@ function tdbRender() {
     const ang = p.dir ? Math.atan2(p.dir[1], p.dir[0]) : p.ang || 0;
     const rot = (ang * 180 / Math.PI + (tdb.portrait ? 90 : 0)) || 0;
     // les peces simètriques (+, punts, ×) no giren; les fletxes i llances, sí
-    const turn = ["vector", "ifelse", "determinant", "compilador", "bruixola", "aguila", "bancpeixos", "catxalot"].includes(p.t.id) ? rot : 0;
+    const turn = ["vector", "ifelse", "determinant", "compilador", "bruixola", "aguila", "bancpeixos", "catxalot", "poptaylor"].includes(p.t.id) ? rot : 0;
     p.el.setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${turn.toFixed(0)}) scale(${p.scale})`);
   }
   for (const t of Object.values(tdb.towers)) {
