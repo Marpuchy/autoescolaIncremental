@@ -386,7 +386,9 @@ Per ordre, una part acabada abans de començar la següent, carregant la skill q
 - **La foscor**: un filtre negre un poc transparent damunt del camí (`.tdb-dark-band`, 55 %); les amagades s'endevinen davall.
 
 ## Balanç de l'Abisme (td-bot, 2026-12-01)
-Totes les criatures de l'Abisme (Estació i Cúpula) entre el 75 % i el 152 % de la mitjana de la seua raresa (les de zona,
-inflades per la prova, cap a dalt; les de suport —Tremolosa, Boia de reserva— no compten). Ajustos: Escullera, Escórpora,
-Biorock, Tala de kelp i Roseta CTD a la baixa; Boia del transecte, Corredor, ROV, Cranc try/catch, Bernat ermità,
-Tortuga async/await i Balena big data a l'alça. Les de la Terra no s'han tocat.
+Objectiu de DPS (prova de dany del bot) per raresa, perquè les rareses altes peguen clarament més: comuna 9, rara 17,
+èpica 26, llegendària 38, mítica 72 (MH 85), corregit per l'abast: objectiu × (250 / abast)^0,3 (les d'abast llarg, un
+poc menys; les de curt, un poc més). Les de zona (posidònia, escullera, tala, barrera, CTD) fins a +15 %, perquè la
+prova les infla una mica; les que marquen o fan pegar més (Secchi, Boia del transecte) i el Corredor (+ peix de l'aliada),
+un poc per davall. Totes les de l'Abisme queden entre el 86 % i el 116 % del seu objectiu; les de suport (Tremolosa, Boia
+de reserva) no compten. Les de la Terra no s'han tocat.
