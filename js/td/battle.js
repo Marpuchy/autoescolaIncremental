@@ -945,8 +945,8 @@ function tdbDamage(e, amount, src = null, big = false, tick = 0) { // tick: sego
   else if (e.def.fork && (e.gen || 0) < e.def.fork.gens && e.hp <= e.maxHp / 2) tdbFork(e);
 }
 // Esclats propis de les criatures de l'Abisme (cada un amb el seu dibuix i la seua animació a td.css)
-function tdbBurst(kind, x, y, r, color) {
-  const g = el("g", { class: `tdb-burst ${kind}`, transform: `translate(${x.toFixed(1)} ${y.toFixed(1)})` }, $("tdb-fx"));
+function tdbBurst(kind, x, y, r, color, rot = 0) { // rot: graus (els que tenen direcció, com el ping del Catxalot)
+  const g = el("g", { class: `tdb-burst ${kind}`, transform: `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${rot.toFixed(1)})` }, $("tdb-fx"));
   const n = (k, f) => Array.from({ length: k }, (_, i) => f(i, i / k * Math.PI * 2)).join("");
   g.style.setProperty("--r", r);
   g.innerHTML = {
@@ -1227,7 +1227,8 @@ function tdbFire0(t) {
     const [tx, ty] = tdbTPos(t), all = tdbTargets(t, 99), dist = e => Math.hypot(...tdbPos(e).map((v, i) => v - [tx, ty][i]));
     const tg = all.sort((a, b) => dist(b) - dist(a))[0];
     for (const e of tdb.enemies) e.revealT = Math.max(e.revealT || 0, 2);
-    tdbBurst("sonar", ...tdbS(tx, ty).map((v, i) => v - (i ? 50 : 0)), 120, TD_GLOW.maq);
+    { const [px, py] = tdbS(tx, ty - 50), [qx, qy] = tdbS(...tdbPos(tg)); // els arcs del ping van cap a on mira (cap a l'objectiu)
+      tdbBurst("sonar", px, py, 120, TD_GLOW.maq, Math.atan2(qy - py, qx - px) * 180 / Math.PI + 180); }
     { const [ex0, ey0] = tdbPos(tg), right = ex0 > tx, ang = Math.atan2(ey0 - ty, Math.abs(ex0 - tx)) * 180 / Math.PI; // es gira cap on dispara (mira a l'esquerra)
       t.svg?.style.setProperty("--fx", right ? -1 : 1); t.svg?.style.setProperty("--tilt", `${(Math.max(-35, Math.min(35, ang)) * (right ? -1 : 1)).toFixed(0)}deg`); }
     const [sx, sy] = tdbThrowFrom(t, "c", ".mouth"), [ex, ey] = tdbPos(tg), L = Math.hypot(ex - sx, ey - sy) || 1; // travessa tot el que troba
