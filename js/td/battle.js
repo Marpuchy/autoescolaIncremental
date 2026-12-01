@@ -782,8 +782,8 @@ function tdbDrawTower(t) {
   for (const part of ["l", "r"]) if (t.parts?.[part]?.out) t.svg.classList.add(`thrown-${part}`);
 }
 // Punt del mapa d'on ix la peça que llança la criatura (l / r / c), a partir del dibuix (viewBox -6 -10 132 132 en 124 px)
-function tdbThrowFrom(t, side) {
-  const part = side === "c" ? null : t.svg?.querySelector(side === "r" ? ".ar" : ".al");
+function tdbThrowFrom(t, side, sel = null) { // (sel: una peça concreta, com els nodes de l'Estrella de mar)
+  const part = sel ? t.svg?.querySelector(sel) : side === "c" ? null : t.svg?.querySelector(side === "r" ? ".ar" : ".al");
   const r = part?.getBoundingClientRect();
   if (r && r.width > 1) {
     const ctm = $("tdb-svg").getScreenCTM();
@@ -1126,6 +1126,12 @@ function tdbFire0(t) {
     tdbAim(t, targets[0], part === "r");
     t.svg.classList.add("load");
     t.pending = { target: targets[0], wait: d.aimWait || 0.26, part, sp: t.boostShot };
+    return true;
+  }
+  if (d.role === "graph") { // l'Estrella de mar: llança els 5 nodes de les puntes alhora, cadascun a una distracció
+    const tg = tdbTargets(t, 5);
+    for (let k = 0; k < 5; k++) tdbProjectile(t, tg[k % tg.length], t.stats.dmg, { from: tdbThrowFrom(t, "l", `.n${k}`), part: "l" });
+    tdbPartOut(t, "l");
     return true;
   }
   if (d.role === "integral") { // l'Hipocamp: a la que ha acumulat més àrea dins de l'abast, li descarrega tota l'àrea

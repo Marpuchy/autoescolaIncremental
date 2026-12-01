@@ -249,9 +249,9 @@ const TD_DEFENDERS = {
   tremolosa:   { mode: "abi", subj: "maq", rar: "rar", name: "Tremolosa transistor", dmg: 6, rate: 1.0, range: 220, cost: 50, role: "amp", alt: true, projSpeed: 0.9,
                  amp: { mult: 0.45, radius: 250 },
                  desc: "Una tremolosa (la rajada elèctrica) amb un transistor dibuixat al disc. Amplifica el senyal: es connecta amb un cable a la criatura del costat que més mal fa i li puja el dany un 45 %. Ella mateixa dispara les espurnes dels òrgans elèctrics de les ales." },
-  estrellagraf:{ mode: "abi", subj: "dad", rar: "comu", name: "Estrella de mar graf", dmg: 5, rate: 1.1, range: 220, cost: 30, role: "graph", alt: true,
+  estrellagraf:{ mode: "abi", subj: "dad", rar: "comu", name: "Estrella de mar graf", dmg: 2.2, rate: 0.5, range: 220, cost: 30, role: "graph", regrow: 1.4,
                  graph: { edge: 150, decay: 0.5, depth: 2, max: 6 },
-                 desc: "Una estrella de mar feta de nodes i arestes. Llança els nodes de les puntes dels braços: el colp es propaga pel graf, de la distracció tocada a les del costat (la meitat) i a les del costat d'aquestes (la quarta part)." },
+                 desc: "Una estrella de mar feta de nodes i arestes. Llança alhora els cinc nodes de les puntes dels braços, cadascun a una distracció: cada colp es propaga pel graf, de la distracció tocada a les del costat (la meitat) i a les del costat d'aquestes (la quarta part)." },
 };
 // Com s'aconseguixen les de Matrícula d'Honor: a l'onada 100 del món (world) es guanya la recepta o la pedra
 const TD_FORGE = {

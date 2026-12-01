@@ -95,15 +95,15 @@ const TD_ART = {
     proj: tube("M-3 -10 L3 -2 L-2 0 L4 10", "#ffe27a", 3), throw: { l: [33, 58], r: [87, 58] },
   },
   // Estrella de mar graf: els cinc braços són arestes del node del mig a cinc nodes; les puntes veïnes també es connecten
-  // (un pentàgon). Els nodes de les puntes dels dos braços de dalt són els que llança.
+  // (un pentàgon). Llança els cinc nodes de les puntes alhora (.al, cada un amb la seua classe .n0–.n4).
   estrellagraf: (() => { const C = TD_GLOW.dad, P = [0, 1, 2, 3, 4].map(i => { const a = -Math.PI / 2 + i * Math.PI * 2 / 5; return [60 + Math.cos(a) * 36, 64 + Math.sin(a) * 36]; });
     const f = v => v.toFixed(1), node = ([x, y], r = 6) => `<circle cx="${f(x)}" cy="${f(y)}" r="${r}" fill="#1a1608" stroke="${C}" stroke-width="2.6"/><circle cx="${f(x)}" cy="${f(y)}" r="2.2" fill="#fff"/>`;
     return {
       svg: `${runeBase(C)}<g class="b"><path d="${P.map(([x, y], i) => `M60 64 Q${f((60 + x) / 2 + (i % 2 ? 5 : -5))} ${f((64 + y) / 2)} ${f(x)} ${f(y)}`).join(" ")}" stroke="${C}" stroke-width="9" fill="none" stroke-linecap="round" opacity="0.35"/>
           ${P.map(([x, y]) => tube(`M60 64 L${f(x)} ${f(y)}`, C, 3.4)).join("")}${tube(`M${P.map(([x, y]) => `${f(x)} ${f(y)}`).join(" L")} Z`, C, 1.6, 'opacity="0.6"')}
-          ${node([60, 64], 8)}${[P[0], P[2], P[3]].map(p => node(p)).join("")}</g>
-        <g class="al">${node(P[4])}</g><g class="ar">${node(P[1])}</g>${sparks(C)}`,
-      proj: `<circle r="10" fill="${C}" opacity="0.2"/><circle r="6" fill="#1a1608" stroke="${C}" stroke-width="2.6"/><circle r="2.2" fill="#fff"/>`, throw: { l: P[4], r: P[1] },
+          ${node([60, 64], 8)}</g>
+        <g class="al">${P.map((p, k) => `<g class="n${k}">${node(p)}</g>`).join("")}</g>${sparks(C)}`,
+      proj: `<circle r="10" fill="${C}" opacity="0.2"/><circle r="6" fill="#1a1608" stroke="${C}" stroke-width="2.6"/><circle r="2.2" fill="#fff"/>`, throw: { l: [60, 64] },
     }; })(),
   // Coral git: un corall que creix com un graf de git. El tronc amb els commits (nodes), una branca a cada costat que
   // ix d'un commit, i la de la dreta torna a ajuntar-se (merge). Les puntes de les branques són els commits que llança.
