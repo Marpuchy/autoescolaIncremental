@@ -2199,18 +2199,18 @@ Object.assign(TD_ART, {
 // ---- Cúpula: Conservació. Biorock, Corredor biològic i Santuari de cetacis
 // la balena geperuda, de perfil mirant a l'esquerra: el cap amb els bonys, els solcs de la gola, les aletes pectorals llargues
 // i blanques i la cua. k: grandària
-const HUMPBACK = (k = 1) => `<g transform="scale(${k})">
+const HUMPBACK = (k = 1, baby = false) => `<g transform="scale(${k}${baby ? " 1.12" : ""})">
   <g class="hb-tail"><path d="M42 -1 C47 -5 51 -10 54 -17 C57 -20 60 -19 61 -16 C58 -12 57 -6 55 -1 C57 4 58 10 61 14 C60 17 57 18 54 15 C51 9 47 4 42 1 Z" fill="#33414f" stroke="#141a22" stroke-width="1.4"/>
     <path d="M55 -1 C57 4 58 10 61 14 C59 15 57 15 55 13 C53 9 52 4 50 1 Z" fill="#dfe6ee" opacity="0.85"/><path d="M58 -18 l1.5 2 M60 -15 l1.4 1.6 M60 13 l1.4 -1.6" stroke="#141a22" stroke-width="0.8"/></g>
   <path d="M-46 -2 C-45 -11 -32 -16 -12 -15 C6 -14 22 -11 34 -6 C40 -3 44 -1 46 0 C40 4 26 9 6 11 C-14 13 -34 11 -44 5 C-46 3 -46 0 -46 -2 Z" fill="#33414f" stroke="#141a22" stroke-width="1.6"/>
   <path d="M-45 3 C-34 9 -16 12 4 10 C-8 15 -30 15 -44 7 Z" fill="#dfe6ee"/>
   ${[0, 1, 2, 3, 4, 5].map(i => `<path d="M${-42 + i * 3} ${4.5 + i * 1.2} C${-30 + i * 2} ${7 + i * 1.1} ${-14 + i} ${8 + i * 0.8} ${-2 + i * 0.5} ${8 + i * 0.6}" stroke="#8a96a4" stroke-width="0.8" fill="none"/>`).join("")}
-  <path d="M-46 0 C-40 1 -32 2 -24 1" stroke="#141a22" stroke-width="1" fill="none"/>
+  <path d="M-45.5 0.5 C-40 2.4 -33 2.6 -26 1" stroke="#141a22" stroke-width="0.9" fill="none"/>
   <path d="M10 -14 C13 -17 16 -19 19 -18 C18 -15 17 -13 16 -12 Z" fill="#33414f" stroke="#141a22" stroke-width="1"/><path d="M-4 -15 C0 -17 4 -17 8 -15" stroke="#141a22" stroke-width="0.8" fill="none" opacity="0.6"/>
-  ${[[-43, -5, 1.5], [-40, -8, 1.4], [-36, -10, 1.6], [-32, -12, 1.4], [-42, -1.5, 1.3], [-38, -4, 1.2], [-34, -7, 1.2]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#4a5866" stroke="#141a22" stroke-width="0.5"/>`).join("")}
+  ${baby ? "" : [[-42, -6, 0.9], [-38, -9, 0.9], [-34, -11, 0.9]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#46535f"/>`).join("")}
   <path d="M-22 -14 l2 -2 M-19 -14.5 l2 -2" stroke="#141a22" stroke-width="1" stroke-linecap="round"/>
-  ${[[-6, 8], [-2, 9], [14, 5], [28, -2]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.4" fill="#e6e0d0" stroke="#8a96a4" stroke-width="0.5"/>`).join("")}
-  <path d="M-30 -4 q2 -2 5 -1" stroke="#141a22" stroke-width="0.8" fill="none"/><circle cx="-28" cy="-1.5" r="1.4" fill="#0a0e14"/><circle cx="-28.4" cy="-1.9" r="0.4" fill="#fff"/>
+  ${(baby ? [] : [[14, 5], [28, -2]]).map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.4" fill="#e6e0d0" stroke="#8a96a4" stroke-width="0.5"/>`).join("")}
+  <circle cx="-29" cy="-2" r="${baby ? 2.4 : 2}" fill="#0a0e14"/><circle cx="-29.7" cy="-2.8" r="${baby ? 0.9 : 0.7}" fill="#fff"/><circle cx="-28.4" cy="-1.3" r="0.35" fill="#fff"/><path d="M-31.5 -4.6 q2.4 -1 5 0" stroke="#141a22" stroke-width="0.5" fill="none" opacity="0.4"/>
   <g class="hb-fin"><path d="M-24 6 C-14 14 -2 22 12 30 C14 31 15 29 13 28 C4 20 -6 12 -14 5 Z" fill="#e6edf4" stroke="#8a96a4" stroke-width="1"/>
     ${[0.2, 0.4, 0.6, 0.8].map(t => `<circle cx="${(-24 + 36 * t).toFixed(1)}" cy="${(6 + 24 * t + 0.6).toFixed(1)}" r="1.1" fill="#c8d2dc"/>`).join("")}</g></g>`;
 Object.assign(TD_ART, {
@@ -2241,7 +2241,7 @@ Object.assign(TD_ART, {
   // Santuari de cetacis: la mare balena geperuda amb la cria al costat, damunt d'una boia del santuari; la mare canta
   santuari: {
     svg: `${runeBase(TD_RARITIES.mitic.color)}<g class="b"><g class="mother"><g transform="translate(62 58)">${HUMPBACK(1)}</g></g>
-      <g class="calf"><g transform="translate(70 86) scale(0.45)">${HUMPBACK(1)}</g></g>
+      <g class="calf"><g transform="translate(70 86) scale(0.42)">${HUMPBACK(1, true)}</g></g>
       <g class="notes">${[0, 1].map(i => `<text x="${18 + i * 10}" y="${40 - i * 8}" font-size="10" fill="#7fd4ff" style="animation-delay:-${i * 0.8}s">${i ? "♪" : "♫"}</text>`).join("")}</g>
       ${core(60, 102, TD_RARITIES.mitic.color, 1.8)}</g>${sparks(TD_RARITIES.mitic.color)}`,
     proj: `<circle r="3" fill="#7fd4ff"/>`, whale: `<g transform="translate(0 0)">${HUMPBACK(1.8)}</g>`,

@@ -316,7 +316,7 @@ Cúpula de kelp (`abf`):
   un corredor (`tdbCorridorOf`, fins a 280; es dibuixa amb `tdbCorridorDraw` des de `tdbAuraMarks`, amb peixos que hi van i
   venen). Quan aquella tira (`tdbFire` → `tdbCorridorEcho`), un peix ix del mig del corredor cap a la mateixa distracció
   (50 %). També tira peixos ell. Especial `migra` (cada 10): 8 peixos alhora cap a 8 distraccions.
-- **Santuari de cetacis** (`santuari`, cns, mític, aigua): rol `song` (`tdbSong`, no tira): la mare balena geperuda canta i
+- **Santuari de cetacis** (`santuari`, cns, mític, aigua): rol `song` (`tdbSong`, no tira): la mare balena geperuda (amb la filla, cara dolça) canta i
   l'ona (anells i notes) frena un 35 % i pega a totes les de l'abast. Especial `balenes` (cada 6 cants, `tdbWhales`): una
   balena (`TD_ART.santuari.whale`) passa per tot el camí, del cristall a l'entrada (amb `tdb.later`), i fa recular 160 i
   pega ×3 a les que troba.
