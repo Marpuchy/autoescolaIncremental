@@ -53,6 +53,14 @@ const TD_MH_ABYSS = {
       "Potenciada: el corall li fa de corona i el plàncton de l'Abisme li carrega els cristalls. Torna el col·lapse, ja del lila de l'Abisme: cada 10 tirs, tot el que hi ha fins a quasi el doble de l'abast rep un poc de mal i es queda parat.",
       "Fusionada amb l'Abisme: el xip s'ha fet de pedra fosca amb venes de llum, les potes són tentacles i la bola de càrrega penja d'un esquer, com els peixos de les fosses. Electricitat i aigua: el raig salta més vegades i el col·lapse abissal arrossega tot el que pilla cap a un remolí fosc i el deixa parat més estona." ],
     phase4: { chain: { jumps: 7, falloff: 0.88, radius: 240 }, special: { every: 10, type: "collapse", stun: 0.9, area: 2.1, abyss: true } } },
+  dron: { el2: "llum", name: "Batiscaf abissal",
+    desc: [
+      "Ha arribat a l'Abisme caigut: l'aigua li ha parat les hèlices, té un braç doblegat i no s'alça del seu buit. Només dispara el flaix d'una lent, com qualsevol criatura comuna.",
+      "S'hi acostuma: les hèlices tornen a girar a poc a poc dins de l'aigua, se li enganxen percebes i algues i la brúixola torna a funcionar. Fa més mal, però encara no s'enlaira.",
+      "Desperta: li creix una cúpula de vidre i torna a nadar per tot el mapa damunt de la distracció més avançada, disparant els flaixos de les dues lents. Encara no recorda l'escaneig.",
+      "Potenciada: la cúpula ja és una campana lila, els braços pengen com tentacles amb aletes i li ixen serrells. Torna l'escaneig, ja del lila de l'Abisme: les del con queden marcades i reben un poc de mal.",
+      "Fusionada amb l'Abisme: un batiscaf fet medusa, amb la campana de vidre, tentacles amb llums a la punta i un focus que il·lumina el fons. Natura i llum: cada 10 tirs, escàner de fosa: el feix de llum fa una volta sencera, i totes les distraccions del voltant queden marcades més estona (reben un 45 % més de dany), es veuen encara que s'amaguen i reben mal." ],
+    phase4: { special: { every: 10, type: "scan", radius: 240, vuln: 0.45, dur: 5, abyss: true } } },
   xarxa: { el2: "llum", name: "Tapís de les fosses",
     desc: [
       "Ha arribat a l'Abisme pansida: els tres bolets s'han ajupit, els barrets han caigut i la xarxa de fongs s'ha trencat. Només llança una espora apagada, com qualsevol criatura comuna.",

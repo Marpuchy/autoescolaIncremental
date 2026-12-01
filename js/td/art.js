@@ -1601,3 +1601,49 @@ TD_MH_FORMS.xarxa = [
     <g class="ph-motes">${[[14, 80], [106, 74], [34, 30], [88, 24], [60, 14]].map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="1.8" fill="${i % 2 ? AB_VIO : AB_CYAN}" style="animation-delay:-${i * 0.6}s"/>`).join("")}</g>
     <g class="al">${xbS4(12, 40)}</g><g class="ar">${xbS4(108, 40)}</g>`, proj: xbS4(0, 0), throw: { l: [12, 40], r: [108, 40] } },
 ];
+
+// ---- Dron de mostreig a l'Abisme: de dron caigut a Batiscaf abissal (fases 0–4). Es dibuixa amb paràmetres perquè el
+// canvi siga gradual: els braços passen d'estar estesos (hèlices) a penjar com tentacles, les hèlices es tornen aletes i
+// desapareixen, a dalt creix una cúpula de vidre que acaba sent la campana d'una medusa, la càmera es fa un focus que
+// il·lumina el fons; colors del gris verdós al lila intens amb llum cian
+const DR_EDGE = ["#8fa89a", "#6fc8e0", "#8a8cff", "#a06cff", "#b07cff"], DR_GLOW = ["#8fa89a", "#4fe0f0", "#6f7cff", "#9a5cff", AB_CYAN];
+const DR_FILL = ["#141a1c", "#0e1c28", "#10133a", "#170c40", "#12083a"];
+const drLens = p => (x, y) => p === 0 ? `<g><circle cx="${x}" cy="${y}" r="4.6" fill="#8fa89a" opacity="0.3"/><circle cx="${x}" cy="${y}" r="2.6" fill="#cfdcd6"/></g>`
+  : p < 4 ? `<g><circle cx="${x}" cy="${y}" r="${6 + p}" fill="${DR_GLOW[p]}" opacity="0.35"/><path d="M${x} ${y - 7} L${x + 2} ${y - 2} L${x + 7} ${y} L${x + 2} ${y + 2} L${x} ${y + 7} L${x - 2} ${y + 2} L${x - 7} ${y} L${x - 2} ${y - 2} Z" fill="#fff"/></g>`
+  : `<g><circle cx="${x}" cy="${y}" r="12" fill="${AB_VIO}" opacity="0.3" class="ph-lureglow"/><circle cx="${x}" cy="${y}" r="7" fill="${AB_CYAN}" opacity="0.45"/>
+    <path d="M${x} ${y - 9} L${x + 2.4} ${y - 2.4} L${x + 9} ${y} L${x + 2.4} ${y + 2.4} L${x} ${y + 9} L${x - 2.4} ${y + 2.4} L${x - 9} ${y} L${x - 2.4} ${y - 2.4} Z" fill="#fff"/></g>`;
+function drForm(p) {
+  const K = [0, 0.15, 0.4, 0.7, 1][p], E = DR_EDGE[p], G = DR_GLOW[p], F = DR_FILL[p], tilt = [14, 7, 3, 0, 0][p], drop = [30, 16, 0, 0, 0][p];
+  const lerp = (a, b) => a + (b - a) * K;
+  const arms = [[[40, 46], [20, 32], [28, 98]], [[80, 46], [100, 32], [92, 98]], [[42, 56], [24, 66], [42, 108]], [[78, 56], [96, 66], [78, 108]]];
+  const armSvg = arms.map(([[x0, y0], [xa, ya], [xb, yb]], i) => {
+    const x1 = lerp(xa, xb), y1 = lerp(ya, yb), s = x0 < 60 ? -1 : 1, bent = p === 0 && i === 1;
+    const end = bent ? [x0 + 12, y0 + 16] : [x1, y1];
+    const path = K < 0.3 ? `M${x0} ${y0} L${end[0]} ${end[1]}` : `M${x0} ${y0} C${x0 + s * 10} ${y0 + 6} ${x1 - s * 8} ${(y0 + y1) / 2} ${x1} ${y1}`;
+    const tip = p >= 4 ? `<circle cx="${x1}" cy="${y1}" r="2.6" fill="${AB_CYAN}"/><circle cx="${x1}" cy="${y1}" r="6" fill="${AB_CYAN}" opacity="0.3"/>`
+      : p === 3 ? `<path d="M${x1 - 7} ${y1} Q${x1} ${y1 - 6} ${x1 + 7} ${y1} Q${x1} ${y1 + 4} ${x1 - 7} ${y1} Z" fill="${E}" opacity="0.7"/>` // aleta
+      : `<ellipse cx="${end[0]}" cy="${end[1]}" rx="${16 - p * 3}" ry="4.5" fill="${G}" opacity="0.14"/><g class="${p === 0 ? "" : p === 1 ? "rotor slow" : "rotor"}" style="animation-delay:-${i * 0.05}s">${tube(`M${end[0] - 16 + p * 3} ${end[1]} H${end[0] + 16 - p * 3}`, p === 0 ? "#6f7f78" : G, 2, 'opacity="0.9"')}</g>`;
+    return `<g class="${K >= 0.4 ? "ph-tent" : ""}" style="animation-delay:-${i * 0.4}s">${tube(path, p === 0 ? "#9aa8a2" : K >= 0.7 ? "#7a4bff" : "#d8dde6", K >= 0.7 ? 2.6 : 3.4)}${tip}</g>`;
+  }).join("");
+  const domeR = [0, 0, 8, 16, 26][p];
+  const dome = domeR ? `<path d="M${60 - domeR} 44 A${domeR} ${domeR * 0.9} 0 0 1 ${60 + domeR} 44 Z" fill="${p >= 3 ? "#3a1e8a" : "#2a3a8a"}" opacity="${p >= 4 ? 0.55 : 0.4}"/>
+    ${tube(`M${60 - domeR} 44 A${domeR} ${domeR * 0.9} 0 0 1 ${60 + domeR} 44`, p >= 3 ? AB_VIO : "#8fb0ff", 2)}
+    ${p >= 3 ? `<path d="M${60 - domeR * 0.5} ${44 - domeR * 0.55} Q60 ${44 - domeR * 0.95} ${60 + domeR * 0.3} ${44 - domeR * 0.7}" fill="none" stroke="#fff" stroke-width="1.6" opacity="0.7"/>` : ""}` : "";
+  const frills = p >= 3 ? `<g class="ph-tent">${[40, 50, 60, 70, 80].map((x, i) => tube(`M${x} 58 C${x - 3} ${64 + p} ${x + 3} ${68 + p * 2} ${x} ${72 + p * 3}`, i % 2 ? AB_VIO : "#8a5cff", 1.4)).join("")}</g>` : "";
+  const beam = p >= 4 ? `<path class="ph-beam" d="M50 80 L30 118 H90 L70 80 Z" fill="url(#drbeam)"/><defs><linearGradient id="drbeam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${AB_CYAN}" stop-opacity="0.45"/><stop offset="1" stop-color="${AB_VIO}" stop-opacity="0"/></linearGradient></defs>` : "";
+  const extras = (p === 1 || p === 2 ? `${abBarnacle(42, 55, 2.6)}${abBarnacle(80, 56, 2.2)}` : "") + (p === 1 ? tube("M44 60 C40 66 46 70 42 76", "#4f9a88", 1.6) : "");
+  const L = drLens(p);
+  const base = p >= 3 ? `<g class="ph-vortex"><ellipse cx="60" cy="108" rx="${30 + p * 3}" ry="8" fill="#1a0e3a" opacity="0.55"/><ellipse cx="60" cy="108" rx="${30 + p * 3}" ry="8" fill="none" stroke="${AB_VIO}" stroke-width="1.6" stroke-dasharray="10 6" class="ph-vd"/></g>`
+    : runeBase(p === 0 ? AB_GREY : G);
+  return { cls: `ph${p}`, svg: `${base}<g class="fly"><ellipse class="fly-shadow" cx="60" cy="108" rx="22" ry="5" fill="#000" opacity="0.35"/>
+    <g class="b" transform="translate(0 ${drop}) rotate(${tilt} 60 56)">${beam}${frills}${armSvg}${dome}
+    <path d="M40 44 Q60 36 80 44 L84 56 Q60 64 36 56 Z" fill="${F}"/>${tube("M40 44 Q60 36 80 44 L84 56 Q60 64 36 56 Z", p === 0 ? "#a0b2aa" : E, 2.6)}
+    <ellipse cx="60" cy="47" rx="10" ry="3.6" fill="#140c2a"/>${tube("M50 47 A10 3.6 0 1 0 70 47 A10 3.6 0 1 0 50 47", G, 1.8)}
+    <g class="${p ? "dneedle" : ""}"><path d="M60 47 L68 46.2 L68 47.8 Z" fill="${p >= 3 ? AB_CYAN : "#ff5a4a"}"/><path d="M60 47 L52 46.2 L52 47.8 Z" fill="#e9eef5"/></g>
+    ${tube("M60 60 V66", "#d8dde6", 2.6)}<rect x="47" y="66" width="26" height="14" rx="6" fill="${F}"/>${tube("M53 66 H67 A6 6 0 0 1 73 72 V74 A6 6 0 0 1 67 80 H53 A6 6 0 0 1 47 74 V72 A6 6 0 0 1 53 66 Z", G, 2.6)}
+    ${core(60, 52, p >= 3 ? AB_VIO : G, 1.6)}${extras}
+    <g class="al">${L(54, 73)}</g>${p >= 2 ? `<g class="ar">${L(66, 73)}</g>` : `<circle cx="66" cy="73" r="2.4" fill="${p ? "#9fd8e8" : "#5f6f68"}"/>`}</g></g>
+    ${p >= 3 ? `<g class="ph-motes">${[[18, 40], [102, 46], [26, 90], [96, 84]].map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="1.8" fill="${i % 2 ? AB_VIO : AB_CYAN}" style="animation-delay:-${i * 0.6}s"/>`).join("")}</g>` : ""}`,
+    proj: L(0, 0), throw: p >= 2 ? { l: [54, 73 + drop], r: [66, 73 + drop] } : { l: [54, 73 + drop] } };
+}
+TD_MH_FORMS.dron = [0, 1, 2, 3, 4].map(drForm);

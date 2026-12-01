@@ -1970,5 +1970,16 @@ body.tdb-away .tdb-slide, body.tdb-away .tdb-wind, body.tdb-away .tdb-grass { an
 .tdb-burst.lum .bz-qsq { transform-box: fill-box; transform-origin: center; animation: bz-lum 0.9s ease-out forwards; }
 @keyframes bz-lum { from { transform: scale(0.2) rotate(0); opacity: 1; } to { transform: scale(1.3) rotate(30deg); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .tdb-lumflash { animation-duration: 0.3s; } }
-.tdb-burst .bz-lz { transform-box: fill-box; transform-origin: center; animation: bz-lz 1.1s ease-out forwards; }
+.tdb-burst .bz-lz, .tdb-ascan .bz-lz { transform-box: fill-box; transform-origin: center; animation: bz-lz 1.1s ease-out forwards; }
 @keyframes bz-lz { from { transform: scale(0.2); opacity: 0.18; } 35% { transform: scale(1); opacity: 0.1; } to { transform: scale(1); opacity: 0; } }
+/* el Dron a l'Abisme */
+.tdc .rotor.slow { animation-duration: 0.9s !important; }
+.tdc.ph4 .ph-beam { animation: ph-veins 2s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .tdc.ph4 .ph-beam { animation: none; } }
+.tdb-ascan { pointer-events: none; }
+.tdb-ascan.lite { animation: bz-flash 0.7s ease-out forwards; }
+.tdb-ascan .as-sweep { animation: as-sweep 1.1s linear forwards; }
+@keyframes as-sweep { from { transform: rotate(0); opacity: 1; } 85% { opacity: 1; } to { transform: rotate(360deg); opacity: 0; } }
+.tdb-ascan .as-edge { animation: bz-edge 1.2s cubic-bezier(.2, .8, .3, 1) forwards; transform-box: fill-box; transform-origin: center; }
+.tdb-ascan .as-ring { transform-box: fill-box; transform-origin: center; animation: as-ring 1s ease-out both; }
+@keyframes as-ring { from { transform: scale(0.2); opacity: 1; } to { transform: scale(1); opacity: 0; } }

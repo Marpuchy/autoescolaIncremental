@@ -137,7 +137,10 @@ Cada món porta un enemic nou temàtic i un cap amb nom amb habilitat pròpia (a
   damunt d'un tapís de bacteris; el2 `llum`, que fa sempre ×2, així que fa la mitjana amb natura; xarxa a 0,8; fils de la micorriza
   del color de la fase; esporada de la 3 amb cercles lila; la 4, **bioluminescència**: `tdbLumFlash` (tot el mapa
   s'encén), esclats `lumring` (abast) i `lum` (a cada distracció), mal ×2,8 i més lentes 0,5 durant 3 s).
-  Falten les altres 10 Matrícules (Alba: dron, pimare, os, aguila, brigada; Marc: turing, matriu, vm, sumatori, spaghetti).
+  Dron de mostreig → **Batiscaf abissal** (dibuix amb paràmetres, `drForm(p)`: els braços passen d'hèlices a tentacles,
+  creix una cúpula que acaba de campana de medusa, la càmera es fa focus; el2 `llum`; la 3, escaneig lila amb un poc de
+  mal; la 4, **escàner de fosa** `tdbAbyssScan`: feix que fa una volta sencera, marca +45 % 5 s i fa mal ×2).
+  Falten les altres 9 Matrícules (Alba: pimare, os, aguila, brigada; Marc: turing, matriu, vm, sumatori, spaghetti).
 - **Proves** (no `cloudProd()`): al grimori de l'Abisme surten totes les Matrícules de la sala base; a la fitxa hi ha un
   triador de fase 0–4 (`tdA2TestLvl`, només en memòria) i «Endur-me-la» per canviar la que t'has endut.
   (`t.wounded`), dessaturada. Sense criatures de l'Abisme encara: és l'única que es pot posar.

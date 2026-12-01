@@ -961,6 +961,28 @@ function tdbAbyssCollapse(t, s, ab, x, y, sx, sy, lite = false) {
   }
   tdbNumber(...tdbS(x, y - 130), lite ? "⟨ψ| col·lapse" : "⟨ψ| abisme", "#a98bff", true);
 }
+// L'escàner del Batiscaf: a la fase 3, el con de sempre però lila i amb un poc de mal; a la 4, escàner de fosa: un
+// feix de llum que fa una volta sencera (cercle d'abast, feix que gira, anells que s'obrin) i marca i fa mal a totes
+function tdbAbyssScan(t, s, ab, x, y, r, lite) {
+  const [sx, sy] = tdbS(x, y), rs = tdbS(x + r, y)[0] - sx;
+  if (tdbFxOn()) {
+    const at = el("g", { transform: `translate(${sx} ${sy})`, class: `tdb-ascan${lite ? " lite" : ""}` }, $("tdb-fx"));
+    at.innerHTML = lite ? `<path d="M0 -40 L${-rs * 0.7} ${rs * 0.55} L${rs * 0.7} ${rs * 0.55} Z" fill="#a98bff" opacity="0.2"/><path d="M0 -40 L${-rs * 0.7} ${rs * 0.55} L${rs * 0.7} ${rs * 0.55} Z" fill="none" stroke="#a98bff" stroke-width="3"/>`
+      : `<circle r="${rs}" fill="#5ff0ff" class="bz-lz"/><circle r="${rs}" fill="none" stroke="#5ff0ff" stroke-width="4" class="as-edge"/>
+        <g class="as-sweep"><path d="M0 0 L${rs} 0 A${rs} ${rs} 0 0 0 ${(rs * Math.cos(-0.6)).toFixed(1)} ${(rs * Math.sin(-0.6)).toFixed(1)} Z" fill="url(#tdb-asg)"/>
+        <line x1="0" y1="0" x2="${rs}" y2="0" stroke="#eafdff" stroke-width="3"/></g>
+        <defs><radialGradient id="tdb-asg"><stop offset="0" stop-color="#eafdff" stop-opacity="0.7"/><stop offset="1" stop-color="#a98bff" stop-opacity="0.15"/></radialGradient></defs>
+        ${[0.35, 0.65, 1].map((k, i) => `<circle r="${(rs * k).toFixed(0)}" fill="none" stroke="#a98bff" stroke-width="2" class="as-ring" style="animation-delay:${i * 0.15}s"/>`).join("")}`;
+    setTimeout(() => at.remove(), lite ? 700 : 1300);
+  }
+  for (const e of tdb.enemies) if (e.hp > 0 && Math.hypot(...tdbPos(e).map((v, i) => v - [x, y][i])) <= r) {
+    e.vuln = Math.max(e.vuln, s.vuln); e.vulnT = Math.max(e.vulnT, s.dur * ab); e.revealT = s.dur * ab;
+    e.el?.classList.add("scanned"); setTimeout(() => e.el?.classList.remove("scanned"), s.dur * ab * 1000 / Math.max(1, tdb.speed));
+    if (tdbVisible(e)) tdbDamage(e, t.stats.dmg * (lite ? 1 : 2), t);
+    if (!lite) { const [ex, ey] = tdbS(...tdbPos(e)); tdbBurst("lum", ex, ey - e.size * 0.45, 26, "#5ff0ff"); }
+  }
+  tdbNumber(...tdbS(x, y - 80), lite ? "📡 escaneig" : "📡 escàner de fosa", lite ? "#a98bff" : "#5ff0ff", true);
+}
 // la Bioluminescència (Tapís de les fosses): tot el mapa s'encén un moment, de cian a lila
 function tdbLumFlash() {
   if (!tdbFxOn()) return;
@@ -2375,7 +2397,8 @@ function tdbSpecial(t, target) {
     else if (od.role === "mark") tdbMark(target, od.mark * s.boost);
     else if (od.role === "stacks") tdbBlast({ ...fake, stats: { ...fake.stats, dmg: o.stats.dmg * s.boost / od.blast * 4 } });
   } else if (s.type === "scan") { // el dron escaneja: les del con queden marcades (més dany i visibles)
-    const [x, y] = tdbTPos(t), r = s.radius * Math.min(1.5, ab);
+    const [x, y] = tdbTPos(t), r = s.radius * Math.min(1.5, ab), ph = TD_DEFENDERS[t.id].phase;
+    if (ph >= 3) { tdbAbyssScan(t, s, ab, x, y, r, ph === 3); return; } // (a l'Abisme: lila; la 4, l'escàner de fosa)
     const g = tdbFx("scan", ...tdbS(x, y), "#4fd1c5", r);
     if (g) g.innerHTML = `<path d="M0 -40 L${-r * 0.7} ${r * 0.55} L${r * 0.7} ${r * 0.55} Z" fill="#4fd1c5" opacity="0.16"/>${[0.2, 0.4, 0.6, 0.8].map(k => `<path d="M${-r * 0.7 * k} ${-40 + (r * 0.55 + 40) * k} H${r * 0.7 * k}" stroke="#bff7f0" stroke-width="2" opacity="0.6"/>`).join("")}`;
     for (const e of tdb.enemies) if (e.hp > 0 && Math.hypot(...tdbPos(e).map((v, i) => v - [x, y][i])) <= r) {
