@@ -178,7 +178,7 @@ Estació, èpiques, llegendàries i mítiques (triades per l'usuari, 1/12):
 - **Cranc try/catch** (`cranctry`, prg, èpica, arcà): `catch` (`tdbTryCatch`): cada 14 s torna 600 enrere la que està a
   menys de 160 del cristall (no caps).
 - **Bernat ermità recol·lector** (`bernat`, prg, llegendària, físic; ix d'una paperera tombada que s'omple): `gc`: cada mort a l'abast (`tdbOnKill`) omple la
-  closca (6); plena, tir ×8 + zona.
+  closca (6); plena, tir ×30 + zona (la meitat a les del voltant).
 - **Tortuga async/await** (`anguilasync`, prg, mítica, arcà; abans era una anguila, l'id es manté; vista de dalt, cada escut
   de la closca s'encén per promesa pendent, `tdbPromLights`): `async`: ×0,5 ara, ×1,3 en promesa; als 2,5 s, «await». Tria abans les que no tenen cap promesa pendent.
 - **Anguila de corrent altern** (`anguilaac`, maq, èpica, elèctric): `ac`: + i − (projR); amb les dues, esclat ×0,8 a la zona (r 70).
