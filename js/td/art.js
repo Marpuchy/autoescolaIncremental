@@ -2162,7 +2162,7 @@ Object.assign(TD_ART, {
   // pel seu compte), les antenes taronja amb les paletes blaves, les potes taronja i el ventall blau i taronja de la cua.
   // I la pinça blava enorme davall del cap, amb el dit de dalt (.snap) armat que es tanca de colp per a disparar
   gambapistola: {
-    svg: `${runeBase(TD_RARITIES.mitic.color)}<g class="b"><g class="shrimp"><g transform="translate(70 72) scale(0.85) translate(-60 -72)">
+    svg: `${runeBase(TD_RARITIES.mitic.color)}<g class="b"><g class="shrimp"><g transform="translate(76 72) scale(0.78) translate(-60 -72)">
       <g class="fan"><path d="M96 70 C104 60 116 62 117 72 C116 82 104 86 96 78 Z" fill="#2a9ad8" stroke="#0a3a5a" stroke-width="1.6"/>
         <path d="M100 66 l12 -2 M100 72 l15 0 M100 78 l12 3" stroke="#ff8a3a" stroke-width="1.8" stroke-linecap="round"/><path d="M92 70 L100 74 L92 78 Z" fill="#3cc46a" stroke="#145a2a" stroke-width="1.2"/>
         <circle cx="109" cy="66" r="1.4" fill="#ffe27a"/><circle cx="109" cy="79" r="1.4" fill="#ffe27a"/></g>
@@ -2176,13 +2176,13 @@ Object.assign(TD_ART, {
       <path d="M18 68 C12 64 8 60 6 54 C10 56 16 60 20 66 Z" fill="#2a9ad8" stroke="#0a3a5a" stroke-width="1.2"/><path d="M8 56 L16 64" stroke="#ff8a3a" stroke-width="1"/>
       <g class="eye-l"><path d="M24 64 L21 52" stroke="#3cc46a" stroke-width="2.8" stroke-linecap="round"/><ellipse cx="21" cy="49" rx="4" ry="4.6" fill="#d8e050" stroke="#5a5a0a" stroke-width="1"/><path d="M17 49 H25" stroke="#2a2a10" stroke-width="1.4"/></g>
       <g class="eye-r"><path d="M27 64 L30 52" stroke="#3cc46a" stroke-width="2.8" stroke-linecap="round"/><ellipse cx="30" cy="49" rx="4" ry="4.6" fill="#d8e050" stroke="#5a5a0a" stroke-width="1"/><path d="M26 49 H34" stroke="#2a2a10" stroke-width="1.4"/></g>
-      <g transform="translate(-14 -2) translate(44 76) scale(1.25) translate(-44 -76)"><g class="bigclaw"><path d="M44 74 L36 80" stroke="#2a7ad8" stroke-width="5" stroke-linecap="round"/>
+      <g transform="translate(-14 -2) translate(44 76) scale(1.55) translate(-44 -76)"><g class="bigclaw"><path d="M44 74 L36 80" stroke="#2a7ad8" stroke-width="5" stroke-linecap="round"/>
         <path d="M38 72 C30 70 18 72 14 78 C14 86 26 90 38 88 C44 86 46 80 44 76 Z" fill="#2a7ad8" stroke="#0a2a5a" stroke-width="1.6"/>
         <path d="M30 76 C24 76 20 79 20 82" stroke="#9ad0ff" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.8"/>
-        <path d="M15 82 C10 82 6 83 3 85 C6 86 10 86 15 85 Z" fill="#4aa8ff" stroke="#0a2a5a" stroke-width="1.2"/><path d="M3 85 l2 0" stroke="#fff" stroke-width="1.6"/>
-        <g class="snap"><path d="M20 77 C14 74 8 74 2 77 C8 79 14 79 20 79 Z" fill="#4aa8ff" stroke="#0a2a5a" stroke-width="1.2"/><path d="M2 77 l2 0" stroke="#fff" stroke-width="1.6"/><circle cx="19" cy="78" r="2" fill="#0a2a5a"/></g>
+        <path d="M17 80 C10 79 4 81 1 85 C4 89 10 89 17 87 Z" fill="#4aa8ff" stroke="#0a2a5a" stroke-width="1.2"/><path d="M1.5 85 l3 0" stroke="#fff" stroke-width="1.6"/>
+        <g class="snap"><path d="M21 74 C14 70 6 71 0 76 C6 80 14 81 21 80 Z" fill="#4aa8ff" stroke="#0a2a5a" stroke-width="1.2"/><path d="M0.5 76 l3 0" stroke="#fff" stroke-width="1.6"/><circle cx="19" cy="78" r="2" fill="#0a2a5a"/></g>
         <ellipse class="jet" cx="0" cy="81" rx="3" ry="3" fill="#e6fbff" opacity="0"/></g></g></g></g>
-      ${core(72, 72, TD_RARITIES.mitic.color, 1.5)}</g>${sparks(TD_RARITIES.mitic.color)}`,
+      ${core(76, 72, TD_RARITIES.mitic.color, 1.5)}</g>${sparks(TD_RARITIES.mitic.color)}`,
     proj: `<circle r="7" fill="#bff4ff" fill-opacity="0.2" stroke="#e6fbff" stroke-width="2"/><circle cx="-2" cy="-2" r="2" fill="#fff"/><path d="M6 0 h10 M6 -4 h7 M6 4 h7" stroke="#e6fbff" stroke-width="1.4" opacity="0.7"/>`, throw: { c: [2, 80] },
   },
 });
