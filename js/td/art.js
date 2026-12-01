@@ -2177,9 +2177,17 @@ Object.assign(TD_ART, {
       <g class="eye-l"><path d="M24 64 L21 52" stroke="#3cc46a" stroke-width="2.8" stroke-linecap="round"/><ellipse cx="21" cy="49" rx="4" ry="4.6" fill="#d8e050" stroke="#5a5a0a" stroke-width="1"/><path d="M17 49 H25" stroke="#2a2a10" stroke-width="1.4"/></g>
       <g class="eye-r"><path d="M27 64 L30 52" stroke="#3cc46a" stroke-width="2.8" stroke-linecap="round"/><ellipse cx="30" cy="49" rx="4" ry="4.6" fill="#d8e050" stroke="#5a5a0a" stroke-width="1"/><path d="M26 49 H34" stroke="#2a2a10" stroke-width="1.4"/></g>
       <g transform="translate(-14 -2) translate(44 76) scale(1.55) translate(-44 -76)"><g class="bigclaw"><path d="M46 75 L40 79" stroke="#2a7ad8" stroke-width="5" stroke-linecap="round"/>
-        <path d="M40 70 C34 69 28 71 26 75 L26 80 C19 79 10 80 3 85 C8 90 16 91 26 90 C32 92 40 91 44 87 C47 82 47 73 40 70 Z" fill="#2a7ad8" stroke="#0a2a5a" stroke-width="1.6"/>
-        <path d="M38 74 C33 74 30 76 29 79 M24 84 C18 84 12 85 7 86" stroke="#9ad0ff" stroke-width="1.8" fill="none" stroke-linecap="round" opacity="0.8"/><path d="M3.6 85 l3 0" stroke="#fff" stroke-width="1.8"/>
-        <g class="snap"><path d="M29 72 C21 67 11 68 3 73 C9 79 18 80 29 79 Z" fill="#2a7ad8" stroke="#0a2a5a" stroke-width="1.6"/><path d="M24 73 C18 71 12 71 7 73" stroke="#9ad0ff" stroke-width="1.6" fill="none" stroke-linecap="round" opacity="0.8"/><path d="M3.4 73 l3 0.4" stroke="#fff" stroke-width="1.8"/><circle cx="27" cy="76" r="1.8" fill="#0a2a5a"/></g>
+        <path d="M40 70 C34 69 28 71 26 75 L26 82 C19 82 10 83 3 85 C8 87.5 16 88 26 88 C32 91 40 91 44 87 C47 82 47 73 40 70 Z" fill="#2a7ad8" stroke="#0a2a5a" stroke-width="1.6"/>
+        <path d="M41 72 C44 77 44 84 41 88" stroke="#0a2a5a" stroke-width="1.2" fill="none" opacity="0.7"/>
+        <path d="M24 82.2 l-1.6 -1.6 l-1.6 1.6 l-1.6 -1.6 l-1.6 1.6 l-1.6 -1.6 l-1.6 1.6 l-1.6 -1.4 l-1.6 1.4" stroke="#e6fbff" stroke-width="1" fill="none" stroke-linejoin="round"/>
+        <path d="M37 75 C32 75 29 77 28 80" stroke="#9ad0ff" stroke-width="1.8" fill="none" stroke-linecap="round" opacity="0.8"/>
+        ${[[34, 82, 1.6], [38, 85, 1.2], [31, 86, 1.1], [36, 79, 1]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#9ad0ff" opacity="0.75"/>`).join("")}
+        <path d="M3.6 85 l3 0" stroke="#fff" stroke-width="1.6"/>
+        <g class="snap"><path d="M30 70 C21 62 10 63 2 71 C8 79 18 81 30 80 Z" fill="#2a7ad8" stroke="#0a2a5a" stroke-width="1.6"/>
+          <path d="M6 76 l1.6 1.4 l1.6 -1.2 l1.6 1.4 l1.6 -1.2 l1.6 1.4 l1.6 -1.2 l1.6 1.4 l1.6 -1.2" stroke="#e6fbff" stroke-width="1" fill="none" stroke-linejoin="round"/>
+          <path d="M25 69 C19 66 12 66 7 70" stroke="#9ad0ff" stroke-width="1.8" fill="none" stroke-linecap="round" opacity="0.8"/>
+          ${[[18, 72, 1.4], [13, 71, 1.1], [22, 75, 1]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#9ad0ff" opacity="0.75"/>`).join("")}
+          <path d="M2.4 71 l3 0.6" stroke="#fff" stroke-width="1.6"/><circle cx="28" cy="75" r="2.4" fill="#4aa8ff" stroke="#0a2a5a" stroke-width="1.2"/><circle cx="28" cy="75" r="0.9" fill="#0a2a5a"/></g>
         <ellipse class="jet" cx="2" cy="79" rx="3" ry="3" fill="#e6fbff" opacity="0"/></g></g></g></g>
       ${core(76, 72, TD_RARITIES.mitic.color, 1.5)}</g>${sparks(TD_RARITIES.mitic.color)}`,
     proj: `<circle r="7" fill="#bff4ff" fill-opacity="0.2" stroke="#e6fbff" stroke-width="2"/><circle cx="-2" cy="-2" r="2" fill="#fff"/><path d="M6 0 h10 M6 -4 h7 M6 4 h7" stroke="#e6fbff" stroke-width="1.4" opacity="0.7"/>`, throw: { c: [2, 80] },

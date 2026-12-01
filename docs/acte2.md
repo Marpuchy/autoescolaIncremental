@@ -304,7 +304,7 @@ Cúpula de kelp (`abf`):
   Especial `glup` (cada 7): fins a 5 i s'empassa les de menys de la meitat.
 - **Gamba pistola** (`gambapistola`, fau, mític, aigua; forma, colors i detalls de la galera (mantis shrimp), pinça blava enorme; el tret ix de la
   punta de la pinça, `.jet` + `tdbElPos`; substituïx la Medusa immortal, que no va arribar a publicar-se):
-  rol `punch`: es gira cap a on dispara (`.shrimp`) i obri i tanca de colp la pinça gran (`.snap`, el dit de dalt); el tret és
+  rol `punch` (20 % de crític, ×2,2 i bombolla més gran): es gira cap a on dispara (`.shrimp`) i obri i tanca de colp la pinça gran (`.snap`, el dit de dalt); el tret és
   un raig d'aigua i, un instant després, una bombolla de cavitació esclata (`bz-cav`) i fa mal al voltant (sense llum: el
   fogonet de cada tret feia parpellejar la foscor). Especial `cavitacio` (cada 14, `tdbCavitation`): filera de 9 bombolles
   en línia que esclaten una darrere l'altra (aquestes sí, amb fogonet), mal ×2,5 i parada 1 s.

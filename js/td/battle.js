@@ -1649,10 +1649,11 @@ function tdbHit(p, e) {
   }
   if (d.role === "thermo") tdbThermo(p.t, e);
   if (d.role === "punch") { // la Gamba pistola: el raig d'aigua i, un instant després, la bombolla de cavitació que esclata
-    const K = d.punch, [x, y] = tdbPos(e), t = p.t, k = t.stats.dmg * K.bubble;
+    const K = d.punch, crit = Math.random() < K.crit * Math.min(1.5, ab), [x, y] = tdbPos(e), t = p.t, k = t.stats.dmg * K.bubble * (crit ? K.critMult : 1), R = K.radius * (crit ? 1.5 : 1);
+    if (crit) { dmg *= K.critMult; big = true; tdbNumber(...tdbS(x, y - e.size - 30), "💥 crític!", "#ffd23f", true); }
     (tdb.later ||= []).push({ at: tdb.time + K.delay, fn: () => {
-      const [sx, sy] = tdbS(x, y - e.size * 0.45); tdbBurst("cavit", sx, sy, K.radius, "#bff4ff");
-      for (const o of tdb.enemies) if (o.hp > 0 && tdbCanHit(o, t) && Math.hypot(...tdbPos(o).map((v, i) => v - [x, y][i])) <= K.radius) tdbDamage(o, k, t, false);
+      const [sx, sy] = tdbS(x, y - e.size * 0.45); tdbBurst("cavit", sx, sy, R, crit ? "#ffd23f" : "#bff4ff");
+      for (const o of tdb.enemies) if (o.hp > 0 && tdbCanHit(o, t) && Math.hypot(...tdbPos(o).map((v, i) => v - [x, y][i])) <= R) tdbDamage(o, k, t, crit);
     } });
   }
   if (d.role === "secchi") { // el disc de Secchi: on toca, una columna d'aigua clara (llum i més mal)
