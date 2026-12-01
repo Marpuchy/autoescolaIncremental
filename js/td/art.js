@@ -2176,11 +2176,11 @@ Object.assign(TD_ART, {
       <path d="M18 68 C12 64 8 60 6 54 C10 56 16 60 20 66 Z" fill="#2a9ad8" stroke="#0a3a5a" stroke-width="1.2"/><path d="M8 56 L16 64" stroke="#ff8a3a" stroke-width="1"/>
       <g class="eye-l"><path d="M24 64 L21 52" stroke="#3cc46a" stroke-width="2.8" stroke-linecap="round"/><ellipse cx="21" cy="49" rx="4" ry="4.6" fill="#d8e050" stroke="#5a5a0a" stroke-width="1"/><path d="M17 49 H25" stroke="#2a2a10" stroke-width="1.4"/></g>
       <g class="eye-r"><path d="M27 64 L30 52" stroke="#3cc46a" stroke-width="2.8" stroke-linecap="round"/><ellipse cx="30" cy="49" rx="4" ry="4.6" fill="#d8e050" stroke="#5a5a0a" stroke-width="1"/><path d="M26 49 H34" stroke="#2a2a10" stroke-width="1.4"/></g>
-      <g transform="translate(-14 -2) translate(44 76) scale(1.55) translate(-44 -76)"><g class="bigclaw"><path d="M44 75 L38 79" stroke="#2a7ad8" stroke-width="5" stroke-linecap="round"/>
-        <path d="M42 75 C34 74 24 75 19 78 C12 79 5 81 1 84 C5 87 12 88 19 86 C27 87 36 86 42 84 C45 82 45 77 42 75 Z" fill="#2a7ad8" stroke="#0a2a5a" stroke-width="1.6"/>
-        <path d="M36 78 C30 78 24 79 20 81 C14 82 9 83 5 84" stroke="#9ad0ff" stroke-width="1.8" fill="none" stroke-linecap="round" opacity="0.8"/><path d="M1.6 84 l3 0" stroke="#fff" stroke-width="1.8"/>
-        <g class="snap"><path d="M23 77 C16 72 8 71 1 74 C6 78 14 79 23 79 Z" fill="#2a7ad8" stroke="#0a2a5a" stroke-width="1.4"/><path d="M19 76 C14 74 9 74 5 75" stroke="#9ad0ff" stroke-width="1.6" fill="none" stroke-linecap="round" opacity="0.8"/><path d="M1.4 74 l3 0.4" stroke="#fff" stroke-width="1.8"/><circle cx="21" cy="78" r="1.8" fill="#0a2a5a"/></g>
-        <ellipse class="jet" cx="0" cy="79" rx="3" ry="3" fill="#e6fbff" opacity="0"/></g></g></g></g>
+      <g transform="translate(-14 -2) translate(44 76) scale(1.55) translate(-44 -76)"><g class="bigclaw"><path d="M46 75 L40 79" stroke="#2a7ad8" stroke-width="5" stroke-linecap="round"/>
+        <path d="M40 70 C34 69 28 71 26 75 L26 80 C19 79 10 80 3 85 C8 90 16 91 26 90 C32 92 40 91 44 87 C47 82 47 73 40 70 Z" fill="#2a7ad8" stroke="#0a2a5a" stroke-width="1.6"/>
+        <path d="M38 74 C33 74 30 76 29 79 M24 84 C18 84 12 85 7 86" stroke="#9ad0ff" stroke-width="1.8" fill="none" stroke-linecap="round" opacity="0.8"/><path d="M3.6 85 l3 0" stroke="#fff" stroke-width="1.8"/>
+        <g class="snap"><path d="M29 72 C21 67 11 68 3 73 C9 79 18 80 29 79 Z" fill="#2a7ad8" stroke="#0a2a5a" stroke-width="1.6"/><path d="M24 73 C18 71 12 71 7 73" stroke="#9ad0ff" stroke-width="1.6" fill="none" stroke-linecap="round" opacity="0.8"/><path d="M3.4 73 l3 0.4" stroke="#fff" stroke-width="1.8"/><circle cx="27" cy="76" r="1.8" fill="#0a2a5a"/></g>
+        <ellipse class="jet" cx="2" cy="79" rx="3" ry="3" fill="#e6fbff" opacity="0"/></g></g></g></g>
       ${core(76, 72, TD_RARITIES.mitic.color, 1.5)}</g>${sparks(TD_RARITIES.mitic.color)}`,
     proj: `<circle r="7" fill="#bff4ff" fill-opacity="0.2" stroke="#e6fbff" stroke-width="2"/><circle cx="-2" cy="-2" r="2" fill="#fff"/><path d="M6 0 h10 M6 -4 h7 M6 4 h7" stroke="#e6fbff" stroke-width="1.4" opacity="0.7"/>`, throw: { c: [2, 80] },
   },
