@@ -309,11 +309,16 @@ function tdbBuildView() {
 // Tremolosa en pegar, l'ona del Kraken, les formes abissals de llum). El Catxalot les troba igualment amb el sonar, i el
 // Leviatan (ombra) les veu i els pega més fort. Els trams: TD_DARK_PLAN (fraccions del camí, segons el món)
 const TD_DARK_PLAN = { 3: [[0.2, 0.45], [0.6, 0.85]], 4: [[0.24, 0.4], [0.58, 0.76]], 5: [[0.2, 0.4], [0.55, 0.8]], 6: [[0.14, 0.32], [0.44, 0.62], [0.72, 0.88]] };
+// el que afig el tros nou de l'onada 50 al principi del camí: les fumaroles, la foscor i la bioluminescència es
+// compten sobre el camí de base
+const tdbExtOff = () => { const W = tdb.world, B = W.base || W; return W === B || !W.path || !B.path ? 0 : tdbPath(W.path).total - tdbPath(B.path).total; };
+const tdbBaseLen = () => { const B = tdb.world.base || tdb.world; return B.path ? tdbPath(B.path).total : tdb.paths[0].total; };
 function tdbDarkRanges() {
   const w = tdb.world.base || tdb.world, n = w.id % 100;
   const plan = w.demoDark || (TD_MODE_BASE[w.mode] && TD_DARK_PLAN[n]); // (als mons 3-6 de l'Abisme; a la demostració, només
   if (!plan) return null;                                                 //  si la criatura té a veure amb la llum o la foscor)
-  return tdb.paths.map(P => plan.map(([a, b]) => [a * P.total, b * P.total]));
+  const off = TD_MODE_BASE[w.mode] && !w.demoDark ? tdbExtOff() : 0; // (a l'Abisme, sobre el camí de base)
+  return tdb.paths.map(P => plan.map(([a, b]) => off ? [off + a * tdbBaseLen(), off + b * tdbBaseLen()] : [a * P.total, b * P.total]));
 }
 function tdbDarkDraw() {
   const layer = $("tdb-dark"); if (!layer) return;
@@ -328,7 +333,7 @@ function tdbDarkDraw() {
     + tdb.paths.map(P => { const n = Math.max(2, Math.ceil(P.total / 20)), pts = Array.from({ length: n + 1 }, (_, k) => tdbS(...P.at(P.total * k / n)).map(v => v.toFixed(0)).join(",")).join(" ");
       return `<polyline points="${pts}" class="tdb-dark-band tdb-dark-allband"/>`; }).join("")
     // les taques de bioluminescència (s'encenen i s'apaguen)
-    + ((tdb.world.base || tdb.world).glows || []).map(([f, r], k) => { const P = tdb.paths[0], q = P.at(P.total * f), [gx, gy] = tdbS(...q), rs = Math.abs(tdbS(q[0] + r, q[1])[0] - gx) || r;
+    + ((tdb.world.base || tdb.world).glows || []).map(([f, r], k) => { const P = tdb.paths[0], q = P.at(tdbExtOff() + tdbBaseLen() * f), [gx, gy] = tdbS(...q), rs = Math.abs(tdbS(q[0] + r, q[1])[0] - gx) || r;
       return `<g class="tdb-glow" id="tdb-glow-${k}" transform="translate(${gx.toFixed(0)} ${gy.toFixed(0)})"><circle r="${rs.toFixed(0)}" class="gl-halo"/>${Array.from({ length: 9 }, (_, j) => `<circle cx="${(Math.cos(j * 2.4) * rs * 0.6).toFixed(0)}" cy="${(Math.sin(j * 2.4) * rs * 0.35).toFixed(0)}" r="${3 + j % 3}" class="gl-dot" style="animation-delay:-${(j * 0.3).toFixed(1)}s"/>`).join("")}</g>`; }).join("");
   layer.innerHTML = `<defs><radialGradient id="tdb-lightg"><stop offset="0" stop-color="#000"/><stop offset="0.65" stop-color="#000"/><stop offset="1" stop-color="#fff"/></radialGradient>
     <mask id="tdb-darkmask" maskUnits="userSpaceOnUse" x="-4000" y="-4000" width="10000" height="10000"><rect x="-4000" y="-4000" width="10000" height="10000" fill="#fff"/><g id="tdb-lights"></g></mask></defs>
@@ -341,9 +346,9 @@ const tdbCanHit = (e, t) => tdbVisible(e) || (tdbSeesDark(t) && e.dark && tdbSee
 // va amunt i sura parada uns segons (si li peguen, esclata: tdbDamage). Els caps no suren
 function tdbBubblesDraw() {
   const B = (tdb.world.base || tdb.world).bubbles; if (!B || !tdb.paths?.length) return;
-  const P = tdb.paths[0], layer = $("tdb-lines");
-  tdb.vents = B.map(([d, per, on], k) => {
-    const [x, y] = P.at(d), [x2, y2] = P.at(Math.min(P.total, d + 6)), [sx, sy] = tdbS(x, y), [sx2, sy2] = tdbS(x2, y2), L = Math.hypot(sx2 - sx, sy2 - sy) || 1, nx = -(sy2 - sy) / L, ny = (sx2 - sx) / L;
+  const P = tdb.paths[0], layer = $("tdb-lines"), off = tdbExtOff();
+  tdb.vents = B.map(([d0, per, on], k) => {
+    const d = d0 + off, [x, y] = P.at(d), [x2, y2] = P.at(Math.min(P.total, d + 6)), [sx, sy] = tdbS(x, y), [sx2, sy2] = tdbS(x2, y2), L = Math.hypot(sx2 - sx, sy2 - sy) || 1, nx = -(sy2 - sy) / L, ny = (sx2 - sx) / L;
     const vx = sx + nx * 72, vy = sy + ny * 72; // la fumarola, a un costat del camí
     const g = el("g", { class: "tdb-vent" }, layer);
     g.innerHTML = `<path d="M${(vx - 26).toFixed(0)} ${(vy + 14).toFixed(0)} L${(vx - 10).toFixed(0)} ${(vy - 16).toFixed(0)} L${(vx + 10).toFixed(0)} ${(vy - 16).toFixed(0)} L${(vx + 26).toFixed(0)} ${(vy + 14).toFixed(0)} Z" fill="#2a2a30" stroke="#4a4a54" stroke-width="2"/>
@@ -366,7 +371,7 @@ function tdbBubbles(dt) {
 function tdbGlowsOn() {
   const G = (tdb.world.base || tdb.world).glows; if (!G || !tdb.paths?.length) return [];
   return G.map(([f, r, per, on, off], k) => { const lit = ((tdb.time || 0) + off) % per < on; document.getElementById(`tdb-glow-${k}`)?.classList.toggle("on", lit);
-    return lit ? [...tdb.paths[0].at(tdb.paths[0].total * f), r] : null; }).filter(Boolean);
+    return lit ? [...tdb.paths[0].at(tdbExtOff() + tdbBaseLen() * f), r] : null; }).filter(Boolean);
 }
 function tdbLightsNow() {
   const L = [...tdbGlowsOn()];

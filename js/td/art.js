@@ -803,13 +803,15 @@ const TD_ABYSS_ENEMY_ART = {
       <path d="M57 58 l4 4 M61 58 l-4 4" stroke="#ff5a4a" stroke-width="2" stroke-linecap="round"/>`,
   },
   abf: {
-    // Microplàstic: un eixam de trossets de plàstic de colors (triangles, tapes, fils) que suren junts
-    notificacio: `<ellipse cx="50" cy="96" rx="18" ry="3.5" fill="#fff" opacity="0.15"/>
-      <g class="legs-a"><path d="M30 50 l10 -6 l2 10 Z" fill="#ff6a8a"/><rect x="50" y="40" width="10" height="7" rx="2" fill="#4ad8ff" transform="rotate(20 55 44)"/>
-      <circle cx="68" cy="58" r="5" fill="#ffd23f" stroke="#c8a020" stroke-width="1.4"/></g>
-      <g class="legs-b"><path d="M36 66 l8 -3 l-1 8 Z" fill="#7fd49c"/><rect x="56" y="66" width="8" height="5" rx="1.5" fill="#ff9a3a" transform="rotate(-25 60 68)"/>
-      <path d="M22 62 q6 -6 12 0 t10 2" stroke="#e8eef6" stroke-width="2" fill="none"/></g>
-      <circle cx="46" cy="56" r="3" fill="#c58cff"/>`,
+    // Microplàstic: un peix fet de trossets de plàstic de colors apegats (triangles, tapes, fils), amb la línia de pesca
+    // enrotllada; nada amb la cua de bossa
+    notificacio: `<ellipse cx="50" cy="96" rx="24" ry="4" fill="#fff" opacity="0.15"/>
+      <g class="legs-a"><path d="M76 58 L94 44 L90 60 L96 76 Z" fill="#eef4fb" opacity="0.75" stroke="#c8d4e2" stroke-width="1.6"/></g>
+      <path d="M16 60 Q22 36 50 36 Q76 38 78 60 Q74 82 48 84 Q22 82 16 60 Z" fill="#1c2a30" opacity="0.85" stroke="#e8eef6" stroke-width="2"/>
+      ${[[28, 54, "#ff6a8a", 0], [40, 46, "#4ad8ff", 30], [56, 46, "#ffd23f", -20], [66, 58, "#7fd49c", 50], [52, 64, "#ff9a3a", 10], [36, 70, "#c58cff", -40], [60, 74, "#4ad8ff", 70], [44, 58, "#ffd23f", 80]].map(([x, y, c, r], k) => k % 2 ? `<rect x="${x - 5}" y="${y - 3.5}" width="10" height="7" rx="2" fill="${c}" transform="rotate(${r} ${x} ${y})"/>` : `<path d="M${x - 5} ${y + 4} L${x} ${y - 5} L${x + 5} ${y + 4} Z" fill="${c}" transform="rotate(${r} ${x} ${y})"/>`).join("")}
+      <path d="M18 56 C34 50 60 70 76 62 M22 70 C40 60 56 76 72 70" stroke="#e8eef6" stroke-width="1.4" fill="none" opacity="0.8"/>
+      <circle cx="26" cy="56" r="4" fill="#fff"/><circle cx="25" cy="56" r="2" fill="#0a1220"/>
+      <g class="legs-b"><path d="M44 84 l-4 8 M56 83 l3 8" stroke="#e8eef6" stroke-width="2.4" stroke-linecap="round"/></g>`,
     // Pneumàtic: una roda vella (goma amb el dibuix) que roda pel fons, amb algues i una petxina damunt
     procrastinacio: `<ellipse cx="50" cy="96" rx="38" ry="4" fill="#000" opacity="0.3"/>
       <g ${SPIN}><circle cx="50" cy="62" r="33" fill="#1a1a1a" stroke="#3a3a3a" stroke-width="3"/>

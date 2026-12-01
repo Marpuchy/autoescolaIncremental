@@ -395,7 +395,8 @@ de reserva) no compten. Les de la Terra no s'han tocat.
 
 ## Fet: l'Abisme, mons 2 i 3 (1/12)
 - **Món 1**: dos llocs per a criatures eixien tallats (un a dalt, tapat per la barra, i un a la dreta, fora de la vista en
-  1440): ara a [160, 140] i [1300, 600].
+  1440): ara a [130, 600] i [1300, 600]. El Microplàstic (la pell de la Notificació a la Cúpula) era un eixam de trossets
+  que quasi no es veia (les barres de vida pareixien soltes): ara és un peix fet de trossets de plàstic.
 - **Món 2 · Bombolles** (202 «Fumaroles del Silenci», 302 «Les Bombolles de la Marea»; hp ×1,1, maná +80): dues U.
   `world.bubbles: [d, cada, encesa]`: fumaroles a la vora del camí (`tdbBubblesDraw`, capa `tdb-lines`) que trauen una
   columna de bombolles; la distracció que hi passa (no caps ni gegants) sura parada 2,6 s (`e.floatT`, `.floating`) i, si
@@ -415,4 +416,7 @@ de reserva) no compten. Les de la Terra no s'han tocat.
     disparar 3 s).
 - Proves (`python tools/td-progres.py abi|abf --mon=N --etapes=...`): amb l'equip final es passen els tres mons a les dues
   sales (100/100, 99/100); amb l'equip «a mitjan» arriben més lluny que els mons 2 i 3 de la Terra.
+- **Onada 50**: els mons 2 i 3 també s'amplien (`ext`: un tros de camí nou per l'esquerra, 4 buits i la vista ampla). Les
+  fumaroles, la foscor i la bioluminescència es compten sobre el camí de base (`tdbExtOff`, `tdbBaseLen`), així que no es
+  mouen de lloc quan el camí creix.
 - `tools/td-progres.py` accepta `--etapes=1,3,5` per a anar més de pressa.
