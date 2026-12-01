@@ -2116,3 +2116,49 @@ TD_ZONE_ART.thermo = (rs, ang) => `<g transform="rotate(${(ang + 90).toFixed(1)}
 TD_ZONE_ART.secchi = rs => `<g class="tdb-secchi"><path d="M${-rs * 0.55} 0 L${-rs * 0.25} -420 H${rs * 0.25} L${rs * 0.55} 0 Z" fill="url(#tdb-secchig)" opacity="0.55"/>
   <ellipse rx="${rs}" ry="${rs * 0.42}" fill="#e8f6ff" opacity="0.2" stroke="#e8f6ff" stroke-width="2"/>${secchiDisc(1.3)}
   <linearGradient id="tdb-secchig" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#e8f6ff" stop-opacity="0.9"/><stop offset="1" stop-color="#e8f6ff" stop-opacity="0"/></linearGradient></g>`;
+
+// ---- Cúpula: Fauna. L'Escórpora, el Tauró balena i la Medusa immortal
+const SPINE = `<path d="M-12 0 L10 -2.4 L14 0 L10 2.4 Z" fill="#ffd8c8" stroke="#a83a2a" stroke-width="1.2"/><circle cx="-11" cy="0" r="2" fill="#c58cff"/>`;
+const JELLY = (k = 1) => `<g transform="scale(${k})"><path d="M-14 0 C-14 -16 14 -16 14 0 C8 3 -8 3 -14 0 Z" fill="#ffd6f0" fill-opacity="0.55" stroke="#ffb3e6" stroke-width="1.6"/>
+  <path d="M-6 -4 C-6 -10 6 -10 6 -4 C3 -1 -3 -1 -6 -4 Z" fill="#e0304a"/>${[-11, -6, 0, 6, 11].map(x => `<path d="M${x} 1 q${x > 0 ? 3 : -3} 8 0 16" stroke="#ffb3e6" stroke-width="1" fill="none" opacity="0.8"/>`).join("")}</g>`;
+Object.assign(TD_ART, {
+  // Escórpora: un peix escorpí ajagut damunt d'una roca, del mateix color tacat, amb l'aleta dorsal d'espines; tira les espines
+  escorpora: {
+    svg: `${runeBase(TD_RARITIES.epic.color)}<g class="b"><path d="M14 106 C16 86 34 78 58 80 C84 80 104 88 106 106 Z" fill="#4a3a36" stroke="#7a5a50" stroke-width="2"/>
+      <g class="camo"><path d="M26 92 C30 76 50 68 70 70 C86 72 96 80 98 88 C88 94 70 98 50 98 C38 98 30 96 26 92 Z" fill="#c0603a" stroke="#6a2a1a" stroke-width="2"/>
+      ${[[40, 86, 5], [56, 80, 4], [72, 84, 6], [86, 86, 3.5], [50, 92, 3]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#7a3a2a" opacity="0.6"/>`).join("")}
+      <path d="M98 88 L110 80 L108 96 Z" fill="#c0603a" stroke="#6a2a1a" stroke-width="1.6"/><path d="M30 90 q-8 -2 -10 4 q6 2 10 0" fill="#e08a5a"/>
+      <circle cx="34" cy="82" r="4" fill="#ffd27a" stroke="#3a1a0a" stroke-width="1.4"/><circle cx="34" cy="82" r="1.6" fill="#1a0a06"/>
+      <path d="M30 78 l-4 -6 M36 77 l2 -7" stroke="#e08a5a" stroke-width="1.6" stroke-linecap="round"/>
+      <path d="M62 96 q-6 8 -16 8 M76 94 q4 8 14 8" stroke="#e08a5a" stroke-width="3" fill="none" stroke-linecap="round"/></g>
+      <g class="dorsal"><path d="M44 74 L52 60 L56 72 L62 56 L66 70 L72 58 L76 72 L82 64 L84 76 Z" fill="#ff9a7a" fill-opacity="0.5" stroke="#a83a2a" stroke-width="1.4"/></g></g>
+      <g class="al"><g transform="translate(62 54) rotate(-90)">${SPINE}</g></g>${sparks(TD_RARITIES.epic.color)}`,
+    proj: SPINE, throw: { l: [62, 54] },
+  },
+  // Tauró balena: de perfil, mirant a l'esquerra, blau fosc amb taques blanques i la boca ampla que s'obri per a xuclar
+  taurobalena: {
+    svg: `${runeBase(TD_RARITIES.llegendari.color)}<g class="b"><g class="shark">
+      <path d="M100 70 L114 52 L110 74 L116 92 Z" fill="#2a4a6a" stroke="#14283a" stroke-width="1.6" class="tail"/>
+      <path d="M18 72 C22 58 44 52 70 56 C88 58 100 64 104 72 C98 80 84 86 66 88 C44 90 24 86 18 78 Z" fill="#2a4a6a" stroke="#14283a" stroke-width="2"/>
+      <path d="M22 80 C36 86 56 88 76 86 C88 84 98 78 104 72 C96 82 80 90 62 92 C44 92 30 88 22 80 Z" fill="#dfe8f2"/>
+      <path d="M60 56 L70 42 L76 58 Z M66 88 L58 100 L76 90 Z" fill="#2a4a6a" stroke="#14283a" stroke-width="1.4"/>
+      ${[[40, 62], [50, 66], [62, 62], [74, 66], [84, 64], [46, 74], [58, 72], [70, 74], [82, 72], [92, 70], [34, 70]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.8" fill="#f4f6f8"/>`).join("")}
+      ${[34, 42, 50, 58, 66].map(x => `<path d="M${x + 30} 62 v8" stroke="#14283a" stroke-width="0" opacity="0"/>`).join("")}
+      <path d="M44 60 v14 M48 60 v14 M52 61 v13" stroke="#14283a" stroke-width="1" opacity="0.6"/>
+      <circle cx="28" cy="70" r="2.2" fill="#0a1220"/>
+      <g class="jaw"><path d="M18 74 C20 78 26 80 34 79" stroke="#14283a" stroke-width="2.4" fill="none" stroke-linecap="round"/></g>
+      <ellipse class="mouth" cx="21" cy="75" rx="5" ry="1.6" fill="#0a1220"/></g>
+      ${core(66, 98, TD_RARITIES.llegendari.color, 2)}</g>${sparks(TD_RARITIES.llegendari.color)}`,
+    proj: `<circle r="3" fill="#e6fff4"/>`,
+  },
+  // Medusa immortal: la campana transparent amb el centre roig i els tentacles; de tant en tant fa el cicle (es torna
+  // pòlip, que creix damunt d'una pedra, i torna a ser medusa). Tira cèl·lules urticants
+  medusa: {
+    svg: `${runeBase(TD_RARITIES.mitic.color)}<g class="b"><path d="M34 106 C38 98 50 96 60 96 C70 96 82 98 86 106 Z" fill="#3a2a38" stroke="#8a5a7a" stroke-width="2"/>
+      <g class="polyp">${tube("M60 98 V80 M60 88 L50 80 M60 86 L70 78", "#ffb3e6", 2)}${[[60, 80], [50, 80], [70, 78]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3" fill="#ffd6f0" stroke="#ffb3e6"/>`).join("")}</g>
+      <g class="jelly"><g transform="translate(60 52)">${JELLY(2.2)}</g></g>
+      ${core(60, 50, TD_RARITIES.mitic.color, 1.8)}</g>
+      <g class="al"><g transform="translate(60 88)"><circle r="3.4" fill="#ff7ab8" stroke="#fff" stroke-width="1"/></g></g>${sparks(TD_RARITIES.mitic.color)}`,
+    proj: `<circle r="3.4" fill="#ff7ab8" stroke="#fff" stroke-width="1"/><path d="M-10 0 H-3" stroke="#ffb3e6" stroke-width="1.4"/>`, throw: { l: [60, 88] },
+  },
+});

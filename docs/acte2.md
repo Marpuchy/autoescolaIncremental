@@ -293,6 +293,18 @@ Cúpula de kelp (`abf`):
 - Balanç (td-bot): les de zona ixen inflades (escullera 159 %, tala 195 %, barrera 145 %, CTD 205 %); Secchi 100 %; ROV
   80 % (la prova no afavorix córrer pel camí).
 - Zones amb dibuix: `tdbZone(..., { html, zdps, stun, hitMult, vuln, light })`.
+- **Escórpora** (`escorpora`, fau, èpic, ombra, `seesDark`): rol `ambush`: la primera espina a cada distracció fa ×2
+  (`e.ambushed`), a fosques ×1,5, i totes enverinen.
+- **Tauró balena** (`taurobalena`, fau, llegendari, aigua): rol `filter` (`tdbFilter`, no tira): xucla les 2 més pròximes
+  (corrent de plàncton fins a la boca, `.tdb-suck`); les menudes (no caps ni gegants) amb menys d'un 30 % de vida, se les
+  empassa (`tdbKill`). Especial `glup` (cada 8): fins a 5 i s'empassa les de menys de la meitat.
+- **Medusa immortal** (`medusa`, fau, mític, aigua, llum 120): rol `rejuv` (`tdbRejuv`): cada 3 s un batec (fil de llum fins a
+  cada aliada del voltant): +25 % de ritme 2,5 s (`t.hasteT`/`t.haste`) i +1 tir cap a l'especial. Especial `cicle` (cada 6
+  batecs): medusa → pòlip → medusa (`.cycle`) i les del voltant fan el seu especial alhora. També pica (tir normal).
+- **Raigs de llum de la Cúpula** (`TD_REEF_RAYS`, `tdbInRay`): on els raigs del fons cauen al camí no hi ha foscor (forats a la
+  màscara i les distraccions s'hi veuen).
+- Balanç (td-bot): Escórpora 157 % (la sorpresa compta molt amb 14 que passen), Tauró 82 % (les que s'empassa no
+  compten com a dany), Medusa de suport.
 - **Demostració i foscor**: les criatures que tenen a veure amb la llum (`light`, `seesDark`, `secchi` o forma abissal
   de llum/ombra) porten a la demostració un tram a fosques (`world.demoDark`, per defecte `[[0.15, 0.55]]` del camí, o
   `scene.dark`). Les fases de les Matrícules (`&w=`) es mostren al fons del mar. **Sempre**: criatura nova de llum →

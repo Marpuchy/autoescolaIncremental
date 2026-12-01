@@ -2200,3 +2200,36 @@ body.tdb-away .tdb-slide, body.tdb-away .tdb-wind, body.tdb-away .tdb-grass { an
 @keyframes rov-grab { 40% { transform: translateX(14px) rotate(-12deg); filter: drop-shadow(0 0 6px #ffd23f); } }
 .tdc-rov.eat .rov-body { opacity: 0.95; }
 @media (prefers-reduced-motion: reduce) { .tdc-rov .rov-lamp path, .tdc-rov.go .walk > g { animation: none; } }
+/* Cúpula: Fauna */
+.tdc-escorpora .dorsal { transform-box: fill-box; transform-origin: 50% 100%; transform: scaleY(0.75); transition: transform 0.2s; }
+.tdc-escorpora.fire .dorsal { animation: esc-dorsal 0.6s ease-out; }
+@keyframes esc-dorsal { 30% { transform: scaleY(1.15); } }
+.tdc-escorpora .camo { animation: esc-breathe 3s ease-in-out infinite alternate; }
+@keyframes esc-breathe { to { filter: brightness(1.12); } }
+.tdc-taurobalena .shark { animation: shark-swim 3.2s ease-in-out infinite alternate; }
+@keyframes shark-swim { to { translate: -3px -3px; } }
+.tdc-taurobalena .tail { transform-box: fill-box; transform-origin: 0 50%; animation: shark-tail 1.2s ease-in-out infinite alternate; }
+@keyframes shark-tail { to { transform: skewY(10deg); } }
+.tdc-taurobalena .mouth { transform-box: fill-box; transform-origin: center; }
+.tdc-taurobalena.gulp .mouth { animation: shark-mouth 0.6s ease-out; }
+.tdc-taurobalena.glup .mouth { animation: shark-mouth 0.9s ease-out; }
+.tdc-taurobalena.glup .shark { animation: shark-lunge 0.9s ease-out; }
+@keyframes shark-mouth { 30%, 60% { transform: scale(1.4, 5); } }
+@keyframes shark-lunge { 40% { translate: -10px 0; scale: 1.08; } }
+.tdb-suck .plk { animation: plk 0.6s ease-in forwards; offset-rotate: 0deg; }
+@keyframes plk { from { offset-distance: 0%; } to { offset-distance: 100%; opacity: 0.2; } }
+.tdb-enemy.swallowed { transition: opacity 0.3s; opacity: 0; }
+.tdc-medusa .jelly { transform-box: fill-box; transform-origin: 50% 0; animation: jelly-swim 2.4s ease-in-out infinite; }
+@keyframes jelly-swim { 0%, 100% { transform: scale(1, 1); translate: 0 0; } 35% { transform: scale(1.08, 0.86); } 60% { translate: 0 -5px; } }
+.tdc-medusa .polyp { opacity: 0; transform-box: fill-box; transform-origin: 50% 100%; }
+.tdc-medusa.beat .jelly { animation: jelly-beat 0.7s ease-out; filter: drop-shadow(0 0 10px #ffb3e6); }
+@keyframes jelly-beat { 30% { transform: scale(1.18, 0.78); } }
+.tdc-medusa.cycle .jelly { animation: jelly-cycle 2.6s ease-in-out; }
+.tdc-medusa.cycle .polyp { animation: polyp-cycle 2.6s ease-in-out; }
+@keyframes jelly-cycle { 0% { transform: none; } 30%, 55% { transform: translateY(36px) scale(0.1); opacity: 0; } 100% { transform: none; opacity: 1; } }
+@keyframes polyp-cycle { 0%, 20% { opacity: 0; transform: scale(0.2); } 35%, 60% { opacity: 1; transform: scale(1.2); } 80%, 100% { opacity: 0; transform: scale(0.4); } }
+.tdb-rejuv path { stroke-dasharray: 100; animation: rejuv-line 0.9s ease-out forwards; filter: drop-shadow(0 0 4px #ffb3e6); }
+@keyframes rejuv-line { from { stroke-dashoffset: 100; } 60% { stroke-dashoffset: 0; opacity: 1; } to { stroke-dashoffset: 0; opacity: 0; } }
+.tdb-rejuv circle { animation: rejuv-ring 0.9s ease-out forwards; transform-box: fill-box; transform-origin: center; }
+@keyframes rejuv-ring { from { opacity: 0; transform: scale(0.4); } 50% { opacity: 1; } to { opacity: 0; transform: scale(1.3); } }
+@media (prefers-reduced-motion: reduce) { .tdc-taurobalena .shark, .tdc-taurobalena .tail, .tdc-medusa .jelly, .tdc-escorpora .camo { animation: none; } }
