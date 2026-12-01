@@ -18,6 +18,18 @@ const TD_DEMO_U = [[1640, 300], [330, 300], [330, 640], [1760, 640]];           
 // allies: les amigues; spawn: [distraccions que ixen juntes, segons entre grups]; gap: segons entre les d'un grup.
 const TD_DEMO_SCENES = {
   default:   { view: [420, 150, 720, 500], path: TD_DEMO_ROAD, slots: [[640, 320]], spawn: [["notificacio"], 1.3] },
+  fib:       { view: [420, 150, 720, 500], path: TD_DEMO_ROAD, slots: [[640, 320]], spawn: [["notificacio", "notificacio", "procrastinacio", "notificacio"], 2.4], gap: 0.4 },
+  taylor:    { view: [420, 150, 720, 500], path: TD_DEMO_ROAD, slots: [[640, 320]], spawn: [["notificacio", "notificacio", "notificacio", "notificacio"], 2.4], gap: 0.35 },
+  limit:     { view: [420, 150, 720, 500], path: TD_DEMO_ROAD, slots: [[640, 320]], spawn: [["procrastinacio", "notificacio", "notificacio"], 4], gap: 0.8 },
+  catch:     { view: [420, 150, 720, 500], path: TD_DEMO_ROAD, slots: [[640, 320]], spawn: [["procrastinacio", "procrastinacio"], 3], gap: 0.8 },
+  gc:        { view: [420, 150, 720, 500], path: TD_DEMO_ROAD, slots: [[640, 320], [820, 320]], allies: ["coralgit"], spawn: [["notificacio", "notificacio", "notificacio", "notificacio"], 2], gap: 0.3 },
+  async:     { view: [420, 150, 720, 500], path: TD_DEMO_ROAD, slots: [[640, 320]], spawn: [["procrastinacio", "notificacio"], 3], gap: 0.8 },
+  ac:        { view: [420, 150, 720, 500], path: TD_DEMO_ROAD, slots: [[640, 320]], spawn: [["procrastinacio", "notificacio", "notificacio"], 3], gap: 0.4 },
+  tidal:     { view: [420, 150, 720, 500], path: TD_DEMO_ROAD, slots: [[640, 320]], spawn: [["notificacio", "procrastinacio"], 2.6], gap: 0.6 },
+  sonar:     { view: [380, 150, 800, 560], path: TD_DEMO_ROAD, slots: [[520, 320]], spawn: [["notificacio", "notificacio", "procrastinacio"], 2.4], gap: 0.9 },
+  kmeans:    { view: [420, 150, 720, 500], path: TD_DEMO_ROAD, slots: [[640, 320]], spawn: [["notificacio", "notificacio", "notificacio", "notificacio", "notificacio"], 3], gap: 0.25 },
+  bigdata:   { view: [420, 150, 720, 500], path: TD_DEMO_ROAD, slots: [[640, 320], [820, 320]], allies: ["estrellagraf"], spawn: [["notificacio", "notificacio", "notificacio", "notificacio"], 2.4], gap: 0.3 },
+  learn:     { view: [420, 150, 720, 500], path: TD_DEMO_ROAD, slots: [[640, 320]], spawn: [["notificacio", "notificacio", "scroll"], 2.6], gap: 0.5 },
   seedbed:   { view: [420, 150, 720, 500], path: TD_DEMO_ROAD, slots: [[640, 320]], spawn: [["notificacio", "notificacio", "procrastinacio"], 3], gap: 0.6 },
   transect:  { view: [420, 150, 720, 500], path: TD_DEMO_ROAD, slots: [[640, 330], [820, 330]], allies: ["bancpeixos"], spawn: [["notificacio", "notificacio", "notificacio"], 2.8], gap: 0.5 },
   crowd:     { view: [420, 150, 720, 500], path: TD_DEMO_ROAD, slots: [[640, 320]], spawn: [["notificacio", "notificacio", "notificacio", "notificacio", "notificacio", "notificacio"], 2.2], gap: 0.3 },

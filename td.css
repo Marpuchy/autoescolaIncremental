@@ -1787,3 +1787,15 @@ body.tdb-away .tdb-slide, body.tdb-away .tdb-wind, body.tdb-away .tdb-grass { an
 @keyframes tdb-posi-sway { from { transform: rotate(-4deg); } to { transform: rotate(4deg); } }
 .tdc-bancpeixos .crowd { transform-box: view-box; transform-origin: 60px 62px; animation: ab-spin 6s linear infinite; scale: calc(0.85 + var(--crowd, 0) * 0.35); transition: scale 0.6s; }
 @media (prefers-reduced-motion: reduce) { .tdb-posi, .tdc-bancpeixos .crowd { animation: none; } }
+/* Estació del Silenci: braços del Pop de Taylor (s'encenen), closca del Bernat i panxa de la Balena (s'omplin),
+   rotor de la Turbina, pings del Catxalot, promeses i distraccions al límit */
+.tdc-poptaylor .arm { opacity: 0.4; transition: opacity 0.3s; }
+.tdc-poptaylor .arm.lit { opacity: 1; filter: drop-shadow(0 0 4px #9d8bff); }
+.tdc-bernat .gc-fill { transform-box: fill-box; transform-origin: 50% 100%; transform: scaleY(var(--gc, 0)); transition: transform 0.3s; }
+.tdc-balena .data-fill { opacity: calc(0.1 + var(--data, 0) * 0.6); }
+.tdc-turbina .rotor { transform-box: view-box; transform-origin: 60px 52px; animation: ab-spin 2.4s linear infinite; }
+.tdc-catxalot .ping { animation: td-ping 1.2s ease-out infinite; opacity: 0; }
+@keyframes td-ping { 0% { opacity: 0.9; } 100% { opacity: 0; transform: translateX(-10px); } }
+.tdb-enemy.promised svg { filter: drop-shadow(0 0 6px #3fdc8a); }
+.tdb-enemy.atlim svg { filter: drop-shadow(0 0 8px #9d8bff) saturate(0.6); }
+@media (prefers-reduced-motion: reduce) { .tdc-turbina .rotor, .tdc-catxalot .ping { animation: none; } }
