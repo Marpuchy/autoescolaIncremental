@@ -257,7 +257,7 @@ const TD_DEFENDERS = {
   poptaylor:   { mode: "abi", subj: "alg", rar: "llegendari", name: "Pop de Taylor", dmg: 30, rate: 0.75, range: 300, cost: 120, role: "taylor", projSpeed: 0.9,
                  taylor: { terms: 8, crit: 4, radius: 70 },
                  desc: "Una medusa (diuen que és un pop) amb els huit tentacles fets dels huit termes d'una sèrie de Taylor. Cada tentacle emet una ona de so cap a una distracció diferent, que esclata en zona (i el tentacle s'il·lumina); quan els huit han sumat el seu terme, l'aproximació és exacta i la següent ona és crítica (×4)." },
-  leviatan:    { mode: "abi", subj: "alg", rar: "mitic", name: "Leviatan del límit", dmg: 24, rate: 0.8, range: 300, cost: 150, role: "limit",
+  leviatan:    { mode: "abi", subj: "alg", rar: "mitic", name: "Leviatan del límit", dmg: 12, rate: 0.8, range: 300, cost: 150, role: "limit",
                  limit: { k: 0.5, max: 0.9, at: 5, vuln: 1.5 }, scales: { n: 8, blast: 2, radius: 150, regrow: 2.5 },
                  desc: "Una serp de mar enroscada com el lim x→∞. Les distraccions dins del seu abast s'acosten al límit: com més temps hi passen, més s'acosten a la velocitat 0 (sense arribar-hi mai). Les que hi passen 5 segons arriben al límit i reben dos vegades i mitja més de mal. Dispara d'una en una les huit escates del cos; quan se'n queda sense, esclata (×2 al voltant) i li tornen a créixer." },
   cranctry:    { mode: "abi", subj: "prg", rar: "epic", name: "Cranc try/catch", dmg: 22, rate: 0.9, range: 260, cost: 80, role: "catch", alt: true,
@@ -414,7 +414,7 @@ const TD_ELEMENTS = {
   buit:     { name: "Buit",     icon: "∅",  color: "#b9c2e0" }, // el conjunt buit: el de les criatures matemàtiques
   aigua:    { name: "Aigua",    icon: "💧", color: "#4ab8ff" }, // acte 2: el de les criatures de la mar
   llum:     { name: "Llum",     icon: "☀️", color: "#fff4b0", always: true },
-  ombra:    { name: "Ombra",    icon: "🌑", color: "#8e7dff", always: true },
+  ombra:    { name: "Ombra",    icon: "🌑", color: "#8e7dff", always: true }, // la foscor abissal: el Leviatan del límit (com que sempre fa el doble, té la meitat de mal a la fitxa)
 };
 const TD_ELEM_WEAK = 2, TD_ELEM_STRONG = 0.3; // feble: el doble de dany; forta: menys d'un terç
 const TD_DEFENDER_ELEMENT = {
@@ -430,7 +430,7 @@ const TD_DEFENDER_ELEMENT = {
   gla: "fisic", micorriza: "natura", ecoducte: "fisic", microreserva: "natura",
   hipocamp: "buit", coralgit: "arca", tremolosa: "electric", estrellagraf: "aigua",
   posidonia: "natura", boiatransecte: "fisic", bancpeixos: "aigua", boiareserva: "buit",
-  nautil: "buit", poptaylor: "aigua", leviatan: "buit", cranctry: "arca", bernat: "fisic", anguilasync: "arca",
+  nautil: "buit", poptaylor: "aigua", leviatan: "ombra", cranctry: "arca", bernat: "fisic", anguilasync: "arca",
   anguilaac: "electric", turbina: "aigua", catxalot: "aigua", pallasso: "arca", balena: "aigua", kraken: "arca",
 };
 // Les Matrícules d'Honor tenen dos elements: cada colp fa la meitat del dany amb cadascun

@@ -129,17 +129,22 @@ const TD_ART = {
   // Leviatan del límit: una serp de mar que no para de nadar fent un ∞ (el lim x→∞). El rastre del ∞ queda marcat; el
   // cos és un tros del traç que hi corre i el cap el seguix (animateMotion). Al llarg del cos, huit escates (.sc0–.sc7)
   // que van amb ell: les dispara d'una en una i, quan se n'ha quedat sense, esclata i les torna a fer créixer.
-  leviatan: (() => { const INF = "M60 70 C46 52 22 52 22 70 C22 88 46 88 60 70 C74 52 98 52 98 70 C98 88 74 88 60 70", T = 4;
+  leviatan: (() => { const INF = "M60 68 C42 42 8 42 8 68 C8 94 42 94 60 68 C78 42 112 42 112 68 C112 94 78 94 60 68", T = 4.6;
     const dash = (w, c, o = 1) => `<path d="${INF}" pathLength="100" stroke="${c}" stroke-width="${w}" fill="none" opacity="${o}" stroke-dasharray="42 58" stroke-linecap="round"><animate attributeName="stroke-dashoffset" values="42;-58" dur="${T}s" repeatCount="indefinite"/></path>`;
     const along = f => `<animateMotion path="${INF}" dur="${T}s" begin="${(f * T - T).toFixed(2)}s" repeatCount="indefinite" rotate="auto"/>`; // f: tros del cos darrere del cap
     return {
       svg: `${runeBase(GA)}<path d="${INF}" stroke="${GA}" stroke-width="2" fill="none" opacity="0.25" stroke-dasharray="3 5"/>
-        <g class="b">${dash(16, GA, 0.16)}${dash(7, GA)}${dash(2.2, "#fff", 0.85)}
-          ${Array.from({ length: 8 }, (_, k) => `<g class="sc sc${k}">${along(0.05 + k * 0.045)}<path d="M-3 -5 L3 0 L-3 5 Z" fill="#c58cff" stroke="#fff" stroke-width="0.8"/></g>`).join("")}
-          <g>${along(0)}<path d="M-6 -7 L10 -4 L14 0 L10 4 L-6 7 Z" fill="#1a1430" stroke="${GA}" stroke-width="2.4" stroke-linejoin="round"/><circle cx="5" cy="-2" r="1.6" fill="#fff"/>
-            <path d="M-2 -7 l-6 -8 l8 2 Z M-2 7 l-6 8 l8 -2 Z" fill="#c58cff"/></g>
-          ${glyphText(60, 106, 11, "lim", GA)}</g>${sparks(GA)}`,
-      proj: `<path d="M-6 -8 L7 0 L-6 8 Z" fill="#c58cff" stroke="#fff" stroke-width="1.2"/>`, throw: { c: [60, 70] },
+        <g class="b">${dash(22, GA, 0.16)}${dash(10, GA)}${dash(3, "#fff", 0.85)}
+          ${Array.from({ length: 8 }, (_, k) => `<g class="sc sc${k}">${along(0.05 + k * 0.045)}<path d="M-4 -7 L5 0 L-4 7 Z" fill="#c58cff" stroke="#fff" stroke-width="1"/></g>`).join("")}
+          <g>${along(0)}<g transform="scale(1.5)">
+            <path d="M-4 -8 l-9 -9 l12 3 Z M-4 8 l-9 9 l12 -3 Z" fill="#7a5ac8" stroke="#c58cff" stroke-width="1"/>
+            <path d="M-8 -8 C0 -11 10 -8 16 -3 L22 -1 L16 1 L22 3 L16 5 C10 9 0 11 -8 8 C-10 4 -10 -4 -8 -8 Z" fill="#1a1430" stroke="${GA}" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M16 -3 L14 0.6 L16 1 M16 5 L14 2.4" stroke="#fff" stroke-width="0.9" fill="none"/>
+            <path d="M-6 -8 l2 -6 l3 5 M0 -9 l3 -6 l2 6 M6 -8 l4 -5 l0 6" fill="#c58cff" stroke="#c58cff" stroke-width="0.8" stroke-linejoin="round"/>
+            <path d="M-2 -1 l4 -1 l-1 3 Z M0 5 l3 -1" stroke="#c58cff" stroke-width="0.8" fill="none" opacity="0.8"/>
+            <circle cx="8" cy="-3" r="3.2" fill="#8e7dff" opacity="0.5"/><path d="M6 -3 Q8 -6 10.5 -3 Q8 0 6 -3 Z" fill="#fff"/><path d="M8 -4.6 V-1.4" stroke="#1a1430" stroke-width="1"/></g></g>
+          ${glyphText(60, 112, 11, "lim", GA)}</g>${sparks(GA)}`,
+      proj: `<path d="M-7 -9 L8 0 L-7 9 Z" fill="#c58cff" stroke="#fff" stroke-width="1.2"/>`, throw: { c: [60, 68] },
     }; })(),
 
   // Cranc try/catch: el cos de cranc i les pinces són claus { }: try a l'esquerra i catch a la dreta. Llança les claus.
