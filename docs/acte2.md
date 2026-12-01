@@ -144,6 +144,12 @@ pell de la mar per sala (`TD_ABYSS_ENEMIES` a data.js, `TD_ABYSS_ENEMY_ART` a ar
 Estació: Ping, Spinner de càrrega, Medusa de pop-ups (i Pop-up menut). Cúpula: Microplàstic, Pneumàtic, Anelles de
 llauna (i Anella). `tdEnemy`/`tdEnemySvg` trien la pell segons `tdRoom`.
 
+## Balanç (bot, 1/12/2026, % de la mediana de la seua raresa)
+Comunes: Coral git 102, Estrella 111, Transecte 64 (+marca i fre), Reserva 0 (suport). Rares: Hipocamp 102, Posidònia
+119 (zona), Banc 80 (puja amb onades plenes), Tremolosa 30 (suport). Èpiques: Nàutil 93, Anguila AC 110, Pallasso 100,
+Cranc 76 (+catch). Llegendàries: Taylor 114, Turbina 100 (sense corrent), Bernat 61 i Balena 56 (necessiten equip:
+morts a prop / colps d'altres). Mítiques: Leviatan 117, Catxalot 121, Kraken 99 (aprén), Tortuga 90.
+
 ## Esclats propis (`tdbBurst`)
 Les llegendàries, mítiques i Matrícules no fan servir els efectes genèrics: `inf` (Leviatan: ∞ i escates), `data`
 (Balena: brollador de bits), `gc` (Bernat: brossa i reciclar), `zap` (Anguila AC: anell de llamps), `sound` i `sigma`
@@ -171,14 +177,14 @@ t'has endut hi surt ferida. Els punts d'estrella són els de la sala base (`tdBa
 Estació, èpiques, llegendàries i mítiques (triades per l'usuari, 1/12):
 - **Nàutil de Fibonacci** (`nautil`, alg, èpica, buit): `fib`: mal ×1, 1, 2, 3, 5, 8 (/3); el 8 travessa (`dir`).
 - **Pop de Taylor** (`poptaylor`, alg, llegendària, aigua; aspecte de medusa): `taylor`: cada tentacle (`.arm`, s'encén) llança
-  una ona de so (`p.wave`) a una distracció nova que esclata en zona (r 70, ×0,7); amb 8 termes, crítica ×4.
+  una ona de so (`p.wave`) a una distracció nova que esclata en zona (r 70, ×0,5); amb 8 termes, crítica ×4.
 - **Leviatan del límit** (`leviatan`, alg, mítica, ombra (foscor abissal: sempre ×2, per això dmg 12); nada sempre fent el ∞: traç amb `stroke-dashoffset`, cap i 8 escates
   `.sc0–7` amb `animateMotion`; dispara les escates d'una en una i, sense, gran esclat ×1,3 (r 260, es veu la zona sencera) i tornen a créixer en 2,5 s; `d.scales`): `limit` (`tdbLimitField`): dins de l'abast, velocitat
   1/(1+0,5·t) (com a molt −90 %); amb 5 s, «lim → 0»: ×2,5 de mal (`vuln` 1,5).
 - **Cranc try/catch** (`cranctry`, prg, èpica, arcà): `catch` (`tdbTryCatch`): cada 14 s torna 600 enrere la que està a
   menys de 160 del cristall (no caps).
 - **Bernat ermità recol·lector** (`bernat`, prg, llegendària, físic; ix d'una paperera tombada que s'omple): `gc`: cada mort a l'abast (`tdbOnKill`) omple la
-  closca (6); plena, tir ×30 + zona (la meitat a les del voltant).
+  closca (5); plena, tir ×30 + zona (la meitat a les del voltant).
 - **Tortuga async/await** (`anguilasync`, prg, mítica, arcà; abans era una anguila, l'id es manté; vista de dalt, cada escut
   de la closca s'encén per promesa pendent, `tdbPromLights`): `async`: ×0,5 ara, ×1,3 en promesa; als 2,5 s, «await». Tria abans les que no tenen cap promesa pendent.
 - **Anguila de corrent altern** (`anguilaac`, maq, èpica, elèctric): `ac`: + i − (projR); amb les dues, esclat ×0,8 a la zona (r 70).
@@ -191,7 +197,7 @@ Estació, èpiques, llegendàries i mítiques (triades per l'usuari, 1/12):
   el ping ix de `.mouth`).
 - **Peix pallasso k-means** (`pallasso`, dad, èpica, arcà; les creus, dins del cos): `kmeans`: tira a la del grup més gran; ×0,6 al grup.
 - **Balena big data** (`balena`, dad, llegendària, aigua; panxa amb 6 nivells `.lvl` que s'encenen, `tdbDataLevels`): `bigdata` (`tdbData`): cada colp de qualsevol criatura, una
-  dada; amb 100, colp a tot el mapa.
+  dada; amb 80, colp a tot el mapa.
 - **Kraken neuronal** (`kraken`, dad, mítica, arcà; calamar gegant amb una xarxa 3-4-2 al mantell, huit braços i els dos tentacles llargs; ona curta com el
   cérvol, `tdb.pulses` amb `learn`, abast 320): `learn`: +15 % per cada distracció d'eixa classe que ha matat
   (fins a +300 %).
