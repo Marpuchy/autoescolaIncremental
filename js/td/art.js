@@ -1647,3 +1647,44 @@ function drForm(p) {
     proj: L(0, 0), throw: p >= 2 ? { l: [54, 73 + drop], r: [66, 73 + drop] } : { l: [54, 73 + drop] } };
 }
 TD_MH_FORMS.dron = [0, 1, 2, 3, 4].map(drForm);
+
+// ---- Pi Mare a l'Abisme: de pi ofegat a Mare del kelp (fases 0–4). El pi es va apagant i ajupint mentre al seu lloc
+// creix un kelp gegant (tiges que onegen amb fulles llargues i vesícules de llum); les pinyes es tornen vesícules; el
+// tronc tallat acaba com un tapís que brilla. Colors: del gris verdós al lila intens i el cian
+const PM_C = ["#8a9a8a", "#6fb8a8", "#7f8cff", "#a06cff", "#b07cff"], PM_G = ["#8fa89a", "#4fd8c8", "#6f9cff", "#9a5cff", AB_CYAN];
+const pmBladder = p => (x, y) => p < 2 ? `<g><ellipse cx="${x}" cy="${y}" rx="10" ry="12" fill="${p ? "#4f9a88" : "#6f7f78"}" opacity="0.2"/><ellipse cx="${x}" cy="${y}" rx="5.6" ry="8" fill="#3a3a2a" stroke="${p ? "#8fb8a8" : "#8a9a8a"}" stroke-width="2.2"/>
+    ${tube(`M${x - 4} ${y - 3} L${x + 4} ${y - 3} M${x - 4} ${y + 2} L${x + 4} ${y + 2}`, p ? "#8fb8a8" : "#8a9a8a", 1.2)}</g>`
+  : `<g><circle cx="${x}" cy="${y}" r="${p >= 4 ? 10 : 10 + p}" fill="${PM_G[p]}" opacity="${p >= 4 ? 0.18 : 0.25}"/><ellipse cx="${x}" cy="${y}" rx="6" ry="7" fill="#f0f4ff" stroke="${PM_C[p]}" stroke-width="2.2"/>
+    <ellipse cx="${x - 1.6}" cy="${y - 2}" rx="1.8" ry="2.4" fill="#fff"/>${tube(`M${x} ${y - 7} q3 -5 0 -9`, PM_C[p], 1.4)}</g>`;
+function pmKelp(x, h, c, bl, sw = 0) {
+  const top = 96 - h, mid = (96 + top) / 2;
+  const stalk = `M${x} 96 C${x - 8} ${mid + 14} ${x + 8} ${mid - 10} ${x} ${top}`;
+  const n = Math.max(2, Math.round(h / 16));
+  const blades = Array.from({ length: n }, (_, i) => { const y = 92 - (i + 1) * h / (n + 0.6), s = i % 2 ? 1 : -1, L = 14 + (i % 3) * 3;
+    return `<path d="M${x} ${y.toFixed(1)} C${x + s * L * 0.5} ${(y - 8).toFixed(1)} ${x + s * L} ${(y - 2).toFixed(1)} ${x + s * L * 1.1} ${(y + 6).toFixed(1)} C${x + s * L * 0.6} ${(y + 4).toFixed(1)} ${x + s * 4} ${(y + 3).toFixed(1)} ${x} ${y.toFixed(1)} Z" fill="${c}" opacity="0.55" stroke="${c}" stroke-width="1"/>`; }).join("");
+  const blads = bl ? Array.from({ length: n - 1 }, (_, i) => { const y = 92 - (i + 1.5) * h / (n + 0.6), s = i % 2 ? -1 : 1;
+    return `<circle cx="${(x + s * 5).toFixed(1)}" cy="${y.toFixed(1)}" r="2.6" fill="${bl}"/><circle cx="${(x + s * 5).toFixed(1)}" cy="${y.toFixed(1)}" r="5" fill="${bl}" opacity="0.3"/>`; }).join("") : "";
+  return `<g class="ph-kelp" style="animation-delay:-${sw}s">${tube(stalk, c, 2.4)}${blades}${blads}</g>`;
+}
+function pmForm(p) {
+  const C = PM_C[p], G = PM_G[p], pineOp = [1, 1, 0.55, 0.2, 0][p], kH = [0, 34, 64, 88, 104][p], tilt = [9, 4, 2, 0, 0][p];
+  const B = pmBladder(p);
+  const pine = pineOp ? `<g opacity="${pineOp}" transform="rotate(${tilt} 60 96)"><g class="sway">${tube("M60 6 L74 24 H67 L82 42 H73 L90 62 H80 L98 80 H22 L40 62 H30 L47 42 H38 L53 24 H46 Z", C, 6)}
+    ${tube("M50 34 L60 28 L70 34 M44 54 L60 46 L76 54 M38 72 L60 64 L82 72", C, 2.4, 'opacity="0.7"')}
+    ${p === 1 ? tube("M40 62 C38 70 42 74 40 80 M80 62 C82 70 78 74 80 82 M47 42 C45 48 49 52 47 58", "#4f9a88", 1.6) : ""}</g></g>` : "";
+  const kelp = kH ? (p >= 4 ? pmKelp(40, kH - 18, "#7a4bff", AB_CYAN, 0.6) + pmKelp(82, kH - 12, "#8a5cff", AB_CYAN, 1.3) + pmKelp(60, kH, AB_VIO, AB_CYAN, 0)
+    : p === 3 ? pmKelp(44, kH - 30, "#7a4bff", AB_CYAN, 0.8) + pmKelp(62, kH, AB_VIO, AB_CYAN, 0)
+    : pmKelp(p === 1 ? 92 : 78, kH, p === 1 ? "#4f9a88" : "#7f8cff", p === 2 ? "#c8d0ff" : null, 0.4)) : "";
+  const stump = `<ellipse cx="60" cy="97" rx="27" ry="8" fill="${p >= 3 ? "#1a0e3a" : "#2a2418"}"/>
+    <g class="trunkrings${p >= 3 ? " ph-veins" : ""}">${[27, 20, 13, 7].map((r, i) => tube(`M${60 - r} 97 A${r} ${r * 0.3} 0 1 0 ${60 + r} 97 A${r} ${r * 0.3} 0 1 0 ${60 - r} 97`, p >= 3 ? (i % 2 ? AB_CYAN : AB_VIO) : i % 2 ? (p ? "#c8d8c0" : "#a8b0a0") : C, i ? 1.6 : 2.8, i ? 'opacity="0.85"' : "")).join("")}</g>
+    ${tube("M34 100 Q24 104 16 101 M86 100 Q96 104 104 101 M44 104 Q38 110 30 111 M76 104 Q82 110 90 111", p >= 3 ? "#7a4bff" : p ? "#7a8a70" : "#6a5a48", 3)}
+    ${p >= 1 && p <= 2 ? abBarnacle(40, 96) + abBarnacle(80, 97, 2.6) : ""}${p === 3 ? abCoral(36, 96, "#c58cff", 0.6) : ""}`;
+  const trunk = pineOp ? `<g opacity="${Math.max(pineOp, 0.4)}">${tube("M53 80 V96 M67 80 V96", p ? "#7a6a50" : "#6a5a48", 6)}</g>` : "";
+  const base = p >= 3 ? `<g class="ph-vortex"><ellipse cx="60" cy="108" rx="${32 + p * 3}" ry="8" fill="#1a0e3a" opacity="0.55"/><ellipse cx="60" cy="108" rx="${32 + p * 3}" ry="8" fill="none" stroke="${AB_VIO}" stroke-width="1.6" stroke-dasharray="10 6" class="ph-vd"/></g>` : runeBase(p ? G : AB_GREY);
+  const slots = p >= 2 ? [[32, 74], [88, 74]] : [[34, 80]];
+  return { cls: `ph${p}`, svg: `${base}<g class="b">${stump}${trunk}${pine}${kelp}${core(60, 97, p >= 3 ? AB_CYAN : G, 2.4)}</g>
+    ${p >= 1 && p <= 2 ? abBubbles(p === 2 ? "#c8d0ff" : "#bff4ff") : ""}${p >= 3 ? `<g class="ph-motes">${[[18, 40], [102, 46], [24, 80], [98, 84], [60, 4]].map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="1.8" fill="${i % 2 ? AB_VIO : AB_CYAN}" style="animation-delay:-${i * 0.6}s"/>`).join("")}</g>` : ""}
+    <g class="al">${B(...slots[0])}</g>${slots[1] ? `<g class="ar">${B(...slots[1])}</g>` : ""}`,
+    proj: B(0, 0), throw: slots[1] ? { l: slots[0], r: slots[1], pulse: [60, 97] } : { l: slots[0], pulse: [60, 97] } };
+}
+TD_MH_FORMS.pimare = [0, 1, 2, 3, 4].map(pmForm);

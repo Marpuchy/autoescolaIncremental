@@ -1983,3 +1983,11 @@ body.tdb-away .tdb-slide, body.tdb-away .tdb-wind, body.tdb-away .tdb-grass { an
 .tdb-ascan .as-edge { animation: bz-edge 1.2s cubic-bezier(.2, .8, .3, 1) forwards; transform-box: fill-box; transform-origin: center; }
 .tdb-ascan .as-ring { transform-box: fill-box; transform-origin: center; animation: as-ring 1s ease-out both; }
 @keyframes as-ring { from { transform: scale(0.2); opacity: 1; } to { transform: scale(1); opacity: 0; } }
+/* el bosc de kelp (Mare del kelp) */
+.tdb-kelptrap { pointer-events: none; }
+.tdb-kelptrap .bz-lz { transform-box: fill-box; transform-origin: center; animation: bz-lz 1.4s ease-out forwards; }
+.tdb-kelptrap .kt-edge { transform-box: fill-box; transform-origin: center; animation: bz-edge 1.4s cubic-bezier(.2, .8, .3, 1) forwards; }
+.tdb-kelptrap .kt-stalk { transform-box: fill-box; transform-origin: 50% 100%; animation: kt-grow 1.5s cubic-bezier(.2, .9, .3, 1) both; }
+@keyframes kt-grow { 0% { transform: scaleY(0); opacity: 1; } 30% { transform: scaleY(1) rotate(-6deg); } 55% { transform: rotate(6deg); } 80% { transform: rotate(-4deg); opacity: 1; } 100% { transform: rotate(0); opacity: 0; } }
+.tdb-kelptrap.lite .kt-root { stroke-dasharray: 200; animation: kt-root 0.9s ease-out forwards; }
+@keyframes kt-root { from { stroke-dashoffset: 200; opacity: 1; } 60% { stroke-dashoffset: 0; opacity: 1; } to { opacity: 0; } }

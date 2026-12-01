@@ -961,6 +961,27 @@ function tdbAbyssCollapse(t, s, ab, x, y, sx, sy, lite = false) {
   }
   tdbNumber(...tdbS(x, y - 130), lite ? "⟨ψ| col·lapse" : "⟨ψ| abisme", "#a98bff", true);
 }
+// L'atrapada de la Mare del kelp: a la fase 3, arrels lila al voltant de la tocada amb un poc de mal; a la 4, bosc de kelp:
+// de terra ixen tiges de kelp que onegen per tot el radi, atrapen, el corrent les arrossega enrere i fan mal
+function tdbKelpTrap(t, s, ab, x, y, r, lite) {
+  const [sx, sy] = tdbS(x, y), rs = tdbS(x + r, y)[0] - sx;
+  if (tdbFxOn()) {
+    const at = el("g", { transform: `translate(${sx} ${sy})`, class: `tdb-kelptrap${lite ? " lite" : ""}` }, $("tdb-fx"));
+    const n = lite ? 7 : 16;
+    at.innerHTML = `<ellipse rx="${rs}" ry="${rs * 0.4}" fill="${lite ? "#a98bff" : "#5ff0ff"}" class="bz-lz"/><ellipse rx="${rs}" ry="${rs * 0.4}" fill="none" stroke="${lite ? "#a98bff" : "#5ff0ff"}" stroke-width="3" class="kt-edge"/>`
+      + Array.from({ length: n }, (_, i) => { const a = i / n * Math.PI * 2 + (i % 2) * 0.3, k = lite ? 0.9 : 0.35 + (i % 4) * 0.2, ex = Math.cos(a) * rs * k, ey = Math.sin(a) * rs * 0.4 * k, h = lite ? 0 : 50 + (i % 3) * 18;
+        return lite ? `<path d="M0 0 Q${(ex * 0.5).toFixed(0)} ${(ey * 0.5 - 26).toFixed(0)} ${ex.toFixed(0)} ${ey.toFixed(0)}" stroke="#a98bff" stroke-width="6" fill="none" stroke-linecap="round" class="kt-root"/>`
+          : `<g transform="translate(${ex.toFixed(0)} ${ey.toFixed(0)})"><g class="kt-stalk" style="animation-delay:${(i * 0.03).toFixed(2)}s"><path d="M0 0 C-8 ${-h * 0.35} 8 ${-h * 0.65} 0 ${-h}" stroke="${i % 2 ? "#8a5cff" : "#a98bff"}" stroke-width="4" fill="none" stroke-linecap="round"/>
+            <path d="M0 ${-h * 0.5} c10 -6 16 -2 18 6 c-8 0 -12 -2 -18 -6 Z M0 ${-h * 0.8} c-10 -6 -16 -2 -18 6 c8 0 12 -2 18 -6 Z" fill="#8a5cff" opacity="0.7"/><circle cy="${-h}" r="4" fill="#5ff0ff"/></g></g>`; }).join("");
+    setTimeout(() => at.remove(), lite ? 900 : 1600);
+  }
+  for (const e of tdb.enemies) if (e.hp > 0 && Math.hypot(...tdbPos(e).map((v, i) => v - [x, y][i])) <= r) {
+    e.stunT = Math.max(e.stunT, s.dur * ab); tdbTrap(e, "root");
+    if (tdbVisible(e)) tdbDamage(e, t.stats.dmg * (lite ? 1 : 2.4), t);
+    if (!lite) e.dist = Math.max(0, e.dist - 60); // (el corrent les arrossega cap enrere)
+  }
+  tdbNumber(...tdbS(x, y - 90), lite ? "🌿 arrels" : "🌊 bosc de kelp", lite ? "#a98bff" : "#5ff0ff", true);
+}
 // L'escàner del Batiscaf: a la fase 3, el con de sempre però lila i amb un poc de mal; a la 4, escàner de fosa: un
 // feix de llum que fa una volta sencera (cercle d'abast, feix que gira, anells que s'obrin) i marca i fa mal a totes
 function tdbAbyssScan(t, s, ab, x, y, r, lite) {
@@ -1787,7 +1808,8 @@ function tdbPulse(t) {
   const [x, y] = pc ? (() => { const [sx0, sy0] = tdbS(...tdb.world.slots[t.slot]), k = 124 / 132; return tdbM(sx0 - 62 + (pc[0] + 6) * k, sy0 + TDB_TOWER_Y + (pc[1] + 10) * k); })() : tdbThrowFrom(t, "c");
   const max = t.stats.range, [sx, sy] = tdbS(x, y);
   const g = el("g", { class: "tdb-pulse", transform: `translate(${sx} ${sy})` }, $("tdb-fx"));
-  g.innerHTML = `<circle r="1" fill="none" stroke="${TD_GLOW.mnt}" stroke-width="10" opacity="0.25"/><circle r="1" fill="none" stroke="#e8ffb0" stroke-width="3.5"/>`;
+  const ph = TD_DEFENDERS[t.id].phase, pc1 = ph == null ? TD_GLOW.mnt : TD_MH_PHASES[ph].bolt[0], pc2 = ph == null ? "#e8ffb0" : ph >= 4 ? "#5ff0ff" : TD_MH_PHASES[ph].bolt[1]; // (a l'Abisme, del color de la fase)
+  g.innerHTML = `<circle r="1" fill="none" stroke="${pc1}" stroke-width="10" opacity="0.25"/><circle r="1" fill="none" stroke="${pc2}" stroke-width="3.5"/>`;
   tdb.pulses.push({ t, x, y, r: 12, max, dmg: t.stats.dmg * tdbAuraMult(t), hit: new Set(), el: g });
 }
 function tdbPulses(dt) {
@@ -2375,7 +2397,8 @@ function tdbSpecial(t, target) {
       if (TD_DEFENDERS[t.id].subj === "mnt") tdbTrap(e, "resin"); // la resina dels anells els deixa enganxats
     }
   } else if (s.type === "root") { // la gla cau i en brollen arrels que atrapen
-    const [x, y] = tdbPos(target), r = s.radius * Math.min(1.5, ab);
+    const [x, y] = tdbPos(target), r = s.radius * Math.min(1.5, ab), ph = TD_DEFENDERS[t.id].phase;
+    if (ph >= 3) { tdbKelpTrap(t, s, ab, x, y, r, ph === 3); return; } // (a l'Abisme: lila; la 4, el bosc de kelp)
     const g = tdbFx("roots", ...tdbS(x, y), TD_GLOW.mnt, r);
     if (g) g.innerHTML = `<ellipse rx="${r}" ry="${r * 0.4}" fill="${TD_GLOW.mnt}" opacity="0.14"/>${Array.from({ length: 7 }, (_, i) => { const a = i / 7 * Math.PI * 2, ex = Math.cos(a) * r * 0.9, ey = Math.sin(a) * r * 0.36;
       return `<path d="M0 0 Q${(ex * 0.5 + ey * 0.4).toFixed(0)} ${(ey * 0.5 - 26).toFixed(0)} ${ex.toFixed(0)} ${ey.toFixed(0)}" stroke="#c98a4a" stroke-width="6" fill="none" stroke-linecap="round"/>`; }).join("")}`;

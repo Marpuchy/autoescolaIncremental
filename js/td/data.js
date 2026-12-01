@@ -61,6 +61,14 @@ const TD_MH_ABYSS = {
       "Potenciada: la cúpula ja és una campana lila, els braços pengen com tentacles amb aletes i li ixen serrells. Torna l'escaneig, ja del lila de l'Abisme: les del con queden marcades i reben un poc de mal.",
       "Fusionada amb l'Abisme: un batiscaf fet medusa, amb la campana de vidre, tentacles amb llums a la punta i un focus que il·lumina el fons. Natura i llum: cada 10 tirs, escàner de fosa: el feix de llum fa una volta sencera, i totes les distraccions del voltant queden marcades més estona (reben un 45 % més de dany), es veuen encara que s'amaguen i reben mal." ],
     phase4: { special: { every: 10, type: "scan", radius: 240, vuln: 0.45, dur: 5, abyss: true } } },
+  pimare: { el2: "aigua", name: "Mare del kelp",
+    desc: [
+      "Ha arribat a l'Abisme ofegat: el pi s'ha ajupit, s'ha tornat gris i ja no fa pinyes al capdamunt. Només llança la pinya que li queda, com qualsevol criatura comuna.",
+      "S'hi acostuma: li pengen algues de les branques, li ixen percebes al tronc i, al costat, comença a créixer una tija de kelp. Fa més mal, però encara no fa anells ni arriba a les seues.",
+      "Desperta: el kelp creix i les pinyes es tornen vesícules de llum. Torna a fer l'anell del tronc cada 3 atacs i les seues arrels tornen a arribar a les criatures de natura (+25 %). Encara no atrapa.",
+      "Potenciada: el pi quasi ha desaparegut darrere de dues tiges de kelp lila amb vesícules enceses, i els anells del tronc brillen. Torna l'atrapada, ja del lila de l'Abisme: les del voltant de la tocada queden atrapades i reben un poc de mal.",
+      "Fusionada amb l'Abisme: un kelp gegant de tres tiges que onegen, ple de vesícules de llum, que naix d'un tronc fet tapís brillant. Natura i aigua: les seues arrels arriben més fort (+35 %) i, cada 12 atacs, bosc de kelp: les fulles atrapen tot el que hi ha en un radi molt gran, el corrent les arrossega cap enrere i reben mal." ],
+    phase4: { aura: { radius: 380, dmg: 0.35, el: "natura" }, special: { every: 12, type: "root", radius: 320, dur: 2, abyss: true } } },
   xarxa: { el2: "llum", name: "Tapís de les fosses",
     desc: [
       "Ha arribat a l'Abisme pansida: els tres bolets s'han ajupit, els barrets han caigut i la xarxa de fongs s'ha trencat. Només llança una espora apagada, com qualsevol criatura comuna.",
