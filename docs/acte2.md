@@ -155,7 +155,7 @@ t'has endut hi surt ferida. Els punts d'estrella són els de la sala base (`tdBa
 - **Tremolosa transistor** (`tremolosa`, maq, rar, elèctric): rajada vista de dalt amb un transistor al disc; llança
   els llamps dels òrgans elèctrics. `amp`: un cable en zig-zag (`tdbAmpOf`, a `tdbAuraMarks`) fins a la criatura del
   costat amb més dany per segon (radi 250), que fa +45 % (`tdbAuraMult`). Sola fa poc (30 % al bot): és de suport.
-- **Estrella de mar graf** (`estrellagraf`, dad, comú, arcà): nodes i arestes; llança alhora els 5 nodes de les puntes (`.n0`–`.n4`, cadascun a una distracció). `graph`
+- **Estrella de mar graf** (`estrellagraf`, dad, comú, aigua): nodes i arestes; llança alhora els 5 nodes de les puntes (`.n0`–`.n4`, cadascun a una distracció). `graph`
   (`tdbGraph`): el colp es propaga per amplada a les distraccions a menys de 150 (×0,5 i després ×0,25, fins a 6). Bot 110 %.
 
 Cúpula de kelp (`abf`):
@@ -164,7 +164,7 @@ Cúpula de kelp (`abf`):
 - **Boia del transecte** (`boiatransecte`, pin, comú, físic): estén una cinta mètrica a través del camí (`tdbPlaceMarine`,
   el primer creuament com el Contrafoc); qui la creua va a la meitat de velocitat (0,8 s) i queda marcat (+20 % de mal de tots, `tdbTapes` → `tdbMark`). Tira
   flotadors. Bot 52 % + la marca.
-- **Banc de peixos** (`bancpeixos`, fau, rar, natura): +8 % de mal per distracció viva al mapa (fins a +250 %); la bola
+- **Banc de peixos** (`bancpeixos`, fau, rar, aigua): +8 % de mal per distracció viva al mapa (fins a +250 %); la bola
   gira i s'infla (`--crowd`). Bot 63 % amb 14 (puja a les onades plenes).
 - **Boia de reserva marina** (`boiareserva`, cns, comú, buit): no tira. Zona fixa al camí (`reserve`): −30 % de velocitat
   i +18 % de mal rebut (`e.vuln`). Suport.

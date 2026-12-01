@@ -378,6 +378,7 @@ const TD_ELEMENTS = {
   natura:   { name: "Natura",   icon: "🌿", color: "#7ddc5a" },
   arca:     { name: "Arcà",     icon: "✨", color: "#c58bff" },
   buit:     { name: "Buit",     icon: "∅",  color: "#b9c2e0" }, // el conjunt buit: el de les criatures matemàtiques
+  aigua:    { name: "Aigua",    icon: "💧", color: "#4ab8ff" }, // acte 2: el de les criatures de la mar
   llum:     { name: "Llum",     icon: "☀️", color: "#fff4b0", always: true },
   ombra:    { name: "Ombra",    icon: "🌑", color: "#8e7dff", always: true },
 };
@@ -393,8 +394,8 @@ const TD_DEFENDER_ELEMENT = {
   vm: "buit", aguila: "fisic", sumatori: "buit", brigada: "foc",
   veritat: "electric", grans: "buit", quantif: "arca", montecarlo: "arca",
   gla: "fisic", micorriza: "natura", ecoducte: "fisic", microreserva: "natura",
-  hipocamp: "buit", coralgit: "arca", tremolosa: "electric", estrellagraf: "arca",
-  posidonia: "natura", boiatransecte: "fisic", bancpeixos: "natura", boiareserva: "buit",
+  hipocamp: "buit", coralgit: "arca", tremolosa: "electric", estrellagraf: "aigua",
+  posidonia: "natura", boiatransecte: "fisic", bancpeixos: "aigua", boiareserva: "buit",
 };
 // Les Matrícules d'Honor tenen dos elements: cada colp fa la meitat del dany amb cadascun
 const TD_DEFENDER_ELEMENT2 = { dron: "electric", pimare: "arca", quantic: "buit", spaghetti: "foc", turing: "arca", os: "natura", matriu: "arca", xarxa: "arca", vm: "arca", aguila: "natura", sumatori: "arca", brigada: "natura" };
@@ -418,11 +419,11 @@ const TD_ENEMY_ELEMENTS = {
   spam:           { weak: "natura", strong: "electric", why: "Desconnectar i eixir a l'aire lliure buida la safata; amb més corrent, en canvi, n'entren més." },
   forkbomb:       { weak: "buit", strong: "arca", why: "Un procés que no fa res (el buit) el deixa sense res a copiar; la màgia només li dona més memòria." },
   rumor:          { weak: "arca", strong: "electric", why: "Un encanteri de veritat el desfà; per més corrent que hi passe (més missatges), més s'escampa." },
-  interf:         { weak: "natura", strong: "electric", why: "El soroll elèctric no li fa res (n'està fet); la vida de veritat, en canvi, l'apaga." },
-  bossa:          { weak: "foc", strong: "fisic", why: "El plàstic es fon amb el foc; els colps, en canvi, només el fan voleiar." },
-  cabletrencat:   { weak: "natura", strong: "electric", why: "Les algues el cobrixen i l'apaguen; la corrent elèctrica, al contrari, el desperta." },
+  interf:         { weak: "aigua", strong: "electric", why: "El soroll elèctric no li fa res (n'està fet); l'aigua salada, en canvi, la curtcircuita." },
+  bossa:          { weak: "foc", strong: "aigua", why: "El plàstic es fon amb el foc; l'aigua, en canvi, només la fa surar més lluny." },
+  cabletrencat:   { weak: "aigua", strong: "electric", why: "L'aigua salada li fa curtcircuit i l'apaga; la corrent elèctrica, al contrari, el desperta." },
   murena:         { weak: "arca", strong: "fisic", why: "Un encanteri la fa eixir de l'escletxa; a colps, s'hi amaga més." },
-  tacaoli:        { weak: "natura", strong: "foc", why: "Hi ha bacteris que es mengen el petroli; el foc només l'escampa." },
+  tacaoli:        { weak: "natura", strong: "aigua", why: "Hi ha bacteris que es mengen el petroli; l'aigua no el dilueix: hi sura per damunt." },
   xarxafantasma:  { weak: "foc", strong: "natura", why: "El niló es fon; entre les algues, s'enreda encara més." },
   tribunal:       { why: "Són tres: cada un és feble a un element diferent (elèctric, foc i natura), el que du damunt del cap, i fort contra un altre." },
   diumenge:       { weak: "arca", strong: "natura", why: "Un encanteri de concentració l'escurça; ni eixir a passejar el salva." },
