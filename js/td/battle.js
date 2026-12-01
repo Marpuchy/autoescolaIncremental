@@ -1975,7 +1975,8 @@ function tdbDrawLine(l, layer) {
   const [sx, sy] = tdbS(l.x, l.y), a = l.ang * 180 / Math.PI + (tdb.portrait ? 90 : 0);
   const n = Math.max(5, Math.round(l.len / 45)), flames = Array.from({ length: n }, (_, i) => { const u = (i / (n - 1) - 0.5) * l.len;
     return `<g transform="translate(${u.toFixed(0)} 0) rotate(${(-a).toFixed(0)})"><path class="tdb-burn-f" style="animation-delay:${(-i * 0.13).toFixed(2)}s" d="M0 -26 C11 -10 11 4 0 9 C-11 4 -11 -10 0 -26 Z" fill="#ff8a3a" stroke="#ffc23f" stroke-width="2"/><path d="M0 -10 C4 -5 4 0 0 4 C-4 0 -4 -5 0 -10 Z" fill="#fff3c0"/></g>`; }).join("");
-  l.el = el("g", { class: "tdb-fireline", transform: `translate(${sx} ${sy}) rotate(${a.toFixed(1)})` }, layer);
+  const ph = TD_DEFENDERS[l.t?.id]?.phase; // (la Fumarola de l'Abisme: del color de la fase)
+  l.el = el("g", { class: `tdb-fireline${ph != null ? ` ph${ph}` : ""}`, transform: `translate(${sx} ${sy}) rotate(${a.toFixed(1)})` }, layer);
  // el braç de la creu: terra cremada des de la plataforma fins al carrer
   const arm = l.arm ? `<path d="M${(-l.arm).toFixed(0)} 0 H${(-l.len / 2).toFixed(0)}" stroke="#1a0c04" stroke-width="12" stroke-linecap="round" opacity="0.55"/><path d="M${(-l.arm).toFixed(0)} 0 H${(-l.len / 2).toFixed(0)}" stroke="#ff8a3a" stroke-width="2" stroke-dasharray="4 14" opacity="0.6" class="tdb-embers"/>` : "";
   l.el.innerHTML = arm + `<rect x="${-l.len / 2 - 10}" y="${-l.half}" width="${l.len + 20}" height="${l.half * 2}" rx="${l.half}" fill="#ff6a1a" opacity="0.14"/>
@@ -2147,12 +2148,14 @@ function tdbFront(t) {
     if (u < 0 || u > 1 || Math.hypot(sg.x0 + dx * u - l.x, sg.y0 + dy * u - l.y) > 8) continue;
     if (made.some(([x, y]) => Math.hypot(x - l.x, y - l.y) < 20)) continue; // dos camins que compartixen tram: un sol front
     made.push([l.x, l.y]);
-    const d = sg.from + u * sg.len, g = el("g", { class: "tdb-front" }, $("tdb-lines"));
+    const ph = TD_DEFENDERS[t.id].phase, d = sg.from + u * sg.len, g = el("g", { class: `tdb-front${ph != null ? ` ph${ph}` : ""}${TD_DEFENDERS[t.id].special?.abyss ? " tdb-erupt" : ""}` }, $("tdb-lines"));
     // una paret de flames de vora a vora del camí (com la línia), que avança
-    g.innerHTML = `<g class="tdb-front-in"><ellipse rx="26" ry="46" fill="#ff6a1a" opacity="0.28"/>` + [-36, -18, 0, 18, 36].map((y, i) => `<g transform="translate(${i % 2 ? 6 : 0} ${y}) rotate(-90)"><path class="tdb-burn-f" style="animation-delay:${-i * 0.11}s" d="M0 -30 C12 -12 12 6 0 11 C-12 6 -12 -12 0 -30 Z" fill="#ff6a1a" stroke="#ffc23f" stroke-width="2.2"/><path d="M0 -12 C4 -7 4 0 0 4 C-4 0 -4 -7 0 -12 Z" fill="#fff3c0"/></g>`).join("") + `</g>`;
+    if (TD_DEFENDERS[t.id].special?.abyss) g.innerHTML = `<g class="tdb-front-in"><ellipse rx="34" ry="56" fill="#7a4bff" opacity="0.25"/>${[-40, -20, 0, 20, 40].map((y, i) => `<g transform="translate(${i % 2 ? 8 : 0} ${y})"><circle class="er-smoke" r="${16 - Math.abs(y) / 6}" fill="#08040e" stroke="#a98bff" stroke-width="2" style="animation-delay:${(-i * 0.15).toFixed(2)}s"/><path d="M-8 2 L-2 -4 L2 2 L8 -3" stroke="#5ff0ff" stroke-width="2" fill="none"/></g>`).join("")}</g>`;
+    else g.innerHTML = `<g class="tdb-front-in"><ellipse rx="26" ry="46" fill="#ff6a1a" opacity="0.28"/>` + [-36, -18, 0, 18, 36].map((y, i) => `<g transform="translate(${i % 2 ? 6 : 0} ${y}) rotate(-90)"><path class="tdb-burn-f" style="animation-delay:${-i * 0.11}s" d="M0 -30 C12 -12 12 6 0 11 C-12 6 -12 -12 0 -30 Z" fill="#ff6a1a" stroke="#ffc23f" stroke-width="2.2"/><path d="M0 -12 C4 -7 4 0 0 4 C-4 0 -4 -7 0 -12 Z" fill="#fff3c0"/></g>`).join("") + `</g>`;
     (tdb.fronts ||= []).push({ t, P, d, end: Math.max(0, d - F.len * Math.min(1.5, ab)), speed: F.speed, dps: t.stats.dmg * F.dps * ab, el: g });
   }
-  if (made.length) tdbNumber(...tdbS(...tdbTPos(t)).map((v, i) => v - (i ? 70 : 0)), "🔥 front!", "#ff8a3a", true);
+  const ph = TD_DEFENDERS[t.id].phase;
+  if (made.length) tdbNumber(...tdbS(...tdbTPos(t)).map((v, i) => v - (i ? 70 : 0)), ph >= 4 ? "🌋 erupció!" : "🔥 front!", ph >= 3 ? "#a98bff" : "#ff8a3a", true);
 }
 function tdbFronts(dt) {
   for (const f of tdb.fronts || []) {
@@ -2162,7 +2165,7 @@ function tdbFronts(dt) {
     f.el.setAttribute("transform", `translate(${sx.toFixed(1)} ${sy.toFixed(1)}) rotate(${(Math.atan2(sy - by, sx - bx) * 180 / Math.PI).toFixed(1)})`);
     if (!f.wind && (f.ember = (f.ember || 0) + f.speed * dt) > 26) { // (el vent no deixa brases)
       f.ember = 0;
-      const em = el("ellipse", { class: "tdb-ember", cx: sx.toFixed(1), cy: sy.toFixed(1), rx: 16, ry: 30, fill: "#ff5a1a", transform: `rotate(${(Math.atan2(sy - by, sx - bx) * 180 / Math.PI).toFixed(1)} ${sx.toFixed(1)} ${sy.toFixed(1)})` }, $("tdb-lines"));
+      const em = el("ellipse", { class: "tdb-ember", cx: sx.toFixed(1), cy: sy.toFixed(1), rx: 16, ry: 30, fill: TD_DEFENDERS[f.t.id]?.phase >= 3 ? "#7a4bff" : "#ff5a1a", transform: `rotate(${(Math.atan2(sy - by, sx - bx) * 180 / Math.PI).toFixed(1)} ${sx.toFixed(1)} ${sy.toFixed(1)})` }, $("tdb-lines"));
       setTimeout(() => em.remove(), 1400);
     }
     if (f.roll) { for (const e of tdb.enemies) if (e.hp > 0 && !f.hit.has(e) && tdbVisible(e) && Math.hypot(...tdbPos(e).map((v, i) => v - [x, y][i])) < (f.roll.mark ? 95 : 60)) { // (la bola de l'Ós d'aigua; l'ombra de la manta, més ampla)

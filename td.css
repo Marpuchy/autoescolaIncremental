@@ -1996,3 +1996,13 @@ body.tdb-away .tdb-slide, body.tdb-away .tdb-wind, body.tdb-away .tdb-grass { an
 /* la criptobiosi de l'Ós d'aigua: la bola rodola */
 .tdb-roll .roll-ball { animation: roll-spin 0.5s linear infinite reverse; }
 @keyframes roll-spin { to { transform: rotate(360deg); } }
+/* la Fumarola: el fum puja i s'eixampla */
+.tdc .ph-smoke circle { transform-box: fill-box; transform-origin: center; animation: ph-smoke 2.4s ease-in-out infinite alternate; }
+@keyframes ph-smoke { from { transform: translateY(0) scale(0.92); } to { transform: translateY(-4px) scale(1.08); } }
+@media (prefers-reduced-motion: reduce) { .tdc .ph-smoke circle { animation: none; } }
+/* les línies i el front de la Fumarola: d'aigua bullent (2), lila (3) i de lava i fum negre (4) */
+.tdb-fireline.ph2 { filter: hue-rotate(200deg) saturate(1.2); }
+.tdb-fireline.ph3, .tdb-front.ph3 { filter: hue-rotate(250deg) saturate(1.3); }
+.tdb-fireline.ph4 { filter: hue-rotate(250deg) saturate(1.4) brightness(0.8) drop-shadow(0 0 6px #5ff0ff); }
+.tdb-erupt .er-smoke { transform-box: fill-box; transform-origin: center; animation: er-smoke 0.6s ease-in-out infinite alternate; }
+@keyframes er-smoke { from { transform: scale(0.85); } to { transform: scale(1.15); } }

@@ -1777,3 +1777,48 @@ function agForm(p) {
   return { cls: `ph${p}`, svg: base + rock + agRay(p), proj: agSpine(p), throw: { l: [104, -1], r: [106, 9] } };
 }
 TD_MH_FORMS.aguila = [0, 1, 2, 3, 4].map(agForm);
+
+// ---- Brigada forestal a l'Abisme: de bidó apagat a Fumarola negra (una xemeneia hidrotermal; fases 0–4). El bidó de la
+// torxa es va cobrint de minerals i creixent fins a ser una xemeneia de roca amb venes de lava; el batefocs cau i al
+// seu lloc creixen cucs de tub; la flama passa a brasa, bombolla d'aigua bullent, bombolla de magma lila i, a la 4, una
+// bola de fum negre i lava; dalt, el fum negre que no para. Del gris al lila
+const BR_E = ["#8a8a80", "#6ab8b0", "#8a8cff", "#a06cff", "#b07cff"];
+const brShot = p => (x, y) => p === 0 ? `<g transform="translate(${x} ${y})"><circle r="6" fill="#8a7a60" opacity="0.3"/><circle r="3.4" fill="#b08a60" stroke="#6a5a48" stroke-width="1.2"/></g>`
+  : p === 1 ? `<g transform="translate(${x} ${y})"><circle r="9" fill="#6ab8b0" opacity="0.2"/><circle r="5" fill="none" stroke="#bfeee8" stroke-width="1.8"/><circle cx="-1.6" cy="-1.6" r="1.2" fill="#fff"/></g>`
+  : p === 2 ? `<g transform="translate(${x} ${y})"><circle r="10" fill="#8a8cff" opacity="0.22"/><circle r="5.6" fill="#2a2a6a" stroke="#c8d0ff" stroke-width="1.8"/><circle cx="-1.8" cy="-1.8" r="1.4" fill="#fff"/></g>`
+  : p === 3 ? `<g transform="translate(${x} ${y})"><circle r="11" fill="${AB_VIO}" opacity="0.25"/><path d="M0 -7 C6 -6 8 0 6 5 C3 8 -4 8 -6 4 C-8 -1 -5 -6 0 -7 Z" fill="#3a1478" stroke="${AB_VIO}" stroke-width="2"/>${tube("M-3 -1 L1 2 L4 -1", AB_CYAN, 1)}</g>`
+  : `<g transform="translate(${x} ${y})"><circle r="13" fill="${AB_VIO}" opacity="0.25" class="ph-lureglow"/><circle r="7" fill="#08040e" stroke="${AB_VIO}" stroke-width="2"/>
+    ${tube("M-4 -2 L0 1 L-1 4 M2 -4 L4 0", AB_CYAN, 1.1)}<circle cx="3" cy="-3" r="2" fill="#16081c" opacity="0.8"/><circle cx="-3" cy="3" r="1.6" fill="#16081c" opacity="0.8"/></g>`;
+const brWorm = (x, y, h, c, plume) => `<g class="ph-kelp">${tube(`M${x} ${y} C${x - 2} ${y - h * 0.5} ${x + 2} ${y - h * 0.8} ${x} ${y - h}`, "#d8d0c8", 2.4)}
+  <path d="M${x - 5} ${y - h} Q${x} ${y - h - 9} ${x + 5} ${y - h} Q${x} ${y - h + 3} ${x - 5} ${y - h} Z" fill="${plume}" stroke="${c}" stroke-width="1"/></g>`;
+const brSmoke = (x, y, n, c, dark) => `<g class="ph-smoke">${Array.from({ length: n }, (_, i) => `<circle cx="${x + (i % 2 ? 4 : -4)}" cy="${y - i * 10}" r="${5 + i * 2.2}" fill="${dark}" stroke="${c}" stroke-width="1" opacity="${(0.85 - i * 0.12).toFixed(2)}" style="animation-delay:-${(i * 0.5).toFixed(1)}s"/>`).join("")}</g>`;
+function brForm(p) {
+  const E = BR_E[p], S = brShot(p);
+  const base = p >= 3 ? `<g class="ph-vortex"><ellipse cx="60" cy="108" rx="${32 + p * 3}" ry="8" fill="#1a0e3a" opacity="0.55"/><ellipse cx="60" cy="108" rx="${32 + p * 3}" ry="8" fill="none" stroke="${AB_VIO}" stroke-width="1.6" stroke-dasharray="10 6" class="ph-vd"/></g>` : runeBase(p ? E : AB_GREY);
+  let body;
+  if (p <= 1) { // el bidó ajagut (0) o dret i amb percebes (1); el batefocs, a terra
+    body = `${tube("M88 106 L34 98", p ? "#5a6a60" : "#6a5a48", 4)}<path d="M14 98 L26 90 L36 100 L24 108 Z" fill="#2a2420" stroke="${p ? "#6ab8b0" : "#8a7a60"}" stroke-width="2"/>
+      <g transform="rotate(${p ? 0 : -14} 57 102)">${tube("M40 56 H74 V102 H40 Z", p ? "#4a7a74" : "#7a6a60", 7)}${tube("M44 56 V44 Q57 34 70 44 V56", p ? "#4a7a74" : "#7a6a60", 4)}
+      ${tube("M74 64 Q92 62 94 42", p ? "#8ab8b0" : "#8a8070", 4.4)}${tube("M40 72 H74 M40 86 H74", p ? "#8ab8b0" : "#8a8070", 3, 'opacity="0.6"')}
+      ${p ? abBarnacle(46, 64) + abBarnacle(68, 96, 2.6) + abBarnacle(50, 90, 2.2) : ""}</g>${p ? abKelp(100, 22, "#4f9a88", 0.3) : ""}`;
+  } else if (p === 2) { // el bidó cobert de minerals, que ja és mig xemeneia; dos cucs de tub
+    body = `<path d="M36 104 C36 80 38 60 42 50 L72 50 C76 60 78 80 78 104 Z" fill="#14163a"/>${tube("M36 104 C36 80 38 60 42 50 L72 50 C76 60 78 80 78 104", E, 4)}
+      ${tube("M40 72 H74 M38 88 H76", "#5a5aa8", 2.6, 'opacity="0.7"')}${tube("M74 64 Q92 62 94 42", "#c8d0ff", 4)}
+      ${[[40, 60], [72, 58], [44, 96], [70, 94]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3.4" fill="#2a2a6a" stroke="#8a8cff" stroke-width="1"/>`).join("")}
+      ${brWorm(24, 104, 26, "#8a8cff", "#c8a0ff")}${brWorm(92, 104, 20, "#8a8cff", "#c8a0ff")}${brSmoke(57, 46, 3, "#8a8cff", "#202044")}`;
+  } else { // xemeneia de roca amb venes de lava (3: encara amb la forma del bidó; 4: alta i esquerdada)
+    const tall = p >= 4, top = tall ? 26 : 42;
+    body = `<path d="M${tall ? 30 : 34} 104 C${tall ? 32 : 36} 80 ${tall ? 40 : 40} 56 ${tall ? 48 : 46} ${top} L${tall ? 68 : 70} ${top} C${tall ? 78 : 76} 56 ${tall ? 86 : 80} 80 ${tall ? 90 : 82} 104 Z" fill="#0c0618"/>
+      ${tube(`M${tall ? 30 : 34} 104 C${tall ? 32 : 36} 80 ${tall ? 40 : 40} 56 ${tall ? 48 : 46} ${top} L${tall ? 68 : 70} ${top} C${tall ? 78 : 76} 56 ${tall ? 86 : 80} 80 ${tall ? 90 : 82} 104`, "#7a4bff", 3.4)}
+      <g class="ph-veins">${tube(tall ? "M58 30 L54 46 L60 58 L52 74 L58 90 L54 102 M70 50 L76 66 L72 80 M44 66 L40 82 L46 96" : "M58 46 L54 60 L60 72 L54 86 L58 100 M68 60 L72 76", AB_VIO, 1.8)}${tube(tall ? "M58 30 L54 46 L60 58 L52 74" : "M58 46 L54 60", AB_CYAN, 0.9)}</g>
+      ${p === 3 ? tube("M74 64 Q92 62 94 42", "#a090ff", 3.6, 'opacity="0.7"') : ""}
+      ${brWorm(20, 104, tall ? 34 : 26, AB_VIO, tall ? AB_CYAN : "#c8a0ff")}${brWorm(98, 104, tall ? 28 : 22, AB_VIO, tall ? AB_CYAN : "#c8a0ff")}${tall ? brWorm(28, 106, 20, AB_VIO, "#c8a0ff") + brWorm(92, 106, 18, AB_VIO, AB_CYAN) : ""}
+      ${brSmoke(58, top - 4, tall ? 5 : 4, AB_VIO, "#08040e")}
+      ${tall ? `<ellipse cx="60" cy="104" rx="32" ry="5" fill="${AB_VIO}" opacity="0.35" class="ph-soft"/>` : ""}`;
+  }
+  const at = p <= 1 ? [94, 32] : p === 2 ? [94, 34] : p === 3 ? [94, 34] : [58, 14];
+  return { cls: `ph${p}`, svg: `${base}<g class="b">${body}${core(57, 94, p >= 3 ? AB_CYAN : p ? E : "#8a7a60", 2.6)}</g>
+    ${p >= 1 && p <= 2 ? abBubbles(p === 2 ? "#c8d0ff" : "#bff4ff") : ""}${p >= 3 ? `<g class="ph-motes">${[[14, 40], [104, 46], [20, 84], [102, 80]].map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="1.8" fill="${i % 2 ? AB_VIO : AB_CYAN}" style="animation-delay:-${i * 0.6}s"/>`).join("")}</g>` : ""}
+    <g class="al flicker">${S(...at)}</g>`, proj: S(0, 0), throw: { l: at } };
+}
+TD_MH_FORMS.brigada = [0, 1, 2, 3, 4].map(brForm);

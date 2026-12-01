@@ -85,6 +85,14 @@ const TD_MH_ABYSS = {
       "Potenciada: lila, amb taques de llum a les aletes. Torna el xiscle, ja del lila de l'Abisme: les marcades es queden quietes i reben un poc de mal.",
       "Fusionada amb l'Abisme: una manta gegant de taques que brillen, amb banyes i la punta de la cua encesa. Físic i ombra: cada 10 atacs, l'ombra de la manta passa per tot el camí cap a l'entrada; les que tapa es queden quietes, reben mal i queden marcades." ],
     phase4: { sky: { mark: 0.45, slow: 0.3, radius: 1.4 }, special: { every: 10, type: "screech", dur: 1.4, abyss: true, shade: { len: 900, speed: 520, stun: 1.4, mult: 1.6 } } } },
+  brigada: { el2: "aigua", name: "Fumarola negra",
+    desc: [
+      "Ha arribat a l'Abisme apagada: el bidó de la torxa ha caigut i el batefocs ha quedat a terra. Només llança una brasa que encara crema, com qualsevol criatura comuna.",
+      "S'hi acostuma: el bidó es redreça, se li enganxen percebes i, del broc, en lloc de foc ixen bombolles calentes. Fa més mal, però encara no fa línies.",
+      "Desperta: el bidó s'ha cobert de minerals i ja és mig xemeneia, amb cucs de tub al costat i fum que puja. Torna a fer la creu de línies, ara d'aigua bullent, fins als carrers del seu abast. Encara no recorda el front.",
+      "Potenciada: ja és una xemeneia de roca amb venes de lava lila. Torna el front, ja del lila de l'Abisme: de cada línia ix un front que avança pel camí cap a l'entrada i crema al seu pas.",
+      "Fusionada amb l'Abisme: una fumarola negra alta i esquerdada, plena de cucs de tub, que no para de traure fum negre. Foc i aigua: les línies són de lava i, cada 6 atacs, erupció: de cada línia ix un front de fum negre i lava molt més llarg i fort." ],
+    phase4: { front: { len: 560, speed: 200, dps: 6.5 }, special: { every: 6, type: "front", abyss: true } } },
   xarxa: { el2: "llum", name: "Tapís de les fosses",
     desc: [
       "Ha arribat a l'Abisme pansida: els tres bolets s'han ajupit, els barrets han caigut i la xarxa de fongs s'ha trencat. Només llança una espora apagada, com qualsevol criatura comuna.",
