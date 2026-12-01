@@ -192,7 +192,7 @@ Estació, èpiques, llegendàries i mítiques (triades per l'usuari, 1/12):
 - **Peix pallasso k-means** (`pallasso`, dad, èpica, arcà; les creus, dins del cos): `kmeans`: tira a la del grup més gran; ×0,6 al grup.
 - **Balena big data** (`balena`, dad, llegendària, aigua; panxa amb 6 nivells `.lvl` que s'encenen, `tdbDataLevels`): `bigdata` (`tdbData`): cada colp de qualsevol criatura, una
   dada; amb 100, colp a tot el mapa.
-- **Kraken neuronal** (`kraken`, dad, mítica, arcà; calamar gegant amb una xarxa 3-4-2 al mantell; ona curta com el
+- **Kraken neuronal** (`kraken`, dad, mítica, arcà; calamar gegant amb una xarxa 3-4-2 al mantell, huit braços i els dos tentacles llargs; ona curta com el
   cérvol, `tdb.pulses` amb `learn`, abast 320): `learn`: +15 % per cada distracció d'eixa classe que ha matat
   (fins a +300 %).
 
