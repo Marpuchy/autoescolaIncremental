@@ -1269,6 +1269,12 @@ const abBall1 = (x, y) => `<g transform="translate(${x} ${y})"><circle r="10" fi
 const abLure = (x, y) => `<g transform="translate(${x} ${y})"><circle r="16" fill="${AB_VIO}" opacity="0.18" class="ph-lureglow"/><circle r="10" fill="${AB_CYAN}" opacity="0.25"/>
   <circle r="7" fill="#eafdff" stroke="${AB_VIO}" stroke-width="2.4"/><path d="M-3 -1 Q0 -5 3 -1 Q0 3 -3 -1 Z" fill="${AB_VIO}" opacity="0.7"/>
   ${tube("M8 -3 L12 -7 L11 -2 L16 -5 M-8 3 L-12 6 L-11 1 L-16 4", AB_CYAN, 1.3)}</g>`;
+const abBall2 = (x, y) => `<g transform="translate(${x} ${y})"><circle r="13" fill="#7fa0ff" opacity="0.2"/><circle r="6.5" fill="#eef2ff" stroke="#8f9cf0" stroke-width="2.4"/>
+  ${tube("M7 -2 L11 -6 L10 -1 L15 -4 M-7 2 L-11 5 L-10 0 L-15 3", "#c8d8ff", 1.4)}</g>`;
+const abBall3 = (x, y) => `<g transform="translate(${x} ${y})"><circle r="14" fill="${AB_VIO}" opacity="0.2" class="ph-lureglow"/><circle r="6.8" fill="#f0f0ff" stroke="${AB_VIO}" stroke-width="2.4"/>
+  ${tube("M7 -2 L11 -6 L10 -1 L15 -4 M-7 2 L-11 5 L-10 0 L-15 3", AB_CYAN, 1.4)}</g>`;
+// tentacles que naixen de les potes (s: cap a on s'enrotllen; k: com de llargs)
+const abTents = (list, k = 1) => list.map(([x, y, s], i) => `<g class="ph-tent" style="animation-delay:-${i * 0.35}s">${tube(`M${x} ${y} C${x + s * 4 * k} ${y + 8 * k} ${x + s * 10 * k} ${y + 8 * k} ${x + s * 8 * k} ${y + 14 * k} C${x + s * 6 * k} ${y + 18 * k} ${x + s * 2 * k} ${y + 16 * k} ${x + s * 4 * k} ${y + 12 * k}`, "#6a4bd8", 2.2)}<circle cx="${x + s * 4 * k}" cy="${y + 12 * k}" r="1.6" fill="${AB_CYAN}"/></g>`).join("");
 const abChip = (fill, edge, w) => `<rect x="34" y="48" width="52" height="48" rx="6" fill="${fill}"/>${tube("M40 48 H80 A6 6 0 0 1 86 54 V90 A6 6 0 0 1 80 96 H40 A6 6 0 0 1 34 90 V54 A6 6 0 0 1 40 48 Z", edge, w)}`;
 const abBloch = (c, w = 1.4) => `<circle cx="60" cy="72" r="14" fill="none" stroke="${c}" stroke-width="${w}"/><ellipse cx="60" cy="72" rx="14" ry="5" fill="none" stroke="${c}" stroke-width="${w * 0.8}" stroke-dasharray="3 2"/>`;
 const abOrbit = (c, id, quartz) => `<defs><clipPath id="${id}"><rect x="0" y="74" width="120" height="40"/></clipPath></defs>
@@ -1280,35 +1286,48 @@ const abPearls = () => [0, 1, 2].map(i => `<g class="pearl"><circle r="8" fill="
   <animateMotion dur="2.6s" begin="-${(i * 2.6 / 3).toFixed(2)}s" repeatCount="indefinite" path="M14 74 A46 14 0 1 0 106 74 A46 14 0 1 0 14 74"/></g>`).join("");
 const TD_MH_FORMS = {
   quantic: [
+    // De fase en fase el xip va girant cap al rombe de la forma abissal (0°, 9°, 20°, 33°, 45°) i els colors passen del
+    // gris verdós al lila; les algues es tornen lila, ixen tentacles, aletes i, a la 3, l'esquer comença a créixer
     // 0 · Per adaptar: el xip apagat i esquerdat, dues potes torçades, el qubit parat cap avall, un quars caigut a terra
     { cls: "ph0", svg: `${runeBase(AB_GREY)}<g class="b">${abPins("#7d8a86", 2, [1, 3])}${abChip("#121a1c", AB_GREY, 2.6)}
       <path d="M48 50 L54 62 L50 70 L58 80" fill="none" stroke="#05090a" stroke-width="1.6"/>${abBloch("#6f7f78", 1.2)}
       ${tube("M60 72 L60 83", "#6f7f78", 2.2)}<circle cx="60" cy="72" r="3" fill="#9aa8a2"/>
       <g transform="translate(24 106) rotate(70)"><rect x="-3.4" y="-5" width="6.8" height="10" rx="3" fill="#b9c4bf" stroke="#6f7f78" stroke-width="1.4"/></g></g>
       <g class="al">${abBall0(60, 30)}</g>`, proj: abBall0(0, 0), throw: { l: [60, 30] } },
-    // 1 · Adaptant-se: percebes a les cantonades, algues que naixen al peu, bombolles, el circuit torna a brillar fluix
-    // i un quars torna a girar (lent); la bola de càrrega, humida
-    { cls: "ph1", svg: `${runeBase("#6fb89a")}${abKelp(22, 34, "#3f9070", 0.6)}${abKelp(100, 26, "#4fa07a", 1.4)}
-      <g class="b">${abOrbit("#6fd6c2", "tdq1-front", abQuartz("#6fd6c2", 6).split("</g>")[0] + "</g>")}${abPins("#8fa8a0", 2, [3])}${abChip("#0e1d20", "#8fc2ab", 3)}
-      ${abBloch("#9fd8c8", 1.3)}<g class="qubit">${tube("M60 72 L66 80", "#9fd8c8", 2.4)}</g>${core(60, 72, "#6fd6c2", 2)}
+    // 1 · Adaptant-se: comença a girar; percebes, algues que naixen al peu (encara verdes), bombolles, el circuit brilla
+    // fluix amb un toc lila i un quars torna a girar (lent); la bola de càrrega, humida
+    { cls: "ph1", svg: `${runeBase("#8aa8b4")}${abKelp(22, 34, "#4f9a88", 0.6)}${abKelp(100, 26, "#5a8fa0", 1.4)}
+      <g class="b">${abOrbit("#8fb4d0", "tdq1-front", abQuartz("#8fb4d0", 6).split("</g>")[0] + "</g>")}
+      <g transform="rotate(9 60 72)">${abPins("#93a8b0", 2, [3])}${abChip("#0f1a24", "#93b4c8", 3)}
+      ${abBloch("#b0c8e8", 1.3)}<g class="qubit">${tube("M60 72 L66 80", "#b0c8e8", 2.4)}</g>${core(60, 72, "#9ab0ff", 2)}
       ${abBarnacle(38, 52)}${abBarnacle(83, 54, 2.8)}${abBarnacle(80, 93)}${abBarnacle(44, 94, 2.6)}
-      ${tube("M34 82 C40 86 36 92 42 96", "#4fa07a", 1.6)}</g>${abBubbles()}
+      ${tube("M34 82 C40 86 36 92 42 96", "#5a8fa0", 1.6)}</g></g>${abBubbles("#c8d8ff")}
       <g class="al">${abBall1(60, 26)}</g>`, proj: abBall1(0, 0), throw: { l: [60, 26] } },
-    // 2 · Despertada: les potes rectes, l'òrbita sencera amb els dos quarsos, el qubit gira; queden algues i un percebe
-    { cls: "ph2", svg: `${runeBase(AB_TEAL)}${abKelp(20, 24, "#3f9070", 0.4)}
-      <g class="b">${abPins("#cfe6e0", 2)}${abChip("#0b1a26", "#6fd6c2", 3.4)}
-      ${abBloch("#bff4ff", 1.5)}<g class="qubit">${tube("M60 72 L69 62", AB_TEAL, 2.6)}<circle cx="69" cy="62" r="2.6" fill="#fff"/></g>
-      ${abOrbit(GQ, "tdq2-front", abQuartz(GQ))}${core(60, 72, AB_TEAL, 2.3)}${abOrbitFront(GQ, "tdq2-front", abQuartz(GQ))}
-      ${abBarnacle(82, 93)}${tube("M86 58 C92 62 88 68 94 72", "#4fa07a", 1.6)}</g>${abBubbles()}
-      <g class="al">${bolaTesla(60, 22)}</g>`, proj: bolaTesla(0, 0), throw: { l: [60, 22] } },
-    // 3 · Potenciada: com l'original, amb una corona de corall damunt del xip, plàncton que brilla i el nucli roig de la Matrícula
-    { cls: "ph3", svg: `${runeBase(GMH)}${abKelp(18, 30, "#3f9070", 0.2)}${abKelp(103, 22, "#4fa07a", 1.1)}
-      <g class="b">${abPins("#d8dde6", 2)}${abChip("#0c1a2a", GQ, 3.6)}
-      ${abBloch("#bff4ff", 1.6)}<g class="qubit">${tube("M60 72 L69 62", GMH, 2.6)}<circle cx="69" cy="62" r="2.6" fill="#fff"/></g>
-      ${abOrbit(GQ, "tdq3-front", abQuartz(GQ, 2.6))}${core(60, 72, GMH, 2.4)}${abOrbitFront(GQ, "tdq3-front", abQuartz(GQ, 2.6))}
-      ${abCoral(40, 48, "#ff7a8a", 0.9)}${abCoral(78, 48, "#ffa36b", 0.75)}</g>
-      <g class="ph-plank">${[[22, 50], [100, 44], [92, 98], [28, 98], [60, 104]].map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="1.7" fill="${AB_TEAL}" style="animation-delay:-${i * 0.5}s"/>`).join("")}</g>
-      <g class="al">${bolaTesla(60, 22)}</g>${sparks(GMH)}`, proj: bolaTesla(0, 0), throw: { l: [60, 22] } },
+    // 2 · Despertada: més girat, el contorn ja blau-lila, l'òrbita sencera amb els quarsos, el qubit gira; les algues lila
+    // i dos tentacles curts que naixen de les potes de baix
+    { cls: "ph2", svg: `${runeBase("#8f9cf0")}${abKelp(20, 24, "#7a6ad0", 0.4)}
+      <g class="b">${abOrbit("#7fa0ff", "tdq2-front", abQuartz("#7fa0ff"))}
+      <g transform="rotate(20 60 72)">${abPins("#c8d0f0", 2)}${abChip("#0d1430", "#8fb0f0", 3.4)}
+      ${abTents([[48, 98, -1], [72, 98, 1]], 0.7)}
+      ${abBloch("#c8d8ff", 1.5)}<g class="qubit">${tube("M60 72 L69 62", "#9a8cff", 2.6)}<circle cx="69" cy="62" r="2.6" fill="#fff"/></g>
+      ${core(60, 72, "#9a8cff", 2.3)}${abBarnacle(82, 93)}</g>${abOrbitFront("#7fa0ff", "tdq2-front", abQuartz("#7fa0ff"))}</g>${abBubbles("#c8d8ff")}
+      <g class="al">${abBall2(60, 22)}</g>`, proj: abBall2(0, 0), throw: { l: [60, 22] } },
+    // 3 · Potenciada: quasi un rombe; contorn lila amb venes cian que ja s'encenen, corall lila, quatre tentacles, aletes
+    // petites, perles de plàncton a l'òrbita, el remolí comença a la base i la bola penja d'una tija curta
+    { cls: "ph3", svg: `<g class="ph-vortex"><ellipse cx="60" cy="108" rx="36" ry="8" fill="#140c30" opacity="0.5"/>
+        <ellipse cx="60" cy="108" rx="36" ry="8" fill="none" stroke="#9a8cff" stroke-width="1.6" stroke-dasharray="10 6" class="ph-vd"/></g>
+      <g class="b">
+      <g class="ph-fin" opacity="0.6"><path d="M32 74 C20 66 14 78 10 74 C15 84 23 86 33 82 Z" fill="${AB_VIO}" opacity="0.3" stroke="${AB_VIO}" stroke-width="1"/>
+        <path d="M88 74 C100 66 106 78 110 74 C105 84 97 86 87 82 Z" fill="${AB_VIO}" opacity="0.3" stroke="${AB_VIO}" stroke-width="1"/></g>
+      ${abOrbit("#9a8cff", "tdq3-front", abQuartz("#9a8cff", 2.6))}
+      <g transform="rotate(33 60 72)">${abPins("#c8c0ff", 2)}${abChip("#0c0a26", "#a090ff", 3.6)}
+      ${abTents([[44, 98, -1], [52, 100, -1], [68, 100, 1], [76, 98, 1]], 0.85)}
+      <g class="ph-veins">${tube("M60 48 V56 M60 96 V88 M34 72 H44 M86 72 H76", AB_CYAN, 1.3)}</g>
+      ${abBloch("#c8d8ff", 1.6)}<g class="qubit">${tube("M60 72 L69 62", AB_VIO, 2.6)}<circle cx="69" cy="62" r="2.6" fill="#fff"/></g>
+      ${core(60, 72, "#c58cff", 2.4)}${abCoral(42, 50, "#c58cff", 0.8)}${abCoral(78, 50, AB_CYAN, 0.65)}</g>
+      ${abOrbitFront("#9a8cff", "tdq3-front", abQuartz("#9a8cff", 2.6))}${tube("M60 42 C60 36 64 34 62 28", "#6a4bd8", 2.2)}</g>
+      <g class="ph-plank">${[[22, 50], [100, 44], [92, 98], [28, 98], [60, 112]].map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="1.7" fill="${i % 2 ? AB_VIO : AB_CYAN}" style="animation-delay:-${i * 0.5}s"/>`).join("")}</g>
+      <g class="al">${abBall3(62, 20)}</g>`, proj: abBall3(0, 0), throw: { l: [62, 20] } },
     // 4 · Abissal: el xip fet de pedra fosca, girat com un rombe, amb venes de llum lila i cian; huit tentacles-pota que
     // s'enrotllen, aletes translúcides als costats, dues òrbites creuades de perles de plàncton i, dalt, l'esquer
     // (la bola de càrrega penjada d'una tija, com els rapes de les fosses). Remolí fosc a la base

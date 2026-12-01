@@ -36,11 +36,12 @@ const TD_MODE_BASE = { abi: "informatic", abf: "forestal" };
 // més forta, amb un segon element i l'especial amb animació nova. Fases pels mons superats a la sala (la 4, en
 // passar el món 5, perquè el 6 es jugue al màxim). Formes, textos i dades de cada una: TD_MH_ABYSS (i l'art, a art.js).
 const TD_MH_PHASES = [
-  { name: "Per adaptar", color: "#8fa89a", mult: 0.3, worlds: 0 },
-  { name: "Adaptant-se", color: "#8fc2ab", mult: 0.55, worlds: 1 },
-  { name: "Despertada", color: "#6fd6c2", mult: 0.8, worlds: 2 },
-  { name: "Potenciada", color: "#4fe3d6", mult: 1, worlds: 3 },
-  { name: "Abissal", color: "#a98bff", mult: 1.3, worlds: 5 },
+  // bolt: els colors del raig (halo, línia, branca); de fase en fase van cap al lila de l'abissal
+  { name: "Per adaptar", color: "#8fa89a", mult: 0.3, worlds: 0, bolt: ["#8fa89a", "#e6eeea", "#c0ccc6"] },
+  { name: "Adaptant-se", color: "#93b4c8", mult: 0.55, worlds: 1, bolt: ["#8fb4d0", "#eaf2ff", "#c8d8ff"] },
+  { name: "Despertada", color: "#8fb0f0", mult: 0.8, worlds: 2, bolt: ["#7fa0ff", "#eef0ff", "#b8c4ff"] },
+  { name: "Potenciada", color: "#9e94f0", mult: 1, worlds: 3, bolt: ["#9a8cff", "#f0ecff", "#c8b8ff"] },
+  { name: "Abissal", color: "#a98bff", mult: 1.3, worlds: 5, bolt: ["#a98bff", "#f4eeff", "#5ff0ff"] },
 ];
 // per Matrícula: el segon element de la forma abissal, el nom, la descripció de cada fase i què canvia a la 4
 const TD_MH_ABYSS = {

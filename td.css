@@ -1945,3 +1945,8 @@ body.tdb-away .tdb-slide, body.tdb-away .tdb-wind, body.tdb-away .tdb-grass { an
 .tdc.ph-generic.ph0 * { animation: none !important; }
 .tdc.ph-generic.ph4 { filter: hue-rotate(200deg) saturate(1.3) drop-shadow(0 0 4px #a98bff); }
 @media (prefers-reduced-motion: reduce) { .tdc .ph-kelp, .tdc .ph-bub circle, .tdc .ph-plank circle, .tdc .ph-motes circle, .tdc.ph4 .ph-vd, .tdc.ph4 .ph-veins, .tdc.ph4 .ph-tent, .tdc.ph4 .ph-fin, .tdc.ph4 .ph-lureglow { animation: none; } }
+.tdc.ph3 .ph-vd { animation: ph-vd 3.2s linear infinite; }
+.tdc.ph3 .ph-veins { animation: ph-veins 2.6s ease-in-out infinite; }
+.tdc.ph2 .ph-tent, .tdc.ph3 .ph-tent { transform-box: fill-box; transform-origin: 50% 0; animation: ph-tent 2.6s ease-in-out infinite alternate; }
+.tdc.ph3 .ph-fin { transform-box: fill-box; transform-origin: center; animation: ph-fin 3s ease-in-out infinite; }
+.tdc.ph3 .ph-lureglow { transform-box: fill-box; transform-origin: center; animation: ph-lure 2s ease-in-out infinite; }
