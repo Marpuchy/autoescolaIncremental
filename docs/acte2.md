@@ -384,3 +384,9 @@ Per ordre, una part acabada abans de començar la següent, carregant la skill q
 - **Artefactes i pells d'un altre planeta**: es conserven, però fora del seu planeta fan la meitat (`tdArtAway`,
   `TD_ART_AWAY`; el planeta d'un artefacte, pel món del cap que el dona: 200+ = l'Abisme). Al finestró de l'estudiant ho diu.
 - **La foscor**: un filtre negre un poc transparent damunt del camí (`.tdb-dark-band`, 55 %); les amagades s'endevinen davall.
+
+## Balanç de l'Abisme (td-bot, 2026-12-01)
+Totes les criatures de l'Abisme (Estació i Cúpula) entre el 75 % i el 152 % de la mitjana de la seua raresa (les de zona,
+inflades per la prova, cap a dalt; les de suport —Tremolosa, Boia de reserva— no compten). Ajustos: Escullera, Escórpora,
+Biorock, Tala de kelp i Roseta CTD a la baixa; Boia del transecte, Corredor, ROV, Cranc try/catch, Bernat ermità,
+Tortuga async/await i Balena big data a l'alça. Les de la Terra no s'han tocat.
