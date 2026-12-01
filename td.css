@@ -2213,12 +2213,12 @@ body.tdb-away .tdb-slide, body.tdb-away .tdb-wind, body.tdb-away .tdb-grass { an
 .tdc-taurobalena .shark { transform-box: view-box; transform-origin: 62px 70px; transition: transform 0.35s ease-in-out; }
 .tdc-taurobalena .b { animation: shark-swim 3.2s ease-in-out infinite alternate; }
 @keyframes shark-swim { to { translate: 0 -3px; } }
-.tdc-taurobalena .tail { transform-box: view-box; transform-origin: 99px 66px; animation: shark-tail 1.3s ease-in-out infinite alternate; }
+.tdc-taurobalena .tail { transform-box: fill-box; transform-origin: 0 50%; animation: shark-tail 1.3s ease-in-out infinite alternate; }
 @keyframes shark-tail { from { transform: skewY(-10deg); } to { transform: skewY(10deg); } }
-.tdc-taurobalena .pec { transform-box: view-box; transform-origin: 50px 86px; animation: shark-pec 2.2s ease-in-out infinite alternate; }
+.tdc-taurobalena .pec { transform-box: fill-box; transform-origin: 85% 0; animation: shark-pec 2.2s ease-in-out infinite alternate; }
 @keyframes shark-pec { to { transform: rotate(-10deg); } }
-.tdc-taurobalena .jaw { transform-box: view-box; transform-origin: 29px 70px; }
-.tdc-taurobalena .mouth { transform-box: view-box; transform-origin: 28px 69px; }
+.tdc-taurobalena .jaw { transform-box: fill-box; transform-origin: 95% 0; }
+.tdc-taurobalena .mouth { transform-box: fill-box; transform-origin: 100% 50%; }
 .tdc-taurobalena:is(.gulp, .glup) .jaw { animation: shark-jaw 1.15s ease-in-out; }
 .tdc-taurobalena:is(.gulp, .glup) .mouth { animation: shark-mouth 1.15s ease-in-out; }
 .tdc-taurobalena.glup :is(.jaw, .mouth) { animation-duration: 1.4s; }
@@ -2269,3 +2269,33 @@ body.tdb-away .tdb-slide, body.tdb-away .tdb-wind, body.tdb-away .tdb-grass { an
 @media (prefers-reduced-motion: reduce) { .tdc-taurobalena .b, .tdc-taurobalena .tail, .tdc-taurobalena .pec, .tdc-escorpora .esc-fish, .tdc-gambapistola .fan { animation: none; } }
 .tdb-swallow > * { filter: drop-shadow(0 0 6px #bff4ff); }
 .tdb-enemy.sucking :is(.tdb-hp, .tdb-hp-bar, .tdb-shieldb) { display: none; }
+/* Cúpula: Conservació */
+.tdc-biorock .zaps path { opacity: 0; animation: bio-zap 1.6s steps(1) infinite; }
+@keyframes bio-zap { 0%, 10% { opacity: 1; } 12%, 100% { opacity: 0; } }
+.tdc-biorock.zap .b { animation: bio-flash 0.35s ease-out; }
+@keyframes bio-flash { 30% { filter: brightness(1.5) drop-shadow(0 0 8px #7fd4ff); } }
+.tdc-biorock .buoy { animation: shark-swim 2.6s ease-in-out infinite alternate; }
+.tdb-enemy.calcified > * { filter: grayscale(1) brightness(1.6); }
+.tdc-corredor .posi { transform-box: fill-box; transform-origin: 50% 100%; animation: ph-kelp 2.4s ease-in-out infinite alternate; }
+.tdc-corredor .cor-school { animation: cor-school 4s ease-in-out infinite alternate; }
+@keyframes cor-school { from { translate: -10px 0; } to { translate: 10px -3px; } }
+.tdb-corridor .cor-fish { animation: cor-fish 3.3s linear infinite; }
+@keyframes cor-fish { from { offset-distance: 0%; } to { offset-distance: 100%; } }
+.tdc-santuari .mother { animation: whale-swim 4s ease-in-out infinite alternate; }
+.tdc-santuari .calf { animation: whale-swim 3s ease-in-out -1s infinite alternate; }
+@keyframes whale-swim { to { translate: -3px -4px; } }
+.tdc-santuari .hb-fin { transform-box: fill-box; transform-origin: 90% 0; animation: shark-pec 2.6s ease-in-out infinite alternate; }
+.tdc-santuari .hb-tail { transform-box: fill-box; transform-origin: 0 50%; animation: shark-tail 1.8s ease-in-out infinite alternate; }
+.tdc-santuari.sing .mother { animation: whale-sing 1.2s ease-in-out; }
+@keyframes whale-sing { 40% { transform: rotate(-6deg); filter: drop-shadow(0 0 8px #7fd4ff); } }
+.tdc-santuari .notes text { animation: whale-note 2.4s ease-out infinite; }
+@keyframes whale-note { from { opacity: 0; transform: translateY(6px); } 30% { opacity: 1; } to { opacity: 0; transform: translateY(-12px); } }
+.tdb-song circle { fill: none; stroke: #7fd4ff; stroke-width: 3; opacity: 0; transform: scale(0.1); animation: song-ring 1.2s ease-out forwards; }
+@keyframes song-ring { 0% { opacity: 0.9; transform: scale(0.1); } 100% { opacity: 0; transform: scale(1); } }
+.tdb-song .note { fill: #bff4ff; font-size: 18px; font-weight: 800; opacity: 0; animation: song-note 1.2s ease-out forwards; }
+@keyframes song-note { 0% { opacity: 0; } 30% { opacity: 1; } 100% { opacity: 0; transform: translateY(-30px); } }
+.tdb-whale .wh-in { animation: whale-in 0.4s ease-out; }
+.tdb-whale .wh-in .hb-tail { transform-box: fill-box; transform-origin: 0 50%; animation: shark-tail 0.6s ease-in-out infinite alternate; }
+@keyframes whale-in { from { opacity: 0; } }
+.tdb-whale.out { opacity: 0; transition: opacity 0.4s; }
+@media (prefers-reduced-motion: reduce) { .tdc-corredor .posi, .tdc-corredor .cor-school, .tdc-santuari .mother, .tdc-santuari .calf, .tdc-santuari .hb-fin, .tdc-santuari .hb-tail, .tdc-santuari .notes text { animation: none; } }

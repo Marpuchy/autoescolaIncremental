@@ -2138,7 +2138,7 @@ Object.assign(TD_ART, {
   // mandíbula que baixa per a obrir-la de bat a bat, les escletxes de les brànquies, les crestes del costat, el tauler de
   // taques i ratlles pàl·lides, la cua alta i una rèmora davall
   taurobalena: {
-    svg: `${runeBase(TD_RARITIES.llegendari.color)}<g class="b"><g class="shark">
+    svg: `${runeBase(TD_RARITIES.llegendari.color)}<g class="b"><g class="shark"><g transform="translate(62 72) scale(1.3) translate(-62 -72)">
       <g class="tail"><path d="M98 61 C106 51 112 41 118 33 C116 49 112 59 108 66 C112 72 114 80 116 88 C108 82 102 76 99 70 Z" fill="#2e4c6a" stroke="#14283a" stroke-width="1.6"/></g>
       <path d="M58 51 C62 43 66 37 72 33 C73 41 74 47 76 52 Z" fill="#2e4c6a" stroke="#14283a" stroke-width="1.6"/>
       <path d="M86 57 L91 50 L93 59 Z" fill="#2e4c6a" stroke="#14283a" stroke-width="1.2"/>
@@ -2153,8 +2153,8 @@ Object.assign(TD_ART, {
       <circle cx="21" cy="62" r="1.9" fill="#0a1220"/><circle cx="20.5" cy="61.5" r="0.6" fill="#fff"/>
       <path class="mouth" d="M6 66 C13 66 21 67 28 69 C21 71 13 72 6 72 Z" fill="#0a1220"/>
       <g class="jaw"><path d="M6 72 C13 72 21 71 28 69 L30 77 C22 81 14 81 9 79 C7 77 6 74 6 72 Z" fill="#e6edf4" stroke="#14283a" stroke-width="1.2"/></g>
-      <path d="M6 66 C13 66 21 67 28 69" stroke="#c8d8e8" stroke-width="1.4" fill="none"/></g>
-      ${core(64, 104, TD_RARITIES.llegendari.color, 1.8)}</g>${sparks(TD_RARITIES.llegendari.color)}`,
+      <path d="M6 66 C13 66 21 67 28 69" stroke="#c8d8e8" stroke-width="1.4" fill="none"/></g></g>
+      ${core(62, 112, TD_RARITIES.llegendari.color, 1.8)}</g>${sparks(TD_RARITIES.llegendari.color)}`,
     proj: `<circle r="3" fill="#e6fff4"/>`,
   },
   // Gamba pistola amb la forma de la galera (mantis shrimp), de perfil (mira a l'esquerra; es gira cap a on dispara):
@@ -2193,5 +2193,50 @@ Object.assign(TD_ART, {
         <ellipse class="jet" cx="2" cy="79" rx="3" ry="3" fill="#e6fbff" opacity="0"/></g></g></g></g>
       ${core(76, 72, TD_RARITIES.mitic.color, 1.5)}</g>${sparks(TD_RARITIES.mitic.color)}`,
     proj: `<circle r="7" fill="#bff4ff" fill-opacity="0.2" stroke="#e6fbff" stroke-width="2"/><circle cx="-2" cy="-2" r="2" fill="#fff"/><path d="M6 0 h10 M6 -4 h7 M6 4 h7" stroke="#e6fbff" stroke-width="1.4" opacity="0.7"/>`, throw: { c: [2, 80] },
+  },
+});
+
+// ---- Cúpula: Conservació. Biorock, Corredor biològic i Santuari de cetacis
+// la balena geperuda, de perfil mirant a l'esquerra: el cap amb els bonys, els solcs de la gola, les aletes pectorals llargues
+// i blanques i la cua. k: grandària
+const HUMPBACK = (k = 1) => `<g transform="scale(${k})"><path d="M44 0 C50 -6 54 -12 58 -16 C58 -8 56 -3 54 0 C56 3 58 8 58 16 C54 12 50 6 44 0 Z" fill="#33414f" stroke="#141a22" stroke-width="1.4" class="hb-tail"/>
+  <path d="M-46 -2 C-44 -12 -30 -16 -10 -15 C14 -14 32 -8 46 0 C34 6 14 11 -8 12 C-28 12 -42 8 -46 2 Z" fill="#33414f" stroke="#141a22" stroke-width="1.6"/>
+  <path d="M-44 3 C-30 10 -10 12 8 10 C-8 15 -30 14 -44 6 Z" fill="#c8d2dc"/>${[0, 1, 2, 3].map(i => `<path d="M${-40 + i * 7} ${5 + i * 0.6} l${14} 1" stroke="#8a96a4" stroke-width="0.9"/>`).join("")}
+  <path d="M8 -14 L16 -20 L18 -13 Z" fill="#33414f" stroke="#141a22" stroke-width="1"/>
+  ${[[-42, -6], [-38, -9], [-33, -11], [-40, -3]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.2" fill="#556270"/>`).join("")}
+  <circle cx="-30" cy="-2" r="1.5" fill="#0a0e14"/>
+  <g class="hb-fin"><path d="M-18 6 C-22 16 -28 26 -36 32 C-24 30 -14 20 -10 8 Z" fill="#e6edf4" stroke="#8a96a4" stroke-width="1"/></g></g>`;
+Object.assign(TD_ART, {
+  // Biorock: una cúpula de barres d'acer damunt de l'arena, amb el cable que puja fins a una boia amb una placa solar; el
+  // corrent hi fa créixer una capa blanca de calç (com més descàrregues, més: --calc) i trossets de corall
+  biorock: {
+    svg: `${runeBase(TD_RARITIES.llegendari.color)}<g class="b"><ellipse cx="60" cy="104" rx="40" ry="6" fill="#c8b88a" opacity="0.5"/>
+      ${tube("M24 104 C24 72 40 56 60 56 C80 56 96 72 96 104 M36 104 C36 80 46 66 60 66 C74 66 84 80 84 104 M60 56 V104 M26 88 H94 M30 76 H90 M40 64 H80", "#7a8494", 2.6)}
+      <g class="calc" style="opacity: calc(0.15 + var(--calc, 0) * 0.85)">${tube("M24 104 C24 72 40 56 60 56 C80 56 96 72 96 104 M26 88 H94", "#f4f2ea", 5)}${[[30, 84], [44, 62], [76, 62], [90, 84], [60, 56], [52, 88]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3.6" fill="#f4f2ea"/>`).join("")}</g>
+      ${coralBranch(36, 90, 0.6, "#ff8a7a")}${coralBranch(82, 90, 0.55, "#c58cff")}${coralBranch(60, 70, 0.5, "#ffb36b")}
+      ${tube("M60 56 C62 40 72 30 84 22", "#2b313b", 2)}<g class="buoy"><ellipse cx="88" cy="22" rx="10" ry="5" fill="#f2c200" stroke="#8a6a00" stroke-width="1.2"/><rect x="80" y="12" width="16" height="6" rx="1" fill="#2a4a8a" stroke="#9aa4b4" stroke-width="1"/><path d="M84 12 v6 M88 12 v6 M92 12 v6" stroke="#9aa4b4" stroke-width="0.6"/></g>
+      <g class="zaps">${[[38, 74], [82, 74], [60, 60]].map(([x, y], i) => `<path d="M${x} ${y} l3 -5 l-4 -1 l3 -5" stroke="#7fd4ff" stroke-width="1.6" fill="none" style="animation-delay:-${i * 0.4}s"/>`).join("")}</g>
+      ${core(60, 92, TD_RARITIES.llegendari.color, 2)}</g>${sparks(TD_RARITIES.llegendari.color)}`,
+    proj: `<circle r="3" fill="#7fd4ff"/>`,
+  },
+  // Corredor biològic: un passadís de posidònia entre dos pals amb una corda de boies en arc, i els peixos que el creuen;
+  // llança els peixos del passadís
+  corredor: {
+    svg: `${runeBase(TD_RARITIES.llegendari.color)}<g class="b"><path d="M14 104 Q60 96 106 104 Z" fill="#c8b88a" opacity="0.6"/>
+      ${[20, 30, 40, 50, 60, 70, 80, 90, 100].map((x, i) => `<path class="posi" style="animation-delay:-${i * 0.3}s" d="M${x} 104 C${x - 2} 94 ${x + 3} 86 ${x + (i % 2 ? 4 : -2)} ${78 - (i % 3) * 4}" stroke="${["#3f8a4a", "#4fa35a", "#6ac25a"][i % 3]}" stroke-width="3.4" fill="none" stroke-linecap="round"/>`).join("")}
+      ${tube("M22 104 V48 M98 104 V48", "#8a6438", 3.6)}<path d="M22 50 Q60 30 98 50" stroke="#e6e6e6" stroke-width="1.6" fill="none"/>
+      ${[0.2, 0.4, 0.6, 0.8].map(k => { const x = 22 + 76 * k, y = 50 - Math.sin(k * Math.PI) * 15; return `<circle cx="${x.toFixed(1)}" cy="${(y + 3).toFixed(1)}" r="4" fill="#f5d04a" stroke="#a8862a" stroke-width="1.2"/>`; }).join("")}
+      <g class="cor-school">${[[34, 66, 1], [48, 72, 1], [62, 64, 1], [76, 70, 1], [56, 80, 1]].map(([x, y]) => `<path d="M${x} ${y} q6 -4 12 0 q-6 4 -12 0 Z M${x} ${y} l-4 -3 v6 Z" fill="#cfe8e0"/>`).join("")}</g>
+      ${core(60, 96, TD_RARITIES.llegendari.color, 2)}</g>
+      <g class="al"><g transform="translate(60 40)"><path d="M-6 0 q6 -4 12 0 q-6 4 -12 0 Z M-6 0 l-4 -3 v6 Z" fill="#cfe8e0"/></g></g>${sparks(TD_RARITIES.llegendari.color)}`,
+    proj: `<path d="M8 0 q-8 -5 -16 0 q8 5 16 0 Z M-8 0 l-5 -4 v8 Z" fill="#cfe8e0" stroke="#5a8a80" stroke-width="0.8"/><circle cx="4" cy="-1" r="0.9" fill="#0a1220"/>`, throw: { c: [60, 40] },
+  },
+  // Santuari de cetacis: la mare balena geperuda amb la cria al costat, damunt d'una boia del santuari; la mare canta
+  santuari: {
+    svg: `${runeBase(TD_RARITIES.mitic.color)}<g class="b"><g class="mother"><g transform="translate(62 58)">${HUMPBACK(1)}</g></g>
+      <g class="calf"><g transform="translate(70 86) scale(0.45)">${HUMPBACK(1)}</g></g>
+      <g class="notes">${[0, 1].map(i => `<text x="${18 + i * 10}" y="${40 - i * 8}" font-size="10" fill="#7fd4ff" style="animation-delay:-${i * 0.8}s">${i ? "♪" : "♫"}</text>`).join("")}</g>
+      ${core(60, 102, TD_RARITIES.mitic.color, 1.8)}</g>${sparks(TD_RARITIES.mitic.color)}`,
+    proj: `<circle r="3" fill="#7fd4ff"/>`, whale: `<g transform="translate(0 0)">${HUMPBACK(1.8)}</g>`,
   },
 });

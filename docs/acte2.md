@@ -309,6 +309,18 @@ Cúpula de kelp (`abf`):
   fogonet de cada tret feia parpellejar la foscor). Especial `cavitacio` (cada 14, `tdbCavitation`): filera de 9 bombolles
   en línia que esclaten una darrere l'altra (aquestes sí, amb fogonet), mal ×2,5 i parada 1 s.
 - Balanç (td-bot): Escórpora 142 %, Tauró 98 %, Gamba pistola ~100 %.
+- **Biorock** (`biorock`, cns, llegendari, elèctric): rol `biorock` (`tdbBiorock`, no tira): descàrrega (llamp) a totes les
+  de l'abast; cada 10 descàrregues +5 % (fins a +50 %), i la capa blanca de calç creix (`--calc`). Especial `calcifica`
+  (cada 9): ×1,5 i parades 1,2 s, blanques (`.calcified`).
+- **Corredor biològic** (`corredor`, cns, llegendari, natura): rol `corridor`: s'unix a la criatura més pròxima que no siga
+  un corredor (`tdbCorridorOf`, fins a 280; es dibuixa amb `tdbCorridorDraw` des de `tdbAuraMarks`, amb peixos que hi van i
+  venen). Quan aquella tira (`tdbFire` → `tdbCorridorEcho`), un peix ix del mig del corredor cap a la mateixa distracció
+  (50 %). També tira peixos ell. Especial `migra` (cada 10): 8 peixos alhora cap a 8 distraccions.
+- **Santuari de cetacis** (`santuari`, cns, mític, aigua): rol `song` (`tdbSong`, no tira): la mare balena geperuda canta i
+  l'ona (anells i notes) frena un 35 % i pega a totes les de l'abast. Especial `balenes` (cada 6 cants, `tdbWhales`): una
+  balena (`TD_ART.santuari.whale`) passa per tot el camí, del cristall a l'entrada (amb `tdb.later`), i fa recular 160 i
+  pega ×3 a les que troba.
+- Balanç (td-bot): Biorock 168 % (pega a totes), Corredor 54 % sol (el seu valor és el peix de l'aliada), Santuari 99 %.
 - **Raigs de llum de la Cúpula** (`TD_REEF_RAYS`, `tdbInRay`): on els raigs del fons cauen al camí no hi ha foscor (forats a la
   màscara i les distraccions s'hi veuen).
 - **Demostració i foscor**: les criatures que tenen a veure amb la llum (`light`, `seesDark`, `secchi` o forma abissal

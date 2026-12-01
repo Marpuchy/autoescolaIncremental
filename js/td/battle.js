@@ -1324,7 +1324,39 @@ const TD_SHOT_SPECIALS = ["scale", "sprout", "overload", "honey", "roar"];
 function tdbFire(t) {
   const r = tdbFire0(t);
   t.boostShot = null;
+  if (r) tdbCorridorEcho(t);
   return r;
+}
+// Corredor biològic: s'unix a la criatura més pròxima (que no siga un altre corredor); quan aquella tira, un peix del
+// corredor ix cap a la mateixa distracció
+function tdbCorridorOf(c) {
+  const C = TD_DEFENDERS[c.id].corridor, [x, y] = tdbTPos(c); let best = null, bd = C.radius;
+  for (const o of Object.values(tdb.towers)) { if (o === c || TD_DEFENDERS[o.id].role === "corridor") continue;
+    const dd = Math.hypot(...tdbTPos(o).map((v, i) => v - [x, y][i])); if (dd <= bd) { bd = dd; best = o; } }
+  return best;
+}
+function tdbCorridorEcho(t) {
+  if (TD_DEFENDERS[t.id].role === "corridor") return;
+  for (const c of Object.values(tdb.towers)) {
+    if (TD_DEFENDERS[c.id].role !== "corridor" || tdbCorridorOf(c) !== t) continue;
+    const e = tdbTargets(t, 1)[0]; if (!e) continue;
+    const [tx, ty] = tdbTPos(t), [cx, cy] = tdbTPos(c);
+    tdbProjectile(c, e, c.stats.dmg * TD_DEFENDERS[c.id].corridor.echo, { from: [(tx + cx) / 2, (ty + cy) / 2 - 20], part: "c" }); // (ix del mig del corredor)
+  }
+}
+// dibuixa els corredors (es torna a fer en posar o vendre: tdbAuraMarks)
+function tdbCorridorDraw() {
+  const layer = $("tdb-lines"); if (!layer) return;
+  layer.querySelectorAll(".tdb-corridor").forEach(n => n.remove());
+  for (const c of Object.values(tdb.towers)) {
+    if (TD_DEFENDERS[c.id].role !== "corridor") continue;
+    const o = tdbCorridorOf(c); if (!o) continue;
+    const [ax, ay] = tdbS(...tdbTPos(c)), [bx, by] = tdbS(...tdbTPos(o)), y0 = ay + 30, y1 = by + 30, d = `M${ax} ${y0} L${bx} ${y1}`;
+    const g = el("g", { class: "tdb-corridor" }, layer);
+    g.innerHTML = `<path d="${d}" stroke="#2f7a4a" stroke-width="22" stroke-linecap="round" opacity="0.45"/><path d="${d}" stroke="#7fe8a8" stroke-width="2" stroke-dasharray="2 12" stroke-linecap="round"/>
+      ${[0.25, 0.5, 0.75].map(k => `<circle cx="${(ax + (bx - ax) * k).toFixed(1)}" cy="${(y0 + (y1 - y0) * k - 12).toFixed(1)}" r="4" fill="#f5d04a" stroke="#a8862a" stroke-width="1.2"/>`).join("")}
+      ${[0, 1, 2].map(i => `<path class="cor-fish" style="offset-path:path('${d}');animation-delay:${-i * 1.1}s;animation-direction:${i % 2 ? "reverse" : "normal"}" d="M-6 0 q6 -4 12 0 q-6 4 -12 0 Z M-6 0 l-4 -3 v6 Z" fill="#cfe8e0"/>`).join("")}`;
+  }
 }
 function tdbFire0(t) {
   const d = TD_DEFENDERS[t.id], ab = t.stats.ability;
@@ -2050,6 +2082,7 @@ function tdbAmpOf(o) {
 // Les arrels de la Carrasca ixen de terra fins a les criatures del voltant i s'hi lliguen; mentre hi estan, aquelles
 // tenen una aura verda (i fan més dany). Es tornen a dibuixar en posar, millorar o vendre.
 function tdbAuraMarks(instant = false) {
+  tdbCorridorDraw(); // (els corredors biològics)
   const layer = $("tdb-lines"), keep = new Set(); // les arrels que ja hi són no es tornen a fer créixer
   for (const t of Object.values(tdb.towers)) {
     const on = tdbAuraMult(t) > 1;
@@ -2562,6 +2595,59 @@ function tdbFilter(t, dt) {
     if (big) tdbNumber(hx, hy - 120, "🦈 GLOP!", "#7fd4ff", true);
   } });
 }
+// Biorock: descarrega a totes les de l'abast alhora (un llamp des de l'estructura a cada una); com més descàrregues, més
+// calç i més mal (--calc). Especial «calcifica»: les deixa cobertes de calç, parades
+function tdbBiorock(t, dt) {
+  const D = TD_DEFENDERS[t.id], B = D.biorock;
+  if ((t.cd -= dt) > 0) return;
+  const [tx, ty] = tdbTPos(t), all = tdb.enemies.filter(e => tdbCanHit(e, t) && Math.hypot(...tdbPos(e).map((v, i) => v - [tx, ty][i])) <= t.stats.range);
+  if (!all.length) { t.cd = 0; return; }
+  t.cd = 1 / t.stats.rate; t.shots = (t.shots || 0) + 1;
+  const calc = Math.min(B.max, Math.floor(t.shots / B.per) * B.step); t.svg?.style.setProperty("--calc", (calc / B.max).toFixed(2));
+  const S = D.special, cal = S && t.shots % S.every === 0, [hx, hy] = tdbS(tx, ty - 50);
+  t.svg?.classList.remove("zap"); void t.svg?.getBoundingClientRect(); t.svg?.classList.add("zap");
+  for (const e of all) {
+    const [ex, ey] = tdbS(...tdbPos(e)); tdbBolt([hx, hy], [ex, ey - e.size * 0.45], cal ? "#f4f6f8" : "#7fd4ff");
+    tdbDamage(e, t.stats.dmg * (1 + calc) * (cal ? S.mult : 1), t, cal);
+    if (cal) { e.stunT = Math.max(e.stunT, S.stun * Math.min(1.5, t.stats.ability)); e.el?.classList.remove("calcified"); void e.el?.getBoundingClientRect(); e.el?.classList.add("calcified"); setTimeout(() => e.el?.classList.remove("calcified"), S.stun * 1000); }
+  }
+  if (cal) tdbNumber(hx, hy - 60, "🪸 calcifica!", "#f4f6f8", true);
+}
+// Santuari de cetacis: la mare canta i el cant fa una ona que frena i pega a totes les de l'abast. Especial «balenes»
+function tdbSong(t, dt) {
+  const D = TD_DEFENDERS[t.id], S = D.song;
+  if ((t.cd -= dt) > 0) return;
+  const [tx, ty] = tdbTPos(t), all = tdb.enemies.filter(e => tdbSeeable(e) && Math.hypot(...tdbPos(e).map((v, i) => v - [tx, ty][i])) <= t.stats.range);
+  if (!all.length) { t.cd = 0; return; }
+  t.cd = 1 / t.stats.rate; t.shots = (t.shots || 0) + 1;
+  const [hx, hy] = tdbS(tx, ty - 40), rs = Math.abs(tdbS(tx + t.stats.range, ty)[0] - tdbS(tx, ty)[0]) || t.stats.range;
+  t.svg?.classList.remove("sing"); void t.svg?.getBoundingClientRect(); t.svg?.classList.add("sing");
+  const g = el("g", { class: "tdb-song", transform: `translate(${hx.toFixed(1)} ${hy.toFixed(1)})` }, $("tdb-fx"));
+  g.innerHTML = [0, 1, 2].map(i => `<circle r="${rs}" style="animation-delay:${i * 0.18}s"/>`).join("") + [0, 1, 2, 3].map(i => `<text class="note" x="${-30 + i * 20}" y="-20" style="animation-delay:${i * 0.15}s">${i % 2 ? "♪" : "♫"}</text>`).join("");
+  setTimeout(() => g.remove(), 1500);
+  for (const e of all) { tdbSlow(e, S.slow, S.dur * Math.min(1.5, t.stats.ability)); tdbDamage(e, t.stats.dmg, t, false); }
+  if (D.special && t.shots % D.special.every === 0) tdbWhales(t, D.special);
+}
+// la migració: una balena geperuda passa per tot el camí, del cristall a l'entrada, i fa recular i pega a les que troba
+function tdbWhales(t, s) {
+  const ab = Math.min(1.5, t.stats.ability);
+  for (const P of tdb.paths) {
+    const g = el("g", { class: "tdb-whale" }, $("tdb-fx")), hit = new Set(); g.innerHTML = `<g class="wh-in">${TD_ART.santuari.whale}</g>`;
+    let d = P.total;
+    const step = () => {
+      if (!g.isConnected) return;
+      d -= s.speed * 0.033;
+      if (d <= 0 || !tdb.enemies) { g.classList.add("out"); setTimeout(() => g.remove(), 500); return; }
+      const [x, y] = P.at(d), [x2, y2] = P.at(Math.max(0, d - 8)), [sx, sy] = tdbS(x, y), [sx2, sy2] = tdbS(x2, y2), a = Math.atan2(sy2 - sy, sx2 - sx) * 180 / Math.PI;
+      g.setAttribute("transform", `translate(${sx.toFixed(1)} ${(sy - 20).toFixed(1)}) rotate(${a.toFixed(1)}) scale(-1, ${Math.abs(a) > 90 ? -1 : 1})`);
+      for (const e of tdb.enemies) if (e.hp > 0 && !hit.has(e) && tdbSeeable(e) && Math.hypot(...tdbPos(e).map((v, i) => v - [x, y][i])) <= s.width) {
+        hit.add(e); e.dist = Math.max(0, e.dist - s.push * ab); tdbDamage(e, t.stats.dmg * s.mult, t, true); const [ex, ey] = tdbS(...tdbPos(e)); tdbBurst("tide", ex, ey - 20, 40, "#7fd4ff"); }
+      (tdb.later ||= []).push({ at: tdb.time + 0.033, fn: step });
+    };
+    step();
+  }
+  const [hx, hy] = tdbS(...tdbTPos(t)); tdbNumber(hx, hy - 120, "🐋 migració!", "#7fd4ff", true);
+}
 // Escórpora: ix del forat i va al punt del camí més pròxim, s'hi gita (camuflada) i punxa el que li passa per damunt
 function tdbLurk(t, dt) {
   const D = TD_DEFENDERS[t.id], T = D.trap, home = tdb.world.slots[t.slot];
@@ -2618,6 +2704,10 @@ function tdbSpecial(t, target) {
   if (s.type === "grab") { tdbGrab(t, s); return; }
   if (s.type === "termo") { tdbThermoGo(t, s); return; }
   if (s.type === "cavitacio") { tdbCavitation(t, s, target); return; }
+  if (s.type === "migra") { // el Corredor: un banc de peixos que ixen alhora cap a distraccions diferents
+    const pool = tdb.enemies.filter(tdbVisible).slice(0, s.n), [tx, ty] = tdbTPos(t);
+    pool.forEach((e, i) => (tdb.later ||= []).push({ at: tdb.time + i * 0.06, fn: () => { if (e.hp > 0) tdbProjectile(t, e, t.stats.dmg * s.mult, { from: [tx + (i % 3 - 1) * 20, ty - 30], part: "c" }); } }));
+    const [hx, hy] = tdbS(tx, ty); tdbNumber(hx, hy - 110, "🐟 migració!", "#7fe8a8", true); return; }
   if (TD_SHOT_SPECIALS.includes(s.type)) {
     if (t.svg) { t.boostShot = s.type; return; } // la criatura: el tir d'ara porta l'habilitat
     // el Projecte (sense dibuix propi): la fa ell mateix des del seu lloc, amb l'empenta de l'eco
@@ -3133,6 +3223,8 @@ function tdbUpdate(dt) {
     if (TD_DEFENDERS[t.id].role === "sky") tdbSky(t, dt);
     if (TD_DEFENDERS[t.id].role === "capacitor") { tdbCapacitor(t, dt); continue; } // no dispara: es carrega
     if (TD_DEFENDERS[t.id].role === "filter") { tdbFilter(t, dt); continue; } // el Tauró balena: xucla, no tira
+    if (TD_DEFENDERS[t.id].role === "biorock") { tdbBiorock(t, dt); continue; } // el Biorock: descàrrega a tot l'abast
+    if (TD_DEFENDERS[t.id].role === "song") { tdbSong(t, dt); continue; } // el Santuari: el cant de la balena
     if (TD_DEFENDERS[t.id].role === "trap") { tdbLurk(t, dt); continue; } // l'Escórpora: gitada al camí
     if (TD_DEFENDERS[t.id].role === "walker") { tdbWalker(t, dt); continue; } // l'ós i el ROV: ixen a córrer pel camí
     if (TD_DEFENDERS[t.id].role === "integral") tdbIntegrate(t, dt);
