@@ -2248,7 +2248,7 @@ body.tdb-away .tdb-slide, body.tdb-away .tdb-wind, body.tdb-away .tdb-grass { an
 .tdb-enemy.sucked > * { animation: sucked 0.6s ease-out; }
 @keyframes sucked { 30% { transform: scale(1.2, 0.8) rotate(-6deg); } 60% { transform: scale(0.9, 1.1) rotate(4deg); } }
 .tdc-gambapistola .shrimp { transform-box: view-box; transform-origin: 60px 72px; }
-.tdc-gambapistola .snap { transform-box: fill-box; transform-origin: 95% 60%; transform: rotate(28deg); }
+.tdc-gambapistola .snap { transform-box: fill-box; transform-origin: 92% 85%; transform: rotate(28deg); }
 .tdc-gambapistola.fire .snap { animation: shrimp-snap 0.6s ease-out; }
 @keyframes shrimp-snap { 0% { transform: rotate(28deg); } 8% { transform: rotate(-4deg); } 20% { transform: rotate(0); } 100% { transform: rotate(28deg); } }
 .tdc-gambapistola .bigclaw { transform-box: fill-box; transform-origin: 100% 30%; }
