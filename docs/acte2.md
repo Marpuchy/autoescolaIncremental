@@ -160,7 +160,12 @@ Cada món porta un enemic nou temàtic i un cap amb nom amb habilitat pròpia (a
   la 3, A⁻¹ lila; la 4, **marea inversa**: esclat `tide`, 3 s cap enrere i mal ×1,4).
   Màquina virtual → **Escafandre virtual** (`vmForm`: el monitor es fa casc de bus amb ulls de bou un dins de l'altre;
   el2 `llum`; virtualitzades lila (3) o peixos de fanalet (4, `vm-abyss`), 3 i més fortes).
-  Falten Sumatori i Codi Spaghetti.
+  Sumatori Σ → **Eriçó Σ** (`smForm`: al voltant de la Σ creix un eriçó de punxes; la 2 suma però no llança la Σ (a la
+  fase 2 es lleva `sigma`, que és el seu especial); la 3, Σ lila; la 4, la Σ esclata en una corona de punxes (`urchin`,
+  radi 210, blast 9); el2 `aigua`).
+  Codi Spaghetti → **Codi Sifonòfor** (`spForm`: els fideus es fan cadenes de campanetes de medusa amb flotador; el2
+  `ombra`; la 3, GOTO lila amb un poc de mal; la 4, **GOTO de fosa**: les 3 més avançades i mal ×1,2).
+  **Fetes les 12 Matrícules.**
 - **Proves** (no `cloudProd()`): al grimori de l'Abisme surten totes les Matrícules de la sala base; a la fitxa hi ha un
   triador de fase 0–4 (`tdA2TestLvl`, només en memòria) i «Endur-me-la» per canviar la que t'has endut.
   (`t.wounded`), dessaturada. Sense criatures de l'Abisme encara: és l'única que es pot posar.

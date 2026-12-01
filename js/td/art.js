@@ -1913,3 +1913,52 @@ function vmForm(p) {
     proj: tube("M4 -12 L-6 0 L4 12", C, 4.5), projR: tube("M-4 -12 L6 0 L-4 12", C, 4.5), throw: p >= 2 ? { l: [19, 62], r: [101, 62] } : { l: [19, 62] } };
 }
 TD_MH_FORMS.vm = [0, 1, 2, 3, 4].map(vmForm);
+// Sumatori Σ → Eriçó Σ: al voltant de la Σ creix de fase en fase un eriçó de mar (cada vegada més punxes, més llargues i
+// amb la punta encesa); els + que llança són punxes. La Σ (.sig) creix colp a colp com sempre
+function smForm(p) {
+  const E = PH_E[p], n = [0, 6, 12, 16, 24][p], L = [0, 6, 9, 14, 20][p], sc = p >= 4 ? AB_CYAN : p >= 3 ? AB_VIO : p ? E : "#8a8070";
+  const body = p >= 2 ? `<circle cx="60" cy="60" r="${26 + p}" fill="${p >= 3 ? "#160a3a" : "#121838"}" opacity="0.85"/>` : "";
+  const spines = n ? `<g class="ph-spines">${Array.from({ length: n }, (_, i) => { const a = i / n * Math.PI * 2 + 0.1, r0 = 26 + p, r1 = r0 + L * (i % 2 ? 0.75 : 1);
+    return `<path d="M${(60 + Math.cos(a) * r0).toFixed(1)} ${(60 + Math.sin(a) * r0).toFixed(1)} L${(60 + Math.cos(a) * r1).toFixed(1)} ${(60 + Math.sin(a) * r1).toFixed(1)}" stroke="${i % 2 ? sc : E}" stroke-width="${p >= 4 ? 2.4 : 2}" stroke-linecap="round"/>${p >= 4 && i % 2 === 0 ? `<circle cx="${(60 + Math.cos(a) * r1).toFixed(1)}" cy="${(60 + Math.sin(a) * r1).toFixed(1)}" r="1.6" fill="${AB_CYAN}"/>` : ""}`; }).join("")}</g>` : "";
+  const ring = `<circle cx="60" cy="60" r="${26 + p}" fill="none" stroke="${p ? E : "#8a8070"}" stroke-width="1.6" stroke-dasharray="${p >= 3 ? "none" : "4 6"}" opacity="0.8"/>`;
+  const stand = p >= 3 ? "" : tube("M60 86 V104 M48 104 H72", p ? E : "#8a8070", 5);
+  const sigC = p >= 4 ? AB_CYAN : p >= 3 ? "#c58cff" : p === 2 ? "#9a8cff" : p ? "#6ac8c8" : "#a8a090";
+  const plus = tube("M0 -7 V7 M-7 0 H7", sc, 3.4);
+  const extras = p === 1 || p === 2 ? abBarnacle(48, 102, 2.4) + abBarnacle(76, 100, 2.2) + (p === 1 ? abKelp(100, 22, "#4f9a88", 0.3) : "") : "";
+  return { cls: `ph${p}`, svg: `${abBase(p)}<g class="b">${stand}${body}${spines}${ring}${core(60, p >= 3 ? 60 : 92, p >= 3 ? AB_CYAN : sc, 3)}${extras}</g>
+    <g class="sig"${p === 0 ? ' style="opacity:0.7"' : ""}>${tube("M44 38 H76 V46 M44 38 L62 60 L44 82 H76 V74", sigC, 7)}</g>
+    ${p >= 1 && p <= 2 ? abBubbles(p === 2 ? "#c8d0ff" : "#bff4ff") : ""}${p >= 3 ? abMotes() : ""}
+    <g class="al"><g transform="translate(${p >= 3 ? 14 : 24} ${p >= 3 ? 24 : 40})">${plus}</g></g>${p >= 2 ? `<g class="ar"><g transform="translate(${p >= 3 ? 106 : 96} ${p >= 3 ? 24 : 40})">${plus}</g></g>` : ""}`,
+    proj: plus, throw: p >= 2 ? { l: p >= 3 ? [14, 24] : [24, 40], r: p >= 3 ? [106, 24] : [96, 40] } : { l: [24, 40] } };
+}
+TD_MH_FORMS.sumatori = [0, 1, 2, 3, 4].map(smForm);
+// Codi Spaghetti → Codi Sifonòfor: els fideus es tornen, de fase en fase, cadenes de campanetes de medusa (una colònia
+// de sifonòfor) amb el flotador a dalt; la forquilla cau i desapareix. Llança els caps dels fideus (de la 2, amb campaneta)
+const spNoodleA = "M30 92 C18 70 50 62 40 48 C30 34 62 30 66 44 C70 58 96 50 88 70 C80 90 52 70 46 86 C42 98 70 104 82 92";
+const spNoodleB = "M36 80 C48 66 70 80 74 62 C78 44 52 46 56 60 C60 74 88 82 84 98";
+const spBells = (pts, c, k = 1) => pts.map(([x, y], i) => `<g class="ph-bell" style="animation-delay:-${(i * 0.3).toFixed(1)}s"><path d="M${x - 4 * k} ${y + 2 * k} C${x - 4 * k} ${y - 4 * k} ${x + 4 * k} ${y - 4 * k} ${x + 4 * k} ${y + 2 * k} Z" fill="${c}" opacity="0.55" stroke="${c}" stroke-width="1"/>${tube(`M${x - 2 * k} ${y + 2 * k} q-1 ${4 * k} 0 ${7 * k} M${x + 2 * k} ${y + 2 * k} q1 ${4 * k} 0 ${7 * k}`, c, 0.8)}</g>`).join("");
+const spHead = (p, c) => p >= 2 ? `${tube("M-13 6 C-9 -3 -3 9 1 0 C5 -9 10 3 13 -6", c, 3)}<path d="M9 -10 C9 -16 17 -16 17 -10 Z" fill="${c}" opacity="0.7" stroke="${c}" stroke-width="1"/>` : tube("M-13 6 C-9 -3 -3 9 1 0 C5 -9 10 3 13 -6", c, 3);
+function spForm(p) {
+  const E = PH_E[p], cA = p ? (p >= 3 ? AB_VIO : E) : "#a8a090", cB = p ? (p >= 3 ? AB_CYAN : "#c8d0ff") : "#8a8070";
+  const bellsA = [[40, 48], [66, 44], [88, 70], [46, 86], [30, 80], [58, 36]], bellsB = [[74, 62], [56, 60], [84, 92], [48, 70]];
+  let body;
+  if (p <= 1) body = `<g transform="translate(0 ${p ? 0 : 10}) scale(1 ${p ? 1 : 0.8})" transform-origin="60 104">${tube(spNoodleA, cA, 4)}${tube(spNoodleB, p ? "#7ac8c8" : "#7a7466", 3, 'opacity="0.9"')}</g>
+    ${glyphText(30, 60, 9, "if", p ? "#bfeee8" : "#8a8070")}${glyphText(92, 84, 9, "else", p ? "#bfeee8" : "#8a8070")}
+    ${p ? abBarnacle(70, 100, 2.2) + abKelp(102, 20, "#4f9a88", 0.4) : tube("M84 106 L104 100 M100 98 L106 96 M101 101 L107 99", "#7a7466", 2)}`;
+  else if (p === 2) body = `${tube(spNoodleA, cA, 3.4)}${tube(spNoodleB, cB, 2.6, 'opacity="0.9"')}${spBells(bellsA.slice(0, 4), cA, 0.9)}${spBells(bellsB.slice(0, 2), cB, 0.8)}
+    ${glyphText(30, 60, 9, "if", "#c8d0ff")}${glyphText(92, 84, 9, "else", "#c8d0ff")}`;
+  else {
+    const fl = p >= 4 ? 9 : 6;
+    body = `<g class="ph-float"><ellipse cx="62" cy="${p >= 4 ? 18 : 24}" rx="${fl * 1.4}" ry="${fl}" fill="${AB_VIO}" opacity="0.45" stroke="${AB_CYAN}" stroke-width="1.6"/>${p >= 4 ? `<path d="M50 16 Q62 2 74 16" fill="none" stroke="${AB_CYAN}" stroke-width="1.4" opacity="0.7"/>` : ""}</g>
+      ${tube(`M62 ${p >= 4 ? 26 : 30} C60 34 64 40 66 44`, cA, 2)}${tube(spNoodleA, cA, 2.4)}
+      ${tube(spNoodleB, cB, 2, 'opacity="0.85"')}${spBells(bellsA, cA, p >= 4 ? 1.3 : 1.1)}${spBells(bellsB, cB, p >= 4 ? 1.2 : 1)}
+      ${p >= 4 ? `<g class="ph-tent">${[[30, 92], [46, 96], [82, 96], [94, 90]].map(([x, y]) => tube(`M${x} ${y} C${x - 3} ${y + 6} ${x + 3} ${y + 10} ${x} ${y + 16}`, AB_VIO, 1.2)).join("")}</g>` : ""}
+      ${glyphText(30, 60, 9, "if", AB_CYAN, undefined, 'class="ph-veins"')}${glyphText(92, 84, 9, "else", "#c8b8ff", undefined, 'class="ph-veins"')}${p >= 4 ? glyphText(62, 104, 8, "goto", AB_CYAN) : ""}`;
+  }
+  const extras = p >= 1 && p <= 2 ? abBubbles(p === 2 ? "#c8d0ff" : "#bff4ff") : p >= 3 ? abMotes() : "";
+  const hA = `<g transform="translate(22 32)">${spHead(p, cA)}</g>`, hB = `<g transform="translate(104 58)">${spHead(p, cB)}</g>`;
+  return { cls: `ph${p}`, svg: `${abBase(p)}<g class="b">${body}${core(62, 60, p >= 3 ? AB_CYAN : cA, 2.4)}</g>${extras}
+    <g class="al">${hA}</g>${p >= 2 ? `<g class="ar">${hB}</g>` : ""}`,
+    proj: spHead(p, cA), projR: spHead(p, cB), throw: p >= 2 ? { l: [22, 32], r: [104, 58] } : { l: [22, 32] } };
+}
+TD_MH_FORMS.spaghetti = [0, 1, 2, 3, 4].map(spForm);

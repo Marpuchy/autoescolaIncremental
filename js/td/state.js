@@ -306,7 +306,7 @@ function tdMhPhaseDef(id, p) {
   const o = TD_DEF_ORIG[id], ab = TD_MH_ABYSS[id] || {};
   const desc = ab.desc?.[p] || o.desc;
   if (p <= 1) return { subj: o.subj, rar: o.rar, mode: o.mode, name: o.name, dmg: o.dmg, rate: o.rate, range: o.range, cost: o.cost, role: "single", el: o.el, phase: p, desc }; // com una comuna
-  if (p === 2) { const d = { ...o, phase: p, desc }; delete d.special; return d; }
+  if (p === 2) { const d = { ...o, phase: p, desc }; delete d.special; delete d.sigma; return d; } // (el Sumatori: la Σ és el seu especial)
   if (p === 3) return { ...o, phase: p, desc };
   return { ...o, ...(ab.phase4 || {}), phase: p, desc, name: ab.name || o.name, el2: ab.el2 || o.el2, abyss: true };
 }

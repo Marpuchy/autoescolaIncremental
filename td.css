@@ -2018,3 +2018,14 @@ body.tdb-away .tdb-slide, body.tdb-away .tdb-wind, body.tdb-away .tdb-grass { an
 /* les virtualitzades de l'Escafandre: lila (fase 3) i peixos de fanalet de llum (fase 4) */
 .tdb-enemy.vm.vm-lila > svg { filter: drop-shadow(0 0 6px #a98bff) hue-rotate(220deg) saturate(1.3); }
 .tdb-enemy.vm.vm-abyss > svg { filter: drop-shadow(0 0 8px #5ff0ff) drop-shadow(0 0 3px #a98bff) hue-rotate(200deg) saturate(1.5) brightness(1.15); }
+/* l'Eriçó Σ: la Σ brilla del color de la fase (no roja) */
+.tdc-sumatori.ph0 .sig { filter: none; }
+.tdc-sumatori.ph1 .sig { filter: drop-shadow(0 0 5px #6ac8c8); }
+.tdc-sumatori.ph2 .sig { filter: drop-shadow(0 0 5px #8a8cff); }
+.tdc-sumatori.ph3 .sig { filter: drop-shadow(0 0 6px #a98bff); }
+.tdc-sumatori.ph4 .sig { filter: drop-shadow(0 0 8px #5ff0ff); }
+.tdc.ph4 .ph-spines { transform-box: fill-box; transform-origin: center; animation: td-spin 24s linear infinite; }
+.tdc-sumatori:is(.ph0, .ph1, .ph2) .sig { transform: scale(0.75) !important; } /* (sense la Σ per llançar, no creix) */
+.tdc .ph-bell { transform-box: fill-box; transform-origin: 50% 0; animation: ph-bell 1.6s ease-in-out infinite; }
+@keyframes ph-bell { 50% { transform: scaleY(0.8) scaleX(1.1); } }
+@media (prefers-reduced-motion: reduce) { .tdc .ph-bell { animation: none; } }

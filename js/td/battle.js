@@ -1056,6 +1056,9 @@ function tdbBurst(kind, x, y, r, color, rot = 0) { // rot: graus (els que tenen 
     lum: `<circle r="${r}" fill="${color}" opacity="0.35" class="bz-flash"/><g class="bz-qsq">${n(8, (i, a) => `<path d="M0 0 L${(Math.cos(a) * r).toFixed(0)} ${(Math.sin(a) * r).toFixed(0)}" stroke="${i % 2 ? "#a98bff" : "#eafdff"}" stroke-width="3" stroke-linecap="round"/>`)}</g><circle r="9" fill="#fff" class="bz-core"/>`,
     // la marea inversa: tres onades que s'obrin (arcs de cresta) i una ona de fons
     tide: `<circle r="${r}" fill="${color}" class="bz-lz"/>` + [0, 1, 2].map(i => `<g class="bz-tw" style="animation-delay:${i * 0.18}s">${n(10, (j, a) => `<path d="M${(Math.cos(a) * r).toFixed(0)} ${(Math.sin(a) * r).toFixed(0)} q${(Math.cos(a + 1.57) * 18).toFixed(0)} ${(Math.sin(a + 1.57) * 18 - 10).toFixed(0)} ${(Math.cos(a + 1.57) * 36).toFixed(0)} ${(Math.sin(a + 1.57) * 36).toFixed(0)}" stroke="${j % 2 ? "#a98bff" : color}" stroke-width="5" fill="none" stroke-linecap="round"/>`)}</g>`).join(""),
+    // l'Eriçó Σ: corona de punxes que ixen disparades i una Σ de llum
+    urchin: `<circle r="${r}" fill="${color}" class="bz-lz"/><circle r="${r}" fill="none" stroke="#a98bff" stroke-width="4" class="bz-edge"/>` + n(24, (i, a) => `<g style="--dx:${(Math.cos(a) * r).toFixed(0)}px;--dy:${(Math.sin(a) * r).toFixed(0)}px" class="bz-shard"><path transform="rotate(${(a * 180 / Math.PI).toFixed(0)})" d="M-10 0 L14 0" stroke="${i % 2 ? "#a98bff" : color}" stroke-width="4" stroke-linecap="round"/></g>`)
+      + `<text class="bz-sig" font-size="${(r * 0.6).toFixed(0)}" font-weight="900" fill="${color}" text-anchor="middle" dy="0.35em">Σ</text>`,
     abyssLite: `<circle r="${r}" fill="#0a0620" opacity="0.45" class="bz-zone"/><circle r="${r}" fill="none" stroke="${color}" stroke-width="7" class="bz-edge"/>`,
     abyss: `<circle r="${r}" fill="#0a0620" opacity="0.55" class="bz-zone"/><circle r="${r}" fill="none" stroke="${color}" stroke-width="8" class="bz-edge"/>
       <g class="bz-swirl">${n(6, (i, a) => `<path d="M0 0 Q${(Math.cos(a) * r * 0.5).toFixed(0)} ${(Math.sin(a) * r * 0.5).toFixed(0)} ${(Math.cos(a + 1.2) * r).toFixed(0)} ${(Math.sin(a + 1.2) * r).toFixed(0)}" fill="none" stroke="${i % 2 ? "#5ff0ff" : color}" stroke-width="5" stroke-linecap="round" opacity="0.85"/>`)}</g>
@@ -1459,8 +1462,10 @@ function tdbSigma(t, target) {
   const sig = t.svg?.querySelector(".sig"), r = sig?.getBoundingClientRect(), ctm = $("tdb-svg").getScreenCTM();
   const from = r?.width && ctm ? (p => tdbM(p.x, p.y))(new DOMPoint(r.x + r.width / 2, r.y + r.height / 2).matrixTransform(ctm.inverse())) : tdbTPos(t);
   const D = TD_DEFENDERS[t.id];
+  const sc = D.phase >= 4 ? "#5ff0ff" : D.phase >= 3 ? "#c58cff" : "#ff3b4e"; // (a l'Abisme, lila; la forma abissal, de llum i amb punxes)
   tdbProjectile(t, target, t.stats.dmg * D.sigma.blast * t.stats.ability * (1 + D.ramp.step * (t.ramp || 0)), { from, sigma: true, sp: null,
-    html: tube("M-16 -22 H16 V-15 M-16 -22 L4 0 L-16 22 H16 V15", "#ff3b4e", 6) });
+    html: (D.phase >= 4 ? `<g class="pj-urchin">${Array.from({ length: 12 }, (_, i) => { const a = i / 12 * Math.PI * 2; return `<path d="M${(Math.cos(a) * 20).toFixed(1)} ${(Math.sin(a) * 20).toFixed(1)} L${(Math.cos(a) * 30).toFixed(1)} ${(Math.sin(a) * 30).toFixed(1)}" stroke="${i % 2 ? "#a98bff" : "#5ff0ff"}" stroke-width="2.4" stroke-linecap="round"/>`; }).join("")}</g>` : "")
+      + tube("M-16 -22 H16 V-15 M-16 -22 L4 0 L-16 22 H16 V15", sc, 6) });
   t.sig = 0; t.svg?.style.setProperty("--ramp", 0); // la Σ torna a créixer; el dany acumulat (t.ramp) es queda
   sig?.classList.add("gone");
   setTimeout(() => { sig?.classList.remove("gone"); sig?.classList.add("regrow"); setTimeout(() => sig?.classList.remove("regrow"), 900); }, 1100);
@@ -1489,9 +1494,10 @@ function tdbProjectile(t, target, dmg, opts = {}) {
 function tdbHit(p, e) {
   const d = p.d, ab = p.t.stats.ability;
   if (p.sigma) { // la Σ cau: colp a tota la zona (més fort a la del mig)
-    const [ex, ey] = tdbPos(e), R = d.sigma.radius * Math.min(1.4, ab);
-    tdbFx("ring", ...tdbS(ex, ey - e.size * 0.3), "#ff3b4e", R);
-    tdbNumber(...tdbS(ex, ey - e.size - 30), "Σ", "#ff3b4e", true);
+    const [ex, ey] = tdbPos(e), R = d.sigma.radius * Math.min(1.4, ab), ph = d.phase;
+    if (ph >= 4) tdbBurst("urchin", ...tdbS(ex, ey - e.size * 0.3), tdbS(ex + R, ey)[0] - tdbS(ex, ey)[0], "#5ff0ff"); // (l'Eriçó: corona de punxes)
+    else tdbFx("ring", ...tdbS(ex, ey - e.size * 0.3), ph >= 3 ? "#a98bff" : "#ff3b4e", R);
+    tdbNumber(...tdbS(ex, ey - e.size - 30), "Σ", ph >= 4 ? "#5ff0ff" : ph >= 3 ? "#a98bff" : "#ff3b4e", true);
     for (const o of tdb.enemies) if (o.hp > 0 && !o.convertT && Math.hypot(...tdbPos(o).map((v, i) => v - [ex, ey][i])) <= R) tdbDamage(o, p.dmg * tdbAuraMult(p.t) * (o === e ? 1 : 0.6), p.t, true);
     return;
   }
@@ -2516,16 +2522,17 @@ function tdbSpecial(t, target) {
     }
     tdbNumber(...tdbS(x, y - 120), "⟨ψ| col·lapse", "#ff3b4e", true);
   } else if (s.type === "goto") { // GOTO: la més avançada salta a un lloc a l'atzar del seu camí (pot ser abans o després!)
-    const e = tdb.enemies.filter(o => tdbVisible(o)).sort((a, b) => b.dist - a.dist)[0];
-    if (e) {
+    const ph = TD_DEFENDERS[t.id].phase, gc = ph >= 4 ? "#5ff0ff" : ph >= 3 ? "#a98bff" : "#3fdc8a"; // (a l'Abisme: lila; la 4, les 3 més avançades)
+    for (const e of tdb.enemies.filter(o => tdbVisible(o)).sort((a, b) => b.dist - a.dist).slice(0, s.n || 1)) {
+      if (ph >= 3) tdbDamage(e, t.stats.dmg * (ph >= 4 ? 1.2 : 0.6), t);
       // GOTO: es desfà en píxels on és, un fil de codi fa un arc fins al lloc nou i torna a aparéixer allà
       const P = tdbP(e), a = tdbS(...tdbPos(e));
       e.dist = Math.random() * P.total * s.upTo;
       const b = tdbS(...tdbPos(e)), pts = Array.from({ length: 9 }, (_, i) => [a[0] + (b[0] - a[0]) * i / 8, a[1] + (b[1] - a[1]) * i / 8]);
       const g = el("g", { class: "tdb-goto" }, $("tdb-fx"));
-      g.innerHTML = `<polyline points="${pts.map(([x, y], i) => `${x.toFixed(0)},${(y - 40 - Math.sin(i / 8 * Math.PI) * 120).toFixed(0)}`).join(" ")}" fill="none" stroke="#3fdc8a" stroke-width="4" stroke-dasharray="10 8" class="tdb-goto-line"/>
-        ${[0, 1].map(j => { const [x, y] = j ? pts[8] : pts[0]; return `<g transform="translate(${x} ${y - 30})">${Array.from({ length: 10 }, (_, i) => `<rect class="tdb-goto-px" x="${(i % 4) * 9 - 18}" y="${Math.floor(i / 4) * 9 - 14}" width="7" height="7" fill="${j ? "#3fdc8a" : "#ff3b4e"}" style="animation-delay:${(i * 0.03 + j * 0.35).toFixed(2)}s"/>`).join("")}</g>`; }).join("")}
-        <text x="${pts[4][0]}" y="${pts[4][1] - 180}" text-anchor="middle" class="tdb-goto-txt">goto rand();</text>`;
+      g.innerHTML = `<polyline points="${pts.map(([x, y], i) => `${x.toFixed(0)},${(y - 40 - Math.sin(i / 8 * Math.PI) * 120).toFixed(0)}`).join(" ")}" fill="none" stroke="${gc}" stroke-width="4" stroke-dasharray="10 8" class="tdb-goto-line"/>
+        ${[0, 1].map(j => { const [x, y] = j ? pts[8] : pts[0]; return `<g transform="translate(${x} ${y - 30})">${Array.from({ length: 10 }, (_, i) => `<rect class="tdb-goto-px" x="${(i % 4) * 9 - 18}" y="${Math.floor(i / 4) * 9 - 14}" width="7" height="7" fill="${j ? gc : ph != null ? "#a98bff" : "#ff3b4e"}" style="animation-delay:${(i * 0.03 + j * 0.35).toFixed(2)}s"/>`).join("")}</g>`; }).join("")}
+        <text x="${pts[4][0]}" y="${pts[4][1] - 180}" text-anchor="middle" class="tdb-goto-txt" style="fill:${gc}">goto rand();</text>`;
       setTimeout(() => g.remove(), 1100);
       e.el?.classList.remove("warped"); void e.el?.getBoundingClientRect(); e.el?.classList.add("warped");
     }

@@ -117,6 +117,22 @@ const TD_MH_ABYSS = {
       "Potenciada: ja és el casc d'un bus, lila, amb la vàlvula de l'aire i el tub. Torna la virtualització, ja del lila de l'Abisme: les 2 més fluixes de l'abast lluiten a favor teu.",
       "Fusionada amb l'Abisme: un escafandre amb tres ulls de bou de llum un dins de l'altre i el tub que treu bombolles. Buit i llum: cada 8 atacs virtualitza les 3 més fluixes de l'abast, que tornen pel camí com peixos de fanalet i peguen més fort." ],
     phase4: { special: { every: 8, type: "vm", n: 3, dps: 60, drain: 0.1, abyss: true } } },
+  sumatori: { el2: "aigua", name: "Eriçó Σ",
+    desc: [
+      "Ha arribat a l'Abisme rovellat: la Σ s'ha apagat i els braços no sumen. Només llança un + menut, com qualsevol criatura comuna.",
+      "S'hi acostuma: al voltant de la Σ li ixen les primeres punxes i se li enganxen percebes. Fa més mal, però encara no suma.",
+      "Desperta: les punxes ja fan un eriçó de mar i torna a sumar: com més seguits pega a la mateixa distracció, més forts els +, sense límit. Encara no llança la Σ.",
+      "Potenciada: un eriçó lila de setze punxes. Torna la Σ, ja del lila de l'Abisme: cada 6 colps la llança i on cau fa un colp enorme en tota la zona.",
+      "Fusionada amb l'Abisme: un eriçó de vint-i-quatre punxes amb la punta encesa i la Σ de llum. Buit i aigua: la Σ que llança esclata en una corona de punxes que arriba més lluny i pega més fort (també suma el que porta acumulat)." ],
+    phase4: { sigma: { every: 6, blast: 9, radius: 210 } } },
+  spaghetti: { el2: "ombra", name: "Codi Sifonòfor",
+    desc: [
+      "Ha arribat a l'Abisme pansit: els fideus s'han estovat i s'han aplanat, i la forquilla ha caigut. Només llança un cap de fideu, com qualsevol criatura comuna.",
+      "S'hi acostuma: els fideus es redrecen, agafen el color de l'aigua i se'ls enganxen percebes. Fa més mal, però encara no rebota.",
+      "Desperta: als fideus els ixen campanetes de medusa. Torna a llançar els dos caps, que reboten entre 4 distraccions a l'atzar fent un mal a l'atzar i les deixen enredades. Encara no recorda el GOTO.",
+      "Potenciada: ja és una colònia de sifonòfor, cadenes lila de campanetes amb un flotador a dalt. Torna el GOTO, ja del lila de l'Abisme: la més avançada salta a un lloc a l'atzar del camí i rep un poc de mal.",
+      "Fusionada amb l'Abisme: un sifonòfor llarg de campanetes de llum, amb el flotador gros i tentacles, que encara du el goto escrit. Arcà i ombra: cada 12 tirs, GOTO de fosa: les 3 més avançades salten a un lloc a l'atzar del camí i reben mal." ],
+    phase4: { special: { every: 12, type: "goto", upTo: 0.75, n: 3, abyss: true } } },
   xarxa: { el2: "llum", name: "Tapís de les fosses",
     desc: [
       "Ha arribat a l'Abisme pansida: els tres bolets s'han ajupit, els barrets han caigut i la xarxa de fongs s'ha trencat. Només llança una espora apagada, com qualsevol criatura comuna.",
