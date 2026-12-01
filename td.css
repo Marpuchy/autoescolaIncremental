@@ -2253,3 +2253,6 @@ body.tdb-away .tdb-slide, body.tdb-away .tdb-wind, body.tdb-away .tdb-grass { an
 @keyframes bz-cavflash { 0% { opacity: 1; transform: scale(0.2); } 100% { opacity: 0; transform: scale(1.4); } }
 @media (prefers-reduced-motion: reduce) { .tdc-taurobalena .b, .tdc-taurobalena .tail, .tdc-taurobalena .pec, .tdc-escorpora .esc-fish, .tdc-gambamantis :is(.eye-l, .eye-r, .fan) { animation: none; } }
 .tdb-swallow > * { filter: drop-shadow(0 0 6px #bff4ff); }
+.tdc-taurobalena .spots circle { animation: shark-spot 2.6s ease-in-out infinite alternate; }
+@keyframes shark-spot { to { opacity: 0.35; } }
+.tdc-taurobalena .shark, .tdc-gambamantis .mantis { filter: drop-shadow(0 0 3px rgba(90, 216, 255, 0.55)); }
