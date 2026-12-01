@@ -2004,3 +2004,59 @@ const TD_IMBUE_FX = {
   brigada: `${[0, 1, 2, 3, 4].map(i => `<circle class="ifx-smoke" style="animation-delay:${1.4 + i * 0.1}s" cx="${60 + (i % 2 ? 6 : -6)}" cy="62" r="${10 + i * 3}" fill="#08040e" stroke="#a98bff" stroke-width="1.6"/>`).join("")}
     <g class="ifx-c">${tube("M60 70 L54 86 L60 98 L52 112 M60 70 L70 88 L64 104", "#5ff0ff", 2)}</g>`,
 };
+
+// ---- Cúpula de kelp (Forestal a l'Abisme): Gestió de monts. Formigó i corall, kelp i la falç, la Gran Barrera
+const tetra = (x, y, s = 1, rot = 0, c = "#a8b0b8") => `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s})">
+  <path d="M0 0 L0 -15 M0 0 L-13 8 M0 0 L13 8" stroke="#3a4250" stroke-width="11" stroke-linecap="round"/><path d="M0 0 L0 -15 M0 0 L-13 8 M0 0 L13 8" stroke="${c}" stroke-width="8" stroke-linecap="round"/>
+  <circle r="6" fill="${c}" stroke="#3a4250" stroke-width="1.4"/><path d="M-2 -13 v-1 M-11 7 h-1" stroke="#fff" stroke-width="1.4" opacity="0.6" stroke-linecap="round"/></g>`;
+const coralBranch = (x, y, s = 1, c = "#ff8a7a") => `<g transform="translate(${x} ${y}) scale(${s})">${tube("M0 0 V-14 M0 -6 L-7 -13 M0 -9 L6 -17 M-7 -13 L-9 -18 M6 -17 L9 -21", c, 2.4)}${[[0, -14], [-9, -18], [9, -21]].map(([a, b]) => `<circle cx="${a}" cy="${b}" r="1.8" fill="#ffe0e4"/>`).join("")}</g>`;
+const kelpFrond = (c = "#b08a3a") => `<path d="M-16 8 C-10 -4 -2 -10 6 -14 C12 -16 16 -12 14 -6 C10 2 2 6 -8 10 Z" fill="${c}" stroke="#6a5020" stroke-width="1.4"/><path d="M-12 6 C-2 -2 6 -8 12 -10" stroke="#e0c070" stroke-width="1" fill="none"/><circle cx="-14" cy="9" r="3" fill="#d8b050" stroke="#6a5020" stroke-width="1"/>`;
+const SICKLE = `<g class="sickle">${tube("M88 104 L94 34", "#a08048", 3)}<path d="M94 34 C110 30 116 44 108 54 C106 46 102 40 94 40 Z" fill="#dfe8f2" stroke="#6b7480" stroke-width="1.4"/></g>`;
+Object.assign(TD_ART, {
+  // Escullera artificial: tres tetràpodes de formigó apilats, amb corall i algues que hi creixen; llança el de dalt
+  escullera: {
+    svg: `${runeBase(TD_RARITIES.epic.color)}<g class="b"><ellipse cx="60" cy="104" rx="38" ry="7" fill="#2a3040" opacity="0.6"/>
+      ${tetra(42, 92, 1.15, 8)}${tetra(78, 94, 1.1, -14)}${tetra(60, 70, 1.05, 30)}
+      ${coralBranch(34, 86, 0.8, "#ff8a7a")}${coralBranch(84, 84, 0.7, "#ffb36b")}${coralBranch(66, 60, 0.6, "#c58cff")}
+      ${tube("M24 104 C20 92 28 86 22 76 M98 104 C102 94 96 88 100 80", "#4f9a6a", 2)}
+      <g class="reef-fish">${[[30, 56, 1], [92, 62, -1]].map(([x, y, s]) => `<path d="M${x} ${y} q${s * 6} -4 ${s * 10} 0 q${-s * 4} 4 ${-s * 10} 0 Z M${x} ${y} l${-s * 4} -3 v6 Z" fill="#ffd27a"/>`).join("")}</g></g>
+      <g class="al">${tetra(60, 30, 0.9, 0)}</g>${sparks(TD_RARITIES.epic.color)}`,
+    proj: tetra(0, 0, 0.9, 0), throw: { l: [60, 30] },
+  },
+  // Tala selectiva de kelp: tres tiges de kelp amb boies, una tija ja tallada i la falç llarga de la tala; llança la fronda
+  talakelp: {
+    svg: `${runeBase(TD_RARITIES.llegendari.color)}<g class="b"><path d="M24 106 Q60 92 100 106 Z" fill="#3a3024" stroke="#6a5020" stroke-width="2"/>
+      ${pmKelp(36, 76, "#b08a3a", "#e0c070", 0.3)}${pmKelp(58, 92, "#c89a40", "#f0d080", 0)}
+      ${tube("M76 100 C74 92 78 88 76 82", "#b08a3a", 2.6)}<ellipse cx="76" cy="82" rx="3" ry="1.6" fill="#f0d080"/>
+      ${SICKLE}${core(60, 100, TD_RARITIES.llegendari.color, 2.4)}</g>
+      <g class="al"><g transform="translate(24 30)">${kelpFrond()}</g></g>${sparks(TD_RARITIES.llegendari.color)}`,
+    proj: kelpFrond(), throw: { l: [24, 30] },
+  },
+  // Gran Barrera de corall: un monticle d'escull amb corall cervell, banyes de cérvol, un ventall i una anemone; uns
+  // peixets hi fan voltes i, de tant en tant, en pugen ous (la fresa). Llança branques de corall
+  barrera: {
+    svg: `${runeBase(TD_RARITIES.mitic.color)}<g class="b"><path d="M18 106 C22 88 40 80 60 80 C80 80 98 88 102 106 Z" fill="#3a2a38" stroke="#8a5a7a" stroke-width="2"/>
+      <circle cx="44" cy="88" r="13" fill="#d8a070" stroke="#8a5a3a" stroke-width="1.6"/>${tube("M34 86 q5 -6 10 0 t10 0 M36 92 q4 -5 8 0 t8 0 M38 81 q4 -4 8 0", "#8a5a3a", 1.2)}
+      <g class="fan"><path d="M78 84 C70 70 72 52 84 44 C96 52 98 70 90 84 Z" fill="#c58cff" opacity="0.55" stroke="#c58cff" stroke-width="1.6"/>${tube("M84 84 V48 M84 70 L76 58 M84 66 L92 54 M84 76 L78 70 M84 76 L90 70", "#e8c8ff", 1)}</g>
+      ${coralBranch(60, 82, 1.6, "#ff7a8a")}${coralBranch(30, 96, 0.9, "#ffb36b")}${coralBranch(96, 98, 0.8, "#ff8aa8")}
+      <g class="anemone">${[-8, -4, 0, 4, 8].map(dx => tube(`M${66 + dx * 0.3} 96 q${dx * 0.5} -6 ${dx} -12`, "#7fe8d8", 1.6)).join("")}</g>
+      <g class="reef-fish">${[[24, 62, 1, "#ffd27a"], [96, 50, -1, "#7fd4ff"], [70, 34, 1, "#ff9a5a"]].map(([x, y, s, c]) => `<path d="M${x} ${y} q${s * 6} -4 ${s * 10} 0 q${-s * 4} 4 ${-s * 10} 0 Z M${x} ${y} l${-s * 4} -3 v6 Z" fill="${c}"/>`).join("")}</g>
+      <g class="eggs">${[[44, 70], [60, 62], [80, 66], [52, 54]].map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="1.8" fill="#ffe0ea" style="animation-delay:-${i * 0.7}s"/>`).join("")}</g>
+      ${core(60, 96, TD_RARITIES.mitic.color, 2.6)}</g>
+      <g class="al">${coralBranch(30, 40, 1.2, "#ff7a8a")}</g>${sparks(TD_RARITIES.mitic.color)}`,
+    proj: coralBranch(0, 10, 1.2, "#ff7a8a"), throw: { l: [30, 34] },
+  },
+});
+// dibuixos de les zones que deixen al camí (tdbZone amb html)
+const TD_ZONE_ART = {
+  reef: rs => `<ellipse rx="${rs}" ry="${rs * 0.42}" fill="#2a3040" opacity="0.45" stroke="#a8b0b8" stroke-width="2" stroke-dasharray="3 6"/>
+    <g class="tdb-reef">${tetra(-rs * 0.35, -4, 1.1, 20)}${tetra(rs * 0.3, -2, 1, -25)}${tetra(0, -18, 0.95, 60)}${coralBranch(-rs * 0.55, 6, 0.7, "#ff8a7a")}${coralBranch(rs * 0.6, 4, 0.6, "#c58cff")}</g>`,
+  kelpnet: rs => `<ellipse rx="${rs}" ry="${rs * 0.42}" fill="#3a3024" opacity="0.3"/><g class="tdb-kelpnet">
+    <path d="M${-rs} 6 C${-rs * 0.5} -14 ${rs * 0.2} 16 ${rs} -6" stroke="#b08a3a" stroke-width="14" fill="none" stroke-linecap="round"/>
+    <path d="M${-rs} 6 C${-rs * 0.5} -14 ${rs * 0.2} 16 ${rs} -6" stroke="#e0c070" stroke-width="2" fill="none" stroke-dasharray="6 6"/>
+    ${[-0.6, -0.2, 0.2, 0.6].map(k => `<path d="M${k * rs} -16 L${k * rs + 8} 16 M${k * rs + 8} -16 L${k * rs} 16" stroke="#6a5020" stroke-width="1.6" opacity="0.8"/>`).join("")}
+    <circle cx="${-rs}" cy="6" r="6" fill="#d8b050" stroke="#6a5020" stroke-width="1.4"/></g>`,
+  coral: rs => `<ellipse rx="${rs}" ry="${rs * 0.42}" fill="#ff7a8a" opacity="0.22" stroke="#ff7a8a" stroke-width="2" stroke-dasharray="4 8"/>
+    <g class="tdb-coralp">${coralBranch(0, 6, 1.4, "#ff7a8a")}${coralBranch(-rs * 0.4, 8, 0.9, "#ffb36b")}${coralBranch(rs * 0.42, 10, 1, "#c58cff")}
+    <circle cx="${-rs * 0.15}" cy="10" r="6" fill="#d8a070" stroke="#8a5a3a" stroke-width="1.2"/></g>`,
+};

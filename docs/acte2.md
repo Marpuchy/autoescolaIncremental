@@ -272,6 +272,16 @@ Cúpula de kelp (`abf`):
   gira i s'infla (`--crowd`). Bot 63 % amb 14 (puja a les onades plenes).
 - **Boia de reserva marina** (`boiareserva`, cns, comú, buit): no tira. Zona fixa al camí (`reserve`): −30 % de velocitat
   i +18 % de mal rebut (`e.vuln`). Suport.
+- **Escullera artificial** (`escullera`, mnt, èpic, físic): llança tetràpodes; on peguen queda un escull (zona `reef`,
+  fins a 2) que frena un 45 % i fa mal. Dibuix de la zona: `TD_ZONE_ART.reef`.
+- **Tala selectiva de kelp** (`talakelp`, mnt, llegendari, natura): llança frondes tallades que estenen una xarxa de kelp
+  (zona `kelpnet`, fins a 3) que frena i atordix 1 s una sola vegada per distracció (`z.hit`). Especial `tala`: la falç
+  talla i deixa 3 xarxes seguides al camí davant de la primera distracció (`tdbTala`).
+- **Gran Barrera de corall** (`barrera`, mnt, mític, natura): branques de corall que arrelen en pegats (zona `coral`, fins
+  a 5, 45 s) que creixen cada vegada que hi torna a pegar (`z.grow`, fins a ×4: més mal i més grans, `--g`). Especial
+  `fresa`: cada pegat allibera ous (`bz-egg`) i fa mal segons el que ha crescut (`tdbFresa`).
+- Zones amb dibuix: `tdbZone(..., { html, zdps, stun })`. La demostració de les criatures `abi`/`abf` es fa al fons del mar,
+  i la foscor només hi ha als mons 3-6 de veritat.
 
 ## Vestíbul de l'Abisme
 «Baixar a l'Abisme» porta al vestíbul (`TD_ABYSS_HALL_ART`, es pinta amb el codi de la nau: `tdShipGo("abisme")`). Des

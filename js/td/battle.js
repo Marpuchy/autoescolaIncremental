@@ -311,7 +311,7 @@ function tdbBuildView() {
 const TD_DARK_PLAN = { 3: [[0.4, 0.6]], 4: [[0.24, 0.4], [0.58, 0.76]], 5: [[0.2, 0.4], [0.55, 0.8]], 6: [[0.14, 0.32], [0.44, 0.62], [0.72, 0.88]] };
 function tdbDarkRanges() {
   const w = tdb.world.base || tdb.world, n = w.id % 100;
-  if (!TD_MODE_BASE[w.mode] || n < 3) return null;
+  if (!TD_MODE_BASE[w.mode] || !TD_DARK_PLAN[n]) return null; // (només als mons 3-6: la demostració, 999, no)
   return tdb.paths.map(P => TD_DARK_PLAN[Math.min(6, n)].map(([a, b]) => [a * P.total, b * P.total]));
 }
 function tdbDarkDraw() {
@@ -1062,6 +1062,26 @@ function tdbKelpTrap(t, s, ab, x, y, r, lite) {
   }
   tdbNumber(...tdbS(x, y - 90), lite ? "🌿 arrels" : "🌊 bosc de kelp", lite ? "#a98bff" : "#5ff0ff", true);
 }
+// la tala (Tala selectiva de kelp): tres frondes cauen en fila pel camí, per davant de la més avançada
+function tdbTala(t, s) {
+  const lead = tdb.enemies.filter(tdbVisible).sort((a, b) => b.dist - a.dist)[0]; if (!lead) return;
+  const P = tdbP(lead), K = TD_DEFENDERS[t.id].kelpnet;
+  for (let i = 0; i < s.n; i++) { const d = Math.min(P.total, lead.dist + 40 + i * 90), [x, y] = P.at(d);
+    tdb.later = [...(tdb.later || []), { at: tdb.time + i * 0.18, fn: () => { tdbZone(t, "kelpnet", [x, y], { ...K, html: TD_ZONE_ART.kelpnet }); const [sx, sy] = tdbS(x, y); tdbBurst("leaves", sx, sy - 30, 60, "#8ad06a"); } }]; }
+  t.svg?.classList.remove("tala"); void t.svg?.getBoundingClientRect(); t.svg?.classList.add("tala");
+  tdbNumber(...tdbS(...tdbTPos(t)).map((v, i) => v - (i ? 120 : 0)), "🌿 tala!", "#8ad06a", true);
+}
+// la fresa (Gran Barrera): tots els coralls deixen anar els ous alhora: esclat al voltant de cada un, i creixen
+function tdbFresa(t, s) {
+  const C = TD_DEFENDERS[t.id].coral, ab = t.stats.ability;
+  for (const z of tdb.zones.filter(z => z.t === t && z.type === "coral")) {
+    const R = z.r * s.radius, [sx, sy] = tdbS(z.x, z.y);
+    tdbBurst("spawn", sx, sy - 10, tdbS(z.x + R, z.y)[0] - sx, "#ffb0c8");
+    for (const e of tdb.enemies) if (tdbVisible(e) && Math.hypot(...tdbPos(e).map((v, i) => v - [z.x, z.y][i])) <= R) tdbDamage(e, t.stats.dmg * s.mult * (z.grow || 1) * Math.min(1.5, ab), t, true);
+    z.grow = Math.min(C.growMax, (z.grow || 1) + 1); z.el.style.setProperty("--g", z.grow);
+  }
+  tdbNumber(...tdbS(...tdbTPos(t)).map((v, i) => v - (i ? 120 : 0)), "🪸 fresa!", "#ffb0c8", true);
+}
 // L'escàner del Batiscaf: a la fase 3, el con de sempre però lila i amb un poc de mal; a la 4, escàner de fosa: un
 // feix de llum que fa una volta sencera (cercle d'abast, feix que gira, anells que s'obrin) i marca i fa mal a totes
 function tdbAbyssScan(t, s, ab, x, y, r, lite) {
@@ -1113,6 +1133,10 @@ function tdbBurst(kind, x, y, r, color, rot = 0) { // rot: graus (els que tenen 
     // l'Eriçó Σ: corona de punxes que ixen disparades i una Σ de llum
     urchin: `<circle r="${r}" fill="${color}" class="bz-lz"/><circle r="${r}" fill="none" stroke="#a98bff" stroke-width="4" class="bz-edge"/>` + n(24, (i, a) => `<g style="--dx:${(Math.cos(a) * r).toFixed(0)}px;--dy:${(Math.sin(a) * r).toFixed(0)}px" class="bz-shard"><path transform="rotate(${(a * 180 / Math.PI).toFixed(0)})" d="M-10 0 L14 0" stroke="${i % 2 ? "#a98bff" : color}" stroke-width="4" stroke-linecap="round"/></g>`)
       + `<text class="bz-sig" font-size="${(r * 0.6).toFixed(0)}" font-weight="900" fill="${color}" text-anchor="middle" dy="0.35em">Σ</text>`,
+    // la tala: fulles de kelp que cauen giravoltant
+    leaves: n(7, (i, a) => `<g style="--dx:${(Math.cos(a) * r).toFixed(0)}px;--dy:${(Math.sin(a) * r * 0.6 + 20).toFixed(0)}px" class="bz-shard"><path transform="rotate(${(a * 57).toFixed(0)})" d="M0 0 C6 -10 4 -22 0 -28 C-4 -22 -6 -10 0 0 Z" fill="${i % 2 ? color : "#5aa04a"}"/></g>`),
+    // la fresa del corall: ous roses i blancs que pugen i una ona rosa
+    spawn: `<circle r="${r}" fill="${color}" class="bz-lz"/><circle r="${r}" fill="none" stroke="${color}" stroke-width="4" class="bz-edge"/>` + n(18, (i, a) => `<circle class="bz-egg" r="${(3 + (i % 3)).toFixed(0)}" fill="${i % 2 ? "#fff0f4" : color}" style="--dx:${(Math.cos(a) * r * 0.7).toFixed(0)}px;--dy:${(Math.sin(a) * r * 0.4 - 60 - (i % 4) * 14).toFixed(0)}px;animation-delay:${(i % 5) * 0.05}s"/>`),
     abyssLite: `<circle r="${r}" fill="#0a0620" opacity="0.45" class="bz-zone"/><circle r="${r}" fill="none" stroke="${color}" stroke-width="7" class="bz-edge"/>`,
     abyss: `<circle r="${r}" fill="#0a0620" opacity="0.55" class="bz-zone"/><circle r="${r}" fill="none" stroke="${color}" stroke-width="8" class="bz-edge"/>
       <g class="bz-swirl">${n(6, (i, a) => `<path d="M0 0 Q${(Math.cos(a) * r * 0.5).toFixed(0)} ${(Math.sin(a) * r * 0.5).toFixed(0)} ${(Math.cos(a + 1.2) * r).toFixed(0)} ${(Math.sin(a + 1.2) * r).toFixed(0)}" fill="none" stroke="${i % 2 ? "#5ff0ff" : color}" stroke-width="5" stroke-linecap="round" opacity="0.85"/>`)}</g>
@@ -1595,6 +1619,19 @@ function tdbHit(p, e) {
     if (e.pol === 3) { e.pol = 0; const [x, y] = tdbPos(e);
       tdbBurst("zap", ...tdbS(x, y - e.size * 0.45), d.ac.radius, "#ffe27a"); tdbNumber(...tdbS(x, y - e.size - 26), "⚡ curt!", "#ffe27a", true);
       for (const o of tdb.enemies) if (o.hp > 0 && Math.hypot(...tdbPos(o).map((v, i) => v - [x, y][i])) <= d.ac.radius) tdbDamage(o, dmg * d.ac.mult, p.t, true); }
+  }
+  // l'Escullera artificial (tetràpode → tros d'escullera), la Tala de kelp (fronda → xarxa) i la Gran Barrera (corall que
+  // arrela o creix): zones al camí amb el seu dibuix (TD_ZONE_ART)
+  if (d.role === "reef" || d.role === "kelpnet") {
+    const P = d[d.role], mine = tdb.zones.filter(z => z.t === p.t && z.type === d.role);
+    if (mine.length >= P.max) { mine[0].life = 0; mine[0].el.remove(); }
+    tdbZone(p.t, d.role, tdbPos(e), { ...P, zdps: d.role === "reef" ? p.t.stats.dmg * P.dps : 0, html: TD_ZONE_ART[d.role] });
+  }
+  if (d.role === "coral") {
+    const C = d.coral, [ex, ey] = tdbPos(e), near = tdb.zones.find(z => z.t === p.t && z.type === "coral" && Math.hypot(z.x - ex, z.y - ey) <= z.r);
+    if (near) { near.grow = Math.min(C.growMax, (near.grow || 1) + C.grow); near.el.style.setProperty("--g", near.grow); near.el.classList.remove("grew"); void near.el.getBoundingClientRect(); near.el.classList.add("grew"); }
+    else { const mine = tdb.zones.filter(z => z.t === p.t && z.type === "coral"); if (mine.length >= C.max) { mine[0].life = 0; mine[0].el.remove(); }
+      tdbZone(p.t, "coral", [ex, ey], { ...C, zdps: p.t.stats.dmg * C.dps, html: TD_ZONE_ART.coral }); const z = tdb.zones.at(-1); z.grow = 1; z.el.style.setProperty("--g", 1); }
   }
   if (d.role === "seedbed") { // la posidònia: on cau l'oliva, en brota una mata (com a molt 3 de seues)
     const mine = tdb.zones.filter(z => z.t === p.t && z.type === "posidonia");
@@ -2197,10 +2234,11 @@ function tdbBand(e, color) {
 // Zones a terra (capa de baix): el plançó que naix on arrela la sàmara i el toll de mel del rusc. Frenen el que hi passa.
 function tdbZone(t, type, [x, y], params = null) {
   const S = params || TD_DEFENDERS[t.id].special, k = Math.min(1.5, t.stats.ability), r = S.radius * k;
-  const z = { type, t, x, y, r, slow: S.slow, life: S.dur * k, max: S.dur * k };
+  const z = { type, t, x, y, r, slow: S.slow, life: S.dur * k, max: S.dur * k, dps: S.zdps || 0, stun: S.stun || 0, hit: new Set() };
   const [sx, sy] = tdbS(x, y), rs = tdbS(x + r, y)[0] - sx;
   z.el = el("g", { class: `tdb-zone ${type}`, transform: `translate(${sx.toFixed(1)} ${sy.toFixed(1)})` }, $("tdb-lines"));
-  z.el.innerHTML = type === "posidonia" // una mata de posidònia que brota i creix on ha caigut l'oliva
+  z.el.innerHTML = S.html ? S.html(rs, z) // (les criatures noves porten el seu dibuix de zona: TD_ZONE_ART)
+    : type === "posidonia" // una mata de posidònia que brota i creix on ha caigut l'oliva
     ? `<ellipse rx="${rs}" ry="${rs * 0.42}" fill="#3a6a2a" opacity="0.18"/><g class="tdb-posi">${[-14, -7, 0, 7, 14].map((dx, i) => `<path d="M${dx * 0.5} 2 C${dx} -14 ${dx * 1.4} -26 ${dx * 1.9} -${34 + (i % 2) * 10}" stroke="${["#4fa35a", "#6ac25a", "#8fd45a"][i % 3]}" stroke-width="5" fill="none" stroke-linecap="round"/>`).join("")}<ellipse cy="3" rx="12" ry="4" fill="#5a3a1a"/></g>`
     : type === "reserve" // el tros de reserva marina: la corda amb flotadors grocs que el delimita
     ? `<ellipse rx="${rs}" ry="${rs * 0.42}" fill="#f5d04a" opacity="0.08" stroke="#f5d04a" stroke-width="3" stroke-dasharray="4 12" stroke-linecap="round"/>${Array.from({ length: 10 }, (_, i) => { const a = i / 10 * Math.PI * 2; return `<circle cx="${(Math.cos(a) * rs).toFixed(1)}" cy="${(Math.sin(a) * rs * 0.42).toFixed(1)}" r="5" fill="#f5d04a" stroke="#a8862a" stroke-width="1.4"/>`; }).join("")}`
@@ -2257,6 +2295,8 @@ function tdbZones(dt) {
       tdbSlow(e, z.slow, 0.25);
       if (z.type === "posidonia") tdbDamage(e, z.t.stats.dmg * TD_DEFENDERS[z.t.id].seedbed.dps * dt, z.t, false, dt); // la mata fueteja
       if (z.type === "reserve") { const R = TD_DEFENDERS[z.t.id].reserve; e.vuln = Math.max(e.vuln, R.weak); e.vulnT = Math.max(e.vulnT, 0.3); }
+      if (z.dps) tdbDamage(e, z.dps * (z.grow || 1) * dt, z.t, false, dt); // (zones noves: mal continu, i el corall com més ha crescut)
+      if (z.stun && !z.hit.has(e)) { z.hit.add(e); e.stunT = Math.max(e.stunT, z.stun); tdbDamage(e, z.t.stats.dmg, z.t, true); } // (la xarxa de kelp: la primera vegada, para i pega)
       if (z.type === "flower") tdbDamage(e, z.t.stats.dmg * TD_DEFENDERS.microreserva.flora.dps * (z.boostT > 0 ? TD_DEFENDERS.microreserva.special.mult : 1) * dt, z.t, false, dt); // la flor fa mal al que passa
     }
     z.el.setAttribute("opacity", Math.min(1, z.life / 0.6).toFixed(2)); // s'apaga al final
@@ -2428,6 +2468,8 @@ function tdbSpecial(t, target) {
     else tdbZone(t, s.type, tdbPos(target)); // el plançó o la mel, directament al camí
     return;
   }
+  if (s.type === "tala") { tdbTala(t, s); return; }
+  if (s.type === "fresa") { tdbFresa(t, s); return; }
   if (s.type === "halt") { // HALT: totes les del mapa es queden parades
     const ph = TD_DEFENDERS[t.id].phase;
     if (ph >= 3) { // (a l'Abisme: lila i un poc de mal; la 4, HALT de tinta: núvol de tinta per tot el mapa, més parades i més febles)

@@ -32,6 +32,9 @@ const TD_DEMO_SCENES = {
   bigdata:   { view: [420, 150, 720, 500], path: TD_DEMO_ROAD, slots: [[640, 320], [820, 320]], allies: ["estrellagraf"], spawn: [["notificacio", "notificacio", "notificacio", "notificacio"], 2.4], gap: 0.3 },
   learn:     { view: [420, 150, 720, 500], path: TD_DEMO_ROAD, slots: [[640, 320]], spawn: [["notificacio", "notificacio", "scroll"], 2.6], gap: 0.5 },
   seedbed:   { view: [420, 150, 720, 500], path: TD_DEMO_ROAD, slots: [[640, 320]], spawn: [["notificacio", "notificacio", "procrastinacio"], 3], gap: 0.6 },
+  reef:      { view: [420, 150, 720, 500], path: TD_DEMO_ROAD, slots: [[640, 320]], spawn: [["notificacio", "notificacio", "procrastinacio", "notificacio"], 3], gap: 0.5 },
+  kelpnet:   { view: [420, 150, 720, 500], path: TD_DEMO_ROAD, slots: [[640, 320]], spawn: [["notificacio", "notificacio", "notificacio", "procrastinacio"], 2.8], gap: 0.4 },
+  coral:     { view: [380, 150, 800, 560], path: TD_DEMO_ROAD, slots: [[640, 320]], spawn: [["notificacio", "notificacio", "notificacio", "procrastinacio", "notificacio"], 2.6], gap: 0.35 },
   transect:  { view: [420, 150, 720, 500], path: TD_DEMO_ROAD, slots: [[640, 330], [820, 330]], allies: ["bancpeixos"], spawn: [["notificacio", "notificacio", "notificacio"], 2.8], gap: 0.5 },
   crowd:     { view: [420, 150, 720, 500], path: TD_DEMO_ROAD, slots: [[640, 320]], spawn: [["notificacio", "notificacio", "notificacio", "notificacio", "notificacio", "notificacio"], 2.2], gap: 0.3 },
   reserve:   { view: [420, 150, 720, 500], path: TD_DEMO_ROAD, slots: [[640, 330], [820, 330]], allies: ["posidonia"], spawn: [["notificacio", "procrastinacio", "notificacio"], 3], gap: 0.6 },
@@ -98,7 +101,7 @@ function tdDemoBoot() {
   td.owned = Object.fromEntries(ids.map(id => [id, { copies: 1, level: 1, stars: 1 }]));
   td.team = ids.slice();
   // el món de la demostració: el cristall i l'estudiant queden fora de la vista
-  const world = { id: 999, mode: tdRoom, name: "Demostració", path: scene.path, slots: scene.slots, crystal: [-300, 470], student: [-420, 900], waves: [[]], ...(scene.currents ? { currents: scene.currents, abyss: true } : {}) };
+  const world = { id: 999, mode: tdRoom, name: "Demostració", path: scene.path, slots: scene.slots, crystal: [-300, 470], student: [-420, 900], waves: [[]], ...(scene.currents ? { currents: scene.currents } : {}), ...(scene.currents || d.mode === "abi" || d.mode === "abf" ? { abyss: true } : {}) }; // les de l'Abisme, al fons del mar
   TD_WORLDS.push(world);
   tdOpenBattle(999);
   // la vista s'acosta a on passa tot (el combat sencer seria massa menut dins del llibre)
