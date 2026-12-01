@@ -1838,7 +1838,7 @@ body.tdb-away .tdb-slide, body.tdb-away .tdb-wind, body.tdb-away .tdb-grass { an
 @keyframes td-nrn { 0%, 100% { opacity: 0.35; } 40% { opacity: 1; } }
 .tdc-kraken .tent { animation: td-krtent 3s ease-in-out infinite; }
 @keyframes td-krtent { 50% { transform: rotate(4deg); } }
-.tdc-kraken.learnt .b { animation: td-dump 0.7s ease-out; }
+.tdc-kraken.learnt .head { transform-box: view-box; transform-origin: 60px 36px; animation: td-dump 0.7s ease-out; } /* només el cap (el mantell) */
 @media (prefers-reduced-motion: reduce) { .tdc-poptaylor .b, .tdc-poptaylor .arm, .tdc-bernat.full .b, .tdc-balena .b, .tdc-catxalot .b, .tdc-balena .krill, .tdc-anguilasync .flip, .tdc-anguilasync .prom, .tdc-kraken .nrn, .tdc-kraken .tent { animation: none; } }
 /* Leviatan: les escates que dispara desapareixen; quan esclata, tornen a créixer totes */
 .tdc-leviatan .sc path { transition: opacity 0.2s; }

@@ -256,9 +256,9 @@ const TD_ART = {
   kraken: (() => { const C = TD_GLOW.dad, L = [[[50, 30], [60, 26], [70, 30]], [[46, 42], [56, 40], [64, 40], [74, 42]], [[54, 52], [66, 52]]];
     const edges = L[0].flatMap(a => L[1].map(b => `M${a} L${b}`)).concat(L[1].flatMap(a => L[2].map(b => `M${a} L${b}`))).join(" ");
     return {
-      svg: `${runeBase(C)}<g class="b"><path d="M60 8 C76 18 82 36 80 58 L72 62 H48 L40 58 C38 36 44 18 60 8 Z" fill="#1a1608" stroke="${C}" stroke-width="3"/>
+      svg: `${runeBase(C)}<g class="b"><g class="head"><path d="M60 8 C76 18 82 36 80 58 L72 62 H48 L40 58 C38 36 44 18 60 8 Z" fill="#1a1608" stroke="${C}" stroke-width="3"/>
           <path d="M44 22 L30 30 L42 34 M76 22 L90 30 L78 34" fill="#1a1608" stroke="${C}" stroke-width="2.4" stroke-linejoin="round"/>
-          <g class="neuro"><path d="${edges}" stroke="${C}" stroke-width="1" opacity="0.5"/>${L.flatMap((l, k) => l.map(([x, y]) => `<circle class="nrn" style="animation-delay:${k * 0.35}s" cx="${x}" cy="${y}" r="2.6" fill="${C}"/>`)).join("")}</g>
+          <g class="neuro"><path d="${edges}" stroke="${C}" stroke-width="1" opacity="0.5"/>${L.flatMap((l, k) => l.map(([x, y]) => `<circle class="nrn" style="animation-delay:${k * 0.35}s" cx="${x}" cy="${y}" r="2.6" fill="${C}"/>`)).join("")}</g></g>
           ${[[46, 18, 92], [52, 28, 104], [58, 44, 108], [62, 76, 108], [68, 92, 104], [74, 102, 92]].map(([x0, x1, y1], i) => `<g class="tent" style="animation-delay:${-i * 0.4}s; transform-origin:${x0}px 62px">` + tube(`M${x0} 62 C${x0} 76 ${x1} ${y1 - 22} ${x1} ${y1} q${x1 < 60 ? -6 : 6} 0 ${x1 < 60 ? -4 : 4} -6`, C, 3) + "</g>").join("")}
           ${[[34, 84], [40, 96], [80, 96], [86, 84]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.8" fill="#fff" opacity="0.8"/>`).join("")}</g>
         <g class="al">${tube("M48 62 C36 70 22 64 16 52", C, 2.4)}<circle cx="15" cy="50" r="5" fill="#1a1608" stroke="${C}" stroke-width="2.4"/></g>
