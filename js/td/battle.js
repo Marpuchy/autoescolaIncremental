@@ -1401,6 +1401,9 @@ function tdbFire0(t) {
     const [hx, hy] = tdbS(...tdbTPos(t)), [ex, ey] = tdbS(...tdbPos(targets[0])), face = ex < hx ? 1 : -1;
     const tilt = Math.max(-30, Math.min(30, Math.atan2(ey - hy, Math.abs(ex - hx)) * 180 / Math.PI));
     const m = t.svg?.querySelector(".shrimp"); if (m) m.style.transform = `scale(${face}, 1) rotate(${(-tilt).toFixed(1)}deg)`;
+    const jet = t.svg?.querySelector(".jet"), at = jet && tdbElPos(jet); // el tret ix de la punta de la pinça, on mire
+    tdbProjectile(t, targets[0], t.stats.dmg, at ? { from: tdbUnS(...at), part: "c" } : { part: "c" });
+    return true;
   }
   if (d.aim) { // la fletxa es posa dins de la V (o l'agulla gira), s'encara a l'objectiu i dispara
     tdbAim(t, targets[0], part === "r");

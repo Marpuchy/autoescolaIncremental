@@ -302,7 +302,8 @@ Cúpula de kelp (`abf`):
   30 enrere (`.sucked`). Les menudes amb menys d'un 30 % de vida: la distracció de veritat ix del camí i vola en corba fins a
   la boca girant i encongint-se (`e.suck`, que `tdbPos` seguix; en arribar, `tdbKill`), i després mastega (`.chew`).
   Especial `glup` (cada 7): fins a 5 i s'empassa les de menys de la meitat.
-- **Gamba pistola** (`gambapistola`, fau, mític, aigua; substituïx la Medusa immortal, que no va arribar a publicar-se):
+- **Gamba pistola** (`gambapistola`, fau, mític, aigua; colors i detalls de la galera pavó, pinça blava enorme; el tret ix de la
+  punta de la pinça, `.jet` + `tdbElPos`; substituïx la Medusa immortal, que no va arribar a publicar-se):
   rol `punch`: es gira cap a on dispara (`.shrimp`) i obri i tanca de colp la pinça gran (`.snap`, el dit de dalt); el tret és
   un raig d'aigua i, un instant després, una bombolla de cavitació esclata (`bz-cav`) i fa mal al voltant (sense llum: el
   fogonet de cada tret feia parpellejar la foscor). Especial `cavitacio` (cada 14, `tdbCavitation`): filera de 9 bombolles

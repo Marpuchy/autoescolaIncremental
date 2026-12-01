@@ -2247,18 +2247,18 @@ body.tdb-away .tdb-slide, body.tdb-away .tdb-wind, body.tdb-away .tdb-grass { an
 .tdb-swallow { pointer-events: none; }
 .tdb-enemy.sucked > * { animation: sucked 0.6s ease-out; }
 @keyframes sucked { 30% { transform: scale(1.2, 0.8) rotate(-6deg); } 60% { transform: scale(0.9, 1.1) rotate(4deg); } }
-.tdc-gambapistola .shrimp { transform-box: view-box; transform-origin: 60px 72px; transition: transform 0.2s ease-out; }
-.tdc-gambapistola .snap { transform-box: view-box; transform-origin: 20px 78px; transform: rotate(28deg); }
+.tdc-gambapistola .shrimp { transform-box: view-box; transform-origin: 60px 72px; }
+.tdc-gambapistola .snap { transform-box: fill-box; transform-origin: 95% 60%; transform: rotate(28deg); }
 .tdc-gambapistola.fire .snap { animation: shrimp-snap 0.6s ease-out; }
 @keyframes shrimp-snap { 0% { transform: rotate(28deg); } 8% { transform: rotate(-4deg); } 20% { transform: rotate(0); } 100% { transform: rotate(28deg); } }
-.tdc-gambapistola .bigclaw { transform-box: view-box; transform-origin: 44px 76px; }
+.tdc-gambapistola .bigclaw { transform-box: fill-box; transform-origin: 100% 30%; }
 .tdc-gambapistola.fire .bigclaw { animation: shrimp-kick 0.3s ease-out; }
 @keyframes shrimp-kick { 10% { transform: rotate(4deg) translateX(2px); } }
 .tdc-gambapistola .jet { transform-box: fill-box; transform-origin: center; }
 .tdc-gambapistola.fire .jet { animation: shrimp-jet 0.35s ease-out; }
 @keyframes shrimp-jet { 0% { opacity: 0; } 10% { opacity: 1; transform: scale(2.2, 1.4); } 100% { opacity: 0; transform: scale(4, 0.6) translateX(-6px); } }
 .tdc-gambapistola.cav .snap { animation: shrimp-snap 0.24s ease-out 4; }
-.tdc-gambapistola .fan { transform-box: view-box; transform-origin: 98px 68px; animation: shark-tail 1.6s ease-in-out infinite alternate; }
+.tdc-gambapistola .fan { transform-box: fill-box; transform-origin: 0 50%; animation: shark-tail 1.6s ease-in-out infinite alternate; }
 .tdb-burst .bz-cav { animation: bz-cav 0.4s ease-in forwards; transform-origin: 0 0; }
 @keyframes bz-cav { from { transform: scale(1); } to { transform: scale(0.08); opacity: 0.6; } }
 .tdb-burst .bz-cavflash { opacity: 0; animation: bz-cavflash 0.5s ease-out 0.3s forwards; transform-origin: 0 0; }
