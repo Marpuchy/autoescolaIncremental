@@ -53,6 +53,14 @@ const TD_MH_ABYSS = {
       "Potenciada: el corall li fa de corona i el plàncton de l'Abisme li carrega els cristalls. Torna el col·lapse, ja del lila de l'Abisme: cada 10 tirs, tot el que hi ha fins a quasi el doble de l'abast rep un poc de mal i es queda parat.",
       "Fusionada amb l'Abisme: el xip s'ha fet de pedra fosca amb venes de llum, les potes són tentacles i la bola de càrrega penja d'un esquer, com els peixos de les fosses. Electricitat i aigua: el raig salta més vegades i el col·lapse abissal arrossega tot el que pilla cap a un remolí fosc i el deixa parat més estona." ],
     phase4: { chain: { jumps: 7, falloff: 0.88, radius: 240 }, special: { every: 10, type: "collapse", stun: 0.9, area: 2.1, abyss: true } } },
+  xarxa: { el2: "llum", name: "Tapís de les fosses",
+    desc: [
+      "Ha arribat a l'Abisme pansida: els tres bolets s'han ajupit, els barrets han caigut i la xarxa de fongs s'ha trencat. Només llança una espora apagada, com qualsevol criatura comuna.",
+      "S'hi acostuma: els bolets es redrecen un poc, li ixen algues i percebes al peu i tornen a la xarxa unes gotes de llum. Fa més mal, però encara no arriba a les altres criatures.",
+      "Desperta: els bolets es tornen a alçar, amb serrells com de medusa, i la xarxa torna a brillar: arriba a totes les criatures del mapa i, quan qualsevol pega, el fong també hi fa mal. Encara no recorda l'esporada.",
+      "Potenciada: els barrets es fan campanes translúcides amb les làmines enceses i un tapís de llum s'estén per la base. Torna l'esporada, ja del lila de l'Abisme: les distraccions de l'abast de cada criatura, colpejades i més lentes.",
+      "Fusionada amb l'Abisme: tres campanes de llum que suren damunt d'un tapís de bacteris que brillen, com els de les fosses, i la xarxa feta fils de llum. Natura i llum: el fong pega més fort i, cada 10 tirs, bioluminescència: tot el mapa s'encén, i les distraccions de l'abast de cada criatura queden enlluernades (molt més lentes) i colpejades." ],
+    phase4: { link: { radius: 9999, mult: 0.8, cd: 0.3 }, special: { every: 10, type: "spores", mult: 2.8, slow: 0.5, dur: 3, all: true, abyss: true } } },
 };
 const tdMhPhaseMult = p => TD_MH_PHASES[p]?.mult ?? 1;
 const tdBase = m => TD_MODE_BASE[m] || m;

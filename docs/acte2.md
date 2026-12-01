@@ -133,7 +133,11 @@ Cada món porta un enemic nou temàtic i un cap amb nom amb habilitat pròpia (a
   verdós al lila (algues → tentacles, aletes i esquer a la 3). El raig també (`TD_MH_PHASES[].bolt`), i el col·lapse de la 3 ja és del lila de l'abissal però només amb l'abast (`tdbAbyssCollapse(..., lite)`, esclat
   `abyssLite`, sense remolí ni partícules ni arrossegar) i fa un poc de mal (60 % del dany).
 - **Fetes:** Processador quàntic (fases 0–4; la 4 amb aigua, raig de 7 salts i el col·lapse abissal `tdbAbyssCollapse`:
-  remolí que arrossega cap enrere i para 0,9 s, esclat `abyss`). Falten les altres 11 Matrícules.
+  remolí que arrossega cap enrere i para 0,9 s, esclat `abyss`). Xarxa del Bosc → **Tapís de les fosses** (fases 0–4: bolets pansits → campanes de llum que suren
+  damunt d'un tapís de bacteris; el2 `llum`, que fa sempre ×2, així que fa la mitjana amb natura; xarxa a 0,8; fils de la micorriza
+  del color de la fase; esporada de la 3 amb cercles lila; la 4, **bioluminescència**: `tdbLumFlash` (tot el mapa
+  s'encén), esclats `lumring` (abast) i `lum` (a cada distracció), mal ×2,8 i més lentes 0,5 durant 3 s).
+  Falten les altres 10 Matrícules (Alba: dron, pimare, os, aguila, brigada; Marc: turing, matriu, vm, sumatori, spaghetti).
 - **Proves** (no `cloudProd()`): al grimori de l'Abisme surten totes les Matrícules de la sala base; a la fitxa hi ha un
   triador de fase 0–4 (`tdA2TestLvl`, només en memòria) i «Endur-me-la» per canviar la que t'has endut.
   (`t.wounded`), dessaturada. Sense criatures de l'Abisme encara: és l'única que es pot posar.

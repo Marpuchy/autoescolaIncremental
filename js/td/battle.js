@@ -961,12 +961,21 @@ function tdbAbyssCollapse(t, s, ab, x, y, sx, sy, lite = false) {
   }
   tdbNumber(...tdbS(x, y - 130), lite ? "⟨ψ| col·lapse" : "⟨ψ| abisme", "#a98bff", true);
 }
+// la Bioluminescència (Tapís de les fosses): tot el mapa s'encén un moment, de cian a lila
+function tdbLumFlash() {
+  if (!tdbFxOn()) return;
+  const g = el("rect", { class: "tdb-lumflash", x: -2000, y: -2000, width: 6000, height: 6000 }, $("tdb-fx"));
+  setTimeout(() => g.remove(), 1000);
+}
 function tdbBurst(kind, x, y, r, color, rot = 0) { // rot: graus (els que tenen direcció, com el ping del Catxalot)
   const g = el("g", { class: `tdb-burst ${kind}`, transform: `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${rot.toFixed(1)})` }, $("tdb-fx"));
   const n = (k, f) => Array.from({ length: k }, (_, i) => f(i, i / k * Math.PI * 2)).join("");
   g.style.setProperty("--r", r);
   g.innerHTML = {
     // el Processador abissal: remolí d'aigua fosca (espirals que giren cap a dins), venes de llum i un quadrat-qubit que s'enfonsa
+    // la bioluminescència: un esclat de llum (estrela de raigs i un nucli blanc) damunt de cada distracció
+    lumring: `<circle r="${r}" fill="${color}" class="bz-lz"/><circle r="${r}" fill="none" stroke="${color}" stroke-width="5" class="bz-edge"/><circle r="${r * 0.7}" fill="none" stroke="#a98bff" stroke-width="3" class="bz-edge"/>`,
+    lum: `<circle r="${r}" fill="${color}" opacity="0.35" class="bz-flash"/><g class="bz-qsq">${n(8, (i, a) => `<path d="M0 0 L${(Math.cos(a) * r).toFixed(0)} ${(Math.sin(a) * r).toFixed(0)}" stroke="${i % 2 ? "#a98bff" : "#eafdff"}" stroke-width="3" stroke-linecap="round"/>`)}</g><circle r="9" fill="#fff" class="bz-core"/>`,
     abyssLite: `<circle r="${r}" fill="#0a0620" opacity="0.45" class="bz-zone"/><circle r="${r}" fill="none" stroke="${color}" stroke-width="7" class="bz-edge"/>`,
     abyss: `<circle r="${r}" fill="#0a0620" opacity="0.55" class="bz-zone"/><circle r="${r}" fill="none" stroke="${color}" stroke-width="8" class="bz-edge"/>
       <g class="bz-swirl">${n(6, (i, a) => `<path d="M0 0 Q${(Math.cos(a) * r * 0.5).toFixed(0)} ${(Math.sin(a) * r * 0.5).toFixed(0)} ${(Math.cos(a + 1.2) * r).toFixed(0)} ${(Math.sin(a + 1.2) * r).toFixed(0)}" fill="none" stroke="${i % 2 ? "#5ff0ff" : color}" stroke-width="5" stroke-linecap="round" opacity="0.85"/>`)}</g>
@@ -1871,7 +1880,8 @@ function tdbAuraMarks(instant = false) {
       keep.add(key);
       if (layer.querySelector(`[data-roots="${key}"]`)) continue;
       const [ox, oy] = tdbS(...tdb.world.slots[o.slot]), y0 = cy + 34, y1 = oy + 34, mx = (cx + ox) / 2, my = (y0 + y1) / 2 + 22;
-      const g = el("g", { class: `tdb-auraroots tdb-myc${instant ? " grown" : ""}`, "data-roots": key }, layer);
+      const ph = TD_DEFENDERS[m.id].phase; // (a l'Abisme: blau-lila, lila i, a la 4, fils de llum cian)
+      const g = el("g", { class: `tdb-auraroots tdb-myc${ph != null ? ` ph${ph}` : ""}${instant ? " grown" : ""}`, "data-roots": key }, layer);
       g.innerHTML = `<path d="M${cx} ${y0} Q${mx} ${my} ${ox} ${y1}" pathLength="100" class="tdb-auraroot"/><path d="M${cx} ${y0} Q${mx + 14} ${my - 16} ${ox} ${y1}" pathLength="100" class="tdb-auraroot thin"/>`;
     }
   }
@@ -2144,18 +2154,19 @@ function tdbMycLink(t, e) {
     m.linkAt[t.uid] = tdb.time;
     tdbDamage(e, m.stats.dmg * L.mult * tdbAuraMult(m), m);
     const [ex, ey] = tdbS(...tdbPos(e));
-    tdbFx("ring", ex, ey - e.size * 0.2, TD_GLOW.cns, 34);
-    tdbMycThread(t, [ex, ey - e.size * 0.3]);
+    const ph = TD_DEFENDERS[m.id].phase, mc = ph == null ? TD_GLOW.cns : ph >= 4 ? "#5ff0ff" : TD_MH_PHASES[ph].bolt[0]; // (a l'Abisme, del color de la fase)
+    tdbFx("ring", ex, ey - e.size * 0.2, mc, 34);
+    tdbMycThread(t, [ex, ey - e.size * 0.3], ph);
   }
 }
 // El fil de fong del colp: de la criatura que ha pegat (on siga: el dron i l'àguila, on volen) fins a la distracció
-function tdbMycThread(t, [x1, y1]) {
+function tdbMycThread(t, [x1, y1], ph = null) {
   const layer = $("tdb-fx");
   if (!layer || !tdbFxOn()) return;
   let [x0, y0] = tdbS(...tdbTPos(t));
   if (t.alt) y0 -= tdb.portrait ? t.alt : Math.min(t.alt, Math.max(0, y0 - 90)); // els que volen: des d'on es veuen
   const mx = (x0 + x1) / 2, my = Math.max(y0, y1) + 40;
-  const g = el("path", { class: "tdb-mycthread", d: `M${x0.toFixed(1)} ${y0.toFixed(1)} Q${mx.toFixed(1)} ${my.toFixed(1)} ${x1.toFixed(1)} ${y1.toFixed(1)}`, pathLength: 100 }, layer);
+  const g = el("path", { class: `tdb-mycthread${ph != null ? ` ph${ph}` : ""}`, d: `M${x0.toFixed(1)} ${y0.toFixed(1)} Q${mx.toFixed(1)} ${my.toFixed(1)} ${x1.toFixed(1)} ${y1.toFixed(1)}`, pathLength: 100 }, layer);
   setTimeout(() => g.remove(), 600);
 }
 // Ecoducte: el pont creua el tram de camí que més li queda dins de l'abast; les que hi passen per davall paguen
@@ -2299,11 +2310,17 @@ function tdbSpecial(t, target) {
   if (s.type === "spores") { // esporada: totes les del seu abast (la Xarxa del Bosc: de l'abast de cada criatura), colpejades i frenades
     const [x, y] = tdb.world.slots[t.slot], hit = new Set();
     const spots = s.all ? Object.values(tdb.towers).map(o => [tdb.world.slots[o.slot], o.stats.range]) : [[[x, y], t.stats.range]];
+    const ph = TD_DEFENDERS[t.id].phase; // (a l'Abisme: la 3, cercles lila; la 4, bioluminescència)
+    if (s.abyss) tdbLumFlash();
     for (const [[sx, sy], r] of spots) {
-      tdbFx("ring", ...tdbS(sx, sy - 30), TD_GLOW.cns, Math.min(r, 260));
-      for (const e of tdb.enemies) if (!hit.has(e) && tdbVisible(e) && Math.hypot(...tdbPos(e).map((v, i) => v - [sx, sy][i])) <= r) { hit.add(e); tdbDamage(e, t.stats.dmg * s.mult, t, true); tdbSlow(e, s.slow, s.dur * Math.min(1.5, ab)); }
+      if (s.abyss) tdbBurst("lumring", ...tdbS(sx, sy - 30), tdbS(sx + Math.min(r, 260), sy)[0] - tdbS(sx, sy)[0], "#5ff0ff");
+      else tdbFx("ring", ...tdbS(sx, sy - 30), ph != null ? "#a98bff" : TD_GLOW.cns, Math.min(r, 260));
+      for (const e of tdb.enemies) if (!hit.has(e) && tdbVisible(e) && Math.hypot(...tdbPos(e).map((v, i) => v - [sx, sy][i])) <= r) {
+        hit.add(e); tdbDamage(e, t.stats.dmg * s.mult, t, true); tdbSlow(e, s.slow, s.dur * Math.min(1.5, ab));
+        if (s.abyss) { const [ex, ey] = tdbS(...tdbPos(e)); tdbBurst("lum", ex, ey - e.size * 0.45, 34, "#5ff0ff"); e.el?.classList.add("collapsed"); setTimeout(() => e.el?.classList.remove("collapsed"), 900); }
+      }
     }
-    tdbNumber(...tdbS(x, y - 120), s.all ? "🍄 esporada del bosc" : "🍄 esporada", TD_GLOW.cns, true);
+    tdbNumber(...tdbS(x, y - 120), s.abyss ? "✨ bioluminescència" : s.all ? "🍄 esporada del bosc" : "🍄 esporada", s.abyss ? "#5ff0ff" : ph != null ? "#a98bff" : TD_GLOW.cns, true);
     return;
   }
   if (s.type === "invert") { // A⁻¹: les del seu abast caminen cap enrere uns segons

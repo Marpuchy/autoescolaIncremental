@@ -1536,3 +1536,68 @@ Object.assign(TD_ART, {
     proj: ESPORA(0, 0), throw: { c: [58, 80] },
   },
 });
+
+// ---- Xarxa del Bosc a l'Abisme: de bolets pansits a «Tapís de les fosses» (fases 0–4). Els tres bolets es van alçant i
+// redreçant, els barrets es fan translúcids com campanes de medusa amb serrells, les làmines s'encenen de cian, la xarxa
+// de davall es fa un tapís de bacteris que brillen; les espores, cada vegada més de llum. Del gris verdós al lila
+const xbShroom = (x, y, k, o = {}) => {
+  const cap = "M-30 -36 C-30 -60 -14 -70 0 -70 C14 -70 30 -60 30 -36 Z";
+  const frills = o.frill ? `<g class="ph-tent">${[-24, -12, 0, 12, 24].map(f => tube(`M${f} -36 C${f - 3} ${-36 + o.frill * 0.4} ${f + 3} ${-36 + o.frill * 0.7} ${f} ${-36 + o.frill}`, o.frillC || AB_VIO, 1.6)).join("")}</g>` : "";
+  const gills = o.gills ? tube("M-22 -38 L-14 -44 M-10 -37 L-6 -45 M0 -36 V-46 M10 -37 L6 -45 M22 -38 L14 -44", o.gills, 1.4) : "";
+  return `<g transform="translate(${x} ${y - (o.lift || 0)}) scale(${k})"><g transform="rotate(${o.rot || 0} 0 -36)">
+    ${o.noStem ? "" : tube("M-6 0 Q-8 -20 -4 -36 H4 Q8 -20 6 0 Z", o.stem || "#f4e8ff", 3)}${frills}
+    <path d="${cap}" fill="${o.fill || "#2a1a3a"}" opacity="${o.capOp || 1}"/>${tube(cap, o.edge || GC, 3.4)}${gills}
+    ${[[-14, -52], [2, -60], [14, -48]].map(([a, b]) => `<circle cx="${a}" cy="${b}" r="3.2" fill="${o.dots || "#f4e8ff"}" opacity="0.85"/>`).join("")}</g></g>`;
+};
+const xbNet = (c, op = 0.85, cls = "myc-net") => `<g class="${cls}">${tube("M60 102 Q40 108 22 102 M60 102 Q80 110 98 102 M34 104 Q30 112 18 114 M86 105 Q92 112 104 114 M60 102 Q60 110 60 116", c, 1.6, `opacity="${op}"`)}</g>`;
+const xbMat = (n, cA, cB) => `<g class="ph-plank">${Array.from({ length: n }, (_, i) => { const a = i / n * Math.PI * 2, r = 22 + (i % 3) * 8;
+  return `<circle cx="${(60 + Math.cos(a) * r * 1.5).toFixed(1)}" cy="${(108 + Math.sin(a) * r * 0.3).toFixed(1)}" r="${(1.4 + (i % 2)).toFixed(1)}" fill="${i % 2 ? cA : cB}" style="animation-delay:-${(i * 0.3).toFixed(1)}s"/>`; }).join("")}</g>`;
+const xbSpore = (c, core = "#e6eeea", r = 4, glow = 9) => (x, y) => `<g><circle cx="${x}" cy="${y}" r="${glow}" fill="${c}" opacity="0.22"/><circle cx="${x}" cy="${y}" r="${r}" fill="${core}" stroke="${c}" stroke-width="1.8"/>
+  <circle cx="${x - 5}" cy="${y - 4}" r="1.4" fill="${core}"/><circle cx="${x + 5}" cy="${y + 3}" r="1.2" fill="${core}"/></g>`;
+const xbS0 = xbSpore(AB_GREY, "#cfdcd6", 3.4, 7), xbS1 = xbSpore("#8fb4d0", "#e8f2f8"), xbS2 = xbSpore("#8f9cf0", "#eef0ff"), xbS3 = xbSpore(AB_VIO, "#f2eeff", 4.4, 11);
+const xbS4 = (x, y) => `<g><circle cx="${x}" cy="${y}" r="15" fill="${AB_VIO}" opacity="0.2" class="ph-lureglow"/><circle cx="${x}" cy="${y}" r="9" fill="${AB_CYAN}" opacity="0.3"/>
+  <circle cx="${x}" cy="${y}" r="5" fill="#f2fdff" stroke="${AB_CYAN}" stroke-width="1.8"/>${[0, 1, 2, 3].map(i => `<circle cx="${(x + Math.cos(i * 1.57 + 0.4) * 9).toFixed(1)}" cy="${(y + Math.sin(i * 1.57 + 0.4) * 9).toFixed(1)}" r="1.3" fill="#fff"/>`).join("")}</g>`;
+TD_MH_FORMS.xarxa = [
+  // 0 · Per adaptar: els bolets pansits i ajupits (els barrets caiguts), grisos, la xarxa trencada i apagada
+  { cls: "ph0", svg: `${runeBase(AB_GREY)}<g class="b">${tube("M60 102 Q40 108 30 104 M76 106 Q92 112 104 114", "#5f6f68", 1.4, 'opacity="0.6"')}
+    ${xbShroom(24, 102, 0.55, { rot: -38, fill: "#161c1c", edge: AB_GREY, stem: "#9aa8a2", dots: "#6f7f78" })}
+    ${xbShroom(96, 102, 0.58, { rot: 34, fill: "#161c1c", edge: AB_GREY, stem: "#9aa8a2", dots: "#6f7f78" })}
+    ${xbShroom(60, 100, 0.95, { rot: 16, fill: "#161c1c", edge: "#a0b2aa", stem: "#b4c2bc", dots: "#7d8a86" })}</g>
+    <g class="al">${xbS0(16, 60)}</g>`, proj: xbS0(0, 0), throw: { l: [16, 60] } },
+  // 1 · Adaptant-se: es redrecen un poc; algues i percebes al peu, gotes de llum que tornen a la xarxa, bombolles
+  { cls: "ph1", svg: `${runeBase("#8aa8b4")}${abKelp(14, 26, "#4f9a88", 0.6)}<g class="b">${xbNet("#8fb4d0", 0.5)}
+    ${xbShroom(24, 102, 0.55, { rot: -20, fill: "#16202a", edge: "#93b4c8", dots: "#b0c8e8" })}
+    ${xbShroom(96, 102, 0.58, { rot: 18, fill: "#16202a", edge: "#93b4c8", dots: "#b0c8e8" })}
+    ${xbShroom(60, 100, 0.95, { rot: 6, fill: "#16202a", edge: "#a8c4d8", dots: "#c8d8ff" })}
+    ${abBarnacle(46, 100)}${abBarnacle(76, 101, 2.6)}${core(60, 84, "#9ab0ff", 2)}</g>${abBubbles("#c8d8ff")}
+    <g class="al">${xbS1(14, 50)}</g>`, proj: xbS1(0, 0), throw: { l: [14, 50] } },
+  // 2 · Despertada: drets i un poc alçats; barrets blau-lila, serrells curts davall, la xarxa torna a brillar (torna l'enllaç)
+  { cls: "ph2", svg: `${runeBase("#8f9cf0")}<g class="b">${xbNet("#8f9cf0", 0.9)}
+    ${xbShroom(24, 102, 0.55, { lift: 2, fill: "#1a1a3a", edge: "#8fa0f0", frill: 8, frillC: "#7f8cf0", dots: "#c8d0ff" })}
+    ${xbShroom(96, 102, 0.58, { lift: 2, fill: "#1a1a3a", edge: "#8fa0f0", frill: 8, frillC: "#7f8cf0", dots: "#c8d0ff" })}
+    ${xbShroom(60, 100, 0.95, { lift: 3, fill: "#1a1a3a", edge: "#9aa8ff", frill: 10, frillC: "#8f9cf0", dots: "#e0e4ff" })}
+    ${core(60, 84, "#9a8cff", 2.3)}</g>${xbMat(8, "#8f9cf0", "#c8d0ff")}
+    <g class="al">${xbS2(14, 46)}</g><g class="ar">${xbS2(106, 46)}</g>`, proj: xbS2(0, 0), throw: { l: [14, 46], r: [106, 46] } },
+  // 3 · Potenciada: els barrets ja són campanes lila translúcides amb les làmines cian enceses i serrells llargs; el tapís
+  // de llum s'estén per la base i comença el remolí
+  { cls: "ph3", svg: `<g class="ph-vortex"><ellipse cx="60" cy="108" rx="38" ry="8" fill="#140c30" opacity="0.5"/>
+      <ellipse cx="60" cy="108" rx="38" ry="8" fill="none" stroke="#9a8cff" stroke-width="1.6" stroke-dasharray="10 6" class="ph-vd"/></g>
+    <g class="b">${xbNet(AB_VIO, 0.95, "myc-net ph-veins")}
+    ${xbShroom(24, 102, 0.55, { lift: 5, fill: "#2a1a5a", capOp: 0.75, edge: "#a090ff", gills: AB_CYAN, frill: 14, stem: "#c8c0ff", dots: AB_CYAN })}
+    ${xbShroom(96, 102, 0.58, { lift: 5, fill: "#2a1a5a", capOp: 0.75, edge: "#a090ff", gills: AB_CYAN, frill: 14, stem: "#c8c0ff", dots: AB_CYAN })}
+    ${xbShroom(60, 100, 0.95, { lift: 6, fill: "#2a1a5a", capOp: 0.75, edge: "#b0a0ff", gills: AB_CYAN, frill: 16, stem: "#d8d0ff", dots: "#e8fdff" })}
+    ${core(60, 84, "#c58cff", 2.4)}</g>${xbMat(14, AB_VIO, AB_CYAN)}
+    <g class="al">${xbS3(14, 44)}</g><g class="ar">${xbS3(106, 44)}</g>`, proj: xbS3(0, 0), throw: { l: [14, 44], r: [106, 44] } },
+  // 4 · Abissal, Tapís de les fosses: tres campanes de llum que suren (sense peu, només serrells llargs que onegen), amb
+  // les làmines cian; davall, el tapís de bacteris en un anell que batega, i la xarxa feta fils de llum cian i lila
+  { cls: "ph4", svg: `<g class="ph-vortex"><ellipse cx="60" cy="108" rx="44" ry="10" fill="#1a0e3a" opacity="0.6"/>
+      <ellipse cx="60" cy="108" rx="44" ry="10" fill="none" stroke="${AB_VIO}" stroke-width="1.8" stroke-dasharray="10 6" class="ph-vd"/>
+      <ellipse cx="60" cy="108" rx="30" ry="6.4" fill="none" stroke="${AB_CYAN}" stroke-width="1.2" stroke-dasharray="4 4" opacity="0.8" class="ph-vd r"/></g>
+    <g class="b">${xbNet(AB_CYAN, 1, "myc-net ph-veins")}${tube("M22 102 Q40 96 60 102 Q80 96 98 102", AB_VIO, 1.4, 'opacity="0.8"')}
+    <g class="ph-float">${xbShroom(24, 96, 0.55, { lift: 10, noStem: true, fill: "#2a1a5a", capOp: 0.6, edge: AB_VIO, gills: AB_CYAN, frill: 30, frillC: AB_VIO, dots: AB_CYAN })}</g>
+    <g class="ph-float" style="animation-delay:-1.1s">${xbShroom(96, 96, 0.58, { lift: 10, noStem: true, fill: "#2a1a5a", capOp: 0.6, edge: AB_VIO, gills: AB_CYAN, frill: 30, frillC: AB_VIO, dots: AB_CYAN })}</g>
+    <g class="ph-float" style="animation-delay:-0.5s">${xbShroom(60, 94, 0.95, { lift: 12, noStem: true, fill: "#2a1a5a", capOp: 0.6, edge: "#c0a8ff", gills: AB_CYAN, frill: 34, frillC: "#8a6cff", dots: "#eafdff" })}</g>
+    ${core(60, 70, AB_CYAN, 2.6)}</g>${xbMat(20, AB_VIO, AB_CYAN)}
+    <g class="ph-motes">${[[14, 80], [106, 74], [34, 30], [88, 24], [60, 14]].map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="1.8" fill="${i % 2 ? AB_VIO : AB_CYAN}" style="animation-delay:-${i * 0.6}s"/>`).join("")}</g>
+    <g class="al">${xbS4(12, 40)}</g><g class="ar">${xbS4(108, 40)}</g>`, proj: xbS4(0, 0), throw: { l: [12, 40], r: [108, 40] } },
+];
