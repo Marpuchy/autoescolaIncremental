@@ -166,6 +166,9 @@ Cada món porta un enemic nou temàtic i un cap amb nom amb habilitat pròpia (a
   Codi Spaghetti → **Codi Sifonòfor** (`spForm`: els fideus es fan cadenes de campanetes de medusa amb flotador; el2
   `ombra`; la 3, GOTO lila amb un poc de mal; la 4, **GOTO de fosa**: les 3 més avançades i mal ×1,2).
   **Fetes les 12 Matrícules.**
+  **Sorpresa:** la forma abissal no es mostra abans d'hora. A la tria de la Terra, cada Matrícula es veu amb la fase 3
+  (`tdFormSvg(id, 3)`: «així serà quan s'haja adaptat»), i al grimori la fase 3 es presenta com l'última (sense número
+  ni «següent fase»). Només el triador de proves deixa veure la 4.
 - **Proves** (no `cloudProd()`): al grimori de l'Abisme surten totes les Matrícules de la sala base; a la fitxa hi ha un
   triador de fase 0–4 (`tdA2TestLvl`, només en memòria) i «Endur-me-la» per canviar la que t'has endut.
   (`t.wounded`), dessaturada. Sense criatures de l'Abisme encara: és l'única que es pot posar.

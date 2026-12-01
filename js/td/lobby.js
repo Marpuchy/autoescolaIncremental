@@ -624,8 +624,9 @@ function tdIndexPages(tab, list) {
 function tdWoundHtml(id, r) {
   if (r.wound == null) return "";
   const p = r.wound, carry = tdA2Carry(tdBase(tdRoom)) === id, ph = TD_MH_PHASES[p], next = TD_MH_PHASES[p + 1];
-  const what = ["tir normal, sense habilitat", "tir normal, sense habilitat", "habilitat, sense especial", "habilitat i especial", "forma final, amb segon element"][p];
-  const state = `<p class="tdbook-text" style="color:${ph.color}"><strong>Fase ${p} · ${ph.name}</strong>: ${Math.round(ph.mult * 100)} % del mal, ${what}.${next ? ` Següent fase en superar el món ${next.worlds} de l'Abisme.` : ""}</p>`;
+  // (la fase abissal és una sorpresa: fins que arriba, la 3 es mostra com si fora l'última)
+  const what = ["tir normal, sense habilitat", "tir normal, sense habilitat", "habilitat, sense especial", "habilitat i especial: ja està adaptada", "forma final, fusionada amb l'Abisme, amb segon element"][p];
+  const state = `<p class="tdbook-text" style="color:${ph.color}"><strong>${p >= 3 ? "" : `Fase ${p} · `}${ph.name}</strong>: ${Math.round(ph.mult * 100)} % del mal, ${what}.${next && p < 3 ? ` Següent fase en superar el món ${next.worlds} de l'Abisme.` : ""}</p>`;
   const test = cloudProd() ? "" : `<div class="tdbook-wtest"><span class="muted">🧪 Proves · fase:</span>${TD_MH_PHASES.map((f, n) => `<button class="tdbook-filter${p === n ? " on" : ""}" data-wlvl="${n}" title="${f.name}" style="--fc:${f.color}">${n}</button>`).join("")}
       ${carry ? `<span class="muted">· és la que t'has endut</span>` : `<button class="tdbook-filter" data-wcarry="${id}">Endur-me-la</button>`}</div>`;
   return state + test;

@@ -1148,6 +1148,12 @@ const tdDmgText = (id, dmg) => { const d = TD_DEFENDERS[id], r = d.randDmg;
 function tdCreatureSvg(id, extraClass = "") {
   return `<svg viewBox="-6 -10 132 132" class="tdc tdc-${id} ${TD_ART[id].cls || ""} ${extraClass}" aria-hidden="true" overflow="visible">${TD_ART[id].svg}</svg>`;
 }
+// Una criatura dibuixada amb una de les seues formes de l'Abisme (TD_MH_FORMS), sense tocar TD_ART
+function tdFormSvg(id, p) {
+  const f = typeof TD_MH_FORMS !== "undefined" && TD_MH_FORMS[id]?.[p];
+  if (!f) return tdCreatureSvg(id);
+  return `<svg viewBox="-6 -10 132 132" class="tdc tdc-${id} ${f.cls || ""}" aria-hidden="true" overflow="visible">${f.svg}</svg>`;
+}
 function tdEnemySvg(id) {
   const R = typeof tdRoom !== "undefined" ? tdRoom : null, abyss = R && TD_ABYSS_ENEMY_ART[R]?.[id]; // a l'Abisme, la pell de cada sala
   const forest = !abyss && R && tdBase(R) === "forestal" && !TD_MODE_BASE[R] && typeof TD_FOREST_ENEMY_ART !== "undefined" && TD_FOREST_ENEMY_ART[id];
