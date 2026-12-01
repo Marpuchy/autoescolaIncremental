@@ -252,6 +252,19 @@ const TD_DEFENDERS = {
   estrellagraf:{ mode: "abi", subj: "dad", rar: "comu", name: "Estrella de mar graf", dmg: 2.2, rate: 0.5, range: 220, cost: 30, role: "graph", regrow: 1.4,
                  graph: { edge: 150, decay: 0.5, depth: 2, max: 6 },
                  desc: "Una estrella de mar feta de nodes i arestes. Llança alhora els cinc nodes de les puntes dels braços, cadascun a una distracció: cada colp es propaga pel graf, de la distracció tocada a les del costat (la meitat) i a les del costat d'aquestes (la quarta part)." },
+  // ---- ACTE 2, l'Abisme (Cúpula de kelp, Forestal): mode "abf"
+  posidonia:   { mode: "abf", subj: "mnt", rar: "rar", name: "Repoblació de posidònia", dmg: 7, rate: 0.6, range: 250, cost: 55, role: "seedbed", alt: true, projSpeed: 0.35, regrow: 1.2,
+                 seedbed: { radius: 55, dps: 0.7, dur: 9, max: 3, slow: 0.15 },
+                 desc: "Una mata de posidònia: fulles llargues que ixen d'un rizoma. Llança les olives de mar (els seus fruits) al camí; on cauen, en brota una mata nova que creix i fueteja tot el que hi passa per damunt (fins a 3 mates alhora)." },
+  boiatransecte:{ mode: "abf", subj: "pin", rar: "comu", name: "Boia del transecte", dmg: 6, rate: 1.2, range: 240, cost: 30, role: "transect", alt: true,
+                 transect: { mark: 0.2, len: 140, width: 34 },
+                 desc: "La boia d'on ix la cinta mètrica d'un transecte. Estén la cinta de vora a vora del camí: tota distracció que la creua queda anotada (rep un 20 % més de mal de tothom). A més, llança els flotadors de la cinta." },
+  bancpeixos:  { mode: "abf", subj: "fau", rar: "rar", name: "Banc de peixos", dmg: 11, rate: 1.0, range: 240, cost: 50, role: "crowd", alt: true, projSpeed: 0.8,
+                 crowd: { per: 0.08, max: 2.5 },
+                 desc: "Una bola de peixos que giren junts. Com més distraccions hi ha al mapa, més s'apinyen i més fort pega: +8 % per cada una (fins a +250 %). Llança els peixos de la bola." },
+  boiareserva: { mode: "abf", subj: "cns", rar: "comu", name: "Boia de reserva marina", dmg: 0, rate: 0.5, range: 240, cost: 35, role: "reserve",
+                 reserve: { radius: 95, slow: 0.3, weak: 0.18 },
+                 desc: "La boia groga amb la creu que marca una reserva marina. Delimita un tros de camí (dins del seu abast) on no es pot pescar ni córrer: les distraccions hi van un 30 % més lentes i reben un 18 % més de mal." },
 };
 // Com s'aconseguixen les de Matrícula d'Honor: a l'onada 100 del món (world) es guanya la recepta o la pedra
 const TD_FORGE = {
@@ -381,6 +394,7 @@ const TD_DEFENDER_ELEMENT = {
   veritat: "electric", grans: "buit", quantif: "arca", montecarlo: "arca",
   gla: "fisic", micorriza: "natura", ecoducte: "fisic", microreserva: "natura",
   hipocamp: "buit", coralgit: "arca", tremolosa: "electric", estrellagraf: "arca",
+  posidonia: "natura", boiatransecte: "fisic", bancpeixos: "natura", boiareserva: "buit",
 };
 // Les Matrícules d'Honor tenen dos elements: cada colp fa la meitat del dany amb cadascun
 const TD_DEFENDER_ELEMENT2 = { dron: "electric", pimare: "arca", quantic: "buit", spaghetti: "foc", turing: "arca", os: "natura", matriu: "arca", xarxa: "arca", vm: "arca", aguila: "natura", sumatori: "arca", brigada: "natura" };

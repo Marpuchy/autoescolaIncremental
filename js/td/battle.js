@@ -130,6 +130,7 @@ function tdbPut(slot, id, up = 0, spent = 0) { // una criatura, sense pagar-la n
   tdbDrawTower(t);
   if (TD_DEFENDERS[id].role === "line") tdbPlaceLine(t);
   if (TD_DEFENDERS[id].role === "bridge") tdbPlaceBridge(t);
+  tdbPlaceMarine(t);
   tdbAuraMarks(true);
 }
 // L'onada s'ha perdut: el saber es queda, i es torna a fer tal com havia començat
@@ -814,6 +815,7 @@ function tdbPlace(slot, id) {
   tdbAuraMarks();
   if (TD_DEFENDERS[id].role === "line") tdbPlaceLine(t);
   if (TD_DEFENDERS[id].role === "bridge") tdbPlaceBridge(t);
+  tdbPlaceMarine(t);
   return true;
 }
 // Les criatures ja posades es posen al dia quan canvia alguna cosa de fora (nivell, estrelles, artefactes): es crida en guardar
@@ -860,6 +862,7 @@ function tdbSell(t) {
   delete tdb.towers[t.slot];
   if (t.lines) { t.lines.forEach(l => l.el?.remove()); tdb.lines = tdb.lines.filter(l => !t.lines.includes(l)); }
   t.bridge?.el?.remove();
+  tdbClearMarine(t);
   tdbAuraMarks();
 }
 
@@ -1085,7 +1088,7 @@ function tdbFire0(t) {
   const part = (TD_ART[t.id].throw || {}).c ? "c" : t.side ? "r" : "l";
   if (d.role === "pulse") { tdbPulse(t); return true; }
   if (d.pulseEvery && t.shots % d.pulseEvery === 0) tdbPulse(t); // el Pi Mare: un anell del tronc, a més de la pinya
-  if (d.role === "line" || d.role === "bridge") return true; // ja crema sempre / el pont ja hi és: el tir només fa l'animació
+  if (d.role === "line" || d.role === "bridge" || d.role === "reserve") return true; // (la reserva ja hi és: el tir no fa res) // ja crema sempre / el pont ja hi és: el tir només fa l'animació
   if (d.role === "ramp") { // llei dels grans nombres: com més tirs seguits a la mateixa, més fort
     t.ramp = t.rampOn === targets[0].uid || (d.sigma && t.rampOn == null) ? Math.min(d.ramp.max, (t.ramp || 0) + 1) : d.sigma ? Math.floor((t.ramp || 0) / 2) : 0;
     t.rampOn = targets[0].uid;
@@ -1232,6 +1235,15 @@ function tdbHit(p, e) {
   if (d.role === "ramp") dmg *= 1 + d.ramp.step * (p.t.convT > 0 ? d.ramp.max : p.t.ramp || 0);
   if (d.role === "tape") tdbWriteBit(e, p.part === "r" ? 1 : 0, d.tape, ab);
   if (p.sprout) tdbZone(p.t, "sprout", tdbPos(e), { radius: 80, slow: 0.45, dur: 1.5 });
+  if (d.role === "seedbed") { // la posidònia: on cau l'oliva, en brota una mata (com a molt 3 de seues)
+    const mine = tdb.zones.filter(z => z.t === p.t && z.type === "posidonia");
+    if (mine.length >= d.seedbed.max) { mine[0].life = 0; mine[0].el.remove(); }
+    tdbZone(p.t, "posidonia", tdbPos(e), d.seedbed);
+  }
+  if (d.role === "crowd") { // el Banc de peixos: com més distraccions al mapa, més fort
+    const n = tdb.enemies.filter(o => o.hp > 0).length; dmg *= 1 + Math.min(d.crowd.max, d.crowd.per * n);
+    if (n >= 10) big = true;
+  }
   if (d.role === "flora") tdbFlower(p.t, tdbPos(e));
   tdbMycLink(p.t, e);
   if (d.role === "crit" && Math.random() < d.crit) { dmg *= 2; color = "#ff8a1f"; big = true; }
@@ -1693,11 +1705,37 @@ function tdbFireSpots(slot, range) {
 // Quan el camí canvia (el mapa s'amplia), el Contrafoc torna a posar les línies
 function tdbRelines() {
   for (const t of Object.values(tdb.towers)) if (TD_DEFENDERS[t.id].role === "bridge") { t.bridge?.el?.remove(); tdbPlaceBridge(t); }
+  for (const t of Object.values(tdb.towers)) if (t.zone || t.tape) { tdbClearMarine(t); tdbPlaceMarine(t); }
   for (const t of Object.values(tdb.towers)) if (TD_DEFENDERS[t.id].role === "line") {
     (t.lines || []).forEach(l => l.el?.remove());
     tdb.lines = tdb.lines.filter(l => !t.lines?.includes(l));
     tdbPlaceLine(t);
   }
+}
+// ---- Cúpula de kelp (acte 2): la reserva marina i el transecte es posen al tram de camí més pròxim dins de l'abast
+// (el primer creuament dels braços, com el Contrafoc)
+function tdbPlaceMarine(t) {
+  const d = TD_DEFENDERS[t.id];
+  if (d.role !== "reserve" && d.role !== "transect") return;
+  const s = tdbFireSpots(t.slot, t.stats.range)[0];
+  if (!s) return;
+  if (d.role === "reserve") { tdbZone(t, "reserve", [s.x, s.y], { ...d.reserve, dur: Infinity }); t.zone = tdb.zones.at(-1); return; }
+  // el transecte: una cinta mètrica groga, de vora a vora del camí, amb un flotador a cada punta
+  const T = d.transect, [sx, sy] = tdbS(s.x, s.y), a = s.ang * 180 / Math.PI + (tdb.portrait ? 90 : 0);
+  t.tape = { x: s.x, y: s.y, ang: s.ang, len: T.len, half: T.width / 2 };
+  t.tape.el = el("g", { class: "tdb-tape", transform: `translate(${sx.toFixed(1)} ${sy.toFixed(1)}) rotate(${a.toFixed(1)})` }, $("tdb-lines"));
+  t.tape.el.innerHTML = `<path d="M${-T.len / 2} 0 H${T.len / 2}" stroke="#2a2016" stroke-width="9" opacity="0.5"/><path d="M${-T.len / 2} 0 H${T.len / 2}" stroke="#f5d04a" stroke-width="6"/>
+    ${Array.from({ length: Math.floor(T.len / 14) }, (_, i) => `<path d="M${-T.len / 2 + 7 + i * 14} -3 V${i % 2 ? 0 : 3}" stroke="#2a2016" stroke-width="1.6"/>`).join("")}
+    ${[-1, 1].map(k => `<ellipse cx="${k * T.len / 2}" rx="9" ry="7" fill="#ff7a2a" stroke="#ffc23f" stroke-width="2"/>`).join("")}`;
+}
+function tdbClearMarine(t) {
+  if (t.zone) { t.zone.life = 0; t.zone.el.remove(); t.zone = null; }
+  t.tape?.el?.remove(); t.tape = null;
+}
+// el transecte anota (marca) tota distracció que creua la cinta
+function tdbTapes() {
+  for (const t of Object.values(tdb.towers)) if (t.tape) for (const e of tdb.enemies)
+    if (e.hp > 0 && !e.mark && tdbLineDist(t.tape, ...tdbPos(e)) <= t.tape.half) tdbMark(e, TD_DEFENDERS[t.id].transect.mark * Math.min(1.5, t.stats.ability));
 }
 function tdbPlaceLine(t) {
   const L = TD_DEFENDERS.contrafoc.line;
@@ -1766,10 +1804,14 @@ function tdbBand(e, color) {
 // Zones a terra (capa de baix): el plançó que naix on arrela la sàmara i el toll de mel del rusc. Frenen el que hi passa.
 function tdbZone(t, type, [x, y], params = null) {
   const S = params || TD_DEFENDERS[t.id].special, k = Math.min(1.5, t.stats.ability), r = S.radius * k;
-  const z = { type, x, y, r, slow: S.slow, life: S.dur * k, max: S.dur * k };
+  const z = { type, t, x, y, r, slow: S.slow, life: S.dur * k, max: S.dur * k };
   const [sx, sy] = tdbS(x, y), rs = tdbS(x + r, y)[0] - sx;
   z.el = el("g", { class: `tdb-zone ${type}`, transform: `translate(${sx.toFixed(1)} ${sy.toFixed(1)})` }, $("tdb-lines"));
-  z.el.innerHTML = type === "honey"
+  z.el.innerHTML = type === "posidonia" // una mata de posidònia que brota i creix on ha caigut l'oliva
+    ? `<ellipse rx="${rs}" ry="${rs * 0.42}" fill="#3a6a2a" opacity="0.18"/><g class="tdb-posi">${[-14, -7, 0, 7, 14].map((dx, i) => `<path d="M${dx * 0.5} 2 C${dx} -14 ${dx * 1.4} -26 ${dx * 1.9} -${34 + (i % 2) * 10}" stroke="${["#4fa35a", "#6ac25a", "#8fd45a"][i % 3]}" stroke-width="5" fill="none" stroke-linecap="round"/>`).join("")}<ellipse cy="3" rx="12" ry="4" fill="#5a3a1a"/></g>`
+    : type === "reserve" // el tros de reserva marina: la corda amb flotadors grocs que el delimita
+    ? `<ellipse rx="${rs}" ry="${rs * 0.42}" fill="#f5d04a" opacity="0.08" stroke="#f5d04a" stroke-width="3" stroke-dasharray="4 12" stroke-linecap="round"/>${Array.from({ length: 10 }, (_, i) => { const a = i / 10 * Math.PI * 2; return `<circle cx="${(Math.cos(a) * rs).toFixed(1)}" cy="${(Math.sin(a) * rs * 0.42).toFixed(1)}" r="5" fill="#f5d04a" stroke="#a8862a" stroke-width="1.4"/>`; }).join("")}`
+    : type === "honey"
     ? `<path d="M${-rs} 0 C${-rs} ${-rs * 0.42} ${-rs * 0.3} ${-rs * 0.5} 0 ${-rs * 0.44} C${rs * 0.5} ${-rs * 0.52} ${rs} ${-rs * 0.36} ${rs * 0.96} 0 C${rs} ${rs * 0.4} ${rs * 0.3} ${rs * 0.46} 0 ${rs * 0.4} C${-rs * 0.5} ${rs * 0.5} ${-rs} ${rs * 0.36} ${-rs} 0 Z" fill="#e8a020" opacity="0.7" stroke="#ffd04a" stroke-width="3"/>
        <ellipse cx="${-rs * 0.3}" cy="${-rs * 0.14}" rx="${rs * 0.26}" ry="${rs * 0.08}" fill="#fff3c0" opacity="0.7"/><circle cx="${rs * 0.4}" cy="${rs * 0.1}" r="${rs * 0.07}" fill="#fff3c0" opacity="0.6"/>`
     : `<ellipse rx="${rs}" ry="${rs * 0.42}" fill="${TD_GLOW.mnt}" opacity="0.13" stroke="${TD_GLOW.mnt}" stroke-width="2" stroke-dasharray="6 8"/>
@@ -1814,6 +1856,8 @@ function tdbZones(dt) {
     if (z.boostT > 0 && (z.boostT -= dt) <= 0) z.el.classList.remove("bloom");
     for (const e of tdb.enemies) if (tdbVisible(e) && Math.hypot(...tdbPos(e).map((v, i) => v - [z.x, z.y][i])) <= z.r) {
       tdbSlow(e, z.slow, 0.25);
+      if (z.type === "posidonia") tdbDamage(e, z.t.stats.dmg * TD_DEFENDERS[z.t.id].seedbed.dps * dt, z.t, false, dt); // la mata fueteja
+      if (z.type === "reserve") { const R = TD_DEFENDERS[z.t.id].reserve; e.vuln = Math.max(e.vuln, R.weak); e.vulnT = Math.max(e.vulnT, 0.3); }
       if (z.type === "flower") tdbDamage(e, z.t.stats.dmg * TD_DEFENDERS.microreserva.flora.dps * (z.boostT > 0 ? TD_DEFENDERS.microreserva.special.mult : 1) * dt, z.t, false, dt); // la flor fa mal al que passa
     }
     z.el.setAttribute("opacity", Math.min(1, z.life / 0.6).toFixed(2)); // s'apaga al final
@@ -2347,6 +2391,7 @@ function tdbUpdate(dt) {
   if (tdb.waves?.length) tdbWaves(dt);
   if (tdb.zones?.length) tdbZones(dt);
   if (tdb.fronts?.length) tdbFronts(dt);
+  tdbTapes();
   if (tdb.oils?.length) { for (const o of tdb.oils) o.t -= dt; tdb.oils = tdb.oils.filter(o => o.t > 0); }
   // enemics
   for (const e of tdb.enemies) {
@@ -2439,6 +2484,7 @@ function tdbUpdate(dt) {
     if (TD_DEFENDERS[t.id].role === "capacitor") { tdbCapacitor(t, dt); continue; } // no dispara: es carrega
     if (TD_DEFENDERS[t.id].role === "walker") { tdbWalker(t, dt); continue; } // l'ós: ix a córrer pel camí
     if (TD_DEFENDERS[t.id].role === "integral") tdbIntegrate(t, dt);
+    if (TD_DEFENDERS[t.id].role === "crowd") t.svg?.style.setProperty("--crowd", Math.min(1, tdb.enemies.length / 25).toFixed(2));
     t.cd -= dt;
     if (t.cd <= 0 && tdbFire(t)) t.cd = 1 / t.stats.rate;
     else if (t.cd < 0) t.cd = 0;
@@ -2774,7 +2820,7 @@ function tdbRender() {
     const ang = p.dir ? Math.atan2(p.dir[1], p.dir[0]) : p.ang || 0;
     const rot = (ang * 180 / Math.PI + (tdb.portrait ? 90 : 0)) || 0;
     // les peces simètriques (+, punts, ×) no giren; les fletxes i llances, sí
-    const turn = ["vector", "ifelse", "determinant", "compilador", "bruixola", "aguila"].includes(p.t.id) ? rot : 0;
+    const turn = ["vector", "ifelse", "determinant", "compilador", "bruixola", "aguila", "bancpeixos"].includes(p.t.id) ? rot : 0;
     p.el.setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${turn.toFixed(0)}) scale(${p.scale})`);
   }
   for (const t of Object.values(tdb.towers)) {

@@ -105,6 +105,46 @@ const TD_ART = {
         <g class="al">${P.map((p, k) => `<g class="n${k}">${node(p)}</g>`).join("")}</g>${sparks(C)}`,
       proj: `<circle r="10" fill="${C}" opacity="0.2"/><circle r="6" fill="#1a1608" stroke="${C}" stroke-width="2.6"/><circle r="2.2" fill="#fff"/>`, throw: { l: [60, 64] },
     }; })(),
+  // ---------------------------------------------------------------- ACTE 2: L'ABISME (Cúpula de kelp)
+  // Repoblació de posidònia: una mata de fulles llargues de cinta que ixen del rizoma (amb les beines brunes de baix).
+  // Dalt de tot, dues olives de mar (els fruits verds): les peces que llança.
+  posidonia: {
+    svg: `${runeBase(GM)}<g class="b"><path d="M38 100 Q60 92 82 100 Q60 106 38 100 Z" fill="#5a3a1a" stroke="${GB}" stroke-width="2"/>
+        ${[[-16, -4, 70], [-8, -2, 82], [0, 0, 90], [8, 2, 80], [16, 4, 66]].map(([dx, c, h]) => tube(`M${60 + dx * 0.6} 98 C${60 + dx} ${98 - h * 0.4} ${60 + dx + c * 3} ${98 - h * 0.7} ${60 + dx * 1.3 + c * 4} ${98 - h}`, GM, 4.4)).join("")}
+        ${tube("M52 98 L50 86 M60 98 V84 M68 98 L70 86", GB, 3)}</g>
+      <g class="al"><ellipse cx="44" cy="26" rx="5" ry="7" fill="#9fd45a" stroke="#3a6a2a" stroke-width="1.6"/><path d="M44 19 v-3" stroke="#3a6a2a" stroke-width="1.6"/></g>
+      <g class="ar"><ellipse cx="80" cy="30" rx="5" ry="7" fill="#9fd45a" stroke="#3a6a2a" stroke-width="1.6"/><path d="M80 23 v-3" stroke="#3a6a2a" stroke-width="1.6"/></g>${sparks(GM)}`,
+    proj: `<ellipse rx="5" ry="7" fill="#9fd45a" stroke="#3a6a2a" stroke-width="1.6"/>`, throw: { l: [44, 26], r: [80, 30] },
+  },
+  // Boia del transecte: una boia taronja de mostreig damunt del rodet de la cinta mètrica (groga, amb les marques), i
+  // la cinta que en penja. Als costats, dos flotadors de la cinta: les peces que llança.
+  boiatransecte: {
+    svg: `${runeBase(GN)}<g class="b"><circle cx="60" cy="78" r="18" fill="#2a2016" stroke="${GN}" stroke-width="3"/><circle cx="60" cy="78" r="6" fill="${GN}"/>
+        ${[0, 1, 2, 3, 4, 5].map(i => { const a = i / 6 * Math.PI * 2; return `<path d="M${(60 + Math.cos(a) * 9).toFixed(1)} ${(78 + Math.sin(a) * 9).toFixed(1)} L${(60 + Math.cos(a) * 16).toFixed(1)} ${(78 + Math.sin(a) * 16).toFixed(1)}" stroke="${GN}" stroke-width="1.6"/>`; }).join("")}
+        <path d="M60 60 C46 60 42 38 60 30 C78 38 74 60 60 60 Z" fill="#ff7a2a" stroke="#ffc23f" stroke-width="2.4"/><path d="M48 48 H72" stroke="#fff" stroke-width="4"/>
+        ${tube("M60 30 V20", GN, 2.4)}<circle cx="60" cy="18" r="3" fill="#ffc23f"/>
+        <path d="M78 80 Q92 86 100 98" stroke="#f5d04a" stroke-width="4" fill="none"/>${[0, 1, 2].map(i => `<path d="M${84 + i * 6} ${84 + i * 5} l3 -3" stroke="#2a2016" stroke-width="1.4"/>`).join("")}</g>
+      <g class="al"><ellipse cx="30" cy="66" rx="7" ry="5" fill="#ff7a2a" stroke="#ffc23f" stroke-width="2"/></g>
+      <g class="ar"><ellipse cx="96" cy="62" rx="7" ry="5" fill="#ff7a2a" stroke="#ffc23f" stroke-width="2"/></g>${sparks(GN)}`,
+    proj: `<ellipse rx="7" ry="5" fill="#ff7a2a" stroke="#ffc23f" stroke-width="2"/>`, throw: { l: [30, 66], r: [96, 62] },
+  },
+  // Banc de peixos: una bola de peixos que giren junts (la bola s'infla amb --crowd). Dos peixos de fora: les peces.
+  bancpeixos: {
+    svg: `${runeBase(GF)}<g class="b"><g class="crowd">${Array.from({ length: 10 }, (_, i) => { const a = i / 10 * Math.PI * 2, r = i % 2 ? 22 : 13, x = 60 + Math.cos(a) * r, y = 62 + Math.sin(a) * r * 0.8, rot = a * 180 / Math.PI + 90;
+        return `<path transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${rot.toFixed(0)})" d="M-7 0 Q0 -4 7 0 Q0 4 -7 0 Z M-7 0 l-4 -3 v6 Z" fill="${GF}" stroke="#fff" stroke-width="0.6" opacity="0.9"/>`; }).join("")}</g></g>
+      <g class="al"><path transform="translate(30 40)" d="M-8 0 Q0 -5 8 0 Q0 5 -8 0 Z M-8 0 l-5 -4 v8 Z" fill="${GF}" stroke="#fff" stroke-width="0.8"/></g>
+      <g class="ar"><path transform="translate(92 44)" d="M-8 0 Q0 -5 8 0 Q0 5 -8 0 Z M-8 0 l-5 -4 v8 Z" fill="${GF}" stroke="#fff" stroke-width="0.8"/></g>${sparks(GF)}`,
+    proj: `<path d="M-8 0 Q0 -5 8 0 Q0 5 -8 0 Z M-8 0 l-5 -4 v8 Z" fill="${GF}" stroke="#fff" stroke-width="0.8"/>`, throw: { l: [30, 40], r: [92, 44] },
+  },
+  // Boia de reserva marina: la boia groga de marca especial (forma de pal, amb la creu groga dalt), dins d'un anell de
+  // corda amb flotadors (el límit de la reserva). No llança res: delimita.
+  boiareserva: {
+    svg: `${runeBase(TD_GLOW.cns)}<g class="b"><ellipse cx="60" cy="98" rx="38" ry="10" fill="none" stroke="#f5d04a" stroke-width="2" stroke-dasharray="5 6"/>
+        ${[-30, -10, 10, 30].map(x => `<circle cx="${60 + x}" cy="${98 + (Math.abs(x) > 20 ? -3 : 7)}" r="3" fill="#f5d04a"/>`).join("")}
+        <path d="M48 96 L52 50 H68 L72 96 Z" fill="#f5d04a" stroke="#a8862a" stroke-width="2"/><path d="M52 66 H68 M51 80 H69" stroke="#a8862a" stroke-width="2"/>
+        ${tube("M60 50 V34", TD_GLOW.cns, 2.4)}${tube("M52 26 L68 42 M68 26 L52 42", "#f5d04a", 4)}</g>${sparks(TD_GLOW.cns)}`,
+    proj: "", throw: { c: [60, 40] },
+  },
   // Coral git: un corall que creix com un graf de git. El tronc amb els commits (nodes), una branca a cada costat que
   // ix d'un commit, i la de la dreta torna a ajuntar-se (merge). Les puntes de les branques són els commits que llança.
   // Pòlips menuts al llarg de les branques (el toc de corall).

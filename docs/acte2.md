@@ -158,6 +158,17 @@ t'has endut hi surt ferida. Els punts d'estrella són els de la sala base (`tdBa
 - **Estrella de mar graf** (`estrellagraf`, dad, comú, arcà): nodes i arestes; llança alhora els 5 nodes de les puntes (`.n0`–`.n4`, cadascun a una distracció). `graph`
   (`tdbGraph`): el colp es propaga per amplada a les distraccions a menys de 150 (×0,5 i després ×0,25, fins a 6). Bot 110 %.
 
+Cúpula de kelp (`abf`):
+- **Repoblació de posidònia** (`posidonia`, mnt, rar, natura): llança olives de mar; on cauen brota una mata (zona
+  `posidonia`, fins a 3 per criatura) que fueteja el que hi passa. Bot 119 % (de zona: inflat).
+- **Boia del transecte** (`boiatransecte`, pin, comú, físic): estén una cinta mètrica a través del camí (`tdbPlaceMarine`,
+  el primer creuament com el Contrafoc); qui la creua queda marcat (+20 % de mal de tots, `tdbTapes` → `tdbMark`). Tira
+  flotadors. Bot 52 % + la marca.
+- **Banc de peixos** (`bancpeixos`, fau, rar, natura): +8 % de mal per distracció viva al mapa (fins a +250 %); la bola
+  gira i s'infla (`--crowd`). Bot 63 % amb 14 (puja a les onades plenes).
+- **Boia de reserva marina** (`boiareserva`, cns, comú, buit): no tira. Zona fixa al camí (`reserve`): −30 % de velocitat
+  i +18 % de mal rebut (`e.vuln`). Suport.
+
 ## Vestíbul de l'Abisme
 «Baixar a l'Abisme» porta al vestíbul (`TD_ABYSS_HALL_ART`, es pinta amb el codi de la nau: `tdShipGo("abisme")`). Des
 d'ací es viatja: porta morada → Estació del Silenci (`sala:abi`), porta verda → Cúpula de kelp (`sala:abf`), ascensor →

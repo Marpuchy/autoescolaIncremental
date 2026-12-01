@@ -1781,3 +1781,9 @@ body.tdb-away .tdb-slide, body.tdb-away .tdb-wind, body.tdb-away .tdb-grass { an
 .tdb-graph { animation: tdb-graph 0.5s ease-out forwards; }
 @keyframes tdb-graph { to { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .tdb-ampflow { animation: none; } }
+/* Cúpula de kelp: la mata de posidònia brota i creix; el banc de peixos gira i s'infla amb les distraccions */
+.tdb-posi { transform-box: fill-box; transform-origin: 50% 100%; animation: tdb-posi 1.2s ease-out, tdb-posi-sway 3s ease-in-out 1.2s infinite alternate; }
+@keyframes tdb-posi { from { transform: scaleY(0.1); } }
+@keyframes tdb-posi-sway { from { transform: rotate(-4deg); } to { transform: rotate(4deg); } }
+.tdc-bancpeixos .crowd { transform-box: view-box; transform-origin: 60px 62px; animation: ab-spin 6s linear infinite; scale: calc(0.85 + var(--crowd, 0) * 0.35); transition: scale 0.6s; }
+@media (prefers-reduced-motion: reduce) { .tdb-posi, .tdc-bancpeixos .crowd { animation: none; } }
