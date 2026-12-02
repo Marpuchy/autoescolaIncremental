@@ -2424,3 +2424,20 @@ body.tdb-away .tdb-slide, body.tdb-away .tdb-wind, body.tdb-away .tdb-grass { an
 @keyframes bs-sway { 50% { transform: rotate(5deg); } }
 .tdb-zone.kelpnet .tdb-kelpnet { scale: var(--kg, 1); transition: scale 0.6s; }
 @media (prefers-reduced-motion: reduce) { .tdc-espiral *, .tdc-crancreial .b, .tdc-dijkstra .b, .tdc-dijkstra .sp-flow, .tdc-observatori .b, .tdc-observatori .swing, .tdc-tonyines *, .tdc-boscsubmari .sway { animation: none; } }
+/* Equipació de l'Abisme */
+.fibra .tip { animation: fib-tip 1.8s ease-in-out infinite; }
+.fibra .tip.t1 { animation-delay: -0.6s; } .fibra .tip.t2 { animation-delay: -1.2s; }
+@keyframes fib-tip { 50% { opacity: 0.3; } }
+.lava .lv { animation: lava-beat 2.2s ease-in-out infinite; }
+.lava .lv1 { animation-delay: -0.7s; } .lava .lv2 { animation-delay: -1.4s; }
+@keyframes lava-beat { 50% { stroke: #7a4bff; opacity: 0.6; } }
+.lava .fum { animation: fum-up 3s ease-in infinite; } .lava .f1 { animation-delay: -1s; } .lava .f2 { animation-delay: -2s; }
+@keyframes fum-up { from { transform: translateY(8px); opacity: 0; } 40% { opacity: 0.45; } to { transform: translateY(-14px); opacity: 0; } }
+.llanterna .esquer { animation: esq-blink 1.6s ease-in-out infinite; }
+@keyframes esq-blink { 50% { opacity: 0.65; } 55% { opacity: 1; } }
+.petxines .perla { animation: td-hum 2s ease-in-out infinite; } .petxines .p1 { animation-delay: -0.7s; } .petxines .p2 { animation-delay: -1.4s; }
+.nacre-tex .nv { animation: nacre-shift 4s ease-in-out infinite; } .nacre-tex .n1 { animation-delay: -1.3s; } .nacre-tex .n2 { animation-delay: -2.6s; }
+@keyframes nacre-shift { 50% { opacity: 0.2; transform: translateX(4px); } }
+.basto-calamar .tent { transform-box: fill-box; transform-origin: 50% 0; animation: cal-tent 1.6s ease-in-out infinite alternate; }
+@keyframes cal-tent { to { transform: rotate(5deg) scaleY(1.06); } }
+@media (prefers-reduced-motion: reduce) { .fibra .tip, .lava .lv, .lava .fum, .llanterna .esquer, .petxines .perla, .nacre-tex .nv, .basto-calamar .tent { animation: none; } }

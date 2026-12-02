@@ -462,3 +462,17 @@ Triades per l'usuari:
   (`kelpGrow`: fins a ×2 de mal, cada 2,5 s, `--kg`). Banc de tonyines redibuixat: una tonyina roja gegant de perfil
   (`TD_ART.tonyines.big`, cua que bat, aleta pectoral) amb el banc menut darrere. Animacions de repòs per a totes
   (td.css, «Matrícules de l'Abisme: animacions»). Balanç: 104-121 %.
+
+## Equipació dels caps de l'Abisme (mons 1-3, 02/12)
+
+El cap de l'onada 50 de cada món dona un artefacte (`TD_ARTIFACTS`, `world` 201-203 / 301-303). Són de la sala base
+(`tdArtMode` torna `tdBase` del mode del món: abans els de l'Abisme se n'anaven a un `artBank.abi` que no es veia; en
+carregar, els que hi hagueren tornen a la sala base). A la Terra fan la meitat (`tdArtAway`). Stat nou `light`: radi de
+llum de les criatures a la foscor (`tdbLightsNow`).
+- Ajolot (Marc): **Branquies de fibra òptica** (`fibra`, branquies, Murena: +12 % d'abast; fils amb la punta encesa),
+  **Pell de fumarola** (`fumarola`, pell, Fumarola del Silenci: +12 % de maná per onada; `TD_AXO_SKINS.fumarola` de
+  basalt, ulls clars, i esquerdes de lava lila que bateguen i fum), **Llanterna del rap** (`llanterna`, mà, el Rap:
+  +12 % de dany i +25 % de llum; canya amb l'esquer que parpelleja, la pota esquerra alçada).
+- Granoteta (Alba): **Diadema de petxines** (`petxines`, cap, Xarxa fantasma: +12 % d'abast), **Pell de nàcar**
+  (`nacre`, pell, Illa de plàstic: +12 % de maná; `TD_FROG_SKINS.nacre` i vetes irisades), **Bastó del calamar**
+  (`calamar`, mà, el Calamar de petroli: +12 % de dany i +25 % de llum; branca de corall amb un calamar que brilla).

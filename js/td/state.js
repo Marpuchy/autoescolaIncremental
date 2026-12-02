@@ -104,6 +104,11 @@ function tdLoad(fromRaw = null) { // fromRaw: una partida que no és la d'este d
       b.artifacts = b.artifacts && typeof b.artifacts === "object" ? b.artifacts : {};
       b.equipped = Array.isArray(b.equipped) ? b.equipped.filter(id => b.artifacts[id]) : [];
     }
+    for (const k of ["abi", "abf"]) if (td.artBank[k]) { // (una versió de proves els hi guardava: tornen a la sala base)
+      const base = tdBase(k), dst = base === td.artRoom ? td : (td.artBank[base] ||= { artifacts: {}, equipped: [] });
+      for (const [id, l] of Object.entries(td.artBank[k].artifacts)) dst.artifacts[id] = Math.max(dst.artifacts[id] || 0, l);
+      delete td.artBank[k];
+    }
     td.team = td.team.filter(id => td.owned[id]).filter((id, i, a) => a.slice(0, i).filter(o => tdModeOf(o) === tdModeOf(id)).length < tdTeamMax(tdModeOf(id)));
     // cristalls: cada sala el seu. Les partides d'abans tenien unes millores per a tot: són de la sala on es jugava
     if (!TD_UP_ROOMS.includes(data.upRoom)) td.upRoom = td.artRoom;
@@ -499,7 +504,8 @@ function tdDailyLeft(subj) {
 // (fora del límit diari) si es completen abans de mitjanit.
 // Cada sala (carrera o mòdul) té els seus artefactes: en canviar de sala, es guarden els d'una i es trauen els de l'altra
 // De quina sala és un artefacte: la del món on cau (els de la Biblioteca, d'Informàtica; els del bosc, de Forestal)
-const tdArtMode = id => (TD_WORLDS.find(w => w.id === (TD_ARTIFACTS[id]?.world || 1)) || {}).mode || "informatic";
+// (els de l'Abisme són de la sala base: l'Estació, d'Informàtica; la Cúpula, de Forestal)
+const tdArtMode = id => tdBase((TD_WORLDS.find(w => w.id === (TD_ARTIFACTS[id]?.world || 1)) || {}).mode || "informatic");
 // Si un artefacte ha acabat en una sala que no és la seua (partides d'abans de separar-les), torna a la seua
 function tdSortRoomArtifacts() {
   for (const id of Object.keys(td.artifacts)) {

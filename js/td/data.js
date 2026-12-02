@@ -754,6 +754,21 @@ Object.assign(TD_ARTIFACTS, {
   fona:       { name: "Fona de vímet", icon: "🪃", slot: "ma", boss: "deadline", world: 103, stat: "rate", value: 0.12,
                 desc: lvl => `Una fona de vímet trenat, amb una pedreta de riu a punt. +${Math.round(0.12 * tdArtMult(lvl) * 100)} % de velocitat d'atac.` },
 });
+// L'Abisme (mons 1-3): els dona el cap de l'onada 50 de cada món. light: més radi de llum de les criatures (foscor)
+Object.assign(TD_ARTIFACTS, {
+  fibra:     { name: "Branquies de fibra òptica", icon: "🪸", slot: "branquies", boss: "murena", world: 201, stat: "range", value: 0.12,
+               desc: lvl => `Fils de fibra òptica pels ventalls de les branquies, amb la punta que s'encén. +${Math.round(0.12 * tdArtMult(lvl) * 100)} % d'abast.` },
+  fumarola:  { name: "Pell de fumarola", icon: "🌋", slot: "pell", boss: "fumarolasil", world: 202, stat: "waveMana", value: 0.12, skin: "fumarola",
+               desc: lvl => `L'ajolot es torna de basalt negre, amb esquerdes de lava lila que bateguen. +${Math.round(0.12 * tdArtMult(lvl) * 100)} % de maná per onada.` },
+  llanterna: { name: "Llanterna del rap", icon: "🏮", slot: "ma", boss: "rap", world: 203, stat: "dmg", value: 0.12, stat2: "light", value2: 0.25,
+               desc: lvl => `L'esquer lluminós del rap, en una canya que l'ajolot sosté. +${Math.round(0.12 * tdArtMult(lvl) * 100)} % de dany i +${Math.round(0.25 * tdArtMult(lvl) * 100)} % de llum de les criatures a la foscor.` },
+  petxines:  { name: "Diadema de petxines", icon: "🐚", slot: "cap", boss: "xarxafantasma", world: 301, stat: "range", value: 0.12,
+               desc: lvl => `Una diadema de petxines, estreles de mar i perles entre les fulles de la corona. +${Math.round(0.12 * tdArtMult(lvl) * 100)} % d'abast.` },
+  nacre:     { name: "Pell de nàcar", icon: "🦪", slot: "pell", boss: "illa", world: 302, stat: "waveMana", value: 0.12,
+               desc: lvl => `La granoteta es torna de nàcar, blanca i irisada com l'interior d'una petxina. +${Math.round(0.12 * tdArtMult(lvl) * 100)} % de maná per onada.` },
+  calamar:   { name: "Bastó del calamar", icon: "🦑", slot: "ma", boss: "calamar", world: 303, stat: "dmg", value: 0.12, stat2: "light", value2: 0.25,
+               desc: lvl => `Un bastó de corall amb un calamar bioluminescent enroscat a dalt. +${Math.round(0.12 * tdArtMult(lvl) * 100)} % de dany i +${Math.round(0.25 * tdArtMult(lvl) * 100)} % de llum de les criatures a la foscor.` },
+});
 const tdArtMult = lvl => 1 + 0.25 * (lvl - 1);
 const TD_ARTIFACT_SLOTS = 3;
 // Espais de l'estudiant (com a l'autoescola, sense la mascota): cada artefacte va en el seu; un per espai.

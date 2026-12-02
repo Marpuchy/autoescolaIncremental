@@ -1002,6 +1002,8 @@ const TD_AXO_SKINS = {
   // Pell bioluminescent (món 2): verd neó, com els ajolots que brillen amb llum ultraviolada; a més, una aura verda (CSS)
   // Pell de núvol (món 4): blanc i blau cel, amb borrallons de núvol per damunt (TD_AXO_WEAR.nuvol)
   nuvol:     { body: "#f6f9ff", body2: "#e2ecfe", shade: "#cfdcf8", belly: "#ffffff", line: "#1e2a44", gill: "#9fc8ff", gillL: "#5a8ad8", mouth: "#7aa0e0", tongue: "#bcd6ff" },
+  // Pell de fumarola (l'Abisme, món 2): basalt negre amb esquerdes de lava lila (TD_AXO_WEAR.fumarola)
+  fumarola:  { body: "#3e3846", body2: "#332e3a", shade: "#2a2530", belly: "#544a5e", line: "#f4ecff", gill: "#a98bff", gillL: "#6b4fd0", mouth: "#7a4bff", tongue: "#c8a8ff" },
   biolum:    { body: "#9affb8", body2: "#6af094", shade: "#4fd87c", belly: "#d8ffe4", line: "#0c3a1c", gill: "#2aff7a", gillL: "#10b850", mouth: "#18a04e", tongue: "#7aff9a" },
 };
 const tdAxoSvg = (() => {
@@ -1117,6 +1119,27 @@ const TD_AXO_WEAR = {
       <path d="M58 30 l1.5 3 3 1.5 -3 1.5 -1.5 3 -1.5 -3 -3 -1.5 3 -1.5 z M90 26 l1 2 2 1 -2 1 -1 2 -1 -2 -2 -1 2 -1 z" fill="#ffe27a"/></g>
       <ellipse cx="57" cy="120" rx="11" ry="9" fill="${TD_AXO_SKINS.leucistic.body}"/>` },
 };
+// ---- l'Abisme (mons 1-3): branquies de fibra òptica, pell de fumarola i llanterna del rap
+Object.assign(TD_AXO_WEAR, {
+  // fils de fibra òptica que ixen dels ventalls de les branquies, amb la punta encesa (s'encenen per torns)
+  fibra: { front: `<g class="fibra">${[[18, 50, -150], [12, 64, 180], [16, 80, 160], [24, 92, 140], [30, 44, -120],
+      [174, 50, -30], [180, 64, 0], [176, 80, 20], [168, 92, 40], [162, 44, -60]].map(([x, y, a], i) => { const r = a * Math.PI / 180, L = 14 + (i % 3) * 4, x2 = x + Math.cos(r) * L, y2 = y + Math.sin(r) * L, c = i % 2 ? "#5ff0ff" : "#c58cff";
+      return `<path d="M${x} ${y} Q${((x + x2) / 2 + Math.sin(r) * 3).toFixed(1)} ${((y + y2) / 2 - Math.cos(r) * 3).toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}" stroke="#e8f4ff" stroke-width="1.4" fill="none" opacity="0.8"/>
+        <g class="tip t${i % 3}"><circle cx="${x2.toFixed(1)}" cy="${y2.toFixed(1)}" r="5" fill="${c}" opacity="0.35"/><circle cx="${x2.toFixed(1)}" cy="${y2.toFixed(1)}" r="2" fill="#fff"/></g>`; }).join("")}</g>` },
+  // les esquerdes de lava de la pell de fumarola (bateguen); la pell la canvia TD_AXO_SKINS.fumarola
+  fumarola: { front: `<g class="lava">${["M40 46 l7 6 l-3 8 l7 6", "M150 44 l-6 7 l4 7 l-7 7", "M70 34 l5 6 l-2 6", "M118 32 l-4 7 l3 5", "M36 92 l8 3 l2 8",
+      "M156 94 l-7 4 l-1 8", "M66 116 l6 6 l-3 8", "M124 118 l-5 7 l3 7", "M96 26 l-3 6 l4 5"].map((d, i) => `<path d="${d}" stroke="#7a4bff" stroke-width="4.4" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.45"/><path class="lv lv${i % 3}" d="${d}" stroke="#d8c8ff" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`).join("")}
+      ${[[30, 34], [160, 30], [96, 10]].map(([x, y], i) => `<circle class="fum f${i}" cx="${x}" cy="${y}" r="5" fill="#8a7aa0" opacity="0.4"/>`).join("")}</g>` },
+  // la llanterna del rap: una canya fosca que l'ajolot sosté amb la pota de davant esquerra (alçada) i, a la punta,
+  // l'esquer del rap, una bombeta que brilla i fa pampallugues
+  llanterna: { hides: ["foot-l"], front: () => `<g class="llanterna"><path d="M40 120 Q30 86 22 56 Q16 36 2 26" stroke="#2a2030" stroke-width="4.4" fill="none" stroke-linecap="round"/>
+      <path d="M39 114 Q30 86 23 60" stroke="#5a4a6a" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+      <path d="M2 26 Q-6 28 -6 38" stroke="#2a2030" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+      <g class="esquer"><circle cx="-6" cy="46" r="16" fill="#5ff0ff" opacity="0.18"/><circle cx="-6" cy="46" r="9" fill="#bff8ff" opacity="0.35"/>
+        <path d="M-6 38 C0 38 2 46 -2 50 C-4 52 -8 52 -10 50 C-14 46 -12 38 -6 38 Z" fill="#e8ffff" stroke="#5ff0ff" stroke-width="1.6"/><circle cx="-8" cy="43" r="1.6" fill="#fff"/>
+        ${[-1, 0, 1].map(k => `<path d="M${-6 + k * 3} 51 q${k * 2} 5 ${k * 1} 8" stroke="#bff8ff" stroke-width="1" fill="none"/>`).join("")}</g></g>
+      <ellipse cx="40" cy="120" rx="11" ry="9" fill="${TD_AXO_SKINS.leucistic.body}"/>` },
+});
 // Peces dels artefactes: `back` es pinta davall del barret (diadema), `front` damunt de tot.
 // `hides`: parts de la granoteta que deixen de veure's (la mà dreta, si l'artefacte la fa servir: només en té dues)
 const TD_ARTIFACT_WEAR = {
@@ -1181,9 +1204,36 @@ const TD_ARTIFACT_WEAR = {
   setes: { back: `<g fill="#fff6e8">${[[52, 84, 4.5], [86, 80, 3.5], [100, 100, 5], [38, 108, 4], [104, 124, 3.5], [30, 124, 3], [70, 76, 2.8], [28, 58, 3.2], [108, 56, 3], [44, 50, 2.4], [96, 48, 2.4]]
       .map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}"/>`).join("")}</g>` },
 };
+// ---- l'Abisme (mons 1-3) de la granoteta: diadema de petxines, pell de nàcar i bastó del calamar
+Object.assign(TD_ARTIFACT_WEAR, {
+  // una diadema de petxines de pelegrí, estreletes de mar i perles entre les fulles de la corona
+  petxines: { front: (() => { const shell = (x, y, r, c) => `<g transform="translate(${x} ${y}) rotate(${r})"><path d="M0 4 L-8 -6 Q0 -12 8 -6 Z" fill="${c}" stroke="#a8786a" stroke-width="0.9"/>
+      ${[-5, -2.5, 0, 2.5, 5].map(dx => `<path d="M0 4 L${dx * 1.4} -8" stroke="#a8786a" stroke-width="0.7"/>`).join("")}<path d="M-3 4 h6 v2 h-6 z" fill="${c}" stroke="#a8786a" stroke-width="0.7"/></g>`;
+    const star = (x, y, k, c) => `<path transform="translate(${x} ${y}) scale(${k})" d="${[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(i => { const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? 2.4 : 6; return `${i ? "L" : "M"}${(Math.cos(a) * rr).toFixed(1)} ${(Math.sin(a) * rr).toFixed(1)}`; }).join(" ")} Z" fill="${c}" stroke="#a0402a" stroke-width="0.6"/>`;
+    return `<g class="petxines">${shell(50, 36, -24, "#ffd9c8")}${shell(70, 28, 0, "#fff0e0")}${shell(90, 36, 24, "#ffc8d8")}${star(60, 30, 0.8, "#ff8a5a")}${star(80, 30, 0.8, "#ffb347")}
+      ${[[42, 42], [56, 34], [64, 30], [76, 30], [84, 34], [98, 42]].map(([x, y], i) => `<circle class="perla p${i % 3}" cx="${x}" cy="${y}" r="2.2" fill="#f8f4ff" stroke="#c8c0dc" stroke-width="0.6"/>`).join("")}</g>`; })() },
+  // la pell de nàcar: vetes irisades (rosa, blau cel i verd aigua) que es mouen per damunt del cos
+  nacre: { back: `<g class="nacre-tex">${[["M30 70 Q60 56 92 72", "#ffc8e8"], ["M26 92 Q64 80 108 96", "#bfe9ff"], ["M34 116 Q70 104 104 120", "#c8ffe4"], ["M50 50 Q72 42 96 52", "#e0d0ff"]]
+      .map(([d, c], i) => `<path class="nv n${i % 3}" d="${d}" stroke="${c}" stroke-width="6" fill="none" stroke-linecap="round" opacity="0.55"/>`).join("")}
+      ${[[40, 60], [100, 84], [60, 104], [88, 124]].map(([x, y], i) => `<circle class="tw tw${i % 3}" cx="${x}" cy="${y}" r="1.8" fill="#fff"/>`).join("")}</g>` },
+  // el bastó del calamar: una branca de corall vermell amb un calamar bioluminescent enroscat dalt; la mà dreta l'agafa
+  calamar: { front: `<g class="basto-calamar"><path d="M104 158 Q100 124 106 92 Q110 70 104 50" stroke="#a83a4a" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <path d="M104.6 152 Q101 124 106.6 94" stroke="#ff7a8a" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <path d="M106 96 Q114 90 116 82 M104 70 Q96 66 94 58" stroke="#a83a4a" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <g class="calamar"><circle cx="104" cy="28" r="26" fill="#5ff0ff" opacity="0.12"/>
+        <path d="M104 4 C112 10 114 26 110 38 L98 38 C94 26 96 10 104 4 Z" fill="#f0d8ff" stroke="#a98bff" stroke-width="1.4"/>
+        <path d="M104 4 L96 14 L100 16 Z M104 4 L112 14 L108 16 Z" fill="#d8b8ff" stroke="#a98bff" stroke-width="0.9"/>
+        ${[[101, 18], [107, 22], [102, 28], [106, 32]].map(([x, y], i) => `<circle class="tw tw${i % 3}" cx="${x}" cy="${y}" r="1.4" fill="#5ff0ff"/>`).join("")}
+        <circle cx="100" cy="36" r="2.4" fill="#fff" stroke="#3a2a5a" stroke-width="0.8"/><circle cx="108" cy="36" r="2.4" fill="#fff" stroke="#3a2a5a" stroke-width="0.8"/>
+        <circle cx="100.4" cy="36.4" r="1.1" fill="#1a1030"/><circle cx="108.4" cy="36.4" r="1.1" fill="#1a1030"/>
+        <g class="tent">${[-6, -2, 2, 6].map((dx, i) => `<path d="M${104 + dx * 0.7} 39 Q${104 + dx * 1.6} 48 ${104 + dx * (i % 2 ? 0.4 : 1.4)} 56" stroke="#e0c0ff" stroke-width="1.8" fill="none" stroke-linecap="round"/>`).join("")}
+          <path d="M102 39 Q92 52 102 62 Q108 66 106 72" stroke="#e0c0ff" stroke-width="2" fill="none" stroke-linecap="round"/></g></g></g>
+      <ellipse cx="104" cy="126" rx="11" ry="7.5" fill="#4fa64d" transform="rotate(-12 104 126)"/>`, hides: ["hand-r"] },
+});
 // Pells de la granoteta: color original → nou (cos, potes, panxa, somriure)
 const TD_FROG_SKINS = { setes: { "#6cc96a": "#cf4a34", "#4fa64d": "#a3342a", "#d4f5b5": "#f6e6c8", "#2c5e2c": "#5a1a10" },
-  molsa: { "#6cc96a": "#5a8a34", "#4fa64d": "#3f6a24", "#d4f5b5": "#cfe4a0", "#2c5e2c": "#1f3a12" } }; // pell de molsa (món 5 del bosc)
+  molsa: { "#6cc96a": "#5a8a34", "#4fa64d": "#3f6a24", "#d4f5b5": "#cfe4a0", "#2c5e2c": "#1f3a12" }, // pell de molsa (món 5 del bosc)
+  nacre: { "#6cc96a": "#e6e0f2", "#4fa64d": "#c4bcdc", "#d4f5b5": "#fffaff", "#2c5e2c": "#5a4a7a" } }; // pell de nàcar (l'Abisme, món 2)
 
 // Estudiant amb els artefactes posats. attrs: atributs extra de l'<svg> (posició i mida dins d'un altre SVG)
 let tdAxoUid = 0;

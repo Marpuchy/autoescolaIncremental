@@ -398,10 +398,11 @@ function tdbGlowsOn() {
 function tdbLightsNow() {
   const L = [...tdbGlowsOn()];
   if (tdb.blackoutT > 0) return L; // l'Apagada: les llums de les criatures no fan res
+  const lk = 1 + (typeof tdArtBonus === "function" ? tdArtBonus("light") : 0); // (la Llanterna del rap i el Bastó del calamar)
   for (const t of Object.values(tdb.towers)) {
     const d = TD_DEFENDERS[t.id], li = d.light || (d.abyss && d.el2 === "llum" ? { r: 180 } : null);
-    if (li?.walker) { if (t.w) L.push([t.w.x, t.w.y, li.r]); }
-    else if (li?.r && !li.flash) { const [x, y] = tdbTPos(t); L.push([x, y, li.r]); }
+    if (li?.walker) { if (t.w) L.push([t.w.x, t.w.y, li.r * lk]); }
+    else if (li?.r && !li.flash) { const [x, y] = tdbTPos(t); L.push([x, y, li.r * lk]); }
   }
   for (const z of tdb.zones) if (z.light) L.push([z.x, z.y, z.light]);
   for (const t of Object.values(tdb.towers)) if (t.obs) for (const [x, y] of t.obs.lamps) L.push([x, y, TD_DEFENDERS[t.id].obs.light]); // (la cinta de l'Observatori)
