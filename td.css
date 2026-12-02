@@ -2337,3 +2337,42 @@ body.tdb-away .tdb-slide, body.tdb-away .tdb-wind, body.tdb-away .tdb-grass { an
 .tdb-snow circle { fill: #d8ecff; opacity: 0.32; animation: tdb-snow linear infinite; }
 @keyframes tdb-snow { 0% { transform: translate(0, -60px); opacity: 0; } 15% { opacity: 0.35; } 85% { opacity: 0.3; } 100% { transform: translate(18px, 120px); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .tdb-snow circle { animation: none; } }
+
+/* ---- Matrícules d'Honor de l'Abisme */
+/* Espiral àuria: la closca s'il·lumina amb l'àrea (.area, genèric); l'espiral que roda pel camí gira */
+.tdb-aurea .aurea-spin { animation: roll-spin 0.9s linear infinite reverse; }
+/* Cranc reial: el contenidor s'omple (com el Bernat); les potes es mouen un poc */
+.tdc-crancreial .gc-fill { transform-box: fill-box; transform-origin: 50% 100%; transform: scaleY(var(--gc, 0)); transition: transform 0.3s; }
+.tdc-crancreial.full .gc-fill { animation: td-hum 0.5s ease-in-out infinite; }
+.tdc-crancreial .legs { transform-box: view-box; transform-origin: 60px 84px; animation: crk-legs 2.4s ease-in-out infinite; }
+@keyframes crk-legs { 50% { transform: scaleX(1.03) translateY(-1px); } }
+/* Estrella de Dijkstra: els nodes de mig braç parpellegen; el fil del camí mínim */
+.tdc-dijkstra .mid { animation: td-hum 1.6s ease-in-out infinite; }
+.tdc-dijkstra .mid:nth-child(2n) { animation-delay: -0.8s; }
+.tdb-dijkstra { pointer-events: none; }
+.tdb-dijkstra .dj-glow { fill: none; stroke: #f5d04a; stroke-width: 16; opacity: 0.25; stroke-linecap: round; stroke-linejoin: round; }
+.tdb-dijkstra .dj-line { fill: none; stroke: #fff6c0; stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 2000; stroke-dashoffset: 2000; animation: dj-draw 0.35s ease-out forwards, dj-fade 0.9s ease-in forwards; }
+.tdb-dijkstra .dj-node { fill: #1a1608; stroke: #f5d04a; stroke-width: 3; opacity: 0; animation: dj-node 0.9s ease-out forwards; }
+@keyframes dj-draw { to { stroke-dashoffset: 0; } }
+@keyframes dj-fade { 0%, 60% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes dj-node { 0% { opacity: 0; transform: scale(0.3); } 20% { opacity: 1; transform: scale(1.2); } 70% { opacity: 1; transform: scale(1); } 100% { opacity: 0; } }
+.tdb-dijkstra .dj-node { transform-box: fill-box; transform-origin: center; }
+/* Observatori: el llum de dalt parpelleja; la cinta il·luminada al llarg del camí */
+.tdc-observatori .lamp { animation: td-hum 1.4s ease-in-out infinite; }
+.tdb-obs { pointer-events: none; }
+.tdb-obs .obs-glow { fill: none; stroke: #fff2b0; stroke-width: 34; opacity: 0.12; stroke-linecap: round; stroke-linejoin: round; }
+.tdb-obs .obs-tape { fill: none; stroke: #f5d04a; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+.tdb-obs .obs-ticks { fill: none; stroke: #2a2016; stroke-width: 6; stroke-dasharray: 1.6 12; }
+.tdb-obs .obs-halo { fill: #fff2b0; opacity: 0.25; animation: obs-halo 2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes obs-halo { 50% { opacity: 0.45; transform: scale(1.25); } }
+/* Banc de tonyines: el banc fa voltes; en caçar es tanca i accelera; pel camí, les tonyines nedant */
+.tdc-tonyines .school { transform-box: view-box; transform-origin: 60px 64px; animation: ab-spin 5s linear infinite; }
+.tdc-tonyines.hunt .school { animation: ab-spin 1.2s linear infinite, tuna-hunt 0.9s ease-in-out; }
+@keyframes tuna-hunt { 30% { scale: 0.6; } }
+.tdb-tuna .tuna-sw { animation: tuna-sw 0.32s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 70% 50%; }
+@keyframes tuna-sw { to { transform: rotate(5deg) translateY(1px); } }
+/* Bosc submarí: el temporal (una ona que passa) */
+.tdb-temporal { pointer-events: none; }
+.tdb-temporal .tmp-in { animation: tmp-wave 1s ease-out forwards; }
+@keyframes tmp-wave { 0% { opacity: 0; transform: translateX(-60px) scale(0.8); } 30% { opacity: 1; } 100% { opacity: 0; transform: translateX(60px) scale(1.2); } }
+@media (prefers-reduced-motion: reduce) { .tdb-aurea .aurea-spin, .tdc-crancreial .legs, .tdc-dijkstra .mid, .tdc-observatori .lamp, .tdb-obs .obs-halo, .tdc-tonyines .school, .tdb-tuna .tuna-sw { animation: none; } }

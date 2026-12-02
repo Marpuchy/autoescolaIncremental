@@ -2327,6 +2327,112 @@ Object.assign(TD_ART, {
   },
 });
 
+// ---- Matrícules d'Honor de l'Abisme (onada 100 dels mons 1-3). Les de l'Estació, de neó; les de la Cúpula, de colors
+const GOLD = "#ffc23f";
+Object.assign(TD_ART, {
+  // Espiral àuria: un cavallet de mar que té per cos la closca d'un nàutil (l'espiral àuria amb les cambres). El cap
+  // i el musell ixen per dalt a la dreta i la cua s'enrotlla per baix. La closca s'omple de llum amb l'àrea (--area).
+  // Llança cambres de la closca (quarts de disc daurats, .al / .ar).
+  espiral: (() => { const sept = [[64, 72, 58, 66], [64, 72, 70, 60], [64, 72, 79, 72], [64, 72, 60, 91], [64, 72, 30, 68], [64, 72, 40, 40], [64, 72, 86, 56]];
+    const ch = `<path d="M-7 7 A14 14 0 0 1 7 -7 L7 7 Z" fill="#2a1e08" stroke="${GOLD}" stroke-width="2.2"/><path d="M-3 7 A10 10 0 0 1 7 -3" fill="none" stroke="#fff3c0" stroke-width="1"/>`;
+    return {
+      svg: `${runeBase(GMH)}<g class="b"><circle cx="57" cy="62" r="32" fill="#1a1430" stroke="${GA}" stroke-width="2.4"/>
+        <circle class="area" cx="57" cy="62" r="30" fill="${GOLD}"/>
+        ${sept.map(([a, b, c, d]) => `<path d="M${a} ${b} L${c} ${d}" stroke="${GA}" stroke-width="1.2" opacity="0.55"/>`).join("")}
+        ${tube("M64 72 a4 4 0 0 1 -4 -4 a7 7 0 0 1 7 -7 a11 11 0 0 1 11 11 a18 18 0 0 1 -18 18 a29 29 0 0 1 -29 -29 a29 29 0 0 1 29 -29", GOLD, 4.4)}
+        ${tube("M80 48 C86 40 82 32 86 26 C76 14 64 20 66 32", GA, 6)}${tube("M85 25 L100 31", GA, 4.2)}${tube("M71 17 l2 -7 M77 16 l4 -6 M82 19 l6 -4", GA, 1.8)}
+        ${tube("M89 34 l8 -2 M89 40 l8 1", GA, 1.6, 'opacity="0.8"')}
+        ${tube("M40 88 C34 100 22 102 20 94 C18 87 27 85 29 91", GA, 4.4)}
+        ${core(64, 72, GMH, 3)}</g>
+      <g class="al"><g transform="translate(24 40)">${ch}</g></g><g class="ar"><g transform="translate(104 66) rotate(90)">${ch}</g></g>${sparks(GOLD)}`,
+      proj: ch, throw: { l: [24, 40], r: [104, 66] },
+    }; })(),
+  // Cranc reial del runtime: un cranc reial gegant (closca ampla i espinosa, potes llargues) que du a l'esquena un
+  // contenidor de brossa (el recol·lector: s'omple amb --gc). Les pinces són { } (el try/catch): les llança.
+  crancreial: {
+    svg: `${runeBase(GMH)}<g class="b">
+        <g class="legs">${tube("M40 84 Q22 86 12 104 M42 88 Q30 96 24 108 M44 80 Q24 76 10 88 M80 84 Q98 86 108 104 M78 88 Q90 96 96 108 M76 80 Q96 76 110 88", GP, 2.8)}
+          ${[[18, 96], [102, 96], [16, 82], [104, 82]].map(([x, y]) => `<path d="M${x} ${y} l3 -4 l1 5" stroke="${GP}" stroke-width="1.4" fill="none"/>`).join("")}</g>
+        <path d="M30 82 C30 62 90 62 90 82 C90 94 76 100 60 100 C44 100 30 94 30 82 Z" fill="#0f2a1c" stroke="${GP}" stroke-width="3"/>
+        ${[36, 46, 56, 64, 74, 84].map((x, i) => `<path d="M${x} ${70 + (i % 2) * 2} l2 -5 l2 5" fill="${GP}" opacity="0.8"/>`).join("")}
+        <path d="M38 40 H82 L86 70 H34 Z" fill="#08160f" stroke="${GP}" stroke-width="2.6"/>
+        <path class="gc-fill" d="M37 68 H83 L80 43 H40 Z" fill="${GP}" opacity="0.45"/>
+        ${tube("M48 40 V70 M60 40 V70 M72 40 V70", GP, 1.1, 'opacity="0.45"')}${tube("M34 38 H86", GP, 3)}
+        ${tube("M54 50 l6 -8 l6 8 M66 58 l-4 7 h-8 M50 58 l4 7", GP, 1.6)}
+        ${tube("M52 88 L49 78 M68 88 L71 78", "#ff9a6a", 1.8)}<circle cx="49" cy="76" r="2.8" fill="#fff"/><circle cx="71" cy="76" r="2.8" fill="#fff"/>
+        ${core(60, 92, GMH, 2.4)}</g>
+      <g class="al">${glyphText(18, 70, 30, "{", GP)}</g><g class="ar">${glyphText(102, 70, 30, "}", GP)}</g>${sparks(GP)}`,
+    proj: glyphText(0, 9, 26, "{}", GP), throw: { l: [18, 60], r: [102, 60] },
+  },
+  // Estrella de Dijkstra: una estrella de mar de braços gruixuts i corbats (de veritat), amb el graf complet dins (les
+  // arestes entre totes les puntes) i el camí mínim marcat en roig. Els nodes de les puntes (.n0–.n4) són el que llança;
+  // els de mig braç brillen. Fa llum (llum: 150).
+  dijkstra: (() => { const C = TD_GLOW.dad, f = v => v.toFixed(1);
+    const P = [0, 1, 2, 3, 4].map(i => { const a = -Math.PI / 2 + i * Math.PI * 2 / 5; return [60 + Math.cos(a) * 40, 66 + Math.sin(a) * 40, a]; });
+    const arm = ([x, y, a]) => { const n = a + Math.PI / 2, w = 9, bx = 60 + Math.cos(n) * w, by = 66 + Math.sin(n) * w, cx = 60 - Math.cos(n) * w, cy = 66 - Math.sin(n) * w;
+      const mx = (60 + x) / 2 + Math.cos(n) * 3, my = (66 + y) / 2 + Math.sin(n) * 3;
+      return `M${f(bx)} ${f(by)} Q${f(mx + Math.cos(n) * 4)} ${f(my + Math.sin(n) * 4)} ${f(x)} ${f(y)} Q${f(mx - Math.cos(n) * 6)} ${f(my - Math.sin(n) * 6)} ${f(cx)} ${f(cy)}`; };
+    const node = ([x, y], r = 6) => `<circle cx="${f(x)}" cy="${f(y)}" r="${r}" fill="#1a1608" stroke="${C}" stroke-width="2.6"/><circle cx="${f(x)}" cy="${f(y)}" r="2.2" fill="#fff"/>`;
+    const mid = P.map(([x, y]) => [60 + (x - 60) * 0.55, 66 + (y - 66) * 0.55]);
+    return {
+      svg: `${runeBase(GMH)}<g class="b"><circle cx="60" cy="66" r="54" fill="${C}" opacity="0.06"/>
+        <path d="${P.map(arm).join(" ")} Z" fill="#2a2008" stroke="${C}" stroke-width="2.6" stroke-linejoin="round"/>
+        ${P.map((p, i) => P.slice(i + 1).map(q => `<path d="M${f(p[0])} ${f(p[1])} L${f(q[0])} ${f(q[1])}" stroke="${C}" stroke-width="1" opacity="0.4"/>`).join("")).join("")}
+        ${tube(`M${f(P[1][0])} ${f(P[1][1])} L${f(mid[1][0])} ${f(mid[1][1])} L${f(mid[3][0])} ${f(mid[3][1])} L${f(P[3][0])} ${f(P[3][1])}`, GMH, 2.4)}
+        ${mid.map(p => `<g class="mid">${node(p, 4)}</g>`).join("")}${node([60, 66], 8)}${core(60, 66, GMH, 2.4)}</g>
+      <g class="al">${P.map((p, k) => `<g class="n${k}">${node(p)}</g>`).join("")}</g>${sparks(C)}`,
+      proj: `<circle r="11" fill="${C}" opacity="0.25"/><circle r="6" fill="#1a1608" stroke="${C}" stroke-width="2.6"/><circle r="2.2" fill="#fff"/>`, throw: { l: [60, 66] },
+    }; })(),
+  // Observatori submarí: una boia oceanogràfica gran (pal groc amb franges, la creu, el panell solar i el llum que
+  // parpelleja), el rodet de la cinta als peus i el disc de Secchi penjant d'una corda. Llança discs de Secchi menuts.
+  observatori: {
+    svg: `${runeBase(GMH)}<g class="b"><ellipse cx="60" cy="100" rx="30" ry="7" fill="#0a2a3a" stroke="#5ad8ff" stroke-width="1.4" opacity="0.8"/>
+        <path d="M50 100 L53 44 H67 L70 100 Z" fill="#f5d04a" stroke="#a8862a" stroke-width="2"/><path d="M52 62 H68 M51 80 H69" stroke="#e8582a" stroke-width="5"/>
+        <path d="M44 44 H76 L72 36 H48 Z" fill="#2a3a52" stroke="#8ab0d8" stroke-width="1.6"/>${[50, 56, 62, 68].map(x => `<path d="M${x} 37 V43" stroke="#8ab0d8" stroke-width="0.8"/>`).join("")}
+        ${tube("M60 36 V22", "#c8d0d8", 2)}<path d="M52 26 L60 18 L68 26 M60 18 V30" stroke="#f5d04a" stroke-width="3" fill="none"/>
+        <g class="lamp"><circle cx="60" cy="14" r="9" fill="#fff6d0" opacity="0.35"/><circle cx="60" cy="14" r="4" fill="#fff6d0" stroke="#e8a64a" stroke-width="1.6"/></g>
+        <circle cx="34" cy="92" r="10" fill="#2a2016" stroke="${GN}" stroke-width="2.4"/><circle cx="34" cy="92" r="3.4" fill="${GN}"/>
+        <path d="M42 90 C50 88 50 70 52 66" stroke="#f5d04a" stroke-width="3" fill="none"/>
+        <path d="M70 70 C82 72 88 76 90 84" stroke="#c8d0d8" stroke-width="1.2" fill="none"/><g transform="translate(90 88) scale(0.8)">${secchiDisc(1)}</g>
+        ${core(60, 92, GMH, 2.2)}</g>
+      <g class="al"><g transform="translate(24 54) scale(0.75)">${secchiDisc(1)}</g></g><g class="ar"><g transform="translate(98 52) scale(0.75)">${secchiDisc(1)}</g></g>${sparks(GN)}`,
+    proj: `<g transform="scale(0.8)">${secchiDisc(1)}</g>`, throw: { l: [24, 54], r: [98, 52] },
+  },
+  // Banc de tonyines: cinc tonyines que fan voltes (llom blau fosc, ventre de plata, pínnules grogues i la cua en
+  // mitja lluna). En caçar (.hunt) el banc es tanca i accelera. No llança peces: ix tot el banc pel camí.
+  tonyines: (() => {
+    const tuna = (s = 1) => `<g transform="scale(${s})"><path d="M-22 0 C-14 -9 6 -10 18 -3 C21 -1 21 1 18 3 C6 10 -14 9 -22 0 Z" fill="#c8d4e0" stroke="#24344c" stroke-width="1"/>
+      <path d="M-22 0 C-14 -9 6 -10 18 -3 C10 -4 -6 -3 -20 -1 Z" fill="#1c3a6a"/><path d="M-21 0 L-31 -9 L-28 0 L-31 9 Z" fill="#1c3a6a" stroke="#24344c" stroke-width="0.8"/>
+      ${[-16, -12, -8].map(x => `<path d="M${x} -5 l1.6 -2.4 l1.2 2" fill="#ffc23f"/><path d="M${x} 5 l1.6 2.4 l1.2 -2" fill="#ffc23f"/>`).join("")}
+      <path d="M-2 -7 L-10 -13 L-6 -6 Z" fill="#1c3a6a"/><path d="M2 3 L-4 9 L-2 3 Z" fill="#9aaac0"/><circle cx="12" cy="-1" r="1.6" fill="#0a1220"/><path d="M8 -4 C10 -1 10 2 8 4" stroke="#24344c" stroke-width="0.8" fill="none"/></g>`;
+    return {
+      tuna,
+      svg: `${runeBase(GMH)}<g class="b"><ellipse cx="60" cy="64" rx="44" ry="30" fill="#0a2a4a" opacity="0.35"/>
+        <g class="school">${[0, 1, 2, 3, 4].map(i => { const a = i / 5 * Math.PI * 2, x = 60 + Math.cos(a) * 30, y = 64 + Math.sin(a) * 20, r = a * 180 / Math.PI + 90;
+          return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${r.toFixed(0)})">${tuna(0.85)}</g>`; }).join("")}</g>
+        ${core(60, 64, GMH, 2.6)}</g>${sparks(GF)}`,
+      proj: tuna(0.8), throw: { c: [60, 64] },
+    }; })(),
+  // Bosc submarí: un bosc de kelp alt (tiges amb flotadors i frondes daurades) que naix d'una pradera de posidònia
+  // (cintes verdes als peus), i la falç de la tala. Llança frondes de kelp (com la Tala).
+  boscsubmari: {
+    svg: `${runeBase(GMH)}<g class="b"><path d="M16 106 Q60 92 104 106 Z" fill="#2a2a18" stroke="#6a5020" stroke-width="2"/>
+      ${pmKelp(30, 86, "#b08a3a", "#e0c070", 0.2)}${pmKelp(50, 98, "#c89a40", "#f0d080", 0)}${pmKelp(72, 78, "#a8823a", "#e0c070", 0.4)}
+      ${[[22, 1], [40, -1], [60, 1], [80, -1], [96, 1]].map(([x, s]) => `<path d="M${x} 104 C${x + s * 4} 96 ${x - s * 3} 90 ${x + s * 5} 82" stroke="#5fae4a" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M${x + 3} 104 C${x + 3 + s * 3} 98 ${x + 1} 94 ${x + 3 + s * 4} 88" stroke="#8fd45a" stroke-width="2.4" fill="none" stroke-linecap="round"/>`).join("")}
+      ${SICKLE}${core(60, 100, GMH, 2.4)}</g>
+      <g class="al"><g transform="translate(24 30)">${kelpFrond()}</g></g><g class="ar"><g transform="translate(96 26) scale(-1 1)">${kelpFrond("#c89a40")}</g></g>${sparks(GM)}`,
+    proj: kelpFrond(), projR: `<g transform="scale(-1 1)">${kelpFrond("#c89a40")}</g>`, throw: { l: [24, 30], r: [96, 26] },
+  },
+});
+// Dibuixos de les coses que roden pel camí (fronts amb dibuix propi): l'espiral àuria i el banc de tonyines (mirant a +x)
+const TD_ROLL_ART = {
+  aurea: `<circle r="44" fill="${GOLD}" opacity="0.12"/><g class="aurea-spin">${tube("M0 0 a4 4 0 0 1 -4 -4 a7 7 0 0 1 7 -7 a11 11 0 0 1 11 11 a18 18 0 0 1 -18 18 a29 29 0 0 1 -29 -29 a29 29 0 0 1 29 -29 a12 12 0 0 1 6 1", GOLD, 4)}
+    ${tube("M-26 -26 H26 V26 H-26 Z M-26 -8 H8 V26 M8 -8 V-26", GOLD, 1, 'opacity="0.45"')}</g><circle r="4" fill="#fff"/>`,
+  tuna: `<ellipse rx="70" ry="34" fill="#5ad8ff" opacity="0.1"/>${[[24, -14, 1], [0, 8, 1.05], [-26, -6, 0.95], [-6, -24, 0.9], [-44, 16, 0.9], [30, 18, 0.85]].map(([x, y, k], i) =>
+    `<g transform="translate(${x} ${y})"><g class="tuna-sw" style="animation-delay:-${(i * 0.13).toFixed(2)}s">${TD_ART.tonyines.tuna(k)}</g></g>`).join("")}
+    ${[-60, -70, -52].map((x, i) => `<path d="M${x} ${-10 + i * 10} h-${18 + i * 6}" stroke="#bff4ff" stroke-width="2" stroke-linecap="round" opacity="0.5"/>`).join("")}`,
+};
+
 // Degradats i retalls amb id dins dels dibuixos: el navegador fa servir el primer element amb eixe id del document, i si
 // és dins d'una cosa amagada (el grimori tancat, una altra sala) no el pinta i la peça ix buida (la pinça de la Gamba
 // pistola, només la vora). Es trauen dels dibuixos i es posen una sola vegada en un <svg> sempre present

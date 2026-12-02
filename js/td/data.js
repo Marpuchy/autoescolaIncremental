@@ -452,6 +452,26 @@ const TD_DEFENDERS = {
   boiareserva: { light: { r: 200 }, mode: "abf", subj: "cns", rar: "comu", name: "Boia de reserva marina", dmg: 0, rate: 0.5, range: 240, cost: 35, role: "reserve",
                  reserve: { radius: 95, slow: 0.3, weak: 0.18 },
                  desc: "La boia groga amb la creu que marca una reserva marina. Delimita un tros de camí (dins del seu abast) on no es pot pescar ni córrer: les distraccions hi van un 30 % més lentes i reben un 18 % més de mal. Du un fanal: el seu tram de camí, encara que siga fosc, sempre està il·luminat." },
+  // ---- Matrícules d'Honor de l'Abisme (onada 100 dels mons 1-3 de cada sala; fusions i evolucions, TD_FORGE)
+  espiral:     { mode: "abi", subj: "alg", rar: "mh", name: "Espiral àuria", dmg: 26, rate: 0.85, range: 300, cost: 160, role: "fib", alt: true, regrow: 1,
+                 integral: { k: 0.9, max: 4 }, special: { every: 8, type: "aurea", len: 560, speed: 300, mult: 1, stun: 0.5 },
+                 desc: "L'Hipocamp integral i el Nàutil, fets u: un cavallet de mar que té per cos la closca del nàutil, enrotllada en l'espiral àuria. Llança les cambres de la closca seguint Fibonacci (1, 1, 2, 3, 5, 8; la del 8 travessa) i va sumant l'àrea de les distraccions que té a l'abast (la closca s'il·lumina). Cada 8 tirs, l'espiral àuria: una espiral daurada roda pel camí cap a l'entrada i a cada distracció que toca li descarrega l'àrea que portava (fins a ×4)." },
+  crancreial:  { mode: "abi", subj: "prg", rar: "mh", name: "Cranc reial del runtime", dmg: 150, rate: 0.8, range: 290, cost: 170, role: "gc", alt: true,
+                 gc: { max: 4, mult: 24, radius: 130, stun: 1.2 }, catch: { every: 9, back: 650, stun: 1.2 },
+                 desc: "El Cranc try/catch i el Bernat ermità, fets un cranc reial gegant que du un contenidor per closca. Amb les pinces { } atrapa la distracció que està a punt d'arribar al cristall i la torna enrere (cada 9 s). Les restes de les que moren a prop van al contenidor i, quan està ple, llança la closca sencera: ×24 a tota la zona i les deixa estabornides 1,2 s." },
+  dijkstra:    { light: { r: 190 }, mode: "abi", subj: "dad", rar: "mh", name: "Estrella de Dijkstra", dmg: 7, rate: 0.55, range: 300, cost: 160, role: "graph", regrow: 1.2,
+                 graph: { edge: 200, decay: 0.7, depth: 3, max: 10 }, special: { every: 5, type: "dijkstra", mult: 3, hop: 280 },
+                 desc: "L'Estrella de mar graf, evolucionada: els nodes dels braços brillen i fan llum a la foscor. Llança els cinc nodes alhora i cada colp es propaga pel graf (fins a 10 distraccions, el 70 % a cada salt). Cada 5 tirs, el camí mínim: un fil de llum va de la distracció més pròxima a la més avançada saltant per les del mig, i a totes els pega ×3." },
+  observatori: { mode: "abf", subj: "pin", rar: "mh", name: "Observatori submarí", dmg: 50, rate: 1, range: 280, cost: 160, role: "observatory", alt: true, projSpeed: 0.5,
+                 obs: { len: 360, mark: 0.3, slow: 0.3, light: 95 },
+                 desc: "La Boia del transecte i el Disc de Secchi, fets observatori: estén una cinta il·luminada al llarg d'un tram del camí (360). Les distraccions que hi passen es veuen encara que siga fosc, van un poc més lentes i queden anotades (+30 % de mal de tothom). A més, llança els discs de Secchi menuts de la boia." },
+  tonyines:    { mode: "abf", subj: "fau", rar: "mh", name: "Banc de tonyines", dmg: 33, rate: 0.45, range: 320, cost: 170, role: "tuna",
+                 tuna: { len: 520, speed: 620, ahead: 90 },
+                 desc: "El Banc de peixos, evolucionat: un banc de tonyines caçadores. Cada vegada que ataca, el banc ix disparat per davant de la distracció més avançada del seu abast i recorre el camí cap a l'entrada (520) colpejant totes les que troba al pas; després torna a fer voltes al seu lloc." },
+  boscsubmari: { mode: "abf", subj: "mnt", rar: "mh", name: "Bosc submarí", dmg: 7.5, rate: 0.75, range: 300, cost: 170, role: "kelpnet", projSpeed: 0.55, regrow: 1,
+                 kelpnet: { radius: 70, dur: 6, max: 4, slow: 0.35, stun: 1, hitMult: 0.2 }, meadow: { every: 3, radius: 55, dps: 0.5, dur: 9, max: 3, slow: 0.2 },
+                 special: { every: 7, type: "temporal", mult: 2, stun: 1.5 },
+                 desc: "La Posidònia i la Tala de kelp, fetes bosc submarí: talla frondes de kelp i les deixa caure al camí com xarxes que enreden (parada 1 s) i frenen; cada 3 tirs hi planta també una mata de posidònia que fueteja el que passa. Cada 7 tirs, temporal: una ona arrasa el bosc i totes les seues xarxes cauen de colp damunt de les distraccions (×2 i parada 1,5 s)." },
 };
 // Com s'aconseguixen les de Matrícula d'Honor: a l'onada 100 del món (world) es guanya la recepta o la pedra
 const TD_FORGE = {
@@ -467,6 +487,13 @@ const TD_FORGE = {
   aguila:    { world: 105, evolve: "anellador", key: "💎 Pedra de l'àguila imperial" },
   sumatori:  { world: 6, evolve: "sumador", key: "💎 Pedra del sumatori" },
   brigada:   { world: 106, evolve: "contrafoc", key: "💎 Pedra de la brigada forestal" },
+  // l'Abisme (mons 1-3 de cada sala)
+  espiral:     { world: 201, from: ["hipocamp", "nautil"], key: "📜 Recepta de l'espiral àuria" },
+  crancreial:  { world: 202, from: ["cranctry", "bernat"], key: "📜 Recepta del cranc reial" },
+  dijkstra:    { world: 203, evolve: "estrellagraf", key: "💎 Pedra de l'estrella de Dijkstra" },
+  observatori: { world: 301, from: ["boiatransecte", "secchi"], key: "📜 Recepta de l'observatori" },
+  tonyines:    { world: 302, evolve: "bancpeixos", key: "💎 Pedra del banc de tonyines" },
+  boscsubmari: { world: 303, from: ["posidonia", "talakelp"], key: "📜 Recepta del bosc submarí" },
 };
 
 // Distraccions (enemics). lore: la descripció del bestiari (amb gràcia, com al compendi de l'autoescola); desc: què fa.
@@ -632,6 +659,9 @@ const TD_DEFENDER_ELEMENT = {
 };
 // Les Matrícules d'Honor tenen dos elements: cada colp fa la meitat del dany amb cadascun
 const TD_DEFENDER_ELEMENT2 = { dron: "electric", pimare: "arca", quantic: "buit", spaghetti: "foc", turing: "arca", os: "natura", matriu: "arca", xarxa: "arca", vm: "arca", aguila: "natura", sumatori: "arca", brigada: "natura" };
+// Matrícules de l'Abisme: l'element de les seues ingredients, i el segon, el de l'altra (o el de l'Abisme)
+Object.assign(TD_DEFENDER_ELEMENT, { espiral: "buit", crancreial: "arca", dijkstra: "aigua", observatori: "llum", tonyines: "aigua", boscsubmari: "natura" });
+Object.assign(TD_DEFENDER_ELEMENT2, { espiral: "aigua", crancreial: "fisic", dijkstra: "llum", observatori: "fisic", tonyines: "fisic", boscsubmari: "aigua" });
 for (const [id, d] of Object.entries(TD_DEFENDERS)) { d.el = TD_DEFENDER_ELEMENT[id] || "fisic"; if (TD_DEFENDER_ELEMENT2[id]) d.el2 = TD_DEFENDER_ELEMENT2[id]; }
 // weak: feble a; strong: forta contra; why: per què (al bestiari)
 const TD_ENEMY_ELEMENTS = {

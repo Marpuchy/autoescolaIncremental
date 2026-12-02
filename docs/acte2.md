@@ -424,3 +424,33 @@ de reserva) no compten. Les de la Terra no s'han tocat.
   fumaroles, la foscor i la bioluminescència es compten sobre el camí de base (`tdbExtOff`, `tdbBaseLen`), així que no es
   mouen de lloc quan el camí creix.
 - `tools/td-progres.py` accepta `--etapes=1,3,5` per a anar més de pressa.
+
+## Matrícules d'Honor de l'Abisme (mons 1-3, 02/12)
+
+A l'onada 100 de cada món de l'Abisme es guanya una recepta o una pedra (`TD_FORGE`, mons 201-203 i 301-303), com a la
+Terra. A l'altar d'una sala de l'Abisme, la pestanya Fusió mostra les receptes de la sala i, a més, una targeta per a
+imbuir la Matrícula de la Terra (`tdForgeSel === "imbue"`, `tdImbueHtml`). Totes rar `mh`, amb `mode` abi/abf.
+Triades per l'usuari:
+
+- **Espiral àuria** (`espiral`, 201: Hipocamp integral + Nàutil de Fibonacci; alg, buit + aigua): un cavallet de mar
+  que té per cos la closca del nàutil. Rol `fib` (1, 1, 2, 3, 5, 8; el 8 travessa) + `integral` (suma l'àrea, la closca
+  s'il·lumina amb `.area`). Especial `aurea` cada 8: una espiral daurada roda pel camí des de davant de la més avançada
+  (`tdbTunRoll` amb `opt.html = TD_ROLL_ART.aurea` i `roll.integral`): a cada una li descarrega l'àrea (fins a ×4).
+- **Cranc reial del runtime** (`crancreial`, 202: Cranc try/catch + Bernat; prg, arca + físic): rol `gc` (contenidor a
+  l'esquena, `.gc-fill`) + `catch` (torna enrere la que arriba al cristall, cada 9 s). La closca plena: ×24 en zona i
+  `gc.stun` 1,2 s. `tdbIntegrate` i `tdbTryCatch` ara van per camp (`d.integral`, `d.catch`), no pel rol.
+- **Estrella de Dijkstra** (`dijkstra`, 203: evolució de l'Estrella de mar graf; dad, aigua + llum, `light` 190): rol
+  `graph` més fort (10 distraccions, 70 %). Especial `dijkstra` cada 5 (`tdbDijkstra`): camí mínim de la més pròxima a la
+  més avançada saltant (`hop` 280), fil de llum (`.tdb-dijkstra`) i ×3 a totes; encén un moment on toca (`tdb.flashes`).
+- **Observatori submarí** (`observatori`, 301: Boia del transecte + Disc de Secchi; pin, llum + físic): rol `observatory`.
+  En posar-la, una cinta il·luminada al llarg del camí (`t.obs`, 360, `tdbPlaceMarine`/`tdbClearMarine`) amb llums cada
+  75 (entren a `tdbLightsNow`); `tdbObserve`: les de dins van un 30 % més lentes i queden anotades (+30 %). Tira discs.
+- **Banc de tonyines** (`tonyines`, 302: evolució del Banc de peixos; fau, aigua + físic): rol `tuna`. Cada atac, el banc
+  (`TD_ROLL_ART.tuna`) ix 90 per davant de la més avançada i recorre 520 de camí cap a l'entrada colpejant-les totes.
+- **Bosc submarí** (`boscsubmari`, 303: Posidònia + Tala de kelp; mnt, natura + aigua): rol `kelpnet` (xarxes, 4) i
+  `meadow` (cada 3 tirs, una mata de posidònia). Especial `temporal` cada 7 (`tdbTemporal`): totes les xarxes seues
+  cauen de colp (×2, parada 1,5 s) i desapareixen.
+- Balanç (td-bot): Espiral 111 %, Cranc 109 %, Dijkstra 125 %, Tonyines 123 %, Bosc 131 % (zona), Observatori 62 %
+  (de suport: marca, frena i fa llum).
+- La Matrícula ferida de la Terra puja de fase amb cada món passat (1 → Adaptant-se, 2 → Despertada, 3 → Potenciada):
+  comprovat amb `tdA2Phase`.

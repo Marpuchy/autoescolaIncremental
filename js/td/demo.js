@@ -19,6 +19,13 @@ const TD_DEMO_U = [[1640, 300], [330, 300], [330, 640], [1760, 640]];           
 // allies: les amigues; spawn: [distraccions que ixen juntes, segons entre grups]; gap: segons entre les d'un grup.
 const TD_DEMO_SCENES = {
   default:   { view: [420, 150, 720, 500], path: TD_DEMO_ROAD, slots: [[640, 320]], spawn: [["notificacio"], 1.3] },
+  // Matrícules d'Honor de l'Abisme
+  espiral:     { view: [380, 150, 780, 540], path: TD_DEMO_ROAD, slots: [[640, 320]], spawn: [["procrastinacio", "notificacio", "notificacio", "procrastinacio", "notificacio"], 3], gap: 0.5 },
+  crancreial:  { view: [380, 150, 780, 540], path: [[1400, 470], [300, 470]], slots: [[600, 320]], spawn: [["notificacio", "notificacio", "notificacio", "procrastinacio", "notificacio"], 2.4], gap: 0.3 },
+  dijkstra:    { view: [380, 150, 780, 540], path: TD_DEMO_ROAD, slots: [[600, 340]], spawn: [["notificacio", "notificacio", "notificacio", "notificacio", "notificacio", "notificacio"], 2.6], gap: 0.3, dark: [[0.1, 0.9]] },
+  observatori: { view: [380, 150, 780, 540], path: TD_DEMO_ROAD, slots: [[640, 330]], spawn: [["notificacio", "notificacio", "procrastinacio", "notificacio"], 2.6], gap: 0.5, dark: [[0.1, 0.9]] },
+  tonyines:    { view: [380, 150, 780, 540], path: TD_DEMO_ROAD, slots: [[640, 320]], spawn: [["notificacio", "notificacio", "notificacio", "notificacio", "procrastinacio"], 2.6], gap: 0.3 },
+  boscsubmari: { view: [380, 150, 780, 540], path: TD_DEMO_ROAD, slots: [[640, 320]], spawn: [["notificacio", "notificacio", "notificacio", "procrastinacio"], 2.8], gap: 0.4 },
   fib:       { view: [420, 150, 720, 500], path: TD_DEMO_ROAD, slots: [[640, 320]], spawn: [["notificacio", "notificacio", "procrastinacio", "notificacio"], 2.4], gap: 0.4 },
   taylor:    { view: [420, 150, 720, 500], path: TD_DEMO_ROAD, slots: [[640, 320]], spawn: [["notificacio", "notificacio", "notificacio", "notificacio"], 2.4], gap: 0.35 },
   limit:     { view: [420, 150, 720, 500], path: TD_DEMO_ROAD, slots: [[640, 320]], spawn: [["procrastinacio", "notificacio", "notificacio"], 4], gap: 0.8 },
@@ -112,7 +119,7 @@ function tdDemoBoot() {
   // el món de la demostració: el cristall i l'estudiant queden fora de la vista
   const world = { id: 999, mode: tdRoom, name: "Demostració", path: scene.path, slots: scene.slots, crystal: [-300, 470], student: [-420, 900], waves: [[]], ...(scene.currents ? { currents: scene.currents } : {}), ...(scene.currents || d.mode === "abi" || d.mode === "abf" || typeof TD_DEMO_PHASE === "number" ? { abyss: true } : {}) }; // les de l'Abisme, al fons del mar
   // les que tenen a veure amb la llum (fan llum, veuen a fosques o hi pegen més): la demostració porta un tram a fosques
-  if (d.light || d.seesDark || d.secchi || (d.abyss && ["llum", "ombra"].includes(d.el2))) world.demoDark = scene.dark || [[0.15, 0.55]];
+  if (d.light || d.seesDark || d.secchi || d.obs || (d.abyss && ["llum", "ombra"].includes(d.el2))) world.demoDark = scene.dark || [[0.15, 0.55]];
   TD_WORLDS.push(world);
   tdOpenBattle(999);
   // la vista s'acosta a on passa tot (el combat sencer seria massa menut dins del llibre)

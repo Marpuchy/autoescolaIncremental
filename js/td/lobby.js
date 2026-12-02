@@ -230,14 +230,28 @@ function tdImbueHtml() {
     <p class="td-fg-hint muted">La gemma es fon amb l'arma que t'has endut de la Terra. El que en surt només ho sap l'Abisme.</p></div>`;
 }
 function tdForgeHtml() {
-  if (TD_MODE_BASE[tdRoom]) return tdImbueHtml();
+  // (a l'Abisme hi ha les dues coses: imbuir la Matrícula de la Terra i les Matrícules pròpies de l'Abisme)
+  const abyss = !!TD_MODE_BASE[tdRoom];
   const list = Object.keys(TD_FORGE).filter(k => tdModeOf(k) === tdRoom && !td.owned[k]);
+  if (abyss && !list.length) return tdImbueHtml();
   if (!list.length) return `<div class="td-forge2 empty"><div class="td-forge2-done">🎓</div><p><strong>Ja tens totes les Matrícules d'Honor d'aquesta sala.</strong></p>
     <p class="muted">Cada vegada que tornes a passar l'onada ${TD_IDLE.waves} del seu món, una còpia més (una còpia per estrela).</p></div>`;
   const state = k => td.forge.includes(k) ? (tdCanForge(k) ? "ready" : "need") : "locked";
   const order = { ready: 0, need: 1, locked: 2 };
   list.sort((x, y) => order[state(x)] - order[state(y)] || TD_FORGE[x].world - TD_FORGE[y].world);
-  if (!list.includes(tdForgeSel)) tdForgeSel = list[0];
+  if (!list.includes(tdForgeSel) && !(abyss && tdForgeSel === "imbue")) tdForgeSel = list[0];
+  const card = id => { const s2 = state(id), F2 = TD_FORGE[id], k2 = s2 !== "locked", w2 = TD_WORLDS.find(o => o.id === F2.world);
+    const mini = x => `<span class="td-fg-mini${td.owned[x] ? "" : " off"}">${tdCreatureSvg(x)}</span>`;
+    return `<button class="td-fg-card ${s2}${id === tdForgeSel ? " sel" : ""}" data-forgesel="${id}" aria-pressed="${id === tdForgeSel}">
+      <span class="td-fg-recipe">${tdForgeParts(id).map(mini).join(`<i>+</i>`)}${F2.evolve ? `<i>+</i><span class="td-fg-mini gem${k2 ? "" : " off"}">💎</span>` : ""}<i>→</i><span class="td-fg-mini out">${k2 ? tdCreatureSvg(id) : "?"}</span></span>
+      <span class="td-fg-cname">${k2 ? TD_DEFENDERS[id].name : "???"}</span>
+      <span class="td-fg-cst">${s2 === "ready" ? "✨ Llesta" : s2 === "need" ? "Falta criatura" : `🔒 ${w2?.name}`}</span></button>`; };
+  const carry = abyss ? tdA2Carry(tdBase(tdRoom)) : null;
+  const imbueCard = carry ? `<button class="td-fg-card ${tdA2Gem(tdRoom) ? "ready" : td.a2?.imbued?.[tdRoom] ? "need" : "locked"}${tdForgeSel === "imbue" ? " sel" : ""}" data-forgesel="imbue" aria-pressed="${tdForgeSel === "imbue"}">
+      <span class="td-fg-recipe"><span class="td-fg-mini">${tdCreatureSvg(carry)}</span><i>+</i><span class="td-fg-mini gem">💎</span></span>
+      <span class="td-fg-cname">${TD_DEFENDERS[carry].name}</span><span class="td-fg-cst">${td.a2?.imbued?.[tdRoom] ? "Imbuïda" : tdA2Gem(tdRoom) ? "✨ Imbuir" : "🔒 Gemma de l'Abisme"}</span></button>` : "";
+  const listHtml = `<div class="td-fg-list" role="list" aria-label="Receptes">${imbueCard}${list.map(card).join("")}</div>`;
+  if (abyss && tdForgeSel === "imbue") return tdImbueHtml().replace(/<\/div>\s*$/, `${listHtml}</div>`);
   const k = tdForgeSel, F = TD_FORGE[k], st = state(k), d = TD_DEFENDERS[k], parts = tdForgeParts(k), w = TD_WORLDS.find(o => o.id === F.world);
   const known = st !== "locked"; // la recepta encara no s'ha guanyat: la nova és un misteri
   const ped = (inner, cls, label, sub = "") => `<div class="td-fg-ped ${cls}"><div class="td-fg-art">${inner}</div><div class="td-fg-stone"></div><strong>${label}</strong>${sub ? `<small>${sub}</small>` : ""}</div>`;
@@ -251,18 +265,12 @@ function tdForgeHtml() {
     : st === "need" ? `<span class="td-fg-note">Et falta: <strong>${missing.join(" i ")}</strong></span>`
     : `<span class="td-fg-note">🔒 ${F.from ? "Recepta" : "Pedra"} a l'onada ${TD_IDLE.waves} de <strong>«${w?.name}»</strong></span>`;
   const sign = F.from ? "+" : "✦";
-  const card = id => { const s2 = state(id), F2 = TD_FORGE[id], k2 = s2 !== "locked", w2 = TD_WORLDS.find(o => o.id === F2.world);
-    const mini = x => `<span class="td-fg-mini${td.owned[x] ? "" : " off"}">${tdCreatureSvg(x)}</span>`;
-    return `<button class="td-fg-card ${s2}${id === k ? " sel" : ""}" data-forgesel="${id}" aria-pressed="${id === k}">
-      <span class="td-fg-recipe">${tdForgeParts(id).map(mini).join(`<i>+</i>`)}${F2.evolve ? `<i>+</i><span class="td-fg-mini gem${k2 ? "" : " off"}">💎</span>` : ""}<i>→</i><span class="td-fg-mini out">${k2 ? tdCreatureSvg(id) : "?"}</span></span>
-      <span class="td-fg-cname">${k2 ? TD_DEFENDERS[id].name : "???"}</span>
-      <span class="td-fg-cst">${s2 === "ready" ? "✨ Llesta" : s2 === "need" ? "Falta criatura" : `🔒 ${w2?.name}`}</span></button>`; };
   return `<div class="td-forge2">
     <div class="td-fg-altar ${st}"><div class="td-fg-runes" aria-hidden="true"></div>
       <div class="td-fg-row">${ing(parts[0])}<b class="td-fg-sign">${sign}</b>${out}<b class="td-fg-sign">${sign}</b>${F.evolve ? gem : ing(parts[1])}</div>
       <div class="td-fg-act">${act}</div></div>
     <p class="td-fg-hint muted">Les ingredients desapareixen i queda la nova amb ★1; les seues còpies es tornen ${TD_POINTS[tdBase(tdRoom)].name}. Cada vegada que tornes a passar l'onada ${TD_IDLE.waves} del seu món, una còpia més.</p>
-    <div class="td-fg-list" role="list" aria-label="Receptes">${list.map(card).join("")}</div></div>`;
+    ${listHtml}</div>`;
 }
 // Cerimònia de la fusió (més gran que la de les mítiques): les ingredients es desmunten peça a peça (cada traç d'energia
 // salta i va a fer voltes al nucli del mig) i, amb eixes peces, la nova es munta com un robot, de baix a dalt: cada peça
