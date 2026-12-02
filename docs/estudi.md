@@ -126,3 +126,11 @@ que ja tenies comptem que ja les has vistes. Al grimori, les pestanyes amb criat
 
 - Correu: en ordre d'arribada, els últims primer (`tdMailAt`: data del núvol, dd/mm/aaaa o, sense data, quan va aparéixer
   en aquest dispositiu, `estudi-correu-arribada`); amb més de 5, la llista es desplaça (`.td-mail.many`).
+
+## L'estudiant canvia amb la pell (02/12)
+- Granoteta: la pell (`TD_FROG_SKINS`: setes, molsa, nacre) canvia també la diadema (`tdDruidHat(skin)`: fulles i flor,
+  bolets d'amanita, molsa i falgueres, petxines i perles), el llibre (`tdDruidBook(front, skin)`, `TD_DRUID_LOOK`: tapes i
+  emblema de la coberta, `TD_BOOK_EMBLEM`) i la capa de darrere (`tdDruidBack(skin)`, `TD_DRUID_CAPE`: color, la punta i
+  el que hi ha cosit).
+- Ajolot: el barret canvia amb la pell (`HATS` dins de `tdAxoSvg`; leucístic, bioluminescent, núvol, fumarola i túnica):
+  colors i decoració (estreles, llumetes de neó, núvols, lava i fum, lluna i estreles d'or).
