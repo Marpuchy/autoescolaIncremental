@@ -1019,12 +1019,20 @@ function tdDruidHat(skin = "base") {
   ${spots.map(item).join("")}${top}</g>`;
 }
 const TD_DRUID_HAT = tdDruidHat();
-// el llibre: les tapes del color de la pell i l'emblema de la coberta (fulla, bolet, falguera o petxina)
+// el llibre: les tapes del color de la pell i l'emblema de la coberta (fulla, bolet, falguera o petxina). L'emblema es
+// dibuixa en un quadrat de 0 a 100 i es posa en perspectiva dins de la tapa dreta (que s'allunya cap a la dreta: la
+// vora de fora és més curta); la mà dreta, que es pinta després, en tapa el cantó si hi arriba
+const bkPt = (u, v) => { u /= 100; v /= 100; return [74 * (1 - u) * (1 - v) + 98 * u * (1 - v) + 98 * u * v + 74 * (1 - u) * v, 117 * (1 - u) * (1 - v) + 123 * u * (1 - v) + 140 * u * v + 149 * (1 - u) * v]; };
+const bkD = d => d.replace(/(-?\d+(?:\.\d+)?)[ ,](-?\d+(?:\.\d+)?)/g, (m, a, b) => bkPt(+a, +b).map(n => n.toFixed(1)).join(" ")); // (només ordres absolutes M L Q C Z)
+const bkDot = (u, v, r, fill) => { const [x, y] = bkPt(u, v); return `<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="${(r * 0.8).toFixed(1)}" ry="${r}" fill="${fill}"/>`; };
 const TD_BOOK_EMBLEM = {
-  base: `<path d="M78 136 Q86 120 96 126 Q92 140 78 136 Z M78 136 L94 127" fill="#9fdc6a" stroke="#e8ffb0" stroke-width="1.4"/>`,
-  setes: `<path d="M80 134 V128 M78 134 h8 M76 129 Q86 116 96 129 Z" stroke="#fff6e8" stroke-width="1.4" fill="#cf4a34"/><circle cx="83" cy="124" r="1.4" fill="#fff6e8"/><circle cx="89" cy="125" r="1.2" fill="#fff6e8"/>`,
-  molsa: `<path d="M80 140 Q86 130 92 118" stroke="#c8ec7a" stroke-width="1.6" fill="none"/>${[0, 1, 2, 3].map(i => `<path d="M${82 + i * 2.6} ${136 - i * 5.4} q-5 -1 -6 -4 M${82 + i * 2.6} ${136 - i * 5.4} q4 -2 6 -1" stroke="#c8ec7a" stroke-width="1.4" fill="none" stroke-linecap="round"/>`).join("")}`,
-  nacre: `<path d="M86 138 L77 125 Q86 116 95 125 Z" fill="#fffaff" stroke="#ffffff" stroke-width="1"/>${[-6, -3, 0, 3, 6].map(dx => `<path d="M86 138 L${86 + dx * 1.3} 122" stroke="#b8b0d8" stroke-width="0.8"/>`).join("")}`,
+  base: `<path d="${bkD("M20 82 Q30 14 84 22 Q78 86 20 82 Z")}" fill="#9fdc6a" stroke="#e8ffb0" stroke-width="1.2"/><path d="${bkD("M20 82 Q50 50 76 30")}" stroke="#e8ffb0" stroke-width="1" fill="none"/>`,
+  setes: `<path d="${bkD("M42 86 L44 56 L58 56 L60 86 Z")}" fill="#f6e6c8" stroke="#fff6e8" stroke-width="0.8"/><path d="${bkD("M14 60 Q50 -6 88 60 Z")}" fill="#cf4a34" stroke="#fff6e8" stroke-width="1.2"/>
+    ${bkDot(36, 38, 1.5, "#fff6e8")}${bkDot(56, 26, 1.3, "#fff6e8")}${bkDot(70, 44, 1.2, "#fff6e8")}${bkDot(48, 46, 1, "#fff6e8")}`,
+  molsa: `<path d="${bkD("M34 94 Q46 52 66 8")}" stroke="#c8ec7a" stroke-width="1.6" fill="none"/>${[0, 1, 2, 3, 4].map(i => { const u = 36 + i * 6.6, v = 82 - i * 17;
+      return `<path d="${bkD(`M${u} ${v} Q${u - 14} ${v - 2} ${u - 20} ${v - 12} M${u} ${v} Q${u + 12} ${v - 6} ${u + 20} ${v - 16}`)}" stroke="#c8ec7a" stroke-width="1.3" fill="none" stroke-linecap="round"/>`; }).join("")}`,
+  nacre: `<path d="${bkD("M50 88 L12 34 Q50 4 88 34 Z")}" fill="#fffaff" stroke="#ffffff" stroke-width="1"/>${[18, 32, 50, 68, 82].map(u => `<path d="${bkD(`M50 88 L${u} ${u === 50 ? 12 : u < 50 ? 26 - (u - 18) * 0.4 : 26 - (82 - u) * 0.4}`)}" stroke="#b8b0d8" stroke-width="0.8"/>`).join("")}
+    <path d="${bkD("M40 88 L60 88 L58 96 L42 96 Z")}" fill="#fffaff" stroke="#b8b0d8" stroke-width="0.8"/>`,
 };
 const tdDruidBook = (front, skin = "base") => { const L = TD_DRUID_LOOK[skin] || TD_DRUID_LOOK.base;
   return front.replace(/#5e1f38/g, L.book[0]).replace(/#7a2a4a/g, L.book[1]).replace(/#3a1426/g, L.book[2]).replace(/#ffc23f/g, L.trim)
