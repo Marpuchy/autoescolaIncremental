@@ -2376,3 +2376,11 @@ body.tdb-away .tdb-slide, body.tdb-away .tdb-wind, body.tdb-away .tdb-grass { an
 .tdb-temporal .tmp-in { animation: tmp-wave 1s ease-out forwards; }
 @keyframes tmp-wave { 0% { opacity: 0; transform: translateX(-60px) scale(0.8); } 30% { opacity: 1; } 100% { opacity: 0; transform: translateX(60px) scale(1.2); } }
 @media (prefers-reduced-motion: reduce) { .tdb-aurea .aurea-spin, .tdc-crancreial .legs, .tdc-dijkstra .mid, .tdc-observatori .lamp, .tdb-obs .obs-halo, .tdc-tonyines .school, .tdb-tuna .tuna-sw { animation: none; } }
+/* Tria de la Matrícula en eixir de la Terra: la demostració en combat de la triada (com al grimori) */
+.tdsp-demo { display: flex; flex-direction: column; gap: 4px; }
+.tdsp-demo iframe { width: 100%; aspect-ratio: 1.44; max-height: 34vh; border: 1px solid #6b7480; border-radius: 8px; background: #07090f; display: block; }
+.tdsp-demo small { color: #aab3c0; font-size: 0.75rem; text-align: center; }
+@media (max-width: 700px) { .tdsp-demo iframe { max-height: 24vh; } }
+.tdsp-why.short { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; } /* (amb la demostració, l'explicació en dues línies) */
+.tdsp-card [data-space="go"] { position: sticky; bottom: 0; box-shadow: 0 -8px 12px #2b313b; } /* el botó d'eixir sempre a la vista */
+.tdsp-mh-pick svg { width: 46px; height: 46px; }
