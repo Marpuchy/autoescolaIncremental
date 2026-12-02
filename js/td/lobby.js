@@ -233,20 +233,22 @@ function tdForgeHtml() {
   // (a l'Abisme hi ha les dues coses: imbuir la Matrícula de la Terra i les Matrícules pròpies de l'Abisme)
   const abyss = !!TD_MODE_BASE[tdRoom];
   const list = Object.keys(TD_FORGE).filter(k => tdModeOf(k) === tdRoom && !td.owned[k]);
-  if (abyss && !list.length) return tdImbueHtml();
+  if (abyss && !list.length) return tdA2Gem(tdRoom) || td.a2?.imbued?.[tdRoom] ? tdImbueHtml()
+    : `<div class="td-forge2 empty"><div class="td-forge2-done">🎓</div><p><strong>Ja tens totes les Matrícules d'Honor d'aquesta sala.</strong></p></div>`;
   if (!list.length) return `<div class="td-forge2 empty"><div class="td-forge2-done">🎓</div><p><strong>Ja tens totes les Matrícules d'Honor d'aquesta sala.</strong></p>
     <p class="muted">Cada vegada que tornes a passar l'onada ${TD_IDLE.waves} del seu món, una còpia més (una còpia per estrela).</p></div>`;
   const state = k => td.forge.includes(k) ? (tdCanForge(k) ? "ready" : "need") : "locked";
   const order = { ready: 0, need: 1, locked: 2 };
   list.sort((x, y) => order[state(x)] - order[state(y)] || TD_FORGE[x].world - TD_FORGE[y].world);
-  if (!list.includes(tdForgeSel) && !(abyss && tdForgeSel === "imbue")) tdForgeSel = list[0];
+  // (la targeta d'imbuir només ix quan ja tens la gemma o ja l'has imbuïda: abans, és una sorpresa)
+  const carry = abyss && (tdA2Gem(tdRoom) || td.a2?.imbued?.[tdRoom]) ? tdA2Carry(tdBase(tdRoom)) : null;
+  if (!list.includes(tdForgeSel) && !(tdForgeSel === "imbue" && carry)) tdForgeSel = list[0];
   const card = id => { const s2 = state(id), F2 = TD_FORGE[id], k2 = s2 !== "locked", w2 = TD_WORLDS.find(o => o.id === F2.world);
     const mini = x => `<span class="td-fg-mini${td.owned[x] ? "" : " off"}">${tdCreatureSvg(x)}</span>`;
     return `<button class="td-fg-card ${s2}${id === tdForgeSel ? " sel" : ""}" data-forgesel="${id}" aria-pressed="${id === tdForgeSel}">
       <span class="td-fg-recipe">${tdForgeParts(id).map(mini).join(`<i>+</i>`)}${F2.evolve ? `<i>+</i><span class="td-fg-mini gem${k2 ? "" : " off"}">💎</span>` : ""}<i>→</i><span class="td-fg-mini out">${k2 ? tdCreatureSvg(id) : "?"}</span></span>
       <span class="td-fg-cname">${k2 ? TD_DEFENDERS[id].name : "???"}</span>
       <span class="td-fg-cst">${s2 === "ready" ? "✨ Llesta" : s2 === "need" ? "Falta criatura" : `🔒 ${w2?.name}`}</span></button>`; };
-  const carry = abyss ? tdA2Carry(tdBase(tdRoom)) : null;
   const imbueCard = carry ? `<button class="td-fg-card ${tdA2Gem(tdRoom) ? "ready" : td.a2?.imbued?.[tdRoom] ? "need" : "locked"}${tdForgeSel === "imbue" ? " sel" : ""}" data-forgesel="imbue" aria-pressed="${tdForgeSel === "imbue"}">
       <span class="td-fg-recipe"><span class="td-fg-mini">${tdCreatureSvg(carry)}</span><i>+</i><span class="td-fg-mini gem">💎</span></span>
       <span class="td-fg-cname">${TD_DEFENDERS[carry].name}</span><span class="td-fg-cst">${td.a2?.imbued?.[tdRoom] ? "Imbuïda" : tdA2Gem(tdRoom) ? "✨ Imbuir" : "🔒 Gemma de l'Abisme"}</span></button>` : "";
