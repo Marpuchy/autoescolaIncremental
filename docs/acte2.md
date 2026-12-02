@@ -454,3 +454,11 @@ Triades per l'usuari:
   (de suport: marca, frena i fa llum).
 - La Matrícula ferida de la Terra puja de fase amb cada món passat (1 → Adaptant-se, 2 → Despertada, 3 → Potenciada):
   comprovat amb `tdA2Phase`.
+- **Habilitats afegides (02/12, triades per l'usuari)**: Espiral, els tirs de Fibonacci també descarreguen l'àrea
+  (`d.integral` al rol `fib`); Cranc, la closca deixa brossa al camí que frena (`gc.trash`, zona `brossa`,
+  `TD_ZONE_ART.brossa`); Dijkstra, els nodes del camí mínim queden marcats (`special.mark`, +25 % i visibles 3 s);
+  Observatori, especial `obsflash` cada 10 (tots els llums de la cinta, flaix: parada 1 s i ×2 al que hi ha);
+  Tonyines, frenesí cada 4 atacs (`tuna.frenzy`, segona passada); Bosc, les xarxes creixen i tornen a enredar
+  (`kelpGrow`: fins a ×2 de mal, cada 2,5 s, `--kg`). Banc de tonyines redibuixat: una tonyina roja gegant de perfil
+  (`TD_ART.tonyines.big`, cua que bat, aleta pectoral) amb el banc menut darrere. Animacions de repòs per a totes
+  (td.css, «Matrícules de l'Abisme: animacions»). Balanç: 104-121 %.

@@ -2384,3 +2384,43 @@ body.tdb-away .tdb-slide, body.tdb-away .tdb-wind, body.tdb-away .tdb-grass { an
 .tdsp-why.short { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; } /* (amb la demostració, l'explicació en dues línies) */
 .tdsp-card [data-space="go"] { position: sticky; bottom: 0; box-shadow: 0 -8px 12px #2b313b; } /* el botó d'eixir sempre a la vista */
 .tdsp-mh-pick svg { width: 46px; height: 46px; }
+/* ---- Matrícules de l'Abisme: animacions de repòs i de les habilitats noves */
+.tdc-espiral .spir { transform-box: view-box; transform-origin: 64px 72px; animation: esp-turn 5s ease-in-out infinite; }
+@keyframes esp-turn { 50% { transform: rotate(14deg); } }
+.tdc-espiral .head { transform-box: view-box; transform-origin: 80px 48px; animation: esp-nod 3.2s ease-in-out infinite; }
+@keyframes esp-nod { 50% { transform: rotate(-6deg); } }
+.tdc-espiral .fin { transform-box: view-box; transform-origin: 89px 37px; animation: esp-fin 0.5s ease-in-out infinite alternate; }
+@keyframes esp-fin { to { transform: scaleX(0.6); } }
+.tdc-espiral .tail { transform-box: view-box; transform-origin: 40px 88px; animation: esp-tail 2.6s ease-in-out infinite; }
+@keyframes esp-tail { 50% { transform: rotate(10deg); } }
+.tdc-crancreial .b { transform-box: view-box; transform-origin: 60px 104px; animation: crk-bob 2.4s ease-in-out infinite; }
+@keyframes crk-bob { 50% { transform: translateY(-2px) rotate(1.5deg); } }
+.tdc-dijkstra .b { transform-box: view-box; transform-origin: 60px 66px; animation: dj-sway 6s ease-in-out infinite; }
+@keyframes dj-sway { 50% { transform: rotate(6deg); } }
+.tdc-dijkstra .sp-flow { animation: dj-flow 0.9s linear infinite; }
+@keyframes dj-flow { to { stroke-dashoffset: -12; } }
+.tdc-observatori .b { transform-box: view-box; transform-origin: 60px 100px; animation: obs-bob 3s ease-in-out infinite; }
+@keyframes obs-bob { 50% { transform: translateY(-3px) rotate(-2deg); } }
+.tdc-observatori .swing { transform-box: view-box; transform-origin: 70px 70px; animation: obs-swing 2.2s ease-in-out infinite; }
+@keyframes obs-swing { 50% { transform: rotate(12deg); } }
+.tdb-obs.flash .obs-glow { animation: obs-flash 0.9s ease-out; }
+@keyframes obs-flash { 20% { opacity: 0.7; stroke-width: 70; } }
+.tdc-tonyines .school { transform-origin: 60px 56px; animation-duration: 7s; }
+.tdc-tonyines .boss { transform-box: view-box; transform-origin: 58px 64px; animation: tn-swim 2.4s ease-in-out infinite; }
+@keyframes tn-swim { 50% { transform: translateY(-3px) rotate(-2deg); } }
+.tdc-tonyines .tail { transform-box: view-box; transform-origin: -44px 0; animation: tn-tail 0.45s ease-in-out infinite alternate; }
+@keyframes tn-tail { from { transform: scaleX(1) skewY(-8deg); } to { transform: scaleX(0.8) skewY(8deg); } }
+.tdc-tonyines .pec { transform-box: fill-box; transform-origin: 90% 10%; animation: tn-pec 1.2s ease-in-out infinite alternate; }
+@keyframes tn-pec { to { transform: rotate(14deg); } }
+.tdc-tonyines.hunt .boss { animation: tn-lunge 0.7s ease-out; }
+@keyframes tn-lunge { 30% { transform: translateX(14px) scaleX(1.08); } }
+.tdc-tonyines .bub circle { animation: tn-bub 2.4s ease-in infinite; }
+@keyframes tn-bub { from { transform: translateY(6px); opacity: 0; } 30% { opacity: 0.9; } to { transform: translateY(-16px); opacity: 0; } }
+.tdb-tuna.frenzy .tdb-front-in { filter: drop-shadow(0 0 8px #ff8a7a); }
+.tdc-boscsubmari .sway { transform-box: view-box; animation: bs-sway 3.6s ease-in-out infinite; }
+.tdc-boscsubmari .sway.s0 { transform-origin: 30px 96px; }
+.tdc-boscsubmari .sway.s1 { transform-origin: 50px 96px; animation-delay: -1.2s; }
+.tdc-boscsubmari .sway.s2 { transform-origin: 72px 96px; animation-delay: -2.4s; }
+@keyframes bs-sway { 50% { transform: rotate(5deg); } }
+.tdb-zone.kelpnet .tdb-kelpnet { scale: var(--kg, 1); transition: scale 0.6s; }
+@media (prefers-reduced-motion: reduce) { .tdc-espiral *, .tdc-crancreial .b, .tdc-dijkstra .b, .tdc-dijkstra .sp-flow, .tdc-observatori .b, .tdc-observatori .swing, .tdc-tonyines *, .tdc-boscsubmari .sway { animation: none; } }

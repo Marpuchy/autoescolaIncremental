@@ -2339,10 +2339,10 @@ Object.assign(TD_ART, {
       svg: `${runeBase(GMH)}<g class="b"><circle cx="57" cy="62" r="32" fill="#1a1430" stroke="${GA}" stroke-width="2.4"/>
         <circle class="area" cx="57" cy="62" r="30" fill="${GOLD}"/>
         ${sept.map(([a, b, c, d]) => `<path d="M${a} ${b} L${c} ${d}" stroke="${GA}" stroke-width="1.2" opacity="0.55"/>`).join("")}
-        ${tube("M64 72 a4 4 0 0 1 -4 -4 a7 7 0 0 1 7 -7 a11 11 0 0 1 11 11 a18 18 0 0 1 -18 18 a29 29 0 0 1 -29 -29 a29 29 0 0 1 29 -29", GOLD, 4.4)}
-        ${tube("M80 48 C86 40 82 32 86 26 C76 14 64 20 66 32", GA, 6)}${tube("M85 25 L100 31", GA, 4.2)}${tube("M71 17 l2 -7 M77 16 l4 -6 M82 19 l6 -4", GA, 1.8)}
-        ${tube("M89 34 l8 -2 M89 40 l8 1", GA, 1.6, 'opacity="0.8"')}
-        ${tube("M40 88 C34 100 22 102 20 94 C18 87 27 85 29 91", GA, 4.4)}
+        <g class="spir">${tube("M64 72 a4 4 0 0 1 -4 -4 a7 7 0 0 1 7 -7 a11 11 0 0 1 11 11 a18 18 0 0 1 -18 18 a29 29 0 0 1 -29 -29 a29 29 0 0 1 29 -29", GOLD, 4.4)}</g>
+        <g class="head">${tube("M80 48 C86 40 82 32 86 26 C76 14 64 20 66 32", GA, 6)}${tube("M85 25 L100 31", GA, 4.2)}${tube("M71 17 l2 -7 M77 16 l4 -6 M82 19 l6 -4", GA, 1.8)}</g>
+        <g class="fin">${tube("M89 34 l8 -2 M89 40 l8 1", GA, 1.6, 'opacity="0.8"')}</g>
+        <g class="tail">${tube("M40 88 C34 100 22 102 20 94 C18 87 27 85 29 91", GA, 4.4)}</g>
         ${core(64, 72, GMH, 3)}</g>
       <g class="al"><g transform="translate(24 40)">${ch}</g></g><g class="ar"><g transform="translate(104 66) rotate(90)">${ch}</g></g>${sparks(GOLD)}`,
       proj: ch, throw: { l: [24, 40], r: [104, 66] },
@@ -2378,7 +2378,8 @@ Object.assign(TD_ART, {
       svg: `${runeBase(GMH)}<g class="b"><circle cx="60" cy="66" r="54" fill="${C}" opacity="0.06"/>
         <path d="${P.map(arm).join(" ")} Z" fill="#2a2008" stroke="${C}" stroke-width="2.6" stroke-linejoin="round"/>
         ${P.map((p, i) => P.slice(i + 1).map(q => `<path d="M${f(p[0])} ${f(p[1])} L${f(q[0])} ${f(q[1])}" stroke="${C}" stroke-width="1" opacity="0.4"/>`).join("")).join("")}
-        ${tube(`M${f(P[1][0])} ${f(P[1][1])} L${f(mid[1][0])} ${f(mid[1][1])} L${f(mid[3][0])} ${f(mid[3][1])} L${f(P[3][0])} ${f(P[3][1])}`, GMH, 2.4)}
+        <g class="sp">${tube(`M${f(P[1][0])} ${f(P[1][1])} L${f(mid[1][0])} ${f(mid[1][1])} L${f(mid[3][0])} ${f(mid[3][1])} L${f(P[3][0])} ${f(P[3][1])}`, GMH, 2.4)}</g>
+        <path class="sp-flow" d="M${f(P[1][0])} ${f(P[1][1])} L${f(mid[1][0])} ${f(mid[1][1])} L${f(mid[3][0])} ${f(mid[3][1])} L${f(P[3][0])} ${f(P[3][1])}" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="3 9" stroke-linecap="round"/>
         ${mid.map(p => `<g class="mid">${node(p, 4)}</g>`).join("")}${node([60, 66], 8)}${core(60, 66, GMH, 2.4)}</g>
       <g class="al">${P.map((p, k) => `<g class="n${k}">${node(p)}</g>`).join("")}</g>${sparks(C)}`,
       proj: `<circle r="11" fill="${C}" opacity="0.25"/><circle r="6" fill="#1a1608" stroke="${C}" stroke-width="2.6"/><circle r="2.2" fill="#fff"/>`, throw: { l: [60, 66] },
@@ -2393,43 +2394,68 @@ Object.assign(TD_ART, {
         <g class="lamp"><circle cx="60" cy="14" r="9" fill="#fff6d0" opacity="0.35"/><circle cx="60" cy="14" r="4" fill="#fff6d0" stroke="#e8a64a" stroke-width="1.6"/></g>
         <circle cx="34" cy="92" r="10" fill="#2a2016" stroke="${GN}" stroke-width="2.4"/><circle cx="34" cy="92" r="3.4" fill="${GN}"/>
         <path d="M42 90 C50 88 50 70 52 66" stroke="#f5d04a" stroke-width="3" fill="none"/>
-        <path d="M70 70 C82 72 88 76 90 84" stroke="#c8d0d8" stroke-width="1.2" fill="none"/><g transform="translate(90 88) scale(0.8)">${secchiDisc(1)}</g>
+        <g class="swing"><path d="M70 70 C82 72 88 76 90 84" stroke="#c8d0d8" stroke-width="1.2" fill="none"/><g transform="translate(90 88) scale(0.8)">${secchiDisc(1)}</g></g>
         ${core(60, 92, GMH, 2.2)}</g>
       <g class="al"><g transform="translate(24 54) scale(0.75)">${secchiDisc(1)}</g></g><g class="ar"><g transform="translate(98 52) scale(0.75)">${secchiDisc(1)}</g></g>${sparks(GN)}`,
     proj: `<g transform="scale(0.8)">${secchiDisc(1)}</g>`, throw: { l: [24, 54], r: [98, 52] },
   },
   // Banc de tonyines: cinc tonyines que fan voltes (llom blau fosc, ventre de plata, pínnules grogues i la cua en
   // mitja lluna). En caçar (.hunt) el banc es tanca i accelera. No llança peces: ix tot el banc pel camí.
+  // Banc de tonyines: una tonyina roja gegant (la guia del banc) de perfil, amb el llom blau fosc, el ventre de plata,
+  // les pínnules grogues i la cua en mitja lluna (.tail, bat), i darrere el banc de tonyines menudes que gira (.school).
+  // En caçar (.hunt), la gran s'estira cap avant i el banc es tanca. No llança peces: ix tot el banc pel camí.
   tonyines: (() => {
     const tuna = (s = 1) => `<g transform="scale(${s})"><path d="M-22 0 C-14 -9 6 -10 18 -3 C21 -1 21 1 18 3 C6 10 -14 9 -22 0 Z" fill="#c8d4e0" stroke="#24344c" stroke-width="1"/>
       <path d="M-22 0 C-14 -9 6 -10 18 -3 C10 -4 -6 -3 -20 -1 Z" fill="#1c3a6a"/><path d="M-21 0 L-31 -9 L-28 0 L-31 9 Z" fill="#1c3a6a" stroke="#24344c" stroke-width="0.8"/>
       ${[-16, -12, -8].map(x => `<path d="M${x} -5 l1.6 -2.4 l1.2 2" fill="#ffc23f"/><path d="M${x} 5 l1.6 2.4 l1.2 -2" fill="#ffc23f"/>`).join("")}
-      <path d="M-2 -7 L-10 -13 L-6 -6 Z" fill="#1c3a6a"/><path d="M2 3 L-4 9 L-2 3 Z" fill="#9aaac0"/><circle cx="12" cy="-1" r="1.6" fill="#0a1220"/><path d="M8 -4 C10 -1 10 2 8 4" stroke="#24344c" stroke-width="0.8" fill="none"/></g>`;
+      <path d="M-2 -7 L-10 -13 L-6 -6 Z" fill="#1c3a6a"/><circle cx="12" cy="-1" r="1.6" fill="#0a1220"/></g>`;
+    // la gran, centrada en (0, 0), el musell a +x (uns 100 de llarg)
+    const big = (s = 1) => `<g transform="scale(${s})">
+      <g class="tail"><path d="M-44 0 C-50 -8 -54 -15 -62 -24 C-56 -12 -55 -6 -55 0 C-55 6 -56 12 -62 24 C-54 15 -50 8 -44 0 Z" fill="#12305a" stroke="#0a1a30" stroke-width="1"/></g>
+      <path d="M-44 0 L-40 -4 L-40 4 Z" fill="#12305a"/>
+      <path d="M44 0 C40 -10 28 -16 10 -17 C-10 -18 -28 -12 -36 -4 L-44 0 L-36 4 C-28 12 -10 18 10 17 C28 16 40 10 44 0 Z" fill="#dfe6ee" stroke="#1a2a44" stroke-width="1.2"/>
+      <path d="M44 0 C40 -10 28 -16 10 -17 C-10 -18 -28 -12 -36 -4 L-44 0 C-26 -5 -6 -7 14 -6 C28 -5 38 -3 44 0 Z" fill="#12305a"/>
+      <path d="M40 -2 C26 -5 4 -6 -20 -4 C-6 -2 18 -1 40 -2 Z" fill="#3a7ac0" opacity="0.7"/>
+      <path d="M30 6 C14 10 -6 10 -26 6" stroke="#b8c6d6" stroke-width="1" fill="none"/><path d="M26 10 C12 13 -4 13 -20 10" stroke="#b8c6d6" stroke-width="0.8" fill="none"/>
+      <path d="M6 -17 L-2 -30 L-10 -17 Z" fill="#12305a" stroke="#0a1a30" stroke-width="0.8"/><path d="M-16 -15 L-22 -25 L-24 -13 Z" fill="#d8b040"/><path d="M-16 15 L-22 25 L-24 13 Z" fill="#d8b040"/>
+      ${[-28, -32, -36, -40].map(x => `<path d="M${x} ${-9 - (x + 28) * -0.15} l-2 -3.4 l-1.6 3.2 Z M${x} ${9 + (x + 28) * -0.15} l-2 3.4 l-1.6 -3.2 Z" fill="#ffc23f" stroke="#3a2a08" stroke-width="0.5"/>`).join("")}
+      <path d="M26 -10 C30 -2 30 6 26 12" stroke="#1a2a44" stroke-width="1.4" fill="none"/>
+      <path class="pec" d="M20 2 C12 4 4 9 -4 14 C6 12 14 8 22 5 Z" fill="#1c3a6a" stroke="#0a1a30" stroke-width="0.8"/>
+      <circle cx="35" cy="-4" r="3.6" fill="#f4f6f8" stroke="#1a2a44" stroke-width="1"/><circle cx="35.6" cy="-4" r="2" fill="#0a1220"/><circle cx="36.2" cy="-4.8" r="0.7" fill="#fff"/>
+      <path d="M44 0 L38 1.6" stroke="#1a2a44" stroke-width="1.2"/></g>`;
     return {
-      tuna,
-      svg: `${runeBase(GMH)}<g class="b"><ellipse cx="60" cy="64" rx="44" ry="30" fill="#0a2a4a" opacity="0.35"/>
-        <g class="school">${[0, 1, 2, 3, 4].map(i => { const a = i / 5 * Math.PI * 2, x = 60 + Math.cos(a) * 30, y = 64 + Math.sin(a) * 20, r = a * 180 / Math.PI + 90;
-          return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${r.toFixed(0)})">${tuna(0.85)}</g>`; }).join("")}</g>
-        ${core(60, 64, GMH, 2.6)}</g>${sparks(GF)}`,
+      tuna, big,
+      svg: `${runeBase(GMH)}<g class="b"><ellipse cx="60" cy="60" rx="50" ry="34" fill="#0a2a4a" opacity="0.35"/>
+        <g class="school">${Array.from({ length: 8 }, (_, i) => { const a = i / 8 * Math.PI * 2, x = 60 + Math.cos(a) * 40, y = 56 + Math.sin(a) * 22, r = a * 180 / Math.PI + 90;
+          return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${r.toFixed(0)})" opacity="0.8">${tuna(0.5)}</g>`; }).join("")}</g>
+        <g class="bub">${[[24, 40], [92, 36], [100, 70], [30, 80]].map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="${1.6 + i % 2}" fill="none" stroke="#bff4ff" stroke-width="1" style="animation-delay:-${i * 0.6}s"/>`).join("")}</g>
+        <g class="boss"><g transform="translate(58 64)">${big(0.95)}</g></g>
+        ${core(60, 100, GMH, 2.2)}</g>${sparks(GF)}`,
       proj: tuna(0.8), throw: { c: [60, 64] },
     }; })(),
   // Bosc submarí: un bosc de kelp alt (tiges amb flotadors i frondes daurades) que naix d'una pradera de posidònia
   // (cintes verdes als peus), i la falç de la tala. Llança frondes de kelp (com la Tala).
   boscsubmari: {
     svg: `${runeBase(GMH)}<g class="b"><path d="M16 106 Q60 92 104 106 Z" fill="#2a2a18" stroke="#6a5020" stroke-width="2"/>
-      ${pmKelp(30, 86, "#b08a3a", "#e0c070", 0.2)}${pmKelp(50, 98, "#c89a40", "#f0d080", 0)}${pmKelp(72, 78, "#a8823a", "#e0c070", 0.4)}
+      <g class="sway s0">${pmKelp(30, 86, "#b08a3a", "#e0c070", 0.2)}</g><g class="sway s1">${pmKelp(50, 98, "#c89a40", "#f0d080", 0)}</g><g class="sway s2">${pmKelp(72, 78, "#a8823a", "#e0c070", 0.4)}</g>
       ${[[22, 1], [40, -1], [60, 1], [80, -1], [96, 1]].map(([x, s]) => `<path d="M${x} 104 C${x + s * 4} 96 ${x - s * 3} 90 ${x + s * 5} 82" stroke="#5fae4a" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M${x + 3} 104 C${x + 3 + s * 3} 98 ${x + 1} 94 ${x + 3 + s * 4} 88" stroke="#8fd45a" stroke-width="2.4" fill="none" stroke-linecap="round"/>`).join("")}
       ${SICKLE}${core(60, 100, GMH, 2.4)}</g>
       <g class="al"><g transform="translate(24 30)">${kelpFrond()}</g></g><g class="ar"><g transform="translate(96 26) scale(-1 1)">${kelpFrond("#c89a40")}</g></g>${sparks(GM)}`,
     proj: kelpFrond(), projR: `<g transform="scale(-1 1)">${kelpFrond("#c89a40")}</g>`, throw: { l: [24, 30], r: [96, 26] },
   },
 });
+// La brossa que deixa caure el Cranc reial: un munt de paper, llandes i bosses que frena
+TD_ZONE_ART.brossa = rs => `<ellipse rx="${rs}" ry="${rs * 0.42}" fill="${GP}" opacity="0.1" stroke="${GP}" stroke-width="2" stroke-dasharray="3 7"/>
+  ${[[-0.5, -0.05, 0], [0.1, 0.12, 1], [0.45, -0.08, 2], [-0.15, -0.2, 1], [-0.6, 0.18, 2], [0.3, 0.25, 0]].map(([a, b, k]) => { const x = (a * rs).toFixed(1), y = (b * rs).toFixed(1);
+    return k === 0 ? `<circle cx="${x}" cy="${y}" r="7" fill="#e8eef6" stroke="#9aa8b8" stroke-width="1.4"/>` : k === 1 ? `<rect x="${x}" y="${y}" width="8" height="11" rx="2" transform="rotate(70 ${x} ${y})" fill="#c8d0d8" stroke="#6b7480" stroke-width="1"/>`
+      : `<path d="M${x} ${y} q6 -8 12 0 q-2 6 -6 6 q-4 0 -6 -6 Z" fill="#dff6ff" opacity="0.7" stroke="#9ad8ff" stroke-width="1"/>`; }).join("")}`;
 // Dibuixos de les coses que roden pel camí (fronts amb dibuix propi): l'espiral àuria i el banc de tonyines (mirant a +x)
 const TD_ROLL_ART = {
   aurea: `<circle r="44" fill="${GOLD}" opacity="0.12"/><g class="aurea-spin">${tube("M0 0 a4 4 0 0 1 -4 -4 a7 7 0 0 1 7 -7 a11 11 0 0 1 11 11 a18 18 0 0 1 -18 18 a29 29 0 0 1 -29 -29 a29 29 0 0 1 29 -29 a12 12 0 0 1 6 1", GOLD, 4)}
     ${tube("M-26 -26 H26 V26 H-26 Z M-26 -8 H8 V26 M8 -8 V-26", GOLD, 1, 'opacity="0.45"')}</g><circle r="4" fill="#fff"/>`,
-  tuna: `<ellipse rx="70" ry="34" fill="#5ad8ff" opacity="0.1"/>${[[24, -14, 1], [0, 8, 1.05], [-26, -6, 0.95], [-6, -24, 0.9], [-44, 16, 0.9], [30, 18, 0.85]].map(([x, y, k], i) =>
+  tuna: `<ellipse rx="80" ry="38" fill="#5ad8ff" opacity="0.1"/>${[[-30, -24, 0.8], [-44, 14, 0.85], [-64, -4, 0.75], [-14, 26, 0.75], [-70, 26, 0.7], [-8, -30, 0.7]].map(([x, y, k], i) =>
     `<g transform="translate(${x} ${y})"><g class="tuna-sw" style="animation-delay:-${(i * 0.13).toFixed(2)}s">${TD_ART.tonyines.tuna(k)}</g></g>`).join("")}
+    <g transform="translate(26 0)"><g class="tuna-sw big">${TD_ART.tonyines.big(0.8)}</g></g>
     ${[-60, -70, -52].map((x, i) => `<path d="M${x} ${-10 + i * 10} h-${18 + i * 6}" stroke="#bff4ff" stroke-width="2" stroke-linecap="round" opacity="0.5"/>`).join("")}`,
 };
 

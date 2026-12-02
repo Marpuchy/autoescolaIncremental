@@ -1532,7 +1532,10 @@ function tdbFire0(t) {
   }
   const near = (o, r) => tdb.enemies.filter(x => x !== o && tdbVisible(x) && Math.hypot(...tdbPos(x).map((v, i) => v - tdbPos(o)[i])) <= r);
   if (d.role === "fib") { // el Nàutil: 1, 1, 2, 3, 5, 8; el 8 travessa en línia
-    const F = [1, 1, 2, 3, 5, 8], k = F[(t.fib = ((t.fib ?? -1) + 1) % 6)], tg = targets[0];
+    const F = [1, 1, 2, 3, 5, 8], tg = targets[0];
+    let k = F[(t.fib = ((t.fib ?? -1) + 1) % 6)];
+    if (d.integral) { const A = tg.ints?.[t.slot] || 0, m = 1 + Math.min(A * d.integral.k, d.integral.max - 1); if (tg.ints) tg.ints[t.slot] = 0; k *= m; // (l'Espiral àuria: cada cambra també descarrega l'àrea)
+      if (m >= 2) tdbNumber(...tdbS(...tdbPos(tg)).map((v, i) => v - (i ? tg.size + 14 : 0)), `∫ ×${m.toFixed(1)}`, "#ffc23f"); }
     if (k === 8) { const [sx, sy] = tdbThrowFrom(t, part), [ex, ey] = tdbPos(tg), L = Math.hypot(ex - sx, ey - sy) || 1;
       tdbProjectile(t, tg, t.stats.dmg * k / 3, { part, dir: [(ex - sx) / L, (ey - sy) / L] }); tdbNumber(...tdbS(...tdbTPos(t)).map((v, i) => v - (i ? 70 : 0)), "8", TD_GLOW.alg, true); }
     else tdbProjectile(t, tg, t.stats.dmg * k / 3, { part });
@@ -1570,6 +1573,8 @@ function tdbFire0(t) {
     const tg = targets.slice().sort((a, b) => b.dist - a.dist)[0], T = d.tuna, P = tdbP(tg), [x, y] = P.at(Math.min(P.total, tg.dist + T.ahead));
     t.svg?.classList.remove("hunt"); void t.svg?.getBoundingClientRect(); t.svg?.classList.add("hunt");
     tdbTunRoll(t, { roll: { len: T.len, speed: T.speed, push: 0, stun: 0, mult: 1, r: 70 } }, x, y, false, { html: TD_ROLL_ART.tuna, cls: "tdb-tuna", label: null });
+    if (T.frenzy && (t.shots || 0) % T.frenzy === 0) { // frenesí: darrere, una segona passada
+      (tdb.later ||= []).push({ at: tdb.time + 0.35, fn: () => tdbTunRoll(t, { roll: { len: T.len, speed: T.speed * 1.15, push: 0, stun: 0, mult: 1, r: 70 } }, x, y, false, { html: TD_ROLL_ART.tuna, cls: "tdb-tuna frenzy", label: "🐟 frenesí!", color: "#ff8a7a" }) }); }
     return true;
   }
   if (d.role === "tidal") { // la Turbina: amb corrent a l'abast, més forta; cada volta, maná
@@ -1754,7 +1759,9 @@ function tdbHit(p, e) {
   if (d.role === "learn") dmg *= 1 + Math.min(d.learn.max, d.learn.per * (p.t.learn?.[e.type] || 0)); // el Kraken ja coneix eixa classe
   if (d.role === "kmeans") for (const o of tdb.enemies) if (o !== e && tdbVisible(o) && Math.hypot(...tdbPos(o).map((v, i) => v - tdbPos(e)[i])) <= d.kmeans.radius) tdbDamage(o, dmg * d.kmeans.splash, p.t);
   if (p.gcDump) { tdbBurst("gc", ...tdbS(...tdbPos(e)).map((v, i) => v - (i ? e.size * 0.45 : 0)), d.gc.radius, TD_GLOW.prg); for (const o of tdb.enemies) if (o !== e && o.hp > 0 && Math.hypot(...tdbPos(o).map((v, i) => v - tdbPos(e)[i])) <= d.gc.radius) { tdbDamage(o, dmg * 0.5, p.t); if (d.gc.stun && !o.def.boss) o.stunT = Math.max(o.stunT || 0, d.gc.stun); }
-    if (d.gc.stun && !e.def.boss) e.stunT = Math.max(e.stunT || 0, d.gc.stun); }
+    if (d.gc.stun && !e.def.boss) e.stunT = Math.max(e.stunT || 0, d.gc.stun);
+    if (d.gc.trash) { const T = d.gc.trash, mine = tdb.zones.filter(z => z.t === p.t && z.type === "brossa"); if (mine.length >= T.max) { mine[0].life = 0; mine[0].el.remove(); }
+      tdbZone(p.t, "brossa", tdbPos(e), { ...T, html: TD_ZONE_ART.brossa }); } }
   if (d.role === "async") { // l'Anguila: la meitat ara, la resta queda en promesa
     e.prom = (e.prom || 0) + dmg * d.async.later; e.promSrc = p.t;
     if (!(e.promT > 0)) { e.promT = d.async.delay; e.el?.classList.add("promised"); }
@@ -1885,7 +1892,8 @@ function tdbDijkstra(t, s) {
   g.innerHTML = `<polyline points="${pts.map(p => p.map(v => v.toFixed(1)).join(",")).join(" ")}" class="dj-glow"/><polyline points="${pts.map(p => p.map(v => v.toFixed(1)).join(",")).join(" ")}" class="dj-line"/>`
     + pts.slice(1).map(([x, y], i) => `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${i === chain.length - 1 ? 11 : 7}" class="dj-node" style="animation-delay:${(i * 0.06).toFixed(2)}s"/>`).join("");
   setTimeout(() => g.remove(), 900);
-  chain.forEach((e, i) => (tdb.later ||= []).push({ at: tdb.time + i * 0.06, fn: () => { if (e.hp > 0) tdbDamage(e, t.stats.dmg * s.mult * Math.min(1.5, t.stats.ability), t, true); } }));
+  chain.forEach((e, i) => (tdb.later ||= []).push({ at: tdb.time + i * 0.06, fn: () => { if (e.hp <= 0) return; tdbDamage(e, t.stats.dmg * s.mult * Math.min(1.5, t.stats.ability), t, true);
+    if (s.mark) { e.vuln = Math.max(e.vuln || 0, s.mark); e.vulnT = Math.max(e.vulnT || 0, s.markDur); e.revealT = Math.max(e.revealT || 0, s.markDur); } } }));
   (tdb.flashes ||= []).push(...chain.map(e => { const [x, y] = tdbPos(e); return { x, y, r: 90, t: 0.8 }; }));
   tdbNumber(...tdbS(tx, ty - 120), `★ camí mínim (${chain.length})`, TD_GLOW.dad, true);
 }
@@ -2524,13 +2532,16 @@ function tdbZones(dt) {
       if ((z.move.reset = (z.move.reset || 0) - dt) <= 0) { z.move.reset = 0.5; z.hit.clear(); }
     } else if (z.move) { z.move = null; z.el.classList.remove("go"); }
     if (z.boostT > 0 && (z.boostT -= dt) <= 0) z.el.classList.remove("bloom");
+    { const G = z.type === "kelpnet" && TD_DEFENDERS[z.t.id]?.kelpGrow; // el Bosc submarí: la xarxa creix mentre dura i torna a enredar
+      if (G) { z.age = (z.age || 0) + dt; z.grow = 1 + Math.min(G.max - 1, z.age / G.full * (G.max - 1)); z.el.style.setProperty("--kg", z.grow.toFixed(2));
+        if ((z.rehit = (z.rehit ?? G.every) - dt) <= 0) { z.rehit = G.every; z.hit.clear(); } } }
     for (const e of tdb.enemies) if (tdbVisible(e) && Math.hypot(...tdbPos(e).map((v, i) => v - [z.x, z.y][i])) <= z.r) {
       tdbSlow(e, z.slow, 0.25);
       if (z.type === "posidonia") tdbDamage(e, z.t.stats.dmg * (TD_DEFENDERS[z.t.id].seedbed || TD_DEFENDERS[z.t.id].meadow).dps * dt, z.t, false, dt); // la mata fueteja
       if (z.type === "reserve") { const R = TD_DEFENDERS[z.t.id].reserve; e.vuln = Math.max(e.vuln, R.weak); e.vulnT = Math.max(e.vulnT, 0.3); }
       if (z.vuln) { e.vuln = Math.max(e.vuln, z.vuln); e.vulnT = Math.max(e.vulnT, 0.3); } // (el disc de Secchi: on l'aigua és clara)
       if (z.dps) tdbDamage(e, z.dps * (z.grow || 1) * dt, z.t, false, dt); // (zones noves: mal continu, i el corall com més ha crescut)
-      if (z.stun && !z.hit.has(e)) { z.hit.add(e); e.stunT = Math.max(e.stunT, z.stun); tdbDamage(e, z.t.stats.dmg * z.hitMult, z.t, true); } // (la xarxa de kelp: la primera vegada, para i pega)
+      if (z.stun && !z.hit.has(e)) { z.hit.add(e); e.stunT = Math.max(e.stunT, z.stun); tdbDamage(e, z.t.stats.dmg * z.hitMult * (z.grow || 1), z.t, true); } // (la xarxa de kelp: la primera vegada, para i pega)
       if (z.type === "flower") tdbDamage(e, z.t.stats.dmg * TD_DEFENDERS.microreserva.flora.dps * (z.boostT > 0 ? TD_DEFENDERS.microreserva.special.mult : 1) * dt, z.t, false, dt); // la flor fa mal al que passa
     }
     z.el.setAttribute("opacity", Math.min(1, z.life / 0.6).toFixed(2)); // s'apaga al final
@@ -2892,6 +2903,12 @@ function tdbSpecial(t, target) {
       { html: TD_ROLL_ART.aurea, cls: "tdb-aurea", label: "φ espiral àuria!", color: "#ffc23f" });
     return; }
   if (s.type === "dijkstra") { tdbDijkstra(t, s); return; }
+  if (s.type === "obsflash") { // l'Observatori: tots els llums de la cinta fan un flaix; el que hi ha a la cinta queda parat
+    const O = t.obs; if (!O) return;
+    for (const [x, y] of O.lamps) { (tdb.flashes ||= []).push({ x, y, r: 160, t: 1 }); const [sx, sy] = tdbS(x, y); tdbBurst("lum", sx, sy, 90, "#fff2b0"); }
+    O.el.classList.remove("flash"); void O.el.getBoundingClientRect(); O.el.classList.add("flash");
+    for (const e of tdb.enemies) if (e.hp > 0 && tdbP(e) === O.P && e.dist >= O.d0 && e.dist <= O.d1) { if (!e.def.boss) e.stunT = Math.max(e.stunT || 0, s.stun); tdbDamage(e, t.stats.dmg * s.mult, t, true); }
+    tdbNumber(...tdbS(...tdbTPos(t)).map((v, i) => v - (i ? 90 : 0)), "📸 flaix!", "#fff2b0", true); return; }
   if (s.type === "temporal") { tdbTemporal(t, s); return; }
   if (s.type === "fresa") { tdbFresa(t, s); return; }
   if (s.type === "halt") { // HALT: totes les del mapa es queden parades
