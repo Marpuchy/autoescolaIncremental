@@ -23,7 +23,9 @@ No incluye la autoescola (la partida de pruebas de Marc no la tiene).
 - Hay `focus-visible` en el índice y los lomos, y 48 reglas de movimiento reducido en el juego de estudio.
 
 ## P1 — Arreglar primero
-> Hechos el 02/12: 1, 2 y 3 (botones a 42 px con puntero táctil, avisos abajo en el centro, hover solo con ratón).
+> Hechos el 02/12: 1, 2 y 3 (botones a 42 px con puntero táctil, avisos abajo en el centro, hover solo con ratón),
+> 4 (con movimiento reducido, `js/util.js` para todos los bucles infinitos y `style.css` cambia temblores, empujones,
+> números que suben y apariciones por cambios de opacidad) y 5 (30 tamaños de letra subidos a 0,75 rem).
 
 1. **Botones del combate demasiado pequeños en móvil** (`js/td/battle.js` HUD, `td.css`). Medidos a 390 px:
    📖 y 📊 31×23, 🚪 31×23, ⛶ 24×23, «▶ ×1 ⏩ ×2» 111×29, «▶ Començar» 112×30. Por debajo de 44 px (y algunos

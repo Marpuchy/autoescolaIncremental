@@ -27,3 +27,20 @@ function shuffle(arr) {
 // Suma dels costos d'una sèrie lineal: base, base + growth, base + 2·growth... (n termes)
 const linearCostSum = (n, base, growth) =>
   Array.from({ length: n }, (_, k) => base + k * growth).reduce((a, b) => a + b, 0);
+
+// Moviment reduït (preferència del sistema): els bucles infinits, que són decoració (criatures que suren, brillen o
+// giren en repòs, la sala, la DGT), es queden quiets en el primer fotograma. El que avisa d'alguna cosa (cops, danys,
+// aparicions, curacions, el creixement de les peces) no és infinit i continua. Es repassa cada segon i mig perquè van
+// naixent elements nous (combat, finestres).
+(() => {
+  if (typeof matchMedia !== "function" || !document.getAnimations) return;
+  const mq = matchMedia("(prefers-reduced-motion: reduce)");
+  let id = null;
+  const calm = () => { for (const a of document.getAnimations()) {
+    const t = a.effect?.getTiming?.(); if (t && t.iterations === Infinity && a.playState === "running") { a.pause(); a.currentTime = 0; } } };
+  const set = () => { clearInterval(id); id = null;
+    if (mq.matches) { calm(); id = setInterval(calm, 1500); }
+    else for (const a of document.getAnimations()) if (a.playState === "paused" && a.effect?.getTiming?.().iterations === Infinity) a.play(); };
+  mq.addEventListener?.("change", set);
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", set); else set();
+})();

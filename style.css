@@ -653,7 +653,7 @@ video.hub-tv-media::-webkit-media-controls { display: none !important; }
 .hub-tv-media { width: 100%; height: 100%; border: 0; display: block; background: #000; object-fit: cover; } /* el vídeo és vertical: omple la tele (retallat dalt i baix) perquè es veja gran */
 /* tele de la DGT en local (file://) sense el fitxer de vídeo: botó per a obrir-lo fora */
 .hub-tv-play { width: 100%; height: 100%; border-radius: 0; background: #0b0d12; color: #fff; font-size: 26px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 0; }
-.hub-tv-play span { font-size: 10px; font-weight: 600; }
+.hub-tv-play span { font-size: 0.75rem; font-weight: 600; }
 .hub-tv-play:hover { background: #1a1f2a; color: #f2c200; }
 /* accés ràpid per a reiniciar (mòbil): en vermell */
 .hub-actions .hub-action-reset span { color: #ff9a8a; }
@@ -1034,7 +1034,7 @@ body.hub-open:has(#hub-dialog:not([hidden])) #toasts { top: auto; bottom: 16px; 
 .visit-banner[hidden] { display: none; }
 /* (a baix a l'esquerra: dalt tapava els comptadors de les barres) */
 body.proves::before { content: "🧪 PROVES"; position: fixed; z-index: 90; bottom: 6px; left: 6px; background: #ff8a1f; color: #1a1a1a; opacity: 0.85;
-  font-weight: 900; font-size: 0.68rem; padding: 2px 7px; border-radius: 8px; pointer-events: none; }
+  font-weight: 900; font-size: 0.75rem; padding: 2px 7px; border-radius: 8px; pointer-events: none; }
 /* botó de pantalla completa (a les barres de dalt) */
 .fs-btn { flex-shrink: 0; }
 .fs-btn[hidden] { display: none; }
@@ -1061,3 +1061,18 @@ body:is(.room-open, .td-open) #toasts { top: auto; bottom: calc(12px + env(safe-
 }
 /* Hover només amb ratolí (en tàctil es quedava enganxat) */
 @media not ((hover: hover) and (pointer: fine)) { .lwrap:hover .ltip { opacity: 0; transform: none; } }
+
+/* Moviment reduït a l'autoescola (revisió 02/12): els bucles els para js/util.js; ací, el que es mou d'un lloc a
+   l'altre es canvia per un canvi d'opacitat o de color (el cop es veu amb el flaix, sense tremolor ni empenta) */
+@media (prefers-reduced-motion: reduce) {
+  .fighter.hit .sprite { animation: hit-flash 0.35s ease-out !important; }
+  .gear-ally.lunge, .avatar.lunge { animation: none !important; }
+  .sprite.spawn { animation: rm-fade 0.3s ease-out !important; }
+  .dmg { animation: rm-dmg 0.9s ease-out forwards !important; }
+  .upgrade.new { animation: rm-fade 0.3s ease-out !important; }
+  #exam-screen { animation: rm-fade 0.3s ease-out !important; }
+  .toast { animation: rm-toast 2.2s ease forwards !important; }
+}
+@keyframes rm-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes rm-dmg { 0% { opacity: 0; transform: translate(calc(-50% + var(--ox)), -30px); } 15%, 75% { opacity: 1; transform: translate(calc(-50% + var(--ox)), -30px); } 100% { opacity: 0; transform: translate(calc(-50% + var(--ox)), -30px); } }
+@keyframes rm-toast { 0% { opacity: 0; } 10%, 85% { opacity: 1; } 100% { opacity: 0; } }
