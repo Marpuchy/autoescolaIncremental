@@ -1049,3 +1049,15 @@ button.room-news { box-shadow: 0 0 0 2px #ffe27a, 0 0 14px #ffe27aaa; }
 @media (prefers-reduced-motion: reduce) { .room-ship-fly, #room-art-space.room-news { animation: none; } }
 /* l'autoescola només es veu dins de la L (la DGT o la carretera): en passar d'una sala a una altra no s'ha de veure */
 body:not(.auto-on) > header, body:not(.auto-on) > #middle, body:not(.auto-on) > #upgrades { visibility: hidden; }
+
+/* Revisió de disseny (02/12): els avisos ja no tapen la capçalera, les pestanyes, el botó de tancar ni el marcador
+   del combat: van a baix, centrats (són de pas i no es poden tocar), amb salt de línia en mòbil */
+body:is(.room-open, .td-open) #toasts { top: auto; bottom: calc(12px + env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); flex-direction: column-reverse; width: max-content; max-width: 92vw; }
+@media (max-width: 700px) { body:is(.room-open, .td-open) .toast { white-space: normal; text-align: center; } }
+/* Botons de control tàctils (combat d'estudi, pantalla completa): almenys 42 px */
+@media (pointer: coarse) {
+  .tdb-top button, .fs-btn, .dev-toggle { min-height: 42px; min-width: 42px; }
+  .tdb-top button.small { font-size: 1rem; }
+}
+/* Hover només amb ratolí (en tàctil es quedava enganxat) */
+@media not ((hover: hover) and (pointer: fine)) { .lwrap:hover .ltip { opacity: 0; transform: none; } }
