@@ -603,8 +603,21 @@ const TD_TEAM_SORTS = {
   role: ["🎯 Tipus", (a, b) => TD_DEFENDERS[a].role.localeCompare(TD_DEFENDERS[b].role)],
 };
 const TD_RAR_ORDER = ["comu", "rar", "epic", "llegendari", "mitic", "mh"];
+// Bestiari per planetes: de quin planeta (i a l'Abisme, de quina sala) és cada distracció, pel primer món on ix (les que
+// ixen d'una altra —els scrolls menuts, les pestanyes— van amb la que les trau)
+const tdBeastHome = (() => { let map = null; return id => {
+  if (!map) { map = {};
+    const put = (t, w) => { if (!t || map[t]) return; map[t] = { planet: w.id >= 200 ? "abisme" : "terra", mode: w.mode };
+      const d = TD_ENEMIES[t]; for (const c of [d?.splitInto, d?.spawn?.type].filter(Boolean)) put(c, w); };
+    for (const w of [...TD_WORLDS].sort((a, b) => a.id - b.id)) for (const wave of w.waves || []) for (const [t] of wave) put(t, w);
+  }
+  return map[id] || { planet: "terra", mode: "informatic" }; }; })();
+const tdBeastTabs = () => [["terra", "🌍 La Terra"], ...(TD_MODE_BASE[tdRoom] || td.a2?.arrived?.[tdA2Room?.()] ? [["abisme", "🌊 L'Abisme"]] : [])];
 function tdBookList(kind, tab) {
-  if (kind === "bestiary") return Object.keys(TD_ENEMIES);  // les mateixes a les dues sales (al bosc, amb una altra pell)
+  if (kind === "bestiary") { // les de la Terra, les mateixes a les dues sales (al bosc, amb una altra pell); les de l'Abisme, les de la teua sala
+    const abyss = { informatic: "abi", forestal: "abf" }[tdBase(tdRoom)];
+    return Object.keys(TD_ENEMIES).filter(id => { const h = tdBeastHome(id); return h.planet === tab && (tab === "terra" || h.mode === abyss); });
+  }
   // (les que s'han fusionat ja no hi són)
   // (només les de la sala on s'està: a l'Abisme, les seues i la Matrícula que t'has endut, ferida)
   const here = id => tdModeOf(id) === tdRoom || (!!TD_MODE_BASE[tdRoom] && typeof tdA2Carry === "function" && (id === tdA2Carry(tdBase(tdRoom))
@@ -612,8 +625,9 @@ function tdBookList(kind, tab) {
   return Object.keys(TD_DEFENDERS).filter(id => TD_DEFENDERS[id].subj === tab && here(id)).sort((a, b) => TD_RAR_ORDER.indexOf(TD_DEFENDERS[a].rar) - TD_RAR_ORDER.indexOf(TD_DEFENDERS[b].rar));
 }
 function tdBookHtml(kind) {
-  const tabs = kind === "bestiary" ? [] : [...tdFields().map(s => [s, `${TD_SUBJECTS[s].icon} ${TD_SUBJECTS[s].short}`]), ["team", "⚔️ Equip"]];
-  const tab = kind === "bestiary" ? "best" : tdBook.tab;
+  const tabs = kind === "bestiary" ? tdBeastTabs() : [...tdFields().map(s => [s, `${TD_SUBJECTS[s].icon} ${TD_SUBJECTS[s].short}`]), ["team", "⚔️ Equip"]];
+  if (kind === "bestiary" && !tabs.some(([t]) => t === tdBook.tab)) tdBook = { tab: TD_MODE_BASE[tdRoom] ? "abisme" : "terra", page: 0 }; // (de primeres, el del planeta on estàs)
+  const tab = tdBook.tab;
   const theme = kind === "bestiary" ? (tdBase(tdRoom) === "forestal" ? "best forest" : "best") : tab;
   let left, right, nav = "";
   if (tab === "team") [left, right] = tdTeamPages();
@@ -622,7 +636,7 @@ function tdBookHtml(kind) {
     const list = ["index", ...tdBookList(kind, tab)];
     tdBook.page = Math.max(0, Math.min(tdBook.page, list.length - 1));
     const id = list[tdBook.page];
-    [left, right] = id === "index" ? (kind === "bestiary" ? tdBeastIndexPages(list.slice(1)) : tdIndexPages(tab, list.slice(1)))
+    [left, right] = id === "index" ? (kind === "bestiary" ? tdBeastIndexPages(list.slice(1), tab) : tdIndexPages(tab, list.slice(1)))
       : kind === "bestiary" ? tdBeastPages(id) : tdCreaturePages(id);
     nav = `${tdBook.page > 0 ? `<button class="secondary small tdbook-toindex" data-goto="0">☰ Índex</button>` : ""}<button class="tdbook-turn prev" data-bk="prev" ${tdBook.page === 0 ? "disabled" : ""} aria-label="Pàgina anterior">◀</button>
       <span class="tdbook-num">${tdBook.page + 1} / ${list.length}</span>
@@ -728,7 +742,7 @@ function tdReadPages(id, { where = "", extra = "" } = {}) {
        <tr><th>Cost</th><td>🔮 ${d.cost}</td></tr><tr><th>Element</th><td>${tdElemTag(d.el, d.el2)}</td></tr></table>`];
 }
 // Índex del bestiari: introducció a l'esquerra i, a la dreta, les distraccions (les que no has vist, amb interrogants)
-function tdBeastIndexPages(list) {
+function tdBeastIndexPages(list, planet = "terra") {
   const seen = list.filter(id => td.seen.includes(id)).length;
   const row = (id, i) => {
     const e = tdEnemy(id), o = td.seen.includes(id);
@@ -736,8 +750,8 @@ function tdBeastIndexPages(list) {
       <span class="tdbook-idx-name">${o ? e.name : "???"}</span>${e.boss ? `<span class="tdbook-idx-rar">Cap</span>` : ""}
       <span class="tdbook-idx-dots"></span><span class="tdbook-idx-pg">${i + 2}</span></button></li>`;
   };
-  return [`<div class="tdbook-intro"><div class="tdbook-intro-icon">🔔</div><h3 class="tdbook-name">Bestiari</h3>
-      <p class="tdbook-text">${tdBase(tdRoom) === "forestal" ? "Les distraccions de sempre (notificacions, son, procrastinació…), però al bosc es disfressen de bestioles i plantes. Cada una té el seu truc." : "Les distraccions que intenten arribar al cristall mentre estudies: notificacions, son, procrastinació… Cada una té el seu truc."}</p>
+  return [`<div class="tdbook-intro"><div class="tdbook-intro-icon">${planet === "abisme" ? "🌊" : "🔔"}</div><h3 class="tdbook-name">Bestiari${planet === "abisme" ? " · L'Abisme" : " · La Terra"}</h3>
+      <p class="tdbook-text">${planet === "abisme" ? (tdBase(tdRoom) === "forestal" ? "La Marea Negra: el petroli i el plàstic que ofeguen el bosc de kelp. Són la cara de l'Oblit que embruta el que toca." : "El Silenci: el que es menja el senyal dels cables submarins. Són la cara de l'Oblit que talla el que es diu.") : tdBase(tdRoom) === "forestal" ? "Les distraccions de sempre (notificacions, son, procrastinació…), però al bosc es disfressen de bestioles i plantes. Cada una té el seu truc." : "Les distraccions que intenten arribar al cristall mentre estudies: notificacions, son, procrastinació… Cada una té el seu truc."}</p>
       <p class="tdbook-text muted">Una pàgina s'escriu sola la primera vegada que una t'ataca. Els caps apareixen a les onades 5 i 10 i deixen artefactes.</p>
       <p class="tdbook-intro-count">N'has vist <strong>${seen}</strong> de <strong>${list.length}</strong></p></div>`,
     `<h3 class="tdbook-name">Índex</h3><ol class="tdbook-index">${list.map(row).join("")}</ol>`];

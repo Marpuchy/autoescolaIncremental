@@ -476,3 +476,9 @@ llum de les criatures a la foscor (`tdbLightsNow`).
 - Granoteta (Alba): **Diadema de petxines** (`petxines`, cap, Xarxa fantasma: +12 % d'abast), **Pell de nàcar**
   (`nacre`, pell, Illa de plàstic: +12 % de maná; `TD_FROG_SKINS.nacre` i vetes irisades), **Bastó del calamar**
   (`calamar`, mà, el Calamar de petroli: +12 % de dany i +25 % de llum; branca de corall amb un calamar que brilla).
+
+## Bestiari per planetes (02/12)
+Pestanyes «🌍 La Terra» i «🌊 L'Abisme» (`tdBeastTabs`; la de l'Abisme només quan ja hi has arribat o hi estàs). Cada
+distracció és del planeta del primer món on ix (`tdBeastHome`; les filles —scrolls menuts, pestanyes— van amb la que
+les trau). A l'Abisme només ixen les de la teua sala (Estació: el Silenci; Cúpula: la Marea Negra). En obrir-lo, la
+pestanya del planeta on estàs.
