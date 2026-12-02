@@ -184,7 +184,7 @@ function tdShareSlotHtml(loan, n) {
   return `<div class="td-share-slot"><span class="td-share-label">🤝 Buit de préstec${tdLoan2Open() ? ` ${n}` : ""}</span>
       ${tdShareAltar(loan?.def)}
       ${loan ? `<div><strong>${D[loan.def].name}</strong> ${tdElemTag(D[loan.def].el, D[loan.def].el2)}<span class="muted"> · Nv. ${loan.level} ${"★".repeat(loan.stars)}</span></div>
-        <span class="td-share-what">De ${PLAYERS[loan.from].name}. La pots posar als teus mons fins que la canvies per una altra.</span>`
+        <span class="td-share-what">De ${PLAYERS[loan.from].name}. ${tdLoanHere(loan.def, tdRoom) ? "La pots posar als teus mons fins que la canvies per una altra." : `⚠️ És ${tdPlanetOfMode(tdModeOf(loan.def)) === "abisme" ? "de l'Abisme" : "de la Terra"}: ací no la pots fer servir (només al seu planeta).`}</span>`
         : `<span class="muted">L'altar està buit. Demana-li una criatura a ${other} o accepta la que et deixe.</span>`}</div>`;
 }
 // L'altar del buit de préstec: la criatura prestada hi sura damunt (pedra arcana a Informàtica, soca amb molsa al bosc)

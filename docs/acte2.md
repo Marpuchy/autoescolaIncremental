@@ -482,3 +482,5 @@ Pestanyes «🌍 La Terra» i «🌊 L'Abisme» (`tdBeastTabs`; la de l'Abisme n
 distracció és del planeta del primer món on ix (`tdBeastHome`; les filles —scrolls menuts, pestanyes— van amb la que
 les trau). A l'Abisme només ixen les de la teua sala (Estació: el Silenci; Cúpula: la Marea Negra). En obrir-lo, la
 pestanya del planeta on estàs.
+- **Préstecs i planetes (02/12)**: una criatura prestada només val al seu planeta (`tdLoanHere`, `tdPlanetOfMode`): a
+  l'Abisme no es poden posar les de la Terra que t'ha deixat l'altre (ni al revés). Al buit de préstec del correu ho avisa.
