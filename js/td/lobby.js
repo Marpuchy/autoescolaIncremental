@@ -793,11 +793,12 @@ function tdTurnPage(dir, to = null) {
   leaf.innerHTML = `<div class="tdbook-page face front ${dir > 0 ? "right" : "left"}">${dir > 0 ? oldR : oldL}</div>
     <div class="tdbook-page face back ${dir > 0 ? "left" : "right"}">${newFace}</div>`;
   sp.appendChild(leaf);
-  leaf.addEventListener("animationend", () => {
-    under.innerHTML = newUnder;
-    leaf.remove();
-    delete sp.dataset.turning;
-  }, { once: true });
+  // en acabar de girar, la pàgina nova al seu lloc. També per temps: si l'animació no arriba a acabar (el llibre
+  // amagat, el mòbil que no anima), la fulla vella es quedava damunt (amb l'índex d'abans, encara il·luminat)
+  let done = false;
+  const finish = () => { if (done) return; done = true; under.innerHTML = newUnder; leaf.remove(); delete sp.dataset.turning; };
+  leaf.addEventListener("animationend", ev => { if (ev.target === leaf) finish(); });
+  setTimeout(finish, 750);
 }
 function tdToggleTeam(id) {
   if (!td.owned[id]) return;
