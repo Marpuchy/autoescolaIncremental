@@ -2,8 +2,8 @@
 // Pla complet a docs/acte2.md. Els 6 mons del joc d'estudi són l'acte 1 (la Terra); en passar el món 6 de la teua sala,
 // per la finestra de l'habitació es viatja pel sistema solar. Cada planeta és una cara de l'Oblit; el primer és l'Abisme.
 // Tot es guarda dins de td (td.a2): l'acte 1 no es toca.
-// De moment (fase 1: el sistema solar i la nau) només a la versió de proves: a la web publicada no s'obri fins que l'acte 2 estiga fet.
-const TD_ACT2_LIVE = false;
+// Obert també a la web publicada (l'Abisme ja es pot jugar: mons 1-3 de cada sala). Amb false, només a la versió de proves.
+const TD_ACT2_LIVE = true;
 const tdA2Room = () => tdLoanRoom(); // la sala de qui juga: Marc, Informàtica; Alba, Forestal
 const tdA2Open = () => (TD_ACT2_LIVE || (typeof cloudProd === "function" && !cloudProd())) && tdPlanetDone(tdA2Room()); // els 6 mons de la Terra, amb les 100 onades
 
