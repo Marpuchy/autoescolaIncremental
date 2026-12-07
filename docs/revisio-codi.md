@@ -9,6 +9,26 @@ Sobre `main` (e825541). Solo análisis: no se ha cambiado código. Skills: `perf
 CPU ×4 más lenta. Sin GPU el pintado cuesta más que en un móvil real: **los números sirven para comparar, no como fps
 reales**. Las mejoras marcadas «medido» se han probado desactivando la pieza en el navegador; las «estimado», no.
 
+## Estado (07/12, mismo día)
+Hechos: **P1 1-5** y **P2 6-12** (para 9 y 10 eligió Marc: ojos y manchas que brillan; destello al recibir daño, golpe
+al cristal y muerte de jefe, sin retroceso). Medidas después (mismas pruebas):
+
+| Medida | Antes | Después |
+|---|---|---|
+| Nube con la partida quieta | 720 POST/hora | 1 al abrir y luego solo si cambia |
+| Servidors (mundo 3), 0 distracciones | 24,7 ms · 491 animaciones | 17,2 ms · 167 |
+| Abisme con oscuridad, 0 distracciones | 67,8 ms | 32,3 ms |
+| Abisme, ~30 distracciones | 70,2 ms | 40–50 ms |
+| Lógica, mundo 3 con 34 distracciones | 2,55 ms (móvil 7,56) | 0,91 ms (móvil 4,24) |
+| `getBoundingClientRect` en el perfil | 261 ms / 4 s (6,5 %) | 57 ms / 4 s (1,4 %) |
+| Pestaña Matemàtiques a 390 px | empieza en x = −72 | x = 30 |
+
+La separación en trozos (punto 12) se comprobó con capturas píxel a píxel antes/después (8 pantallas × 2 anchos: iguales)
+y `tools/td-demo-check.py`. Los números de línea de este documento son de antes de separar: `battle.js` es ahora
+`js/td/battle/01…08`, `art.js` es `js/td/art/01…07` y `td.css` es `td/1…7`.
+Pendiente: P3 13–19. Aparte (ya pasaba antes): `node tools/bot.js` falla con «Cannot access 'tdRoom' before
+initialization» al juntar los scripts en Node.
+
 ## Notas
 
 | Apartado | Nota | Lo principal |
