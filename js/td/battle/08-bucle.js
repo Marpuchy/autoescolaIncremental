@@ -242,6 +242,27 @@ function tdbCurrentAt(e) {
   const d = e.dist - W._curOff, c = C.find(([a, b]) => d >= a && d <= b);
   return c ? c[2] : 0;
 }
+// el braç del ROV: dues barres articulades que s'estiren del morro fins a la presa i la pinça que s'hi tanca (w.armP)
+function tdbRovArm(t) {
+  const w = t.w, p = w.armP, e = w.grip?.e || w.armE;
+  if (w.grip) w.armE = w.grip.e;
+  if (!p || !e) { if (t.armEl) t.armEl.style.display = "none"; return; }
+  if (!t.armEl?.isConnected) { t.armEl = el("g", { class: "tdb-rov-arm" }, $("tdb-fx"));
+    t.armEl.innerHTML = `<path class="arm-o" fill="none" stroke="#0a1220" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path class="arm-i" fill="none" stroke="#9aa4b4" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path class="arm-c" fill="none" stroke="#f2c200" stroke-width="1.6" stroke-dasharray="3 4"/><circle class="arm-j" r="4.5" fill="#ffd23f" stroke="#0a1220" stroke-width="2"/>
+      <g class="arm-claw"><path class="jaw j1" d="M0 0 L10 -7 L17 -2" fill="none" stroke="#d8dee8" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><path class="jaw j2" d="M0 0 L10 7 L17 2" fill="none" stroke="#d8dee8" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><circle r="3.6" fill="#ffd23f"/></g>`; }
+  t.armEl.style.display = "";
+  const [rx, ry0] = tdbS(w.x, w.y), ry = ry0 - 20, [ex, ey0] = tdbS(...tdbPos(e)), ey = ey0 - e.size * 0.4;
+  const a0 = Math.atan2(ey - ry, ex - rx), sx = rx + Math.cos(a0) * 24, sy = ry + Math.sin(a0) * 24; // l'espatla, al morro
+  const ease = 1 - (1 - p) ** 3, L = Math.hypot(ex - sx, ey - sy) - 8, cx = sx + Math.cos(a0) * L * ease, cy = sy + Math.sin(a0) * L * ease;
+  const bend = Math.max(6, 26 * (1 - ease * 0.6)), mx = (sx + cx) / 2 - Math.sin(a0) * bend, my = (sy + cy) / 2 + Math.cos(a0) * bend; // el colze, doblegat
+  const d = `M${sx.toFixed(1)} ${sy.toFixed(1)} L${mx.toFixed(1)} ${my.toFixed(1)} L${cx.toFixed(1)} ${cy.toFixed(1)}`;
+  for (const q of t.armEl.querySelectorAll(".arm-o, .arm-i, .arm-c")) q.setAttribute("d", d);
+  t.armEl.querySelector(".arm-j").setAttribute("transform", `translate(${mx.toFixed(1)} ${my.toFixed(1)})`);
+  const open = w.grip && p >= 1 ? 0.15 : 1 - ease * 0.3; // oberta mentre s'estira, tancada en estrényer
+  const c = t.armEl.querySelector(".arm-claw"); c.setAttribute("transform", `translate(${cx.toFixed(1)} ${cy.toFixed(1)}) rotate(${(a0 * 180 / Math.PI).toFixed(1)})`);
+  c.querySelector(".j1").setAttribute("transform", `rotate(${(-28 * open).toFixed(1)})`); c.querySelector(".j2").setAttribute("transform", `rotate(${(28 * open).toFixed(1)})`);
+}
 function tdbSpeedMult(e) {
   const d = e.def;
   let k = 1;
@@ -251,6 +272,7 @@ function tdbSpeedMult(e) {
   if (cur) k *= d.drift ? Math.max(0.25, 1 + (cur - 1) * d.drift.mult) : cur; // la bossa de plàstic, el doble
   if (e.oilT > 0) k *= tdEnemy("tacaoli").oil.mult;
   if (e.boostT > 0) k *= tdEnemy("bombona").blast.mult; // l'esclat de la Bombona
+  if (e.gripUntil > tdb.time) k *= e.gripSlow; // la pinça del ROV
   if (d.darkRush && e.dark) k *= d.darkRush; // el Senyal fantasma, a les fosques
   if (tdb.rumors?.length && !d.rumor) { // el Rumor (l'escarabat piloter): les del voltant van més de pressa
     const [x, y] = tdbPos(e);
@@ -592,8 +614,12 @@ function tdbRender() {
       if (!t.walkEl?.isConnected || !t.el.contains(t.walkEl)) t.walkEl = t.el.querySelector(".walk");
       if (t.walkEl) {
         const [hx, hy] = tdbS(...tdb.world.slots[t.slot]), [x, y] = tdbS(t.w.x, t.w.y), k = 124 / 132, [ox, oy] = TD_DEFENDERS[t.id].o || TD_DEFENDERS[t.id].walker?.o || [42, 98], f = t.w.face;
-        t.walkEl.setAttribute("transform", `translate(${((x - hx) / k).toFixed(1)} ${((y - hy - 20) / k).toFixed(1)}) translate(${ox} ${oy}) scale(${f} 1) translate(${-ox} ${-oy})`);
+        // el ROV gira sencer cap on va (l'angle, mesurat en pantalla: en vertical el mapa va girat); l'ós, només de costat
+        const turn = TD_DEFENDERS[t.id].patrol ? (() => { const [ax, ay] = tdbS(t.w.x + Math.cos(t.w.ang), t.w.y + Math.sin(t.w.ang)), a = Math.atan2(ay - y, ax - x) * 180 / Math.PI;
+          return `rotate(${a.toFixed(1)}) scale(1 ${Math.abs(a) > 90 ? -1 : 1})`; })() : `scale(${f} 1)`;
+        t.walkEl.setAttribute("transform", `translate(${((x - hx) / k).toFixed(1)} ${((y - hy - 20) / k).toFixed(1)}) translate(${ox} ${oy}) ${turn} translate(${-ox} ${-oy})`);
       }
+      if (TD_DEFENDERS[t.id].patrol) tdbRovArm(t);
     }
     t.el.classList.toggle("asleep", t.sleepT > 0);
     if (TD_DEFENDERS[t.id].role === "stacks") t.el.style.setProperty("--stacks", t.stacks);
@@ -688,6 +714,14 @@ function tdbPreview(id) {
       el("path", { d: `M${-L / 2} 0 H${L / 2}`, transform: `translate(${sx} ${sy}) rotate(${a})`, class: "tdb-line-preview" }, $("tdb-range"));
     }
   }
+  // (07/12) les que posen estructures fixes: on aniran, abans d'invocar-les
+  const D = TD_DEFENDERS[id], st = tdStats(id), prev = el("g", { class: "tdb-struct-preview" }, $("tdb-range"));
+  if (D.role === "observatory") prev.innerHTML = tdbObsHtml(tdbObsSegs(tdb.pickSlot, st.range, D), true);
+  if (["bridge", "reserve", "transect"].includes(D.role)) { const f = tdbFireSpots(tdb.pickSlot, st.range)[0];
+    if (f) { const [sx, sy] = tdbS(f.x, f.y), a = f.ang * 180 / Math.PI + (tdb.portrait ? 90 : 0);
+      prev.innerHTML = D.role === "reserve" ? `<circle cx="${sx.toFixed(0)}" cy="${sy.toFixed(0)}" r="${(D.reserve.radius * Math.min(1.5, st.ability)).toFixed(0)}" class="sp-shape"/>`
+        : D.role === "bridge" ? `<rect x="-75" y="${-D.bridge.width / 2}" width="150" height="${D.bridge.width}" rx="10" transform="translate(${sx.toFixed(0)} ${sy.toFixed(0)}) rotate(${a.toFixed(0)})" class="sp-shape"/>`
+        : `<path d="M${-D.transect.len / 2} 0 H${D.transect.len / 2}" transform="translate(${sx.toFixed(0)} ${sy.toFixed(0)}) rotate(${a.toFixed(0)})" class="sp-shape line"/>`; } }
   if (TD_DEFENDERS[id].role === "tidal") { // la Turbina: d'on naixerà l'ona de vent i fins on correrà
     const fake = { id, slot: tdb.pickSlot, stats: tdStats(id) }; tdbWindPreview(fake);
     if (fake.windEl) $("tdb-range").appendChild(fake.windEl);

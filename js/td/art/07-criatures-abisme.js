@@ -104,7 +104,7 @@ const ROV = neoOrganic(`<g class="rov-body"><rect x="-26" y="-22" width="52" hei
   <rect x="-24" y="-8" width="48" height="22" rx="2" fill="#2b313b" stroke="#ffd23f" stroke-width="2.4"/><path d="M-24 3 H24 M-8 -8 V14 M8 -8 V14" stroke="#ffd23f" stroke-width="1.4"/>
   <g class="rov-prop"><ellipse cx="-30" cy="2" rx="4" ry="8" fill="#4b5361" stroke="#9aa4b4" stroke-width="1.2"/><path d="M-30 -6 V10" stroke="#bfe8ff" stroke-width="1.4"/></g>
   <circle cx="18" cy="-2" r="5" fill="#0a1220" stroke="#9aa4b4" stroke-width="1.4"/><circle cx="18" cy="-2" r="2.2" fill="#7fe8ff"/>
-  <g class="rov-lamp"><path d="M26 -16 L80 -30 L80 0 Z" fill="#fff6c0" opacity="0.12"/><rect x="22" y="-19" width="6" height="6" rx="1.4" fill="#fff6c0" stroke="#8a6a00" stroke-width="1"/></g>
+  <g class="rov-lamp"><rect x="22" y="-19" width="6" height="6" rx="1.4" fill="#fff6c0" stroke="#8a6a00" stroke-width="1"/></g>
   <g class="rov-claw">${tube("M10 14 L22 22 L32 18", "#9aa4b4", 2.6)}<g class="rov-jaw"><path d="M32 18 l8 -5 M32 18 l8 5" stroke="#d8dee8" stroke-width="2.6" stroke-linecap="round"/></g></g>
   <path d="M-10 -22 C-14 -40 -30 -44 -40 -40" stroke="#f2c200" stroke-width="2" fill="none" class="rov-tether"/></g>`, TD_GLOW.pin);
 Object.assign(TD_ART, {
@@ -345,12 +345,11 @@ Object.assign(TD_ART, {
         <path d="M44 44 H76 L72 36 H48 Z" fill="#2a3a52" stroke="#8ab0d8" stroke-width="1.6"/>${[50, 56, 62, 68].map(x => `<path d="M${x} 37 V43" stroke="#8ab0d8" stroke-width="0.8"/>`).join("")}
         ${tube("M60 36 V22", "#c8d0d8", 2)}<path d="M52 26 L60 18 L68 26 M60 18 V30" stroke="#f5d04a" stroke-width="3" fill="none"/>
         <g class="lamp"><circle cx="60" cy="14" r="9" fill="#fff6d0" opacity="0.35"/><circle cx="60" cy="14" r="4" fill="#fff6d0" stroke="#e8a64a" stroke-width="1.6"/></g>
-        <g class="sp sp1"><circle cx="34" cy="92" r="10" fill="#2a2016" stroke="${GN}" stroke-width="2.4"/><circle cx="34" cy="92" r="3.4" fill="${GN}"/></g>
+        <circle cx="34" cy="92" r="10" fill="#2a2016" stroke="${GN}" stroke-width="2.4"/><circle cx="34" cy="92" r="3.4" fill="${GN}"/>
         <path d="M42 90 C50 88 50 70 52 66" stroke="#f5d04a" stroke-width="3" fill="none"/>
-        <g class="swing"><path d="M70 70 C82 72 88 76 90 84" stroke="#c8d0d8" stroke-width="1.2" fill="none"/><g class="sp sp4"><g transform="translate(90 88) scale(0.8)">${secchiDisc(1)}</g></g></g>
         ${core(60, 92, GMH, 2.2)}</g>
-      <g class="sp sp2"><g transform="translate(24 54) scale(0.75)">${secchiDisc(1)}</g></g><g class="sp sp3"><g transform="translate(98 52) scale(0.75)">${secchiDisc(1)}</g></g>${sparks(GN)}`,
-    // (rework 07/12: ja no llança discs; les esferes .sp1-.sp4 fan polsos per orde i .lamp és el far)
+      ${sparks(GN)}`,
+    // (rework 07/12: sense discs al voltant; els polsos ixen dels llums de la cinta del camí i .lamp és el far)
   },
   // Banc de tonyines: cinc tonyines que fan voltes (llom blau fosc, ventre de plata, pínnules grogues i la cua en
   // mitja lluna). En caçar (.hunt) el banc es tanca i accelera. No llança peces: ix tot el banc pel camí.

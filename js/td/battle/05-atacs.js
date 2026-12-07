@@ -521,14 +521,10 @@ function tdbTemporal(t, s) {
   tdbNumber(sx, sy - 80, mine.length ? `🌊 temporal! (${mine.length})` : "🌊 temporal!", "#bff4ff", true);
 }
 // Observatori submarí: la cinta il·luminada al llarg d'un tram del camí (es posa a tdbPlaceMarine)
-function tdbObsSpot(t) {
-  const [tx, ty] = tdbTPos(t); let best = null;
-  for (const P of tdb.paths) for (let d = 0; d <= P.total; d += 15) { const [x, y] = P.at(d), dd = Math.hypot(x - tx, y - ty); if (dd <= t.stats.range && (!best || dd < best.dd)) best = { P, d, dd }; }
-  return best;
-}
+const tdbInObs = (O, e) => O.segs.some(g => tdbP(e) === g.P && e.dist >= g.d0 && e.dist <= g.d1); // dins d'algun tram de la cinta
 function tdbObserve(t) {
   const O = t.obs; if (!O) return; const Q = TD_DEFENDERS[t.id].obs;
-  for (const e of tdb.enemies) if (e.hp > 0 && tdbP(e) === O.P && e.dist >= O.d0 && e.dist <= O.d1) {
+  for (const e of tdb.enemies) if (e.hp > 0 && tdbInObs(O, e)) {
     tdbSlow(e, Q.slow, 0.3); e.revealT = Math.max(e.revealT || 0, 0.3);
     if (!e.mark) tdbMark(e, Q.mark * Math.min(1.5, t.stats.ability)); }
 }
@@ -771,15 +767,22 @@ function tdbDischarge(t, e, dmg) {
 // distracció que travessa
 // L'Observatori (rework 07/12): les quatre esferes fan, per orde, un pols menut cadascuna (des de l'esfera, abast
 // curt) i a la cinquena, totes alhora: un pols gran des del far (tot l'abast, ×mult) i el flaix de la cinta.
+// Observatori (rework 07/12): els polsos ixen dels llums de la cinta, al camí. Per orde: a cada tir esclata el llum k de
+// cada tram (k = 0..3) i, en acabar la volta, el gran: tots els llums alhora i el far. Els polsos d'un mateix tir
+// comparteixen el conjunt hit (cada distracció, un sol cop).
 function tdbObsPulse(t) {
-  const d = TD_DEFENDERS[t.id], P = d.obsPulse, k = t.obsI = ((t.obsI ?? -1) + 1) % 5, big = k === 4;
-  const [x, y] = big ? tdbThrowFrom(t, "c", ".lamp") : tdbThrowFrom(t, "c", `.sp${k + 1}`);
-  const [sx, sy] = tdbS(x, y), g = el("g", { class: `tdb-pulse tdb-obspulse${big ? " big" : ""}`, transform: `translate(${sx} ${sy})` }, $("tdb-fx"));
-  g.innerHTML = big ? `<circle r="1" fill="none" stroke="#ffd86a" stroke-width="16" opacity="0.22"/><circle r="1" fill="none" stroke="#fff6d0" stroke-width="5"/><circle r="1" fill="none" stroke="#ffb347" stroke-width="2" stroke-dasharray="6 10"/>`
-    : `<circle r="1" fill="none" stroke="#ffd86a" stroke-width="8" opacity="0.25"/><circle r="1" fill="none" stroke="#fff2b0" stroke-width="2.5"/>`;
-  tdb.pulses.push({ t, x, y, r: 10, max: t.stats.range * (big ? 1 : P.smallR), dmg: t.stats.dmg * tdbAuraMult(t) * (big ? d.special.mult : P.small), hit: new Set(), el: g });
-  tdbRestart(t.svg, big ? "popall" : `pop${k + 1}`);
-  if (big) TD_SPECIAL_FX.obsflash(t, d.special); // (el flaix de la cinta va amb el pols gran)
+  const d = TD_DEFENDERS[t.id], P = d.obsPulse, O = t.obs; if (!O?.segs.length) return;
+  const n = d.obs.lamps, k = t.obsI = ((t.obsI ?? -1) + 1) % (n + 1), big = k === n, hit = new Set(), els = O.el.querySelectorAll(".obs-lamp");
+  const dmg = t.stats.dmg * tdbAuraMult(t) * (big ? d.special.mult : P.small), max = t.stats.range * (big ? P.bigR : P.smallR);
+  O.lamps.forEach(([x, y], i) => {
+    if (!big && i % n !== k) return;
+    const [sx, sy] = tdbS(x, y), g = el("g", { class: `tdb-pulse tdb-obspulse${big ? " big" : ""}`, transform: `translate(${sx} ${sy})` }, $("tdb-fx"));
+    g.innerHTML = big ? `<circle r="1" fill="none" stroke="#ffd86a" stroke-width="16" opacity="0.22"/><circle r="1" fill="none" stroke="#fff6d0" stroke-width="5"/><circle r="1" fill="none" stroke="#ffb347" stroke-width="2" stroke-dasharray="6 10"/>`
+      : `<circle r="1" fill="none" stroke="#ffd86a" stroke-width="8" opacity="0.25"/><circle r="1" fill="none" stroke="#fff2b0" stroke-width="2.5"/>`;
+    tdb.pulses.push({ t, x, y, r: 6, max, dmg, hit, el: g });
+    if (els[i]) tdbRestart(els[i], "pop");
+  });
+  if (big) { tdbRestart(t.svg, "popall"); TD_SPECIAL_FX.obsflash(t, d.special); } // (el flaix de la cinta va amb el pols gran)
 }
 function tdbPulse(t) {
   const pc = TD_ART[t.id].throw?.pulse; // d'on ix l'anell (el Pi Mare: del tronc tallat, al mig)

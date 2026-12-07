@@ -123,11 +123,8 @@ function tdbLightSources() {
   const L = [], lk = 1 + (typeof tdArtBonus === "function" ? tdArtBonus("light") : 0);
   for (const t of Object.values(tdb.towers)) {
     const d = TD_DEFENDERS[t.id], li = d.light || (d.abyss && d.el2 === "llum" ? { r: 180 } : null);
-    if (li?.walker) { const w = t.w; if (w) { // el ROV: només un con de llum que ix d'ell cap on va (sense cercle)
-      if (w.lx == null) { w.lx = w.x; w.ly = w.y; w.ang = w.face < 0 ? Math.PI : 0; }
-      const dx = w.x - w.lx, dy = w.y - w.ly;
-      if (Math.hypot(dx, dy) > 3) { const a = Math.atan2(dy, dx), dA = ((a - w.ang) % (2 * Math.PI) + 3 * Math.PI) % (2 * Math.PI) - Math.PI; w.ang += dA * 0.35; w.lx = w.x; w.ly = w.y; }
-      L.push([w.x, w.y, 0, { a: w.ang, half: li.cone.half, len: li.cone.len * lk }]); tdb.lightsMove = true; } }
+    if (li?.walker) { const w = t.w; if (w && w.mode !== "rest") { // el ROV: només un con que ix del focus (al morro) cap on mira, i només fora de la gàbia
+      const a = w.ang || 0; L.push([w.x + Math.cos(a) * 26, w.y - 20 + Math.sin(a) * 26, 0, { a, half: li.cone.half, len: li.cone.len * lk }]); tdb.lightsMove = true; } }
     else if (li?.beam) { // el far: només el feix que gira tot el temps (angle segons el rellotge del combat)
       L.push([...tdbTPos(t), 0, { a: (tdb.time || 0) * li.beam.spin + t.slot * 1.3, half: li.beam.half, len: li.beam.len * lk }]); tdb.lightsMove = true; }
     else if (li?.r && !li.flash) L.push([...tdbTPos(t), li.r * lk]);

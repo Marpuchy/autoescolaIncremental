@@ -51,6 +51,16 @@ Detalle de la parte de estudio (tower defense gacha). El resumen y las reglas qu
   Luz sin color propio (el haz cálido se quitó: toda luz es un hueco en la oscuridad) y con **borde suave**: los
   círculos llenos hasta 0,8 r y se apagan a 1,3 r (`#tdb-lg-c`); los haces, llenos hasta la mitad y con tres capas a
   los lados (`tdbLightsDraw`). **Ojos a fosques solo en los jefes** (`.boss`): las normales, silueta sola.
+- **Observatori, segunda vuelta (07/12)**: sin discos alrededor. Como el Contrafoc: en cada brazo de la cruz
+  (`tdbFireSpots`) que cruza el camino pone un tramo de cinta (240) con 4 luces (`tdbObsSegs`, `t.obs.segs`). Los pulsos
+  salen de las luces del suelo: en cada tiro estalla la luz k de cada tramo y al acabar la vuelta, todas (el grande).
+  Daño base 4 (golpea a muchas): td-bot 103 %.
+- **ROV Nereida, «patrulla con foco» (07/12)**: va y viene por su tramo de camino sin parar (`patrol`, `tdbRovPatrol`);
+  solo ataca lo que entra en su cono y al alcance del brazo: se para, estira el brazo articulado (`tdbRovArm`, en
+  `#tdb-fx`) y lo aprieta (daño continuo, frena ×0,45 con `e.gripUntil`). Cada 4 apretones, estirón (`tdbGrab`). El
+  robot gira entero hacia donde mira y el cono sale del foco; luz solo fuera de la jaula. td-bot 94 %.
+- **Preview de estructuras**: al elegir criatura en un hueco se ve dónde pondrá lo suyo (Observatori, Boies, Ecoducte;
+  el Contrafoc y la Turbina ya lo tenían) — `.tdb-struct-preview` en `tdbPreview`.
 
 ## Salas: detalles de interfaz
 

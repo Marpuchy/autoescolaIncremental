@@ -18,7 +18,7 @@ function tdbSpecial(t, target) {
 // Habilitats especials per tipus (s.type): cada una rep la criatura, les dades de l'habilitat, l'objectiu, el multiplicador
 // d'habilitat i el buit (tx, ty). Abans eren 30 «if» seguits dins de tdbSpecial (267 línies).
 const TD_SPECIAL_FX = {
-  grab: (t, s, target, ab, tx, ty) => { { tdbGrab(t, s); return; } },
+  grab: (t, s, target, ab, tx, ty) => { { tdbGrab(t, s, target); return; } },
   termo: (t, s, target, ab, tx, ty) => { { tdbThermoGo(t, s); return; } },
   cavitacio: (t, s, target, ab, tx, ty) => { { tdbCavitation(t, s, target); return; } },
   migra: (t, s, target, ab, tx, ty) => { { // el Corredor: un banc de peixos que ixen alhora cap a distraccions diferents
@@ -41,7 +41,7 @@ const TD_SPECIAL_FX = {
     const O = t.obs; if (!O) return;
     for (const [x, y] of O.lamps) { (tdb.flashes ||= []).push({ x, y, r: 160, t: 1 }); const [sx, sy] = tdbS(x, y); tdbBurst("lum", sx, sy, 90, "#fff2b0"); }
     tdbRestart(O.el, "flash");
-    for (const e of tdb.enemies) if (e.hp > 0 && tdbP(e) === O.P && e.dist >= O.d0 && e.dist <= O.d1) { if (!e.def.boss) e.stunT = Math.max(e.stunT || 0, s.stun); tdbDamage(e, t.stats.dmg * s.mult, t, true); }
+    for (const e of tdb.enemies) if (e.hp > 0 && tdbInObs(O, e)) { if (!e.def.boss) e.stunT = Math.max(e.stunT || 0, s.stun); tdbDamage(e, t.stats.dmg * s.mult, t, true); }
     tdbNumber(...tdbS(...tdbTPos(t)).map((v, i) => v - (i ? 90 : 0)), "📸 flaix!", "#fff2b0", true); return; } },
   temporal: (t, s, target, ab, tx, ty) => { { tdbTemporal(t, s); return; } },
   fresa: (t, s, target, ab, tx, ty) => { { tdbFresa(t, s); return; } },

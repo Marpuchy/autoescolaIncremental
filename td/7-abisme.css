@@ -472,15 +472,19 @@ body.tdb-away .tdb-zone.kelpnet .kp { animation-play-state: paused; }
 @keyframes rov-prop { to { transform: scaleY(0.4); } }
 .tdc-rov.go .walk > g { animation: rov-bob 1.2s ease-in-out infinite alternate; }
 @keyframes rov-bob { to { translate: 0 -4px; } }
-.tdc-rov .rov-lamp path { animation: rov-lamp 2.4s ease-in-out infinite alternate; }
-@keyframes rov-lamp { to { opacity: 0.32; } }
+/* (07/12) el focus només s'encén mentre es mou: la llum de veres és el con de tdbLightSources */
+.tdc-rov .rov-lamp rect { fill: #3a4250; transition: fill 0.2s; }
+.tdc-rov.go .rov-lamp rect { fill: #fff6c0; filter: drop-shadow(0 0 4px #fff6c0); }
 .tdc-rov .rov-jaw { transform-box: fill-box; transform-origin: 0 50%; }
 .tdc-rov.bite .rov-jaw { animation: rov-jaw 0.3s ease-out; }
 @keyframes rov-jaw { 50% { transform: scaleY(0.2); } }
-.tdc-rov.grab .rov-claw { transform-box: fill-box; transform-origin: 0 0; animation: rov-grab 0.7s ease-out; }
-@keyframes rov-grab { 40% { transform: translateX(14px) rotate(-12deg); filter: drop-shadow(0 0 6px #ffd23f); } }
+/* (07/12) el braç de veres el pinta tdbRovArm; mentre està fora, la pinça del dibuix s'amaga */
+.tdc-rov.arm .rov-claw { opacity: 0; }
+.tdb-rov-arm { pointer-events: none; }
+.tdb-rov-arm .arm-c { animation: rov-cable 0.6s linear infinite; }
+@keyframes rov-cable { to { stroke-dashoffset: -14; } }
 .tdc-rov.eat .rov-body { opacity: 0.95; }
-@media (prefers-reduced-motion: reduce) { .tdc-rov .rov-lamp path, .tdc-rov.go .walk > g { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .tdc-rov.go .walk > g { animation: none; } }
 /* Cúpula: Fauna */
 .tdc-escorpora .dorsal { transform-box: fill-box; transform-origin: 50% 100%; transform: scaleY(0.55); }
 .tdc-escorpora.sting .dorsal { animation: esc-dorsal 0.5s ease-out; }
@@ -677,8 +681,6 @@ body.tdb-away .tdb-zone.kelpnet .kp { animation-play-state: paused; }
 @keyframes dj-flow { to { stroke-dashoffset: -12; } }
 .tdc-observatori .b { transform-box: view-box; transform-origin: 60px 100px; animation: obs-bob 3s ease-in-out infinite; }
 @keyframes obs-bob { 50% { transform: translateY(-3px) rotate(-2deg); } }
-.tdc-observatori .swing { transform-box: view-box; transform-origin: 70px 70px; animation: obs-swing 2.2s ease-in-out infinite; }
-@keyframes obs-swing { 50% { transform: rotate(12deg); } }
 .tdb-obs.flash .obs-glow { animation: obs-flash 0.9s ease-out; }
 @keyframes obs-flash { 20% { opacity: 0.7; stroke-width: 70; } }
 .tdc-tonyines .school { transform-origin: 60px 56px; animation-duration: 7s; }
@@ -704,7 +706,7 @@ body.tdb-away .tdb-zone.kelpnet .kp { animation-play-state: paused; }
 .tdb-zone.kelpnet .kp-stem { stroke-dasharray: 1 1; stroke-dashoffset: calc(1 - min(1, var(--kf))); transition: stroke-dashoffset 0.8s ease-out; }
 .tdb-zone.kelpnet .kp-leaf { transform-box: fill-box; transform-origin: 50% 100%; opacity: clamp(0, calc((var(--kf) - var(--at)) * 12), 1);
   scale: clamp(0.2, calc((var(--kf) - var(--at)) * 6 + 0.3), 1); transition: opacity 0.6s, scale 0.6s; }
-@media (prefers-reduced-motion: reduce) { .tdc-espiral *, .tdc-crancreial .b, .tdc-dijkstra .b, .tdc-dijkstra .sp-flow, .tdc-observatori .b, .tdc-observatori .swing, .tdc-tonyines *, .tdc-boscsubmari .sway { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .tdc-espiral *, .tdc-crancreial .b, .tdc-dijkstra .b, .tdc-dijkstra .sp-flow, .tdc-observatori .b, .tdc-tonyines *, .tdc-boscsubmari .sway { animation: none; } }
 /* Equipació de l'Abisme */
 .fibra .tip { animation: fib-tip 1.8s ease-in-out infinite; }
 .fibra .tip.t1 { animation-delay: -0.6s; } .fibra .tip.t2 { animation-delay: -1.2s; }
@@ -733,12 +735,19 @@ body.tdb-away .tdb-zone.kelpnet .kp { animation-play-state: paused; }
 }
 
 /* Observatori (rework 07/12): cada esfera s'infla i brilla quan fa el seu pols; al pols gran, totes i el far */
-.tdc-observatori .sp { transform-box: fill-box; transform-origin: center; }
-.tdc-observatori.pop1 .sp1, .tdc-observatori.pop2 .sp2, .tdc-observatori.pop3 .sp3, .tdc-observatori.pop4 .sp4 { animation: obs-pop 0.45s ease-out; }
-.tdc-observatori.popall .sp { animation: obs-pop 0.6s ease-out; }
 .tdc-observatori.popall .lamp { animation: obs-lamp 0.7s ease-out; }
 @keyframes obs-pop { 0% { scale: 1; filter: none; } 30% { scale: 1.45; filter: brightness(1.8); } 100% { scale: 1; filter: none; } }
 @keyframes obs-lamp { 0% { scale: 1; } 30% { scale: 1.8; filter: brightness(1.6); } 100% { scale: 1; } }
 .tdc-observatori .lamp { transform-box: fill-box; transform-origin: center; }
 /* el feix del far: un sector de llum càlida que gira (es veu sempre; en els mons foscos, a més, hi obri la foscor) */
-@media (prefers-reduced-motion: reduce) { .tdc-observatori.pop1 .sp1, .tdc-observatori.pop2 .sp2, .tdc-observatori.pop3 .sp3, .tdc-observatori.pop4 .sp4, .tdc-observatori.popall .sp, .tdc-observatori.popall .lamp { animation: none; } }
+/* els llums de la cinta, quan esclaten (.pop: un per un; tots alhora en el pols gran) */
+.tdb-obs .obs-lamp { transform-box: fill-box; transform-origin: center; }
+.tdb-obs .obs-lamp.pop { animation: obs-pop 0.5s ease-out; }
+@media (prefers-reduced-motion: reduce) { .tdc-observatori.popall .lamp, .tdb-obs .obs-lamp.pop { animation: none; } }
+
+/* (07/12) previsualització de les estructures fixes en triar la criatura (Observatori, Boies, Ecoducte) */
+.tdb-struct-preview { pointer-events: none; }
+.tdb-struct-preview .obs-prev { fill: none; stroke: #fff2b0; stroke-width: 12; stroke-dasharray: 16 12; stroke-linecap: round; opacity: 0.55; }
+.tdb-struct-preview .obs-prev-lamp { fill: #fff6d0; stroke: #e8a64a; stroke-width: 2; opacity: 0.85; }
+.tdb-struct-preview .sp-shape { fill: rgba(255, 255, 255, 0.08); stroke: #e6fbff; stroke-width: 3; stroke-dasharray: 12 10; opacity: 0.75; }
+.tdb-struct-preview .sp-shape.line { fill: none; stroke-width: 10; stroke-linecap: round; }

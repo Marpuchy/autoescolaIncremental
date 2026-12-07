@@ -4,13 +4,10 @@
 function tdbPlaceMarine(t) {
   const d = TD_DEFENDERS[t.id];
   if (d.role === "tidal") { tdbWindPreview(t); return; }
-  if (d.role === "observatory") { // la cinta il·luminada, centrada al punt del camí més pròxim
-    const B = tdbObsSpot(t); if (!B) return; const Q = d.obs, d0 = Math.max(0, B.d - Q.len / 2), d1 = Math.min(B.P.total, B.d + Q.len / 2), pts = [];
-    for (let k = d0; k <= d1; k += 12) pts.push(tdbS(...B.P.at(k)).map(v => v.toFixed(1)).join(","));
-    const lamps = []; for (let k = d0 + 30; k <= d1 - 20; k += 75) lamps.push(B.P.at(k));
-    t.obs = { P: B.P, d0, d1, lamps, el: el("g", { class: "tdb-obs" }, $("tdb-lines")) };
-    t.obs.el.innerHTML = `<polyline points="${pts.join(" ")}" class="obs-glow"/><polyline points="${pts.join(" ")}" class="obs-tape"/><polyline points="${pts.join(" ")}" class="obs-ticks"/>`
-      + lamps.map(([x, y], i) => { const [sx, sy] = tdbS(x, y); return `<g transform="translate(${sx.toFixed(1)} ${sy.toFixed(1)})"><circle r="18" class="obs-halo" style="animation-delay:-${(i * 0.4).toFixed(1)}s"/><circle r="6" fill="#fff6d0" stroke="#e8a64a" stroke-width="2"/></g>`; }).join("");
+  if (d.role === "observatory") { // (07/12) com el Contrafoc: a cada braç de la creu que creua el camí, un tram de cinta amb 4 llums
+    const segs = tdbObsSegs(t.slot, t.stats.range, d); if (!segs.length) return;
+    t.obs = { segs, lamps: segs.flatMap(g => g.lamps), el: el("g", { class: "tdb-obs" }, $("tdb-lines")) };
+    t.obs.el.innerHTML = tdbObsHtml(segs);
     return; }
   if (d.role !== "reserve" && d.role !== "transect") return;
   const s = tdbFireSpots(t.slot, t.stats.range)[0];
@@ -24,6 +21,27 @@ function tdbPlaceMarine(t) {
     ${Array.from({ length: Math.floor(T.len / 14) }, (_, i) => `<path d="M${-T.len / 2 + 7 + i * 14} -3 V${i % 2 ? 0 : 3}" stroke="#2a2016" stroke-width="1.6"/>`).join("")}
     ${[-1, 1].map(k => `<ellipse cx="${k * T.len / 2}" rx="9" ry="7" fill="#ff7a2a" stroke="#ffc23f" stroke-width="2"/>`).join("")}`;
 }
+// Observatori: els trams de cinta (un per braç de tdbFireSpots, centrat al creuament) amb els seus llums. Ho fan servir
+// la col·locació i la previsualització (tdbPreview).
+function tdbObsSegs(slot, range, d) {
+  const Q = d.obs, out = [];
+  for (const f of tdbFireSpots(slot, range)) {
+    let best = null; // el punt del camí on creua el braç
+    for (const P of tdb.paths) for (let k = 0; k <= P.total; k += 6) { const [x, y] = P.at(k), dd = Math.hypot(x - f.x, y - f.y); if (!best || dd < best.dd) best = { P, k, dd }; }
+    if (!best) continue;
+    const d0 = Math.max(0, best.k - Q.len / 2), d1 = Math.min(best.P.total, best.k + Q.len / 2);
+    if (out.some(o => o.P === best.P && d0 < o.d1 && d1 > o.d0)) continue; // (dos braços al mateix tros: un sol tram)
+    const step = (d1 - d0) / Q.lamps; out.push({ P: best.P, d0, d1, lamps: Array.from({ length: Q.lamps }, (_, i) => best.P.at(d0 + step * (i + 0.5))) });
+  }
+  return out;
+}
+function tdbObsHtml(segs, preview = false) {
+  return segs.map(g => { const pts = []; for (let k = g.d0; k <= g.d1; k += 12) pts.push(tdbS(...g.P.at(k)).map(v => v.toFixed(1)).join(","));
+    pts.push(tdbS(...g.P.at(g.d1)).map(v => v.toFixed(1)).join(","));
+    return (preview ? `<polyline points="${pts.join(" ")}" class="obs-prev"/>` : `<polyline points="${pts.join(" ")}" class="obs-glow"/><polyline points="${pts.join(" ")}" class="obs-tape"/><polyline points="${pts.join(" ")}" class="obs-ticks"/>`)
+      + g.lamps.map(([x, y], i) => { const [sx, sy] = tdbS(x, y); return preview ? `<circle cx="${sx.toFixed(1)}" cy="${sy.toFixed(1)}" r="7" class="obs-prev-lamp"/>`
+        : `<g transform="translate(${sx.toFixed(1)} ${sy.toFixed(1)})"><circle r="18" class="obs-halo" style="animation-delay:-${(i * 0.4).toFixed(1)}s"/><circle r="6" class="obs-lamp" fill="#fff6d0" stroke="#e8a64a" stroke-width="2"/></g>`; }).join(""); }).join("");
+}
 // Turbina: on naixerà cada ona de vent i fins on correrà (una fletxa discontínua de vent damunt del camí)
 function tdbWindSpot(t) {
   const [tx, ty] = tdbTPos(t); let best = null;
@@ -31,7 +49,7 @@ function tdbWindSpot(t) {
   return best;
 }
 function tdbWindPreview(t) {
-  t.windEl?.remove(); t.windEl = null;
+  t.windEl?.remove(); t.windEl = null; t.armEl?.remove(); t.armEl = null;
   const W = tdbWindSpot(t); if (!W) return;
   const L = TD_DEFENDERS[t.id].tidal.len, pts = [];
   for (let d = W.d; d >= Math.max(0, W.d - L); d -= 15) pts.push(tdbS(...W.P.at(d)).map(v => v.toFixed(1)).join(","));
@@ -43,7 +61,7 @@ function tdbWindPreview(t) {
     <path transform="translate(${ax.toFixed(1)} ${ay.toFixed(1)}) rotate(${ang.toFixed(0)})" d="M-14 -11 L4 0 L-14 11" fill="none" stroke="#dff6ff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`;
 }
 function tdbClearMarine(t) {
-  t.windEl?.remove(); t.windEl = null;
+  t.windEl?.remove(); t.windEl = null; t.armEl?.remove(); t.armEl = null;
   if (t.zone) { t.zone.life = 0; t.zone.el.remove(); t.zone = null; }
   t.tape?.el?.remove(); t.tape = null;
   t.obs?.el?.remove(); t.obs = null;
@@ -328,6 +346,7 @@ function tdbWriteBit(e, bit, T, ab) {
 // enverina), torna i descansa menjant mel. t.w = { mode, x, y, P, d0, d, walked, rest, biteT }
 function tdbWalker(t, dt) {
   const D = TD_DEFENDERS[t.id], W = D.walker, home = tdb.world.slots[t.slot];
+  if (D.patrol) return tdbRovPatrol(t, dt);
   const w = t.w ||= { mode: "rest", x: home[0], y: home[1] + 20, rest: 0.5, biteT: 0, face: 1 };
   const sp = W.speed * Math.min(1.4, t.stats.ability) * (t.stats.rate / D.rate);
   const moveTo = (tx, ty) => { const dx = tx - w.x, dy = ty - w.y, L = Math.hypot(dx, dy), k = Math.min(1, sp * dt / (L || 1)); if (Math.abs(dx) > 1) w.face = dx > 0 ? 1 : -1; w.x += dx * k; w.y += dy * k; return L <= sp * dt; };
@@ -522,17 +541,61 @@ function tdbCavitation(t, s, target) {
   } });
   const [hx, hy] = tdbS(tx, ty); tdbNumber(hx, hy - 110, "💥 cavitació!", "#bff4ff", true);
 }
-// El ROV agafa la més forta que veu, l'arrossega enrere pel camí i la deixa parada
-function tdbGrab(t, s) {
+// ROV Nereida (rework 07/12, «patrulla amb focus»): ix de la gàbia al camí i hi va i ve sense parar (tram de `reach`
+// cap a l'entrada). Només veu el que li cau dins del con del focus: si n'hi ha una a l'abast del braç, es para, estira el
+// braç (`w.armP`, 0 → 1) i l'estreny amb la pinça uns segons: mal continu i la frena (`e.gripUntil`, tdbSpeedMult).
+// Cada `special.every` estretes, l'estreta acaba amb una estirada (tdbGrab). Sense distraccions, torna i descansa (el
+// focus, apagat). w = { mode, x, y, P, d0, d, dir, ang, face, armP, grip, tick }
+function tdbRovPatrol(t, dt) {
+  const D = TD_DEFENDERS[t.id], W = D.walker, R = D.patrol, home = tdb.world.slots[t.slot], C = D.light.cone;
+  const w = t.w ||= { mode: "rest", x: home[0], y: home[1] + 20, rest: 0.5, face: 1, ang: 0, armP: 0, tick: 0 };
+  const sp = W.speed * Math.min(1.4, t.stats.ability) * (t.stats.rate / D.rate), ab = Math.min(1.4, t.stats.ability);
+  const turn = (a, k) => { const dA = ((a - w.ang) % (2 * Math.PI) + 3 * Math.PI) % (2 * Math.PI) - Math.PI; w.ang += dA * Math.min(1, k * dt); w.face = Math.cos(w.ang) < 0 ? -1 : 1; };
+  const moveTo = (tx, ty) => { const dx = tx - w.x, dy = ty - w.y, L = Math.hypot(dx, dy), k = Math.min(1, sp * dt / (L || 1)); if (L > 1) turn(Math.atan2(dy, dx), 10); w.x += dx * k; w.y += dy * k; return L <= sp * dt; };
+  const alive = tdb.enemies.some(e => e.hp > 0);
+  w.armP = Math.max(0, Math.min(1, w.armP + (w.mode === "grip" ? 1 : -1) * dt / 0.18));
+  t.svg?.classList.toggle("eat", w.mode === "rest"); t.svg?.classList.toggle("go", w.mode !== "rest"); t.svg?.classList.toggle("arm", w.armP > 0);
+  if (w.mode === "rest") {
+    if ((w.rest -= dt) > 0 || !alive) return;
+    let best = null; // el punt del camí més pròxim a la gàbia
+    for (const P of tdb.paths) for (let d = 0; d <= P.total; d += 12) { const q = P.at(d), r = Math.hypot(q[0] - home[0], q[1] - home[1]); if (!best || r < best.r) best = { r, P, d }; }
+    Object.assign(w, { mode: "out", P: best.P, d0: best.d, d: best.d, dir: -1 });
+  }
+  if (w.mode === "out" && moveTo(...w.P.at(w.d0))) w.mode = "patrol";
+  if (w.mode === "home") { if (moveTo(home[0], home[1] + 20)) { w.mode = "rest"; w.rest = W.rest; } return; }
+  if (w.mode === "patrol") {
+    if (!alive) { w.mode = "home"; return; }
+    const lo = Math.max(0, w.d0 - R.reach * ab), hi = w.d0;
+    w.d += w.dir * sp * dt;
+    if (w.d <= lo) { w.d = lo; w.dir = 1; } else if (w.d >= hi) { w.d = hi; w.dir = -1; }
+    const [nx, ny] = w.P.at(w.d); if (Math.hypot(nx - w.x, ny - w.y) > 0.3) turn(Math.atan2(ny - w.y, nx - w.x), 8); w.x = nx; w.y = ny;
+    // la presa: dins del con i a l'abast del braç (la més pròxima)
+    const e = tdb.enemies.filter(o => o.hp > 0 && !o.suck && tdbSeeable(o) && tdbDistTo(o, w.x, w.y) <= R.arm * ab
+      && tdbAngDiff(Math.atan2(tdbPos(o)[1] - w.y, tdbPos(o)[0] - w.x), w.ang) <= C.half * 1.2).sort((a, b) => tdbDistTo(a, w.x, w.y) - tdbDistTo(b, w.x, w.y))[0];
+    if (e) { w.mode = "grip"; w.grip = { e, left: R.grip * ab }; w.tick = 0.18; t.shots++; }
+  }
+  if (w.mode === "grip") {
+    const g = w.grip, e = g.e, [ex, ey] = tdbPos(e);
+    turn(Math.atan2(ey - w.y, ex - w.x), 12);
+    const end = e.hp <= 0 || (g.left -= dt) <= 0 || tdbDistTo(e, w.x, w.y) > R.arm * ab * 1.3;
+    if (w.armP >= 1 && e.hp > 0) {
+      e.gripUntil = tdb.time + 0.15; e.gripSlow = R.slow;
+      if ((w.tick -= dt) <= 0) { w.tick = 0.3; tdbDamage(e, t.stats.dmg * R.gdps * 0.3, t); tdbRestart(t.svg, "bite"); }
+    }
+    if (end) {
+      if (e.hp > 0 && D.special && t.shots % D.special.every === 0) tdbSpecial(t, e);
+      w.mode = "patrol"; w.grip = null;
+    }
+  }
+}
+// especial del ROV: l'estreta acaba amb una estirada: la porta enrere pel camí, la deixa parada i li fa mal fort
+function tdbGrab(t, s, target) {
   const [rx, ry] = t.w ? [t.w.x, t.w.y] : tdbTPos(t), ab = Math.min(1.5, t.stats.ability);
-  const e = tdb.enemies.filter(o => tdbVisible(o) && tdbDistTo(o, rx, ry) <= s.radius).sort((a, b) => b.hp - a.hp)[0];
+  const e = target?.hp > 0 ? target : tdb.enemies.filter(o => tdbVisible(o) && tdbDistTo(o, rx, ry) <= s.radius).sort((a, b) => b.hp - a.hp)[0];
   if (!e) return;
-  const [ax, ay] = tdbS(rx, ry), [ex, ey] = tdbS(...tdbPos(e));
-  const g = el("g", { class: "tdb-tether" }, $("tdb-fx"));
-  g.innerHTML = `<line x1="${ax}" y1="${ay - 20}" x2="${ex}" y2="${ey - e.size * 0.45}" stroke="#ffd23f" stroke-width="4" stroke-linecap="round"/><circle cx="${ex}" cy="${ey - e.size * 0.45}" r="10" fill="none" stroke="#ffd23f" stroke-width="3"/>`;
-  setTimeout(() => g.remove(), 700);
+  const [ex, ey] = tdbS(...tdbPos(e));
   e.dist = Math.max(0, e.dist - s.push * ab); e.stunT = Math.max(e.stunT, s.stun * ab);
   tdbDamage(e, t.stats.dmg * s.mult, t, true);
   tdbRestart(t.svg, "grab");
-  tdbNumber(ex, ey - e.size - 24, "🦾 pinça!", "#ffd23f", true);
+  tdbNumber(ex, ey - e.size - 24, "🦾 estirada!", "#ffd23f", true);
 }
