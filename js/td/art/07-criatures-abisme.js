@@ -185,14 +185,15 @@ Object.assign(TD_ART, {
     const pose = (time, psi) => {
       psi = ((psi % 360) + 360) % 360; const right = Math.cos(psi * R) >= 0;
       psi = right ? (psi > 180 ? Math.max(psi, 300) : Math.min(psi, 60)) : Math.max(120, Math.min(240, psi)); // (ni cap amunt ni cap avall del tot)
-      const col = Array.from({ length: 13 }, (_, i) => { const t = i / 12, y = 46 + 48 * t, x = 60 + (5 + 12 * t) * Math.sin(t * 2.2 * Math.PI - time * 2.2);
-        return [x, y]; });
+      // el cos s'enrotlla tot al llarg: una corba de bucles (trocoide) que baixa fent voltes; les voltes corren amb el temps
+      const col = Array.from({ length: 64 }, (_, i) => { const t = i / 63 * 15, ph = t - time * 1.6, r = 11 + 4 * (i / 63);
+        return [60 + r * Math.cos(ph) - r * Math.cos(-time * 1.6), 46 + 3 * t + 7.5 * Math.sin(ph) - 7.5 * Math.sin(-time * 1.6)]; });
       const e = col.at(-1), tail = [[e[0] + 8, e[1] + 4], [e[0] + 16, e[1] - 1], [e[0] + 13, e[1] - 8], [e[0] + 7, e[1] - 6]]; // (la cua s'enrosca)
       const A = col[0], u = d => [Math.cos(d * R), Math.sin(d * R)], mid = right ? (psi > 180 ? psi - 360 : psi) : psi, th1 = (-90 + mid) / 2;
       const n2 = [A[0] + u(-90)[0] * 7, A[1] + u(-90)[1] * 7], n1 = [n2[0] + u(th1)[0] * 7, n2[1] + u(th1)[1] * 7], n0 = [n1[0] + u(psi)[0] * 3, n1[1] + u(psi)[1] * 3];
       const W = [n0, n1, n2, ...col, ...tail], pts = [];
       for (let k = 0; k < W.length - 1; k++) { const a = W[Math.max(0, k - 1)], b = W[k], c = W[k + 1], d = W[Math.min(W.length - 1, k + 2)];
-        const n = Math.max(3, Math.round(Math.hypot(c[0] - b[0], c[1] - b[1]) / 3)); for (let m = 0; m < n; m++) pts.push(cr(a, b, c, d, m / n)); }
+        const n = Math.max(1, Math.round(Math.hypot(c[0] - b[0], c[1] - b[1]) / 2.5)); for (let m = 0; m < n; m++) pts.push(cr(a, b, c, d, m / n)); }
       pts.push(W.at(-1));
       const top = [], bot = [];
       pts.forEach((p, i) => { const q = pts[Math.min(pts.length - 1, i + 1)], o = pts[Math.max(0, i - 1)], dx = q[0] - o[0], dy = q[1] - o[1], L = Math.hypot(dx, dy) || 1;
@@ -220,7 +221,7 @@ Object.assign(TD_ART, {
           ${[[17.5, 100, -40], [22, 99.6, -32], [26.5, 98.2, -24], [30.5, 95.8, -16], [34, 92.2, -8], [36.6, 88.4, 0]].map(([x, y, a], i) => `<path d="M${x - 0.8} ${y} L${x} ${(y - 5 - (i % 2) * 2.5).toFixed(1)} L${x + 0.8} ${y}" transform="rotate(${a + 30} ${x} ${y})" fill="none" stroke="#eef4ff" stroke-width="0.9" stroke-linejoin="round"/>`).join("")}
           <g class="barbel"><path d="M28 101.6 C26 107 18 108 13 105 C9 103 5 103 2 105" fill="none" stroke="#c8ccd4" stroke-width="1"/>
             <g class="lure"><circle cx="1.5" cy="105.5" r="7" fill="#fff" opacity="0.16"/><circle cx="1.5" cy="105.5" r="3.6" fill="#fff" opacity="0.35"/><circle cx="1.5" cy="105.5" r="2.2" fill="#fff"/></g></g></g>
-        <circle cx="32" cy="73.6" r="2.4" fill="#0a0814" stroke="#cfe4ff" stroke-width="0.9"/><circle cx="31.7" cy="73.6" r="1.1" fill="#cfe4ff"/></g>
+        <path d="M28.6 74.6 Q32 71.6 35.4 73.4 Q32 75.6 28.6 74.6 Z" fill="#cfe4ff"/><path d="M30.6 74.2 L33.4 73.6" stroke="#05060a" stroke-width="1"/><path d="M27 72.2 L36.6 70.2" stroke="#7c828e" stroke-width="1.4" stroke-linecap="round"/></g>
         </g></g></g>`, // (sense espurnes ni nucli: només la llum del fil)
       proj: `<circle r="3" fill="#fff"/>`, throw: { c: [34, 55] }, pose,
     }; })(),

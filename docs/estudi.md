@@ -70,8 +70,8 @@ Detalle de la parte de estudio (tower defense gacha). El resumen y las reglas qu
 - **Peix drac negre (07/12) en lugar del Tauró balena** (mismo id `taurobalena`, para no perder partidas): abisal que pega
   a oscuras (`seesDark`, `darkBonus` 1,4). Rol `dragon` (`tdbDragonShot`): rayo instantáneo desde la luz del hilo
   (`.lure`) a la más avanzada de las que están a oscuras y abre la mandíbula. Cada 6,
-  `raigroig`: un rayo largo que atraviesa toda la línea (×2). Dibujo (desde cero, pensado para girarse): la cabeza arriba en el centro y el cuerpo largo que baja en una columna ondulada
-  (ondas que corren hacia la cola, que se enrosca abajo) con dos aletitas; contorno gris, la única luz es la del hilo de la
+  `raigroig`: un rayo largo que atraviesa toda la línea (×2). Dibujo (desde cero, pensado para girarse): la cabeza arriba en el centro y el cuerpo largo que baja enrollándose en bucles
+  (trocoide; las vueltas corren con el tiempo) y la cola enroscada abajo; ojo pequeño y rasgado con ceja con dos aletitas; contorno gris, la única luz es la del hilo de la
   barbilla (`.lure`), de donde sale el rayo blanco. `TD_ART.taurobalena.pose(t, ψ)` + `tdbDracAnim` (08-bucle): ψ es el
   ángulo de pantalla hacia la presa; a la derecha la cabeza se dibuja en espejo (nunca del revés) y no mira del todo arriba
   ni abajo. Sin chispas ni núcleo.
