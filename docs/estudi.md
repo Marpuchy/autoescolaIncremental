@@ -71,7 +71,7 @@ Detalle de la parte de estudio (tower defense gacha). El resumen y las reglas qu
   a oscuras (`seesDark`, `darkBonus` 1,4). Rol `dragon` (`tdbDragonShot`): rayo rojo instantáneo desde el foco rojo
   (`.redlamp`) a la más avanzada de las que están a oscuras; se gira hacia ella (`tdbTurnTo`) y abre la mandíbula. Cada 6,
   `raigroig`: un rayo largo que atraviesa toda la línea (×2). Dibujo de lado como en la foto de referencia (Idiacanthus): cuerpo
-  larguísimo y fino que se retuerce (un bucle y varias eses) (contorno calculado de Béziers con grosor que se afina), cabeza pequeña con la boca abierta; sin
+  larguísimo y fino muy enredado a la derecha (va de un lado a otro y se cruza: Catmull-Rom por puntos `W`; la cabeza a la izquierda) con dos aletitas en la mitad (contorno calculado de Béziers con grosor que se afina), cabeza pequeña con la boca abierta; sin
   animación de nado. Contorno gris; la cabeza imita la foto (cráneo corto, mandíbula de arriba
   pegada a la cara, la de abajo fina y en arco, las dos en punta; sin el núcleo de rareza). Única luz: la del hilo de la barbilla (`.barbel`, `.lure`), de donde sale
   el rayo blanco (`.tdb-redbeam`, nombre heredado). Alcance 420. Fosa Nv1: 46 con luz, 65 a oscuras; td-bot 89 %.

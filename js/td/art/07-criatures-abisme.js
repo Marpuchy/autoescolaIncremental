@@ -172,23 +172,32 @@ Object.assign(TD_ART, {
     // (07/12) com el de la foto (Idiacanthus): de perfil, el cos llarguíssim i prim com una cinta que fa una corba en S
     // per damunt i la cua que s'aprima fins a un fil; el cap menut, mirant a l'esquerra, amb la boca oberta de bat a bat.
     // El contorn del cos es calcula d'una línia central (corbes de Bézier) amb el gruix que s'aprima cap a la cua
-    const C = [[[84, 80], [100, 82], [113, 68], [107, 52]], [[107, 52], [101, 36], [80, 36], [79, 50]], [[79, 50], [78, 64], [98, 64], [99, 46]],
-      [[99, 46], [100, 24], [78, 10], [58, 15]], [[58, 15], [38, 20], [26, 32], [35, 44]], [[35, 44], [44, 56], [32, 68], [20, 61]],
-      [[20, 61], [8, 54], [4, 68], [11, 77]], [[11, 77], [17, 85], [10, 92], [3, 95]]]; // (07/12) més llarg: es retorç i fa voltes
-    const bz = ([a, b, c, d], t) => [0, 1].map(k => (1 - t) ** 3 * a[k] + 3 * (1 - t) ** 2 * t * b[k] + 3 * (1 - t) * t * t * c[k] + t ** 3 * d[k]);
-    const pts = C.flatMap((seg, si) => Array.from({ length: 16 }, (_, k) => bz(seg, (k + (si ? 1 : 0)) / 16)));
+    // (07/12) el cos, molt llarg i embolicat: va d'una banda a l'altra i torna a passar pels mateixos llocs (es creua);
+    // una corba suau (Catmull-Rom) que passa per estos punts, del coll a la punta de la cua
+    const W = [[48, 66], [62, 70], [80, 62], [104, 66], [114, 50], [96, 38], [66, 44], [56, 30], [78, 16], [108, 20], [116, 36], [92, 52], [70, 58],
+      [60, 46], [74, 32], [100, 30], [110, 46], [102, 72], [84, 84], [100, 94], [116, 100]];
+    const cr = (a, b, c, d, t) => [0, 1].map(k => 0.5 * (2 * b[k] + (c[k] - a[k]) * t + (2 * a[k] - 5 * b[k] + 4 * c[k] - d[k]) * t * t + (3 * b[k] - a[k] - 3 * c[k] + d[k]) * t ** 3));
+    const pts = [];
+    for (let k = 0; k < W.length - 1; k++) { const a = W[Math.max(0, k - 1)], b = W[k], c = W[k + 1], d = W[Math.min(W.length - 1, k + 2)];
+      const n = Math.max(4, Math.round(Math.hypot(c[0] - b[0], c[1] - b[1]) / 3)); for (let m = 0; m < n; m++) pts.push(cr(a, b, c, d, m / n)); }
+    pts.push(W.at(-1));
     const top = [], bot = [], f = v => v.toFixed(1);
     pts.forEach((p, i) => { const q = pts[Math.min(pts.length - 1, i + 1)], o = pts[Math.max(0, i - 1)], dx = q[0] - o[0], dy = q[1] - o[1], L = Math.hypot(dx, dy) || 1;
-      const h = 3.6 * (1 - i / pts.length) ** 0.8 + 0.3; top.push([p[0] - dy / L * h, p[1] + dx / L * h]); bot.push([p[0] + dy / L * h, p[1] - dx / L * h]); });
+      const h = 3.2 * (1 - i / pts.length) ** 0.7 + 0.3; top.push([p[0] - dy / L * h, p[1] + dx / L * h]); bot.push([p[0] + dy / L * h, p[1] - dx / L * h]); });
+    // dues aletetes al mig del cos, una a cada costat, que miren cap a la cua
+    const fins = (() => { const i = Math.round(pts.length * 0.5), p = pts[i], q = pts[i + 1], L = Math.hypot(q[0] - p[0], q[1] - p[1]) || 1, tx = (q[0] - p[0]) / L, ty = (q[1] - p[1]) / L, nx = -ty, ny = tx, h = 3.2 * (1 - i / pts.length) ** 0.7 + 0.3;
+      return [1, -1].map(k => { const bx = p[0] + nx * h * k, by = p[1] + ny * h * k;
+        return `M${f(bx - tx * 2.5)} ${f(by - ty * 2.5)} Q${f(bx + nx * 7.5 * k + tx * 1)} ${f(by + ny * 7.5 * k + ty * 1)} ${f(bx + nx * 5.5 * k + tx * 7)} ${f(by + ny * 5.5 * k + ty * 7)} L${f(bx + tx * 3)} ${f(by + ty * 3)} Z`; }).join(" "); })();
     const body = `M${top.map(([a, b]) => `${f(a)} ${f(b)}`).join(" L")} L${bot.reverse().map(([a, b]) => `${f(a)} ${f(b)}`).join(" L")} Z`;
     const fangs = (x0, y0, x1, y1, n, dir) => Array.from({ length: n }, (_, k) => { const t = (k + 0.5) / n, x = x0 + (x1 - x0) * t, y = y0 + (y1 - y0) * t, l = (k % 2 ? 3 : 5) * dir;
       return `<path d="M${f(x - 0.8)} ${f(y)} L${f(x + 0.2)} ${f(y + l)} L${f(x + 1)} ${f(y)}" fill="none" stroke="#eef4ff" stroke-width="0.8" stroke-linejoin="round"/>`; }).join("");
     return {
       svg: `${runeBase(TD_RARITIES.llegendari.color)}<g class="b"><g class="drac"><g transform="translate(58 55) scale(1) translate(-56 -58)">
+        <path d="${fins}" fill="#0b0c0f" stroke="#7c828e" stroke-width="0.9" stroke-linejoin="round"/>
         <path d="${body}" fill="#0b0c0f"/><path d="${body}" fill="none" stroke="#5a606c" stroke-width="3.6" opacity="0.25" stroke-linejoin="round"/>
         <path d="${body}" fill="none" stroke="#7c828e" stroke-width="1.3" stroke-linejoin="round"/><path d="${body}" fill="none" stroke="#c8ccd4" stroke-width="0.4" opacity="0.5"/>
-        ${pts.filter((_, i) => i % 5 === 2 && i < 40).map(([x, y]) => `<circle cx="${f(x)}" cy="${f(y)}" r="0.7" fill="#bff8ff" opacity="0.8"/>`).join("")}
-        <g transform="translate(38 0)"><!-- el cap com el de la foto: crani rodó i curt, la mandíbula de dalt arran de la cara i la de baix gran i redona, penjant -->
+        ${pts.filter((_, i) => i % 6 === 2 && i < 60).map(([x, y]) => `<circle cx="${f(x)}" cy="${f(y)}" r="0.7" fill="#bff8ff" opacity="0.8"/>`).join("")}
+        <g transform="translate(0 -14)"><!-- el cap com el de la foto: crani rodó i curt, la mandíbula de dalt arran de la cara i la de baix gran i redona, penjant -->
         <path d="M18 80 L40 81.5 L37.5 85 C33 94 24 99.5 15 100 Z" fill="#2a0810" opacity="0.9"/>
         ${neoOrganic(`<path d="M49 74 C45 69 37 67 30 69 C25 71 20 75 15 79.5 C19 80 21 80.2 23 80.4 L40 81.5 L49 85 Z" fill="#0c0d10" stroke="#7c828e" stroke-width="1.6"/>`, "#7c828e")}
         ${[19.5, 23, 26.5, 30, 33.5, 37].map((x, i) => `<path d="M${x - 0.7} 80.6 L${x + 0.2} ${(83.2 + (i % 2) * 1.6).toFixed(1)} L${x + 0.9} 80.8" fill="none" stroke="#eef4ff" stroke-width="0.8" stroke-linejoin="round"/>`).join("")}
@@ -198,7 +207,7 @@ Object.assign(TD_ART, {
             <g class="lure"><circle cx="1.5" cy="105.5" r="7" fill="#fff" opacity="0.16"/><circle cx="1.5" cy="105.5" r="3.6" fill="#fff" opacity="0.35"/><circle cx="1.5" cy="105.5" r="2.2" fill="#fff"/></g></g></g>
         <circle cx="32" cy="73.6" r="2.4" fill="#0a0814" stroke="#cfe4ff" stroke-width="0.9"/><circle cx="31.7" cy="73.6" r="1.1" fill="#cfe4ff"/></g>
         </g></g></g>${sparks(TD_RARITIES.llegendari.color)}`,
-      proj: `<circle r="3" fill="#fff"/>`, throw: { c: [50, 105] },
+      proj: `<circle r="3" fill="#fff"/>`, throw: { c: [4, 88] },
     }; })(),
   // Gamba pistola amb la forma de la galera (mantis shrimp), de perfil (mira a l'esquerra; es gira cap a on dispara):
   // el cos llarg i pla de segments verds amb ratlles grogues, la closca curta, el cap amb els ulls en peduncles (cadascun
