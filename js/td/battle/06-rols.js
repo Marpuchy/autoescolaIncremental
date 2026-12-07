@@ -49,7 +49,7 @@ function tdbWindSpot(t) {
   return best;
 }
 function tdbWindPreview(t) {
-  t.windEl?.remove(); t.windEl = null; t.armEl?.remove(); t.armEl = null;
+  t.windEl?.remove(); t.windEl = null; t.armEl?.remove(); t.armEl = null; t.clEl?.remove(); t.clEl = null; t.cl = null;
   const W = tdbWindSpot(t); if (!W) return;
   const L = TD_DEFENDERS[t.id].tidal.len, pts = [];
   for (let d = W.d; d >= Math.max(0, W.d - L); d -= 15) pts.push(tdbS(...W.P.at(d)).map(v => v.toFixed(1)).join(","));
@@ -61,7 +61,7 @@ function tdbWindPreview(t) {
     <path transform="translate(${ax.toFixed(1)} ${ay.toFixed(1)}) rotate(${ang.toFixed(0)})" d="M-14 -11 L4 0 L-14 11" fill="none" stroke="#dff6ff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`;
 }
 function tdbClearMarine(t) {
-  t.windEl?.remove(); t.windEl = null; t.armEl?.remove(); t.armEl = null;
+  t.windEl?.remove(); t.windEl = null; t.armEl?.remove(); t.armEl = null; t.clEl?.remove(); t.clEl = null; t.cl = null;
   if (t.zone) { t.zone.life = 0; t.zone.el.remove(); t.zone = null; }
   t.tape?.el?.remove(); t.tape = null;
   t.obs?.el?.remove(); t.obs = null;
@@ -616,4 +616,43 @@ function tdbGrab(t, s, target) {
   tdbDamage(e, t.stats.dmg * s.mult, t, true);
   tdbRestart(t.svg, "grab");
   tdbNumber(ex, ey - e.size - 24, "🦾 estirada!", "#ffd23f", true);
+}
+
+// Estació de neteja (08/12, en lloc del Corredor biològic): el peix netejador (c.cl) va d'una criatura a una altra dins de
+// l'abast (la que fa més temps que no ha netejat; les que no ataquen, no), s'hi queda `clean.work` s netejant i la deixa a
+// tope (o.cleanUntil: +clean.dmg de mal a tdbAuraMult i +clean.rate de cadència al bucle) `clean.dur` s; torna a casa si no
+// hi ha ningú. Cada special.every netejades, la neteja total (totes alhora). El peix es dibuixa a tdbCleanerDraw.
+const TD_CLEAN_NO = ["cleaner", "capacitor", "bridge", "reserve", "line"];
+function tdbCleaner(t, dt) {
+  const D = TD_DEFENDERS[t.id], C = D.clean, home = tdb.world.slots[t.slot], ab = Math.min(1.5, t.stats.ability);
+  const c = t.cl ||= { x: home[0], y: home[1] - 30, mode: "home", work: 0, o: null };
+  const sp = C.speed * Math.min(1.4, ab), go = (tx, ty) => { const dx = tx - c.x, dy = ty - c.y, L = Math.hypot(dx, dy), k = Math.min(1, sp * dt / (L || 1)); c.x += dx * k; c.y += dy * k; c.face = dx < -1 ? -1 : dx > 1 ? 1 : c.face; return L <= sp * dt + 0.5; };
+  const busy = tdb.waveRunning || tdb.demo;
+  if (c.mode === "back") { if (go(home[0], home[1] - 30)) { c.mode = "home"; c.rest = 0.8; } return; } // (torna a la roca i descansa un moment)
+  if (c.mode === "home") {
+    go(home[0], home[1] - 30);
+    if (!busy || (c.rest = (c.rest || 0) - dt) > 0) return;
+    const cand = Object.values(tdb.towers).filter(o => o !== t && !TD_CLEAN_NO.includes(TD_DEFENDERS[o.id].role) && (o.cleanUntil || 0) < tdb.time + 1 && Math.hypot(...tdbTPos(o).map((v, k) => v - home[k])) <= t.stats.range);
+    if (!cand.length) return;
+    cand.sort((a, b) => (a.cleanAt || 0) - (b.cleanAt || 0)); c.o = cand[0]; c.mode = "go";
+  }
+  if (c.mode === "go") { if (!tdb.towers[c.o.slot] || tdb.towers[c.o.slot] !== c.o) { c.mode = "back"; return; }
+    const [ox, oy] = tdbTPos(c.o); if (go(ox - 18 * (c.face || 1), oy - 34)) { c.mode = "work"; c.work = C.work; } }
+  if (c.mode === "work") {
+    if ((c.work -= dt) > 0) return;
+    const o = c.o; o.cleanAt = tdb.time; o.cleanUntil = tdb.time + C.dur * ab; o.cleanBy = t;
+    const [sx, sy] = tdbS(...tdbTPos(o)); tdbBurst("spawn", sx, sy - 30, 26, "#7ff0ff"); tdbNumber(sx, sy - 70, "✨ neta!", "#9ff4ff");
+    t.shots = (t.shots || 0) + 1;
+    if (D.special && t.shots % D.special.every === 0) tdbSpecial(t, null);
+    c.mode = "back";
+  }
+}
+// el peix netejador (allargat, blau amb la ratlla negra) i la marca de les criatures a tope
+function tdbCleanerDraw(t) {
+  const c = t.cl; if (!c) return;
+  if (!t.clEl?.isConnected) { t.clEl = el("g", { class: "tdb-cleanfish" }, $("tdb-fx"));
+    t.clEl.innerHTML = `<g class="cf"><path d="M-11 0 C-6 -5 6 -5 11 0 C6 5 -6 5 -11 0 Z" fill="#7fc8ff" stroke="#0a1626" stroke-width="1"/><path d="M-9 0 H10" stroke="#0a1626" stroke-width="2.2" stroke-linecap="round"/><path d="M-11 0 L-16 -4 L-15 0 L-16 4 Z" fill="#7fc8ff" stroke="#0a1626" stroke-width="0.8"/><circle cx="7" cy="-1.2" r="1" fill="#0a1626"/></g>`; }
+  const [sx, sy] = tdbS(c.x, c.y), wig = c.mode === "work" ? Math.sin(tdb.time * 30) * 4 : 0;
+  t.clEl.setAttribute("transform", `translate(${(sx + wig).toFixed(1)} ${sy.toFixed(1)}) scale(${(c.face || 1) * 1.3} 1.3)`);
+  t.svg?.classList.toggle("out", c.mode !== "home");
 }

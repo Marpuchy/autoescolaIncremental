@@ -192,13 +192,14 @@ function tdbUpdate(dt) {
     if (TD_DEFENDERS[t.id].role === "song") { tdbSong(t, dt); continue; } // el Santuari: el cant de la balena
     if (TD_DEFENDERS[t.id].role === "trap") { tdbLurk(t, dt); continue; } // l'Escórpora: gitada al camí
     if (TD_DEFENDERS[t.id].role === "walker") { tdbWalker(t, dt); continue; } // l'ós i el ROV: ixen a córrer pel camí
+    if (TD_DEFENDERS[t.id].role === "cleaner") { tdbCleaner(t, dt); continue; } // l'Estació de neteja: no ataca, potencia
     if (TD_DEFENDERS[t.id].integral) tdbIntegrate(t, dt); // (l'Hipocamp i l'Espiral àuria)
     if (TD_DEFENDERS[t.id].role === "limit") { tdbLimitField(t, dt); if (t.scRegrow > 0) t.scRegrow -= dt; }
     if (TD_DEFENDERS[t.id].role === "async") tdbPromLights(t);
     if (TD_DEFENDERS[t.id].catch) tdbTryCatch(t, dt); // (el Cranc try/catch i el Cranc reial)
     if (TD_DEFENDERS[t.id].role === "observatory") tdbObserve(t);
     if (TD_DEFENDERS[t.id].role === "crowd") t.svg?.style.setProperty("--crowd", Math.min(1, tdb.enemies.length / 25).toFixed(2));
-    t.cd -= dt * (t.lagT > 0 ? t.lagMult : 1); if (t.lagT > 0) t.lagT -= dt; // (el «lag» del Router caigut)
+    t.cd -= dt * (t.lagT > 0 ? t.lagMult : 1) * (t.cleanUntil > tdb.time ? 1 + TD_DEFENDERS[t.cleanBy?.id]?.clean.rate * Math.min(1.5, t.cleanBy.stats.ability) : 1); if (t.lagT > 0) t.lagT -= dt; // (el «lag» del Router caigut; la neteja, més de pressa)
     if (t.cd <= 0 && tdbFire(t)) t.cd = 1 / t.stats.rate;
     else if (t.cd < 0) t.cd = 0;
   }
@@ -645,6 +646,8 @@ function tdbRender() {
       if (TD_DEFENDERS[t.id].patrol) tdbRovArm(t);
     }
     if (TD_ART[t.id]?.pose) tdbDracAnim(t);
+    if (t.cl) tdbCleanerDraw(t);
+    t.svg?.classList.toggle("tdb-clean-on", t.cleanUntil > tdb.time); // (a tope per l'Estació de neteja)
     t.el.classList.toggle("asleep", t.sleepT > 0);
     if (TD_DEFENDERS[t.id].role === "stacks") t.el.style.setProperty("--stacks", t.stacks);
   }

@@ -77,6 +77,13 @@ Detalle de la parte de estudio (tower defense gacha). El resumen y las reglas qu
   cuerpo; al apuntar (ψ entre 135° y 225°) la cabeza gira la mitad y el tramo de delante del cuerpo gira con ella; el hilo de la barbilla va hacia delante y deja la luz delante de la boca; los fotóforos de la espalda se encienden uno a uno con la carga del especial (`charge` = tiros desde el último / 5; `.ddots` / `.ddots-off`); si la presa está a la derecha, todo el dibujo se gira en espejo (`.drac` scaleX(-1) con transición, `t.dracRight`). Contorno gris, la única luz es la del
   hilo (`.lure`). `TD_ART.taurobalena.pose(t, ψ)` + `tdbDracAnim`. Sin chispas ni núcleo.
   El rol `filter` (`tdbFilter`) queda sin criatura. Elemento 2: ombra.
+- **Estació de neteja (08/12) en lugar del Corredor biològic** (mismo id `corredor`): buffer, no ataca (rol `cleaner`,
+  `tdbCleaner` en 06-rols). El pez limpiador va por turnos a la criatura de su alcance (480) que hace más que no limpia
+  (no a las que no atacan, `TD_CLEAN_NO`), limpia 0,6 s y la deja a tope 5 s: +50 % de daño (`tdbAuraMult`) y +50 % de
+  cadencia (`t.cd` en el bucle), con brillo cian (`.tdb-clean-on`). Vuelve a la roca y descansa 0,8 s. Cada 6 limpiezas,
+  `netejatotal`: todas las de su alcance a tope 3 s. Dibujo: roca con anémona, gamba limpiadora (rayas rojas y blancas,
+  antenas largas) y el pez (`.wrasse`, se esconde mientras está fuera; el que nada lo pinta `tdbCleanerDraw`). Las
+  funciones del corredor (`tdbCorridor*`) quedan sin criatura.
 - **Preview de estructuras**: al elegir criatura en un hueco se ve dónde pondrá lo suyo (Observatori, Boies, Ecoducte;
   el Contrafoc y la Turbina ya lo tenían) — `.tdb-struct-preview` en `tdbPreview`.
 - **Arreglo**: al volver a pintar el mapa (`tdbBuildView`: girar la pantalla, volver a un combate en marcha) se perdían

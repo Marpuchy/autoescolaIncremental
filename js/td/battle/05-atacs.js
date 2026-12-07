@@ -866,6 +866,7 @@ function tdbAuraMult(t) {
     if (a && o !== t && (!a.el || tdbHasEl(t.id, a.el)) && Math.hypot(tdb.world.slots[o.slot][0] - x, tdb.world.slots[o.slot][1] - y) <= a.radius) m += a.dmg * Math.min(1.5, o.stats.ability);
     if (TD_DEFENDERS[o.id].amp && tdbAmpOf(o) === t) m += TD_DEFENDERS[o.id].amp.mult * Math.min(1.5, o.stats.ability); // la Tremolosa
   }
+  if (t.cleanUntil > tdb.time && t.cleanBy) m += TD_DEFENDERS[t.cleanBy.id].clean.dmg * Math.min(1.5, t.cleanBy.stats.ability); // (l'Estació de neteja)
   return m;
 }
 // Tremolosa transistor: amplifica una sola criatura, la del costat (dins de l'abast del cable) que més mal fa per segon

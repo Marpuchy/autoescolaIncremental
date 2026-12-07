@@ -538,9 +538,6 @@ body.tdb-away .tdb-zone.kelpnet .kp { animation-play-state: paused; }
 @keyframes bio-flash { 30% { filter: brightness(1.5) drop-shadow(0 0 8px #7fd4ff); } }
 .tdc-biorock .buoy { animation: shark-swim 2.6s ease-in-out infinite alternate; }
 .tdb-enemy.calcified > * { filter: grayscale(1) brightness(1.6); }
-.tdc-corredor .posi { transform-box: fill-box; transform-origin: 50% 100%; animation: ph-kelp 2.4s ease-in-out infinite alternate; }
-.tdc-corredor .cor-school { animation: cor-school 4s ease-in-out infinite alternate; }
-@keyframes cor-school { from { translate: -10px 0; } to { translate: 10px -3px; } }
 .tdb-corridor .cor-fish { animation: cor-fish 3.3s linear infinite; }
 @keyframes cor-fish { from { offset-distance: 0%; } to { offset-distance: 100%; } }
 .tdc-santuari .mother { animation: whale-swim 4s ease-in-out infinite alternate; }
@@ -561,7 +558,7 @@ body.tdb-away .tdb-zone.kelpnet .kp { animation-play-state: paused; }
 .tdb-whale .wh-in .hb-tail { transform-box: fill-box; transform-origin: 0 50%; animation: shark-tail 0.6s ease-in-out infinite alternate; }
 @keyframes whale-in { from { opacity: 0; } }
 .tdb-whale.out { opacity: 0; transition: opacity 0.4s; }
-@media (prefers-reduced-motion: reduce) { .tdc-corredor .posi, .tdc-corredor .cor-school, .tdc-santuari .mother, .tdc-santuari .calf, .tdc-santuari .hb-fin, .tdc-santuari .hb-tail, .tdc-santuari .notes text { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .tdc-santuari .mother, .tdc-santuari .calf, .tdc-santuari .hb-fin, .tdc-santuari .hb-tail, .tdc-santuari .notes text { animation: none; } }
 .tdb-proj.echo { filter: drop-shadow(0 0 5px #7fe8a8) drop-shadow(0 0 2px #fff); }
 .tdb-migra .sc-spin { animation: sc-spin 1.5s ease-in forwards; }
 @keyframes sc-spin { 0% { transform: scale(0.2) rotate(0); opacity: 0; } 20% { opacity: 1; } 60% { transform: scale(1) rotate(220deg); opacity: 1; } 100% { transform: scale(1.8) rotate(340deg); opacity: 0; } }
@@ -760,3 +757,13 @@ body.tdb-away .tdb-zone.kelpnet .kp { animation-play-state: paused; }
 .tdb-redbeam .rb-hit { fill: #ffffff; opacity: 0.45; }
 @keyframes rb-fade { to { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .tdc-taurobalena .lure, .tdc-taurobalena .barbel, .tdc-taurobalena.snap .jaw { animation: none; } }
+/* (08/12) Estació de neteja (id corredor): els tentacles de l'anemone, les antenes de la gamba, el peix que ix a netejar */
+.tdc-corredor .tent { animation: cl-tent 2.2s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 50% 100%; }
+@keyframes cl-tent { to { transform: rotate(8deg); } }
+.tdc-corredor .ant { transform-box: fill-box; transform-origin: 0 100%; animation: cl-ant 1.6s ease-in-out infinite alternate; }
+@keyframes cl-ant { to { transform: rotate(-7deg); } }
+.tdc-corredor .wrasse { transition: opacity 0.2s; }
+.tdc-corredor.out .wrasse { opacity: 0; }
+.tdb-cleanfish { pointer-events: none; }
+.tdb-clean-on { filter: drop-shadow(0 0 5px #7ff0ff) drop-shadow(0 0 2px #e6fdff); }
+@media (prefers-reduced-motion: reduce) { .tdc-corredor .tent, .tdc-corredor .ant { animation: none; } }

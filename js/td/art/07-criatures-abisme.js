@@ -303,17 +303,24 @@ Object.assign(TD_ART, {
       ${core(60, 92, TD_RARITIES.llegendari.color, 2)}</g>${sparks(TD_RARITIES.llegendari.color)}`,
     proj: `<circle r="3" fill="#7fd4ff"/>`,
   },
-  // Corredor biològic: un passadís de posidònia entre dos pals amb una corda de boies en arc, i els peixos que el creuen;
-  // llança els peixos del passadís
+  // Estació de neteja (08/12, id corredor): una roca amb una anemone, la gamba netejadora (ratlles roges i blanques,
+  // antenes blanques llargues) damunt, i el peix netejador (blau amb la ratlla negra) que hi descansa (.wrasse: quan ix a
+  // netejar, s'amaga del dibuix i el porta tdbCleanerDraw)
   corredor: {
-    svg: `${runeBase(TD_RARITIES.llegendari.color)}<g class="b"><path d="M14 104 Q60 96 106 104 Z" fill="#c8b88a" opacity="0.6"/>
-      ${[20, 30, 40, 50, 60, 70, 80, 90, 100].map((x, i) => `<path class="posi" style="animation-delay:-${i * 0.3}s" d="M${x} 104 C${x - 2} 94 ${x + 3} 86 ${x + (i % 2 ? 4 : -2)} ${78 - (i % 3) * 4}" stroke="${["#3f8a4a", "#4fa35a", "#6ac25a"][i % 3]}" stroke-width="3.4" fill="none" stroke-linecap="round"/>`).join("")}
-      ${tube("M22 104 V48 M98 104 V48", "#8a6438", 3.6)}<path d="M22 50 Q60 30 98 50" stroke="#e6e6e6" stroke-width="1.6" fill="none"/>
-      ${[0.2, 0.4, 0.6, 0.8].map(k => { const x = 22 + 76 * k, y = 50 - Math.sin(k * Math.PI) * 15; return `<circle cx="${x.toFixed(1)}" cy="${(y + 3).toFixed(1)}" r="4" fill="#f5d04a" stroke="#a8862a" stroke-width="1.2"/>`; }).join("")}
-      <g class="cor-school">${[[34, 66, 1], [48, 72, 1], [62, 64, 1], [76, 70, 1], [56, 80, 1]].map(([x, y]) => `<path d="M${x} ${y} q6 -4 12 0 q-6 4 -12 0 Z M${x} ${y} l-4 -3 v6 Z" fill="#cfe8e0"/>`).join("")}</g>
-      ${core(60, 96, TD_RARITIES.llegendari.color, 2)}</g>
-      <g class="al"><g transform="translate(60 40)"><path d="M-6 0 q6 -4 12 0 q-6 4 -12 0 Z M-6 0 l-4 -3 v6 Z" fill="#cfe8e0"/></g></g>${sparks(TD_RARITIES.llegendari.color)}`,
-    proj: `<path d="M8 0 q-8 -5 -16 0 q8 5 16 0 Z M-8 0 l-5 -4 v8 Z" fill="#cfe8e0" stroke="#5a8a80" stroke-width="0.8"/><circle cx="4" cy="-1" r="0.9" fill="#0a1220"/>`, projScale: 1.9, throw: { c: [60, 40] },
+    svg: `${runeBase(TD_RARITIES.llegendari.color)}<g class="b">
+      <path d="M16 104 C13 97 18 90 24 87 C21 79 29 72 38 74 C42 66 54 63 61 68 C67 62 79 64 83 71 C93 70 101 78 99 86 C105 90 107 98 104 104 Z" fill="#3a3550" stroke="#8a7cc8" stroke-width="2"/>
+      <path d="M28 96 C34 90 40 93 44 88 M62 80 C66 76 72 78 74 74 M80 96 C86 92 92 94 96 90" stroke="#5a5078" stroke-width="1.4" fill="none"/>
+      <g class="anem">${[-3, -2, -1, 0, 1, 2, 3].map(k => `<path class="tent" style="animation-delay:-${(Math.abs(k) * 0.3).toFixed(1)}s" d="M${82 + k * 2.2} 72 C${82 + k * 4} 64 ${82 + k * 5.5} 58 ${82 + k * 6} ${52 + Math.abs(k) * 2}" stroke="#ff8ac8" stroke-width="2.2" fill="none" stroke-linecap="round"/>`).join("")}
+        <ellipse cx="82" cy="72" rx="9" ry="3" fill="#c84a8a"/></g>
+      <g class="shrimp"><g transform="translate(46 62)">
+        <path d="M-14 2 C-10 -6 4 -8 12 -2 C14 0 14 3 11 4 C2 8 -10 8 -14 2 Z" fill="#ff5a4a" stroke="#ffd0c8" stroke-width="1"/>
+        ${[-8, -3, 2, 7].map(x => `<path d="M${x} -5 C${x + 1} 0 ${x + 1} 4 ${x} 7" stroke="#fff4f0" stroke-width="1.6" fill="none"/>`).join("")}
+        <path d="M-14 2 L-20 -2 L-19 3 L-21 7 Z" fill="#ff5a4a" stroke="#ffd0c8" stroke-width="0.8"/>
+        <g class="ant"><path d="M12 -2 C22 -14 28 -26 26 -40 M11 -1 C24 -8 34 -16 38 -30" stroke="#fff" stroke-width="0.9" fill="none"/></g>
+        ${[-6, -1, 4].map(x => `<path d="M${x} 6 l-1 6 M${x + 2} 6 l1 6" stroke="#ffd0c8" stroke-width="0.9"/>`).join("")}
+        <circle cx="9" cy="-3" r="1.3" fill="#0a1220"/></g></g>
+      <g class="wrasse"><g transform="translate(22 56) rotate(-18)"><path d="M-12 0 C-6 -5 6 -5 12 0 C6 5 -6 5 -12 0 Z" fill="#7fc8ff" stroke="#0a1626" stroke-width="1"/><path d="M-10 0 H11" stroke="#0a1626" stroke-width="2.2" stroke-linecap="round"/><path d="M-12 0 L-17 -4 L-16 0 L-17 4 Z" fill="#7fc8ff" stroke="#0a1626" stroke-width="0.8"/><circle cx="8" cy="-1.2" r="1" fill="#0a1626"/></g></g>
+      ${core(60, 100, TD_RARITIES.llegendari.color, 2)}</g>${sparks(TD_RARITIES.llegendari.color)}`,
   },
   // Santuari de cetacis: la mare balena geperuda amb la cria al costat, damunt d'una boia del santuari; la mare canta
   santuari: {

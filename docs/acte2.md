@@ -312,7 +312,7 @@ Cúpula de kelp (`abf`):
 - **Biorock** (`biorock`, cns, llegendari, elèctric): rol `biorock` (`tdbBiorock`, no tira): descàrrega (llamp) a totes les
   de l'abast; cada 10 descàrregues +5 % (fins a +50 %), i la capa blanca de calç creix (`--calc`). Especial `calcifica`
   (cada 9): ×1,5 i parades 1,2 s, blanques (`.calcified`).
-- **Corredor biològic** (`corredor`, cns, llegendari, natura): rol `corridor`: s'unix a la criatura més pròxima que tire (ni un altre
+- **(08/12: substituït per l'Estació de neteja, mateix id; vegeu docs/estudi.md)** Corredor biològic (`corredor`, cns, llegendari, natura): rol `corridor`: s'unix a la criatura més pròxima que tire (ni un altre
   corredor ni les de `TD_CORRIDOR_NO`: les que no passen per `tdbFire` o el tir de les quals no fa res) (`tdbCorridorOf`, fins a 280; es dibuixa amb `tdbCorridorDraw` des de `tdbAuraMarks`, amb peixos que hi van i
   venen). Quan aquella tira (`tdbFire` → `tdbCorridorEcho`), un peix ix del mig del corredor cap a la mateixa distracció
   (50 %). També tira peixos ell. Especial `migra` (cada 10): un banc gran de peixos fa rotllana al corredor (`.tdb-migra`) i se'n reparteixen 8 cap a les distraccions. Els peixos del corredor brillen (`cls: "echo"`).
