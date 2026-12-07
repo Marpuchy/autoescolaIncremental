@@ -379,7 +379,7 @@
 #tdb-dark { pointer-events: none; }
 .tdb-dark-soft { fill: none; stroke: #000; stroke-linecap: butt; stroke-linejoin: round; } /* tres traços suaus: la vora s'esvaïx */
 @keyframes tdb-mist { to { stroke-dashoffset: -280; } }
-.tdb-enemy.in-dark { opacity: 0.45; transition: opacity 0.35s; } /* (amagades: no s'hi pot disparar, però s'endevinen davall de la foscor) */
+/* .tdb-enemy.in-dark: sense estil de moment (la foscor es tornarà a dibuixar pas a pas) */
 .tdb-enemy { transition: opacity 0.35s; }
 @media (prefers-reduced-motion: reduce) { .tdb-dark-mist { animation: none; } }
 /* hi ha alguna cosa nova o per fer: el punt de la sala (i el seu botó) brilla un poc */

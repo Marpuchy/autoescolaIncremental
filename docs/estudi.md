@@ -33,11 +33,11 @@ Detalle de la parte de estudio (tower defense gacha). El resumen y las reglas qu
   como siempre (con relleno y trazo) y comprobar cómo queda. El fondo de los mundos de la Cúpula (`tdbReefBackground`) es
   agua honda oscura y el camino, arena oscura con borde turquesa.
 
-- **Luz del Abisme, «linterna clara» (07/12)**: las luces se pintan desde `tdbRender` con `tdbLightsDraw()` (máx. 10/s, solo
-  si cambian), no desde la simulación: se ven antes de empezar la oleada. Cada luz abre el hueco en la oscuridad
-  (`#tdb-lights`, máscara), sin círculo de borde (se quitó: Marc no lo quiere). Luces que se mueven (ROV, destellos, ondas)
-  se repintan cada fotograma (`tdb.lightsMove`); las quietas, 10/s. Degradado de luz suave y máscara en sRGB: las luces se
-  funden entre sí sin borde. Rayos de la Cúpula (`tdbRayPath`) hasta y = 1800 (llegan abajo también en vertical) y con borde suave. Penumbra más oscura (0,66). La lógica de «a fosques» sigue en `tdbDarkUpdate`.
+- **Luz y oscuridad del Abisme: dibujo QUITADO (07/12, tarde)**. Marc lo quiere rehacer paso a paso desde cero. Solo se
+  quitó la representación gráfica: `tdbDarkDraw` ya no pinta bandas, penumbra, viñeta, máscara ni manchas de
+  bioluminiscencia (queda la nieve marina), `tdbLightsDraw()` está vacía y `.in-dark` no tiene estilo. La lógica sigue
+  igual: `tdb.dark`, `tdbLightsNow`, `tdbDarkUpdate` (quién está a oscuras y no se le puede disparar), el Apagón, la
+  Marea negra, los rayos de la Cúpula (`tdb.reefRays`). Los rayos del fondo de la Cúpula son decorado del fondo.
 - **Bosquet de kelp (Tala de kelp y Bosc submarí)**: la zona `kelpnet` son tallos que crecen del suelo (`kelpStalk`,
   `kelpPatch`); no se escala nunca (no sale de su círculo): con `--kg` el tallo se alarga hacia arriba (stroke-dashoffset)
   y le salen hojas por niveles (`.kp-leaf`, `--at`); los de detrás van en `#tdb-lines` y los de delante en `#tdb-over` (`S.front`, `z.front`): las
