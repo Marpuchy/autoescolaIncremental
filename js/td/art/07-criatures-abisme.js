@@ -172,12 +172,14 @@ Object.assign(TD_ART, {
     // (07/12) com el de la foto (Idiacanthus): de perfil, el cos llarguíssim i prim com una cinta que fa una corba en S
     // per damunt i la cua que s'aprima fins a un fil; el cap menut, mirant a l'esquerra, amb la boca oberta de bat a bat.
     // El contorn del cos es calcula d'una línia central (corbes de Bézier) amb el gruix que s'aprima cap a la cua
-    const C = [[[84, 80], [100, 81], [111, 68], [108, 48]], [[108, 48], [105, 26], [86, 14], [64, 16]], [[64, 16], [42, 18], [30, 30], [27, 46]], [[27, 46], [24, 62], [20, 74], [12, 88]]];
+    const C = [[[84, 80], [100, 82], [113, 68], [107, 52]], [[107, 52], [101, 36], [80, 36], [79, 50]], [[79, 50], [78, 64], [98, 64], [99, 46]],
+      [[99, 46], [100, 24], [78, 10], [58, 15]], [[58, 15], [38, 20], [26, 32], [35, 44]], [[35, 44], [44, 56], [32, 68], [20, 61]],
+      [[20, 61], [8, 54], [4, 68], [11, 77]], [[11, 77], [17, 85], [10, 92], [3, 95]]]; // (07/12) més llarg: es retorç i fa voltes
     const bz = ([a, b, c, d], t) => [0, 1].map(k => (1 - t) ** 3 * a[k] + 3 * (1 - t) ** 2 * t * b[k] + 3 * (1 - t) * t * t * c[k] + t ** 3 * d[k]);
     const pts = C.flatMap((seg, si) => Array.from({ length: 16 }, (_, k) => bz(seg, (k + (si ? 1 : 0)) / 16)));
     const top = [], bot = [], f = v => v.toFixed(1);
     pts.forEach((p, i) => { const q = pts[Math.min(pts.length - 1, i + 1)], o = pts[Math.max(0, i - 1)], dx = q[0] - o[0], dy = q[1] - o[1], L = Math.hypot(dx, dy) || 1;
-      const h = 3.8 * (1 - i / pts.length) ** 0.9 + 0.3; top.push([p[0] - dy / L * h, p[1] + dx / L * h]); bot.push([p[0] + dy / L * h, p[1] - dx / L * h]); });
+      const h = 3.6 * (1 - i / pts.length) ** 0.8 + 0.3; top.push([p[0] - dy / L * h, p[1] + dx / L * h]); bot.push([p[0] + dy / L * h, p[1] - dx / L * h]); });
     const body = `M${top.map(([a, b]) => `${f(a)} ${f(b)}`).join(" L")} L${bot.reverse().map(([a, b]) => `${f(a)} ${f(b)}`).join(" L")} Z`;
     const fangs = (x0, y0, x1, y1, n, dir) => Array.from({ length: n }, (_, k) => { const t = (k + 0.5) / n, x = x0 + (x1 - x0) * t, y = y0 + (y1 - y0) * t, l = (k % 2 ? 3 : 5) * dir;
       return `<path d="M${f(x - 0.8)} ${f(y)} L${f(x + 0.2)} ${f(y + l)} L${f(x + 1)} ${f(y)}" fill="none" stroke="#eef4ff" stroke-width="0.8" stroke-linejoin="round"/>`; }).join("");
