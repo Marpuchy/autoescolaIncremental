@@ -340,9 +340,8 @@
 
 .tdbook-ascend { margin: 6px auto 0; display: block; background: linear-gradient(90deg, #ffc23f, #ffdf7a); color: #2a1a0c; font-weight: 900; animation: tdbook-ready 1.6s ease-in-out infinite; }
 .tdbook-ascend:disabled { animation: none; }
-/* (08/12) el botó de pujar de nivell, dalt al costat del nom (abans calia baixar fins al final de la pàgina) */
-.tdbook-lvlup { margin-top: 6px; }
-.tdbook-lvlup button { width: 100%; max-width: 260px; }
+/* (08/12) els botons de millorar, fixos baix de la pàgina (encara que la descripció siga llarga, sempre a la vista) */
+.tdbook-btns.tdbook-fix { position: sticky; bottom: 0; z-index: 2; background: linear-gradient(transparent, var(--paper) 14px); padding-top: 16px; padding-bottom: 6px; width: 100%; }
 @keyframes tdbook-ready { 50% { box-shadow: 0 0 0 4px rgba(255, 194, 63, 0.35); } }
 
 /* recursió: rajolí entre els enemics; compilador: la roda vola; determinant: el braç tarda a tornar a formar-se */

@@ -69,7 +69,7 @@ function tdNewsFor(spot) {
   if (tdViewingOf) return false;
   const mine = id => td.owned[id] && (tdModeOf(id) === tdRoom || (TD_MODE_BASE[tdRoom] && typeof tdA2Carry === "function" && id === tdA2Carry(tdBase(tdRoom))));
   switch (spot) {
-    case "grimori": return Object.keys(td.owned).some(id => mine(id) && (!td.seenDef?.[id] || (() => { const n = tdNextStar(id); return n && n.have >= n.need && td.saber >= tdAscendCost(id); })()));
+    case "grimori": return Object.keys(td.owned).some(id => mine(id) && ((!td.seenDef?.[id] && !tdForgedInto(id)) || (() => { const n = tdNextStar(id); return n && n.have >= n.need && td.saber >= tdAscendCost(id); })()));
     case "gacha": return tdFields().some(s => td.pergamins[s] > 0) || Object.keys(TD_FORGE).some(k => tdModeOf(k) === tdRoom && tdCanForge(k)) || (typeof tdA2Gem === "function" && tdA2Gem(tdRoom));
     case "mail": return !!tdMailNews();
     // en acabar el món 6, la porta de la sala de la Terra brilla fins que eixes de la Terra (per la finestra de l'habitació)
@@ -660,7 +660,7 @@ function tdBookHtml(kind) {
       <button class="tdbook-turn next" data-bk="next" ${tdBook.page >= list.length - 1 ? "disabled" : ""} aria-label="Pàgina següent">▶</button>`;
   }
   return `<div class="tdbook theme-${theme}">
-    ${tabs.length ? `<div class="tdbook-tabs">${tabs.map(([t, l]) => `<button class="tdbook-tab tab-${t}${t === tab ? " on" : ""}" data-bktab="${t}" title="${l.replace(/^\S+\s/, "")}"><span class="tbi">${l.split(" ")[0]}</span><span class="tbl"> ${l.replace(/^\S+\s/, "")}</span>${t !== "team" && kind !== "bestiary" && tdBookList(kind, t).some(id => td.owned[id] && !td.seenDef?.[id]) ? ' <span class="td-mail-dot">!</span>' : ""}</button>`).join("")}</div>` : ""}
+    ${tabs.length ? `<div class="tdbook-tabs">${tabs.map(([t, l]) => `<button class="tdbook-tab tab-${t}${t === tab ? " on" : ""}" data-bktab="${t}" title="${l.replace(/^\S+\s/, "")}"><span class="tbi">${l.split(" ")[0]}</span><span class="tbl"> ${l.replace(/^\S+\s/, "")}</span>${t !== "team" && kind !== "bestiary" && tdBookList(kind, t).some(id => td.owned[id] && !tdForgedInto(id) && !td.seenDef?.[id]) ? ' <span class="td-mail-dot">!</span>' : ""}</button>`).join("")}</div>` : ""}
     <div class="tdbook-spread"><div class="tdbook-page left">${left}</div><div class="tdbook-spine"></div><div class="tdbook-page right">${right}</div></div>
     <div class="tdbook-nav">${nav}</div></div>`;
 }
@@ -681,7 +681,7 @@ function tdIndexPages(tab, list) {
   const row = (id, i) => {
     const d = TD_DEFENDERS[id], o = tdKnown(id);
     const rr = tdShownRar(id);
-    return `<li><button class="tdbook-idx${o ? "" : " unknown"}${o && !td.seenDef?.[id] ? " td-news" : ""}" data-goto="${i + 1}" style="--rc:${rr.color}">
+    return `<li><button class="tdbook-idx${o ? "" : " unknown"}${td.owned[id] && !tdForgedInto(id) && !td.seenDef?.[id] ? " td-news" : ""}" data-goto="${i + 1}" style="--rc:${rr.color}">
       <span class="tdbook-idx-name">${o ? d.name : "???"}</span><span class="tdbook-idx-rar">${rr.name}</span>
       <span class="tdbook-idx-dots"></span><span class="tdbook-idx-pg">${i + 2}</span></button></li>`;
   };
@@ -711,7 +711,7 @@ function tdShownRar(id) {
   return { ...TD_RARITIES[d.rar], wound: null };
 }
 function tdCreaturePages(id) {
-  if (td.owned[id] && !td.seenDef?.[id] && !tdViewingOf) { (td.seenDef ||= {})[id] = 1; tdSave(); } // ja l'has vista
+  if ((td.owned[id] || tdForgedInto(id)) && !td.seenDef?.[id] && !tdViewingOf) { (td.seenDef ||= {})[id] = 1; tdSave(); } // ja l'has vista (també les fusionades)
   const d = TD_DEFENDERS[id], o = td.owned[id], r = tdShownRar(id);
   if (!o && tdForgedInto(id)) return tdReadPages(id); // fusionada en una Matrícula: es pot llegir, però ja no es fa servir
   if (!o) return [`<div class="tdbook-art locked" style="--rc:${r.color}"><span class="tdbook-q">?</span></div><h3 class="tdbook-name">???</h3><div class="tdbook-rar" style="color:${r.color}">${r.name}</div>`,
@@ -730,18 +730,17 @@ function tdCreaturePages(id) {
         <div class="tdbook-prog" title="Còpies per a la següent estrela"><div style="transform:scaleX(${next ? Math.min(1, next.have / next.need) : 1})"></div>
           <span>${next ? `${next.have} / ${next.need}` : "MÀX"}</span></div>
         ${tdCanBuyCopy(id) ? `<button class="secondary small tdbook-buy" data-buy="${id}" ${(td.stelles[tdBase(tdModeOf(id))] || 0) < tdCopyPrice(id) ? "disabled" : ""} title="Tens ${td.stelles[tdBase(tdModeOf(id))] || 0} ${TD_POINTS[tdBase(tdModeOf(id))].name}">+1 còpia · ${TD_POINTS[tdBase(tdModeOf(id))].icon} ${tdCopyPrice(id)}</button>` : ""}
-        ${next && next.have >= next.need ? `<button class="tdbook-ascend" data-ascend="${id}" ${td.saber < tdAscendCost(id) ? "disabled" : ""}>⭐ Pujar a ★${st.stars + 1} · ✨ ${fmtNum(tdAscendCost(id))}</button>` : ""}
-        <div class="tdbook-lvlup">${lvlBtn}</div></div></div>
+        ${next && next.have >= next.need ? `<button class="tdbook-ascend" data-ascend="${id}" ${td.saber < tdAscendCost(id) ? "disabled" : ""}>⭐ Pujar a ★${st.stars + 1} · ✨ ${fmtNum(tdAscendCost(id))}</button>` : ""}</div></div>
       <iframe class="tdbook-arena" src="tddemo.html?d=${id}${r.wound != null ? `&w=${r.wound}` : ""}" title="Demostració: ${d.name} en combat" tabindex="-1" loading="lazy"></iframe></div>`,
-    `<table class="tdbook-stats"><tr><th>Nivell</th><td>${o.level} / ${cap}${cap < TD_LEVEL_MAX ? ` <span class="muted">(més amb ★${st.stars + 1})</span>` : ""}</td></tr><tr><th>Dany</th><td>${tdDmgText(id, st.dmg)}</td></tr>
+    `<p class="tdbook-text">${d.desc}</p>${d.rar === "mh" ? `<p class="tdbook-text muted">Matrícula d'Honor: ${tdForgeHow(id)}.</p>` : ""}${tdWoundHtml(id, r)}
+     <table class="tdbook-stats"><tr><th>Nivell</th><td>${o.level} / ${cap}${cap < TD_LEVEL_MAX ? ` <span class="muted">(més amb ★${st.stars + 1})</span>` : ""}</td></tr><tr><th>Dany</th><td>${tdDmgText(id, st.dmg)}</td></tr>
        <tr><th>Velocitat</th><td>${st.rate.toFixed(2)} / s</td></tr><tr><th>Abast</th><td>${Math.round(st.range)}</td></tr><tr><th>Cost</th><td>🔮 ${d.cost}</td></tr>
        <tr><th>Element</th><td>${tdElemTag(d.el, d.el2)}</td></tr>
        ${d.special?.type === "align" ? `<tr><th>Paràlisi</th><td>${String(+(d.special.dur * st.ability).toFixed(1)).replace(".", ",")} s <span class="muted">(puja amb l'habilitat)</span></td></tr>` : ""}
        <tr><th>Habilitat</th><td>×${st.ability.toFixed(2).replace(".", ",")} <span class="tdbook-steps">${steps.map(([t, on]) => `<span class="${on ? "on" : ""}">${t}</span>`).join("")}</span></td></tr></table>
-     <p class="tdbook-text">${d.desc}</p>${d.rar === "mh" ? `<p class="tdbook-text muted">Matrícula d'Honor: ${tdForgeHow(id)}.</p>` : ""}${tdWoundHtml(id, r)}
-     <div class="tdbook-btns">
+     <div class="tdbook-btns tdbook-fix">${lvlBtn}
        <button class="secondary" data-team="${id}" title="${td.team.includes(id) ? "Traure de l'equip" : "Posar a l'equip"}">${td.team.includes(id) ? "➖" : "➕"}<span class="lbl"> Equip</span></button>
-       <button class="secondary tdbook-fav${td.favs.includes(id) ? " on" : ""}" data-fav="${id}" aria-pressed="${td.favs.includes(id)}" title="Preferida: ix primer a la llista de l'equip">${td.favs.includes(id) ? "★" : "☆"}<span class="lbl"> Preferida</span></button></div>`]; // (08/12: el botó de pujar de nivell va dalt, al costat del nom: no cal baixar per a millorar)
+       <button class="secondary tdbook-fav${td.favs.includes(id) ? " on" : ""}" data-fav="${id}" aria-pressed="${td.favs.includes(id)}" title="Preferida: ix primer a la llista de l'equip">${td.favs.includes(id) ? "★" : "☆"}<span class="lbl"> Preferida</span></button></div>`]; // (08/12: els botons de millorar, fixos baix de la pàgina: .tdbook-fix, sempre a la vista)
 }
 // Pàgines només de lectura (les criatures fusionades i el grimori de la nau): dibuix, combat de demostració, què fa i
 // les dades. extra: més coses davall del nom (p. ex. la forma abissal d'una Matrícula)

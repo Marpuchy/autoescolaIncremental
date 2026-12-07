@@ -96,7 +96,7 @@ Detalle de la parte de estudio (tower defense gacha). El resumen y las reglas qu
   Secchi) pueden pegar a lo que está a oscuras (si no, nunca encendían nada). **Tapís de les fosses**: enlace 720 (antes todo
   el mapa) y las criaturas conectadas dan luz (110). **Llanterna del rap / Bastó del calamar**: a oscuras todas las criaturas
   dan luz (90 + 240 × bonus; 120 con el bonus de nivel 1) y las que ya daban, más.
-- **Grimori (08/12)**: el botón de subir de nivel va arriba, junto al nombre (`.tdbook-lvlup`), y al mejorar no se pierde
+- **Grimori (08/12)**: las criaturas fusionadas en una Matrícula ya no salen nunca como «por ver» (aro dorado, `td-news`, ni el «!» de la pestaña). La descripción sigue arriba y los botones de mejorar quedan fijos abajo de la página (`.tdbook-fix`, sticky), y al mejorar no se pierde
   la posición de scroll (`tdRenderPanel` guarda y repone `scrollTop`). **Hoja de colocar (08/12)**: con ratón ya no se
   esconde al primer movimiento por el mapa: solo si el ratón se queda 0,6 s lejos de la hoja (80 px por encima) y nunca en
   los 1,2 s después de abrirla.
