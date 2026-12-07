@@ -73,7 +73,7 @@ Detalle de la parte de estudio (tower defense gacha). El resumen y las reglas qu
   `raigroig`: un rayo largo que atraviesa toda la línea (×2). Dibujo como la lámina de referencia (Idiacanthus): cabeza a la izquierda con la boca abierta y el hilo de la
   barbilla, cuerpo largo y recto hacia la derecha que se curva hacia abajo y vuelve por debajo hasta la cola en horquilla;
   aletas de radios (dorsal y anal) en la parte de atrás, una pectoral fina y fotóforos en el vientre (`.ddots`). Cabeza como la lámina: alargada y seguida del cuerpo (sin borde
-  en el cuello), ojo grande delante, opérculo, mandíbula de abajo larga y abierta, dientes de aguja. Una onda suave recorre el
+  en el cuello), ojo grande delante, opérculo, mandíbula de abajo larga, abierta, curvada hacia dentro y en punta, dientes de aguja. Una onda suave recorre el
   cuerpo; al apuntar (ψ entre 135° y 225°) la cabeza gira la mitad y el tramo de delante del cuerpo gira con ella. Contorno gris, la única luz es la del
   hilo (`.lure`). `TD_ART.taurobalena.pose(t, ψ)` + `tdbDracAnim`. Sin chispas ni núcleo.
   El rol `filter` (`tdbFilter`) queda sin criatura. Elemento 2: ombra.

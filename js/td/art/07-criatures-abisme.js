@@ -221,14 +221,14 @@ Object.assign(TD_ART, {
         <path class="dbl" d="${P0.line}" fill="none" stroke="#7c828e" stroke-width="1.3" stroke-linejoin="round"/><path class="dbl" d="${P0.line}" fill="none" stroke="#c8ccd4" stroke-width="0.4" opacity="0.5"/>
         <path class="ddots" d="${P0.dots}" stroke="#bff8ff" stroke-width="1.1" stroke-linecap="round" opacity="0.85"/>
         <g class="dhead" transform="${P0.head}"><!-- el cap com la làmina: allargat i seguit del cos, el musell rom, l'ull gran al davant, la vora de l'opercle, la mandíbula de dalt recta i la de baix llarga i oberta, dents d'agulla llargues, i el fil de la barbeta -->
-        <path d="M15.5 77.6 L35 80.6 L13 96 Z" fill="#2a0810" opacity="0.92"/>
+        <path d="M15.5 77.6 L35 80.6 C28 88.4 19 93 11.5 92.4 Z" fill="#2a0810" opacity="0.92"/>
         <path d="M51 72 C42 71 32 70 24 70.4 C18 70.8 14.6 72.6 13.6 75.2 C13.2 76.6 14.2 77.6 16 77.8 L35 80.6 L36 82 C40 84 45 85.6 51 86 Z" fill="#0c0d10"/>${tube("M51 72 C42 71 32 70 24 70.4 C18 70.8 14.6 72.6 13.6 75.2 C13.2 76.6 14.2 77.6 16 77.8 L35 80.6 L36 82 C40 84 45 85.6 51 86", "#7c828e", 1.3)}<!-- (sense vora al coll: es fon amb el cos) -->
         ${[17.5, 20.5, 23.5, 26.5, 29.5, 32.5].map((x, i) => { const y = 77.9 + (x - 16) * 0.15; return `<path d="M${(x - 0.6).toFixed(1)} ${y.toFixed(1)} L${(x + 0.4).toFixed(1)} ${(y + 3.4 + (i % 2) * 2.6).toFixed(1)} L${(x + 0.8).toFixed(1)} ${(y + 0.1).toFixed(1)}" fill="none" stroke="#eef4ff" stroke-width="0.7" stroke-linejoin="round"/>`; }).join("")}
         <path d="M37 71.4 C39.6 74.6 40 79 37.6 83" fill="none" stroke="#7c828e" stroke-width="0.9"/><path d="M40.4 72 C42.6 75 42.8 79 41 82.6" fill="none" stroke="#5a606c" stroke-width="0.6"/>
         <circle cx="21" cy="73.4" r="2.5" fill="#0a0814" stroke="#cfe4ff" stroke-width="0.8"/><circle cx="20.6" cy="73.4" r="1.2" fill="#cfe4ff"/><circle cx="20.2" cy="73" r="0.4" fill="#fff"/>
-        <g class="jaw">${neoOrganic(`<path d="M35 80.8 L37 83.4 L14.2 98.6 C12.6 99.4 11.2 98.6 11.6 97.4 L12.8 95.8 Z" fill="#0c0d10" stroke="#7c828e" stroke-width="1.4"/>`, "#7c828e")}
-          ${[[15.6, 94.4], [18.8, 92.3], [22, 90.2], [25.2, 88.1], [28.4, 86], [31.6, 83.9]].map(([x, y], i) => `<path d="M${(x - 0.7).toFixed(1)} ${y} L${(x - 0.6 + (i % 2) * 0.4).toFixed(1)} ${(y - 3.6 - (i % 2) * 2.4).toFixed(1)} L${(x + 0.5).toFixed(1)} ${(y - 0.4).toFixed(1)}" fill="none" stroke="#eef4ff" stroke-width="0.7" stroke-linejoin="round"/>`).join("")}
-          <g class="barbel"><path d="M22 92.6 C21 98 25 101 22 105 C20 108 23 111 21 115" fill="none" stroke="#c8ccd4" stroke-width="0.9"/>
+        <g class="jaw">${neoOrganic(`<path d="M35 80.8 L37 83.4 C30 92 21 97.4 10.5 92.6 C19 93 28 88.4 35 80.8 Z" fill="#0c0d10" stroke="#7c828e" stroke-width="1.4"/>`, "#7c828e")}
+          ${[[13.6, 92.5], [17.4, 91.9], [21.3, 90.6], [25.1, 88.8], [28.7, 86.4], [31.9, 83.8]].map(([x, y], i) => `<path d="M${(x - 0.7).toFixed(1)} ${y} L${(x - 0.6 + (i % 2) * 0.4).toFixed(1)} ${(y - 3.6 - (i % 2) * 2.4).toFixed(1)} L${(x + 0.5).toFixed(1)} ${(y - 0.4).toFixed(1)}" fill="none" stroke="#eef4ff" stroke-width="0.7" stroke-linejoin="round"/>`).join("")}
+          <g class="barbel"><path d="M21 94.6 C20 99 25 101 22 105 C20 108 23 111 21 115" fill="none" stroke="#c8ccd4" stroke-width="0.9"/>
             <g class="lure"><circle cx="21" cy="115.5" r="6" fill="#fff" opacity="0.16"/><circle cx="21" cy="115.5" r="3" fill="#fff" opacity="0.35"/><circle cx="21" cy="115.5" r="1.9" fill="#fff"/></g></g></g>
         </g></g></g>`, // (sense espurnes ni nucli: només la llum del fil)
       proj: `<circle r="3" fill="#fff"/>`, throw: { c: [34, 55] }, pose,
