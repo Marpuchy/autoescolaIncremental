@@ -363,6 +363,14 @@ function cupula() {
     for (let z = 1.0; z < BACK - 0.3; z += 0.55) { const pts = Array.from({ length: 31 }, (_, i) => { const x = -W + 0.1 + i * (2 * W - 0.2) / 30; return P(x, 0.002, z + Math.sin(x * 2.2 + z) * 0.08); });
       w += `<polyline points="${pts.map(p => p.map(r).join(",")).join(" ")}" fill="none" stroke="#b89a62" stroke-width="${r(cam.scale(z) * 0.012)}" opacity="0.6"/>`; }
     s += w;
+    // (revisió 07/12) la llum ve de dalt, a través de l'aigua: el fons i les vores del terra més foscos i tenyits de
+    // verd-blau, i taques de llum (càustiques) per a que l'arena no semble un pla de color
+    s += poly([[-W + 0.08, 0.002, 0], [W - 0.08, 0.002, 0], [W - 0.08, 0.002, BACK - 0.08], [-W + 0.08, 0.002, BACK - 0.08]], `fill="url(#ak-sand-depth)"`);
+    for (const [x0, x1] of [[-W + 0.08, -W + 1.1], [W - 1.1, W - 0.08]]) { const left = x0 < 0;
+      s += poly([[x0, 0.003, 0], [x1, 0.003, 0], [x1, 0.003, BACK - 0.08], [x0, 0.003, BACK - 0.08]], `fill="url(#ak-sand-side-${left ? "l" : "r"})"`); }
+    s += poly([[-W + 0.08, 0.003, BACK - 1.2], [W - 0.08, 0.003, BACK - 1.2], [W - 0.08, 0.003, BACK - 0.08], [-W + 0.08, 0.003, BACK - 0.08]], `fill="url(#ak-sand-back)"`);
+    for (let i = 0; i < 14; i++) { const x = -W + 0.6 + rnd() * (2 * W - 1.2), z = 0.6 + rnd() * 7.4;
+      s += `<path d="${ellipseOnFloor(x, z, 0.35 + rnd() * 0.5, 0.12 + rnd() * 0.16, 24, 0.004)}" fill="#e8fff4" opacity="${(0.07 + rnd() * 0.07).toFixed(2)}"/>`; }
     for (let i = 0; i < 26; i++) { const x = -W + 0.4 + rnd() * (2 * W - 0.8), z = 0.8 + rnd() * 7.6, [px, py] = P(x, 0, z), k = cam.scale(z) / 100;
       if (Math.abs(x) < 1.5 && Math.abs(z - 4.6) < 0.9) continue;
       s += i % 3 ? `<ellipse cx="${r(px)}" cy="${r(py)}" rx="${r(k * (6 + rnd() * 8))}" ry="${r(k * 3)}" fill="#8a8470" opacity="0.8"/>`
@@ -393,6 +401,12 @@ function cupula() {
     let s = "";
     const PX = -2.5, PZ = 7.7, [cx, cy] = P(PX, 2.9 * 0.48, PZ), sc = cam.scale(PZ), rx = 0.72 * sc, ry = 2.9 * 0.42 * sc;
     s += `<path d="${ellipseOnFloor(PX, PZ, 1.1, 0.35)}" fill="#000" opacity="0.25"/>`;
+    { // monticle de roca davall de l'arc (toca el terra), amb taques de corall
+      const [bx, by] = P(PX, 0, PZ - 0.15), bw = rx * 1.35, bh = ry * 0.32;
+      s += `<path d="M${r(bx - bw)} ${r(by)} Q${r(bx - bw * 0.8)} ${r(by - bh * 1.1)} ${r(bx - bw * 0.3)} ${r(by - bh)} Q${r(bx)} ${r(by - bh * 1.5)} ${r(bx + bw * 0.35)} ${r(by - bh * 0.95)} Q${r(bx + bw * 0.85)} ${r(by - bh * 1.05)} ${r(bx + bw)} ${r(by)} Z" fill="#3a5a56" stroke="#24403c" stroke-width="2"/>`
+        + `<path d="M${r(bx - bw * 0.7)} ${r(by - bh * 0.4)} Q${r(bx)} ${r(by - bh * 0.9)} ${r(bx + bw * 0.6)} ${r(by - bh * 0.45)}" stroke="#5a7a74" stroke-width="2" fill="none" opacity="0.6"/>`
+        + [[-0.75, 0.25, CO], [-0.2, 0.55, PK], [0.5, 0.35, "#ffa24a"], [0.85, 0.15, CO]].map(([u, v, col]) => `<circle cx="${r(bx + bw * u)}" cy="${r(by - bh * v)}" r="${r(sc * 0.07)}" fill="${col}"/>`).join("");
+    }
     s += `<ellipse cx="${r(cx)}" cy="${r(cy)}" rx="${r(rx * 1.5)}" ry="${r(ry * 1.3)}" fill="url(#ak-portal-glow)"/>`;
     s += `<ellipse class="sl-portal-fill" cx="${r(cx)}" cy="${r(cy)}" rx="${r(rx)}" ry="${r(ry)}" fill="url(#ak-portal)"/>`;
     s += `<g class="sl-swirl" style="transform-origin:${r(cx)}px ${r(cy)}px">${[0.8, 0.58, 0.36].map((k, i) =>
@@ -554,6 +568,10 @@ function cupula() {
     add(s, { spot: "mail", title: "Nansa: correu i préstecs", hit: bbox([[x - 0.32, 0, z - 0.2], [x + 0.32, 0.95, z - 0.2], [x - 0.32, 0.95, z], [x + 0.32, 0, z + 0.2]]) });
   }
   const defs = `<filter id="ab-soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="6"/></filter><linearGradient id="ak-water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a7a7a"/><stop offset="0.6" stop-color="#14504e"/><stop offset="1" stop-color="#0a3030"/></linearGradient>
+    <linearGradient id="ak-sand-depth" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0e4a44" stop-opacity="0.55"/><stop offset="0.55" stop-color="#1a5a50" stop-opacity="0.18"/><stop offset="1" stop-color="#1a5a50" stop-opacity="0.05"/></linearGradient>
+    <linearGradient id="ak-sand-side-l" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#062a26" stop-opacity="0.45"/><stop offset="1" stop-color="#062a26" stop-opacity="0"/></linearGradient>
+    <linearGradient id="ak-sand-side-r" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#062a26" stop-opacity="0.45"/><stop offset="1" stop-color="#062a26" stop-opacity="0"/></linearGradient>
+    <linearGradient id="ak-sand-back" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#062a26" stop-opacity="0.4"/><stop offset="1" stop-color="#062a26" stop-opacity="0"/></linearGradient>
     <linearGradient id="ak-sand" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b8a072"/><stop offset="1" stop-color="${SAND}"/></linearGradient>
     <linearGradient id="ak-door" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a6a5e"/><stop offset="1" stop-color="#2a4a44"/></linearGradient>
     <linearGradient id="ak-sheen" x1="0" x2="1"><stop offset="0" stop-color="#4ad8ff"/><stop offset="0.5" stop-color="#c89aff"/><stop offset="1" stop-color="#7fd49c"/></linearGradient>
