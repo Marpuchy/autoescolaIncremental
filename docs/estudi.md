@@ -84,12 +84,12 @@ Detalle de la parte de estudio (tower defense gacha). El resumen y las reglas qu
   `netejatotal`: todas las de su alcance a tope 3 s. Dibujo: roca con anémona, gamba limpiadora (rayas rojas y blancas,
   antenas largas) y el pez (`.wrasse`, se esconde mientras está fuera; el que nada lo pinta `tdbCleanerDraw`). Las
   funciones del corredor (`tdbCorridor*`) quedan sin criatura.
-- **Luz, paso 4 (08/12): los mundos 3** (Estació y Fosa). Rayos de luz natural **fijos** (`TD_NAT_RAYS`: 3, donde tocan
-  el camino de base) que caen desde arriba del mapa y abren claros: son haces `[x,y,0,B]` con `B.fade` 0,9 (llenos casi hasta
-  abajo) en `tdbLightSources`, así que iluminan de verdad (lo que está dentro se puede atacar). Se calculan sobre el mapa, no
-  la pantalla: en vertical la luz entra por el lado, pero se juega igual en las dos orientaciones. **Plancton**
-  (`TD_PLANKTON`: 3 tramos): motitas cian en el camino; al pasar una distracción se enciende un destello (`tdbFlashAt`, r 80,
-  1,1 s; cada una como mucho cada 0,9 s) que la delata. `tdbNatureLights`, `tdbPlanktonTick` (02-foscor).
+- **Luz, paso 4 (08/12): los mundos 3** (Estació y Fosa). Rayos de luz natural **fijos**: los cuatro de antes del rework
+  (`TD_REEF_RAYS` = 200, 620, 1080, 1460; caen un poco inclinados y se ensanchan hacia abajo). Son haces `[x,y,0,B]` con el
+  vértice muy arriba y `B.fade` 0,9 en `tdbLightSources`: iluminan de verdad. Sobre el mapa, no la pantalla (en vertical
+  entran por el lado, pero se juega igual). **Plancton** (`TD_PLANKTON`: 3 tramos): motitas cian que cada 6 s (cada tramo
+  desfasado 2 s) se encienden 1,8 s e iluminan todo su tramo (círculos r 75; clase `.on`). `tdbNatureLights`,
+  `tdbPlanktonOn`, `tdbPlanktonTick` (02-foscor).
 - **Preview de estructuras**: al elegir criatura en un hueco se ve dónde pondrá lo suyo (Observatori, Boies, Ecoducte;
   el Contrafoc y la Turbina ya lo tenían) — `.tdb-struct-preview` en `tdbPreview`.
 - **Arreglo**: al volver a pintar el mapa (`tdbBuildView`: girar la pantalla, volver a un combate en marcha) se perdían

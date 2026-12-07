@@ -31,32 +31,31 @@ function tdbDarkDraw() {
   tdb.lightsAt = 0; tdbLightsDraw(true); // (les llums ja, abans de començar l'onada)
 }
 // Pas 4 (08/12), només als mons 3 de l'Abisme (l'Estació i la Fosa):
-// · Raigs de llum natural FIXOS que cauen des de la superfície i fan clarianes al camí (TD_NAT_RAYS: fraccions del camí
-//   de base on toquen). Cada raig és un feix [x, y, 0, B] amb l'origen molt amunt del mapa (en vertical el mapa va girat i
-//   la llum entra pel costat: així es juga igual en les dues orientacions) i B.fade alt (ple fins quasi baix): es dibuixa
-//   i destapa igual que les altres llums.
-// · Plàncton (TD_PLANKTON: trams del camí): unes motetes que, quan hi passa una distracció, s'encenen un moment i la
-//   delaten (tdbFlashAt; cada distracció com a molt cada 0,9 s). Es dibuixen a #tdb-dark (.tdb-plankton).
-const TD_NAT_RAYS = { 3: [0.3, 0.52, 0.74] }, TD_PLANKTON = { 3: [[0.36, 0.44], [0.6, 0.68], [0.8, 0.88]] };
+// · Raigs de llum natural FIXOS, els mateixos quatre d'abans del rework (TD_REEF_RAYS, 03-fons): cauen de dalt del mapa una
+//   mica inclinats i s'eixamplen cap avall. Cada un és un feix [x, y, 0, B] amb el vèrtex molt amunt (on l'amplària seria 0)
+//   i B.fade alt (ple fins quasi baix): es dibuixa i destapa igual que les altres llums. Sobre el mapa, no la pantalla: en
+//   vertical la llum entra pel costat, però es juga igual en les dues orientacions.
+// · Plàncton (TD_PLANKTON: trams del camí): motetes que, cada PLK.every s (cada tram desfasat), s'encenen PLK.on s i
+//   il·luminen el tram sencer (cercles al llarg; la classe .on de cada tram, a #tdb-dark).
+const TD_NAT_RAYS = { 3: true }, TD_PLANKTON = { 3: [[0.36, 0.44], [0.6, 0.68], [0.8, 0.88]] }, PLK = { every: 6, on: 1.8, r: 75 };
 function tdbNatureLights() {
   tdb.natRays = []; tdb.plankton = [];
   const w = tdb.world.base || tdb.world, n = w.id % 100; if (!tdb.dark || !TD_MODE_BASE[w.mode] || w.demoDark) return;
   const off = tdbExtOff(), BL = tdbBaseLen();
-  for (const k of TD_NAT_RAYS[n] || []) for (const P of tdb.paths.slice(0, 1)) {
-    const [px, py] = P.at(Math.min(P.total, off + k * BL)), ox = px - 0.18 * 900, oy = py - 1.25 * 900; // (sobre el mapa, no la pantalla: el mateix joc en horitzontal i en vertical)
-    const dist = Math.hypot(px - ox, py - oy); tdb.natRays.push([ox, oy, 0, { a: Math.atan2(py - oy, px - ox), half: Math.atan(78 / dist), len: dist + 260, fade: 0.9 }]);
-  }
-  for (const [a, b] of TD_PLANKTON[n] || []) for (const P of tdb.paths) tdb.plankton.push({ P, d0: off + a * BL, d1: off + b * BL });
+  if (TD_NAT_RAYS[n]) for (const x of TD_REEF_RAYS) { // (amplària 120 a y = -200 que creix 60 cada 1300; el centre es desplaça 140 cada 1300)
+    const ax = x - 140, ay = -1500, bx = x + 140 * (3300 / 1300), by = 1800, len = Math.hypot(bx - ax, by - ay);
+    tdb.natRays.push([ax, ay, 0, { a: Math.atan2(by - ay, bx - ax), half: Math.atan(60 / 1300), len, fade: 0.9 }]); }
+  TD_PLANKTON[n]?.forEach(([a, b], k) => { for (const P of tdb.paths) { const z = { P, d0: off + a * BL, d1: off + b * BL, ph: k * PLK.every / 3, pts: [] };
+    for (let d = z.d0; d <= z.d1; d += 55) z.pts.push(P.at(d)); tdb.plankton.push(z); } });
   const layer = $("tdb-dark"); if (!layer || !tdb.plankton.length) return;
   let seed = 31 + w.id; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-  layer.insertAdjacentHTML("beforeend", `<g class="tdb-plankton">${tdb.plankton.map(z => Array.from({ length: 26 }, () => { const [x, y] = z.P.at(z.d0 + rnd() * (z.d1 - z.d0)), [sx, sy] = tdbS(x + (rnd() - 0.5) * 60, y + (rnd() - 0.5) * 60);
-    return `<circle cx="${sx.toFixed(0)}" cy="${sy.toFixed(0)}" r="${(1 + rnd() * 1.6).toFixed(1)}" style="animation-delay:-${(rnd() * 3).toFixed(1)}s"/>`; }).join("")).join("")}</g>`);
+  layer.insertAdjacentHTML("beforeend", tdb.plankton.map((z, k) => `<g class="tdb-plankton" data-z="${k}">${Array.from({ length: 26 }, () => { const [x, y] = z.P.at(z.d0 + rnd() * (z.d1 - z.d0)), [sx, sy] = tdbS(x + (rnd() - 0.5) * 60, y + (rnd() - 0.5) * 60);
+    return `<circle cx="${sx.toFixed(0)}" cy="${sy.toFixed(0)}" r="${(1 + rnd() * 1.6).toFixed(1)}" style="animation-delay:-${(rnd() * 3).toFixed(1)}s"/>`; }).join("")}</g>`).join(""));
 }
+const tdbPlanktonOn = z => ((tdb.time || 0) + z.ph) % PLK.every < PLK.on;
 function tdbPlanktonTick() {
   if (!tdb.plankton?.length) return;
-  for (const e of tdb.enemies) { if (e.hp <= 0 || (e.plankT = (e.plankT || 0) - 1 / 60) > 0) continue;
-    const P = tdbP(e); if (!tdb.plankton.some(z => z.P === P && e.dist >= z.d0 && e.dist <= z.d1)) continue;
-    e.plankT = 0.9; const [x, y] = tdbPos(e); tdbFlashAt(x, y, 80, 1.1); const [sx, sy] = tdbS(x, y); tdbBurst("spawn", sx, sy, 34, "#7ff0ff"); }
+  tdb.plankton.forEach((z, k) => { const on = tdbPlanktonOn(z); if (on !== z.on) { z.on = on; document.querySelector(`.tdb-plankton[data-z="${k}"]`)?.classList.toggle("on", on); } });
 }
 // (abans: penombra, vores, bandes fosques del camí, màscara amb les llums, taques de bioluminescència)
 function tdbAmbientDraw(amb) {
@@ -127,7 +126,7 @@ function tdbDarkUpdate(dt) {
   if (!tdb.dark) { for (const e of tdb.enemies) if (e.dark) { e.dark = false; e.el?.classList.remove("in-dark"); } return; }
   // (07/12, foscor nova) en un món fosc, TOT el mapa és fosc, i només destapa el que es dibuixa com a llum
   // (tdbLightSources): el que es veu és exactament el que es pot atacar (també els raigs i el plàncton del pas 4).
-  tdbPlanktonTick(); // (el plàncton s'encén al pas de les distraccions: és un esclat de llum)
+  tdbPlanktonTick(); // (el plàncton s'encén cada poc: il·lumina el seu tram)
   const L = tdbLightSources();
   for (const e of tdb.enemies) {
     const [x, y] = tdbPos(e);
@@ -161,6 +160,7 @@ function tdbLightSources() {
   }
   for (const z of tdb.zones) if (z.light) L.push([z.x, z.y, z.light]);
   if (tdb.natRays) L.push(...tdb.natRays); // (els raigs de llum natural dels mons 3)
+  for (const z of tdb.plankton || []) if (tdbPlanktonOn(z)) for (const [x, y] of z.pts) L.push([x, y, PLK.r]); // (el plàncton, quan s'encén)
   for (const f of tdb.flashes || []) L.push([f.x, f.y, f.r * Math.min(1, f.t / 0.3)]); // (esclats: la Tremolosa en pegar, el plàncton…)
   for (const p of tdb.pulses || []) if (p.learn) L.push([p.x, p.y + 40, p.r]); // (l'ona del Kraken encén el que travessa)
   return L;
