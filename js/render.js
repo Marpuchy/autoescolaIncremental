@@ -49,11 +49,11 @@ function render() {
   const img = scene.img ? `url("${scene.img}")` : "none";
   if (renderedSceneImg !== img) { renderedSceneImg = img; $("scene").style.backgroundImage = img; renderHub(); } // la finestra de la DGT
 
-  $("player-hp-bar").style.width = (Math.max(0, p.hp) / p.maxHp * 100) + "%";
+  $("player-hp-bar").style.transform = `scaleX(${Math.max(0, p.hp) / p.maxHp})`;
   $("enemy-name").textContent = e.name;
   if (renderedEnemy !== e) renderEnemySprite(e);
   renderBossState(e);
-  $("enemy-hp-bar").style.width = (Math.max(0, e.hp) / e.maxHp * 100) + "%";
+  $("enemy-hp-bar").style.transform = `scaleX(${Math.max(0, e.hp) / e.maxHp})`;
 
   if (!$("tab-shop").hidden) renderShop();
   refreshUpgradeButtons();

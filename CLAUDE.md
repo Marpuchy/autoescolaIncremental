@@ -19,6 +19,8 @@ HTML + CSS + JavaScript sin dependencias ni compilación. Scripts clásicos que 
 - Escena de la DGT: `node tools/dgt.js` (regenera `js/data/hub-art.js`; motor de perspectiva en `tools/perspectiva.js`).
   Con Playwright (instalado para Python): skill `webapp-testing`, abriendo `index.html` como `file://`.
 - No hay build, lint ni tests automáticos.
+- Los dibujos generados (`js/data/*-art.js`, 100-220 KB cada uno) **no se leen ni se buscan con grep/cat**: se cambia el
+  generador de `tools/` y se regeneran (`.claude/settings.json` bloquea leerlos para no gastar contexto).
 
 ## Estructura
 - `js/config.js` — todo el balance (`CONFIG`): vida/ataque/recompensa, `sceneHpMult` por escenario, costes.

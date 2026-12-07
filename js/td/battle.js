@@ -4003,7 +4003,7 @@ function tdbStats(toggle = true) {
     ${rows.length ? `<ol class="tdb-stats-list">${rows.map(([id, v], i) => { const d = TD_DEFENDERS[id];
       return `<li class="rar-${d.rar}"><span class="tdb-stats-pos">${i + 1}</span><span class="tdb-stats-art">${tdCreatureSvg(id)}</span>
         <span class="tdb-stats-main"><span class="tdb-stats-name"><strong>${d.name}</strong>${placed(id) > 1 ? ` <span class="muted">×${placed(id)}</span>` : ""}</span>
-        <span class="tdb-stats-bar"><i style="width:${(v / top * 100).toFixed(1)}%"></i></span></span>
+        <span class="tdb-stats-bar"><i style="transform:scaleX(${(v / top).toFixed(3)})"></i></span></span>
         <span class="tdb-stats-num"><strong>${fmtNum(Math.round(v))}</strong><span class="muted">${Math.round(v / total * 100)} %</span></span></li>`; }).join("")}</ol>`
       : `<p class="muted">Encara cap criatura ha fet dany.</p>`}</div>`;
   box.hidden = false;

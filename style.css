@@ -9,6 +9,10 @@
 
 :root {
   --l-green: #009b48;   /* verd de la L de novell */
+  /* corbes: eixides ràpides que frenen al final, canvis dins de pantalla i rebot curt */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
   --player-dmg: #ffd23f;
   --enemy-dmg: #ff4d4d;
 }
@@ -323,20 +327,20 @@ header h1 { margin: 0; font-size: 1.2rem; color: #f2c200; }
   padding: 6px 14px;
   border-radius: 20px;
   white-space: nowrap;
-  animation: toast 2.2s ease forwards;
+  animation: toast 2.2s var(--ease-out) forwards;
 }
 .toast.bad { border-color: var(--enemy-dmg); }
 .toast.good { border-color: var(--l-green); }
 @keyframes toast {
-  0%   { opacity: 0; transform: translateY(-10px) scale(0.9); }
+  0%   { opacity: 0; transform: translateY(10px) scale(0.95); }
   10%  { opacity: 1; transform: translateY(0) scale(1); }
-  80%  { opacity: 1; }
-  100% { opacity: 0; transform: translateY(-10px); }
+  85%  { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(-6px); }
 }
 
 .bar { height: 16px; background: #151820; border-radius: 6px; overflow: hidden; margin: 4px 0; }
-.bar-fill { height: 100%; width: 0; }
-.bar-fill.hp { background: #3cc46a; transition: width 0.15s; }
+.bar-fill { height: 100%; width: 100%; transform: scaleX(0); transform-origin: left; }
+.bar-fill.hp { background: #3cc46a; transition: transform 0.15s var(--ease-out); }
 .bar-fill.hp.enemy { background: #e0514a; }
 
 /* MILLORES: franja inferior a tot l'ample */
@@ -369,11 +373,10 @@ header h1 { margin: 0; font-size: 1.2rem; color: #f2c200; }
   border: 2px solid transparent;
 }
 .upgrade.maxed { border-color: rgba(242, 194, 0, 0.5); }
-.upgrade.new { animation: pop-in 0.6s ease; }
+.upgrade.new { animation: pop-in 0.4s var(--ease-out); }
 @keyframes pop-in {
-  0%   { transform: scale(0.6); opacity: 0; }
-  70%  { transform: scale(1.05); opacity: 1; }
-  100% { transform: scale(1); }
+  0%   { transform: scale(0.9); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
 }
 .upgrade-head { display: flex; align-items: center; gap: 8px; }
 .upgrade-icon {
@@ -391,7 +394,7 @@ header h1 { margin: 0; font-size: 1.2rem; color: #f2c200; }
 .upgrade-level { font-size: 0.85rem; color: #c3cad5; white-space: nowrap; }
 .upgrade.maxed .upgrade-level { color: #f2c200; }
 .upgrade-progress { height: 6px; background: #1e2229; border-radius: 3px; overflow: hidden; }
-.upgrade-progress div { height: 100%; background: #3cc46a; transition: width 0.3s; }
+.upgrade-progress div { height: 100%; background: #3cc46a; transform-origin: left; transition: transform 0.3s var(--ease-out); }
 .upgrade.maxed .upgrade-progress div { background: #f2c200; }
 .upgrade-total { font-size: 1.5rem; font-weight: 900; color: #fff; line-height: 1.2; margin-top: 2px; }
 .upgrade-total small { font-size: 0.8rem; font-weight: 600; color: #aab3c0; text-transform: uppercase; letter-spacing: 0.05em; }
@@ -448,7 +451,9 @@ button {
   color: #1e2229;
   font-weight: bold;
   cursor: pointer;
+  transition: scale 0.16s var(--ease-out);
 }
+button:active:not(:disabled) { scale: 0.97; }
 button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px solid #f2c200; outline-offset: 2px; }
 button:disabled { background: #444b57; color: #a9b1bd; cursor: not-allowed; }
 button.secondary { background: #555c68; color: #e6e6e6; }
@@ -600,7 +605,7 @@ button.lbtn:disabled { background: #555c68; color: #8893a3; }
 .speed-btn { font-size: 0.95rem; padding: 6px 12px; display: inline-flex; align-items: center; gap: 2px; min-width: 64px; justify-content: center; }
 .speed-btn.on { background: #f2c200; color: #1e2229; }
 .hub-btn { font-size: 0.95rem; padding: 6px 14px; display: inline-flex; align-items: center; gap: 4px; }
-#hub { position: fixed; inset: 0; z-index: 30; background: #1e2229; display: flex; flex-direction: column; animation: screen-in 0.3s ease; }
+#hub { position: fixed; inset: 0; z-index: 30; background: #1e2229; display: flex; flex-direction: column; animation: screen-in 0.25s var(--ease-out); }
 #hub[hidden] { display: none; }
 .hub-top { display: flex; align-items: center; gap: 16px; padding: 10px 20px; background: #2b313b; border-bottom: 3px solid #f2c200; }
 .hub-top h2 { margin: 0; font-size: 1.2rem; color: #f2c200; }
@@ -662,7 +667,7 @@ video.hub-tv-media::-webkit-media-controls { display: none !important; }
 .hub-actions .hub-action-exit span { color: #7fd49c; }
 
 /* HABITACIÓ (js/room.js): pantalla d'inici amb la mateixa estructura que la DGT, per damunt d'ella */
-#room { position: fixed; inset: 0; z-index: 35; background: #1e2229; display: flex; flex-direction: column; animation: screen-in 0.3s ease; }
+#room { position: fixed; inset: 0; z-index: 35; background: #1e2229; display: flex; flex-direction: column; animation: screen-in 0.25s var(--ease-out); }
 #room[hidden] { display: none; }
 .room-top h2 { white-space: nowrap; }
 .room-hint { margin: 0 0 0 auto; color: #aab3c0; font-size: 0.9rem; }
@@ -801,7 +806,7 @@ body.hub-open:has(#hub-dialog:not([hidden])) #toasts { top: auto; bottom: 16px; 
   justify-content: center;
   overflow-y: auto;
   padding: 24px 16px;
-  animation: screen-in 0.4s ease;
+  animation: screen-in 0.3s var(--ease-out);
 }
 #exam-screen[hidden] { display: none; }
 @keyframes screen-in { from { opacity: 0; transform: scale(1.04); } to { opacity: 1; transform: none; } }

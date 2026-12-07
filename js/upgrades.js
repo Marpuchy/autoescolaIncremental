@@ -128,7 +128,7 @@ function renderUpgrades(animateFrom = Infinity) {
         <span class="upgrade-title" title="${u.name}">${u.name}</span>
         <span class="upgrade-level">Nv. ${lv} / ${cap}</span>
       </div>
-      <div class="upgrade-progress"><div style="width:${lv / cap * 100}%"></div></div>
+      <div class="upgrade-progress"><div style="transform:scaleX(${lv / cap})"></div></div>
       <div class="upgrade-total" title="${u.stat(state.player)}"><small>Total</small> ${u.total(lv, e)}</div>
       <div class="upgrade-stat">${u.stat(state.player)}</div>
       <div class="upgrade-next">${!maxed ? `Següent nivell: ${u.per(e)}` : expandable ? "🔒 Límit assolit: amplia'l amb L" : "🏁 Nivell màxim definitiu"}</div>

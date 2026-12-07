@@ -44,6 +44,9 @@ No incluye la autoescola (la partida de pruebas de Marc no la tiene).
    estantería (`:592`, `:593`, `:603`), nombre del hueco del inventario (`:615`). → `/impeccable typeset`
 
 ## P2 — Animación (criterios de Emil Kowalski)
+> Hechos el 07/12: 6, 7, 9, 10 y 11 (tokens `--ease-out`/`--ease-in-out`/`--ease-spring`, barras con `scaleX`,
+> pulsar botones a 0,97, pasar página en 0,35 s e interrumpible). El 8 se midió (33 ms por fotograma con y sin los
+> brillos en bucle): no compensa, se queda como está.
 6. **`ease-in` en salidas de interfaz**: muerte de distracción `td-die 0.4s ease-in` (`td.css:310`), libro sacado de
    la estantería `td-take` (`:589`), raíces que vuelven (`:813`), onda del reloj (`:969`). Cambiar a ease-out fuerte
    `cubic-bezier(0.23, 1, 0.32, 1)` y ≤ 250 ms. Se quedan con `ease-in` las caídas con gravedad (`tdb-fall`, gotas):

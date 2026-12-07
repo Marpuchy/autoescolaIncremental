@@ -4,9 +4,18 @@
       {
         "matcher": "Edit|MultiEdit|Write",
         "hooks": [
-          { "type": "command", "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/check-edit.js\"", "timeout": 90 }
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/check-edit.js\"",
+            "timeout": 90
+          }
         ]
       }
+    ]
+  },
+  "permissions": {
+    "deny": [
+      "Read(**/js/data/*-art.js)"
     ]
   }
 }

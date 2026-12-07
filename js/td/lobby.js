@@ -710,7 +710,7 @@ function tdCreaturePages(id) {
       <div class="tdbook-art rar-${d.rar}${r.wound != null ? ` wounded ph${r.wound}` : ""}" style="${r.wound != null ? `--rc:${r.color}` : ""}">${tdCreatureSvg(id)}</div>
       <div class="tdbook-id"><h3 class="tdbook-name">${d.name}</h3>
         <div class="tdbook-rar" style="color:${r.color}">${r.name}</div><div class="tdbook-stars">${tdStarStr(st.stars)}</div>
-        <div class="tdbook-prog" title="Còpies per a la següent estrela"><div style="width:${next ? Math.min(100, 100 * next.have / next.need) : 100}%"></div>
+        <div class="tdbook-prog" title="Còpies per a la següent estrela"><div style="transform:scaleX(${next ? Math.min(1, next.have / next.need) : 1})"></div>
           <span>${next ? `${next.have} / ${next.need}` : "MÀX"}</span></div>
         ${tdCanBuyCopy(id) ? `<button class="secondary small tdbook-buy" data-buy="${id}" ${(td.stelles[tdBase(tdModeOf(id))] || 0) < tdCopyPrice(id) ? "disabled" : ""} title="Tens ${td.stelles[tdBase(tdModeOf(id))] || 0} ${TD_POINTS[tdBase(tdModeOf(id))].name}">+1 còpia · ${TD_POINTS[tdBase(tdModeOf(id))].icon} ${tdCopyPrice(id)}</button>` : ""}
         ${next && next.have >= next.need ? `<button class="tdbook-ascend" data-ascend="${id}" ${td.saber < tdAscendCost(id) ? "disabled" : ""}>⭐ Pujar a ★${st.stars + 1} · ✨ ${fmtNum(tdAscendCost(id))}</button>` : ""}</div></div>
@@ -790,7 +790,8 @@ function tdTeamPages() {
 // i el que hi ha davall no canvia fins que la fulla cau. En mòbil (una pàgina damunt de l'altra), es fon.
 function tdTurnPage(dir, to = null) {
   const spread = document.querySelector(".tdbook-spread");
-  if (!spread || spread.dataset.turning) return;
+  if (!spread) return;
+  if (spread.dataset.turning) spread.tdEndTurn?.(); // un altre toc mentre gira: la fulla d'ara cau de colp i passa la següent
   if (to != null) { if (to === tdBook.page) return; dir = to > tdBook.page ? 1 : -1; }
   // les còpies de pàgina que fan la fulla no porten el combat de demostració (un iframe que es tornaria a carregar i
   // començaria de nou): un requadre quiet en el seu lloc. El de veritat només es carrega una vegada, al seu lloc final.
@@ -799,7 +800,7 @@ function tdTurnPage(dir, to = null) {
   tdBook.page = to != null ? to : tdBook.page + dir;
   tdRenderPanel();
   const sp = document.querySelector(".tdbook-spread");
-  if (getComputedStyle(sp).gridTemplateColumns.split(" ").length < 3) { sp.classList.add("fade-in"); return; }
+  if (getComputedStyle(sp).gridTemplateColumns.split(" ").length < 3 || matchMedia("(prefers-reduced-motion: reduce)").matches) { sp.classList.add("fade-in"); return; }
   sp.dataset.turning = "1";
   const under = sp.querySelector(dir > 0 ? ".left" : ".right"), newUnder = under.innerHTML;
   const newFace = still(newUnder);
@@ -812,9 +813,10 @@ function tdTurnPage(dir, to = null) {
   // en acabar de girar, la pàgina nova al seu lloc. També per temps: si l'animació no arriba a acabar (el llibre
   // amagat, el mòbil que no anima), la fulla vella es quedava damunt (amb l'índex d'abans, encara il·luminat)
   let done = false;
-  const finish = () => { if (done) return; done = true; under.innerHTML = newUnder; leaf.remove(); delete sp.dataset.turning; };
+  const finish = () => { if (done) return; done = true; under.innerHTML = newUnder; leaf.remove(); delete sp.dataset.turning; sp.tdEndTurn = null; };
+  sp.tdEndTurn = finish;
   leaf.addEventListener("animationend", ev => { if (ev.target === leaf) finish(); });
-  setTimeout(finish, 750);
+  setTimeout(finish, 500);
 }
 function tdToggleTeam(id) {
   if (!td.owned[id]) return;
