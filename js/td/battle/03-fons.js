@@ -155,6 +155,10 @@ function tdbCableBackground(world) {
 // El camí és un llit d'arena més clara on l'aigua corre.
 // els raigs de llum que baixen de la superfície a la Cúpula (x de dalt, en la vista): on cauen al camí, no hi ha foscor
 const TD_REEF_RAYS = [200, 620, 1080, 1460];
+// un raig de llum (en coordenades de pantalla), des de dalt fins a y = 1800 perquè arribe al fons també en vertical
+// (900×1600; abans acabava a 1100 i se'n veia la vora); pad: un poc més ample, per a la vora suau
+const tdbRayPath = (x, pad, fill, op, extra = "") => { const k = 2000 / 1300;
+  return `<path${extra} d="M${x - 60 - pad} -200 L${x + 60 + pad} -200 L${(x + 60 + 200 * k + pad * 1.6).toFixed(0)} 1800 L${(x - 60 + 80 * k - pad * 1.6).toFixed(0)} 1800 Z" fill="${fill}" opacity="${op}"/>`; };
 const tdbInRay = (sx, sy) => TD_REEF_RAYS.some(x => { const k = (sy + 200) / 1300; return Math.abs(sx - (x + k * 140)) <= 60 + k * 60; });
 // (rework 07/12) aigua fonda i fosca com la resta de mons, i el camí d'arena fosca amb la vora de llum turquesa: el neó
 // de les criatures de la Cúpula hi resalta. Mateixes tirades de rnd(): res no canvia de lloc.
@@ -178,7 +182,7 @@ function tdbReefBackground(world) {
   // un banc de peixos que travessa el fons
   const fish = `<g class="tdb-school">${Array.from({ length: 14 }, (_, i) => { const x = (i % 5) * 34 + rnd() * 14, y = Math.floor(i / 5) * 26 + rnd() * 10;
     return `<path transform="translate(${f(x)} ${f(y)})" d="M8 0 Q20 -8 32 0 Q20 8 8 0 Z M8 0 l-8 -6 v12 Z" fill="#9ff0e0" opacity="0.45"/>`; }).join("")}</g>`;
-  const rays = TD_REEF_RAYS.map((x, i) => `<path class="tdb-ray" style="animation-delay:${-i * 2}s" d="M${x - 60} -200 L${x + 60} -200 L${x + 260} 1100 L${x + 20} 1100 Z" fill="#e8ffd8" opacity="0.06"/>`).join("");
+  const rays = TD_REEF_RAYS.map((x, i) => tdbRayPath(x, 0, "#e8ffd8", 0.06, ` class="tdb-ray" style="animation-delay:${-i * 2}s"`)).join("");
   const bubbles = Array.from({ length: 22 }, () => `<circle class="tdb-bubble" style="animation-delay:${(-rnd() * 9).toFixed(1)}s; animation-duration:${(7 + rnd() * 6).toFixed(1)}s" cx="${f(-300 + rnd() * 2200)}" cy="${f(700 + rnd() * 500)}" r="${(2 + rnd() * 4).toFixed(1)}" fill="none" stroke="#e6fff4" stroke-width="1.4" opacity="0.5"/>`).join("");
   const [cx, cy] = world.crystal;
   return `<rect x="-1600" y="-900" width="4800" height="2700" fill="#05181a"/>

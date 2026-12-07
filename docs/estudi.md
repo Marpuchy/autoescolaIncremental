@@ -35,9 +35,12 @@ Detalle de la parte de estudio (tower defense gacha). El resumen y las reglas qu
 
 - **Luz del Abisme, «linterna clara» (07/12)**: las luces se pintan desde `tdbRender` con `tdbLightsDraw()` (máx. 10/s, solo
   si cambian), no desde la simulación: se ven antes de empezar la oleada. Cada luz abre el hueco en la oscuridad
-  (`#tdb-lights`, máscara), sin círculo de borde (se quitó: Marc no lo quiere). Penumbra más oscura (0,66). La lógica de «a fosques» sigue en `tdbDarkUpdate`.
+  (`#tdb-lights`, máscara), sin círculo de borde (se quitó: Marc no lo quiere). Luces que se mueven (ROV, destellos, ondas)
+  se repintan cada fotograma (`tdb.lightsMove`); las quietas, 10/s. Degradado de luz suave y máscara en sRGB: las luces se
+  funden entre sí sin borde. Rayos de la Cúpula (`tdbRayPath`) hasta y = 1800 (llegan abajo también en vertical) y con borde suave. Penumbra más oscura (0,66). La lógica de «a fosques» sigue en `tdbDarkUpdate`.
 - **Bosquet de kelp (Tala de kelp y Bosc submarí)**: la zona `kelpnet` son tallos que crecen del suelo (`kelpStalk`,
-  `kelpPatch`); los de detrás van en `#tdb-lines` y los de delante en `#tdb-over` (`S.front`, `z.front`): las
+  `kelpPatch`); no se escala nunca (no sale de su círculo): con `--kg` el tallo se alarga hacia arriba (stroke-dashoffset)
+  y le salen hojas por niveles (`.kp-leaf`, `--at`); los de detrás van en `#tdb-lines` y los de delante en `#tdb-over` (`S.front`, `z.front`): las
   distracciones pasan entre ellos. La parada de la red solo la primera vez (al volver a enredar, solo el golpe).
 - **Santuari de cetacis**: el canto son arcos de sonido a ambos lados (`.tdb-song .sw`), no anillos genéricos. La
   migración (`santuari.whale`) y el ataque del Banc de tonyines (`TD_ROLL_ART.tuna`) pasan por `neoOrganic`.

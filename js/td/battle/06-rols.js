@@ -125,9 +125,11 @@ function tdbZone(t, type, [x, y], params = null) {
   const z = { type, t, x, y, r, slow: S.slow, life: S.dur * k, max: S.dur * k, dps: S.zdps || 0, stun: S.stun || 0, hitMult: S.hitMult ?? 1, vuln: S.vuln || 0, light: S.light || 0, hit: new Set() };
   const [sx, sy] = tdbS(x, y), rs = tdbS(x + r, y)[0] - sx;
   z.el = el("g", { class: `tdb-zone ${type}`, transform: `translate(${sx.toFixed(1)} ${sy.toFixed(1)})` }, $("tdb-lines"));
+  if (type === "kelpnet" && TD_DEFENDERS[t?.id]?.kelpGrow) z.el.style.setProperty("--kg", "1"); // (el Bosc submarí: comença menut i creix)
   if (S.front) { // (la part de la zona que va per davant de les distraccions: passen entremig, com el kelp)
     z.front = el("g", { class: `tdb-zone tdb-zone-front ${type}`, transform: z.el.getAttribute("transform") }, $("tdb-over"));
     z.front.innerHTML = S.front(rs, z);
+    z.front.style.setProperty("--kg", z.el.style.getPropertyValue("--kg") || "");
   }
   z.el.innerHTML = S.html ? S.html(rs, z) // (les criatures noves porten el seu dibuix de zona: TD_ZONE_ART)
     : type === "posidonia" // una mata de posidònia que brota i creix on ha caigut l'oliva

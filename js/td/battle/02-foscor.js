@@ -39,8 +39,8 @@ function tdbDarkDraw() {
     + ((tdb.world.base || tdb.world).glows || []).map(([f, r], k) => { const P = tdb.paths[0], q = P.at(tdbExtOff() + tdbBaseLen() * f), [gx, gy] = tdbS(...q), rs = Math.abs(tdbS(q[0] + r, q[1])[0] - gx) || r;
       return `<g class="tdb-glow" id="tdb-glow-${k}" transform="translate(${gx.toFixed(0)} ${gy.toFixed(0)})"><circle r="${rs.toFixed(0)}" class="gl-halo"/>${Array.from({ length: 9 }, (_, j) => `<circle cx="${(Math.cos(j * 2.4) * rs * 0.6).toFixed(0)}" cy="${(Math.sin(j * 2.4) * rs * 0.35).toFixed(0)}" r="${3 + j % 3}" class="gl-dot" style="animation-delay:-${(j * 0.3).toFixed(1)}s"/>`).join("")}</g>`; }).join("");
   // (la llum s'esvaïx cap a transparent, no cap a blanc: si no, la vora d'un cercle tornava a enfosquir el centre d'un altre o un raig i eixien arcs)
-  layer.innerHTML = `<defs><radialGradient id="tdb-lightg"><stop offset="0" stop-color="#000"/><stop offset="0.45" stop-color="#000"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient><linearGradient id="tdb-rayg" x1="0" x2="1"><stop offset="0.05" stop-color="#000" stop-opacity="0"/><stop offset="0.35" stop-color="#000"/><stop offset="0.65" stop-color="#000"/><stop offset="0.95" stop-color="#000" stop-opacity="0"/></linearGradient><radialGradient id="tdb-glowg"><stop offset="0" stop-color="#5ff0ff" stop-opacity="0.22"/><stop offset="1" stop-color="#5ff0ff" stop-opacity="0"/></radialGradient>
-    <mask id="tdb-darkmask" maskUnits="userSpaceOnUse" x="-4000" y="-4000" width="10000" height="10000"><rect x="-4000" y="-4000" width="10000" height="10000" fill="#fff"/><g id="tdb-lights"></g></mask></defs>
+  layer.innerHTML = `<defs><radialGradient id="tdb-lightg"><stop offset="0" stop-color="#000"/><stop offset="0.3" stop-color="#000"/><stop offset="0.55" stop-color="#000" stop-opacity="0.8"/><stop offset="0.75" stop-color="#000" stop-opacity="0.42"/><stop offset="0.9" stop-color="#000" stop-opacity="0.12"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient><linearGradient id="tdb-rayg" x1="0" x2="1"><stop offset="0.05" stop-color="#000" stop-opacity="0"/><stop offset="0.35" stop-color="#000"/><stop offset="0.65" stop-color="#000"/><stop offset="0.95" stop-color="#000" stop-opacity="0"/></linearGradient><radialGradient id="tdb-glowg"><stop offset="0" stop-color="#5ff0ff" stop-opacity="0.22"/><stop offset="1" stop-color="#5ff0ff" stop-opacity="0"/></radialGradient>
+    <mask id="tdb-darkmask" color-interpolation="sRGB" maskUnits="userSpaceOnUse" x="-4000" y="-4000" width="10000" height="10000"><rect x="-4000" y="-4000" width="10000" height="10000" fill="#fff"/><g id="tdb-lights"></g></mask></defs>
     <g mask="url(#tdb-darkmask)">${strips}</g>`;
   tdb.lightsAt = 0; tdbLightsDraw(true); // (les llums ja, encara que l'onada no haja començat)
 }
@@ -93,12 +93,13 @@ function tdbGlowsOn() {
 }
 function tdbLightsNow() {
   const L = [...tdbGlowsOn()];
+  tdb.lightsMove = !!(tdb.flashes?.length || tdb.pulses?.some(p => p.learn));
   if (tdb.blackoutT > 0) return L; // l'Apagada: les llums de les criatures no fan res
   const lk = 1 + (typeof tdArtBonus === "function" ? tdArtBonus("light") : 0); // (la Llanterna del rap i el Bastó del calamar)
   for (const t of Object.values(tdb.towers)) {
     const d = TD_DEFENDERS[t.id], li = d.light || (d.abyss && d.el2 === "llum" ? { r: 180 } : null);
     const lc = TD_GLOW[d.subj] || "#bff4ff";
-    if (li?.walker) { if (t.w) L.push([t.w.x, t.w.y, li.r * lk, lc]); }
+    if (li?.walker) { if (t.w) { L.push([t.w.x, t.w.y, li.r * lk, lc]); tdb.lightsMove = true; } }
     else if (li?.r && !li.flash) { const [x, y] = tdbTPos(t); L.push([x, y, li.r * lk, lc]); }
   }
   for (const z of tdb.zones) if (z.light) L.push([z.x, z.y, z.light]);
@@ -127,10 +128,12 @@ function tdbDarkUpdate(dt) {
 function tdbLightsDraw(force = false) {
   if (!tdb?.dark) return;
   const g = $("tdb-lights"); if (!g) return;
-  const now = performance.now(); if (!force && now - (tdb.lightsAt || 0) < 100) return;
+  // (10 vegades per segon si les llums estan quietes; cada fotograma si n'hi ha alguna que es mou, com el ROV: si no,
+  // la llum anava un pas per darrere i es veia la vora del cercle al costat del robot)
+  const now = performance.now(); if (!force && !tdb.lightsMove && now - (tdb.lightsAt || 0) < 100) return;
   tdb.lightsAt = now;
   const L = tdbLightsNow();
-  const html = (tdb.reefRays ? TD_REEF_RAYS.map(x => `<path d="M${x - 60} -200 L${x + 60} -200 L${x + 260} 1100 L${x + 20} 1100 Z" fill="url(#tdb-rayg)" opacity="0.8"/>`).join("") : "") + L.map(([x, y, r]) => { const [sx, sy] = tdbS(x, y), rs = Math.abs(tdbS(x + r, y)[0] - sx) || r; return `<circle cx="${sx.toFixed(0)}" cy="${sy.toFixed(0)}" r="${rs.toFixed(0)}" fill="url(#tdb-lightg)"/>`; }).join("");
+  const html = (tdb.reefRays ? TD_REEF_RAYS.map(x => tdbRayPath(x, 40, "url(#tdb-rayg)", 0.3) + tdbRayPath(x, 0, "url(#tdb-rayg)", 0.75)).join("") : "") + L.map(([x, y, r]) => { const [sx, sy] = tdbS(x, y), rs = Math.abs(tdbS(x + r, y)[0] - sx) || r; return `<circle cx="${sx.toFixed(0)}" cy="${sy.toFixed(0)}" r="${rs.toFixed(0)}" fill="url(#tdb-lightg)"/>`; }).join("");
   if (html !== g.dataset.html) { g.innerHTML = html; g.dataset.html = html; }
 }
 // un esclat de llum que dura un moment (la Tremolosa en pegar)
