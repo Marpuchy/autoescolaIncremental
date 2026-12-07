@@ -174,8 +174,8 @@ Object.assign(TD_ART, {
     // El contorn del cos es calcula d'una línia central (corbes de Bézier) amb el gruix que s'aprima cap a la cua
     // (07/12) el cos, molt llarg i embolicat: va d'una banda a l'altra i torna a passar pels mateixos llocs (es creua);
     // una corba suau (Catmull-Rom) que passa per estos punts, del coll a la punta de la cua
-    const W = [[48, 66], [66, 72], [88, 70], [106, 58], [110, 40], [96, 26], [76, 26], [66, 40], [74, 54], [94, 56], [108, 68], [104, 86],
-      [86, 92], [72, 82], [80, 70], [100, 76], [114, 96]]; // (voltes amples i suaus, sense girs bruscos)
+    const W = [[110, 24], [116, 14], [110, 5], [94, 3], [76, 6], [60, 10], [50, 13], [46, 24], [44, 42], [40, 58], [44, 72], [38, 86], [30, 100], [22, 110]];
+    // (el cap dalt a la dreta; el cos puja i, de colp, cau cap avall)
     const cr = (a, b, c, d, t) => [0, 1].map(k => 0.5 * (2 * b[k] + (c[k] - a[k]) * t + (2 * a[k] - 5 * b[k] + 4 * c[k] - d[k]) * t * t + (3 * b[k] - a[k] - 3 * c[k] + d[k]) * t ** 3));
     const pts = [];
     for (let k = 0; k < W.length - 1; k++) { const a = W[Math.max(0, k - 1)], b = W[k], c = W[k + 1], d = W[Math.min(W.length - 1, k + 2)];
@@ -197,7 +197,7 @@ Object.assign(TD_ART, {
         <path d="${body}" fill="#0b0c0f"/><path d="${body}" fill="none" stroke="#5a606c" stroke-width="3.6" opacity="0.25" stroke-linejoin="round"/>
         <path d="${body}" fill="none" stroke="#7c828e" stroke-width="1.3" stroke-linejoin="round"/><path d="${body}" fill="none" stroke="#c8ccd4" stroke-width="0.4" opacity="0.5"/>
         ${pts.filter((_, i) => i % 6 === 2 && i < 60).map(([x, y]) => `<circle cx="${f(x)}" cy="${f(y)}" r="0.7" fill="#bff8ff" opacity="0.8"/>`).join("")}
-        <g transform="translate(0 -14)"><!-- el cap com el de la foto: crani rodó i curt, la mandíbula de dalt arran de la cara i la de baix gran i redona, penjant -->
+        <g transform="translate(62 -52)"><!-- el cap com el de la foto: crani rodó i curt, la mandíbula de dalt arran de la cara i la de baix gran i redona, penjant -->
         <path d="M18 80 L40 81.5 L37.5 85 C33 94 24 99.5 15 100 Z" fill="#2a0810" opacity="0.9"/>
         ${neoOrganic(`<path d="M49 74 C45 69 37 67 30 69 C25 71 20 75 15 79.5 C19 80 21 80.2 23 80.4 L40 81.5 L49 85 Z" fill="#0c0d10" stroke="#7c828e" stroke-width="1.6"/>`, "#7c828e")}
         ${[19.5, 23, 26.5, 30, 33.5, 37].map((x, i) => `<path d="M${x - 0.7} 80.6 L${x + 0.2} ${(83.2 + (i % 2) * 1.6).toFixed(1)} L${x + 0.9} 80.8" fill="none" stroke="#eef4ff" stroke-width="0.8" stroke-linejoin="round"/>`).join("")}
@@ -207,7 +207,7 @@ Object.assign(TD_ART, {
             <g class="lure"><circle cx="1.5" cy="105.5" r="7" fill="#fff" opacity="0.16"/><circle cx="1.5" cy="105.5" r="3.6" fill="#fff" opacity="0.35"/><circle cx="1.5" cy="105.5" r="2.2" fill="#fff"/></g></g></g>
         <circle cx="32" cy="73.6" r="2.4" fill="#0a0814" stroke="#cfe4ff" stroke-width="0.9"/><circle cx="31.7" cy="73.6" r="1.1" fill="#cfe4ff"/></g>
         </g></g></g>${sparks(TD_RARITIES.llegendari.color)}`,
-      proj: `<circle r="3" fill="#fff"/>`, throw: { c: [4, 88] },
+      proj: `<circle r="3" fill="#fff"/>`, throw: { c: [66, 50] },
     }; })(),
   // Gamba pistola amb la forma de la galera (mantis shrimp), de perfil (mira a l'esquerra; es gira cap a on dispara):
   // el cos llarg i pla de segments verds amb ratlles grogues, la closca curta, el cap amb els ulls en peduncles (cadascun
