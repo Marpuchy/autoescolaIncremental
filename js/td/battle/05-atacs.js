@@ -772,12 +772,11 @@ function tdbDischarge(t, e, dmg) {
 // cada tram (k = 0..3) i, en acabar la volta, el gran: tots els llums alhora i el far. Els polsos d'un mateix tir
 // comparteixen el conjunt hit (cada distracció, un sol cop).
 // Peix drac negre (07/12): raig de llum blanca instantani des de la llumeta del fil de la barbeta (.lure) a la més avançada de les que estan a
-// fosques (si no n'hi ha cap, a la més avançada); es gira cap a ella i obri la boca. Cada special.every, el raig llarg.
+// fosques (si no n'hi ha cap, a la més avançada); obri la boca. Cada special.every, el raig llarg.
 function tdbDragonShot(t) {
   const d = TD_DEFENDERS[t.id], all = tdbTargets(t, 99), e = all.find(o => o.dark) || all[0]; if (!e) return;
   t.shots++;
   const [x0, y0] = tdbThrowFrom(t, "c", ".lure"), [ex, ey] = tdbPos(e), [sx, sy] = tdbS(x0, y0), [tx, ty] = tdbS(ex, ey - e.size * 0.4);
-  const fish = t.svg?.querySelector(".drac"); if (fish) fish.style.transform = tdbTurnTo(Math.atan2(ty - sy, tx - sx) * 180 / Math.PI);
   tdbRestart(t.svg, "snap");
   const big = d.special && t.shots % d.special.every === 0;
   if (big) { tdbSpecial(t, e); return; }
