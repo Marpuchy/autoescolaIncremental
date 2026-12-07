@@ -59,6 +59,12 @@ Detalle de la parte de estudio (tower defense gacha). El resumen y las reglas qu
   solo ataca lo que entra en su cono y al alcance del brazo: se para, estira el brazo articulado (`tdbRovArm`, en
   `#tdb-fx`) y lo aprieta (daño continuo, frena ×0,45 con `e.gripUntil`). Cada 4 apretones, estirón (`tdbGrab`). El
   robot gira entero hacia donde mira y el cono sale del foco; luz solo fuera de la jaula. td-bot 94 %.
+- **ROV, tercera vuelta (07/12)**: más lento (95) y sin el cable fuera de la jaula (`.go .rov-tether`). Ataca con la luz:
+  cada 1/rate s un destello del foco (`tdbRovFlash`) golpea a todas las de su cono (×`patrol.hit`). La pinza solo para el
+  especial: cada 6 destellos estira el brazo, agarra a la más próxima del cono y la arrastra 200 hacia atrás poco a poco
+  (`w.grip.pulled`), luego parada 1 s y golpe ×2,2 (`tdbGrab`). td-bot 96 %.
+- **Banc de tonyines (07/12)**: las pequeñas ya no giran como una sola imagen: cada una con su órbita, velocidad y
+  coleteo (`animateMotion` con `rotate="auto"`, `.tf`). Alcance 320 → 230 (td-bot 99 %).
 - **Preview de estructuras**: al elegir criatura en un hueco se ve dónde pondrá lo suyo (Observatori, Boies, Ecoducte;
   el Contrafoc y la Turbina ya lo tenían) — `.tdb-struct-preview` en `tdbPreview`.
 - **Arreglo**: al volver a pintar el mapa (`tdbBuildView`: girar la pantalla, volver a un combate en marcha) se perdían

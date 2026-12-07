@@ -542,18 +542,21 @@ function tdbCavitation(t, s, target) {
   const [hx, hy] = tdbS(tx, ty); tdbNumber(hx, hy - 110, "💥 cavitació!", "#bff4ff", true);
 }
 // ROV Nereida (rework 07/12, «patrulla amb focus»): ix de la gàbia al camí i hi va i ve sense parar (tram de `reach`
-// cap a l'entrada). Només veu el que li cau dins del con del focus: si n'hi ha una a l'abast del braç, es para, estira el
-// braç (`w.armP`, 0 → 1) i l'estreny amb la pinça uns segons: mal continu i la frena (`e.gripUntil`, tdbSpeedMult).
-// Cada `special.every` estretes, l'estreta acaba amb una estirada (tdbGrab). Sense distraccions, torna i descansa (el
-// focus, apagat). w = { mode, x, y, P, d0, d, dir, ang, face, armP, grip, tick }
+// cap a l'entrada), a poc a poc. Ataca amb la llum: cada 1/rate s, un esclat del focus que pega a totes les que té dins
+// del con (×`patrol.hit`). La pinça només per a l'especial: cada `special.every` esclats, la pròxima que tinga dins del
+// con i a l'abast del braç: es para, estira el braç (`w.armP`, tdbRovArm), l'agafa i l'arrossega enrere pel camí
+// (`special.push`, a poc a poc), i en deixar-la, parada i el cop fort (tdbGrab). Sense distraccions, torna i descansa
+// (focus apagat). w = { mode, x, y, P, d0, d, dir, ang, face, armP, grip, hitT, wantGrab }
+const tdbRovCone = (t, w) => { const C = TD_DEFENDERS[t.id].light.cone, lk = 1 + (typeof tdArtBonus === "function" ? tdArtBonus("light") : 0), a = w.ang || 0;
+  return [w.x + Math.cos(a) * 26, w.y - 20 + Math.sin(a) * 26, 0, { a, half: C.half, len: C.len * lk }]; };
 function tdbRovPatrol(t, dt) {
-  const D = TD_DEFENDERS[t.id], W = D.walker, R = D.patrol, home = tdb.world.slots[t.slot], C = D.light.cone;
-  const w = t.w ||= { mode: "rest", x: home[0], y: home[1] + 20, rest: 0.5, face: 1, ang: 0, armP: 0, tick: 0 };
-  const sp = W.speed * Math.min(1.4, t.stats.ability) * (t.stats.rate / D.rate), ab = Math.min(1.4, t.stats.ability);
+  const D = TD_DEFENDERS[t.id], W = D.walker, R = D.patrol, S = D.special, home = tdb.world.slots[t.slot];
+  const w = t.w ||= { mode: "rest", x: home[0], y: home[1] + 20, rest: 0.5, face: 1, ang: 0, armP: 0, hitT: 0.5 };
+  const sp = W.speed * Math.min(1.4, t.stats.ability), ab = Math.min(1.4, t.stats.ability);
   const turn = (a, k) => { const dA = ((a - w.ang) % (2 * Math.PI) + 3 * Math.PI) % (2 * Math.PI) - Math.PI; w.ang += dA * Math.min(1, k * dt); w.face = Math.cos(w.ang) < 0 ? -1 : 1; };
   const moveTo = (tx, ty) => { const dx = tx - w.x, dy = ty - w.y, L = Math.hypot(dx, dy), k = Math.min(1, sp * dt / (L || 1)); if (L > 1) turn(Math.atan2(dy, dx), 10); w.x += dx * k; w.y += dy * k; return L <= sp * dt; };
   const alive = tdb.enemies.some(e => e.hp > 0);
-  w.armP = Math.max(0, Math.min(1, w.armP + (w.mode === "grip" ? 1 : -1) * dt / 0.18));
+  w.armP = Math.max(0, Math.min(1, w.armP + (w.mode === "grip" ? 1 : -1) * dt / 0.22));
   t.svg?.classList.toggle("eat", w.mode === "rest"); t.svg?.classList.toggle("go", w.mode !== "rest"); t.svg?.classList.toggle("arm", w.armP > 0);
   if (w.mode === "rest") {
     if ((w.rest -= dt) > 0 || !alive) return;
@@ -569,24 +572,38 @@ function tdbRovPatrol(t, dt) {
     w.d += w.dir * sp * dt;
     if (w.d <= lo) { w.d = lo; w.dir = 1; } else if (w.d >= hi) { w.d = hi; w.dir = -1; }
     const [nx, ny] = w.P.at(w.d); if (Math.hypot(nx - w.x, ny - w.y) > 0.3) turn(Math.atan2(ny - w.y, nx - w.x), 8); w.x = nx; w.y = ny;
-    // la presa: dins del con i a l'abast del braç (la més pròxima)
-    const e = tdb.enemies.filter(o => o.hp > 0 && !o.suck && tdbSeeable(o) && tdbDistTo(o, w.x, w.y) <= R.arm * ab
-      && tdbAngDiff(Math.atan2(tdbPos(o)[1] - w.y, tdbPos(o)[0] - w.x), w.ang) <= C.half * 1.2).sort((a, b) => tdbDistTo(a, w.x, w.y) - tdbDistTo(b, w.x, w.y))[0];
-    if (e) { w.mode = "grip"; w.grip = { e, left: R.grip * ab }; w.tick = 0.18; t.shots++; }
+    const cone = tdbRovCone(t, w), lit = tdb.enemies.filter(o => o.hp > 0 && !o.suck && tdbSeeable(o) && tdbInLight(cone, ...tdbPos(o)));
+    // l'esclat del focus: pega a totes les del con
+    if ((w.hitT -= dt) <= 0 && lit.length) {
+      w.hitT = 1 / t.stats.rate;
+      for (const o of lit) tdbDamage(o, t.stats.dmg * R.hit, t);
+      tdbRovFlash(t, cone); t.shots++;
+      if (S && t.shots % S.every === 0) w.wantGrab = true;
+    }
+    // la pinça (l'especial): la del con més pròxima a l'abast del braç
+    if (w.wantGrab) {
+      const e = lit.filter(o => tdbDistTo(o, w.x, w.y) <= R.arm * ab).sort((a, b) => tdbDistTo(a, w.x, w.y) - tdbDistTo(b, w.x, w.y))[0];
+      if (e) { w.mode = "grip"; w.wantGrab = false; w.grip = { e, pulled: 0, hold: 0 }; }
+    }
   }
   if (w.mode === "grip") {
-    const g = w.grip, e = g.e, [ex, ey] = tdbPos(e);
+    const g = w.grip, e = g.e, [ex, ey] = tdbPos(e), want = S.push * ab;
     turn(Math.atan2(ey - w.y, ex - w.x), 12);
-    const end = e.hp <= 0 || (g.left -= dt) <= 0 || tdbDistTo(e, w.x, w.y) > R.arm * ab * 1.3;
-    if (w.armP >= 1 && e.hp > 0) {
-      e.gripUntil = tdb.time + 0.15; e.gripSlow = R.slow;
-      if ((w.tick -= dt) <= 0) { w.tick = 0.3; tdbDamage(e, t.stats.dmg * R.gdps * 0.3, t); tdbRestart(t.svg, "bite"); }
+    if (e.hp > 0 && w.armP >= 1) { // agafada: l'arrossega enrere a poc a poc (0,7 s) i la té quieta
+      const dd = Math.min(want - g.pulled, want / 0.7 * dt); e.dist = Math.max(0, e.dist - dd); g.pulled += dd;
+      e.gripUntil = tdb.time + 0.15; e.gripSlow = 0;
     }
-    if (end) {
-      if (e.hp > 0 && D.special && t.shots % D.special.every === 0) tdbSpecial(t, e);
+    if (e.hp <= 0 || g.pulled >= want - 0.5 || (g.hold += dt) > 2) {
+      if (e.hp > 0) { w.pulledE = e; tdbSpecial(t, e); w.pulledE = null; }
       w.mode = "patrol"; w.grip = null;
     }
   }
+}
+// l'esclat del focus del ROV: el con s'encén un moment (per damunt de la foscor)
+function tdbRovFlash(t, [x, y, , B]) {
+  const [sx, sy] = tdbS(x, y), n = 8, pt = a => tdbS(x + Math.cos(a) * B.len, y + Math.sin(a) * B.len).map(v => (v).toFixed(0)).join(" ");
+  const g = el("path", { class: "tdb-rov-flash", d: `M${sx.toFixed(0)} ${sy.toFixed(0)} ${Array.from({ length: n + 1 }, (_, k) => "L" + pt(B.a - B.half + 2 * B.half * k / n)).join(" ")} Z` }, $("tdb-fx"));
+  setTimeout(() => g.remove(), 380);
 }
 // especial del ROV: l'estreta acaba amb una estirada: la porta enrere pel camí, la deixa parada i li fa mal fort
 function tdbGrab(t, s, target) {
@@ -594,7 +611,8 @@ function tdbGrab(t, s, target) {
   const e = target?.hp > 0 ? target : tdb.enemies.filter(o => tdbVisible(o) && tdbDistTo(o, rx, ry) <= s.radius).sort((a, b) => b.hp - a.hp)[0];
   if (!e) return;
   const [ex, ey] = tdbS(...tdbPos(e));
-  e.dist = Math.max(0, e.dist - s.push * ab); e.stunT = Math.max(e.stunT, s.stun * ab);
+  if (t.w?.pulledE !== e) e.dist = Math.max(0, e.dist - s.push * ab); // (si el ROV ja l'ha arrossegada amb el braç, no)
+  e.stunT = Math.max(e.stunT, s.stun * ab);
   tdbDamage(e, t.stats.dmg * s.mult, t, true);
   tdbRestart(t.svg, "grab");
   tdbNumber(ex, ey - e.size - 24, "🦾 estirada!", "#ffd23f", true);

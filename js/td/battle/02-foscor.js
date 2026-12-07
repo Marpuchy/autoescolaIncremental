@@ -124,7 +124,7 @@ function tdbLightSources() {
   for (const t of Object.values(tdb.towers)) {
     const d = TD_DEFENDERS[t.id], li = d.light || (d.abyss && d.el2 === "llum" ? { r: 180 } : null);
     if (li?.walker) { const w = t.w; if (w && w.mode !== "rest") { // el ROV: només un con que ix del focus (al morro) cap on mira, i només fora de la gàbia
-      const a = w.ang || 0; L.push([w.x + Math.cos(a) * 26, w.y - 20 + Math.sin(a) * 26, 0, { a, half: li.cone.half, len: li.cone.len * lk }]); tdb.lightsMove = true; } }
+      L.push(tdbRovCone(t, w)); tdb.lightsMove = true; } }
     else if (li?.beam) { // el far: només el feix que gira tot el temps (angle segons el rellotge del combat)
       L.push([...tdbTPos(t), 0, { a: (tdb.time || 0) * li.beam.spin + t.slot * 1.3, half: li.beam.half, len: li.beam.len * lk }]); tdb.lightsMove = true; }
     else if (li?.r && !li.flash) L.push([...tdbTPos(t), li.r * lk]);

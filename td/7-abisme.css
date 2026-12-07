@@ -480,6 +480,7 @@ body.tdb-away .tdb-zone.kelpnet .kp { animation-play-state: paused; }
 @keyframes rov-jaw { 50% { transform: scaleY(0.2); } }
 /* (07/12) el braç de veres el pinta tdbRovArm; mentre està fora, la pinça del dibuix s'amaga */
 .tdc-rov.arm .rov-claw { opacity: 0; }
+.tdc-rov.go .rov-tether { display: none; } /* (fora de la gàbia, sense el cable) */
 .tdb-rov-arm { pointer-events: none; }
 .tdb-rov-arm .arm-c { animation: rov-cable 0.6s linear infinite; }
 @keyframes rov-cable { to { stroke-dashoffset: -14; } }
@@ -646,8 +647,8 @@ body.tdb-away .tdb-zone.kelpnet .kp { animation-play-state: paused; }
 .tdb-obs .obs-halo { fill: #fff2b0; opacity: 0.25; animation: obs-halo 2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
 @keyframes obs-halo { 50% { opacity: 0.45; transform: scale(1.25); } }
 /* Banc de tonyines: el banc fa voltes; en caçar es tanca i accelera; pel camí, les tonyines nedant */
-.tdc-tonyines .school { transform-box: view-box; transform-origin: 60px 64px; animation: ab-spin 5s linear infinite; }
-.tdc-tonyines.hunt .school { animation: ab-spin 1.2s linear infinite, tuna-hunt 0.9s ease-in-out; }
+.tdc-tonyines .school { transform-box: view-box; transform-origin: 60px 56px; }
+.tdc-tonyines.hunt .school { animation: tuna-hunt 0.9s ease-in-out; }
 @keyframes tuna-hunt { 30% { scale: 0.6; } }
 .tdb-tuna .tuna-sw { animation: tuna-sw 0.32s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 70% 50%; }
 @keyframes tuna-sw { to { transform: rotate(5deg) translateY(1px); } }
@@ -683,7 +684,8 @@ body.tdb-away .tdb-zone.kelpnet .kp { animation-play-state: paused; }
 @keyframes obs-bob { 50% { transform: translateY(-3px) rotate(-2deg); } }
 .tdb-obs.flash .obs-glow { animation: obs-flash 0.9s ease-out; }
 @keyframes obs-flash { 20% { opacity: 0.7; stroke-width: 70; } }
-.tdc-tonyines .school { transform-origin: 60px 56px; animation-duration: 7s; }
+.tdc-tonyines .tf { animation: tn-wig 0.5s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 30% 50%; } /* (cada una cueja) */
+@keyframes tn-wig { to { transform: rotate(7deg); } }
 .tdc-tonyines .boss { transform-box: view-box; transform-origin: 58px 64px; animation: tn-swim 2.4s ease-in-out infinite; }
 @keyframes tn-swim { 50% { transform: translateY(-3px) rotate(-2deg); } }
 .tdc-tonyines .tail { transform-box: view-box; transform-origin: -44px 0; animation: tn-tail 0.45s ease-in-out infinite alternate; }
@@ -751,3 +753,6 @@ body.tdb-away .tdb-zone.kelpnet .kp { animation-play-state: paused; }
 .tdb-struct-preview .obs-prev-lamp { fill: #fff6d0; stroke: #e8a64a; stroke-width: 2; opacity: 0.85; }
 .tdb-struct-preview .sp-shape { fill: rgba(255, 255, 255, 0.08); stroke: #e6fbff; stroke-width: 3; stroke-dasharray: 12 10; opacity: 0.75; }
 .tdb-struct-preview .sp-shape.line { fill: none; stroke-width: 10; stroke-linecap: round; }
+.tdb-rov-flash { fill: #fff; pointer-events: none; mix-blend-mode: screen; animation: rov-flash 0.38s ease-out forwards; }
+@keyframes rov-flash { 0% { opacity: 0.35; } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .tdb-rov-flash { animation-duration: 0.01s; } }

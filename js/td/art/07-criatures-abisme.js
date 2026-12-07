@@ -378,8 +378,10 @@ Object.assign(TD_ART, {
     return {
       tuna, big,
       svg: `${runeBase(GMH)}<g class="b"><ellipse cx="60" cy="60" rx="50" ry="34" fill="#0a2a4a" opacity="0.35"/>
-        <g class="school">${Array.from({ length: 8 }, (_, i) => { const a = i / 8 * Math.PI * 2, x = 60 + Math.cos(a) * 40, y = 56 + Math.sin(a) * 22, r = a * 180 / Math.PI + 90;
-          return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${r.toFixed(0)})" opacity="0.8">${tuna(0.5)}</g>`; }).join("")}</g>
+        <g class="school">${Array.from({ length: 8 }, (_, i) => { // (07/12) cada tonyina menuda va pel seu compte: la seua òrbita, velocitat i fondària
+          const rx = 32 + (i * 7) % 16, ry = 15 + (i * 5) % 11, cx = 60 + ((i * 3) % 7) - 3, cy = 54 + ((i * 4) % 9) - 4, dur = 4.4 + ((i * 13) % 30) / 10, s = 0.42 + (i % 3) * 0.06;
+          const path = `M${cx - rx} ${cy} a${rx} ${ry} 0 1 0 ${2 * rx} 0 a${rx} ${ry} 0 1 0 ${-2 * rx} 0`;
+          return `<g opacity="${(0.65 + (i % 3) * 0.12).toFixed(2)}"><g class="tf">${tuna(s)}</g><animateMotion dur="${dur.toFixed(1)}s" begin="-${(i * 0.83 % dur).toFixed(2)}s" repeatCount="indefinite" rotate="auto" path="${path}"/></g>`; }).join("")}</g>
         <g class="bub">${[[24, 40], [92, 36], [100, 70], [30, 80]].map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="${1.6 + i % 2}" fill="none" stroke="#bff4ff" stroke-width="1" style="animation-delay:-${i * 0.6}s"/>`).join("")}</g>
         <g class="boss"><g transform="translate(58 64)">${big(0.95)}</g></g>
         ${core(60, 100, GMH, 2.2)}</g>${sparks(GF)}`,
