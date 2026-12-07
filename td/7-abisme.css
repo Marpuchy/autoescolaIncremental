@@ -743,14 +743,14 @@ body.tdb-away .tdb-zone.kelpnet .kp { animation-play-state: paused; }
 @keyframes shark-tail { from { transform: skewY(-10deg); } to { transform: skewY(10deg); } }
 @keyframes shark-pec { to { transform: rotate(-10deg); } }
 /* (07/12) Peix drac negre (id taurobalena): ondula, la llum roja batega, es gira cap on dispara i obri la boca */
-.tdc-taurobalena .drac { transform-box: view-box; transform-origin: 62px 68px; transition: transform 0.25s ease-out; }
+.tdc-taurobalena .drac { transform-box: view-box; transform-origin: 58px 60px; transition: transform 0.25s ease-out; }
 .tdc-taurobalena .b { animation: drac-swim 3.4s ease-in-out infinite alternate; }
 @keyframes drac-swim { to { translate: 0 -3px; } }
 .tdc-taurobalena .redlamp { animation: drac-red 1.8s ease-in-out infinite alternate; }
 @keyframes drac-red { to { opacity: 0.55; } }
-.tdc-taurobalena .jaw { transform-box: fill-box; transform-origin: 90% 0; }
+.tdc-taurobalena .jaw { transform-box: fill-box; transform-origin: 100% 0; }
 .tdc-taurobalena.snap .jaw { animation: drac-jaw 0.35s ease-out; }
-@keyframes drac-jaw { 40% { transform: rotate(-22deg); } }
+@keyframes drac-jaw { 40% { transform: rotate(14deg); } }
 .tdb-redbeam { pointer-events: none; animation: rb-fade 0.32s ease-out forwards; }
 .tdb-redbeam.big { animation-duration: 0.5s; }
 .tdb-redbeam .rb-glow { stroke: #ff2a3a; stroke-width: 9; stroke-linecap: round; opacity: 0.3; }

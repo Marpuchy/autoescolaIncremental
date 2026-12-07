@@ -70,8 +70,9 @@ Detalle de la parte de estudio (tower defense gacha). El resumen y las reglas qu
 - **Peix drac negre (07/12) en lugar del Tauró balena** (mismo id `taurobalena`, para no perder partidas): abisal que pega
   a oscuras (`seesDark`, `darkBonus` 1,4). Rol `dragon` (`tdbDragonShot`): rayo rojo instantáneo desde el foco rojo
   (`.redlamp`) a la más avanzada de las que están a oscuras; se gira hacia ella (`tdbTurnTo`) y abre la mandíbula. Cada 6,
-  `raigroig`: un rayo largo que atraviesa toda la línea (×2). Dibujo de lado y serpenteante: el contorno del cuerpo se
-  genera en ondas y cambia de fase con `<animate>` (nada). Alcance 420. Fosa Nv1: 46 con luz, 65 a oscuras; td-bot 89 %.
+  `raigroig`: un rayo largo que atraviesa toda la línea (×2). Dibujo de lado como en la foto de referencia (Idiacanthus): cuerpo
+  larguísimo y fino en arco (contorno calculado de Béziers con grosor que se afina), cabeza pequeña con la boca abierta; sin
+  animación de nado. Alcance 420. Fosa Nv1: 46 con luz, 65 a oscuras; td-bot 89 %.
   El rol `filter` (`tdbFilter`) queda sin criatura. Elemento 2: ombra.
 - **Preview de estructuras**: al elegir criatura en un hueco se ve dónde pondrá lo suyo (Observatori, Boies, Ecoducte;
   el Contrafoc y la Turbina ya lo tenían) — `.tdb-struct-preview` en `tdbPreview`.

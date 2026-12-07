@@ -170,30 +170,32 @@ Object.assign(TD_ART, {
   // dispara). Cos llarg i negre d'anguila, la mandíbula de baix oberta i sense terra (.jaw), dents d'agulla, el focus roig
   // davall de l'ull (.redlamp, d'on ix el raig), el blau de darrere, una filera de fotòfors al ventre i les aletes al final
   taurobalena: (() => {
-    // el cos serpentejant: una línia central en ona (amplitud 0 al cap, més cap a la cua) i el gruix que s'aprima; la cua
-    // i les aletes de darrere formen part del contorn, així es mouen amb l'ona (SMIL: el contorn canvia de fase)
-    const body = ph => { const top = [], bot = [], c = x => { const u = (x - 38) / 72; return 64 + 13 * Math.pow(Math.max(0, u), 1.3) * Math.sin(u * 5.6 + ph); };
-      for (let x = 36; x <= 110; x += 2) { const u = (x - 36) / 74, h = 10.5 - 7.5 * u, d = (c(x + 1) - c(x - 1)) / 2, n = Math.hypot(1, d), nx = -d / n, ny = 1 / n, y = c(x);
-        const fin = x > 82 && x < 98 ? Math.sin((x - 82) / 16 * Math.PI) * 6 : 0; // aleta dorsal i anal
-        top.push([x - nx * (h + fin), y - ny * (h + fin)]); bot.push([x + nx * (h + fin), y + ny * (h + fin)]); }
-      const ey = c(110), f = v => v.toFixed(1), P = q => q.map(([a, b]) => `${f(a)} ${f(b)}`).join(" L");
-      return `M${P(top)} L111 ${f(ey - 2)} L119 ${f(ey - 10)} L116 ${f(ey)} L119 ${f(ey + 10)} L111 ${f(ey + 2)} L${P(bot.reverse())} Z`; };
-    const phs = [0, 2.1, 4.2, 6.283], vals = phs.map(body).join(";");
-    const layer = (stroke, w, op, fill = "none") => `<path d="${body(0)}" fill="${fill}" stroke="${stroke}" stroke-width="${w}" stroke-linejoin="round" opacity="${op}"><animate attributeName="d" dur="2.4s" repeatCount="indefinite" values="${vals}"/></path>`;
+    // (07/12) com el de la foto (Idiacanthus): de perfil, el cos llarguíssim i prim com una cinta que fa una corba en S
+    // per damunt i la cua que s'aprima fins a un fil; el cap menut, mirant a l'esquerra, amb la boca oberta de bat a bat.
+    // El contorn del cos es calcula d'una línia central (corbes de Bézier) amb el gruix que s'aprima cap a la cua
+    const C = [[[84, 80], [100, 81], [111, 68], [108, 48]], [[108, 48], [105, 26], [86, 14], [64, 16]], [[64, 16], [42, 18], [30, 30], [27, 46]], [[27, 46], [24, 62], [20, 74], [12, 88]]];
+    const bz = ([a, b, c, d], t) => [0, 1].map(k => (1 - t) ** 3 * a[k] + 3 * (1 - t) ** 2 * t * b[k] + 3 * (1 - t) * t * t * c[k] + t ** 3 * d[k]);
+    const pts = C.flatMap((seg, si) => Array.from({ length: 16 }, (_, k) => bz(seg, (k + (si ? 1 : 0)) / 16)));
+    const top = [], bot = [], f = v => v.toFixed(1);
+    pts.forEach((p, i) => { const q = pts[Math.min(pts.length - 1, i + 1)], o = pts[Math.max(0, i - 1)], dx = q[0] - o[0], dy = q[1] - o[1], L = Math.hypot(dx, dy) || 1;
+      const h = 3.8 * (1 - i / pts.length) ** 0.9 + 0.3; top.push([p[0] - dy / L * h, p[1] + dx / L * h]); bot.push([p[0] + dy / L * h, p[1] - dx / L * h]); });
+    const body = `M${top.map(([a, b]) => `${f(a)} ${f(b)}`).join(" L")} L${bot.reverse().map(([a, b]) => `${f(a)} ${f(b)}`).join(" L")} Z`;
+    const fangs = (x0, y0, x1, y1, n, dir) => Array.from({ length: n }, (_, k) => { const t = (k + 0.5) / n, x = x0 + (x1 - x0) * t, y = y0 + (y1 - y0) * t, l = (k % 2 ? 3 : 5) * dir;
+      return `<path d="M${f(x - 0.8)} ${f(y)} L${f(x + 0.2)} ${f(y + l)} L${f(x + 1)} ${f(y)}" fill="none" stroke="#eef4ff" stroke-width="0.8" stroke-linejoin="round"/>`; }).join("");
     return {
-      svg: `${runeBase(TD_RARITIES.llegendari.color)}<g class="b"><g class="drac"><g transform="translate(60 64) scale(0.92) translate(-62 -66)">
-        ${layer("none", 0, 1, "#0d0a16")}${layer("#8a6cff", 5, 0.18)}${layer("#8a6cff", 1.8, 1)}${layer("#fff", 0.6, 0.7)}
-        ${neoOrganic(`<path d="M8 61 C9 51 21 45 33 48 C39 50 43 55 44 60 L44 69 C31 71 19 70 9 66 Z" fill="#100c18" stroke="#8a6cff" stroke-width="1.8"/>`, "#8a6cff")}
-        ${[46, 52, 58, 64].map((x, i) => `<circle cx="${x}" cy="${(72.4 - i * 0.2).toFixed(1)}" r="2.2" fill="#5ff0ff" opacity="0.18"/><circle cx="${x}" cy="${(72.4 - i * 0.2).toFixed(1)}" r="0.9" fill="#bff8ff"/>`).join("")}
-        ${[13, 18, 23, 28, 33].map((x, i) => `<path d="M${x} ${(66.6 + i * 0.5).toFixed(1)} l1.3 ${5 + (i % 2) * 2.5} l1.1 ${-5 - (i % 2) * 2.5}" stroke="#eef4ff" stroke-width="0.9" fill="none" stroke-linejoin="round"/>`).join("")}
-        <g class="jaw"><path d="M10 66 L42 69 L36 83 C27 88 15 86 8 80 C6 76 7 71 10 66 Z" fill="none" stroke="#8a6cff" stroke-width="5" opacity="0.15"/>
-          <path d="M10 66 L42 69 L36 83 C27 88 15 86 8 80 C6 76 7 71 10 66 Z" fill="none" stroke="#b49cff" stroke-width="1.8" stroke-linejoin="round"/>
-          ${[12, 17, 22, 27, 32].map((x, i) => `<path d="M${x} ${(84 - i * 0.6).toFixed(1)} l1.3 ${-5 - (i % 2) * 2.5} l1.1 ${5 + (i % 2) * 2.5}" stroke="#eef4ff" stroke-width="0.9" fill="none" stroke-linejoin="round"/>`).join("")}</g>
-        <circle cx="22" cy="56" r="4.2" fill="#0a0814" stroke="#cfe4ff" stroke-width="1.2"/><circle cx="21.4" cy="56" r="2" fill="#cfe4ff"/><circle cx="20.6" cy="55.2" r="0.7" fill="#fff"/>
-        <circle cx="33" cy="56" r="3.4" fill="#5ff0ff" opacity="0.2"/><circle cx="33" cy="56" r="1.5" fill="#bff8ff"/>
-        <g class="redlamp"><circle cx="26" cy="63.5" r="8" fill="#ff2a3a" opacity="0.22"/><ellipse cx="26" cy="63.5" rx="3.8" ry="2.6" fill="#ff4a5a"/><ellipse cx="25.2" cy="62.9" rx="1.4" ry="0.9" fill="#ffd0d4"/></g>
+      svg: `${runeBase(TD_RARITIES.llegendari.color)}<g class="b"><g class="drac"><g transform="translate(58 60) scale(1) translate(-56 -58)">
+        <path d="${body}" fill="#0d0a16"/><path d="${body}" fill="none" stroke="#8a6cff" stroke-width="3.6" opacity="0.18" stroke-linejoin="round"/>
+        <path d="${body}" fill="none" stroke="#8a6cff" stroke-width="1.3" stroke-linejoin="round"/><path d="${body}" fill="none" stroke="#fff" stroke-width="0.4" opacity="0.6"/>
+        ${pts.filter((_, i) => i % 5 === 2 && i < 40).map(([x, y]) => `<circle cx="${f(x)}" cy="${f(y)}" r="0.7" fill="#bff8ff" opacity="0.8"/>`).join("")}
+        <g transform="translate(38 0)">${neoOrganic(`<path d="M48 75 C42 72 36 71 31 72 L17 65 L19 68.5 L31 76.5 L33 80 L33 82 L47 85 Z" fill="#100c18" stroke="#8a6cff" stroke-width="1.6"/>`, "#8a6cff")}
+        <path d="M18 67 L31 75.5 L33 81 L22 91 Z" fill="#2a0810" opacity="0.85"/>
+        ${fangs(18.5, 67.4, 31, 75.6, 6, 1)}
+        <g class="jaw">${neoOrganic(`<path d="M33 81 L46 84 L47 86 C40 88 30 91 20 95 L19 92 Z" fill="#100c18" stroke="#8a6cff" stroke-width="1.6"/>`, "#8a6cff")}
+          ${fangs(21, 92, 33, 82.5, 6, -1)}</g>
+        <circle cx="36" cy="75" r="2.6" fill="#0a0814" stroke="#cfe4ff" stroke-width="1"/><circle cx="35.6" cy="75" r="1.2" fill="#cfe4ff"/>
+        <g class="redlamp"><circle cx="41" cy="78.5" r="5.5" fill="#ff2a3a" opacity="0.22"/><ellipse cx="41" cy="78.5" rx="2.4" ry="1.7" fill="#ff4a5a"/><ellipse cx="40.5" cy="78.1" rx="0.9" ry="0.6" fill="#ffd0d4"/></g></g>
         </g></g>${core(62, 108, TD_RARITIES.llegendari.color, 1.8)}</g>${sparks(TD_RARITIES.llegendari.color)}`,
-      proj: `<circle r="3" fill="#ff4a5a"/>`, throw: { c: [36, 66] },
+      proj: `<circle r="3" fill="#ff4a5a"/>`, throw: { c: [80, 78] },
     }; })(),
   // Gamba pistola amb la forma de la galera (mantis shrimp), de perfil (mira a l'esquerra; es gira cap a on dispara):
   // el cos llarg i pla de segments verds amb ratlles grogues, la closca curta, el cap amb els ulls en peduncles (cadascun
