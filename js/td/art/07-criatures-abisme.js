@@ -1,4 +1,31 @@
 // ===== ESTUDI: DIBUIXOS · criatures i Matrícules de l'Abisme, art de les zones (un tros de js/td/art/: l'ordre dels <script> importa) =====
+// ---- «Neó orgànic» (rework 07/12, estil de la Cúpula): els dibuixos plens i realistes es tornen com la resta de
+// criatures. Cada forma plena queda fosca i tenyida del seu color, i el contorn passa a ser un tub de neó d'eixe color
+// (halo + tub + nucli blanc, `tube`). Es fa sobre el text del dibuix, així que les classes i formes que animen no canvien.
+// - forma amb color clar: dins fosc tenyit + tub del seu color · forma molt fosca: el tub agafa el color del traç o `fb`
+// - les formes amb classe (.mouth, .jaw…) es tanquen en un <g> amb la classe perquè el tub es moga amb elles
+const neoLum = h => { const n = parseInt(h.slice(1).replace(/^(.)(.)(.)$/, "$1$1$2$2$3$3"), 16); return (0.2126 * (n >> 16) + 0.7152 * (n >> 8 & 255) + 0.0722 * (n & 255)) / 255; };
+function neoOrganic(svg, fb = "#4fd1c5", k = 1, urlCol = null) { // urlCol: el color de les formes amb degradat (url(#…))
+  return svg.replace(/<(path|ellipse|rect|circle)\b([^>]*?)\/>/g, (all, tag, attrs) => {
+    const get = a => (attrs.match(new RegExp(`\\s${a}="([^"]*)"`)) || [])[1];
+    const fill = get("fill"), stroke = get("stroke"), sw = Number(get("stroke-width") || 0);
+    if (!fill || fill === "none" || Number(get("opacity") ?? 1) < 0.4) return all; // (traços i vels, com estaven)
+    const hex = /^#[0-9a-f]{3,6}$/i.test(fill) ? fill : null, L = hex ? neoLum(hex) : 0;
+    if (tag === "circle" && Number(get("r")) < 3) { // taquetes i punts: llumetes plenes (bioluminescència)
+      const c = hex && L > 0.22 ? hex : fb, r = Number(get("r")), at = attrs.replace(/\s(fill|stroke|stroke-width|opacity)="[^"]*"/g, "");
+      return `<circle${at.replace(/\sr="[^"]*"/, ` r="${(r * 2.2).toFixed(1)}"`)} fill="${c}" opacity="0.22"/><circle${at} fill="${c}"/>`; }
+    // el color del neó: el del farciment si és viu; si és fosc o quasi blanc, el del traç si és viu; si no, el del camp
+    const col = !hex && urlCol && /^url/.test(fill) ? urlCol : hex && L > 0.22 && L < 0.8 ? hex : (stroke && /^#/.test(stroke) && neoLum(stroke) > 0.22 && neoLum(stroke) < 0.8 ? stroke : fb);
+    const cls = get("class"), base = attrs.replace(/\s(fill|stroke|stroke-width|class|fill-opacity|opacity)="[^"]*"/g, "");
+    const big = sw >= 1.6, w = big ? Math.max(1.8, sw * k) : Math.max(0.9, (sw || 1.2) * 0.85 * k);
+    const shape = `<${tag}${base} fill="#060c12"/><${tag}${base} fill="${col}" fill-opacity="${L >= 0.8 ? 0.1 : 0.2}"/>`;
+    // les siluetes grans, amb el tub sencer (halo + color + nucli); les peces menudes, només el traç de color
+    const line = big && tag === "path" ? tube(get("d"), col, w)
+      : big ? `<${tag}${base} fill="none" stroke="${col}" stroke-width="${(w * 2.6).toFixed(1)}" opacity="0.18"/><${tag}${base} fill="none" stroke="${col}" stroke-width="${w.toFixed(1)}"/><${tag}${base} fill="none" stroke="#fff" stroke-width="${Math.max(0.5, w * 0.32).toFixed(1)}" opacity="0.85"/>`
+      : `<${tag}${base} fill="none" stroke="${col}" stroke-width="${w.toFixed(1)}" stroke-linejoin="round"/>`;
+    return cls ? `<g class="${cls}">${shape}${line}</g>` : shape + line;
+  });
+}
 // ---- Cúpula de kelp (Forestal a l'Abisme): Gestió de monts. Formigó i corall, kelp i la falç, la Gran Barrera
 const tetra = (x, y, s = 1, rot = 0, c = "#a8b0b8") => `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s})">
   <path d="M0 0 L0 -15 M0 0 L-13 8 M0 0 L13 8" stroke="#3a4250" stroke-width="11" stroke-linecap="round"/><path d="M0 0 L0 -15 M0 0 L-13 8 M0 0 L13 8" stroke="${c}" stroke-width="8" stroke-linecap="round"/>
@@ -62,13 +89,13 @@ const ctdRosette = (s = 1) => `<g transform="scale(${s})"><rect x="-13" y="-18" 
   ${[-9, -3, 3, 9].map(x => `<rect x="${x - 2.4}" y="-14" width="4.8" height="26" rx="2" fill="#d8dee8" stroke="#6b7480" stroke-width="0.8"/><rect x="${x - 2.4}" y="-14" width="4.8" height="4" fill="#4aa8ff"/>`).join("")}
   <rect x="-4" y="6" width="8" height="12" rx="2" fill="#f2c200" stroke="#8a6a00" stroke-width="1"/><path d="M0 -18 V-24" stroke="#9aa4b4" stroke-width="2"/></g>`;
 // el ROV, de perfil mirant a la dreta (el gir el fa el moviment): bastidor groc, flotador, focus, propulsors i el braç de pinça
-const ROV = `<g class="rov-body"><rect x="-26" y="-22" width="52" height="14" rx="3" fill="#ffd23f" stroke="#8a6a00" stroke-width="1.6"/>
+const ROV = neoOrganic(`<g class="rov-body"><rect x="-26" y="-22" width="52" height="14" rx="3" fill="#ffd23f" stroke="#8a6a00" stroke-width="1.6"/>
   <rect x="-24" y="-8" width="48" height="22" rx="2" fill="#2b313b" stroke="#ffd23f" stroke-width="2.4"/><path d="M-24 3 H24 M-8 -8 V14 M8 -8 V14" stroke="#ffd23f" stroke-width="1.4"/>
   <g class="rov-prop"><ellipse cx="-30" cy="2" rx="4" ry="8" fill="#4b5361" stroke="#9aa4b4" stroke-width="1.2"/><path d="M-30 -6 V10" stroke="#bfe8ff" stroke-width="1.4"/></g>
   <circle cx="18" cy="-2" r="5" fill="#0a1220" stroke="#9aa4b4" stroke-width="1.4"/><circle cx="18" cy="-2" r="2.2" fill="#7fe8ff"/>
   <g class="rov-lamp"><path d="M26 -16 L80 -30 L80 0 Z" fill="#fff6c0" opacity="0.12"/><rect x="22" y="-19" width="6" height="6" rx="1.4" fill="#fff6c0" stroke="#8a6a00" stroke-width="1"/></g>
   <g class="rov-claw">${tube("M10 14 L22 22 L32 18", "#9aa4b4", 2.6)}<g class="rov-jaw"><path d="M32 18 l8 -5 M32 18 l8 5" stroke="#d8dee8" stroke-width="2.6" stroke-linecap="round"/></g></g>
-  <path d="M-10 -22 C-14 -40 -30 -44 -40 -40" stroke="#f2c200" stroke-width="2" fill="none" class="rov-tether"/></g>`;
+  <path d="M-10 -22 C-14 -40 -30 -44 -40 -40" stroke="#f2c200" stroke-width="2" fill="none" class="rov-tether"/></g>`, TD_GLOW.pin);
 Object.assign(TD_ART, {
   // Disc de Secchi: el carret amb la corda graduada (marques cada metre) i el disc penjant; el disc és el que tira
   secchi: {
@@ -93,9 +120,9 @@ Object.assign(TD_ART, {
   },
   // ROV Nereida: la gàbia (TMS) on descansa, el cable que el lliga a la superfície i el ROV, que ix a córrer pel camí
   rov: {
-    svg: `${runeBase(TD_RARITIES.mitic.color)}<g class="b"><path d="M24 106 V62 H96 V106" fill="#1a1e26" stroke="#9aa4b4" stroke-width="3"/>
+    svg: `${runeBase(TD_RARITIES.mitic.color)}<g class="b">${neoOrganic(`<path d="M24 106 V62 H96 V106" fill="#1a1e26" stroke="#9aa4b4" stroke-width="3"/>
       ${[40, 56, 72, 88].map(x => `<path d="M${x} 62 V106" stroke="#4b5361" stroke-width="2"/>`).join("")}<path d="M20 62 H100" stroke="#ffd23f" stroke-width="4" stroke-linecap="round"/>
-      ${tube("M60 62 V40 C60 24 40 20 30 12", "#f2c200", 2.6)}<rect x="52" y="48" width="16" height="8" rx="2" fill="#3a4250" stroke="#9aa4b4" stroke-width="1"/>
+      ${tube("M60 62 V40 C60 24 40 20 30 12", "#f2c200", 2.6)}<rect x="52" y="48" width="16" height="8" rx="2" fill="#3a4250" stroke="#9aa4b4" stroke-width="1"/>`, TD_GLOW.pin)}
       ${core(60, 52, TD_RARITIES.mitic.color, 2)}</g>
       <g class="walk"><g transform="translate(60 92) scale(0.9)">${ROV}</g></g>${sparks(TD_RARITIES.mitic.color)}`,
     proj: ctdRosette(0.6),
@@ -119,7 +146,7 @@ Object.assign(TD_ART, {
     svg: `${runeBase(TD_RARITIES.epic.color)}<g class="b"><path d="M18 106 C20 90 36 82 60 82 C84 82 100 90 102 106 Z" fill="#4a3a36" stroke="#7a5a50" stroke-width="2"/>
       <ellipse cx="60" cy="98" rx="20" ry="7" fill="#1a1210"/><path d="M30 92 q6 -8 14 -4 M78 90 q8 -6 14 0" stroke="#7a5a50" stroke-width="2" fill="none"/></g>
       <g class="walk"><g transform="translate(60 88)"><g class="esc-fish">
-        <path d="M-34 4 C-30 -10 -12 -16 6 -14 C22 -12 32 -6 34 2 C24 8 6 12 -10 12 C-22 12 -30 10 -34 4 Z" fill="#c0603a" stroke="#6a2a1a" stroke-width="2"/>${tube("M-34 4 C-30 -10 -12 -16 6 -14 C22 -12 32 -6 34 2 C24 8 6 12 -10 12 C-22 12 -30 10 -34 4 Z", TD_RARITIES.epic.color, 2.4)}
+        <path d="M-34 4 C-30 -10 -12 -16 6 -14 C22 -12 32 -6 34 2 C24 8 6 12 -10 12 C-22 12 -30 10 -34 4 Z" fill="#c0603a" stroke="#6a2a1a" stroke-width="2"/>
         ${[[-20, 0, 4.5], [-4, -6, 3.5], [12, -2, 5], [24, 0, 3], [-8, 6, 3]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#7a3a2a" opacity="0.6"/>`).join("")}
         <path d="M34 2 L46 -6 L44 12 Z" fill="#c0603a" stroke="#6a2a1a" stroke-width="1.6"/><path d="M-34 4 q-6 -2 -8 3 q5 2 8 0" fill="#e08a5a"/>
         <circle cx="-26" cy="-4" r="3.6" fill="#ffd27a" stroke="#3a1a0a" stroke-width="1.2"/><circle cx="-26" cy="-4" r="1.5" fill="#1a0a06"/>
@@ -132,11 +159,11 @@ Object.assign(TD_ART, {
   // mandíbula que baixa per a obrir-la de bat a bat, les escletxes de les brànquies, les crestes del costat, el tauler de
   // taques i ratlles pàl·lides, la cua alta i una rèmora davall
   taurobalena: {
-    svg: `${runeBase(TD_RARITIES.llegendari.color)}<g class="b"><g class="shark"><g transform="translate(62 72) scale(1.3) translate(-62 -72)">
+    svg: `${runeBase(TD_RARITIES.llegendari.color)}<g class="b">${neoOrganic(`<g class="shark"><g transform="translate(62 72) scale(1.3) translate(-62 -72)">
       <g class="tail"><path d="M98 61 C106 51 112 41 118 33 C116 49 112 59 108 66 C112 72 114 80 116 88 C108 82 102 76 99 70 Z" fill="#2e4c6a" stroke="#14283a" stroke-width="1.6"/></g>
       <path d="M58 51 C62 43 66 37 72 33 C73 41 74 47 76 52 Z" fill="#2e4c6a" stroke="#14283a" stroke-width="1.6"/>
       <path d="M86 57 L91 50 L93 59 Z" fill="#2e4c6a" stroke="#14283a" stroke-width="1.2"/>
-      <path d="M8 64 C10 57 20 53 34 52 C56 49 80 53 98 61 L100 66 L100 70 C90 80 70 88 50 90 C32 91 18 88 12 82 C9 79 7 76 7 72 Z" fill="#3a5a7a" stroke="#14283a" stroke-width="2"/>${tube("M8 64 C10 57 20 53 34 52 C56 49 80 53 98 61 L100 66 L100 70 C90 80 70 88 50 90 C32 91 18 88 12 82 C9 79 7 76 7 72 Z", TD_RARITIES.llegendari.color, 2.2)}
+      <path d="M8 64 C10 57 20 53 34 52 C56 49 80 53 98 61 L100 66 L100 70 C90 80 70 88 50 90 C32 91 18 88 12 82 C9 79 7 76 7 72 Z" fill="#3a5a7a" stroke="#14283a" stroke-width="2"/>
       <path d="M12 80 C24 87 42 90 58 89 C76 88 90 80 100 70 C92 84 74 93 54 94 C34 95 20 91 12 82 Z" fill="#e6edf4" stroke="#14283a" stroke-width="1.2"/>
       <path d="M32 60 C56 56 80 60 98 64 M32 70 C56 70 80 69 99 67" stroke="#5f84a8" stroke-width="1.6" fill="none"/>
       ${[46, 56, 66, 76, 86].map(x => `<path d="M${x} 55 Q${x + 2} 70 ${x} ${86 - (x - 46) * 0.2}" stroke="#c8d8e8" stroke-width="1" fill="none" opacity="0.5"/>`).join("")}
@@ -147,7 +174,7 @@ Object.assign(TD_ART, {
       <circle cx="21" cy="62" r="1.9" fill="#0a1220"/><circle cx="20.5" cy="61.5" r="0.6" fill="#fff"/>
       <path class="mouth" d="M6 66 C13 66 21 67 28 69 C21 71 13 72 6 72 Z" fill="#0a1220"/>
       <g class="jaw"><path d="M6 72 C13 72 21 71 28 69 L30 77 C22 81 14 81 9 79 C7 77 6 74 6 72 Z" fill="#e6edf4" stroke="#14283a" stroke-width="1.2"/></g>
-      <path d="M6 66 C13 66 21 67 28 69" stroke="#c8d8e8" stroke-width="1.4" fill="none"/></g></g>
+      <path d="M6 66 C13 66 21 67 28 69" stroke="#c8d8e8" stroke-width="1.4" fill="none"/></g></g>`, TD_GLOW.fau)}
       ${core(62, 112, TD_RARITIES.llegendari.color, 1.8)}</g>${sparks(TD_RARITIES.llegendari.color)}`,
     proj: `<circle r="3" fill="#e6fff4"/>`,
   },
@@ -156,7 +183,7 @@ Object.assign(TD_ART, {
   // pel seu compte), les antenes taronja amb les paletes blaves, les potes taronja i el ventall blau i taronja de la cua.
   // I la pinça blava enorme davall del cap, amb el dit de dalt (.snap) armat que es tanca de colp per a disparar
   gambapistola: {
-    svg: `${runeBase(TD_RARITIES.mitic.color)}<g class="b"><g class="shrimp"><g transform="translate(76 72) scale(0.78) translate(-60 -72)">
+    svg: `${runeBase(TD_RARITIES.mitic.color)}<g class="b">${neoOrganic(`<g class="shrimp"><g transform="translate(76 72) scale(0.78) translate(-60 -72)">
       ${(() => { // l'abdomen corbat cap avall (com una gamba): els segments en arc al voltant de (50, 108)
         const C = [50, 108], R = 40, seg = (a, i) => { const r = a * Math.PI / 180, x = C[0] + R * Math.cos(r), y = C[1] + R * Math.sin(r);
           return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(a + 90).toFixed(1)})"><path d="M-4.4 -9.6 C-1 -11 3 -11 4.6 -9 L4.6 8.6 C2.4 10.4 -2 10.4 -4.4 9 Z" fill="${i % 2 ? "#3cc46a" : "#4fd88a"}" stroke="#145a2a" stroke-width="1.2"/><path d="M-2.6 -6.6 h5.4" stroke="#ffe27a" stroke-width="1.3"/><circle cx="0" cy="1" r="1.1" fill="#145a2a" opacity="0.7"/><path d="M0 9.6 q-1.6 4 0 7" stroke="#ff8a3a" stroke-width="1.5" fill="none" stroke-linecap="round"/></g>`; };
@@ -184,7 +211,7 @@ Object.assign(TD_ART, {
           <path d="M25 69 C19 66 12 66 7 70" stroke="#9ad0ff" stroke-width="1.8" fill="none" stroke-linecap="round" opacity="0.8"/>
           ${[[18, 72, 1.4], [13, 71, 1.1], [22, 75, 1]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#9ad0ff" opacity="0.75"/>`).join("")}
           <path d="M-1 76 l1.4 -2.2" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/><circle cx="28" cy="75" r="2.4" fill="#4aa8ff" stroke="#0a2a5a" stroke-width="0.8"/><circle cx="28" cy="75" r="0.9" fill="#0a2a5a"/></g>
-        <ellipse class="jet" cx="2" cy="79" rx="3" ry="3" fill="#e6fbff" opacity="0"/></g></g></g></g>
+        <ellipse class="jet" cx="2" cy="79" rx="3" ry="3" fill="#e6fbff" opacity="0"/></g></g></g></g>`, TD_GLOW.fau, 1, "#4aa8ff")}
       ${core(76, 72, TD_RARITIES.mitic.color, 1.5)}</g>${sparks(TD_RARITIES.mitic.color)}`,
     proj: `<circle r="7" fill="#bff4ff" fill-opacity="0.2" stroke="#e6fbff" stroke-width="2"/><circle cx="-2" cy="-2" r="2" fill="#fff"/><path d="M6 0 h10 M6 -4 h7 M6 4 h7" stroke="#e6fbff" stroke-width="1.4" opacity="0.7"/>`, throw: { c: [2, 80] },
   },
@@ -328,7 +355,7 @@ Object.assign(TD_ART, {
     const big = (s = 1) => `<g transform="scale(${s})">
       <g class="tail"><path d="M-44 0 C-50 -8 -54 -15 -62 -24 C-56 -12 -55 -6 -55 0 C-55 6 -56 12 -62 24 C-54 15 -50 8 -44 0 Z" fill="#12305a" stroke="#0a1a30" stroke-width="1"/></g>
       <path d="M-44 0 L-40 -4 L-40 4 Z" fill="#12305a"/>
-      <path d="M44 0 C40 -10 28 -16 10 -17 C-10 -18 -28 -12 -36 -4 L-44 0 L-36 4 C-28 12 -10 18 10 17 C28 16 40 10 44 0 Z" fill="#dfe6ee" stroke="#1a2a44" stroke-width="1.2"/>${tube("M44 0 C40 -10 28 -16 10 -17 C-10 -18 -28 -12 -36 -4 L-44 0 L-36 4 C-28 12 -10 18 10 17 C28 16 40 10 44 0 Z", GMH, 2.2)}
+      <path d="M44 0 C40 -10 28 -16 10 -17 C-10 -18 -28 -12 -36 -4 L-44 0 L-36 4 C-28 12 -10 18 10 17 C28 16 40 10 44 0 Z" fill="#dfe6ee" stroke="#1a2a44" stroke-width="1.2"/>
       <path d="M44 0 C40 -10 28 -16 10 -17 C-10 -18 -28 -12 -36 -4 L-44 0 C-26 -5 -6 -7 14 -6 C28 -5 38 -3 44 0 Z" fill="#12305a"/>
       <path d="M40 -2 C26 -5 4 -6 -20 -4 C-6 -2 18 -1 40 -2 Z" fill="#3a7ac0" opacity="0.7"/>
       <path d="M30 6 C14 10 -6 10 -26 6" stroke="#b8c6d6" stroke-width="1" fill="none"/><path d="M26 10 C12 13 -4 13 -20 10" stroke="#b8c6d6" stroke-width="0.8" fill="none"/>
@@ -385,3 +412,17 @@ const TD_ROLL_ART = {
     document.body.insertAdjacentHTML("afterbegin", `<svg id="td-art-defs" width="0" height="0" style="position:absolute" aria-hidden="true"><defs>${Object.values(defs).join("")}</defs></svg>`); };
   if (document.body) put(); else document.addEventListener("DOMContentLoaded", put);
 })();
+
+// Rework 07/12: totes les criatures de la Cúpula (sala d'Alba a l'Abisme) en «neó orgànic», com la resta del joc. El
+// cercle de runes, el nucli i les espurnes es queden igual; el tir (proj) també passa, perquè siga la mateixa peça del
+// cos. El Tauró balena, la Gamba pistola i el ROV ja ho porten al dibuix (la prova): d'eixos, només el tir.
+{
+  const keep = /<g class="(?:rune|core|sparks)">[\s\S]*?<\/g>/g, done = new Set(["taurobalena", "gambapistola", "rov"]);
+  const neo = (svg, c) => { const kept = []; return neoOrganic(svg.replace(keep, m => `@@${kept.push(m) - 1}@@`), c).replace(/@@(\d+)@@/g, (_, i) => kept[i]); };
+  for (const [id, d] of Object.entries(TD_DEFENDERS)) {
+    const A = TD_ART[id]; if (d.mode !== "abf" || !A) continue;
+    const c = TD_GLOW[d.subj] || TD_GLOW.fau;
+    if (!done.has(id) && typeof A.svg === "string") A.svg = neo(A.svg, c);
+    for (const k of ["proj", "projR"]) if (typeof A[k] === "string") A[k] = neo(A[k], c);
+  }
+}

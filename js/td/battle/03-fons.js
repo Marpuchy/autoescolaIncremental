@@ -156,15 +156,17 @@ function tdbCableBackground(world) {
 // els raigs de llum que baixen de la superfície a la Cúpula (x de dalt, en la vista): on cauen al camí, no hi ha foscor
 const TD_REEF_RAYS = [200, 620, 1080, 1460];
 const tdbInRay = (sx, sy) => TD_REEF_RAYS.some(x => { const k = (sy + 200) / 1300; return Math.abs(sx - (x + k * 140)) <= 60 + k * 60; });
+// (rework 07/12) aigua fonda i fosca com la resta de mons, i el camí d'arena fosca amb la vora de llum turquesa: el neó
+// de les criatures de la Cúpula hi resalta. Mateixes tirades de rnd(): res no canvia de lloc.
 function tdbReefBackground(world) {
   const { lines, rnd, spots, f } = tdbSeaKit(world, 301);
-  const sand = Array.from({ length: 36 }, () => `<ellipse cx="${f(-600 + rnd() * 2800)}" cy="${f(-400 + rnd() * 1700)}" rx="${f(70 + rnd() * 150)}" ry="${f(24 + rnd() * 50)}" fill="${rnd() < 0.5 ? "#173a3a" : "#21484a"}" opacity="0.8"/>`).join("");
+  const sand = Array.from({ length: 36 }, () => `<ellipse cx="${f(-600 + rnd() * 2800)}" cy="${f(-400 + rnd() * 1700)}" rx="${f(70 + rnd() * 150)}" ry="${f(24 + rnd() * 50)}" fill="${rnd() < 0.5 ? "#0a2022" : "#0e282a"}" opacity="0.8"/>`).join("");
   const blade = (x, y, h, c, j) => `<path class="tdb-kelp" style="animation-delay:${(-rnd() * 6).toFixed(1)}s; transform-origin:${f(x)}px ${f(y)}px" d="M${f(x)} ${f(y)} q${f(-8 + j * 5)} ${f(-h / 2)} ${f(-4 + j * 4)} ${f(-h)}" stroke="${c}" stroke-width="7" stroke-linecap="round" fill="none"/>`;
   // praderies de posidònia (mates de fulles llargues)
-  const meadows = spots(14, 45).map(([x, y]) => `<ellipse cx="${f(x)}" cy="${f(y + 6)}" rx="58" ry="20" fill="#0a2222" opacity="0.6"/>` + Array.from({ length: 7 }, (_, j) => blade(x - 36 + j * 12, y + 8, 46 + rnd() * 40, ["#3f8a4a", "#4fa35a", "#2f7040"][j % 3], (j % 3) - 1)).join("")).join("");
+  const meadows = spots(14, 45).map(([x, y]) => `<ellipse cx="${f(x)}" cy="${f(y + 6)}" rx="58" ry="20" fill="#030c0c" opacity="0.6"/>` + Array.from({ length: 7 }, (_, j) => blade(x - 36 + j * 12, y + 8, 46 + rnd() * 40, ["#2a6a48", "#34805a", "#20563c"][j % 3], (j % 3) - 1)).join("")).join("");
   // corals ramificats i roques amb estrelles de mar
   const reef = spots(14, 40).map(([x, y], n) => n % 3 === 2
-    ? `<g transform="translate(${f(x)} ${f(y)})"><ellipse cx="8" cy="12" rx="56" ry="34" fill="#000" opacity="0.3"/><path d="M-52 8 Q-44 -30 -4 -32 Q44 -34 52 4 Q44 34 0 36 Q-44 34 -52 8 Z" fill="#2c3e3a" stroke="#3e5650" stroke-width="2"/>
+    ? `<g transform="translate(${f(x)} ${f(y)})"><ellipse cx="8" cy="12" rx="56" ry="34" fill="#000" opacity="0.3"/><path d="M-52 8 Q-44 -30 -4 -32 Q44 -34 52 4 Q44 34 0 36 Q-44 34 -52 8 Z" fill="#101c1a" stroke="#2a5a52" stroke-width="2"/>
       <path transform="translate(${f(-18 + rnd() * 30)} ${f(-8 + rnd() * 10)}) rotate(${f(rnd() * 70)})" d="M0 -14 L4 -4 L14 -4 L6 3 L9 13 L0 7 L-9 13 L-6 3 L-14 -4 L-4 -4 Z" fill="#ff8a5a" stroke="#c8582a" stroke-width="1.4"/></g>`
     : (() => { const c = ["#ff7a8a", "#ffa24a", "#c58cff"][n % 3]; let d = "";
         for (let k = 0; k < 6; k++) { const a = -Math.PI / 2 + (k - 2.5) * 0.42, L = 34 + rnd() * 18, x1 = Math.cos(a) * L, y1 = Math.sin(a) * L;
@@ -175,17 +177,17 @@ function tdbReefBackground(world) {
       <path transform="translate(${f(x)} ${f(y)})" d="M-30 -4 Q0 -14 30 -2" stroke="url(#tdb-sheen)" stroke-width="4" fill="none" opacity="0.6"/>`).join("");
   // un banc de peixos que travessa el fons
   const fish = `<g class="tdb-school">${Array.from({ length: 14 }, (_, i) => { const x = (i % 5) * 34 + rnd() * 14, y = Math.floor(i / 5) * 26 + rnd() * 10;
-    return `<path transform="translate(${f(x)} ${f(y)})" d="M8 0 Q20 -8 32 0 Q20 8 8 0 Z M8 0 l-8 -6 v12 Z" fill="#cfe8e0" opacity="0.55"/>`; }).join("")}</g>`;
+    return `<path transform="translate(${f(x)} ${f(y)})" d="M8 0 Q20 -8 32 0 Q20 8 8 0 Z M8 0 l-8 -6 v12 Z" fill="#9ff0e0" opacity="0.45"/>`; }).join("")}</g>`;
   const rays = TD_REEF_RAYS.map((x, i) => `<path class="tdb-ray" style="animation-delay:${-i * 2}s" d="M${x - 60} -200 L${x + 60} -200 L${x + 260} 1100 L${x + 20} 1100 Z" fill="#e8ffd8" opacity="0.06"/>`).join("");
   const bubbles = Array.from({ length: 22 }, () => `<circle class="tdb-bubble" style="animation-delay:${(-rnd() * 9).toFixed(1)}s; animation-duration:${(7 + rnd() * 6).toFixed(1)}s" cx="${f(-300 + rnd() * 2200)}" cy="${f(700 + rnd() * 500)}" r="${(2 + rnd() * 4).toFixed(1)}" fill="none" stroke="#e6fff4" stroke-width="1.4" opacity="0.5"/>`).join("");
   const [cx, cy] = world.crystal;
-  return `<rect x="-1600" y="-900" width="4800" height="2700" fill="#0c2a2c"/>
+  return `<rect x="-1600" y="-900" width="4800" height="2700" fill="#05181a"/>
     <radialGradient id="tdb-vig" gradientUnits="userSpaceOnUse" cx="800" cy="450" r="1150"><stop offset="0.45" stop-color="#000" stop-opacity="0"/><stop offset="0.9" stop-color="#021010" stop-opacity="0.6"/></radialGradient>
     <radialGradient id="tdb-pearl" gradientUnits="userSpaceOnUse" cx="${cx}" cy="${cy}" r="320"><stop offset="0" stop-color="#9be36a" stop-opacity="0.22"/><stop offset="1" stop-color="#9be36a" stop-opacity="0"/></radialGradient>
     <linearGradient id="tdb-sheen" x1="0" x2="1"><stop offset="0" stop-color="#4ad8ff"/><stop offset="0.5" stop-color="#c89aff"/><stop offset="1" stop-color="#7fd49c"/></linearGradient>
     ${sand}${oil}${meadows}${reef}<circle cx="${cx}" cy="${cy}" r="320" fill="url(#tdb-pearl)"/>
-    ${lines(104, 'stroke="#000" opacity="0.3" transform="translate(8 18)"')}${lines(92, 'stroke="#8a7a52"')}${lines(80, 'stroke="#c8b480"')}
-    ${lines(50, 'stroke="#d8c896" opacity="0.7"')}${lines(4, 'stroke="#ffffff" stroke-dasharray="14 26" opacity="0.45" class="tdb-flow"')}
+    ${lines(104, 'stroke="#000" opacity="0.35" transform="translate(8 18)"')}${lines(96, 'stroke="#4fd1c5" opacity="0.18"')}${lines(88, 'stroke="#4fd1c5" opacity="0.55"')}${lines(84, 'stroke="#0c2626"')}
+    ${lines(60, 'stroke="#123432" opacity="0.9"')}${lines(4, 'stroke="#9ff0e0" stroke-dasharray="14 26" opacity="0.55" class="tdb-flow"')}
     ${fish}${rays}${bubbles}<rect x="-1600" y="-900" width="4800" height="2700" fill="url(#tdb-vig)" pointer-events="none"/>`;
 }
 // Corrents de l'Abisme: fletxes (›) dins de l'aigua del camí, cap avant (a favor) o cap enrere (en contra), que es mouen

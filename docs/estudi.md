@@ -26,6 +26,13 @@ Detalle de la parte de estudio (tower defense gacha). El resumen y las reglas qu
 - **Elementos** (`TD_ELEMENTS`, `d.el` por criatura en `TD_DEFENDER_ELEMENT`): físic, elèctric, foc, natura, arcà, buit (∅: las matemáticas y el Compilador), aigua (💧, acto 2: Estrella de mar graf, Banc de peixos; Interferència y Cable trencat son débiles a ella, Bossa y Taca d'oli fuertes), y llum/ombra (siempre con ventaja; la Ombra la tiene el Leviatan del límit (acto 2, mitad de daño en la ficha)). Cada distracción es débil a uno (×2) y fuerte contra otro (×0,3) (`TD_ENEMY_ELEMENTS`, `tdElemMult`); el número de daño sale del color del elemento (grande si es débil, pequeño si resiste). `tdbDamage(e, n, src)`: src es la criatura (o el elemento; null = daño puro, p. ej. la pesca). Se ve en el bestiario, el grimorio, el equipo y al elegir criatura en combate (`tdElemTag`, `tdElemDot`). En el grimorio solo el elemento, no contra qué.
 - **Aparador del grimorio** (siempre, para cada criatura nueva o cambiada): la demostración del libro ES el combate real (`tddemo.html?d=<id>` en un iframe, `js/td/demo.js`: mismo código, mismas animaciones, no guarda nada). Solo cambian las condiciones, favorables para lucir el arma: escenario por criatura o rol en `TD_DEMO_SCENES` (camino, vista acercada, dónde va, amigas al lado —`allies`—, qué distracciones pasan y agrupadas cómo). La demo empieza con todo cargado a la mitad (especial, tic doble, pilas, carga) y luego va al ritmo real; **antes de publicar, comprobar que sale** (`python tools/td-demo-check.py`).
 
+- **Cúpula (abf) en «neó orgànic» (07/12)**: las 19 criaturas de la Cúpula pasan por `neoOrganic(svg, colorDelCamp)`
+  (07-criatures-abisme.js) al cargar: cada forma rellena queda oscura y teñida de su color y el contorno es un tubo de
+  neón (`tube`); puntos pequeños → lucecitas; formas con clase → `<g class>` para que el tubo se mueva con ellas. Runas,
+  núcleo y chispas no se tocan; el tiro (`proj`) también pasa. Una criatura nueva de la Cúpula lo recibe sola: dibujarla
+  como siempre (con relleno y trazo) y comprobar cómo queda. El fondo de los mundos de la Cúpula (`tdbReefBackground`) es
+  agua honda oscura y el camino, arena oscura con borde turquesa.
+
 ## Salas: detalles de interfaz
 
 - Al recargar (F5) se vuelve a donde se estaba (DGT, carretera, sala de Informàtica o de Forestal): `setPlace`/`getPlace` en `sessionStorage` (`estudi-lloc`, `js/room.js`) y `restorePlace` en `main.js`; la autoescola del otro no se reabre sola.
