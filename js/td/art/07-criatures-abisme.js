@@ -183,6 +183,7 @@ Object.assign(TD_ART, {
     const cr = (a, b, c, d, t) => [0, 1].map(k => 0.5 * (2 * b[k] + (c[k] - a[k]) * t + (2 * a[k] - 5 * b[k] + 4 * c[k] - d[k]) * t * t + (3 * b[k] - a[k] - 3 * c[k] + d[k]) * t ** 3));
     const angMix = (a, b, k) => a + ((((b - a) % 360) + 540) % 360 - 180) * k;
     const pose = (time, phi) => {
+      phi = Math.max(-25, Math.min(55, ((phi % 360) + 540) % 360 - 180)); // (el cap sempre cap a dins de l'espiral: no ix del dibuix ni es posa cap per avall)
       const arc = Array.from({ length: 49 }, (_, i) => { const t = i / 48, a = (-140 + 620 * t) * R, rr = 52 * (1 - 0.7 * t) + 3.5 * (0.4 + 0.6 * t) * Math.min(1, t * 6) * Math.sin(t * 16 * Math.PI - time * 2.6);
         return [62 + rr * Math.cos(a), 62 + rr * Math.sin(a)]; });
       const P = arc[0], th0 = 130, th1 = angMix(th0, phi, 0.5), u = d => [Math.cos(d * R), Math.sin(d * R)];
@@ -198,7 +199,7 @@ Object.assign(TD_ART, {
       const fins = [1, -1].map(k => { const bx = fp[0] + nx * fh * k, by = fp[1] + ny * fh * k;
         return `M${f(bx - tx * 2.5)} ${f(by - ty * 2.5)} Q${f(bx + nx * 7.5 * k + tx)} ${f(by + ny * 7.5 * k + ty)} ${f(bx + nx * 5.5 * k + tx * 7)} ${f(by + ny * 5.5 * k + ty * 7)} L${f(bx + tx * 3)} ${f(by + ty * 3)} Z`; }).join(" ");
       return { body: `M${top.map(([x, y]) => `${f(x)} ${f(y)}`).join(" L")} L${bot.reverse().map(([x, y]) => `${f(x)} ${f(y)}`).join(" L")} Z`, fins,
-        head: `translate(${f(n0[0])} ${f(n0[1])}) rotate(${f(phi)}) scale(-0.8 0.8) translate(-49 -79)` };
+        head: `translate(${f(n0[0])} ${f(n0[1])}) rotate(${f(phi)}) scale(-0.8 ${Math.cos(phi * R) < 0 ? -0.8 : 0.8}) translate(-49 -79)` }; // (si mira cap a l'altre costat, es gira de panxa perquè no quede cap per avall)
     };
     const P0 = pose(0, 28);
     const fangs = (x0, y0, x1, y1, n, dir) => Array.from({ length: n }, (_, k) => { const t = (k + 0.5) / n, x = x0 + (x1 - x0) * t, y = y0 + (y1 - y0) * t, l = (k % 2 ? 3 : 5) * dir;
