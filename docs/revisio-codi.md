@@ -26,7 +26,14 @@ al cristal y muerte de jefe, sin retroceso). Medidas después (mismas pruebas):
 La separación en trozos (punto 12) se comprobó con capturas píxel a píxel antes/después (8 pantallas × 2 anchos: iguales)
 y `tools/td-demo-check.py`. Los números de línea de este documento son de antes de separar: `battle.js` es ahora
 `js/td/battle/01…08`, `art.js` es `js/td/art/01…07` y `td.css` es `td/1…7`.
-Pendiente: P3 13–19. Aparte (ya pasaba antes): `node tools/bot.js` falla con «Cannot access 'tdRoom' before
+P3 (07/12, tarde): 13 hecho (62 reglas CSS y `tdLoanFor` fuera, −7,5 KB; se conservan las clases que se forman con
+`+` o `${}`); 15 hecho (contorno de tubo en las 6 criaturas pintadas); 16 hecho (arena con profundidad y luz, portal
+sobre roca); 17 hecho solo para la habitación (+43 %; la DGT es de la autoescola, aparcada); 18 hecho (−345 KB al abrir);
+14 hecho para `tdbSpecial` (tabla de 30 habilidades, probadas las 40 criaturas con especial); `tdbFire0`, `tdbHit` y
+`tdbEnemyAbility` no son una cadena de casos (comparten variables y siguen después de cada bloque): partirlos sería
+reescribirlos a mano, con riesgo y sin nada que note el jugador, así que se quedan. 19, en la parte que pesaba: el
+portal de la sala mostraba el combate con un `<use>` vivo y la sala con un mundo en marcha gastaba 912 ms de CPU por
+segundo (×4); ahora 566 (sin combate, 400). Aparte (ya pasaba antes): `node tools/bot.js` falla con «Cannot access 'tdRoom' before
 initialization» al juntar los scripts en Node.
 
 ## Notas

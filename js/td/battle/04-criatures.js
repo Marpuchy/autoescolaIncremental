@@ -20,7 +20,7 @@ function tdbThrowFrom(t, side, sel = null) { // (sel: una peça concreta, com el
   const key = sel || side, C = (t.throwAt ||= {})[key], [hx, hy] = tdb.world.slots[t.slot] || [0, 0];
   if (C && tdb.time - C.t < 0.5 && !t.fx && !t.w) return [hx + C.dx, hy + C.dy];
   const part = sel ? t.svg?.querySelector(sel) : side === "c" ? null : t.svg?.querySelector(side === "r" ? ".ar" : ".al");
-  const r = part?.getBoundingClientRect();
+  const r = tdbSeen() ? part?.getBoundingClientRect() : null; // (sense mirar el combat no es llig el DOM: val la posició del dibuix)
   if (r && r.width > 1) {
     const ctm = $("tdb-svg").getScreenCTM();
     if (ctm) {

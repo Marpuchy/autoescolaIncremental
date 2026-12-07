@@ -98,18 +98,21 @@ function tdRenderLobby() {
   $("td-lobby-scene").innerHTML = `<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet" aria-label="${TD_ROOMS[tdRoom].label}"><defs>${ART.defs}</defs>${layers}${spots.sort((x, y) => y[0] - x[0]).map(x => x[1]).join("")}</svg>`; // les zones menudes, damunt
   tdLobbyHud();
 }
-// Dins del portal es veu el combat que continua sol: el mateix dibuix (un <use> de #tdb-root), retallat per l'el·lipse
+// Dins del portal es veu el combat que continua sol: una còpia del joc (#tdb-play-snap, que es refà quan es pinta el
+// portal, 6 vegades per segon), retallada per l'el·lipse. Abans era un <use> del joc en viu: cada canvi del combat (60
+// per segon) obligava a tornar a copiar-lo tot i la sala anava a 900 ms de CPU per segon.
 function tdPortalLive([cx, cy, rx, ry]) {
   const on = tdb?.idle && tdb.world.mode === tdRoom && $("tdb-root");
   document.getElementById("td-lobby-scene")?.classList.toggle("portal-live", !!on);
   if (!on) return "";
+  tdbPortalSnap();
   const vb = $("tdb-svg").getAttribute("viewBox").split(" ").map(Number);
   const k = Math.max(2 * rx / vb[2], 2 * ry / vb[3]) * 1.05; // omplir l'el·lipse
   // sense el fons del combat (pesa molt): només el camí, i damunt el joc (#tdb-play), que es pinta poques vegades per segon
   const paths = tdbWorldPaths(tdb.world).map(p => `<polyline points="${p.map(q => (tdb.portrait ? [900 - q[1], q[0]] : q).join(",")).join(" ")}" fill="none" stroke="${tdBase(tdRoom) === "forestal" ? "#4a3824" : "#24304e"}" stroke-width="80" stroke-linejoin="round" stroke-linecap="round"/>`).join("");
   return `<defs><clipPath id="td-portal-clip"><ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}"/></clipPath></defs>
     <g class="td-portal-live" clip-path="url(#td-portal-clip)"><rect x="${cx - rx}" y="${cy - ry}" width="${2 * rx}" height="${2 * ry}" fill="${tdBase(tdRoom) === "forestal" ? "#0c140c" : "#0b0e14"}"/>
-      <g transform="translate(${cx} ${cy}) scale(${k.toFixed(4)}) translate(${-(vb[0] + vb[2] / 2)} ${-(vb[1] + vb[3] / 2)})">${paths}<use href="#tdb-play"/></g></g>`;
+      <g transform="translate(${cx} ${cy}) scale(${k.toFixed(4)}) translate(${-(vb[0] + vb[2] / 2)} ${-(vb[1] + vb[3] / 2)})">${paths}<use href="#tdb-play-snap"/></g></g>`;
 }
 function tdLobbyHud() {
   $("td-saber").textContent = fmtNum(Math.floor(td.saber));

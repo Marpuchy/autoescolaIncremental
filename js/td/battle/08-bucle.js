@@ -62,7 +62,7 @@ function tdbLoop(now) {
   // pintar: cada fotograma si es mira el combat; pel portal, 6 vegades per segon; si no es veu, gens
   const seen = tdbSeen();
   document.body.classList.toggle("tdb-away", !seen);
-  if (seen || (tdbPortalSeen() && now - (B.drawn || 0) > 160)) { B.drawn = now; tdbRender(); }
+  if (seen || (tdbPortalSeen() && now - (B.drawn || 0) > 160)) { B.drawn = now; tdbRender(); if (!seen) tdbPortalSnap(); }
   requestAnimationFrame(tdbLoop);
 }
 function tdbUpdate(dt) {
