@@ -185,8 +185,12 @@ Object.assign(TD_ART, {
     const cr = (a, b, c, d, t) => [0, 1].map(k => 0.5 * (2 * b[k] + (c[k] - a[k]) * t + (2 * a[k] - 5 * b[k] + 4 * c[k] - d[k]) * t * t + (3 * b[k] - a[k] - 3 * c[k] + d[k]) * t ** 3));
     const B = [[46.0, 38], [60.4, 37], [74.8, 38], [89.2, 39], [100.9, 41], [110.8, 48], [115.3, 60], [112.6, 71], [103.6, 78], [89.2, 82], [73.0, 84], [56.8, 86], [42.4, 87], [31.6, 88]];
     const pose = (time, psi) => {
-      psi = Math.max(130, Math.min(230, ((psi % 360) + 360) % 360));
-      const W = B.map(([x, y], i) => { const k = i / (B.length - 1), w = Math.sin(i * 0.9 - time * 2) * 1.6 * k; return [x + w * 0.4, y + w]; });
+      psi = Math.max(135, Math.min(225, ((psi % 360) + 360) % 360));
+      // (el cap gira poc i el tros de davant del cos gira amb ell: es dobleguen al voltant del 4t punt)
+      const rot = (psi - 180) * 0.5, piv = B[3];
+      const W = B.map(([x, y], i) => { const k = i / (B.length - 1), w = Math.sin(i * 0.9 - time * 2) * 1.6 * k, q = [x + w * 0.4, y + w];
+        if (i >= 3) return q; const a = rot * (3 - i) / 3 * R, dx = q[0] - piv[0], dy = q[1] - piv[1];
+        return [piv[0] + dx * Math.cos(a) - dy * Math.sin(a), piv[1] + dx * Math.sin(a) + dy * Math.cos(a)]; });
       const n0 = [W[0][0] + Math.cos(psi * R) * 2, W[0][1] + Math.sin(psi * R) * 2], pts = [];
       for (let k = 0; k < W.length - 1; k++) { const a = W[Math.max(0, k - 1)], b = W[k], c = W[k + 1], d = W[Math.min(W.length - 1, k + 2)];
         const n = Math.max(2, Math.round(Math.hypot(c[0] - b[0], c[1] - b[1]) / 2.5)); for (let m = 0; m < n; m++) pts.push(cr(a, b, c, d, m / n)); }
@@ -203,8 +207,9 @@ Object.assign(TD_ART, {
       { const e = pts[N - 1], o = pts[N - 3], dx = e[0] - o[0], dy = e[1] - o[1], L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L;
         fins += `M${f(e[0])} ${f(e[1])} L${f(e[0] + ux * 7 - uy * 3.5)} ${f(e[1] + uy * 7 + ux * 3.5)} L${f(e[0] + ux * 4)} ${f(e[1] + uy * 4)} L${f(e[0] + ux * 7 + uy * 3.5)} ${f(e[1] + uy * 7 - ux * 3.5)} Z`; }
       const dots = pts.filter((_, i) => i > 1 && i < N * 0.55 && i % 2 === 0).map(([x, y], k) => { const i = 2 + k * 2, [nx, ny] = nrm[i]; return `M${f(x - nx * hh[i] * 0.55)} ${f(y - ny * hh[i] * 0.55)} h0.01`; }).join(" ");
-      const head = `translate(${f(n0[0])} ${f(n0[1])}) rotate(${f(psi - 180)}) scale(0.74) translate(-49 -79)`;
-      return { body: `M${top.map(([x, y]) => `${f(x)} ${f(y)}`).join(" L")} L${bot.reverse().map(([x, y]) => `${f(x)} ${f(y)}`).join(" L")} Z`, fins, dots, head };
+      const head = `translate(${f(n0[0])} ${f(n0[1])}) rotate(${f(rot * 1.25)}) scale(0.95) translate(-49 -79)`;
+      const line = `M${top.map(([x, y]) => `${f(x)} ${f(y)}`).join(" L")} L${bot.reverse().map(([x, y]) => `${f(x)} ${f(y)}`).join(" L")}`;
+      return { body: line + " Z", line, fins, dots, head }; // (line: el contorn sense la vora del coll, perquè el cap s'hi fonga)
     };
     const P0 = pose(0, 186);
     const fangs = (x0, y0, x1, y1, n, dir) => Array.from({ length: n }, (_, k) => { const t = (k + 0.5) / n, x = x0 + (x1 - x0) * t, y = y0 + (y1 - y0) * t, l = (k % 2 ? 3 : 5) * dir;
@@ -212,18 +217,19 @@ Object.assign(TD_ART, {
     return {
       svg: `${runeBase(TD_RARITIES.llegendari.color)}<g class="b"><g class="drac"><g>
         <path class="dfin" d="${P0.fins}" fill="#0b0c0f" stroke="#8a909c" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round"/>
-        <path class="db" d="${P0.body}" fill="#0b0c0f"/><path class="db" d="${P0.body}" fill="none" stroke="#5a606c" stroke-width="3.6" opacity="0.25" stroke-linejoin="round"/>
-        <path class="db" d="${P0.body}" fill="none" stroke="#7c828e" stroke-width="1.3" stroke-linejoin="round"/><path class="db" d="${P0.body}" fill="none" stroke="#c8ccd4" stroke-width="0.4" opacity="0.5"/>
+        <path class="db" d="${P0.body}" fill="#0b0c0f"/><path class="dbl" d="${P0.line}" fill="none" stroke="#5a606c" stroke-width="3.6" opacity="0.25" stroke-linejoin="round"/>
+        <path class="dbl" d="${P0.line}" fill="none" stroke="#7c828e" stroke-width="1.3" stroke-linejoin="round"/><path class="dbl" d="${P0.line}" fill="none" stroke="#c8ccd4" stroke-width="0.4" opacity="0.5"/>
         <path class="ddots" d="${P0.dots}" stroke="#bff8ff" stroke-width="1.1" stroke-linecap="round" opacity="0.85"/>
-        <g class="dhead" transform="${P0.head}"><!-- el cap com el de la foto: crani rodó i curt, la mandíbula de dalt arran de la cara i la de baix gran i redona, penjant -->
-        <path d="M18 80 L40 81.5 L37.5 85 C33 94 24 99.5 15 100 Z" fill="#2a0810" opacity="0.9"/>
-        ${neoOrganic(`<path d="M49 74 C45 69 37 67 30 69 C25 71 20 75 15 79.5 C19 80 21 80.2 23 80.4 L40 81.5 L49 85 Z" fill="#0c0d10" stroke="#7c828e" stroke-width="1.6"/>`, "#7c828e")}
-        ${[19.5, 23, 26.5, 30, 33.5, 37].map((x, i) => `<path d="M${x - 0.7} 80.6 L${x + 0.2} ${(83.2 + (i % 2) * 1.6).toFixed(1)} L${x + 0.9} 80.8" fill="none" stroke="#eef4ff" stroke-width="0.8" stroke-linejoin="round"/>`).join("")}
-        <g class="jaw">${neoOrganic(`<path d="M41 81.5 L46 84.5 C43 94 35 101.5 24 102 C19 102.2 15 101.6 12 100.5 C22 100 32 95 38 84 Z" fill="#0c0d10" stroke="#7c828e" stroke-width="1.6"/>`, "#7c828e")}
-          ${[[17.5, 100, -40], [22, 99.6, -32], [26.5, 98.2, -24], [30.5, 95.8, -16], [34, 92.2, -8], [36.6, 88.4, 0]].map(([x, y, a], i) => `<path d="M${x - 0.8} ${y} L${x} ${(y - 5 - (i % 2) * 2.5).toFixed(1)} L${x + 0.8} ${y}" transform="rotate(${a + 30} ${x} ${y})" fill="none" stroke="#eef4ff" stroke-width="0.9" stroke-linejoin="round"/>`).join("")}
-          <g class="barbel"><path d="M28 101.6 C26 107 18 108 13 105 C9 103 5 103 2 105" fill="none" stroke="#c8ccd4" stroke-width="1"/>
-            <g class="lure"><circle cx="1.5" cy="105.5" r="7" fill="#fff" opacity="0.16"/><circle cx="1.5" cy="105.5" r="3.6" fill="#fff" opacity="0.35"/><circle cx="1.5" cy="105.5" r="2.2" fill="#fff"/></g></g></g>
-        <path d="M28.6 74.6 Q32 71.6 35.4 73.4 Q32 75.6 28.6 74.6 Z" fill="#cfe4ff"/><path d="M30.6 74.2 L33.4 73.6" stroke="#05060a" stroke-width="1"/><path d="M27 72.2 L36.6 70.2" stroke="#7c828e" stroke-width="1.4" stroke-linecap="round"/></g>
+        <g class="dhead" transform="${P0.head}"><!-- el cap com la làmina: allargat i seguit del cos, el musell rom, l'ull gran al davant, la vora de l'opercle, la mandíbula de dalt recta i la de baix llarga i oberta, dents d'agulla llargues, i el fil de la barbeta -->
+        <path d="M15.5 77.6 L35 80.6 L13 96 Z" fill="#2a0810" opacity="0.92"/>
+        <path d="M51 72 C42 71 32 70 24 70.4 C18 70.8 14.6 72.6 13.6 75.2 C13.2 76.6 14.2 77.6 16 77.8 L35 80.6 L36 82 C40 84 45 85.6 51 86 Z" fill="#0c0d10"/>${tube("M51 72 C42 71 32 70 24 70.4 C18 70.8 14.6 72.6 13.6 75.2 C13.2 76.6 14.2 77.6 16 77.8 L35 80.6 L36 82 C40 84 45 85.6 51 86", "#7c828e", 1.3)}<!-- (sense vora al coll: es fon amb el cos) -->
+        ${[17.5, 20.5, 23.5, 26.5, 29.5, 32.5].map((x, i) => { const y = 77.9 + (x - 16) * 0.15; return `<path d="M${(x - 0.6).toFixed(1)} ${y.toFixed(1)} L${(x + 0.4).toFixed(1)} ${(y + 3.4 + (i % 2) * 2.6).toFixed(1)} L${(x + 0.8).toFixed(1)} ${(y + 0.1).toFixed(1)}" fill="none" stroke="#eef4ff" stroke-width="0.7" stroke-linejoin="round"/>`; }).join("")}
+        <path d="M37 71.4 C39.6 74.6 40 79 37.6 83" fill="none" stroke="#7c828e" stroke-width="0.9"/><path d="M40.4 72 C42.6 75 42.8 79 41 82.6" fill="none" stroke="#5a606c" stroke-width="0.6"/>
+        <circle cx="21" cy="73.4" r="2.5" fill="#0a0814" stroke="#cfe4ff" stroke-width="0.8"/><circle cx="20.6" cy="73.4" r="1.2" fill="#cfe4ff"/><circle cx="20.2" cy="73" r="0.4" fill="#fff"/>
+        <g class="jaw">${neoOrganic(`<path d="M35 80.8 L37 83.4 L14.2 98.6 C12.6 99.4 11.2 98.6 11.6 97.4 L12.8 95.8 Z" fill="#0c0d10" stroke="#7c828e" stroke-width="1.4"/>`, "#7c828e")}
+          ${[[15.6, 94.4], [18.8, 92.3], [22, 90.2], [25.2, 88.1], [28.4, 86], [31.6, 83.9]].map(([x, y], i) => `<path d="M${(x - 0.7).toFixed(1)} ${y} L${(x - 0.6 + (i % 2) * 0.4).toFixed(1)} ${(y - 3.6 - (i % 2) * 2.4).toFixed(1)} L${(x + 0.5).toFixed(1)} ${(y - 0.4).toFixed(1)}" fill="none" stroke="#eef4ff" stroke-width="0.7" stroke-linejoin="round"/>`).join("")}
+          <g class="barbel"><path d="M22 92.6 C21 98 25 101 22 105 C20 108 23 111 21 115" fill="none" stroke="#c8ccd4" stroke-width="0.9"/>
+            <g class="lure"><circle cx="21" cy="115.5" r="6" fill="#fff" opacity="0.16"/><circle cx="21" cy="115.5" r="3" fill="#fff" opacity="0.35"/><circle cx="21" cy="115.5" r="1.9" fill="#fff"/></g></g></g>
         </g></g></g>`, // (sense espurnes ni nucli: només la llum del fil)
       proj: `<circle r="3" fill="#fff"/>`, throw: { c: [34, 55] }, pose,
     }; })(),

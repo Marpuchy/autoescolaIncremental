@@ -750,7 +750,7 @@ body.tdb-away .tdb-zone.kelpnet .kp { animation-play-state: paused; }
 .tdc-taurobalena .lure { animation: drac-red 1.3s ease-in-out infinite alternate; }
 .tdc-taurobalena .jaw { transform-box: fill-box; transform-origin: 95% 5%; }
 .tdc-taurobalena.snap .jaw { animation: drac-jaw 0.35s ease-out; }
-@keyframes drac-jaw { 40% { transform: rotate(14deg); } }
+@keyframes drac-jaw { 40% { transform: rotate(10deg); } }
 .tdb-redbeam { pointer-events: none; animation: rb-fade 0.32s ease-out forwards; }
 .tdb-redbeam.big { animation-duration: 0.5s; }
 .tdb-redbeam .rb-glow { stroke: #ffffff; stroke-width: 9; stroke-linecap: round; opacity: 0.3; }
