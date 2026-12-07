@@ -45,6 +45,32 @@ function tdbRestart(el, add, ...remove) {
   el.classList.remove(add, ...remove);
   if (had) requestAnimationFrame(() => el.classList.add(add)); else el.classList.add(add);
 }
+// Impacte (game-feel): amb la Web Animations API, sense classes ni recàlculs, només si es mira el combat i mai amb
+// moviment reduït. Destell en rebre un colp, sacsejada del mapa (golpe al cristall, mort d'un cap) i pausa d'impacte.
+const tdbCalm = typeof matchMedia === "function" ? matchMedia("(prefers-reduced-motion: reduce)") : null;
+const tdbJuiceOn = () => !tdbCalm?.matches && tdbSeen();
+function tdbShakeMap(px, ms) {
+  const m = $("tdb-map"); if (!m?.animate || !tdbJuiceOn()) return;
+  m.animate([{ transform: "translate(0, 0)" }, { transform: `translate(${-px}px, ${px * 0.6}px)` }, { transform: `translate(${px * 0.8}px, ${-px * 0.7}px)` },
+    { transform: `translate(${-px * 0.5}px, ${px * 0.4}px)` }, { transform: "translate(0, 0)" }], { duration: ms, easing: "ease-out" });
+}
+function tdbHitFlash(e) { // la distracció es posa blanca un moment (com a molt 8 vegades per segon cada una)
+  const art = e.el?.firstElementChild; if (!art?.animate || !tdbJuiceOn() || tdb.time - (e.flashAt ?? -1) < 0.12) return;
+  e.flashAt = tdb.time;
+  art.animate([{ filter: "brightness(2.6) saturate(0.35)" }, { filter: "brightness(1)" }], { duration: 110, easing: "ease-out" });
+}
+function tdbCrystalHit() { // el cristall perd vida: destell roig i sacsejada curta
+  const g = $("tdb-crystal"); if (!g?.animate || !tdbJuiceOn()) return;
+  g.animate([{ filter: "brightness(1.9) sepia(1) saturate(7) hue-rotate(-45deg)" }, { filter: "none" }], { duration: 320, easing: "ease-out" });
+  tdbShakeMap(4, 160);
+}
+function tdbBossImpact(e) { // cau un cap: pausa d'impacte de 60 ms, sacsejada més forta i esclat
+  if (!tdbJuiceOn()) return;
+  tdb.stopUntil = performance.now() + 60;
+  tdbShakeMap(8, 300);
+  const [x, y] = tdbS(...tdbPos(e)); tdbFx("blast", x, y - e.size * 0.45, "#fff", Math.max(90, e.size * 1.2));
+}
+
 // ---------------------------------------------------------------- obrir i tancar
 // Botó de velocitat: ×1 / ×2, amb la que va marcada. Cada combat comença a ×1 (també el botó)
 // ×4 quan el món ja ha arribat a l'onada 50
@@ -1110,6 +1136,7 @@ function tdbDamage(e, amount, src = null, big = false, tick = 0) { // tick: sego
   if (src && typeof src === "object" && !tick && TD_DEFENDERS[src.id]) for (const b of Object.values(tdb.towers)) if (TD_DEFENDERS[b.id].bigdata) tdbData(b);
   if (src && typeof src === "object" && TD_DEFENDERS[src.id]) (tdb.dmg ||= {})[src.id] = (tdb.dmg[src.id] || 0) + Math.max(0, Math.min(amount, e.hp)); // per a l'estadística (el que de veritat lleva)
   e.hp -= amount;
+  if (!tick && amount > 0) tdbHitFlash(e);
   const [x, y] = tdbS(...tdbPos(e)), cls = k > 1 ? "weak" : k < 1 ? "strong" : "";
   if (tick) { // dany continu (verí, foc): el número es mostra junt cada mig segon, no a cada fotograma
     e.tickAcc = (e.tickAcc || 0) + amount;
@@ -1389,6 +1416,7 @@ function tdbSoul(e) {
 }
 function tdbKill(e, byTower) {
   e.hp = 0;
+  if (e.def.boss) tdbBossImpact(e);
   tdbDissolve(e);
   tdbSoul(e);
   tdb.kills++;
@@ -3303,6 +3331,7 @@ function tdbFx(kind, x, y, color, r = 60) {
 function tdbLoop(now) {
   const B = tdb;
   if (!B || (!B.idle && $("td-battle").hidden)) return; // els mons de 100 onades continuen encara que no es miren
+  if (now < (B.stopUntil || 0)) { B.last = now; requestAnimationFrame(tdbLoop); return; } // pausa d'impacte (mort d'un cap)
   const dt = Math.min((now - B.last) / 1000, 0.1);
   B.last = now;
   if (!B.over && !tdbViewing() && !document.hidden && (B.started || B.wave > 0 || !B.idle || B.demo)) { // (amagat, l'avança el rellotge de visibilitychange)
@@ -3395,6 +3424,7 @@ function tdbUpdate(dt) {
       if (!tdb.god) tdb.lives -= Math.max(1, Math.round((tdb.idle && (e.def.boss || e.def.giant) ? TD_IDLE.bossLives : e.def.lives * (e.def.boss || e.def.giant ? 1 : 1 + tdb.wave / TD_LIVES_WAVE)) * (e.livesK || 1) * (flock ? 2 : 1) * tdLivesMult(tdb.world)));
       $("tdb-student")?.classList.add("hurt");
       setTimeout(() => $("tdb-student")?.classList.remove("hurt"), 500);
+      tdbCrystalHit();
       if (tdb.lives <= 0) { tdb.lives = 0; if (tdb.idle) tdbWaveLost(); else tdbFinish(false); return; }
     }
   }

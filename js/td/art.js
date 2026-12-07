@@ -555,6 +555,10 @@ const TD_ART = {
 
 // ---------------------------------------------------------------- DISTRACCIONS: icones corruptes, en roig i colors apagats
 // viewBox 0 0 100 100, base a y ≈ 96
+// Ulls i taques bioluminescents de les distraccions fosques de l'Abisme: segueixen sent siluetes negres, però el que
+// brilla es veu de lluny (i davall de la foscor, s'endevina)
+const eyeGlow = (x, y, r, c, pupil = true) => `<g class="eyeglow"><circle cx="${x}" cy="${y}" r="${(r * 2.6).toFixed(1)}" fill="${c}" opacity="0.28"/><circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>${pupil ? `<circle cx="${x - r * 0.25}" cy="${y - r * 0.25}" r="${(r * 0.38).toFixed(1)}" fill="#fff"/>` : ""}</g>`;
+const spotGlow = (pts, c) => pts.map(([x, y, r = 2.2]) => `<circle cx="${x}" cy="${y}" r="${(r * 2.2).toFixed(1)}" fill="${c}" opacity="0.22"/><circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`).join("");
 const TD_ENEMY_GLOW = { paquet: "#7fd1ff", llauna: "#ff7a5a", router: "#7fd1ff", fumarolasil: "#ff7a3a", bombona: "#f2c200", illa: "#3cc46a", senyal: "#c58cff", cuc: "#8a7a5a", apagada: "#ffe27a", rap: "#ffe27a", mareanegra: "#ff8a3a", calamar: "#ffe27a", rumor: "#ff9ad8", tribunal: "#ffd27a", spam: "#b8ff4a", forkbomb: "#ff7a2f", videojoc: "#7a5cff", ransomware: "#ff3b4e", reels: "#ff5ab0", deadline: "#ff8a3a", notificacio: "#ffb347", procrastinacio: "#c7a4ff", son: "#7fb8ff", scroll: "#ff8a6a", meme: "#ffd23f", series: "#ff5a4a", diumenge: "#7fb8ff" };
 const TD_ENEMY_ART = {
   // ---- Abisme (acte 2), mons 2 i 3. De perfil miren a l'esquerra
@@ -606,7 +610,8 @@ const TD_ENEMY_ART = {
   cuc: `<ellipse cx="50" cy="80" rx="46" ry="22" fill="#000" opacity="0.45" class="tar-halo"/>
     <g class="legs-a"><path d="M14 78 C22 62 34 62 42 74 C50 86 62 86 70 72 C76 62 86 62 90 70" stroke="#14100a" stroke-width="18" fill="none" stroke-linecap="round"/>
     <path d="M14 78 C22 62 34 62 42 74 C50 86 62 86 70 72 C76 62 86 62 90 70" stroke="#3a3020" stroke-width="10" fill="none" stroke-linecap="round" stroke-dasharray="2 10"/></g>
-    <path d="M18 70 q4 -3 8 0" stroke="#8a7a5a" stroke-width="1.6" fill="none"/><circle cx="16" cy="76" r="2.4" fill="#ffe27a"/>`,
+    <path d="M18 70 q4 -3 8 0" stroke="#8a7a5a" stroke-width="1.6" fill="none"/>${eyeGlow(16, 75, 2.8, "#ffb347")}
+    ${spotGlow([[42, 76, 1.6], [70, 70, 1.6], [86, 66, 1.4]], "#ff8a3a")}`,
   // L'Apagada: un endoll gegant arrencat, amb el cable que s'arrossega i la bombeta fosa
   apagada: `<ellipse cx="50" cy="96" rx="36" ry="4" fill="#000" opacity="0.4"/>
     <path d="M90 86 C76 96 64 80 52 88" stroke="#1a1e28" stroke-width="8" fill="none" stroke-linecap="round"/>
@@ -619,20 +624,21 @@ const TD_ENEMY_ART = {
     <path d="M10 60 C12 36 40 26 66 34 C82 40 92 52 94 64 C88 78 70 90 46 88 C26 86 10 78 10 60 Z" fill="#1a1426" stroke="#3a2a4a" stroke-width="2.4"/>
     <path d="M94 64 L106 50 L104 78 Z" fill="#1a1426" stroke="#3a2a4a" stroke-width="2"/>
     <path d="M10 62 C20 56 32 58 40 62 C32 72 20 74 10 68 Z" fill="#0a0610"/>${[14, 20, 26, 32].map(x => `<path d="M${x} 59 l2 5 l2 -5 M${x} 70 l2 -4 l2 4" stroke="#e6e6e6" stroke-width="1.2" fill="none"/>`).join("")}
-    <circle cx="44" cy="46" r="3" fill="#ffe27a" opacity="0.6"/>
+    ${eyeGlow(44, 46, 3.6, "#9dfcff")}${spotGlow([[58, 60], [70, 56], [76, 68, 1.8]], "#5ff0ff")}
     <g class="legs-a"><path d="M40 32 C40 14 24 6 14 14" stroke="#3a2a4a" stroke-width="2.4" fill="none"/><circle cx="14" cy="16" r="6" fill="#ffe27a"/><circle cx="14" cy="16" r="12" fill="#ffe27a" opacity="0.25"/></g>`,
   // La Marea negra: una onada de petroli que avança, amb reflexos irisats
   mareanegra: `<ellipse cx="50" cy="96" rx="44" ry="5" fill="#000" opacity="0.5"/>
     <path d="M4 94 C6 60 24 30 52 26 C76 22 92 40 90 56 C84 46 72 44 64 52 C74 56 80 70 78 94 Z" fill="#0c0a08" stroke="#2a241a" stroke-width="2.4"/>
     <g class="legs-a"><path d="M20 70 Q36 60 52 66 M24 82 Q40 74 60 80" stroke="url(#tdb-sheen)" stroke-width="3" fill="none" opacity="0.7"/></g>
     <path d="M52 26 C60 18 72 18 80 26" stroke="#3a3428" stroke-width="3" fill="none"/>
-    ${[[30, 50], [44, 44]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3.4" fill="#ff8a3a" opacity="0.8"/>`).join("")}`,
+    ${eyeGlow(30, 50, 3.6, "#ff8a3a")}${eyeGlow(44, 44, 3.6, "#ff8a3a")}`,
   // El Calamar de petroli: un calamar negre amb els tentacles i taques de petroli
   calamar: `<ellipse cx="50" cy="96" rx="36" ry="4" fill="#000" opacity="0.4"/>
     <path d="M60 18 C82 24 90 44 80 58 L40 62 C32 44 40 22 60 18 Z" fill="#14100a" stroke="#3a3028" stroke-width="2.4"/>
     <path d="M60 18 L64 6 L70 18" fill="#14100a" stroke="#3a3028" stroke-width="2"/>
     <g class="legs-a">${[0, 1, 2, 3, 4, 5].map(i => `<path d="M${44 + i * 7} 60 C${40 + i * 7} 74 ${30 + i * 6} 84 ${18 + i * 6} ${90 - (i % 2) * 4}" stroke="#14100a" stroke-width="${5 - i * 0.4}" fill="none" stroke-linecap="round"/>`).join("")}</g>
-    <circle cx="50" cy="46" r="5" fill="#ffe27a"/><circle cx="49" cy="46" r="2.4" fill="#14100a"/>
+    <circle cx="50" cy="46" r="13" fill="#ffe27a" opacity="0.25"/><circle cx="50" cy="46" r="5" fill="#ffe27a"/><circle cx="49" cy="46" r="2.4" fill="#14100a"/>
+    ${spotGlow([[66, 30, 1.8], [74, 44, 1.8], [58, 56, 1.6]], "#c89aff")}
     ${[[70, 34], [62, 50]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3" fill="url(#tdb-sheen)" opacity="0.8"/>`).join("")}`,
   // ---- Abisme (acte 2), món 1. De perfil miren a l'esquerra
   // Interferència: un peix fet de soroll estàtic (ratlles grises que tremolen) amb el contorn de senyal elèctric
@@ -656,16 +662,16 @@ const TD_ENEMY_ART = {
   // La Murena del Silenci: el cap i el coll llarg que ixen ondulant, la boca oberta amb dents, verd fosc amb taques
   murena: `<ellipse cx="50" cy="96" rx="40" ry="4" fill="#4ad8ff" opacity="0.15"/>
     <path d="M96 88 C80 92 74 70 62 72 C52 74 52 90 40 88 C30 86 30 64 22 58" stroke="#2a4a3a" stroke-width="22" fill="none" stroke-linecap="round"/>
-    ${[[84, 86], [66, 74], [48, 86], [34, 72]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3" fill="#c8d860" opacity="0.7"/>`).join("")}
+    ${spotGlow([[84, 86, 2.6], [66, 74, 2.6], [48, 86, 2.6], [34, 72, 2.6]], "#d8f060")}
     <path d="M30 60 Q14 40 4 50 L18 58 L4 62 Q14 74 30 66 Z" fill="#2a4a3a"/><path d="M6 51 L18 58 L6 61" fill="#4a0a14"/>
     <path d="M8 52 l3 3 3 -3 3 3 M8 61 l3 -3 3 3 3 -3" stroke="#fff" stroke-width="1.4" fill="none"/>
-    <circle cx="22" cy="50" r="3.6" fill="#e6f0a0"/><circle cx="21" cy="50" r="1.6" fill="#1a1e28"/>
+    <circle cx="22" cy="50" r="9" fill="#e6f0a0" opacity="0.28"/><circle cx="22" cy="50" r="3.6" fill="#e6f0a0"/><circle cx="21" cy="50" r="1.6" fill="#1a1e28"/>
     <path d="M40 46 Q60 40 74 52" stroke="#3a6a4a" stroke-width="4" fill="none"/>`,
   // La Taca d'oli: una taca negra de petroli que s'arrossega, amb reflexos irisats i gotes
   tacaoli: `<ellipse cx="50" cy="96" rx="44" ry="4" fill="#000" opacity="0.3"/>
     <path d="M8 88 Q4 66 20 58 Q22 40 42 42 Q54 28 70 40 Q92 42 90 64 Q98 80 86 90 Z" fill="#0e0c0a"/>
     <path d="M24 64 Q40 54 56 62 Q70 70 82 62" stroke="url(#td-oil-sheen)" stroke-width="5" fill="none" opacity="0.8"/>
-    <path d="M34 50 Q46 44 58 50" stroke="#7a5ac8" stroke-width="3" fill="none" opacity="0.6"/>
+    <path d="M34 50 Q46 44 58 50" stroke="#7a5ac8" stroke-width="3" fill="none" opacity="0.6"/>${eyeGlow(34, 76, 3, "#c89aff")}${eyeGlow(48, 75, 3, "#c89aff")}
     <g class="legs-a"><path d="M18 90 q-2 6 2 8 M60 90 q-2 7 2 9" stroke="#0e0c0a" stroke-width="5" stroke-linecap="round"/></g>
     <defs><linearGradient id="td-oil-sheen" x1="0" x2="1"><stop offset="0" stop-color="#4ad8ff"/><stop offset="0.5" stop-color="#c89aff"/><stop offset="1" stop-color="#7fd49c"/></linearGradient></defs>`,
   // La Xarxa fantasma: una xarxa de pesca perduda, mig transparent, amb boies taronja i un ham
