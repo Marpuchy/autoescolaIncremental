@@ -47,6 +47,8 @@ for (const id of ["player", "enemy"]) {
   });
 }
 
+pruneBackups(); // (les còpies de seguretat velles, fora)
+
 // ----- Guardat periòdic i en tancar/amagar la pestanya -----
 setInterval(save, 5000);
 window.addEventListener("pagehide", save);

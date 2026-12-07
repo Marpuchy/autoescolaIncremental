@@ -70,7 +70,7 @@ function tdShipSpot(id) {
     tdShipInfo(tdHeartHave(p.id) ? TD_HEARTS[p.id] : { name: "Vitrina buida", sci: p.hidden ? "???" : p.name, text: ["Quan salves este planeta, ací guardaràs el seu Cor."] }); }
   else if (id === "exit") tdCloseShip();
   else if (id === "earth") tdGoEarth();
-  else if (id === "cat") { const c = document.querySelector("#ship-scene .sh-cat"); c?.classList.remove("purr"); void c?.getBBox(); c?.classList.add("purr"); toast("🐈 Mrrrr… (la gata també ha vingut)", ""); }
+  else if (id === "cat") { const c = document.querySelector("#ship-scene .sh-cat"); tdbRestart(c, "purr"); toast("🐈 Mrrrr… (la gata també ha vingut)", ""); }
   else if (id === "lock") toast("🔒 Esta porta encara no s'obri", "bad");
 }
 // Els Cors dels planetes: el de la Terra te'l confien els savis en acabar el món 6 de la teua sala (la resta, més avant)

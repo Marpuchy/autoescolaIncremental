@@ -53,7 +53,7 @@ let tdMatriuBack = false; // s'ha tornat la Matriu inversa en carregar (avís a 
 function tdSave() {
   if (tdSavingSuspended) return;
   const json = JSON.stringify(td);
-  try { localStorage.setItem(TD_SAVE_KEY, json); } catch {}
+  if (typeof storeSave === "function") storeSave(TD_SAVE_KEY, json); else try { localStorage.setItem(TD_SAVE_KEY, json); } catch {} // (la demo del grimori no carrega save.js)
   if (typeof tdShareStore === "function") tdShareStore();
   if (typeof tdbRefreshStats === "function") tdbRefreshStats(); // les criatures del combat en marxa, al dia
   if (typeof cloudSaved === "function") cloudSaved("estudi", json); // i al núvol (js/cloud.js)

@@ -67,8 +67,32 @@ function save() {
   if (savingSuspended) return;
   const saveVersion = Math.max(SAVE_VERSION, loadedSaveVersion);
   const json = JSON.stringify({ ...state, saveVersion });
-  try { localStorage.setItem(SAVE_KEY, json); } catch {}
+  storeSave(SAVE_KEY, json);
   if (typeof cloudSaved === "function") cloudSaved("autoescola", json); // i al núvol (js/cloud.js)
+}
+
+// Les còpies de seguretat («…-backup-<motiu>-<data>», d'ací, del núvol i de la consola) s'acumulaven sense fi: si
+// ompliren el localStorage (~5 MB), els guardats fallarien sense avisar. Es queden les BACKUPS_KEEP més noves de cada
+// tipus (les partides de veritat no es toquen mai: només claus amb «-backup» i una data al final).
+const BACKUPS_KEEP = 8;
+function pruneBackups(keep = BACKUPS_KEEP) {
+  try {
+    const groups = {};
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i), m = /^(.*-backup.*)-(\d{12,})$/.exec(k);
+      if (m) (groups[m[1]] ||= []).push([Number(m[2]), k]);
+    }
+    for (const list of Object.values(groups)) list.sort((a, b) => b[0] - a[0]).slice(keep).forEach(([, k]) => localStorage.removeItem(k));
+  } catch {}
+}
+// Guarda una partida; si el navegador no té lloc, primer aclarix còpies velles i, si encara no pot, avisa (una vegada)
+let storeFullWarned = false;
+function storeSave(key, json) {
+  try { localStorage.setItem(key, json); return true; } catch {}
+  pruneBackups(2);
+  try { localStorage.setItem(key, json); return true; } catch {}
+  if (!storeFullWarned && typeof toast === "function") { storeFullWarned = true; toast("⚠️ No s'ha pogut guardar en este dispositiu: la memòria del navegador està plena", "bad"); }
+  return false;
 }
 
 // Guarda una còpia del text original abans de tocar res, per si alguna cosa isquera malament

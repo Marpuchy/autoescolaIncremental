@@ -9,11 +9,13 @@ function abbreviate(n) {
   const tier = Math.floor(Math.log10(Math.abs(n)) / 3);
   if (tier >= SUFFIXES.length) return n.toExponential(2).replace(".", ",");
   const v = n / Math.pow(1000, tier);
-  return v.toLocaleString("ca-ES", { maximumFractionDigits: v < 10 ? 2 : v < 100 ? 1 : 0 }) + " " + SUFFIXES[tier];
+  return NF[v < 10 ? 2 : v < 100 ? 1 : 0].format(v) + " " + SUFFIXES[tier];
 }
-const fmt = n => Math.abs(n) >= 1e5 ? abbreviate(n) : Math.floor(n).toLocaleString("ca-ES");
-const fmtPct = n => n.toLocaleString("ca-ES", { maximumFractionDigits: 1 });
-const fmtNum = n => Math.abs(n) >= 1e5 ? abbreviate(n) : n.toLocaleString("ca-ES", { maximumFractionDigits: 2 });
+// formats de número guardats: toLocaleString amb opcions en crea un de nou a cada crida (i el marcador en fa cada fotograma)
+const NF = [0, 1, 2].map(d => new Intl.NumberFormat("ca-ES", { maximumFractionDigits: d }));
+const fmt = n => Math.abs(n) >= 1e5 ? abbreviate(n) : NF[0].format(Math.floor(n));
+const fmtPct = n => NF[1].format(n);
+const fmtNum = n => Math.abs(n) >= 1e5 ? abbreviate(n) : NF[2].format(n);
 
 function shuffle(arr) {
   const a = [...arr];
