@@ -48,6 +48,10 @@ Detalle de la parte de estudio (tower defense gacha). El resumen y las reglas qu
     camina, las linternas de la cinta del Observatori, zonas que iluminan): círculos negros llenos en la máscara
     `#tdb-lightmask` de la penumbra → hueco completo, borde nítido, sin suma al solaparse. Con el Apagón, ninguna.
     `tdbLightsDraw` desde `tdbRender` (cada fotograma si el ROV se mueve, si no 10/s).
+  - **Lógica alineada con el dibujo (07/12)**: en un mundo oscuro TODO el mapa está a oscuras (ya no solo tramos); solo
+    destapa lo que se dibuja como luz (`tdbLightSources`, ahora también destellos y la onda del Kraken). La
+    bioluminiscencia y los rayos no destapan hasta el paso 4. A oscuras no llega ningún daño (zona, continuo…):
+    guardia en `tdbDamage`, salvo armas con `seesDark` (Catxalot, Leviatan, Escórpora).
   - **Regla de Marc para la luz**: todo lo que ilumina, a intensidad máxima dentro de su zona, y donde se solapan dos luces
     NO hay más luz (unión, no suma).
 - **Bosquet de kelp (Tala de kelp y Bosc submarí)**: la zona `kelpnet` son tallos que crecen del suelo (`kelpStalk`,

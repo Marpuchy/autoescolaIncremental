@@ -17,7 +17,7 @@ function tdbDarkRanges() {
   return tdb.paths.map(P => plan.map(([a, b]) => off ? [off + a * tdbBaseLen(), off + b * tdbBaseLen()] : [a * P.total, b * P.total]));
 }
 // ---- Representació gràfica de la foscor i de la llum: TRETA (07/12). Marc la vol refer pas a pas, des de zero.
-// La lògica no canvia: tdb.dark (trams foscos), tdbLightsNow (llums), tdbDarkUpdate (qui està a fosques, classe
+// Lògica: tdbLightSources (el que fa llum, igual per a dibuixar i per a destapar), tdbDarkUpdate (qui està a fosques, classe
 // .in-dark sense cap estil), l'Apagada, la Marea negra… Ací només queda la neu marina de fons (no és llum).
 function tdbDarkDraw() {
   const layer = $("tdb-dark"); if (!layer) return;
@@ -96,14 +96,13 @@ function tdbLightsNow() {
 function tdbDarkUpdate(dt) {
   if (tdb.flashes?.length) { for (const f of tdb.flashes) f.t -= dt; tdb.flashes = tdb.flashes.filter(f => f.t > 0); }
   if (!tdb.dark) { for (const e of tdb.enemies) if (e.dark) { e.dark = false; e.el?.classList.remove("in-dark"); } return; }
-  const L = tdbLightsNow();
-  // la Marea negra (mentre viu, tot el camí a fosques) i el Cuc de quitrà (foscor al seu voltant)
-  const all = tdb.enemies.some(o => o.hp > 0 && o.def.darkAll), tars = tdb.enemies.filter(o => o.hp > 0 && o.def.tar);
-  if (all !== !!tdb.darkAllOn) { tdb.darkAllOn = all; $("tdb-dark")?.classList.toggle("all", all); $("tdb-ambient")?.classList.toggle("all", all); }
+  // (07/12, foscor nova) en un món fosc, TOT el mapa és fosc, i només destapa el que es dibuixa com a llum
+  // (tdbLightSources): el que es veu és exactament el que es pot atacar. La bioluminescència i els raigs, de moment no
+  // destapen (es tornaran a fer en el pas 4).
+  const L = tdbLightSources();
   for (const e of tdb.enemies) {
-    const i = Math.max(0, tdb.paths.indexOf(tdbP(e))), [x, y] = tdbPos(e);
-    const inDark = all || (tdb.dark[i] || []).some(([a, b]) => e.dist >= a && e.dist <= b) || tars.some(o => tdbDistTo(o, x, y) <= o.def.tar.radius);
-    const dark = e.hp > 0 && inDark && !L.some(([lx, ly, r]) => Math.hypot(x - lx, y - ly) <= r) && !(tdb.reefRays && tdbInRay(...tdbS(x, y)));
+    const [x, y] = tdbPos(e);
+    const dark = e.hp > 0 && !L.some(([lx, ly, r]) => Math.hypot(x - lx, y - ly) <= r);
     if (dark !== !!e.dark) { e.dark = dark; e.el?.classList.toggle("in-dark", dark); if (dark) tdbDarkEyes(e); }
   }
 }
@@ -119,15 +118,18 @@ function tdbDarkEyes(e) {
 // llanternes de la cinta de l'Observatori; les zones que il·luminen). Bioluminescència, esclats i ones: pas 4.
 // Amb l'Apagada, cap (com en la lògica).
 function tdbLightSources() {
+  tdb.lightsMove = !!(tdb.flashes?.length || tdb.pulses?.some(p => p.learn));
   if (tdb.blackoutT > 0) return [];
   const L = [], lk = 1 + (typeof tdArtBonus === "function" ? tdArtBonus("light") : 0);
   for (const t of Object.values(tdb.towers)) {
     const d = TD_DEFENDERS[t.id], li = d.light || (d.abyss && d.el2 === "llum" ? { r: 180 } : null);
-    if (li?.walker) { if (t.w) L.push([t.w.x, t.w.y, li.r * lk]); }
+    if (li?.walker) { if (t.w) { L.push([t.w.x, t.w.y, li.r * lk]); tdb.lightsMove = true; } }
     else if (li?.r && !li.flash) L.push([...tdbTPos(t), li.r * lk]);
     if (t.obs) for (const [x, y] of t.obs.lamps) L.push([x, y, d.obs.light]);
   }
   for (const z of tdb.zones) if (z.light) L.push([z.x, z.y, z.light]);
+  for (const f of tdb.flashes || []) L.push([f.x, f.y, f.r * Math.min(1, f.t / 0.3)]); // (esclats: la Tremolosa en pegar…)
+  for (const p of tdb.pulses || []) if (p.learn) L.push([p.x, p.y + 40, p.r]); // (l'ona del Kraken encén el que travessa)
   return L;
 }
 // Es pinta des de tdbRender: cada fotograma si alguna es mou (el ROV), si no 10 vegades per segon; només si canvia.

@@ -163,6 +163,7 @@ function tdbDualFill(a, b) {
 }
 function tdbDamage(e, amount, src = null, big = false, tick = 0) { // tick: segons d'un dany continu
   if (e.hp <= 0) return;
+  if (e.dark && !tdbSeesDark(src)) return; // (a fosques no hi arriba cap mal, ni de zona ni continu, si l'arma no ho diu: seesDark)
   if (e.def.flicker && !tick) { // la Interferència: després d'un colp, mig segon que no se li pot pegar (parpelleja)
     if (e.flickT > 0) return;
     e.flickT = e.def.flicker.dur; e.el?.classList.add("flick");
