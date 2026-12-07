@@ -40,9 +40,7 @@
 .tdsp-ship-fire, .tdsh-fire { animation: tdsh-fire 0.25s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: left center; }
 @keyframes tdsh-fire { from { transform: scaleX(0.7); opacity: 0.7; } to { transform: scaleX(1.1); opacity: 1; } }
 .tdsp-ship-led, .tdsh-led { animation: tdsp-tw 1.2s ease-in-out infinite alternate; }
-.tdsh-tail { transform-box: fill-box; transform-origin: left bottom; animation: tdsh-tail 2.4s ease-in-out infinite alternate; }
 @keyframes tdsh-tail { from { transform: rotate(-6deg); } to { transform: rotate(8deg); } }
-.tdsh-zz { animation: tdsh-zz 2.6s ease-in-out infinite; }
 @keyframes tdsh-zz { 0% { opacity: 0; transform: translate(0, 0); } 40% { opacity: 1; } 100% { opacity: 0; transform: translate(10px, -22px); } }
 .sh-cat { transform-box: fill-box; transform-origin: center bottom; }
 .sh-cat.purr { animation: tdsh-purr 0.6s ease-in-out 3; }

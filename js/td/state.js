@@ -223,7 +223,6 @@ const tdLoan2Open = () => tdClearedIn(tdLoanRoom(), 6);
 const tdPlanetOfMode = mode => TD_MODE_BASE[mode] ? "abisme" : "terra";
 const tdLoanHere = (id, mode) => !!TD_DEFENDERS[id] && tdPlanetOfMode(tdModeOf(id)) === tdPlanetOfMode(mode);
 const tdLoansFor = mode => tdBase(mode) === tdLoanRoom() ? tdLoans().map(l => l.def).filter(id => !td.owned[id] && tdLoanHere(id, mode)) : [];
-const tdLoanFor = mode => tdLoansFor(mode)[0] || null;
 const tdLoanRoom = () => (typeof cloudWho === "function" && cloudWho() === "parella" ? "forestal" : "informatic");
 // Les criatures que es poden posar en un combat: l'equip de la carrera i, si n'hi ha, la prestada
 const tdDeck = mode => { const t = tdTeam(mode);
