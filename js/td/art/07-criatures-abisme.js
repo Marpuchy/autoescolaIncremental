@@ -166,9 +166,8 @@ Object.assign(TD_ART, {
         <g class="dorsal"><path d="M-18 -12 L-12 -26 L-8 -14 L-2 -30 L2 -14 L8 -28 L12 -13 L18 -24 L22 -10 Z" fill="#ff9a7a" fill-opacity="0.5" stroke="#a83a2a" stroke-width="1.4"/></g></g></g></g>${sparks(TD_RARITIES.epic.color)}`,
     proj: `<circle r="2" fill="#ff9a7a"/>`,
   },
-  // Peix drac negre (07/12, ocupa el lloc del Tauró balena): de perfil, mirant a l'esquerra (.drac es gira cap on
-  // dispara). Cos llarg i negre d'anguila, la mandíbula de baix oberta i sense terra (.jaw), dents d'agulla, el focus roig
-  // davall de l'ull (.redlamp, d'on ix el raig), el blau de darrere, una filera de fotòfors al ventre i les aletes al final
+  // Peix drac negre (07/12, ocupa el lloc del Tauró balena): de perfil, mirant a l'esquerra (.drac es gira cap on dispara).
+  // Contorn gris; l'única llum és la del fil de la barbeta (.lure, d'on ix el raig); la mandíbula de baix (.jaw) gran i redona
   taurobalena: (() => {
     // (07/12) com el de la foto (Idiacanthus): de perfil, el cos llarguíssim i prim com una cinta que fa una corba en S
     // per damunt i la cua que s'aprima fins a un fil; el cap menut, mirant a l'esquerra, amb la boca oberta de bat a bat.
@@ -183,19 +182,21 @@ Object.assign(TD_ART, {
     const fangs = (x0, y0, x1, y1, n, dir) => Array.from({ length: n }, (_, k) => { const t = (k + 0.5) / n, x = x0 + (x1 - x0) * t, y = y0 + (y1 - y0) * t, l = (k % 2 ? 3 : 5) * dir;
       return `<path d="M${f(x - 0.8)} ${f(y)} L${f(x + 0.2)} ${f(y + l)} L${f(x + 1)} ${f(y)}" fill="none" stroke="#eef4ff" stroke-width="0.8" stroke-linejoin="round"/>`; }).join("");
     return {
-      svg: `${runeBase(TD_RARITIES.llegendari.color)}<g class="b"><g class="drac"><g transform="translate(58 60) scale(1) translate(-56 -58)">
-        <path d="${body}" fill="#0d0a16"/><path d="${body}" fill="none" stroke="#8a6cff" stroke-width="3.6" opacity="0.18" stroke-linejoin="round"/>
-        <path d="${body}" fill="none" stroke="#8a6cff" stroke-width="1.3" stroke-linejoin="round"/><path d="${body}" fill="none" stroke="#fff" stroke-width="0.4" opacity="0.6"/>
+      svg: `${runeBase(TD_RARITIES.llegendari.color)}<g class="b"><g class="drac"><g transform="translate(58 55) scale(1) translate(-56 -58)">
+        <path d="${body}" fill="#0b0c0f"/><path d="${body}" fill="none" stroke="#5a606c" stroke-width="3.6" opacity="0.25" stroke-linejoin="round"/>
+        <path d="${body}" fill="none" stroke="#7c828e" stroke-width="1.3" stroke-linejoin="round"/><path d="${body}" fill="none" stroke="#c8ccd4" stroke-width="0.4" opacity="0.5"/>
         ${pts.filter((_, i) => i % 5 === 2 && i < 40).map(([x, y]) => `<circle cx="${f(x)}" cy="${f(y)}" r="0.7" fill="#bff8ff" opacity="0.8"/>`).join("")}
-        <g transform="translate(38 0)">${neoOrganic(`<path d="M48 75 C42 72 36 71 31 72 L17 65 L19 68.5 L31 76.5 L33 80 L33 82 L47 85 Z" fill="#100c18" stroke="#8a6cff" stroke-width="1.6"/>`, "#8a6cff")}
-        <path d="M18 67 L31 75.5 L33 81 L22 91 Z" fill="#2a0810" opacity="0.85"/>
-        ${fangs(18.5, 67.4, 31, 75.6, 6, 1)}
-        <g class="jaw">${neoOrganic(`<path d="M33 81 L46 84 L47 86 C40 88 30 91 20 95 L19 92 Z" fill="#100c18" stroke="#8a6cff" stroke-width="1.6"/>`, "#8a6cff")}
-          ${fangs(21, 92, 33, 82.5, 6, -1)}</g>
-        <circle cx="36" cy="75" r="2.6" fill="#0a0814" stroke="#cfe4ff" stroke-width="1"/><circle cx="35.6" cy="75" r="1.2" fill="#cfe4ff"/>
-        <g class="redlamp"><circle cx="41" cy="78.5" r="5.5" fill="#ff2a3a" opacity="0.22"/><ellipse cx="41" cy="78.5" rx="2.4" ry="1.7" fill="#ff4a5a"/><ellipse cx="40.5" cy="78.1" rx="0.9" ry="0.6" fill="#ffd0d4"/></g></g>
-        </g></g>${core(62, 108, TD_RARITIES.llegendari.color, 1.8)}</g>${sparks(TD_RARITIES.llegendari.color)}`,
-      proj: `<circle r="3" fill="#ff4a5a"/>`, throw: { c: [80, 78] },
+        <g transform="translate(38 0)"><!-- el cap com el de la foto: crani rodó i curt, la mandíbula de dalt arran de la cara i la de baix gran i redona, penjant -->
+        <path d="M18 80 L40 81.5 L37.5 85 C33 94 24 99.5 15 100 Z" fill="#2a0810" opacity="0.9"/>
+        ${neoOrganic(`<path d="M49 74 C45 69 37 67 30 69 C25 71 20 75 15 79.5 C19 80 21 80.2 23 80.4 L40 81.5 L49 85 Z" fill="#0c0d10" stroke="#7c828e" stroke-width="1.6"/>`, "#7c828e")}
+        ${[19.5, 23, 26.5, 30, 33.5, 37].map((x, i) => `<path d="M${x - 0.7} 80.6 L${x + 0.2} ${(83.2 + (i % 2) * 1.6).toFixed(1)} L${x + 0.9} 80.8" fill="none" stroke="#eef4ff" stroke-width="0.8" stroke-linejoin="round"/>`).join("")}
+        <g class="jaw">${neoOrganic(`<path d="M41 81.5 L46 84.5 C43 94 35 101.5 24 102 C19 102.2 15 101.6 12 100.5 C22 100 32 95 38 84 Z" fill="#0c0d10" stroke="#7c828e" stroke-width="1.6"/>`, "#7c828e")}
+          ${[[17.5, 100, -40], [22, 99.6, -32], [26.5, 98.2, -24], [30.5, 95.8, -16], [34, 92.2, -8], [36.6, 88.4, 0]].map(([x, y, a], i) => `<path d="M${x - 0.8} ${y} L${x} ${(y - 5 - (i % 2) * 2.5).toFixed(1)} L${x + 0.8} ${y}" transform="rotate(${a + 30} ${x} ${y})" fill="none" stroke="#eef4ff" stroke-width="0.9" stroke-linejoin="round"/>`).join("")}
+          <g class="barbel"><path d="M28 101.6 C26 107 18 108 13 105 C9 103 5 103 2 105" fill="none" stroke="#c8ccd4" stroke-width="1"/>
+            <g class="lure"><circle cx="1.5" cy="105.5" r="7" fill="#fff" opacity="0.16"/><circle cx="1.5" cy="105.5" r="3.6" fill="#fff" opacity="0.35"/><circle cx="1.5" cy="105.5" r="2.2" fill="#fff"/></g></g></g>
+        <circle cx="32" cy="73.6" r="2.4" fill="#0a0814" stroke="#cfe4ff" stroke-width="0.9"/><circle cx="31.7" cy="73.6" r="1.1" fill="#cfe4ff"/></g>
+        </g></g></g>${sparks(TD_RARITIES.llegendari.color)}`,
+      proj: `<circle r="3" fill="#fff"/>`, throw: { c: [50, 105] },
     }; })(),
   // Gamba pistola amb la forma de la galera (mantis shrimp), de perfil (mira a l'esquerra; es gira cap a on dispara):
   // el cos llarg i pla de segments verds amb ratlles grogues, la closca curta, el cap amb els ulls en peduncles (cadascun

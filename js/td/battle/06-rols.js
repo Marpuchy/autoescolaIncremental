@@ -478,9 +478,8 @@ function tdbSong(t, dt) {
   const [hx, hy] = tdbS(tx, ty - 40), rs = Math.abs(tdbS(tx + t.stats.range, ty)[0] - tdbS(tx, ty)[0]) || t.stats.range;
   tdbRestart(t.svg, "sing");
   const g = el("g", { class: "tdb-song", transform: `translate(${hx.toFixed(1)} ${hy.toFixed(1)})` }, $("tdb-fx"));
-  // el cant de la balena: ones que ixen a banda i banda de la mare (arcs de so, com ))) ((( ), fins a l'abast, i les notes
-  const arc = (s, k) => `M${(s * rs * 0.22).toFixed(1)} ${(-rs * 0.5 * k).toFixed(1)} Q${(s * rs * 0.42).toFixed(1)} 0 ${(s * rs * 0.22).toFixed(1)} ${(rs * 0.5 * k).toFixed(1)}`;
-  g.innerHTML = [0, 1, 2].map(i => `<g class="sw" style="animation-delay:${i * 0.2}s">${[-1, 1].map(s => `<path d="${arc(s, 0.55)}"/><path class="sw-core" d="${arc(s, 0.55)}"/>`).join("")}</g>`).join("") + [0, 1, 2, 3].map(i => `<text class="note" x="${-30 + i * 20}" y="-20" style="animation-delay:${i * 0.15}s">${i % 2 ? "♪" : "♫"}</text>`).join("");
+  // el cant de la balena: anells d'ona de so que s'eixamplen fins a l'abast, i les notes (com abans del rework: ho va demanar l'usuari, 07/12)
+  g.innerHTML = [0, 1, 2].map(i => `<circle r="${rs}" style="animation-delay:${i * 0.18}s"/>`).join("") + [0, 1, 2, 3].map(i => `<text class="note" x="${-30 + i * 20}" y="-20" style="animation-delay:${i * 0.15}s">${i % 2 ? "♪" : "♫"}</text>`).join("");
   setTimeout(() => g.remove(), 1500);
   for (const e of all) { tdbSlow(e, S.slow, S.dur * Math.min(1.5, t.stats.ability)); tdbDamage(e, t.stats.dmg, t, false); }
   if (D.special && t.shots % D.special.every === 0) tdbWhales(t, D.special);

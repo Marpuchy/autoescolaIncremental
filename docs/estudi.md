@@ -40,7 +40,7 @@ Detalle de la parte de estudio (tower defense gacha). El resumen y las reglas qu
 - **Bosquet de kelp (Tala de kelp y Bosc submarí)**: la zona `kelpnet` son tallos que crecen del suelo (`kelpStalk`,
   `kelpPatch`); los de detrás van en `#tdb-lines` y los de delante en `#tdb-over` (`S.front`, `z.front`): las
   distracciones pasan entre ellos. La parada de la red solo la primera vez (al volver a enredar, solo el golpe).
-- **Santuari de cetacis**: el canto son arcos de sonido a ambos lados (`.tdb-song .sw`), no anillos genéricos. La
+- **Santuari de cetacis**: el canto vuelve a ser como antes del rework (anillos de onda de sonido y notas; lo pidió el usuario). La
   migración (`santuari.whale`) y el ataque del Banc de tonyines (`TD_ROLL_ART.tuna`) pasan por `neoOrganic`.
 - **Paradas rebajadas (07/12)** en las que frenan: Tala 1→0,4 s, Bosc submarí 1→0,4 s y temporal 1,5→0,8 s,
   Observatori 0,5 s, Turing 1 s, Cranc reial 0,6 s. Compensado: Tala daño 22→30, Bosc 5,9→8,2 (td-bot: 105 % y 111 %).
@@ -72,7 +72,9 @@ Detalle de la parte de estudio (tower defense gacha). El resumen y las reglas qu
   (`.redlamp`) a la más avanzada de las que están a oscuras; se gira hacia ella (`tdbTurnTo`) y abre la mandíbula. Cada 6,
   `raigroig`: un rayo largo que atraviesa toda la línea (×2). Dibujo de lado como en la foto de referencia (Idiacanthus): cuerpo
   larguísimo y fino en arco (contorno calculado de Béziers con grosor que se afina), cabeza pequeña con la boca abierta; sin
-  animación de nado. Alcance 420. Fosa Nv1: 46 con luz, 65 a oscuras; td-bot 89 %.
+  animación de nado. Contorno gris; la cabeza imita la foto (cráneo corto, mandíbula de arriba
+  pegada a la cara, la de abajo fina y en arco, las dos en punta; sin el núcleo de rareza). Única luz: la del hilo de la barbilla (`.barbel`, `.lure`), de donde sale
+  el rayo blanco (`.tdb-redbeam`, nombre heredado). Alcance 420. Fosa Nv1: 46 con luz, 65 a oscuras; td-bot 89 %.
   El rol `filter` (`tdbFilter`) queda sin criatura. Elemento 2: ombra.
 - **Preview de estructuras**: al elegir criatura en un hueco se ve dónde pondrá lo suyo (Observatori, Boies, Ecoducte;
   el Contrafoc y la Turbina ya lo tenían) — `.tdb-struct-preview` en `tdbPreview`.
