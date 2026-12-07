@@ -643,7 +643,7 @@ function tdBookHtml(kind) {
       <button class="tdbook-turn next" data-bk="next" ${tdBook.page >= list.length - 1 ? "disabled" : ""} aria-label="Pàgina següent">▶</button>`;
   }
   return `<div class="tdbook theme-${theme}">
-    ${tabs.length ? `<div class="tdbook-tabs">${tabs.map(([t, l]) => `<button class="tdbook-tab tab-${t}${t === tab ? " on" : ""}" data-bktab="${t}">${l}${t !== "team" && kind !== "bestiary" && tdBookList(kind, t).some(id => td.owned[id] && !td.seenDef?.[id]) ? ' <span class="td-mail-dot">!</span>' : ""}</button>`).join("")}</div>` : ""}
+    ${tabs.length ? `<div class="tdbook-tabs">${tabs.map(([t, l]) => `<button class="tdbook-tab tab-${t}${t === tab ? " on" : ""}" data-bktab="${t}" title="${l.replace(/^\S+\s/, "")}"><span class="tbi">${l.split(" ")[0]}</span><span class="tbl"> ${l.replace(/^\S+\s/, "")}</span>${t !== "team" && kind !== "bestiary" && tdBookList(kind, t).some(id => td.owned[id] && !td.seenDef?.[id]) ? ' <span class="td-mail-dot">!</span>' : ""}</button>`).join("")}</div>` : ""}
     <div class="tdbook-spread"><div class="tdbook-page left">${left}</div><div class="tdbook-spine"></div><div class="tdbook-page right">${right}</div></div>
     <div class="tdbook-nav">${nav}</div></div>`;
 }

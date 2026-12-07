@@ -52,9 +52,10 @@ async function cloudMail(force = false) {
 }
 
 // ---- pujar: cada vegada que es guarda en local (amb un poc d'espera per no pujar a cada fotograma)
-const cloudTimers = {}, cloudPending = {};
+const cloudTimers = {}, cloudPending = {}, cloudLast = {}; // cloudLast: l'últim text enviat (o que ve del núvol) de cada joc
 function cloudSaved(game, json) {
   if (!cloudProd() || !cloudCanWrite(game) || cloudViewing(game) || PLAYERS[cloudWho()].test) return;
+  if (json === (cloudPending[game] ?? cloudLast[game])) return; // res nou: no es torna a enviar (abans, una petició cada 5 s)
   clearTimeout(cloudTimers[game]);
   cloudPending[game] = json;
   cloudTimers[game] = setTimeout(() => { delete cloudPending[game]; cloudPush(game, json); }, 4000);
@@ -62,6 +63,7 @@ function cloudSaved(game, json) {
 async function cloudPush(game, json, keepalive = false) {
   try {
     const t = await cloudFetch("/rest/v1/rpc/save_game", { method: "POST", keepalive, body: JSON.stringify({ p_player: cloudWho(), p_game: game, p_data: JSON.parse(json) }) });
+    cloudLast[game] = json;
     localStorage.setItem(`estudi-nuvol-${game}`, String(Date.parse(t) || Date.now()));
     cloudStatus = `☁️ Guardat al núvol (${new Date().toLocaleTimeString()})`;
   } catch { cloudStatus = "⚠️ No s'ha pogut guardar al núvol (es tornarà a provar)"; }

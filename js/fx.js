@@ -97,6 +97,16 @@ function toast(html, type = "") {
   el.innerHTML = html;
   el.addEventListener("animationend", () => el.remove());
   const box = $("toasts");
+  toastPlace();
   box.appendChild(el);
   while (box.children.length > 3) box.firstChild.remove();
 }
+// En el mòbil, les sales, l'habitació i la DGT tenen els botons a baix: els avisos van just damunt d'ells (abans tapaven
+// l'última fila o, a la DGT, el botó de tornar). Es recol·loca en cada avís i en canviar de pantalla (classes del body).
+function toastPlace() {
+  const box = $("toasts"); if (!box) return;
+  const bar = [...document.querySelectorAll(".hub-actions")].find(n => n.getClientRects().length && !n.closest("[hidden]") && n.getBoundingClientRect().top > innerHeight / 2);
+  if (bar) Object.assign(box.style, { top: "auto", bottom: `${Math.round(innerHeight - bar.getBoundingClientRect().top + 8)}px`, flexDirection: "column-reverse" });
+  else box.removeAttribute("style");
+}
+new MutationObserver(() => { if ($("toasts")?.childElementCount) requestAnimationFrame(toastPlace); }).observe(document.body, { attributes: true, attributeFilter: ["class"] });

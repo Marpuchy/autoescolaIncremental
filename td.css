@@ -450,8 +450,13 @@
   .tdbook-page.left { border-radius: 6px 6px 0 0; box-shadow: inset 0 -18px 22px -18px rgba(0, 0, 0, 0.4); }
   .tdbook-page.right { border-radius: 0 0 6px 6px; box-shadow: none; }
   .tdbook-art { width: 150px; }
-  .tdbook-tabs { right: 48px; }
-  .tdbook-tab { padding: 4px 8px 10px; font-size: 0.75rem; }
+  .tdbook-tabs { right: 48px; left: 6px; justify-content: flex-start; gap: 4px; }
+  .tdbook-tab { padding: 4px 8px 10px; font-size: 0.75rem; flex-shrink: 0; white-space: nowrap; position: relative; }
+  /* en el mòbil, les pestanyes que no es miren només amb la icona i l'avís com un puntet (abans, Matemàtiques quedava
+     72 px fora per l'esquerra) */
+  .tdbook-tab:not(.on) .tbl { display: none; }
+  .tdbook-tab:not(.on) { min-width: 42px; }
+  .tdbook-tab:not(.on) .td-mail-dot { position: absolute; top: 2px; right: 3px; width: 9px; height: 9px; min-width: 0; padding: 0; font-size: 0; }
 }
 
 /* mítica: la criatura es munta peça a peça durant la càrrega (cercle de runes, traços que es dibuixen, nucli, peça) */

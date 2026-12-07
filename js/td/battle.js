@@ -423,8 +423,13 @@ function tdbDarkUpdate(dt) {
     const dark = e.hp > 0 && inDark && !L.some(([lx, ly, r]) => Math.hypot(x - lx, y - ly) <= r) && !(tdb.reefRays && tdbInRay(...tdbS(x, y)));
     if (dark !== !!e.dark) { e.dark = dark; e.el?.classList.toggle("in-dark", dark); }
   }
-  const g = $("tdb-lights"); if (!g) return;
-  g.innerHTML = (tdb.reefRays ? TD_REEF_RAYS.map(x => `<path d="M${x - 60} -200 L${x + 60} -200 L${x + 260} 1100 L${x + 20} 1100 Z" fill="url(#tdb-rayg)" opacity="0.8"/>`).join("") : "") + L.map(([x, y, r]) => { const [sx, sy] = tdbS(x, y), rs = Math.abs(tdbS(x + r, y)[0] - sx) || r; return `<circle cx="${sx.toFixed(0)}" cy="${sy.toFixed(0)}" r="${rs.toFixed(0)}" fill="url(#tdb-lightg)"/>`; }).join("");
+  // les llums de la màscara: refer-les obliga a repintar les dues capes fosques, així que com a molt 10 vegades per
+  // segon, només si es veu el combat i només si han canviat (abans, a cada pas de 50 ms: el doble de temps per fotograma)
+  const g = $("tdb-lights"); if (!g || (!tdbSeen() && !tdbPortalSeen())) return;
+  const now = performance.now(); if (now - (tdb.lightsAt || 0) < 100) return;
+  tdb.lightsAt = now;
+  const html = (tdb.reefRays ? TD_REEF_RAYS.map(x => `<path d="M${x - 60} -200 L${x + 60} -200 L${x + 260} 1100 L${x + 20} 1100 Z" fill="url(#tdb-rayg)" opacity="0.8"/>`).join("") : "") + L.map(([x, y, r]) => { const [sx, sy] = tdbS(x, y), rs = Math.abs(tdbS(x + r, y)[0] - sx) || r; return `<circle cx="${sx.toFixed(0)}" cy="${sy.toFixed(0)}" r="${rs.toFixed(0)}" fill="url(#tdb-lightg)"/>`; }).join("");
+  if (html !== g.dataset.html) { g.innerHTML = html; g.dataset.html = html; }
 }
 // un esclat de llum que dura un moment (la Tremolosa en pegar)
 const tdbFlashAt = (x, y, r, t = 1.2) => (tdb.flashes ||= []).push({ x, y, r, t });
@@ -730,10 +735,13 @@ function tdbServerBackground(world) {
   const vents = Array.from({ length: 40 }, () => { const x = Math.round((-600 + rnd() * 2800) / 100) * 100 + 10, y = Math.round((-400 + rnd() * 1700) / 100) * 100 + 10;
     return `<rect x="${x}" y="${y}" width="80" height="80" fill="#0e1622"/>${[0, 1, 2, 3, 4, 5].map(i => `<rect x="${x + 8}" y="${y + 8 + i * 11}" width="64" height="5" rx="2" fill="#1a2738"/>`).join("")}`; }).join("");
   // un rack vist des de dalt i davant: caixa fosca amb ranures i llumetes (verdes, blaves i alguna roja)
-  const rack = (x, y, w, h) => { const leds = [];
-    for (let yy = y + 14; yy < y + h - 10; yy += 16) leds.push(`<rect x="${x + 8}" y="${yy}" width="${w - 16}" height="9" rx="2" fill="#141c2a"/>`,
-      ...[0, 1, 2].map(i => `<circle class="tdb-led" style="animation-delay:${(-rnd() * 3).toFixed(1)}s" cx="${x + 16 + i * 9}" cy="${yy + 4.5}" r="2.6" fill="${["#3fdc8a", "#4ad8ff", "#3fdc8a", "#ff4a5a"][Math.floor(rnd() * (rnd() < 0.1 ? 4 : 3))]}"/>`));
-    return `<g><rect x="${x + 10}" y="${y + 12}" width="${w}" height="${h}" rx="5" fill="#000" opacity="0.45"/><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="5" fill="#1c2434" stroke="#2e3a52" stroke-width="3"/>${leds.join("")}</g>`; };
+  // (les llumetes de cada rack van en 3 grups que parpellegen desfasats: 3 animacions per rack en lloc d'una per llum,
+  // que eren 366 al món 3; es crida rnd() igual que abans perquè els racks no canvien de lloc)
+  const rack = (x, y, w, h) => { const slots = [], leds = [[], [], []];
+    for (let yy = y + 14; yy < y + h - 10; yy += 16) { slots.push(`<rect x="${x + 8}" y="${yy}" width="${w - 16}" height="9" rx="2" fill="#141c2a"/>`);
+      [0, 1, 2].forEach(i => { const ph = Math.floor(rnd() * 3); leds[ph].push(`<circle cx="${x + 16 + i * 9}" cy="${yy + 4.5}" r="2.6" fill="${["#3fdc8a", "#4ad8ff", "#3fdc8a", "#ff4a5a"][Math.floor(rnd() * (rnd() < 0.1 ? 4 : 3))]}"/>`); }); }
+    const off = (x % 7) * 0.4;
+    return `<g><rect x="${x + 10}" y="${y + 12}" width="${w}" height="${h}" rx="5" fill="#000" opacity="0.45"/><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="5" fill="#1c2434" stroke="#2e3a52" stroke-width="3"/>${slots.join("")}${leds.map((l, k) => l.length ? `<g class="tdb-led" style="animation-delay:${(-(off + k * 0.93) % 2.8).toFixed(2)}s">${l.join("")}</g>` : "").join("")}</g>`; };
   let racks = "";
   for (let i = 0, n = 0; i < 600 && n < 14; i++) {
     const w = 70, h = 120 + Math.round(rnd() * 3) * 30, x = Math.round(-300 + rnd() * 2100), y = Math.round(-200 + rnd() * 1300);
