@@ -149,7 +149,7 @@ const TD_ART = {
   // Catxalot sonar: el cap quadrat i enorme (el meló del sonar, que brilla), el cos que s'estreny i la cua. Del cap ixen
   // els arcs del sonar (no llança peça: el ping ix del cap).
   catxalot: {
-    svg: `${runeBase(GQ)}<g class="face"><g class="b"><path d="M18 50 C18 40 24 36 36 36 H66 C82 38 96 52 100 64 L110 56 L108 74 L100 70 C92 82 70 88 50 86 H30 C22 86 18 80 18 72 Z" fill="#0a1a2a" stroke="${GQ}" stroke-width="3"/>
+    svg: `${runeBase(GQ)}<g class="face"><g class="b"><path d="M18 50 C18 40 24 36 36 36 H66 C82 38 96 52 100 64 L110 56 L108 74 L100 70 C92 82 70 88 50 86 H30 C22 86 18 80 18 72 Z" fill="#0a1a2a"/>${tube("M18 50 C18 40 24 36 36 36 H66 C82 38 96 52 100 64 L110 56 L108 74 L100 70 C92 82 70 88 50 86 H30 C22 86 18 80 18 72 Z", GQ, 2.6)}
         <path d="M22 46 C22 42 26 40 32 40 H50 C54 46 54 60 50 66 H22 Z" fill="${GQ}" opacity="0.25"/>${tube("M22 78 H40", GQ, 1.6, 'opacity="0.6"')}
         <circle cx="48" cy="56" r="2.6" fill="#fff"/>${[0, 1, 2].map(i => `<path class="ping" style="animation-delay:${i * 0.4}s" d="M${12 - i * 6} ${46 - i * 5} Q${4 - i * 6} 58 ${12 - i * 6} ${70 + i * 5}" stroke="${GQ}" stroke-width="2.4" fill="none"/>`).join("")}<circle class="mouth" cx="16" cy="58" r="1" fill="none"/></g></g>${sparks(GQ)}`,
     proj: `<path d="M-4 -10 Q6 0 -4 10 M2 -8 Q10 0 2 8" stroke="${GQ}" stroke-width="3" fill="none" stroke-linecap="round"/>`, projScale: 2.6, throw: { c: [16, 58] },
@@ -157,9 +157,9 @@ const TD_ART = {
   // Peix pallasso k-means: el peix (taronja amb les franges blanques) i, dins del cos, dues creus de centroide (×), que
   // són les peces que llança.
   pallasso: {
-    svg: `${runeBase(TD_GLOW.dad)}<g class="b"><path d="M22 64 C32 42 76 40 88 62 L104 50 L102 78 L88 68 C76 88 32 86 22 64 Z" fill="#ff8a2a" stroke="${TD_GLOW.dad}" stroke-width="2.6"/>
+    svg: `${runeBase(TD_GLOW.dad)}<g class="b"><path d="M22 64 C32 42 76 40 88 62 L104 50 L102 78 L88 68 C76 88 32 86 22 64 Z" fill="#ff8a2a"/>
         <path d="M44 46 C40 56 40 72 44 82 M66 46 C62 56 62 72 66 82" stroke="#fff" stroke-width="6" fill="none"/><path d="M44 46 C40 56 40 72 44 82 M66 46 C62 56 62 72 66 82" stroke="#1a1608" stroke-width="1.4" fill="none"/>
-        <circle cx="32" cy="60" r="3" fill="#1a1608"/>${[[30, 100], [48, 96], [72, 100], [90, 96]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3" fill="${TD_GLOW.dad}" opacity="0.7"/>`).join("")}</g>
+        <circle cx="32" cy="60" r="3" fill="#1a1608"/>${tube("M22 64 C32 42 76 40 88 62 L104 50 L102 78 L88 68 C76 88 32 86 22 64 Z", TD_GLOW.dad, 3.2)}${[[30, 100], [48, 96], [72, 100], [90, 96]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3" fill="${TD_GLOW.dad}" opacity="0.7"/>`).join("")}</g>
       <g class="al">${tube("M50 58 l8 8 M58 58 l-8 8", TD_GLOW.dad, 2.6)}</g><g class="ar">${tube("M72 58 l8 8 M80 58 l-8 8", TD_GLOW.dad, 2.6)}</g>${sparks(TD_GLOW.dad)}`,
     proj: tube("M-6 -6 L6 6 M6 -6 L-6 6", TD_GLOW.dad, 3), throw: { l: [54, 62], r: [76, 62] },
   },
@@ -172,7 +172,7 @@ const TD_ART = {
       .map(([y, x0, x1], i) => `<rect class="lvl lvl${i}" x="${x0 + 3}" y="${y}" width="${x1 - x0 - 6}" height="3.6" rx="1.8" fill="${C}"/>`).join("");
     return {
       svg: `${runeBase(C)}<g class="b"><g class="tail">${tube("M92 56 L110 42 M92 60 L112 70", C, 4)}<path d="M108 38 L114 46 L110 46 Z M110 66 L116 72 L110 74 Z" fill="${C}"/></g>
-          <path d="M14 58 C20 36 72 32 94 54 C88 76 60 88 34 86 C22 84 14 74 14 58 Z" fill="#141a2a" stroke="${C}" stroke-width="3"/>
+          <path d="M14 58 C20 36 72 32 94 54 C88 76 60 88 34 86 C22 84 14 74 14 58 Z" fill="#141a2a"/>${tube("M14 58 C20 36 72 32 94 54 C88 76 60 88 34 86 C22 84 14 74 14 58 Z", C, 2.6)}
           <path d="M14 62 C22 60 30 62 40 66" stroke="${C}" stroke-width="1.6" fill="none" opacity="0.7"/><circle cx="30" cy="52" r="2.6" fill="#fff"/>
           <path d="M30 84 C40 88 70 86 84 70" stroke="${C}" stroke-width="1.2" fill="none" opacity="0.5" stroke-dasharray="2 3"/>${lv}
           <g class="krill">${glyphText(8, 66, 9, "0", C)}${glyphText(2, 58, 9, "1", C)}${glyphText(6, 76, 9, "1", C)}</g></g>

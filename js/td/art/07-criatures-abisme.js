@@ -119,7 +119,7 @@ Object.assign(TD_ART, {
     svg: `${runeBase(TD_RARITIES.epic.color)}<g class="b"><path d="M18 106 C20 90 36 82 60 82 C84 82 100 90 102 106 Z" fill="#4a3a36" stroke="#7a5a50" stroke-width="2"/>
       <ellipse cx="60" cy="98" rx="20" ry="7" fill="#1a1210"/><path d="M30 92 q6 -8 14 -4 M78 90 q8 -6 14 0" stroke="#7a5a50" stroke-width="2" fill="none"/></g>
       <g class="walk"><g transform="translate(60 88)"><g class="esc-fish">
-        <path d="M-34 4 C-30 -10 -12 -16 6 -14 C22 -12 32 -6 34 2 C24 8 6 12 -10 12 C-22 12 -30 10 -34 4 Z" fill="#c0603a" stroke="#6a2a1a" stroke-width="2"/>
+        <path d="M-34 4 C-30 -10 -12 -16 6 -14 C22 -12 32 -6 34 2 C24 8 6 12 -10 12 C-22 12 -30 10 -34 4 Z" fill="#c0603a" stroke="#6a2a1a" stroke-width="2"/>${tube("M-34 4 C-30 -10 -12 -16 6 -14 C22 -12 32 -6 34 2 C24 8 6 12 -10 12 C-22 12 -30 10 -34 4 Z", TD_RARITIES.epic.color, 2.4)}
         ${[[-20, 0, 4.5], [-4, -6, 3.5], [12, -2, 5], [24, 0, 3], [-8, 6, 3]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#7a3a2a" opacity="0.6"/>`).join("")}
         <path d="M34 2 L46 -6 L44 12 Z" fill="#c0603a" stroke="#6a2a1a" stroke-width="1.6"/><path d="M-34 4 q-6 -2 -8 3 q5 2 8 0" fill="#e08a5a"/>
         <circle cx="-26" cy="-4" r="3.6" fill="#ffd27a" stroke="#3a1a0a" stroke-width="1.2"/><circle cx="-26" cy="-4" r="1.5" fill="#1a0a06"/>
@@ -136,7 +136,7 @@ Object.assign(TD_ART, {
       <g class="tail"><path d="M98 61 C106 51 112 41 118 33 C116 49 112 59 108 66 C112 72 114 80 116 88 C108 82 102 76 99 70 Z" fill="#2e4c6a" stroke="#14283a" stroke-width="1.6"/></g>
       <path d="M58 51 C62 43 66 37 72 33 C73 41 74 47 76 52 Z" fill="#2e4c6a" stroke="#14283a" stroke-width="1.6"/>
       <path d="M86 57 L91 50 L93 59 Z" fill="#2e4c6a" stroke="#14283a" stroke-width="1.2"/>
-      <path d="M8 64 C10 57 20 53 34 52 C56 49 80 53 98 61 L100 66 L100 70 C90 80 70 88 50 90 C32 91 18 88 12 82 C9 79 7 76 7 72 Z" fill="#3a5a7a" stroke="#14283a" stroke-width="2"/>
+      <path d="M8 64 C10 57 20 53 34 52 C56 49 80 53 98 61 L100 66 L100 70 C90 80 70 88 50 90 C32 91 18 88 12 82 C9 79 7 76 7 72 Z" fill="#3a5a7a" stroke="#14283a" stroke-width="2"/>${tube("M8 64 C10 57 20 53 34 52 C56 49 80 53 98 61 L100 66 L100 70 C90 80 70 88 50 90 C32 91 18 88 12 82 C9 79 7 76 7 72 Z", TD_RARITIES.llegendari.color, 2.2)}
       <path d="M12 80 C24 87 42 90 58 89 C76 88 90 80 100 70 C92 84 74 93 54 94 C34 95 20 91 12 82 Z" fill="#e6edf4" stroke="#14283a" stroke-width="1.2"/>
       <path d="M32 60 C56 56 80 60 98 64 M32 70 C56 70 80 69 99 67" stroke="#5f84a8" stroke-width="1.6" fill="none"/>
       ${[46, 56, 66, 76, 86].map(x => `<path d="M${x} 55 Q${x + 2} 70 ${x} ${86 - (x - 46) * 0.2}" stroke="#c8d8e8" stroke-width="1" fill="none" opacity="0.5"/>`).join("")}
@@ -328,7 +328,7 @@ Object.assign(TD_ART, {
     const big = (s = 1) => `<g transform="scale(${s})">
       <g class="tail"><path d="M-44 0 C-50 -8 -54 -15 -62 -24 C-56 -12 -55 -6 -55 0 C-55 6 -56 12 -62 24 C-54 15 -50 8 -44 0 Z" fill="#12305a" stroke="#0a1a30" stroke-width="1"/></g>
       <path d="M-44 0 L-40 -4 L-40 4 Z" fill="#12305a"/>
-      <path d="M44 0 C40 -10 28 -16 10 -17 C-10 -18 -28 -12 -36 -4 L-44 0 L-36 4 C-28 12 -10 18 10 17 C28 16 40 10 44 0 Z" fill="#dfe6ee" stroke="#1a2a44" stroke-width="1.2"/>
+      <path d="M44 0 C40 -10 28 -16 10 -17 C-10 -18 -28 -12 -36 -4 L-44 0 L-36 4 C-28 12 -10 18 10 17 C28 16 40 10 44 0 Z" fill="#dfe6ee" stroke="#1a2a44" stroke-width="1.2"/>${tube("M44 0 C40 -10 28 -16 10 -17 C-10 -18 -28 -12 -36 -4 L-44 0 L-36 4 C-28 12 -10 18 10 17 C28 16 40 10 44 0 Z", GMH, 2.2)}
       <path d="M44 0 C40 -10 28 -16 10 -17 C-10 -18 -28 -12 -36 -4 L-44 0 C-26 -5 -6 -7 14 -6 C28 -5 38 -3 44 0 Z" fill="#12305a"/>
       <path d="M40 -2 C26 -5 4 -6 -20 -4 C-6 -2 18 -1 40 -2 Z" fill="#3a7ac0" opacity="0.7"/>
       <path d="M30 6 C14 10 -6 10 -26 6" stroke="#b8c6d6" stroke-width="1" fill="none"/><path d="M26 10 C12 13 -4 13 -20 10" stroke="#b8c6d6" stroke-width="0.8" fill="none"/>
