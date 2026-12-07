@@ -721,7 +721,7 @@ function tdbPickInfo() {
 }
 function tdbOpenPicker(slot) {
   tdbCloseBottom();
-  tdb.pickSlot = slot;
+  tdb.pickSlot = slot; tdb.pickAt = performance.now(); // (el full no s'amaga just després d'obrir-lo)
   document.querySelector(`#tdb-slots [data-slot="${slot}"]`)?.classList.add("picking");
   tdbRenderDeck();
   tdbHud();
@@ -896,8 +896,15 @@ function initTdBattle() {
   $("tdb-best").addEventListener("click", tdbBestiary);
   // mentre es tria on posar una criatura, el full de baix s'amaga quan el ratolí passa pel mapa (o amb l'ull, al mòbil)
   const bottom = document.querySelector(".tdb-bottom");
-  $("tdb-map").addEventListener("pointermove", ev => { if (ev.pointerType === "mouse" && !$("tdb-deck").hidden && !bottom.contains(ev.target)) bottom.classList.add("peek"); });
-  bottom.addEventListener("pointerenter", () => bottom.classList.remove("peek"));
+  // (08/12) amb calma: només si el ratolí es queda un moment al mapa (0,6 s) i lluny del full (80 px per damunt); si torna
+  // al full abans, no s'amaga. Abans s'amagava al primer moviment i, en anar a fer clic a un buit, el full baixava de colp
+  let peekT = 0;
+  $("tdb-map").addEventListener("pointermove", ev => {
+    if (ev.pointerType !== "mouse" || $("tdb-deck").hidden || bottom.contains(ev.target) || bottom.classList.contains("peek") || performance.now() - (tdb.pickAt || 0) < 1200) return;
+    if (ev.clientY > bottom.getBoundingClientRect().top - 80) { clearTimeout(peekT); peekT = 0; return; }
+    if (!peekT) peekT = setTimeout(() => { peekT = 0; if (!$("tdb-deck").hidden) bottom.classList.add("peek"); }, 600);
+  });
+  bottom.addEventListener("pointerenter", () => { clearTimeout(peekT); peekT = 0; bottom.classList.remove("peek"); });
   $("tdb-speed").addEventListener("click", () => {
     const sp = tdbSpeeds();
     tdb.speed = sp[(sp.indexOf(tdb.speed) + 1) % sp.length] || 1;

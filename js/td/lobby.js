@@ -154,7 +154,10 @@ function tdRenderPanel() {
     tmp.innerHTML = html;
     tmp.querySelector(`iframe.tdbook-arena`)?.remove();
     const swap = sel => { const a = body.querySelector(sel), b = tmp.querySelector(sel); if (a && b) a.replaceWith(b); };
+    // (08/12) i sense moure's de lloc: es guarda on estava cada tros amb barra de desplaçament i s'hi torna després
+    const scr = [body, ...body.querySelectorAll(".tdbook-page, .tdbook-spread")].map(n => [n.className, n.scrollTop]);
     for (const sel of [".tdbook-tabs", ".tdbook-head", ".tdbook-page.right", ".tdbook-nav"]) swap(sel);
+    for (const [cls, top] of scr) { const n = cls === body.className ? body : body.querySelector("." + cls.trim().split(/\s+/).join(".")); if (n) n.scrollTop = top; }
   } else body.innerHTML = html;
   tdLobbyHud();
 }
@@ -727,17 +730,18 @@ function tdCreaturePages(id) {
         <div class="tdbook-prog" title="Còpies per a la següent estrela"><div style="transform:scaleX(${next ? Math.min(1, next.have / next.need) : 1})"></div>
           <span>${next ? `${next.have} / ${next.need}` : "MÀX"}</span></div>
         ${tdCanBuyCopy(id) ? `<button class="secondary small tdbook-buy" data-buy="${id}" ${(td.stelles[tdBase(tdModeOf(id))] || 0) < tdCopyPrice(id) ? "disabled" : ""} title="Tens ${td.stelles[tdBase(tdModeOf(id))] || 0} ${TD_POINTS[tdBase(tdModeOf(id))].name}">+1 còpia · ${TD_POINTS[tdBase(tdModeOf(id))].icon} ${tdCopyPrice(id)}</button>` : ""}
-        ${next && next.have >= next.need ? `<button class="tdbook-ascend" data-ascend="${id}" ${td.saber < tdAscendCost(id) ? "disabled" : ""}>⭐ Pujar a ★${st.stars + 1} · ✨ ${fmtNum(tdAscendCost(id))}</button>` : ""}</div></div>
+        ${next && next.have >= next.need ? `<button class="tdbook-ascend" data-ascend="${id}" ${td.saber < tdAscendCost(id) ? "disabled" : ""}>⭐ Pujar a ★${st.stars + 1} · ✨ ${fmtNum(tdAscendCost(id))}</button>` : ""}
+        <div class="tdbook-lvlup">${lvlBtn}</div></div></div>
       <iframe class="tdbook-arena" src="tddemo.html?d=${id}${r.wound != null ? `&w=${r.wound}` : ""}" title="Demostració: ${d.name} en combat" tabindex="-1" loading="lazy"></iframe></div>`,
-    `<p class="tdbook-text">${d.desc}</p>${d.rar === "mh" ? `<p class="tdbook-text muted">Matrícula d'Honor: ${tdForgeHow(id)}.</p>` : ""}${tdWoundHtml(id, r)}
-     <table class="tdbook-stats"><tr><th>Nivell</th><td>${o.level} / ${cap}${cap < TD_LEVEL_MAX ? ` <span class="muted">(més amb ★${st.stars + 1})</span>` : ""}</td></tr><tr><th>Dany</th><td>${tdDmgText(id, st.dmg)}</td></tr>
+    `<table class="tdbook-stats"><tr><th>Nivell</th><td>${o.level} / ${cap}${cap < TD_LEVEL_MAX ? ` <span class="muted">(més amb ★${st.stars + 1})</span>` : ""}</td></tr><tr><th>Dany</th><td>${tdDmgText(id, st.dmg)}</td></tr>
        <tr><th>Velocitat</th><td>${st.rate.toFixed(2)} / s</td></tr><tr><th>Abast</th><td>${Math.round(st.range)}</td></tr><tr><th>Cost</th><td>🔮 ${d.cost}</td></tr>
        <tr><th>Element</th><td>${tdElemTag(d.el, d.el2)}</td></tr>
        ${d.special?.type === "align" ? `<tr><th>Paràlisi</th><td>${String(+(d.special.dur * st.ability).toFixed(1)).replace(".", ",")} s <span class="muted">(puja amb l'habilitat)</span></td></tr>` : ""}
        <tr><th>Habilitat</th><td>×${st.ability.toFixed(2).replace(".", ",")} <span class="tdbook-steps">${steps.map(([t, on]) => `<span class="${on ? "on" : ""}">${t}</span>`).join("")}</span></td></tr></table>
-     <div class="tdbook-btns">${lvlBtn}
+     <p class="tdbook-text">${d.desc}</p>${d.rar === "mh" ? `<p class="tdbook-text muted">Matrícula d'Honor: ${tdForgeHow(id)}.</p>` : ""}${tdWoundHtml(id, r)}
+     <div class="tdbook-btns">
        <button class="secondary" data-team="${id}" title="${td.team.includes(id) ? "Traure de l'equip" : "Posar a l'equip"}">${td.team.includes(id) ? "➖" : "➕"}<span class="lbl"> Equip</span></button>
-       <button class="secondary tdbook-fav${td.favs.includes(id) ? " on" : ""}" data-fav="${id}" aria-pressed="${td.favs.includes(id)}" title="Preferida: ix primer a la llista de l'equip">${td.favs.includes(id) ? "★" : "☆"}<span class="lbl"> Preferida</span></button></div>`];
+       <button class="secondary tdbook-fav${td.favs.includes(id) ? " on" : ""}" data-fav="${id}" aria-pressed="${td.favs.includes(id)}" title="Preferida: ix primer a la llista de l'equip">${td.favs.includes(id) ? "★" : "☆"}<span class="lbl"> Preferida</span></button></div>`]; // (08/12: el botó de pujar de nivell va dalt, al costat del nom: no cal baixar per a millorar)
 }
 // Pàgines només de lectura (les criatures fusionades i el grimori de la nau): dibuix, combat de demostració, què fa i
 // les dades. extra: més coses davall del nom (p. ex. la forma abissal d'una Matrícula)
