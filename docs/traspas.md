@@ -1,0 +1,79 @@
+# Traspaso: cómo trabajamos en Estudi Incremental
+
+Documento para empezar un chat nuevo sin perder contexto. Leer junto a `CLAUDE.md` (las reglas del repo mandan).
+Detalle del juego de estudio en `docs/estudi.md`, del acto 2 en `docs/acte2.md` y de la revisión de diseño en
+`docs/revisio-disseny.md`: **buscar la sección que toque, no leerlos enteros**.
+
+## Qué es
+- Web estática (HTML + CSS + JS sin dependencias, scripts clásicos en orden, `main.js` el último). Publicada desde
+  `main` de GitHub (Marpuchy/autoescolaIncremental) con GitHub Pages.
+- La juegan dos personas con partidas en la nube (Supabase, `js/cloud.js`):
+  - **Marc** (`marc`): Informàtica; en el acto 2, la Estació (`abi`).
+  - **Alba** (`parella`): Forestal y la autoescola; en el acto 2, la Cúpula (`abf`).
+  - **Comú** (`comu`): solo en local, juega a todo para probar.
+- Partes: autoescola (incremental, DGT, habitación) y juego de estudio (`js/td/`, tower defense gacha con salas,
+  grimorio, altar, portal, bestiario). El **acto 2 «Abisme»** está activo (`TD_ACT2_LIVE = true`): viaje en nave,
+  planeta bajo el mar, oscuridad, Matrículas de Honor (MH) del Abisme, equipaciones de jefes.
+
+## Reglas que no se rompen
+- **Nunca perder la partida de la autoescola de Alba.** No cambiar `SAVE_KEY`, `TD_SAVE_KEY`, campos del estado ni ids.
+- **Nunca escribir en la Supabase real**: en pruebas se simula `fetch`. Solo la web publicada escribe.
+- Nada externo salvo el vídeo de YouTube de la DGT y Supabase. Datos de la nube o importados: escapar antes de `innerHTML`.
+- Diseño de juego (criaturas, habilidades, zonas, efectos): **proponer 2-3 opciones y que decida Marc**.
+- Toda interfaz cabe sin scroll horizontal a 1440 / 820 / 390 px.
+- Textos del juego, comentarios y commits en **valenciano**; con Marc se habla en **castellano**.
+- No hacer push salvo que lo pida (y desde el puente no se puede: lo hace él con `git push origin main`).
+- Actualizar `docs/estudi.md` / `docs/acte2.md` con cada cambio del juego de estudio.
+
+## Metodología (proceso ligero)
+1. Entender la petición; si es diseño de juego, proponer y preguntar. Si es arreglo claro, hacerlo directamente.
+2. Buscar con `grep -n` y leer **solo los trozos** necesarios (los archivos son enormes; ver «Tokens»).
+3. Editar en la copia de trabajo, `node --check` de cada JS tocado.
+4. Probar con Playwright (scripts cortos, ver abajo): sin errores de consola, capturas a 1440 y 390.
+5. Balance: `python tools/td-bot.py [ids] [--mon]`, `python tools/td-progres.py [sala]`, `node tools/bot.js`
+   (autoescola). Objetivo MH: ~85 × (250/alcance)^0,3 de DPS, +15 % si es de zona. Antes de publicar criaturas:
+   `python tools/td-demo-check.py`.
+6. Enseñar el resultado a Marc (suele estar en el móvil): 2-3 capturas o un GIF, no 10 fotogramas.
+7. Commit en valenciano (título + guiones con lo que notará el jugador) con el pie de `Co-Authored-By`.
+
+### Llevar los cambios al ordenador de Marc (sesiones en la nube)
+- La copia de trabajo está en el contenedor; el repo real en `Projects\autoescolaIncremental` (puente de dispositivo).
+- Pedir al principio **permiso de borrado** en `Projects` (si no, git deja `.lock` y se acumulan paquetes).
+- Flujo: `tar czf _estudi_NNN.tgz <archivos>` → `device_commit_files` a `Projects\` → `device_bash`:
+  `tar xzf ../_estudi_NNN.tgz --overwrite && git add … && git commit -F -` → **borrar el `.tgz`**.
+- Si el repo del contenedor no existe, traerlo del ordenador (stage) o de GitHub antes de tocar nada.
+
+### Probar en el navegador (Playwright, `file://`)
+- `localStorage`: `estudi-qui` = `marc` | `parella` | `comu`, `estudi-proves-copiat` = `1`.
+- Simular la nube: `page.route(/supabase/, r => r.fulfill({status:200, body:"[]"}))`.
+- Autoescola: `closeRoom(); render()`. Sala de estudio: click en `rect[data-room=study]`. Desbloquear: `tdDev.unlockAll()`.
+- Paneles: `tdSpot('grimori' | 'gacha' | 'worlds' | …)`. Combate: `tdOpenBattle(id)`, `tdbPlace(slot, id)`,
+  `tdbStartWave()`, fotograma a fotograma con `tdb.paused = true; tdbUpdate(0.05)`.
+- Acto 2: `td.a2 = {taken:{}, arrived:{}}; tdDev.act2()`, `.tdsp-mh-pick`, `[data-space=go]`, `tdShipSpot('sala:abf')`.
+- Demo del grimorio: `tddemo.html?d=<id>&w=<mundo>`.
+- `tools/captura.js` se queda en «Qui eres?» (anterior a la nube): usar Playwright directo.
+
+## Ahorrar tokens (importante: se acaban rápido)
+- **Un chat por tarea.** Al acabar, chat nuevo con una frase de contexto.
+- `js/data/*-art.js` están bloqueados (no leer ni grep): se cambia el generador de `tools/` y se regenera.
+- `battle.js` 334 KB, `art.js` 306 KB, `td.css` 220 KB, `data.js` 137 KB: siempre `grep -n` y leer rangos.
+  Pendiente: separarlos en archivos más pequeños.
+- Pocas capturas y pequeñas; salidas de comandos filtradas (`| head`, `grep`).
+- Sonnet o esfuerzo bajo para tareas rutinarias; Opus para diseño y fallos difíciles.
+- Sin subagentes salvo que Marc lo pida. Tests completos solo al final.
+
+## Skills
+- Del repo (`.claude/skills`): `autoescola-design-system`, `comprobar`, `crear-defensor`, `dibujo-sprites`,
+  `nueva-zona`, `publicar`, `frontend-design`, `game-feel`, `game-audio`, `svg-creator`,
+  `ux-mobile-responsiveness-audit`, `webapp-testing`.
+- Globales en el PC de Marc (instaladas el 07/12, Claude Code): `grill-me`, `web-design-guidelines`, `agent-browser`,
+  `performance-optimization`, `save-systems`, `ponytail`, `caveman`, `claude-automation-recommender`, y las de diseño
+  (Emil Kowalski, taste, impeccable, web-design-direction…). Herramienta `skillspector` para revisar skills ajenas.
+- De claude.ai: `design-skills:*` (accessibility-audit, design-critique, interaction-design…), `web-design-direction`.
+- Prueba aparte (no mezclar con el juego): `Projects\prova-game-studios` (Claude Code Game Studios, `/start`).
+
+## Estado (07/12/2026)
+- Revisión de diseño (`docs/revisio-disseny.md`, nota 12/20): P1 1-5 hechos; P2 6, 7, 9, 10, 11 hechos; el 8 medido y
+  descartado. **Pendiente de decidir:** P2 12-13 (impacto en combate y «Efectes reduïts»). **Pendiente:** P3 14-18.
+- Fallo conocido: en móvil, la pestaña Matemàtiques del grimorio se corta por la izquierda.
+- Pendiente: separar `battle.js`, `art.js` y `td.css` por temas (actualizar el orden en `index.html` y `tddemo.html`).

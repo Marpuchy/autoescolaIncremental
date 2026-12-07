@@ -70,7 +70,7 @@ HTML + CSS + JavaScript sin dependencias ni compilación. Scripts clásicos que 
   otra temática y distribución). Cada sala solo muestra sus campos (`TD_SUBJECTS[k].mode`, `tdFields`), su equipo (`tdTeam`),
   sus misiones y sus mundos (`TD_WORLDS[].mode`; los del bosque, id 101+). Desde la DGT se vuelve por la puerta de eixida.
 - **Juego de estudio** (`js/td/`, tower defense gacha; se entra por el ordenador o la mochila de la habitación). Todo el
-  detalle está en **`docs/estudi.md`: leerlo entero antes de tocar `js/td/`** y actualizarlo con cada cambio. Lo que no se
+  detalle está en **`docs/estudi.md`: leer las secciones que toquen (buscar con grep) antes de tocar `js/td/`** y actualizarlo con cada cambio. Lo que no se
   puede romper nunca:
   - Partida aparte (`TD_SAVE_KEY`); no cambiar claves de campos (`alg`, `mnt`…), ids de criaturas, artefactos ni mundos.
     Las criaturas retiradas van a `TD_MERGED`; las fusionadas desaparecen del equipo y sus copias se vuelven puntos (`tdCopiesToPoints`), pero en el grimorio salen como desbloqueadas (`tdKnown`).
@@ -88,6 +88,7 @@ HTML + CSS + JavaScript sin dependencias ni compilación. Scripts clásicos que 
 - Commits terminan con `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`.
 
 ## Forma de trabajar
+- Metodología, flujo de commits desde la nube, pruebas con Playwright, ahorro de tokens y estado actual: `docs/traspas.md`.
 - Proponer y preguntar antes de los cambios de diseño de juego (efectos de objetos, habilidades, zonas); el usuario decide.
 - Tras cambiar balance, contenido de combate u objetos: pasar `tools/bot.js` y comparar con antes. Avisar si un
   cambio vuelve un escenario trivial o un muro (p. ej. curaciones sin límite).
