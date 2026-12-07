@@ -19,7 +19,18 @@ const TD_ROOMS = {
   abi:        { art: () => TD_ABYSS_I_ART, title: "🌊 Estació del Silenci · Informàtica", label: "L'estació de cables de l'Abisme" },
   abf:        { art: () => TD_ABYSS_F_ART || TD_FOREST_ART, title: "🌊 Cúpula de kelp · Forestal", label: "La cúpula de kelp de l'Abisme" },
 };
+// L'art de l'acte 2 (sales de l'Abisme i la nau, ~345 KB) ja no es carrega amb la pàgina: es demana en segon pla poc
+// després d'obrir-la i, si s'hi entra abans, s'espera a tindre'l (tdOpenLobby, tdShipGo)
+let tdAct2Promise = null;
+const tdAct2Ready = () => typeof TD_ABYSS_I_ART !== "undefined" && typeof SHIP_ART !== "undefined";
+function tdAct2Load() {
+  return tdAct2Promise ||= Promise.all(["js/data/td-abyss-art.js", "js/data/ship-art.js"].map(src => new Promise((ok, ko) => {
+    const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = () => { tdAct2Promise = null; ko(); }; document.head.appendChild(s); })));
+}
+addEventListener("load", () => setTimeout(() => tdAct2Load().catch(() => {}), 1500));
+
 function tdOpenLobby(room = tdRoom) {
+  if (TD_MODE_BASE[room] && !tdAct2Ready()) { tdAct2Load().then(() => tdOpenLobby(room), () => toast("⚠️ No s'ha pogut carregar l'Abisme: torna-ho a provar", "bad")); return; }
   if (tdMatriuBack && room === "informatic") { tdMatriuBack = false; setTimeout(() => toast("🎓 S'ha arreglat l'error de la Matriu inversa: ja la tens (i les còpies del Vector, en punts d'estrella)", "good"), 600); }
   if (typeof roomOpen === "function" && roomOpen()) closeRoom();
   tdRoom = TD_ROOMS[room] ? room : "informatic";

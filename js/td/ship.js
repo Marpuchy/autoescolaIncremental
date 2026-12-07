@@ -29,6 +29,7 @@ function tdOpenShip(roomId = "control") {
 // «abisme» és el vestíbul del planeta de l'Abisme (tools/sala-abisme.js): es pinta igual que una sala de la nau
 const tdShipArt = id => id === "abisme" ? TD_ABYSS_HALL_ART : SHIP_ART.rooms[id === "estar" ? "servidors" : id]; // (la sala d'estar ara és la de servidors)
 function tdShipGo(roomId) {
+  if (!tdAct2Ready()) { tdAct2Load().then(() => tdShipGo(roomId), () => toast("⚠️ No s'ha pogut carregar la nau: torna-ho a provar", "bad")); return; } // (lobby.js)
   if (roomId === "estar") roomId = "servidors";
   const R = tdShipArt(roomId);
   if (!R) return;
