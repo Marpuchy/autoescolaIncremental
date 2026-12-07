@@ -765,7 +765,7 @@ body.tdb-away .tdb-zone.kelpnet .kp { animation-play-state: paused; }
 .tdc-corredor .wrasse { transition: opacity 0.2s; }
 .tdc-corredor.out .wrasse { opacity: 0; }
 .tdb-cleanfish { pointer-events: none; }
-.tdb-clean-on { filter: drop-shadow(0 0 5px #7ff0ff) drop-shadow(0 0 2px #e6fdff); }
+.tdb-clean-on { filter: drop-shadow(0 0 2px rgba(127, 240, 255, 0.5)); } /* (brill fluixet; l'efecte són les bombolletes) */
 @media (prefers-reduced-motion: reduce) { .tdc-corredor .tent, .tdc-corredor .ant { animation: none; } }
 /* (08/12) el plàncton dels mons 3: motetes que parpellegen fluixet; cada poc s'encenen (.on) i il·luminen el tram */
 .tdb-plankton circle { fill: #7ff0ff; opacity: 0.25; animation: plk 3s ease-in-out infinite alternate; transition: r 0.4s; }

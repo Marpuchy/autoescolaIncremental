@@ -648,6 +648,8 @@ function tdbRender() {
     if (TD_ART[t.id]?.pose) tdbDracAnim(t);
     if (t.cl) tdbCleanerDraw(t);
     t.svg?.classList.toggle("tdb-clean-on", t.cleanUntil > tdb.time); // (a tope per l'Estació de neteja)
+    if (t.cleanUntil > tdb.time && performance.now() - (t.cleanFxAt || 0) > 700) { t.cleanFxAt = performance.now(); // (i una bombolleta de tant en tant)
+      const [bx, by] = tdbS(...tdbTPos(t)); tdbBurst("spawn", bx + (Math.random() - 0.5) * 30, by - 40 - Math.random() * 20, 9, "#bff8ff"); }
     t.el.classList.toggle("asleep", t.sleepT > 0);
     if (TD_DEFENDERS[t.id].role === "stacks") t.el.style.setProperty("--stacks", t.stacks);
   }

@@ -31,22 +31,30 @@ function tdbDarkDraw() {
   tdb.lightsAt = 0; tdbLightsDraw(true); // (les llums ja, abans de començar l'onada)
 }
 // Pas 4 (08/12), només als mons 3 de l'Abisme (l'Estació i la Fosa):
-// · Raigs de llum natural FIXOS, els mateixos quatre d'abans del rework (TD_REEF_RAYS, 03-fons): cauen de dalt del mapa una
+// · Raigs de llum natural FIXOS, tres dels quatre d'abans del rework (TD_REEF_RAYS, 03-fons; sense el de la dreta): cauen de dalt del mapa una
 //   mica inclinats i s'eixamplen cap avall. Cada un és un feix [x, y, 0, B] amb el vèrtex molt amunt (on l'amplària seria 0)
 //   i B.fade alt (ple fins quasi baix): es dibuixa i destapa igual que les altres llums. Sobre el mapa, no la pantalla: en
 //   vertical la llum entra pel costat, però es juga igual en les dues orientacions.
-// · Plàncton (TD_PLANKTON: trams del camí): motetes que, cada PLK.every s (cada tram desfasat), s'encenen PLK.on s i
+// · Plàncton (on no arriben els raigs: tdbNatureLights tria els trams): motetes que, cada PLK.every s (cada tram desfasat), s'encenen PLK.on s i
 //   il·luminen el tram sencer (cercles al llarg; la classe .on de cada tram, a #tdb-dark).
-const TD_NAT_RAYS = { 3: true }, TD_PLANKTON = { 3: [[0.36, 0.44], [0.6, 0.68], [0.8, 0.88]] }, PLK = { every: 6, on: 1.8, r: 75 };
+const TD_NAT_RAYS = { 3: true }, TD_PLANKTON = { 3: true }, PLK = { every: 6, on: 1.8, r: 75, n: 3, len: 180 };
 function tdbNatureLights() {
   tdb.natRays = []; tdb.plankton = [];
   const w = tdb.world.base || tdb.world, n = w.id % 100; if (!tdb.dark || !TD_MODE_BASE[w.mode] || w.demoDark) return;
   const off = tdbExtOff(), BL = tdbBaseLen();
-  if (TD_NAT_RAYS[n]) for (const x of TD_REEF_RAYS) { // (amplària 120 a y = -200 que creix 60 cada 1300; el centre es desplaça 140 cada 1300)
+  if (TD_NAT_RAYS[n]) for (const x of TD_REEF_RAYS.slice(0, 3)) { // (08/12: sense el de la dreta) // (amplària 120 a y = -200 que creix 60 cada 1300; el centre es desplaça 140 cada 1300)
     const ax = x - 140, ay = -1500, bx = x + 140 * (3300 / 1300), by = 1800, len = Math.hypot(bx - ax, by - ay);
     tdb.natRays.push([ax, ay, 0, { a: Math.atan2(by - ay, bx - ax), half: Math.atan(60 / 1300), len, fade: 0.9 }]); }
-  TD_PLANKTON[n]?.forEach(([a, b], k) => { for (const P of tdb.paths) { const z = { P, d0: off + a * BL, d1: off + b * BL, ph: k * PLK.every / 3, pts: [] };
-    for (let d = z.d0; d <= z.d1; d += 55) z.pts.push(P.at(d)); tdb.plankton.push(z); } });
+  // el plàncton, només on els raigs no hi arriben: els trams del camí a fosques més llargs (com a molt PLK.n, els més
+  // separats entre ells), i al mig de cada un un tros de PLK.len
+  if (TD_PLANKTON[n]) for (const P of tdb.paths) {
+    const runs = []; let st = null;
+    for (let d = off; d <= P.total; d += 10) { const [x, y] = P.at(d), lit = tdb.natRays.some(l => tdbInLight(l, x, y));
+      if (!lit && st == null) st = d; if ((lit || d + 10 > P.total) && st != null) { if (d - st >= PLK.len + 40) runs.push([st, d]); st = null; } }
+    runs.sort((a, b) => (b[1] - b[0]) - (a[1] - a[0])).slice(0, PLK.n).sort((a, b) => a[0] - b[0]).forEach(([a, b], k) => {
+      const m = (a + b) / 2, z = { P, d0: m - PLK.len / 2, d1: m + PLK.len / 2, ph: k * PLK.every / 3, pts: [] };
+      for (let d = z.d0; d <= z.d1; d += 55) z.pts.push(P.at(d)); tdb.plankton.push(z); });
+  }
   const layer = $("tdb-dark"); if (!layer || !tdb.plankton.length) return;
   let seed = 31 + w.id; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   layer.insertAdjacentHTML("beforeend", tdb.plankton.map((z, k) => `<g class="tdb-plankton" data-z="${k}">${Array.from({ length: 26 }, () => { const [x, y] = z.P.at(z.d0 + rnd() * (z.d1 - z.d0)), [sx, sy] = tdbS(x + (rnd() - 0.5) * 60, y + (rnd() - 0.5) * 60);

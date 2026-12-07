@@ -54,7 +54,7 @@ Detalle de la parte de estudio (tower defense gacha). El resumen y las reglas qu
 - **Observatori, segunda vuelta (07/12)**: sin discos alrededor. Como el Contrafoc: en cada brazo de la cruz
   (`tdbFireSpots`) que cruza el camino pone un tramo de cinta (240) con 4 luces (`tdbObsSegs`, `t.obs.segs`). Los pulsos
   salen de las luces del suelo: en cada tiro estalla la luz k de cada tramo y al acabar la vuelta, todas (el grande).
-  Daño base 4 (golpea a muchas): td-bot 103 %.
+  Daño base 6 (08/12; antes 4): Fosa Nv1 54 (las MH 57-78); td-bot 160 %.
 - **ROV Nereida, «patrulla con foco» (07/12)**: va y viene por su tramo de camino sin parar (`patrol`, `tdbRovPatrol`);
   solo ataca lo que entra en su cono y al alcance del brazo: se para, estira el brazo articulado (`tdbRovArm`, en
   `#tdb-fx`) y lo aprieta (daño continuo, frena ×0,45 con `e.gripUntil`). Cada 4 apretones, estirón (`tdbGrab`). El
@@ -80,14 +80,14 @@ Detalle de la parte de estudio (tower defense gacha). El resumen y las reglas qu
 - **Estació de neteja (08/12) en lugar del Corredor biològic** (mismo id `corredor`): buffer, no ataca (rol `cleaner`,
   `tdbCleaner` en 06-rols). El pez limpiador va por turnos a la criatura de su alcance (480) que hace más que no limpia
   (no a las que no atacan, `TD_CLEAN_NO`), limpia 0,6 s y la deja a tope 5 s: +50 % de daño (`tdbAuraMult`) y +50 % de
-  cadencia (`t.cd` en el bucle), con brillo cian (`.tdb-clean-on`). Vuelve a la roca y descansa 0,8 s. Cada 6 limpiezas,
+  cadencia (`t.cd` en el bucle), con un brillo flojito (`.tdb-clean-on`) y burbujitas de vez en cuando. Vuelve a la roca y descansa 0,8 s. Cada 6 limpiezas,
   `netejatotal`: todas las de su alcance a tope 3 s. Dibujo: roca con anémona, gamba limpiadora (rayas rojas y blancas,
   antenas largas) y el pez (`.wrasse`, se esconde mientras está fuera; el que nada lo pinta `tdbCleanerDraw`). Las
   funciones del corredor (`tdbCorridor*`) quedan sin criatura.
-- **Luz, paso 4 (08/12): los mundos 3** (Estació y Fosa). Rayos de luz natural **fijos**: los cuatro de antes del rework
-  (`TD_REEF_RAYS` = 200, 620, 1080, 1460; caen un poco inclinados y se ensanchan hacia abajo). Son haces `[x,y,0,B]` con el
+- **Luz, paso 4 (08/12): los mundos 3** (Estació y Fosa). Rayos de luz natural **fijos**: tres de los cuatro de antes del rework
+  (`TD_REEF_RAYS` 200, 620, 1080; el de la derecha, fuera; caen un poco inclinados y se ensanchan hacia abajo). Son haces `[x,y,0,B]` con el
   vértice muy arriba y `B.fade` 0,9 en `tdbLightSources`: iluminan de verdad. Sobre el mapa, no la pantalla (en vertical
-  entran por el lado, pero se juega igual). **Plancton** (`TD_PLANKTON`: 3 tramos): motitas cian que cada 6 s (cada tramo
+  entran por el lado, pero se juega igual). **Plancton**: solo donde no llegan los rayos (los 3 tramos oscuros más largos del camino, 180 de largo en medio de cada uno): motitas cian que cada 6 s (cada tramo
   desfasado 2 s) se encienden 1,8 s e iluminan todo su tramo (círculos r 75; clase `.on`). `tdbNatureLights`,
   `tdbPlanktonOn`, `tdbPlanktonTick` (02-foscor).
 - **Preview de estructuras**: al elegir criatura en un hueco se ve dónde pondrá lo suyo (Observatori, Boies, Ecoducte;
