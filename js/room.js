@@ -77,8 +77,13 @@ function renderRoom() {
       x="${x}" y="${y}" width="${w}" height="${h}" fill="transparent"><title>${l.title}</title></rect>`);
     return `<g class="hub-art" id="room-art-${l.spot}">${l.svg}</g>`;
   }).join("");
-  $("room-scene").innerHTML = `<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet" aria-label="La meua habitació"><defs>${ROOM_ART.defs}</defs>${layers}${spots.join("")}</svg>`;
+  $("room-scene").innerHTML = `<svg viewBox="${roomViewBox()}" preserveAspectRatio="xMidYMid meet" aria-label="La meua habitació"><defs>${ROOM_ART.defs}</defs>${layers}${spots.join("")}</svg>`;
 }
+
+// En el mòbil vertical el dibuix quedava al ~35 % de la pantalla: s'acosta al centre de l'habitació (les parets i el
+// terra continuen fora del 1600×900, i el que es retalla dels costats és paret). Un 43 % més gran.
+const roomViewBox = () => innerWidth < 700 && innerHeight > innerWidth ? "220 80 1120 760" : "0 0 1600 900";
+addEventListener("resize", () => $("room-scene")?.querySelector("svg")?.setAttribute("viewBox", roomViewBox()));
 
 function initRoom() {
   const activate = ev => {
