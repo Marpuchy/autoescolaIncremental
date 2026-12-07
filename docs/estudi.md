@@ -61,6 +61,8 @@ Detalle de la parte de estudio (tower defense gacha). El resumen y las reglas qu
   robot gira entero hacia donde mira y el cono sale del foco; luz solo fuera de la jaula. td-bot 94 %.
 - **Preview de estructuras**: al elegir criatura en un hueco se ve dónde pondrá lo suyo (Observatori, Boies, Ecoducte;
   el Contrafoc y la Turbina ya lo tenían) — `.tdb-struct-preview` en `tdbPreview`.
+- **Arreglo**: al volver a pintar el mapa (`tdbBuildView`: girar la pantalla, volver a un combate en marcha) se perdían
+  las estructuras fijas de `#tdb-lines` (cinta del Observatori, boias, Ecoducte, Contrafoc); ahora llama a `tdbRelines()`.
 
 ## Salas: detalles de interfaz
 

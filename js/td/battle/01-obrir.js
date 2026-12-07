@@ -348,6 +348,7 @@ function tdbBuildView() {
   for (const e of tdb.enemies) if (e.el && e.hp > 0) $("tdb-enemies").append(e.el);
   for (const p of tdb.projs) if (p.el) $("tdb-proj").append(p.el);
   for (const z of tdb.zones || []) { if (z.el) $("tdb-lines").append(z.el); if (z.front) $("tdb-over").append(z.front); }
+  if (typeof tdbRelines === "function") tdbRelines(); // (07/12) i les estructures fixes: la cinta de l'Observatori, les boies, l'Ecoducte, el Contrafoc (es perdien en tornar a pintar el mapa)
   tdbAuraMarks(true); // en tornar a pintar el mapa (girar la pantalla), les arrels ja estan crescudes
   tdbDarkDraw(); tdb.vents = null; tdbBubblesDraw();
 }
