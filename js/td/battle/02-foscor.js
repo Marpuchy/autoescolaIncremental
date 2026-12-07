@@ -27,7 +27,36 @@ function tdbDarkDraw() {
   if (!tdb.dark) return;
   if (amb) tdbAmbientDraw(amb);
   tdb.reefRays = !!(tdb.world.base || tdb.world).abyss && tdBase(tdb.world.mode) === "forestal"; // (els raigs de la Cúpula fan clarianes)
+  tdbNatureLights(); // (pas 4, 08/12: als mons 3, els raigs que cauen i el plàncton)
   tdb.lightsAt = 0; tdbLightsDraw(true); // (les llums ja, abans de començar l'onada)
+}
+// Pas 4 (08/12), només als mons 3 de l'Abisme (l'Estació i la Fosa):
+// · Raigs de llum natural FIXOS que cauen des de la superfície i fan clarianes al camí (TD_NAT_RAYS: fraccions del camí
+//   de base on toquen). Cada raig és un feix [x, y, 0, B] amb l'origen molt amunt del mapa (en vertical el mapa va girat i
+//   la llum entra pel costat: així es juga igual en les dues orientacions) i B.fade alt (ple fins quasi baix): es dibuixa
+//   i destapa igual que les altres llums.
+// · Plàncton (TD_PLANKTON: trams del camí): unes motetes que, quan hi passa una distracció, s'encenen un moment i la
+//   delaten (tdbFlashAt; cada distracció com a molt cada 0,9 s). Es dibuixen a #tdb-dark (.tdb-plankton).
+const TD_NAT_RAYS = { 3: [0.3, 0.52, 0.74] }, TD_PLANKTON = { 3: [[0.36, 0.44], [0.6, 0.68], [0.8, 0.88]] };
+function tdbNatureLights() {
+  tdb.natRays = []; tdb.plankton = [];
+  const w = tdb.world.base || tdb.world, n = w.id % 100; if (!tdb.dark || !TD_MODE_BASE[w.mode] || w.demoDark) return;
+  const off = tdbExtOff(), BL = tdbBaseLen();
+  for (const k of TD_NAT_RAYS[n] || []) for (const P of tdb.paths.slice(0, 1)) {
+    const [px, py] = P.at(Math.min(P.total, off + k * BL)), ox = px - 0.18 * 900, oy = py - 1.25 * 900; // (sobre el mapa, no la pantalla: el mateix joc en horitzontal i en vertical)
+    const dist = Math.hypot(px - ox, py - oy); tdb.natRays.push([ox, oy, 0, { a: Math.atan2(py - oy, px - ox), half: Math.atan(78 / dist), len: dist + 260, fade: 0.9 }]);
+  }
+  for (const [a, b] of TD_PLANKTON[n] || []) for (const P of tdb.paths) tdb.plankton.push({ P, d0: off + a * BL, d1: off + b * BL });
+  const layer = $("tdb-dark"); if (!layer || !tdb.plankton.length) return;
+  let seed = 31 + w.id; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  layer.insertAdjacentHTML("beforeend", `<g class="tdb-plankton">${tdb.plankton.map(z => Array.from({ length: 26 }, () => { const [x, y] = z.P.at(z.d0 + rnd() * (z.d1 - z.d0)), [sx, sy] = tdbS(x + (rnd() - 0.5) * 60, y + (rnd() - 0.5) * 60);
+    return `<circle cx="${sx.toFixed(0)}" cy="${sy.toFixed(0)}" r="${(1 + rnd() * 1.6).toFixed(1)}" style="animation-delay:-${(rnd() * 3).toFixed(1)}s"/>`; }).join("")).join("")}</g>`);
+}
+function tdbPlanktonTick() {
+  if (!tdb.plankton?.length) return;
+  for (const e of tdb.enemies) { if (e.hp <= 0 || (e.plankT = (e.plankT || 0) - 1 / 60) > 0) continue;
+    const P = tdbP(e); if (!tdb.plankton.some(z => z.P === P && e.dist >= z.d0 && e.dist <= z.d1)) continue;
+    e.plankT = 0.9; const [x, y] = tdbPos(e); tdbFlashAt(x, y, 80, 1.1); const [sx, sy] = tdbS(x, y); tdbBurst("spawn", sx, sy, 34, "#7ff0ff"); }
 }
 // (abans: penombra, vores, bandes fosques del camí, màscara amb les llums, taques de bioluminescència)
 function tdbAmbientDraw(amb) {
@@ -97,8 +126,8 @@ function tdbDarkUpdate(dt) {
   if (tdb.flashes?.length) { for (const f of tdb.flashes) f.t -= dt; tdb.flashes = tdb.flashes.filter(f => f.t > 0); }
   if (!tdb.dark) { for (const e of tdb.enemies) if (e.dark) { e.dark = false; e.el?.classList.remove("in-dark"); } return; }
   // (07/12, foscor nova) en un món fosc, TOT el mapa és fosc, i només destapa el que es dibuixa com a llum
-  // (tdbLightSources): el que es veu és exactament el que es pot atacar. La bioluminescència i els raigs, de moment no
-  // destapen (es tornaran a fer en el pas 4).
+  // (tdbLightSources): el que es veu és exactament el que es pot atacar (també els raigs i el plàncton del pas 4).
+  tdbPlanktonTick(); // (el plàncton s'encén al pas de les distraccions: és un esclat de llum)
   const L = tdbLightSources();
   for (const e of tdb.enemies) {
     const [x, y] = tdbPos(e);
@@ -131,7 +160,8 @@ function tdbLightSources() {
     if (t.obs) for (const [x, y] of t.obs.lamps) L.push([x, y, d.obs.light]);
   }
   for (const z of tdb.zones) if (z.light) L.push([z.x, z.y, z.light]);
-  for (const f of tdb.flashes || []) L.push([f.x, f.y, f.r * Math.min(1, f.t / 0.3)]); // (esclats: la Tremolosa en pegar…)
+  if (tdb.natRays) L.push(...tdb.natRays); // (els raigs de llum natural dels mons 3)
+  for (const f of tdb.flashes || []) L.push([f.x, f.y, f.r * Math.min(1, f.t / 0.3)]); // (esclats: la Tremolosa en pegar, el plàncton…)
   for (const p of tdb.pulses || []) if (p.learn) L.push([p.x, p.y + 40, p.r]); // (l'ona del Kraken encén el que travessa)
   return L;
 }
@@ -154,7 +184,7 @@ function tdbLightsDraw(force = false) {
     if (B) { const len = B.len * 1.2, ls = Math.abs(tdbS(x + len, y)[0] - sx) || len, n = 10;
       const pt = a => tdbS(x + Math.cos(a) * len, y + Math.sin(a) * len).map(f).join(" ");
       const sector = (hw, op) => `<path d="M${f(sx)} ${f(sy)} ${Array.from({ length: n + 1 }, (_, k) => "L" + pt(B.a - hw + 2 * hw * k / n)).join(" ")} Z" fill="url(#tdb-lb${i})" opacity="${op}"/>`;
-      h += `<radialGradient id="tdb-lb${i}" gradientUnits="userSpaceOnUse" cx="${f(sx)}" cy="${f(sy)}" r="${f(ls)}"><stop offset="0" stop-color="#000"/><stop offset="0.55" stop-color="#000"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>`
+      h += `<radialGradient id="tdb-lb${i}" gradientUnits="userSpaceOnUse" cx="${f(sx)}" cy="${f(sy)}" r="${f(ls)}"><stop offset="0" stop-color="#000"/><stop offset="${B.fade || 0.55}" stop-color="#000"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>`
         + sector(B.half * 1.4, 0.45) + sector(B.half, 0.55) + sector(B.half * 0.7, 1); }
     return h; }).join("");
   if (html !== g.dataset.html) { g.innerHTML = html; g.dataset.html = html; }

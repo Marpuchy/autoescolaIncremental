@@ -767,3 +767,7 @@ body.tdb-away .tdb-zone.kelpnet .kp { animation-play-state: paused; }
 .tdb-cleanfish { pointer-events: none; }
 .tdb-clean-on { filter: drop-shadow(0 0 5px #7ff0ff) drop-shadow(0 0 2px #e6fdff); }
 @media (prefers-reduced-motion: reduce) { .tdc-corredor .tent, .tdc-corredor .ant { animation: none; } }
+/* (08/12) el plàncton dels mons 3: motetes que parpellegen fluixet (quan hi passa una distracció, l'esclat és una llum) */
+.tdb-plankton circle { fill: #7ff0ff; opacity: 0.25; animation: plk 3s ease-in-out infinite alternate; }
+@keyframes plk { to { opacity: 0.55; } }
+@media (prefers-reduced-motion: reduce) { .tdb-plankton circle { animation: none; } }
