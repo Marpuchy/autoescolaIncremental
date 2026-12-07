@@ -35,8 +35,7 @@ Detalle de la parte de estudio (tower defense gacha). El resumen y las reglas qu
 
 - **Luz del Abisme, «linterna clara» (07/12)**: las luces se pintan desde `tdbRender` con `tdbLightsDraw()` (máx. 10/s, solo
   si cambian), no desde la simulación: se ven antes de empezar la oleada. Cada luz abre el hueco en la oscuridad
-  (`#tdb-lights`, máscara) y marca su alcance con una vora discontinua de su color (`#tdb-pools`; color = campo de la
-  criatura, 4º elemento de `tdbLightsNow`). Penumbra más oscura (0,66). La lógica de «a fosques» sigue en `tdbDarkUpdate`.
+  (`#tdb-lights`, máscara), sin círculo de borde (se quitó: Marc no lo quiere). Penumbra más oscura (0,66). La lógica de «a fosques» sigue en `tdbDarkUpdate`.
 - **Bosquet de kelp (Tala de kelp y Bosc submarí)**: la zona `kelpnet` son tallos que crecen del suelo (`kelpStalk`,
   `kelpPatch`); los de detrás van en `#tdb-lines` y los de delante en `#tdb-over` (`S.front`, `z.front`): las
   distracciones pasan entre ellos. La parada de la red solo la primera vez (al volver a enredar, solo el golpe).

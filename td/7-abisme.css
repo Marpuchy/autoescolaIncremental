@@ -604,9 +604,7 @@ body.tdb-away .tdb-zone.kelpnet .kp { animation-play-state: paused; }
 #tdb-ambient { pointer-events: none; }
 .tdb-amb-shade { fill: #01040a; opacity: 0.66; transition: opacity 0.8s; } /* (més fosc: les llums de colors es noten) */
 #tdb-ambient.all .tdb-amb-shade { opacity: 0.78; }
-#tdb-pools { pointer-events: none; }
 #tdb-svg.blackout .tdb-amb-shade { opacity: 0.84; }
-#tdb-svg.blackout #tdb-pools { opacity: 0; }
 .tdb-amb-vign { pointer-events: none; }
 .tdb-snow circle { fill: #d8ecff; opacity: 0.32; animation: tdb-snow linear infinite; }
 @keyframes tdb-snow { 0% { transform: translate(0, -60px); opacity: 0; } 15% { opacity: 0.35; } 85% { opacity: 0.3; } 100% { transform: translate(18px, 120px); opacity: 0; } }

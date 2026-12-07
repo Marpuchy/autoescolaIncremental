@@ -54,7 +54,6 @@ function tdbAmbientDraw(amb) {
     return `<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${r.toFixed(1)}" style="animation-duration:${d.toFixed(1)}s;animation-delay:-${(rnd() * d).toFixed(1)}s"/>`; }).join("");
   amb.innerHTML = `<defs><radialGradient id="tdb-vign" cx="0.5" cy="0.5" r="0.72"><stop offset="0.45" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.6"/></radialGradient></defs>
     <g mask="url(#tdb-darkmask)"><rect class="tdb-amb-shade" x="-4000" y="-4000" width="10000" height="10000"/></g>
-    <g id="tdb-pools"></g>
     <rect class="tdb-amb-vign" x="${X}" y="${Y}" width="${W}" height="${H}" fill="url(#tdb-vign)"/>
     <g class="tdb-snow">${snow}</g>`;
 }
@@ -124,21 +123,15 @@ function tdbDarkUpdate(dt) {
 }
 // «Linterna clara» (rework 07/12): les llums es pinten des de tdbRender (cada fotograma que es mira, com a molt 10
 // vegades per segon i només si han canviat), no des de la simulació: així ja es veuen abans de començar l'onada.
-// Cada llum fa dues coses: obri el forat a la foscor (#tdb-lights, la màscara) i es veu com un toll de llum del seu
-// color amb la vora marcada (#tdb-pools, damunt de la penombra): se sap fins on arriba.
+// Cada llum obri el forat a la foscor (#tdb-lights, la màscara), sense cap cercle al voltant (Marc no el vol).
 function tdbLightsDraw(force = false) {
   if (!tdb?.dark) return;
-  const g = $("tdb-lights"), pools = $("tdb-pools"); if (!g) return;
+  const g = $("tdb-lights"); if (!g) return;
   const now = performance.now(); if (!force && now - (tdb.lightsAt || 0) < 100) return;
   tdb.lightsAt = now;
   const L = tdbLightsNow();
   const html = (tdb.reefRays ? TD_REEF_RAYS.map(x => `<path d="M${x - 60} -200 L${x + 60} -200 L${x + 260} 1100 L${x + 20} 1100 Z" fill="url(#tdb-rayg)" opacity="0.8"/>`).join("") : "") + L.map(([x, y, r]) => { const [sx, sy] = tdbS(x, y), rs = Math.abs(tdbS(x + r, y)[0] - sx) || r; return `<circle cx="${sx.toFixed(0)}" cy="${sy.toFixed(0)}" r="${rs.toFixed(0)}" fill="url(#tdb-lightg)"/>`; }).join("");
   if (html !== g.dataset.html) { g.innerHTML = html; g.dataset.html = html; }
-  if (!pools) return;
-  // (només la vora: el toll ja es veu perquè la llum lleva la penombra; pintar cercles plens grans costava ~13 ms sense GPU)
-  const ph = L.map(([x, y, r, c = "#bff4ff"]) => { const [sx, sy] = tdbS(x, y), rs = Math.abs(tdbS(x + r, y)[0] - sx) || r, X = sx.toFixed(0), Y = sy.toFixed(0);
-    return `<circle cx="${X}" cy="${Y}" r="${(rs * 0.97).toFixed(0)}" fill="none" stroke="${c}" stroke-width="2.5" stroke-dasharray="5 10" stroke-opacity="0.55"/><circle cx="${X}" cy="${Y}" r="${(rs * 0.9).toFixed(0)}" fill="none" stroke="${c}" stroke-width="10" stroke-opacity="0.08"/>`; }).join("");
-  if (ph !== pools.dataset.html) { pools.innerHTML = ph; pools.dataset.html = ph; }
 }
 // un esclat de llum que dura un moment (la Tremolosa en pegar)
 const tdbFlashAt = (x, y, r, t = 1.2) => (tdb.flashes ||= []).push({ x, y, r, t });
