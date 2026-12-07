@@ -67,6 +67,12 @@ Detalle de la parte de estudio (tower defense gacha). El resumen y las reglas qu
   61 (y 46 a oscuras, donde las demás sin luz no pegan). Medido con todos los huecos de la Fosa (td-bot solo prueba uno).
 - **Banc de tonyines (07/12)**: las pequeñas ya no giran como una sola imagen: cada una con su órbita, velocidad y
   coleteo (`animateMotion` con `rotate="auto"`, `.tf`). Alcance 320 → 230 (td-bot 99 %).
+- **Peix drac negre (07/12) en lugar del Tauró balena** (mismo id `taurobalena`, para no perder partidas): abisal que pega
+  a oscuras (`seesDark`, `darkBonus` 1,4). Rol `dragon` (`tdbDragonShot`): rayo rojo instantáneo desde el foco rojo
+  (`.redlamp`) a la más avanzada de las que están a oscuras; se gira hacia ella (`tdbTurnTo`) y abre la mandíbula. Cada 6,
+  `raigroig`: un rayo largo que atraviesa toda la línea (×2). Dibujo de lado y serpenteante: el contorno del cuerpo se
+  genera en ondas y cambia de fase con `<animate>` (nada). Alcance 420. Fosa Nv1: 46 con luz, 65 a oscuras; td-bot 89 %.
+  El rol `filter` (`tdbFilter`) queda sin criatura. Elemento 2: ombra.
 - **Preview de estructuras**: al elegir criatura en un hueco se ve dónde pondrá lo suyo (Observatori, Boies, Ecoducte;
   el Contrafoc y la Turbina ya lo tenían) — `.tdb-struct-preview` en `tdbPreview`.
 - **Arreglo**: al volver a pintar el mapa (`tdbBuildView`: girar la pantalla, volver a un combate en marcha) se perdían

@@ -296,7 +296,7 @@ Cúpula de kelp (`abf`):
 - **Escórpora** (`escorpora`, fau, èpic, ombra, `seesDark`): rol `trap` (`tdbLurk`, no tira): ix del forat (`.walk`,
   centre `o`) i es gita al punt del camí més pròxim; les que hi passen per damunt es punxen (cada 1/ritme s per
   distracció, `e.trapT`): la primera ×2 (`e.trapped`), a fosques ×1,5 i verí.
-- **Tauró balena** (`taurobalena`, fau, llegendari, aigua): de perfil, amb la boca ampla al davant del cap pla; gira del tot
+- **(07/12: substituït pel Peix drac negre, mateix id; vegeu docs/estudi.md)** Tauró balena (`taurobalena`, fau, llegendari, aigua): de perfil, amb la boca ampla al davant del cap pla; gira del tot
   cap a les preses (`.shark`, `tdbTurnTo`: apunta el cap a qualsevol angle sense quedar de panxa amunt). Rol `filter` (`tdbFilter`, no tira): obri la boca i davant es fa un remolí (con, anells
   i plàncton que entren, `.tdb-vortex`; la boca es busca al dibuix amb `tdbElPos`). Les que no s'empassa: mal i arrossegades
   30 enrere (`.sucked`). Les menudes amb menys d'un 30 % de vida: la distracció de veritat ix del camí i vola en corba fins a

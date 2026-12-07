@@ -62,6 +62,7 @@ function tdbFire0(t) {
   const targets = tdbTargets(t, n, d.role === "smart" ? "smart" : d.role === "mark" || d.role === "sky" ? "strong" : "first");
   if (!targets.length) return false;
   if (d.role === "observatory") { tdbObsPulse(t); return true; } // (rework 07/12: ja no llança discs, fa polsos)
+  if (d.role === "dragon") { tdbDragonShot(t); return true; } // (el Peix drac negre: raig roig, millor a les de les fosques)
   if (d.sigma && t.rampOn != null) { // el Sumatori no solta la que ja està sumant mentre la tinga a l'abast
     const keep = tdbTargets(t, 99).find(e => e.uid === t.rampOn);
     if (keep) targets[0] = keep;
@@ -770,6 +771,24 @@ function tdbDischarge(t, e, dmg) {
 // Observatori (rework 07/12): els polsos ixen dels llums de la cinta, al camí. Per orde: a cada tir esclata el llum k de
 // cada tram (k = 0..3) i, en acabar la volta, el gran: tots els llums alhora i el far. Els polsos d'un mateix tir
 // comparteixen el conjunt hit (cada distracció, un sol cop).
+// Peix drac negre (07/12): raig roig instantani des del focus roig (.redlamp) a la més avançada de les que estan a
+// fosques (si no n'hi ha cap, a la més avançada); es gira cap a ella i obri la boca. Cada special.every, el raig llarg.
+function tdbDragonShot(t) {
+  const d = TD_DEFENDERS[t.id], all = tdbTargets(t, 99), e = all.find(o => o.dark) || all[0]; if (!e) return;
+  t.shots++;
+  const [x0, y0] = tdbThrowFrom(t, "c", ".redlamp"), [ex, ey] = tdbPos(e), [sx, sy] = tdbS(x0, y0), [tx, ty] = tdbS(ex, ey - e.size * 0.4);
+  const fish = t.svg?.querySelector(".drac"); if (fish) fish.style.transform = tdbTurnTo(Math.atan2(ty - sy, tx - sx) * 180 / Math.PI);
+  tdbRestart(t.svg, "snap");
+  const big = d.special && t.shots % d.special.every === 0;
+  if (big) { tdbSpecial(t, e); return; }
+  tdbRedBeam(sx, sy, tx, ty, false);
+  tdbDamage(e, t.stats.dmg * tdbAuraMult(t), t);
+}
+function tdbRedBeam(sx, sy, tx, ty, big) {
+  const g = el("g", { class: `tdb-redbeam${big ? " big" : ""}` }, $("tdb-fx"));
+  g.innerHTML = `<line x1="${sx.toFixed(0)}" y1="${sy.toFixed(0)}" x2="${tx.toFixed(0)}" y2="${ty.toFixed(0)}" class="rb-glow"/><line x1="${sx.toFixed(0)}" y1="${sy.toFixed(0)}" x2="${tx.toFixed(0)}" y2="${ty.toFixed(0)}" class="rb-core"/><circle cx="${tx.toFixed(0)}" cy="${ty.toFixed(0)}" r="${big ? 14 : 8}" class="rb-hit"/>`;
+  setTimeout(() => g.remove(), big ? 500 : 320);
+}
 function tdbObsPulse(t) {
   const d = TD_DEFENDERS[t.id], P = d.obsPulse, O = t.obs; if (!O?.segs.length) return;
   const n = d.obs.lamps, k = t.obsI = ((t.obsI ?? -1) + 1) % (n + 1), big = k === n, hit = new Set(), els = O.el.querySelectorAll(".obs-lamp");

@@ -166,29 +166,35 @@ Object.assign(TD_ART, {
         <g class="dorsal"><path d="M-18 -12 L-12 -26 L-8 -14 L-2 -30 L2 -14 L8 -28 L12 -13 L18 -24 L22 -10 Z" fill="#ff9a7a" fill-opacity="0.5" stroke="#a83a2a" stroke-width="1.4"/></g></g></g></g>${sparks(TD_RARITIES.epic.color)}`,
     proj: `<circle r="2" fill="#ff9a7a"/>`,
   },
-  // Tauró balena, de perfil (mira a l'esquerra; es gira cap a on menja): el cap pla amb la boca ampla al davant, la
-  // mandíbula que baixa per a obrir-la de bat a bat, les escletxes de les brànquies, les crestes del costat, el tauler de
-  // taques i ratlles pàl·lides, la cua alta i una rèmora davall
-  taurobalena: {
-    svg: `${runeBase(TD_RARITIES.llegendari.color)}<g class="b">${neoOrganic(`<g class="shark"><g transform="translate(62 72) scale(1.3) translate(-62 -72)">
-      <g class="tail"><path d="M98 61 C106 51 112 41 118 33 C116 49 112 59 108 66 C112 72 114 80 116 88 C108 82 102 76 99 70 Z" fill="#2e4c6a" stroke="#14283a" stroke-width="1.6"/></g>
-      <path d="M58 51 C62 43 66 37 72 33 C73 41 74 47 76 52 Z" fill="#2e4c6a" stroke="#14283a" stroke-width="1.6"/>
-      <path d="M86 57 L91 50 L93 59 Z" fill="#2e4c6a" stroke="#14283a" stroke-width="1.2"/>
-      <path d="M8 64 C10 57 20 53 34 52 C56 49 80 53 98 61 L100 66 L100 70 C90 80 70 88 50 90 C32 91 18 88 12 82 C9 79 7 76 7 72 Z" fill="#3a5a7a" stroke="#14283a" stroke-width="2"/>
-      <path d="M12 80 C24 87 42 90 58 89 C76 88 90 80 100 70 C92 84 74 93 54 94 C34 95 20 91 12 82 Z" fill="#e6edf4" stroke="#14283a" stroke-width="1.2"/>
-      <path d="M32 60 C56 56 80 60 98 64 M32 70 C56 70 80 69 99 67" stroke="#5f84a8" stroke-width="1.6" fill="none"/>
-      ${[46, 56, 66, 76, 86].map(x => `<path d="M${x} 55 Q${x + 2} 70 ${x} ${86 - (x - 46) * 0.2}" stroke="#c8d8e8" stroke-width="1" fill="none" opacity="0.5"/>`).join("")}
-      <g class="spots">${[[36, 58], [42, 64], [48, 58], [50, 74], [56, 64], [60, 80], [64, 58], [68, 70], [74, 62], [76, 78], [82, 66], [88, 72], [92, 64], [40, 76], [54, 84], [70, 84]].map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="${1.4 + (i % 3) * 0.45}" fill="#eef4fa"/>`).join("")}</g>
-      <g class="gills">${[0, 1, 2, 3, 4].map(i => `<path d="M${28 + i * 3.4} 61 q2.4 8 0 16" stroke="#14283a" stroke-width="1.5" fill="none"/>`).join("")}</g>
-      <g class="pec"><path d="M42 84 C38 92 32 100 26 104 C38 102 48 96 54 88 Z" fill="#2e4c6a" stroke="#14283a" stroke-width="1.4"/></g>
-      <g class="remora"><path d="M60 93 q9 -1 17 1 q-8 3 -17 1 Z" fill="#8a96a4" stroke="#4a5664" stroke-width="0.8"/></g>
-      <circle cx="21" cy="62" r="1.9" fill="#0a1220"/><circle cx="20.5" cy="61.5" r="0.6" fill="#fff"/>
-      <path class="mouth" d="M6 66 C13 66 21 67 28 69 C21 71 13 72 6 72 Z" fill="#0a1220"/>
-      <g class="jaw"><path d="M6 72 C13 72 21 71 28 69 L30 77 C22 81 14 81 9 79 C7 77 6 74 6 72 Z" fill="#e6edf4" stroke="#14283a" stroke-width="1.2"/></g>
-      <path d="M6 66 C13 66 21 67 28 69" stroke="#c8d8e8" stroke-width="1.4" fill="none"/></g></g>`, TD_GLOW.fau)}
-      ${core(62, 112, TD_RARITIES.llegendari.color, 1.8)}</g>${sparks(TD_RARITIES.llegendari.color)}`,
-    proj: `<circle r="3" fill="#e6fff4"/>`,
-  },
+  // Peix drac negre (07/12, ocupa el lloc del Tauró balena): de perfil, mirant a l'esquerra (.drac es gira cap on
+  // dispara). Cos llarg i negre d'anguila, la mandíbula de baix oberta i sense terra (.jaw), dents d'agulla, el focus roig
+  // davall de l'ull (.redlamp, d'on ix el raig), el blau de darrere, una filera de fotòfors al ventre i les aletes al final
+  taurobalena: (() => {
+    // el cos serpentejant: una línia central en ona (amplitud 0 al cap, més cap a la cua) i el gruix que s'aprima; la cua
+    // i les aletes de darrere formen part del contorn, així es mouen amb l'ona (SMIL: el contorn canvia de fase)
+    const body = ph => { const top = [], bot = [], c = x => { const u = (x - 38) / 72; return 64 + 13 * Math.pow(Math.max(0, u), 1.3) * Math.sin(u * 5.6 + ph); };
+      for (let x = 36; x <= 110; x += 2) { const u = (x - 36) / 74, h = 10.5 - 7.5 * u, d = (c(x + 1) - c(x - 1)) / 2, n = Math.hypot(1, d), nx = -d / n, ny = 1 / n, y = c(x);
+        const fin = x > 82 && x < 98 ? Math.sin((x - 82) / 16 * Math.PI) * 6 : 0; // aleta dorsal i anal
+        top.push([x - nx * (h + fin), y - ny * (h + fin)]); bot.push([x + nx * (h + fin), y + ny * (h + fin)]); }
+      const ey = c(110), f = v => v.toFixed(1), P = q => q.map(([a, b]) => `${f(a)} ${f(b)}`).join(" L");
+      return `M${P(top)} L111 ${f(ey - 2)} L119 ${f(ey - 10)} L116 ${f(ey)} L119 ${f(ey + 10)} L111 ${f(ey + 2)} L${P(bot.reverse())} Z`; };
+    const phs = [0, 2.1, 4.2, 6.283], vals = phs.map(body).join(";");
+    const layer = (stroke, w, op, fill = "none") => `<path d="${body(0)}" fill="${fill}" stroke="${stroke}" stroke-width="${w}" stroke-linejoin="round" opacity="${op}"><animate attributeName="d" dur="2.4s" repeatCount="indefinite" values="${vals}"/></path>`;
+    return {
+      svg: `${runeBase(TD_RARITIES.llegendari.color)}<g class="b"><g class="drac"><g transform="translate(60 64) scale(0.92) translate(-62 -66)">
+        ${layer("none", 0, 1, "#0d0a16")}${layer("#8a6cff", 5, 0.18)}${layer("#8a6cff", 1.8, 1)}${layer("#fff", 0.6, 0.7)}
+        ${neoOrganic(`<path d="M8 61 C9 51 21 45 33 48 C39 50 43 55 44 60 L44 69 C31 71 19 70 9 66 Z" fill="#100c18" stroke="#8a6cff" stroke-width="1.8"/>`, "#8a6cff")}
+        ${[46, 52, 58, 64].map((x, i) => `<circle cx="${x}" cy="${(72.4 - i * 0.2).toFixed(1)}" r="2.2" fill="#5ff0ff" opacity="0.18"/><circle cx="${x}" cy="${(72.4 - i * 0.2).toFixed(1)}" r="0.9" fill="#bff8ff"/>`).join("")}
+        ${[13, 18, 23, 28, 33].map((x, i) => `<path d="M${x} ${(66.6 + i * 0.5).toFixed(1)} l1.3 ${5 + (i % 2) * 2.5} l1.1 ${-5 - (i % 2) * 2.5}" stroke="#eef4ff" stroke-width="0.9" fill="none" stroke-linejoin="round"/>`).join("")}
+        <g class="jaw"><path d="M10 66 L42 69 L36 83 C27 88 15 86 8 80 C6 76 7 71 10 66 Z" fill="none" stroke="#8a6cff" stroke-width="5" opacity="0.15"/>
+          <path d="M10 66 L42 69 L36 83 C27 88 15 86 8 80 C6 76 7 71 10 66 Z" fill="none" stroke="#b49cff" stroke-width="1.8" stroke-linejoin="round"/>
+          ${[12, 17, 22, 27, 32].map((x, i) => `<path d="M${x} ${(84 - i * 0.6).toFixed(1)} l1.3 ${-5 - (i % 2) * 2.5} l1.1 ${5 + (i % 2) * 2.5}" stroke="#eef4ff" stroke-width="0.9" fill="none" stroke-linejoin="round"/>`).join("")}</g>
+        <circle cx="22" cy="56" r="4.2" fill="#0a0814" stroke="#cfe4ff" stroke-width="1.2"/><circle cx="21.4" cy="56" r="2" fill="#cfe4ff"/><circle cx="20.6" cy="55.2" r="0.7" fill="#fff"/>
+        <circle cx="33" cy="56" r="3.4" fill="#5ff0ff" opacity="0.2"/><circle cx="33" cy="56" r="1.5" fill="#bff8ff"/>
+        <g class="redlamp"><circle cx="26" cy="63.5" r="8" fill="#ff2a3a" opacity="0.22"/><ellipse cx="26" cy="63.5" rx="3.8" ry="2.6" fill="#ff4a5a"/><ellipse cx="25.2" cy="62.9" rx="1.4" ry="0.9" fill="#ffd0d4"/></g>
+        </g></g>${core(62, 108, TD_RARITIES.llegendari.color, 1.8)}</g>${sparks(TD_RARITIES.llegendari.color)}`,
+      proj: `<circle r="3" fill="#ff4a5a"/>`, throw: { c: [36, 66] },
+    }; })(),
   // Gamba pistola amb la forma de la galera (mantis shrimp), de perfil (mira a l'esquerra; es gira cap a on dispara):
   // el cos llarg i pla de segments verds amb ratlles grogues, la closca curta, el cap amb els ulls en peduncles (cadascun
   // pel seu compte), les antenes taronja amb les paletes blaves, les potes taronja i el ventall blau i taronja de la cua.
@@ -427,7 +433,7 @@ const TD_ROLL_ART = {
 
 // Rework 07/12: totes les criatures de la Cúpula (sala d'Alba a l'Abisme) en «neó orgànic», com la resta del joc. El
 // cercle de runes, el nucli i les espurnes es queden igual; el tir (proj) també passa, perquè siga la mateixa peça del
-// cos. El Tauró balena, la Gamba pistola i el ROV ja ho porten al dibuix (la prova): d'eixos, només el tir.
+// cos. El Peix drac negre (id taurobalena), la Gamba pistola i el ROV ja ho porten al dibuix: d'eixos, només el tir.
 {
   const keep = /<g class="(?:rune|core|sparks)">[\s\S]*?<\/g>/g, done = new Set(["taurobalena", "gambapistola", "rov"]);
   const neo = (svg, c) => { const kept = []; return neoOrganic(svg.replace(keep, m => `@@${kept.push(m) - 1}@@`), c).replace(/@@(\d+)@@/g, (_, i) => kept[i]); };

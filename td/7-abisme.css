@@ -496,24 +496,6 @@ body.tdb-away .tdb-zone.kelpnet .kp { animation-play-state: paused; }
 @keyframes esc-swim { to { transform: skewX(6deg); } }
 .tdb-burst .bz-spike { animation: bz-spike 0.45s ease-out forwards; transform-origin: 0 0; }
 @keyframes bz-spike { from { transform: scaleY(0.2); } 40% { transform: scaleY(1.1); } to { transform: scaleY(1); opacity: 0; } }
-.tdc-taurobalena .shark { transform-box: view-box; transform-origin: 62px 70px; transition: transform 0.35s ease-in-out; }
-.tdc-taurobalena .b { animation: shark-swim 3.2s ease-in-out infinite alternate; }
-@keyframes shark-swim { to { translate: 0 -3px; } }
-.tdc-taurobalena .tail { transform-box: fill-box; transform-origin: 0 50%; animation: shark-tail 1.3s ease-in-out infinite alternate; }
-@keyframes shark-tail { from { transform: skewY(-10deg); } to { transform: skewY(10deg); } }
-.tdc-taurobalena .pec { transform-box: fill-box; transform-origin: 85% 0; animation: shark-pec 2.2s ease-in-out infinite alternate; }
-@keyframes shark-pec { to { transform: rotate(-10deg); } }
-.tdc-taurobalena .jaw { transform-box: fill-box; transform-origin: 95% 0; }
-.tdc-taurobalena .mouth { transform-box: fill-box; transform-origin: 100% 50%; }
-.tdc-taurobalena:is(.gulp, .glup) .jaw { animation: shark-jaw 1.15s ease-in-out; }
-.tdc-taurobalena:is(.gulp, .glup) .mouth { animation: shark-mouth 1.15s ease-in-out; }
-.tdc-taurobalena.glup :is(.jaw, .mouth) { animation-duration: 1.4s; }
-@keyframes shark-jaw { 15%, 75% { transform: rotate(-24deg); } }
-@keyframes shark-mouth { 15%, 75% { transform: scale(1.05, 3.6); } }
-.tdc-taurobalena:is(.gulp, .glup) .gills path { animation: shark-gills 1.15s ease-in-out; }
-@keyframes shark-gills { 30%, 70% { stroke: #ff8aa0; stroke-width: 2.4; } }
-.tdc-taurobalena.chew .jaw { animation: shark-chew 0.4s ease-in-out 2; }
-@keyframes shark-chew { 50% { transform: rotate(-10deg); } }
 .tdb-vortex .vx-cone { fill: #bff4ff; opacity: 0; animation: vx-in 1.05s ease-out forwards; }
 .tdb-vortex .vx-ring { fill: none; stroke: #e6fbff; stroke-width: 2.4; opacity: 0; animation: vx-ring 0.45s linear infinite; }
 .tdb-vortex .vx-plk { fill: #e6fff4; animation: vx-plk 0.7s ease-in forwards; }
@@ -547,7 +529,7 @@ body.tdb-away .tdb-zone.kelpnet .kp { animation-play-state: paused; }
 @keyframes bz-cav { from { transform: scale(1); } to { transform: scale(0.08); opacity: 0.6; } }
 .tdb-burst .bz-cavflash { opacity: 0; animation: bz-cavflash 0.5s ease-out 0.3s forwards; transform-origin: 0 0; }
 @keyframes bz-cavflash { 0% { opacity: 1; transform: scale(0.2); } 100% { opacity: 0; transform: scale(1.4); } }
-@media (prefers-reduced-motion: reduce) { .tdc-taurobalena .b, .tdc-taurobalena .tail, .tdc-taurobalena .pec, .tdc-escorpora .esc-fish, .tdc-gambapistola .fan { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .tdc-taurobalena .b, .tdc-taurobalena .tail, .tdc-escorpora .esc-fish, .tdc-gambapistola .fan { animation: none; } }
 .tdb-enemy.sucking :is(.tdb-hp, .tdb-hp-bar, .tdb-shieldb) { display: none; }
 /* Cúpula: Conservació */
 .tdc-biorock .zaps path { opacity: 0; animation: bio-zap 1.6s steps(1) infinite; }
@@ -756,3 +738,25 @@ body.tdb-away .tdb-zone.kelpnet .kp { animation-play-state: paused; }
 .tdb-rov-flash { fill: #fff; pointer-events: none; mix-blend-mode: screen; animation: rov-flash 0.38s ease-out forwards; }
 @keyframes rov-flash { 0% { opacity: 0.35; } 100% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .tdb-rov-flash { animation-duration: 0.01s; } }
+/* (animacions compartides: la Gamba, el Biorock i el Santuari les fan servir) */
+@keyframes shark-swim { to { translate: 0 -3px; } }
+@keyframes shark-tail { from { transform: skewY(-10deg); } to { transform: skewY(10deg); } }
+@keyframes shark-pec { to { transform: rotate(-10deg); } }
+/* (07/12) Peix drac negre (id taurobalena): ondula, la llum roja batega, es gira cap on dispara i obri la boca */
+.tdc-taurobalena .drac { transform-box: view-box; transform-origin: 62px 68px; transition: transform 0.25s ease-out; }
+.tdc-taurobalena .b { animation: drac-swim 3.4s ease-in-out infinite alternate; }
+@keyframes drac-swim { to { translate: 0 -3px; } }
+.tdc-taurobalena .redlamp { animation: drac-red 1.8s ease-in-out infinite alternate; }
+@keyframes drac-red { to { opacity: 0.55; } }
+.tdc-taurobalena .jaw { transform-box: fill-box; transform-origin: 90% 0; }
+.tdc-taurobalena.snap .jaw { animation: drac-jaw 0.35s ease-out; }
+@keyframes drac-jaw { 40% { transform: rotate(-22deg); } }
+.tdb-redbeam { pointer-events: none; animation: rb-fade 0.32s ease-out forwards; }
+.tdb-redbeam.big { animation-duration: 0.5s; }
+.tdb-redbeam .rb-glow { stroke: #ff2a3a; stroke-width: 9; stroke-linecap: round; opacity: 0.3; }
+.tdb-redbeam .rb-core { stroke: #ff6a74; stroke-width: 2.4; stroke-linecap: round; }
+.tdb-redbeam.big .rb-glow { stroke-width: 26; }
+.tdb-redbeam.big .rb-core { stroke-width: 5; }
+.tdb-redbeam .rb-hit { fill: #ff4a5a; opacity: 0.45; }
+@keyframes rb-fade { to { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .tdc-taurobalena .redlamp, .tdc-taurobalena.snap .jaw { animation: none; } }

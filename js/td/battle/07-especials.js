@@ -43,6 +43,13 @@ const TD_SPECIAL_FX = {
     tdbRestart(O.el, "flash");
     for (const e of tdb.enemies) if (e.hp > 0 && tdbInObs(O, e)) { if (!e.def.boss) e.stunT = Math.max(e.stunT || 0, s.stun); tdbDamage(e, t.stats.dmg * s.mult, t, true); }
     tdbNumber(...tdbS(...tdbTPos(t)).map((v, i) => v - (i ? 90 : 0)), "📸 flaix!", "#fff2b0", true); return; } },
+  raigroig: (t, s, target, ab, tx, ty) => { { // el Peix drac negre: el raig roig llarg travessa totes les de la línia (fins a l'abast)
+    if (!target) return;
+    const [x0, y0] = tdbThrowFrom(t, "c", ".redlamp"), [ex, ey] = tdbPos(target), L = Math.hypot(ex - x0, ey - y0) || 1, ux = (ex - x0) / L, uy = (ey - y0) / L, R = t.stats.range * 1.15;
+    for (const e of tdb.enemies) { if (e.hp <= 0 || !tdbCanHit(e, t)) continue; const [px, py] = tdbPos(e), along = (px - x0) * ux + (py - y0) * uy;
+      if (along > 0 && along < R && Math.abs((px - x0) * uy - (py - y0) * ux) <= s.width + e.size * 0.3) tdbDamage(e, t.stats.dmg * s.mult * tdbAuraMult(t), t, true); }
+    const [sx, sy] = tdbS(x0, y0), [fx, fy] = tdbS(x0 + ux * R, y0 + uy * R); tdbRedBeam(sx, sy, fx, fy, true);
+    tdbNumber(...tdbS(ex, ey - target.size - 30), "🔴 raig roig!", "#ff4a5a", true); return; } },
   temporal: (t, s, target, ab, tx, ty) => { { tdbTemporal(t, s); return; } },
   fresa: (t, s, target, ab, tx, ty) => { { tdbFresa(t, s); return; } },
   halt: (t, s, target, ab, tx, ty) => { { // HALT: totes les del mapa es queden parades
