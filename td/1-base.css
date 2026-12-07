@@ -1,0 +1,102 @@
+/* Joc d'estudi (1-base.css): un tros de l'antic td.css; l'ordre dels <link> importa */
+/* ===== ESTUDI (tower defense gacha) ===== */
+/* Criatures (js/td/art.js): energia que sura. El cos respira, el nucli batega, les espurnes pugen, el cercle de runes
+   gira, i les peces que disparen (.al / .ar) desapareixen en disparar i es tornen a formar. Cada una té la seua animació. */
+.tdc, .tde { display: block; overflow: visible; }
+:is(.tdc, .tde, .td-student-svg) :is(.b, .al, .ar, .eyes, .spin, .flip, .cells, .hop, .ring, .nest, .gear, .blk, .flame, .halo, .txt, .badge, .zz, .td-book, .hat, .core, .sway, .rings, .flicker, .flutter, .needle) {
+  transform-box: fill-box; transform-origin: center; }
+.tdc .b { transform-origin: 50% 100%; animation: td-float 2.6s ease-in-out infinite; }
+@keyframes td-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+.tdc .core { animation: td-pulse 1.6s ease-in-out infinite; }
+@keyframes td-pulse { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.25); opacity: 0.8; } }
+.tdc .rune ellipse:nth-child(2) { animation: td-rune 4s linear infinite; }
+@keyframes td-rune { to { stroke-dashoffset: -64; } }
+.tdc .sparks circle { animation: td-spark 1.8s ease-out infinite; opacity: 0; }
+@keyframes td-spark { 0% { transform: translateY(0); opacity: 0; } 30% { opacity: 1; } 100% { transform: translateY(-22px); opacity: 0; } }
+.tdc .al, .tdc .ar { animation: td-hover 1.8s ease-in-out infinite; }
+.tdc .ar { animation-delay: -0.9s; }
+@keyframes td-hover { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+/* en disparar: la peça que ix volant es torna a formar; el cos fa un colp de retrocés */
+/* la peça que vola no es veu a la criatura; quan arriba, es torna a formar */
+.tdc.thrown-l .al, .tdc.thrown-r .ar { opacity: 0; animation: none; }
+.tdc.regrow-l .al, .tdc.regrow-r .ar { animation: td-regrow var(--regrow, 0.7s) cubic-bezier(.25, 1.25, .5, 1); }
+@keyframes td-regrow { 0% { transform: scale(0); opacity: 0; } 40% { opacity: 1; } 100% { transform: scale(1); opacity: 1; } }
+.tdc.fire .b { animation: td-recoil 0.25s ease-out; }
+@keyframes td-recoil { 0% { transform: scale(1.06, 0.94); } 100% { transform: scale(1, 1); } }
+.tdc.fire .core { animation: td-flash 0.3s ease-out; }
+@keyframes td-flash { 0% { transform: scale(2); } 100% { transform: scale(1); } }
+
+/* animacions pròpies */
+@keyframes td-spin { to { transform: rotate(360deg); } }
+@keyframes td-transpose { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(90deg); } }
+@keyframes td-cells { 50% { opacity: 0.6; } }
+@keyframes td-freeze-flash { 50% { transform: scale(1.08); } }
+.tdc-determinant .halo { animation: td-hover 2.4s ease-in-out infinite; }
+.tdc-determinant.fire .b { animation: td-gavel 0.35s ease-out; }
+@keyframes td-gavel { 0% { transform: translateY(-6px); } 60% { transform: translateY(2px); } 100% { transform: none; } }
+.tdc-lambda .orbit { transform-box: view-box; transform-origin: 60px 66px; animation: td-spin 5s linear infinite; }
+.tdc-puntcoma .hop { transform-box: fill-box; transform-origin: 50% 100%; animation: td-hop 1.1s ease-in-out infinite; }
+@keyframes td-hop { 0%, 100% { transform: translateY(0) scale(1, 1); } 40% { transform: translateY(-7px) scale(0.97, 1.03); } 80% { transform: translateY(0) scale(1.04, 0.96); } }
+@keyframes td-type { 0% { transform: scaleX(0.2); } 100% { transform: scaleX(1); } }
+.tdc-ifelse.thrown-l .b { transform-origin: 50% 100%; animation: td-lean-l 0.3s; }
+.tdc-ifelse.thrown-r .b { transform-origin: 50% 100%; animation: td-lean-r 0.3s; }
+@keyframes td-lean-l { 50% { transform: rotate(-8deg); } }
+@keyframes td-lean-r { 50% { transform: rotate(8deg); } }
+@keyframes td-nest { 0%, 100% { transform: scale(1); opacity: 0.85; } 50% { transform: scale(1.06); opacity: 1; } }
+.tdc-compilador .gear { animation: td-spin 4s linear infinite; }
+.tdc-compilador.fire .gear { animation-duration: 0.5s; }
+.tdc-stack .blk { animation: td-wobble 1.6s ease-in-out infinite; }
+@keyframes td-wobble { 0%, 100% { transform: translateX(-1.5px); } 50% { transform: translateX(1.5px); } }
+.tdc-stack .flame circle { animation: td-spark 1s ease-out infinite; transform-box: fill-box; }
+
+/* enemics */
+/* moviment de les distraccions en caminar: suau (sense tremolors) */
+/* pas de caminar: es gronxa d'un costat a l'altre i fa un botet a cada pas */
+.tde { animation: td-walk 1.4s ease-in-out infinite; transform-origin: 50% 100%; }
+@keyframes td-walk { 0%, 100% { transform: rotate(-1.4deg); } 25%, 75% { transform: rotate(0deg) translateY(-2px); } 50% { transform: rotate(1.4deg); } }
+.tde-notificacio { animation: td-fly 1.1s ease-in-out infinite; }
+@keyframes td-fly { 0%, 100% { transform: translateY(0) scaleY(0.96); } 45% { transform: translateY(-5px) scaleY(1.03); } }
+.tde .badge { animation: td-pulse 0.8s ease-in-out infinite; }
+.tde-procrastinacio { animation: td-slug 1.6s ease-in-out infinite; }
+@keyframes td-slug { 0%, 100% { transform: scaleX(1); } 50% { transform: scaleX(1.04) scaleY(0.98); } }
+.tde .zz { animation: td-zz 2.4s ease-in-out infinite; }
+@keyframes td-zz { 0%, 100% { transform: translate(0, 0); opacity: 0.95; } 50% { transform: translate(3px, -5px); opacity: 0.45; } }
+/* parts que es mouen en caminar: potes alternes, antenes, cua, pètals, bolets */
+.tde :is(.legs-a, .legs-b) { transform-box: fill-box; transform-origin: 50% 0; animation: tde-leg 0.35s ease-in-out infinite alternate; }
+.tde .legs-b { animation-delay: -0.35s; }
+@keyframes tde-leg { from { transform: rotate(-9deg); } to { transform: rotate(9deg); } }
+.tde .ant { transform-box: fill-box; transform-origin: 70% 100%; animation: tde-ant 1.3s ease-in-out infinite; }
+@keyframes tde-ant { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(5deg); } }
+.tde .tail { transform-box: fill-box; transform-origin: 0 100%; animation: tde-ant 1.1s ease-in-out infinite; }
+.tde .petals { transform-box: fill-box; transform-origin: 50% 100%; animation: tde-ant 2.2s ease-in-out infinite; }
+.tde .shroom { animation: tde-shroom 1.35s ease-in-out infinite; }
+@keyframes tde-shroom { 0%, 100% { transform: translateY(0) scaleY(1); } 50% { transform: translateY(-3px) scaleY(1.04); } }
+.tde .feed-spin { transform-box: fill-box; transform-origin: 50% 100%; animation: tde-ant 1.8s ease-in-out infinite; }
+.tde .eye-roll { animation: tde-eye 2.6s ease-in-out infinite; }
+@keyframes tde-eye { 0%, 100% { transform: translate(0, 0); } 30% { transform: translate(-1.6px, 0.8px); } 65% { transform: translate(1px, -1.2px); } }
+.tde .howl { animation: tde-howl 2.4s ease-in-out infinite; }
+@keyframes tde-howl { 0%, 100% { opacity: 0.25; transform: translate(0, 0); } 50% { opacity: 1; transform: translate(-2px, -2px); } }
+.tde .myc { animation: tde-myc 2.2s ease-in-out infinite; }
+@keyframes tde-myc { 0%, 100% { opacity: 0.35; } 50% { opacity: 0.9; } }
+.tde .feed { animation: td-feed 1.2s linear infinite; }
+@keyframes td-feed { from { transform: translateY(0); } to { transform: translateY(-20px); } }
+.tde-meme { animation: td-laugh 1.4s ease-in-out infinite; }
+@keyframes td-laugh { 0%, 100% { transform: rotate(-0.8deg); } 50% { transform: rotate(0.8deg); } }
+.tde-series, .tde-diumenge { animation-duration: 2.2s; }
+
+/* estudiant */
+.td-student-svg .td-book { animation: td-hover 3s ease-in-out infinite; }
+.td-student-svg .eyes { animation: td-blink 4.2s infinite; }
+@keyframes td-blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(0.1); } }
+
+/* resplendor per raresa */
+.rar-comu { --rc: #b8c0cc; }
+.rar-rar { --rc: #4aa8ff; }
+.rar-epic { --rc: #b48cff; }
+.rar-llegendari { --rc: #ffc23f; }
+.rar-mitic { --rc: #ff5ab0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .tdc *, .tde, .tde *, .td-student-svg * { animation: none !important; }
+}
+

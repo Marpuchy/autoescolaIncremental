@@ -132,7 +132,7 @@ Cada món porta un enemic nou temàtic i un cap amb nom amb habilitat pròpia (a
   a `td.a2.imbued[sala]` (abi/abf).
   `tdMhApply()` posa a `TD_DEFENDERS`/`TD_ART` la forma de la fase (guarda les originals a `TD_DEF_ORIG`/`TD_ART_ORIG`)
   i les torna fora de l'Abisme; es crida en entrar a una sala, obrir un combat o el grimori, i a la demostració
-  (`tddemo.html?d=…&w=fase`). `tdWoundOf(id)` dona la fase (o null). Dibuixos a mà de les 5 fases: `TD_MH_FORMS` (art.js);
+  (`tddemo.html?d=…&w=fase`). `tdWoundOf(id)` dona la fase (o null). Dibuixos a mà de les 5 fases: `TD_MH_FORMS` (art/);
   si una Matrícula encara no en té, es fan servir filtres (`ph-generic`).
   Transició suau: de fase en fase el dibuix gira cap al rombe abissal (0°, 9°, 20°, 33°, 45°) i els colors van del gris
   verdós al lila (algues → tentacles, aletes i esquer a la 3). El raig també (`TD_MH_PHASES[].bolt`), i el col·lapse de la 3 ja és del lila de l'abissal però només amb l'abast (`tdbAbyssCollapse(..., lite)`, esclat
@@ -189,7 +189,7 @@ fora, taques de petroli al vidre, terra d'arena; arc de corall (mons), cercle d'
 de pescador amb boieta (correu) i compoa redona (eixida). Estació del Silenci: xapa reblada, ulls de bou amb peixos, cables pel terra
 amb polsos de llum, llums apagades per l'Oblit; escotilla d'immersió (mons), esfera de fibra (invocar), armari de
 cintes (estudi), consola (grimori), sonar (bestiari), cristall en un tub de pressió, boia de missatges (correu; el llum
-de l'antena és la bandereta), escotilla amb volant (eixida). Animacions `.ab-*` a `td.css`.
+de l'antena és la bandereta), escotilla amb volant (eixida). Animacions `.ab-*` a `td/*.css`.
 Cada sala de l'Abisme té el seu cristall (`TD_UP_ROOMS`: les millores d'`abi`/`abf` no són les de la Terra). La boia
 de missatges és una boia de senyals (flotador, torreta, llum `ab-lamp` que s'encén amb correu nou).
 
@@ -214,7 +214,7 @@ Matrícula de la Terra, ferida («🔧 Per adaptar»). Amb 7 o més buits, l'equ
 Les llegendàries, mítiques i Matrícules no fan servir els efectes genèrics: `inf` (Leviatan: ∞ i escates), `data`
 (Balena: brollador de bits), `gc` (Bernat: brossa i reciclar), `zap` (Anguila AC: anell de llamps), `sound` i `sigma`
 (Pop de Taylor), `await` (Tortuga: l'hexàgon es tanca), `sonar` (Catxalot: arcs del ping); el Kraken fa l'ona amb
-neurones unides. Estils `.bz-*` a `td.css`.
+neurones unides. Estils `.bz-*` a `td/*.css`.
 
 ## Altar de l'Abisme
 Només les criatures de la sala (`tdSummonHtml` filtra per `tdModeOf`), i el banner va davall de l'aigua (`tdBannerSea`:
@@ -461,7 +461,7 @@ Triades per l'usuari:
   Tonyines, frenesí cada 4 atacs (`tuna.frenzy`, segona passada); Bosc, les xarxes creixen i tornen a enredar
   (`kelpGrow`: fins a ×2 de mal, cada 2,5 s, `--kg`). Banc de tonyines redibuixat: una tonyina roja gegant de perfil
   (`TD_ART.tonyines.big`, cua que bat, aleta pectoral) amb el banc menut darrere. Animacions de repòs per a totes
-  (td.css, «Matrícules de l'Abisme: animacions»). Balanç: 104-121 %.
+  (td/*.css, «Matrícules de l'Abisme: animacions»). Balanç: 104-121 %.
 
 ## Equipació dels caps de l'Abisme (mons 1-3, 02/12)
 

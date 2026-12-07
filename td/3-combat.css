@@ -1,0 +1,107 @@
+/* Joc d'estudi (3-combat.css): un tros de l'antic td.css; l'ordre dels <link> importa */
+/* ===== COMBAT ===== */
+.tdb-top { display: flex; align-items: center; gap: 14px; padding: 8px 14px; background: #10131d; border-bottom: 3px solid #9d8bff; flex-wrap: wrap; }
+.tdb-world { font-weight: 800; color: #c9bfff; margin-right: auto; white-space: nowrap; }
+.tdb-next { background: linear-gradient(135deg, #5a43d6, #3fdc8a); color: #fff; border: 0; font-weight: 800; }
+.tdb-next[hidden] { display: none; }
+/* velocitat: interruptor de dues meitats (×1 | ×2); la que va, encesa */
+#tdb-speed { display: inline-flex; padding: 3px; gap: 2px; border-radius: 999px; background: #1b2030; border: 1px solid #39415a; }
+#tdb-speed span { padding: 3px 10px; border-radius: 999px; color: #8c95ab; font-weight: 800; transition: background 0.15s, color 0.15s; white-space: nowrap; }
+#tdb-speed span.sel { background: #3b4766; color: #fff; }
+#tdb-speed.on span.sel { background: linear-gradient(135deg, #ffcf3f, #ff8a1f); color: #1e2229; box-shadow: 0 0 10px #ffb02f88; }
+.tdb-map { flex: 1; min-height: 0; position: relative; background: #0b0e14; }
+.tdb-map.shake { animation: td-shake 0.4s; }
+@keyframes td-shake { 20% { transform: translate(-6px, 3px); } 40% { transform: translate(5px, -4px); } 60% { transform: translate(-3px, 2px); } 80% { transform: translate(2px, -1px); } }
+#tdb-svg { width: 100%; height: 100%; display: block; }
+.tdb-banner { position: absolute; top: 40%; left: 0; right: 0; text-align: center; font-size: 2.6rem; font-weight: 900; color: #fff; text-shadow: 0 0 20px #9d8bff; opacity: 0; pointer-events: none; }
+.tdb-banner.show { animation: td-banner 1.6s ease; }
+@keyframes td-banner { 0% { opacity: 0; transform: scale(1.4); } 20% { opacity: 1; transform: scale(1); } 75% { opacity: 1; } 100% { opacity: 0; } }
+.tdb-flow { animation: td-flow 1.2s linear infinite; }
+@keyframes td-flow { to { stroke-dashoffset: -64; } }
+.tdb-glyphs text { animation: td-hover 6s ease-in-out infinite; }
+.tdb-crystal-gem { animation: td-pulse 2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.tdb-slot { cursor: pointer; }
+.tdb-slot-ring { fill: rgba(157, 139, 255, 0.06); stroke: #3a4a6b; stroke-width: 2.5; stroke-dasharray: 6 8; }
+.tdb-slot-ring2 { fill: none; stroke: #2a3550; stroke-width: 1.5; }
+.tdb-tower { cursor: pointer; }
+.tdb-tower-lvl { font-size: 18px; fill: #ffe27a; letter-spacing: 2px; }
+.tdb-tower.asleep .tdc { opacity: 0.35; filter: grayscale(1); }
+.tdb-zz { font-size: 28px; font-weight: 900; fill: #7fb8ff; }
+.tdb-tower.asleep .tdb-zz { opacity: 1; animation: td-zz 1.2s ease-in-out infinite; }
+.tdb-range-circle { fill: rgba(157, 139, 255, 0.08); stroke: #9d8bff; stroke-width: 2; stroke-dasharray: 8 8; pointer-events: none; }
+.tdb-range-circle.preview { fill: rgba(255, 226, 122, 0.07); stroke: #ffe27a; animation: td-rune 1.2s linear infinite; }
+.tdb-slot.picking .tdb-slot-ring { stroke: #ffe27a; fill: rgba(255, 226, 122, 0.14); animation: td-rune 1s linear infinite; }
+.tdb-enemy .tde { transition: opacity 0.3s; }
+.tdb-enemy.stealth .tde { opacity: 0.18; }
+.tdb-enemy.stealth .tdb-hp { display: none; }
+.tdb-enemy.stunned .tde { filter: drop-shadow(0 0 6px #9fe0ff) saturate(0.4); animation-play-state: paused; }
+.tdb-enemy.slowed .tde { filter: drop-shadow(0 0 5px #3fdc8a); }
+.tdb-enemy.rushed .tde { animation-duration: 1s; }
+.tdb-enemy.converted .tde { filter: drop-shadow(0 0 8px #ffc23f) hue-rotate(120deg); }
+.tdb-enemy { pointer-events: none; }
+/* morir: el dibuix s'apaga i es dissol en partícules del seu color */
+.tdb-enemy.dying .tde { animation: td-die 0.25s var(--ease-out) forwards; }
+.tdb-enemy.dying .tdb-hp { display: none; }
+@keyframes td-die { 0% { opacity: 1; filter: brightness(2); } 100% { opacity: 0; scale: 0.6; filter: brightness(3) blur(2px); } }
+.tdb-fx-dissolve { pointer-events: none; }
+.tdb-fx-dissolve rect { animation: td-dis 0.8s ease-out forwards; }
+@keyframes td-dis { 0% { opacity: 1; } 100% { opacity: 0; translate: var(--dx) var(--dy); scale: 0.3; } }
+.tdb-proj { pointer-events: none; }
+.tdb-num { font-size: 18px; font-weight: 900; text-anchor: middle; paint-order: stroke; stroke: #000; stroke-width: 4px; pointer-events: none; animation: td-num 0.8s ease-out forwards; }
+.tdb-num.big { font-size: 24px; }
+@keyframes td-num { 0% { transform: translateY(0); opacity: 1; } 100% { transform: translateY(-40px); opacity: 0; } }
+:is(.tdb-fx-ring, .tdb-fx-freeze, .tdb-fx-blast, .tdb-fx-summon, .tdb-fx-pop) { pointer-events: none; animation: td-fx 0.5s ease-out forwards; transform-box: fill-box; transform-origin: center; }
+.tdb-fx-blast { animation-duration: 0.7s; }
+@keyframes td-fx { 0% { opacity: 1; scale: 0.4; } 100% { opacity: 0; scale: 1.1; } }
+#tdb-student.cheer svg { animation: td-hop 0.4s 3; }
+#tdb-student.hurt svg { animation: td-shake 0.4s; }
+/* baix: equip o criatura seleccionada */
+/* selector i panell: suren damunt del mapa (el mapa no canvia de mida en obrir-los) */
+.tdb-bottom { position: absolute; left: 0; right: 0; bottom: 0; z-index: 3; background: rgba(16, 19, 29, 0.94); border-top: 1px solid #2c3350; padding: 8px 10px; backdrop-filter: blur(4px); }
+.tdb-bottom:not(:has(> :not([hidden]))) { display: none; }
+.tdb-deck { max-width: 900px; margin: 0 auto; }
+.tdb-pick-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; color: #ffe27a; font-weight: 700; font-size: 0.9rem; }
+.tdb-pick-cards { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
+.tdb-deck[hidden] { display: none; }
+.tdb-card { display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 4px; min-width: 0; color: #e6e6e6;
+  background: radial-gradient(circle at 50% 55%, color-mix(in srgb, var(--rc) 18%, transparent), #0b0e16 75%); border: 1px solid color-mix(in srgb, var(--rc) 55%, transparent); border-radius: 10px; }
+.tdb-card-art svg { width: 56px; height: 56px; }
+.tdb-card-name { font-size: 0.75rem; font-weight: 700; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tdb-card-cost { font-size: 0.75rem; color: #c9bfff; }
+.tdb-card.sel { outline: 3px solid #ffe27a; box-shadow: 0 0 16px rgba(255, 226, 122, 0.4); }
+.tdb-card.poor { opacity: 0.45; }
+.tdb-panel { display: flex; gap: 12px; align-items: center; max-width: 900px; margin: 0 auto; }
+.tdb-panel[hidden] { display: none; }
+.tdb-panel-art svg { width: 70px; height: 70px; }
+.tdb-panel-info { flex: 1; min-width: 0; font-size: 0.9rem; }
+.tdb-panel-desc { font-size: 0.8rem; color: #aab3c0; }
+.tdb-panel-btns { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+#tdb-end { position: absolute; inset: 0; z-index: 4; background: rgba(4, 6, 12, 0.8); display: flex; align-items: center; justify-content: center; padding: 16px; }
+#tdb-end[hidden] { display: none; }
+.tdb-end-card { max-width: 460px; text-align: center; }
+.tdb-end-saber { font-size: 1.4rem; font-weight: 800; color: #c9bfff; }
+.tdb-end-btns { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+
+@media (max-width: 700px) {
+  .td-top { padding: 8px 10px; gap: 8px; }
+  .td-perg { gap: 8px; font-size: 0.85rem; }
+  #btn-td-home { order: 3; width: 100%; }
+  .td-actions { grid-template-columns: repeat(3, 1fr) !important; }
+  .td-card { padding: 14px; }
+  .td-grim { grid-template-columns: repeat(4, 1fr); }
+  .td-gacha-pool > * { flex-basis: calc((100% - 16px) / 3); }
+  .td-detail { flex-direction: column; align-items: center; }
+  .td-student-row { flex-direction: column; }
+  .tdb-top { gap: 8px; padding: 6px 8px; font-size: 0.85rem; }
+  .tdb-world { width: 100%; }
+  .tdb-pick-cards { gap: 4px; }
+  .tdb-card-art svg { width: 42px; height: 42px; }
+  .tdb-card-name { display: none; }
+  .tdb-panel { flex-wrap: wrap; }
+  .tdb-panel-info { flex: 1 1 100%; }
+  .tdb-panel-btns { width: 100%; justify-content: stretch; }
+  .tdb-panel-btns button:not(.small) { flex: 1; }
+  .tdb-panel-art { display: none; }
+  .tdb-banner { font-size: 1.8rem; }
+}
+

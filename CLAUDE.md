@@ -30,9 +30,9 @@ HTML + CSS + JavaScript sin dependencias ni compilación. Scripts clásicos que 
   `data/evolutions.js`), `hub.js` (DGT: espacio común), `room.js` (habitación de inicio), `progress.js`, `exam.js`, `tests.js`, `shop.js`, `bestiary.js`.
 - Pintado: `render.js` (cada fotograma), `fx.js` (animaciones y números), `style.css`. `dev.js`: consola de desarrollo.
 - `js/td/` — **juego de estudio** (tower defense gacha), aparte de la autoescuela: `data.js` (todo su balance: criaturas,
-  enemigos, mundos, probabilidades, tiradas por estudiar), `art.js` (criaturas SVG), `state.js` (guardado propio
-  `TD_SAVE_KEY`, gacha, estrellas, niveles), `battle.js` (combate), `lobby.js` (sala y ventanas), `dev.js` (sección 📚 de
-  la consola dev, `tdDev`). Estilos en `td.css`.
+  enemigos, mundos, probabilidades, tiradas por estudiar), `art/` (criaturas SVG, en 7 trozos por temas), `state.js` (guardado propio
+  `TD_SAVE_KEY`, gacha, estrellas, niveles), `battle/` (combate, en 8 trozos por temas), `lobby.js` (sala y ventanas), `dev.js` (sección 📚 de
+  la consola dev, `tdDev`). Estilos en `td/*.css` (7 trozos). **El orden de los `<script>` y `<link>` de `js/td/art/`, `js/td/battle/` y `td/` importa** (mismo orden en `index.html` y `tddemo.html`).
 - `docs/estudi.md` — referencia completa del juego de estudio (`js/td/`).
 - `img/` — fondos `escenari-N.svg` (1600×900), sprites SVG y fotos de jefes. `tools/` — bot, ajustador y capturas (no los carga el juego).
 

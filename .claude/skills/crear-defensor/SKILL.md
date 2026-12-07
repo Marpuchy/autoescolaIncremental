@@ -27,7 +27,7 @@ Reúne lo que el usuario ha ido pidiendo criatura a criatura. Seguir el orden y 
 - Si se quita una criatura: `TD_MERGED` (las copias pasan a otra) y no se cambia ninguna clave guardada.
 - **Id nuevo: comprobar que no está en `TD_MERGED`** (ids retirados). Reutilizar uno borra la criatura al recargar (pasó con la Matriu inversa).
 
-## 3. Dibujo (`js/td/art.js`, `TD_ART`): seguir también la skill `dibujo-sprites`
+## 3. Dibujo (`js/td/art/`, `TD_ART`): seguir también la skill `dibujo-sprites`
 - Estilo: símbolos de su asignatura en neón sobre fondo oscuro; en el bosque, bioluminiscencia (hoja, ámbar, madera).
   Sin caras. Proporciones reales del objeto (si es una brújula, que parezca una brújula de verdad).
 - **Lo que lanza es una pieza real de su cuerpo** (`.al`, `.ar`), con el mismo tamaño, forma, color y orientación que
@@ -39,11 +39,11 @@ Reúne lo que el usuario ha ido pidiendo criatura a criatura. Seguir el orden y 
   visto de lado), no como una rueda.
 - Círculos que deben ser círculos (anillos, ondas): nunca elipses.
 
-## 4. Animaciones en combate (`js/td/battle.js`, `td.css`): criaturas participativas
+## 4. Animaciones en combate (`js/td/battle/`, `td/*.css`): criaturas participativas
 - El sprite actúa, no solo flota: gira y apunta, se inclina al echar fuego, alterna piezas, retrocede…
 - **Legendarias, míticas y Matrícula d'Honor: todo con animación propia** (estallidos, ondas, golpes, idle): nada de
   los efectos genéricos (`tdbFx("ring")`, `tdbFx("blast")`). Para estallidos, añadir un tipo a `tdbBurst` (dibujo y
-  animación en `td.css`, `.bz-*`). Raras, épicas y comunes pueden usar los genéricos.
+  animación en `td/*.css`, `.bz-*`). Raras, épicas y comunes pueden usar los genéricos.
 - **Ritmo de tiro y crecimiento (para todas)**: al lanzar, la pieza desaparece del cuerpo y vuelve a crecer
   terminando justo cuando sale el disparo siguiente (`tdbPartOut` / `tdbParts`). No se puede disparar una pieza que
   no ha acabado de crecer. El crecimiento es lento y visible.
@@ -76,7 +76,7 @@ Reúne lo que el usuario ha ido pidiendo criatura a criatura. Seguir el orden y 
 - Pasarlo antes y después del cambio y avisar si una queda muy por encima o por debajo de su rareza.
 
 ## 7. Integración
-- Estilos y animaciones en `td.css`. Si la pieza tiene un centro de giro propio, usar `transform-box: view-box` y su
+- Estilos y animaciones en `td/*.css`. Si la pieza tiene un centro de giro propio, usar `transform-box: view-box` y su
   `transform-origin`.
 - Habilidades nuevas: en combate (`tdbFire` / `tdbHit` / `tdbSpecial`; la demostración las hereda sola) y, si el
   Projecte integrador puede copiarla, en `echo`.

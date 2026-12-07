@@ -1,0 +1,409 @@
+// ===== ESTUDI: DIBUIXOS · distraccions (Terra, Bosc i Abisme) (un tros de js/td/art/: l'ordre dels <script> importa) =====
+// ---------------------------------------------------------------- DISTRACCIONS: icones corruptes, en roig i colors apagats
+// viewBox 0 0 100 100, base a y ≈ 96
+// Ulls i taques bioluminescents de les distraccions fosques de l'Abisme: segueixen sent siluetes negres, però el que
+// brilla es veu de lluny (i davall de la foscor, s'endevina)
+const eyeGlow = (x, y, r, c, pupil = true) => `<g class="eyeglow"><circle cx="${x}" cy="${y}" r="${(r * 2.6).toFixed(1)}" fill="${c}" opacity="0.28"/><circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>${pupil ? `<circle cx="${x - r * 0.25}" cy="${y - r * 0.25}" r="${(r * 0.38).toFixed(1)}" fill="#fff"/>` : ""}</g>`;
+const spotGlow = (pts, c) => pts.map(([x, y, r = 2.2]) => `<circle cx="${x}" cy="${y}" r="${(r * 2.2).toFixed(1)}" fill="${c}" opacity="0.22"/><circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`).join("");
+const TD_ENEMY_GLOW = { paquet: "#7fd1ff", llauna: "#ff7a5a", router: "#7fd1ff", fumarolasil: "#ff7a3a", bombona: "#f2c200", illa: "#3cc46a", senyal: "#c58cff", cuc: "#8a7a5a", apagada: "#ffe27a", rap: "#ffe27a", mareanegra: "#ff8a3a", calamar: "#ffe27a", rumor: "#ff9ad8", tribunal: "#ffd27a", spam: "#b8ff4a", forkbomb: "#ff7a2f", videojoc: "#7a5cff", ransomware: "#ff3b4e", reels: "#ff5ab0", deadline: "#ff8a3a", notificacio: "#ffb347", procrastinacio: "#c7a4ff", son: "#7fb8ff", scroll: "#ff8a6a", meme: "#ffd23f", series: "#ff5a4a", diumenge: "#7fb8ff" };
+const TD_ENEMY_ART = {
+  // ---- Abisme (acte 2), mons 2 i 3. De perfil miren a l'esquerra
+  // Paquet perdut: un sobre de dades amb aletes, que deixa una cua de bits
+  paquet: `<ellipse cx="50" cy="96" rx="24" ry="3.5" fill="#7fd1ff" opacity="0.2"/>
+    <g class="legs-a"><path d="M74 48 l14 -8 M74 56 l16 0 M74 64 l14 8" stroke="#7fd1ff" stroke-width="2.4" stroke-dasharray="3 4" stroke-linecap="round"/></g>
+    <rect x="18" y="36" width="56" height="40" rx="5" fill="#1a2a3a" stroke="#7fd1ff" stroke-width="3"/><path d="M18 40 L46 60 L74 40" stroke="#7fd1ff" stroke-width="2.6" fill="none"/>
+    <text x="46" y="73" font-size="11" font-weight="800" fill="#bfe4ff" text-anchor="middle">01</text><circle cx="28" cy="50" r="3" fill="#ffe27a"/>`,
+  // Llauna: una llauna de refresc rovellada que roda, amb l'anella a dalt
+  llauna: `<ellipse cx="50" cy="96" rx="22" ry="3.5" fill="#000" opacity="0.3"/>
+    <g class="legs-a"><rect x="30" y="30" width="40" height="62" rx="6" fill="#c8402a" stroke="#6a1a0a" stroke-width="2.4"/>
+    <rect x="30" y="46" width="40" height="18" fill="#f4f6f8" opacity="0.85"/><path d="M34 52 q8 -4 16 0 t16 0" stroke="#c8402a" stroke-width="2" fill="none"/>
+    ${[[38, 78], [60, 36], [52, 84], [64, 72]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3" fill="#8a5a2a" opacity="0.8"/>`).join("")}</g>
+    <ellipse cx="50" cy="30" rx="20" ry="5" fill="#aab3c0" stroke="#6b7480" stroke-width="1.6"/><path d="M50 30 q8 -8 14 -2 q-6 4 -14 2" fill="none" stroke="#d8dde6" stroke-width="2.4"/>`,
+  // El Router caigut: una caixa amb antenes torçades i llumetes; un rellotge de càrrega gira davant
+  router: `<ellipse cx="50" cy="96" rx="38" ry="4" fill="#7fd1ff" opacity="0.2"/>
+    ${tube("M28 52 L18 20 M50 52 L52 14 M72 52 L84 22", "#aab3c0", 3)}
+    <rect x="14" y="50" width="72" height="34" rx="6" fill="#1a1e28" stroke="#7fd1ff" stroke-width="3"/>
+    <g class="legs-a">${[24, 34, 44, 54, 64, 74].map((x, i) => `<circle cx="${x}" cy="74" r="2.6" fill="${["#3cc46a", "#ffe27a", "#e0514a"][i % 3]}"/>`).join("")}</g>
+    <g class="ring" style="transform-origin:50px 62px"><circle cx="50" cy="62" r="7" fill="none" stroke="#bfe4ff" stroke-width="2.4" stroke-dasharray="30 14"/></g>
+    <path d="M86 84 l8 10 M14 84 l-6 10" stroke="#aab3c0" stroke-width="3" stroke-linecap="round"/>`,
+  // La Fumarola del Silenci: una xemeneia negra que camina, amb fum fosc i bombolles
+  fumarolasil: `<ellipse cx="50" cy="96" rx="34" ry="4" fill="#000" opacity="0.4"/>
+    <path d="M22 94 L34 44 H66 L78 94 Z" fill="#2a2a30" stroke="#4a4a54" stroke-width="2.4"/><path d="M30 70 L70 70 M27 82 L73 82" stroke="#4a4a54" stroke-width="2"/>
+    <ellipse cx="50" cy="44" rx="16" ry="5" fill="#ff7a3a" opacity="0.8"/>
+    <g class="legs-a">${[[44, 30, 10], [56, 18, 12], [46, 6, 9]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#0c0c10" opacity="0.85"/>`).join("")}</g>
+    ${[[20, 40, 4], [82, 34, 5], [76, 58, 3]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#e6fbff" stroke-width="1.6"/>`).join("")}
+    <circle cx="40" cy="60" r="3" fill="#ff7a3a"/><circle cx="58" cy="60" r="3" fill="#ff7a3a"/>`,
+  // La Bombona: una bombona de busseig groga amb la vàlvula, que perd aire
+  bombona: `<ellipse cx="50" cy="96" rx="32" ry="4" fill="#000" opacity="0.3"/>
+    <g class="legs-a"><rect x="24" y="34" width="52" height="58" rx="22" fill="#f2c200" stroke="#8a6a00" stroke-width="2.6"/>
+    <path d="M30 52 H70 M30 74 H70" stroke="#8a6a00" stroke-width="2" opacity="0.6"/><path d="M34 44 Q40 40 46 44" stroke="#fff6c0" stroke-width="3" fill="none"/></g>
+    <rect x="42" y="22" width="16" height="14" rx="3" fill="#aab3c0" stroke="#4b5361" stroke-width="2"/><circle cx="62" cy="26" r="6" fill="#e0514a" stroke="#6a1a0a" stroke-width="2"/>
+    ${[[70, 16, 4], [78, 8, 3], [66, 6, 2.4]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#e6fbff" stroke-width="1.4"/>`).join("")}`,
+  // L'Illa de plàstic: un munt de bosses, ampolles i taps que sura
+  illa: `<ellipse cx="50" cy="96" rx="44" ry="5" fill="#000" opacity="0.3"/>
+    <path d="M6 86 Q14 56 40 54 Q60 46 82 58 Q96 70 94 88 Z" fill="#3a6a6a" stroke="#1a3a3a" stroke-width="2.4"/>
+    <g class="legs-a"><rect x="20" y="58" width="12" height="26" rx="4" transform="rotate(-20 26 70)" fill="#7fd4ff" opacity="0.85" stroke="#2a7ad8" stroke-width="1.4"/>
+    <rect x="60" y="52" width="10" height="24" rx="3" transform="rotate(25 65 64)" fill="#3cc46a" opacity="0.85" stroke="#145a2a" stroke-width="1.4"/>
+    <path d="M38 64 Q34 46 46 42 H56 Q66 46 62 64 Q50 70 38 64 Z" fill="#eef4fb" opacity="0.8" stroke="#c8d4e2" stroke-width="1.6"/></g>
+    ${[[30, 82, "#e0514a"], [52, 80, "#ffe27a"], [76, 80, "#c58cff"], [86, 70, "#ffa24a"]].map(([x, y, c]) => `<circle cx="${x}" cy="${y}" r="4" fill="${c}" stroke="#000" stroke-opacity="0.3"/>`).join("")}
+    <path d="M0 90 Q10 86 20 90 T40 90 T60 90 T80 90 T100 90" stroke="#bfe4ff" stroke-width="2" fill="none" opacity="0.6"/>`,
+  // Senyal fantasma: unes barres de cobertura translúcides amb ull, que s'esfumen per darrere
+  senyal: `<ellipse cx="50" cy="96" rx="22" ry="3.5" fill="#c58cff" opacity="0.2"/>
+    <g opacity="0.8"><path d="M24 40 Q50 20 76 40 L78 86 Q70 80 62 86 Q54 80 46 86 Q38 80 30 86 Q26 82 22 86 Z" fill="#2a1a40" stroke="#c58cff" stroke-width="2.4"/></g>
+    <g class="legs-a">${[0, 1, 2, 3].map(i => `<rect x="${32 + i * 9}" y="${70 - i * 8}" width="6" height="${8 + i * 8}" rx="1" fill="#c58cff" opacity="${0.4 + i * 0.15}"/>`).join("")}</g>
+    <circle cx="36" cy="44" r="4" fill="#fff"/><circle cx="35" cy="44" r="2" fill="#2a1a40"/>`,
+  // Cuc de quitrà: un cuc negre i lluent envoltat d'una taca de foscor
+  cuc: `<ellipse cx="50" cy="80" rx="46" ry="22" fill="#000" opacity="0.45" class="tar-halo"/>
+    <g class="legs-a"><path d="M14 78 C22 62 34 62 42 74 C50 86 62 86 70 72 C76 62 86 62 90 70" stroke="#14100a" stroke-width="18" fill="none" stroke-linecap="round"/>
+    <path d="M14 78 C22 62 34 62 42 74 C50 86 62 86 70 72 C76 62 86 62 90 70" stroke="#3a3020" stroke-width="10" fill="none" stroke-linecap="round" stroke-dasharray="2 10"/></g>
+    <path d="M18 70 q4 -3 8 0" stroke="#8a7a5a" stroke-width="1.6" fill="none"/>${eyeGlow(16, 75, 2.8, "#ffb347")}
+    ${spotGlow([[42, 76, 1.6], [70, 70, 1.6], [86, 66, 1.4]], "#ff8a3a")}`,
+  // L'Apagada: un endoll gegant arrencat, amb el cable que s'arrossega i la bombeta fosa
+  apagada: `<ellipse cx="50" cy="96" rx="36" ry="4" fill="#000" opacity="0.4"/>
+    <path d="M90 86 C76 96 64 80 52 88" stroke="#1a1e28" stroke-width="8" fill="none" stroke-linecap="round"/>
+    <rect x="16" y="40" width="40" height="48" rx="8" fill="#2a2e38" stroke="#aab3c0" stroke-width="2.6"/>
+    ${tube("M26 40 V24 M46 40 V24", "#d8dde6", 4)}
+    <g class="legs-a"><circle cx="70" cy="44" r="14" fill="#3a3a44" stroke="#6b7480" stroke-width="2"/><path d="M64 40 l12 8 M76 40 l-12 8" stroke="#e0514a" stroke-width="2.4"/><rect x="64" y="56" width="12" height="8" rx="2" fill="#6b7480"/></g>
+    <circle cx="28" cy="60" r="3" fill="#ffe27a" opacity="0.4"/><circle cx="44" cy="60" r="3" fill="#ffe27a" opacity="0.4"/>`,
+  // El Rap de la fosa: un peix enorme i fosc amb una boca plena de dents i l'esquer de llum penjat del cap
+  rap: `<ellipse cx="50" cy="96" rx="40" ry="4" fill="#000" opacity="0.4"/>
+    <path d="M10 60 C12 36 40 26 66 34 C82 40 92 52 94 64 C88 78 70 90 46 88 C26 86 10 78 10 60 Z" fill="#1a1426" stroke="#3a2a4a" stroke-width="2.4"/>
+    <path d="M94 64 L106 50 L104 78 Z" fill="#1a1426" stroke="#3a2a4a" stroke-width="2"/>
+    <path d="M10 62 C20 56 32 58 40 62 C32 72 20 74 10 68 Z" fill="#0a0610"/>${[14, 20, 26, 32].map(x => `<path d="M${x} 59 l2 5 l2 -5 M${x} 70 l2 -4 l2 4" stroke="#e6e6e6" stroke-width="1.2" fill="none"/>`).join("")}
+    ${eyeGlow(44, 46, 3.6, "#9dfcff")}${spotGlow([[58, 60], [70, 56], [76, 68, 1.8]], "#5ff0ff")}
+    <g class="legs-a"><path d="M40 32 C40 14 24 6 14 14" stroke="#3a2a4a" stroke-width="2.4" fill="none"/><circle cx="14" cy="16" r="6" fill="#ffe27a"/><circle cx="14" cy="16" r="12" fill="#ffe27a" opacity="0.25"/></g>`,
+  // La Marea negra: una onada de petroli que avança, amb reflexos irisats
+  mareanegra: `<ellipse cx="50" cy="96" rx="44" ry="5" fill="#000" opacity="0.5"/>
+    <path d="M4 94 C6 60 24 30 52 26 C76 22 92 40 90 56 C84 46 72 44 64 52 C74 56 80 70 78 94 Z" fill="#0c0a08" stroke="#2a241a" stroke-width="2.4"/>
+    <g class="legs-a"><path d="M20 70 Q36 60 52 66 M24 82 Q40 74 60 80" stroke="url(#tdb-sheen)" stroke-width="3" fill="none" opacity="0.7"/></g>
+    <path d="M52 26 C60 18 72 18 80 26" stroke="#3a3428" stroke-width="3" fill="none"/>
+    ${eyeGlow(30, 50, 3.6, "#ff8a3a")}${eyeGlow(44, 44, 3.6, "#ff8a3a")}`,
+  // El Calamar de petroli: un calamar negre amb els tentacles i taques de petroli
+  calamar: `<ellipse cx="50" cy="96" rx="36" ry="4" fill="#000" opacity="0.4"/>
+    <path d="M60 18 C82 24 90 44 80 58 L40 62 C32 44 40 22 60 18 Z" fill="#14100a" stroke="#3a3028" stroke-width="2.4"/>
+    <path d="M60 18 L64 6 L70 18" fill="#14100a" stroke="#3a3028" stroke-width="2"/>
+    <g class="legs-a">${[0, 1, 2, 3, 4, 5].map(i => `<path d="M${44 + i * 7} 60 C${40 + i * 7} 74 ${30 + i * 6} 84 ${18 + i * 6} ${90 - (i % 2) * 4}" stroke="#14100a" stroke-width="${5 - i * 0.4}" fill="none" stroke-linecap="round"/>`).join("")}</g>
+    <circle cx="50" cy="46" r="13" fill="#ffe27a" opacity="0.25"/><circle cx="50" cy="46" r="5" fill="#ffe27a"/><circle cx="49" cy="46" r="2.4" fill="#14100a"/>
+    ${spotGlow([[66, 30, 1.8], [74, 44, 1.8], [58, 56, 1.6]], "#c89aff")}
+    ${[[70, 34], [62, 50]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3" fill="url(#tdb-sheen)" opacity="0.8"/>`).join("")}`,
+  // ---- Abisme (acte 2), món 1. De perfil miren a l'esquerra
+  // Interferència: un peix fet de soroll estàtic (ratlles grises que tremolen) amb el contorn de senyal elèctric
+  interf: `<ellipse cx="50" cy="96" rx="26" ry="3.5" fill="#bfe4ff" opacity="0.2"/>
+    <path d="M18 52 Q40 26 70 44 L88 30 L84 52 L88 74 L70 60 Q40 78 18 52 Z" fill="#1a1e28"/>
+    <g class="legs-a">${[36, 42, 48, 54, 60, 66].map((y, i) => `<path d="M${24 + (i % 2) * 6} ${y} H${64 - (i % 3) * 4}" stroke="${["#aab3c0", "#e6e6e6", "#6b7480"][i % 3]}" stroke-width="2.4" stroke-dasharray="${3 + i % 3} ${2 + (i % 2) * 2}"/>`).join("")}</g>
+    ${tube("M18 52 Q40 26 70 44 L88 30 L84 52 L88 74 L70 60 Q40 78 18 52 Z", "#7fd1ff", 2.6)}<circle cx="28" cy="48" r="3.4" fill="#7fd1ff"/>`,
+  // Bossa de plàstic: sura com una medusa; les nanses a dalt i tires de plàstic penjant
+  bossa: `<ellipse cx="50" cy="96" rx="24" ry="3.5" fill="#fff" opacity="0.15"/>
+    <g class="legs-a"><path d="M30 58 Q26 72 32 86 M42 60 Q40 76 46 90 M56 60 Q60 76 54 88 M68 58 Q74 70 68 84" stroke="#e8eef6" stroke-width="3" fill="none" opacity="0.7" stroke-linecap="round"/></g>
+    <path d="M26 58 Q22 30 36 22 H64 Q78 30 74 58 Q50 66 26 58 Z" fill="#eef4fb" opacity="0.75" stroke="#c8d4e2" stroke-width="2"/>
+    <path d="M36 22 Q34 8 44 10 Q48 16 46 24 M64 22 Q66 8 56 10 Q52 16 54 24" stroke="#c8d4e2" stroke-width="3" fill="none"/>
+    <path d="M34 30 Q40 44 36 54 M60 30 Q56 44 62 54" stroke="#fff" stroke-width="2" opacity="0.7" fill="none"/>`,
+  // El Cable trencat: un tram de cable submarí gruixut que s'arrossega; el cap partit treu espurnes i fils de coure
+  cabletrencat: `<ellipse cx="50" cy="96" rx="40" ry="4" fill="#ffe27a" opacity="0.18"/>
+    <path d="M92 70 C78 92 60 60 44 76 C32 88 22 78 20 64" stroke="#1a1e28" stroke-width="20" fill="none" stroke-linecap="round"/>
+    <path d="M92 70 C78 92 60 60 44 76 C32 88 22 78 20 64" stroke="#3a4250" stroke-width="12" fill="none" stroke-linecap="round"/>
+    ${[78, 62, 46, 32].map(x => `<path d="M${x} 66 v20" stroke="#f2c200" stroke-width="2" opacity="0.6"/>`).join("")}
+    <g class="legs-a"><path d="M20 62 l-10 -8 M20 62 l-12 2 M20 62 l-8 10 M20 62 l-2 -12" stroke="#e8964a" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M8 50 l4 6 -6 2 5 6 M4 66 l6 2 -4 5 6 3" stroke="#ffe27a" stroke-width="2.2" fill="none"/></g><circle cx="20" cy="62" r="6" fill="#ffe27a" opacity="0.5"/>`,
+  // La Murena del Silenci: el cap i el coll llarg que ixen ondulant, la boca oberta amb dents, verd fosc amb taques
+  murena: `<ellipse cx="50" cy="96" rx="40" ry="4" fill="#4ad8ff" opacity="0.15"/>
+    <path d="M96 88 C80 92 74 70 62 72 C52 74 52 90 40 88 C30 86 30 64 22 58" stroke="#2a4a3a" stroke-width="22" fill="none" stroke-linecap="round"/>
+    ${spotGlow([[84, 86, 2.6], [66, 74, 2.6], [48, 86, 2.6], [34, 72, 2.6]], "#d8f060")}
+    <path d="M30 60 Q14 40 4 50 L18 58 L4 62 Q14 74 30 66 Z" fill="#2a4a3a"/><path d="M6 51 L18 58 L6 61" fill="#4a0a14"/>
+    <path d="M8 52 l3 3 3 -3 3 3 M8 61 l3 -3 3 3 3 -3" stroke="#fff" stroke-width="1.4" fill="none"/>
+    <circle cx="22" cy="50" r="9" fill="#e6f0a0" opacity="0.28"/><circle cx="22" cy="50" r="3.6" fill="#e6f0a0"/><circle cx="21" cy="50" r="1.6" fill="#1a1e28"/>
+    <path d="M40 46 Q60 40 74 52" stroke="#3a6a4a" stroke-width="4" fill="none"/>`,
+  // La Taca d'oli: una taca negra de petroli que s'arrossega, amb reflexos irisats i gotes
+  tacaoli: `<ellipse cx="50" cy="96" rx="44" ry="4" fill="#000" opacity="0.3"/>
+    <path d="M8 88 Q4 66 20 58 Q22 40 42 42 Q54 28 70 40 Q92 42 90 64 Q98 80 86 90 Z" fill="#0e0c0a"/>
+    <path d="M24 64 Q40 54 56 62 Q70 70 82 62" stroke="url(#td-oil-sheen)" stroke-width="5" fill="none" opacity="0.8"/>
+    <path d="M34 50 Q46 44 58 50" stroke="#7a5ac8" stroke-width="3" fill="none" opacity="0.6"/>${eyeGlow(34, 76, 3, "#c89aff")}${eyeGlow(48, 75, 3, "#c89aff")}
+    <g class="legs-a"><path d="M18 90 q-2 6 2 8 M60 90 q-2 7 2 9" stroke="#0e0c0a" stroke-width="5" stroke-linecap="round"/></g>
+    <defs><linearGradient id="td-oil-sheen" x1="0" x2="1"><stop offset="0" stop-color="#4ad8ff"/><stop offset="0.5" stop-color="#c89aff"/><stop offset="1" stop-color="#7fd49c"/></linearGradient></defs>`,
+  // La Xarxa fantasma: una xarxa de pesca perduda, mig transparent, amb boies taronja i un ham
+  xarxafantasma: `<ellipse cx="50" cy="96" rx="40" ry="4" fill="#bfe4ff" opacity="0.15"/>
+    <path d="M10 30 Q50 14 90 30 L82 84 Q50 96 18 84 Z" fill="#bfe4ff" opacity="0.08"/>
+    <g opacity="0.75">${[0, 1, 2, 3, 4, 5].map(i => `<path d="M${10 + i * 2} ${30 + i * 10} Q50 ${16 + i * 13} ${90 - i * 2} ${30 + i * 10}" stroke="#d8e4f0" stroke-width="1.6" fill="none"/>`).join("")}
+    ${[0, 1, 2, 3, 4, 5, 6].map(i => `<path d="M${14 + i * 12} 26 Q${16 + i * 11} 60 ${20 + i * 10} 88" stroke="#d8e4f0" stroke-width="1.6" fill="none"/>`).join("")}</g>
+    <g class="legs-a">${[[14, 28], [38, 20], [62, 20], [86, 28]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="7" ry="5" fill="#ff8a1f" stroke="#c8641a" stroke-width="1.4"/>`).join("")}</g>
+    <path d="M50 88 v8 q0 4 -4 4 q-4 0 -4 -4" stroke="#aab3c0" stroke-width="2.4" fill="none"/>`,
+  // Rumor: una bafarada de còmic amb els tres punts (algú està escrivint…) i les ones del xiuxiueig que s'escampen
+  rumor: `<ellipse cx="50" cy="96" rx="26" ry="4" fill="#ff9ad8" opacity="0.22"/>
+    <g class="ring" style="transform-origin:50px 52px">${tube("M14 34 Q6 52 14 70 M86 34 Q94 52 86 70", "#ff9ad8", 2, 'opacity="0.55"')}</g>
+    <path d="M22 30 H78 Q86 30 86 38 V62 Q86 70 78 70 H48 L34 84 L36 70 H22 Q14 70 14 62 V38 Q14 30 22 30 Z" fill="#2a0f20"/>
+    ${tube("M22 30 H78 Q86 30 86 38 V62 Q86 70 78 70 H48 L34 84 L36 70 H22 Q14 70 14 62 V38 Q14 30 22 30 Z", "#ff9ad8", 3.6)}
+    <g class="legs-a">${[34, 50, 66].map((x, i) => `<circle cx="${x}" cy="50" r="5" fill="#ffd8f0" opacity="${0.5 + i * 0.25}"/>`).join("")}</g>`,
+  // El Tribunal: un faristol del tribunal amb el birret de graduació damunt i el micròfon; la franja del davant pren el
+  // color de l'element al qual és feble (--shift)
+  tribunal: `<ellipse cx="50" cy="96" rx="34" ry="4.5" fill="#ffd27a" opacity="0.3"/>
+    <path d="M24 50 H76 L72 92 H28 Z" fill="#2a1a10"/>${tube("M24 50 H76 L72 92 H28 Z", "#ffd27a", 3.4)}
+    <rect x="30" y="62" width="40" height="10" rx="2" style="fill:var(--shift,#ffd27a)" opacity="0.85"/>
+    ${tube("M60 50 Q64 38 58 30", "#d8dde6", 2)}<circle cx="57" cy="29" r="4" fill="#3a3a44" stroke="#d8dde6" stroke-width="1.6"/>
+    <path d="M18 22 L50 10 L82 22 L50 34 Z" fill="#141018" stroke="#ffd27a" stroke-width="2.4" stroke-linejoin="round"/><rect x="38" y="28" width="24" height="10" rx="2" fill="#141018" stroke="#ffd27a" stroke-width="2"/>
+    <g class="tail" style="transform-origin:76px 22px">${tube("M76 22 L84 38", "#ffd27a", 1.8)}<circle cx="84" cy="40" r="3" style="fill:var(--shift,#ffd27a)"/></g>`,
+  // Spam: un sobre de correu groc-verd neó amb una @ al segell, que tremola; en vénen molts alhora
+  spam: `<ellipse cx="50" cy="96" rx="24" ry="3.5" fill="#b8ff4a" opacity="0.22"/>
+    <g class="legs-a"><rect x="20" y="40" width="60" height="42" rx="5" fill="#141a08"/>${tube("M25 40 H75 Q80 40 80 45 V77 Q80 82 75 82 H25 Q20 82 20 77 V45 Q20 40 25 40 Z", "#b8ff4a", 3.6)}
+    ${tube("M22 44 L50 66 L78 44", "#e4ff9a", 2.6)}<circle cx="68" cy="34" r="10" fill="#ff4a5a"/>${glyphText(68, 38.5, 13, "@", "#fff")}</g>`,
+  // Fork bomb: una bomba rodona amb la metxa encesa, i dins un arbre de processos que es ramifica (cada node en fa dos)
+  forkbomb: `<ellipse cx="50" cy="96" rx="34" ry="4.5" fill="#ff7a2f" opacity="0.3"/>
+    <circle cx="48" cy="60" r="32" fill="#1a0e08"/>${tube("M48 28 A32 32 0 1 1 47.9 28", "#ff7a2f", 4)}
+    <rect x="42" y="20" width="12" height="10" rx="2" fill="#3a2a20" stroke="#ff7a2f" stroke-width="2"/>
+    ${tube("M48 20 Q52 8 62 8 Q70 8 72 2", "#c8a07a", 2.4)}<g class="badge"><circle cx="72" cy="2" r="6" fill="#ffc23f" opacity="0.6"/><circle cx="72" cy="2" r="3" fill="#fff"/></g>
+    ${tube("M48 44 V54 M48 54 L36 64 M48 54 L60 64 M36 64 L30 76 M36 64 L42 76 M60 64 L54 76 M60 64 L66 76", "#ffb07a", 2.2)}
+    ${[[48, 44], [36, 64], [60, 64], [30, 76], [42, 76], [54, 76], [66, 76]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3.4" fill="#ffd8b0"/>`).join("")}`,
+  notificacio: `<ellipse cx="50" cy="96" rx="16" ry="3.5" fill="${TD_GLOW.bad}" opacity="0.25"/>
+    ${tube("M30 70 C34 62 32 50 34 42 C37 30 63 30 66 42 C68 50 66 62 70 70 Z M44 78 Q50 84 56 78", "#ffb347", 4.6)}
+    <g class="badge"><circle cx="70" cy="30" r="16" fill="${TD_GLOW.bad}" opacity="0.25"/><circle cx="70" cy="30" r="11" fill="${TD_GLOW.bad}"/>
+    <text x="70" y="35" font-size="14" font-weight="900" text-anchor="middle" fill="#fff" font-family="system-ui">1</text></g>`,
+  procrastinacio: `<ellipse cx="50" cy="96" rx="38" ry="4" fill="#9b6cd6" opacity="0.25"/>
+    <path d="M10 92 C8 68 26 52 50 52 C76 52 92 68 90 92 Z" fill="#2a1f3d" stroke="#9b6cd6" stroke-width="4"/>
+    ${tube("M50 62 A16 16 0 1 1 49.9 62 M50 70 V78 L56 82", "#c7a4ff", 3.4)}
+    <text class="zz" x="70" y="46" font-size="12" font-weight="800" fill="#c7a4ff" font-family="ui-monospace, monospace">demà</text>`,
+  son: `<ellipse cx="50" cy="96" rx="24" ry="3.5" fill="#4aa8ff" opacity="0.2"/>
+    ${tube("M58 22 C40 26 34 46 42 60 C50 74 70 74 80 64 C64 66 52 56 52 42 C52 32 56 26 58 22 Z", "#7fb8ff", 4)}
+    <g class="zz">${glyphText(30, 70, 22, "Z", "#7fb8ff")}${glyphText(18, 48, 14, "z", "#7fb8ff")}</g>`,
+  scroll: `<ellipse cx="50" cy="96" rx="18" ry="3.5" fill="${TD_GLOW.bad}" opacity="0.2"/>
+    ${tube("M32 16 H68 Q74 16 74 22 V82 Q74 88 68 88 H32 Q26 88 26 82 V22 Q26 16 32 16 Z", "#ff8a6a", 4)}
+    <svg x="30" y="22" width="40" height="60" viewBox="30 22 40 60"><g class="feed">${[24, 34, 44, 54, 64, 74, 84, 94].map((y, i) => `<rect x="34" y="${y}" width="${i % 2 ? 20 : 30}" height="4" rx="2" fill="#ffd0c4" opacity="0.85"/>`).join("")}</g></svg>`,
+  meme: `<ellipse cx="50" cy="96" rx="22" ry="3.5" fill="#ffd23f" opacity="0.2"/>
+    ${tube("M50 22 A32 32 0 1 1 49.9 22", "#ffd23f", 4.4)}
+    ${tube("M32 44 L42 50 L32 56 M68 44 L58 50 L68 56 M32 64 Q50 86 68 64 Z", "#ffd23f", 3.4)}`,
+  series: `<ellipse cx="50" cy="96" rx="36" ry="4.5" fill="${TD_GLOW.bad}" opacity="0.3"/>
+    <g class="ant">${tube("M36 18 L48 30 M64 18 L52 30", TD_GLOW.bad, 4.6)}</g>${tube("M14 30 H86 Q90 30 90 34 V82 Q90 86 86 86 H14 Q10 86 10 82 V34 Q10 30 14 30 Z", TD_GLOW.bad, 4.6)}
+    <path d="M42 46 L62 58 L42 70 Z" fill="#fff" stroke="${TD_GLOW.bad}" stroke-width="3" stroke-linejoin="round"/>
+    <g class="badge">${glyphText(72, 80, 9, "EP 99", TD_GLOW.bad)}</g>`,
+  // Pestanyes obertes: finestra del navegador amb tres pestanyes dalt (la de davant encesa) i dues finestres més darrere
+  pestanyes: `<ellipse cx="50" cy="96" rx="34" ry="4" fill="#5ad8ff" opacity="0.22"/>
+    ${tube("M26 34 H82 V74 H26 Z", "#2a6a8a", 3)}${tube("M20 40 H76 V80 H20 Z", "#3a8aaa", 3)}
+    <path d="M14 46 H74 V88 H14 Z" fill="#0b1a24"/>
+    ${tube("M14 50 H74 V88 H14 Z", "#5ad8ff", 4)}
+    ${tube("M16 50 L19 40 H34 L37 50 M37 50 L40 42 H52 L55 50 M55 50 L58 42 H68 L71 50", "#5ad8ff", 3)}
+    <path d="M19 41 H34 L37 50 H16 Z" fill="#5ad8ff" opacity="0.35"/>
+    ${tube("M22 60 H62 M22 68 H52 M22 76 H58", "#bfeeff", 2.4, 'opacity="0.7"')}
+    <g class="badge">${tube("M80 38 V50 M74 44 H86", "#ffd84a", 3.2)}</g>`,
+  // Pestanya: una sola, menuda, amb la creueta de tancar
+  pestanyeta: `<ellipse cx="50" cy="96" rx="20" ry="3" fill="#5ad8ff" opacity="0.2"/>
+    <path d="M18 88 L26 56 H74 L82 88 Z" fill="#0b1a24"/>${tube("M18 88 L26 56 H74 L82 88 Z", "#5ad8ff", 4)}
+    ${tube("M40 66 L52 78 M52 66 L40 78", "#bfeeff", 3)}`,
+  // L'Algoritme: un ull gran dins d'un botó de «play», amb miniatures de vídeos que li giren al voltant. L'iris i
+  // les miniatures agafen el color de l'element a què és feble ara (--shift, el posa el combat)
+  algoritme: `<ellipse cx="50" cy="96" rx="36" ry="4.5" fill="#ff5ab0" opacity="0.28"/>
+    <g class="ring" style="transform-origin:50px 52px">${[0, 1, 2, 3, 4, 5].map(i => { const a = i / 6 * Math.PI * 2, x = 50 + Math.cos(a) * 40, y = 52 + Math.sin(a) * 40;
+      return `<rect x="${(x - 7).toFixed(1)}" y="${(y - 5).toFixed(1)}" width="14" height="10" rx="2" fill="#141024" style="stroke:var(--shift,#ff5ab0)" stroke-width="2"/><path d="M${(x - 2).toFixed(1)} ${(y - 3).toFixed(1)} L${(x + 3).toFixed(1)} ${y.toFixed(1)} L${(x - 2).toFixed(1)} ${(y + 3).toFixed(1)} Z" fill="#fff" opacity="0.8"/>`; }).join("")}</g>
+    <path d="M30 24 L80 52 L30 80 Z" fill="none" stroke="#ff5ab0" stroke-width="11" stroke-linejoin="round" opacity="0.18"/>
+    <path d="M30 24 L80 52 L30 80 Z" fill="#141024" stroke="#ff5ab0" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M30 52 Q44 38 58 52 Q44 66 30 52 Z" fill="#fff"/>
+    <circle cx="44" cy="52" r="8" style="fill:var(--shift,#ff5ab0)"/><circle cx="44" cy="52" r="3.4" fill="#000"/><circle cx="41.5" cy="49.5" r="1.6" fill="#fff"/>`,
+  // Videojoc: un comandament amb la creu i els botons de colors; dalt, un «+1 nivell» que puja
+  videojoc: `<ellipse cx="50" cy="96" rx="30" ry="4" fill="#7a5cff" opacity="0.25"/>
+    <path d="M22 50 C14 50 8 62 10 76 C12 88 22 90 28 82 L36 72 H64 L72 82 C78 90 88 88 90 76 C92 62 86 50 78 50 Z" fill="#160f2a"/>
+    ${tube("M22 50 C14 50 8 62 10 76 C12 88 22 90 28 82 L36 72 H64 L72 82 C78 90 88 88 90 76 C92 62 86 50 78 50 Z", "#7a5cff", 3.6)}
+    ${tube("M28 56 V68 M22 62 H34", "#bfb0ff", 2.6)}${[[70, 56, "#ff5a6a"], [78, 62, "#3fdc8a"], [62, 62, "#4ad8ff"], [70, 68, "#ffd84a"]].map(([x, y, c]) => `<circle cx="${x}" cy="${y}" r="3.2" fill="${c}"/>`).join("")}
+    <g class="badge">${glyphText(50, 38, 11, "+1", "#bfb0ff")}</g>`,
+  // Ransomware: un cadenat roig amb la calavera al pany i monedes que el volten (el rescat)
+  ransomware: `<ellipse cx="50" cy="96" rx="34" ry="4.5" fill="#ff3b4e" opacity="0.3"/>
+    ${tube("M34 46 V32 A16 16 0 0 1 66 32 V46", "#ff8a8a", 5)}
+    <rect x="22" y="44" width="56" height="46" rx="8" fill="#2a0c10"/>${tube("M30 44 H70 Q78 44 78 52 V82 Q78 90 70 90 H30 Q22 90 22 82 V52 Q22 44 30 44 Z", "#ff3b4e", 4)}
+    <path d="M42 62 C42 54 58 54 58 62 C58 66 55 68 54 72 H46 C45 68 42 66 42 62 Z" fill="#fff"/><circle cx="46.5" cy="62" r="2.4" fill="#2a0c10"/><circle cx="53.5" cy="62" r="2.4" fill="#2a0c10"/>
+    <g class="ring" style="transform-origin:50px 66px">${[0, 1, 2, 3].map(i => { const a = i / 4 * Math.PI * 2, x = 50 + Math.cos(a) * 40, y = 66 + Math.sin(a) * 36; return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5" fill="#ffc23f" stroke="#8a5a1a" stroke-width="1.4"/>`; }).join("")}</g>`,
+  // Reels: un mòbil dret amb el «play» i, damunt, el cor de «m'agrada» que palpita; a la dreta, la barra que avança
+  reels: `<ellipse cx="50" cy="96" rx="20" ry="3.5" fill="#ff5ab0" opacity="0.22"/>
+    <rect x="30" y="18" width="40" height="72" rx="8" fill="#1a0f1a"/>${tube("M38 18 H62 Q70 18 70 26 V82 Q70 90 62 90 H38 Q30 90 30 82 V26 Q30 18 38 18 Z", "#ff5ab0", 4)}
+    <path d="M44 44 L60 54 L44 64 Z" fill="#fff" stroke="#ff5ab0" stroke-width="2" stroke-linejoin="round"/>${tube("M64 30 V78", "#ff9ad8", 2, 'opacity="0.6"')}
+    <g class="badge"><path d="M50 32 C46 26 38 30 42 36 L50 42 L58 36 C62 30 54 26 50 32 Z" fill="#ff3b6a" stroke="#fff" stroke-width="1.4"/></g>
+    ${tube("M38 80 H56", "#ff9ad8", 2.4)}`,
+  // La data d'entrega: un full de calendari amb el dia encerclat en roig i un rellotge que corre; flames a les vores
+  deadline: `<ellipse cx="50" cy="96" rx="36" ry="4.5" fill="#ff8a3a" opacity="0.3"/>
+    <path d="M18 24 H82 V90 H18 Z" fill="#1a120c"/>${tube("M18 24 H82 V90 H18 Z M18 38 H82 M32 16 V30 M68 16 V30", "#ff8a3a", 4)}
+    ${[[30, 52], [44, 52], [58, 52], [30, 66], [44, 66], [30, 80]].map(([x, y]) => `<rect x="${x - 4}" y="${y - 4}" width="8" height="8" rx="1.5" fill="#5a3a24"/>`).join("")}
+    ${tube("M66 74 m-12 0 a12 12 0 1 0 24 0 a12 12 0 1 0 -24 0", TD_GLOW.bad, 3.4)}<g class="ring" style="transform-origin:66px 74px">${tube("M66 74 V66 M66 74 L71 77", "#fff", 2)}</g>
+    <g class="badge">${tube("M14 30 Q10 20 16 12 Q16 20 22 22 M86 30 Q90 20 84 12 Q84 20 78 22", "#ffb347", 2.4)}</g>`,
+  diumenge: `<ellipse cx="50" cy="96" rx="34" ry="4.5" fill="#4a7fc8" opacity="0.3"/>
+    ${tube("M60 10 C34 12 16 34 18 58 C20 82 44 96 68 90 C48 84 34 68 36 48 C38 30 50 16 60 10 Z", "#7fb8ff", 4.4)}
+    ${tube("M54 34 H88 V74 H54 Z M54 44 H88", TD_GLOW.bad, 3.4)}
+    ${glyphText(71, 66, 16, "DG", "#7fb8ff", "system-ui")}`,
+};
+
+// ---------------------------------------------------------------- DISTRACCIONS DEL BOSC: les mateixes, disfressades
+// Mateix truc i mateix nom; al bosc pareixen bestioles i plantes (TD_FOREST_ENEMIES a data.js). viewBox 0 0 100 100, base a y ≈ 96.
+// De perfil miren a l'esquerra (cap a on van).
+// ---- Acte 2, l'Abisme: les distraccions antigues amb pell de la mar (TD_ABYSS_ENEMIES a data.js). Miren a l'esquerra.
+const SPIN = 'style="transform-box:fill-box;transform-origin:50% 50%;animation:ab-spin 2.4s linear infinite"';
+const TD_ABYSS_ENEMY_ART = {
+  abi: {
+    // Ping: peix llanterna fosc amb la boca de dents, i l'esquer davant que parpelleja verd (la llumeta del router)
+    notificacio: `<ellipse cx="50" cy="96" rx="18" ry="3.5" fill="#3fdc8a" opacity="0.25"/>
+      <path d="M24 58 Q30 38 54 40 Q74 42 76 58 L90 46 L88 70 L76 62 Q70 78 50 78 Q28 76 24 58 Z" fill="#141c2a" stroke="#4a6a8a" stroke-width="2.4"/>
+      <path d="M24 60 Q34 66 44 60 M28 61 l3 4 3 -4 3 4 3 -4" stroke="#e8f0f8" stroke-width="1.6" fill="none"/>
+      <path d="M36 42 Q30 22 16 26" stroke="#4a6a8a" stroke-width="2.4" fill="none"/><g class="badge"><circle cx="15" cy="27" r="10" fill="#3fdc8a" opacity="0.3"/><circle cx="15" cy="27" r="5" fill="#9fffc8"/></g>
+      <g class="legs-a"><path d="M54 78 l-4 8 M62 76 l2 8" stroke="#4a6a8a" stroke-width="2.4" stroke-linecap="round"/></g>`,
+    // Spinner de càrrega: un nàutil amb la closca de la roda de «carregant…» que gira, i els tentacles al davant
+    procrastinacio: `<ellipse cx="50" cy="96" rx="38" ry="4" fill="#9b6cd6" opacity="0.25"/>
+      <circle cx="58" cy="60" r="32" fill="#1e1830" stroke="#9b6cd6" stroke-width="3"/>
+      <g ${SPIN}>${Array.from({ length: 10 }, (_, i) => { const a = i / 10 * Math.PI * 2; return `<circle cx="${(58 + Math.cos(a) * 21).toFixed(1)}" cy="${(60 + Math.sin(a) * 21).toFixed(1)}" r="4.6" fill="#c7a4ff" opacity="${(0.15 + i * 0.085).toFixed(2)}"/>`; }).join("")}</g>
+      <g class="legs-a">${tube("M28 70 Q16 74 12 86 M30 76 Q22 84 22 94 M32 64 Q18 62 10 70", "#c7a4ff", 2.6)}</g>`,
+    // Medusa de pop-ups: la campana és una finestra emergent (barra de títol amb la ×) i els tentacles pengen
+    scroll: `<ellipse cx="50" cy="96" rx="24" ry="3.5" fill="#4ad8ff" opacity="0.2"/>
+      <g class="legs-a">${tube("M32 62 Q28 76 34 90 M44 62 Q42 80 48 94 M56 62 Q60 80 54 92 M68 62 Q74 74 68 88", "#7fe8ff", 2.2, 'opacity="0.8"')}</g>
+      <path d="M22 62 Q20 24 50 22 Q80 24 78 62 Z" fill="#14283a" stroke="#7fe8ff" stroke-width="3"/>
+      <path d="M26 36 H74" stroke="#7fe8ff" stroke-width="2"/><path d="M64 27 l6 6 M70 27 l-6 6" stroke="#ff5a4a" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M32 46 H64 M32 53 H56" stroke="#7fe8ff" stroke-width="2.4" opacity="0.6"/>`,
+    scrollet: `<ellipse cx="50" cy="96" rx="14" ry="3" fill="#4ad8ff" opacity="0.2"/>
+      <g class="legs-a">${tube("M42 78 Q40 86 44 92 M58 78 Q60 86 56 92", "#7fe8ff", 2, 'opacity="0.8"')}</g>
+      <path d="M34 78 Q32 56 50 54 Q68 56 66 78 Z" fill="#14283a" stroke="#7fe8ff" stroke-width="2.6"/><path d="M36 64 H64" stroke="#7fe8ff" stroke-width="1.6"/>
+      <path d="M57 58 l4 4 M61 58 l-4 4" stroke="#ff5a4a" stroke-width="2" stroke-linecap="round"/>`,
+  },
+  abf: {
+    // Microplàstic: un peix fet de trossets de plàstic de colors apegats (triangles, tapes, fils), amb la línia de pesca
+    // enrotllada; nada amb la cua de bossa
+    notificacio: `<ellipse cx="50" cy="96" rx="24" ry="4" fill="#fff" opacity="0.15"/>
+      <g class="legs-a"><path d="M76 58 L94 44 L90 60 L96 76 Z" fill="#eef4fb" opacity="0.75" stroke="#c8d4e2" stroke-width="1.6"/></g>
+      <path d="M16 60 Q22 36 50 36 Q76 38 78 60 Q74 82 48 84 Q22 82 16 60 Z" fill="#1c2a30" opacity="0.85" stroke="#e8eef6" stroke-width="2"/>
+      ${[[28, 54, "#ff6a8a", 0], [40, 46, "#4ad8ff", 30], [56, 46, "#ffd23f", -20], [66, 58, "#7fd49c", 50], [52, 64, "#ff9a3a", 10], [36, 70, "#c58cff", -40], [60, 74, "#4ad8ff", 70], [44, 58, "#ffd23f", 80]].map(([x, y, c, r], k) => k % 2 ? `<rect x="${x - 5}" y="${y - 3.5}" width="10" height="7" rx="2" fill="${c}" transform="rotate(${r} ${x} ${y})"/>` : `<path d="M${x - 5} ${y + 4} L${x} ${y - 5} L${x + 5} ${y + 4} Z" fill="${c}" transform="rotate(${r} ${x} ${y})"/>`).join("")}
+      <path d="M18 56 C34 50 60 70 76 62 M22 70 C40 60 56 76 72 70" stroke="#e8eef6" stroke-width="1.4" fill="none" opacity="0.8"/>
+      <circle cx="26" cy="56" r="4" fill="#fff"/><circle cx="25" cy="56" r="2" fill="#0a1220"/>
+      <g class="legs-b"><path d="M44 84 l-4 8 M56 83 l3 8" stroke="#e8eef6" stroke-width="2.4" stroke-linecap="round"/></g>`,
+    // Pneumàtic: una roda vella (goma amb el dibuix) que roda pel fons, amb algues i una petxina damunt
+    procrastinacio: `<ellipse cx="50" cy="96" rx="38" ry="4" fill="#000" opacity="0.3"/>
+      <g ${SPIN}><circle cx="50" cy="62" r="33" fill="#1a1a1a" stroke="#3a3a3a" stroke-width="3"/>
+      ${Array.from({ length: 16 }, (_, i) => { const a = i / 16 * Math.PI * 2; return `<path d="M${(50 + Math.cos(a) * 28).toFixed(1)} ${(62 + Math.sin(a) * 28).toFixed(1)} L${(50 + Math.cos(a) * 33).toFixed(1)} ${(62 + Math.sin(a) * 33).toFixed(1)}" stroke="#4a4a4a" stroke-width="3"/>`; }).join("")}
+      <circle cx="50" cy="62" r="16" fill="#0c2a2c" stroke="#2a2a2a" stroke-width="3"/></g>
+      <path d="M32 34 q-4 -12 2 -20 M40 30 q2 -12 -2 -18 M62 30 q4 -10 0 -16" stroke="#5ab04a" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <path d="M66 36 L60 28 Q66 24 72 28 Z" fill="#f0d8c8" stroke="#c8a088" stroke-width="1"/>`,
+    // Anelles de llauna: les sis anelles de plàstic transparent d'un paquet de llaunes (2 × 3)
+    scroll: `<ellipse cx="50" cy="96" rx="28" ry="3.5" fill="#fff" opacity="0.15"/>
+      <g class="legs-a"><path d="M14 46 Q50 34 86 46 V72 Q50 84 14 72 Z" fill="#e8f4ff" opacity="0.12" stroke="#d8e8f4" stroke-width="1.6"/>
+      ${[24, 50, 76].map(x => [52, 68].map(y => `<ellipse cx="${x}" cy="${y}" rx="10" ry="6.5" fill="#0c2a2c" stroke="#e8f4ff" stroke-width="2.6"/>`).join("")).join("")}</g>`,
+    scrollet: `<ellipse cx="50" cy="96" rx="16" ry="3" fill="#fff" opacity="0.15"/>
+      <g class="legs-a"><path d="M30 66 Q50 58 70 66 V84 Q50 92 30 84 Z" fill="#e8f4ff" opacity="0.12" stroke="#d8e8f4" stroke-width="1.4"/>
+      ${[40, 60].map(x => `<ellipse cx="${x}" cy="75" rx="8" ry="5.5" fill="#0c2a2c" stroke="#e8f4ff" stroke-width="2.4"/>`).join("")}</g>`,
+  },
+};
+const TD_FOREST_ENEMY_ART = {
+  // Escarabat piloter: de perfil, caminant cap enrere amb el cap avall i empenyent amb les potes de darrere la bola de
+  // fems (que va davant, a l'esquerra, i roda)
+  rumor: `<ellipse cx="50" cy="96" rx="34" ry="4" fill="#ff9ad8" opacity="0.18"/>
+    <g class="ring" style="transform-origin:28px 70px"><circle cx="28" cy="70" r="20" fill="#5a3a22" stroke="#c8a070" stroke-width="2.4"/>${tube("M14 64 Q28 58 42 66 M16 78 Q30 72 40 80 M22 54 L30 86", "#3a2414", 1.6, 'opacity="0.7"')}</g>
+    <g class="legs-a">${tube("M52 78 L44 72 M60 82 L58 92 M70 82 L74 92", "#1a1210", 2.6)}</g><g class="legs-b">${tube("M56 80 L52 92 M66 82 L66 92", "#1a1210", 2.6)}</g>
+    <path d="M50 72 C50 60 62 54 74 56 C84 58 90 66 88 74 C86 82 74 84 64 82 C56 81 50 78 50 72 Z" fill="#1a2a1a" stroke="#7aff9a" stroke-width="2.2"/>
+    <path d="M70 56 V82" stroke="#7aff9a" stroke-width="1.2" opacity="0.6"/>
+    <path d="M86 70 C92 70 96 74 94 80 C90 82 86 80 84 76 Z" fill="#1a2a1a" stroke="#7aff9a" stroke-width="2"/>${tube("M94 78 L98 84 M92 80 L94 86", "#7aff9a", 1.4)}`,
+  // La Tempesta: un núvol de tempesta fosc amb la pluja i un llamp; la vora pren el color de l'element al qual és feble
+  tribunal: `<ellipse cx="50" cy="96" rx="36" ry="4.5" fill="#ffd27a" opacity="0.22"/>
+    <g class="legs-a">${tube("M28 70 L24 82 M40 72 L36 86 M58 72 L54 84 M70 70 L66 82", "#8ac8ff", 2, 'opacity="0.8"')}</g>
+    <path d="M18 62 C8 62 8 48 18 46 C18 34 32 28 42 34 C46 22 66 20 72 34 C84 30 94 40 88 50 C96 54 92 64 82 64 Z" fill="#2a2e3e" stroke="var(--shift,#c8d0e0)" stroke-width="3.4" stroke-linejoin="round"/>
+    <path d="M30 50 C40 44 60 44 74 50" stroke="#4a5068" stroke-width="3" fill="none"/>
+    <g class="badge"><path d="M52 60 L44 76 H52 L46 92 L62 70 H54 L60 60 Z" fill="#ffe27a" stroke="#fff" stroke-width="1.2"/></g>`,
+  // Estornell: un ocellet negre de perfil (mirant a l'esquerra) amb pigues irisades i el bec groc; bat les ales
+  spam: `<ellipse cx="50" cy="96" rx="22" ry="3.5" fill="#b8ff4a" opacity="0.18"/>
+    <g class="legs-a">${tube("M48 80 L46 92 M56 80 L58 92", "#e8b84a", 2)}</g>
+    <path d="M30 62 C30 50 42 44 56 48 C70 52 78 62 82 70 L92 74 L80 76 C72 82 56 84 44 80 C34 77 30 70 30 62 Z" fill="#141018" stroke="#5a6a8a" stroke-width="2"/>
+    <g class="ant"><path d="M46 58 C54 46 70 46 76 56 C68 60 56 62 46 58 Z" fill="#241c30" stroke="#8a7aff" stroke-width="1.6"/></g>
+    ${[[40, 66, "#7affd0"], [50, 72, "#c58cff"], [60, 70, "#7affd0"], [44, 56, "#c58cff"], [66, 64, "#ffd84a"]].map(([x, y, c]) => `<circle cx="${x}" cy="${y}" r="1.8" fill="${c}"/>`).join("")}
+    <path d="M30 60 L18 63 L30 66 Z" fill="#ffc23f"/><circle cx="36" cy="58" r="2.2" fill="#fff"/><circle cx="36" cy="58" r="1" fill="#000"/>`,
+  // La plaga: un escarabat perforador gros (vist des de dalt), negre amb reflexos, i les galeries que fa a l'escorça
+  forkbomb: `<ellipse cx="50" cy="96" rx="36" ry="4.5" fill="#ff7a2f" opacity="0.25"/>
+    ${tube("M10 88 Q20 80 18 70 Q16 60 26 56 M90 88 Q80 80 82 70 Q84 60 74 56", "#8a5a30", 2.4, 'opacity="0.6"')}
+    <g class="legs-a">${tube("M32 50 L18 44 M30 64 L14 66 M34 78 L20 86", "#3a2a20", 3)}</g><g class="legs-b">${tube("M68 50 L82 44 M70 64 L86 66 M66 78 L80 86", "#3a2a20", 3)}</g>
+    <ellipse cx="50" cy="66" rx="20" ry="26" fill="#1a1210" stroke="#ff7a2f" stroke-width="2.4"/>
+    <path d="M50 42 V92" stroke="#ff7a2f" stroke-width="1.6" opacity="0.7"/><path d="M38 54 Q44 50 46 58 M62 54 Q56 50 54 58" stroke="#ffb07a" stroke-width="1.4" fill="none" opacity="0.6"/>
+    <ellipse cx="50" cy="36" rx="11" ry="9" fill="#241814" stroke="#ff7a2f" stroke-width="2"/>
+    <g class="ant">${tube("M44 30 Q38 20 32 18 M56 30 Q62 20 68 18", "#ffb07a", 1.8)}</g><circle cx="45" cy="34" r="1.6" fill="#ffc23f"/><circle cx="55" cy="34" r="1.6" fill="#ffc23f"/>`,
+  // Cuc de llum: l'abdomen s'encén i s'apaga com la llumeta del mòbil; ales de baix, antenes
+  notificacio: `<ellipse cx="50" cy="96" rx="16" ry="3.5" fill="#d8ff6a" opacity="0.25"/>
+    <g class="badge"><ellipse cx="62" cy="62" rx="20" ry="16" fill="#d8ff6a" opacity="0.28"/><ellipse cx="62" cy="62" rx="12" ry="9" fill="#efffb0" stroke="#d8ff6a" stroke-width="3"/></g>
+    <path d="M36 50 Q50 30 66 44" fill="#3a3a22" opacity="0.6"/>${tube("M40 54 Q54 26 70 46", "#c8d6a0", 2.4)}
+    <ellipse cx="40" cy="58" rx="12" ry="9" fill="#2a2a1a" stroke="#ffb347" stroke-width="3"/><circle cx="30" cy="56" r="6" fill="#2a2a1a" stroke="#ffb347" stroke-width="2.6"/>
+    <g class="ant">${tube("M27 51 Q20 40 14 38 M30 50 Q28 38 22 32", "#ffb347", 1.6)}</g><g class="legs-a">${tube("M36 66 L32 80 M52 66 L56 80", "#ffb347", 1.8)}</g><g class="legs-b">${tube("M44 66 L44 80", "#ffb347", 1.8)}</g>`,
+  // Caragol: closca d'espiral enorme i el cos que s'allarga, amb les dues banyes; la baba darrere
+  procrastinacio: `<ellipse cx="50" cy="96" rx="40" ry="4" fill="#9b6cd6" opacity="0.25"/>${tube("M70 93 H94", "#c7a4ff", 2, 'opacity="0.5"')}
+    <path d="M8 92 Q8 80 22 80 H74 Q86 80 88 92 Z" fill="#3a2f2a" stroke="#d6b48a" stroke-width="3.4"/>
+    <g class="ant">${tube("M18 82 Q14 68 10 58 M24 81 Q24 66 22 54", "#d6b48a", 2.4)}<circle cx="10" cy="57" r="2.6" fill="#fff"/><circle cx="22" cy="53" r="2.6" fill="#fff"/></g>
+    <path d="M60 30 C82 30 92 48 88 64 C84 80 64 86 50 82 C32 78 28 56 40 46 C50 38 66 42 68 54 C70 66 56 70 50 62" fill="#2a1f3d" stroke="#c7a4ff" stroke-width="4.4" stroke-linecap="round"/>
+    ${tube("M60 30 C82 30 92 48 88 64 C84 80 64 86 50 82 C32 78 28 56 40 46 C50 38 66 42 68 54 C70 66 56 70 50 62", "#c7a4ff", 2, 'opacity="0.6"')}`,
+  // Rosella: quatre pètals rojos, el centre fosc amb els estams, la tija peluda; el pol·len que llança són els Z
+  son: `<ellipse cx="50" cy="96" rx="20" ry="3.5" fill="#ff5a4a" opacity="0.2"/>${tube("M50 94 Q46 72 52 50", "#7fbf5a", 3)}
+    ${tube("M48 80 Q36 74 30 78 Q38 84 48 82", "#7fbf5a", 2.4)}
+    <g class="petals">${[[-34, 0], [34, 0], [0, -30], [0, 30]].map(([dx, dy], i) => `<ellipse cx="${52 + dx * 0.55}" cy="${36 + dy * 0.55}" rx="17" ry="14" fill="#e8322a" stroke="#ff8a7a" stroke-width="2" transform="rotate(${i * 45} ${52 + dx * 0.55} ${36 + dy * 0.55})"/>`).join("")}
+    <circle cx="52" cy="36" r="9" fill="#1a1a2a" stroke="#7fb8ff" stroke-width="2"/>${[0, 1, 2, 3, 4, 5].map(i => `<circle cx="${(52 + Math.cos(i) * 12).toFixed(1)}" cy="${(36 + Math.sin(i) * 12).toFixed(1)}" r="1.8" fill="#1a1a2a"/>`).join("")}</g>
+    <g class="zz">${glyphText(84, 20, 14, "z", "#7fb8ff")}</g>`,
+  // Brot de falguera: l'espiral que es desenrotlla (com el feed infinit), amb les fulletes als costats
+  scroll: `<ellipse cx="50" cy="96" rx="18" ry="3.5" fill="#7fbf5a" opacity="0.25"/>
+    <g class="feed-spin">${tube("M50 94 C50 70 70 60 70 40 C70 24 56 16 44 22 C34 28 36 42 46 44 C54 46 56 36 50 34", "#9fdc5a", 5)}</g>
+    ${[[52, 78, -1], [54, 66, 1], [62, 56, -1]].map(([x, y, d]) => tube(`M${x} ${y} Q${x + d * 14} ${y - 6} ${x + d * 20} ${y + 2}`, "#9fdc5a", 2.4)).join("")}
+    ${[[40, 82], [66, 70], [44, 60]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2" fill="#ff8a6a"/>`).join("")}`,
+  // Camaleó: la cua en espiral, la cresta i l'ull que gira; la llengua fora (de riure)
+  meme: `<ellipse cx="50" cy="96" rx="26" ry="3.5" fill="#ffd23f" opacity="0.2"/><g transform="translate(4 18)">${tube("M14 70 H88", "#8a6a3a", 4)}
+    <path d="M24 66 C24 48 40 40 56 42 C70 44 78 52 78 64 Z" fill="#4a7a2a" stroke="#ffd23f" stroke-width="3.4" stroke-linejoin="round"/>
+    ${tube("M78 62 C90 62 94 50 86 46 C80 44 78 52 84 54", "#ffd23f", 3.4)}${tube("M30 50 L36 40 L42 46 L48 38 L54 44", "#ffd23f", 2.4)}
+    <path d="M24 66 C14 66 8 58 12 50 C16 44 24 44 28 50 Z" fill="#4a7a2a" stroke="#ffd23f" stroke-width="3"/>
+    <circle cx="20" cy="52" r="5" fill="#fff" stroke="#ffd23f" stroke-width="2"/><circle class="eye-roll" cx="19" cy="51" r="2.2" fill="#1a1a1a"/>
+    ${tube("M10 60 Q2 62 -2 58", "#ff7a9a", 2.2)}<g class="legs-a">${tube("M34 66 L30 74 M66 64 L70 72", "#ffd23f", 2.2)}</g><g class="legs-b">${tube("M52 66 L56 74", "#ffd23f", 2.2)}</g></g>`,
+  // Corro de bolets: tres bolets en rogle (el del mig, gros) i el micel·li brillant per davall
+  series: `<ellipse cx="50" cy="96" rx="40" ry="5" fill="${TD_GLOW.bad}" opacity="0.25"/>
+    ${tube("M8 94 Q30 88 50 94 Q70 100 92 92 M22 92 Q30 98 40 94 M60 96 Q70 90 80 96", "#ffb3a0", 1.4, 'class="myc" opacity="0.7"')}
+    ${[[20, 94, 0.7], [80, 94, 0.75], [50, 96, 1.15]].map(([x, y, k], i) => `<g transform="translate(${x} ${y}) scale(${k})"><g class="shroom" style="animation-delay:${-i * 0.45}s">
+      <path d="M-7 0 Q-8 -18 -5 -26 H5 Q8 -18 7 0 Z" fill="#f2e2c8" stroke="#ffb3a0" stroke-width="2.4"/>
+      <path d="M-24 -24 Q-22 -46 0 -48 Q22 -46 24 -24 Q0 -18 -24 -24 Z" fill="#c8321e" stroke="${TD_GLOW.bad}" stroke-width="3"/>
+      ${[[-12, -36], [4, -42], [12, -30], [-2, -30]].map(([a, b]) => `<circle cx="${a}" cy="${b}" r="3" fill="#fff4e0"/>`).join("")}</g></g>`).join("")}`,
+  // Llop de la lluna: assegut de perfil udolant, amb el musell amunt; darrere, la lluna creixent
+  // Formiga reina: de perfil, mirant a l'esquerra: cap amb mandíbules i antenes, tòrax i abdomen enorme (ple d'ous),
+  // sis potes i restes d'ales al llom
+  pestanyes: `<ellipse cx="50" cy="96" rx="36" ry="4" fill="#ff8a3a" opacity="0.22"/>
+    <path d="M44 50 Q56 32 72 42" fill="#ffd8a8" opacity="0.25"/>
+    <g class="legs-a">${tube("M32 66 L22 88 M48 68 L58 90", "#ff9a4a", 2.4)}</g><g class="legs-b">${tube("M40 68 L38 90", "#ff9a4a", 2.4)}</g>
+    <ellipse cx="70" cy="64" rx="24" ry="17" fill="#3a1a0c" stroke="#ff8a3a" stroke-width="3.4"/>
+    ${tube("M58 56 Q70 52 84 58 M56 66 Q70 64 88 68", "#ff8a3a", 1.6, 'opacity="0.6"')}
+    <ellipse cx="42" cy="62" rx="10" ry="8" fill="#3a1a0c" stroke="#ff8a3a" stroke-width="3"/>
+    <circle cx="24" cy="58" r="9" fill="#3a1a0c" stroke="#ff8a3a" stroke-width="3"/><circle cx="20" cy="55" r="2" fill="#ffd8a8"/>
+    ${tube("M17 63 L9 67 M17 61 L11 59", "#ff9a4a", 2)}<g class="ant">${tube("M24 50 Q20 36 10 32 M27 50 Q30 38 24 28", "#ff9a4a", 1.8)}</g>`,
+  // Formiga obrera: la mateixa, menuda i prima
+  pestanyeta: `<ellipse cx="50" cy="96" rx="20" ry="3" fill="#ff8a3a" opacity="0.2"/>
+    <g class="legs-a">${tube("M38 76 L30 90 M56 76 L64 90", "#ff9a4a", 2.4)}</g><g class="legs-b">${tube("M46 76 L46 90", "#ff9a4a", 2.4)}</g>
+    <ellipse cx="64" cy="72" rx="14" ry="10" fill="#3a1a0c" stroke="#ff8a3a" stroke-width="3"/>
+    <ellipse cx="46" cy="72" rx="7" ry="6" fill="#3a1a0c" stroke="#ff8a3a" stroke-width="2.6"/>
+    <circle cx="31" cy="68" r="7.5" fill="#3a1a0c" stroke="#ff8a3a" stroke-width="2.6"/><g class="ant">${tube("M31 61 Q27 50 19 46 M34 61 Q37 50 31 42", "#ff9a4a", 1.6)}</g>`,
+  // Papallona irisada: vista de cara, ales grans de dalt i menudes de baix del color de l'element a què és feble ara
+  // (--shift), amb ulls a les ales i el cos fosc al mig
+  algoritme: `<ellipse cx="50" cy="96" rx="34" ry="4.5" fill="#ff5ab0" opacity="0.25"/>
+    <g class="wings" style="transform-origin:50px 50px">
+    <path d="M48 46 C34 18 6 14 8 34 C10 50 30 56 48 52 Z M52 46 C66 18 94 14 92 34 C90 50 70 56 52 52 Z" style="fill:var(--shift,#ff5ab0)" opacity="0.85" stroke="#fff" stroke-width="2"/>
+    <path d="M48 56 C34 60 16 76 26 86 C34 92 46 76 49 62 Z M52 56 C66 60 84 76 74 86 C66 92 54 76 51 62 Z" style="fill:var(--shift,#ff5ab0)" opacity="0.6" stroke="#fff" stroke-width="2"/>
+    <circle cx="26" cy="34" r="7" fill="#141024"/><circle cx="26" cy="34" r="3" fill="#fff"/><circle cx="74" cy="34" r="7" fill="#141024"/><circle cx="74" cy="34" r="3" fill="#fff"/></g>
+    <ellipse cx="50" cy="56" rx="4.5" ry="22" fill="#141024" stroke="#ffd8f0" stroke-width="2"/>
+    ${tube("M48 36 Q42 22 36 18 M52 36 Q58 22 64 18", "#ffd8f0", 1.8)}`,
+  // Llebre: de perfil mirant a l'esquerra, amb les orelles llargues enrere i les potes de darrere grosses, a mig salt
+  videojoc: `<ellipse cx="50" cy="96" rx="26" ry="3.5" fill="#c8a07a" opacity="0.25"/>
+    <g class="legs-a">${tube("M34 78 L28 90 M42 80 L40 92", "#e8d8c0", 2.4)}</g><g class="legs-b">${tube("M66 76 Q80 80 84 92 M60 78 Q70 86 72 94", "#e8d8c0", 3)}</g>
+    <path d="M26 66 C26 54 40 48 56 50 C72 52 82 60 80 72 C78 82 64 84 50 82 C36 82 26 78 26 66 Z" fill="#5a4a3a" stroke="#e8d8c0" stroke-width="3"/>
+    <circle cx="80" cy="66" r="5" fill="#f4ece0"/>
+    <path d="M30 62 C22 62 16 56 18 50 C20 44 30 44 34 50 Z" fill="#5a4a3a" stroke="#e8d8c0" stroke-width="2.6"/>
+    <g class="ant">${tube("M28 48 Q34 30 44 22 M30 48 Q40 34 50 30", "#e8d8c0", 2.8)}</g><circle cx="24" cy="52" r="2" fill="#fff"/>`,
+  // La processionària: una filera d'erugues peludes, una darrere l'altra, i el niu de seda damunt
+  ransomware: `<ellipse cx="50" cy="96" rx="42" ry="4.5" fill="#ff3b4e" opacity="0.25"/>
+    ${tube("M10 70 Q30 64 50 72 T92 70", "#f4f0e4", 1, 'opacity="0.5"')}
+    ${[[16, 82], [30, 84], [44, 85], [58, 85], [72, 84], [86, 82]].map(([x, y], i) => `<g class="${i % 2 ? "legs-a" : "legs-b"}"><circle cx="${x}" cy="${y}" r="7.5" fill="#5a3a1a" stroke="#ff8a3a" stroke-width="2"/>
+      ${tube(`M${x - 6} ${y - 6} l-3 -4 M${x} ${y - 7} v-5 M${x + 6} ${y - 6} l3 -4`, "#ffc23f", 1, 'opacity="0.8"')}</g>`).join("")}
+    <circle cx="12" cy="80" r="2" fill="#fff"/>`,
+  // Cranc de riu: de perfil mirant a l'esquerra, closca roja amb segments, pinces grans davant, antenes i potes
+  reels: `<ellipse cx="50" cy="96" rx="34" ry="4" fill="#ff5ab0" opacity="0.2"/>
+    <g class="legs-a">${tube("M44 74 L36 88 M60 76 L56 90", "#ff8a6a", 2.2)}</g><g class="legs-b">${tube("M52 76 L46 90 M68 74 L70 88", "#ff8a6a", 2.2)}</g>
+    <path d="M30 70 C30 56 46 50 62 52 C78 54 90 60 92 70 C88 78 70 80 56 80 C42 80 32 78 30 70 Z" fill="#6a1a12" stroke="#ff6a4a" stroke-width="3.4"/>
+    ${tube("M50 54 Q52 66 50 78 M64 53 Q66 66 64 79 M78 56 Q80 66 78 77", "#ff9a7a", 1.4, 'opacity="0.7"')}
+    <g class="ant">${tube("M30 64 Q16 50 6 52 M32 62 Q22 44 14 40", "#ff9a7a", 1.4)}</g>
+    <path d="M30 66 Q20 66 14 62" stroke="#ff6a4a" stroke-width="3" fill="none"/><path d="M14 62 C4 58 2 48 10 46 C16 46 18 54 14 56 C20 54 22 60 14 62 Z" fill="#8a2a1a" stroke="#ff6a4a" stroke-width="2.4"/>
+    <circle cx="34" cy="62" r="2" fill="#fff"/>`,
+  // La riuada: una ona d'aigua que es caragola, amb escuma blanca i un tronc que s'emporta
+  deadline: `<ellipse cx="50" cy="96" rx="40" ry="5" fill="#4ab8e8" opacity="0.3"/>
+    <path d="M6 94 C8 60 26 30 56 24 C80 20 94 36 90 52 C86 64 72 66 66 58 C62 52 68 44 74 46 C66 38 50 42 44 56 C36 74 50 90 94 94 Z" fill="#12405a" stroke="#4ab8e8" stroke-width="3.6" stroke-linejoin="round"/>
+    ${tube("M14 84 C20 62 34 42 56 36 M24 90 C30 74 40 62 54 56", "#9fe0ff", 1.8, 'opacity="0.7"')}
+    <g class="badge">${[[58, 24], [70, 22], [82, 30], [90, 42], [88, 52]].map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="${3 + (i % 2)}" fill="#e8f8ff"/>`).join("")}</g>
+    <g transform="rotate(-18 40 80)"><rect x="24" y="74" width="34" height="9" rx="4.5" fill="#6a4a2a" stroke="#c89a5a" stroke-width="1.6"/><circle cx="56" cy="78.5" r="3" fill="#c89a5a"/></g>`,
+  diumenge: `<ellipse cx="50" cy="96" rx="34" ry="4.5" fill="#4a7fc8" opacity="0.3"/>
+    ${tube("M84 6 C70 8 62 20 64 32 C66 44 78 50 90 46 C80 44 72 36 74 26 C75 16 80 10 84 6 Z", "#ffe8a0", 2.8)}
+    <path d="M30 94 C26 76 30 60 36 50 L30 34 L22 22 L30 24 L34 16 L40 26 C44 30 48 34 50 40 C58 48 72 56 74 74 C76 86 70 94 60 94 Z" fill="#2a3450" stroke="#7fb8ff" stroke-width="3.4" stroke-linejoin="round"/>
+    <g class="tail">${tube("M60 94 C74 92 86 90 90 80", "#7fb8ff", 4)}</g>${tube("M38 64 V94 M50 70 V94", "#7fb8ff", 1.6, 'opacity="0.6"')}
+    <circle cx="35" cy="30" r="2.2" fill="#ffe8a0"/>${tube("M20 18 Q14 10 16 4 M14 22 Q6 18 4 12", "#7fb8ff", 1.6, 'class="howl"')}`,
+};
+

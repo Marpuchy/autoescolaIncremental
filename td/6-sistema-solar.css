@@ -1,0 +1,69 @@
+/* Joc d'estudi (6-sistema-solar.css): un tros de l'antic td.css; l'ordre dels <link> importa */
+/* ===== SISTEMA SOLAR (acte 2, js/td/act2.js) ===== */
+#space { position: fixed; inset: 0; z-index: 36; background: #070912; display: flex; flex-direction: column; animation: screen-in 0.25s var(--ease-out); }
+#space[hidden] { display: none; }
+.tdsp-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.tdsp-body { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 340px; }
+.tdsp-map { width: 100%; height: 100%; display: block; }
+.tdsp-planet { cursor: pointer; transition: filter 0.2s; }
+.tdsp-planet:focus-visible, .tdsp-planet.sel { filter: drop-shadow(0 0 10px #f2c200); outline: none; }
+.tdsp-sun { animation: tdsp-sun 4s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: center; }
+@keyframes tdsp-sun { from { transform: scale(0.94); } to { transform: scale(1.06); } }
+.tdsp-star.tw { animation: tdsp-tw 2.6s ease-in-out infinite alternate; }
+@keyframes tdsp-tw { from { opacity: 0.15; } to { opacity: 0.9; } }
+.tdsp-bub { animation: tdsp-bub 3s ease-in-out infinite alternate; }
+@keyframes tdsp-bub { from { transform: translateY(2px); } to { transform: translateY(-3px); } }
+.tdsp-card { background: #2b313b; border-left: 1px solid #4b5361; padding: 16px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+.tdsp-card h3 { margin: 0; font-size: 1.3rem; }
+.tdsp-card h4 { margin: 4px 0 0; }
+.tdsp-card p { margin: 0; line-height: 1.45; }
+.tdsp-lore { color: #cfd6e2; font-style: italic; }
+.tdsp-mh { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 8px; }
+.tdsp-mh-pick { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 4px; background: #3a4250; border: 2px solid #4b5361; border-radius: 8px; color: #e6e6e6; font-size: 0.75rem; cursor: pointer; }
+.tdsp-mh-pick svg { width: 56px; height: 56px; }
+.tdsp-mh-pick span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.tdsp-mh-pick.sel { border-color: #ff3b4e; background: #424b5b; box-shadow: 0 0 10px #ff3b4e66; }
+@media (max-width: 820px) {
+  .tdsp-body { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) auto; }
+  .tdsp-card { border-left: 0; border-top: 1px solid #4b5361; max-height: 52vh; }
+}
+.tdsp-chips { display: flex; gap: 6px; flex-wrap: wrap; }
+.tdsp-chip { min-width: 40px; height: 36px; padding: 0 8px; border-radius: 8px; background: #3a4250; border: 2px solid #4b5361; font-size: 1.1rem; cursor: pointer; }
+.tdsp-chip.sel { border-color: #f2c200; background: #424b5b; }
+/* la nau (js/td/ship.js) */
+#ship { position: fixed; inset: 0; z-index: 36; background: #070912; display: flex; flex-direction: column; animation: screen-in 0.25s var(--ease-out); }
+#ship[hidden] { display: none; }
+#ship-scene { flex: 1; min-height: 0; }
+#ship-scene svg { width: 100%; height: 100%; display: block; }
+.tdsp-ship { cursor: pointer; }
+.tdsp-ship:focus-visible { filter: drop-shadow(0 0 10px #f2c200); outline: none; }
+.tdsp-ship-fire, .tdsh-fire { animation: tdsh-fire 0.25s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: left center; }
+@keyframes tdsh-fire { from { transform: scaleX(0.7); opacity: 0.7; } to { transform: scaleX(1.1); opacity: 1; } }
+.tdsp-ship-led, .tdsh-led { animation: tdsp-tw 1.2s ease-in-out infinite alternate; }
+.tdsh-tail { transform-box: fill-box; transform-origin: left bottom; animation: tdsh-tail 2.4s ease-in-out infinite alternate; }
+@keyframes tdsh-tail { from { transform: rotate(-6deg); } to { transform: rotate(8deg); } }
+.tdsh-zz { animation: tdsh-zz 2.6s ease-in-out infinite; }
+@keyframes tdsh-zz { 0% { opacity: 0; transform: translate(0, 0); } 40% { opacity: 1; } 100% { opacity: 0; transform: translate(10px, -22px); } }
+.sh-cat { transform-box: fill-box; transform-origin: center bottom; }
+.sh-cat.purr { animation: tdsh-purr 0.6s ease-in-out 3; }
+@keyframes tdsh-purr { 50% { transform: scale(1.05, 0.94); } }
+.sh-zz { animation: tdsh-zz 2.6s ease-in-out infinite; }
+.sh-led { animation: tdsp-tw 1.4s ease-in-out infinite alternate; }
+.sh-strip { animation: sh-strip 3s ease-in-out infinite alternate; }
+@keyframes sh-strip { from { opacity: 0.65; } to { opacity: 1; } }
+.sh-leaf { transform-box: fill-box; transform-origin: center bottom; animation: sh-leaf 3.4s ease-in-out infinite alternate; }
+@keyframes sh-leaf { from { transform: rotate(-1.5deg); } to { transform: rotate(1.5deg); } }
+#ship-scene.sh-in svg { animation: sh-in 0.35s ease-out; }
+@keyframes sh-in { from { opacity: 0; transform: scale(1.06); } to { opacity: 1; transform: none; } }
+#ship-scene { display: flex; align-items: center; justify-content: center; background: #070912; }
+#ship .hub-actions button { font-size: 1.6rem; }
+#ship-info { position: absolute; inset: 0; z-index: 5; display: grid; place-items: center; background: rgba(5, 7, 12, 0.55); padding: 12px; }
+#ship-info[hidden] { display: none; }
+.sh-info-card { position: relative; max-width: 440px; padding: 18px 20px; background: #2b313b; border-radius: 10px; border: 1px solid #4b5361; }
+.sh-info-card h3 { margin: 0 32px 2px 0; }
+.sh-info-sci { margin: 0 0 8px; color: #aab3c0; font-style: italic; }
+.sh-info-card ul { margin: 0; padding-left: 18px; line-height: 1.5; }
+.sh-kelp { transform-box: fill-box; transform-origin: center bottom; animation: sh-leaf 2.6s ease-in-out infinite alternate; }
+.sh-exhibit { animation: sh-float 3s ease-in-out infinite alternate; }
+@keyframes sh-float { from { transform: translateY(2px); } to { transform: translateY(-4px); } }
+.sh-heart-glow { animation: tdsp-sun 2.4s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: center; }

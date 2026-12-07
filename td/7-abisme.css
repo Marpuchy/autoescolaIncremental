@@ -1,0 +1,740 @@
+/* Joc d'estudi (7-abisme.css): un tros de l'antic td.css; l'ordre dels <link> importa */
+/* ===== Abisme (acte 2) ===== */
+.tdb-current { animation: tdb-current 1.4s linear infinite; }
+@keyframes tdb-current { from { transform: translateX(-12px); opacity: 0; } 30% { opacity: 0.8; } to { transform: translateX(14px); opacity: 0; } }
+.tdb-enemy.flick { animation: tdb-flick 0.12s steps(2) infinite; }
+@keyframes tdb-flick { 50% { opacity: 0.35; } }
+.tdb-enemy.dive { opacity: 0.2; transition: opacity 0.6s; }
+.tdb-oil { opacity: 0.55; animation: tdb-oil 1s ease-out; }
+@keyframes tdb-oil { from { transform: scale(0.3); opacity: 0; } }
+.tdb-tower.netted .tdc { filter: grayscale(0.7) brightness(0.7); }
+.tdb-tower.netted::after { content: ""; }
+.tdb-pulse { animation: tdb-pulse 4s linear infinite; }
+@keyframes tdb-pulse { from { stroke-dashoffset: 940; } to { stroke-dashoffset: 0; } }
+.tdb-sonar { animation: tdb-sonar 3.9s ease-out infinite; opacity: 0; }
+@keyframes tdb-sonar { from { transform: scale(0.2); opacity: 0.5; } to { transform: scale(1); opacity: 0; } }
+.tdb-school { animation: tdb-school 40s linear infinite; }
+@keyframes tdb-school { from { transform: translate(-300px, 520px); } to { transform: translate(1900px, 380px); } }
+.tdb-ray { animation: tdb-ray 7s ease-in-out infinite alternate; }
+@keyframes tdb-ray { to { opacity: 0.12; } }
+@media (prefers-reduced-motion: reduce) { .tdb-pulse, .tdb-sonar, .tdb-school, .tdb-ray, .tdb-current { animation: none; } }
+/* sales de l'Abisme (tools/sala-abisme.js) */
+.ab-fish { animation: ab-fish 10s linear infinite; }
+@keyframes ab-fish { from { transform: translateX(-60px); } to { transform: translateX(150px); } }
+.ab-bub { animation: ab-bub 4s ease-in infinite; }
+@keyframes ab-bub { from { transform: translateY(0); opacity: 0.8; } to { transform: translateY(-90px); opacity: 0; } }
+.ab-pulse { animation: ab-pulse 5s linear infinite; }
+@keyframes ab-pulse { from { stroke-dashoffset: 626; } to { stroke-dashoffset: 0; } }
+.ab-flicker { animation: ab-flicker 3s steps(1) infinite; }
+@keyframes ab-flicker { 0%, 40%, 46%, 100% { opacity: 0.07; } 42%, 48% { opacity: 0; } }
+.ab-sweep { animation: ab-spin 3s linear infinite; }
+.ab-spin { animation: ab-spin 14s linear infinite; }
+.ab-reel { transform-box: fill-box; transform-origin: 50% 50%; animation: ab-spin 6s linear infinite; }
+@keyframes ab-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .ab-fish, .ab-bub, .ab-pulse, .ab-flicker, .ab-sweep, .ab-spin, .ab-reel { animation: none; } }
+/* la boia de l'Abisme: el llum no gira com la bandereta, s'encén */
+.td-mailbox .td-mailbox-flag.ab-lamp { transform: none; opacity: 0.2; filter: grayscale(1); transition: opacity 0.4s; }
+.td-mailbox.has-news .td-mailbox-flag.ab-lamp { opacity: 1; filter: none; animation: ab-lamp 1.6s ease-in-out infinite; }
+@keyframes ab-lamp { 50% { opacity: 0.45; } }
+@media (prefers-reduced-motion: reduce) { .td-mailbox.has-news .td-mailbox-flag.ab-lamp { animation: none; } }
+.ab-kelp { transform-box: view-box; animation: ab-kelp 6s ease-in-out infinite alternate; }
+@keyframes ab-kelp { from { transform: rotate(-2.5deg); } to { transform: rotate(2.5deg); } }
+.ab-ray { animation: tdb-ray 7s ease-in-out infinite alternate; }
+.ab-school { animation: ab-school 36s linear infinite; }
+@keyframes ab-school { from { transform: translate(-200px, 120px); } to { transform: translate(1800px, 40px); } }
+.ab-anem { transform-box: fill-box; transform-origin: 50% 100%; animation: ab-anem 3.6s ease-in-out infinite alternate; }
+@keyframes ab-anem { from { transform: rotate(-4deg) scaleY(0.96); } to { transform: rotate(4deg) scaleY(1.04); } }
+@media (prefers-reduced-motion: reduce) { .ab-kelp, .ab-ray, .ab-school, .ab-anem { animation: none; } }
+/* la bombolla del cercle d'anemones: s'infla i es desinfla al ritme del pergamí de les altres sales */
+.ab-orb { transform-box: fill-box; transform-origin: 50% 50%; animation: ab-orb 8s ease-in-out infinite; }
+@keyframes ab-orb { 0%, 12%, 92%, 100% { transform: scale(0.35); } 28%, 76% { transform: scale(1); } }
+.ab-orb-glow { transform-box: fill-box; transform-origin: 50% 50%; animation: ab-orb-glow 8s ease-in-out infinite; }
+@keyframes ab-orb-glow { 0%, 12%, 92%, 100% { opacity: 0.05; transform: scale(0.5); } 28%, 76% { opacity: 0.16; transform: scale(1); } }
+.ab-orb-ring { transform-box: fill-box; transform-origin: 50% 50%; animation: ab-orb-ring 5s linear infinite; }
+@keyframes ab-orb-ring { from { transform: rotate(0); } to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .ab-orb, .ab-orb-glow, .ab-orb-ring { animation: none; } }
+.av-up path { animation: av-up 1.2s ease-in-out infinite; }
+@keyframes av-up { 0%, 100% { opacity: 0.2; } 50% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .av-up path { animation: none; } }
+/* Hipocamp integral: l'àrea de la panxa s'encén amb el que ha acumulat */
+.tdc .area { opacity: calc(0.06 + var(--area, 0) * 0.5); transition: opacity 0.2s; }
+/* Tremolosa transistor: el cable cap a la criatura amplificada, amb el corrent que hi corre */
+.tdb-amp .tdb-auraroot { stroke: #5ad8ff; }
+.tdb-ampflow { fill: none; stroke: #ffe27a; stroke-width: 3; stroke-dasharray: 6 26; stroke-linecap: round; animation: tdb-ampflow 0.8s linear infinite; }
+@keyframes tdb-ampflow { to { stroke-dashoffset: -32; } }
+/* Estrella de mar graf: les arestes i els nodes per on es propaga el colp */
+.tdb-graph line { stroke: #f5d04a; stroke-width: 3; opacity: 0.85; }
+.tdb-graph circle { fill: #1a1608; stroke: #f5d04a; stroke-width: 2.6; }
+.tdb-graph { animation: tdb-graph 0.5s ease-out forwards; }
+@keyframes tdb-graph { to { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .tdb-ampflow { animation: none; } }
+/* Cúpula de kelp: la mata de posidònia brota i creix; el banc de peixos gira i s'infla amb les distraccions */
+.tdb-posi { transform-box: fill-box; transform-origin: 50% 100%; animation: tdb-posi 1.2s ease-out, tdb-posi-sway 3s ease-in-out 1.2s infinite alternate; }
+@keyframes tdb-posi { from { transform: scaleY(0.1); } }
+@keyframes tdb-posi-sway { from { transform: rotate(-4deg); } to { transform: rotate(4deg); } }
+.tdc-bancpeixos .crowd { transform-box: view-box; transform-origin: 60px 62px; animation: ab-spin 6s linear infinite; scale: calc(0.85 + var(--crowd, 0) * 0.35); transition: scale 0.6s; }
+@media (prefers-reduced-motion: reduce) { .tdb-posi, .tdc-bancpeixos .crowd { animation: none; } }
+/* Estació del Silenci: braços del Pop de Taylor (s'encenen), closca del Bernat i panxa de la Balena (s'omplin),
+   rotor de la Turbina, pings del Catxalot, promeses i distraccions al límit */
+.tdc-poptaylor .arm { opacity: 0.4; transition: opacity 0.3s; }
+.tdc-poptaylor .arm.lit { opacity: 1; filter: drop-shadow(0 0 4px #9d8bff); }
+.tdc-bernat .gc-fill { transform-box: fill-box; transform-origin: 50% 100%; transform: scaleY(var(--gc, 0)); transition: transform 0.3s; }
+.tdc-balena .data-fill { opacity: calc(0.1 + var(--data, 0) * 0.6); }
+.tdc-turbina .rotor { transform-box: view-box; transform-origin: 60px 52px; animation: ab-spin 2.4s linear infinite; }
+.tdc-catxalot .ping { animation: td-ping 1.2s ease-out infinite; opacity: 0; }
+@keyframes td-ping { 0% { opacity: 0.9; } 100% { opacity: 0; transform: translateX(-10px); } }
+.tdb-enemy.promised svg { filter: drop-shadow(0 0 6px #3fdc8a); }
+.tdb-enemy.atlim svg { filter: drop-shadow(0 0 8px #9d8bff) saturate(0.6); }
+@media (prefers-reduced-motion: reduce) { .tdc-turbina .rotor, .tdc-catxalot .ping { animation: none; } }
+/* Turbina mareomotriu: l'ona de vent que corre pel camí */
+.tdb-front.wind .tdb-gust { stroke-dasharray: 26 14; animation: tdb-gust 0.5s linear infinite; }
+@keyframes tdb-gust { to { stroke-dashoffset: -40; } }
+@media (prefers-reduced-motion: reduce) { .tdb-front.wind .tdb-gust { animation: none; } }
+/* ---- Abisme: animacions de les llegendàries i les mítiques */
+/* Pop de Taylor (medusa): la campana es contrau i s'impulsa, els tentacles onegen; l'ona de so batega mentre vola */
+.tdc-poptaylor .b { transform-box: view-box; transform-origin: 60px 54px; animation: td-jelly 2.6s ease-in-out infinite; }
+@keyframes td-jelly { 0%, 100% { transform: translateY(0) scale(1, 1); } 30% { transform: translateY(2px) scale(1.06, 0.9); } 55% { transform: translateY(-5px) scale(0.96, 1.06); } }
+.tdc-poptaylor .arm { transform-box: fill-box; transform-origin: 50% 0; animation: td-tent 2.6s ease-in-out infinite; }
+.tdc-poptaylor .arm:nth-child(odd) { animation-delay: -1.3s; }
+@keyframes td-tent { 50% { transform: rotate(5deg) scaleY(1.05); } }
+.pj-poptaylor .tdb-proj-in path { animation: td-soundw 0.35s ease-out infinite alternate; transform-box: fill-box; transform-origin: 0 50%; }
+@keyframes td-soundw { to { transform: scale(1.35); opacity: 0.6; } }
+/* Leviatan: el cos brilla més quan dispara */
+.tdc-leviatan.fire .b { filter: drop-shadow(0 0 6px #c58cff); }
+/* Bernat: les potes es mouen; amb la paperera plena, tremola d'impaciència */
+.tdc-bernat .b { transform-box: view-box; transform-origin: 60px 100px; }
+.tdc-bernat.full .b { animation: td-gcshake 0.25s steps(2) infinite; }
+@keyframes td-gcshake { 50% { transform: rotate(2deg); } }
+/* Turbina: amb corrent, el rotor gira el doble de ràpid */
+.tdc-turbina.tide .rotor { animation-duration: 1s; }
+/* Balena: sura amunt i avall, els bits entren a la boca i, en el bolcat, s'il·lumina tota */
+.tdc-balena .b, .tdc-catxalot .b { transform-box: view-box; transform-origin: 60px 64px; animation: td-swim 3.4s ease-in-out infinite; }
+@keyframes td-swim { 50% { transform: translateY(-3px) rotate(-2deg); } }
+.tdc-balena .krill { animation: td-krill 2s linear infinite; }
+@keyframes td-krill { from { transform: translate(-8px, 6px); opacity: 0; } 30% { opacity: 1; } to { transform: translate(10px, -6px); opacity: 0; } }
+.tdc-balena.dump .b { animation: td-dump 0.7s ease-out; }
+@keyframes td-dump { 30% { filter: drop-shadow(0 0 14px #f5d04a) brightness(1.6); transform: scale(1.08); } }
+/* Tortuga async/await: rema amb les aletes i les promeses de la closca s'omplin una darrere l'altra */
+.tdc-anguilasync .flip { transform-box: fill-box; animation: td-paddle 1.8s ease-in-out infinite; }
+.tdc-anguilasync .fl { transform-origin: 100% 50%; } .tdc-anguilasync .fr { transform-origin: 0 50%; animation-delay: -0.9s; }
+@keyframes td-paddle { 50% { transform: rotate(-14deg); } }
+.tdc-anguilasync .prom { animation: td-prom 2s ease-in-out infinite; }
+@keyframes td-prom { 0%, 100% { fill-opacity: 0; } 40% { fill-opacity: 0.45; } }
+/* Kraken: les neurones s'encenen capa a capa, els tentacles es mouen i, quan aprén, el mantell brilla */
+.tdc-kraken .nrn { animation: td-nrn 1.4s ease-in-out infinite; }
+@keyframes td-nrn { 0%, 100% { opacity: 0.35; } 40% { opacity: 1; } }
+.tdc-kraken .tent { animation: td-krtent 3s ease-in-out infinite; }
+@keyframes td-krtent { 50% { transform: rotate(4deg); } }
+.tdc-kraken.learnt .head { transform-box: view-box; transform-origin: 60px 36px; animation: td-dump 0.7s ease-out; } /* només el cap (el mantell) */
+@media (prefers-reduced-motion: reduce) { .tdc-poptaylor .b, .tdc-poptaylor .arm, .tdc-bernat.full .b, .tdc-balena .b, .tdc-catxalot .b, .tdc-balena .krill, .tdc-anguilasync .flip, .tdc-anguilasync .prom, .tdc-kraken .nrn, .tdc-kraken .tent { animation: none; } }
+/* Leviatan: les escates que dispara desapareixen; quan esclata, tornen a créixer totes */
+.tdc-leviatan .sc path { transition: opacity 0.2s; }
+.tdc-leviatan .sc.gone path { opacity: 0; }
+.tdc-leviatan .sc.regrow path { animation: td-regrow 2.5s ease-out; }
+/* Tortuga: un escut encés per promesa pendent */
+.tdc-anguilasync .prom { animation: none; transition: fill-opacity 0.3s; }
+.tdc-anguilasync .prom.on { fill-opacity: 0.55; filter: drop-shadow(0 0 3px #3fdc8a); animation: td-promon 1s ease-in-out infinite alternate; }
+@keyframes td-promon { to { fill-opacity: 0.3; } }
+/* Balena: els nivells de la panxa, apagats i encesos; la cua s'agita */
+.tdc-balena .lvl { opacity: 0.12; transition: opacity 0.25s; }
+.tdc-balena .lvl.on { opacity: 0.9; filter: drop-shadow(0 0 3px #f5d04a); }
+.tdc-balena .tail { transform-box: view-box; transform-origin: 92px 58px; animation: td-tail 1.6s ease-in-out infinite; }
+@keyframes td-tail { 50% { transform: rotate(-9deg); } }
+.tdc-balena .krill { animation: td-krill 2s linear infinite; }
+@keyframes td-krill { from { transform: translate(-10px, 4px); opacity: 0; } 30% { opacity: 1; } to { transform: translate(14px, -2px); opacity: 0; } }
+/* Bernat: potes que caminen, ulls que es mouen */
+.tdc-bernat .legs { transform-box: fill-box; transform-origin: 100% 0; animation: td-legs 0.9s ease-in-out infinite alternate; }
+@keyframes td-legs { to { transform: rotate(6deg); } }
+.tdc-bernat .eyes { transform-box: fill-box; transform-origin: 50% 100%; animation: td-eyes 3s ease-in-out infinite; }
+@keyframes td-eyes { 0%, 70%, 100% { transform: rotate(0); } 80% { transform: rotate(-10deg); } 90% { transform: rotate(8deg); } }
+@media (prefers-reduced-motion: reduce) { .tdc-balena .tail, .tdc-bernat .legs, .tdc-bernat .eyes, .tdc-anguilasync .prom.on { animation: none; } }
+/* Esclats propis de l'Abisme (tdbBurst) */
+.tdb-burst { pointer-events: none; }
+.tdb-burst .bz-flash { animation: bz-flash 0.9s ease-out forwards; transform-box: fill-box; transform-origin: center; }
+@keyframes bz-flash { from { transform: scale(0.2); opacity: 0.7; } to { transform: scale(1.1); opacity: 0; } }
+.tdb-burst .bz-inf { animation: bz-inf 0.9s cubic-bezier(.2, .8, .3, 1) forwards; transform-box: fill-box; transform-origin: center; }
+@keyframes bz-inf { from { transform: scale(0.1) rotate(-20deg); opacity: 1; } 60% { opacity: 1; } to { transform: scale(1.25) rotate(10deg); opacity: 0; } }
+.tdb-burst .bz-shard { animation: bz-shard 0.8s cubic-bezier(.15, .8, .3, 1) forwards; }
+@keyframes bz-shard { from { transform: translate(0, 0) scale(0.6); opacity: 1; } 70% { opacity: 1; } to { transform: translate(var(--dx), var(--dy)) scale(1); opacity: 0; } }
+.tdb-burst .bz-wave { animation: bz-wave 0.8s ease-out forwards; transform-box: fill-box; transform-origin: center; }
+@keyframes bz-wave { from { transform: scale(0.1); opacity: 1; } to { transform: scale(1); opacity: 0; } }
+.tdb-burst .bz-bit { animation: bz-bit 0.95s cubic-bezier(.2, .7, .4, 1) forwards; }
+@keyframes bz-bit { from { transform: translate(0, 0); opacity: 0; } 20% { opacity: 1; } 55% { transform: translate(calc(var(--dx) * 0.6), calc(var(--dy) - 40px)); } to { transform: translate(var(--dx), calc(var(--dy) + 60px)); opacity: 0; } }
+.tdb-burst .bz-rec { animation: bz-rec 0.9s ease-out forwards; transform-box: fill-box; transform-origin: center; }
+@keyframes bz-rec { from { transform: scale(0.3) rotate(0); opacity: 1; } to { transform: scale(2) rotate(240deg); opacity: 0; } }
+.tdb-burst .bz-zap { animation: bz-zap 0.6s steps(3) forwards; transform-box: fill-box; transform-origin: center; }
+@keyframes bz-zap { 0% { transform: scale(0.4) rotate(0); opacity: 1; } 50% { transform: scale(0.9) rotate(12deg); opacity: 1; } 100% { transform: scale(1.1) rotate(-8deg); opacity: 0; } }
+.tdb-burst .bz-sig { animation: bz-sig 0.9s ease-out forwards; transform-box: fill-box; transform-origin: center; }
+@keyframes bz-sig { from { transform: scale(0.2); opacity: 0; } 30% { transform: scale(1.1); opacity: 1; } to { transform: scale(1.6); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .tdb-burst * { animation-duration: 0.01s !important; } }
+.tdb-burst .bz-spin { animation: bz-wave 0.7s ease-out forwards, bz-rot 0.7s linear; }
+@keyframes bz-rot { to { rotate: 40deg; } }
+.tdb-burst .bz-hex { animation: bz-hex 0.7s cubic-bezier(.3, 1.6, .5, 1) forwards; transform-box: fill-box; transform-origin: center; }
+@keyframes bz-hex { from { transform: scale(1.8) rotate(-30deg); opacity: 0; } 40% { transform: scale(0.9) rotate(0); opacity: 1; } to { transform: scale(1.1); opacity: 0; } }
+.tdb-burst .bz-ping { animation: bz-ping 0.7s ease-out forwards; opacity: 0; }
+@keyframes bz-ping { from { transform: translateX(0); opacity: 1; } to { transform: translateX(-70px) scale(1.4); opacity: 0; } }
+/* Catxalot: es gira cap on dispara (--fx: -1 si és a la dreta; --tilt: inclinació) */
+.tdc-catxalot .face { transform-box: view-box; transform-origin: 60px 64px; transform: scaleX(var(--fx, 1)) rotate(var(--tilt, 0deg)); transition: transform 0.35s ease-out; }
+/* Turbina: la previsió de l'ona de vent al camí */
+.tdb-windprev { opacity: 0.45; pointer-events: none; }
+.tdb-windprev polyline { animation: tdb-windprev 1.2s linear infinite; }
+@keyframes tdb-windprev { to { stroke-dashoffset: 24; } }
+@media (prefers-reduced-motion: reduce) { .tdb-windprev polyline { animation: none; } }
+/* Leviatan: la zona de l'esclat es veu sencera (s'enfosquix i la vora arriba fins on fa mal) */
+.tdb-burst .bz-zone { animation: bz-zone 1.2s ease-out forwards; transform-box: fill-box; transform-origin: center; }
+@keyframes bz-zone { from { transform: scale(0.1); opacity: 0.6; } 35% { transform: scale(1); opacity: 0.5; } to { transform: scale(1); opacity: 0; } }
+.tdb-burst .bz-edge { animation: bz-edge 1.2s cubic-bezier(.2, .8, .3, 1) forwards; transform-box: fill-box; transform-origin: center; }
+@keyframes bz-edge { from { transform: scale(0.1); opacity: 1; } 35% { transform: scale(1); opacity: 1; } to { transform: scale(1.04); opacity: 0; } }
+.tdb-burst.inf .bz-inf { stroke-width: 14; }
+/* l'Abisme: el buit de la Matrícula ferida de la Terra (sempre ple, no es pot traure) */
+.tdbook-tslot.wounded { position: relative; cursor: default; border-style: dashed; }
+.tdbook-wtag { position: absolute; left: 50%; bottom: 2px; translate: -50% 0; font-size: 0.7rem; font-weight: 700; white-space: nowrap; background: #2b313b; color: #ffc23f; padding: 1px 6px; border-radius: 10px; }
+.tdbook-team.many { grid-template-columns: repeat(4, 1fr); } /* 7-8 buits: dues files */
+/* el grimori de l'Abisme: la Matrícula de la Terra ferida (verd grisenc) i el triador d'estat de les proves */
+.tdbook-art.wounded { border: 3px dashed var(--rc) !important; box-shadow: 0 0 0 6px color-mix(in srgb, var(--rc) 22%, transparent), 0 10px 24px rgba(0, 0, 0, 0.35) !important; animation: none !important; }
+.tdbook-art.wounded .tdc { filter: saturate(0.35) brightness(0.8) sepia(0.3) hue-rotate(40deg); }
+.tdbook-wtest { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin: 4px 0 8px; font-size: 0.8rem; }
+.tdbook-wtest .tdbook-filter { padding: 2px 8px; }
+/* Acte 2: les fases de la Matrícula de la Terra a l'Abisme (TD_MH_FORMS) */
+.tdc.ph0 .rune, .tdc.ph0 .core { animation: none; }
+.tdc.ph1 .orbit .quartz { opacity: 0.8; }
+.tdc .ph-kelp { transform-box: fill-box; transform-origin: 50% 100%; animation: ph-kelp 3.4s ease-in-out infinite alternate; }
+@keyframes ph-kelp { from { transform: rotate(-5deg); } to { transform: rotate(5deg); } }
+.tdc .ph-bub circle { animation: ph-bub 3.2s linear infinite; }
+@keyframes ph-bub { from { transform: translateY(0); opacity: 0; } 20% { opacity: 0.9; } to { transform: translateY(-34px); opacity: 0; } }
+.tdc .ph-plank circle, .tdc .ph-motes circle { animation: ph-plank 2.4s ease-in-out infinite; }
+@keyframes ph-plank { 0%, 100% { opacity: 0.25; transform: translateY(0); } 50% { opacity: 1; transform: translateY(-5px); } }
+.tdc.ph4 .ph-vd { animation: ph-vd 2.4s linear infinite; } .tdc.ph4 .ph-vd.r { animation-direction: reverse; }
+@keyframes ph-vd { to { stroke-dashoffset: -32; } }
+.tdc.ph4 .ph-veins { animation: ph-veins 1.8s ease-in-out infinite; }
+@keyframes ph-veins { 0%, 100% { opacity: 0.45; } 50% { opacity: 1; } }
+.tdc.ph4 .ph-tent { transform-box: fill-box; transform-origin: 50% 0; animation: ph-tent 2.2s ease-in-out infinite alternate; }
+@keyframes ph-tent { from { transform: rotate(-7deg); } to { transform: rotate(7deg); } }
+.tdc.ph4 .ph-fin { transform-box: fill-box; transform-origin: center; animation: ph-fin 2.6s ease-in-out infinite; }
+@keyframes ph-fin { 50% { transform: scaleY(0.82); } }
+.tdc.ph4 .ph-lureglow { transform-box: fill-box; transform-origin: center; animation: ph-lure 1.6s ease-in-out infinite; }
+@keyframes ph-lure { 50% { transform: scale(1.35); opacity: 0.35; } }
+.tdc.ph4.collapse .b { animation: td-collapse-flash 0.6s ease-out; }
+.tdb-chain.abyss path { stroke: #a98bff !important; }
+.tdb-chain.abyss.tick path { stroke: #5ff0ff !important; }
+/* el col·lapse abissal */
+.tdb-burst.abyss .bz-swirl { transform-box: fill-box; transform-origin: center; animation: bz-swirl 1.2s cubic-bezier(.3, .6, .4, 1) forwards; }
+@keyframes bz-swirl { from { transform: scale(1.1) rotate(0); opacity: 1; } to { transform: scale(0.1) rotate(-320deg); opacity: 0; } }
+.tdb-burst.abyss .bz-qsq { transform-box: fill-box; transform-origin: center; animation: bz-qsq 1s ease-in forwards; }
+@keyframes bz-qsq { from { transform: scale(2.4) rotate(45deg); opacity: 0; } 30% { opacity: 1; } to { transform: scale(0.2) rotate(225deg); opacity: 0; } }
+.tdb-burst.abyss .bz-core { animation: bz-flash 1s ease-out forwards; transform-box: fill-box; transform-origin: center; }
+.tdb-burst.abyss .bz-mote { animation: bz-mote 1.1s ease-in forwards; }
+@keyframes bz-mote { from { transform: translate(var(--dx), var(--dy)); opacity: 1; } to { transform: translate(0, 0); opacity: 0; } }
+/* fases al grimori (el color del retrat) i triador */
+.tdbook-wtest .tdbook-filter[data-wlvl] { border-color: var(--fc); }
+.tdbook-art.wounded.ph3 .tdc, .tdbook-art.wounded.ph4 .tdc, .tdbook-art.wounded.ph2 .tdc, .tdbook-art.wounded.ph1 .tdc, .tdbook-art.wounded.ph0 .tdc { filter: none; }
+.tdbook-art.wounded.ph4 { border-style: solid !important; }
+.tdc.ph-generic.ph0, .tdc.ph-generic.ph1 { filter: saturate(0.3) brightness(0.8) sepia(0.3) hue-rotate(40deg); }
+.tdc.ph-generic.ph0 * { animation: none !important; }
+.tdc.ph-generic.ph4 { filter: hue-rotate(200deg) saturate(1.3) drop-shadow(0 0 4px #a98bff); }
+@media (prefers-reduced-motion: reduce) { .tdc .ph-kelp, .tdc .ph-bub circle, .tdc .ph-plank circle, .tdc .ph-motes circle, .tdc.ph4 .ph-vd, .tdc.ph4 .ph-veins, .tdc.ph4 .ph-tent, .tdc.ph4 .ph-fin, .tdc.ph4 .ph-lureglow { animation: none; } }
+.tdc.ph3 .ph-vd { animation: ph-vd 3.2s linear infinite; }
+.tdc.ph3 .ph-veins { animation: ph-veins 2.6s ease-in-out infinite; }
+.tdc.ph2 .ph-tent, .tdc.ph3 .ph-tent { transform-box: fill-box; transform-origin: 50% 0; animation: ph-tent 2.6s ease-in-out infinite alternate; }
+.tdc.ph3 .ph-fin { transform-box: fill-box; transform-origin: center; animation: ph-fin 3s ease-in-out infinite; }
+.tdc.ph3 .ph-lureglow { transform-box: fill-box; transform-origin: center; animation: ph-lure 2s ease-in-out infinite; }
+/* la Xarxa a l'Abisme: les campanes suren */
+.tdc.ph4 .ph-float { animation: ph-float 3.2s ease-in-out infinite alternate; }
+@keyframes ph-float { from { transform: translateY(2px); } to { transform: translateY(-4px); } }
+.tdc-xarxa.ph3 .ph-veins, .tdc-xarxa.ph4 .ph-veins { animation: ph-veins 2.2s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .tdc.ph4 .ph-float { animation: none; } }
+/* la xarxa de la Matrícula de l'Abisme: fils del color de cada fase; a la 4, fils de llum */
+.tdb-myc.ph0 .tdb-auraroot, .tdb-myc.ph1 .tdb-auraroot { stroke: #93b4c8; }
+.tdb-myc.ph2 .tdb-auraroot { stroke: #8f9cf0; }
+.tdb-myc.ph3 .tdb-auraroot { stroke: #a98bff; filter: drop-shadow(0 0 3px #a98bff); }
+.tdb-myc.ph4 .tdb-auraroot { stroke: #5ff0ff; filter: drop-shadow(0 0 5px #5ff0ff); }
+.tdb-myc.ph4 .tdb-auraroot.thin { stroke: #a98bff; }
+.tdb-mycthread.ph2 { stroke: #8f9cf0; filter: drop-shadow(0 0 4px #8f9cf0); }
+.tdb-mycthread.ph3 { stroke: #a98bff; filter: drop-shadow(0 0 4px #a98bff); }
+.tdb-mycthread.ph4 { stroke: #5ff0ff; filter: drop-shadow(0 0 6px #5ff0ff); }
+/* la bioluminescència: tot el mapa s'encén */
+.tdb-lumflash { pointer-events: none; fill: #5ff0ff; mix-blend-mode: screen; animation: tdb-lumflash 1s ease-out forwards; }
+@keyframes tdb-lumflash { 0% { opacity: 0; fill: #eafdff; } 12% { opacity: 0.3; } 40% { opacity: 0.14; fill: #5ff0ff; } 100% { opacity: 0; fill: #a98bff; } }
+.tdb-burst.lum .bz-qsq { transform-box: fill-box; transform-origin: center; animation: bz-lum 0.9s ease-out forwards; }
+@keyframes bz-lum { from { transform: scale(0.2) rotate(0); opacity: 1; } to { transform: scale(1.3) rotate(30deg); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .tdb-lumflash { animation-duration: 0.3s; } }
+.tdb-burst .bz-lz, .tdb-ascan .bz-lz { transform-box: fill-box; transform-origin: center; animation: bz-lz 1.1s ease-out forwards; }
+@keyframes bz-lz { from { transform: scale(0.2); opacity: 0.18; } 35% { transform: scale(1); opacity: 0.1; } to { transform: scale(1); opacity: 0; } }
+/* el Dron a l'Abisme */
+.tdc .rotor.slow { animation-duration: 0.9s !important; }
+.tdc.ph4 .ph-beam { animation: ph-veins 2s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .tdc.ph4 .ph-beam { animation: none; } }
+.tdb-ascan { pointer-events: none; }
+.tdb-ascan.lite { animation: bz-flash 0.7s ease-out forwards; }
+.tdb-ascan .as-sweep { animation: as-sweep 1.1s linear forwards; }
+@keyframes as-sweep { from { transform: rotate(0); opacity: 1; } 85% { opacity: 1; } to { transform: rotate(360deg); opacity: 0; } }
+.tdb-ascan .as-edge { animation: bz-edge 1.2s cubic-bezier(.2, .8, .3, 1) forwards; transform-box: fill-box; transform-origin: center; }
+.tdb-ascan .as-ring { transform-box: fill-box; transform-origin: center; animation: as-ring 1s ease-out both; }
+@keyframes as-ring { from { transform: scale(0.2); opacity: 1; } to { transform: scale(1); opacity: 0; } }
+/* el bosc de kelp (Mare del kelp) */
+.tdb-kelptrap { pointer-events: none; }
+.tdb-kelptrap .bz-lz { transform-box: fill-box; transform-origin: center; animation: bz-lz 1.4s ease-out forwards; }
+.tdb-kelptrap .kt-edge { transform-box: fill-box; transform-origin: center; animation: bz-edge 1.4s cubic-bezier(.2, .8, .3, 1) forwards; }
+.tdb-kelptrap .kt-stalk { transform-box: fill-box; transform-origin: 50% 100%; animation: kt-grow 1.5s cubic-bezier(.2, .9, .3, 1) both; }
+@keyframes kt-grow { 0% { transform: scaleY(0); opacity: 1; } 30% { transform: scaleY(1) rotate(-6deg); } 55% { transform: rotate(6deg); } 80% { transform: rotate(-4deg); opacity: 1; } 100% { transform: rotate(0); opacity: 0; } }
+.tdb-kelptrap.lite .kt-root { stroke-dasharray: 200; animation: kt-root 0.9s ease-out forwards; }
+@keyframes kt-root { from { stroke-dashoffset: 200; opacity: 1; } 60% { stroke-dashoffset: 0; opacity: 1; } to { opacity: 0; } }
+.tdc .ph-soft { animation: ph-soft 2.6s ease-in-out infinite; opacity: 0.2; }
+@keyframes ph-soft { 0%, 100% { opacity: 0.12; } 50% { opacity: 0.3; } }
+/* la criptobiosi de l'Ós d'aigua: la bola rodola */
+.tdb-roll .roll-ball { animation: roll-spin 0.5s linear infinite reverse; }
+@keyframes roll-spin { to { transform: rotate(360deg); } }
+/* la Fumarola: el fum puja i s'eixampla */
+.tdc .ph-smoke circle { transform-box: fill-box; transform-origin: center; animation: ph-smoke 2.4s ease-in-out infinite alternate; }
+@keyframes ph-smoke { from { transform: translateY(0) scale(0.92); } to { transform: translateY(-4px) scale(1.08); } }
+@media (prefers-reduced-motion: reduce) { .tdc .ph-smoke circle { animation: none; } }
+/* les línies i el front de la Fumarola: d'aigua bullent (2), lila (3) i de lava i fum negre (4) */
+.tdb-fireline.ph2 { filter: hue-rotate(200deg) saturate(1.2); }
+.tdb-fireline.ph3, .tdb-front.ph3 { filter: hue-rotate(250deg) saturate(1.3); }
+.tdb-fireline.ph4 { filter: hue-rotate(250deg) saturate(1.4) brightness(0.8) drop-shadow(0 0 6px #5ff0ff); }
+.tdb-erupt .er-smoke { transform-box: fill-box; transform-origin: center; animation: er-smoke 0.6s ease-in-out infinite alternate; }
+@keyframes er-smoke { from { transform: scale(0.85); } to { transform: scale(1.15); } }
+/* el HALT de tinta */
+.tdb-ink { pointer-events: none; }
+.tdb-ink .ink-veil { animation: ink-veil 1.8s ease-out forwards; }
+@keyframes ink-veil { 0% { opacity: 0; } 20% { opacity: 0.45; } 70% { opacity: 0.3; } 100% { opacity: 0; } }
+.tdb-ink .ink-blob { animation: ink-blob 1.6s cubic-bezier(.2, .7, .3, 1) forwards; }
+@keyframes ink-blob { from { transform: translate(0, 0) scale(0.2); opacity: 0.95; } 60% { opacity: 0.8; } to { transform: translate(var(--dx), var(--dy)) scale(1.3); opacity: 0; } }
+.tdb-ink .ink-core { animation: bz-flash 1.2s ease-out forwards; transform-box: fill-box; transform-origin: center; }
+.tdb-burst.tide .bz-tw { transform-box: fill-box; transform-origin: center; animation: bz-tw 1.1s ease-out both; }
+@keyframes bz-tw { from { transform: scale(0.15) rotate(0); opacity: 1; } to { transform: scale(1) rotate(-25deg); opacity: 0; } }
+/* les virtualitzades de l'Escafandre: lila (fase 3) i peixos de fanalet de llum (fase 4) */
+.tdb-enemy.vm.vm-lila > svg { filter: drop-shadow(0 0 6px #a98bff) hue-rotate(220deg) saturate(1.3); }
+.tdb-enemy.vm.vm-abyss > svg { filter: drop-shadow(0 0 8px #5ff0ff) drop-shadow(0 0 3px #a98bff) hue-rotate(200deg) saturate(1.5) brightness(1.15); }
+/* l'Eriçó Σ: la Σ brilla del color de la fase (no roja) */
+.tdc-sumatori.ph0 .sig { filter: none; }
+.tdc-sumatori.ph1 .sig { filter: drop-shadow(0 0 5px #6ac8c8); }
+.tdc-sumatori.ph2 .sig { filter: drop-shadow(0 0 5px #8a8cff); }
+.tdc-sumatori.ph3 .sig { filter: drop-shadow(0 0 6px #a98bff); }
+.tdc-sumatori.ph4 .sig { filter: drop-shadow(0 0 8px #5ff0ff); }
+.tdc.ph4 .ph-spines { transform-box: fill-box; transform-origin: center; animation: td-spin 24s linear infinite; }
+.tdc-sumatori:is(.ph0, .ph1, .ph2) .sig { transform: scale(0.75) !important; } /* (sense la Σ per llançar, no creix) */
+.tdc .ph-bell { transform-box: fill-box; transform-origin: 50% 0; animation: ph-bell 1.6s ease-in-out infinite; }
+@keyframes ph-bell { 50% { transform: scaleY(0.8) scaleX(1.1); } }
+@media (prefers-reduced-motion: reduce) { .tdc .ph-bell { animation: none; } }
+/* imbuir amb la Gemma de l'Abisme: la gemma cau dins de l'arma, esclat i apareix la forma abissal */
+.tdbook-imbue { display: block; width: 100%; margin: 6px 0 2px; padding: 10px 12px; border: 2px solid #a98bff; border-radius: 8px;
+  background: linear-gradient(135deg, #2a1060, #12083a); color: #eafdff; font-weight: 800; cursor: pointer; box-shadow: 0 0 14px #a98bff66; animation: tdim-pulse 1.8s ease-in-out infinite; }
+@keyframes tdim-pulse { 50% { box-shadow: 0 0 24px #5ff0ffaa; } }
+.td-imbue { position: fixed; inset: 0; z-index: 9000; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+  background: radial-gradient(circle at 50% 45%, #1a0e3add, #05030cf2 70%); color: #eafdff; text-align: center; padding: 16px; }
+.tdim-stage { position: relative; width: min(300px, 70vw); aspect-ratio: 1; }
+.tdim-stage > div, .tdim-stage > svg { position: absolute; inset: 0; }
+.tdim-stage .tdc { width: 100%; height: 100%; }
+.tdim-old { animation: tdim-old 3.1s ease-in forwards; }
+@keyframes tdim-old { 0%, 70% { opacity: 1; filter: none; } 88% { opacity: 1; filter: brightness(3) saturate(0); } 92%, 100% { opacity: 0; } }
+.tdim-new { opacity: 0; animation: tdim-new 1.2s 3s ease-out forwards; }
+@keyframes tdim-new { from { opacity: 0; transform: scale(0.6); filter: brightness(3); } to { opacity: 1; transform: scale(1); filter: none; } }
+.tdim-gem { width: 22% !important; height: 30% !important; inset: auto !important; left: 39% !important; top: -20% !important; animation: tdim-gem 1.7s cubic-bezier(.5, 0, .7, .4) forwards; filter: drop-shadow(0 0 10px #a98bff); }
+@keyframes tdim-gem { 0% { transform: translateY(0) rotate(0); opacity: 0; } 15% { opacity: 1; } 85% { transform: translateY(170%) rotate(360deg); opacity: 1; } 100% { transform: translateY(190%) scale(0.2); opacity: 0; } }
+.tdim-flash { border-radius: 50%; background: radial-gradient(circle, #eafdff, #5ff0ff88 40%, transparent 70%); opacity: 0; animation: tdim-flash 1s 2.8s ease-out forwards; }
+@keyframes tdim-flash { 0% { opacity: 0; transform: scale(0.2); } 30% { opacity: 1; } 100% { opacity: 0; transform: scale(1.8); } }
+.tdim-name, .tdim-text, .tdim-ok { opacity: 0; animation: tdim-in 0.6s 3.8s ease-out forwards; }
+.tdim-name { margin: 0; color: #c8b8ff; font-size: 1.5rem; }
+.tdim-text { margin: 0; max-width: 34ch; color: #c8d0e8; }
+.tdim-ok { padding: 10px 22px; border: 0; border-radius: 6px; background: #f2c200; color: #1e2229; font-weight: 800; cursor: pointer; }
+@keyframes tdim-in { to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .tdim-old, .tdim-new, .tdim-gem, .tdim-flash, .tdim-name, .tdim-text, .tdim-ok, .tdbook-imbue { animation-duration: 0.01s; animation-delay: 0s; } }
+
+/* l'efecte propi de cada arma en imbuir-la (TD_IMBUE_FX) */
+.tdim-fx { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; overflow: visible; animation: ifx-show 1.8s 1.3s ease-out forwards; filter: drop-shadow(0 0 6px #a98bff); }
+@keyframes ifx-show { 0% { opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { opacity: 0; } }
+.tdim-fx * { transform-box: fill-box; transform-origin: center; }
+.tdim-fx .ifx-a { animation: td-spin 0.6s linear infinite; } .tdim-fx .ifx-b { animation: td-spin 0.8s linear infinite reverse; }
+.tdim-fx .ifx-c { animation: ifx-blink 0.25s steps(2) infinite; }
+@keyframes ifx-blink { 50% { opacity: 0.2; } }
+.tdim-fx .ifx-draw { stroke-dasharray: 100; stroke-dashoffset: 100; animation: ifx-draw 1.1s 1.4s ease-out forwards; }
+@keyframes ifx-draw { to { stroke-dashoffset: 0; } }
+.tdim-fx .ifx-pop { opacity: 0; animation: ifx-pop 0.5s ease-out forwards; }
+@keyframes ifx-pop { from { opacity: 0; transform: scale(0.2); } 60% { transform: scale(1.3); } to { opacity: 1; transform: scale(1); } }
+.tdim-fx .ifx-l { transform-origin: 100% 50%; animation: ifx-close 1.2s 1.4s ease-in-out both; } .tdim-fx .ifx-r { transform-origin: 0% 50%; animation: ifx-close 1.2s 1.4s ease-in-out both; }
+@keyframes ifx-close { 0% { transform: scaleX(1.8); opacity: 0; } 30% { opacity: 1; } 100% { transform: scaleX(0.6); } }
+.tdim-fx .ifx-pearl { animation: ifx-pop 0.6s 2.4s ease-out both; }
+.tdim-fx .ifx-zoom { animation: ifx-zoom 1.2s ease-in both; }
+@keyframes ifx-zoom { from { transform: scale(1.8); opacity: 0; } 30% { opacity: 1; } to { transform: scale(0.1); opacity: 0.2; } }
+.tdim-fx .ifx-spine { transform-origin: 0 0; transform-box: view-box; transform-origin: 60px 62px; animation: ifx-spine 0.7s ease-out both; }
+@keyframes ifx-spine { from { transform: scale(0.6); opacity: 0; } 70% { transform: scale(1.08); opacity: 1; } to { transform: scale(1); } }
+.tdim-fx .ifx-beam { transform-origin: 50% 0; animation: ifx-beam 1.2s 1.5s ease-out both; }
+@keyframes ifx-beam { from { transform: scaleY(0); opacity: 0; } to { transform: scaleY(1); opacity: 0.6; } }
+.tdim-fx .ifx-grow { transform-origin: 50% 100%; animation: ifx-grow 1s ease-out both; }
+@keyframes ifx-grow { from { transform: scaleY(0); } 70% { transform: scaleY(1.08) rotate(3deg); } to { transform: scaleY(1); } }
+.tdim-fx .ifx-roll { animation: ifx-roll 1.5s 1.4s ease-in-out both; }
+@keyframes ifx-roll { 0% { transform: scale(0.2) rotate(0); } 40% { transform: scale(1) rotate(200deg) translateX(10px); } 80% { transform: scale(1) rotate(400deg); } 100% { transform: scale(1.6) rotate(420deg); opacity: 0; } }
+.tdim-fx .ifx-glide { animation: ifx-glide 1.4s 1.4s ease-in-out both; }
+@keyframes ifx-glide { from { transform: translateX(-30px) scale(0.8); } to { transform: translateX(140px) scale(1.2); } }
+.tdim-fx .ifx-smoke { animation: ifx-smoke 1.3s ease-out both; }
+@keyframes ifx-smoke { from { transform: translateY(20px) scale(0.3); opacity: 0; } 40% { opacity: 1; } to { transform: translateY(-60px) scale(1.4); opacity: 0; } }
+.td-fg-go.imbue { background: linear-gradient(#a98bff, #4a1ec8); box-shadow: 0 0 18px #5ff0ffaa; animation: tdim-pulse 1.8s ease-in-out infinite; }
+.td-forge2.imbue .td-fg-gem.abyss { filter: drop-shadow(0 0 10px #a98bff); animation: ph-float 2.6s ease-in-out infinite alternate; }
+.td-forge2.imbue .td-fg-altar.done .td-fg-ped.out { transform: scale(1.15); }
+@media (prefers-reduced-motion: reduce) { .tdim-fx, .tdim-fx * { animation-duration: 0.01s !important; animation-delay: 0s !important; } }
+/* l'altar d'imbuir de l'Abisme: lila i cian en lloc del roig de la fusió */
+.td-forge2.imbue .td-fg-altar:not(.locked) { background: radial-gradient(ellipse 60% 70% at 50% 45%, #2a106088, transparent 70%), linear-gradient(#0e0a22, #07051a); border-color: #a98bff66; }
+.td-forge2.imbue .td-fg-altar:not(.locked) .td-fg-runes { border-color: #a98bff77; box-shadow: inset 0 0 0 18px #5ff0ff0d, inset 0 0 0 20px #a98bff44; }
+.td-forge2.imbue .td-fg-sign { --mh: #5ff0ff; }
+.td-forge2.imbue .td-fg-ped.out .td-fg-stone { background: radial-gradient(ellipse at 50% 30%, #a98bff, #2a1060 55%, #0a0618 80%); box-shadow: 0 0 22px #a98bff88, 0 6px 10px #0008; }
+.td-forge2.imbue .td-fg-ped.out strong { text-shadow: 0 0 10px #a98bff; }
+/* la foscor de l'Abisme (del món 3): trams foscos del camí; la llum els obri (màscara amb cercles de llum) */
+#tdb-dark { pointer-events: none; }
+.tdb-dark-soft { fill: none; stroke: #000; stroke-linecap: butt; stroke-linejoin: round; } /* tres traços suaus: la vora s'esvaïx */
+.tdb-dark-core, .tdb-dark-mist { display: none; }
+@keyframes tdb-mist { to { stroke-dashoffset: -280; } }
+.tdb-enemy.in-dark { opacity: 0.45; transition: opacity 0.35s; } /* (amagades: no s'hi pot disparar, però s'endevinen davall de la foscor) */
+.tdb-enemy { transition: opacity 0.35s; }
+@media (prefers-reduced-motion: reduce) { .tdb-dark-mist { animation: none; } }
+/* hi ha alguna cosa nova o per fer: el punt de la sala (i el seu botó) brilla un poc */
+.td-art.td-news { animation: td-news 2.4s ease-in-out infinite; }
+@keyframes td-news { 0%, 100% { filter: drop-shadow(0 0 2px #ffe27a66); } 50% { filter: drop-shadow(0 0 10px #ffe27a) brightness(1.12); } }
+#td-lobby button.td-news { box-shadow: 0 0 0 2px #ffe27a88, 0 0 12px #ffe27a66; animation: td-news-btn 2.4s ease-in-out infinite; }
+@keyframes td-news-btn { 50% { box-shadow: 0 0 0 2px #ffe27a, 0 0 18px #ffe27aaa; } }
+.tdbook-idx.td-news { box-shadow: inset 3px 0 0 #ffe27a; }
+.tdbook-idx.td-news .tdbook-idx-name::after { content: " ✨"; }
+@media (prefers-reduced-motion: reduce) { .td-art.td-news, #td-lobby button.td-news { animation: none; filter: drop-shadow(0 0 6px #ffe27a); } }
+/* el correu: a partir de 5 missatges, la llista es desplaça cap avall */
+.td-mail.many { max-height: min(52vh, 430px); overflow-y: auto; overscroll-behavior: contain; padding-right: 4px; scrollbar-width: thin; }
+/* el grimori de la nau: totes les criatures per assignatura */
+.sh-info-card.shb { max-width: min(860px, 96vw); width: 100%; max-height: 88vh; display: flex; flex-direction: column; }
+.shb-sub { margin: 0 0 8px; }
+.shb-tabs { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 8px; }
+.shb-body { overflow-y: auto; overscroll-behavior: contain; padding-right: 4px; }
+.shb-sec { margin: 8px 0 6px; font-size: 0.95rem; }
+.shb-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 6px; }
+.shb-card { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 4px; background: #1e2229; border: 2px solid var(--rc); border-radius: 8px; color: #e6e6e6; cursor: pointer; min-width: 0; }
+.shb-card svg { width: 64px; height: 64px; }
+.shb-card span { font-size: 0.75rem; font-weight: 700; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.shb-card small { font-size: 0.7rem; color: var(--rc); }
+.shb-card.off svg, .shb-art.off svg { filter: brightness(0) drop-shadow(0 0 2px #4b5361); opacity: 0.8; }
+.shb-card.off { border-color: #4b5361; }
+.shb-detail { display: flex; gap: 14px; align-items: flex-start; }
+.shb-art { width: 160px; flex-shrink: 0; } .shb-art svg { width: 100%; height: auto; }
+@media (max-width: 600px) { .shb-detail { flex-direction: column; align-items: center; } .shb-grid { grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); } .shb-card svg { width: 54px; height: 54px; } }
+.td-inv-away { display: block; margin-top: 2px; font-size: 0.75rem; color: #c8b8ff; }
+/* la Fumarola (fases 2–4) no es tomba en llançar (és una xemeneia): el fum ix de dalt i puja */
+.tdc-brigada:is(.ph2, .ph3, .ph4).fire .b, .tdc-brigada:is(.ph2, .ph3, .ph4).fire .al { animation: none; }
+.tdc-brigada:is(.ph2, .ph3, .ph4) .ph-smoke circle { transform-box: fill-box; transform-origin: center; animation: ph-smoke-rise 3s linear infinite; }
+@keyframes ph-smoke-rise { 0% { transform: translateY(10px) scale(0.4); opacity: 0; } 15% { opacity: 0.9; } 100% { transform: translateY(-26px) scale(1.4); opacity: 0; } }
+/* el grimori de la nau: brilla i en suren guspires */
+#ship-scene .sh-glow { animation: sh-glow 2.6s ease-in-out infinite; }
+@keyframes sh-glow { 50% { opacity: 0.3; } }
+#ship-scene .sh-spark { animation: sh-spark 2.4s ease-in-out infinite; }
+@keyframes sh-spark { 0% { opacity: 0; translate: 0 6px; } 40% { opacity: 1; } 100% { opacity: 0; translate: 0 -10px; } }
+@media (prefers-reduced-motion: reduce) { #ship-scene .sh-glow, #ship-scene .sh-spark { animation: none; } }
+/* Cúpula: Gestió de monts */
+.tdc-escullera .reef-fish, .tdc-barrera .reef-fish { animation: reef-fish 6s ease-in-out infinite alternate; }
+@keyframes reef-fish { from { translate: -4px 0; } to { translate: 6px -3px; } }
+.tdc-talakelp .sickle { transform-box: view-box; transform-origin: 88px 104px; }
+.tdc-talakelp.fire .sickle { animation: sickle-cut 0.6s ease-in-out; }
+@keyframes sickle-cut { 40% { transform: rotate(-38deg); } 100% { transform: rotate(0); } }
+.tdc-talakelp.tala .sickle { animation: sickle-cut 0.35s ease-in-out 3; }
+.tdc-barrera .fan { transform-box: fill-box; transform-origin: 50% 100%; animation: ph-kelp 3.6s ease-in-out infinite alternate; }
+.tdc-barrera .anemone { transform-box: fill-box; transform-origin: 50% 100%; animation: ph-kelp 2.2s ease-in-out infinite alternate; }
+.tdc-barrera .eggs circle { animation: ph-bub 4s linear infinite; }
+.tdb-zone.reef .tdb-reef { transform-box: fill-box; transform-origin: 50% 100%; animation: zone-drop 0.45s cubic-bezier(.3, 1.6, .5, 1) both; }
+@keyframes zone-drop { from { transform: translateY(-40px) scale(0.6); opacity: 0; } to { transform: none; opacity: 1; } }
+.tdb-zone.kelpnet .tdb-kelpnet { transform-box: fill-box; transform-origin: center; animation: zone-net 0.5s ease-out both; }
+@keyframes zone-net { from { transform: translateY(-50px) rotate(-12deg) scaleX(0.6); opacity: 0; } to { transform: none; opacity: 1; } }
+.tdb-zone.coral .tdb-coralp { transform-box: fill-box; transform-origin: 50% 100%; transform: scale(calc(0.95 + var(--g, 1) * 0.25)); transition: transform 0.5s cubic-bezier(.3, 1.6, .5, 1); }
+.tdb-zone.coral.grew .tdb-coralp { animation: coral-grew 0.5s ease-out; }
+@keyframes coral-grew { 50% { filter: brightness(1.8) drop-shadow(0 0 8px #ff7a8a); } }
+.tdb-burst .bz-egg { animation: bz-egg 1.2s ease-out forwards; }
+@keyframes bz-egg { from { transform: translate(0, 0) scale(0.4); opacity: 1; } to { transform: translate(var(--dx), var(--dy)) scale(1); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .tdc-escullera .reef-fish, .tdc-barrera .reef-fish, .tdc-barrera .fan, .tdc-barrera .anemone, .tdc-barrera .eggs circle { animation: none; } }
+.sh-top-btns { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+/* grimori de la nau: el mateix llibre que el de les sales */
+#ship-info:has(.sh-book) { background: rgba(5, 7, 12, 0.88); }
+.sh-book { position: relative; width: min(1500px, 97vw); max-height: 94vh; overflow-y: auto; padding: 30px 8px 8px; }
+.sh-book .hub-card-close { position: absolute; top: 0; right: 4px; z-index: 2; }
+.tdbook-where { font-size: 0.8rem; font-weight: 700; opacity: 0.85; }
+.tdbook-fused { font-size: 0.8rem; font-weight: 800; color: var(--accent); }
+.tdbook-idx-sec { margin: 8px 0 2px; font-size: 0.9rem; color: var(--accent); width: 100%; }
+.tdbook-abform { display: flex; align-items: center; gap: 6px; font-size: 0.75rem; font-weight: 800; color: #b07aff; }
+.tdbook-abform svg { width: 54px; height: 54px; filter: drop-shadow(0 0 6px #7a3aff); }
+.sh-heart-float { animation: heart-float 4s ease-in-out infinite alternate; }
+@keyframes heart-float { to { translate: 0 -5px; } }
+.sh-heart-land { animation: heart-land 12s linear infinite; }
+@keyframes heart-land { from { translate: -20px 0; } to { translate: 20px 0; } }
+@media (prefers-reduced-motion: reduce) { .sh-heart-float, .sh-heart-land { animation: none; } }
+/* Cúpula: Quadern de camp */
+.tdc-secchi .reel, .tdc-ctd .reel { transform-box: fill-box; transform-origin: center; }
+.tdc-secchi.fire .reel { animation: reel-spin 0.6s linear; }
+.tdc-ctd.fire .reel { animation: reel-spin 0.5s linear 2; }
+.tdc-ctd .trace { stroke-dasharray: 40; animation: th-trace 2s linear infinite; }
+@keyframes th-trace { from { stroke-dashoffset: 40; } to { stroke-dashoffset: 0; } }
+.tdb-zone.thermo .tdb-thermo { animation: thermo-in 0.45s ease-out both; }
+@keyframes thermo-in { from { transform: scaleX(0.1); opacity: 0; } }
+.tdb-zone.thermo .th-wave { animation: th-wave 1.6s linear infinite; }
+@keyframes th-wave { 50% { translate: 0 -2px; opacity: 1; } }
+.tdb-zone.thermo .th-ice { animation: th-ice 2s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: center; }
+@keyframes th-ice { to { transform: rotate(45deg) scale(0.6); opacity: 0.4; } }
+.tdb-zone.thermo.go .tdb-thermo { filter: drop-shadow(0 0 10px #7fd4ff) brightness(1.3); }
+.tdb-zone.secchi .tdb-secchi { animation: secchi-in 0.4s ease-out both; }
+@keyframes secchi-in { from { opacity: 0; transform: translateY(-30px); } }
+.tdc-rov .rov-prop { transform-box: fill-box; transform-origin: center; }
+.tdc-rov.go .rov-prop { animation: rov-prop 0.15s linear infinite alternate; }
+@keyframes rov-prop { to { transform: scaleY(0.4); } }
+.tdc-rov.go .walk > g { animation: rov-bob 1.2s ease-in-out infinite alternate; }
+@keyframes rov-bob { to { translate: 0 -4px; } }
+.tdc-rov .rov-lamp path { animation: rov-lamp 2.4s ease-in-out infinite alternate; }
+@keyframes rov-lamp { to { opacity: 0.32; } }
+.tdc-rov .rov-jaw { transform-box: fill-box; transform-origin: 0 50%; }
+.tdc-rov.bite .rov-jaw { animation: rov-jaw 0.3s ease-out; }
+@keyframes rov-jaw { 50% { transform: scaleY(0.2); } }
+.tdc-rov.grab .rov-claw { transform-box: fill-box; transform-origin: 0 0; animation: rov-grab 0.7s ease-out; }
+@keyframes rov-grab { 40% { transform: translateX(14px) rotate(-12deg); filter: drop-shadow(0 0 6px #ffd23f); } }
+.tdc-rov.eat .rov-body { opacity: 0.95; }
+@media (prefers-reduced-motion: reduce) { .tdc-rov .rov-lamp path, .tdc-rov.go .walk > g { animation: none; } }
+/* Cúpula: Fauna */
+.tdc-escorpora .dorsal { transform-box: fill-box; transform-origin: 50% 100%; transform: scaleY(0.55); }
+.tdc-escorpora.sting .dorsal { animation: esc-dorsal 0.5s ease-out; }
+@keyframes esc-dorsal { 25% { transform: scaleY(1.2); filter: drop-shadow(0 0 4px #ff9a7a); } }
+.tdc-escorpora .esc-fish { animation: esc-breathe 3s ease-in-out infinite alternate; }
+@keyframes esc-breathe { to { filter: brightness(1.1); } }
+.tdc-escorpora.go .esc-fish { animation: esc-swim 0.3s ease-in-out infinite alternate; }
+@keyframes esc-swim { to { transform: skewX(6deg); } }
+.tdb-burst .bz-spike { animation: bz-spike 0.45s ease-out forwards; transform-origin: 0 0; }
+@keyframes bz-spike { from { transform: scaleY(0.2); } 40% { transform: scaleY(1.1); } to { transform: scaleY(1); opacity: 0; } }
+.tdc-taurobalena .shark { transform-box: view-box; transform-origin: 62px 70px; transition: transform 0.35s ease-in-out; }
+.tdc-taurobalena .b { animation: shark-swim 3.2s ease-in-out infinite alternate; }
+@keyframes shark-swim { to { translate: 0 -3px; } }
+.tdc-taurobalena .tail { transform-box: fill-box; transform-origin: 0 50%; animation: shark-tail 1.3s ease-in-out infinite alternate; }
+@keyframes shark-tail { from { transform: skewY(-10deg); } to { transform: skewY(10deg); } }
+.tdc-taurobalena .pec { transform-box: fill-box; transform-origin: 85% 0; animation: shark-pec 2.2s ease-in-out infinite alternate; }
+@keyframes shark-pec { to { transform: rotate(-10deg); } }
+.tdc-taurobalena .jaw { transform-box: fill-box; transform-origin: 95% 0; }
+.tdc-taurobalena .mouth { transform-box: fill-box; transform-origin: 100% 50%; }
+.tdc-taurobalena:is(.gulp, .glup) .jaw { animation: shark-jaw 1.15s ease-in-out; }
+.tdc-taurobalena:is(.gulp, .glup) .mouth { animation: shark-mouth 1.15s ease-in-out; }
+.tdc-taurobalena.glup :is(.jaw, .mouth) { animation-duration: 1.4s; }
+@keyframes shark-jaw { 15%, 75% { transform: rotate(-24deg); } }
+@keyframes shark-mouth { 15%, 75% { transform: scale(1.05, 3.6); } }
+.tdc-taurobalena:is(.gulp, .glup) .gills path { animation: shark-gills 1.15s ease-in-out; }
+@keyframes shark-gills { 30%, 70% { stroke: #ff8aa0; stroke-width: 2.4; } }
+.tdc-taurobalena.chew .jaw { animation: shark-chew 0.4s ease-in-out 2; }
+@keyframes shark-chew { 50% { transform: rotate(-10deg); } }
+.tdb-vortex .vx-cone { fill: #bff4ff; opacity: 0; animation: vx-in 1.05s ease-out forwards; }
+.tdb-vortex .vx-ring { fill: none; stroke: #e6fbff; stroke-width: 2.4; opacity: 0; animation: vx-ring 0.45s linear infinite; }
+.tdb-vortex .vx-plk { fill: #e6fff4; animation: vx-plk 0.7s ease-in forwards; }
+@keyframes vx-in { 0% { opacity: 0; } 20%, 70% { opacity: 0.16; } 100% { opacity: 0; } }
+@keyframes vx-ring { from { transform: translateX(40px); opacity: 0; } 40% { opacity: 0.7; } to { transform: translateX(-30px) scale(0.6); opacity: 0; } }
+@keyframes vx-plk { to { transform: translate(-200px, 0) scale(0.2); opacity: 0; } }
+.tdb-vortex .vx-plk { transform-box: fill-box; }
+.tdb-enemy.sucking > * { animation: sucking 0.8s ease-in forwards; }
+@keyframes sucking { 0% { transform: none; } 30% { transform: scale(1.2, 0.8) rotate(-30deg); } 100% { transform: scale(0.1) rotate(-540deg); opacity: 0.3; } }
+.tdb-suck .sk-wide { fill: none; stroke: #bff4ff; opacity: 0.1; stroke-linecap: round; animation: sk-in 0.85s ease-out forwards; }
+.tdb-suck .sk-flow { fill: none; stroke: #e6fbff; stroke-width: 2.4; stroke-dasharray: 10 16; opacity: 0.8; animation: sk-flow 0.4s linear infinite, sk-in 0.85s ease-out forwards; }
+@keyframes sk-flow { to { stroke-dashoffset: -26; } }
+@keyframes sk-in { 0% { opacity: 0; } 20%, 70% { opacity: 0.85; } 100% { opacity: 0; } }
+.tdb-suck .plk { fill: #e6fff4; animation: plk 0.6s ease-in forwards; offset-rotate: 0deg; }
+.tdb-suck.big .sk-wide { opacity: 0.24; }
+@keyframes plk { from { offset-distance: 0%; } to { offset-distance: 100%; opacity: 0.2; } }
+.tdb-swallow { pointer-events: none; }
+.tdb-enemy.sucked > * { animation: sucked 0.6s ease-out; }
+@keyframes sucked { 30% { transform: scale(1.2, 0.8) rotate(-6deg); } 60% { transform: scale(0.9, 1.1) rotate(4deg); } }
+.tdc-gambapistola .shrimp { transform-box: view-box; transform-origin: 60px 72px; }
+.tdc-gambapistola .snap { transform-box: fill-box; transform-origin: 92% 85%; transform: rotate(28deg); }
+.tdc-gambapistola.fire .snap { animation: shrimp-snap 0.6s ease-out; }
+@keyframes shrimp-snap { 0% { transform: rotate(28deg); } 8% { transform: rotate(-4deg); } 20% { transform: rotate(0); } 100% { transform: rotate(28deg); } }
+.tdc-gambapistola .bigclaw { transform-box: fill-box; transform-origin: 100% 30%; }
+.tdc-gambapistola.fire .bigclaw { animation: shrimp-kick 0.3s ease-out; }
+@keyframes shrimp-kick { 10% { transform: rotate(4deg) translateX(2px); } }
+.tdc-gambapistola .jet { transform-box: fill-box; transform-origin: center; }
+.tdc-gambapistola.fire .jet { animation: shrimp-jet 0.35s ease-out; }
+@keyframes shrimp-jet { 0% { opacity: 0; } 10% { opacity: 1; transform: scale(2.2, 1.4); } 100% { opacity: 0; transform: scale(4, 0.6) translateX(-6px); } }
+.tdc-gambapistola.cav .snap { animation: shrimp-snap 0.24s ease-out 4; }
+.tdc-gambapistola .eye-l { transform-box: fill-box; transform-origin: 60% 100%; animation: mantis-eye 2.6s ease-in-out infinite alternate; }
+.tdc-gambapistola .eye-r { transform-box: fill-box; transform-origin: 40% 100%; animation: mantis-eye 1.9s ease-in-out -1s infinite alternate-reverse; }
+@keyframes mantis-eye { from { transform: rotate(-14deg); } to { transform: rotate(16deg); } }
+.tdc-gambapistola .fan { transform-box: fill-box; transform-origin: 0 50%; animation: shark-tail 1.6s ease-in-out infinite alternate; }
+.tdb-burst .bz-cav { animation: bz-cav 0.4s ease-in forwards; transform-origin: 0 0; }
+@keyframes bz-cav { from { transform: scale(1); } to { transform: scale(0.08); opacity: 0.6; } }
+.tdb-burst .bz-cavflash { opacity: 0; animation: bz-cavflash 0.5s ease-out 0.3s forwards; transform-origin: 0 0; }
+@keyframes bz-cavflash { 0% { opacity: 1; transform: scale(0.2); } 100% { opacity: 0; transform: scale(1.4); } }
+@media (prefers-reduced-motion: reduce) { .tdc-taurobalena .b, .tdc-taurobalena .tail, .tdc-taurobalena .pec, .tdc-escorpora .esc-fish, .tdc-gambapistola .fan { animation: none; } }
+.tdb-swallow > * { filter: drop-shadow(0 0 6px #bff4ff); }
+.tdb-enemy.sucking :is(.tdb-hp, .tdb-hp-bar, .tdb-shieldb) { display: none; }
+/* Cúpula: Conservació */
+.tdc-biorock .zaps path { opacity: 0; animation: bio-zap 1.6s steps(1) infinite; }
+@keyframes bio-zap { 0%, 10% { opacity: 1; } 12%, 100% { opacity: 0; } }
+.tdc-biorock.zap .b { animation: bio-flash 0.35s ease-out; }
+@keyframes bio-flash { 30% { filter: brightness(1.5) drop-shadow(0 0 8px #7fd4ff); } }
+.tdc-biorock .buoy { animation: shark-swim 2.6s ease-in-out infinite alternate; }
+.tdb-enemy.calcified > * { filter: grayscale(1) brightness(1.6); }
+.tdc-corredor .posi { transform-box: fill-box; transform-origin: 50% 100%; animation: ph-kelp 2.4s ease-in-out infinite alternate; }
+.tdc-corredor .cor-school { animation: cor-school 4s ease-in-out infinite alternate; }
+@keyframes cor-school { from { translate: -10px 0; } to { translate: 10px -3px; } }
+.tdb-corridor .cor-fish { animation: cor-fish 3.3s linear infinite; }
+@keyframes cor-fish { from { offset-distance: 0%; } to { offset-distance: 100%; } }
+.tdc-santuari .mother { animation: whale-swim 4s ease-in-out infinite alternate; }
+.tdc-santuari .calf { animation: whale-swim 3s ease-in-out -1s infinite alternate; }
+@keyframes whale-swim { to { translate: -3px -4px; } }
+.tdc-santuari .hb-fin { transform-box: fill-box; transform-origin: 0 0; animation: shark-pec 2.6s ease-in-out infinite alternate; }
+.tdc-santuari .hb-tail { transform-box: fill-box; transform-origin: 0 50%; animation: shark-tail 1.8s ease-in-out infinite alternate; }
+.tdc-santuari.sing .mother { animation: whale-sing 1.2s ease-in-out; }
+@keyframes whale-sing { 40% { transform: rotate(-6deg); filter: drop-shadow(0 0 8px #7fd4ff); } }
+.tdc-santuari .notes text { animation: whale-note 2.4s ease-out infinite; }
+@keyframes whale-note { from { opacity: 0; transform: translateY(6px); } 30% { opacity: 1; } to { opacity: 0; transform: translateY(-12px); } }
+.tdb-song circle { fill: none; stroke: #7fd4ff; stroke-width: 3; opacity: 0; transform: scale(0.1); animation: song-ring 1.2s ease-out forwards; }
+@keyframes song-ring { 0% { opacity: 0.9; transform: scale(0.1); } 100% { opacity: 0; transform: scale(1); } }
+.tdb-song .note { fill: #bff4ff; font-size: 18px; font-weight: 800; opacity: 0; animation: song-note 1.2s ease-out forwards; }
+@keyframes song-note { 0% { opacity: 0; } 30% { opacity: 1; } 100% { opacity: 0; transform: translateY(-30px); } }
+.tdb-whale .wh-in { animation: whale-in 0.4s ease-out; }
+.tdb-whale .wh-in .hb-tail { transform-box: fill-box; transform-origin: 0 50%; animation: shark-tail 0.6s ease-in-out infinite alternate; }
+@keyframes whale-in { from { opacity: 0; } }
+.tdb-whale.out { opacity: 0; transition: opacity 0.4s; }
+@media (prefers-reduced-motion: reduce) { .tdc-corredor .posi, .tdc-corredor .cor-school, .tdc-santuari .mother, .tdc-santuari .calf, .tdc-santuari .hb-fin, .tdc-santuari .hb-tail, .tdc-santuari .notes text { animation: none; } }
+.tdb-proj.echo { filter: drop-shadow(0 0 5px #7fe8a8) drop-shadow(0 0 2px #fff); }
+.tdb-migra .sc-spin { animation: sc-spin 1.5s ease-in forwards; }
+@keyframes sc-spin { 0% { transform: scale(0.2) rotate(0); opacity: 0; } 20% { opacity: 1; } 60% { transform: scale(1) rotate(220deg); opacity: 1; } 100% { transform: scale(1.8) rotate(340deg); opacity: 0; } }
+/* Abisme: món 2 (Bombolles) i món 3 (Foscor) */
+.tdb-vent .vent-col { opacity: 0; transition: opacity 0.4s; }
+.tdb-vent.on .vent-col { opacity: 1; }
+.tdb-vent .vent-col circle { animation: vent-bub 1.4s linear infinite; }
+@keyframes vent-bub { from { transform: translateY(20px); opacity: 0; } 20% { opacity: 1; } to { transform: translateY(-110px); opacity: 0; } }
+.tdb-vent.on .vent-mouth { animation: vent-glow 0.6s ease-in-out infinite alternate; }
+@keyframes vent-glow { to { opacity: 1; fill: #ffd27a; } }
+.tdb-enemy.floating > :not(.tdb-hp):not(.tdb-hp-bar) { animation: float-up 2.6s ease-in-out forwards; }
+@keyframes float-up { 0% { transform: none; } 25% { transform: translateY(-46px) rotate(-8deg); } 75% { transform: translateY(-52px) rotate(8deg); } 100% { transform: none; } }
+.tdb-enemy.floating::after { content: ""; }
+.tdb-enemy.floating { filter: drop-shadow(0 0 6px #bff4ff); }
+.tdb-tower.lagged, .tdb-tower.lured, .tdb-tower.inked { filter: grayscale(0.6) brightness(0.7); }
+.tdb-tower.inked { filter: brightness(0.35); }
+.tdb-tower.lured { filter: drop-shadow(0 0 8px #ffe27a) brightness(0.8); }
+#tdb-svg.blackout #tdb-lights { opacity: 0; }
+.tdb-dark-allband { opacity: 0 !important; transition: opacity 0.6s; }
+#tdb-dark.all .tdb-dark-allband { opacity: 1 !important; }
+.tdb-glow .gl-halo { fill: url(#tdb-glowg); opacity: 0; transition: opacity 0.6s; }
+.tdb-glow .gl-dot { fill: #9affea; opacity: 0.15; transition: opacity 0.6s; }
+.tdb-glow.on .gl-halo { opacity: 1; }
+.tdb-glow.on .gl-dot { opacity: 0.95; animation: gl-dot 2s ease-in-out infinite alternate; }
+@keyframes gl-dot { to { transform: translateY(-6px); } }
+.tdb-lure path { animation: lure 0.9s ease-out forwards; }
+@keyframes lure { from { stroke-dashoffset: 40; } to { stroke-dashoffset: 0; opacity: 0; } }
+.tdb-ink circle { animation: ink-splat 0.9s ease-out forwards; transform-box: fill-box; transform-origin: center; }
+@keyframes ink-splat { from { transform: scale(0.2); } 30% { transform: scale(1.1); } to { opacity: 0; } }
+/* L'Abisme fosc: penombra de tot el mapa (amb les clarianes de les llums), vora més fosca i neu marina */
+#tdb-ambient { pointer-events: none; }
+.tdb-amb-shade { fill: #01040a; opacity: 0.5; transition: opacity 0.8s; }
+#tdb-ambient.all .tdb-amb-shade { opacity: 0.66; }
+#tdb-svg.blackout .tdb-amb-shade { opacity: 0.72; }
+.tdb-amb-vign { pointer-events: none; }
+.tdb-snow circle { fill: #d8ecff; opacity: 0.32; animation: tdb-snow linear infinite; }
+@keyframes tdb-snow { 0% { transform: translate(0, -60px); opacity: 0; } 15% { opacity: 0.35; } 85% { opacity: 0.3; } 100% { transform: translate(18px, 120px); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .tdb-snow circle { animation: none; } }
+
+/* ---- Matrícules d'Honor de l'Abisme */
+/* Espiral àuria: la closca s'il·lumina amb l'àrea (.area, genèric); l'espiral que roda pel camí gira */
+.tdb-aurea .aurea-spin { animation: roll-spin 0.9s linear infinite reverse; }
+/* Cranc reial: el contenidor s'omple (com el Bernat); les potes es mouen un poc */
+.tdc-crancreial .gc-fill { transform-box: fill-box; transform-origin: 50% 100%; transform: scaleY(var(--gc, 0)); transition: transform 0.3s; }
+.tdc-crancreial.full .gc-fill { animation: td-hum 0.5s ease-in-out infinite; }
+.tdc-crancreial .legs { transform-box: view-box; transform-origin: 60px 84px; animation: crk-legs 2.4s ease-in-out infinite; }
+@keyframes crk-legs { 50% { transform: scaleX(1.03) translateY(-1px); } }
+/* Estrella de Dijkstra: els nodes de mig braç parpellegen; el fil del camí mínim */
+.tdc-dijkstra .mid { animation: td-hum 1.6s ease-in-out infinite; }
+.tdc-dijkstra .mid:nth-child(2n) { animation-delay: -0.8s; }
+.tdb-dijkstra { pointer-events: none; }
+.tdb-dijkstra .dj-glow { fill: none; stroke: #f5d04a; stroke-width: 16; opacity: 0.25; stroke-linecap: round; stroke-linejoin: round; }
+.tdb-dijkstra .dj-line { fill: none; stroke: #fff6c0; stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 2000; stroke-dashoffset: 2000; animation: dj-draw 0.35s ease-out forwards, dj-fade 0.9s ease-in forwards; }
+.tdb-dijkstra .dj-node { fill: #1a1608; stroke: #f5d04a; stroke-width: 3; opacity: 0; animation: dj-node 0.9s ease-out forwards; }
+@keyframes dj-draw { to { stroke-dashoffset: 0; } }
+@keyframes dj-fade { 0%, 60% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes dj-node { 0% { opacity: 0; transform: scale(0.3); } 20% { opacity: 1; transform: scale(1.2); } 70% { opacity: 1; transform: scale(1); } 100% { opacity: 0; } }
+.tdb-dijkstra .dj-node { transform-box: fill-box; transform-origin: center; }
+/* Observatori: el llum de dalt parpelleja; la cinta il·luminada al llarg del camí */
+.tdc-observatori .lamp { animation: td-hum 1.4s ease-in-out infinite; }
+.tdb-obs { pointer-events: none; }
+.tdb-obs .obs-glow { fill: none; stroke: #fff2b0; stroke-width: 34; opacity: 0.12; stroke-linecap: round; stroke-linejoin: round; }
+.tdb-obs .obs-tape { fill: none; stroke: #f5d04a; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+.tdb-obs .obs-ticks { fill: none; stroke: #2a2016; stroke-width: 6; stroke-dasharray: 1.6 12; }
+.tdb-obs .obs-halo { fill: #fff2b0; opacity: 0.25; animation: obs-halo 2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes obs-halo { 50% { opacity: 0.45; transform: scale(1.25); } }
+/* Banc de tonyines: el banc fa voltes; en caçar es tanca i accelera; pel camí, les tonyines nedant */
+.tdc-tonyines .school { transform-box: view-box; transform-origin: 60px 64px; animation: ab-spin 5s linear infinite; }
+.tdc-tonyines.hunt .school { animation: ab-spin 1.2s linear infinite, tuna-hunt 0.9s ease-in-out; }
+@keyframes tuna-hunt { 30% { scale: 0.6; } }
+.tdb-tuna .tuna-sw { animation: tuna-sw 0.32s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 70% 50%; }
+@keyframes tuna-sw { to { transform: rotate(5deg) translateY(1px); } }
+/* Bosc submarí: el temporal (una ona que passa) */
+.tdb-temporal { pointer-events: none; }
+.tdb-temporal .tmp-in { animation: tmp-wave 1s ease-out forwards; }
+@keyframes tmp-wave { 0% { opacity: 0; transform: translateX(-60px) scale(0.8); } 30% { opacity: 1; } 100% { opacity: 0; transform: translateX(60px) scale(1.2); } }
+@media (prefers-reduced-motion: reduce) { .tdb-aurea .aurea-spin, .tdc-crancreial .legs, .tdc-dijkstra .mid, .tdc-observatori .lamp, .tdb-obs .obs-halo, .tdc-tonyines .school, .tdb-tuna .tuna-sw { animation: none; } }
+/* Tria de la Matrícula en eixir de la Terra: la demostració en combat de la triada (com al grimori) */
+.tdsp-demo { display: flex; flex-direction: column; gap: 4px; }
+.tdsp-demo iframe { width: 100%; aspect-ratio: 1.44; max-height: 34vh; border: 1px solid #6b7480; border-radius: 8px; background: #07090f; display: block; }
+.tdsp-demo small { color: #aab3c0; font-size: 0.75rem; text-align: center; }
+@media (max-width: 700px) { .tdsp-demo iframe { max-height: 24vh; } }
+.tdsp-why.short { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; } /* (amb la demostració, l'explicació en dues línies) */
+.tdsp-card [data-space="go"] { position: sticky; bottom: 0; box-shadow: 0 -8px 12px #2b313b; } /* el botó d'eixir sempre a la vista */
+.tdsp-mh-pick svg { width: 46px; height: 46px; }
+/* ---- Matrícules de l'Abisme: animacions de repòs i de les habilitats noves */
+.tdc-espiral .spir { transform-box: view-box; transform-origin: 64px 72px; animation: esp-turn 5s ease-in-out infinite; }
+@keyframes esp-turn { 50% { transform: rotate(14deg); } }
+.tdc-espiral .head { transform-box: view-box; transform-origin: 80px 48px; animation: esp-nod 3.2s ease-in-out infinite; }
+@keyframes esp-nod { 50% { transform: rotate(-6deg); } }
+.tdc-espiral .fin { transform-box: view-box; transform-origin: 89px 37px; animation: esp-fin 0.5s ease-in-out infinite alternate; }
+@keyframes esp-fin { to { transform: scaleX(0.6); } }
+.tdc-espiral .tail { transform-box: view-box; transform-origin: 40px 88px; animation: esp-tail 2.6s ease-in-out infinite; }
+@keyframes esp-tail { 50% { transform: rotate(10deg); } }
+.tdc-crancreial .b { transform-box: view-box; transform-origin: 60px 104px; animation: crk-bob 2.4s ease-in-out infinite; }
+@keyframes crk-bob { 50% { transform: translateY(-2px) rotate(1.5deg); } }
+.tdc-dijkstra .b { transform-box: view-box; transform-origin: 60px 66px; animation: dj-sway 6s ease-in-out infinite; }
+@keyframes dj-sway { 50% { transform: rotate(6deg); } }
+.tdc-dijkstra .sp-flow { animation: dj-flow 0.9s linear infinite; }
+@keyframes dj-flow { to { stroke-dashoffset: -12; } }
+.tdc-observatori .b { transform-box: view-box; transform-origin: 60px 100px; animation: obs-bob 3s ease-in-out infinite; }
+@keyframes obs-bob { 50% { transform: translateY(-3px) rotate(-2deg); } }
+.tdc-observatori .swing { transform-box: view-box; transform-origin: 70px 70px; animation: obs-swing 2.2s ease-in-out infinite; }
+@keyframes obs-swing { 50% { transform: rotate(12deg); } }
+.tdb-obs.flash .obs-glow { animation: obs-flash 0.9s ease-out; }
+@keyframes obs-flash { 20% { opacity: 0.7; stroke-width: 70; } }
+.tdc-tonyines .school { transform-origin: 60px 56px; animation-duration: 7s; }
+.tdc-tonyines .boss { transform-box: view-box; transform-origin: 58px 64px; animation: tn-swim 2.4s ease-in-out infinite; }
+@keyframes tn-swim { 50% { transform: translateY(-3px) rotate(-2deg); } }
+.tdc-tonyines .tail { transform-box: view-box; transform-origin: -44px 0; animation: tn-tail 0.45s ease-in-out infinite alternate; }
+@keyframes tn-tail { from { transform: scaleX(1) skewY(-8deg); } to { transform: scaleX(0.8) skewY(8deg); } }
+.tdc-tonyines .pec { transform-box: fill-box; transform-origin: 90% 10%; animation: tn-pec 1.2s ease-in-out infinite alternate; }
+@keyframes tn-pec { to { transform: rotate(14deg); } }
+.tdc-tonyines.hunt .boss { animation: tn-lunge 0.7s ease-out; }
+@keyframes tn-lunge { 30% { transform: translateX(14px) scaleX(1.08); } }
+.tdc-tonyines .bub circle { animation: tn-bub 2.4s ease-in infinite; }
+@keyframes tn-bub { from { transform: translateY(6px); opacity: 0; } 30% { opacity: 0.9; } to { transform: translateY(-16px); opacity: 0; } }
+.tdb-tuna.frenzy .tdb-front-in { filter: drop-shadow(0 0 8px #ff8a7a); }
+.tdc-boscsubmari .sway { transform-box: view-box; animation: bs-sway 3.6s ease-in-out infinite; }
+.tdc-boscsubmari .sway.s0 { transform-origin: 30px 96px; }
+.tdc-boscsubmari .sway.s1 { transform-origin: 50px 96px; animation-delay: -1.2s; }
+.tdc-boscsubmari .sway.s2 { transform-origin: 72px 96px; animation-delay: -2.4s; }
+@keyframes bs-sway { 50% { transform: rotate(5deg); } }
+.tdb-zone.kelpnet .tdb-kelpnet { scale: var(--kg, 1); transition: scale 0.6s; }
+@media (prefers-reduced-motion: reduce) { .tdc-espiral *, .tdc-crancreial .b, .tdc-dijkstra .b, .tdc-dijkstra .sp-flow, .tdc-observatori .b, .tdc-observatori .swing, .tdc-tonyines *, .tdc-boscsubmari .sway { animation: none; } }
+/* Equipació de l'Abisme */
+.fibra .tip { animation: fib-tip 1.8s ease-in-out infinite; }
+.fibra .tip.t1 { animation-delay: -0.6s; } .fibra .tip.t2 { animation-delay: -1.2s; }
+@keyframes fib-tip { 50% { opacity: 0.3; } }
+.lava .lv { animation: lava-beat 2.2s ease-in-out infinite; }
+.lava .lv1 { animation-delay: -0.7s; } .lava .lv2 { animation-delay: -1.4s; }
+@keyframes lava-beat { 50% { stroke: #7a4bff; opacity: 0.6; } }
+.lava .fum { animation: fum-up 3s ease-in infinite; } .lava .f1 { animation-delay: -1s; } .lava .f2 { animation-delay: -2s; }
+@keyframes fum-up { from { transform: translateY(8px); opacity: 0; } 40% { opacity: 0.45; } to { transform: translateY(-14px); opacity: 0; } }
+.llanterna .esquer { animation: esq-blink 1.6s ease-in-out infinite; }
+@keyframes esq-blink { 50% { opacity: 0.65; } 55% { opacity: 1; } }
+.petxines .perla { animation: td-hum 2s ease-in-out infinite; } .petxines .p1 { animation-delay: -0.7s; } .petxines .p2 { animation-delay: -1.4s; }
+.nacre-tex .nv { animation: nacre-shift 4s ease-in-out infinite; } .nacre-tex .n1 { animation-delay: -1.3s; } .nacre-tex .n2 { animation-delay: -2.6s; }
+@keyframes nacre-shift { 50% { opacity: 0.2; transform: translateX(4px); } }
+.basto-calamar .tent { transform-box: fill-box; transform-origin: 50% 0; animation: cal-tent 1.6s ease-in-out infinite alternate; }
+@keyframes cal-tent { to { transform: rotate(5deg) scaleY(1.06); } }
+@media (prefers-reduced-motion: reduce) { .fibra .tip, .lava .lv, .lava .fum, .llanterna .esquer, .petxines .perla, .nacre-tex .nv, .basto-calamar .tent { animation: none; } }
+
+/* Hover només amb ratolí: en tàctil els lloms, els llibres i els planetes es quedaven alçats (revisió 02/12) */
+@media (hover: hover) and (pointer: fine) {
+  .td-spine:hover:not(:disabled) { transform: translateY(-6px); filter: brightness(1.12); }
+  .td-tome:hover { transform: translateY(-5px) rotate(-1deg); }
+  .td-recbook:hover .td-recbook-cover { transform: rotateY(-18deg); }
+  .tdsp-planet:hover { filter: drop-shadow(0 0 10px #f2c200); outline: none; }
+  .tdsp-ship:hover { filter: drop-shadow(0 0 10px #f2c200); outline: none; }
+}

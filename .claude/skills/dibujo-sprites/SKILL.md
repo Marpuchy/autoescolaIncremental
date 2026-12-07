@@ -61,7 +61,7 @@ degradado suave. Sin imágenes externas salvo las fotos de jefes (`img/*.jpeg`).
   Si el mismo dibujo lo usa un jefe, se gira con CSS (`scale: -1 1`).
 - Icono para el inventario (`look`): SVG pequeño (`class="item-icon"`), legible a 2,2 rem.
 
-## Criaturas del juego de estudio (`js/td/art.js`)
+## Criaturas del juego de estudio (`js/td/art/`)
 - **Participativas y animadas en combate**: la pieza que lanzan es parte real del cuerpo (`.al` / `.ar`), con el mismo
   tamaño, forma y orientación que el proyectil (`proj`, y `projR` si la derecha es distinta), y el cuerpo hace algo para
   dispararla: girar y apuntar (`.aim` + `aim: true`; `aimHold` para que se quede encarada), alternar piezas (`alt`),

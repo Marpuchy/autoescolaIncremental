@@ -7,7 +7,13 @@
   <!-- icona: la placa L de novell (dibuixada aquí mateix, sense fitxers de fora) -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3CclipPath id='c'%3E%3Crect x='2' y='2' width='60' height='60' rx='14'/%3E%3C/clipPath%3E%3C/defs%3E%3Cg clip-path='url%28%23c%29'%3E%3Crect width='32' height='64' fill='%231c1638'/%3E%3Crect x='32' width='32' height='64' fill='%2310301e'/%3E%3C/g%3E%3Cpath d='M32 22c-6-5-14-6-22-5v30c8-1 16 0 22 5z' fill='%232d2560' stroke='%23b48cff' stroke-width='4' stroke-linejoin='round'/%3E%3Cpath d='M32 22c6-5 14-6 22-5v30c-8-1-16 0-22 5z' fill='%231f5233' stroke='%236fdc7a' stroke-width='4' stroke-linejoin='round'/%3E%3Cpath d='M38 41c1-8 6-12 12-13-1 7-5 12-12 13z' fill='%236fdc7a'/%3E%3Cpath d='M38 41l7-8' stroke='%231f5233' stroke-width='1.5'/%3E%3Cpath d='M14 26h12M14 32h12M14 38h9' stroke='%23b48cff' stroke-width='2.2' stroke-linecap='round' opacity='.75'/%3E%3Cpath d='M32 4l3 7 7 3-7 3-3 7-3-7-7-3 7-3z' fill='%23ffc23f'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="td.css">
+  <link rel="stylesheet" href="td/1-base.css">
+  <link rel="stylesheet" href="td/2-pantalles.css">
+  <link rel="stylesheet" href="td/3-combat.css">
+  <link rel="stylesheet" href="td/4-llibres.css">
+  <link rel="stylesheet" href="td/5-sales.css">
+  <link rel="stylesheet" href="td/6-sistema-solar.css">
+  <link rel="stylesheet" href="td/7-abisme.css">
 </head>
 <body>
   <!-- Filtre del cop: barreja els colors amb un poc de roig (sense tocar la saturació ni la forma) -->
@@ -143,7 +149,7 @@
     <div id="ship-info" hidden></div>
   </div>
 
-  <!-- JOC D'ESTUDI (tower defense gacha): sala (js/td/lobby.js) i combat (js/td/battle.js). S'hi entra per l'ordinador de l'habitació. -->
+  <!-- JOC D'ESTUDI (tower defense gacha): sala (js/td/lobby.js) i combat (js/td/battle/). S'hi entra per l'ordinador de l'habitació. -->
   <div id="td-lobby" class="td-screen" hidden>
     <div class="hub-top td-top" id="td-lobby-top">
       <h2>📚 Sala d'estudi</h2>
@@ -349,12 +355,25 @@
   <script src="js/render.js"></script>
   <script src="js/dev.js"></script>
   <script src="js/td/data.js"></script>
-  <script src="js/td/art.js"></script>
+  <script src="js/td/art/01-base.js"></script>
+  <script src="js/td/art/02-criatures.js"></script>
+  <script src="js/td/art/03-distraccions.js"></script>
+  <script src="js/td/art/04-estudiant.js"></script>
+  <script src="js/td/art/05-pergamins-mh.js"></script>
+  <script src="js/td/art/06-criatures-forestal.js"></script>
+  <script src="js/td/art/07-criatures-abisme.js"></script>
   <script src="js/data/td-lobby-art.js"></script>
   <script src="js/data/td-forest-art.js"></script>
   <script src="js/data/td-abyss-art.js"></script>
   <script src="js/td/state.js"></script>
-  <script src="js/td/battle.js"></script>
+  <script src="js/td/battle/01-obrir.js"></script>
+  <script src="js/td/battle/02-foscor.js"></script>
+  <script src="js/td/battle/03-fons.js"></script>
+  <script src="js/td/battle/04-criatures.js"></script>
+  <script src="js/td/battle/05-atacs.js"></script>
+  <script src="js/td/battle/06-rols.js"></script>
+  <script src="js/td/battle/07-especials.js"></script>
+  <script src="js/td/battle/08-bucle.js"></script>
   <script src="js/td/lobby.js"></script>
   <script src="js/td/share.js"></script>
   <script src="js/data/ship-art.js"></script>
