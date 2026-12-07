@@ -176,29 +176,39 @@ Object.assign(TD_ART, {
     // una corba suau (Catmull-Rom) que passa per estos punts, del coll a la punta de la cua
     // (07/12, la «P3» que va triar l'usuari: el cos fa una espiral de dues voltes, amb ones, que es tanca al voltant d'on
     // estarà la presa; el cap, a dalt a l'esquerra, es gira cap a dins i hi deixa caure la llum del fil)
-    const W = [[25, 54], [15, 48], [14, 38], [22, 29], [30, 20], [41, 15], [52, 13], [63, 14], [74, 17], [84, 20], [93, 25], [100, 34], [103, 44], [104, 54], [104, 64], [103, 73], [101, 83], [95, 90], [86, 95], [77, 97], [69, 99], [60, 100], [51, 100], [44, 96], [38, 89], [35, 81], [32, 75], [29, 68], [27, 60], [29, 53], [34, 47], [41, 43], [46, 39], [51, 35], [57, 32], [64, 32], [70, 36], [74, 41], [77, 45], [82, 48], [87, 52], [88, 58], [84, 63], [80, 67], [78, 71], [77, 76], [75, 80], [70, 82], [65, 80], [61, 76], [58, 75], [54, 76]];
+    // (07/12) viu: drac.pose(temps, φ) torna la forma del cos i on va el cap. L'espiral (dues voltes que es tanquen cap a
+    // dins) porta ones que corren cap a la cua amb el temps; el coll (tres punts) ix del començament de l'espiral i gira cap a
+    // φ, l'angle cap on mira el cap (en el dibuix sense l'espill). tdbDracAnim (08-bucle) ho crida a cada fotograma
+    const f = v => v.toFixed(1), R = Math.PI / 180;
     const cr = (a, b, c, d, t) => [0, 1].map(k => 0.5 * (2 * b[k] + (c[k] - a[k]) * t + (2 * a[k] - 5 * b[k] + 4 * c[k] - d[k]) * t * t + (3 * b[k] - a[k] - 3 * c[k] + d[k]) * t ** 3));
-    const pts = [];
-    for (let k = 0; k < W.length - 1; k++) { const a = W[Math.max(0, k - 1)], b = W[k], c = W[k + 1], d = W[Math.min(W.length - 1, k + 2)];
-      const n = Math.max(4, Math.round(Math.hypot(c[0] - b[0], c[1] - b[1]) / 3)); for (let m = 0; m < n; m++) pts.push(cr(a, b, c, d, m / n)); }
-    pts.push(W.at(-1));
-    const top = [], bot = [], f = v => v.toFixed(1);
-    pts.forEach((p, i) => { const q = pts[Math.min(pts.length - 1, i + 1)], o = pts[Math.max(0, i - 1)], dx = q[0] - o[0], dy = q[1] - o[1], L = Math.hypot(dx, dy) || 1;
-      const h = 3.2 * (1 - i / pts.length) ** 0.7 + 0.3; top.push([p[0] - dy / L * h, p[1] + dx / L * h]); bot.push([p[0] + dy / L * h, p[1] - dx / L * h]); });
-    // dues aletetes al mig del cos, una a cada costat, que miren cap a la cua
-    const fins = (() => { const i = Math.round(pts.length * 0.35), p = pts[i], q = pts[i + 1], L = Math.hypot(q[0] - p[0], q[1] - p[1]) || 1, tx = (q[0] - p[0]) / L, ty = (q[1] - p[1]) / L, nx = -ty, ny = tx, h = 3.2 * (1 - i / pts.length) ** 0.7 + 0.3;
-      return [1, -1].map(k => { const bx = p[0] + nx * h * k, by = p[1] + ny * h * k;
-        return `M${f(bx - tx * 2.5)} ${f(by - ty * 2.5)} Q${f(bx + nx * 7.5 * k + tx * 1)} ${f(by + ny * 7.5 * k + ty * 1)} ${f(bx + nx * 5.5 * k + tx * 7)} ${f(by + ny * 5.5 * k + ty * 7)} L${f(bx + tx * 3)} ${f(by + ty * 3)} Z`; }).join(" "); })();
-    const body = `M${top.map(([a, b]) => `${f(a)} ${f(b)}`).join(" L")} L${bot.reverse().map(([a, b]) => `${f(a)} ${f(b)}`).join(" L")} Z`;
+    const angMix = (a, b, k) => a + ((((b - a) % 360) + 540) % 360 - 180) * k;
+    const pose = (time, phi) => {
+      const arc = Array.from({ length: 49 }, (_, i) => { const t = i / 48, a = (-140 + 620 * t) * R, rr = 52 * (1 - 0.7 * t) + 3.5 * (0.4 + 0.6 * t) * Math.min(1, t * 6) * Math.sin(t * 16 * Math.PI - time * 2.6);
+        return [62 + rr * Math.cos(a), 62 + rr * Math.sin(a)]; });
+      const P = arc[0], th0 = 130, th1 = angMix(th0, phi, 0.5), u = d => [Math.cos(d * R), Math.sin(d * R)];
+      const n2 = [P[0] + u(th0)[0] * 10, P[1] + u(th0)[1] * 10], n1 = [n2[0] + u(th1)[0] * 10, n2[1] + u(th1)[1] * 10], n0 = [n1[0] + u(phi)[0] * 8, n1[1] + u(phi)[1] * 8];
+      const W = [n0, n1, n2, ...arc], pts = [];
+      for (let k = 0; k < W.length - 1; k++) { const a = W[Math.max(0, k - 1)], b = W[k], c = W[k + 1], d = W[Math.min(W.length - 1, k + 2)];
+        const n = Math.max(3, Math.round(Math.hypot(c[0] - b[0], c[1] - b[1]) / 3)); for (let m = 0; m < n; m++) pts.push(cr(a, b, c, d, m / n)); }
+      pts.push(W.at(-1));
+      const top = [], bot = [];
+      pts.forEach((p, i) => { const q = pts[Math.min(pts.length - 1, i + 1)], o = pts[Math.max(0, i - 1)], dx = q[0] - o[0], dy = q[1] - o[1], L = Math.hypot(dx, dy) || 1;
+        const h = 3.2 * (1 - i / pts.length) ** 0.7 + 0.3; top.push([p[0] - dy / L * h, p[1] + dx / L * h]); bot.push([p[0] + dy / L * h, p[1] - dx / L * h]); });
+      const fi = Math.round(pts.length * 0.35), fp = pts[fi], fq = pts[fi + 1], fL = Math.hypot(fq[0] - fp[0], fq[1] - fp[1]) || 1, tx = (fq[0] - fp[0]) / fL, ty = (fq[1] - fp[1]) / fL, nx = -ty, ny = tx, fh = 3.2 * (1 - fi / pts.length) ** 0.7 + 0.3;
+      const fins = [1, -1].map(k => { const bx = fp[0] + nx * fh * k, by = fp[1] + ny * fh * k;
+        return `M${f(bx - tx * 2.5)} ${f(by - ty * 2.5)} Q${f(bx + nx * 7.5 * k + tx)} ${f(by + ny * 7.5 * k + ty)} ${f(bx + nx * 5.5 * k + tx * 7)} ${f(by + ny * 5.5 * k + ty * 7)} L${f(bx + tx * 3)} ${f(by + ty * 3)} Z`; }).join(" ");
+      return { body: `M${top.map(([x, y]) => `${f(x)} ${f(y)}`).join(" L")} L${bot.reverse().map(([x, y]) => `${f(x)} ${f(y)}`).join(" L")} Z`, fins,
+        head: `translate(${f(n0[0])} ${f(n0[1])}) rotate(${f(phi)}) scale(-0.8 0.8) translate(-49 -79)` };
+    };
+    const P0 = pose(0, 28);
     const fangs = (x0, y0, x1, y1, n, dir) => Array.from({ length: n }, (_, k) => { const t = (k + 0.5) / n, x = x0 + (x1 - x0) * t, y = y0 + (y1 - y0) * t, l = (k % 2 ? 3 : 5) * dir;
       return `<path d="M${f(x - 0.8)} ${f(y)} L${f(x + 0.2)} ${f(y + l)} L${f(x + 1)} ${f(y)}" fill="none" stroke="#eef4ff" stroke-width="0.8" stroke-linejoin="round"/>`; }).join("");
     return {
       svg: `${runeBase(TD_RARITIES.llegendari.color)}<g class="b"><g class="drac"><g transform="translate(120 0) scale(-1 1) translate(58 55) translate(-56 -58)">
-        <path d="${fins}" fill="#0b0c0f" stroke="#7c828e" stroke-width="0.9" stroke-linejoin="round"/>
-        <path d="${body}" fill="#0b0c0f"/><path d="${body}" fill="none" stroke="#5a606c" stroke-width="3.6" opacity="0.25" stroke-linejoin="round"/>
-        <path d="${body}" fill="none" stroke="#7c828e" stroke-width="1.3" stroke-linejoin="round"/><path d="${body}" fill="none" stroke="#c8ccd4" stroke-width="0.4" opacity="0.5"/>
-        ${pts.filter((_, i) => i % 6 === 2 && i < 60).map(([x, y]) => `<circle cx="${f(x)}" cy="${f(y)}" r="0.7" fill="#bff8ff" opacity="0.8"/>`).join("")}
-        <g transform="translate(25 54) rotate(28) scale(-0.8 0.8) translate(-49 -79)"><!-- el cap com el de la foto: crani rodó i curt, la mandíbula de dalt arran de la cara i la de baix gran i redona, penjant -->
+        <path class="dfin" d="${P0.fins}" fill="#0b0c0f" stroke="#7c828e" stroke-width="0.9" stroke-linejoin="round"/>
+        <path class="db" d="${P0.body}" fill="#0b0c0f"/><path class="db" d="${P0.body}" fill="none" stroke="#5a606c" stroke-width="3.6" opacity="0.25" stroke-linejoin="round"/>
+        <path class="db" d="${P0.body}" fill="none" stroke="#7c828e" stroke-width="1.3" stroke-linejoin="round"/><path class="db" d="${P0.body}" fill="none" stroke="#c8ccd4" stroke-width="0.4" opacity="0.5"/>
+        <g class="dhead" transform="${P0.head}"><!-- el cap com el de la foto: crani rodó i curt, la mandíbula de dalt arran de la cara i la de baix gran i redona, penjant -->
         <path d="M18 80 L40 81.5 L37.5 85 C33 94 24 99.5 15 100 Z" fill="#2a0810" opacity="0.9"/>
         ${neoOrganic(`<path d="M49 74 C45 69 37 67 30 69 C25 71 20 75 15 79.5 C19 80 21 80.2 23 80.4 L40 81.5 L49 85 Z" fill="#0c0d10" stroke="#7c828e" stroke-width="1.6"/>`, "#7c828e")}
         ${[19.5, 23, 26.5, 30, 33.5, 37].map((x, i) => `<path d="M${x - 0.7} 80.6 L${x + 0.2} ${(83.2 + (i % 2) * 1.6).toFixed(1)} L${x + 0.9} 80.8" fill="none" stroke="#eef4ff" stroke-width="0.8" stroke-linejoin="round"/>`).join("")}
@@ -208,7 +218,7 @@ Object.assign(TD_ART, {
             <g class="lure"><circle cx="1.5" cy="105.5" r="7" fill="#fff" opacity="0.16"/><circle cx="1.5" cy="105.5" r="3.6" fill="#fff" opacity="0.35"/><circle cx="1.5" cy="105.5" r="2.2" fill="#fff"/></g></g></g>
         <circle cx="32" cy="73.6" r="2.4" fill="#0a0814" stroke="#cfe4ff" stroke-width="0.9"/><circle cx="31.7" cy="73.6" r="1.1" fill="#cfe4ff"/></g>
         </g></g></g>`, // (sense espurnes ni nucli: només la llum del fil)
-      proj: `<circle r="3" fill="#fff"/>`, throw: { c: [34, 55] },
+      proj: `<circle r="3" fill="#fff"/>`, throw: { c: [34, 55] }, pose,
     }; })(),
   // Gamba pistola amb la forma de la galera (mantis shrimp), de perfil (mira a l'esquerra; es gira cap a on dispara):
   // el cos llarg i pla de segments verds amb ratlles grogues, la closca curta, el cap amb els ulls en peduncles (cadascun

@@ -263,6 +263,24 @@ function tdbRovArm(t) {
   const c = t.armEl.querySelector(".arm-claw"); c.setAttribute("transform", `translate(${cx.toFixed(1)} ${cy.toFixed(1)}) rotate(${(a0 * 180 / Math.PI).toFixed(1)})`);
   c.querySelector(".j1").setAttribute("transform", `rotate(${(-28 * open).toFixed(1)})`); c.querySelector(".j2").setAttribute("transform", `rotate(${(28 * open).toFixed(1)})`);
 }
+// el Peix drac negre (07/12): el cos neda sempre (ones que corren per l'espiral) i el coll i el cap es giren cap on
+// apunta (t.dracAim, en pantalla; un moment després de cada tret) o es gronxen quiets. φ va suau cap a l'objectiu.
+// (30 vegades per segon com a molt; el dibuix està en espill: l'angle de pantalla a → 180 - a)
+function tdbDracAnim(t) {
+  if (!t.svg) return;
+  const now = performance.now(); if (now - (t.dracAt || 0) < 33) return; const step = Math.min(0.1, (now - (t.dracAt || now)) / 1000 || 0.033); t.dracAt = now;
+  if (!t.dracEls?.head?.isConnected) t.dracEls = { body: [...t.svg.querySelectorAll(".db")], fin: t.svg.querySelector(".dfin"), head: t.svg.querySelector(".dhead") };
+  const E = t.dracEls; if (!E.head) return;
+  // (segueix la presa que té a l'abast abans i tot de disparar, perquè el raig isca del fil ja girat)
+  if (TD_DEFENDERS[t.id].role === "dragon" && t.svg) { const all = tdbTargets(t, 99), e = all.find(o => o.dark) || all[0];
+    if (e) { const [hx, hy] = tdbS(...tdbTPos(t)), [ex, ey] = tdbS(...tdbPos(e)); t.dracAim = { a: Math.atan2(ey - e.size * 0.4 - (hy - 60), ex - hx) * 180 / Math.PI, until: tdb.time + 0.6 }; } }
+  const T = (tdb.time || 0) + (t.slot || 0) * 1.7, aiming = t.dracAim && tdb.time < t.dracAim.until;
+  const want = aiming ? 180 - t.dracAim.a : 28 + 10 * Math.sin(T * 0.7);
+  const cur = t.dracPhi ?? 28, d = ((((want - cur) % 360) + 540) % 360) - 180; t.dracPhi = cur + d * Math.min(1, step * (aiming ? 9 : 2));
+  const P = TD_ART[t.id].pose(T, t.dracPhi);
+  for (const b of E.body) b.setAttribute("d", P.body);
+  E.fin?.setAttribute("d", P.fins); E.head.setAttribute("transform", P.head);
+}
 function tdbSpeedMult(e) {
   const d = e.def;
   let k = 1;
@@ -621,6 +639,7 @@ function tdbRender() {
       }
       if (TD_DEFENDERS[t.id].patrol) tdbRovArm(t);
     }
+    if (TD_ART[t.id]?.pose) tdbDracAnim(t);
     t.el.classList.toggle("asleep", t.sleepT > 0);
     if (TD_DEFENDERS[t.id].role === "stacks") t.el.style.setProperty("--stacks", t.stacks);
   }

@@ -777,6 +777,7 @@ function tdbDragonShot(t) {
   const d = TD_DEFENDERS[t.id], all = tdbTargets(t, 99), e = all.find(o => o.dark) || all[0]; if (!e) return;
   t.shots++;
   const [x0, y0] = tdbThrowFrom(t, "c", ".lure"), [ex, ey] = tdbPos(e), [sx, sy] = tdbS(x0, y0), [tx, ty] = tdbS(ex, ey - e.size * 0.4);
+  t.dracAim = { a: Math.atan2(ty - sy, tx - sx) * 180 / Math.PI, until: tdb.time + 1.4 }; // (el coll i el cap s'hi giren: tdbDracAnim)
   tdbRestart(t.svg, "snap");
   const big = d.special && t.shots % d.special.every === 0;
   if (big) { tdbSpecial(t, e); return; }
