@@ -98,8 +98,16 @@ function tdbDarkUpdate(dt) {
     const i = Math.max(0, tdb.paths.indexOf(tdbP(e))), [x, y] = tdbPos(e);
     const inDark = all || (tdb.dark[i] || []).some(([a, b]) => e.dist >= a && e.dist <= b) || tars.some(o => tdbDistTo(o, x, y) <= o.def.tar.radius);
     const dark = e.hp > 0 && inDark && !L.some(([lx, ly, r]) => Math.hypot(x - lx, y - ly) <= r) && !(tdb.reefRays && tdbInRay(...tdbS(x, y)));
-    if (dark !== !!e.dark) { e.dark = dark; e.el?.classList.toggle("in-dark", dark); }
+    if (dark !== !!e.dark) { e.dark = dark; e.el?.classList.toggle("in-dark", dark); if (dark) tdbDarkEyes(e); }
   }
+}
+// Pas 1 de la foscor nova (07/12): una distracció amagada a fosques es torna una silueta negra i només se li veuen els
+// ulls i les taques que brillen (.eyeglow, CSS a 7-abisme.css). Les que no en porten reben dos ullets genèrics la primera
+// vegada que entren a fosques (.dark-eyes: només es veuen a fosques).
+function tdbDarkEyes(e) {
+  const art = e.el?.firstElementChild; if (!art || e.darkEyes || art.querySelector(".eyeglow")) return;
+  e.darkEyes = true;
+  art.insertAdjacentHTML("beforeend", `<g class="eyeglow dark-eyes">${[42, 58].map(x => `<circle cx="${x}" cy="40" r="7" fill="#cfe8ff" opacity="0.22"/><circle cx="${x}" cy="40" r="3.2" fill="#eaf6ff"/>`).join("")}</g>`);
 }
 // (el dibuix de les llums s'ha tret: es crida des de tdbRender i no fa res fins que el tornem a fer)
 function tdbLightsDraw() {}

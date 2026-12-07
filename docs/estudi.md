@@ -38,6 +38,10 @@ Detalle de la parte de estudio (tower defense gacha). El resumen y las reglas qu
   bioluminiscencia (queda la nieve marina), `tdbLightsDraw()` está vacía y `.in-dark` no tiene estilo. La lógica sigue
   igual: `tdb.dark`, `tdbLightsNow`, `tdbDarkUpdate` (quién está a oscuras y no se le puede disparar), el Apagón, la
   Marea negra, los rayos de la Cúpula (`tdb.reefRays`). Los rayos del fondo de la Cúpula son decorado del fondo.
+  - **Paso 1 hecho (07/12)**: distracción escondida (`.in-dark`) = silueta negra con vora muy oscura; solo se ven los
+    ojos y manchas que brillan (`.eyeglow`, también `spotGlow`). Las que no tienen reciben dos ojitos genéricos al entrar a
+    oscuras (`tdbDarkEyes`, `.dark-eyes`). Barra de vida casi oculta (0,25). Pendiente: 2) tramos oscuros, 3) luz de las
+    criaturas, 4) casos especiales (Apagón, Marea negra, bioluminiscencia).
 - **Bosquet de kelp (Tala de kelp y Bosc submarí)**: la zona `kelpnet` son tallos que crecen del suelo (`kelpStalk`,
   `kelpPatch`); no se escala nunca (no sale de su círculo): con `--kg` el tallo se alarga hacia arriba (stroke-dashoffset)
   y le salen hojas por niveles (`.kp-leaf`, `--at`); los de detrás van en `#tdb-lines` y los de delante en `#tdb-over` (`S.front`, `z.front`): las
