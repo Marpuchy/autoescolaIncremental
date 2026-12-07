@@ -46,7 +46,7 @@ function tdbClearMarine(t) {
   t.windEl?.remove(); t.windEl = null;
   if (t.zone) { t.zone.life = 0; t.zone.el.remove(); t.zone = null; }
   t.tape?.el?.remove(); t.tape = null;
-  t.obs?.el?.remove(); t.obs = null; t.beamEl?.remove(); t.beamEl = null;
+  t.obs?.el?.remove(); t.obs = null;
 }
 // el transecte anota (marca) tota distracció que creua la cinta, i la cinta l'entrebanca (la frena mentre la creua)
 function tdbTapes() {

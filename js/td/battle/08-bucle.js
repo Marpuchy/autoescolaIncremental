@@ -547,7 +547,6 @@ function tdbFinish(won, quiet = false) {
 // ---------------------------------------------------------------- pintar
 function tdbRender() {
   tdbLightsDraw();
-  tdbBeamsDraw();
   for (const e of tdb.enemies) {
     const [x, y] = tdbS(...tdbPos(e));
     e.el.setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)})`);

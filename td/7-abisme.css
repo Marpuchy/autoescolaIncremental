@@ -739,5 +739,4 @@ body.tdb-away .tdb-zone.kelpnet .kp { animation-play-state: paused; }
 @keyframes obs-lamp { 0% { scale: 1; } 30% { scale: 1.8; filter: brightness(1.6); } 100% { scale: 1; } }
 .tdc-observatori .lamp { transform-box: fill-box; transform-origin: center; }
 /* el feix del far: un sector de llum càlida que gira (es veu sempre; en els mons foscos, a més, hi obri la foscor) */
-.tdb-beam { pointer-events: none; }
 @media (prefers-reduced-motion: reduce) { .tdc-observatori.pop1 .sp1, .tdc-observatori.pop2 .sp2, .tdc-observatori.pop3 .sp3, .tdc-observatori.pop4 .sp4, .tdc-observatori.popall .sp, .tdc-observatori.popall .lamp { animation: none; } }

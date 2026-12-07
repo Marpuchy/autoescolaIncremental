@@ -46,7 +46,11 @@ Detalle de la parte de estudio (tower defense gacha). El resumen y las reglas qu
   Observatori 0,5 s, Turing 1 s, Cranc reial 0,6 s. Compensado: Tala daño 22→30, Bosc 5,9→8,2 (td-bot: 105 % y 111 %).
 - **Observatori submarí, rework (07/12)**: sin proyectiles. Las esferas hacen pulsos pequeños por orden y el quinto es
   uno grande de todas (`tdbObsPulse`). El observatorio es un faro: haz que gira (`light.beam`: `tdbLightSources` lo da
-  como sector `[x,y,r,{a,half,len}]`, `tdbInLight` lo usa para la lógica y `tdbBeamsDraw` dibuja el haz). td-bot 100 %.
+  como sector `[x,y,0,{a,half,len}]` y `tdbInLight` lo usa para la lógica). td-bot 100 %. Sin círculo de luz propio:
+  solo el haz y las lámparas de la cinta. **ROV**: solo un cono que sale de él hacia donde va (`light.cone`, `w.ang`).
+  Luz sin color propio (el haz cálido se quitó: toda luz es un hueco en la oscuridad) y con **borde suave**: los
+  círculos llenos hasta 0,8 r y se apagan a 1,3 r (`#tdb-lg-c`); los haces, llenos hasta la mitad y con tres capas a
+  los lados (`tdbLightsDraw`).
 
 ## Salas: detalles de interfaz
 
