@@ -176,36 +176,39 @@ Object.assign(TD_ART, {
     // una corba suau (Catmull-Rom) que passa per estos punts, del coll a la punta de la cua
     // (07/12, la «P3» que va triar l'usuari: el cos fa una espiral de dues voltes, amb ones, que es tanca al voltant d'on
     // estarà la presa; el cap, a dalt a l'esquerra, es gira cap a dins i hi deixa caure la llum del fil)
-    // (07/12) viu: drac.pose(temps, φ) torna la forma del cos i on va el cap. L'espiral (dues voltes que es tanquen cap a
-    // dins) porta ones que corren cap a la cua amb el temps; el coll (tres punts) ix del començament de l'espiral i gira cap a
-    // φ, l'angle cap on mira el cap (en el dibuix sense l'espill). tdbDracAnim (08-bucle) ho crida a cada fotograma
+    // (07/12) viu i pensat per a girar-se a banda i banda: el cap dalt al mig i el cos que baixa en una columna ondulada
+    // (ones que corren cap a la cua, que s'enrosca a baix). pose(temps, ψ): ψ és l'angle de pantalla cap on mira el cap;
+    // si mira cap a la dreta, el cap es dibuixa girat en espill (mai cap per avall). El coll (tres punts) va del cap del
+    // cos cap a ψ. tdbDracAnim (08-bucle) ho crida a cada fotograma
     const f = v => v.toFixed(1), R = Math.PI / 180;
     const cr = (a, b, c, d, t) => [0, 1].map(k => 0.5 * (2 * b[k] + (c[k] - a[k]) * t + (2 * a[k] - 5 * b[k] + 4 * c[k] - d[k]) * t * t + (3 * b[k] - a[k] - 3 * c[k] + d[k]) * t ** 3));
-    const angMix = (a, b, k) => a + ((((b - a) % 360) + 540) % 360 - 180) * k;
-    const pose = (time, phi) => {
-      phi = Math.max(-25, Math.min(55, ((phi % 360) + 540) % 360 - 180)); // (el cap sempre cap a dins de l'espiral: no ix del dibuix ni es posa cap per avall)
-      const arc = Array.from({ length: 49 }, (_, i) => { const t = i / 48, a = (-140 + 620 * t) * R, rr = 52 * (1 - 0.7 * t) + 3.5 * (0.4 + 0.6 * t) * Math.min(1, t * 6) * Math.sin(t * 16 * Math.PI - time * 2.6);
-        return [62 + rr * Math.cos(a), 62 + rr * Math.sin(a)]; });
-      const P = arc[0], th0 = 130, th1 = angMix(th0, phi, 0.5), u = d => [Math.cos(d * R), Math.sin(d * R)];
-      const n2 = [P[0] + u(th0)[0] * 10, P[1] + u(th0)[1] * 10], n1 = [n2[0] + u(th1)[0] * 10, n2[1] + u(th1)[1] * 10], n0 = [n1[0] + u(phi)[0] * 8, n1[1] + u(phi)[1] * 8];
-      const W = [n0, n1, n2, ...arc], pts = [];
+    const pose = (time, psi) => {
+      psi = ((psi % 360) + 360) % 360; const right = Math.cos(psi * R) >= 0;
+      psi = right ? (psi > 180 ? Math.max(psi, 300) : Math.min(psi, 60)) : Math.max(120, Math.min(240, psi)); // (ni cap amunt ni cap avall del tot)
+      const col = Array.from({ length: 13 }, (_, i) => { const t = i / 12, y = 46 + 48 * t, x = 60 + (5 + 12 * t) * Math.sin(t * 2.2 * Math.PI - time * 2.2);
+        return [x, y]; });
+      const e = col.at(-1), tail = [[e[0] + 8, e[1] + 4], [e[0] + 16, e[1] - 1], [e[0] + 13, e[1] - 8], [e[0] + 7, e[1] - 6]]; // (la cua s'enrosca)
+      const A = col[0], u = d => [Math.cos(d * R), Math.sin(d * R)], mid = right ? (psi > 180 ? psi - 360 : psi) : psi, th1 = (-90 + mid) / 2;
+      const n2 = [A[0] + u(-90)[0] * 7, A[1] + u(-90)[1] * 7], n1 = [n2[0] + u(th1)[0] * 7, n2[1] + u(th1)[1] * 7], n0 = [n1[0] + u(psi)[0] * 3, n1[1] + u(psi)[1] * 3];
+      const W = [n0, n1, n2, ...col, ...tail], pts = [];
       for (let k = 0; k < W.length - 1; k++) { const a = W[Math.max(0, k - 1)], b = W[k], c = W[k + 1], d = W[Math.min(W.length - 1, k + 2)];
         const n = Math.max(3, Math.round(Math.hypot(c[0] - b[0], c[1] - b[1]) / 3)); for (let m = 0; m < n; m++) pts.push(cr(a, b, c, d, m / n)); }
       pts.push(W.at(-1));
       const top = [], bot = [];
       pts.forEach((p, i) => { const q = pts[Math.min(pts.length - 1, i + 1)], o = pts[Math.max(0, i - 1)], dx = q[0] - o[0], dy = q[1] - o[1], L = Math.hypot(dx, dy) || 1;
-        const h = 3.2 * (1 - i / pts.length) ** 0.7 + 0.3; top.push([p[0] - dy / L * h, p[1] + dx / L * h]); bot.push([p[0] + dy / L * h, p[1] - dx / L * h]); });
-      const fi = Math.round(pts.length * 0.35), fp = pts[fi], fq = pts[fi + 1], fL = Math.hypot(fq[0] - fp[0], fq[1] - fp[1]) || 1, tx = (fq[0] - fp[0]) / fL, ty = (fq[1] - fp[1]) / fL, nx = -ty, ny = tx, fh = 3.2 * (1 - fi / pts.length) ** 0.7 + 0.3;
+        const h = 4.2 * (1 - i / pts.length) ** 0.6 + 0.3; top.push([p[0] - dy / L * h, p[1] + dx / L * h]); bot.push([p[0] + dy / L * h, p[1] - dx / L * h]); });
+      const fi = Math.round(pts.length * 0.4), fp = pts[fi], fq = pts[fi + 1], fL = Math.hypot(fq[0] - fp[0], fq[1] - fp[1]) || 1, tx = (fq[0] - fp[0]) / fL, ty = (fq[1] - fp[1]) / fL, nx = -ty, ny = tx, fh = 4.2 * (1 - fi / pts.length) ** 0.6 + 0.3;
       const fins = [1, -1].map(k => { const bx = fp[0] + nx * fh * k, by = fp[1] + ny * fh * k;
         return `M${f(bx - tx * 2.5)} ${f(by - ty * 2.5)} Q${f(bx + nx * 7.5 * k + tx)} ${f(by + ny * 7.5 * k + ty)} ${f(bx + nx * 5.5 * k + tx * 7)} ${f(by + ny * 5.5 * k + ty * 7)} L${f(bx + tx * 3)} ${f(by + ty * 3)} Z`; }).join(" ");
-      return { body: `M${top.map(([x, y]) => `${f(x)} ${f(y)}`).join(" L")} L${bot.reverse().map(([x, y]) => `${f(x)} ${f(y)}`).join(" L")} Z`, fins,
-        head: `translate(${f(n0[0])} ${f(n0[1])}) rotate(${f(phi)}) scale(-0.8 ${Math.cos(phi * R) < 0 ? -0.8 : 0.8}) translate(-49 -79)` }; // (si mira cap a l'altre costat, es gira de panxa perquè no quede cap per avall)
+      // el cap (dibuixat mirant a l'esquerra, el coll a (49, 79)): a l'esquerra, girat ψ-180; a la dreta, en espill i girat ψ
+      const head = right ? `translate(${f(n0[0])} ${f(n0[1])}) rotate(${f(psi)}) scale(-0.8 0.8) translate(-49 -79)` : `translate(${f(n0[0])} ${f(n0[1])}) rotate(${f(psi - 180)}) scale(0.8) translate(-49 -79)`;
+      return { body: `M${top.map(([x, y]) => `${f(x)} ${f(y)}`).join(" L")} L${bot.reverse().map(([x, y]) => `${f(x)} ${f(y)}`).join(" L")} Z`, fins, head };
     };
-    const P0 = pose(0, 28);
+    const P0 = pose(0, 195);
     const fangs = (x0, y0, x1, y1, n, dir) => Array.from({ length: n }, (_, k) => { const t = (k + 0.5) / n, x = x0 + (x1 - x0) * t, y = y0 + (y1 - y0) * t, l = (k % 2 ? 3 : 5) * dir;
       return `<path d="M${f(x - 0.8)} ${f(y)} L${f(x + 0.2)} ${f(y + l)} L${f(x + 1)} ${f(y)}" fill="none" stroke="#eef4ff" stroke-width="0.8" stroke-linejoin="round"/>`; }).join("");
     return {
-      svg: `${runeBase(TD_RARITIES.llegendari.color)}<g class="b"><g class="drac"><g transform="translate(120 0) scale(-1 1) translate(58 55) translate(-56 -58)">
+      svg: `${runeBase(TD_RARITIES.llegendari.color)}<g class="b"><g class="drac"><g>
         <path class="dfin" d="${P0.fins}" fill="#0b0c0f" stroke="#7c828e" stroke-width="0.9" stroke-linejoin="round"/>
         <path class="db" d="${P0.body}" fill="#0b0c0f"/><path class="db" d="${P0.body}" fill="none" stroke="#5a606c" stroke-width="3.6" opacity="0.25" stroke-linejoin="round"/>
         <path class="db" d="${P0.body}" fill="none" stroke="#7c828e" stroke-width="1.3" stroke-linejoin="round"/><path class="db" d="${P0.body}" fill="none" stroke="#c8ccd4" stroke-width="0.4" opacity="0.5"/>

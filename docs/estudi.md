@@ -70,11 +70,11 @@ Detalle de la parte de estudio (tower defense gacha). El resumen y las reglas qu
 - **Peix drac negre (07/12) en lugar del Tauró balena** (mismo id `taurobalena`, para no perder partidas): abisal que pega
   a oscuras (`seesDark`, `darkBonus` 1,4). Rol `dragon` (`tdbDragonShot`): rayo instantáneo desde la luz del hilo
   (`.lure`) a la más avanzada de las que están a oscuras y abre la mandíbula. Cada 6,
-  `raigroig`: un rayo largo que atraviesa toda la línea (×2). Dibujo de lado como en la foto de referencia (Idiacanthus): cuerpo
-  larguísimo y fino largo (curva Catmull-Rom por los puntos `W`) en la postura «P3» que eligió el usuario: espiral de dos vueltas con ondas que se cierra alrededor de donde estará la presa; la cabeza (×0,8, girada hacia dentro, arriba a la derecha; dibujo en espejo) deja caer la luz del hilo en el centro. Sin chispas ni núcleo, y ya no gira entero al apuntar. **Vivo**: `TD_ART.taurobalena.pose(tiempo, φ)` rehace el cuerpo (ondas que corren por la espiral) y el cuello/cabeza girados hacia φ; `tdbDracAnim` (08-bucle, 30/s) sigue a la presa que tiene a tiro (o se balancea quieto); el cabeza solo gira dentro de la espiral (φ entre -25° y 55°): ni sale del dibujo ni queda del revés con dos aletitas en la mitad (contorno calculado de Béziers con grosor que se afina), cabeza pequeña con la boca abierta; sin
-  animación de nado. Contorno gris; la cabeza imita la foto (cráneo corto, mandíbula de arriba
-  pegada a la cara, la de abajo fina y en arco, las dos en punta; sin el núcleo de rareza). Única luz: la del hilo de la barbilla (`.barbel`, `.lure`), de donde sale
-  el rayo blanco (`.tdb-redbeam`, nombre heredado). Alcance 420. Fosa Nv1: 46 con luz, 65 a oscuras; td-bot 89 %.
+  `raigroig`: un rayo largo que atraviesa toda la línea (×2). Dibujo (desde cero, pensado para girarse): la cabeza arriba en el centro y el cuerpo largo que baja en una columna ondulada
+  (ondas que corren hacia la cola, que se enrosca abajo) con dos aletitas; contorno gris, la única luz es la del hilo de la
+  barbilla (`.lure`), de donde sale el rayo blanco. `TD_ART.taurobalena.pose(t, ψ)` + `tdbDracAnim` (08-bucle): ψ es el
+  ángulo de pantalla hacia la presa; a la derecha la cabeza se dibuja en espejo (nunca del revés) y no mira del todo arriba
+  ni abajo. Sin chispas ni núcleo.
   El rol `filter` (`tdbFilter`) queda sin criatura. Elemento 2: ombra.
 - **Preview de estructuras**: al elegir criatura en un hueco se ve dónde pondrá lo suyo (Observatori, Boies, Ecoducte;
   el Contrafoc y la Turbina ya lo tenían) — `.tdb-struct-preview` en `tdbPreview`.
