@@ -40,8 +40,12 @@ Detalle de la parte de estudio (tower defense gacha). El resumen y las reglas qu
   Marea negra, los rayos de la Cúpula (`tdb.reefRays`). Los rayos del fondo de la Cúpula son decorado del fondo.
   - **Paso 1 hecho (07/12)**: distracción escondida (`.in-dark`) = silueta negra con vora muy oscura; solo se ven los
     ojos y manchas que brillan (`.eyeglow`, también `spotGlow`). Las que no tienen reciben dos ojitos genéricos al entrar a
-    oscuras (`tdbDarkEyes`, `.dark-eyes`). Barra de vida casi oculta (0,25). Pendiente: 2) tramos oscuros, 3) luz de las
-    criaturas, 4) casos especiales (Apagón, Marea negra, bioluminiscencia).
+    oscuras (`tdbDarkEyes`, `.dark-eyes`). Barra de vida casi oculta (0,25). Pendiente: 3) luz de las criaturas,
+    4) casos especiales (Apagón, Marea negra, bioluminiscencia) y rayos.
+  - **Paso 2 hecho (07/12)**: todo el mapa igual de oscuro (`.tdb-amb-shade`, 0,72, en `#tdb-ambient`: encima del fondo y
+    del camino, debajo de criaturas y distracciones). Sin rayos de la Cúpula (ni en el fondo); su lógica sigue.
+  - **Regla de Marc para la luz**: todo lo que ilumina, a intensidad máxima dentro de su zona, y donde se solapan dos luces
+    NO hay más luz (unión, no suma).
 - **Bosquet de kelp (Tala de kelp y Bosc submarí)**: la zona `kelpnet` son tallos que crecen del suelo (`kelpStalk`,
   `kelpPatch`); no se escala nunca (no sale de su círculo): con `--kg` el tallo se alarga hacia arriba (stroke-dashoffset)
   y le salen hojas por niveles (`.kp-leaf`, `--at`); los de detrás van en `#tdb-lines` y los de delante en `#tdb-over` (`S.front`, `z.front`): las

@@ -34,7 +34,9 @@ function tdbAmbientDraw(amb) {
   let seed = seed0; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   const snow = Array.from({ length: 46 }, (_, i) => { const x = X + rnd() * W, y = Y + rnd() * H, r = 1 + rnd() * 2.2, d = 14 + rnd() * 16;
     return `<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${r.toFixed(1)}" style="animation-duration:${d.toFixed(1)}s;animation-delay:-${(rnd() * d).toFixed(1)}s"/>`; }).join("");
-  amb.innerHTML = `<g class="tdb-snow">${snow}</g>`;
+  // Pas 2 (07/12): de moment, tot el mapa igual de fosc (fons i camí; les criatures i les distraccions per damunt).
+  // Després, la llum hi obrirà forats: intensitat màxima dins, i on se'n solapen dues no hi ha més llum.
+  amb.innerHTML = `<rect class="tdb-amb-shade" x="-4000" y="-4000" width="10000" height="10000"/><g class="tdb-snow">${snow}</g>`;
 }
 const tdbSeesDark = t => !!t && !!TD_DEFENDERS[t.id]?.seesDark; // (el Catxalot amb el sonar, el Leviatan d'ombra)
 const tdbCanHit = (e, t) => tdbVisible(e) || (tdbSeesDark(t) && e.dark && tdbSeeable(e));

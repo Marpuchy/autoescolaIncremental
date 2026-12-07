@@ -182,7 +182,7 @@ function tdbReefBackground(world) {
   // un banc de peixos que travessa el fons
   const fish = `<g class="tdb-school">${Array.from({ length: 14 }, (_, i) => { const x = (i % 5) * 34 + rnd() * 14, y = Math.floor(i / 5) * 26 + rnd() * 10;
     return `<path transform="translate(${f(x)} ${f(y)})" d="M8 0 Q20 -8 32 0 Q20 8 8 0 Z M8 0 l-8 -6 v12 Z" fill="#9ff0e0" opacity="0.45"/>`; }).join("")}</g>`;
-  const rays = TD_REEF_RAYS.map((x, i) => tdbRayPath(x, 0, "#e8ffd8", 0.06, ` class="tdb-ray" style="animation-delay:${-i * 2}s"`)).join("");
+  const rays = ""; // (07/12: els raigs de llum, trets de moment: es tornaran a fer amb la llum nova)
   const bubbles = Array.from({ length: 22 }, () => `<circle class="tdb-bubble" style="animation-delay:${(-rnd() * 9).toFixed(1)}s; animation-duration:${(7 + rnd() * 6).toFixed(1)}s" cx="${f(-300 + rnd() * 2200)}" cy="${f(700 + rnd() * 500)}" r="${(2 + rnd() * 4).toFixed(1)}" fill="none" stroke="#e6fff4" stroke-width="1.4" opacity="0.5"/>`).join("");
   const [cx, cy] = world.crystal;
   return `<rect x="-1600" y="-900" width="4800" height="2700" fill="#05181a"/>

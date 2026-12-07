@@ -606,9 +606,7 @@ body.tdb-away .tdb-zone.kelpnet .kp { animation-play-state: paused; }
 @keyframes ink-splat { from { transform: scale(0.2); } 30% { transform: scale(1.1); } to { opacity: 0; } }
 /* L'Abisme fosc: penombra de tot el mapa (amb les clarianes de les llums), vora més fosca i neu marina */
 #tdb-ambient { pointer-events: none; }
-.tdb-amb-shade { fill: #01040a; opacity: 0.66; transition: opacity 0.8s; } /* (més fosc: les llums de colors es noten) */
-#tdb-ambient.all .tdb-amb-shade { opacity: 0.78; }
-#tdb-svg.blackout .tdb-amb-shade { opacity: 0.84; }
+.tdb-amb-shade { fill: #01040a; opacity: 0.72; } /* pas 2 (07/12): tot el mapa igual de fosc */
 .tdb-amb-vign { pointer-events: none; }
 .tdb-snow circle { fill: #d8ecff; opacity: 0.32; animation: tdb-snow linear infinite; }
 @keyframes tdb-snow { 0% { transform: translate(0, -60px); opacity: 0; } 15% { opacity: 0.35; } 85% { opacity: 0.3; } 100% { transform: translate(18px, 120px); opacity: 0; } }
