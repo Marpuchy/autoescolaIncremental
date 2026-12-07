@@ -62,7 +62,9 @@ Detalle de la parte de estudio (tower defense gacha). El resumen y las reglas qu
 - **ROV, tercera vuelta (07/12)**: más lento (95) y sin el cable fuera de la jaula (`.go .rov-tether`). Ataca con la luz:
   cada 1/rate s un destello del foco (`tdbRovFlash`) golpea a todas las de su cono (×`patrol.hit`). La pinza solo para el
   especial: cada 6 destellos estira el brazo, agarra a la más próxima del cono y la arrastra 200 hacia atrás poco a poco
-  (`w.grip.pulled`), luego parada 1 s y golpe ×2,2 (`tdbGrab`). td-bot 96 %.
+  (`w.grip.pulled`), luego parada 1 s y golpe ×2,2 (`tdbGrab`). **Revisado**: golpeaba a todas las del cono (×1,9) y en
+  la Fosa hacía 118 de DPS medio a Nv1 (la Barrera 94, la Gamba 79, el Santuari 51). Ahora solo a las 3 más cercanas y ×1:
+  61 (y 46 a oscuras, donde las demás sin luz no pegan). Medido con todos los huecos de la Fosa (td-bot solo prueba uno).
 - **Banc de tonyines (07/12)**: las pequeñas ya no giran como una sola imagen: cada una con su órbita, velocidad y
   coleteo (`animateMotion` con `rotate="auto"`, `.tf`). Alcance 320 → 230 (td-bot 99 %).
 - **Preview de estructuras**: al elegir criatura en un hueco se ve dónde pondrá lo suyo (Observatori, Boies, Ecoducte;

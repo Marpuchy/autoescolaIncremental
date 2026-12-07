@@ -576,7 +576,8 @@ function tdbRovPatrol(t, dt) {
     // l'esclat del focus: pega a totes les del con
     if ((w.hitT -= dt) <= 0 && lit.length) {
       w.hitT = 1 / t.stats.rate;
-      for (const o of lit) tdbDamage(o, t.stats.dmg * R.hit, t);
+      // (07/12) com a molt `patrol.max`, les més pròximes al focus (abans, totes les del con: pegava massa)
+      for (const o of [...lit].sort((a, b) => tdbDistTo(a, w.x, w.y) - tdbDistTo(b, w.x, w.y)).slice(0, R.max)) tdbDamage(o, t.stats.dmg * R.hit, t);
       tdbRovFlash(t, cone); t.shots++;
       if (S && t.shots % S.every === 0) w.wantGrab = true;
     }
