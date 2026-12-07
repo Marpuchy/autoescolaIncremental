@@ -176,43 +176,45 @@ Object.assign(TD_ART, {
     // una corba suau (Catmull-Rom) que passa per estos punts, del coll a la punta de la cua
     // (07/12, la «P3» que va triar l'usuari: el cos fa una espiral de dues voltes, amb ones, que es tanca al voltant d'on
     // estarà la presa; el cap, a dalt a l'esquerra, es gira cap a dins i hi deixa caure la llum del fil)
-    // (07/12) viu i pensat per a girar-se a banda i banda: el cap dalt al mig i el cos que baixa en una columna ondulada
-    // (ones que corren cap a la cua, que s'enrosca a baix). pose(temps, ψ): ψ és l'angle de pantalla cap on mira el cap;
-    // si mira cap a la dreta, el cap es dibuixa girat en espill (mai cap per avall). El coll (tres punts) va del cap del
-    // cos cap a ψ. tdbDracAnim (08-bucle) ho crida a cada fotograma
+    // (07/12) com la làmina de referència: el cap a l'esquerra amb la boca oberta i el fil de la barbeta, el cos llarg i
+    // recte cap a la dreta, que al final es corba cap avall i torna cap a l'esquerra per baix fins a la cua; a la part de
+    // darrere, l'aleta dorsal i l'anal de radis llargs (espines a banda i banda), una aleta pectoral prima i fotòfors al
+    // ventre. pose(temps, ψ): una ona suau recorre el cos; ψ (angle de pantalla) és cap on mira el cap, sempre cap a
+    // l'esquerra (entre 130° i 230°: no es gira cap a la dreta, on té el cos). tdbDracAnim (08-bucle) ho crida
     const f = v => v.toFixed(1), R = Math.PI / 180;
     const cr = (a, b, c, d, t) => [0, 1].map(k => 0.5 * (2 * b[k] + (c[k] - a[k]) * t + (2 * a[k] - 5 * b[k] + 4 * c[k] - d[k]) * t * t + (3 * b[k] - a[k] - 3 * c[k] + d[k]) * t ** 3));
+    const B = [[46.0, 38], [60.4, 37], [74.8, 38], [89.2, 39], [100.9, 41], [110.8, 48], [115.3, 60], [112.6, 71], [103.6, 78], [89.2, 82], [73.0, 84], [56.8, 86], [42.4, 87], [31.6, 88]];
     const pose = (time, psi) => {
-      psi = ((psi % 360) + 360) % 360; const right = Math.cos(psi * R) >= 0;
-      psi = right ? (psi > 180 ? Math.max(psi, 300) : Math.min(psi, 60)) : Math.max(120, Math.min(240, psi)); // (ni cap amunt ni cap avall del tot)
-      // el cos s'enrotlla tot al llarg: una corba de bucles (trocoide) que baixa fent voltes; les voltes corren amb el temps
-      const col = Array.from({ length: 64 }, (_, i) => { const t = i / 63 * 15, ph = t - time * 1.6, r = 11 + 4 * (i / 63);
-        return [60 + r * Math.cos(ph) - r * Math.cos(-time * 1.6), 46 + 3 * t + 7.5 * Math.sin(ph) - 7.5 * Math.sin(-time * 1.6)]; });
-      const e = col.at(-1), tail = [[e[0] + 8, e[1] + 4], [e[0] + 16, e[1] - 1], [e[0] + 13, e[1] - 8], [e[0] + 7, e[1] - 6]]; // (la cua s'enrosca)
-      const A = col[0], u = d => [Math.cos(d * R), Math.sin(d * R)], mid = right ? (psi > 180 ? psi - 360 : psi) : psi, th1 = (-90 + mid) / 2;
-      const n2 = [A[0] + u(-90)[0] * 7, A[1] + u(-90)[1] * 7], n1 = [n2[0] + u(th1)[0] * 7, n2[1] + u(th1)[1] * 7], n0 = [n1[0] + u(psi)[0] * 3, n1[1] + u(psi)[1] * 3];
-      const W = [n0, n1, n2, ...col, ...tail], pts = [];
+      psi = Math.max(130, Math.min(230, ((psi % 360) + 360) % 360));
+      const W = B.map(([x, y], i) => { const k = i / (B.length - 1), w = Math.sin(i * 0.9 - time * 2) * 1.6 * k; return [x + w * 0.4, y + w]; });
+      const n0 = [W[0][0] + Math.cos(psi * R) * 2, W[0][1] + Math.sin(psi * R) * 2], pts = [];
       for (let k = 0; k < W.length - 1; k++) { const a = W[Math.max(0, k - 1)], b = W[k], c = W[k + 1], d = W[Math.min(W.length - 1, k + 2)];
-        const n = Math.max(1, Math.round(Math.hypot(c[0] - b[0], c[1] - b[1]) / 2.5)); for (let m = 0; m < n; m++) pts.push(cr(a, b, c, d, m / n)); }
+        const n = Math.max(2, Math.round(Math.hypot(c[0] - b[0], c[1] - b[1]) / 2.5)); for (let m = 0; m < n; m++) pts.push(cr(a, b, c, d, m / n)); }
       pts.push(W.at(-1));
-      const top = [], bot = [];
-      pts.forEach((p, i) => { const q = pts[Math.min(pts.length - 1, i + 1)], o = pts[Math.max(0, i - 1)], dx = q[0] - o[0], dy = q[1] - o[1], L = Math.hypot(dx, dy) || 1;
-        const h = 4.2 * (1 - i / pts.length) ** 0.6 + 0.3; top.push([p[0] - dy / L * h, p[1] + dx / L * h]); bot.push([p[0] + dy / L * h, p[1] - dx / L * h]); });
-      const fi = Math.round(pts.length * 0.4), fp = pts[fi], fq = pts[fi + 1], fL = Math.hypot(fq[0] - fp[0], fq[1] - fp[1]) || 1, tx = (fq[0] - fp[0]) / fL, ty = (fq[1] - fp[1]) / fL, nx = -ty, ny = tx, fh = 4.2 * (1 - fi / pts.length) ** 0.6 + 0.3;
-      const fins = [1, -1].map(k => { const bx = fp[0] + nx * fh * k, by = fp[1] + ny * fh * k;
-        return `M${f(bx - tx * 2.5)} ${f(by - ty * 2.5)} Q${f(bx + nx * 7.5 * k + tx)} ${f(by + ny * 7.5 * k + ty)} ${f(bx + nx * 5.5 * k + tx * 7)} ${f(by + ny * 5.5 * k + ty * 7)} L${f(bx + tx * 3)} ${f(by + ty * 3)} Z`; }).join(" ");
-      // el cap (dibuixat mirant a l'esquerra, el coll a (49, 79)): a l'esquerra, girat ψ-180; a la dreta, en espill i girat ψ
-      const head = right ? `translate(${f(n0[0])} ${f(n0[1])}) rotate(${f(psi)}) scale(-0.8 0.8) translate(-49 -79)` : `translate(${f(n0[0])} ${f(n0[1])}) rotate(${f(psi - 180)}) scale(0.8) translate(-49 -79)`;
-      return { body: `M${top.map(([x, y]) => `${f(x)} ${f(y)}`).join(" L")} L${bot.reverse().map(([x, y]) => `${f(x)} ${f(y)}`).join(" L")} Z`, fins, head };
+      const N = pts.length, top = [], bot = [], nrm = [], hh = [];
+      pts.forEach((p, i) => { const q = pts[Math.min(N - 1, i + 1)], o = pts[Math.max(0, i - 1)], dx = q[0] - o[0], dy = q[1] - o[1], L = Math.hypot(dx, dy) || 1;
+        const h = 1 + 3.8 * (1 - i / N) ** 0.8; nrm.push([-dy / L, dx / L]); hh.push(h); top.push([p[0] - dy / L * h, p[1] + dx / L * h]); bot.push([p[0] + dy / L * h, p[1] - dx / L * h]); });
+      // les aletes: radis a banda i banda a la part de darrere, l'aleta pectoral (un radi llarg) i la cua en forquilla
+      let fins = "";
+      for (let i = Math.round(N * 0.5); i < N - 3; i += 2) { const [x, y] = pts[i], [nx, ny] = nrm[i], h = hh[i], l = 3.2 + 1.6 * Math.sin(i * 0.7);
+        const tx = pts[i + 1][0] - x, ty = pts[i + 1][1] - y, tl = Math.hypot(tx, ty) || 1, bk = [-tx / tl * 1.4, -ty / tl * 1.4];
+        for (const s2 of [1, -1]) fins += `M${f(x + nx * h * s2)} ${f(y + ny * h * s2)} l${f(nx * l * s2 + bk[0])} ${f(ny * l * s2 + bk[1])} `; }
+      { const i = Math.round(N * 0.3), [x, y] = pts[i], [nx, ny] = nrm[i], h = hh[i]; fins += `M${f(x - nx * h)} ${f(y - ny * h)} l6 6 l1.5 -0.5 Z `; }
+      { const e = pts[N - 1], o = pts[N - 3], dx = e[0] - o[0], dy = e[1] - o[1], L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L;
+        fins += `M${f(e[0])} ${f(e[1])} L${f(e[0] + ux * 7 - uy * 3.5)} ${f(e[1] + uy * 7 + ux * 3.5)} L${f(e[0] + ux * 4)} ${f(e[1] + uy * 4)} L${f(e[0] + ux * 7 + uy * 3.5)} ${f(e[1] + uy * 7 - ux * 3.5)} Z`; }
+      const dots = pts.filter((_, i) => i > 1 && i < N * 0.55 && i % 2 === 0).map(([x, y], k) => { const i = 2 + k * 2, [nx, ny] = nrm[i]; return `M${f(x - nx * hh[i] * 0.55)} ${f(y - ny * hh[i] * 0.55)} h0.01`; }).join(" ");
+      const head = `translate(${f(n0[0])} ${f(n0[1])}) rotate(${f(psi - 180)}) scale(0.74) translate(-49 -79)`;
+      return { body: `M${top.map(([x, y]) => `${f(x)} ${f(y)}`).join(" L")} L${bot.reverse().map(([x, y]) => `${f(x)} ${f(y)}`).join(" L")} Z`, fins, dots, head };
     };
-    const P0 = pose(0, 195);
+    const P0 = pose(0, 186);
     const fangs = (x0, y0, x1, y1, n, dir) => Array.from({ length: n }, (_, k) => { const t = (k + 0.5) / n, x = x0 + (x1 - x0) * t, y = y0 + (y1 - y0) * t, l = (k % 2 ? 3 : 5) * dir;
       return `<path d="M${f(x - 0.8)} ${f(y)} L${f(x + 0.2)} ${f(y + l)} L${f(x + 1)} ${f(y)}" fill="none" stroke="#eef4ff" stroke-width="0.8" stroke-linejoin="round"/>`; }).join("");
     return {
       svg: `${runeBase(TD_RARITIES.llegendari.color)}<g class="b"><g class="drac"><g>
-        <path class="dfin" d="${P0.fins}" fill="#0b0c0f" stroke="#7c828e" stroke-width="0.9" stroke-linejoin="round"/>
+        <path class="dfin" d="${P0.fins}" fill="#0b0c0f" stroke="#8a909c" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round"/>
         <path class="db" d="${P0.body}" fill="#0b0c0f"/><path class="db" d="${P0.body}" fill="none" stroke="#5a606c" stroke-width="3.6" opacity="0.25" stroke-linejoin="round"/>
         <path class="db" d="${P0.body}" fill="none" stroke="#7c828e" stroke-width="1.3" stroke-linejoin="round"/><path class="db" d="${P0.body}" fill="none" stroke="#c8ccd4" stroke-width="0.4" opacity="0.5"/>
+        <path class="ddots" d="${P0.dots}" stroke="#bff8ff" stroke-width="1.1" stroke-linecap="round" opacity="0.85"/>
         <g class="dhead" transform="${P0.head}"><!-- el cap com el de la foto: crani rodó i curt, la mandíbula de dalt arran de la cara i la de baix gran i redona, penjant -->
         <path d="M18 80 L40 81.5 L37.5 85 C33 94 24 99.5 15 100 Z" fill="#2a0810" opacity="0.9"/>
         ${neoOrganic(`<path d="M49 74 C45 69 37 67 30 69 C25 71 20 75 15 79.5 C19 80 21 80.2 23 80.4 L40 81.5 L49 85 Z" fill="#0c0d10" stroke="#7c828e" stroke-width="1.6"/>`, "#7c828e")}

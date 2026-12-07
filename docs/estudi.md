@@ -70,11 +70,11 @@ Detalle de la parte de estudio (tower defense gacha). El resumen y las reglas qu
 - **Peix drac negre (07/12) en lugar del Tauró balena** (mismo id `taurobalena`, para no perder partidas): abisal que pega
   a oscuras (`seesDark`, `darkBonus` 1,4). Rol `dragon` (`tdbDragonShot`): rayo instantáneo desde la luz del hilo
   (`.lure`) a la más avanzada de las que están a oscuras y abre la mandíbula. Cada 6,
-  `raigroig`: un rayo largo que atraviesa toda la línea (×2). Dibujo (desde cero, pensado para girarse): la cabeza arriba en el centro y el cuerpo largo que baja enrollándose en bucles
-  (trocoide; las vueltas corren con el tiempo) y la cola enroscada abajo; ojo pequeño y rasgado con ceja con dos aletitas; contorno gris, la única luz es la del hilo de la
-  barbilla (`.lure`), de donde sale el rayo blanco. `TD_ART.taurobalena.pose(t, ψ)` + `tdbDracAnim` (08-bucle): ψ es el
-  ángulo de pantalla hacia la presa; a la derecha la cabeza se dibuja en espejo (nunca del revés) y no mira del todo arriba
-  ni abajo. Sin chispas ni núcleo.
+  `raigroig`: un rayo largo que atraviesa toda la línea (×2). Dibujo como la lámina de referencia (Idiacanthus): cabeza a la izquierda con la boca abierta y el hilo de la
+  barbilla, cuerpo largo y recto hacia la derecha que se curva hacia abajo y vuelve por debajo hasta la cola en horquilla;
+  aletas de radios (dorsal y anal) en la parte de atrás, una pectoral fina y fotóforos en el vientre (`.ddots`). Una onda
+  suave recorre el cuerpo; la cabeza solo mira a la izquierda (ψ entre 130° y 230°). Contorno gris, la única luz es la del
+  hilo (`.lure`). `TD_ART.taurobalena.pose(t, ψ)` + `tdbDracAnim`. Sin chispas ni núcleo.
   El rol `filter` (`tdbFilter`) queda sin criatura. Elemento 2: ombra.
 - **Preview de estructuras**: al elegir criatura en un hueco se ve dónde pondrá lo suyo (Observatori, Boies, Ecoducte;
   el Contrafoc y la Turbina ya lo tenían) — `.tdb-struct-preview` en `tdbPreview`.
