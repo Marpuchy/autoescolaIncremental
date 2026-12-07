@@ -646,7 +646,7 @@ function tdbRender() {
       if (TD_DEFENDERS[t.id].patrol) tdbRovArm(t);
     }
     if (TD_ART[t.id]?.pose) tdbDracAnim(t);
-    if (t.cl) tdbCleanerDraw(t);
+    if (t.cls) tdbCleanerDraw(t);
     t.svg?.classList.toggle("tdb-clean-on", t.cleanUntil > tdb.time); // (a tope per l'Estació de neteja)
     if (t.cleanUntil > tdb.time && performance.now() - (t.cleanFxAt || 0) > 700) { t.cleanFxAt = performance.now(); // (i una bombolleta de tant en tant)
       const [bx, by] = tdbS(...tdbTPos(t)), g = el("circle", { class: "tdb-cleanbub", cx: (bx + (Math.random() - 0.5) * 36).toFixed(0), cy: (by + 14).toFixed(0), r: (2 + Math.random() * 2).toFixed(1) }, $("tdb-fx"));

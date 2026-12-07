@@ -78,7 +78,7 @@ Detalle de la parte de estudio (tower defense gacha). El resumen y las reglas qu
   hilo (`.lure`). `TD_ART.taurobalena.pose(t, ψ)` + `tdbDracAnim`. Sin chispas ni núcleo.
   El rol `filter` (`tdbFilter`) queda sin criatura. Elemento 2: ombra.
 - **Estació de neteja (08/12) en lugar del Corredor biològic** (mismo id `corredor`): buffer, no ataca (rol `cleaner`,
-  `tdbCleaner` en 06-rols). El pez limpiador va por turnos a la criatura de su alcance (480) que hace más que no limpia
+  `tdbCleaner` en 06-rols). El pez limpiador y la gamba (más lenta; cada uno a una distinta, `t.cls`, `tdbCleanerOne`) van por turnos a la criatura de su alcance (480) que hace más que no limpia
   (no a las que no atacan, `TD_CLEAN_NO`), limpia 0,6 s y la deja a tope 5 s: +50 % de daño (`tdbAuraMult`) y +50 % de
   cadencia (`t.cd` en el bucle), con un brillo flojito (`.tdb-clean-on`) y burbujitas que salen de debajo y suben (`.tdb-cleanbub`). Vuelve a la roca y descansa 0,8 s. Cada 6 limpiezas,
   `netejatotal`: todas las de su alcance a tope 3 s. Dibujo: roca con anémona, gamba limpiadora (rayas rojas y blancas,

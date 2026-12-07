@@ -49,7 +49,7 @@ function tdbWindSpot(t) {
   return best;
 }
 function tdbWindPreview(t) {
-  t.windEl?.remove(); t.windEl = null; t.armEl?.remove(); t.armEl = null; t.clEl?.remove(); t.clEl = null; t.cl = null;
+  t.windEl?.remove(); t.windEl = null; t.armEl?.remove(); t.armEl = null; for (const g of Object.values(t.clEls || {})) g.remove(); t.clEls = null; t.cls = null;
   const W = tdbWindSpot(t); if (!W) return;
   const L = TD_DEFENDERS[t.id].tidal.len, pts = [];
   for (let d = W.d; d >= Math.max(0, W.d - L); d -= 15) pts.push(tdbS(...W.P.at(d)).map(v => v.toFixed(1)).join(","));
@@ -61,7 +61,7 @@ function tdbWindPreview(t) {
     <path transform="translate(${ax.toFixed(1)} ${ay.toFixed(1)}) rotate(${ang.toFixed(0)})" d="M-14 -11 L4 0 L-14 11" fill="none" stroke="#dff6ff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`;
 }
 function tdbClearMarine(t) {
-  t.windEl?.remove(); t.windEl = null; t.armEl?.remove(); t.armEl = null; t.clEl?.remove(); t.clEl = null; t.cl = null;
+  t.windEl?.remove(); t.windEl = null; t.armEl?.remove(); t.armEl = null; for (const g of Object.values(t.clEls || {})) g.remove(); t.clEls = null; t.cls = null;
   if (t.zone) { t.zone.life = 0; t.zone.el.remove(); t.zone = null; }
   t.tape?.el?.remove(); t.tape = null;
   t.obs?.el?.remove(); t.obs = null;
@@ -624,20 +624,26 @@ function tdbGrab(t, s, target) {
 // hi ha ningú. Cada special.every netejades, la neteja total (totes alhora). El peix es dibuixa a tdbCleanerDraw.
 const TD_CLEAN_NO = ["cleaner", "capacitor", "bridge", "reserve", "line"];
 function tdbCleaner(t, dt) {
-  const D = TD_DEFENDERS[t.id], C = D.clean, home = tdb.world.slots[t.slot], ab = Math.min(1.5, t.stats.ability);
-  const c = t.cl ||= { x: home[0], y: home[1] - 30, mode: "home", work: 0, o: null };
-  const sp = C.speed * Math.min(1.4, ab), go = (tx, ty) => { const dx = tx - c.x, dy = ty - c.y, L = Math.hypot(dx, dy), k = Math.min(1, sp * dt / (L || 1)); c.x += dx * k; c.y += dy * k; c.face = dx < -1 ? -1 : dx > 1 ? 1 : c.face; return L <= sp * dt + 0.5; };
+  // (08/12) dos netejadors: el peix i la gamba (més lenta), cadascun amb el seu estat; no van mai a la mateixa criatura
+  const home = tdb.world.slots[t.slot];
+  t.cls ||= [{ kind: "fish", x: home[0], y: home[1] - 30, mode: "home", work: 0, o: null, k: 1 }, { kind: "shrimp", x: home[0] - 14, y: home[1] - 40, mode: "home", work: 0, o: null, k: 0.7, rest: 0.6 }];
+  for (const c of t.cls) tdbCleanerOne(t, c, dt);
+}
+function tdbCleanerOne(t, c, dt) {
+  const D = TD_DEFENDERS[t.id], C = D.clean, home = tdb.world.slots[t.slot], ab = Math.min(1.5, t.stats.ability), hx = home[0] - (c.kind === "shrimp" ? 14 : 0), hy = home[1] - (c.kind === "shrimp" ? 40 : 30);
+  const sp = C.speed * c.k * Math.min(1.4, ab), go = (tx, ty) => { const dx = tx - c.x, dy = ty - c.y, L = Math.hypot(dx, dy), k = Math.min(1, sp * dt / (L || 1)); c.x += dx * k; c.y += dy * k; c.face = dx < -1 ? -1 : dx > 1 ? 1 : c.face; return L <= sp * dt + 0.5; };
   const busy = tdb.waveRunning || tdb.demo;
-  if (c.mode === "back") { if (go(home[0], home[1] - 30)) { c.mode = "home"; c.rest = 0.8; } return; } // (torna a la roca i descansa un moment)
+  if (c.mode === "back") { if (go(hx, hy)) { c.mode = "home"; c.rest = 0.8; } return; } // (torna a la roca i descansa un moment)
   if (c.mode === "home") {
-    go(home[0], home[1] - 30);
+    go(hx, hy);
     if (!busy || (c.rest = (c.rest || 0) - dt) > 0) return;
-    const cand = Object.values(tdb.towers).filter(o => o !== t && !TD_CLEAN_NO.includes(TD_DEFENDERS[o.id].role) && (o.cleanUntil || 0) < tdb.time + 1 && Math.hypot(...tdbTPos(o).map((v, k) => v - home[k])) <= t.stats.range);
+    const taken = t.cls.filter(o => o !== c && o.mode !== "home" && o.mode !== "back").map(o => o.o);
+    const cand = Object.values(tdb.towers).filter(o => o !== t && !taken.includes(o) && !TD_CLEAN_NO.includes(TD_DEFENDERS[o.id].role) && (o.cleanUntil || 0) < tdb.time + 1 && Math.hypot(...tdbTPos(o).map((v, k) => v - home[k])) <= t.stats.range);
     if (!cand.length) return;
     cand.sort((a, b) => (a.cleanAt || 0) - (b.cleanAt || 0)); c.o = cand[0]; c.mode = "go";
   }
   if (c.mode === "go") { if (!tdb.towers[c.o.slot] || tdb.towers[c.o.slot] !== c.o) { c.mode = "back"; return; }
-    const [ox, oy] = tdbTPos(c.o); if (go(ox - 18 * (c.face || 1), oy - 34)) { c.mode = "work"; c.work = C.work; } }
+    const [ox, oy] = tdbTPos(c.o); if (go(ox + (c.kind === "shrimp" ? 16 : -18) * (c.face || 1), oy - (c.kind === "shrimp" ? 14 : 34))) { c.mode = "work"; c.work = C.work; } }
   if (c.mode === "work") {
     if ((c.work -= dt) > 0) return;
     const o = c.o; o.cleanAt = tdb.time; o.cleanUntil = tdb.time + C.dur * ab; o.cleanBy = t;
@@ -647,12 +653,19 @@ function tdbCleaner(t, dt) {
     c.mode = "back";
   }
 }
-// el peix netejador (allargat, blau amb la ratlla negra) i la marca de les criatures a tope
+// el peix netejador (allargat, blau amb la ratlla negra) i la gamba (ratlles roges i blanques, antenes llargues), quan són fora
+const TD_CLEANER_SVG = {
+  fish: `<path d="M-11 0 C-6 -5 6 -5 11 0 C6 5 -6 5 -11 0 Z" fill="#7fc8ff" stroke="#0a1626" stroke-width="1"/><path d="M-9 0 H10" stroke="#0a1626" stroke-width="2.2" stroke-linecap="round"/><path d="M-11 0 L-16 -4 L-15 0 L-16 4 Z" fill="#7fc8ff" stroke="#0a1626" stroke-width="0.8"/><circle cx="7" cy="-1.2" r="1" fill="#0a1626"/>`,
+  shrimp: `<path d="M-10 1 C-7 -4 3 -6 9 -1 C10 1 10 2 8 3 C1 6 -7 6 -10 1 Z" fill="#ff5a4a" stroke="#ffd0c8" stroke-width="0.8"/>${[-6, -2, 2, 5].map(x => `<path d="M${x} -3.5 C${x + 1} 0 ${x + 1} 3 ${x} 5" stroke="#fff4f0" stroke-width="1.2" fill="none"/>`).join("")}<path d="M-10 1 L-14 -2 L-13 2 L-15 5 Z" fill="#ff5a4a"/><path d="M9 -1 C16 -9 20 -17 19 -27 M8 0 C17 -5 24 -11 27 -21" stroke="#fff" stroke-width="0.7" fill="none"/><circle cx="6.5" cy="-2" r="0.9" fill="#0a1220"/>`,
+};
 function tdbCleanerDraw(t) {
-  const c = t.cl; if (!c) return;
-  if (!t.clEl?.isConnected) { t.clEl = el("g", { class: "tdb-cleanfish" }, $("tdb-fx"));
-    t.clEl.innerHTML = `<g class="cf"><path d="M-11 0 C-6 -5 6 -5 11 0 C6 5 -6 5 -11 0 Z" fill="#7fc8ff" stroke="#0a1626" stroke-width="1"/><path d="M-9 0 H10" stroke="#0a1626" stroke-width="2.2" stroke-linecap="round"/><path d="M-11 0 L-16 -4 L-15 0 L-16 4 Z" fill="#7fc8ff" stroke="#0a1626" stroke-width="0.8"/><circle cx="7" cy="-1.2" r="1" fill="#0a1626"/></g>`; }
-  const [sx, sy] = tdbS(c.x, c.y), wig = c.mode === "work" ? Math.sin(tdb.time * 30) * 4 : 0;
-  t.clEl.setAttribute("transform", `translate(${(sx + wig).toFixed(1)} ${sy.toFixed(1)}) scale(${(c.face || 1) * 1.3} 1.3)`);
-  t.svg?.classList.toggle("out", c.mode !== "home");
+  if (!t.cls) return;
+  t.clEls ||= {};
+  for (const c of t.cls) {
+    let g = t.clEls[c.kind]; if (!g?.isConnected) { g = t.clEls[c.kind] = el("g", { class: "tdb-cleanfish" }, $("tdb-fx")); g.innerHTML = TD_CLEANER_SVG[c.kind]; }
+    const [sx, sy] = tdbS(c.x, c.y), wig = c.mode === "work" ? Math.sin(tdb.time * (c.kind === "shrimp" ? 18 : 30)) * (c.kind === "shrimp" ? 2 : 4) : 0;
+    g.style.display = c.mode === "home" ? "none" : ""; // (a casa es veu al dibuix de la roca)
+    g.setAttribute("transform", `translate(${(sx + wig).toFixed(1)} ${sy.toFixed(1)}) scale(${(c.face || 1) * 1.3} 1.3)`);
+    t.svg?.classList.toggle(c.kind === "fish" ? "out" : "out2", c.mode !== "home");
+  }
 }

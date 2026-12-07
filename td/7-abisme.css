@@ -764,6 +764,8 @@ body.tdb-away .tdb-zone.kelpnet .kp { animation-play-state: paused; }
 @keyframes cl-ant { to { transform: rotate(-7deg); } }
 .tdc-corredor .wrasse { transition: opacity 0.2s; }
 .tdc-corredor.out .wrasse { opacity: 0; }
+.tdc-corredor .shrimp { transition: opacity 0.2s; }
+.tdc-corredor.out2 .shrimp { opacity: 0; }
 .tdb-cleanfish { pointer-events: none; }
 .tdb-clean-on { filter: drop-shadow(0 0 2px rgba(127, 240, 255, 0.5)); } /* (brill fluixet; l'efecte són les bombolletes) */
 @media (prefers-reduced-motion: reduce) { .tdc-corredor .tent, .tdc-corredor .ant { animation: none; } }
