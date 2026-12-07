@@ -745,7 +745,7 @@ body.tdb-away .tdb-zone.kelpnet .kp { animation-play-state: paused; }
 .tdc-taurobalena .b { animation: drac-swim 3.4s ease-in-out infinite alternate; }
 @keyframes drac-swim { to { translate: 0 -3px; } }
 @keyframes drac-red { to { opacity: 0.55; } }
-.tdc-taurobalena .barbel { transform-box: view-box; transform-origin: 42px 46px; animation: drac-barbel 2.6s ease-in-out infinite alternate; }
+.tdc-taurobalena .barbel { transform-box: view-box; transform-origin: 56px 50px; animation: drac-barbel 2.6s ease-in-out infinite alternate; }
 @keyframes drac-barbel { to { transform: rotate(-6deg); } }
 .tdc-taurobalena .lure { animation: drac-red 1.3s ease-in-out infinite alternate; }
 .tdc-taurobalena .jaw { transform-box: fill-box; transform-origin: 95% 5%; }
