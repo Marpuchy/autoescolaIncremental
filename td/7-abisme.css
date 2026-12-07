@@ -380,9 +380,11 @@
 .tdb-dark-soft { fill: none; stroke: #000; stroke-linecap: butt; stroke-linejoin: round; } /* tres traços suaus: la vora s'esvaïx */
 @keyframes tdb-mist { to { stroke-dashoffset: -280; } }
 /* Pas 1 (07/12): amagada a fosques = silueta negra amb una vora molt fosca; només brillen els ulls i les taques (.eyeglow) */
+/* (07/12) els ulls a fosques, només els caps; les normals, silueta sola */
 .tdb-enemy.in-dark > svg :not(.eyeglow):not(.eyeglow *) { fill: #03060a !important; stroke: #1b2733 !important; }
+.tdb-enemy.in-dark:not(.boss) .eyeglow { display: none; }
 .tdb-enemy .dark-eyes { display: none; }
-.tdb-enemy.in-dark .dark-eyes { display: inline; }
+.tdb-enemy.in-dark.boss .dark-eyes { display: inline; }
 .tdb-enemy.in-dark .tdb-hp { opacity: 0.25; } /* (la barra de vida, quasi amagada: no la pots atacar) */
 .tdb-enemy { transition: opacity 0.35s; }
 @media (prefers-reduced-motion: reduce) { .tdb-dark-mist { animation: none; } }

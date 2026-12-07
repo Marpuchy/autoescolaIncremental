@@ -106,11 +106,11 @@ function tdbDarkUpdate(dt) {
     if (dark !== !!e.dark) { e.dark = dark; e.el?.classList.toggle("in-dark", dark); if (dark) tdbDarkEyes(e); }
   }
 }
-// Pas 1 de la foscor nova (07/12): una distracció amagada a fosques es torna una silueta negra i només se li veuen els
-// ulls i les taques que brillen (.eyeglow, CSS a 7-abisme.css). Les que no en porten reben dos ullets genèrics la primera
+// Pas 1 de la foscor nova (07/12): una distracció amagada a fosques es torna una silueta negra; als caps (només a ells)
+// se'ls veuen els ulls i les taques que brillen (.eyeglow, CSS a 7-abisme.css). Les que no en porten reben dos ullets genèrics la primera
 // vegada que entren a fosques (.dark-eyes: només es veuen a fosques).
 function tdbDarkEyes(e) {
-  const art = e.el?.firstElementChild; if (!art || e.darkEyes || art.querySelector(".eyeglow")) return;
+  const art = e.el?.firstElementChild; if (!art || !e.el.classList.contains("boss") || e.darkEyes || art.querySelector(".eyeglow")) return;
   e.darkEyes = true;
   art.insertAdjacentHTML("beforeend", `<g class="eyeglow dark-eyes">${[42, 58].map(x => `<circle cx="${x}" cy="40" r="7" fill="#cfe8ff" opacity="0.22"/><circle cx="${x}" cy="40" r="3.2" fill="#eaf6ff"/>`).join("")}</g>`);
 }

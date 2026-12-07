@@ -50,7 +50,7 @@ Detalle de la parte de estudio (tower defense gacha). El resumen y las reglas qu
   solo el haz y las lámparas de la cinta. **ROV**: solo un cono que sale de él hacia donde va (`light.cone`, `w.ang`).
   Luz sin color propio (el haz cálido se quitó: toda luz es un hueco en la oscuridad) y con **borde suave**: los
   círculos llenos hasta 0,8 r y se apagan a 1,3 r (`#tdb-lg-c`); los haces, llenos hasta la mitad y con tres capas a
-  los lados (`tdbLightsDraw`).
+  los lados (`tdbLightsDraw`). **Ojos a fosques solo en los jefes** (`.boss`): las normales, silueta sola.
 
 ## Salas: detalles de interfaz
 
