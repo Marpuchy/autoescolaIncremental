@@ -174,8 +174,10 @@ Object.assign(TD_ART, {
     // El contorn del cos es calcula d'una línia central (corbes de Bézier) amb el gruix que s'aprima cap a la cua
     // (07/12) el cos, molt llarg i embolicat: va d'una banda a l'altra i torna a passar pels mateixos llocs (es creua);
     // una corba suau (Catmull-Rom) que passa per estos punts, del coll a la punta de la cua
-    const W = [[79, 31], [92, 30], [110, 36], [115, 43], [116, 69], [110, 77], [99, 79], [92, 75], [82, 65], [71, 54], [61, 49], [49, 45], [47, 54], [49, 64], [56, 74], [61, 79], [56, 87], [41, 88], [21, 84], [8, 79], [4, 70], [8, 61], [18, 56], [43, 53], [82, 51], [92, 43], [94, 28], [92, 19], [87, 17], [74, 18], [71, 24], [71, 33], [68, 36], [56, 33], [47, 28], [45, 22], [49, 17], [56, 16]];
-    // (la forma del dibuix de l'usuari: el cap dins, a la dreta, i el cos que fa voltes grans i es creua)
+    // (postura d'atac de serp: el terç del davant alçat en una S tibant, amb el cap tirat enrere i la boca oberta, i la
+    // resta del cos enrotllada a terra fent d'àncora; del coll a la punta de la cua)
+    const W = [[56, 31], [64, 38], [62, 48], [50, 55], [40, 63], [42, 73], [56, 80], [82, 81], [102, 87], [100, 97], [74, 102], [42, 102],
+      [18, 96], [16, 88], [34, 84], [62, 86], [86, 90], [82, 96], [62, 96], [48, 94]];
     const cr = (a, b, c, d, t) => [0, 1].map(k => 0.5 * (2 * b[k] + (c[k] - a[k]) * t + (2 * a[k] - 5 * b[k] + 4 * c[k] - d[k]) * t * t + (3 * b[k] - a[k] - 3 * c[k] + d[k]) * t ** 3));
     const pts = [];
     for (let k = 0; k < W.length - 1; k++) { const a = W[Math.max(0, k - 1)], b = W[k], c = W[k + 1], d = W[Math.min(W.length - 1, k + 2)];
@@ -185,7 +187,7 @@ Object.assign(TD_ART, {
     pts.forEach((p, i) => { const q = pts[Math.min(pts.length - 1, i + 1)], o = pts[Math.max(0, i - 1)], dx = q[0] - o[0], dy = q[1] - o[1], L = Math.hypot(dx, dy) || 1;
       const h = 3.2 * (1 - i / pts.length) ** 0.7 + 0.3; top.push([p[0] - dy / L * h, p[1] + dx / L * h]); bot.push([p[0] + dy / L * h, p[1] - dx / L * h]); });
     // dues aletetes al mig del cos, una a cada costat, que miren cap a la cua
-    const fins = (() => { const i = Math.round(pts.length * 0.5), p = pts[i], q = pts[i + 1], L = Math.hypot(q[0] - p[0], q[1] - p[1]) || 1, tx = (q[0] - p[0]) / L, ty = (q[1] - p[1]) / L, nx = -ty, ny = tx, h = 3.2 * (1 - i / pts.length) ** 0.7 + 0.3;
+    const fins = (() => { const i = Math.round(pts.length * 0.35), p = pts[i], q = pts[i + 1], L = Math.hypot(q[0] - p[0], q[1] - p[1]) || 1, tx = (q[0] - p[0]) / L, ty = (q[1] - p[1]) / L, nx = -ty, ny = tx, h = 3.2 * (1 - i / pts.length) ** 0.7 + 0.3;
       return [1, -1].map(k => { const bx = p[0] + nx * h * k, by = p[1] + ny * h * k;
         return `M${f(bx - tx * 2.5)} ${f(by - ty * 2.5)} Q${f(bx + nx * 7.5 * k + tx * 1)} ${f(by + ny * 7.5 * k + ty * 1)} ${f(bx + nx * 5.5 * k + tx * 7)} ${f(by + ny * 5.5 * k + ty * 7)} L${f(bx + tx * 3)} ${f(by + ty * 3)} Z`; }).join(" "); })();
     const body = `M${top.map(([a, b]) => `${f(a)} ${f(b)}`).join(" L")} L${bot.reverse().map(([a, b]) => `${f(a)} ${f(b)}`).join(" L")} Z`;
@@ -197,7 +199,7 @@ Object.assign(TD_ART, {
         <path d="${body}" fill="#0b0c0f"/><path d="${body}" fill="none" stroke="#5a606c" stroke-width="3.6" opacity="0.25" stroke-linejoin="round"/>
         <path d="${body}" fill="none" stroke="#7c828e" stroke-width="1.3" stroke-linejoin="round"/><path d="${body}" fill="none" stroke="#c8ccd4" stroke-width="0.4" opacity="0.5"/>
         ${pts.filter((_, i) => i % 6 === 2 && i < 60).map(([x, y]) => `<circle cx="${f(x)}" cy="${f(y)}" r="0.7" fill="#bff8ff" opacity="0.8"/>`).join("")}
-        <g transform="translate(79 31) scale(0.72) translate(-49 -78)"><!-- el cap com el de la foto: crani rodó i curt, la mandíbula de dalt arran de la cara i la de baix gran i redona, penjant -->
+        <g transform="translate(56 31) scale(0.78) translate(-49 -79)"><!-- el cap com el de la foto: crani rodó i curt, la mandíbula de dalt arran de la cara i la de baix gran i redona, penjant -->
         <path d="M18 80 L40 81.5 L37.5 85 C33 94 24 99.5 15 100 Z" fill="#2a0810" opacity="0.9"/>
         ${neoOrganic(`<path d="M49 74 C45 69 37 67 30 69 C25 71 20 75 15 79.5 C19 80 21 80.2 23 80.4 L40 81.5 L49 85 Z" fill="#0c0d10" stroke="#7c828e" stroke-width="1.6"/>`, "#7c828e")}
         ${[19.5, 23, 26.5, 30, 33.5, 37].map((x, i) => `<path d="M${x - 0.7} 80.6 L${x + 0.2} ${(83.2 + (i % 2) * 1.6).toFixed(1)} L${x + 0.9} 80.8" fill="none" stroke="#eef4ff" stroke-width="0.8" stroke-linejoin="round"/>`).join("")}
