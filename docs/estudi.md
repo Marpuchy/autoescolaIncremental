@@ -70,7 +70,7 @@ Detalle de la parte de estudio (tower defense gacha). El resumen y las reglas qu
 - **Peix drac negre (07/12) en lugar del Tauró balena** (mismo id `taurobalena`, para no perder partidas): abisal que pega
   a oscuras (`seesDark`, `darkBonus` 1,4). Rol `dragon` (`tdbDragonShot`): rayo instantáneo desde la luz del hilo
   (`.lure`) a la más avanzada de las que están a oscuras y abre la mandíbula. Cada 6,
-  `raigroig`: un rayo largo que atraviesa toda la línea (×2). Dibujo como la lámina de referencia (Idiacanthus): cabeza a la izquierda con la boca abierta y el hilo de la
+  `raigroig`: un rayo largo que atraviesa toda la línea (×2). **Francotirador** (08/12): alcance 820, cadencia 0,4, daño 38 (antes 420 / 0,7 / 30); Fosa Nv1: 57 con luz, 75 a oscuras. Dibujo como la lámina de referencia (Idiacanthus): cabeza a la izquierda con la boca abierta y el hilo de la
   barbilla, cuerpo largo y recto hacia la derecha que se curva hacia abajo y vuelve por debajo hasta la cola en horquilla;
   aletas de radios (dorsal y anal) en la parte de atrás, una pectoral fina y fotóforos en el vientre (`.ddots`). Cabeza como la lámina: alargada y seguida del cuerpo (sin borde
   en el cuello), ojo grande delante, opérculo, mandíbula de abajo larga, abierta, curvada hacia dentro y en punta, dientes de aguja. Una onda suave recorre el

@@ -424,7 +424,7 @@ const TD_DEFENDERS = {
                  trap: { radius: 40, first: 2, dark: 1.5, speed: 110, poison: { dps: 0.35, dur: 3 } }, o: [60, 88],
                  desc: "El peix escorpí: igual de color que les roques, no el veus fins que el trepitges. Ix del seu forat i es gita damunt del camí, al punt més pròxim. Les que li passen per damunt es punxen amb les espines de l'aleta: la primera punxada fa el doble (no l'esperaven), totes enverinen i, a fosques, fan un 50 % més. Mentre una el trepitja, la torna a punxar cada poc." },
   // (07/12) el Peix drac negre ocupa el lloc del Tauró balena (mateix id, per a no perdre la partida)
-  taurobalena: { seesDark: true, darkBonus: 1.4, mode: "abf", subj: "fau", rar: "llegendari", name: "Peix drac negre", dmg: 30, rate: 0.7, range: 540, cost: 125, role: "dragon",
+  taurobalena: { seesDark: true, darkBonus: 1.4, mode: "abf", subj: "fau", rar: "llegendari", name: "Peix drac negre", dmg: 38, rate: 0.4, range: 820, cost: 125, role: "dragon",
                  special: { every: 6, type: "raigroig", mult: 2, width: 34 },
                  desc: "Un peix de la fosa, negre com la tinta, amb la mandíbula sense terra i unes dents com agulles. De la barbeta li penja un fil amb una llumeta al final per a atraure les preses. No il·lumina el mapa, però hi veu a les fosques: des de molt lluny apunta i dispara un raig de llum blanca, sobretot a les que estan a fosques (i a eixes, un 40 % més de mal). Cada 6 trets, un raig de llum llarg que travessa totes les que troba en línia (×2)." },
   gambapistola:{ mode: "abf", subj: "fau", rar: "mitic", name: "Gamba pistola", dmg: 24, rate: 1.6, range: 240, cost: 150, role: "punch", projSpeed: 3,
