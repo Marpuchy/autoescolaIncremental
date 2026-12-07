@@ -649,7 +649,8 @@ function tdbRender() {
     if (t.cl) tdbCleanerDraw(t);
     t.svg?.classList.toggle("tdb-clean-on", t.cleanUntil > tdb.time); // (a tope per l'Estació de neteja)
     if (t.cleanUntil > tdb.time && performance.now() - (t.cleanFxAt || 0) > 700) { t.cleanFxAt = performance.now(); // (i una bombolleta de tant en tant)
-      const [bx, by] = tdbS(...tdbTPos(t)); tdbBurst("spawn", bx + (Math.random() - 0.5) * 30, by - 40 - Math.random() * 20, 9, "#bff8ff"); }
+      const [bx, by] = tdbS(...tdbTPos(t)), g = el("circle", { class: "tdb-cleanbub", cx: (bx + (Math.random() - 0.5) * 36).toFixed(0), cy: (by + 14).toFixed(0), r: (2 + Math.random() * 2).toFixed(1) }, $("tdb-fx"));
+      setTimeout(() => g.remove(), 1400); } // (ix de davall de la criatura i puja)
     t.el.classList.toggle("asleep", t.sleepT > 0);
     if (TD_DEFENDERS[t.id].role === "stacks") t.el.style.setProperty("--stacks", t.stacks);
   }
