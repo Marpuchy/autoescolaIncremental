@@ -269,7 +269,7 @@ function tdbTala(t, s) {
   const lead = tdb.enemies.filter(tdbVisible).sort((a, b) => b.dist - a.dist)[0]; if (!lead) return;
   const P = tdbP(lead), K = TD_DEFENDERS[t.id].kelpnet;
   for (let i = 0; i < s.n; i++) { const d = Math.min(P.total, lead.dist + 40 + i * 90), [x, y] = P.at(d);
-    tdb.later = [...(tdb.later || []), { at: tdb.time + i * 0.18, fn: () => { tdbZone(t, "kelpnet", [x, y], { ...K, html: TD_ZONE_ART.kelpnet }); const [sx, sy] = tdbS(x, y); tdbBurst("leaves", sx, sy - 30, 60, "#8ad06a"); } }]; }
+    tdb.later = [...(tdb.later || []), { at: tdb.time + i * 0.18, fn: () => { tdbZone(t, "kelpnet", [x, y], { ...K, html: TD_ZONE_ART.kelpnet, front: TD_ZONE_ART.kelpnetFront }); const [sx, sy] = tdbS(x, y); tdbBurst("leaves", sx, sy - 30, 60, "#8ad06a"); } }]; }
   tdbRestart(t.svg, "tala");
   tdbNumber(...tdbS(...tdbTPos(t)).map((v, i) => v - (i ? 120 : 0)), "🌿 tala!", "#8ad06a", true);
 }

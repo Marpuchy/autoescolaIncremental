@@ -69,14 +69,23 @@ Object.assign(TD_ART, {
   },
 });
 // dibuixos de les zones que deixen al camí (tdbZone amb html)
+// Una tija de kelp que creix des del terra (x, y): tub daurat ondulat, flotadors i fulles. side: -1 les de darrere del
+// camí (arrelen una mica amunt), 1 les de davant (una mica avall; tapen les distraccions que hi passen)
+const kelpStalk = (x, y, h, i, c = "#d8b050", leaf = "#8fd45a") => { const s = i % 2 ? 1 : -1, d = `M${x} ${y} C${x + s * 8} ${y - h * 0.35} ${x - s * 8} ${y - h * 0.65} ${x + s * 4} ${y - h}`;
+  return `<g class="kp" style="animation-delay:${(i * 0.07).toFixed(2)}s">${tube(d, c, 3)}${[0.38, 0.66].map((k, j) => { const px = x + s * (j ? -3 : 4), py = y - h * k;
+    return `<path d="M${px} ${py} q${s * 14} ${-6} ${s * 20} ${-16} q${-s * 12} ${2} ${-s * 20} ${16} Z" fill="${leaf}" fill-opacity="0.25" stroke="${leaf}" stroke-width="1.6"/><circle cx="${px}" cy="${py}" r="3.2" fill="#0c1408" stroke="${c}" stroke-width="1.6"/>`; }).join("")}
+    <path d="M${x + s * 4} ${y - h} q${s * 10} -8 ${s * 6} -18" stroke="${leaf}" stroke-width="2.2" fill="none" stroke-linecap="round"/></g>`; };
+const kelpPatch = (rs, side) => [0, 1, 2].map(i => { const x = (-0.66 + i * 0.66 + (side > 0 ? 0.33 : 0)) * rs, y = side * rs * (0.18 + (i % 2) * 0.1);
+  return kelpStalk(+x.toFixed(1), +y.toFixed(1), 40 + ((i * 7 + (side > 0 ? 3 : 0)) % 4) * 8, i + (side > 0 ? 3 : 0)); }).join("");
 const TD_ZONE_ART = {
   reef: rs => `<ellipse rx="${rs}" ry="${rs * 0.42}" fill="#2a3040" opacity="0.45" stroke="#a8b0b8" stroke-width="2" stroke-dasharray="3 6"/>
     <g class="tdb-reef">${tetra(-rs * 0.35, -4, 1.1, 20)}${tetra(rs * 0.3, -2, 1, -25)}${tetra(0, -18, 0.95, 60)}${coralBranch(-rs * 0.55, 6, 0.7, "#ff8a7a")}${coralBranch(rs * 0.6, 4, 0.6, "#c58cff")}</g>`,
-  kelpnet: rs => `<ellipse rx="${rs}" ry="${rs * 0.42}" fill="#3a3024" opacity="0.3"/><g class="tdb-kelpnet">
-    <path d="M${-rs} 6 C${-rs * 0.5} -14 ${rs * 0.2} 16 ${rs} -6" stroke="#b08a3a" stroke-width="14" fill="none" stroke-linecap="round"/>
-    <path d="M${-rs} 6 C${-rs * 0.5} -14 ${rs * 0.2} 16 ${rs} -6" stroke="#e0c070" stroke-width="2" fill="none" stroke-dasharray="6 6"/>
-    ${[-0.6, -0.2, 0.2, 0.6].map(k => `<path d="M${k * rs} -16 L${k * rs + 8} 16 M${k * rs + 8} -16 L${k * rs} 16" stroke="#6a5020" stroke-width="1.6" opacity="0.8"/>`).join("")}
-    <circle cx="${-rs}" cy="6" r="6" fill="#d8b050" stroke="#6a5020" stroke-width="1.4"/></g>`,
+  // (rework 07/12) on cau la fronda brota un bosquet de kelp que creix des del terra, de vora a vora del camí: les tiges
+  // de darrere van davall de les distraccions (ací) i les de davant, per damunt (kelpnetFront): les distraccions passen
+  // entremig. Neó daurat del kelp amb flotadors i fulles; creix amb --kg com abans.
+  kelpnet: rs => `<ellipse rx="${rs}" ry="${rs * 0.42}" fill="#1a2a14" opacity="0.45"/><ellipse rx="${rs * 0.9}" ry="${rs * 0.36}" fill="none" stroke="#8fd45a" stroke-width="1.6" stroke-dasharray="3 7" opacity="0.5"/>
+    <g class="tdb-kelpnet">${kelpPatch(rs, -1)}</g>`,
+  kelpnetFront: rs => `<g class="tdb-kelpnet">${kelpPatch(rs, 1)}</g>`,
   coral: rs => `<ellipse rx="${rs}" ry="${rs * 0.42}" fill="#ff7a8a" opacity="0.22" stroke="#ff7a8a" stroke-width="2" stroke-dasharray="4 8"/>
     <g class="tdb-coralp">${coralBranch(0, 6, 1.4, "#ff7a8a")}${coralBranch(-rs * 0.4, 8, 0.9, "#ffb36b")}${coralBranch(rs * 0.42, 10, 1, "#c58cff")}
     <circle cx="${-rs * 0.15}" cy="10" r="6" fill="#d8a070" stroke="#8a5a3a" stroke-width="1.2"/></g>`,
@@ -423,6 +432,7 @@ const TD_ROLL_ART = {
     const A = TD_ART[id]; if (d.mode !== "abf" || !A) continue;
     const c = TD_GLOW[d.subj] || TD_GLOW.fau;
     if (!done.has(id) && typeof A.svg === "string") A.svg = neo(A.svg, c);
-    for (const k of ["proj", "projR"]) if (typeof A[k] === "string") A[k] = neo(A[k], c);
+    for (const k of ["proj", "projR", "whale"]) if (typeof A[k] === "string") A[k] = neo(A[k], c); // (whale: la migració del Santuari)
   }
+  TD_ROLL_ART.tuna = neo(TD_ROLL_ART.tuna, TD_GLOW.fau); // (l'atac del Banc de tonyines: el mateix banc i la tonyina gran que la criatura)
 }

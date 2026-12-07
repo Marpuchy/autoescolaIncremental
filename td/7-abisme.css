@@ -419,8 +419,12 @@
 .tdc-barrera .eggs circle { animation: ph-bub 4s linear infinite; }
 .tdb-zone.reef .tdb-reef { transform-box: fill-box; transform-origin: 50% 100%; animation: zone-drop 0.45s cubic-bezier(.3, 1.6, .5, 1) both; }
 @keyframes zone-drop { from { transform: translateY(-40px) scale(0.6); opacity: 0; } to { transform: none; opacity: 1; } }
-.tdb-zone.kelpnet .tdb-kelpnet { transform-box: fill-box; transform-origin: center; animation: zone-net 0.5s ease-out both; }
-@keyframes zone-net { from { transform: translateY(-50px) rotate(-12deg) scaleX(0.6); opacity: 0; } to { transform: none; opacity: 1; } }
+/* el bosquet de kelp: cada tija creix des del terra (escalonades) i després es gronxa poquet */
+.tdb-zone.kelpnet .kp { transform-box: fill-box; transform-origin: 50% 100%; animation: kp-grow 0.7s cubic-bezier(0.2, 0.9, 0.3, 1.15) both, kp-sway 3.2s 0.7s ease-in-out infinite alternate; }
+@keyframes kp-grow { from { transform: scaleY(0.05) scaleX(0.6); opacity: 0.2; } to { transform: none; opacity: 1; } }
+@keyframes kp-sway { to { transform: rotate(3deg); } }
+body.tdb-away .tdb-zone.kelpnet .kp { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .tdb-zone.kelpnet .kp { animation: kp-grow 0.01s both; } }
 .tdb-zone.coral .tdb-coralp { transform-box: fill-box; transform-origin: 50% 100%; transform: scale(calc(0.95 + var(--g, 1) * 0.25)); transition: transform 0.5s cubic-bezier(.3, 1.6, .5, 1); }
 .tdb-zone.coral.grew .tdb-coralp { animation: coral-grew 0.5s ease-out; }
 @keyframes coral-grew { 50% { filter: brightness(1.8) drop-shadow(0 0 8px #ff7a8a); } }
@@ -555,8 +559,11 @@
 @keyframes whale-sing { 40% { transform: rotate(-6deg); filter: drop-shadow(0 0 8px #7fd4ff); } }
 .tdc-santuari .notes text { animation: whale-note 2.4s ease-out infinite; }
 @keyframes whale-note { from { opacity: 0; transform: translateY(6px); } 30% { opacity: 1; } to { opacity: 0; transform: translateY(-12px); } }
-.tdb-song circle { fill: none; stroke: #7fd4ff; stroke-width: 3; opacity: 0; transform: scale(0.1); animation: song-ring 1.2s ease-out forwards; }
-@keyframes song-ring { 0% { opacity: 0.9; transform: scale(0.1); } 100% { opacity: 0; transform: scale(1); } }
+/* el cant: arcs de so (neó lila del camp) que ixen cap als costats i creixen fins a l'abast */
+.tdb-song .sw { opacity: 0; transform: scale(0.25); animation: song-wave 1.3s ease-out forwards; }
+.tdb-song .sw path { fill: none; stroke: #c58cff; stroke-width: 9; stroke-linecap: round; opacity: 0.28; }
+.tdb-song .sw path.sw-core { stroke: #f2e6ff; stroke-width: 2.6; opacity: 0.95; }
+@keyframes song-wave { 0% { opacity: 0; transform: scale(0.25); } 15% { opacity: 1; } 100% { opacity: 0; transform: scale(2.2); } }
 .tdb-song .note { fill: #bff4ff; font-size: 18px; font-weight: 800; opacity: 0; animation: song-note 1.2s ease-out forwards; }
 @keyframes song-note { 0% { opacity: 0; } 30% { opacity: 1; } 100% { opacity: 0; transform: translateY(-30px); } }
 .tdb-whale .wh-in { animation: whale-in 0.4s ease-out; }
@@ -595,9 +602,11 @@
 @keyframes ink-splat { from { transform: scale(0.2); } 30% { transform: scale(1.1); } to { opacity: 0; } }
 /* L'Abisme fosc: penombra de tot el mapa (amb les clarianes de les llums), vora més fosca i neu marina */
 #tdb-ambient { pointer-events: none; }
-.tdb-amb-shade { fill: #01040a; opacity: 0.5; transition: opacity 0.8s; }
-#tdb-ambient.all .tdb-amb-shade { opacity: 0.66; }
-#tdb-svg.blackout .tdb-amb-shade { opacity: 0.72; }
+.tdb-amb-shade { fill: #01040a; opacity: 0.66; transition: opacity 0.8s; } /* (més fosc: les llums de colors es noten) */
+#tdb-ambient.all .tdb-amb-shade { opacity: 0.78; }
+#tdb-pools { pointer-events: none; }
+#tdb-svg.blackout .tdb-amb-shade { opacity: 0.84; }
+#tdb-svg.blackout #tdb-pools { opacity: 0; }
 .tdb-amb-vign { pointer-events: none; }
 .tdb-snow circle { fill: #d8ecff; opacity: 0.32; animation: tdb-snow linear infinite; }
 @keyframes tdb-snow { 0% { transform: translate(0, -60px); opacity: 0; } 15% { opacity: 0.35; } 85% { opacity: 0.3; } 100% { transform: translate(18px, 120px); opacity: 0; } }
@@ -687,7 +696,7 @@
 .tdc-boscsubmari .sway.s1 { transform-origin: 50px 96px; animation-delay: -1.2s; }
 .tdc-boscsubmari .sway.s2 { transform-origin: 72px 96px; animation-delay: -2.4s; }
 @keyframes bs-sway { 50% { transform: rotate(5deg); } }
-.tdb-zone.kelpnet .tdb-kelpnet { scale: var(--kg, 1); transition: scale 0.6s; }
+.tdb-zone.kelpnet .tdb-kelpnet { transform-box: fill-box; transform-origin: 50% 70%; scale: var(--kg, 1); transition: scale 0.6s; }
 @media (prefers-reduced-motion: reduce) { .tdc-espiral *, .tdc-crancreial .b, .tdc-dijkstra .b, .tdc-dijkstra .sp-flow, .tdc-observatori .b, .tdc-observatori .swing, .tdc-tonyines *, .tdc-boscsubmari .sway { animation: none; } }
 /* Equipació de l'Abisme */
 .fibra .tip { animation: fib-tip 1.8s ease-in-out infinite; }

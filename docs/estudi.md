@@ -33,6 +33,18 @@ Detalle de la parte de estudio (tower defense gacha). El resumen y las reglas qu
   como siempre (con relleno y trazo) y comprobar cómo queda. El fondo de los mundos de la Cúpula (`tdbReefBackground`) es
   agua honda oscura y el camino, arena oscura con borde turquesa.
 
+- **Luz del Abisme, «linterna clara» (07/12)**: las luces se pintan desde `tdbRender` con `tdbLightsDraw()` (máx. 10/s, solo
+  si cambian), no desde la simulación: se ven antes de empezar la oleada. Cada luz abre el hueco en la oscuridad
+  (`#tdb-lights`, máscara) y marca su alcance con una vora discontinua de su color (`#tdb-pools`; color = campo de la
+  criatura, 4º elemento de `tdbLightsNow`). Penumbra más oscura (0,66). La lógica de «a fosques» sigue en `tdbDarkUpdate`.
+- **Bosquet de kelp (Tala de kelp y Bosc submarí)**: la zona `kelpnet` son tallos que crecen del suelo (`kelpStalk`,
+  `kelpPatch`); los de detrás van en `#tdb-lines` y los de delante en `#tdb-over` (`S.front`, `z.front`): las
+  distracciones pasan entre ellos. La parada de la red solo la primera vez (al volver a enredar, solo el golpe).
+- **Santuari de cetacis**: el canto son arcos de sonido a ambos lados (`.tdb-song .sw`), no anillos genéricos. La
+  migración (`santuari.whale`) y el ataque del Banc de tonyines (`TD_ROLL_ART.tuna`) pasan por `neoOrganic`.
+- **Paradas rebajadas (07/12)** en las que frenan: Tala 1→0,4 s, Bosc submarí 1→0,4 s y temporal 1,5→0,8 s,
+  Observatori 0,5 s, Turing 1 s, Cranc reial 0,6 s. Compensado: Tala daño 22→30, Bosc 5,9→8,2 (td-bot: 105 % y 111 %).
+
 ## Salas: detalles de interfaz
 
 - Al recargar (F5) se vuelve a donde se estaba (DGT, carretera, sala de Informàtica o de Forestal): `setPlace`/`getPlace` en `sessionStorage` (`estudi-lloc`, `js/room.js`) y `restorePlace` en `main.js`; la autoescola del otro no se reabre sola.

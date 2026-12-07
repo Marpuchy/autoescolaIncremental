@@ -125,6 +125,10 @@ function tdbZone(t, type, [x, y], params = null) {
   const z = { type, t, x, y, r, slow: S.slow, life: S.dur * k, max: S.dur * k, dps: S.zdps || 0, stun: S.stun || 0, hitMult: S.hitMult ?? 1, vuln: S.vuln || 0, light: S.light || 0, hit: new Set() };
   const [sx, sy] = tdbS(x, y), rs = tdbS(x + r, y)[0] - sx;
   z.el = el("g", { class: `tdb-zone ${type}`, transform: `translate(${sx.toFixed(1)} ${sy.toFixed(1)})` }, $("tdb-lines"));
+  if (S.front) { // (la part de la zona que va per davant de les distraccions: passen entremig, com el kelp)
+    z.front = el("g", { class: `tdb-zone tdb-zone-front ${type}`, transform: z.el.getAttribute("transform") }, $("tdb-over"));
+    z.front.innerHTML = S.front(rs, z);
+  }
   z.el.innerHTML = S.html ? S.html(rs, z) // (les criatures noves porten el seu dibuix de zona: TD_ZONE_ART)
     : type === "posidonia" // una mata de posidònia que brota i creix on ha caigut l'oliva
     ? `<ellipse rx="${rs}" ry="${rs * 0.42}" fill="#3a6a2a" opacity="0.18"/><g class="tdb-posi">${[-14, -7, 0, 7, 14].map((dx, i) => `<path d="M${dx * 0.5} 2 C${dx} -14 ${dx * 1.4} -26 ${dx * 1.9} -${34 + (i % 2) * 10}" stroke="${["#4fa35a", "#6ac25a", "#8fd45a"][i % 3]}" stroke-width="5" fill="none" stroke-linecap="round"/>`).join("")}<ellipse cy="3" rx="12" ry="4" fill="#5a3a1a"/></g>`
@@ -184,12 +188,12 @@ function tdbZones(dt) {
     z.life -= dt;
     if (z.move && (z.move.left -= dt) > 0) { // (la termoclina que avança pel camí; cada 0,5 s pot tornar a pegar)
       z.d = Math.max(0, Math.min(z.P.total, z.d + z.move.v * dt)); [z.x, z.y] = z.P.at(z.d);
-      const [sx, sy] = tdbS(z.x, z.y); z.el.setAttribute("transform", `translate(${sx.toFixed(1)} ${sy.toFixed(1)})`);
+      const [sx, sy] = tdbS(z.x, z.y); z.el.setAttribute("transform", `translate(${sx.toFixed(1)} ${sy.toFixed(1)})`); z.front?.setAttribute("transform", z.el.getAttribute("transform"));
       if ((z.move.reset = (z.move.reset || 0) - dt) <= 0) { z.move.reset = 0.5; z.hit.clear(); }
     } else if (z.move) { z.move = null; z.el.classList.remove("go"); }
     if (z.boostT > 0 && (z.boostT -= dt) <= 0) z.el.classList.remove("bloom");
     { const G = z.type === "kelpnet" && TD_DEFENDERS[z.t.id]?.kelpGrow; // el Bosc submarí: la xarxa creix mentre dura i torna a enredar
-      if (G) { z.age = (z.age || 0) + dt; z.grow = 1 + Math.min(G.max - 1, z.age / G.full * (G.max - 1)); z.el.style.setProperty("--kg", z.grow.toFixed(2));
+      if (G) { z.age = (z.age || 0) + dt; z.grow = 1 + Math.min(G.max - 1, z.age / G.full * (G.max - 1)); z.el.style.setProperty("--kg", z.grow.toFixed(2)); z.front?.style.setProperty("--kg", z.grow.toFixed(2));
         if ((z.rehit = (z.rehit ?? G.every) - dt) <= 0) { z.rehit = G.every; z.hit.clear(); } } }
     for (const e of tdb.enemies) if (tdbVisible(e) && tdbDistTo(e, z.x, z.y) <= z.r) {
       tdbSlow(e, z.slow, 0.25);
@@ -197,11 +201,12 @@ function tdbZones(dt) {
       if (z.type === "reserve") { const R = TD_DEFENDERS[z.t.id].reserve; e.vuln = Math.max(e.vuln, R.weak); e.vulnT = Math.max(e.vulnT, 0.3); }
       if (z.vuln) { e.vuln = Math.max(e.vuln, z.vuln); e.vulnT = Math.max(e.vulnT, 0.3); } // (el disc de Secchi: on l'aigua és clara)
       if (z.dps) tdbDamage(e, z.dps * (z.grow || 1) * dt, z.t, false, dt); // (zones noves: mal continu, i el corall com més ha crescut)
-      if (z.stun && !z.hit.has(e)) { z.hit.add(e); e.stunT = Math.max(e.stunT, z.stun); tdbDamage(e, z.t.stats.dmg * z.hitMult * (z.grow || 1), z.t, true); } // (la xarxa de kelp: la primera vegada, para i pega)
+      if (z.stun && !z.hit.has(e)) { z.hit.add(e); if (!(z.stunned ||= new Set()).has(e)) { z.stunned.add(e); e.stunT = Math.max(e.stunT, z.stun); } tdbDamage(e, z.t.stats.dmg * z.hitMult * (z.grow || 1), z.t, true); } // (la xarxa de kelp: la primera vegada, para i pega)
       if (z.type === "flower") tdbDamage(e, z.t.stats.dmg * TD_DEFENDERS.microreserva.flora.dps * (z.boostT > 0 ? TD_DEFENDERS.microreserva.special.mult : 1) * dt, z.t, false, dt); // la flor fa mal al que passa
     }
     z.el.setAttribute("opacity", Math.min(1, z.life / 0.6).toFixed(2)); // s'apaga al final
-    if (z.life <= 0) z.el.remove();
+    z.front?.setAttribute("opacity", z.el.getAttribute("opacity"));
+    if (z.life <= 0) { z.el.remove(); z.front?.remove(); }
   }
   tdb.zones = tdb.zones.filter(z => z.life > 0);
 }
@@ -361,7 +366,7 @@ function tdbThermo(t, e) {
   const T = TD_DEFENDERS[t.id].thermo, P = tdbP(e), d = Math.min(P.total, e.dist + 40), [x, y] = P.at(d), [x2, y2] = P.at(Math.min(P.total, d + 6));
   const [sx, sy] = tdbS(x, y), [sx2, sy2] = tdbS(x2, y2), ang = Math.atan2(sy2 - sy, sx2 - sx) * 180 / Math.PI;
   const mine = tdb.zones.filter(z => z.t === t && z.type === "thermo");
-  if (mine.length >= T.max) { mine[0].life = 0; mine[0].el.remove(); }
+  if (mine.length >= T.max) { mine[0].life = 0; mine[0].el.remove(); mine[0].front?.remove(); }
   tdbZone(t, "thermo", [x, y], { ...T, zdps: t.stats.dmg * T.zdps, html: rs => TD_ZONE_ART.thermo(rs, ang) });
   Object.assign(tdb.zones.at(-1), { P, d });
   tdbBurst("tide", sx, sy, 40, "#7fd4ff");
@@ -452,7 +457,9 @@ function tdbSong(t, dt) {
   const [hx, hy] = tdbS(tx, ty - 40), rs = Math.abs(tdbS(tx + t.stats.range, ty)[0] - tdbS(tx, ty)[0]) || t.stats.range;
   tdbRestart(t.svg, "sing");
   const g = el("g", { class: "tdb-song", transform: `translate(${hx.toFixed(1)} ${hy.toFixed(1)})` }, $("tdb-fx"));
-  g.innerHTML = [0, 1, 2].map(i => `<circle r="${rs}" style="animation-delay:${i * 0.18}s"/>`).join("") + [0, 1, 2, 3].map(i => `<text class="note" x="${-30 + i * 20}" y="-20" style="animation-delay:${i * 0.15}s">${i % 2 ? "♪" : "♫"}</text>`).join("");
+  // el cant de la balena: ones que ixen a banda i banda de la mare (arcs de so, com ))) ((( ), fins a l'abast, i les notes
+  const arc = (s, k) => `M${(s * rs * 0.22).toFixed(1)} ${(-rs * 0.5 * k).toFixed(1)} Q${(s * rs * 0.42).toFixed(1)} 0 ${(s * rs * 0.22).toFixed(1)} ${(rs * 0.5 * k).toFixed(1)}`;
+  g.innerHTML = [0, 1, 2].map(i => `<g class="sw" style="animation-delay:${i * 0.2}s">${[-1, 1].map(s => `<path d="${arc(s, 0.55)}"/><path class="sw-core" d="${arc(s, 0.55)}"/>`).join("")}</g>`).join("") + [0, 1, 2, 3].map(i => `<text class="note" x="${-30 + i * 20}" y="-20" style="animation-delay:${i * 0.15}s">${i % 2 ? "♪" : "♫"}</text>`).join("");
   setTimeout(() => g.remove(), 1500);
   for (const e of all) { tdbSlow(e, S.slow, S.dur * Math.min(1.5, t.stats.ability)); tdbDamage(e, t.stats.dmg, t, false); }
   if (D.special && t.shots % D.special.every === 0) tdbWhales(t, D.special);

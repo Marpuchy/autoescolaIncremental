@@ -368,7 +368,7 @@ function tdbHit(p, e) {
   if (d.role === "kmeans") for (const o of tdb.enemies) if (o !== e && tdbVisible(o) && Math.hypot(...tdbPos(o).map((v, i) => v - tdbPos(e)[i])) <= d.kmeans.radius) tdbDamage(o, dmg * d.kmeans.splash, p.t);
   if (p.gcDump) { tdbBurst("gc", ...tdbS(...tdbPos(e)).map((v, i) => v - (i ? e.size * 0.45 : 0)), d.gc.radius, TD_GLOW.prg); for (const o of tdb.enemies) if (o !== e && o.hp > 0 && Math.hypot(...tdbPos(o).map((v, i) => v - tdbPos(e)[i])) <= d.gc.radius) { tdbDamage(o, dmg * 0.5, p.t); if (d.gc.stun && !o.def.boss) o.stunT = Math.max(o.stunT || 0, d.gc.stun); }
     if (d.gc.stun && !e.def.boss) e.stunT = Math.max(e.stunT || 0, d.gc.stun);
-    if (d.gc.trash) { const T = d.gc.trash, mine = tdb.zones.filter(z => z.t === p.t && z.type === "brossa"); if (mine.length >= T.max) { mine[0].life = 0; mine[0].el.remove(); }
+    if (d.gc.trash) { const T = d.gc.trash, mine = tdb.zones.filter(z => z.t === p.t && z.type === "brossa"); if (mine.length >= T.max) { mine[0].life = 0; mine[0].el.remove(); mine[0].front?.remove(); }
       tdbZone(p.t, "brossa", tdbPos(e), { ...T, html: TD_ZONE_ART.brossa }); } }
   if (d.role === "async") { // l'Anguila: la meitat ara, la resta queda en promesa
     e.prom = (e.prom || 0) + dmg * d.async.later; e.promSrc = p.t;
@@ -385,11 +385,11 @@ function tdbHit(p, e) {
   // arrela o creix): zones al camí amb el seu dibuix (TD_ZONE_ART)
   if (d.role === "reef" || d.role === "kelpnet") {
     const P = d[d.role], mine = tdb.zones.filter(z => z.t === p.t && z.type === d.role);
-    if (mine.length >= P.max) { mine[0].life = 0; mine[0].el.remove(); }
-    tdbZone(p.t, d.role, tdbPos(e), { ...P, zdps: d.role === "reef" ? p.t.stats.dmg * P.dps : 0, html: TD_ZONE_ART[d.role] });
+    if (mine.length >= P.max) { mine[0].life = 0; mine[0].el.remove(); mine[0].front?.remove(); }
+    tdbZone(p.t, d.role, tdbPos(e), { ...P, zdps: d.role === "reef" ? p.t.stats.dmg * P.dps : 0, html: TD_ZONE_ART[d.role], front: TD_ZONE_ART[d.role + "Front"] });
     if (d.meadow && (p.t.shots || 0) % d.meadow.every === 0) { // el Bosc submarí: cada 3, també una mata de posidònia
       const M = d.meadow, mm = tdb.zones.filter(z => z.t === p.t && z.type === "posidonia");
-      if (mm.length >= M.max) { mm[0].life = 0; mm[0].el.remove(); }
+      if (mm.length >= M.max) { mm[0].life = 0; mm[0].el.remove(); mm[0].front?.remove(); }
       const [ex, ey] = tdbPos(e); tdbZone(p.t, "posidonia", [ex + 30, ey], M);
     }
   }
@@ -404,18 +404,18 @@ function tdbHit(p, e) {
   }
   if (d.role === "secchi") { // el disc de Secchi: on toca, una columna d'aigua clara (llum i més mal)
     const P = d.secchi, mine = tdb.zones.filter(z => z.t === p.t && z.type === "secchi");
-    if (mine.length >= P.max) { mine[0].life = 0; mine[0].el.remove(); }
+    if (mine.length >= P.max) { mine[0].life = 0; mine[0].el.remove(); mine[0].front?.remove(); }
     tdbZone(p.t, "secchi", tdbPos(e), { ...P, html: TD_ZONE_ART.secchi });
   }
   if (d.role === "coral") {
     const C = d.coral, [ex, ey] = tdbPos(e), near = tdb.zones.find(z => z.t === p.t && z.type === "coral" && Math.hypot(z.x - ex, z.y - ey) <= z.r);
     if (near) { near.grow = Math.min(C.growMax, (near.grow || 1) + C.grow); near.el.style.setProperty("--g", near.grow); tdbRestart(near.el, "grew"); }
-    else { const mine = tdb.zones.filter(z => z.t === p.t && z.type === "coral"); if (mine.length >= C.max) { mine[0].life = 0; mine[0].el.remove(); }
+    else { const mine = tdb.zones.filter(z => z.t === p.t && z.type === "coral"); if (mine.length >= C.max) { mine[0].life = 0; mine[0].el.remove(); mine[0].front?.remove(); }
       tdbZone(p.t, "coral", [ex, ey], { ...C, zdps: p.t.stats.dmg * C.dps, html: TD_ZONE_ART.coral }); const z = tdb.zones.at(-1); z.grow = 1; z.el.style.setProperty("--g", 1); }
   }
   if (d.role === "seedbed") { // la posidònia: on cau l'oliva, en brota una mata (com a molt 3 de seues)
     const mine = tdb.zones.filter(z => z.t === p.t && z.type === "posidonia");
-    if (mine.length >= d.seedbed.max) { mine[0].life = 0; mine[0].el.remove(); }
+    if (mine.length >= d.seedbed.max) { mine[0].life = 0; mine[0].el.remove(); mine[0].front?.remove(); }
     tdbZone(p.t, "posidonia", tdbPos(e), d.seedbed);
   }
   if (d.role === "crowd") { // el Banc de peixos: com més distraccions al mapa, més fort
@@ -516,7 +516,7 @@ function tdbTemporal(t, s) {
     const [zx, zy] = tdbS(z.x, z.y); tdbBurst("leaves", zx, zy - 30, z.r * 1.2, "#c89a40"); tdbBurst("cavit", zx, zy, z.r, "#bff4ff");
     for (const e of tdb.enemies) if (e.hp > 0 && tdbDistTo(e, z.x, z.y) <= z.r * 1.3) {
       tdbDamage(e, t.stats.dmg * s.mult * k, t, true); if (!e.def.boss) e.stunT = Math.max(e.stunT || 0, s.stun); }
-    z.life = 0; z.el.remove(); } }));
+    z.life = 0; z.el.remove(); z.front?.remove(); } }));
   tdbNumber(sx, sy - 80, mine.length ? `🌊 temporal! (${mine.length})` : "🌊 temporal!", "#bff4ff", true);
 }
 // Observatori submarí: la cinta il·luminada al llarg d'un tram del camí (es posa a tdbPlaceMarine)

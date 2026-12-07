@@ -347,7 +347,7 @@ function tdbBuildView() {
   // i les distraccions, els projectils i les zones que ja hi havia (en tornar a mirar un combat en marxa)
   for (const e of tdb.enemies) if (e.el && e.hp > 0) $("tdb-enemies").append(e.el);
   for (const p of tdb.projs) if (p.el) $("tdb-proj").append(p.el);
-  for (const z of tdb.zones || []) if (z.el) $("tdb-lines").append(z.el);
+  for (const z of tdb.zones || []) { if (z.el) $("tdb-lines").append(z.el); if (z.front) $("tdb-over").append(z.front); }
   tdbAuraMarks(true); // en tornar a pintar el mapa (girar la pantalla), les arrels ja estan crescudes
   tdbDarkDraw(); tdb.vents = null; tdbBubblesDraw();
 }
