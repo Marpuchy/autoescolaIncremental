@@ -56,8 +56,8 @@ Detalle del juego de estudio en `docs/estudi.md`, del acto 2 en `docs/acte2.md` 
 ## Ahorrar tokens (importante: se acaban rápido)
 - **Un chat por tarea.** Al acabar, chat nuevo con una frase de contexto.
 - `js/data/*-art.js` están bloqueados (no leer ni grep): se cambia el generador de `tools/` y se regenera.
-- `battle.js` 334 KB, `art.js` 306 KB, `td.css` 220 KB, `data.js` 137 KB: siempre `grep -n` y leer rangos.
-  Pendiente: separarlos en archivos más pequeños.
+- `js/td/battle/` (8 trozos), `js/td/art/` (7) y `td/` (7 CSS) sustituyen a `battle.js`, `art.js` y `td.css`: buscar
+  con `grep -n` en la carpeta y leer solo el trozo. `data.js` (137 KB) y `lobby.js` siguen enteros: rangos.
 - Pocas capturas y pequeñas; salidas de comandos filtradas (`| head`, `grep`).
 - Sonnet o esfuerzo bajo para tareas rutinarias; Opus para diseño y fallos difíciles.
 - Sin subagentes salvo que Marc lo pida. Tests completos solo al final.
@@ -75,5 +75,7 @@ Detalle del juego de estudio en `docs/estudi.md`, del acto 2 en `docs/acte2.md` 
 ## Estado (07/12/2026)
 - Revisión de diseño (`docs/revisio-disseny.md`, nota 12/20): P1 1-5 hechos; P2 6, 7, 9, 10, 11 hechos; el 8 medido y
   descartado. **Pendiente de decidir:** P2 12-13 (impacto en combate y «Efectes reduïts»). **Pendiente:** P3 14-18.
-- Fallo conocido: en móvil, la pestaña Matemàtiques del grimorio se corta por la izquierda.
-- Pendiente: separar `battle.js`, `art.js` y `td.css` por temas (actualizar el orden en `index.html` y `tddemo.html`).
+- Revisión de código, rendimiento y arte (`docs/revisio-codi.md`, 07/12): **P1 1-5 y P2 6-12 hechos** (nube solo si
+  cambia, oscuridad del Abisme y LEDs más ligeros, pestaña Matemàtiques, avisos en móvil, combate sin reflows, copias con
+  límite, impacto en combate, ojos que brillan en el Abisme, archivos separados). Pendiente: probar en el móvil real,
+  publicar, arreglar `node tools/bot.js` (falla con «Cannot access 'tdRoom' before initialization», ya antes) y P3 13-19.
