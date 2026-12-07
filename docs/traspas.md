@@ -78,4 +78,6 @@ Detalle del juego de estudio en `docs/estudi.md`, del acto 2 en `docs/acte2.md` 
 - Revisión de código, rendimiento y arte (`docs/revisio-codi.md`, 07/12): **P1 1-5 y P2 6-12 hechos** (nube solo si
   cambia, oscuridad del Abisme y LEDs más ligeros, pestaña Matemàtiques, avisos en móvil, combate sin reflows, copias con
   límite, impacto en combate, ojos que brillan en el Abisme, archivos separados). Pendiente: probar en el móvil real,
-  publicar, arreglar `node tools/bot.js` (falla con «Cannot access 'tdRoom' before initialization», ya antes) y P3 13-19.
+  publicar y, cuando se retome la autoescola (aparcada), arreglar `node tools/bot.js` (falla con «Cannot access 'tdRoom' before
+  initialization», ya antes) y el encuadre de la DGT en móvil. P3 hechos (detalle en `docs/revisio-codi.md`); `tdbFire0`, `tdbHit` y
+  `tdbEnemyAbility` se dejaron enteros a propósito.
