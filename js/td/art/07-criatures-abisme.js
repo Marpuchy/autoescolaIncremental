@@ -174,8 +174,8 @@ Object.assign(TD_ART, {
     // El contorn del cos es calcula d'una línia central (corbes de Bézier) amb el gruix que s'aprima cap a la cua
     // (07/12) el cos, molt llarg i embolicat: va d'una banda a l'altra i torna a passar pels mateixos llocs (es creua);
     // una corba suau (Catmull-Rom) que passa per estos punts, del coll a la punta de la cua
-    const W = [[48, 66], [62, 70], [80, 62], [104, 66], [114, 50], [96, 38], [66, 44], [56, 30], [78, 16], [108, 20], [116, 36], [92, 52], [70, 58],
-      [60, 46], [74, 32], [100, 30], [110, 46], [102, 72], [84, 84], [100, 94], [116, 100]];
+    const W = [[48, 66], [66, 72], [88, 70], [106, 58], [110, 40], [96, 26], [76, 26], [66, 40], [74, 54], [94, 56], [108, 68], [104, 86],
+      [86, 92], [72, 82], [80, 70], [100, 76], [114, 96]]; // (voltes amples i suaus, sense girs bruscos)
     const cr = (a, b, c, d, t) => [0, 1].map(k => 0.5 * (2 * b[k] + (c[k] - a[k]) * t + (2 * a[k] - 5 * b[k] + 4 * c[k] - d[k]) * t * t + (3 * b[k] - a[k] - 3 * c[k] + d[k]) * t ** 3));
     const pts = [];
     for (let k = 0; k < W.length - 1; k++) { const a = W[Math.max(0, k - 1)], b = W[k], c = W[k + 1], d = W[Math.min(W.length - 1, k + 2)];
