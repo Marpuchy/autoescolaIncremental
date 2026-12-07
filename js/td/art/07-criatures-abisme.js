@@ -345,12 +345,12 @@ Object.assign(TD_ART, {
         <path d="M44 44 H76 L72 36 H48 Z" fill="#2a3a52" stroke="#8ab0d8" stroke-width="1.6"/>${[50, 56, 62, 68].map(x => `<path d="M${x} 37 V43" stroke="#8ab0d8" stroke-width="0.8"/>`).join("")}
         ${tube("M60 36 V22", "#c8d0d8", 2)}<path d="M52 26 L60 18 L68 26 M60 18 V30" stroke="#f5d04a" stroke-width="3" fill="none"/>
         <g class="lamp"><circle cx="60" cy="14" r="9" fill="#fff6d0" opacity="0.35"/><circle cx="60" cy="14" r="4" fill="#fff6d0" stroke="#e8a64a" stroke-width="1.6"/></g>
-        <circle cx="34" cy="92" r="10" fill="#2a2016" stroke="${GN}" stroke-width="2.4"/><circle cx="34" cy="92" r="3.4" fill="${GN}"/>
+        <g class="sp sp1"><circle cx="34" cy="92" r="10" fill="#2a2016" stroke="${GN}" stroke-width="2.4"/><circle cx="34" cy="92" r="3.4" fill="${GN}"/></g>
         <path d="M42 90 C50 88 50 70 52 66" stroke="#f5d04a" stroke-width="3" fill="none"/>
-        <g class="swing"><path d="M70 70 C82 72 88 76 90 84" stroke="#c8d0d8" stroke-width="1.2" fill="none"/><g transform="translate(90 88) scale(0.8)">${secchiDisc(1)}</g></g>
+        <g class="swing"><path d="M70 70 C82 72 88 76 90 84" stroke="#c8d0d8" stroke-width="1.2" fill="none"/><g class="sp sp4"><g transform="translate(90 88) scale(0.8)">${secchiDisc(1)}</g></g></g>
         ${core(60, 92, GMH, 2.2)}</g>
-      <g class="al"><g transform="translate(24 54) scale(0.75)">${secchiDisc(1)}</g></g><g class="ar"><g transform="translate(98 52) scale(0.75)">${secchiDisc(1)}</g></g>${sparks(GN)}`,
-    proj: `<g transform="scale(0.8)">${secchiDisc(1)}</g>`, throw: { l: [24, 54], r: [98, 52] },
+      <g class="sp sp2"><g transform="translate(24 54) scale(0.75)">${secchiDisc(1)}</g></g><g class="sp sp3"><g transform="translate(98 52) scale(0.75)">${secchiDisc(1)}</g></g>${sparks(GN)}`,
+    // (rework 07/12: ja no llança discs; les esferes .sp1-.sp4 fan polsos per orde i .lamp és el far)
   },
   // Banc de tonyines: cinc tonyines que fan voltes (llom blau fosc, ventre de plata, pínnules grogues i la cua en
   // mitja lluna). En caçar (.hunt) el banc es tanca i accelera. No llança peces: ix tot el banc pel camí.

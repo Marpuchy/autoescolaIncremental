@@ -102,7 +102,7 @@ function tdbDarkUpdate(dt) {
   const L = tdbLightSources();
   for (const e of tdb.enemies) {
     const [x, y] = tdbPos(e);
-    const dark = e.hp > 0 && !L.some(([lx, ly, r]) => Math.hypot(x - lx, y - ly) <= r);
+    const dark = e.hp > 0 && !L.some(l => tdbInLight(l, x, y));
     if (dark !== !!e.dark) { e.dark = dark; e.el?.classList.toggle("in-dark", dark); if (dark) tdbDarkEyes(e); }
   }
 }
@@ -124,6 +124,8 @@ function tdbLightSources() {
   for (const t of Object.values(tdb.towers)) {
     const d = TD_DEFENDERS[t.id], li = d.light || (d.abyss && d.el2 === "llum" ? { r: 180 } : null);
     if (li?.walker) { if (t.w) { L.push([t.w.x, t.w.y, li.r * lk]); tdb.lightsMove = true; } }
+    else if (li?.beam) { // el far: un cercle de llum i un feix que gira tot el temps (angle segons el rellotge del combat)
+      L.push([...tdbTPos(t), li.r * lk, { a: (tdb.time || 0) * li.beam.spin + t.slot * 1.3, half: li.beam.half, len: li.beam.len * lk }]); tdb.lightsMove = true; }
     else if (li?.r && !li.flash) L.push([...tdbTPos(t), li.r * lk]);
     if (t.obs) for (const [x, y] of t.obs.lamps) L.push([x, y, d.obs.light]);
   }
@@ -132,14 +134,37 @@ function tdbLightSources() {
   for (const p of tdb.pulses || []) if (p.learn) L.push([p.x, p.y + 40, p.r]); // (l'ona del Kraken encén el que travessa)
   return L;
 }
+// dins d'una llum: un cercle [x, y, r] o, si porta feix (el far de l'Observatori), també el sector que gira
+const tdbAngDiff = (a, b) => Math.abs(((a - b) % (2 * Math.PI) + 3 * Math.PI) % (2 * Math.PI) - Math.PI);
+const tdbInLight = ([lx, ly, r, B], x, y) => { const d = Math.hypot(x - lx, y - ly);
+  return d <= r || (!!B && d <= B.len && tdbAngDiff(Math.atan2(y - ly, x - lx), B.a) <= B.half); };
 // Es pinta des de tdbRender: cada fotograma si alguna es mou (el ROV), si no 10 vegades per segon; només si canvia.
 function tdbLightsDraw(force = false) {
   const g = tdb?.dark && $("tdb-lights"); if (!g) return;
   const now = performance.now(); if (!force && !tdb.lightsMove && now - (tdb.lightsAt || 0) < 100) return;
   tdb.lightsAt = now;
-  const html = tdbLightSources().map(([x, y, r]) => { const [sx, sy] = tdbS(x, y), rs = Math.abs(tdbS(x + r, y)[0] - sx) || r;
-    return `<circle cx="${sx.toFixed(0)}" cy="${sy.toFixed(0)}" r="${rs.toFixed(0)}" fill="#000"/>`; }).join("");
+  const html = tdbLightSources().map(([x, y, r, B]) => { const [sx, sy] = tdbS(x, y), rs = Math.abs(tdbS(x + r, y)[0] - sx) || r;
+    let h = `<circle cx="${sx.toFixed(0)}" cy="${sy.toFixed(0)}" r="${rs.toFixed(0)}" fill="#000"/>`;
+    if (B) { const pt = a => tdbS(x + Math.cos(a) * B.len, y + Math.sin(a) * B.len).map(v => v.toFixed(0)).join(" "), n = 8; // (el feix, com un sector de cercle)
+      h += `<path d="M${sx.toFixed(0)} ${sy.toFixed(0)} ${Array.from({ length: n + 1 }, (_, k) => "L" + pt(B.a - B.half + 2 * B.half * k / n)).join(" ")} Z" fill="#000"/>`; }
+    return h; }).join("");
   if (html !== g.dataset.html) { g.innerHTML = html; g.dataset.html = html; }
+}
+// El feix del far que es veu (l'Observatori): un sector amb degradat càlid, al mateix angle que la llum de la lògica.
+function tdbBeamsDraw() {
+  for (const t of Object.values(tdb.towers)) {
+    const li = TD_DEFENDERS[t.id].light; if (!li?.beam) continue;
+    const lk = 1 + (typeof tdArtBonus === "function" ? tdArtBonus("light") : 0), [x, y] = tdbTPos(t), [sx, sy] = tdbS(x, y), len = li.beam.len * lk;
+    const rs = Math.abs(tdbS(x + len, y)[0] - sx) || len;
+    if (!t.beamEl?.isConnected) {
+      t.beamEl = el("g", { class: "tdb-beam" }, $("tdb-lines"));
+      t.beamEl.innerHTML = `<defs><radialGradient id="tdb-beamg-${t.slot}" cx="0" cy="0" r="${rs.toFixed(0)}" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff2b0" stop-opacity="0.42"/><stop offset="0.6" stop-color="#ffd86a" stop-opacity="0.16"/><stop offset="1" stop-color="#ffd86a" stop-opacity="0"/></radialGradient></defs><path fill="url(#tdb-beamg-${t.slot})"/>`;
+    }
+    const a = (tdb.time || 0) * li.beam.spin + t.slot * 1.3, h = li.beam.half, n = 8;
+    const pts = Array.from({ length: n + 1 }, (_, k) => { const b2 = a - h + 2 * h * k / n, [px, py] = tdbS(x + Math.cos(b2) * len, y + Math.sin(b2) * len); return `L${(px - sx).toFixed(0)} ${(py - sy).toFixed(0)}`; });
+    t.beamEl.setAttribute("transform", `translate(${sx.toFixed(0)} ${sy.toFixed(0)})`);
+    t.beamEl.lastChild.setAttribute("d", `M0 0 ${pts.join(" ")} Z`);
+  }
 }
 // un esclat de llum que dura un moment (la Tremolosa en pegar)
 const tdbFlashAt = (x, y, r, t = 1.2) => (tdb.flashes ||= []).push({ x, y, r, t });

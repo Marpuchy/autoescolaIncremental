@@ -61,6 +61,7 @@ function tdbFire0(t) {
   const n = d.role === "multi" ? d.targets + (ab > 1 ? 1 : 0) : d.role === "swarm" ? 2 : 1;
   const targets = tdbTargets(t, n, d.role === "smart" ? "smart" : d.role === "mark" || d.role === "sky" ? "strong" : "first");
   if (!targets.length) return false;
+  if (d.role === "observatory") { tdbObsPulse(t); return true; } // (rework 07/12: ja no llança discs, fa polsos)
   if (d.sigma && t.rampOn != null) { // el Sumatori no solta la que ja està sumant mentre la tinga a l'abast
     const keep = tdbTargets(t, 99).find(e => e.uid === t.rampOn);
     if (keep) targets[0] = keep;
@@ -768,6 +769,18 @@ function tdbDischarge(t, e, dmg) {
 // ---- bosc
 // Anells del tronc: un anell gran ix del centre de la criatura i s'eixampla fins a l'abast; fa mal (una vegada) a cada
 // distracció que travessa
+// L'Observatori (rework 07/12): les quatre esferes fan, per orde, un pols menut cadascuna (des de l'esfera, abast
+// curt) i a la cinquena, totes alhora: un pols gran des del far (tot l'abast, ×mult) i el flaix de la cinta.
+function tdbObsPulse(t) {
+  const d = TD_DEFENDERS[t.id], P = d.obsPulse, k = t.obsI = ((t.obsI ?? -1) + 1) % 5, big = k === 4;
+  const [x, y] = big ? tdbThrowFrom(t, "c", ".lamp") : tdbThrowFrom(t, "c", `.sp${k + 1}`);
+  const [sx, sy] = tdbS(x, y), g = el("g", { class: `tdb-pulse tdb-obspulse${big ? " big" : ""}`, transform: `translate(${sx} ${sy})` }, $("tdb-fx"));
+  g.innerHTML = big ? `<circle r="1" fill="none" stroke="#ffd86a" stroke-width="16" opacity="0.22"/><circle r="1" fill="none" stroke="#fff6d0" stroke-width="5"/><circle r="1" fill="none" stroke="#ffb347" stroke-width="2" stroke-dasharray="6 10"/>`
+    : `<circle r="1" fill="none" stroke="#ffd86a" stroke-width="8" opacity="0.25"/><circle r="1" fill="none" stroke="#fff2b0" stroke-width="2.5"/>`;
+  tdb.pulses.push({ t, x, y, r: 10, max: t.stats.range * (big ? 1 : P.smallR), dmg: t.stats.dmg * tdbAuraMult(t) * (big ? d.special.mult : P.small), hit: new Set(), el: g });
+  tdbRestart(t.svg, big ? "popall" : `pop${k + 1}`);
+  if (big) TD_SPECIAL_FX.obsflash(t, d.special); // (el flaix de la cinta va amb el pols gran)
+}
 function tdbPulse(t) {
   const pc = TD_ART[t.id].throw?.pulse; // d'on ix l'anell (el Pi Mare: del tronc tallat, al mig)
   const [x, y] = pc ? (() => { const [sx0, sy0] = tdbS(...tdb.world.slots[t.slot]), k = 124 / 132; return tdbM(sx0 - 62 + (pc[0] + 6) * k, sy0 + TDB_TOWER_Y + (pc[1] + 10) * k); })() : tdbThrowFrom(t, "c");

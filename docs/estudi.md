@@ -33,35 +33,20 @@ Detalle de la parte de estudio (tower defense gacha). El resumen y las reglas qu
   como siempre (con relleno y trazo) y comprobar cómo queda. El fondo de los mundos de la Cúpula (`tdbReefBackground`) es
   agua honda oscura y el camino, arena oscura con borde turquesa.
 
-- **Luz y oscuridad del Abisme: dibujo QUITADO (07/12, tarde)**. Marc lo quiere rehacer paso a paso desde cero. Solo se
-  quitó la representación gráfica: `tdbDarkDraw` ya no pinta bandas, penumbra, viñeta, máscara ni manchas de
-  bioluminiscencia (queda la nieve marina), `tdbLightsDraw()` está vacía y `.in-dark` no tiene estilo. La lógica sigue
-  igual: `tdb.dark`, `tdbLightsNow`, `tdbDarkUpdate` (quién está a oscuras y no se le puede disparar), el Apagón, la
-  Marea negra, los rayos de la Cúpula (`tdb.reefRays`). Los rayos del fondo de la Cúpula son decorado del fondo.
-  - **Paso 1 hecho (07/12)**: distracción escondida (`.in-dark`) = silueta negra con vora muy oscura; solo se ven los
-    ojos y manchas que brillan (`.eyeglow`, también `spotGlow`). Las que no tienen reciben dos ojitos genéricos al entrar a
-    oscuras (`tdbDarkEyes`, `.dark-eyes`). Barra de vida casi oculta (0,25). Pendiente: 3) luz de las criaturas,
-    4) casos especiales (Apagón, Marea negra, bioluminiscencia) y rayos.
-  - **Paso 2 hecho (07/12)**: todo el mapa igual de oscuro (`.tdb-amb-shade`, 0,72, en `#tdb-ambient`: encima del fondo y
-    del camino, debajo de criaturas y distracciones). Sin rayos de la Cúpula (ni en el fondo); su lógica sigue.
-  - **Paso 3 hecho (07/12)**: fuentes de luz de las criaturas (`tdbLightSources`: fijas como la Boia de reserva, el ROV que
-    camina, las linternas de la cinta del Observatori, zonas que iluminan): círculos negros llenos en la máscara
-    `#tdb-lightmask` de la penumbra → hueco completo, borde nítido, sin suma al solaparse. Con el Apagón, ninguna.
-    `tdbLightsDraw` desde `tdbRender` (cada fotograma si el ROV se mueve, si no 10/s).
-  - **Lógica alineada con el dibujo (07/12)**: en un mundo oscuro TODO el mapa está a oscuras (ya no solo tramos); solo
-    destapa lo que se dibuja como luz (`tdbLightSources`, ahora también destellos y la onda del Kraken). La
-    bioluminiscencia y los rayos no destapan hasta el paso 4. A oscuras no llega ningún daño (zona, continuo…):
-    guardia en `tdbDamage`, salvo armas con `seesDark` (Catxalot, Leviatan, Escórpora).
-  - **Regla de Marc para la luz**: todo lo que ilumina, a intensidad máxima dentro de su zona, y donde se solapan dos luces
-    NO hay más luz (unión, no suma).
+- **Luz del Abisme, «linterna clara» (07/12)**: las luces se pintan desde `tdbRender` con `tdbLightsDraw()` (máx. 10/s, solo
+  si cambian), no desde la simulación: se ven antes de empezar la oleada. Cada luz abre el hueco en la oscuridad
+  (`#tdb-lights`, máscara) y marca su alcance con una vora discontinua de su color (`#tdb-pools`; color = campo de la
+  criatura, 4º elemento de `tdbLightsNow`). Penumbra más oscura (0,66). La lógica de «a fosques» sigue en `tdbDarkUpdate`.
 - **Bosquet de kelp (Tala de kelp y Bosc submarí)**: la zona `kelpnet` son tallos que crecen del suelo (`kelpStalk`,
-  `kelpPatch`); no se escala nunca (no sale de su círculo): con `--kg` el tallo se alarga hacia arriba (stroke-dashoffset)
-  y le salen hojas por niveles (`.kp-leaf`, `--at`); los de detrás van en `#tdb-lines` y los de delante en `#tdb-over` (`S.front`, `z.front`): las
+  `kelpPatch`); los de detrás van en `#tdb-lines` y los de delante en `#tdb-over` (`S.front`, `z.front`): las
   distracciones pasan entre ellos. La parada de la red solo la primera vez (al volver a enredar, solo el golpe).
 - **Santuari de cetacis**: el canto son arcos de sonido a ambos lados (`.tdb-song .sw`), no anillos genéricos. La
   migración (`santuari.whale`) y el ataque del Banc de tonyines (`TD_ROLL_ART.tuna`) pasan por `neoOrganic`.
 - **Paradas rebajadas (07/12)** en las que frenan: Tala 1→0,4 s, Bosc submarí 1→0,4 s y temporal 1,5→0,8 s,
   Observatori 0,5 s, Turing 1 s, Cranc reial 0,6 s. Compensado: Tala daño 22→30, Bosc 5,9→8,2 (td-bot: 105 % y 111 %).
+- **Observatori submarí, rework (07/12)**: sin proyectiles. Las esferas hacen pulsos pequeños por orden y el quinto es
+  uno grande de todas (`tdbObsPulse`). El observatorio es un faro: haz que gira (`light.beam`: `tdbLightSources` lo da
+  como sector `[x,y,r,{a,half,len}]`, `tdbInLight` lo usa para la lógica y `tdbBeamsDraw` dibuja el haz). td-bot 100 %.
 
 ## Salas: detalles de interfaz
 

@@ -444,7 +444,10 @@ Triades per l'usuari:
   més avançada saltant (`hop` 280), fil de llum (`.tdb-dijkstra`) i ×3 a totes; encén un moment on toca (`tdb.flashes`).
 - **Observatori submarí** (`observatori`, 301: Boia del transecte + Disc de Secchi; pin, llum + físic): rol `observatory`.
   En posar-la, una cinta il·luminada al llarg del camí (`t.obs`, 360, `tdbPlaceMarine`/`tdbClearMarine`) amb llums cada
-  75 (entren a `tdbLightsNow`); `tdbObserve`: les de dins van un 30 % més lentes i queden anotades (+30 %). Tira discs.
+  75 (entren a `tdbLightsNow`); `tdbObserve`: les de dins van un 30 % més lentes i queden anotades (+30 %). Ja no tira discs
+  (07/12): les quatre esferes (`.sp1-4`) fan polsos menuts per ordre (×0,55, mig abast) i el cinqué, de totes, és el
+  gran (`obsflash`, ×2, tot l'abast; `tdbObsPulse`, `t.obsI`, `d.obsPulse`). És un far: feix que gira (`light.beam`,
+  `tdbBeamsDraw`) i que il·lumina de veres (`tdbInLight` amb sector). Balanç 100 % (rate 1,15).
 - **Banc de tonyines** (`tonyines`, 302: evolució del Banc de peixos; fau, aigua + físic): rol `tuna`. Cada atac, el banc
   (`TD_ROLL_ART.tuna`) ix 90 per davant de la més avançada i recorre 520 de camí cap a l'entrada colpejant-les totes.
 - **Bosc submarí** (`boscsubmari`, 303: Posidònia + Tala de kelp; mnt, natura + aigua): rol `kelpnet` (xarxes, 4) i
