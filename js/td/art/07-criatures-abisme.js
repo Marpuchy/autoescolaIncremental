@@ -184,7 +184,7 @@ Object.assign(TD_ART, {
     const f = v => v.toFixed(1), R = Math.PI / 180;
     const cr = (a, b, c, d, t) => [0, 1].map(k => 0.5 * (2 * b[k] + (c[k] - a[k]) * t + (2 * a[k] - 5 * b[k] + 4 * c[k] - d[k]) * t * t + (3 * b[k] - a[k] - 3 * c[k] + d[k]) * t ** 3));
     const B = [[46.0, 38], [60.4, 37], [74.8, 38], [89.2, 39], [100.9, 41], [110.8, 48], [115.3, 60], [112.6, 71], [103.6, 78], [89.2, 82], [73.0, 84], [56.8, 86], [42.4, 87], [31.6, 88]];
-    const pose = (time, psi) => {
+    const pose = (time, psi, charge = 1) => { // (charge 0..1: quants fotòfors de l'esquena estan encesos, segons la càrrega de l'especial)
       psi = Math.max(135, Math.min(225, ((psi % 360) + 360) % 360));
       // (el cap gira poc i el tros de davant del cos gira amb ell: es dobleguen al voltant del 4t punt)
       const rot = (psi - 180) * 0.5, piv = B[3];
@@ -206,12 +206,13 @@ Object.assign(TD_ART, {
       { const i = Math.round(N * 0.3), [x, y] = pts[i], [nx, ny] = nrm[i], h = hh[i]; fins += `M${f(x - nx * h)} ${f(y - ny * h)} l6 6 l1.5 -0.5 Z `; }
       { const e = pts[N - 1], o = pts[N - 3], dx = e[0] - o[0], dy = e[1] - o[1], L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L;
         fins += `M${f(e[0])} ${f(e[1])} L${f(e[0] + ux * 7 - uy * 3.5)} ${f(e[1] + uy * 7 + ux * 3.5)} L${f(e[0] + ux * 4)} ${f(e[1] + uy * 4)} L${f(e[0] + ux * 7 + uy * 3.5)} ${f(e[1] + uy * 7 - ux * 3.5)} Z`; }
-      const dots = pts.filter((_, i) => i > 1 && i < N * 0.55 && i % 2 === 0).map(([x, y], k) => { const i = 2 + k * 2, [nx, ny] = nrm[i]; return `M${f(x - nx * hh[i] * 0.55)} ${f(y - ny * hh[i] * 0.55)} h0.01`; }).join(" ");
+      const dl = pts.filter((_, i) => i > 1 && i < N * 0.55 && i % 2 === 0).map(([x, y], k) => { const i = 2 + k * 2, [nx, ny] = nrm[i]; return `M${f(x - nx * hh[i] * 0.55)} ${f(y - ny * hh[i] * 0.55)} h0.01`; });
+      const on = Math.round(dl.length * Math.max(0, Math.min(1, charge))), dots = dl.slice(0, on).join(" "), dotsOff = dl.slice(on).join(" ");
       const head = `translate(${f(n0[0])} ${f(n0[1])}) rotate(${f(rot * 1.25)}) scale(0.95) translate(-49 -79)`;
       const line = `M${top.map(([x, y]) => `${f(x)} ${f(y)}`).join(" L")} L${bot.reverse().map(([x, y]) => `${f(x)} ${f(y)}`).join(" L")}`;
-      return { body: line + " Z", line, fins, dots, head }; // (line: el contorn sense la vora del coll, perquè el cap s'hi fonga)
+      return { body: line + " Z", line, fins, dots, dotsOff, head }; // (line: el contorn sense la vora del coll, perquè el cap s'hi fonga)
     };
-    const P0 = pose(0, 186);
+    const P0 = pose(0, 186, 0.6);
     const fangs = (x0, y0, x1, y1, n, dir) => Array.from({ length: n }, (_, k) => { const t = (k + 0.5) / n, x = x0 + (x1 - x0) * t, y = y0 + (y1 - y0) * t, l = (k % 2 ? 3 : 5) * dir;
       return `<path d="M${f(x - 0.8)} ${f(y)} L${f(x + 0.2)} ${f(y + l)} L${f(x + 1)} ${f(y)}" fill="none" stroke="#eef4ff" stroke-width="0.8" stroke-linejoin="round"/>`; }).join("");
     return {
@@ -219,7 +220,7 @@ Object.assign(TD_ART, {
         <path class="dfin" d="${P0.fins}" fill="#0b0c0f" stroke="#8a909c" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round"/>
         <path class="db" d="${P0.body}" fill="#0b0c0f"/><path class="dbl" d="${P0.line}" fill="none" stroke="#5a606c" stroke-width="3.6" opacity="0.25" stroke-linejoin="round"/>
         <path class="dbl" d="${P0.line}" fill="none" stroke="#7c828e" stroke-width="1.3" stroke-linejoin="round"/><path class="dbl" d="${P0.line}" fill="none" stroke="#c8ccd4" stroke-width="0.4" opacity="0.5"/>
-        <path class="ddots" d="${P0.dots}" stroke="#bff8ff" stroke-width="1.1" stroke-linecap="round" opacity="0.85"/>
+        <path class="ddots-off" d="${P0.dotsOff}" stroke="#5a7a86" stroke-width="0.9" stroke-linecap="round" opacity="0.5"/><path class="ddots" d="${P0.dots}" stroke="#e8fdff" stroke-width="1.3" stroke-linecap="round" filter="drop-shadow(0 0 1.2px #bff8ff)"/>
         <g class="dhead" transform="${P0.head}"><!-- el cap com la làmina: allargat i seguit del cos, el musell rom, l'ull gran al davant, la vora de l'opercle, la mandíbula de dalt recta i la de baix llarga i oberta, dents d'agulla llargues, i el fil de la barbeta -->
         <path d="M15.5 77.6 L35 80.6 C29.5 86.4 23 89.2 17.5 89 Z" fill="#2a0810" opacity="0.92"/>
         <path d="M53 74.2 C44 72.4 32 70 24 70.4 C18 70.8 14.6 72.6 13.6 75.2 C13.2 76.6 14.2 77.6 16 77.8 L35 80.6 L36 82 C41 83.4 47 83.9 53 83.9 Z" fill="#0c0d10"/>${tube("M53 74.2 C44 72.4 32 70 24 70.4 C18 70.8 14.6 72.6 13.6 75.2 C13.2 76.6 14.2 77.6 16 77.8 L35 80.6 L36 82 C41 83.4 47 83.9 53 83.9", "#7c828e", 1.3)}<!-- (sense vora al coll: es fon amb el cos) -->
@@ -228,8 +229,8 @@ Object.assign(TD_ART, {
         <circle cx="21" cy="73.4" r="2.5" fill="#0a0814" stroke="#cfe4ff" stroke-width="0.8"/><circle cx="20.6" cy="73.4" r="1.2" fill="#cfe4ff"/><circle cx="20.2" cy="73" r="0.4" fill="#fff"/>
         <g class="jaw">${neoOrganic(`<path d="M35 80.8 L37 83.4 C32 90 25 93.4 17.5 89.2 C23 89.2 29.5 86.4 35 80.8 Z" fill="#0c0d10" stroke="#7c828e" stroke-width="1.4"/>`, "#7c828e")}
           ${[[20.0, 89.0], [23.6, 88.2], [27.1, 86.7], [30.7, 84.5]].map(([x, y], i) => `<path d="M${(x - 0.7).toFixed(1)} ${y} L${(x - 0.6 + (i % 2) * 0.4).toFixed(1)} ${(y - 3.6 - (i % 2) * 2.4).toFixed(1)} L${(x + 0.5).toFixed(1)} ${(y - 0.4).toFixed(1)}" fill="none" stroke="#eef4ff" stroke-width="0.7" stroke-linejoin="round"/>`).join("")}
-          <g class="barbel"><path d="M24 90.6 C21 96 25 101 22 105 C20 108 23 111 21 115" fill="none" stroke="#c8ccd4" stroke-width="0.9"/>
-            <g class="lure"><circle cx="21" cy="115.5" r="6" fill="#fff" opacity="0.16"/><circle cx="21" cy="115.5" r="3" fill="#fff" opacity="0.35"/><circle cx="21" cy="115.5" r="1.9" fill="#fff"/></g></g></g>
+          <g class="barbel"><path d="M24 90.6 C19 97 10 96 6 90 C3.6 86.4 2 83 -1.4 81.2" fill="none" stroke="#c8ccd4" stroke-width="0.9"/><!-- (el fil va cap avant: la llumeta, davant de la boca) -->
+            <g class="lure"><circle cx="-2" cy="80.8" r="6" fill="#fff" opacity="0.16"/><circle cx="-2" cy="80.8" r="3" fill="#fff" opacity="0.35"/><circle cx="-2" cy="80.8" r="1.9" fill="#fff"/></g></g></g>
         </g></g></g>`, // (sense espurnes ni nucli: només la llum del fil)
       proj: `<circle r="3" fill="#fff"/>`, throw: { c: [34, 55] }, pose,
     }; })(),

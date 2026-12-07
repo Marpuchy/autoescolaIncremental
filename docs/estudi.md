@@ -74,7 +74,7 @@ Detalle de la parte de estudio (tower defense gacha). El resumen y las reglas qu
   barbilla, cuerpo largo y recto hacia la derecha que se curva hacia abajo y vuelve por debajo hasta la cola en horquilla;
   aletas de radios (dorsal y anal) en la parte de atrás, una pectoral fina y fotóforos en el vientre (`.ddots`). Cabeza como la lámina: alargada y seguida del cuerpo (sin borde
   en el cuello), ojo grande delante, opérculo, mandíbula de abajo larga, abierta, curvada hacia dentro y en punta, dientes de aguja. Una onda suave recorre el
-  cuerpo; al apuntar (ψ entre 135° y 225°) la cabeza gira la mitad y el tramo de delante del cuerpo gira con ella. Contorno gris, la única luz es la del
+  cuerpo; al apuntar (ψ entre 135° y 225°) la cabeza gira la mitad y el tramo de delante del cuerpo gira con ella; el hilo de la barbilla va hacia delante y deja la luz delante de la boca; los fotóforos de la espalda se encienden uno a uno con la carga del especial (`charge` = tiros desde el último / 5; `.ddots` / `.ddots-off`); si la presa está a la derecha, todo el dibujo se gira en espejo (`.drac` scaleX(-1) con transición, `t.dracRight`). Contorno gris, la única luz es la del
   hilo (`.lure`). `TD_ART.taurobalena.pose(t, ψ)` + `tdbDracAnim`. Sin chispas ni núcleo.
   El rol `filter` (`tdbFilter`) queda sin criatura. Elemento 2: ombra.
 - **Preview de estructuras**: al elegir criatura en un hueco se ve dónde pondrá lo suyo (Observatori, Boies, Ecoducte;

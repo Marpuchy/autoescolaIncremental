@@ -269,18 +269,22 @@ function tdbRovArm(t) {
 function tdbDracAnim(t) {
   if (!t.svg) return;
   const now = performance.now(); if (now - (t.dracAt || 0) < 33) return; const step = Math.min(0.1, (now - (t.dracAt || now)) / 1000 || 0.033); t.dracAt = now;
-  if (!t.dracEls?.head?.isConnected) t.dracEls = { body: [...t.svg.querySelectorAll(".db")], line: [...t.svg.querySelectorAll(".dbl")], fin: t.svg.querySelector(".dfin"), dots: t.svg.querySelector(".ddots"), head: t.svg.querySelector(".dhead") };
+  if (!t.dracEls?.head?.isConnected) t.dracEls = { body: [...t.svg.querySelectorAll(".db")], line: [...t.svg.querySelectorAll(".dbl")], fin: t.svg.querySelector(".dfin"), dots: t.svg.querySelector(".ddots"), dotsOff: t.svg.querySelector(".ddots-off"), head: t.svg.querySelector(".dhead") };
   const E = t.dracEls; if (!E.head) return;
   // (segueix la presa que té a l'abast abans i tot de disparar, perquè el raig isca del fil ja girat)
   if (TD_DEFENDERS[t.id].role === "dragon" && t.svg) { const all = tdbTargets(t, 99), e = all.find(o => o.dark) || all[0];
     if (e) { const [hx, hy] = tdbS(...tdbTPos(t)), [ex, ey] = tdbS(...tdbPos(e)); t.dracAim = { a: Math.atan2(ey - e.size * 0.4 - (hy - 80), ex - (hx - 15)) * 180 / Math.PI, until: tdb.time + 0.6 }; } }
   const T = (tdb.time || 0) + (t.slot || 0) * 1.7, aiming = t.dracAim && tdb.time < t.dracAim.until;
-  const want = aiming ? t.dracAim.a : 186 + 8 * Math.sin(T * 0.7);
+  // (07/12) si la presa és a la dreta, el dibuix es gira sencer (en espill, amb transició: .drac) i l'angle es mira en espill
+  if (aiming) { const c = Math.cos(t.dracAim.a * Math.PI / 180); if (c > 0.25) t.dracRight = true; else if (c < -0.25) t.dracRight = false; }
+  const fish = t.svg.querySelector(".drac"); if (fish && fish.dataset.r !== String(!!t.dracRight)) { fish.dataset.r = String(!!t.dracRight); fish.style.transform = t.dracRight ? "scaleX(-1)" : ""; }
+  const want = aiming ? (t.dracRight ? 180 - t.dracAim.a : t.dracAim.a) : 186 + 8 * Math.sin(T * 0.7);
   const cur = t.dracPhi ?? 186, d = ((((want - cur) % 360) + 540) % 360) - 180; t.dracPhi = cur + d * Math.min(1, step * (aiming ? 9 : 2));
-  const P = TD_ART[t.id].pose(T, t.dracPhi);
+  const S = TD_DEFENDERS[t.id].special, charge = S ? (t.shots % S.every) / (S.every - 1) : 1; // (els fotòfors de l'esquena s'encenen amb la càrrega de l'especial)
+  const P = TD_ART[t.id].pose(T, t.dracPhi, charge);
   for (const b of E.body) b.setAttribute("d", P.body);
   for (const b of E.line || []) b.setAttribute("d", P.line);
-  E.fin?.setAttribute("d", P.fins); E.dots?.setAttribute("d", P.dots); E.head.setAttribute("transform", P.head);
+  E.fin?.setAttribute("d", P.fins); E.dots?.setAttribute("d", P.dots); E.dotsOff?.setAttribute("d", P.dotsOff); E.head.setAttribute("transform", P.head);
 }
 function tdbSpeedMult(e) {
   const d = e.def;
