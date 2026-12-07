@@ -90,6 +90,12 @@ Detalle de la parte de estudio (tower defense gacha). El resumen y las reglas qu
   entran por el lado, pero se juega igual). **Plancton**: solo donde no llegan los rayos (los 3 tramos oscuros más largos del camino, 180 de largo en medio de cada uno): motitas cian que cada 6 s (cada tramo
   desfasado 2 s) se encienden 1,8 s e iluminan todo su tramo (círculos r 75; clase `.on`). `tdbNatureLights`,
   `tdbPlanktonOn`, `tdbPlanktonTick` (02-foscor).
+- **Demos y oscuridad (08/12)**: la demo es oscura solo si la criatura tiene que ver con la luz (`light`, `seesDark`,
+  `hitsDark`, Secchi, Observatori, forma abisal de luz). Las de sombra sin `seesDark` (Ós, Àguila, Turing, Spaghetti en el
+  Abisme) ya no: no podían pegar a nada. `hitsDark` (nuevo): las armas que hacen luz al pegar (Tremolosa, Kraken, Disc de
+  Secchi) pueden pegar a lo que está a oscuras (si no, nunca encendían nada). **Tapís de les fosses**: enlace 720 (antes todo
+  el mapa) y las criaturas conectadas dan luz (110). **Llanterna del rap / Bastó del calamar**: a oscuras todas las criaturas
+  dan luz (90 + 240 × bonus; 120 con el bonus de nivel 1) y las que ya daban, más.
 - **Preview de estructuras**: al elegir criatura en un hueco se ve dónde pondrá lo suyo (Observatori, Boies, Ecoducte;
   el Contrafoc y la Turbina ya lo tenían) — `.tdb-struct-preview` en `tdbPreview`.
 - **Arreglo**: al volver a pintar el mapa (`tdbBuildView`: girar la pantalla, volver a un combate en marcha) se perdían

@@ -78,7 +78,7 @@ function tdbAmbientDraw(amb) {
   amb.innerHTML = `<defs><radialGradient id="tdb-lg-c"><stop offset="0" stop-color="#000"/><stop offset="0.62" stop-color="#000"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient><mask id="tdb-lightmask" maskUnits="userSpaceOnUse" x="-4000" y="-4000" width="10000" height="10000"><rect x="-4000" y="-4000" width="10000" height="10000" fill="#fff"/><g id="tdb-lights"></g></mask></defs>
     <rect class="tdb-amb-shade" x="-4000" y="-4000" width="10000" height="10000" mask="url(#tdb-lightmask)"/><g class="tdb-snow">${snow}</g>`;
 }
-const tdbSeesDark = t => !!t && !!TD_DEFENDERS[t.id]?.seesDark; // (el Catxalot amb el sonar, el Leviatan d'ombra)
+const tdbSeesDark = t => !!t && !!(TD_DEFENDERS[t.id]?.seesDark || TD_DEFENDERS[t.id]?.hitsDark); // (el Catxalot amb el sonar, el Leviatan d'ombra; i les armes que fan llum en pegar —hitsDark: la Tremolosa, el Kraken, el Disc de Secchi—, que si no mai podrien encendre res)
 const tdbCanHit = (e, t) => tdbVisible(e) || (tdbSeesDark(t) && e.dark && tdbSeeable(e));
 // la llum: d'on ve i quant d'abast (en coordenades del mapa)
 // Món 2 (Bombolles): les fumaroles de la vora del camí trauen columnes de bombolles; la distracció que hi entra se'n
@@ -156,15 +156,17 @@ function tdbDarkEyes(e) {
 function tdbLightSources() {
   tdb.lightsMove = !!(tdb.flashes?.length || tdb.pulses?.some(p => p.learn));
   if (tdb.blackoutT > 0) return [];
-  const L = [], lk = 1 + (typeof tdArtBonus === "function" ? tdArtBonus("light") : 0);
+  const artL = typeof tdArtBonus === "function" ? tdArtBonus("light") : 0, L = [], lk = 1 + artL;
   for (const t of Object.values(tdb.towers)) {
     const d = TD_DEFENDERS[t.id], li = d.light || (d.abyss && d.el2 === "llum" ? { r: 180 } : null);
+    if (artL > 0 && !(li?.r && !li.flash) && !li?.walker && !li?.beam) L.push([...tdbTPos(t), 90 + 240 * artL]); // (la Llanterna del rap i el Bastó del calamar: totes fan llum; 120 amb el bonus de 0,125)
     if (li?.walker) { const w = t.w; if (w && w.mode !== "rest") { // el ROV: només un con que ix del focus (al morro) cap on mira, i només fora de la gàbia
       L.push(tdbRovCone(t, w)); tdb.lightsMove = true; } }
     else if (li?.beam) { // el far: només el feix que gira tot el temps (angle segons el rellotge del combat)
       L.push([...tdbTPos(t), 0, { a: (tdb.time || 0) * li.beam.spin + t.slot * 1.3, half: li.beam.half, len: li.beam.len * lk }]); tdb.lightsMove = true; }
     else if (li?.r && !li.flash) L.push([...tdbTPos(t), li.r * lk]);
     if (t.obs) for (const [x, y] of t.obs.lamps) L.push([x, y, d.obs.light]);
+    if (d.role === "link" && d.abyss && d.el2 === "llum") for (const o of tdbMycOf(t)) L.push([...tdbTPos(o), 110 * lk]); // (el Tapís de les fosses: les criatures que hi estan connectades fan llum)
   }
   for (const z of tdb.zones) if (z.light) L.push([z.x, z.y, z.light]);
   if (tdb.natRays) L.push(...tdb.natRays); // (els raigs de llum natural dels mons 3)

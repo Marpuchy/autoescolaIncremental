@@ -118,8 +118,9 @@ function tdDemoBoot() {
   td.team = ids.slice();
   // el món de la demostració: el cristall i l'estudiant queden fora de la vista
   const world = { id: 999, mode: tdRoom, name: "Demostració", path: scene.path, slots: scene.slots, crystal: [-300, 470], student: [-420, 900], waves: [[]], ...(scene.currents ? { currents: scene.currents } : {}), ...(scene.currents || d.mode === "abi" || d.mode === "abf" || typeof TD_DEMO_PHASE === "number" ? { abyss: true } : {}) }; // les de l'Abisme, al fons del mar
-  // les que tenen a veure amb la llum (fan llum, veuen a fosques o hi pegen més): la demostració porta un tram a fosques
-  if (d.light || d.seesDark || d.secchi || d.obs || (d.abyss && ["llum", "ombra"].includes(d.el2))) world.demoDark = scene.dark || [[0.15, 0.55]];
+  // les que tenen a veure amb la llum (fan llum, veuen a fosques o hi pegen): la demostració és a fosques. Les d'ombra que
+  // no hi veuen, no (08/12: a fosques no podien pegar a res i la demostració no ensenyava l'arma)
+  if (d.light || d.seesDark || d.hitsDark || d.secchi || d.obs || (d.abyss && d.el2 === "llum")) world.demoDark = scene.dark || [[0.15, 0.55]];
   TD_WORLDS.push(world);
   tdOpenBattle(999);
   // la vista s'acosta a on passa tot (el combat sencer seria massa menut dins del llibre)

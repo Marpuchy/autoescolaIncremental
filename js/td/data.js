@@ -139,8 +139,8 @@ const TD_MH_ABYSS = {
       "S'hi acostuma: els bolets es redrecen un poc, li ixen algues i percebes al peu i tornen a la xarxa unes gotes de llum. Fa més mal, però encara no arriba a les altres criatures.",
       "Desperta: els bolets es tornen a alçar, amb serrells com de medusa, i la xarxa torna a brillar: arriba a totes les criatures del mapa i, quan qualsevol pega, el fong també hi fa mal. Encara no recorda l'esporada.",
       "Potenciada: els barrets es fan campanes translúcides amb les làmines enceses i un tapís de llum s'estén per la base. Torna l'esporada, ja del lila de l'Abisme: les distraccions de l'abast de cada criatura, colpejades i més lentes.",
-      "Fusionada amb l'Abisme: tres campanes de llum que suren damunt d'un tapís de bacteris que brillen, com els de les fosses, i la xarxa feta fils de llum. Natura i llum: el fong pega més fort i, cada 10 tirs, bioluminescència: tot el mapa s'encén, i les distraccions de l'abast de cada criatura queden enlluernades (molt més lentes) i colpejades." ],
-    phase4: { link: { radius: 9999, mult: 0.8, cd: 0.3 }, special: { every: 10, type: "spores", mult: 2.8, slow: 0.5, dur: 3, all: true, abyss: true } } },
+      "Fusionada amb l'Abisme: tres campanes de llum que suren damunt d'un tapís de bacteris que brillen, com els de les fosses, i la xarxa feta fils de llum: les criatures connectades (fins a 720) fan llum a la foscor. Natura i llum: el fong pega més fort i, cada 10 tirs, bioluminescència: tot el mapa s'encén, i les distraccions de l'abast de cada criatura queden enlluernades (molt més lentes) i colpejades." ],
+    phase4: { link: { radius: 720, mult: 0.8, cd: 0.3 }, special: { every: 10, type: "spores", mult: 2.8, slow: 0.5, dur: 3, all: true, abyss: true } } }, // (08/12: abast 720, molt però no tot el mapa)
 };
 const tdMhPhaseMult = p => TD_MH_PHASES[p]?.mult ?? 1;
 const tdBase = m => TD_MODE_BASE[m] || m;
@@ -359,7 +359,7 @@ const TD_DEFENDERS = {
   coralgit:    { mode: "abi", subj: "prg", rar: "comu", name: "Coral git", dmg: 6.4, rate: 1.3, range: 220, cost: 30, role: "split", depth: 1, splits: 2, alt: true,
                  merge: { every: 4, mult: 2.2 },
                  desc: "Un corall que creix com un graf de git. Llança els commits de les puntes de les branques: en tocar, el commit fa una branca i es dividix en dos que van a les distraccions del costat. Cada 4 tirs fa un merge: el commit no es dividix i pega el doble." },
-  tremolosa:   { light: { r: 130, flash: 1.2 }, mode: "abi", subj: "maq", rar: "rar", name: "Tremolosa transistor", dmg: 6, rate: 1.0, range: 220, cost: 50, role: "amp", alt: true, projSpeed: 0.9,
+  tremolosa:   { light: { r: 130, flash: 1.2 }, hitsDark: true, mode: "abi", subj: "maq", rar: "rar", name: "Tremolosa transistor", dmg: 6, rate: 1.0, range: 220, cost: 50, role: "amp", alt: true, projSpeed: 0.9,
                  amp: { mult: 0.45, radius: 250 },
                  desc: "Una tremolosa (la rajada elèctrica) amb un transistor dibuixat al disc. Amplifica el senyal: es connecta amb un cable a la criatura del costat que més mal fa i li puja el dany un 45 %. Ella mateixa dispara les espurnes dels òrgans elèctrics de les ales. Cada descàrrega il·lumina un moment el tros fosc on pega." },
   estrellagraf:{ mode: "abi", subj: "dad", rar: "comu", name: "Estrella de mar graf", dmg: 2.2, rate: 0.5, range: 220, cost: 30, role: "graph", regrow: 1.4,
@@ -396,7 +396,7 @@ const TD_DEFENDERS = {
   balena:      { mode: "abi", subj: "dad", rar: "llegendari", name: "Balena big data", dmg: 77, rate: 0.7, range: 300, cost: 120, role: "bigdata", alt: true,
                  bigdata: { need: 80, mult: 1.5 },
                  desc: "Una balena que es menja les dades com si foren krill. Cada colp de qualsevol criatura li dona una dada; amb 80, fa un bolcat: un colp a totes les distraccions del mapa." },
-  kraken:      { light: { pulse: true }, mode: "abi", subj: "dad", rar: "mitic", name: "Kraken neuronal", dmg: 22, rate: 0.55, range: 320, cost: 150, role: "learn", pulse: 380,
+  kraken:      { light: { pulse: true }, hitsDark: true, mode: "abi", subj: "dad", rar: "mitic", name: "Kraken neuronal", dmg: 22, rate: 0.55, range: 320, cost: 150, role: "learn", pulse: 380,
                  learn: { per: 0.15, max: 3 },
                  desc: "Un calamar gegant amb una xarxa neuronal dins del mantell. Fa una ona (com la brama del cérvol, però molt més curta) que colpeja totes les distraccions de l'abast. Aprén: cada distracció que mata li ensenya com és la seua classe, i en este món li fa un 15 % més de mal a eixa classe per cada una (fins a +300 %). La seua ona encén el camí fosc per on passa." },
   // ---- ACTE 2, l'Abisme (Cúpula de kelp, Forestal): mode "abf"
@@ -431,7 +431,7 @@ const TD_DEFENDERS = {
                  punch: { bubble: 0.8, radius: 50, delay: 0.12, crit: 0.2, critMult: 2.2 }, special: { every: 14, type: "cavitacio", mult: 2.5, stun: 1, width: 55, len: 1.5 },
                  desc: "Una gamba menuda amb una pinça enorme. Es gira cap a la distracció, obri la pinça i la tanca de colp: l'aigua ix disparada tan de pressa que fa una bombolla de cavitació. Cada tret pega dues vegades: el raig d'aigua i, un instant després, la bombolla que esclata i fa mal al voltant. Un de cada 5 trets, més o menys, és crític: el doble i un poc més, i la bombolla és més gran. Cada 14 trets, una ona de cavitació en línia recta: una filera de bombolles que esclaten una darrere l'altra, pegant fort i deixant parades les que toca." },
   // ---- Cúpula: Quadern de camp (èpica, llegendària i mítica)
-  secchi:      { mode: "abf", subj: "pin", rar: "epic", name: "Disc de Secchi", dmg: 18, rate: 0.8, range: 280, cost: 75, role: "secchi", projSpeed: 0.35, regrow: 1.1,
+  secchi:      { hitsDark: true, mode: "abf", subj: "pin", rar: "epic", name: "Disc de Secchi", dmg: 18, rate: 0.8, range: 280, cost: 75, role: "secchi", projSpeed: 0.35, regrow: 1.1,
                  secchi: { radius: 52, dur: 3.2, max: 2, vuln: 0.3, light: 110, slow: 0 },
                  desc: "El disc blanc i negre que es baixa amb una corda per a mesurar la transparència de l'aigua. El deixa caure damunt de la distracció més avançada: on toca, l'aigua es fa clara (una columna de llum de 3 s que il·lumina la foscor) i el que hi està rep un 30 % més de mal." },
   ctd:         { mode: "abf", subj: "pin", rar: "llegendari", name: "Roseta CTD", dmg: 26, rate: 0.6, range: 300, cost: 125, role: "thermo", projSpeed: 0.4, regrow: 1.2,
@@ -764,13 +764,13 @@ Object.assign(TD_ARTIFACTS, {
   fumarola:  { name: "Pell de fumarola", icon: "🌋", slot: "pell", boss: "fumarolasil", world: 202, stat: "waveMana", value: 0.12, skin: "fumarola",
                desc: lvl => `L'ajolot es torna de basalt negre, amb esquerdes de lava lila que bateguen. +${Math.round(0.12 * tdArtMult(lvl) * 100)} % de maná per onada.` },
   llanterna: { name: "Llanterna del rap", icon: "🏮", slot: "ma", boss: "rap", world: 203, stat: "dmg", value: 0.12, stat2: "light", value2: 0.25,
-               desc: lvl => `L'esquer lluminós del rap, en una canya que l'ajolot sosté. +${Math.round(0.12 * tdArtMult(lvl) * 100)} % de dany i +${Math.round(0.25 * tdArtMult(lvl) * 100)} % de llum de les criatures a la foscor.` },
+               desc: lvl => `L'esquer lluminós del rap, en una canya que l'ajolot sosté. +${Math.round(0.12 * tdArtMult(lvl) * 100)} % de dany i i, a la foscor, totes les criatures fan llum al voltant (${Math.round(90 + 240 * 0.25 * tdArtMult(lvl))}) i les que ja en feien, +${Math.round(0.25 * tdArtMult(lvl) * 100)} %.` },
   petxines:  { name: "Diadema de petxines", icon: "🐚", slot: "cap", boss: "xarxafantasma", world: 301, stat: "range", value: 0.12,
                desc: lvl => `Una diadema de petxines, estreles de mar i perles entre les fulles de la corona. +${Math.round(0.12 * tdArtMult(lvl) * 100)} % d'abast.` },
   nacre:     { name: "Pell de nàcar", icon: "🦪", slot: "pell", boss: "illa", world: 302, stat: "waveMana", value: 0.12,
                desc: lvl => `La granoteta es torna de nàcar, blanca i irisada com l'interior d'una petxina. +${Math.round(0.12 * tdArtMult(lvl) * 100)} % de maná per onada.` },
   calamar:   { name: "Bastó del calamar", icon: "🦑", slot: "ma", boss: "calamar", world: 303, stat: "dmg", value: 0.12, stat2: "light", value2: 0.25,
-               desc: lvl => `Un bastó de corall amb un calamar bioluminescent enroscat a dalt. +${Math.round(0.12 * tdArtMult(lvl) * 100)} % de dany i +${Math.round(0.25 * tdArtMult(lvl) * 100)} % de llum de les criatures a la foscor.` },
+               desc: lvl => `Un bastó de corall amb un calamar bioluminescent enroscat a dalt. +${Math.round(0.12 * tdArtMult(lvl) * 100)} % de dany i i, a la foscor, totes les criatures fan llum al voltant (${Math.round(90 + 240 * 0.25 * tdArtMult(lvl))}) i les que ja en feien, +${Math.round(0.25 * tdArtMult(lvl) * 100)} %.` },
 });
 const tdArtMult = lvl => 1 + 0.25 * (lvl - 1);
 const TD_ARTIFACT_SLOTS = 3;
