@@ -44,6 +44,10 @@ Detalle de la parte de estudio (tower defense gacha). El resumen y las reglas qu
     4) casos especiales (Apagón, Marea negra, bioluminiscencia) y rayos.
   - **Paso 2 hecho (07/12)**: todo el mapa igual de oscuro (`.tdb-amb-shade`, 0,72, en `#tdb-ambient`: encima del fondo y
     del camino, debajo de criaturas y distracciones). Sin rayos de la Cúpula (ni en el fondo); su lógica sigue.
+  - **Paso 3 hecho (07/12)**: fuentes de luz de las criaturas (`tdbLightSources`: fijas como la Boia de reserva, el ROV que
+    camina, las linternas de la cinta del Observatori, zonas que iluminan): círculos negros llenos en la máscara
+    `#tdb-lightmask` de la penumbra → hueco completo, borde nítido, sin suma al solaparse. Con el Apagón, ninguna.
+    `tdbLightsDraw` desde `tdbRender` (cada fotograma si el ROV se mueve, si no 10/s).
   - **Regla de Marc para la luz**: todo lo que ilumina, a intensidad máxima dentro de su zona, y donde se solapan dos luces
     NO hay más luz (unión, no suma).
 - **Bosquet de kelp (Tala de kelp y Bosc submarí)**: la zona `kelpnet` son tallos que crecen del suelo (`kelpStalk`,

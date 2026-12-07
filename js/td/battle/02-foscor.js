@@ -27,6 +27,7 @@ function tdbDarkDraw() {
   if (!tdb.dark) return;
   if (amb) tdbAmbientDraw(amb);
   tdb.reefRays = !!(tdb.world.base || tdb.world).abyss && tdBase(tdb.world.mode) === "forestal"; // (els raigs de la Cúpula fan clarianes)
+  tdb.lightsAt = 0; tdbLightsDraw(true); // (les llums ja, abans de començar l'onada)
 }
 // (abans: penombra, vores, bandes fosques del camí, màscara amb les llums, taques de bioluminescència)
 function tdbAmbientDraw(amb) {
@@ -36,7 +37,10 @@ function tdbAmbientDraw(amb) {
     return `<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${r.toFixed(1)}" style="animation-duration:${d.toFixed(1)}s;animation-delay:-${(rnd() * d).toFixed(1)}s"/>`; }).join("");
   // Pas 2 (07/12): de moment, tot el mapa igual de fosc (fons i camí; les criatures i les distraccions per damunt).
   // Després, la llum hi obrirà forats: intensitat màxima dins, i on se'n solapen dues no hi ha més llum.
-  amb.innerHTML = `<rect class="tdb-amb-shade" x="-4000" y="-4000" width="10000" height="10000"/><g class="tdb-snow">${snow}</g>`;
+  // Pas 3: la penombra porta una màscara; les fonts de llum hi pinten cercles negres plens (= forat sencer). Dos cercles que
+  // se solapen fan el mateix forat que un: intensitat màxima dins i cap suma entre llums.
+  amb.innerHTML = `<defs><mask id="tdb-lightmask" maskUnits="userSpaceOnUse" x="-4000" y="-4000" width="10000" height="10000"><rect x="-4000" y="-4000" width="10000" height="10000" fill="#fff"/><g id="tdb-lights"></g></mask></defs>
+    <rect class="tdb-amb-shade" x="-4000" y="-4000" width="10000" height="10000" mask="url(#tdb-lightmask)"/><g class="tdb-snow">${snow}</g>`;
 }
 const tdbSeesDark = t => !!t && !!TD_DEFENDERS[t.id]?.seesDark; // (el Catxalot amb el sonar, el Leviatan d'ombra)
 const tdbCanHit = (e, t) => tdbVisible(e) || (tdbSeesDark(t) && e.dark && tdbSeeable(e));
@@ -111,8 +115,30 @@ function tdbDarkEyes(e) {
   e.darkEyes = true;
   art.insertAdjacentHTML("beforeend", `<g class="eyeglow dark-eyes">${[42, 58].map(x => `<circle cx="${x}" cy="40" r="7" fill="#cfe8ff" opacity="0.22"/><circle cx="${x}" cy="40" r="3.2" fill="#eaf6ff"/>`).join("")}</g>`);
 }
-// (el dibuix de les llums s'ha tret: es crida des de tdbRender i no fa res fins que el tornem a fer)
-function tdbLightsDraw() {}
+// Pas 3 (07/12): les fonts de llum de les criatures (les fixes, com la Boia de reserva; el ROV, que es mou; les
+// llanternes de la cinta de l'Observatori; les zones que il·luminen). Bioluminescència, esclats i ones: pas 4.
+// Amb l'Apagada, cap (com en la lògica).
+function tdbLightSources() {
+  if (tdb.blackoutT > 0) return [];
+  const L = [], lk = 1 + (typeof tdArtBonus === "function" ? tdArtBonus("light") : 0);
+  for (const t of Object.values(tdb.towers)) {
+    const d = TD_DEFENDERS[t.id], li = d.light || (d.abyss && d.el2 === "llum" ? { r: 180 } : null);
+    if (li?.walker) { if (t.w) L.push([t.w.x, t.w.y, li.r * lk]); }
+    else if (li?.r && !li.flash) L.push([...tdbTPos(t), li.r * lk]);
+    if (t.obs) for (const [x, y] of t.obs.lamps) L.push([x, y, d.obs.light]);
+  }
+  for (const z of tdb.zones) if (z.light) L.push([z.x, z.y, z.light]);
+  return L;
+}
+// Es pinta des de tdbRender: cada fotograma si alguna es mou (el ROV), si no 10 vegades per segon; només si canvia.
+function tdbLightsDraw(force = false) {
+  const g = tdb?.dark && $("tdb-lights"); if (!g) return;
+  const now = performance.now(); if (!force && !tdb.lightsMove && now - (tdb.lightsAt || 0) < 100) return;
+  tdb.lightsAt = now;
+  const html = tdbLightSources().map(([x, y, r]) => { const [sx, sy] = tdbS(x, y), rs = Math.abs(tdbS(x + r, y)[0] - sx) || r;
+    return `<circle cx="${sx.toFixed(0)}" cy="${sy.toFixed(0)}" r="${rs.toFixed(0)}" fill="#000"/>`; }).join("");
+  if (html !== g.dataset.html) { g.innerHTML = html; g.dataset.html = html; }
+}
 // un esclat de llum que dura un moment (la Tremolosa en pegar)
 const tdbFlashAt = (x, y, r, t = 1.2) => (tdb.flashes ||= []).push({ x, y, r, t });
 const tdbWorldPaths = world => world.paths || [world.path];
