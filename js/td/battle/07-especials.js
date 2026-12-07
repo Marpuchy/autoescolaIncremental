@@ -2,18 +2,8 @@
 function tdbSpecial(t, target) {
   const s = TD_DEFENDERS[t.id].special, ab = t.stats.ability;
   const [tx, ty] = tdb.world.slots[t.slot];
-  if (s.type === "grab") { tdbGrab(t, s); return; }
-  if (s.type === "termo") { tdbThermoGo(t, s); return; }
-  if (s.type === "cavitacio") { tdbCavitation(t, s, target); return; }
-  if (s.type === "migra") { // el Corredor: un banc de peixos que ixen alhora cap a distraccions diferents
-    // el banc: uns quants peixos ixen del corredor, fan rotllana i després es reparteixen cap a les distraccions
-    const ally = tdbCorridorOf(t), [tx, ty] = tdbTPos(t), [ox, oy] = ally ? tdbTPos(ally) : [tx, ty], c = [(tx + ox) / 2, (ty + oy) / 2 - 50], [sx, sy] = tdbS(...c);
-    const g = el("g", { class: "tdb-migra", transform: `translate(${sx.toFixed(1)} ${sy.toFixed(1)})` }, $("tdb-fx"));
-    g.innerHTML = `<g class="sc-spin">${Array.from({ length: 22 }, (_, i) => { const a = i / 22 * 360 + (i % 2) * 8, r = 40 + (i % 4) * 18; return `<g transform="rotate(${a.toFixed(0)}) translate(${r} 0) rotate(90) scale(1.7)"><path d="M10 0 q-10 -6 -20 0 q10 6 20 0 Z M-10 0 l-6 -5 v10 Z" fill="${i % 3 ? "#cfe8e0" : "#9ad8ff"}" stroke="#5a8a80" stroke-width="0.8"/><circle cx="5" cy="-1" r="1" fill="#0a1220"/></g>`; }).join("")}</g>`;
-    setTimeout(() => g.remove(), 1500);
-    const pool = tdb.enemies.filter(e => tdbVisible(e)).sort((a, b) => b.dist - a.dist), targets = Array.from({ length: s.n }, (_, i) => pool[i % Math.max(1, pool.length)]).filter(Boolean);
-    targets.forEach((e, i) => (tdb.later ||= []).push({ at: tdb.time + 0.7 + i * 0.05, fn: () => { if (e.hp > 0) tdbProjectile(t, e, t.stats.dmg * s.mult, { from: [c[0] + Math.cos(i) * 30, c[1] + Math.sin(i) * 30], part: "c", cls: "echo" }); } }));
-    tdbNumber(sx, sy - 60, "🐟 migració!", "#7fe8a8", true); return; }
+  // les habilitats amb un tipus propi estan en TD_SPECIAL_FX (just davall); ací queden les que es repartixen d'una altra manera
+  const fx = TD_SPECIAL_FX[s.type]; if (fx) { fx(t, s, target, ab, tx, ty); return; }
   if (TD_SHOT_SPECIALS.includes(s.type)) {
     if (t.svg) { t.boostShot = s.type; return; } // la criatura: el tir d'ara porta l'habilitat
     // el Projecte (sense dibuix propi): la fa ell mateix des del seu lloc, amb l'empenta de l'eco
@@ -24,22 +14,38 @@ function tdbSpecial(t, target) {
     else tdbZone(t, s.type, tdbPos(target)); // el plançó o la mel, directament al camí
     return;
   }
-  if (s.type === "tala") { tdbTala(t, s); return; }
-  if (s.type === "aurea") { // l'Espiral àuria: l'espiral daurada roda pel camí des de davant de la més avançada de l'abast
+}
+// Habilitats especials per tipus (s.type): cada una rep la criatura, les dades de l'habilitat, l'objectiu, el multiplicador
+// d'habilitat i el buit (tx, ty). Abans eren 30 «if» seguits dins de tdbSpecial (267 línies).
+const TD_SPECIAL_FX = {
+  grab: (t, s, target, ab, tx, ty) => { { tdbGrab(t, s); return; } },
+  termo: (t, s, target, ab, tx, ty) => { { tdbThermoGo(t, s); return; } },
+  cavitacio: (t, s, target, ab, tx, ty) => { { tdbCavitation(t, s, target); return; } },
+  migra: (t, s, target, ab, tx, ty) => { { // el Corredor: un banc de peixos que ixen alhora cap a distraccions diferents
+    // el banc: uns quants peixos ixen del corredor, fan rotllana i després es reparteixen cap a les distraccions
+    const ally = tdbCorridorOf(t), [tx, ty] = tdbTPos(t), [ox, oy] = ally ? tdbTPos(ally) : [tx, ty], c = [(tx + ox) / 2, (ty + oy) / 2 - 50], [sx, sy] = tdbS(...c);
+    const g = el("g", { class: "tdb-migra", transform: `translate(${sx.toFixed(1)} ${sy.toFixed(1)})` }, $("tdb-fx"));
+    g.innerHTML = `<g class="sc-spin">${Array.from({ length: 22 }, (_, i) => { const a = i / 22 * 360 + (i % 2) * 8, r = 40 + (i % 4) * 18; return `<g transform="rotate(${a.toFixed(0)}) translate(${r} 0) rotate(90) scale(1.7)"><path d="M10 0 q-10 -6 -20 0 q10 6 20 0 Z M-10 0 l-6 -5 v10 Z" fill="${i % 3 ? "#cfe8e0" : "#9ad8ff"}" stroke="#5a8a80" stroke-width="0.8"/><circle cx="5" cy="-1" r="1" fill="#0a1220"/></g>`; }).join("")}</g>`;
+    setTimeout(() => g.remove(), 1500);
+    const pool = tdb.enemies.filter(e => tdbVisible(e)).sort((a, b) => b.dist - a.dist), targets = Array.from({ length: s.n }, (_, i) => pool[i % Math.max(1, pool.length)]).filter(Boolean);
+    targets.forEach((e, i) => (tdb.later ||= []).push({ at: tdb.time + 0.7 + i * 0.05, fn: () => { if (e.hp > 0) tdbProjectile(t, e, t.stats.dmg * s.mult, { from: [c[0] + Math.cos(i) * 30, c[1] + Math.sin(i) * 30], part: "c", cls: "echo" }); } }));
+    tdbNumber(sx, sy - 60, "🐟 migració!", "#7fe8a8", true); return; } },
+  tala: (t, s, target, ab, tx, ty) => { { tdbTala(t, s); return; } },
+  aurea: (t, s, target, ab, tx, ty) => { { // l'Espiral àuria: l'espiral daurada roda pel camí des de davant de la més avançada de l'abast
     const tg = tdbTargets(t, 99).sort((a, b) => b.dist - a.dist)[0] || target, P = tdbP(tg), [x, y] = P.at(Math.min(P.total, tg.dist + 60));
     tdbTunRoll(t, { roll: { len: s.len, speed: s.speed, push: 0, stun: s.stun, mult: s.mult, r: 70, integral: TD_DEFENDERS[t.id].integral } }, x, y, false,
       { html: TD_ROLL_ART.aurea, cls: "tdb-aurea", label: "φ espiral àuria!", color: "#ffc23f" });
-    return; }
-  if (s.type === "dijkstra") { tdbDijkstra(t, s); return; }
-  if (s.type === "obsflash") { // l'Observatori: tots els llums de la cinta fan un flaix; el que hi ha a la cinta queda parat
+    return; } },
+  dijkstra: (t, s, target, ab, tx, ty) => { { tdbDijkstra(t, s); return; } },
+  obsflash: (t, s, target, ab, tx, ty) => { { // l'Observatori: tots els llums de la cinta fan un flaix; el que hi ha a la cinta queda parat
     const O = t.obs; if (!O) return;
     for (const [x, y] of O.lamps) { (tdb.flashes ||= []).push({ x, y, r: 160, t: 1 }); const [sx, sy] = tdbS(x, y); tdbBurst("lum", sx, sy, 90, "#fff2b0"); }
     tdbRestart(O.el, "flash");
     for (const e of tdb.enemies) if (e.hp > 0 && tdbP(e) === O.P && e.dist >= O.d0 && e.dist <= O.d1) { if (!e.def.boss) e.stunT = Math.max(e.stunT || 0, s.stun); tdbDamage(e, t.stats.dmg * s.mult, t, true); }
-    tdbNumber(...tdbS(...tdbTPos(t)).map((v, i) => v - (i ? 90 : 0)), "📸 flaix!", "#fff2b0", true); return; }
-  if (s.type === "temporal") { tdbTemporal(t, s); return; }
-  if (s.type === "fresa") { tdbFresa(t, s); return; }
-  if (s.type === "halt") { // HALT: totes les del mapa es queden parades
+    tdbNumber(...tdbS(...tdbTPos(t)).map((v, i) => v - (i ? 90 : 0)), "📸 flaix!", "#fff2b0", true); return; } },
+  temporal: (t, s, target, ab, tx, ty) => { { tdbTemporal(t, s); return; } },
+  fresa: (t, s, target, ab, tx, ty) => { { tdbFresa(t, s); return; } },
+  halt: (t, s, target, ab, tx, ty) => { { // HALT: totes les del mapa es queden parades
     const ph = TD_DEFENDERS[t.id].phase;
     if (ph >= 3) { // (a l'Abisme: lila i un poc de mal; la 4, HALT de tinta: núvol de tinta per tot el mapa, més parades i més febles)
       if (s.abyss) tdbInk(tx, ty); else tdbBurst("abyssLite", ...tdbS(tx, ty - 60), 260, "#a98bff");
@@ -54,8 +60,8 @@ function tdbSpecial(t, target) {
     tdbNumber(...tdbS(tx, ty - 120), "HALT", "#ff3b4e", true);
     for (const e of tdb.enemies.filter(tdbVisible)) { e.stunT = Math.max(e.stunT, s.stun * Math.min(1.5, ab)); e.el?.classList.add("collapsed"); setTimeout(() => e.el?.classList.remove("collapsed"), 700); }
     return;
-  }
-  if (s.type === "growl") { // l'ós grunyix: les del voltant reculen pel camí i es queden parades un moment
+  } },
+  growl: (t, s, target, ab, tx, ty) => { { // l'ós grunyix: les del voltant reculen pel camí i es queden parades un moment
     const [x, y] = t.w ? [t.w.x, t.w.y] : tdbPos(target), ph = TD_DEFENDERS[t.id].phase;
     if (s.roll) { tdbTunRoll(t, s, x, y); return; } // (l'Ós d'aigua: criptobiosi)
     if (ph === 3) { // (potenciada: lila, només l'abast, i un poc de mal)
@@ -68,24 +74,24 @@ function tdbSpecial(t, target) {
     for (const e of tdb.enemies) if (tdbVisible(e) && tdbDistTo(e, x, y) <= s.radius) { e.dist = Math.max(0, e.dist - s.push); e.stunT = Math.max(e.stunT, s.stun); }
     tdbNumber(...tdbS(x, y - 90), "🐻 grrr!", "#e8a64a", true);
     return;
-  }
-  if (s.type === "converge") { // la mitjana convergix: uns segons pega al màxim (l'eco del Projecte, un colp al màxim)
+  } },
+  converge: (t, s, target, ab, tx, ty) => { { // la mitjana convergix: uns segons pega al màxim (l'eco del Projecte, un colp al màxim)
     const D = TD_DEFENDERS.grans.ramp;
     if (!t.svg) { tdbDamage(target, t.stats.dmg * (1 + D.step * D.max), t, true); return; }
     t.convT = s.dur * Math.min(1.5, ab); t.svg.style.setProperty("--ramp", D.max);
     tdbNumber(...tdbS(tx, ty - 120), "n → ∞", TD_GLOW.dad, true);
     return;
-  }
-  if (s.type === "forall") { // ∀ triple: a totes les del mapa
+  } },
+  forall: (t, s, target, ab, tx, ty) => { { // ∀ triple: a totes les del mapa
     tdbNumber(...tdbS(tx, ty - 120), "∀x ∀y ∀z", TD_GLOW.dad, true);
     for (const e of tdb.enemies.filter(tdbVisible)) {
       tdbBolt(tdbS(tx, ty - 80), tdbS(...tdbPos(e)).map((v, i) => v - (i ? e.size * 0.45 : 0)), "#fff3c0");
       tdbDamage(e, t.stats.dmg * TD_DEFENDERS.quantif.quant.all * s.mult * (t.echo || 1), t, true);
     }
     return;
-  }
-  if (s.type === "simulate") { tdbNumber(...tdbS(tx, ty - 120), "🎲 simulació", TD_GLOW.myth, true); tdbRoll(t, Infinity); return; }
-  if (s.type === "spores") { // esporada: totes les del seu abast (la Xarxa del Bosc: de l'abast de cada criatura), colpejades i frenades
+  } },
+  simulate: (t, s, target, ab, tx, ty) => { { tdbNumber(...tdbS(tx, ty - 120), "🎲 simulació", TD_GLOW.myth, true); tdbRoll(t, Infinity); return; } },
+  spores: (t, s, target, ab, tx, ty) => { { // esporada: totes les del seu abast (la Xarxa del Bosc: de l'abast de cada criatura), colpejades i frenades
     const [x, y] = tdb.world.slots[t.slot], hit = new Set();
     const spots = s.all ? Object.values(tdb.towers).map(o => [tdb.world.slots[o.slot], o.stats.range]) : [[[x, y], t.stats.range]];
     const ph = TD_DEFENDERS[t.id].phase; // (a l'Abisme: la 3, cercles lila; la 4, bioluminescència)
@@ -100,8 +106,8 @@ function tdbSpecial(t, target) {
     }
     tdbNumber(...tdbS(x, y - 120), s.abyss ? "✨ bioluminescència" : s.all ? "🍄 esporada del bosc" : "🍄 esporada", s.abyss ? "#5ff0ff" : ph != null ? "#a98bff" : TD_GLOW.cns, true);
     return;
-  }
-  if (s.type === "invert") { // A⁻¹: les del seu abast caminen cap enrere uns segons
+  } },
+  invert: (t, s, target, ab, tx, ty) => { { // A⁻¹: les del seu abast caminen cap enrere uns segons
     const [x, y] = tdb.world.slots[t.slot], ph = TD_DEFENDERS[t.id].phase;
     if (ph >= 3) { // (a l'Abisme: lila i un poc de mal; la 4, marea inversa: onades i més mal)
       const [sx, sy] = tdbS(x, y - 30), rs = tdbS(x + t.stats.range, y)[0] - tdbS(x, y)[0];
@@ -116,38 +122,40 @@ function tdbSpecial(t, target) {
     for (const e of tdb.enemies) if (tdbVisible(e) && tdbDistTo(e, x, y) <= t.stats.range) { e.revT = s.dur * Math.min(1.5, ab); tdbRestart(e.el, "warped"); }
     tdbNumber(...tdbS(x, y - 120), "A⁻¹", TD_GLOW.alg, true);
     return;
-  }
-  if (s.type === "fauna") { // els animals creuen el pont: les de davall (o, l'eco, les del voltant de l'objectiu) es queden parades
+  } },
+  fauna: (t, s, target, ab, tx, ty) => { { // els animals creuen el pont: les de davall (o, l'eco, les del voltant de l'objectiu) es queden parades
     const b = t.bridge, [x, y] = b ? [b.x, b.y] : tdbPos(target), r = b ? b.half * 1.6 : 120;
     for (const e of tdb.enemies) if (tdbVisible(e) && (b ? tdbLineDist(b, ...tdbPos(e)) <= r : tdbDistTo(e, x, y) <= r)) e.stunT = Math.max(e.stunT, s.stun * Math.min(1.5, ab));
     const deer = b?.el?.querySelector(".tdb-bridge-deer");
     if (deer) { tdbRestart(deer, "run"); }
     tdbNumber(...tdbS(x, y - 90), "🦌 pas de fauna", TD_GLOW.cns, true);
     return;
-  }
-  if (s.type === "bloom") { // floració: les flors fan el doble un moment i en naixen més al camí, dins de l'abast
+  } },
+  bloom: (t, s, target, ab, tx, ty) => { { // floració: les flors fan el doble un moment i en naixen més al camí, dins de l'abast
     for (const z of tdb.zones) if (z.type === "flower" && z.t.id === t.id) { z.boostT = s.dur; z.el.classList.add("bloom"); }
     const [x, y] = tdb.world.slots[t.slot], spots = [];
     for (const P of tdb.paths) for (let k = 0; k < 40; k++) { const q = P.at(Math.random() * P.total); if (Math.hypot(q[0] - x, q[1] - y) <= t.stats.range) spots.push(q); }
     spots.sort(() => Math.random() - 0.5).slice(0, s.extra).forEach(q => tdbFlower(t, q));
     tdbNumber(...tdbS(x, y - 120), "🌸 floració", "#ff9ad8", true);
     return;
-  }
-  if (s.type === "freeze") {
+  } },
+  freeze: (t, s, target, ab, tx, ty) => { {
     const [x, y] = tdbPos(target);
     tdbFx("freeze", ...tdbS(x, y), "#9fe0ff", s.radius * ab);
     for (const e of tdb.enemies) if (e.hp > 0 && tdbDistTo(e, x, y) <= s.radius * ab) {
       e.stunT = Math.max(e.stunT, s.dur * ab);
       if (TD_DEFENDERS[t.id].subj === "mnt") tdbTrap(e, "resin"); // la resina dels anells els deixa enganxats
     }
-  } else if (s.type === "root") { // la gla cau i en brollen arrels que atrapen
+  } },
+  root: (t, s, target, ab, tx, ty) => { { // la gla cau i en brollen arrels que atrapen
     const [x, y] = tdbPos(target), r = s.radius * Math.min(1.5, ab), ph = TD_DEFENDERS[t.id].phase;
     if (ph >= 3) { tdbKelpTrap(t, s, ab, x, y, r, ph === 3); return; } // (a l'Abisme: lila; la 4, el bosc de kelp)
     const g = tdbFx("roots", ...tdbS(x, y), TD_GLOW.mnt, r);
     if (g) g.innerHTML = `<ellipse rx="${r}" ry="${r * 0.4}" fill="${TD_GLOW.mnt}" opacity="0.14"/>${Array.from({ length: 7 }, (_, i) => { const a = i / 7 * Math.PI * 2, ex = Math.cos(a) * r * 0.9, ey = Math.sin(a) * r * 0.36;
       return `<path d="M0 0 Q${(ex * 0.5 + ey * 0.4).toFixed(0)} ${(ey * 0.5 - 26).toFixed(0)} ${ex.toFixed(0)} ${ey.toFixed(0)}" stroke="#c98a4a" stroke-width="6" fill="none" stroke-linecap="round"/>`; }).join("")}`;
     for (const e of tdb.enemies) if (e.hp > 0 && tdbDistTo(e, x, y) <= r) { e.stunT = Math.max(e.stunT, s.dur * ab); tdbTrap(e, "root"); }
-  } else if (s.type === "echo") { // fa l'especial d'una altra criatura del mapa, més fort
+  } },
+  echo: (t, s, target, ab, tx, ty) => { { // fa l'especial d'una altra criatura del mapa, més fort
     const others = Object.values(tdb.towers).filter(o => o !== t && (TD_DEFENDERS[o.id].special?.type && TD_DEFENDERS[o.id].special.type !== "echo" || ["line", "mark", "stacks"].includes(TD_DEFENDERS[o.id].role)));
     const o = others[Math.floor(Math.random() * others.length)];
     const boost = s.boost * ab;
@@ -163,7 +171,8 @@ function tdbSpecial(t, target) {
     }
     else if (od.role === "mark") tdbMark(target, od.mark * s.boost);
     else if (od.role === "stacks") tdbBlast({ ...fake, stats: { ...fake.stats, dmg: o.stats.dmg * s.boost / od.blast * 4 } });
-  } else if (s.type === "scan") { // el dron escaneja: les del con queden marcades (més dany i visibles)
+  } },
+  scan: (t, s, target, ab, tx, ty) => { { // el dron escaneja: les del con queden marcades (més dany i visibles)
     const [x, y] = tdbTPos(t), r = s.radius * Math.min(1.5, ab), ph = TD_DEFENDERS[t.id].phase;
     if (ph >= 3) { tdbAbyssScan(t, s, ab, x, y, r, ph === 3); return; } // (a l'Abisme: lila; la 4, l'escàner de fosa)
     const g = tdbFx("scan", ...tdbS(x, y), "#4fd1c5", r);
@@ -173,7 +182,8 @@ function tdbSpecial(t, target) {
       e.el?.classList.add("scanned"); setTimeout(() => e.el?.classList.remove("scanned"), s.dur * ab * 1000 / Math.max(1, tdb.speed));
     }
     tdbNumber(...tdbS(x, y - 80), "📡 escaneig", "#4fd1c5", true);
-  } else if (s.type === "collapse") { // el qubit col·lapsa: un quadrat de llum ix del xip, un llamp a cada distracció i es queden parades
+  } },
+  collapse: (t, s, target, ab, tx, ty) => { { // el qubit col·lapsa: un quadrat de llum ix del xip, un llamp a cada distracció i es queden parades
     const [x, y] = tdbTPos(t), [sx, sy] = tdbS(x, y);
     if (s.abyss) { tdbAbyssCollapse(t, s, ab, x, y, sx, sy); return; }
     if (TD_DEFENDERS[t.id].phase === 3) { tdbAbyssCollapse(t, s, ab, x, y, sx, sy, true); return; } // (potenciada: ja del color de l'abissal, només l'abast)
@@ -187,7 +197,8 @@ function tdbSpecial(t, target) {
       tdbBolt([sx, sy - 50], tdbS(...tdbPos(e)).map((v, i) => v - (i ? e.size * 0.45 : 0)), TD_DEFENDERS[t.id].phase != null ? "#9a8cff" : "#ff3b4e");
     }
     tdbNumber(...tdbS(x, y - 120), "⟨ψ| col·lapse", "#ff3b4e", true);
-  } else if (s.type === "goto") { // GOTO: la més avançada salta a un lloc a l'atzar del seu camí (pot ser abans o després!)
+  } },
+  goto: (t, s, target, ab, tx, ty) => { { // GOTO: la més avançada salta a un lloc a l'atzar del seu camí (pot ser abans o després!)
     const ph = TD_DEFENDERS[t.id].phase, gc = ph >= 4 ? "#5ff0ff" : ph >= 3 ? "#a98bff" : "#3fdc8a"; // (a l'Abisme: lila; la 4, les 3 més avançades)
     for (const e of tdb.enemies.filter(o => tdbVisible(o)).sort((a, b) => b.dist - a.dist).slice(0, s.n || 1)) {
       if (ph >= 3) tdbDamage(e, t.stats.dmg * (ph >= 4 ? 1.2 : 0.6), t);
@@ -202,14 +213,16 @@ function tdbSpecial(t, target) {
       setTimeout(() => g.remove(), 1100);
       tdbRestart(e.el, "warped");
     }
-  } else if (s.type === "align") {
+  } },
+  align: (t, s, target, ab, tx, ty) => { {
     const R = t.stats.range * (s.area || 1); // la paràlisi arriba molt més lluny que el seu tir
     tdbFx("ring", ...tdbS(tx, ty), TD_GLOW.myth, R);
     for (const e of tdb.enemies) if (tdbVisible(e) && tdbDistTo(e, tx, ty) <= R) {
       e.stunT = Math.max(e.stunT, s.dur * ab); e.vuln = Math.max(e.vuln, s.vuln); e.vulnT = s.vulnDur * ab;
     }
     tdbNumber(...tdbS(tx, ty - 120), "λ · diagonalitzat", TD_GLOW.myth, true);
-  } else if (s.type === "vm") {
+  } },
+  vm: (t, s, target, ab, tx, ty) => { {
     // la màquina virtual: les més fluixes de l'abast (no els caps) entren dins d'una finestra i lluiten per tu
     const [tx, ty] = tdbTPos(t);
     for (const e of tdbTargets(t, 20).filter(e => !e.def.boss && !e.def.giant && !e.convertT).sort((a, b) => a.hp - b.hp).slice(0, s.n)) { // ni caps ni gegants
@@ -221,9 +234,11 @@ function tdbSpecial(t, target) {
       if (ph >= 4) tdbBurst("lum", ex, ey - e.size * 0.45, 34, vc); else tdbFx("ring", ex, ey - e.size * 0.45, vc, 44);
       tdbNumber(ex, ey - e.size, ph >= 4 ? "🐟 virtualitzada" : "virtualitzada", vc, true);
     }
-  } else if (s.type === "front") {
+  } },
+  front: (t, s, target, ab, tx, ty) => { {
     tdbFront(t);
-  } else if (s.type === "screech") {
+  } },
+  screech: (t, s, target, ab, tx, ty) => { {
     // el xiscle de l'àguila: totes les que duen la seua anella es queden quietes
     const [tx, ty] = tdbS(...tdbTPos(t)), ph = TD_DEFENDERS[t.id].phase;
     if (s.shade) { tdbShade(t, s); return; } // (l'Àguila de mar: l'ombra de la manta)
@@ -237,7 +252,8 @@ function tdbSpecial(t, target) {
     tdbNumber(tx, ty - 110, "xiscle!", "#ffd27a", true);
     t.svg?.classList.add("cry"); setTimeout(() => t.svg?.classList.remove("cry"), 700); // obri el bec
     for (const e of tdb.enemies) if (e.hp > 0 && e.skyT > 0) e.stunT = Math.max(e.stunT, s.dur * ab);
-  } else if (s.type === "convert") {
+  } },
+  convert: (t, s, target, ab, tx, ty) => { {
     const weak = tdbTargets(t, 20).filter(e => !e.def.boss).sort((a, b) => a.hp - b.hp)[0]; // (els gegants, sí: ja no moren en acabar)
     if (weak) {
       // la roda dentada de dalt ix volant, colpeja l'enemic i el compila; després es torna a formar
@@ -264,8 +280,9 @@ function tdbSpecial(t, target) {
       ], { duration: 520 / (tdb.speed * tdDevSpeed), easing: "ease-in" });
       a.onfinish = () => { fly.remove(); hitIt(); gear.classList.remove("gone"); gear.classList.add("regrow"); setTimeout(() => gear.classList.remove("regrow"), 600); };
     }
-  }
-}
+  } },
+};
+
 // Dron de mostreig: ix del seu buit i vola per tot el mapa fins a posar-se damunt de la distracció més avançada (la
 // segueix); si no n'hi ha cap, torna a la seua plataforma. Dispara des d'on és (tdbTPos)
 function tdbDrone(t, dt) {
