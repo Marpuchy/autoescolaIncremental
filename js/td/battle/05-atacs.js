@@ -342,6 +342,9 @@ function tdbHit(p, e) {
     return;
   }
   let dmg = p.dmg * tdbAuraMult(p.t), color = TD_GLOW[d.subj] || "#fff", big = false;
+  if (d.ramp) { // l'Espiral àuria: cada colp a la mateixa distracció fa més mal (+per, fins a max colps)
+    const h = (e.ramp ||= {}), n = h[p.t.uid] = (h[p.t.uid] || 0) + 1; dmg *= 1 + d.ramp.per * Math.min(n - 1, d.ramp.max);
+    if (n > 1 && n % 3 === 0) tdbNumber(...tdbS(...tdbPos(e)).map((v, i) => v - (i ? e.size + 40 : 0)), `🌀 ×${(1 + d.ramp.per * Math.min(n - 1, d.ramp.max)).toFixed(1)}`, "#ffc23f"); }
   if (d.randDmg) dmg *= d.randDmg[0] + Math.random() * (d.randDmg[1] - d.randDmg[0]); // codi spaghetti: cada colp, a l'atzar (del 10 % al 100 %)
   if (d.role === "capacitor") { tdbDischarge(p.t, e, dmg); return; }
   if (p.sp === "sprout" || p.sp === "honey") tdbZone(p.t, p.sp, tdbPos(e));

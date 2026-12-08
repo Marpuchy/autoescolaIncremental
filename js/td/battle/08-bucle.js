@@ -151,7 +151,7 @@ function tdbUpdate(dt) {
   if (tdb.rumors) tdb.rumors = tdb.rumors.filter(e => e.hp > 0);
   // criatures
   for (const t of Object.values(tdb.towers)) {
-    if (t.protectUntil > tdb.time) { t.sleepT = 0; t.lagT = 0; } // (protegida per la Clínica de l'escull)
+    if (!tdbFree(t)) { t.sleepT = 0; t.lagT = 0; } // (protegida per la Clínica de l'escull o immune, com l'Espiral àuria)
     if (t.sleepT > 0) { t.sleepT -= dt; continue; }
     if (t.lock) { // xifrada pel Ransomware: no fa res fins que li baixes prou la vida (o mor)
       const L = tdb.enemies.find(o => o.uid === t.lock.uid && o.hp > 0);
@@ -315,7 +315,7 @@ function tdbEnemyAbility(e, dt) {
     if (e.abilityT >= d.sleep.every) {
       e.abilityT = 0;
       const [x, y] = tdbPos(e);
-      const t = Object.values(tdb.towers).map(t => [t, Math.hypot(tdb.world.slots[t.slot][0] - x, tdb.world.slots[t.slot][1] - y)])
+      const t = Object.values(tdb.towers).filter(tdbFree).map(t => [t, Math.hypot(tdb.world.slots[t.slot][0] - x, tdb.world.slots[t.slot][1] - y)])
         .filter(([, dd]) => dd < d.sleep.radius).sort((a, b) => a[1] - b[1])[0];
       if (t) t[0].sleepT = d.sleep.dur;
     }
@@ -327,7 +327,7 @@ function tdbEnemyAbility(e, dt) {
     tdbDamage(e, v, e.promSrc, true);
   }
   if (e.oilT > 0) e.oilT -= dt;
-  const near = (r) => { const [x, y] = tdbPos(e); return Object.values(tdb.towers).map(t => [t, Math.hypot(tdb.world.slots[t.slot][0] - x, tdb.world.slots[t.slot][1] - y)]).filter(([, dd]) => dd < r); };
+  const near = (r) => { const [x, y] = tdbPos(e); return Object.values(tdb.towers).filter(tdbFree).map(t => [t, Math.hypot(tdb.world.slots[t.slot][0] - x, tdb.world.slots[t.slot][1] - y)]).filter(([, dd]) => dd < r); };
   if (d.spark) { // el Cable trencat: espurnes que deixen parades les criatures de prop
     e.sparkT = (e.sparkT || 0) + dt;
     if (e.sparkT >= d.spark.every) { e.sparkT = 0; const [sx, sy] = tdbS(...tdbPos(e)); tdbFx("ring", sx, sy - e.size * 0.3, "#ffe27a", d.spark.radius);
@@ -422,7 +422,7 @@ function tdbEnemyAbility(e, dt) {
   // Ransomware / processionària: xifra una criatura a l'atzar (fins que perd un 20 % de vida; llavors, una altra)
   if (d.lock && !Object.values(tdb.towers).some(t => t.lock?.uid === e.uid)) {
     e.lockT = (e.lockT || 0) + dt;
-    const pool = Object.values(tdb.towers).filter(t => !t.lock);
+    const pool = Object.values(tdb.towers).filter(t => !t.lock && tdbFree(t));
     if (e.lockT >= d.lock.every && pool.length) {
       e.lockT = 0;
       const t = pool[Math.floor(Math.random() * pool.length)];

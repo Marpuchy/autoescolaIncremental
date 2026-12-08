@@ -223,9 +223,12 @@ const tdLayoutPick = (world, now) => { const n = (world.base || world).layouts.l
 const tdbTideOf = () => (tdb?.world?.base || tdb?.world)?.tide;
 const tdbTideImmune = t => tdbHasEl(t.id, "aigua") || (tdb.world.mode === "abi" && tdbHasEl(t.id, "buit")) || tdArtBonus("tide") > 0;
 function tdbTideMult(t) {
-  const T = tdbTideOf(); if (!T || !tdb.tideHigh || t.protectUntil > tdb.time) return 1;
+  const T = tdbTideOf(); if (!T || !tdb.tideHigh || !tdbFree(t)) return 1;
   return (tdbTideLow(t.slot) || T.sand.includes(t.slot)) && !tdbTideImmune(t) ? T.slow : 1;
 }
+// criatures a les que les distraccions no poden posar efectes: les immunes (d.immune, l'Espiral àuria) i les protegides
+// per la Clínica de l'escull (t.protectUntil)
+const tdbFree = t => !TD_DEFENDERS[t.id].immune && !(t.protectUntil > tdb.time);
 // un buit queda davall de l'aigua amb marea alta si està a la llista o (els de l'ampliació de l'onada 50 i qualsevol altre)
 // si està per davall del nivell de l'aigua
 function tdbTideLow(i) { const T = tdbTideOf(), s = tdb.world.slots[i]; return !!T && !T.sand.includes(i) && (T.low.includes(i) || !!s && s[1] > T.waterY); }

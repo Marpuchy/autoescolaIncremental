@@ -521,3 +521,6 @@ pestanya del planeta on estàs.
     (`tdbCleanPow`: habilitat × +4 %/nivell × +12 %/◆).
     Les netejades s'acumulen (`o.cleans`, `tdbCleanAdd`/`tdbCleanBonus`): cada una és una capa amb el seu temps, fins a
     `TD_CLEAN_MAX` = 3 alhora; els netejadors van primer a la que en té menys. Amb una Clínica, una criatura sola en té ~2 de mitjana.
+- **Espiral àuria (08/12)**: `immune: true` (cap distracció li posa efectes: son, xarxa, taca, xifrat, lag ni la marea;
+  `tdbFree` filtra les criatures a les que es poden posar) i `ramp: { per: 0.1, max: 10 }`: cada cambra a la mateixa
+  distracció +10 % de mal (fins a ×2; `e.ramp[uid]`, a `tdbHit`).
