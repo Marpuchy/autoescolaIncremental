@@ -224,8 +224,11 @@ const tdbTideOf = () => (tdb?.world?.base || tdb?.world)?.tide;
 const tdbTideImmune = t => tdbHasEl(t.id, "aigua") || (tdb.world.mode === "abi" && tdbHasEl(t.id, "buit")) || tdArtBonus("tide") > 0;
 function tdbTideMult(t) {
   const T = tdbTideOf(); if (!T || !tdb.tideHigh || t.protectUntil > tdb.time) return 1;
-  return (T.low.includes(t.slot) || T.sand.includes(t.slot)) && !tdbTideImmune(t) ? T.slow : 1;
+  return (tdbTideLow(t.slot) || T.sand.includes(t.slot)) && !tdbTideImmune(t) ? T.slow : 1;
 }
+// un buit queda davall de l'aigua amb marea alta si està a la llista o (els de l'ampliació de l'onada 50 i qualsevol altre)
+// si està per davall del nivell de l'aigua
+function tdbTideLow(i) { const T = tdbTideOf(), s = tdb.world.slots[i]; return !!T && !T.sand.includes(i) && (T.low.includes(i) || !!s && s[1] > T.waterY); }
 const tdbSandShut = slot => { const T = tdbTideOf(); return !!T && !!tdb.tideHigh && T.sand.includes(slot); };
 function tdbTideTick(dt) {
   if (tdb.slicks?.length) { const n = tdb.slicks.length; tdb.slicks = tdb.slicks.filter(s => s.until > tdb.time); if (tdb.slicks.length !== n) tdbSlicksDraw(); }
@@ -266,7 +269,7 @@ function tdbTideDraw() {
 function tdbTideShow() {
   const T = tdbTideOf(); if (!T) return;
   document.querySelector(".tdb-tide")?.classList.toggle("high", !!tdb.tideHigh);
-  for (const i of T.low) document.querySelector(`#tdb-slots [data-slot="${i}"]`)?.classList.toggle("underwater", !!tdb.tideHigh);
+  for (const i of tdb.world.slots.keys()) if (!T.sand.includes(i)) document.querySelector(`#tdb-slots [data-slot="${i}"]`)?.classList.toggle("underwater", !!tdb.tideHigh && tdbTideLow(i));
   for (const i of T.sand) { const n = document.querySelector(`#tdb-slots [data-slot="${i}"]`); n?.classList.add("sand"); n?.classList.toggle("underwater", !!tdb.tideHigh); }
   for (const t of Object.values(tdb.towers)) t.el?.classList.toggle("tide-slow", tdbTideMult(t) < 1);
 }
