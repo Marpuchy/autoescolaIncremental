@@ -601,3 +601,7 @@ pestanya del planeta on estàs.
     Dins, terra electrificat (`reserve.elec`: zona amb mal continu = mal × elec; llampets `tdbElecHtml`); l'aura es dibuixa
     amb barres de ferro cobertes de calç (`calc`, `.tdb-calcbar`). La previsualització ensenya el cercle, els llampets, les
     boies i l'arc del biorock on anirà.
+- **ROV i Reserva de la fosa, 08/12 (2)**: el ROV pot patrullar qualsevol tram de camí del seu abast (`tdbRovStretches`, ×1,25
+  de l'abast): ix al que té més distraccions i, si en 2,5 s no troba res al seu i n'hi ha en un altre, hi canvia. La Reserva
+  de la fosa (`reserve.multi`, radi 120) fa una zona a cada tram de camí del seu abast (`tdbFireSpots`, com el Contrafoc;
+  `t.zones`), també a la previsualització (cercle clar `.sp-res`); els llampets ja no ixen del cercle (es retallen a 0,85 r).

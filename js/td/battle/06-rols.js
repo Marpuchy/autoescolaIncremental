@@ -10,10 +10,14 @@ function tdbPlaceMarine(t) {
     t.obs.el.innerHTML = tdbObsHtml(segs);
     return; }
   if (d.role !== "reserve" && d.role !== "transect") return;
-  const s = tdbFireSpots(t.slot, t.stats.range)[0];
+  const spots = tdbFireSpots(t.slot, t.stats.range), s = spots[0];
   if (!s) return;
-  if (d.role === "reserve") { tdbZone(t, "reserve", [s.x, s.y], { ...d.reserve, dur: Infinity, zdps: d.reserve.elec ? t.stats.dmg * d.reserve.elec : 0 }); t.zone = tdb.zones.at(-1);
-    if (d.reserve.elec) t.zone.el.insertAdjacentHTML("afterbegin", tdbElecHtml(tdbS(s.x + t.zone.r, s.y)[0] - tdbS(s.x, s.y)[0])); // (la Reserva de la fosa: el terra electrificat)
+  if (d.role === "reserve") { // (la Reserva de la fosa, reserve.multi: una zona a cada tram de camí del seu abast —dalt, baix, als costats—, com el Contrafoc)
+    for (const p of d.reserve.multi ? spots : [s]) {
+      tdbZone(t, "reserve", [p.x, p.y], { ...d.reserve, dur: Infinity, zdps: d.reserve.elec ? t.stats.dmg * d.reserve.elec : 0 }); const z = tdb.zones.at(-1);
+      (t.zones ||= []).push(z); t.zone ||= z;
+      if (d.reserve.elec) z.el.insertAdjacentHTML("afterbegin", tdbElecHtml(tdbS(p.x + z.r, p.y)[0] - tdbS(p.x, p.y)[0])); // (el terra electrificat)
+    }
     return; }
   // el transecte: una cinta mètrica groga, de vora a vora del camí, amb un flotador a cada punta
   const T = d.transect, [sx, sy] = tdbS(s.x, s.y), a = s.ang * 180 / Math.PI + (tdb.portrait ? 90 : 0);
@@ -28,7 +32,9 @@ function tdbPlaceMarine(t) {
 function tdbElecHtml(R, preview = false) {
   let seed = 5; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647, f = v => v.toFixed(0);
   return `<g class="tdb-elec${preview ? " prev" : ""}"><circle r="${f(R)}" fill="#5ad8ff" opacity="0.07"/>${Array.from({ length: 9 }, (_, k) => { const a = rnd() * 6.283, r0 = rnd() * R * 0.6, x0 = Math.cos(a) * r0, y0 = Math.sin(a) * r0;
-    let d = `M${f(x0)} ${f(y0)}`, x = x0, y = y0; for (let i = 0; i < 4; i++) { x += (rnd() - 0.5) * R * 0.35; y += (rnd() - 0.5) * R * 0.35; d += ` L${f(x)} ${f(y)}`; }
+    // (cada punt, dins del cercle: si el zig-zag se n'eixiria, es retalla a 0,85 del radi)
+    const cl = (px, py) => { const L = Math.hypot(px, py), m = R * 0.85; return L > m ? [px / L * m, py / L * m] : [px, py]; };
+    let d = `M${f(x0)} ${f(y0)}`, x = x0, y = y0; for (let i = 0; i < 4; i++) { [x, y] = cl(x + (rnd() - 0.5) * R * 0.35, y + (rnd() - 0.5) * R * 0.35); d += ` L${f(x)} ${f(y)}`; }
     return `<path d="${d}" class="el-arc" style="animation-delay:-${(rnd() * 1.2).toFixed(2)}s"/>`; }).join("")}</g>`;
 }
 // Observatori: els trams de cinta (un per braç de tdbFireSpots, centrat al creuament) amb els seus llums. Ho fan servir
@@ -82,7 +88,7 @@ function tdbWindPreview(t) {
 }
 function tdbClearMarine(t) {
   t.windEl?.remove(); t.windEl = null; t.armEl?.remove(); t.armEl = null; for (const g of Object.values(t.clEls || {})) g.remove(); t.clEls = null; t.cls = null;
-  if (t.zone) { t.zone.life = 0; t.zone.el.remove(); t.zone = null; }
+  for (const z of t.zones || (t.zone ? [t.zone] : [])) { z.life = 0; z.el.remove(); } t.zone = null; t.zones = null;
   t.tape?.el?.remove(); t.tape = null;
   t.obs?.el?.remove(); t.obs = null;
 }
@@ -569,6 +575,17 @@ function tdbCavitation(t, s, target) {
 // (focus apagat). w = { mode, x, y, P, d0, d, dir, ang, face, armP, grip, hitT, wantGrab }
 const tdbRovCone = (t, w) => { const C = TD_DEFENDERS[t.id].light.cone, lk = 1 + (typeof tdArtBonus === "function" ? tdArtBonus("light") : 0), a = w.ang || 0;
   return [w.x + Math.cos(a) * 26, w.y - 20 + Math.sin(a) * 26, 0, { a, half: C.half, len: C.len * lk }]; };
+// els trams de camí dins de l'abast del ROV (des de la gàbia): per cada camí, els trossos seguits a menys de l'abast;
+// de cada un, el punt més pròxim a la gàbia (d0) i els extrems (lo, hi). Els trams repetits (camins que comparteixen
+// traçat) només una vegada
+function tdbRovStretches(t) {
+  const home = tdb.world.slots[t.slot], R = t.stats.range * 1.25, out = [];
+  for (const P of tdb.paths) { let cur = null;
+    for (let d = 0; d <= P.total + 12; d += 12) { const q = P.at(Math.min(d, P.total)), r = Math.hypot(q[0] - home[0], q[1] - home[1]), inside = d <= P.total && r <= R;
+      if (inside) { if (!cur) cur = { P, lo: d, hi: d, d0: d, r }; cur.hi = d; if (r < cur.r) { cur.r = r; cur.d0 = d; } }
+      else if (cur) { const [x, y] = P.at(cur.d0); if (!out.some(o => Math.hypot(...o.P.at(o.d0).map((v, k) => v - [x, y][k])) < 40)) out.push(cur); cur = null; } } }
+  return out;
+}
 function tdbRovPatrol(t, dt) {
   const D = TD_DEFENDERS[t.id], W = D.walker, R = D.patrol, S = D.special, home = tdb.world.slots[t.slot];
   const w = t.w ||= { mode: "rest", x: home[0], y: home[1] + 20, rest: 0.5, face: 1, ang: 0, armP: 0, hitT: 0.5 };
@@ -578,21 +595,28 @@ function tdbRovPatrol(t, dt) {
   const alive = tdb.enemies.some(e => e.hp > 0);
   w.armP = Math.max(0, Math.min(1, w.armP + (w.mode === "grip" ? 1 : -1) * dt / 0.22));
   t.svg?.classList.toggle("eat", w.mode === "rest"); t.svg?.classList.toggle("go", w.mode !== "rest"); t.svg?.classList.toggle("arm", w.armP > 0);
+  // (08/12) pot patrullar per qualsevol tram de camí del seu abast (dalt, baix, als costats): tdbRovStretches; tria el
+  // que té més distraccions (i, si no n'hi ha, el que no va visitar l'última vegada)
+  const pick = () => { const St = tdbRovStretches(t); if (!St.length) return null;
+    const n = S2 => tdb.enemies.filter(e => e.hp > 0 && tdbP(e) === S2.P && e.dist >= S2.lo && e.dist <= S2.hi).length;
+    return St.map((S2, i) => [S2, n(S2) * 10 - (i === w.lastSt ? 1 : 0) - S2.r / 1000, i]).sort((a, b) => b[1] - a[1])[0]; };
   if (w.mode === "rest") {
     if ((w.rest -= dt) > 0 || !alive) return;
-    let best = null; // el punt del camí més pròxim a la gàbia
-    for (const P of tdb.paths) for (let d = 0; d <= P.total; d += 12) { const q = P.at(d), r = Math.hypot(q[0] - home[0], q[1] - home[1]); if (!best || r < best.r) best = { r, P, d }; }
-    Object.assign(w, { mode: "out", P: best.P, d0: best.d, d: best.d, dir: -1 });
+    const p = pick(); if (!p) return; const [S2, , i] = p;
+    Object.assign(w, { mode: "out", P: S2.P, d0: S2.d0, d: S2.d0, lo: S2.lo, hi: S2.hi, dir: -1, lastSt: i, idle: 0 });
   }
   if (w.mode === "out" && moveTo(...w.P.at(w.d0))) w.mode = "patrol";
   if (w.mode === "home") { if (moveTo(home[0], home[1] + 20)) { w.mode = "rest"; w.rest = W.rest; } return; }
   if (w.mode === "patrol") {
     if (!alive) { w.mode = "home"; return; }
-    const lo = Math.max(0, w.d0 - R.reach * ab), hi = w.d0;
+    const lo = Math.max(w.lo ?? 0, w.d0 - R.reach * ab), hi = Math.min(w.hi ?? w.d0, w.d0 + R.reach * ab);
     w.d += w.dir * sp * dt;
     if (w.d <= lo) { w.d = lo; w.dir = 1; } else if (w.d >= hi) { w.d = hi; w.dir = -1; }
     const [nx, ny] = w.P.at(w.d); if (Math.hypot(nx - w.x, ny - w.y) > 0.3) turn(Math.atan2(ny - w.y, nx - w.x), 8); w.x = nx; w.y = ny;
     const cone = tdbRovCone(t, w), lit = tdb.enemies.filter(o => o.hp > 0 && !o.suck && tdbSeeable(o) && tdbInLight(cone, ...tdbPos(o)));
+    // si fa estona que no troba res en este tram i n'hi ha en un altre, se'n va a l'altre
+    w.idle = lit.length ? 0 : (w.idle || 0) + dt;
+    if (w.idle > 2.5) { const p = pick(); if (p && p[1] >= 10 && !(p[0].P === w.P && p[0].d0 === w.d0)) { const [S2, , i] = p; Object.assign(w, { mode: "out", P: S2.P, d0: S2.d0, d: S2.d0, lo: S2.lo, hi: S2.hi, dir: -1, lastSt: i, idle: 0 }); } else w.idle = 0; }
     // l'esclat del focus: pega a totes les del con
     if ((w.hitT -= dt) <= 0 && lit.length) {
       w.hitT = 1 / t.stats.rate;

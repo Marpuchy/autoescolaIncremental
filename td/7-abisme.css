@@ -949,3 +949,5 @@ body.tdb-away .tdb-zone.kelpnet .kp { animation-play-state: paused; }
 .tdb-calcbar .cb-calc { fill: none; stroke: #f4f2ea; stroke-width: 2.4; stroke-dasharray: 8 6; stroke-linecap: round; opacity: 0.85; }
 .tdb-calcbar .cb-nod { fill: #f4f2ea; stroke: #c8c4b4; stroke-width: 0.8; opacity: 0.9; }
 @media (prefers-reduced-motion: reduce) { .tdb-elec .el-arc { animation: none; opacity: 0.6; } }
+.tdb-struct-preview .sp-shape.sp-res { fill: rgba(90, 216, 255, 0.14); stroke: #bff4ff; stroke-width: 3; stroke-dasharray: 10 6; opacity: 1; }
+.tdb-elec.prev .el-arc { opacity: 0.8; }
