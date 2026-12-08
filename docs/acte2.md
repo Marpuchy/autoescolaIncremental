@@ -517,3 +517,5 @@ pestanya del planeta on estàs.
     no deixa sleep/lag i `tdbTideMult` torna 1). Neteja total cada 5. Si no hi ha cap altra criatura, la gamba també va a la
     mateixa. A casa, el peix neda i la gamba camina (CSS). La força de la neteja (Estació i Clínica) puja amb el nivell
     (`tdbCleanPow`: habilitat × +4 %/nivell × +12 %/◆).
+    Les netejades s'acumulen (`o.cleans`, `tdbCleanAdd`/`tdbCleanBonus`): cada una és una capa amb el seu temps, fins a
+    `TD_CLEAN_MAX` = 3 alhora; els netejadors van primer a la que en té menys. Amb una Clínica, una criatura sola en té ~2 de mitjana.

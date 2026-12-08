@@ -638,20 +638,20 @@ function tdbCleanerOne(t, c, dt) {
     go(hx, hy);
     if (!busy || (c.rest = (c.rest || 0) - dt) > 0) return;
     const taken = t.cls.filter(o => o !== c && o.mode !== "home" && o.mode !== "back").map(o => o.o);
-    const cand = Object.values(tdb.towers).filter(o => o !== t && !taken.includes(o) && !TD_CLEAN_NO.includes(TD_DEFENDERS[o.id].role) && (o.cleanUntil || 0) < tdb.time + 1 && Math.hypot(...tdbTPos(o).map((v, k) => v - home[k])) <= t.stats.range);
+    const cand = Object.values(tdb.towers).filter(o => o !== t && !taken.includes(o) && !TD_CLEAN_NO.includes(TD_DEFENDERS[o.id].role) && tdbCleansOf(o).length < TD_CLEAN_MAX && Math.hypot(...tdbTPos(o).map((v, k) => v - home[k])) <= t.stats.range);
     if (!cand.length && D.cure && c.kind === "shrimp") { // (la Clínica: la gamba també hi va, encara que el peix ja hi siga)
       const o = Object.values(tdb.towers).find(o => o !== t && taken.includes(o) && !(o.protectUntil > tdb.time + 2) && Math.hypot(...tdbTPos(o).map((v, k) => v - home[k])) <= t.stats.range);
       if (o) { c.o = o; c.mode = "go"; }
     }
     if (c.mode === "home" && !cand.length) return;
-    if (c.mode === "home") { cand.sort((a, b) => (a.cleanAt || 0) - (b.cleanAt || 0)); c.o = cand[0]; c.mode = "go"; }
+    if (c.mode === "home") { cand.sort((a, b) => tdbCleansOf(a).length - tdbCleansOf(b).length || (a.cleanAt || 0) - (b.cleanAt || 0)); c.o = cand[0]; c.mode = "go"; }
   }
   if (c.mode === "go") { if (!tdb.towers[c.o.slot] || tdb.towers[c.o.slot] !== c.o) { c.mode = "back"; return; }
     const [ox, oy] = tdbTPos(c.o); if (go(ox + (c.kind === "shrimp" ? 16 : -18) * (c.face || 1), oy - (c.kind === "shrimp" ? 14 : 34))) { c.mode = "work"; c.work = C.work; } }
   if (c.mode === "work") {
     if ((c.work -= dt) > 0) return;
-    const o = c.o; o.cleanAt = tdb.time; o.cleanUntil = tdb.time + C.dur * ab; o.cleanBy = t; tdbCure(t, o);
-    const [sx, sy] = tdbS(...tdbTPos(o)); tdbBurst("spawn", sx, sy - 30, 26, "#7ff0ff"); tdbNumber(sx, sy - 70, "✨ neta!", "#9ff4ff");
+    const o = c.o, n = tdbCleanAdd(o, t, C.dur * ab); tdbCure(t, o);
+    const [sx, sy] = tdbS(...tdbTPos(o)); tdbBurst("spawn", sx, sy - 30, 26, "#7ff0ff"); tdbNumber(sx, sy - 70, n > 1 ? `✨ neta ×${n}` : "✨ neta!", "#9ff4ff");
     t.shots = (t.shots || 0) + 1;
     if (D.special && t.shots % D.special.every === 0) tdbSpecial(t, null);
     c.mode = "back";

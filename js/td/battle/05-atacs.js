@@ -820,6 +820,16 @@ const TD_RING_COL = ["#ff5a4a", "#5ad8ff"];
 // la força de la neteja (l'Estació i la Clínica): creix amb l'habilitat, el nivell de la carta (+4 % per nivell) i cada
 // millora al combat (+12 % per ◆)
 const tdbCleanPow = c => Math.min(1.5, c.stats.ability) * (1 + 0.04 * ((c.stats.level || 1) - 1)) * (1 + 0.12 * (c.up || 0));
+// Les netejades s'acumulen (08/12): cada una és una capa amb el seu temps (o.cleans); fins a TD_CLEAN_MAX alhora (la
+// més vella cau). El bonus és la suma de les capes vives. o.cleanUntil queda com el final de la darrera (per al dibuix).
+const TD_CLEAN_MAX = 3;
+const tdbCleansOf = o => (o.cleans || []).filter(c => c.until > tdb.time);
+function tdbCleanAdd(o, t, dur) {
+  const L = tdbCleansOf(o); L.push({ by: t, until: tdb.time + dur }); L.sort((a, b) => b.until - a.until);
+  o.cleans = L.slice(0, TD_CLEAN_MAX); o.cleanAt = tdb.time; o.cleanBy = t; o.cleanUntil = o.cleans[0].until;
+  return o.cleans.length;
+}
+const tdbCleanBonus = (o, k) => o.cleans ? tdbCleansOf(o).reduce((s, c) => s + (TD_DEFENDERS[c.by.id]?.clean?.[k] || 0) * tdbCleanPow(c.by), 0) : 0;
 function tdbRingPulse(t, storm = false) { // (storm: la tempesta, des de TD_SPECIAL_FX)
   const D = TD_DEFENDERS[t.id], P = D.polar, S = D.special;
   if (!storm) { t.shots = (t.shots || 0) + 1; if (S && t.shots % S.every === 0) { tdbSpecial(t, null); return; } }
@@ -900,7 +910,7 @@ function tdbAuraMult(t) {
     if (a && o !== t && (!a.el || tdbHasEl(t.id, a.el)) && Math.hypot(tdb.world.slots[o.slot][0] - x, tdb.world.slots[o.slot][1] - y) <= a.radius) m += a.dmg * Math.min(1.5, o.stats.ability);
     if (TD_DEFENDERS[o.id].amp && tdbAmpOf(o) === t) m += TD_DEFENDERS[o.id].amp.mult * Math.min(1.5, o.stats.ability); // la Tremolosa
   }
-  if (t.cleanUntil > tdb.time && t.cleanBy) m += TD_DEFENDERS[t.cleanBy.id].clean.dmg * tdbCleanPow(t.cleanBy); // (l'Estació de neteja)
+  m += tdbCleanBonus(t, "dmg"); // (l'Estació de neteja i la Clínica: les netejades s'acumulen)
   return m;
 }
 // Tremolosa transistor: amplifica una sola criatura, la del costat (dins de l'abast del cable) que més mal fa per segon
