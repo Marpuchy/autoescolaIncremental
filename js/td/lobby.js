@@ -18,27 +18,30 @@ const TD_ROOMS = {
   // acte 2: l'Abisme (de moment, amb el dibuix de la sala base; les sales noves venen després)
   abi:        { art: () => TD_ABYSS_I_ART, title: "🌊 Estació del Silenci · Informàtica", label: "L'estació de cables de l'Abisme" },
   abf:        { art: () => TD_ABYSS_F_ART || TD_FOREST_ART, title: "🌊 Cúpula de kelp · Forestal", label: "La cúpula de kelp de l'Abisme" },
+  // planeta 3: la Metròpoli (tools/sala-metropoli.js)
+  mti:        { art: () => TD_METRO_I_ART, title: "🏙️ El gratacel · Informàtica", label: "La sala de control del gratacel" },
+  mtf:        { art: () => TD_METRO_F_ART, title: "🏙️ El parc · Forestal", label: "El parc abandonat de la Metròpoli" },
 };
 // L'art de l'acte 2 (sales de l'Abisme i la nau, ~345 KB) ja no es carrega amb la pàgina: es demana en segon pla poc
 // després d'obrir-la i, si s'hi entra abans, s'espera a tindre'l (tdOpenLobby, tdShipGo)
 let tdAct2Promise = null;
-const tdAct2Ready = () => typeof TD_ABYSS_I_ART !== "undefined" && typeof SHIP_ART !== "undefined";
+const tdAct2Ready = () => typeof TD_ABYSS_I_ART !== "undefined" && typeof SHIP_ART !== "undefined" && typeof TD_METRO_I_ART !== "undefined";
 function tdAct2Load() {
-  return tdAct2Promise ||= Promise.all(["js/data/td-abyss-art.js", "js/data/ship-art.js"].map(src => new Promise((ok, ko) => {
+  return tdAct2Promise ||= Promise.all(["js/data/td-abyss-art.js", "js/data/ship-art.js", "js/data/td-metro-art.js"].map(src => new Promise((ok, ko) => {
     const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = () => { tdAct2Promise = null; ko(); }; document.head.appendChild(s); })));
 }
 addEventListener("load", () => setTimeout(() => tdAct2Load().catch(() => {}), 1500));
 
 function tdOpenLobby(room = tdRoom) {
-  if (TD_MODE_BASE[room] && !tdAct2Ready()) { tdAct2Load().then(() => tdOpenLobby(room), () => toast("⚠️ No s'ha pogut carregar l'Abisme: torna-ho a provar", "bad")); return; }
+  if (TD_MODE_PLANET[room] && !tdAct2Ready()) { tdAct2Load().then(() => tdOpenLobby(room), () => toast("⚠️ No s'ha pogut carregar l'Abisme: torna-ho a provar", "bad")); return; }
   if (tdMatriuBack && room === "informatic") { tdMatriuBack = false; setTimeout(() => toast("🎓 S'ha arreglat l'error de la Matriu inversa: ja la tens (i les còpies del Vector, en punts d'estrella)", "good"), 600); }
   if (typeof roomOpen === "function" && roomOpen()) closeRoom();
   tdRoom = TD_ROOMS[room] ? room : "informatic";
-  if (td.a2 && typeof tdA2Open === "function" && tdA2Open()) { const pl = TD_MODE_BASE[tdRoom] ? "abisme" : "terra"; if (td.a2.last !== pl) { td.a2.last = pl; tdSave(); } } // (l'últim planeta on has estat)
+  if (td.a2 && typeof tdA2Open === "function" && tdA2Open()) { const pl = tdPlanetOf(tdRoom); if (td.a2.last !== pl) { td.a2.last = pl; tdSave(); } } // (l'últim planeta on has estat)
   tdMhApply();
   if (typeof tdA2Gem === "function" && tdA2Gem(tdRoom)) setTimeout(() => toast("💎 Tens la Gemma de l'Abisme: porta-la a l'altar (Fusió) per a imbuir la teua Matrícula"), 600);
   setPlace("td-" + tdRoom + (tdFromShip ? "@nau" : "")); // (@nau: s'hi ha entrat des de la nau, i s'hi torna)
-  $("btn-td-home").textContent = TD_MODE_BASE[tdRoom] && typeof tdA2Open === "function" && tdA2Open() ? "🌊 Vestíbul" : tdFromShip || (typeof tdA2Home === "function" && tdA2Home() && !tdOnEarth) ? "🚀 La nau" : "🏠 Habitació"; // on et porta en eixir
+  $("btn-td-home").textContent = TD_MODE_PLANET[tdRoom] && typeof tdA2Open === "function" && tdA2Open() ? `${tdPlanetIcon(TD_MODE_PLANET[tdRoom])} Vestíbul` : tdFromShip || (typeof tdA2Home === "function" && tdA2Home() && !tdOnEarth) ? "🚀 La nau" : "🏠 Habitació"; // on et porta en eixir
   const sb = document.querySelector('#td-lobby [data-td="student"]'); // icona de l'estudiant: ajolot (Marc) o granoteta (Alba)
   if (sb?.firstChild) sb.firstChild.textContent = tdBase(tdRoom) === "forestal" ? "🐸" : "🎓";
   const settle = () => {
@@ -52,7 +55,8 @@ function tdOpenLobby(room = tdRoom) {
   cloudTdEnter(tdBase(tdRoom)).then(() => { settle(); cloudVisitBanner(); if (tdLobbyOpen()) tdRenderLobby(); return Promise.all([tdShareFetch(), typeof cloudMail === "function" && cloudMail()]); }).then(() => tdMailboxFlag());
   $("td-lobby").hidden = false;
   $("td-lobby").classList.toggle("forest", tdBase(tdRoom) === "forestal");
-  $("td-lobby").classList.toggle("abyss", !!TD_MODE_BASE[tdRoom]);
+  $("td-lobby").classList.toggle("abyss", TD_MODE_PLANET[tdRoom] === "abisme");
+  $("td-lobby").classList.toggle("metro", TD_MODE_PLANET[tdRoom] === "metropoli");
   $("td-lobby-top").querySelector("h2").textContent = TD_ROOMS[tdRoom].title;
   document.body.classList.add("td-open");
   tdRenderLobby();
@@ -249,7 +253,7 @@ function tdImbueHtml() {
 }
 function tdForgeHtml() {
   // (a l'Abisme hi ha les dues coses: imbuir la Matrícula de la Terra i les Matrícules pròpies de l'Abisme)
-  const abyss = !!TD_MODE_BASE[tdRoom];
+  const abyss = TD_MODE_PLANET[tdRoom] === "abisme"; // (imbuir amb la gemma: només a l'Abisme)
   const list = Object.keys(TD_FORGE).filter(k => tdModeOf(k) === tdRoom && !td.owned[k]);
   if (abyss && !list.length) return tdA2Gem(tdRoom) || td.a2?.imbued?.[tdRoom] ? tdImbueHtml()
     : `<div class="td-forge2 empty"><div class="td-forge2-done">🎓</div><p><strong>Ja tens totes les Matrícules d'Honor d'aquesta sala.</strong></p></div>`;
@@ -399,7 +403,7 @@ function tdSummonHtml() {
     <div class="td-banner-art">${tdCreatureSvg(id)}</div><span style="color:${TD_RARITIES[d.rar].color}">${d.name}</span></div>`;
   // banner a l'estil dels gacha: a la dreta, les protagonistes (llegendàries i mítica) en gran; a l'esquerra, el títol i la resta
   return `${tdSubjTabs()}
-    <div class="td-banner${boost ? " boost" : ""}" style="--fh:${TD_FIELD_HUE[s]}">${tdBannerBg(s)}${TD_MODE_BASE[tdRoom] ? tdBannerSea(tdRoom) : ""}
+    <div class="td-banner${boost ? " boost" : ""}" style="--fh:${TD_FIELD_HUE[s]}">${tdBannerBg(s)}${TD_MODE_PLANET[tdRoom] === "abisme" ? tdBannerSea(tdRoom) : ""}
       <div class="td-banner-info">
         <div class="td-banner-kicker">Invocació${boost ? `<span class="td-banner-boost" title="Has tret un ${TD_MYTHIC_GRADE} o més en un examen final: este camp té millors probabilitats per sempre">✨ Potenciat</span>` : ""}</div>
         <div class="td-banner-title">${F.icon} ${F.name}</div>
@@ -628,26 +632,28 @@ const TD_RAR_ORDER = ["comu", "rar", "epic", "llegendari", "mitic", "mh"];
 // ixen d'una altra —els scrolls menuts, les pestanyes— van amb la que les trau)
 const tdBeastHome = (() => { let map = null; return id => {
   if (!map) { map = {};
-    const put = (t, w) => { if (!t || map[t]) return; map[t] = { planet: w.id >= 200 ? "abisme" : "terra", mode: w.mode };
+    const put = (t, w) => { if (!t || map[t]) return; map[t] = { planet: tdPlanetOfWorld(w.id), mode: w.mode };
       const d = TD_ENEMIES[t]; for (const c of [d?.splitInto, d?.spawn?.type].filter(Boolean)) put(c, w); };
     for (const w of [...TD_WORLDS].sort((a, b) => a.id - b.id)) for (const wave of w.waves || []) for (const [t] of wave) put(t, w);
   }
   return map[id] || { planet: "terra", mode: "informatic" }; }; })();
-const tdBeastTabs = () => [["terra", "🌍 La Terra"], ...(TD_MODE_BASE[tdRoom] || td.a2?.arrived?.[tdA2Room?.()] ? [["abisme", "🌊 L'Abisme"]] : [])];
+const tdBeastTabs = () => [["terra", "🌍 La Terra"], ...Object.keys(TD_A2_PLANETS).filter(pl => TD_MODE_PLANET[tdRoom] === pl || (typeof tdA2Arrived === "function" && tdA2Arrived(pl)))
+  .map(pl => [pl, `${tdPlanetIcon(pl)} ${tdPlanetName(pl)}`])];
 function tdBookList(kind, tab) {
   if (kind === "bestiary") { // les de la Terra, les mateixes a les dues sales (al bosc, amb una altra pell); les de l'Abisme, les de la teua sala
+    // (a la Metròpoli, les distraccions són les mateixes a les dues sales)
     const abyss = { informatic: "abi", forestal: "abf" }[tdBase(tdRoom)];
-    return Object.keys(TD_ENEMIES).filter(id => { const h = tdBeastHome(id); return h.planet === tab && (tab === "terra" || h.mode === abyss); });
+    return Object.keys(TD_ENEMIES).filter(id => { const h = tdBeastHome(id); return h.planet === tab && (tab !== "abisme" || h.mode === abyss); });
   }
   // (les que s'han fusionat ja no hi són)
   // (només les de la sala on s'està: a l'Abisme, les seues i la Matrícula que t'has endut, ferida)
   const here = id => tdModeOf(id) === tdRoom || (!!TD_MODE_BASE[tdRoom] && typeof tdA2Carry === "function" && (id === tdA2Carry(tdBase(tdRoom))
-    || (!cloudProd() && TD_DEFENDERS[id].rar === "mh" && tdModeOf(id) === tdBase(tdRoom)))); // (en proves, totes les Matrícules de la sala)
+    || (!cloudProd() && TD_DEFENDERS[id].rar === "mh" && tdA2FromPrev(id, tdRoom)))); // (en proves, totes les Matrícules de la sala)
   return Object.keys(TD_DEFENDERS).filter(id => TD_DEFENDERS[id].subj === tab && here(id)).sort((a, b) => TD_RAR_ORDER.indexOf(TD_DEFENDERS[a].rar) - TD_RAR_ORDER.indexOf(TD_DEFENDERS[b].rar));
 }
 function tdBookHtml(kind) {
   const tabs = kind === "bestiary" ? tdBeastTabs() : [...tdFields().map(s => [s, `${TD_SUBJECTS[s].icon} ${TD_SUBJECTS[s].short}`]), ["team", "⚔️ Equip"]];
-  if (kind === "bestiary" && !tabs.some(([t]) => t === tdBook.tab)) tdBook = { tab: TD_MODE_BASE[tdRoom] ? "abisme" : "terra", page: 0 }; // (de primeres, el del planeta on estàs)
+  if (kind === "bestiary" && !tabs.some(([t]) => t === tdBook.tab)) tdBook = { tab: tdPlanetOf(tdRoom), page: 0 }; // (de primeres, el del planeta on estàs)
   const tab = tdBook.tab;
   const theme = kind === "bestiary" ? (tdBase(tdRoom) === "forestal" ? "best forest" : "best") : tab;
   let left, right, nav = "";
@@ -702,8 +708,8 @@ function tdWoundHtml(id, r) {
   const p = r.wound, carry = tdA2Carry(tdBase(tdRoom)) === id, ph = TD_MH_PHASES[p], next = TD_MH_PHASES[p + 1];
   // (la fase abissal és una sorpresa: fins que arriba, la 3 es mostra com si fora l'última)
   const what = ["tir normal, sense habilitat", "tir normal, sense habilitat", "habilitat, sense especial", "habilitat i especial: ja està adaptada", "forma final, fusionada amb l'Abisme, amb segon element"][p];
-  const state = `<p class="tdbook-text" style="color:${ph.color}"><strong>${p >= 3 ? "" : `Fase ${p} · `}${ph.name}</strong>: ${Math.round(ph.mult * 100)} % del mal, ${what}.${next && p < 3 ? ` Següent fase en superar el món ${next.worlds} de l'Abisme.` : ""}</p>`;
-  const test = cloudProd() ? "" : `<div class="tdbook-wtest"><span class="muted">🧪 Proves · fase:</span>${TD_MH_PHASES.map((f, n) => `<button class="tdbook-filter${p === n ? " on" : ""}" data-wlvl="${n}" title="${f.name}" style="--fc:${f.color}">${n}</button>`).join("")}
+  const state = `<p class="tdbook-text" style="color:${ph.color}"><strong>${p >= 3 ? "" : `Fase ${p} · `}${ph.name}</strong>: ${Math.round(ph.mult * 100)} % del mal, ${what}.${next && p < 3 ? ` Següent fase en superar el món ${next.worlds} ${tdPlanetDe(TD_MODE_PLANET[tdRoom])}.` : ""}</p>`;
+  const test = cloudProd() ? "" : `<div class="tdbook-wtest"><span class="muted">🧪 Proves · fase:</span>${TD_MH_PHASES.slice(0, TD_MODE_PLANET[tdRoom] === "abisme" ? 5 : 4).map((f, n) => `<button class="tdbook-filter${p === n ? " on" : ""}" data-wlvl="${n}" title="${f.name}" style="--fc:${f.color}">${n}</button>`).join("")}
       ${carry ? `<span class="muted">· és la que t'has endut</span>` : `<button class="tdbook-filter" data-wcarry="${id}">Endur-me-la</button>`}</div>`;
   const gem = carry && tdA2Gem(tdRoom) ? `<p class="tdbook-text" style="color:#5ff0ff">💎 Tens la Gemma de l'Abisme: porta-la a l'altar (Fusió) per a imbuir aquesta arma.</p>` : "";
   return state + gem + test;
@@ -797,8 +803,8 @@ function tdTeamPages() {
   const filters = [["all", "Totes"], ["fav", "★ Preferides"], ...tdFields().map(s => [s, `${TD_SUBJECTS[s].icon} ${TD_SUBJECTS[s].short}`])];
   // a l'Abisme, un buit de més sempre ple: la Matrícula que t'has endut de la Terra, ferida (encara s'ha d'adaptar)
   const carry = TD_MODE_BASE[tdRoom] && typeof tdA2Carry === "function" ? tdA2Carry(tdBase(tdRoom)) : null;
-  const carrySlot = carry ? `<div class="tdbook-tslot rar-mh wounded" title="${TD_DEFENDERS[carry].name}: la Matrícula d'Honor de la Terra, ${tdShownRar(carry).name.toLowerCase()} a l'Abisme (fase ${tdShownRar(carry).wound ?? 4} de 4). Sempre va a l'equip (no es pot traure).">${tdCreatureSvg(carry)}<span class="tdbook-wtag" style="color:${tdShownRar(carry).color}">🔧 ${tdShownRar(carry).name}</span></div>` : "";
-  return [`<h3 class="tdbook-name">Equip</h3><p class="tdbook-text muted">Les ${max} criatures que portes al combat${carry ? `, més la Matrícula de la Terra (ferida: sempre hi va)` : ""}. Toca'n una per a traure-la.</p>
+  const carrySlot = carry ? `<div class="tdbook-tslot rar-mh wounded" title="${TD_DEFENDERS[carry].name}: la Matrícula d'Honor ${tdPlanetDe(TD_A2_PLANETS[TD_MODE_PLANET[tdRoom]].prev)}, ${tdShownRar(carry).name.toLowerCase()} ${tdPlanetA(TD_MODE_PLANET[tdRoom])} (fase ${tdShownRar(carry).wound ?? 4} de ${TD_MODE_PLANET[tdRoom] === "abisme" ? 4 : 3}). Sempre va a l'equip (no es pot traure).">${tdCreatureSvg(carry)}<span class="tdbook-wtag" style="color:${tdShownRar(carry).color}">🔧 ${tdShownRar(carry).name}</span></div>` : "";
+  return [`<h3 class="tdbook-name">Equip</h3><p class="tdbook-text muted">Les ${max} criatures que portes al combat${carry ? `, més la Matrícula ${tdPlanetDe(TD_A2_PLANETS[TD_MODE_PLANET[tdRoom]].prev)} (ferida: sempre hi va)` : ""}. Toca'n una per a traure-la.</p>
       <div class="tdbook-team${slots.length + (carry ? 1 : 0) > 6 ? " many" : ""}">${carrySlot}${slots.map(id => id ? `<button class="tdbook-tslot rar-${TD_DEFENDERS[id].rar}" data-team="${id}" title="Traure ${TD_DEFENDERS[id].name} · ${TD_ELEMENTS[TD_DEFENDERS[id].el].name}">${tdElemDot(id)}${tdCreatureSvg(id)}<span>${TD_DEFENDERS[id].name}</span><span class="tdbook-cost">🔮 ${TD_DEFENDERS[id].cost}</span></button>`
         : `<div class="tdbook-tslot empty">+</div>`).join("")}</div>`,
     `<h3 class="tdbook-name">Les teues criatures</h3>
@@ -1110,7 +1116,7 @@ function initTdLobby() {
     else if (ds.equip) tdToggleEquip(ds.equip);
     else if (ds.wlvl != null && !cloudProd()) { tdA2TestLvl = Number(ds.wlvl); tdRenderPanel(); } // (proves: l'estat de la Matrícula ferida)
     else if (ds.imbue) { tdClosePanel(); tdA2Imbue(tdRoom); }
-    else if (ds.wcarry && !cloudProd()) { ((td.a2.taken.terra ||= {})[tdBase(tdRoom)] = ds.wcarry); tdSave(); tdRenderPanel(); tdRenderLobby(); }
+    else if (ds.wcarry && !cloudProd()) { ((td.a2.taken[TD_A2_PLANETS[TD_MODE_PLANET[tdRoom]].prev] ||= {})[tdBase(tdRoom)] = ds.wcarry); tdSave(); tdRenderPanel(); tdRenderLobby(); }
     else if (ds.buy) { const r = tdBuyCopy(ds.buy); if (r) { toast(`${TD_POINTS[tdBase(tdModeOf(ds.buy))].icon} +1 còpia de ${TD_DEFENDERS[ds.buy].name}${r.saber ? ` (al màxim: +${r.saber} ✨)` : ""}`, "good"); tdRenderPanel(); } }
     else if (ds.mailopen) {
       tdMailOpen = tdMailOpen === ds.mailopen ? null : ds.mailopen;

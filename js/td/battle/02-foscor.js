@@ -12,9 +12,9 @@ const tdbExtOff = () => { const W = tdb.world, B = W.base || W; return W === B |
 const tdbBaseLen = () => { const B = tdb.world.base || tdb.world; return B.path ? tdbPath(B.path).total : tdb.paths[0].total; };
 function tdbDarkRanges() {
   const w = tdb.world.base || tdb.world, n = w.id % 100;
-  const plan = w.demoDark || (TD_MODE_BASE[w.mode] && TD_DARK_PLAN[n]); // (als mons 3-6 de l'Abisme; a la demostració, només
+  const plan = w.demoDark || (TD_MODE_PLANET[w.mode] === "abisme" && TD_DARK_PLAN[n]); // (als mons 3-6 de l'Abisme; a la demostració, només
   if (!plan) return null;                                                 //  si la criatura té a veure amb la llum o la foscor)
-  const off = TD_MODE_BASE[w.mode] && !w.demoDark ? tdbExtOff() : 0; // (a l'Abisme, sobre el camí de base)
+  const off = TD_MODE_PLANET[w.mode] === "abisme" && !w.demoDark ? tdbExtOff() : 0; // (a l'Abisme, sobre el camí de base)
   return tdb.paths.map(P => plan.map(([a, b]) => off ? [off + a * tdbBaseLen(), off + b * tdbBaseLen()] : [a * P.total, b * P.total]));
 }
 // ---- Representació gràfica de la foscor i de la llum: TRETA (07/12). Marc la vol refer pas a pas, des de zero.
@@ -42,7 +42,7 @@ function tdbDarkDraw() {
 const TD_NAT_RAYS = { 3: true, 4: true }, TD_PLANKTON = { 3: true, 4: true }, PLK = { every: 6, on: 1.8, r: 75, n: 3, len: 180 };
 function tdbNatureLights() {
   tdb.natRays = []; tdb.plankton = [];
-  const w = tdb.world.base || tdb.world, n = w.id % 100; if (!tdb.dark || !TD_MODE_BASE[w.mode] || w.demoDark) return;
+  const w = tdb.world.base || tdb.world, n = w.id % 100; if (!tdb.dark || TD_MODE_PLANET[w.mode] !== "abisme" || w.demoDark) return;
   const off = tdbExtOff(), BL = tdbBaseLen();
   if (TD_NAT_RAYS[n]) for (const x of TD_REEF_RAYS.slice(0, 3)) { // (08/12: sense el de la dreta) // (amplària 120 a y = -200 que creix 60 cada 1300; el centre es desplaça 140 cada 1300)
     const ax = x - 140, ay = -1500, bx = x + 140 * (3300 / 1300), by = 1800, len = Math.hypot(bx - ax, by - ay);

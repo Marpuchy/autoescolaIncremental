@@ -20,15 +20,17 @@ function tdShipIcon() {
 
 // ---- l'interior: cada sala és una escena en perspectiva (tools/nau.js → js/data/ship-art.js); les portes porten d'una a l'altra
 let tdShipRoom = "control";
-const TD_SHIP_BTN = { "sala:abi": "🟣 Estació del Silenci", "sala:abf": "🟢 Cúpula de kelp", pc: "💻 Informàtica", bag: "🎒 Forestal", grimori: "📖 Grimori", cat: "🐈 La gata", exit: "🪐 Mapa", lock: "🔒 Tancada", plant: null, case: null, memo: null };
+const TD_SHIP_BTN = { "sala:abi": "🟣 Estació del Silenci", "sala:abf": "🟢 Cúpula de kelp", "sala:mti": "🏢 El gratacel", "sala:mtf": "🌳 El parc", pc: "💻 Informàtica", bag: "🎒 Forestal", grimori: "📖 Grimori", cat: "🐈 La gata", exit: "🪐 Mapa", lock: "🔒 Tancada", plant: null, case: null, memo: null };
 function tdOpenShip(roomId = "control") {
   $("space").hidden = true; cancelAnimationFrame(tdSpaceRaf); document.body.classList.remove("space-open");
   $("ship").hidden = false; tdOnEarth = false;
   document.body.classList.add("ship-open");
   tdShipGo(roomId);
 }
-// «abisme» és el vestíbul del planeta de l'Abisme (tools/sala-abisme.js): es pinta igual que una sala de la nau
-const tdShipArt = id => id === "abisme" ? TD_ABYSS_HALL_ART : SHIP_ART.rooms[id === "estar" ? "servidors" : id]; // (la sala d'estar ara és la de servidors)
+// «abisme» i «metropoli» són els vestíbuls dels planetes (tools/sala-abisme.js, tools/sala-metropoli.js): es pinten
+// igual que una sala de la nau
+const tdShipArt = id => id === "abisme" ? TD_ABYSS_HALL_ART : id === "metropoli" ? (typeof TD_METRO_HALL_ART !== "undefined" ? TD_METRO_HALL_ART : null)
+  : SHIP_ART.rooms[id === "estar" ? "servidors" : id]; // (la sala d'estar ara és la de servidors)
 function tdShipGo(roomId) {
   if (!tdAct2Ready()) { tdAct2Load().then(() => tdShipGo(roomId), () => toast("⚠️ No s'ha pogut carregar la nau: torna-ho a provar", "bad")); return; } // (lobby.js)
   if (roomId === "estar") roomId = "servidors";
@@ -36,7 +38,7 @@ function tdShipGo(roomId) {
   if (!R) return;
   tdShipRoom = roomId;
   setPlace("nau:" + roomId);
-  $("ship-title").textContent = roomId === "abisme" ? `🌊 L'Abisme · Vestíbul` : `🚀 La nau · ${R.name}`;
+  $("ship-title").textContent = TD_A2_PLANETS[roomId] ? `${tdPlanetIcon(roomId)} ${tdPlanetName(roomId)} · Vestíbul` : `🚀 La nau · ${R.name}`;
   const hits = [];
   // sala de trofeus: a cada vitrina, el Cor d'aquell planeta, si ja l'has salvat (entre el pedestal i el vidre)
   const item = k => { const pl = TD_PLANETS[k].id; if (!tdHeartHave(pl)) return ""; const [x, y, w] = R.slots[k];
@@ -54,7 +56,7 @@ function tdShipGo(roomId) {
   $("ship-info").hidden = true;
   $("ship-scene").classList.remove("sh-in"); void $("ship-scene").offsetWidth; $("ship-scene").classList.add("sh-in"); // entrar per la porta
   // al mòbil: els mateixos punts, en botons
-  $("ship-actions").innerHTML = R.layers.filter(l => l.spot && shown(l) && TD_SHIP_BTN[l.spot.split(":")[0]] !== null).map(l => `<button data-shipspot="${l.spot}">${l.spot.startsWith("go:") ? (roomId === "abisme" ? `⬆️<span>La nau</span>` : `🚪<span>${SHIP_ART.rooms[l.spot.slice(3)].name}</span>`) : TD_SHIP_BTN[l.spot].replace(" ", "<span>") + "</span>"}</button>`).join("");
+  $("ship-actions").innerHTML = R.layers.filter(l => l.spot && shown(l) && TD_SHIP_BTN[l.spot.split(":")[0]] !== null).map(l => `<button data-shipspot="${l.spot}">${l.spot.startsWith("go:") ? (TD_A2_PLANETS[roomId] ? `⬆️<span>La nau</span>` : `🚪<span>${SHIP_ART.rooms[l.spot.slice(3)].name}</span>`) : TD_SHIP_BTN[l.spot].replace(" ", "<span>") + "</span>"}</button>`).join("");
 }
 function tdCloseShip(toMap = true) {
   $("ship").hidden = true;
@@ -65,8 +67,8 @@ function tdShipSpot(id) {
   if (id.startsWith("go:")) tdShipGo(id.slice(3));
   // a l'acte 2, l'ordinador i la motxilla porten a les sales de l'Abisme (les de la Terra, des de l'habitació)
   // l'ordinador i la motxilla: la sala de l'últim planeta on has estat (la Terra o l'Abisme)
-  else if (id === "pc") { tdFromShip = true; tdCloseShip(false); tdOpenLobby(tdA2Last() === "abisme" ? "abi" : "informatic"); }
-  else if (id === "bag") { tdFromShip = true; tdCloseShip(false); tdOpenLobby(tdA2Last() === "abisme" ? "abf" : "forestal"); }
+  else if (id === "pc") { tdFromShip = true; tdCloseShip(false); tdOpenLobby(tdA2Last() === "terra" ? "informatic" : TD_A2_PLANETS[tdA2Last()].rooms.informatic); }
+  else if (id === "bag") { tdFromShip = true; tdCloseShip(false); tdOpenLobby(tdA2Last() === "terra" ? "forestal" : TD_A2_PLANETS[tdA2Last()].rooms.forestal); }
   else if (id === "grimori") tdShipBook();
   else if (id.startsWith("sala:")) { tdFromShip = true; tdCloseShip(false); tdOpenLobby(id.slice(5)); } // les portes del vestíbul de l'Abisme
   else if (id.startsWith("plant:")) tdShipInfo(SHIP_PLANTS[id.slice(6)]);
@@ -146,7 +148,8 @@ function tdShipInfo(info) {
 let tdShipBk = { tab: null, page: 0 };
 const tdShipFields = () => { const room = tdA2Room();
   return Object.keys(TD_SUBJECTS).filter(s => Object.keys(TD_DEFENDERS).some(id => TD_DEFENDERS[id].subj === s && tdBase(tdModeOf(id)) === room)); };
-const tdShipPlace = id => TD_MODE_BASE[tdModeOf(id)] ? 1 : 0; // 0 la Terra, 1 l'Abisme
+const TD_SHIP_PLACES = ["terra", "abisme", "metropoli"];
+const tdShipPlace = id => TD_SHIP_PLACES.indexOf(tdPlanetOf(tdModeOf(id))); // 0 la Terra, 1 l'Abisme, 2 la Metròpoli
 function tdShipBookList(tab) {
   const room = tdA2Room();
   return Object.keys(TD_DEFENDERS).filter(id => TD_DEFENDERS[id].subj === tab && tdBase(tdModeOf(id)) === room && TD_ART[id] && !TD_MERGED[id])
@@ -157,7 +160,8 @@ function tdShipBook(tab = tdShipBk.tab, page = tdShipBk.page) {
   const tabs = tdShipFields(); tab = tabs.includes(tab) ? tab : tabs[0];
   const list = ["index", ...tdShipBookList(tab)];
   page = Math.max(0, Math.min(page, list.length - 1)); tdShipBk = { tab, page };
-  const id = list[page], f = TD_SUBJECTS[tab], planet = ["🌍 La Terra", tdA2Abyss() === "abf" ? "🌊 L'Abisme · Cúpula de kelp" : "🌊 L'Abisme · Estació del Silenci"];
+  const id = list[page], f = TD_SUBJECTS[tab], planet = ["🌍 La Terra", tdA2Abyss() === "abf" ? "🌊 L'Abisme · Cúpula de kelp" : "🌊 L'Abisme · Estació del Silenci",
+    tdA2Room() === "forestal" ? "🏙️ La Metròpoli · El parc" : "🏙️ La Metròpoli · El gratacel"];
   let left, right;
   if (id === "index") {
     const ids = list.slice(1), have = k => ids.filter(i => tdShipPlace(i) === k), row = i => { const d = TD_DEFENDERS[i], o = tdKnown(i), rr = TD_RARITIES[d.rar];
@@ -165,8 +169,8 @@ function tdShipBook(tab = tdShipBk.tab, page = tdShipBk.page) {
         <span class="tdbook-idx-dots"></span><span class="tdbook-idx-pg">${list.indexOf(i) + 1}</span></button></li>`; };
     left = `<div class="tdbook-intro"><div class="tdbook-intro-icon">${f.icon}</div><h3 class="tdbook-name">${f.name}</h3>
       <p class="tdbook-text">${TD_FIELD_INTRO[tab] || ""}</p><p class="tdbook-text muted">El grimori de la nau: totes les criatures d'este camp, de tots els planetes on has estat.</p>
-      ${[0, 1].map(k => have(k).length ? `<p class="tdbook-intro-count">${planet[k]}: <strong>${have(k).filter(tdKnown).length}</strong> de <strong>${have(k).length}</strong></p>` : "").join("")}</div>`;
-    right = `<h3 class="tdbook-name">Índex</h3>${[0, 1].map(k => have(k).length ? `<h4 class="tdbook-idx-sec">${planet[k]}</h4><ol class="tdbook-index">${have(k).map(row).join("")}</ol>` : "").join("")}`;
+      ${[0, 1, 2].map(k => have(k).length ? `<p class="tdbook-intro-count">${planet[k]}: <strong>${have(k).filter(tdKnown).length}</strong> de <strong>${have(k).length}</strong></p>` : "").join("")}</div>`;
+    right = `<h3 class="tdbook-name">Índex</h3>${[0, 1, 2].map(k => have(k).length ? `<h4 class="tdbook-idx-sec">${planet[k]}</h4><ol class="tdbook-index">${have(k).map(row).join("")}</ol>` : "").join("")}`;
   } else if (!tdKnown(id)) {
     const r = TD_RARITIES[TD_DEFENDERS[id].rar];
     left = `<div class="tdbook-art locked" style="--rc:${r.color}"><span class="tdbook-q">?</span></div><h3 class="tdbook-name">???</h3><div class="tdbook-rar" style="color:${r.color}">${r.name}</div>`;

@@ -165,7 +165,7 @@ function tdShareHtml() {
   };
   // es poden demanar i deixar criatures de qualsevol planeta; es trien per pestanyes (la prestada només val al seu planeta)
   const pl = tdSharePlanet || tdPlanetOfMode(tdRoom), onPl = id => tdPlanetOfMode(tdModeOf(id)) === pl;
-  const PLS = [["terra", "🌍 La Terra"], ["abisme", "🌊 L'Abisme"]];
+  const PLS = [["terra", "🌍 La Terra"], ...Object.keys(TD_A2_PLANETS).filter(p => p === "abisme" || tdA2Arrived(p)).map(p => [p, `${tdPlanetIcon(p)} ${tdPlanetName(p)}`])];
   const tabs = `<div class="td-share-planets" role="tablist">${PLS.map(([k, n]) => `<button class="small ${k === pl ? "" : "secondary"}" role="tab" aria-selected="${k === pl}" data-share="planet" data-planet="${k}">${n}</button>`).join("")}</div>`;
   const list = tdSharePick === "ask" ? tdShareOtherList().filter(onPl).filter(id => !tdLoanOf(id) && !pend.some(x => x.k === "ask" && x.def === id))
     .map(id => { const c = tdShareOtherCreature(id); return `<button class="td-share-pick" data-share="ask" data-def="${id}">${tdShareCard(id, c.level, c.stars)}</button>`; })
@@ -191,7 +191,7 @@ function tdShareSlotHtml(loan, n) {
   return `<div class="td-share-slot"><span class="td-share-label">🤝 Buit de préstec${tdLoan2Open() ? ` ${n}` : ""}</span>
       ${tdShareAltar(loan?.def)}
       ${loan ? `<div><strong>${D[loan.def].name}</strong> ${tdElemTag(D[loan.def].el, D[loan.def].el2)}<span class="muted"> · Nv. ${loan.level} ${"★".repeat(loan.stars)}</span></div>
-        <span class="td-share-what">De ${PLAYERS[loan.from].name}. ${tdLoanHere(loan.def, tdRoom) ? "La pots posar als teus mons fins que la canvies per una altra." : `⚠️ És ${tdPlanetOfMode(tdModeOf(loan.def)) === "abisme" ? "de l'Abisme" : "de la Terra"}: ací no la pots fer servir (només al seu planeta).`}</span>`
+        <span class="td-share-what">De ${PLAYERS[loan.from].name}. ${tdLoanHere(loan.def, tdRoom) ? "La pots posar als teus mons fins que la canvies per una altra." : `⚠️ És ${tdPlanetDe(tdPlanetOfMode(tdModeOf(loan.def)))}: ací no la pots fer servir (només al seu planeta).`}</span>`
         : `<span class="muted">L'altar està buit. Demana-li una criatura a ${other} o accepta la que et deixe.</span>`}</div>`;
 }
 // L'altar del buit de préstec: la criatura prestada hi sura damunt (pedra arcana a Informàtica, soca amb molsa al bosc)

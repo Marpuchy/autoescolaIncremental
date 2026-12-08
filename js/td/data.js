@@ -29,7 +29,22 @@ const TD_SUBJECTS = {
 };
 // Sales de l'acte 2 (docs/acte2.md): l'Abisme d'Informàtica (abi) i el de Forestal (abf). Fan servir els mateixos camps
 // (i els mateixos pergamins) que la seua sala base, però tenen les seues criatures, el seu equip i els seus mons
-const TD_MODE_BASE = { abi: "informatic", abf: "forestal" };
+const TD_MODE_BASE = { abi: "informatic", abf: "forestal", mti: "informatic", mtf: "forestal" };
+// el planeta de cada sala de l'acte 2 i, per planeta, les seues dues sales i d'on ve la Matrícula que t'hi acompanya
+// (la de la Terra, a l'Abisme; la de l'Abisme, a la Metròpoli). Les coses només de l'Abisme (la foscor, la gemma, la
+// forma abissal) miren TD_MODE_PLANET[mode] === "abisme"
+const TD_MODE_PLANET = { abi: "abisme", abf: "abisme", mti: "metropoli", mtf: "metropoli" };
+const TD_A2_PLANETS = {
+  abisme:    { prev: "terra",  rooms: { informatic: "abi", forestal: "abf" }, icon: "🌊", name: "L'Abisme", w0: 200 },
+  metropoli: { prev: "abisme", rooms: { informatic: "mti", forestal: "mtf" }, icon: "🏙️", name: "La Metròpoli", w0: 400 },
+};
+const tdPlanetOf = mode => TD_MODE_PLANET[mode] || "terra";
+const tdPlanetOfWorld = id => id >= 400 ? "metropoli" : id >= 200 ? "abisme" : "terra"; // (mons i caps: 4xx-5xx la Metròpoli)
+const tdPlanetIcon = pl => TD_A2_PLANETS[pl]?.icon || "🌍";
+const tdPlanetName = pl => TD_A2_PLANETS[pl]?.name || "La Terra";
+// «de la Terra», «de l'Abisme», «de la Metròpoli» i «a la Terra», «a l'Abisme»…
+const tdPlanetDe = pl => "de " + tdPlanetName(pl).replace(/^La /, "la ").replace(/^L'/, "l'");
+const tdPlanetA = pl => "a " + tdPlanetName(pl).replace(/^La /, "la ").replace(/^L'/, "l'");
 // Acte 2: la Matrícula d'Honor que t'endus de la Terra arriba a l'Abisme sense adaptar i passa per 5 fases (tdA2Phase):
 // 0 com una comuna (tir normal, animacions bàsiques, poc mal) · 1 més mal i un aspecte més marí · 2 recupera la seua
 // habilitat · 3 es potencia (l'especial i les animacions pròpies) · 4 abissal: forma final, fusionada amb l'Abisme,
@@ -206,7 +221,7 @@ const TD_UP5_COST = 5000;
 // 15.000, sense límit de criatures iguals en aquell món ni de millores ◆ (tdb.nolim, en el snapshot)
 const TD_NOLIMIT_COST = 15000;
 // Has passat l'onada 100 del món n de la sala? (els del bosc són els mateixos números + 100)
-const tdClearedIn = (mode, n) => (td.worlds?.[({ informatic: 0, forestal: 100, abi: 200, abf: 300 }[mode] || 0) + n]?.clears || 0) > 0;
+const tdClearedIn = (mode, n) => (td.worlds?.[({ informatic: 0, forestal: 100, abi: 200, abf: 300, mti: 400, mtf: 500 }[mode] || 0) + n]?.clears || 0) > 0;
 // un planeta (una sala) està acabat quan s'han superat les 100 onades dels seus 6 mons: només llavors es pot passar d'acte
 const tdPlanetDone = mode => [1, 2, 3, 4, 5, 6].every(n => tdClearedIn(mode, n));
 const tdNoLimitOpen = mode => tdClearedIn(mode, 5);

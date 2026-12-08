@@ -104,7 +104,7 @@ function tdLoad(fromRaw = null) { // fromRaw: una partida que no és la d'este d
       b.artifacts = b.artifacts && typeof b.artifacts === "object" ? b.artifacts : {};
       b.equipped = Array.isArray(b.equipped) ? b.equipped.filter(id => b.artifacts[id]) : [];
     }
-    for (const k of ["abi", "abf"]) if (td.artBank[k]) { // (una versió de proves els hi guardava: tornen a la sala base)
+    for (const k of Object.keys(TD_MODE_BASE)) if (td.artBank[k]) { // (una versió de proves els hi guardava: tornen a la sala base)
       const base = tdBase(k), dst = base === td.artRoom ? td : (td.artBank[base] ||= { artifacts: {}, equipped: [] });
       for (const [id, l] of Object.entries(td.artBank[k].artifacts)) dst.artifacts[id] = Math.max(dst.artifacts[id] || 0, l);
       delete td.artBank[k];
@@ -220,7 +220,7 @@ const tdLoans = () => [td.loan, td.loan2].filter(Boolean);
 const tdLoanOf = id => tdLoans().find(l => l.def === id) || null;
 const tdLoan2Open = () => tdClearedIn(tdLoanRoom(), 6);
 // el préstec només val al planeta de la criatura: a l'Abisme, les de la Terra no (ni al revés)
-const tdPlanetOfMode = mode => TD_MODE_BASE[mode] ? "abisme" : "terra";
+const tdPlanetOfMode = mode => tdPlanetOf(mode);
 const tdLoanHere = (id, mode) => !!TD_DEFENDERS[id] && tdPlanetOfMode(tdModeOf(id)) === tdPlanetOfMode(mode);
 const tdLoansFor = mode => tdBase(mode) === tdLoanRoom() ? tdLoans().map(l => l.def).filter(id => !td.owned[id] && tdLoanHere(id, mode)) : [];
 const tdLoanRoom = () => (typeof cloudWho === "function" && cloudWho() === "parella" ? "forestal" : "informatic");
@@ -288,8 +288,8 @@ function tdNextStar(id) {
 }
 // (alguns en donen dos: stat2/value2, com la túnica estelada)
 // Acte 2: els artefactes (i les pells) es conserven entre planetes, però fora del seu planeta fan la meitat
-const tdArtHome = id => (TD_ARTIFACTS[id]?.world >= 200 ? "abisme" : "terra");
-const tdHerePlanet = () => typeof tdRoom !== "undefined" && TD_MODE_BASE[tdRoom] ? "abisme" : "terra";
+const tdArtHome = id => tdPlanetOfWorld(TD_ARTIFACTS[id]?.world || 0);
+const tdHerePlanet = () => typeof tdRoom !== "undefined" ? tdPlanetOf(tdRoom) : "terra";
 const tdArtAway = id => tdArtHome(id) !== tdHerePlanet();
 const TD_ART_AWAY = 0.5;
 const tdArtBonus = stat => td.equipped.reduce((sum, id) => { const A = TD_ARTIFACTS[id];
@@ -303,7 +303,8 @@ const tdAbility = (stars, level) => 1 + 0.3 * (stars >= 3) + 0.3 * (stars >= 5) 
 function tdWoundOf(id) {
   if (typeof TD_DEMO_PHASE === "number") return id === TD_DEMO_ID ? TD_DEMO_PHASE : null; // (la demostració del grimori)
   const mode = typeof tdRoom !== "undefined" ? tdRoom : null; // (els combats de l'Abisme només s'obrin des de la seua sala)
-  if (!mode || !TD_MODE_BASE[mode] || typeof tdA2Carry !== "function" || TD_MH_ORIG(id)?.rar !== "mh" || tdModeOf(id) !== tdBase(mode)) return null;
+  // (la que t'acompanya és la del planeta d'abans: la de la Terra a l'Abisme, la de l'Abisme a la Metròpoli)
+  if (!mode || !TD_MODE_BASE[mode] || typeof tdA2Carry !== "function" || TD_MH_ORIG(id)?.rar !== "mh" || !tdA2FromPrev(id, mode)) return null;
   return id === tdA2Carry(tdBase(mode)) || (typeof cloudProd === "function" && !cloudProd()) ? tdA2Phase(mode) : null; // (en proves, totes les de la sala)
 }
 // Posa a TD_DEFENDERS i TD_ART la forma de cada Matrícula segons la fase on estem (i torna l'original fora de l'Abisme).
@@ -521,7 +522,7 @@ function tdSortRoomArtifacts() {
 }
 // En entrar a una sala, el cristall és el d'eixa sala: es guarden les millores de l'altra i es trauen les seues
 // sales amb cristall propi: les dues de la Terra i les dues de l'Abisme (el cristall de l'Abisme no és el de la Terra)
-const TD_UP_ROOMS = ["informatic", "forestal", "abi", "abf"];
+const TD_UP_ROOMS = ["informatic", "forestal", ...Object.keys(TD_MODE_BASE)];
 function tdUseRoomUpgrades(room) {
   if (td.upRoom === room) return;
   td.upBank[td.upRoom] = td.upgrades;

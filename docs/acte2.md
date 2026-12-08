@@ -673,8 +673,35 @@ Decisions de l'usuari:
 - **Colom missatger** (fau): arreplega ferralla i la llança contra els enemics.
 - **Hotel d'insectes** (cns): n'ixen abelles i marietes que piquen en zona.
 
-Pendent: ids i raresa de cada criatura, els mons de la Metròpoli (ids nous, p. ex. 401-406 i 501-506), la Matrícula que
-s'hi endú i les sales dibuixades.
+### Fet: el planeta, les sales i la Matrícula que t'hi endus (08/12)
+
+- **Només a la versió de proves** (`TD_METRO_LIVE = false`): a la web publicada el planeta es veu com abans («???», amb la
+  boira) i no s'hi pot anar, perquè encara no té mons ni criatures. Quan els tinga, posar `TD_METRO_LIVE = true`.
+- **Planetes de l'acte 2** (`TD_A2_PLANETS`, `TD_MODE_PLANET` a data.js): cada planeta amb les seues dues sales i el
+  planeta d'on ve la Matrícula que t'hi acompanya. Sales `mti` (el gratacel, Informàtica) i `mtf` (el parc, Forestal);
+  mons 401-406 i 501-506 (`tdClearedIn`). Les coses només de l'Abisme (la foscor dels mons 3-6, la gemma, la forma
+  abissal, el fons de mar dels banners) miren `TD_MODE_PLANET[mode] === "abisme"`.
+- **Com s'hi arriba** (igual que de la Terra a l'Abisme): amb els 6 mons de l'Abisme de la teua sala superats
+  (`tdA2Unlocked`), a la fitxa de l'Abisme del mapa ix «Abans d'eixir de l'Abisme, què t'endus?» amb les teues
+  Matrícules de l'Abisme (`tdA2PickHtml`). En eixir: `td.a2.taken.abisme[sala]` i `td.a2.reached.metropoli[sala]`
+  (`tdA2Arrived`). La fitxa de la Metròpoli porta «🏙️ Baixar a la Metròpoli» al vestíbul. Correu: «Arribada a la
+  Metròpoli» (diari de bord).
+- **La Matrícula de l'Abisme, ferida** (`tdA2Carry(sala, planeta)`, `tdA2FromPrev`, `tdWoundOf`): fases 0-3 pels mons
+  superats a la Metròpoli, com a l'Abisme; la 4 (abissal) i la gemma només a l'Abisme. De moment, el dibuix és el de
+  sempre amb el filtre de fase (`ph-generic`); la forma pròpia de la Metròpoli, més avant.
+- **Vestíbul** (`tools/sala-metropoli.js` → `js/data/td-metro-art.js`, `TD_METRO_HALL_ART`; es pinta com una sala de
+  la nau, `tdOpenShip("metropoli")`): la plaça al peu de les torres, de nit. Porta del gratacel (cian, `sala:mti`),
+  reixa del parc (verda, `sala:mtf`) i el raig de la nau al mig (`go:control`). En eixir d'una sala s'hi torna
+  (`tdLeaveRoom`), i l'ordinador i la motxilla de la nau porten a l'últim planeta (`tdA2Last`).
+- **El gratacel** (`TD_METRO_I_ART`): la sala de control a l'últim pis, la ciutat de neó pel finestral. Ascensor
+  (eixida), la pantalla de la ciutat (mons), càpsula de refrigeració (cristall), arxiu de discs durs (estudiar),
+  escriptori de control (grimori), mur de càmeres (bestiari), projector hologràfic (invocar), base de drons (correu).
+- **El parc** (`TD_METRO_F_ART`): un parc abandonat entre edificis. Reixa (eixida), la font seca amb l'arc de pedra
+  (mons), el fanal vell (cristall), el quiosc (estudiar), el banc amb el grimori, el tauler d'anuncis (bestiari), el
+  cercle de flors que trenquen l'asfalt (invocar), la bústia roja (correu).
+- Bestiari, grimori de la nau i préstecs ja tenen la pestanya de la Metròpoli quan hi has arribat.
+
+Pendent: els mons (401/501, la cinta transportadora), la Bateria inflada i els caps, i les criatures.
 
 ## Revisió de l'Abisme (08/12)
 
