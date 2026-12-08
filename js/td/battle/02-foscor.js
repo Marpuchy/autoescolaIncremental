@@ -37,7 +37,7 @@ function tdbDarkDraw() {
 //   vertical la llum entra pel costat, però es juga igual en les dues orientacions.
 // · Plàncton (on no arriben els raigs: tdbNatureLights tria els trams): motetes que, cada PLK.every s (cada tram desfasat), s'encenen PLK.on s i
 //   il·luminen el tram sencer (cercles al llarg; la classe .on de cada tram, a #tdb-dark).
-const TD_NAT_RAYS = { 3: true }, TD_PLANKTON = { 3: true }, PLK = { every: 6, on: 1.8, r: 75, n: 3, len: 180 };
+const TD_NAT_RAYS = { 3: true, 4: true }, TD_PLANKTON = { 3: true, 4: true }, PLK = { every: 6, on: 1.8, r: 75, n: 3, len: 180 };
 function tdbNatureLights() {
   tdb.natRays = []; tdb.plankton = [];
   const w = tdb.world.base || tdb.world, n = w.id % 100; if (!tdb.dark || !TD_MODE_BASE[w.mode] || w.demoDark) return;
@@ -214,3 +214,57 @@ function tdWorldForWave(world, n, i = world.layoutI || 0) {
     slots: ext ? [...base.slots, ...base.ext.slots] : base.slots, extended: ext };
 }
 const tdLayoutPick = (world, now) => { const n = (world.base || world).layouts.length; let i; do i = Math.floor(Math.random() * n); while (n > 1 && i === now); return i; };
+
+// ---------------------------------------------------------------- la marea (món 4 de l'Abisme, 08/12)
+// world.tide = { every, waterY, low, sand, slow }. La marea puja o baixa cada `every` onades (alta a les tandes senars);
+// el Mareògraf trencat la gira mentre viu (tdb.tideFlip). Amb la marea alta: l'aigua cobreix el mapa per davall de
+// waterY; les criatures dels buits `low` i `sand` disparen a `slow` del ritme (tdbTideMult) llevat de les d'aigua (i, a
+// Informàtica, de buit) o amb la Closca de tortuga; als buits d'arena no s'hi pot posar res (tdbSandShut).
+const tdbTideOf = () => (tdb?.world?.base || tdb?.world)?.tide;
+const tdbTideImmune = t => tdbHasEl(t.id, "aigua") || (tdb.world.mode === "abi" && tdbHasEl(t.id, "buit")) || tdArtBonus("tide") > 0;
+function tdbTideMult(t) {
+  const T = tdbTideOf(); if (!T || !tdb.tideHigh || t.protectUntil > tdb.time) return 1;
+  return (T.low.includes(t.slot) || T.sand.includes(t.slot)) && !tdbTideImmune(t) ? T.slow : 1;
+}
+const tdbSandShut = slot => { const T = tdbTideOf(); return !!T && !!tdb.tideHigh && T.sand.includes(slot); };
+function tdbTideTick(dt) {
+  if (tdb.slicks?.length) { const n = tdb.slicks.length; tdb.slicks = tdb.slicks.filter(s => s.until > tdb.time); if (tdb.slicks.length !== n) tdbSlicksDraw(); }
+  const T = tdbTideOf(); if (!T) return;
+  const high = (Math.floor(Math.max(0, (tdb.wave || 1) - 1) / T.every) % 2 === 1) !== !!tdb.tideFlip;
+  if ((tdb.tideShowT = (tdb.tideShowT || 0) - dt) <= 0) { tdb.tideShowT = 0.5; tdbTideShow(); } // (les que s'hi posen després)
+  if (high === tdb.tideHigh) return;
+  const first = tdb.tideHigh == null; tdb.tideHigh = high; tdbTideShow();
+  if (!first) { const vb = $("tdb-svg").viewBox.baseVal; tdbNumber(vb.x + vb.width / 2, vb.y + vb.height * 0.3, high ? "🌊 Puja la marea!" : "🏖️ Baixa la marea!", high ? "#7fd4ff" : "#f2d38a", true); }
+}
+// l'aigua (un rectangle amb la superfície ondulada, damunt del fons i davall de les criatures) i les marques dels buits
+function tdbTideDraw() {
+  const T = tdbTideOf(); if (!T) return;
+  const layer = $("tdb-lines"); if (!layer) return;
+  layer.querySelector(".tdb-tide")?.remove(); layer.querySelector(".tdb-steps")?.remove();
+  const P = (x, y) => tdbS(x, y).map(v => v.toFixed(0)).join(" "), y0 = T.waterY;
+  let surf = ""; for (let x = -700; x <= 2300; x += 60) surf += ` L${P(x, y0 + (x / 60 % 2 ? 7 : -7))}`;
+  const g = el("g", { class: "tdb-tide" }); layer.prepend(g);
+  // els escalons de roca: a cada vora, una cinglera fosca amb la vora de dalt esberlada i una línia de llum
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const steps = (T.steps || []).map(y => { let top = ""; for (let x = -700; x <= 2300; x += 40) top += ` L${P(x, y - 6 + rnd() * 12)}`;
+    return `<path class="tide-step" d="M${P(-700, y + 34)} L${P(-700, y)}${top} L${P(2300, y + 34)} Z"/><path class="tide-edge" d="M${P(-700, y)}${top}"/>`; }).join("");
+  const g2 = el("g", { class: "tdb-steps" }); layer.prepend(g2); g2.innerHTML = steps;
+  layer.querySelectorAll(".tdb-steps").forEach((n, k) => k && n.remove());
+  g.innerHTML = `<path class="tide-water" d="M${P(-700, 1400)} L${P(-700, y0)}${surf} L${P(2300, 1400)} Z"/><path class="tide-surf" d="M${P(-700, y0)}${surf}"/>`;
+  tdbTideShow();
+}
+function tdbTideShow() {
+  const T = tdbTideOf(); if (!T) return;
+  document.querySelector(".tdb-tide")?.classList.toggle("high", !!tdb.tideHigh);
+  for (const i of T.low) document.querySelector(`#tdb-slots [data-slot="${i}"]`)?.classList.toggle("underwater", !!tdb.tideHigh);
+  for (const i of T.sand) { const n = document.querySelector(`#tdb-slots [data-slot="${i}"]`); n?.classList.add("sand"); n?.classList.toggle("underwater", !!tdb.tideHigh); }
+  for (const t of Object.values(tdb.towers)) t.el?.classList.toggle("tide-slow", tdbTideMult(t) < 1);
+}
+// el petroli del Vessament: taques fosques al camí
+function tdbSlicksDraw() {
+  const layer = $("tdb-lines"); if (!layer) return;
+  layer.querySelectorAll(".tdb-slick").forEach(n => n.remove());
+  for (const sl of tdb.slicks || []) { const g = el("g", { class: "tdb-slick" }, layer), pts = [];
+    for (let d = Math.max(0, sl.d - sl.len / 2); d <= Math.min(sl.P.total, sl.d + sl.len / 2); d += 14) pts.push(tdbS(...sl.P.at(d)).map(v => v.toFixed(0)).join(","));
+    g.innerHTML = `<polyline points="${pts.join(" ")}"/>`; }
+}

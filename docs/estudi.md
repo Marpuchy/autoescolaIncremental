@@ -198,6 +198,7 @@ Detalle de la parte de estudio (tower defense gacha). El resumen y las reglas qu
 
 ## Acte 2 (sistema solar, nau, Abisme)
 Todo en `docs/acte2.md`. Modos `abi`/`abf` (`tdBase` da la sala base); mundos 201 y 301; MH herida en `tdDeck`.
+Mundo 4 del Abismo (204/304, la marea, 08/12): ver «Món 4 de l'Abisme» en `docs/acte2.md`.
 
 ## Errores ya arreglados (no repetir)
 

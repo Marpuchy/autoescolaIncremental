@@ -471,6 +471,13 @@ const TD_DEFENDERS = {
   tonyines:    { mode: "abf", subj: "fau", rar: "mh", name: "Banc de tonyines", dmg: 27, rate: 0.45, range: 230, cost: 170, role: "tuna",
                  tuna: { len: 520, speed: 620, ahead: 90, frenzy: 4 },
                  desc: "El Banc de peixos, evolucionat: un banc de tonyines caçadores. Cada vegada que ataca, el banc ix disparat per davant de la distracció més avançada del seu abast i recorre el camí cap a l'entrada (520) colpejant totes les que troba al pas. Cada 4 atacs, frenesí: darrere ix una segona passada, encara més ràpida." },
+  // (08/12, món 4 de l'Abisme) el Torpede de corrent i la Clínica de l'escull
+  torpede:     { mode: "abi", subj: "maq", rar: "mh", name: "Torpede de corrent", dmg: 16, rate: 0.75, range: 300, cost: 170, role: "chain", projSpeed: 1.6, light: { r: 120, flash: 1.2 }, hitsDark: true,
+                 chain: { jumps: 5, falloff: 0.88, radius: 220 }, polar: { mult: 0.6, radius: 80 }, amp: { mult: 0.3, radius: 250 }, special: { every: 8, type: "overload", jumps: 9, stun: 0.5 },
+                 desc: "La Tremolosa i l'Anguila de corrent altern, fetes u: una tremolosa allargada com un torpede, amb la cua d'anguila. Llança una descàrrega que salta de distracció en distracció (fins a 5) alternant la polaritat: +, −, +… Les que reben les dues polaritats fan curtcircuit i esclaten (i les del voltant reben mal). A més, com la Tremolosa, amplifica la criatura del costat que més mal fa (+30 %). Cada 8, sobrecàrrega: 9 salts sense perdre força i cada tocada queda parada mig segon. Fa llum en cada descàrrega i pega a la foscor." },
+  clinica:     { mode: "abf", subj: "cns", rar: "mh", name: "Clínica de l'escull", dmg: 0, rate: 1, range: 500, cost: 170, role: "cleaner",
+                 clean: { dmg: 0.6, rate: 0.6, dur: 6, work: 0.5, speed: 380 }, cure: { protect: 6 }, special: { every: 5, type: "netejatotal", dur: 4 },
+                 desc: "L'Estació de neteja, evolucionada: una clínica de l'escull amb una cúpula de bombolles. El peix netejador i la gamba van a les criatures del voltant i, a més de deixar-les a tope (+60 % de mal i de cadència, 6 s), les curen: els lleven tot el que les frena (adormides, enxarxades, tacades de quitrà, el fred de la marea alta) i les protegeixen 6 s perquè no els en puguen posar cap. Cada 5 netejades, neteja total: totes les del seu abast, curades, protegides i a tope 4 s." },
   boscsubmari: { mode: "abf", subj: "mnt", rar: "mh", name: "Bosc submarí", dmg: 8.2, rate: 0.75, range: 300, cost: 170, role: "kelpnet", projSpeed: 0.55, regrow: 1,
                  kelpnet: { radius: 70, dur: 6, max: 4, slow: 0.35, stun: 0.4, hitMult: 0.2 }, meadow: { every: 3, radius: 55, dps: 0.5, dur: 9, max: 3, slow: 0.2 }, kelpGrow: { full: 6, max: 2, every: 2.5 },
                  special: { every: 7, type: "temporal", mult: 2, stun: 0.8 },
@@ -497,6 +504,8 @@ const TD_FORGE = {
   observatori: { world: 301, from: ["boiatransecte", "secchi"], key: "📜 Recepta de l'observatori" },
   tonyines:    { world: 302, evolve: "bancpeixos", key: "💎 Pedra del banc de tonyines" },
   boscsubmari: { world: 303, from: ["posidonia", "talakelp"], key: "📜 Recepta del bosc submarí" },
+  torpede:     { world: 204, from: ["tremolosa", "anguilaac"], key: "📜 Recepta del torpede de corrent" },
+  clinica:     { world: 304, evolve: "corredor", key: "💎 Pedra de la clínica de l'escull" },
 };
 
 // Distraccions (enemics). lore: la descripció del bestiari (amb gràcia, com al compendi de l'autoescola); desc: què fa.
@@ -615,6 +624,25 @@ const TD_ENEMIES = {
   calamar:        { name: "El Calamar de petroli", hp: 3000, speed: 26, lives: 20, mana: 120, saber: 100, size: 165, boss: true, ink: { every: 6, n: 2, radius: 300, dur: 3 },
                     lore: "Un calamar que en lloc de tinta llança petroli. On el tira, no s'hi veu res.",
                     desc: "Cada 6 s tira petroli a les 2 criatures més pròximes (300): no disparen durant 3 s." },
+  // ---- Abisme, món 4: la Marea (08/12)
+  ermita:         { name: "Cranc ermità del router", hp: 70, speed: 60, lives: 1, mana: 6, saber: 3, size: 78, hermit: { every: 3.2, dur: 1.6, slow: 0.45 },
+                    lore: "Un cranc ermità que s'ha fet casa d'un router vell. Quan sent soroll, s'hi fica dins i no ix fins que passa.",
+                    desc: "Cada 3,2 s es fica a la closca 1,6 s: no rep mal, però va a menys de la meitat de ritme." },
+  quitra:         { name: "Taca de quitrà", hp: 90, speed: 50, lives: 1, mana: 6, saber: 3, size: 82, stain: { radius: 110, dur: 3, mult: 0.55, cd: 4 },
+                    lore: "Una taca de quitrà que llisca pel fons. Tot el que toca queda enganxós i negre.",
+                    desc: "Quan passa a prop d'una criatura (110), la taca: durant 3 s dispara a poc més de la meitat de ritme." },
+  ermitagran:     { name: "L'Ermità del Silenci", hp: 2700, speed: 24, lives: 15, mana: 110, saber: 90, size: 160, boss: true, hermit: { every: 6, dur: 2.4, slow: 0.4 },
+                    lore: "Un cranc ermità enorme que du un servidor sencer per closca. Diuen que dins hi guarda tot el que el Silenci s'ha menjat.",
+                    desc: "Cada 6 s es tanca al servidor 2,4 s: no rep mal i va molt lent." },
+  mareograf:      { name: "El Mareògraf trencat", hp: 3200, speed: 26, lives: 20, mana: 120, saber: 100, size: 165, boss: true, tideFlip: { every: 8 },
+                    lore: "L'aparell que mesurava la marea, rovellat i boig. Ara ja no la mesura: la mana.",
+                    desc: "Cada 8 s gira la marea (alta ↔ baixa)." },
+  vessament:      { name: "El Vessament", hp: 2500, speed: 26, lives: 15, mana: 110, saber: 90, size: 155, boss: true, slick: { every: 2.5, len: 140, dur: 6, mult: 1.35 },
+                    lore: "Un vessament de petroli que s'escampa pel fons. Darrere seu, tot llisca.",
+                    desc: "Va deixant taques de petroli al camí (cada 2,5 s, 6 s): les distraccions que hi passen van un 35 % més ràpid." },
+  tortuga:        { name: "La Tortuga d'escombraries", hp: 3400, speed: 22, lives: 20, mana: 120, saber: 100, size: 170, boss: true, tideHeal: { pct: 0.012 },
+                    lore: "Una tortuga gegant que du a l'esquena una closca feta de fem del mar. Amb la marea alta, el fem la fa més forta.",
+                    desc: "Amb la marea alta es cura un 1,2 % de la vida cada segon." },
   tribunal:       { name: "El Tribunal", hp: 1300, speed: 24, lives: 15, mana: 120, saber: 100, size: 120, boss: true, trio: ["electric", "foc", "natura"],
                     lore: "President, secretari i vocal. Cada un pregunta d'una cosa diferent: si només t'has preparat una part, n'hi ha dos que no et creuen. Arriben junts i no se'n va cap fins que no els convences a tots.",
                     desc: "Ix en tres, cada un feble a un element diferent (la icona de damunt). Fan falta criatures de tres elements." },
@@ -663,8 +691,8 @@ const TD_DEFENDER_ELEMENT = {
 // Les Matrícules d'Honor tenen dos elements: cada colp fa la meitat del dany amb cadascun
 const TD_DEFENDER_ELEMENT2 = { dron: "electric", pimare: "arca", quantic: "buit", spaghetti: "foc", turing: "arca", os: "natura", matriu: "arca", xarxa: "arca", vm: "arca", aguila: "natura", sumatori: "arca", brigada: "natura" };
 // Matrícules de l'Abisme: l'element de les seues ingredients, i el segon, el de l'altra (o el de l'Abisme)
-Object.assign(TD_DEFENDER_ELEMENT, { espiral: "buit", crancreial: "arca", dijkstra: "aigua", observatori: "llum", tonyines: "aigua", boscsubmari: "natura" });
-Object.assign(TD_DEFENDER_ELEMENT2, { espiral: "aigua", crancreial: "fisic", dijkstra: "llum", observatori: "fisic", tonyines: "fisic", boscsubmari: "aigua" });
+Object.assign(TD_DEFENDER_ELEMENT, { espiral: "buit", crancreial: "arca", dijkstra: "aigua", observatori: "llum", tonyines: "aigua", boscsubmari: "natura", torpede: "electric", clinica: "aigua" });
+Object.assign(TD_DEFENDER_ELEMENT2, { espiral: "aigua", crancreial: "fisic", dijkstra: "llum", observatori: "fisic", tonyines: "fisic", boscsubmari: "aigua", torpede: "aigua", clinica: "natura" });
 for (const [id, d] of Object.entries(TD_DEFENDERS)) { d.el = TD_DEFENDER_ELEMENT[id] || "fisic"; if (TD_DEFENDER_ELEMENT2[id]) d.el2 = TD_DEFENDER_ELEMENT2[id]; }
 // weak: feble a; strong: forta contra; why: per què (al bestiari)
 const TD_ENEMY_ELEMENTS = {
@@ -701,6 +729,12 @@ const TD_ENEMY_ELEMENTS = {
   rap:            { weak: "llum", strong: "aigua", why: "Una llum més forta que la seua l'enlluerna; a l'aigua, és el rei." },
   mareanegra:     { weak: "natura", strong: "aigua", why: "Els bacteris es mengen el petroli; l'aigua no el dilueix." },
   calamar:        { weak: "foc", strong: "ombra", why: "El foc encén el seu petroli; a les fosques, s'amaga encara millor." },
+  ermita:         { weak: "electric", strong: "fisic", why: "El corrent el fa eixir de la closca; els colps només la ratllen." },
+  quitra:         { weak: "foc", strong: "aigua", why: "El foc l'asseca i la crema; l'aigua l'escampa." },
+  ermitagran:     { weak: "electric", strong: "fisic", why: "Un curtcircuit al servidor el fa eixir; els colps, la closca els aguanta." },
+  mareograf:      { weak: "arca", strong: "aigua", why: "Un bon càlcul el torna a calibrar; l'aigua és el que mana." },
+  vessament:      { weak: "natura", strong: "aigua", why: "Els bacteris es mengen el petroli; l'aigua només l'escampa." },
+  tortuga:        { weak: "foc", strong: "aigua", why: "El foc fon el fem de la closca; a l'aigua, és a casa." },
   tacaoli:        { weak: "natura", strong: "aigua", why: "Hi ha bacteris que es mengen el petroli; l'aigua no el dilueix: hi sura per damunt." },
   xarxafantasma:  { weak: "foc", strong: "natura", why: "El niló es fon; entre les algues, s'enreda encara més." },
   tribunal:       { why: "Són tres: cada un és feble a un element diferent (elèctric, foc i natura), el que du damunt del cap, i fort contra un altre." },
@@ -771,6 +805,10 @@ Object.assign(TD_ARTIFACTS, {
                desc: lvl => `La granoteta es torna de nàcar, blanca i irisada com l'interior d'una petxina. +${Math.round(0.12 * tdArtMult(lvl) * 100)} % de maná per onada.` },
   calamar:   { name: "Bastó del calamar", icon: "🦑", slot: "ma", boss: "calamar", world: 303, stat: "dmg", value: 0.12, stat2: "light", value2: 0.25,
                desc: lvl => `Un bastó de corall amb un calamar bioluminescent enroscat a dalt. +${Math.round(0.12 * tdArtMult(lvl) * 100)} % de dany i i, a la foscor, totes les criatures fan llum al voltant (${Math.round(90 + 240 * 0.25 * tdArtMult(lvl))}) i les que ja en feien, +${Math.round(0.25 * tdArtMult(lvl) * 100)} %.` },
+  antena:    { name: "Antena de l'ermità", icon: "📡", slot: "cap", boss: "mareograf", world: 204, stat: "dmg", value: 0.08, stat2: "hidden", value2: 0.15,
+               desc: lvl => `Una antena de router rovellada, amb un cranc ermità menut enganxat. +${Math.round(0.08 * tdArtMult(lvl) * 100)} % de dany i +${Math.round(0.15 * tdArtMult(lvl) * 100)} % més contra les distraccions amb closca o escut i les que estan a fosques.` },
+  tortuga:   { name: "Closca de tortuga", icon: "🐢", slot: "pell", boss: "tortuga", world: 304, stat: "crystal", value: 0.15, stat2: "tide", value2: 1,
+               desc: lvl => `La granoteta du una closca de tortuga a l'esquena, neta de fem. +${Math.round(0.15 * tdArtMult(lvl) * 100)} % de vida del cristall i la marea alta ja no frena cap criatura.` },
 });
 const tdArtMult = lvl => 1 + 0.25 * (lvl - 1);
 const TD_ARTIFACT_SLOTS = 3;
@@ -1143,6 +1181,33 @@ TD_WORLDS.push(
 );
 TD_WORLDS.push({ ...TD_WORLDS.find(w => w.id === 203), id: 303, mode: "abf", name: "La Fosa de la Marea Negra", needs: 302,
   waves: TD_WORLDS.find(w => w.id === 203).waves.map(w => w.map(([t, n, g]) => t === "senyal" ? ["cuc", Math.ceil(n / 2), g * 1.6] : t === "paquet" ? ["llauna", Math.ceil(n / 2), g * 1.6] : [{ interf: "bossa", apagada: "mareanegra", rap: "calamar" }[t] || t, n, g])) }); // (el cuc amaga les del voltant: en ixen menys)
+// ---- Abisme, món 4: la Marea (204 Informàtica, 304 Forestal; 08/12). Escalons de roca en ziga-zaga de dalt a baix. Cada
+// tide.every onades la marea puja o baixa (tdbTide): amb la marea alta, els buits de baix (tide.low) queden sota l'aigua i
+// les criatures que hi ha disparen a tide.slow del ritme, llevat de les d'aigua (i, a Informàtica, de buit); els buits
+// d'arena (tide.sand) només es poden fer servir amb la marea baixa (amb l'alta també queden sota l'aigua).
+TD_WORLDS.push(
+  { id: 204, mode: "abi", name: "Els Escalons de la Marea", layout: "Marea", needs: 203, hp: 1.3, mana: 150, abyss: true,
+    path: [[-60, 140], [1320, 140], [1320, 350], [280, 350], [280, 560], [1320, 560], [1320, 770], [1500, 770]],
+    slots: [[160, 250], [560, 245], [960, 245], [560, 455], [960, 455], [1440, 455], [520, 665], [900, 665], [140, 665], [700, 862], [1110, 862]],
+    tide: { every: 3, waterY: 610, low: [6, 7, 8], sand: [9, 10], slow: 0.55, steps: [300, 510, 720] }, // (steps: les vores dels escalons de roca)
+    crystal: [1540, 770], student: [110, 830],
+    ext: { pre: [[-360, 560], [-160, 560], [-160, 140]], slots: [[-290, 350], [-290, 720], [-40, 260], [-40, 460]], view: [-400, -100, 2020, 1136] }, // a l'onada 50
+    waves: [
+      [["ermita", 8, 0.9]],
+      [["ermita", 10, 0.8], ["procrastinacio", 2, 2.2]],
+      [["ermita", 8, 0.7], ["senyal", 6, 0.9]],
+      [["notificacio", 10, 0.6], ["ermita", 6, 0.8]],
+      [["ermita", 8, 0.8], ["ermitagran", 1, 1], ["procrastinacio", 3, 2]],
+      [["scroll", 8, 1], ["ermita", 8, 0.7]],
+      [["procrastinacio", 5, 1.6], ["ermita", 12, 0.5]],
+      [["ermita", 10, 0.6], ["interf", 8, 0.7], ["procrastinacio", 4, 1.6]],
+      [["notificacio", 14, 0.4], ["ermita", 10, 0.6], ["paquet", 6, 1]],
+      [["ermita", 14, 0.5], ["mareograf", 1, 1], ["scroll", 6, 1], ["procrastinacio", 5, 1.5]],
+    ],
+  },
+);
+TD_WORLDS.push({ ...TD_WORLDS.find(w => w.id === 204), id: 304, mode: "abf", name: "Els Escalons de la Marea Negra", needs: 303,
+  waves: TD_WORLDS.find(w => w.id === 204).waves.map(w => w.map(([t, n, g]) => t === "ermita" ? ["quitra", Math.ceil(n * 0.6), g * 1.4] : t === "senyal" ? ["cuc", Math.ceil(n / 2), g * 1.6] : t === "paquet" ? ["llauna", Math.ceil(n / 2), g * 1.6] : [{ interf: "bossa", ermitagran: "vessament", mareograf: "tortuga" }[t] || t, n, g])) });
 
 // Un món s'obri quan s'ha superat el d'abans (needs)
 // Un món s'obri quan el d'abans arriba a l'onada 50 (o, de les partides d'abans de les 100 onades, si ja l'havies superat)

@@ -5,9 +5,58 @@
 // brilla es veu de lluny (i davall de la foscor, s'endevina)
 const eyeGlow = (x, y, r, c, pupil = true) => `<g class="eyeglow"><circle cx="${x}" cy="${y}" r="${(r * 2.6).toFixed(1)}" fill="${c}" opacity="0.28"/><circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>${pupil ? `<circle cx="${x - r * 0.25}" cy="${y - r * 0.25}" r="${(r * 0.38).toFixed(1)}" fill="#fff"/>` : ""}</g>`;
 const spotGlow = (pts, c) => `<g class="eyeglow">${pts.map(([x, y, r = 2.2]) => `<circle cx="${x}" cy="${y}" r="${(r * 2.2).toFixed(1)}" fill="${c}" opacity="0.22"/><circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`).join("")}</g>`; // (.eyeglow: el que es veu de nit, a fosques)
-const TD_ENEMY_GLOW = { paquet: "#7fd1ff", llauna: "#ff7a5a", router: "#7fd1ff", fumarolasil: "#ff7a3a", bombona: "#f2c200", illa: "#3cc46a", senyal: "#c58cff", cuc: "#8a7a5a", apagada: "#ffe27a", rap: "#ffe27a", mareanegra: "#ff8a3a", calamar: "#ffe27a", rumor: "#ff9ad8", tribunal: "#ffd27a", spam: "#b8ff4a", forkbomb: "#ff7a2f", videojoc: "#7a5cff", ransomware: "#ff3b4e", reels: "#ff5ab0", deadline: "#ff8a3a", notificacio: "#ffb347", procrastinacio: "#c7a4ff", son: "#7fb8ff", scroll: "#ff8a6a", meme: "#ffd23f", series: "#ff5a4a", diumenge: "#7fb8ff" };
+const TD_ENEMY_GLOW = { ermita: "#7fd1ff", quitra: "#8a7a5a", ermitagran: "#7fd1ff", mareograf: "#9fe4ff", vessament: "#ff8a3a", tortuga: "#7fe8a8", paquet: "#7fd1ff", llauna: "#ff7a5a", router: "#7fd1ff", fumarolasil: "#ff7a3a", bombona: "#f2c200", illa: "#3cc46a", senyal: "#c58cff", cuc: "#8a7a5a", apagada: "#ffe27a", rap: "#ffe27a", mareanegra: "#ff8a3a", calamar: "#ffe27a", rumor: "#ff9ad8", tribunal: "#ffd27a", spam: "#b8ff4a", forkbomb: "#ff7a2f", videojoc: "#7a5cff", ransomware: "#ff3b4e", reels: "#ff5ab0", deadline: "#ff8a3a", notificacio: "#ffb347", procrastinacio: "#c7a4ff", son: "#7fb8ff", scroll: "#ff8a6a", meme: "#ffd23f", series: "#ff5a4a", diumenge: "#7fb8ff" };
 const TD_ENEMY_ART = {
   // ---- Abisme (acte 2), mons 2 i 3. De perfil miren a l'esquerra
+  // ---- món 4 (la Marea, 08/12)
+  // Cranc ermità del router: un cranc amb un router vell per closca (antenes i llumetes); quan s'amaga, potes i ulls fora
+  ermita: `<ellipse cx="50" cy="96" rx="30" ry="3.5" fill="#000" opacity="0.35"/>
+    <g class="her-legs legs-a">${[0, 1, 2].map(i => `<path d="M${30 + i * 8} 80 l-${8 + i * 2} 12 M${54 + i * 8} 80 l${6 + i * 2} 12" stroke="#e8705a" stroke-width="3" stroke-linecap="round"/>`).join("")}
+      <path d="M26 74 C14 70 10 60 18 56 C22 62 28 62 30 66" fill="#e8705a" stroke="#7a2a1a" stroke-width="1.6"/></g>
+    <rect x="30" y="44" width="50" height="38" rx="6" fill="#2a3240" stroke="#7fd1ff" stroke-width="2.6"/>
+    ${tube("M40 44 L34 22 M70 44 L76 22", "#aab3c0", 3)}${[42, 52, 62, 72].map((x, i) => `<circle cx="${x}" cy="72" r="2.4" fill="${i % 2 ? "#7fd1ff" : "#7fff9a"}"/>`).join("")}
+    <path d="M36 54 H74" stroke="#7fd1ff" stroke-width="1.4" opacity="0.6"/>
+    <g class="her-eyes"><path d="M24 62 V52 M30 62 V50" stroke="#e8705a" stroke-width="2"/>${eyeGlow(24, 51, 2.2, "#9dfcff")}${eyeGlow(30, 49, 2.2, "#9dfcff")}</g>`,
+  // Taca de quitrà: una taca negra i lluent que llisca, amb bombolles i reflexos
+  quitra: `<ellipse cx="50" cy="90" rx="44" ry="10" fill="#000" opacity="0.4"/>
+    <g class="legs-a"><path d="M8 88 C10 70 26 62 40 66 C48 54 66 54 72 66 C86 64 94 76 92 88 Z" fill="#0d0b08" stroke="#2a241a" stroke-width="2.4"/></g>
+    <path d="M24 78 Q40 70 56 76 M50 84 Q66 78 80 82" stroke="url(#tdb-sheen)" stroke-width="2.4" fill="none" opacity="0.6"/>
+    ${[[30, 60, 4], [62, 50, 3], [78, 58, 2.6]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#1a160e" stroke="#3a3428" stroke-width="1.2"/>`).join("")}
+    ${eyeGlow(30, 76, 2.6, "#ffb347")}${eyeGlow(42, 74, 2.6, "#ffb347")}`,
+  // L'Ermità del Silenci: el cranc ermità gegant amb un servidor de rack per closca (cables penjant, llums que parpellegen)
+  ermitagran: `<ellipse cx="50" cy="96" rx="44" ry="4.5" fill="#000" opacity="0.45"/>
+    <g class="her-legs legs-a">${[0, 1, 2, 3].map(i => `<path d="M${18 + i * 7} 84 l-${8 + i * 2} 11 M${60 + i * 8} 84 l${6 + i * 2} 11" stroke="#d8604a" stroke-width="3.6" stroke-linecap="round"/>`).join("")}
+      <path d="M16 74 C2 70 -2 54 8 48 C14 56 20 58 24 64 Z" fill="#d8604a" stroke="#6a2010" stroke-width="2"/><path d="M8 48 l-4 -6 M8 48 l4 -6" stroke="#6a2010" stroke-width="2"/></g>
+    <rect x="24" y="20" width="64" height="66" rx="5" fill="#1e2430" stroke="#7fd1ff" stroke-width="3"/>
+    ${[0, 1, 2, 3, 4].map(i => `<rect x="30" y="${26 + i * 12}" width="52" height="8" rx="1.5" fill="#2a3240" stroke="#4a5a70" stroke-width="1"/><circle cx="${74 - (i % 2) * 6}" cy="${30 + i * 12}" r="1.8" fill="${["#7fff9a", "#7fd1ff", "#ffb347"][i % 3]}"/>`).join("")}
+    <path d="M86 70 C94 80 92 90 84 94 M80 84 C86 92 82 96 76 96" stroke="#2a3240" stroke-width="2.4" fill="none"/>
+    <g class="her-eyes"><path d="M14 66 V52 M22 66 V50" stroke="#d8604a" stroke-width="2.6"/>${eyeGlow(14, 51, 3, "#9dfcff")}${eyeGlow(22, 49, 3, "#9dfcff")}</g>`,
+  // El Mareògraf trencat: un mareògraf (pal amb regle de nivells i una boia) rovellat, amb una agulla que gira boja
+  mareograf: `<ellipse cx="50" cy="96" rx="34" ry="4" fill="#000" opacity="0.4"/>
+    <rect x="44" y="10" width="14" height="80" rx="3" fill="#3a3028" stroke="#9fe4ff" stroke-width="2.4"/>
+    ${[0, 1, 2, 3, 4, 5, 6].map(i => `<path d="M44 ${18 + i * 10} h${i % 2 ? 6 : 10}" stroke="#d8dde6" stroke-width="1.6"/>`).join("")}
+    <circle cx="51" cy="34" r="20" fill="#1a2230" stroke="#9fe4ff" stroke-width="2.6"/>
+    <g class="legs-a"><path d="M51 34 L64 24" stroke="#ff5a4a" stroke-width="3" stroke-linecap="round"/></g><circle cx="51" cy="34" r="3" fill="#d8dde6"/>
+    <path d="M14 78 Q30 70 46 78 T78 78 T96 78" stroke="#4ab8ff" stroke-width="3" fill="none" opacity="0.8"/>
+    <ellipse cx="74" cy="72" rx="10" ry="6" fill="#e8705a" stroke="#7a2a1a" stroke-width="1.6"/>
+    ${[[30, 50], [62, 60], [36, 70]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3" fill="#8a5a2a" opacity="0.8"/>`).join("")}
+    ${eyeGlow(44, 30, 2.6, "#9dfcff")}${eyeGlow(58, 30, 2.6, "#9dfcff")}`,
+  // El Vessament: un barril bolcat que no para de vessar petroli, amb la taca que s'escampa davant
+  vessament: `<ellipse cx="50" cy="94" rx="48" ry="7" fill="#000" opacity="0.5"/>
+    <path d="M4 92 C10 80 30 76 46 82 C58 86 70 84 80 90 Z" fill="#0c0a08"/><path d="M14 88 Q30 82 46 86" stroke="url(#tdb-sheen)" stroke-width="2.6" fill="none" opacity="0.7"/>
+    <g transform="rotate(-24 66 54)"><rect x="46" y="26" width="40" height="56" rx="6" fill="#3a6a5a" stroke="#1a2a24" stroke-width="2.6"/>
+      <path d="M46 40 H86 M46 68 H86" stroke="#1a2a24" stroke-width="3"/><circle cx="66" cy="54" r="7" fill="#f2c200" stroke="#1a2a24" stroke-width="1.6"/><path d="M62 54 l4 -5 l4 5 Z" fill="#1a2a24"/></g>
+    <g class="legs-a"><path d="M52 76 C46 82 42 84 36 86" stroke="#0c0a08" stroke-width="8" stroke-linecap="round"/></g>
+    ${eyeGlow(58, 44, 3, "#ff8a3a")}${eyeGlow(70, 40, 3, "#ff8a3a")}`,
+  // La Tortuga d'escombraries: una tortuga gegant amb la closca feta de fem del mar (ampolles, llaunes, xarxes)
+  tortuga: `<ellipse cx="50" cy="96" rx="46" ry="4.5" fill="#000" opacity="0.45"/>
+    <g class="legs-a"><path d="M22 82 C14 90 10 94 18 96 C26 96 30 90 32 84 Z M70 84 C74 92 80 96 86 94 C92 90 86 84 80 80 Z" fill="#4a7a5a" stroke="#1a3424" stroke-width="2"/></g>
+    <path d="M6 64 C2 56 6 48 14 48 C20 48 24 54 26 60 Z" fill="#4a7a5a" stroke="#1a3424" stroke-width="2"/>
+    <path d="M18 82 C18 50 40 30 62 30 C84 30 98 52 96 82 Z" fill="#2a3a30" stroke="#7fe8a8" stroke-width="2.6"/>
+    <rect x="34" y="46" width="10" height="22" rx="4" fill="#3cc46a" opacity="0.7" transform="rotate(-20 39 57)"/><rect x="60" y="40" width="14" height="12" rx="2" fill="#c8402a" opacity="0.85"/>
+    <path d="M30 70 L50 44 L74 70 M40 80 L62 52 L86 80" stroke="#cfd8d0" stroke-width="1.2" opacity="0.6" fill="none"/>
+    <ellipse cx="82" cy="58" rx="6" ry="4" fill="#d8dde6" opacity="0.8"/>
+    ${eyeGlow(10, 54, 2.6, "#7fe8a8")}`,
   // Paquet perdut: un sobre de dades amb aletes, que deixa una cua de bits
   paquet: `<ellipse cx="50" cy="96" rx="24" ry="3.5" fill="#7fd1ff" opacity="0.2"/>
     <g class="legs-a"><path d="M74 48 l14 -8 M74 56 l16 0 M74 64 l14 8" stroke="#7fd1ff" stroke-width="2.4" stroke-dasharray="3 4" stroke-linecap="round"/></g>

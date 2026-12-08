@@ -463,7 +463,7 @@ function tdbHit(p, e) {
       .filter(([, dd]) => dd < 220).sort((a, b) => a[1] - b[1]).slice(0, d.splits)
       .forEach(([o]) => { tdbBolt(tdbS(x, y - e.size * 0.45), tdbS(...tdbPos(o)).map((v, i) => v - (i ? o.size * 0.45 : 0)), TD_GLOW.prg); tdbProjectile(p.t, o, dmg * 0.6, { from: [x, y], depth: p.depth - 1 }); });
   }
-  if (d.role === "chain") tdbChain(p.t, e, dmg, p.sp === "overload");
+  if (d.role === "chain") { tdbPolar(p.t, e, dmg, 0); tdbChain(p.t, e, dmg, p.sp === "overload"); }
   if (d.role === "graph") tdbGraph(p.t, e, dmg);
 }
 // Estrella de mar graf: el colp es propaga pel graf (recorregut en amplada): de la distracció tocada a les del costat
@@ -544,6 +544,15 @@ function tdbChain(t, first, dmg, over = false) {
   (tdb.chains ||= []).push({ t, cur: first, hit: new Set([first]), k: 0, jumps: ((over ? S.jumps : c.jumps) + (t.stats.ability > 1 ? 1 : 0)) * (tick ? 2 : 1), dmg, big: over,
     falloff: over ? 1 : c.falloff, wait: 0.06, links: [], zaps: [{ e: first, life: TD_CHAIN_ARC, p: tdbPos(first) }], g, flick: 0 });
 }
+// el Torpede de corrent: cada salt de la cadena canvia de polaritat (el primer colp, +); la que rep les dues fa curtcircuit
+function tdbPolar(t, e, dmg, k) {
+  const P = TD_DEFENDERS[t.id].polar; if (!P || e.hp <= 0) return;
+  e.pol = (e.pol || 0) | (k % 2 ? 2 : 1);
+  if (e.pol !== 3) return;
+  e.pol = 0; const [x, y] = tdbPos(e);
+  tdbBurst("zap", ...tdbS(x, y - e.size * 0.45), P.radius, "#ffe27a"); tdbNumber(...tdbS(x, y - e.size - 26), "⚡ curt!", "#ffe27a", true);
+  for (const o of tdb.enemies) if (o !== e && o.hp > 0 && tdbDistTo(o, x, y) <= P.radius) tdbDamage(o, dmg * P.mult, t, true);
+}
 function tdbChains(dt) {
   for (const ch of tdb.chains) {
     if (!ch.done && (ch.wait -= dt) <= 0) {
@@ -556,6 +565,7 @@ function tdbChains(dt) {
         ch.hit.add(next);
         ch.links.push({ a: ch.cur, b: next, life: TD_CHAIN_ARC, pa: tdbPos(ch.cur), pb: tdbPos(next) });
         tdbDamage(next, ch.dmg * ch.falloff ** ch.k, ch.t, ch.big);
+        tdbPolar(ch.t, next, ch.dmg * ch.falloff ** ch.k, ch.k); // (el Torpede de corrent: + i − alternats)
         if (ch.big) next.stunT = Math.max(next.stunT, TD_DEFENDERS.tesla.special.stun);
         ch.zaps.push({ e: next, life: TD_CHAIN_ARC, p: tdbPos(next) });
         ch.cur = next;

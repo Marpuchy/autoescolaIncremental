@@ -758,14 +758,14 @@ body.tdb-away .tdb-zone.kelpnet .kp { animation-play-state: paused; }
 @keyframes rb-fade { to { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .tdc-taurobalena .lure, .tdc-taurobalena .barbel, .tdc-taurobalena.snap .jaw { animation: none; } }
 /* (08/12) Estació de neteja (id corredor): els tentacles de l'anemone, les antenes de la gamba, el peix que ix a netejar */
-.tdc-corredor .tent { animation: cl-tent 2.2s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 50% 100%; }
+.tdc-corredor .tent, .tdc-clinica .tent { animation: cl-tent 2.2s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 50% 100%; }
 @keyframes cl-tent { to { transform: rotate(8deg); } }
-.tdc-corredor .ant { transform-box: fill-box; transform-origin: 0 100%; animation: cl-ant 1.6s ease-in-out infinite alternate; }
+.tdc-corredor .ant, .tdc-clinica .ant { transform-box: fill-box; transform-origin: 0 100%; animation: cl-ant 1.6s ease-in-out infinite alternate; }
 @keyframes cl-ant { to { transform: rotate(-7deg); } }
-.tdc-corredor .wrasse { transition: opacity 0.2s; }
-.tdc-corredor.out .wrasse { opacity: 0; }
-.tdc-corredor .shrimp { transition: opacity 0.2s; }
-.tdc-corredor.out2 .shrimp { opacity: 0; }
+.tdc-corredor .wrasse, .tdc-clinica .wrasse { transition: opacity 0.2s; }
+.tdc-corredor.out .wrasse, .tdc-clinica.out .wrasse { opacity: 0; }
+.tdc-corredor .shrimp, .tdc-clinica .shrimp { transition: opacity 0.2s; }
+.tdc-corredor.out2 .shrimp, .tdc-clinica.out2 .shrimp { opacity: 0; }
 .tdb-cleanfish { pointer-events: none; }
 .tdb-clean-on { filter: drop-shadow(0 0 2px rgba(127, 240, 255, 0.5)); } /* (brill fluixet; l'efecte són les bombolletes) */
 @media (prefers-reduced-motion: reduce) { .tdc-corredor .tent, .tdc-corredor .ant { animation: none; } }
@@ -777,3 +777,34 @@ body.tdb-away .tdb-zone.kelpnet .kp { animation-play-state: paused; }
 .tdb-cleanbub { fill: none; stroke: #bff8ff; stroke-width: 1.3; pointer-events: none; animation: cl-bub 1.4s ease-out forwards; }
 @keyframes cl-bub { 0% { opacity: 0; } 20% { opacity: 0.9; } 100% { opacity: 0; transform: translateY(-70px); } }
 @media (prefers-reduced-motion: reduce) { .tdb-cleanbub { display: none; } }
+/* (08/12) món 4: la marea (l'aigua puja i baixa), els buits sota l'aigua i d'arena, les criatures frenades, el petroli
+   del Vessament i les distraccions noves (el Cranc ermità a la closca, les criatures tacades de quitrà) */
+.tdb-tide { pointer-events: none; }
+.tdb-tide .tide-water { fill: #1a6a9a; opacity: 0; transition: opacity 1.4s ease; }
+.tdb-tide .tide-surf { fill: none; stroke: #9fe4ff; stroke-width: 3; opacity: 0; stroke-dasharray: 30 18; animation: tide-surf 3s linear infinite; transition: opacity 1.4s ease; }
+.tdb-tide.high .tide-water { opacity: 0.32; }
+.tdb-tide.high .tide-surf { opacity: 0.7; }
+@keyframes tide-surf { to { stroke-dashoffset: -96; } }
+#tdb-slots .underwater { filter: hue-rotate(160deg) saturate(1.4) brightness(0.8); }
+#tdb-slots .sand:not(.underwater) { filter: sepia(0.8) saturate(1.6) brightness(1.1); }
+.tdb-tower.tide-slow { filter: saturate(0.5) brightness(0.8) drop-shadow(0 0 4px #4ab8ff); }
+.tdb-tower.stained { filter: brightness(0.5) contrast(1.3) drop-shadow(0 4px 2px #000); }
+.tdb-slick polyline { fill: none; stroke: #0b0a08; stroke-width: 54; stroke-linecap: round; opacity: 0.55; }
+.tdb-enemy.hide > svg { transform: scale(0.82) translateY(6px); transition: transform 0.2s; }
+.tdb-enemy.hide .her-legs, .tdb-enemy.hide .her-eyes { opacity: 0; }
+@media (prefers-reduced-motion: reduce) { .tdb-tide .tide-surf { animation: none; } }
+.tdb-steps { pointer-events: none; }
+.tdb-steps .tide-step { fill: #0a0e14; opacity: 0.55; }
+.tdb-steps .tide-edge { fill: none; stroke: #5a6a7a; stroke-width: 2.4; opacity: 0.55; }
+/* (08/12) Clínica de l'escull: la cúpula respira, les bombolles pugen; les criatures protegides duen una bombolla */
+.tdc-clinica .dome { animation: cli-dome 3s ease-in-out infinite alternate; }
+@keyframes cli-dome { to { stroke-opacity: 0.95; fill-opacity: 0.14; } }
+.tdc-clinica .bub { animation: cli-bub 3.5s linear infinite; }
+@keyframes cli-bub { from { transform: translateY(0); opacity: 0.9; } to { transform: translateY(-62px); opacity: 0; } }
+.tdb-tower.protected .tdc { filter: drop-shadow(0 0 3px rgba(159, 244, 255, 0.9)) drop-shadow(0 0 8px rgba(127, 240, 255, 0.45)); }
+/* Torpede de corrent: la cua d'anguila ondula i els arcs espurnegen */
+.tdc-torpede .tail { transform-box: view-box; transform-origin: 32px 62px; animation: tp-tail 1.4s ease-in-out infinite alternate; }
+@keyframes tp-tail { to { transform: rotate(-10deg); } }
+.tdc-torpede .arc { animation: tp-arc 0.9s steps(2) infinite; }
+@keyframes tp-arc { 50% { opacity: 0.2; } }
+@media (prefers-reduced-motion: reduce) { .tdc-clinica .dome, .tdc-clinica .bub, .tdc-torpede .tail, .tdc-torpede .arc, .tdc-clinica .tent, .tdc-clinica .ant { animation: none; } }

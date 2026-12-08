@@ -488,3 +488,26 @@ les trau). A l'Abisme només ixen les de la teua sala (Estació: el Silenci; Cú
 pestanya del planeta on estàs.
 - **Préstecs i planetes (02/12)**: una criatura prestada només val al seu planeta (`tdLoanHere`, `tdPlanetOfMode`): a
   l'Abisme no es poden posar les de la Terra que t'ha deixat l'altre (ni al revés). Al buit de préstec del correu ho avisa.
+
+## Món 4 de l'Abisme: la Marea (08/12)
+- **Mons**: 204 «Els Escalons de la Marea» (abi, necessita 203; hp ×1,3, maná 150) i 304 «Els Escalons de la Marea Negra»
+  (abf, mateix camí, distraccions mapejades: ermita→quitra, senyal→cuc, paquet→llauna, interf→bossa, ermitagran→vessament,
+  mareograf→tortuga). Camí en escalons de roca (`tide.steps`: vores pintades a `tdbTideDraw`, `.tdb-steps`).
+- **Marea** (`world.tide`, `02-foscor.js`): cada 3 onades canvia (`tdbTideTick`). Alta: els buits baixos (`tide.low`) queden
+  sota l'aigua i les criatures hi van a `tide.slow` (×0,55, `tdbTideMult` al cd del bucle) — no afecta les d'element aigua,
+  ni a Informàtica (abi) les de buit, ni si dus la Closca de tortuga (`tdArtBonus("tide")`). Baixa: ixen 2 buits d'arena
+  (`tide.sand`) que només es poden usar llavors (`tdbSandShut`: no deixa posar; amb marea alta queden tancats).
+- **Distraccions noves**: Cranc ermità (`ermita`, `hermit`: s'amaga a la closca, immune i més lent), Taca de quitrà
+  (`quitra`, `stain`: taca les criatures del voltant, cadència ×0,55 3 s). Caps: Gran ermità (`ermitagran`), Mareògraf
+  (`mareograf`, `tideFlip`: inverteix la marea), Vessament (`vessament`, `slick`: deixa taques d'oli que acceleren),
+  Tortuga d'escombraries (`tortuga`, `tideHeal`: es cura amb marea alta).
+- **Artefactes**: Antena de l'ermità (`antena`, cap, del Mareògraf: +8 % de mal i +15 % contra amagades, foscor o escut;
+  dibuix a l'ajolot: antena rovellada amb un cranc-router) i Closca de tortuga (`tortuga`, pell, de la Tortuga: +15 % de
+  vides i immune a la marea; dibuix a la granoteta: closca a l'esquena, `under`).
+- **Matrícules d'Honor** (`TD_FORGE` 204/304):
+  - **Torpede de corrent** (`torpede`, Tremolosa + Anguila AC; maq, elèctric + aigua): rol `chain` amb `polar` (cada salt
+    alterna + i −; amb les dues, curtcircuit: `tdbPolar`) i `amp` (+30 % a la del costat, com la Tremolosa). Especial
+    `overload` cada 8. Fa llum i pega a la foscor. Bot 203: ~90 de mitjana (MH: espiral 87, dijkstra 115).
+  - **Clínica de l'escull** (`clinica`, evolució de l'Estació de neteja; cns, aigua + natura): rol `cleaner` amb `cure`:
+    cada neteja lleva son, enxarxat, taca i el fred de la marea (`tdbCure`) i protegeix 6 s (`t.protectUntil`: el bucle
+    no deixa sleep/lag i `tdbTideMult` torna 1). Neteja total cada 5.

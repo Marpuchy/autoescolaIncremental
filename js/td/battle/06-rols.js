@@ -646,12 +646,21 @@ function tdbCleanerOne(t, c, dt) {
     const [ox, oy] = tdbTPos(c.o); if (go(ox + (c.kind === "shrimp" ? 16 : -18) * (c.face || 1), oy - (c.kind === "shrimp" ? 14 : 34))) { c.mode = "work"; c.work = C.work; } }
   if (c.mode === "work") {
     if ((c.work -= dt) > 0) return;
-    const o = c.o; o.cleanAt = tdb.time; o.cleanUntil = tdb.time + C.dur * ab; o.cleanBy = t;
+    const o = c.o; o.cleanAt = tdb.time; o.cleanUntil = tdb.time + C.dur * ab; o.cleanBy = t; tdbCure(t, o);
     const [sx, sy] = tdbS(...tdbTPos(o)); tdbBurst("spawn", sx, sy - 30, 26, "#7ff0ff"); tdbNumber(sx, sy - 70, "✨ neta!", "#9ff4ff");
     t.shots = (t.shots || 0) + 1;
     if (D.special && t.shots % D.special.every === 0) tdbSpecial(t, null);
     c.mode = "back";
   }
+}
+// la Clínica de l'escull (MH, evolució de l'Estació): a més de netejar, cura (lleva el que frena: adormida, enxarxada,
+// tacada, el fred de la marea) i protegeix `cure.protect` s (t.protectUntil: el bucle no deixa que en tinga cap)
+function tdbCure(t, o) {
+  const K = TD_DEFENDERS[t.id].cure; if (!K) return;
+  const bad = o.sleepT > 0 || o.lagT > 0 || tdbTideMult(o) < 1;
+  o.sleepT = 0; o.lagT = 0; o.netT = 0; o.el?.classList.remove("netted", "inked", "lured", "stained");
+  o.protectUntil = Math.max(o.protectUntil || 0, tdb.time + K.protect * Math.min(1.5, t.stats.ability));
+  if (bad) { const [sx, sy] = tdbS(...tdbTPos(o)); tdbNumber(sx, sy - 92, "💧 curada!", "#bfffe0"); }
 }
 // el peix netejador (allargat, blau amb la ratlla negra) i la gamba (ratlles roges i blanques, antenes llargues), quan són fora
 const TD_CLEANER_SVG = {

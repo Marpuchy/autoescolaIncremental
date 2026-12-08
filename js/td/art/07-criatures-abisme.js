@@ -441,6 +441,21 @@ Object.assign(TD_ART, {
     }; })(),
   // Bosc submarí: un bosc de kelp alt (tiges amb flotadors i frondes daurades) que naix d'una pradera de posidònia
   // (cintes verdes als peus), i la falç de la tala. Llança frondes de kelp (com la Tala).
+  // Torpede de corrent: una tremolosa allargada com un torpede (el disc amb el transistor), la cua d'anguila en ona
+  // sinusoidal darrere i els dos pols (+ roig a l'esquerra, − blau a la dreta) que llança per torns
+  torpede: {
+    svg: `${runeBase(GMH)}<g class="b"><circle cx="60" cy="60" r="52" fill="${GQ}" opacity="0.05"/>
+        <g class="tail">${tube("M32 62 C28 50 24 50 20 62 C16 74 12 74 8 62", GQ, 4)}</g>
+        ${tube("M32 62 C38 42 56 36 72 38 C90 40 106 50 110 62 C106 74 90 82 72 84 C56 86 38 80 32 62 Z", GQ, 6)}
+        <circle cx="70" cy="61" r="13" fill="none" stroke="${GQ}" stroke-width="2.4"/>${tube("M56 61 H63 M63 53 V69 M63 56 L74 50 V44 M63 66 L74 72 V78", GQ, 2.2)}
+        <circle cx="99" cy="57" r="2.6" fill="#fff"/><path d="M106 63 L115 62" stroke="${GQ}" stroke-width="2.4" stroke-linecap="round"/>
+        <g class="arc">${tube("M44 50 l5 6 l-4 2 l5 6", "#ffe27a", 2.2)}${tube("M86 44 l-4 6 l4 2 l-4 6", "#ffe27a", 2.2)}</g>
+        ${core(64, 96, GMH, 2.2)}</g>
+      <g class="al"><circle cx="30" cy="24" r="10" fill="#0a1a2a" stroke="#ff5a4a" stroke-width="2.6"/>${tube("M24 24 H36 M30 18 V30", "#ff5a4a", 2.4)}</g>
+      <g class="ar"><circle cx="90" cy="24" r="10" fill="#0a1a2a" stroke="${GQ}" stroke-width="2.6"/>${tube("M84 24 H96", GQ, 2.4)}</g>${sparks(GQ)}`,
+    proj: `<circle r="12" fill="#ffe27a" opacity="0.25"/><circle r="9" fill="#0a1a2a" stroke="#ff5a4a" stroke-width="2.4"/><path d="M-5 0 H5 M0 -5 V5" stroke="#ff5a4a" stroke-width="2.4"/>`,
+    projR: `<circle r="12" fill="${GQ}" opacity="0.25"/><circle r="9" fill="#0a1a2a" stroke="${GQ}" stroke-width="2.4"/><path d="M-5 0 H5" stroke="${GQ}" stroke-width="2.4"/>`, throw: { l: [30, 24], r: [90, 24] },
+  },
   boscsubmari: {
     svg: `${runeBase(GMH)}<g class="b"><path d="M16 106 Q60 92 104 106 Z" fill="#2a2a18" stroke="#6a5020" stroke-width="2"/>
       <g class="sway s0">${pmKelp(30, 86, "#b08a3a", "#e0c070", 0.2)}</g><g class="sway s1">${pmKelp(50, 98, "#c89a40", "#f0d080", 0)}</g><g class="sway s2">${pmKelp(72, 78, "#a8823a", "#e0c070", 0.4)}</g>
@@ -491,3 +506,10 @@ const TD_ROLL_ART = {
   }
   TD_ROLL_ART.tuna = neo(TD_ROLL_ART.tuna, TD_GLOW.fau); // (l'atac del Banc de tonyines: el mateix banc i la tonyina gran que la criatura)
 }
+// Clínica de l'escull (MH, evolució de l'Estació de neteja): la mateixa roca, la gamba i el peix, amb una cúpula de
+// bombolles (.dome) que brilla i una creu d'aigua; les bombolles pugen per dins (.bub)
+TD_ART.clinica = { svg: TD_ART.corredor.svg.split(TD_RARITIES.llegendari.color).join(GMH)
+  .replace('<g class="b">', `<g class="b"><path class="dome" d="M10 106 C8 50 32 18 60 18 C88 18 112 50 110 106" fill="#7ff0ff" fill-opacity="0.08" stroke="#9ff4ff" stroke-width="2" stroke-opacity="0.6"/>
+    <path d="M24 60 C30 40 42 30 54 26" stroke="#fff" stroke-width="2.4" fill="none" opacity="0.5" stroke-linecap="round"/>
+    ${[[30, 90, 0], [92, 84, 0.7], [60, 92, 1.4], [44, 80, 2.1], [78, 96, 2.8]].map(([x, y, d]) => `<circle class="bub" cx="${x}" cy="${y}" r="2.6" fill="none" stroke="#bff8ff" stroke-width="1.2" style="animation-delay:-${d}s"/>`).join("")}
+    <g transform="translate(96 30)"><circle r="9" fill="#0a2a3a" stroke="#9ff4ff" stroke-width="2"/><path d="M-5 0 H5 M0 -5 V5" stroke="#7fffc0" stroke-width="3" stroke-linecap="round"/></g>`) };

@@ -46,7 +46,7 @@ const TD_SPECIAL_FX = {
   netejatotal: (t, s, target, ab, tx, ty) => { { // l'Estació de neteja: totes les del seu abast, a tope alhora
     const home = tdb.world.slots[t.slot];
     for (const o of Object.values(tdb.towers)) { if (o === t || TD_CLEAN_NO.includes(TD_DEFENDERS[o.id].role) || Math.hypot(...tdbTPos(o).map((v, k) => v - home[k])) > t.stats.range) continue;
-      o.cleanAt = tdb.time; o.cleanUntil = Math.max(o.cleanUntil || 0, tdb.time + s.dur * Math.min(1.5, ab)); o.cleanBy = t; const [ox, oy] = tdbS(...tdbTPos(o)); tdbBurst("spawn", ox, oy - 30, 30, "#7ff0ff"); }
+      o.cleanAt = tdb.time; o.cleanUntil = Math.max(o.cleanUntil || 0, tdb.time + s.dur * Math.min(1.5, ab)); o.cleanBy = t; tdbCure(t, o); const [ox, oy] = tdbS(...tdbTPos(o)); tdbBurst("spawn", ox, oy - 30, 30, "#7ff0ff"); }
     const [hx, hy] = tdbS(...home); tdbBurst("tide", hx, hy, 60, "#7ff0ff"); tdbNumber(hx, hy - 90, "🫧 neteja total!", "#9ff4ff", true); return; } },
   raigroig: (t, s, target, ab, tx, ty) => { { // el Peix drac negre: el raig roig llarg travessa totes les de la línia (fins a l'abast)
     if (!target) return;

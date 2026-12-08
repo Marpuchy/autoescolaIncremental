@@ -245,6 +245,13 @@ Object.assign(TD_AXO_WEAR, {
       ${[[30, 34], [160, 30], [96, 10]].map(([x, y], i) => `<circle class="fum f${i}" cx="${x}" cy="${y}" r="5" fill="#8a7aa0" opacity="0.4"/>`).join("")}</g>` },
   // la llanterna del rap: una canya fosca que l'ajolot sosté amb la pota de davant esquerra (alçada) i, a la punta,
   // l'esquer del rap, una bombeta que brilla i fa pampallugues
+  // l'antena de l'ermità (món 4): una antena de router rovellada clavada al cap, amb el llum de dalt que parpelleja i un
+  // cranc ermità menut (amb el seu routeret per closca) enfilat a mitja altura
+  antena: { front: `<g class="antena" transform="translate(122 30) scale(1.45) translate(-122 -30)"><path d="M122 30 L134 -8" stroke="#5a5048" stroke-width="3.6" stroke-linecap="round"/><path d="M122.6 30 L134.4 -6" stroke="#aab3c0" stroke-width="1.2" stroke-linecap="round"/>
+      <ellipse cx="121" cy="31" rx="7" ry="3" fill="#3a3028" stroke="#2a2018" stroke-width="1"/>${[[126, 18], [130, 6]].map(([x, y]) => `<path d="M${x - 4} ${y + 1} h8" stroke="#8a5a2a" stroke-width="1.6" stroke-linecap="round"/>`).join("")}
+      <circle class="tw tw0" cx="134.5" cy="-9" r="3" fill="#7fff9a"/><circle cx="134.5" cy="-9" r="7" fill="#7fff9a" opacity="0.2"/>
+      <g transform="translate(131 14)"><rect x="-1" y="-6" width="11" height="8" rx="2" fill="#2a3240" stroke="#7fd1ff" stroke-width="1"/><circle cx="3" cy="-2" r="1" fill="#7fff9a"/><circle cx="7" cy="-2" r="1" fill="#7fd1ff"/>
+        <path d="M-1 0 C-5 1 -6 -2 -4 -4 M0 2 l-3 4 M4 2 l-1 4 M8 2 l1 4" stroke="#e8705a" stroke-width="1.4" fill="none" stroke-linecap="round"/><circle cx="-4" cy="-4" r="1" fill="#0a1220"/></g></g>` },
   llanterna: { hides: ["foot-l"], front: () => `<g class="llanterna"><path d="M40 120 Q30 86 22 56 Q16 36 2 26" stroke="#2a2030" stroke-width="4.4" fill="none" stroke-linecap="round"/>
       <path d="M39 114 Q30 86 23 60" stroke="#5a4a6a" stroke-width="1.4" fill="none" stroke-linecap="round"/>
       <path d="M2 26 Q-6 28 -6 38" stroke="#2a2030" stroke-width="1.6" fill="none" stroke-linecap="round"/>
@@ -343,6 +350,12 @@ Object.assign(TD_ARTIFACT_WEAR, {
           <path d="M102 39 Q92 52 102 62 Q108 66 106 72" stroke="#e0c0ff" stroke-width="2" fill="none" stroke-linecap="round"/></g></g></g>
       <ellipse cx="104" cy="126" rx="11" ry="7.5" fill="#4fa64d" transform="rotate(-12 104 126)"/>`, hides: ["hand-r"] },
 });
+// la closca de tortuga (món 4 de la granoteta): una closca neta a l'esquena, d'escuts verds i ambre, que sobreïx pels costats
+Object.assign(TD_ARTIFACT_WEAR, {
+  tortuga: { under: `<g class="closca-tortuga" transform="translate(72 98) scale(1.34) translate(-72 -100)"><path d="M18 122 C14 82 40 56 72 56 C104 56 130 82 126 122 Q72 132 18 122 Z" fill="#7a5a2a" stroke="#3a2810" stroke-width="2.4"/>
+      <path d="M22 118 Q72 128 122 118" fill="none" stroke="#e0b860" stroke-width="3"/>
+      ${[[72, 74], [46, 92], [98, 92], [72, 104], [32, 112], [112, 112]].map(([x, y]) => `<path d="M${x - 10} ${y} L${x - 5} ${y - 9} H${x + 5} L${x + 10} ${y} L${x + 5} ${y + 9} H${x - 5} Z" fill="#a8803a" stroke="#4a3418" stroke-width="1.4"/><path d="M${x - 4} ${y - 2} q4 -3 8 0" stroke="#d8c080" stroke-width="1" fill="none" opacity="0.7"/>`).join("")}</g>` },
+});
 // Pells de la granoteta: color original → nou (cos, potes, panxa, somriure)
 const TD_FROG_SKINS = { setes: { "#6cc96a": "#cf4a34", "#4fa64d": "#a3342a", "#d4f5b5": "#f6e6c8", "#2c5e2c": "#5a1a10" },
   molsa: { "#6cc96a": "#5a8a34", "#4fa64d": "#3f6a24", "#d4f5b5": "#cfe4a0", "#2c5e2c": "#1f3a12" }, // pell de molsa (món 5 del bosc)
@@ -370,7 +383,7 @@ function tdStudentSvg(equipped = [], attrs = "") {
   const paint = str => Object.entries(skin).reduce((t, [a, b]) => t.split(a).join(b), str);
   const skinId = equipped.find(id => TD_FROG_SKINS[id]) || "base"; // (la pell també canvia la diadema i el llibre)
   const front = paint(tdDruidBook(TD_STUDENT_FRONT, skinId));
-  return `<svg viewBox="-4 -12 152 160" class="td-student-svg druid" aria-label="Estudiant (granoteta)" overflow="visible" ${attrs}>${tdDruidBack(skinId)}${paint(TD_STUDENT_BACK)}
+  return `<svg viewBox="-4 -12 152 160" class="td-student-svg druid" aria-label="Estudiant (granoteta)" overflow="visible" ${attrs}>${w.map(x => x.under || "").join("")}${tdDruidBack(skinId)}${paint(TD_STUDENT_BACK)}
     ${w.map(x => x.back || "").join("")}${tdDruidHat(skinId)}${w.flatMap(x => x.hides || []).reduce((f, cls) => f.replace(new RegExp(`<ellipse class="${cls}"[^>]*/>`), ""), front)}${w.map(x => paint(x.front || "")).join("")}</svg>`;
 }
 const TD_STUDENT_SVG = tdStudentSvg();

@@ -43,6 +43,7 @@ const tdbFull = id => !tdb.demo && tdbPlaced(id) >= tdbLimit(id);
 function tdbPlace(slot, id) {
   const cost = TD_DEFENDERS[id].cost;
   if (tdb.towers[slot] || tdb.mana < cost || tdbFull(id)) return false;
+  if (tdbSandShut(slot)) return false; // (món 4: els buits d'arena, només amb la marea baixa)
   tdb.mana -= cost;
   const t = { uid: ++tdb.uid, slot, id, up: 0, cd: 0.3, shots: 0, stacks: 0, sleepT: 0, side: 0, spent: cost, burst: 0 };
   t.stats = tdStats(id, 0);
@@ -164,6 +165,7 @@ function tdbDualFill(a, b) {
 function tdbDamage(e, amount, src = null, big = false, tick = 0) { // tick: segons d'un dany continu
   if (e.hp <= 0) return;
   if (e.dark && !tdbSeesDark(src)) return; // (a fosques no hi arriba cap mal, ni de zona ni continu, si l'arma no ho diu: seesDark)
+  if (e.hideT > 0) { if (!tick && Math.random() < 0.3) { const [hx, hy] = tdbS(...tdbPos(e)); tdbNumber(hx, hy - e.size - 10, "🐚", "#cfe4ff"); } return; } // (el Cranc ermità, dins de la closca: no rep mal)
   if (e.def.flicker && !tick) { // la Interferència: després d'un colp, mig segon que no se li pot pegar (parpelleja)
     if (e.flickT > 0) return;
     e.flickT = e.def.flicker.dur; e.el?.classList.add("flick");
@@ -189,6 +191,7 @@ function tdbDamage(e, amount, src = null, big = false, tick = 0) { // tick: sego
   const k = el2 ? (tdElemMult(e.def, elem) + tdElemMult(e.def, el2)) / 2 : tdElemMult(e.def, elem);
   const color = el2 ? tdbDualFill(elem, el2) : TD_ELEMENTS[elem]?.color || "#fff";
   if (e.dark && src && typeof src === "object" && TD_DEFENDERS[src.id]?.darkBonus) amount *= TD_DEFENDERS[src.id].darkBonus; // (el Leviatan, a la foscor)
+  if (src && typeof src === "object" && (e.dark || e.shield > 0 || e.def.hermit)) amount *= 1 + tdArtBonus("hidden"); // (l'Antena de l'ermità: a les de closca, escut o a fosques)
   amount *= (1 + e.vuln) * (1 + (e.mark || 0) + (e.skyT > 0 ? e.sky : 0)) * k * (e.def.boss || e.def.giant ? 1 + tdArtBonus("bossDmg") : 1); // l'orbe abissal: més dany a caps i gegants
   if (src && typeof src === "object" && !tick && TD_DEFENDERS[src.id]) for (const b of Object.values(tdb.towers)) if (TD_DEFENDERS[b.id].bigdata) tdbData(b);
   if (src && typeof src === "object" && TD_DEFENDERS[src.id]) (tdb.dmg ||= {})[src.id] = (tdb.dmg[src.id] || 0) + Math.max(0, Math.min(amount, e.hp)); // per a l'estadística (el que de veritat lleva)

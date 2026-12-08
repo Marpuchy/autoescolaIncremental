@@ -70,6 +70,7 @@ function tdbUpdate(dt) {
   if (tdb.blackoutT > 0 && (tdb.blackoutT -= dt) <= 0) $("tdb-svg")?.classList.remove("blackout");
   tdbBubbles(dt);
   tdbDarkUpdate(dt);
+  tdbTideTick(dt); // (la marea del món 4)
   // coses que han de passar d'ací a un moment, en temps de joc (p. ej. els blocs de l'Stack Overflow quan arriben)
   if (tdb.later?.length) { const now = tdb.later.filter(l => l.at <= tdb.time); tdb.later = tdb.later.filter(l => l.at > tdb.time); now.forEach(l => l.fn()); }
   // pausa entre onades (als mons de 100 onades, la següent comença sola)
@@ -150,6 +151,7 @@ function tdbUpdate(dt) {
   if (tdb.rumors) tdb.rumors = tdb.rumors.filter(e => e.hp > 0);
   // criatures
   for (const t of Object.values(tdb.towers)) {
+    if (t.protectUntil > tdb.time) { t.sleepT = 0; t.lagT = 0; } // (protegida per la Clínica de l'escull)
     if (t.sleepT > 0) { t.sleepT -= dt; continue; }
     if (t.lock) { // xifrada pel Ransomware: no fa res fins que li baixes prou la vida (o mor)
       const L = tdb.enemies.find(o => o.uid === t.lock.uid && o.hp > 0);
@@ -199,7 +201,7 @@ function tdbUpdate(dt) {
     if (TD_DEFENDERS[t.id].catch) tdbTryCatch(t, dt); // (el Cranc try/catch i el Cranc reial)
     if (TD_DEFENDERS[t.id].role === "observatory") tdbObserve(t);
     if (TD_DEFENDERS[t.id].role === "crowd") t.svg?.style.setProperty("--crowd", Math.min(1, tdb.enemies.length / 25).toFixed(2));
-    t.cd -= dt * (t.lagT > 0 ? t.lagMult : 1) * (t.cleanUntil > tdb.time ? 1 + TD_DEFENDERS[t.cleanBy?.id]?.clean.rate * Math.min(1.5, t.cleanBy.stats.ability) : 1); if (t.lagT > 0) t.lagT -= dt; // (el «lag» del Router caigut; la neteja, més de pressa)
+    t.cd -= dt * tdbTideMult(t) * (t.lagT > 0 ? t.lagMult : 1) * (t.cleanUntil > tdb.time ? 1 + TD_DEFENDERS[t.cleanBy?.id]?.clean.rate * Math.min(1.5, t.cleanBy.stats.ability) : 1); if (t.lagT > 0) t.lagT -= dt; // (el «lag» del Router caigut; la neteja, més de pressa)
     if (t.cd <= 0 && tdbFire(t)) t.cd = 1 / t.stats.rate;
     else if (t.cd < 0) t.cd = 0;
   }
@@ -298,6 +300,8 @@ function tdbSpeedMult(e) {
   if (e.boostT > 0) k *= tdEnemy("bombona").blast.mult; // l'esclat de la Bombona
   if (e.gripUntil > tdb.time) k *= e.gripSlow; // la pinça del ROV
   if (d.darkRush && e.dark) k *= d.darkRush; // el Senyal fantasma, a les fosques
+  if (e.hideT > 0) k *= d.hermit.slow; // el Cranc ermità, dins de la closca
+  if (tdb.slicks?.length && !d.slick) { for (const sl of tdb.slicks) if (sl.P === tdbP(e) && Math.abs(e.dist - sl.d) < sl.len / 2) { k *= sl.mult; break; } } // el petroli del Vessament
   if (tdb.rumors?.length && !d.rumor) { // el Rumor (l'escarabat piloter): les del voltant van més de pressa
     const [x, y] = tdbPos(e);
     for (const r of tdb.rumors) if (r.hp > 0 && !r.convertT && tdbDistTo(r, x, y) <= r.def.rumor.radius) { k *= r.def.rumor.mult; break; }
@@ -345,6 +349,22 @@ function tdbEnemyAbility(e, dt) {
       if (t) { t.sleepT = Math.max(t.sleepT, d.net.dur); t.netT = d.net.dur; t.el.classList.add("netted"); setTimeout(() => t.el?.classList.remove("netted"), d.net.dur * 1000); } }
   }
   if (e.boostT > 0) e.boostT -= dt;
+  if (d.hermit) { // el Cranc ermità (i l'Ermità del Silenci): cada poc es fica a la closca
+    if (e.hideT > 0) { if ((e.hideT -= dt) <= 0) e.el?.classList.remove("hide"); }
+    else if ((e.hermT = (e.hermT || 0) + dt) >= d.hermit.every) { e.hermT = 0; e.hideT = d.hermit.dur; e.el?.classList.add("hide"); }
+  }
+  if (d.stain) { // la Taca de quitrà: taca les criatures per on passa (disparen més a poc a poc, com amb el «lag»)
+    for (const [t] of near(d.stain.radius)) if (tdb.time - (t.stainAt || -99) >= d.stain.cd && !(t.protectUntil > tdb.time)) {
+      t.stainAt = tdb.time; t.lagT = d.stain.dur; t.lagMult = d.stain.mult; t.el?.classList.add("stained"); setTimeout(() => t.el?.classList.remove("stained"), d.stain.dur * 1000);
+      const [sx, sy] = tdbS(...tdb.world.slots[t.slot]); tdbNumber(sx, sy - 70, "🛢️ tacada", "#3a3a3a"); }
+  }
+  if (d.tideFlip) { // el Mareògraf trencat: gira la marea
+    if ((e.tfT = (e.tfT || 0) + dt) >= d.tideFlip.every) { e.tfT = 0; tdb.tideFlip = !tdb.tideFlip; }
+  }
+  if (d.slick) { // el Vessament: va deixant petroli al camí
+    if ((e.skT = (e.skT || 0) + dt) >= d.slick.every) { e.skT = 0; (tdb.slicks ||= []).push({ P: tdbP(e), d: e.dist, len: d.slick.len, mult: d.slick.mult, until: tdb.time + d.slick.dur }); tdbSlicksDraw(); }
+  }
+  if (d.tideHeal && tdb.tideHigh) e.hp = Math.min(e.maxHp, e.hp + e.maxHp * d.tideHeal.pct * dt); // la Tortuga d'escombraries, amb la marea alta
   if (d.lag) { // el Router caigut: «lag», les criatures de prop disparen a la meitat de ritme
     e.lagE = (e.lagE || 0) + dt;
     if (e.lagE >= d.lag.every) { e.lagE = 0; const [sx, sy] = tdbS(...tdbPos(e)); tdbFx("ring", sx, sy - e.size * 0.3, "#7fd1ff", d.lag.radius);
@@ -647,7 +667,7 @@ function tdbRender() {
     }
     if (TD_ART[t.id]?.pose) tdbDracAnim(t);
     if (t.cls) tdbCleanerDraw(t);
-    t.svg?.classList.toggle("tdb-clean-on", t.cleanUntil > tdb.time); // (a tope per l'Estació de neteja)
+    t.svg?.classList.toggle("tdb-clean-on", t.cleanUntil > tdb.time); t.el?.classList.toggle("protected", t.protectUntil > tdb.time); // (a tope per l'Estació de neteja)
     if (t.cleanUntil > tdb.time && performance.now() - (t.cleanFxAt || 0) > 700) { t.cleanFxAt = performance.now(); // (i una bombolleta de tant en tant)
       const [bx, by] = tdbS(...tdbTPos(t)), g = el("circle", { class: "tdb-cleanbub", cx: (bx + (Math.random() - 0.5) * 36).toFixed(0), cy: (by + 14).toFixed(0), r: (2 + Math.random() * 2).toFixed(1) }, $("tdb-fx"));
       setTimeout(() => g.remove(), 1400); } // (ix de davall de la criatura i puja)
@@ -720,6 +740,7 @@ function tdbPickInfo() {
     <button data-place="${id}" ${can ? "" : "disabled"}>${full ? `Màxim al mapa (${tdbLimit(id)})` : can ? `✨ Invocar · 🔮 ${d.cost}` : `🔮 Et falten ${Math.ceil(d.cost - tdb.mana)}`}</button></div>`;
 }
 function tdbOpenPicker(slot) {
+  if (tdbSandShut(slot)) { const [sx, sy] = tdbS(...tdb.world.slots[slot]); tdbNumber(sx, sy - 40, "🌊 Sota l'aigua: espera la marea baixa", "#9fe4ff", true); return; }
   tdbCloseBottom();
   tdb.pickSlot = slot; tdb.pickAt = performance.now(); // (el full no s'amaga just després d'obrir-lo)
   document.querySelector(`#tdb-slots [data-slot="${slot}"]`)?.classList.add("picking");
