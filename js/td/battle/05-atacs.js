@@ -60,11 +60,11 @@ function tdbFire0(t) {
   const d = TD_DEFENDERS[t.id], ab = t.stats.ability;
   const n = d.role === "multi" ? d.targets + (ab > 1 ? 1 : 0) : d.role === "swarm" ? 2 : 1;
   const targets = tdbTargets(t, n, d.role === "smart" ? "smart" : d.role === "mark" || d.role === "sky" ? "strong" : "first");
-  if (!targets.length) return false;
+  // (la Central geotèrmica: l'ona de calor és de zona; també ix si n'hi ha a fosques dins de l'abast)
+  if (!targets.length && !(d.geo && tdb.enemies.some(e => e.hp > 0 && tdbSeeable(e) && tdbDistTo(e, ...tdbTPos(t)) <= t.stats.range))) return false;
   if (d.role === "observatory") { tdbObsPulse(t); return true; } // (rework 07/12: ja no llança discs, fa polsos)
   if (d.role === "dragon") { tdbDragonShot(t); return true; }
   if (d.role === "ring") { tdbRingPulse(t); return true; }
-  if (d.role === "geo") { tdbGeoBlast(t); return true; } // (la Central geotèrmica: una erupcioneta)
   if (d.role === "hydra") { tdbHydraShot(t); return true; } // (la Hidra: tres caps, tres raigs que travessen) // (l'Anell de corrent: un pols de camp, + o −)
   if (d.sigma && t.rampOn != null) { // el Sumatori no solta la que ja està sumant mentre la tinga a l'abast
     const keep = tdbTargets(t, 99).find(e => e.uid === t.rampOn);
@@ -188,6 +188,13 @@ function tdbFire0(t) {
     tdbTunRoll(t, { roll: { len: T.len, speed: T.speed, push: 0, stun: 0, mult: 1, r: 70 } }, x, y, false, { html: TD_ROLL_ART.tuna, cls: "tdb-tuna", label: null });
     if (T.frenzy && (t.shots || 0) % T.frenzy === 0) { // frenesí: darrere, una segona passada
       (tdb.later ||= []).push({ at: tdb.time + 0.35, fn: () => tdbTunRoll(t, { roll: { len: T.len, speed: T.speed * 1.15, push: 0, stun: 0, mult: 1, r: 70 } }, x, y, false, { html: TD_ROLL_ART.tuna, cls: "tdb-tuna frenzy", label: "🐟 frenesí!", color: "#ff8a7a" }) }); }
+    return true;
+  }
+  if (d.role === "tidal" && d.geo) { // la Central geotèrmica: ona de calor, +40 % per fumarola de prop (s'acumula), maná
+    t.shots = (t.shots || 0) + 1; tdb.mana += d.tidal.mana;
+    if (d.special && t.shots % d.special.every === 0) tdbSpecial(t, null);
+    const n = tdbGeoVents(t); t.svg?.classList.toggle("tide", n > 0);
+    tdbWind(t, 1 + d.geo.vent * n);
     return true;
   }
   if (d.role === "tidal") { // la Turbina: amb corrent a l'abast, més forta; cada volta, maná
@@ -790,24 +797,24 @@ function tdbDragonShot(t) {
   tdbRedBeam(sx, sy, tx, ty, false);
   tdbDamage(e, t.stats.dmg * tdbAuraMult(t), t);
 }
-// la Central geotèrmica (MH, món 5): cada descàrrega, una erupcioneta al seu voltant que crema totes les de l'abast
-// i il·lumina (tdbFlashAt); amb una fumarola a prop (geo.ventR), ×geo.vent. La gran (special, des de TD_SPECIAL_FX.erupcio):
-// més lluny, més mal i les para.
-function tdbGeoBlast(t, big = false) {
-  const D = TD_DEFENDERS[t.id], G = D.geo, S = D.special;
-  if (!big) { t.shots = (t.shots || 0) + 1; if (S && t.shots % S.every === 0) { tdbSpecial(t, null); return; } }
-  const [x, y] = tdbTPos(t), V = typeof tdbVentsOf === "function" && tdbVentsOf(), hot = !!V && V.at.some(([vx, vy]) => Math.hypot(vx - x, vy - y) <= G.ventR);
-  const R = t.stats.range * (big ? S.grow : 1), dmg = t.stats.dmg * tdbAuraMult(t) * (big ? S.mult : 1) * (hot ? G.vent : 1);
-  tdbFlashAt(x, y, G.light * (big ? 1.4 : 1), big ? 1.6 : 1);
-  const [sx, sy] = tdbS(x, y), g = el("g", { class: `tdb-geo${big ? " big" : ""}`, transform: `translate(${sx.toFixed(0)} ${sy.toFixed(0)})` }, $("tdb-fx")), dur = big ? 0.8 : 0.55;
-  g.innerHTML = `<animate attributeName="opacity" values="1;1;0" keyTimes="0;0.55;1" dur="${dur + 0.2}s" fill="freeze"/><circle r="${R.toFixed(0)}" fill="#ff7a2a" opacity="0.08"/>
-    <circle r="20" fill="none" stroke="#ff8a3a" stroke-width="${big ? 18 : 12}" opacity="0.35"><animate attributeName="r" from="24" to="${R.toFixed(0)}" dur="${dur}s" fill="freeze"/></circle>
-    <circle r="20" fill="none" stroke="#ffe0a0" stroke-width="${big ? 4 : 2.4}"><animate attributeName="r" from="24" to="${R.toFixed(0)}" dur="${dur}s" fill="freeze"/></circle>
-    ${Array.from({ length: big ? 10 : 6 }, (_, i) => { const a = i / (big ? 10 : 6) * Math.PI * 2; return `<circle r="${big ? 6 : 4}" fill="#ffb347"><animate attributeName="cx" from="0" to="${(Math.cos(a) * R * 0.7).toFixed(0)}" dur="${dur}s" fill="freeze"/><animate attributeName="cy" from="-20" to="${(Math.sin(a) * R * 0.7 - 30).toFixed(0)}" dur="${dur}s" fill="freeze"/></circle>`; }).join("")}`;
+// la Central geotèrmica (MH, món 5, evolució de la Turbina): com la Turbina (rol tidal, tdbWind), però l'ona és de calor
+// i naix a la seua fumarola (tdbGeoVentPlace, 06-rols); +geo.vent per fumarola del mapa a prop (tdbGeoVents, s'acumula).
+// quantes fumaroles del mapa (món 5) té la Central a prop (geo.ventR): cada una, +geo.vent de mal a les ones
+function tdbGeoVents(t) { const V = typeof tdbVentsOf === "function" && tdbVentsOf(), [x, y] = tdbTPos(t); return V ? V.at.filter(([vx, vy]) => Math.hypot(vx - x, vy - y) <= TD_DEFENDERS[t.id].geo.ventR).length : 0; }
+// l'erupció de la fumarola pròpia de la Central (especial): crema les del voltant, les para i il·lumina
+function tdbGeoErupt(t) {
+  const D = TD_DEFENDERS[t.id], G = D.geo, S = D.special, V = t.gvent; if (!V) return;
+  const R = G.blastR, dmg = t.stats.dmg * tdbAuraMult(t) * S.mult * (1 + G.vent * tdbGeoVents(t));
+  tdbFlashAt(V.x, V.y, G.light * 1.4, 1.6);
+  const [sx, sy] = tdbS(V.x, V.y), g = el("g", { class: "tdb-geo big", transform: `translate(${sx.toFixed(0)} ${sy.toFixed(0)})` }, $("tdb-fx")), dur = 0.8;
+  g.innerHTML = `<animate attributeName="opacity" values="1;1;0" keyTimes="0;0.55;1" dur="${dur + 0.2}s" fill="freeze"/><circle r="${R}" fill="#ff7a2a" opacity="0.08"/>
+    <circle r="20" fill="none" stroke="#ff8a3a" stroke-width="18" opacity="0.35"><animate attributeName="r" from="24" to="${R}" dur="${dur}s" fill="freeze"/></circle>
+    <circle r="20" fill="none" stroke="#ffe0a0" stroke-width="4"><animate attributeName="r" from="24" to="${R}" dur="${dur}s" fill="freeze"/></circle>
+    ${Array.from({ length: 10 }, (_, i) => { const a = i / 10 * Math.PI * 2; return `<circle r="6" fill="#ffb347"><animate attributeName="cx" from="0" to="${(Math.cos(a) * R * 0.7).toFixed(0)}" dur="${dur}s" fill="freeze"/><animate attributeName="cy" from="-20" to="${(Math.sin(a) * R * 0.7 - 30).toFixed(0)}" dur="${dur}s" fill="freeze"/></circle>`; }).join("")}`;
   setTimeout(() => g.remove(), dur * 1000 + 300);
-  if (t.svg) tdbRestart(t.svg, "zap");
-  for (const e of tdb.enemies) if (e.hp > 0 && tdbSeeable(e) && tdbDistTo(e, x, y) <= R) { tdbDamage(e, dmg, t, big); if (big && !e.def.boss) e.stunT = Math.max(e.stunT || 0, S.stun); }
-  if (big) tdbNumber(sx, sy - 70, "🌋 erupció!", "#ffb347", true); else if (hot && Math.random() < 0.2) tdbNumber(sx, sy - 60, "🔥 ×1,5", "#ffb347");
+  V.el?.classList.remove("erupt"); void V.el?.getBoundingClientRect(); V.el?.classList.add("erupt"); setTimeout(() => V.el?.classList.remove("erupt"), 1600);
+  for (const e of tdb.enemies) if (e.hp > 0 && tdbSeeable(e) && tdbDistTo(e, V.x, V.y) <= R) { tdbDamage(e, dmg, t, true); if (!e.def.boss) e.stunT = Math.max(e.stunT || 0, S.stun); }
+  tdbNumber(sx, sy - 70, "🌋 erupció!", "#ffb347", true);
 }
 // la Hidra de les xemeneies (MH, món 5): tres caps; cada un apunta a una distracció diferent (primer, les de fosques) i el
 // raig travessa totes les de la línia. Amb les fumaroles en erupció, cada cap dispara dues vegades. Cada special.every, el
@@ -816,7 +823,7 @@ function tdbHydraBeam(t, h, e, mult, width) {
   const d = TD_DEFENDERS[t.id], [x0, y0] = tdbThrowFrom(t, "c", `.lure${h}`), [ex, ey] = tdbPos(e), L = Math.hypot(ex - x0, ey - y0) || 1, ux = (ex - x0) / L, uy = (ey - y0) / L, R = t.stats.range * 1.1;
   for (const o of tdb.enemies) { if (o.hp <= 0 || !tdbSeeable(o)) continue; const [px, py] = tdbPos(o), along = (px - x0) * ux + (py - y0) * uy;
     if (along > 0 && along < R && Math.abs((px - x0) * uy - (py - y0) * ux) <= width + o.size * 0.3) tdbDamage(o, t.stats.dmg * mult * tdbAuraMult(t) * (o.dark ? d.darkBonus || 1 : 1), t, mult > 1); }
-  const [sx, sy] = tdbS(x0, y0), [fx, fy] = tdbS(x0 + ux * R, y0 + uy * R); tdbRedBeam(sx, sy, fx, fy, mult > 1);
+  const [sx, sy] = tdbS(x0, y0), [fx, fy] = tdbS(x0 + ux * R, y0 + uy * R); tdbRedBeam(sx, sy, fx, fy, mult > 1, mult > 1); // (el triple, de color de foc)
   // el cap s'hi gira (fins a ±40° del seu repòs; els caps 0 i 1 miren a l'esquerra, el 2 a la dreta)
   const ang = Math.atan2(fy - sy, fx - sx) * 180 / Math.PI, rest = h === 2 ? 0 : 180, dlt = ((ang - rest + 540) % 360) - 180;
   t.svg?.querySelector(`.aim${h}`)?.style.setProperty("--aim", `${Math.max(-40, Math.min(40, dlt)).toFixed(0)}deg`);
@@ -829,8 +836,8 @@ function tdbHydraShot(t, again = false) {
   if (t.svg) tdbRestart(t.svg, "snap");
   if (!again && typeof tdbVentOn === "function" && tdbVentOn()) setTimeout(() => { if (tdb && t.svg?.isConnected) tdbHydraShot(t, true); }, 220); // (en erupció, doble)
 }
-function tdbRedBeam(sx, sy, tx, ty, big) {
-  const g = el("g", { class: `tdb-redbeam${big ? " big" : ""}` }, $("tdb-fx"));
+function tdbRedBeam(sx, sy, tx, ty, big, fire = false) {
+  const g = el("g", { class: `tdb-redbeam${big ? " big" : ""}${fire ? " fire" : ""}` }, $("tdb-fx"));
   g.innerHTML = `<line x1="${sx.toFixed(0)}" y1="${sy.toFixed(0)}" x2="${tx.toFixed(0)}" y2="${ty.toFixed(0)}" class="rb-glow"/><line x1="${sx.toFixed(0)}" y1="${sy.toFixed(0)}" x2="${tx.toFixed(0)}" y2="${ty.toFixed(0)}" class="rb-core"/><circle cx="${tx.toFixed(0)}" cy="${ty.toFixed(0)}" r="${big ? 14 : 8}" class="rb-hit"/>`;
   setTimeout(() => g.remove(), big ? 500 : 320);
 }

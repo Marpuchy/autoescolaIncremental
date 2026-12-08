@@ -26,8 +26,10 @@ const TD_DEMO_SCENES = {
   observatori: { view: [380, 150, 780, 540], path: TD_DEMO_ROAD, slots: [[640, 330]], spawn: [["notificacio", "notificacio", "procrastinacio", "notificacio"], 2.6], gap: 0.5, dark: [[0.1, 0.9]] },
   tonyines:    { view: [380, 150, 780, 540], path: TD_DEMO_ROAD, slots: [[640, 320]], spawn: [["notificacio", "notificacio", "notificacio", "notificacio", "procrastinacio"], 2.6], gap: 0.3 },
   anell:       { view: [380, 150, 780, 540], path: TD_DEMO_ROAD, slots: [[640, 330], [500, 330]], allies: ["coralgit"], spawn: [["notificacio", "notificacio", "notificacio", "notificacio", "procrastinacio"], 2.6], gap: 0.3, dark: [[0.1, 0.9]] },
-  geotermica:  { view: [380, 150, 780, 540], path: TD_DEMO_ROAD, slots: [[640, 330], [500, 330]], allies: ["coralgit"], spawn: [["notificacio", "notificacio", "notificacio", "notificacio", "procrastinacio"], 2.6], gap: 0.3, dark: [[0.1, 0.9]] },
-  hidra:       { view: [400, 130, 760, 540], path: [[1260, 470], [-160, 470]], slots: [[640, 330]], spawn: [["notificacio", "notificacio", "procrastinacio", "notificacio", "notificacio"], 2.2], gap: 0.3, dark: [[0.1, 0.9]] },
+  geotermica:  { view: [380, 150, 780, 540], path: TD_DEMO_ROAD, slots: [[640, 330], [500, 330]], allies: ["coralgit"], spawn: [["notificacio", "notificacio", "notificacio", "notificacio", "procrastinacio"], 2.6], gap: 0.3,
+                 vents: { at: [[470, 230], [810, 230], [900, 300]], every: 6, on: 2, r: 200 } }, // (08/12: amb fumaroles, perquè es veja que el mal s'acumula)
+  hidra:       { view: [400, 130, 760, 540], path: [[1260, 470], [-160, 470]], slots: [[640, 330]], spawn: [["notificacio", "notificacio", "procrastinacio", "notificacio", "notificacio"], 2.2], gap: 0.3, dark: [[0.1, 0.9]],
+                 vents: { at: [[500, 600], [800, 600]], every: 6, on: 2, r: 220 } }, // (amb fumaroles: en erupció, dispara doble)
   clinica:     { view: [400, 120, 720, 500], path: [[1260, 470], [-160, 470]], slots: [[720, 330], [540, 330]], allies: ["bancpeixos"], spawn: [["notificacio", "notificacio", "procrastinacio", "notificacio"], 2.4], gap: 0.45 },
   boscsubmari: { view: [380, 150, 780, 540], path: TD_DEMO_ROAD, slots: [[640, 320]], spawn: [["notificacio", "notificacio", "notificacio", "procrastinacio"], 2.8], gap: 0.4 },
   fib:       { view: [420, 150, 720, 500], path: TD_DEMO_ROAD, slots: [[640, 320]], spawn: [["notificacio", "notificacio", "procrastinacio", "notificacio"], 2.4], gap: 0.4 },
@@ -121,7 +123,7 @@ function tdDemoBoot() {
   td.owned = Object.fromEntries(ids.map(id => [id, { copies: 1, level: 1, stars: 1 }]));
   td.team = ids.slice();
   // el món de la demostració: el cristall i l'estudiant queden fora de la vista
-  const world = { id: 999, mode: tdRoom, name: "Demostració", path: scene.path, slots: scene.slots, crystal: [-300, 470], student: [-420, 900], waves: [[]], ...(scene.currents ? { currents: scene.currents } : {}), ...(scene.currents || d.mode === "abi" || d.mode === "abf" || typeof TD_DEMO_PHASE === "number" ? { abyss: true } : {}) }; // les de l'Abisme, al fons del mar
+  const world = { id: 999, mode: tdRoom, name: "Demostració", path: scene.path, slots: scene.slots, crystal: [-300, 470], student: [-420, 900], waves: [[]], ...(scene.currents ? { currents: scene.currents } : {}), ...(scene.vents ? { vents: scene.vents } : {}), ...(scene.currents || d.mode === "abi" || d.mode === "abf" || typeof TD_DEMO_PHASE === "number" ? { abyss: true } : {}) }; // les de l'Abisme, al fons del mar
   // les que tenen a veure amb la llum (fan llum, veuen a fosques o hi pegen): la demostració és a fosques. Les d'ombra que
   // no hi veuen, no (08/12: a fosques no podien pegar a res i la demostració no ensenyava l'arma)
   if (d.light || d.seesDark || d.hitsDark || d.secchi || d.obs || (d.abyss && d.el2 === "llum")) world.demoDark = scene.dark || [[0.15, 0.55]];

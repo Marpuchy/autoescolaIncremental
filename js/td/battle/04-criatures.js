@@ -403,8 +403,9 @@ function tdbOnKill(e, src) {
 function tdbWind(t, mult) {
   const T = TD_DEFENDERS[t.id].tidal, best = tdbWindSpot(t);
   if (!best) return;
-  const g = el("g", { class: "tdb-front wind" }, $("tdb-lines"));
-  g.innerHTML = `<g class="tdb-front-in"><ellipse rx="22" ry="44" fill="#bff4ff" opacity="0.14"/>${[-30, -10, 10, 30].map((y, i) => `<path class="tdb-gust" style="animation-delay:${-i * 0.15}s" d="M14 ${y} C2 ${y - 10} -10 ${y - 4} -12 ${y + 4} C-13 ${y + 10} -4 ${y + 12} 0 ${y + 6}" fill="none" stroke="#dff6ff" stroke-width="4" stroke-linecap="round"/>`).join("")}</g>`;
+  const heat = TD_DEFENDERS[t.id].heat, g = el("g", { class: `tdb-front wind${heat ? " heat" : ""}` }, $("tdb-lines"));
+  if (heat) g.innerHTML = `<g class="tdb-front-in"><ellipse rx="24" ry="46" fill="#ff7a2a" opacity="0.16"/><ellipse rx="12" ry="36" fill="#ffd27a" opacity="0.12"/>${[-30, -10, 10, 30].map((y, i) => `<path class="tdb-gust" style="animation-delay:${-i * 0.15}s" d="M10 ${y - 12} C2 ${y - 6} 14 ${y} 6 ${y + 6} C-2 ${y + 12} 10 ${y + 16} 4 ${y + 20}" fill="none" stroke="${i % 2 ? "#ffb347" : "#ff7a2a"}" stroke-width="3.6" stroke-linecap="round"/>`).join("")}</g>`;
+  else g.innerHTML = `<g class="tdb-front-in"><ellipse rx="22" ry="44" fill="#bff4ff" opacity="0.14"/>${[-30, -10, 10, 30].map((y, i) => `<path class="tdb-gust" style="animation-delay:${-i * 0.15}s" d="M14 ${y} C2 ${y - 10} -10 ${y - 4} -12 ${y + 4} C-13 ${y + 10} -4 ${y + 12} 0 ${y + 6}" fill="none" stroke="#dff6ff" stroke-width="4" stroke-linecap="round"/>`).join("")}</g>`;
   (tdb.fronts ||= []).push({ t, P: best.P, d: best.d, end: Math.max(0, best.d - T.len), speed: T.speed, dps: t.stats.dmg * T.dps * mult, el: g, wind: true });
 }
 // Turbina mareomotriu: hi ha cap tram amb corrent dins de l'abast?

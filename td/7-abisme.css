@@ -755,6 +755,10 @@ body.tdb-away .tdb-zone.kelpnet .kp { animation-play-state: paused; }
 .tdb-redbeam.big .rb-glow { stroke-width: 26; }
 .tdb-redbeam.big .rb-core { stroke-width: 5; }
 .tdb-redbeam .rb-hit { fill: #ffffff; opacity: 0.45; }
+/* (08/12) el raig triple de la Hidra: de color de foc */
+.tdb-redbeam.fire .rb-glow { stroke: #ff6a1a; opacity: 0.45; }
+.tdb-redbeam.fire .rb-core { stroke: #ffd27a; }
+.tdb-redbeam.fire .rb-hit { fill: #ff8a3a; }
 @keyframes rb-fade { to { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .tdc-taurobalena .lure, .tdc-taurobalena .barbel, .tdc-taurobalena.snap .jaw { animation: none; } }
 /* (08/12) Estació de neteja (id corredor): els tentacles de l'anemone, les antenes de la gamba, el peix que ix a netejar */
@@ -886,3 +890,21 @@ body.tdb-away .tdb-zone.kelpnet .kp { animation-play-state: paused; }
 .tdc-hidra.snap .hd { animation: hy-snap 0.3s ease-out; }
 @keyframes hy-snap { 40% { transform: scale(1.08); } }
 @media (prefers-reduced-motion: reduce) { .tdc-geotermica .rotor, .tdc-geotermica .lavacore, .tdc-hidra .hd, .tdc-hidra .veta, .tdc-hidra .ph, .tdc-hidra .tail, .tdc-hidra .wing, .tdc-hidra .pof { animation: none; } }
+/* (08/12) Central geotèrmica: la seua fumarola al costat del camí, el cable elèctric (el corrent groc hi corre), l'ona de calor */
+.tdb-geovent { pointer-events: none; }
+.tdb-geovent .gv-cable { fill: none; stroke: #14161c; stroke-width: 4.4; stroke-linecap: round; }
+.tdb-geovent .gv-cable.thin { stroke-width: 2.6; opacity: 0.8; }
+.tdb-geovent .gv-current { fill: none; stroke: #ffe27a; stroke-width: 1.8; stroke-dasharray: 5 13; stroke-linecap: round; animation: gv-flow 0.8s linear infinite; }
+@keyframes gv-flow { to { stroke-dashoffset: -18; } }
+.tdb-geovent .gv-rock { fill: #14100e; stroke: #4a3426; stroke-width: 2; }
+.tdb-geovent .gv-crack { stroke: #ff7a2a; stroke-width: 1.8; fill: none; opacity: 0.7; }
+.tdb-geovent .gv-mouth { fill: #ff6a2a; opacity: 0.6; }
+.tdb-geovent.erupt .gv-mouth { opacity: 1; filter: drop-shadow(0 0 10px #ff8a3a); }
+.tdb-geovent .gv-smoke circle { fill: #1a1412; opacity: 0.6; animation: vt-smoke 3s ease-in-out infinite alternate; }
+.tdb-geovent .gv-box { fill: #2a3240; stroke: #5ad8ff; stroke-width: 1.2; }
+.tdb-geovent .gv-bolt { fill: none; stroke: #ffe27a; stroke-width: 1.2; }
+.tdb-geovent.prev { opacity: 0.55; }
+.tdb-geovent.prev .gv-current { animation: none; }
+.tdb-front.heat .tdb-gust { stroke-dasharray: 18 10; animation: tdb-gust 0.6s linear infinite; }
+.tdb-front.heat .tdb-front-in { filter: drop-shadow(0 0 6px #ff7a2a); }
+@media (prefers-reduced-motion: reduce) { .tdb-geovent .gv-current, .tdb-geovent .gv-smoke circle, .tdb-front.heat .tdb-gust { animation: none; } }
