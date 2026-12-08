@@ -170,6 +170,8 @@ const tdAxoSvg = (() => {
     tunica:    { d: "#0e1230", l: "#2a3270", c: "#1a2050", band: "#ffd27a", star: "#ffd27a" },
     // amb l'antena de l'ermità al cap: barret de router (gris metall, cinta de leds i el senyal wifi en lloc d'estreles)
     router:    { d: "#1e242c", l: "#5a6878", c: "#36404c", band: "#1a2a20", star: "#7fff9a" },
+    // pell abissal: negre blavós com el fons, cinta blau elèctric amb fotòfors i, a la punta, l'esquer d'un rap abissal
+    abissal:   { d: "#0a0d1a", l: "#262c48", c: "#141828", band: "#1a3a6a", star: "#5ad8ff" },
   };
   const hat = skin => { const H = HATS[skin] || HATS.leucistic;
     const deco = skin === "nuvol" ? [[-8, -24, 1], [20, -36, 0.7], [-30, -14, 0.6]].map(([x, y, k]) => `<g transform="translate(${x} ${y}) scale(${k})"><path d="M-12 4 C-16 4 -16 -3 -11 -3 C-11 -9 -3 -10 -1 -5 C1 -11 10 -11 11 -5 C16 -6 18 0 15 4 Z" fill="#fff" stroke="#c4d6f6" stroke-width="1.2"/></g>`).join("")
@@ -180,6 +182,10 @@ const tdAxoSvg = (() => {
       : skin === "router" ? `${[-40, -28, -16, -4, 8, 20, 32, 44].map((x, i) => `<circle class="tw tw${i % 3}" cx="${x}" cy="-1.5" r="2" fill="${i % 3 === 1 ? "#7fd1ff" : i % 3 === 2 ? "#ffb347" : H.star}"/>`).join("")}
           <g transform="translate(-6 -22)" stroke="${H.star}" stroke-width="2.6" fill="none" stroke-linecap="round"><path d="M-12 -4 A16 16 0 0 1 12 -4" opacity="0.5"/><path d="M-7 1 A9 9 0 0 1 7 1" opacity="0.8"/><circle cx="0" cy="5" r="2" fill="${H.star}" stroke="none"/></g>
           <path d="M14 -40 l4 -3 M22 -36 l4 -2 M-30 -14 l-4 -2" stroke="#8a5a2a" stroke-width="2" stroke-linecap="round" opacity="0.7"/><circle cx="63" cy="-35" r="4.5" fill="#2a3240" stroke="${H.star}" stroke-width="1.6"/><circle class="tw tw0" cx="63" cy="-35" r="1.8" fill="${H.star}"/>`
+      : skin === "abissal" ? `${[-40, -26, -12, 2, 16, 30, 44].map((x, i) => `<g class="tw tw${i % 3}"><circle cx="${x}" cy="-1.5" r="4" fill="${H.star}" opacity="0.25"/><circle cx="${x}" cy="-1.5" r="1.8" fill="${i % 2 ? "#b8f4ff" : H.star}"/></g>`).join("")}
+          ${[[-8, -26, 2.2], [18, -34, 1.6], [-28, -14, 1.6], [26, -16, 1.3]].map(([x, y, r], i) => `<g class="tw tw${(i + 1) % 3}"><circle cx="${x}" cy="${y}" r="${r * 2.6}" fill="${H.star}" opacity="0.18"/><circle cx="${x}" cy="${y}" r="${r}" fill="#b8f4ff"/></g>`).join("")}
+          <path d="M63 -35 C70 -30 72 -20 68 -12" stroke="#262c48" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+          <g class="tw tw1"><circle cx="68" cy="-10" r="9" fill="${H.star}" opacity="0.22"/><circle cx="68" cy="-10" r="4.2" fill="${H.star}"/><circle cx="67" cy="-11.4" r="1.6" fill="#fff"/></g>`
       : skin === "tunica" ? `<path d="M-14 -30 A9 9 0 1 0 -4 -18 A7 7 0 1 1 -14 -30 Z" fill="${H.star}"/>${STAR5(18, -32, 4, H.star)}${STAR5(-30, -12, 3, H.star)}${STAR5(26, -14, 2.6, "#fff")}${STAR5(63, -35, 6, H.star)}`
       : `${STAR5(-8, -24, 7, H.star)}<circle cx="20" cy="-32" r="1.8" fill="${H.star}"/><circle cx="-28" cy="-13" r="1.6" fill="${H.star}"/><circle cx="24" cy="-13" r="1.3" fill="#fff"/>${STAR5(63, -35, 5.5, H.star)}`;
     return `<ellipse cx="0" cy="3" rx="72" ry="13" fill="${H.d}"/><path d="M-66 5 A66 10 0 0 0 66 5" stroke="${H.l}" stroke-width="2" fill="none" opacity="0.7"/>

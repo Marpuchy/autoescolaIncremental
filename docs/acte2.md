@@ -603,7 +603,7 @@ pestanya del planeta on estàs.
   `eruptCall` → `tdb.ventForceT`), la Xarxa d'arrossegament (`xarxa`, `rumor`: accelera les del voltant) i la Reina de la
   Marea Negra (`reina`, final abf: `tideFlip`, `tideHeal`, `eruptCall`).
 - **Artefactes**: Pell abissal (`abissal`, pell de l'ajolot, del Silenci: `nearSight` 130 —les criatures apunten a les de
-  fosques molt a prop, `tdbNearSight`— i +5 % de mal; ajolot negre amb fotòfors) i Pell de sofre (`pellsofre`, pell de la
+  fosques molt a prop, `tdbNearSight`— i +5 % de mal; ajolot negre amb fotòfors i barret abissal: negre blavós, cinta de fotòfors i l'esquer d'un rap a la punta) i Pell de sofre (`pellsofre`, pell de la
   granoteta, de la Reina: `darkDmg` 0,12 i `waveMana` 0,1; granoteta groga amb cristalls a la capa, la diadema i el llibre).
 - **Matrícules** (`TD_FORGE` 206/306):
   - **Balena del remolí** (`balenaremoli`, evolució de la Balena big data, Lògica i dades; aigua + arca): rol `whirl`
