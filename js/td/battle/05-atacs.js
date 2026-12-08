@@ -908,7 +908,7 @@ function tdbAuraMult(t) {
   for (const o of Object.values(tdb.towers)) {
     const a = TD_DEFENDERS[o.id].aura;
     if (a && o !== t && (!a.el || tdbHasEl(t.id, a.el)) && Math.hypot(tdb.world.slots[o.slot][0] - x, tdb.world.slots[o.slot][1] - y) <= a.radius) m += a.dmg * Math.min(1.5, o.stats.ability);
-    if (TD_DEFENDERS[o.id].amp && tdbAmpOf(o) === t) m += TD_DEFENDERS[o.id].amp.mult * Math.min(1.5, o.stats.ability); // la Tremolosa
+    if (TD_DEFENDERS[o.id].amp && tdbAmpsOf(o).includes(t)) m += TD_DEFENDERS[o.id].amp.mult * Math.min(1.5, o.stats.ability); // la Tremolosa
   }
   m += tdbCleanBonus(t, "dmg"); // (l'Estació de neteja i la Clínica: les netejades s'acumulen)
   return m;
@@ -922,6 +922,13 @@ function tdbAmpOf(o) {
     const v = t.stats.dmg * t.stats.rate; if (v > bv) { bv = v; best = t; }
   }
   return best;
+}
+// les que amplifica (la Tremolosa, 1; l'Anell de corrent, amp.n: les que més mal fan del voltant)
+function tdbAmpsOf(o) {
+  const A = TD_DEFENDERS[o.id].amp, n = A.n || 1; if (n === 1) { const b = tdbAmpOf(o); return b ? [b] : []; }
+  const [x, y] = tdb.world.slots[o.slot];
+  return Object.values(tdb.towers).filter(t => t !== o && !TD_DEFENDERS[t.id].amp && Math.hypot(tdb.world.slots[t.slot][0] - x, tdb.world.slots[t.slot][1] - y) <= A.radius && t.stats.dmg * t.stats.rate > 0)
+    .sort((a, b) => b.stats.dmg * b.stats.rate - a.stats.dmg * a.stats.rate).slice(0, n);
 }
 // Les criatures que reben l'aura brillen de verd (es recalcula en posar o vendre)
 // Les arrels de la Carrasca ixen de terra fins a les criatures del voltant i s'hi lliguen; mentre hi estan, aquelles
@@ -953,14 +960,14 @@ function tdbAuraMarks(instant = false) {
   // Tremolosa: un cable elèctric (en zig-zag, amb el corrent que hi corre) de la seua base a la criatura que amplifica
   for (const m of Object.values(tdb.towers)) {
     if (!TD_DEFENDERS[m.id].amp) continue;
-    const o = tdbAmpOf(m); if (!o) continue;
+    for (const o of tdbAmpsOf(m)) {
     const key = `a${m.uid}-${o.uid}`; keep.add(key);
     if (layer.querySelector(`[data-roots="${key}"]`)) continue;
     const [cx, cy] = tdbS(...tdb.world.slots[m.slot]), [ox, oy] = tdbS(...tdb.world.slots[o.slot]), y0 = cy + 34, y1 = oy + 34;
     const n = 9, pts = Array.from({ length: n + 1 }, (_, i) => { const t = i / n, x = cx + (ox - cx) * t, y = y0 + (y1 - y0) * t, z = i % n ? (i % 2 ? 9 : -9) : 0, L = Math.hypot(ox - cx, y1 - y0) || 1; return `${(x - (y1 - y0) / L * z).toFixed(1)},${(y + (ox - cx) / L * z).toFixed(1)}`; });
     const g = el("g", { class: `tdb-auraroots tdb-amp${instant ? " grown" : ""}`, "data-roots": key }, layer);
     g.innerHTML = `<polyline points="${pts.join(" ")}" pathLength="100" class="tdb-auraroot"/><polyline points="${pts.join(" ")}" class="tdb-ampflow"/>`;
-  }
+  } }
   // Micorriza: la xarxa de fongs, de la seua base a la de cada criatura connectada (fils lila, com d'arrels)
   for (const m of Object.values(tdb.towers)) {
     if (TD_DEFENDERS[m.id].role !== "link") continue;

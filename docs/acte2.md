@@ -509,8 +509,9 @@ pestanya del planeta on estàs.
 - **Matrícules d'Honor** (`TD_FORGE` 204/304):
   - **Anell de corrent** (`anell`, Tremolosa + Anguila AC; maq, elèctric + aigua; abans «Torpede», canviat el 08/12):
     rol `ring` (`tdbRingPulse`): no llança res, cada descàrrega és un pols de camp a totes les de l'abast, alternant + (roig)
-    i − (blau); les que tenen les dues fan curtcircuit (`polar`). `amp` +30 % a la del costat. Especial `tempesta` cada 6
-    (abast ×1,3, mal ×2,2, parades 0,5 s). Dibuix: l'anguila en anell ondulat que gira amb els dos pols i el disc al mig.
+    i − (blau); les que tenen les dues fan curtcircuit (`polar`). `amp` +30 % a les dues del voltant que més mal fan (`amp.n`, `tdbAmpsOf`; abast 500, perquè als mons de l'Abisme els buits estan a 400). Especial `tempesta` cada 6
+    (abast ×1,3, mal ×2,2, parades 0,5 s). Dibuix: l'anguila en anell ondulat que gira i ondula (`<animate>` del traç) amb els dos pols, el disc al mig i
+    sis llampets al voltant que canvien de forma i giren al revés.
     Bot 203: ~95 de mitjana.
   - **Clínica de l'escull** (`clinica`, evolució de l'Estació de neteja; cns, aigua + natura): rol `cleaner` amb `cure`:
     cada neteja lleva son, enxarxat, taca i el fred de la marea (`tdbCure`) i protegeix 6 s (`t.protectUntil`: el bucle
