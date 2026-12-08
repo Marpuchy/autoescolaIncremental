@@ -253,21 +253,24 @@ function tdbVentTick() {
 // l'onada de xoc a terra i un plomall de fum que creix. Va a #tdb-fx (per damunt de la foscor) i dura el que l'erupció
 function tdbVentBurst(V) {
   if (!tdbFxOn?.()) return;
-  const fx = $("tdb-fx"), dur = V.on, f = v => v.toFixed(0);
+  const fx = $("tdb-fx"), dur = V.on + 1.6, f = v => v.toFixed(0); // (dura un poc més que l'erupció i s'apaga a poc a poc)
+  // (els <animate> d'SVG compten des de l'inici del document: els que s'afigen ara han de començar a l'hora actual, T0)
+  const T0 = $("tdb-svg")?.getCurrentTime?.() || 0, at = d => `${(T0 + d).toFixed(2)}s`;
   V.at.forEach(([x, y], k) => {
     const [sx, sy] = tdbS(x, y), h = 70 + (k % 3) * 18, my = sy - h; // (la boca de la xemeneia, com a tdbVentDraw)
     let seed = 13 + k * 31 + Math.floor(tdb.time); const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-    const drops = Array.from({ length: 16 }, (_, i) => { const a = -Math.PI / 2 + (rnd() - 0.5) * 1.3, v = 90 + rnd() * 110, t = 0.9 + rnd() * 0.7, dx = Math.cos(a) * v, up = Math.sin(a) * v, r = 2 + rnd() * 3.4, d0 = (rnd() * (dur - 1)).toFixed(2);
-      return `<circle r="${r.toFixed(1)}" fill="${rnd() < 0.5 ? "#ffb347" : "#ff6a2a"}" opacity="0"><animate attributeName="opacity" values="1;1;0" keyTimes="0;0.7;1" dur="${t.toFixed(2)}s" begin="${d0}s" repeatCount="2"/>
-        <animateMotion path="M0 0 Q${f(dx * 0.5)} ${f(up * 1.2)} ${f(dx)} ${f(up * 0.2 + 60)}" dur="${t.toFixed(2)}s" begin="${d0}s" repeatCount="2"/></circle>`; }).join("");
+    const drops = Array.from({ length: 18 }, (_, i) => { const a = -Math.PI / 2 + (rnd() - 0.5) * 1.3, v = 90 + rnd() * 110, t = 1.2 + rnd() * 0.8, dx = Math.cos(a) * v, up = Math.sin(a) * v, r = 2 + rnd() * 3.4, d0 = (rnd() * (V.on - 1)).toFixed(2);
+      return `<circle r="${r.toFixed(1)}" fill="${rnd() < 0.5 ? "#ffb347" : "#ff6a2a"}" opacity="0"><animate attributeName="opacity" values="1;1;0" keyTimes="0;0.7;1" dur="${t.toFixed(2)}s" begin="${at(+d0)}" repeatCount="2"/>
+        <animateMotion path="M0 0 Q${f(dx * 0.5)} ${f(up * 1.2)} ${f(dx)} ${f(up * 0.2 + 60)}" dur="${t.toFixed(2)}s" begin="${at(+d0)}" repeatCount="2"/></circle>`; }).join("");
     const g = el("g", { class: "tdb-vburst", transform: `translate(${f(sx)} ${f(my)})` }, fx);
-    g.innerHTML = `<animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.08;0.8;1" dur="${dur}s" fill="freeze"/>
+    g.innerHTML = `
       <ellipse class="vb-col" cx="0" cy="-60" rx="16" ry="70" fill="url(#tdb-vb-g${k})"/>
       <defs><linearGradient id="tdb-vb-g${k}" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ffe0a0" stop-opacity="0.9"/><stop offset="0.4" stop-color="#ff7a2a" stop-opacity="0.55"/><stop offset="1" stop-color="#ff3a1a" stop-opacity="0"/></linearGradient></defs>
-      <ellipse rx="22" ry="8" fill="#ffd27a" opacity="0.8"><animate attributeName="rx" values="10;26;18;24" dur="0.5s" repeatCount="indefinite"/></ellipse>
-      <circle cy="${h}" r="20" fill="none" stroke="#ff8a3a" stroke-width="5" opacity="0.7"><animate attributeName="r" from="20" to="150" dur="0.8s" fill="freeze"/><animate attributeName="opacity" from="0.7" to="0" dur="0.8s" fill="freeze"/></circle>
-      <g class="vb-smoke">${[0, 1, 2, 3].map(i => `<circle cx="${(i - 1.5) * 9}" cy="${-30 - i * 22}" r="${12 + i * 6}" fill="#2a1e18" opacity="0.65"/>`).join("")}</g>
+      <ellipse rx="22" ry="8" fill="#ffd27a" opacity="0.8"><animate attributeName="rx" values="10;26;18;24" dur="0.5s" begin="${at(0)}" repeatCount="indefinite"/></ellipse>
+      <circle cy="${h}" r="20" fill="none" stroke="#ff8a3a" stroke-width="5" opacity="0.7"><animate attributeName="r" from="20" to="150" dur="0.8s" begin="${at(0)}" fill="freeze"/><animate attributeName="opacity" from="0.7" to="0" dur="0.8s" begin="${at(0)}" fill="freeze"/></circle>
+      <g class="vb-smoke">${[0, 1, 2, 3].map(i => `<circle cx="${(i - 1.5) * 7}" cy="-24" r="${14 + i * 3}" fill="#2a1e18"/>`).join("")}</g>
       ${drops}`;
+    g.animate([{ opacity: 0 }, { opacity: 1, offset: 0.1 }, { opacity: 1, offset: 0.62 }, { opacity: 0 }], { duration: dur * 1000, fill: "forwards" }); // (l'aparició i l'apagada, sense SMIL)
     setTimeout(() => g.remove(), dur * 1000 + 100);
   });
 }
