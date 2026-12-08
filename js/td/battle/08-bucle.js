@@ -71,6 +71,7 @@ function tdbUpdate(dt) {
   tdbBubbles(dt);
   tdbDarkUpdate(dt);
   tdbTideTick(dt); // (la marea del món 4)
+  tdbVentTick(); // (les erupcions del món 5)
   // coses que han de passar d'ací a un moment, en temps de joc (p. ej. els blocs de l'Stack Overflow quan arriben)
   if (tdb.later?.length) { const now = tdb.later.filter(l => l.at <= tdb.time); tdb.later = tdb.later.filter(l => l.at > tdb.time); now.forEach(l => l.fn()); }
   // pausa entre onades (als mons de 100 onades, la següent comença sola)
@@ -367,13 +368,16 @@ function tdbEnemyAbility(e, dt) {
   if (d.tideHeal && tdb.tideHigh) e.hp = Math.min(e.maxHp, e.hp + e.maxHp * d.tideHeal.pct * dt); // la Tortuga d'escombraries, amb la marea alta
   if (d.lag) { // el Router caigut: «lag», les criatures de prop disparen a la meitat de ritme
     e.lagE = (e.lagE || 0) + dt;
-    if (e.lagE >= d.lag.every) { e.lagE = 0; const [sx, sy] = tdbS(...tdbPos(e)); tdbFx("ring", sx, sy - e.size * 0.3, "#7fd1ff", d.lag.radius);
+    if (e.lagE >= d.lag.every) { e.lagE = 0; const [sx, sy] = tdbS(...tdbPos(e)); tdbFx("ring", sx, sy - e.size * 0.3, d.heat ? "#ff8a3a" : "#7fd1ff", d.lag.radius);
       for (const [t] of near(d.lag.radius)) { t.lagT = d.lag.dur; t.lagMult = d.lag.mult; t.el?.classList.add("lagged"); setTimeout(() => t.el?.classList.remove("lagged"), d.lag.dur * 1000); } }
   }
+  if (d.crust && !(e.shield > 0)) { // l'Escòria: en passar per una fumarola, es cobrix de crosta (una vegada per fumarola)
+    const k = tdbNearVent(e, d.crust.radius); if (k >= 0 && e.crustAt !== k) { e.crustAt = k; tdbCrust(e, d.crust.hits); } }
   if (d.bubbleShield) { // la Fumarola del Silenci: embolica les del voltant en una bombolla que para un colp
     e.bsT = (e.bsT || 0) + dt;
     if (e.bsT >= d.bubbleShield.every) { e.bsT = 0; const [x, y] = tdbPos(e);
       tdb.enemies.filter(o => o !== e && o.hp > 0 && !(o.shield > 0) && tdbDistTo(o, x, y) <= d.bubbleShield.radius).slice(0, d.bubbleShield.n).forEach(o => {
+        if (d.bubbleShield.crust) { tdbCrust(o, d.bubbleShield.crust); return; } // (el Fumador negre: crosta en lloc de bombolla)
         o.shield = 1; const s2 = o.size; o.el?.insertAdjacentHTML("beforeend", `<g class="tdb-shieldb bubble"><ellipse cy="${(-s2 * 0.45).toFixed(1)}" rx="${(s2 * 0.6).toFixed(1)}" ry="${(s2 * 0.6).toFixed(1)}" fill="#bff4ff" opacity="0.18" stroke="#e6fbff" stroke-width="3"/><circle cx="${(-s2 * 0.2).toFixed(1)}" cy="${(-s2 * 0.75).toFixed(1)}" r="${(s2 * 0.08).toFixed(1)}" fill="#fff" opacity="0.8"/></g>`); }); }
   }
   if (d.healPct) { // l'Illa de plàstic: les del voltant recuperen vida
@@ -406,6 +410,7 @@ function tdbEnemyAbility(e, dt) {
   // pestanyes / formiga reina: en va deixant de menudes darrere, pel mateix camí
   if (d.spawn && (e.spawned || 0) < d.spawn.max) {
     e.spawnT = (e.spawnT || 0) + dt;
+    if (d.spawn.darkOnly && !e.dark) e.spawnT = 0; // (la Glitch mare: només es trenca a fosques)
     if (e.spawnT >= d.spawn.every) { e.spawnT = 0; e.spawned = (e.spawned || 0) + 1; tdbSpawn(d.spawn.type, Math.max(0, e.dist - 30), false, tdbP(e)); }
   }
   // Videojoc / llebre: salt cap avant pel camí (es desfà en píxels on era)

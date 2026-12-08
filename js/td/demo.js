@@ -26,6 +26,8 @@ const TD_DEMO_SCENES = {
   observatori: { view: [380, 150, 780, 540], path: TD_DEMO_ROAD, slots: [[640, 330]], spawn: [["notificacio", "notificacio", "procrastinacio", "notificacio"], 2.6], gap: 0.5, dark: [[0.1, 0.9]] },
   tonyines:    { view: [380, 150, 780, 540], path: TD_DEMO_ROAD, slots: [[640, 320]], spawn: [["notificacio", "notificacio", "notificacio", "notificacio", "procrastinacio"], 2.6], gap: 0.3 },
   anell:       { view: [380, 150, 780, 540], path: TD_DEMO_ROAD, slots: [[640, 330], [500, 330]], allies: ["coralgit"], spawn: [["notificacio", "notificacio", "notificacio", "notificacio", "procrastinacio"], 2.6], gap: 0.3, dark: [[0.1, 0.9]] },
+  geotermica:  { view: [380, 150, 780, 540], path: TD_DEMO_ROAD, slots: [[640, 330], [500, 330]], allies: ["coralgit"], spawn: [["notificacio", "notificacio", "notificacio", "notificacio", "procrastinacio"], 2.6], gap: 0.3, dark: [[0.1, 0.9]] },
+  hidra:       { view: [400, 130, 760, 540], path: [[1260, 470], [-160, 470]], slots: [[640, 330]], spawn: [["notificacio", "notificacio", "procrastinacio", "notificacio", "notificacio"], 2.2], gap: 0.3, dark: [[0.1, 0.9]] },
   clinica:     { view: [400, 120, 720, 500], path: [[1260, 470], [-160, 470]], slots: [[720, 330], [540, 330]], allies: ["bancpeixos"], spawn: [["notificacio", "notificacio", "procrastinacio", "notificacio"], 2.4], gap: 0.45 },
   boscsubmari: { view: [380, 150, 780, 540], path: TD_DEMO_ROAD, slots: [[640, 320]], spawn: [["notificacio", "notificacio", "notificacio", "procrastinacio"], 2.8], gap: 0.4 },
   fib:       { view: [420, 150, 720, 500], path: TD_DEMO_ROAD, slots: [[640, 320]], spawn: [["notificacio", "notificacio", "procrastinacio", "notificacio"], 2.4], gap: 0.4 },

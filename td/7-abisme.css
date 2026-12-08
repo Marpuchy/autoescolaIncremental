@@ -837,3 +837,44 @@ body.tdb-away .tdb-zone.kelpnet .kp { animation-play-state: paused; }
 .termoclina .bub.b1 { animation-delay: -0.9s; } .termoclina .bub.b2 { animation-delay: -1.7s; }
 @keyframes tc-bub { from { transform: translateY(4px); opacity: 0; } 30% { opacity: 0.9; } to { transform: translateY(-10px); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .termoclina .thermo, .termoclina .bub { animation: none; } }
+/* (08/12) Món 5, les Xemeneies: les xemeneies i les seues boques; en erupció (.erupt) la boca s'encén i les bombolles corren */
+.tdb-vents { pointer-events: none; }
+.tdb-vents .mouth { opacity: 0.5; transition: opacity 0.4s; }
+.tdb-vents.erupt .mouth { opacity: 1; filter: drop-shadow(0 0 10px #ff8a3a); }
+.tdb-vents .smoke circle { animation: vt-smoke 4s ease-in-out infinite alternate; }
+@keyframes vt-smoke { to { transform: translateY(-10px) scale(1.15); opacity: 0.35; } }
+.tdb-vent-glow { pointer-events: none; }
+.tdb-vent-glow .ember { opacity: 0.5; animation: vt-ember 1.6s ease-in-out infinite alternate; }
+@keyframes vt-ember { to { opacity: 0.85; } }
+.tdb-vent-glow .vb { fill: none; stroke: #ffc08a; stroke-width: 1.2; opacity: 0; animation: vt-bub 2.4s linear infinite; }
+@keyframes vt-bub { 0% { transform: translateY(0); opacity: 0.7; } 100% { transform: translateY(-60px); opacity: 0; } }
+.tdb-vent-glow.erupt .ember { animation: none; opacity: 1; filter: drop-shadow(0 0 12px #ffb347); }
+.tdb-vent-glow.erupt .vb { animation-duration: 0.7s; stroke: #ffe0b0; }
+/* les distraccions del món 5 */
+.gl-a { animation: gl-shift 0.9s steps(2) infinite; } .gl-b { animation: gl-shift 1.1s steps(2) infinite reverse; }
+@keyframes gl-shift { 50% { transform: translateX(4px); } }
+.lavaq { animation: lv-q 1.8s ease-in-out infinite alternate; }
+@keyframes lv-q { from { opacity: 0.55; } to { opacity: 1; } }
+.steam path, .smoke2 circle { animation: vt-smoke 2.6s ease-in-out infinite alternate; }
+.chip { animation: gl-chip 1.4s ease-in-out infinite; } .chip.c1 { animation-delay: -0.5s; } .chip.c2 { animation-delay: -1s; }
+@keyframes gl-chip { 50% { transform: translate(3px, -4px); opacity: 0.5; } }
+.tdb-shieldb.crust ellipse { animation: lv-q 1.4s ease-in-out infinite alternate; }
+@media (prefers-reduced-motion: reduce) { .tdb-vents .smoke circle, .tdb-vent-glow .ember, .tdb-vent-glow .vb, .gl-a, .gl-b, .lavaq, .steam path, .smoke2 circle, .chip, .tdb-shieldb.crust ellipse { animation: none; } }
+.sofre .sofre-c { animation: sofre-glow 2.2s ease-in-out infinite alternate; }
+.sofre .sofre-c.c1 { animation-delay: -0.7s; } .sofre .sofre-c.c2 { animation-delay: -1.4s; }
+@keyframes sofre-glow { to { filter: drop-shadow(0 0 4px #ffe24a); } }
+@media (prefers-reduced-motion: reduce) { .sofre .sofre-c { animation: none; } }
+/* (08/12) Central geotèrmica i Hidra de les xemeneies */
+.tdc-geotermica .rotor { transform-box: view-box; transform-origin: 60px 36px; animation: geo-spin 2.4s linear infinite; }
+@keyframes geo-spin { to { transform: rotate(360deg); } }
+.tdc-geotermica .lavacore { animation: lv-q 1.2s ease-in-out infinite alternate; }
+.tdc-geotermica.zap .lavacore { filter: drop-shadow(0 0 8px #ff8a3a); }
+.tdc-hidra .hd { transform-box: view-box; animation: hy-sway 3.2s ease-in-out infinite alternate; }
+.tdc-hidra .hd1 { animation-duration: 2.7s; animation-delay: -1s; } .tdc-hidra .hd2 { animation-duration: 3.6s; animation-delay: -2s; }
+@keyframes hy-sway { from { transform: rotate(-5deg); } to { transform: rotate(5deg); } }
+.tdc-hidra .lure { filter: drop-shadow(0 0 4px #fff); }
+.tdc-hidra .veta, .tdc-hidra .ph { animation: lv-q 1.6s ease-in-out infinite alternate; }
+.tdc-hidra .ph1 { animation-delay: -0.5s; } .tdc-hidra .ph2 { animation-delay: -1s; }
+.tdc-hidra.snap .hd { animation: hy-snap 0.3s ease-out; }
+@keyframes hy-snap { 40% { transform: scale(1.08); } }
+@media (prefers-reduced-motion: reduce) { .tdc-geotermica .rotor, .tdc-geotermica .lavacore, .tdc-hidra .hd, .tdc-hidra .veta, .tdc-hidra .ph { animation: none; } }

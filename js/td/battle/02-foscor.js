@@ -4,7 +4,8 @@
 // i no s'hi pot disparar) llevat que les il·lumine una criatura de llum (la Medusa de Taylor, la Boia de reserva, la
 // Tremolosa en pegar, l'ona del Kraken, les formes abissals de llum). El Catxalot les troba igualment amb el sonar, i el
 // Leviatan (ombra) les veu i els pega més fort. Els trams: TD_DARK_PLAN (fraccions del camí, segons el món)
-const TD_DARK_PLAN = { 3: [[0.2, 0.45], [0.6, 0.85]], 4: [[0.24, 0.4], [0.58, 0.76]], 5: [[0.2, 0.4], [0.55, 0.8]], 6: [[0.14, 0.32], [0.44, 0.62], [0.72, 0.88]] };
+const TD_DARK_PLAN = { 3: [[0.2, 0.45], [0.6, 0.85]], 4: [[0.24, 0.4], [0.58, 0.76]], 5: [[0, 1]], // (5: les Xemeneies, tot a fosques)
+  6: [[0.14, 0.32], [0.44, 0.62], [0.72, 0.88]] };
 // el que afig el tros nou de l'onada 50 al principi del camí: les fumaroles, la foscor i la bioluminescència es
 // compten sobre el camí de base
 const tdbExtOff = () => { const W = tdb.world, B = W.base || W; return W === B || !W.path || !B.path ? 0 : tdbPath(W.path).total - tdbPath(B.path).total; };
@@ -79,7 +80,7 @@ function tdbAmbientDraw(amb) {
     <rect class="tdb-amb-shade" x="-4000" y="-4000" width="10000" height="10000" mask="url(#tdb-lightmask)"/><g class="tdb-snow">${snow}</g>`;
 }
 const tdbSeesDark = t => !!t && !!(TD_DEFENDERS[t.id]?.seesDark || TD_DEFENDERS[t.id]?.hitsDark); // (el Catxalot amb el sonar, el Leviatan d'ombra; i les armes que fan llum en pegar —hitsDark: la Tremolosa, el Kraken, el Disc de Secchi—, que si no mai podrien encendre res)
-const tdbCanHit = (e, t) => tdbVisible(e) || (tdbSeesDark(t) && e.dark && tdbSeeable(e));
+const tdbCanHit = (e, t) => tdbVisible(e) || (e.dark && tdbSeeable(e) && (tdbSeesDark(t) || tdbThermalSeen(e)));
 // la llum: d'on ve i quant d'abast (en coordenades del mapa)
 // Món 2 (Bombolles): les fumaroles de la vora del camí trauen columnes de bombolles; la distracció que hi entra se'n
 // va amunt i sura parada uns segons (si li peguen, esclata: tdbDamage). Els caps no suren
@@ -138,7 +139,7 @@ function tdbDarkUpdate(dt) {
   const L = tdbLightSources();
   for (const e of tdb.enemies) {
     const [x, y] = tdbPos(e);
-    const dark = e.hp > 0 && !L.some(l => tdbInLight(l, x, y));
+    const dark = e.hp > 0 && (e.def.thermal ? !tdbVentLights().some(l => tdbInLight(l, x, y)) : !L.some(l => tdbInLight(l, x, y))); // (el Glitch tèrmic: només la llum de les fumaroles)
     if (dark !== !!e.dark) { e.dark = dark; e.el?.classList.toggle("in-dark", dark); if (dark) tdbDarkEyes(e); }
   }
 }
@@ -170,6 +171,7 @@ function tdbLightSources() {
   }
   for (const z of tdb.zones) if (z.light) L.push([z.x, z.y, z.light]);
   if (tdb.natRays) L.push(...tdb.natRays); // (els raigs de llum natural dels mons 3)
+  L.push(...tdbVentLights()); // (les fumaroles del món 5, quan entren en erupció)
   for (const z of tdb.plankton || []) if (tdbPlanktonOn(z)) for (const [x, y] of z.pts) L.push([x, y, PLK.r]); // (el plàncton, quan s'encén)
   for (const f of tdb.flashes || []) L.push([f.x, f.y, f.r * Math.min(1, f.t / 0.3)]); // (esclats: la Tremolosa en pegar, el plàncton…)
   for (const p of tdb.pulses || []) if (p.learn) L.push([p.x, p.y + 40, p.r]); // (l'ona del Kraken encén el que travessa)
@@ -229,6 +231,44 @@ function tdbTideMult(t) {
 // criatures a les que les distraccions no poden posar efectes: les immunes (d.immune, l'Espiral àuria) i les protegides
 // per la Clínica de l'escull (t.protectUntil)
 const tdbFree = t => !TD_DEFENDERS[t.id].immune && !(t.protectUntil > tdb.time);
+// ---- Món 5 (les Xemeneies, 08/12): fumaroles que entren en erupció totes alhora (world.vents: at, every, on, r).
+// En erupció il·luminen vents.r al voltant (tdbVentLights, una llum més a tdbLightSources). Fora, a la boca només hi
+// queden unes brases i bombolles (es veuen a fosques, però no fan llum). La Càmera tèrmica (tdArtBonus("thermal")) deixa
+// apuntar a les de fosques que estiguen a prop d'una fumarola (vents.r), encara que no hi haja erupció.
+const tdbVentsOf = () => (tdb.world.base || tdb.world).vents;
+const tdbVentOn = () => { const V = tdbVentsOf(); return !!V && (tdb.time || 0) % V.every >= V.every - V.on; };
+const tdbVentLights = () => { const V = tdbVentsOf(); return V && tdbVentOn() ? V.at.map(([x, y]) => [x, y, V.r]) : []; };
+const tdbNearVent = (e, r) => { const V = tdbVentsOf(); if (!V) return -1; const [x, y] = tdbPos(e); return V.at.findIndex(([vx, vy]) => Math.hypot(x - vx, y - vy) <= (r || V.r)); };
+const tdbThermalSeen = e => typeof tdArtBonus === "function" && tdArtBonus("thermal") > 0 && tdbNearVent(e) >= 0;
+function tdbVentTick() {
+  const V = tdbVentsOf(); if (!V) return;
+  const on = tdbVentOn(); if (on === !!tdb.ventWas) return;
+  tdb.ventWas = on; document.querySelectorAll(".tdb-vents, .tdb-vent-glow").forEach(g => g.classList.toggle("erupt", on));
+  if (!on) return;
+  const [sx, sy] = tdbS(...V.at[0]); tdbNumber(sx, sy - 60, "🌋 Erupció!", "#ffb347", true);
+  for (const e of tdb.enemies) if (e.def.crustRegen && e.hp > 0) tdbCrust(e, e.def.shield.hits); // (la Gran escòria: la crosta, sencera)
+}
+// la crosta de l'Escòria, la Gran escòria i les que cobrix el Fumador negre: un escut de hits colps, de lava refredada
+function tdbCrust(e, hits) {
+  e.shield = Math.max(e.shield || 0, hits); e.el?.querySelector(".tdb-shieldb")?.remove();
+  const s2 = e.size; e.el?.insertAdjacentHTML("beforeend", `<g class="tdb-shieldb crust"><ellipse cy="${(-s2 * 0.45).toFixed(1)}" rx="${(s2 * 0.58).toFixed(1)}" ry="${(s2 * 0.58).toFixed(1)}" fill="#3a2418" opacity="0.35" stroke="#ff8a3a" stroke-width="3" stroke-dasharray="9 5"/></g>`);
+}
+// les xemeneies: torres de roca negra amb la boca de lava (a #tdb-lines, es veuen quan hi ha llum) i, a #tdb-dark, les
+// brases i les bombolles de la boca (sempre visibles, perquè se sàpiga on són)
+function tdbVentDraw() {
+  const V = tdbVentsOf(); const lines = $("tdb-lines"), dk = $("tdb-dark");
+  lines?.querySelector(".tdb-vents")?.remove(); dk?.querySelector(".tdb-vent-glow")?.remove();
+  if (!V || !lines) return;
+  const f = v => v.toFixed(0);
+  const chim = V.at.map(([x, y], k) => { const [sx, sy] = tdbS(x, y), h = 70 + (k % 3) * 18, w = 34 + (k % 2) * 8;
+    return `<g transform="translate(${f(sx)} ${f(sy)})"><path d="M${-w} 18 L${-w * 0.7} ${-h * 0.4} L${-w * 0.5} ${-h * 0.7} L${-w * 0.36} ${-h} L${w * 0.36} ${-h} L${w * 0.5} ${-h * 0.64} L${w * 0.72} ${-h * 0.3} L${w} 18 Z" fill="#14100e" stroke="#3a2a22" stroke-width="2"/>
+      <path d="M${-w * 0.5} ${-h * 0.35} l10 4 M${w * 0.3} ${-h * 0.55} l-8 5 M${-w * 0.2} 2 l12 -6" stroke="#5a3a26" stroke-width="2" opacity="0.7"/>
+      <ellipse cx="0" cy="${-h}" rx="${f(w * 0.36)}" ry="6" fill="#ff6a2a" class="mouth"/><g class="smoke" style="--h:${-h}px">${[0, 1, 2].map(i => `<circle cx="${(i - 1) * 8}" cy="${-h - 14 - i * 16}" r="${10 + i * 5}" fill="#1a1412" opacity="0.6" style="animation-delay:-${i * 0.7}s"/>`).join("")}</g></g>`; }).join("");
+  lines.insertAdjacentHTML("afterbegin", `<g class="tdb-vents">${chim}</g>`);
+  if (dk) dk.insertAdjacentHTML("beforeend", `<g class="tdb-vent-glow">${V.at.map(([x, y], k) => { const [sx, sy] = tdbS(x, y), h = 70 + (k % 3) * 18;
+    return `<g transform="translate(${f(sx)} ${f(sy - h)})"><ellipse rx="14" ry="5" fill="#ff8a3a" class="ember"/>${[0, 1, 2, 3].map(i => `<circle class="vb" cx="${(i - 1.5) * 6}" cy="0" r="${2 + (i % 2)}" style="animation-delay:-${(i * 0.45).toFixed(2)}s"/>`).join("")}</g>`; }).join("")}</g>`);
+  tdb.ventWas = null; tdbVentTick();
+}
 // un buit queda davall de l'aigua amb marea alta si està a la llista o (els de l'ampliació de l'onada 50 i qualsevol altre)
 // si està per davall del nivell de l'aigua
 function tdbTideLow(i) { const T = tdbTideOf(), s = tdb.world.slots[i]; return !!T && !T.sand.includes(i) && (T.low.includes(i) || !!s && s[1] > T.waterY); }

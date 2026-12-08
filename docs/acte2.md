@@ -534,3 +534,29 @@ pestanya del planeta on estàs.
   que veuen a fosques), però el mal de zona, el que roda o travessa (l'espiral de l'Espiral àuria, onades, raigs, zones) i el
   continu sí que els arriba: `tdbDamage` ja no les salta, i els bucles de zona filtren amb `tdbSeeable` (no `tdbVisible`).
   Els efectes de tot el mapa (col·lapse, etc.) continuen sent només per a les visibles.
+
+## Món 5 de l'Abisme: les Xemeneies (08/12)
+- **Mons**: 205 «Les Xemeneies del Silenci» (abi, necessita 204; hp ×1,4, maná 170) i 305 «Les Xemeneies de la Marea
+  Negra» (abf; glitch→escoria, senyal→cuc, paquet→llauna, interf→bossa, servidor→granescoria, glitchmare→fumador). Dues
+  entrades (dalt i baix a l'esquerra, `paths`, `ext.pres`) que s'ajunten i el camí serpenteja entre xemeneies.
+- **Foscor total**: `TD_DARK_PLAN[5] = [[0, 1]]`, sense raigs ni plàncton.
+- **Fumaroles** (`world.vents`: at, every 9, on 2,6, r 250; `02-foscor.js`): entren en erupció totes alhora
+  (`tdbVentOn`, `tdbVentTick`: «🌋 Erupció!») i il·luminen r al voltant (`tdbVentLights`, dins de `tdbLightSources`).
+  Dibuix (`tdbVentDraw`): xemeneies de roca negra a `#tdb-lines` (es veuen amb llum) i, a `#tdb-dark`, les brases i
+  bombolles de la boca (sempre visibles); `.erupt` en erupció.
+- **Distraccions**: Glitch tèrmic (`glitch`, `thermal`: només el destapa la llum de les fumaroles), Escòria (`escoria`,
+  `crust`: prop d'una fumarola es fa una crosta de 3 colps, `tdbCrust`). Caps: Servidor sobreescalfat (`servidor`, `lag`
+  + `heat`: onada de calor), Glitch mare (`glitchmare`, `thermal` + `spawn.darkOnly`: a fosques solta glitchs), Gran
+  escòria (`granescoria`, escut de 10 que es regenera a cada erupció: `crustRegen`), Fumador negre (`fumador`,
+  `bubbleShield.crust`: crosta de 2 a 4 del voltant).
+- **Artefactes**: Càmera tèrmica (`camera`, mà de l'ajolot, de la Glitch mare: `darkDmg` +15 % a les de fosques i
+  `thermal`: es pot apuntar a les de fosques prop d'una fumarola, `tdbThermalSeen` a `tdbCanHit`) i Corona de sofre
+  (`sofre`, cap de la granoteta, del Fumador: `light` 0,1 i `crystal` 0,1; cristalls de sofre que brillen).
+- **Matrícules** (`TD_FORGE` 205/305):
+  - **Central geotèrmica** (`geotermica`, Turbina + Anguila AC; foc + elèctric): rol `geo` (`tdbGeoBlast`), erupcioneta a
+    tot l'abast que il·lumina (`tdbFlashAt`); ×1,5 amb una fumarola a 420; `aura` +20 % (320); especial `erupcio` cada 5.
+    Bot 203: ~86.
+  - **Hidra de les xemeneies** (`hidra`, evolució del Peix drac negre; ombra + foc): tres caps (`.lure0-2`), rol `hydra`
+    (`tdbHydraShot`/`tdbHydraBeam`): cada cap a una distracció (primer les de fosques, ×1,4) i el raig travessa en línia; en
+    erupció dispara doble; especial `tripleraig` cada 6 (els tres a la mateixa, ×2,4). Disseny propi de drac de tres
+    caps (no és cap personatge conegut). Bot 303: ~83 amb llum, ~137 a fosques.

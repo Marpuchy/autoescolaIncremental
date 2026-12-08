@@ -63,7 +63,9 @@ function tdbFire0(t) {
   if (!targets.length) return false;
   if (d.role === "observatory") { tdbObsPulse(t); return true; } // (rework 07/12: ja no llança discs, fa polsos)
   if (d.role === "dragon") { tdbDragonShot(t); return true; }
-  if (d.role === "ring") { tdbRingPulse(t); return true; } // (l'Anell de corrent: un pols de camp, + o −)
+  if (d.role === "ring") { tdbRingPulse(t); return true; }
+  if (d.role === "geo") { tdbGeoBlast(t); return true; } // (la Central geotèrmica: una erupcioneta)
+  if (d.role === "hydra") { tdbHydraShot(t); return true; } // (la Hidra: tres caps, tres raigs que travessen) // (l'Anell de corrent: un pols de camp, + o −)
   if (d.sigma && t.rampOn != null) { // el Sumatori no solta la que ja està sumant mentre la tinga a l'abast
     const keep = tdbTargets(t, 99).find(e => e.uid === t.rampOn);
     if (keep) targets[0] = keep;
@@ -787,6 +789,43 @@ function tdbDragonShot(t) {
   if (big) { tdbSpecial(t, e); return; }
   tdbRedBeam(sx, sy, tx, ty, false);
   tdbDamage(e, t.stats.dmg * tdbAuraMult(t), t);
+}
+// la Central geotèrmica (MH, món 5): cada descàrrega, una erupcioneta al seu voltant que crema totes les de l'abast
+// i il·lumina (tdbFlashAt); amb una fumarola a prop (geo.ventR), ×geo.vent. La gran (special, des de TD_SPECIAL_FX.erupcio):
+// més lluny, més mal i les para.
+function tdbGeoBlast(t, big = false) {
+  const D = TD_DEFENDERS[t.id], G = D.geo, S = D.special;
+  if (!big) { t.shots = (t.shots || 0) + 1; if (S && t.shots % S.every === 0) { tdbSpecial(t, null); return; } }
+  const [x, y] = tdbTPos(t), V = typeof tdbVentsOf === "function" && tdbVentsOf(), hot = !!V && V.at.some(([vx, vy]) => Math.hypot(vx - x, vy - y) <= G.ventR);
+  const R = t.stats.range * (big ? S.grow : 1), dmg = t.stats.dmg * tdbAuraMult(t) * (big ? S.mult : 1) * (hot ? G.vent : 1);
+  tdbFlashAt(x, y, G.light * (big ? 1.4 : 1), big ? 1.6 : 1);
+  const [sx, sy] = tdbS(x, y), g = el("g", { class: `tdb-geo${big ? " big" : ""}`, transform: `translate(${sx.toFixed(0)} ${sy.toFixed(0)})` }, $("tdb-fx")), dur = big ? 0.8 : 0.55;
+  g.innerHTML = `<animate attributeName="opacity" values="1;1;0" keyTimes="0;0.55;1" dur="${dur + 0.2}s" fill="freeze"/><circle r="${R.toFixed(0)}" fill="#ff7a2a" opacity="0.08"/>
+    <circle r="20" fill="none" stroke="#ff8a3a" stroke-width="${big ? 18 : 12}" opacity="0.35"><animate attributeName="r" from="24" to="${R.toFixed(0)}" dur="${dur}s" fill="freeze"/></circle>
+    <circle r="20" fill="none" stroke="#ffe0a0" stroke-width="${big ? 4 : 2.4}"><animate attributeName="r" from="24" to="${R.toFixed(0)}" dur="${dur}s" fill="freeze"/></circle>
+    ${Array.from({ length: big ? 10 : 6 }, (_, i) => { const a = i / (big ? 10 : 6) * Math.PI * 2; return `<circle r="${big ? 6 : 4}" fill="#ffb347"><animate attributeName="cx" from="0" to="${(Math.cos(a) * R * 0.7).toFixed(0)}" dur="${dur}s" fill="freeze"/><animate attributeName="cy" from="-20" to="${(Math.sin(a) * R * 0.7 - 30).toFixed(0)}" dur="${dur}s" fill="freeze"/></circle>`; }).join("")}`;
+  setTimeout(() => g.remove(), dur * 1000 + 300);
+  if (t.svg) tdbRestart(t.svg, "zap");
+  for (const e of tdb.enemies) if (e.hp > 0 && tdbSeeable(e) && tdbDistTo(e, x, y) <= R) { tdbDamage(e, dmg, t, big); if (big && !e.def.boss) e.stunT = Math.max(e.stunT || 0, S.stun); }
+  if (big) tdbNumber(sx, sy - 70, "🌋 erupció!", "#ffb347", true); else if (hot && Math.random() < 0.2) tdbNumber(sx, sy - 60, "🔥 ×1,5", "#ffb347");
+}
+// la Hidra de les xemeneies (MH, món 5): tres caps; cada un apunta a una distracció diferent (primer, les de fosques) i el
+// raig travessa totes les de la línia. Amb les fumaroles en erupció, cada cap dispara dues vegades. Cada special.every, el
+// raig triple: els tres caps a la mateixa, ample i ×mult (TD_SPECIAL_FX.tripleraig).
+function tdbHydraBeam(t, h, e, mult, width) {
+  const d = TD_DEFENDERS[t.id], [x0, y0] = tdbThrowFrom(t, "c", `.lure${h}`), [ex, ey] = tdbPos(e), L = Math.hypot(ex - x0, ey - y0) || 1, ux = (ex - x0) / L, uy = (ey - y0) / L, R = t.stats.range * 1.1;
+  for (const o of tdb.enemies) { if (o.hp <= 0 || !tdbSeeable(o)) continue; const [px, py] = tdbPos(o), along = (px - x0) * ux + (py - y0) * uy;
+    if (along > 0 && along < R && Math.abs((px - x0) * uy - (py - y0) * ux) <= width + o.size * 0.3) tdbDamage(o, t.stats.dmg * mult * tdbAuraMult(t) * (o.dark ? d.darkBonus || 1 : 1), t, mult > 1); }
+  const [sx, sy] = tdbS(x0, y0), [fx, fy] = tdbS(x0 + ux * R, y0 + uy * R); tdbRedBeam(sx, sy, fx, fy, mult > 1);
+  (t.hydraAim ||= [])[h] = Math.atan2(fy - sy, fx - sx) * 180 / Math.PI;
+}
+function tdbHydraShot(t, again = false) {
+  const d = TD_DEFENDERS[t.id], H = d.hydra, all = tdbTargets(t, 99); if (!all.length) return;
+  if (!again) { t.shots = (t.shots || 0) + 1; if (d.special && t.shots % d.special.every === 0) { tdbSpecial(t, all.find(o => o.dark) || all[0]); return; } }
+  const pick = [...all.filter(o => o.dark), ...all.filter(o => !o.dark)];
+  for (let h = 0; h < H.heads; h++) tdbHydraBeam(t, h, pick[h % pick.length], 1, H.width);
+  if (t.svg) tdbRestart(t.svg, "snap");
+  if (!again && typeof tdbVentOn === "function" && tdbVentOn()) setTimeout(() => { if (tdb && t.svg?.isConnected) tdbHydraShot(t, true); }, 220); // (en erupció, doble)
 }
 function tdbRedBeam(sx, sy, tx, ty, big) {
   const g = el("g", { class: `tdb-redbeam${big ? " big" : ""}` }, $("tdb-fx"));

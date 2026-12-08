@@ -466,6 +466,47 @@ Object.assign(TD_ART, {
         <g class="spark">${tube("M60 34 l3 -5 l-4 -1 l3 -6", "#ffe27a", 2)}${tube("M60 82 l-3 5 l4 1 l-3 6", "#ffe27a", 2)}</g>
         ${core(60, 104, GMH, 2.2)}</g>${sparks(GQ)}`,
     }; })(),
+  // Central geotèrmica (MH, món 5): una boca de lava dins d'una roca (el nucli roent que batega), la turbina damunt amb
+  // les pales que giren (.rotor) i l'anguila embolicada al voltant del pal com un cable, i dues xemeneies que treuen vapor
+  geotermica: {
+    svg: `${runeBase(GMH)}<g class="b"><ellipse cx="60" cy="98" rx="46" ry="10" fill="#ff7a2a" opacity="0.08"/>
+        ${tube("M16 104 C18 88 30 80 44 82 C50 74 70 74 76 82 C90 80 102 88 104 104 Z", GQ, 3.4)}
+        <ellipse class="lavacore" cx="60" cy="92" rx="18" ry="7" fill="#ff7a2a"/><ellipse cx="60" cy="92" rx="10" ry="3.6" fill="#ffe0a0"/>
+        ${tube("M28 88 V58 M92 88 V58", GQ, 3)}${tube("M23 58 H33 M87 58 H97", GQ, 3)}
+        <g class="steam">${[28, 92].map((x, i) => `<path d="M${x} 52 q-5 -7 0 -14 q5 -7 0 -14" stroke="#e8f4ff" stroke-width="2.2" fill="none" opacity="0.6" style="animation-delay:-${i * 0.6}s"/>`).join("")}</g>
+        ${tube("M58 82 L59 40 H61 L62 82", GQ, 3)}
+        ${tube("M56 76 C46 72 46 66 56 64 C66 62 66 56 56 54 C46 52 48 46 58 44", "#ffe27a", 2.6)}<circle cx="58" cy="44" r="2" fill="#ffe27a"/>
+        <g class="rotor">${[0, 120, 240].map(r => `<path transform="rotate(${r} 60 36)" d="M60 36 C56 26 58 14 60 8 C62 14 64 26 60 36 Z" fill="#0a1a2a" stroke="${GQ}" stroke-width="2.2"/>`).join("")}
+          <circle cx="60" cy="36" r="5" fill="#0a1a2a" stroke="${GQ}" stroke-width="2.4"/></g>
+        ${core(60, 110, GMH, 2)}</g>${sparks("#ff8a3a")}`,
+    proj: "", throw: { c: [60, 92] },
+  },
+  // Hidra de les xemeneies (MH, món 5, evolució del Peix drac negre): un cos gros enrotllat amb vetes de lava i tres colls
+  // que pugen, cada un amb un cap de peix drac (boca oberta, dents d'agulla) i el seu fil amb la llumeta (.lure0-2); els
+  // fotòfors del cos i les llumetes; els caps es gronxen cada un al seu ritme (.hd0-2)
+  hidra: (() => { const f = v => v.toFixed(1);
+    // (dir: -1 mira a l'esquerra, 1 a la dreta, en espill i no girat, perquè l'ull quede sempre dalt; a: la inclinació)
+    const head = (h, x, y, dir, a, s) => { const c = Math.cos(a * Math.PI / 180), sn = Math.sin(a * Math.PI / 180), P = (u, v) => { const U = u * dir * s, V = v * s; return [x + U * c - V * sn, y + U * sn + V * c]; };
+      const [cx, cy] = P(16, 7), lx = cx + dir * 3, ly = cy + 16;
+      return `<g class="hd hd${h}" style="transform-origin:${x}px ${y}px"><g transform="translate(${x} ${y}) rotate(${a}) scale(${dir * s} ${s})">
+        <path d="M-2 -4 C4 -11 18 -13 30 -7 L34 -3 L27 -2 C20 -5 10 -4 3 1 Z" fill="#0c0a14" stroke="#8a8a9a" stroke-width="1.5"/>
+        <path d="M3 1 C9 9 18 12 26 10 C28 9 30 7 31 5 L27 5 C21 8 13 7 6 0 Z" fill="#0c0a14" stroke="#8a8a9a" stroke-width="1.3"/>
+        <path d="M10 -2 l1.4 3.2 M15 -3 l1.2 3.6 M20 -4 l1 3.4 M25 -4.4 l0.8 3 M12 5 l1 -3 M18 7 l0.8 -3.4 M23 7 l0.6 -3" stroke="#e8e8f0" stroke-width="1"/>
+        <circle cx="7" cy="-5" r="2.8" fill="#ff5a3a"/><circle cx="7.4" cy="-5.4" r="1" fill="#fff"/></g>
+        <path d="M${f(cx)} ${f(cy)} C${f(cx)} ${f(cy + 8)} ${f(lx)} ${f(ly - 8)} ${f(lx)} ${f(ly)}" stroke="#8a8a9a" stroke-width="0.9" fill="none"/>
+        <circle class="lure lure${h}" cx="${f(lx)}" cy="${f(ly)}" r="3" fill="#fff"/></g>`; };
+    return {
+      svg: `${runeBase(GMH)}<g class="b"><ellipse cx="60" cy="100" rx="44" ry="8" fill="#ff7a2a" opacity="0.08"/>
+        <path d="M18 100 C10 84 24 70 44 74 C60 78 66 92 82 90 C100 88 106 74 98 64" stroke="#8a8a9a" stroke-width="20" fill="none" stroke-linecap="round"/>
+        <path d="M18 100 C10 84 24 70 44 74 C60 78 66 92 82 90 C100 88 106 74 98 64" stroke="#0c0a14" stroke-width="16.6" fill="none" stroke-linecap="round"/>
+        <path class="veta" d="M16 92 C18 82 30 76 42 78 M54 84 C62 90 70 94 80 92 M94 80 C100 76 101 70 98 66" stroke="#ff7a2a" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+        <path d="M28 76 C24 58 24 46 30 36 M58 80 C56 58 58 36 60 22 M94 66 C96 54 96 46 90 36" stroke="#8a8a9a" stroke-width="10" fill="none" stroke-linecap="round"/>
+        <path d="M28 76 C24 58 24 46 30 36 M58 80 C56 58 58 36 60 22 M94 66 C96 54 96 46 90 36" stroke="#0c0a14" stroke-width="7" fill="none" stroke-linecap="round"/>
+        ${[[22, 86], [34, 77], [50, 80], [66, 88], [80, 89], [94, 82], [100, 72]].map(([x, y], i) => `<circle class="ph ph${i % 3}" cx="${x}" cy="${y}" r="1.6" fill="#ffb347"/>`).join("")}
+        ${head(0, 30, 36, -1, 18, 1)}${head(1, 60, 22, -1, 34, 1.05)}${head(2, 90, 36, 1, -18, 1)}
+        ${core(60, 112, GMH, 2)}</g>`,
+      proj: "", throw: { c: [60, 40] },
+    }; })(),
   boscsubmari: {
     svg: `${runeBase(GMH)}<g class="b"><path d="M16 106 Q60 92 104 106 Z" fill="#2a2a18" stroke="#6a5020" stroke-width="2"/>
       <g class="sway s0">${pmKelp(30, 86, "#b08a3a", "#e0c070", 0.2)}</g><g class="sway s1">${pmKelp(50, 98, "#c89a40", "#f0d080", 0)}</g><g class="sway s2">${pmKelp(72, 78, "#a8823a", "#e0c070", 0.4)}</g>

@@ -5,9 +5,53 @@
 // brilla es veu de lluny (i davall de la foscor, s'endevina)
 const eyeGlow = (x, y, r, c, pupil = true) => `<g class="eyeglow"><circle cx="${x}" cy="${y}" r="${(r * 2.6).toFixed(1)}" fill="${c}" opacity="0.28"/><circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>${pupil ? `<circle cx="${x - r * 0.25}" cy="${y - r * 0.25}" r="${(r * 0.38).toFixed(1)}" fill="#fff"/>` : ""}</g>`;
 const spotGlow = (pts, c) => `<g class="eyeglow">${pts.map(([x, y, r = 2.2]) => `<circle cx="${x}" cy="${y}" r="${(r * 2.2).toFixed(1)}" fill="${c}" opacity="0.22"/><circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`).join("")}</g>`; // (.eyeglow: el que es veu de nit, a fosques)
-const TD_ENEMY_GLOW = { ermita: "#7fd1ff", quitra: "#8a7a5a", ermitagran: "#7fd1ff", mareograf: "#9fe4ff", vessament: "#ff8a3a", tortuga: "#7fe8a8", paquet: "#7fd1ff", llauna: "#ff7a5a", router: "#7fd1ff", fumarolasil: "#ff7a3a", bombona: "#f2c200", illa: "#3cc46a", senyal: "#c58cff", cuc: "#8a7a5a", apagada: "#ffe27a", rap: "#ffe27a", mareanegra: "#ff8a3a", calamar: "#ffe27a", rumor: "#ff9ad8", tribunal: "#ffd27a", spam: "#b8ff4a", forkbomb: "#ff7a2f", videojoc: "#7a5cff", ransomware: "#ff3b4e", reels: "#ff5ab0", deadline: "#ff8a3a", notificacio: "#ffb347", procrastinacio: "#c7a4ff", son: "#7fb8ff", scroll: "#ff8a6a", meme: "#ffd23f", series: "#ff5a4a", diumenge: "#7fb8ff" };
+const TD_ENEMY_GLOW = { glitch: "#ff5ab0", escoria: "#ff8a3a", servidor: "#ff8a3a", glitchmare: "#ff5ab0", granescoria: "#ff8a3a", fumador: "#ff6a2a", ermita: "#7fd1ff", quitra: "#8a7a5a", ermitagran: "#7fd1ff", mareograf: "#9fe4ff", vessament: "#ff8a3a", tortuga: "#7fe8a8", paquet: "#7fd1ff", llauna: "#ff7a5a", router: "#7fd1ff", fumarolasil: "#ff7a3a", bombona: "#f2c200", illa: "#3cc46a", senyal: "#c58cff", cuc: "#8a7a5a", apagada: "#ffe27a", rap: "#ffe27a", mareanegra: "#ff8a3a", calamar: "#ffe27a", rumor: "#ff9ad8", tribunal: "#ffd27a", spam: "#b8ff4a", forkbomb: "#ff7a2f", videojoc: "#7a5cff", ransomware: "#ff3b4e", reels: "#ff5ab0", deadline: "#ff8a3a", notificacio: "#ffb347", procrastinacio: "#c7a4ff", son: "#7fb8ff", scroll: "#ff8a6a", meme: "#ffd23f", series: "#ff5a4a", diumenge: "#7fb8ff" };
 const TD_ENEMY_ART = {
   // ---- Abisme (acte 2), mons 2 i 3. De perfil miren a l'esquerra
+  // ---- món 5 (les Xemeneies, 08/12)
+  // Glitch tèrmic: una finestreta d'error trencada en franges desplaçades (cian/magenta), amb un termòmetre que bull i dos
+  // ulls de píxel; les franges tremolen (.gl-a/.gl-b)
+  glitch: `<ellipse cx="50" cy="96" rx="28" ry="3.5" fill="#000" opacity="0.35"/>
+    <g class="gl-a"><rect x="20" y="34" width="56" height="14" fill="#1a0a20" stroke="#ff5ab0" stroke-width="2"/><rect x="26" y="50" width="56" height="14" fill="#0a1a24" stroke="#5ad8ff" stroke-width="2"/></g>
+    <g class="gl-b"><rect x="16" y="66" width="56" height="14" fill="#1a0a20" stroke="#ff5ab0" stroke-width="2"/><path d="M22 40 h10 M60 56 h14 M24 72 h8" stroke="#fff" stroke-width="2" opacity="0.6"/></g>
+    <rect x="78" y="30" width="7" height="34" rx="3.5" fill="#2a1418" stroke="#ff8a3a" stroke-width="1.6"/><rect x="79.6" y="44" width="3.8" height="18" rx="1.9" fill="#ff5a3a"/><circle cx="81.5" cy="68" r="5" fill="#ff5a3a" stroke="#ff8a3a" stroke-width="1.4"/>
+    ${spotGlow([[36, 56, 3], [52, 56, 3]], "#ff5ab0")}<path d="M24 84 l4 6 l4 -6 l4 6 l4 -6 M48 84 l4 6 l4 -6 l4 6" stroke="#ff5ab0" stroke-width="2" fill="none" opacity="0.8"/>`,
+  // Escòria: un tros de residu fos, negre i porós, amb esquerdes de lava que bateguen (.lavaq)
+  escoria: `<ellipse cx="50" cy="94" rx="38" ry="5" fill="#000" opacity="0.4"/>
+    <path d="M14 88 C8 72 16 56 30 52 C34 38 54 32 66 40 C82 38 94 54 88 70 C94 80 86 92 72 90 C58 96 30 96 14 88 Z" fill="#1c1612" stroke="#3a2a20" stroke-width="2.4"/>
+    ${[[30, 64, 4], [58, 50, 3], [74, 66, 3.5], [44, 80, 2.6], [64, 82, 2.2], [36, 50, 2]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#0a0806"/>`).join("")}
+    <path class="lavaq" d="M22 74 l10 -4 l6 6 l10 -6 M54 60 l8 6 l10 -4 M60 86 l6 -6 l8 2" stroke="#ff7a2a" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    ${eyeGlow(40, 64, 3, "#ffb347")}${eyeGlow(54, 62, 3, "#ffb347")}`,
+  // El Servidor sobreescalfat: un rack de servidor roent (franges taronja), amb el ventilador parat, vapor per dalt i els
+  // leds en roig
+  servidor: `<ellipse cx="50" cy="96" rx="40" ry="4.5" fill="#000" opacity="0.45"/>
+    <rect x="20" y="14" width="60" height="80" rx="5" fill="#1c1a1e" stroke="#ff8a3a" stroke-width="2.6"/>
+    ${[22, 38, 54].map((y, i) => `<rect x="26" y="${y}" width="48" height="12" rx="2" fill="#2a2228" stroke="#5a3a2a" stroke-width="1.4"/><circle cx="66" cy="${y + 6}" r="2.2" class="tw tw${i}" fill="#ff3a2a"/><path d="M30 ${y + 6} h24" stroke="#ff8a3a" stroke-width="1.6" opacity="0.7"/>`).join("")}
+    <circle cx="50" cy="80" r="10" fill="#120e10" stroke="#5a3a2a" stroke-width="1.6"/><path d="M50 72 v16 M42 80 h16 M44 74 l12 12 M56 74 l-12 12" stroke="#4a3a34" stroke-width="2"/>
+    <g class="steam">${[30, 50, 70].map((x, i) => `<path d="M${x} 12 q-5 -7 0 -13 q5 -7 0 -13" stroke="#e0c8b8" stroke-width="2.4" fill="none" opacity="0.5" style="animation-delay:-${i * 0.5}s"/>`).join("")}</g>
+    <path d="M20 30 q-6 4 0 8 M80 46 q6 4 0 8" stroke="#ff5a2a" stroke-width="2" fill="none"/>${spotGlow([[40, 28, 2.6], [58, 28, 2.6]], "#ff5a2a")}`,
+  // La Glitch mare: una finestra d'error enorme partida en franges, amb una boca de píxels i glitchets que se'n desprenen
+  glitchmare: `<ellipse cx="50" cy="96" rx="44" ry="4.5" fill="#000" opacity="0.45"/>
+    <g class="gl-a"><rect x="10" y="16" width="70" height="18" fill="#1a0a20" stroke="#ff5ab0" stroke-width="2.4"/><rect x="18" y="36" width="72" height="18" fill="#0a1a24" stroke="#5ad8ff" stroke-width="2.4"/></g>
+    <g class="gl-b"><rect x="6" y="56" width="74" height="18" fill="#1a0a20" stroke="#ff5ab0" stroke-width="2.4"/><rect x="16" y="76" width="66" height="14" fill="#0a1a24" stroke="#5ad8ff" stroke-width="2.4"/></g>
+    <path d="M14 22 h50 M20 42 h40 M24 62 h44" stroke="#fff" stroke-width="2" opacity="0.4"/>
+    <path d="M30 66 h6 v4 h6 v-4 h6 v4 h6 v-4 h6" stroke="#ff5ab0" stroke-width="2.6" fill="none"/>
+    ${[[90, 20], [94, 60], [4, 40]].map(([x, y], i) => `<rect class="chip c${i}" x="${x - 5}" y="${y - 4}" width="10" height="8" fill="#1a0a20" stroke="${i % 2 ? "#5ad8ff" : "#ff5ab0"}" stroke-width="1.6"/>`).join("")}
+    ${eyeGlow(36, 44, 4.4, "#ff5ab0")}${eyeGlow(60, 44, 4.4, "#5ad8ff")}`,
+  // La Gran escòria: una muntanya de residus fosos amb esquerdes de lava, llaunes i ferros enganxats i fum per dalt
+  granescoria: `<ellipse cx="50" cy="96" rx="46" ry="5" fill="#000" opacity="0.45"/>
+    <path d="M4 92 C2 70 12 50 26 46 C28 26 48 12 62 22 C78 18 94 36 92 56 C100 70 96 90 84 92 Z" fill="#1c1612" stroke="#3a2a20" stroke-width="2.6"/>
+    <rect x="62" y="40" width="14" height="20" rx="3" fill="#5a5048" stroke="#2a221c" stroke-width="1.4" transform="rotate(18 69 50)"/><path d="M16 60 l20 -8" stroke="#6a5a4a" stroke-width="4" stroke-linecap="round"/>
+    <path class="lavaq" d="M12 80 l12 -6 l8 8 l14 -8 l10 6 M40 40 l8 8 l10 -4 M70 70 l8 6 l10 -2" stroke="#ff7a2a" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <g class="smoke2">${[40, 56].map((x, i) => `<circle cx="${x}" cy="${10 - i * 6}" r="${8 + i * 3}" fill="#2a2220" opacity="0.6"/>`).join("")}</g>
+    ${eyeGlow(36, 58, 4, "#ffb347")}${eyeGlow(54, 56, 4, "#ffb347")}`,
+  // El Fumador negre: una xemeneia hidrotermal amb potes de roca, boca de lava a dalt i fum negre que puja
+  fumador: `<ellipse cx="50" cy="96" rx="40" ry="4.5" fill="#000" opacity="0.45"/>
+    <g class="legs-a">${[26, 40, 60, 74].map((x, i) => `<path d="M${x} 82 l${i < 2 ? -6 : 6} 12" stroke="#2a201a" stroke-width="6" stroke-linecap="round"/>`).join("")}</g>
+    <path d="M22 86 L28 56 L32 40 L38 18 L62 18 L68 40 L72 58 L78 86 Z" fill="#14100e" stroke="#4a3426" stroke-width="2.6"/>
+    <path d="M30 60 l10 4 M62 44 l-8 5 M34 76 l14 -4 M58 72 l10 4" stroke="#5a3a26" stroke-width="2"/>
+    <ellipse cx="50" cy="18" rx="12" ry="4" fill="#ff6a2a"/><g class="smoke2">${[0, 1, 2].map(i => `<circle cx="${50 + (i - 1) * 6}" cy="${6 - i * 12}" r="${9 + i * 4}" fill="#14100e" opacity="0.75"/>`).join("")}</g>
+    ${eyeGlow(42, 46, 4, "#ff6a2a")}${eyeGlow(58, 46, 4, "#ff6a2a")}`,
   // ---- món 4 (la Marea, 08/12)
   // Cranc ermità del router: un cranc amb un router vell per closca (antenes i llumetes); quan s'amaga, potes i ulls fora
   ermita: `<ellipse cx="50" cy="96" rx="30" ry="3.5" fill="#000" opacity="0.35"/>

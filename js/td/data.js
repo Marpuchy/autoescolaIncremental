@@ -484,6 +484,13 @@ const TD_DEFENDERS = {
   clinica:     { mode: "abf", subj: "cns", rar: "mh", name: "Clínica de l'escull", dmg: 0, rate: 1, range: 500, cost: 170, role: "cleaner",
                  clean: { dmg: 0.6, rate: 0.6, dur: 6, work: 0.5, speed: 380 }, cure: { protect: 6 }, special: { every: 5, type: "netejatotal", dur: 4 },
                  desc: "L'Estació de neteja, evolucionada: una clínica de l'escull amb una cúpula de bombolles. El peix netejador i la gamba van a les criatures del voltant i, a més de deixar-les a tope (+60 % de mal i de cadència, 6 s), les curen: els lleven tot el que les frena (adormides, enxarxades, tacades de quitrà, el fred de la marea alta) i les protegeixen 6 s perquè no els en puguen posar cap. Com més nivell té (i cada millora al combat), més potent és el que dona, i les netejades s'acumulen (fins a 3 alhora). Cada 5 netejades, neteja total: totes les del seu abast, curades, protegides i a tope 4 s." },
+  // (08/12, món 5 de l'Abisme) la Central geotèrmica i la Hidra de les xemeneies
+  geotermica:  { mode: "abi", subj: "maq", rar: "mh", name: "Central geotèrmica", dmg: 20, rate: 0.5, range: 260, cost: 170, role: "geo", hitsDark: true,
+                 aura: { dmg: 0.2, radius: 320 }, geo: { light: 240, vent: 1.5, ventR: 420 }, special: { every: 5, type: "erupcio", mult: 2.5, grow: 1.3, stun: 0.6 },
+                 desc: "La Turbina mareomotriu i l'Anguila de corrent altern, fetes u: una central que trau energia de la calor del fons. Cada descàrrega fa una erupcioneta al seu voltant: crema totes les distraccions del seu abast i il·lumina la zona (també a fosques). Les criatures del voltant (320) fan +20 % de mal. Si té una fumarola a prop (420), trau un 50 % més de força. Cada 5, una erupció gran: més lluny, ×2,5 de mal i les deixa parades un moment." },
+  hidra:       { seesDark: true, darkBonus: 1.4, mode: "abf", subj: "fau", rar: "mh", name: "Hidra de les xemeneies", dmg: 12, rate: 0.45, range: 760, cost: 170, role: "hydra",
+                 hydra: { heads: 3, width: 22 }, special: { every: 6, type: "tripleraig", mult: 2.4, width: 38 },
+                 desc: "El Peix drac negre, evolucionat a la calor de les xemeneies: un cos amb vetes de lava i tres caps, cada un amb la seua llumeta. Cada cap apunta a una distracció diferent (primer, a les de fosques: hi veu i els fa un 40 % més de mal) i el seu raig travessa totes les que troba en línia. Quan les fumaroles entren en erupció, els tres caps disparen doble. Cada 6, els tres caps ajunten el raig en un de sol, ample, que travessa tot (×2,4)." },
   boscsubmari: { mode: "abf", subj: "mnt", rar: "mh", name: "Bosc submarí", dmg: 8.2, rate: 0.75, range: 300, cost: 170, role: "kelpnet", projSpeed: 0.55, regrow: 1,
                  kelpnet: { radius: 70, dur: 6, max: 4, slow: 0.35, stun: 0.4, hitMult: 0.2 }, meadow: { every: 3, radius: 55, dps: 0.5, dur: 9, max: 3, slow: 0.2 }, kelpGrow: { full: 6, max: 2, every: 2.5 },
                  special: { every: 7, type: "temporal", mult: 2, stun: 0.8 },
@@ -512,6 +519,8 @@ const TD_FORGE = {
   boscsubmari: { world: 303, from: ["posidonia", "talakelp"], key: "📜 Recepta del bosc submarí" },
   anell:       { world: 204, from: ["tremolosa", "anguilaac"], key: "📜 Recepta de l'anell de corrent" },
   clinica:     { world: 304, evolve: "corredor", key: "💎 Pedra de la clínica de l'escull" },
+  geotermica:  { world: 205, from: ["turbina", "anguilaac"], key: "📜 Recepta de la central geotèrmica" },
+  hidra:       { world: 305, evolve: "taurobalena", key: "💎 Pedra de la hidra de les xemeneies" },
 };
 
 // Distraccions (enemics). lore: la descripció del bestiari (amb gràcia, com al compendi de l'autoescola); desc: què fa.
@@ -646,6 +655,25 @@ const TD_ENEMIES = {
   vessament:      { name: "El Vessament", hp: 2500, speed: 26, lives: 15, mana: 110, saber: 90, size: 155, boss: true, slick: { every: 2.5, len: 140, dur: 6, mult: 1.35 },
                     lore: "Un vessament de petroli que s'escampa pel fons. Darrere seu, tot llisca.",
                     desc: "Va deixant taques de petroli al camí (cada 2,5 s, 6 s): les distraccions que hi passen van un 35 % més ràpid." },
+  // (08/12) món 5 de l'Abisme: les Xemeneies (205 / 305), tot a fosques i amb fumaroles que entren en erupció
+  glitch:         { name: "Glitch tèrmic", hp: 55, speed: 70, lives: 1, mana: 6, saber: 3, size: 74, thermal: true,
+                    lore: "Un error de memòria que s'escalfa i s'escapa dels circuits. A fosques no el veu ningú: només el delata la calor.",
+                    desc: "Només es veu amb la llum de les fumaroles (quan entren en erupció): la llum de les criatures no el destapa." },
+  escoria:        { name: "Escòria", hp: 85, speed: 52, lives: 1, mana: 6, saber: 3, size: 80, crust: { hits: 3, radius: 170 },
+                    lore: "Un tros de residu que, quan passa per una fumarola, s'hi enganxa la lava i es fa una crosta dura.",
+                    desc: "Quan passa a prop d'una fumarola (170) es cobrix de crosta: para els 3 colps següents (el mal continu la travessa)." },
+  servidor:       { name: "El Servidor sobreescalfat", hp: 2900, speed: 24, lives: 15, mana: 110, saber: 90, size: 160, boss: true, lag: { every: 6, radius: 280, dur: 3, mult: 0.5 }, heat: true,
+                    lore: "Un servidor que s'ha quedat sense ventilació al fons de la fossa. Bull, i l'aire calent que trau ho alenteix tot.",
+                    desc: "Cada 6 s trau una onada de calor: les criatures de prop (280) disparen a la meitat de ritme durant 3 s." },
+  glitchmare:     { name: "La Glitch mare", hp: 3300, speed: 26, lives: 20, mana: 120, saber: 100, size: 165, boss: true, thermal: true, spawn: { type: "glitch", every: 2.2, max: 14, darkOnly: true },
+                    lore: "L'error d'on ixen tots els altres. A fosques es trenca a trossos, i cada tros és un glitch nou.",
+                    desc: "Com els Glitch tèrmics, només es veu amb la llum de les fumaroles. Mentre està a fosques, cada 2,2 s solta un Glitch tèrmic (fins a 14)." },
+  granescoria:    { name: "La Gran escòria", hp: 2600, speed: 24, lives: 15, mana: 110, saber: 90, size: 160, boss: true, shield: { hits: 10, rush: 1 }, crustRegen: true,
+                    lore: "Una muntanya de residus fosos que camina. Cada vegada que esclata una fumarola, la lava li torna a tapar els forats.",
+                    desc: "Du una crosta que para 10 colps i, a cada erupció de les fumaroles, la torna a tindre sencera." },
+  fumador:        { name: "El Fumador negre", hp: 3400, speed: 22, lives: 20, mana: 120, saber: 100, size: 170, boss: true, bubbleShield: { every: 5, radius: 230, n: 4, crust: 2 },
+                    lore: "Una xemeneia hidrotermal que s'ha arrancat del fons i camina. Pel cap li ix fum negre i, a les del voltant, les cobrix de crosta.",
+                    desc: "Cada 5 s cobrix de crosta 4 distraccions del voltant (230): cada crosta para 2 colps." },
   tortuga:        { name: "La Tortuga d'escombraries", hp: 3400, speed: 22, lives: 20, mana: 120, saber: 100, size: 170, boss: true, tideHeal: { pct: 0.012 },
                     lore: "Una tortuga gegant que du a l'esquena una closca feta de fem del mar. Amb la marea alta, el fem la fa més forta.",
                     desc: "Amb la marea alta es cura un 1,2 % de la vida cada segon." },
@@ -697,8 +725,8 @@ const TD_DEFENDER_ELEMENT = {
 // Les Matrícules d'Honor tenen dos elements: cada colp fa la meitat del dany amb cadascun
 const TD_DEFENDER_ELEMENT2 = { dron: "electric", pimare: "arca", quantic: "buit", spaghetti: "foc", turing: "arca", os: "natura", matriu: "arca", xarxa: "arca", vm: "arca", aguila: "natura", sumatori: "arca", brigada: "natura" };
 // Matrícules de l'Abisme: l'element de les seues ingredients, i el segon, el de l'altra (o el de l'Abisme)
-Object.assign(TD_DEFENDER_ELEMENT, { espiral: "buit", crancreial: "arca", dijkstra: "aigua", observatori: "llum", tonyines: "aigua", boscsubmari: "natura", anell: "electric", clinica: "aigua" });
-Object.assign(TD_DEFENDER_ELEMENT2, { espiral: "aigua", crancreial: "fisic", dijkstra: "llum", observatori: "fisic", tonyines: "fisic", boscsubmari: "aigua", anell: "aigua", clinica: "natura" });
+Object.assign(TD_DEFENDER_ELEMENT, { espiral: "buit", crancreial: "arca", dijkstra: "aigua", observatori: "llum", tonyines: "aigua", boscsubmari: "natura", anell: "electric", geotermica: "foc", hidra: "ombra", clinica: "aigua" });
+Object.assign(TD_DEFENDER_ELEMENT2, { espiral: "aigua", crancreial: "fisic", dijkstra: "llum", observatori: "fisic", tonyines: "fisic", boscsubmari: "aigua", anell: "aigua", geotermica: "electric", hidra: "foc", clinica: "natura" });
 for (const [id, d] of Object.entries(TD_DEFENDERS)) { d.el = TD_DEFENDER_ELEMENT[id] || "fisic"; if (TD_DEFENDER_ELEMENT2[id]) d.el2 = TD_DEFENDER_ELEMENT2[id]; }
 // weak: feble a; strong: forta contra; why: per què (al bestiari)
 const TD_ENEMY_ELEMENTS = {
@@ -741,6 +769,12 @@ const TD_ENEMY_ELEMENTS = {
   mareograf:      { weak: "arca", strong: "aigua", why: "Un bon càlcul el torna a calibrar; l'aigua és el que mana." },
   vessament:      { weak: "natura", strong: "aigua", why: "Els bacteris es mengen el petroli; l'aigua només l'escampa." },
   tortuga:        { weak: "foc", strong: "aigua", why: "El foc fon el fem de la closca; a l'aigua, és a casa." },
+  glitch:         { weak: "arca", strong: "foc", why: "Un bon càlcul el corregix; la calor és el que el fa viure." },
+  escoria:        { weak: "aigua", strong: "foc", why: "L'aigua freda la fa esclatar; el foc la torna a fondre." },
+  servidor:       { weak: "aigua", strong: "foc", why: "L'aigua el refreda (i el curtcircuita); més calor, encara el fa anar més." },
+  glitchmare:     { weak: "arca", strong: "foc", why: "Un bon càlcul troba l'error d'on ixen tots; la calor la fa créixer." },
+  granescoria:    { weak: "aigua", strong: "foc", why: "L'aigua la refreda i la crosta peta; el foc la fon i la torna a tapar." },
+  fumador:        { weak: "aigua", strong: "foc", why: "L'aigua freda li tapa la xemeneia; el foc és el que trau." },
   tacaoli:        { weak: "natura", strong: "aigua", why: "Hi ha bacteris que es mengen el petroli; l'aigua no el dilueix: hi sura per damunt." },
   xarxafantasma:  { weak: "foc", strong: "natura", why: "El niló es fon; entre les algues, s'enreda encara més." },
   tribunal:       { why: "Són tres: cada un és feble a un element diferent (elèctric, foc i natura), el que du damunt del cap, i fort contra un altre." },
@@ -813,6 +847,10 @@ Object.assign(TD_ARTIFACTS, {
                desc: lvl => `Un bastó de corall amb un calamar bioluminescent enroscat a dalt. +${Math.round(0.12 * tdArtMult(lvl) * 100)} % de dany i i, a la foscor, totes les criatures fan llum al voltant (${Math.round(90 + 240 * 0.25 * tdArtMult(lvl))}) i les que ja en feien, +${Math.round(0.25 * tdArtMult(lvl) * 100)} %.` },
   antena:    { name: "Branquies de termoclina", icon: "🌡️", slot: "branquies", boss: "mareograf", world: 204, stat: "dmg", value: 0.08, stat2: "hidden", value2: 0.15,
                desc: lvl => `Les branquies de l'ajolot es tornen com l'aigua del Mareògraf: calentes dalt (taronja) i fredes baix (blau), amb la línia de la termoclina al mig que puja i baixa com la marea. +${Math.round(0.08 * tdArtMult(lvl) * 100)} % de dany i +${Math.round(0.15 * tdArtMult(lvl) * 100)} % més contra les distraccions amb closca o escut i les que estan a fosques.` },
+  camera:    { name: "Càmera tèrmica", icon: "📷", slot: "ma", boss: "glitchmare", world: 205, stat: "darkDmg", value: 0.15, stat2: "thermal", value2: 1,
+               desc: lvl => `Una càmera tèrmica que l'ajolot porta a la mà: a la pantalla, el fred és blau i la calor, roig. Les criatures poden apuntar a les distraccions a fosques que estiguen a prop d'una fumarola, i fan +${Math.round(15 * lvl)} % de mal a les de fosques.` },
+  sofre:     { name: "Corona de sofre", icon: "👑", slot: "cap", boss: "fumador", world: 305, stat: "light", value: 0.1, stat2: "crystal", value2: 0.1,
+               desc: lvl => `Una diadema de cristalls de sofre groc que brillen a fosques. Totes les criatures fan una mica de llum (+${Math.round(10 * lvl)} %) i el cristall aguanta +${Math.round(10 * lvl)} % de vides.` },
   tortuga:   { name: "Closca de tortuga", icon: "🐢", slot: "pell", boss: "tortuga", world: 304, stat: "crystal", value: 0.15, stat2: "tide", value2: 1,
                desc: lvl => `La granoteta du una closca de tortuga a l'esquena, neta de fem. +${Math.round(0.15 * tdArtMult(lvl) * 100)} % de vida del cristall i la marea alta ja no frena cap criatura.` },
 });
@@ -1214,6 +1252,36 @@ TD_WORLDS.push(
 );
 TD_WORLDS.push({ ...TD_WORLDS.find(w => w.id === 204), id: 304, mode: "abf", name: "Els Escalons de la Marea Negra", needs: 303,
   waves: TD_WORLDS.find(w => w.id === 204).waves.map(w => w.map(([t, n, g]) => t === "ermita" ? ["quitra", Math.ceil(n * 0.6), g * 1.4] : t === "senyal" ? ["cuc", Math.ceil(n / 2), g * 1.6] : t === "paquet" ? ["llauna", Math.ceil(n / 2), g * 1.6] : [{ interf: "bossa", ermitagran: "vessament", mareograf: "tortuga" }[t] || t, n, g])) });
+// ---- Abisme, món 5: les Xemeneies (205 Informàtica, 305 Forestal; 08/12). Tot el mapa a fosques (TD_DARK_PLAN[5] = el
+// camí sencer, sense raigs ni plàncton). Dues entrades (dalt i baix a l'esquerra) que s'ajunten i el camí que serpenteja
+// entre xemeneies negres. Les fumaroles (vents.at) entren en erupció totes alhora cada vents.every s durant vents.on s:
+// il·luminen vents.r al voltant (tdbVentLights). El Glitch tèrmic només es veu amb aquesta llum; l'Escòria s'hi fa crosta.
+TD_WORLDS.push(
+  { id: 205, mode: "abi", name: "Les Xemeneies del Silenci", layout: "Xemeneies", needs: 204, hp: 1.4, mana: 170, abyss: true,
+    paths: [
+      [[-60, 150], [420, 150], [420, 470], [760, 470], [760, 210], [1100, 210], [1100, 700], [1300, 700], [1300, 470], [1500, 470]],
+      [[-60, 790], [420, 790], [420, 470], [760, 470], [760, 210], [1100, 210], [1100, 700], [1300, 700], [1300, 470], [1500, 470]],
+    ],
+    vents: { at: [[150, 470], [640, 760], [930, 90], [1200, 470], [940, 760]], every: 9, on: 2.6, r: 250 },
+    slots: [[220, 310], [220, 640], [590, 320], [590, 620], [930, 360], [930, 590], [1200, 300], [1200, 860], [1430, 640], [1430, 300], [820, 860]],
+    crystal: [1540, 470], student: [110, 860],
+    ext: { pres: [[[-360, -60], [-160, -60], [-160, 150]], [[-360, 1000], [-160, 1000], [-160, 790]]], slots: [[-290, 330], [-290, 620], [-40, 330], [-40, 620]], view: [-400, -100, 2020, 1136] }, // a l'onada 50
+    waves: [
+      [["glitch", 8, 0.9]],
+      [["glitch", 10, 0.8], ["procrastinacio", 2, 2.2]],
+      [["glitch", 8, 0.7], ["senyal", 6, 0.9]],
+      [["notificacio", 10, 0.6], ["glitch", 6, 0.8]],
+      [["glitch", 8, 0.8], ["servidor", 1, 1], ["procrastinacio", 3, 2]],
+      [["scroll", 8, 1], ["glitch", 8, 0.7]],
+      [["procrastinacio", 5, 1.6], ["glitch", 12, 0.5]],
+      [["glitch", 10, 0.6], ["interf", 8, 0.7], ["procrastinacio", 4, 1.6]],
+      [["notificacio", 14, 0.4], ["glitch", 10, 0.6], ["paquet", 6, 1]],
+      [["glitch", 14, 0.5], ["glitchmare", 1, 1], ["scroll", 6, 1], ["procrastinacio", 5, 1.5]],
+    ],
+  },
+);
+TD_WORLDS.push({ ...TD_WORLDS.find(w => w.id === 205), id: 305, mode: "abf", name: "Les Xemeneies de la Marea Negra", needs: 304,
+  waves: TD_WORLDS.find(w => w.id === 205).waves.map(w => w.map(([t, n, g]) => t === "glitch" ? ["escoria", Math.ceil(n * 0.6), g * 1.4] : t === "senyal" ? ["cuc", Math.ceil(n / 2), g * 1.6] : t === "paquet" ? ["llauna", Math.ceil(n / 2), g * 1.6] : [{ interf: "bossa", servidor: "granescoria", glitchmare: "fumador" }[t] || t, n, g])) });
 
 // Un món s'obri quan s'ha superat el d'abans (needs)
 // Un món s'obri quan el d'abans arriba a l'onada 50 (o, de les partides d'abans de les 100 onades, si ja l'havies superat)

@@ -193,7 +193,8 @@ function tdbDamage(e, amount, src = null, big = false, tick = 0) { // tick: sego
   const k = el2 ? (tdElemMult(e.def, elem) + tdElemMult(e.def, el2)) / 2 : tdElemMult(e.def, elem);
   const color = el2 ? tdbDualFill(elem, el2) : TD_ELEMENTS[elem]?.color || "#fff";
   if (e.dark && src && typeof src === "object" && TD_DEFENDERS[src.id]?.darkBonus) amount *= TD_DEFENDERS[src.id].darkBonus; // (el Leviatan, a la foscor)
-  if (src && typeof src === "object" && (e.dark || e.shield > 0 || e.def.hermit)) amount *= 1 + tdArtBonus("hidden"); // (l'Antena de l'ermità: a les de closca, escut o a fosques)
+  if (src && typeof src === "object" && (e.dark || e.shield > 0 || e.def.hermit)) amount *= 1 + tdArtBonus("hidden");
+  if (src && typeof src === "object" && e.dark) amount *= 1 + tdArtBonus("darkDmg"); // (la Càmera tèrmica) // (l'Antena de l'ermità: a les de closca, escut o a fosques)
   amount *= (1 + e.vuln) * (1 + (e.mark || 0) + (e.skyT > 0 ? e.sky : 0)) * k * (e.def.boss || e.def.giant ? 1 + tdArtBonus("bossDmg") : 1); // l'orbe abissal: més dany a caps i gegants
   if (src && typeof src === "object" && !tick && TD_DEFENDERS[src.id]) for (const b of Object.values(tdb.towers)) if (TD_DEFENDERS[b.id].bigdata) tdbData(b);
   if (src && typeof src === "object" && TD_DEFENDERS[src.id]) (tdb.dmg ||= {})[src.id] = (tdb.dmg[src.id] || 0) + Math.max(0, Math.min(amount, e.hp)); // per a l'estadística (el que de veritat lleva)

@@ -276,6 +276,17 @@ Object.assign(TD_AXO_WEAR, {
       ${[[14, -20, 0], [22, 4, 1], [10, 16, 2]].map(([a, b, k]) => `<circle class="bub b${k}" cx="${a}" cy="${b}" r="1.6" fill="none" stroke="#fff" stroke-width="0.8" opacity="0.8"/>`).join("")}</g>`;
     return `<defs><linearGradient id="tc-grad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff6a3a"/><stop offset="0.35" stop-color="#ffc24a"/><stop offset="0.55" stop-color="#9fe4ff"/><stop offset="1" stop-color="#2a6aff"/></linearGradient></defs>
       <g class="termoclina">${side(40, 66, true)}${side(152, 66, false)}</g>`; } },
+  // la càmera tèrmica (món 5): l'ajolot la sosté alçada amb la pota de davant esquerra; a la pantalla, una silueta
+  // en colors de calor (blau fred, groc, roig) i el punt de mira; la llumeta de gravar parpelleja
+  camera: { hides: ["foot-l"], front: () => `<g class="camera"><path d="M40 120 Q34 100 28 86" stroke="${TD_AXO_SKINS.leucistic.body}" stroke-width="12" fill="none" stroke-linecap="round"/>
+      <g transform="translate(14 74) rotate(-12)"><rect x="-22" y="-16" width="44" height="32" rx="5" fill="#2a2e36" stroke="#14161a" stroke-width="2"/>
+        <rect x="-18" y="-12" width="28" height="24" rx="2" fill="url(#cam-heat)"/>
+        <path d="M-7 8 C-9 0 -6 -6 -4 -7 C-2 -9 2 -9 3 -6 C6 -4 6 2 4 8 Z" fill="#ff3a2a" opacity="0.85"/><circle cx="-1" cy="-3" r="3" fill="#ffe27a"/>
+        <path d="M-4 0 h6 M-1 -3 v6" stroke="#fff" stroke-width="0.9" opacity="0.8"/>
+        <rect x="12" y="-12" width="7" height="24" rx="2" fill="#1a1c22"/><circle cx="15.5" cy="-6" r="2" class="tw tw0" fill="#ff3a2a"/><circle cx="15.5" cy="2" r="1.6" fill="#5a6070"/><circle cx="15.5" cy="8" r="1.6" fill="#5a6070"/>
+        <rect x="-10" y="16" width="10" height="8" rx="2" fill="#2a2e36" stroke="#14161a" stroke-width="1.4"/></g>
+      <defs><linearGradient id="cam-heat" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#2a3aff"/><stop offset="0.45" stop-color="#5ad8ff"/><stop offset="0.7" stop-color="#ffd27a"/><stop offset="1" stop-color="#ff6a3a"/></linearGradient></defs></g>
+      <ellipse cx="28" cy="88" rx="8" ry="7" fill="${TD_AXO_SKINS.leucistic.body}" stroke="${TD_AXO_SKINS.leucistic.line}" stroke-width="1.6"/>` },
   // la llanterna del rap: una canya fosca que l'ajolot sosté amb la pota de davant esquerra (alçada) i, a la punta,
   // l'esquer del rap, una bombeta que brilla i fa pampallugues
   // l'antena de l'ermità (món 4): una antena de router rovellada clavada al cap, amb el llum de dalt que parpelleja i un
@@ -364,6 +375,12 @@ const TD_ARTIFACT_WEAR = {
 // ---- l'Abisme (mons 1-3) de la granoteta: diadema de petxines, pell de nàcar i bastó del calamar
 Object.assign(TD_ARTIFACT_WEAR, {
   // una diadema de petxines de pelegrí, estreletes de mar i perles entre les fulles de la corona
+  // la corona de sofre (món 5 de la granoteta): cristalls grocs de sofre (prismes punxeguts) clavats a la diadema, que
+  // brillen a fosques (.sofre-c) i un fumet groguenc
+  sofre: { front: (() => { const cr = (x, y, h, r, k) => `<g transform="translate(${x} ${y}) rotate(${r})"><path class="sofre-c c${k % 3}" d="M-5 0 L-4 ${-h * 0.7} L0 ${-h} L4 ${-h * 0.7} L5 0 Z" fill="#f2d23a" stroke="#a08010" stroke-width="1"/>
+      <path d="M0 ${-h} L0 0 M-4 ${-h * 0.7} L0 ${-h * 0.45}" stroke="#fff6b0" stroke-width="0.9" opacity="0.8"/></g>`;
+    return `<g class="sofre"><circle cx="70" cy="26" r="30" fill="#ffe24a" opacity="0.08"/>${cr(46, 40, 14, -30, 0)}${cr(56, 34, 18, -16, 1)}${cr(64, 31, 22, -5, 2)}${cr(72, 30, 26, 2, 0)}${cr(80, 31, 22, 8, 1)}${cr(88, 34, 18, 18, 2)}${cr(96, 40, 14, 30, 0)}
+      ${[[60, 38], [76, 37], [92, 40]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.8" fill="#fff6b0"/>`).join("")}</g>`; })() },
   petxines: { front: (() => { const shell = (x, y, r, c) => `<g transform="translate(${x} ${y}) rotate(${r})"><path d="M0 4 L-8 -6 Q0 -12 8 -6 Z" fill="${c}" stroke="#a8786a" stroke-width="0.9"/>
       ${[-5, -2.5, 0, 2.5, 5].map(dx => `<path d="M0 4 L${dx * 1.4} -8" stroke="#a8786a" stroke-width="0.7"/>`).join("")}<path d="M-3 4 h6 v2 h-6 z" fill="${c}" stroke="#a8786a" stroke-width="0.7"/></g>`;
     const star = (x, y, k, c) => `<path transform="translate(${x} ${y}) scale(${k})" d="${[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(i => { const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? 2.4 : 6; return `${i ? "L" : "M"}${(Math.cos(a) * rr).toFixed(1)} ${(Math.sin(a) * rr).toFixed(1)}`; }).join(" ")} Z" fill="${c}" stroke="#a0402a" stroke-width="0.6"/>`;
