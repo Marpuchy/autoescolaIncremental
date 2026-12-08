@@ -71,7 +71,7 @@ function tdbUpdate(dt) {
   tdbBubbles(dt);
   tdbDarkUpdate(dt);
   tdbTideTick(dt); // (la marea del món 4)
-  tdbVentTick(); // (les erupcions del món 5)
+  tdbVentTick(dt); // (les erupcions dels mons 5 i 6)
   // coses que han de passar d'ací a un moment, en temps de joc (p. ej. els blocs de l'Stack Overflow quan arriben)
   if (tdb.later?.length) { const now = tdb.later.filter(l => l.at <= tdb.time); tdb.later = tdb.later.filter(l => l.at > tdb.time); now.forEach(l => l.fn()); }
   // pausa entre onades (als mons de 100 onades, la següent comença sola)
@@ -239,8 +239,16 @@ function tdbUpdate(dt) {
 }
 // Velocitat pròpia: els Reels sense escut corren; la data d'entrega va més ràpid com menys vida li queda
 // Abisme: la corrent del tram on està (els trams es compten sobre el camí del món sense l'ampliació de l'onada 50)
+// (món 6: currentsEnd, els trams compten des del final del camí, perquè valguen per a les dues entrades)
+const tdbCurrentsOf = () => { const B = tdb.world.base || tdb.world; return B.currentsEnd || B.currents || null; };
+function tdbCurrentIdx(e) {
+  const B = tdb.world.base || tdb.world; if (!B.currentsEnd) return -1;
+  const d = tdbP(e).total - e.dist; return B.currentsEnd.findIndex(([a, b]) => d >= a && d <= b);
+}
 function tdbCurrentAt(e) {
-  const W = tdb.world, C = (W.base || W).currents;
+  const W = tdb.world, B = W.base || W;
+  if (B.currentsEnd) { const i = tdbCurrentIdx(e); return i >= 0 ? B.currentsEnd[i][2] : 0; }
+  const C = B.currents;
   if (!C) return 0;
   if (W._curOff == null) W._curOff = tdbPath(W.path).total - tdbPath((W.base || W).path).total;
   const d = e.dist - W._curOff, c = C.find(([a, b]) => d >= a && d <= b);
@@ -295,8 +303,9 @@ function tdbSpeedMult(e) {
   let k = 1;
   if (d.shield && e.shield <= 0) k *= d.shield.rush;
   if (d.deadline) k *= 1 + d.deadline.max * (1 - Math.max(0, e.hp) / e.maxHp);
-  const cur = tdbCurrentAt(e);
+  const cur = d.noCurrent ? 0 : tdbCurrentAt(e); // (l'Àncora perduda: les corrents no li fan res)
   if (cur) k *= d.drift ? Math.max(0.25, 1 + (cur - 1) * d.drift.mult) : cur; // la bossa de plàstic, el doble
+  if (cur && d.currentRush) k *= d.currentRush; // el Vòrtex de dades: a les corrents, encara més
   if (e.oilT > 0) k *= tdEnemy("tacaoli").oil.mult;
   if (e.boostT > 0) k *= tdEnemy("bombona").blast.mult; // l'esclat de la Bombona
   if (e.gripUntil > tdb.time) k *= e.gripSlow; // la pinça del ROV
@@ -359,6 +368,11 @@ function tdbEnemyAbility(e, dt) {
       t.stainAt = tdb.time; t.lagT = d.stain.dur; t.lagMult = d.stain.mult; t.el?.classList.add("stained"); setTimeout(() => t.el?.classList.remove("stained"), d.stain.dur * 1000);
       const [sx, sy] = tdbS(...tdb.world.slots[t.slot]); tdbNumber(sx, sy - 70, "🛢️ tacada", "#3a3a3a"); }
   }
+  if (d.eruptCall) { // el Silenci, la Reina de la Marea Negra: fan entrar en erupció totes les fumaroles
+    const V = tdbVentsOf(); if (V && (e.ecT = (e.ecT || 0) + dt) >= d.eruptCall.every) { e.ecT = 0; tdb.ventForceT = V.on; } }
+  if (d.loop) { // el Bucle infinit: en entrar en una corrent a favor, fa una volta enrere (una vegada per corrent)
+    const ci = tdbCurrentIdx(e), C = ci >= 0 && tdbCurrentsOf()[ci];
+    if (C && C[2] > 1 && !(e.loops ||= new Set()).has(ci)) { e.loops.add(ci); e.revT = d.loop.back; tdbRestart(e.el, "warped"); const [sx, sy] = tdbS(...tdbPos(e)); tdbNumber(sx, sy - e.size - 20, "🔁", "#7fe8ff"); } }
   if (d.tideFlip) { // el Mareògraf trencat: gira la marea
     if ((e.tfT = (e.tfT || 0) + dt) >= d.tideFlip.every) { e.tfT = 0; tdb.tideFlip = !tdb.tideFlip; }
   }

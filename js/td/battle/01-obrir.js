@@ -349,6 +349,7 @@ function tdbBuildView() {
   for (const p of tdb.projs) if (p.el) $("tdb-proj").append(p.el);
   for (const z of tdb.zones || []) { if (z.el) $("tdb-lines").append(z.el); if (z.front) $("tdb-over").append(z.front); }
   if (typeof tdbTideDraw === "function") tdbTideDraw(); // (la marea del món 4)
+  if (typeof tdbRockyDraw === "function") tdbRockyDraw(); // (la roca, la fosa i el sofre del món 6)
   if (typeof tdbVentDraw === "function") tdbVentDraw(); // (les xemeneies del món 5)
   if (typeof tdbRelines === "function") tdbRelines(); // (07/12) i les estructures fixes: la cinta de l'Observatori, les boies, l'Ecoducte, el Contrafoc (es perdien en tornar a pintar el mapa)
   tdbAuraMarks(true); // en tornar a pintar el mapa (girar la pantalla), les arrels ja estan crescudes

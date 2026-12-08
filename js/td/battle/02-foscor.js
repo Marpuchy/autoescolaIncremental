@@ -5,7 +5,7 @@
 // Tremolosa en pegar, l'ona del Kraken, les formes abissals de llum). El Catxalot les troba igualment amb el sonar, i el
 // Leviatan (ombra) les veu i els pega més fort. Els trams: TD_DARK_PLAN (fraccions del camí, segons el món)
 const TD_DARK_PLAN = { 3: [[0.2, 0.45], [0.6, 0.85]], 4: [[0.24, 0.4], [0.58, 0.76]], 5: [[0, 1]], // (5: les Xemeneies, tot a fosques)
-  6: [[0.14, 0.32], [0.44, 0.62], [0.72, 0.88]] };
+  6: [[0, 1]] }; // (6: el Remolí, també tot a fosques)
 // el que afig el tros nou de l'onada 50 al principi del camí: les fumaroles, la foscor i la bioluminescència es
 // compten sobre el camí de base
 const tdbExtOff = () => { const W = tdb.world, B = W.base || W; return W === B || !W.path || !B.path ? 0 : tdbPath(W.path).total - tdbPath(B.path).total; };
@@ -30,6 +30,7 @@ function tdbDarkDraw() {
   tdb.reefRays = !!(tdb.world.base || tdb.world).abyss && tdBase(tdb.world.mode) === "forestal"; // (els raigs de la Cúpula fan clarianes)
   tdbNatureLights(); // (pas 4, 08/12: als mons 3, els raigs que cauen i el plàncton)
   tdb.lightsAt = 0; tdbLightsDraw(true); // (les llums ja, abans de començar l'onada)
+  tdbRockyDraw(); tdbVentDraw(); // (08/12: #tdb-dark s'acaba de buidar: hi tornen el sofre i les brases de les fumaroles)
 }
 // Pas 4 (08/12), només als mons 3 de l'Abisme (l'Estació i la Fosa):
 // · Raigs de llum natural FIXOS, tres dels quatre d'abans del rework (TD_REEF_RAYS, 03-fons; sense el de la dreta): cauen de dalt del mapa una
@@ -80,7 +81,9 @@ function tdbAmbientDraw(amb) {
     <rect class="tdb-amb-shade" x="-4000" y="-4000" width="10000" height="10000" mask="url(#tdb-lightmask)"/><g class="tdb-snow">${snow}</g>`;
 }
 const tdbSeesDark = t => !!t && !!(TD_DEFENDERS[t.id]?.seesDark || TD_DEFENDERS[t.id]?.hitsDark); // (el Catxalot amb el sonar, el Leviatan d'ombra; i les armes que fan llum en pegar —hitsDark: la Tremolosa, el Kraken, el Disc de Secchi—, que si no mai podrien encendre res)
-const tdbCanHit = (e, t) => tdbVisible(e) || (e.dark && tdbSeeable(e) && (tdbSeesDark(t) || tdbThermalSeen(e)));
+// (la Pell abissal, tdArtBonus("nearSight"): les criatures veuen les de fosques que tenen molt a prop)
+const tdbNearSight = (e, t) => { const r = typeof tdArtBonus === "function" ? tdArtBonus("nearSight") : 0; return r > 0 && t?.slot != null && tdbDistTo(e, ...tdbTPos(t)) <= r; };
+const tdbCanHit = (e, t) => tdbVisible(e) || (e.dark && tdbSeeable(e) && (tdbSeesDark(t) || tdbThermalSeen(e) || tdbNearSight(e, t)));
 // la llum: d'on ve i quant d'abast (en coordenades del mapa)
 // Món 2 (Bombolles): les fumaroles de la vora del camí trauen columnes de bombolles; la distracció que hi entra se'n
 // va amunt i sura parada uns segons (si li peguen, esclata: tdbDamage). Els caps no suren
@@ -236,12 +239,14 @@ const tdbFree = t => !TD_DEFENDERS[t.id].immune && !(t.protectUntil > tdb.time);
 // queden unes brases i bombolles (es veuen a fosques, però no fan llum). La Càmera tèrmica (tdArtBonus("thermal")) deixa
 // apuntar a les de fosques que estiguen a prop d'una fumarola (vents.r), encara que no hi haja erupció.
 const tdbVentsOf = () => (tdb.world.base || tdb.world).vents;
-const tdbVentOn = () => { const V = tdbVentsOf(); return !!V && (tdb.time || 0) % V.every >= V.every - V.on; };
+// (tdb.ventForceT: el Silenci i la Reina de la Marea Negra hi criden una erupció fora de torn)
+const tdbVentOn = () => { const V = tdbVentsOf(); return !!V && ((tdb.ventForceT || 0) > 0 || (tdb.time || 0) % V.every >= V.every - V.on); };
 const tdbVentLights = () => { const V = tdbVentsOf(); return V && tdbVentOn() ? V.at.map(([x, y]) => [x, y, V.r]) : []; };
 const tdbNearVent = (e, r) => { const V = tdbVentsOf(); if (!V) return -1; const [x, y] = tdbPos(e); return V.at.findIndex(([vx, vy]) => Math.hypot(x - vx, y - vy) <= (r || V.r)); };
 const tdbThermalSeen = e => typeof tdArtBonus === "function" && tdArtBonus("thermal") > 0 && tdbNearVent(e) >= 0;
-function tdbVentTick() {
+function tdbVentTick(dt = 0) {
   const V = tdbVentsOf(); if (!V) return;
+  if (tdb.ventForceT > 0) tdb.ventForceT -= dt;
   const on = tdbVentOn(); if (on === !!tdb.ventWas) return;
   tdb.ventWas = on; document.querySelectorAll(".tdb-vents, .tdb-vent-glow, .tdb-geovent:not(.prev)").forEach(g => g.classList.toggle("erupt", on));
   if (!on) return;
@@ -281,6 +286,29 @@ function tdbCrust(e, hits) {
 }
 // les xemeneies: torres de roca negra amb la boca de lava (a #tdb-lines, es veuen quan hi ha llum) i, a #tdb-dark, les
 // brases i les bombolles de la boca (sempre visibles, perquè se sàpiga on són)
+// ---- Món 6 (el Remolí, 08/12): fons de roca (world.rocky): roques fosques, la fosa del mig (un forat negre amb vores
+// de roca al voltant del cristall) i cristalls de sofre decoratius que brillen fluix (a #tdb-dark: es veuen a fosques)
+function tdbRockyDraw() {
+  const W = tdb.world.base || tdb.world, lines = $("tdb-lines"), dk = $("tdb-dark");
+  lines?.querySelector(".tdb-rocky")?.remove(); dk?.querySelector(".tdb-sulfur")?.remove();
+  if (!W.rocky || !lines) return;
+  const f = v => v.toFixed(0); let seed = 77; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const free = (x, y, m) => tdb.paths.every(P => { for (let d = 0; d <= P.total; d += 25) { const [px, py] = P.at(d); if (Math.hypot(px - x, py - y) < m) return false; } return true; })
+    && tdb.world.slots.every(([sx, sy]) => Math.hypot(sx - x, sy - y) > m) && Math.hypot(W.crystal[0] - x, W.crystal[1] - y) > 200;
+  const spots = m => { const out = []; for (let k = 0; k < 400 && out.length < 40; k++) { const x = -40 + rnd() * 1560, y = 40 + rnd() * 880; if (free(x, y, m) && out.every(([ox, oy]) => Math.hypot(ox - x, oy - y) > 90)) out.push([x, y]); } return out; };
+  const rock = ([x, y]) => { const [sx, sy] = tdbS(x, y), r = 16 + rnd() * 22, n = 7; let d = "";
+    for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2, rr = r * (0.7 + rnd() * 0.4); d += `${i ? "L" : "M"}${f(sx + Math.cos(a) * rr)} ${f(sy + Math.sin(a) * rr * 0.7)} `; }
+    return `<path d="${d}Z" class="rk"/><path d="M${f(sx - r * 0.4)} ${f(sy - r * 0.2)} l${f(r * 0.5)} ${f(r * 0.15)}" class="rk-l"/>`; };
+  const [cx, cy] = tdbS(...W.crystal);
+  // la fosa: un forat fosc el·líptic amb vores de roca, darrere del cristall
+  const pit = `<ellipse cx="${f(cx)}" cy="${f(cy + 14)}" rx="190" ry="120" fill="url(#tdb-pit-g)"/>${Array.from({ length: 14 }, (_, i) => { const a = i / 14 * Math.PI * 2, x = cx + Math.cos(a) * 170, y = cy + 14 + Math.sin(a) * 104; return `<path d="M${f(x - 12)} ${f(y + 6)} L${f(x - 4)} ${f(y - 8)} L${f(x + 10)} ${f(y - 4)} L${f(x + 12)} ${f(y + 8)} Z" class="rk"/>`; }).join("")}`;
+  lines.insertAdjacentHTML("afterbegin", `<g class="tdb-rocky"><defs><radialGradient id="tdb-pit-g"><stop offset="0" stop-color="#000" stop-opacity="0.95"/><stop offset="0.7" stop-color="#02040a" stop-opacity="0.7"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient></defs>
+    ${spots(80).map(rock).join("")}${pit}</g>`);
+  // els cristalls de sofre: grups de 3-5 prismes grocs que brillen fluix
+  if (dk) dk.insertAdjacentHTML("beforeend", `<g class="tdb-sulfur">${spots(70).slice(0, 12).map(([x, y], k) => { const [sx, sy] = tdbS(x, y), n = 3 + (k % 3);
+    return `<g transform="translate(${f(sx)} ${f(sy)})" style="animation-delay:-${(k * 0.4).toFixed(1)}s"><ellipse rx="16" ry="5" fill="#ffe24a" opacity="0.12"/>${Array.from({ length: n }, (_, i) => { const x = (i - (n - 1) / 2) * 7, h = 12 + ((i * 7 + k) % 4) * 5, a = (i - (n - 1) / 2) * 14;
+      return `<path transform="rotate(${a} ${x} 0)" d="M${x - 3} 0 L${x - 2.4} ${-h * 0.7} L${x} ${-h} L${x + 2.4} ${-h * 0.7} L${x + 3} 0 Z" fill="#d8b820" stroke="#8a7010" stroke-width="0.8"/><path transform="rotate(${a} ${x} 0)" d="M${x} ${-h + 1} V-1" stroke="#fff6b0" stroke-width="0.7" opacity="0.7"/>`; }).join("")}</g>`; }).join("")}</g>`);
+}
 function tdbVentDraw() {
   const V = tdbVentsOf(); const lines = $("tdb-lines"), dk = $("tdb-dark");
   lines?.querySelector(".tdb-vents")?.remove(); dk?.querySelector(".tdb-vent-glow")?.remove();

@@ -573,3 +573,28 @@ pestanya del planeta on estàs.
 - **Foscor, 08/12 (2)**: cap criatura dispara si no veu cap distracció (`tdbFire0`: la Central ja no ix amb només les de
   fosques) i l'Anell de corrent ja no té `hitsDark`. A fosques només apunten les que hi veuen (Peix drac, Hidra, Catxalot,
   Leviatan, i les `hitsDark`: Tremolosa, Kraken, Secchi); el mal de zona que ja hi és (ones, termoclines, esclats) sí que hi arriba.
+
+## Món 6 de l'Abisme: el Remolí (08/12)
+- **Mons**: 206 «El Remolí del Silenci» (abi, necessita 205; hp ×1,5, maná 190) i 306 «El Remolí de la Marea Negra» (abf;
+  bucle→ancora, senyal→cuc, glitch→escoria, ermita→quitra, vortex→xarxa, silenci→reina). Camí en espiral cap a la fosa del
+  mig (on hi ha el cristall), dues entrades (dalt a l'esquerra i a la dreta) que s'ajunten (`paths`, `ext.pres`).
+- **Mecàniques juntes**: tot a fosques (`TD_DARK_PLAN[6] = [[0, 1]]`), marea (`tide.waterY` 700: la fila de baix queda sota
+  l'aigua; `low` i `sand` buits, `tdbTideLow` hi posa els de davall), fumaroles (`vents`) i corrents (`currentsEnd`: trams
+  comptats des del final del camí, perquè valguen per a les dues entrades: `tdbCurrentsOf`, `tdbCurrentIdx`, art i Turbina).
+- **Fons de roca** (`rocky`, `tdbRockyDraw`): roques fosques, la fosa (forat negre amb vores de roca) al voltant del
+  cristall i cristalls de sofre decoratius que brillen fluix (a `#tdb-dark`). `tdbDarkDraw` torna a posar el sofre i les
+  brases de les fumaroles després de buidar `#tdb-dark` (abans, al món 5, les brases es perdien).
+- **Distraccions**: Bucle infinit (`bucle`, `loop`: en una corrent a favor fa una volta enrere amb `revT`, una vegada per
+  corrent), Àncora perduda (`ancora`, `noCurrent` + `stain` que frena criatures). Caps (suposat, Marc no ho va triar): Vòrtex
+  de dades (`vortex`, `currentRush` ×1,8 + `spawn` de bucles), el Silenci (`silenci`, final abi: `tideFlip`, `blackout`,
+  `eruptCall` → `tdb.ventForceT`), la Xarxa d'arrossegament (`xarxa`, `rumor`: accelera les del voltant) i la Reina de la
+  Marea Negra (`reina`, final abf: `tideFlip`, `tideHeal`, `eruptCall`).
+- **Artefactes**: Pell abissal (`abissal`, pell de l'ajolot, del Silenci: `nearSight` 130 —les criatures apunten a les de
+  fosques molt a prop, `tdbNearSight`— i +5 % de mal; ajolot negre amb fotòfors) i Pell de sofre (`pellsofre`, pell de la
+  granoteta, de la Reina: `darkDmg` 0,12 i `waveMana` 0,1; granoteta groga amb cristalls a la capa, la diadema i el llibre).
+- **Matrícules** (`TD_FORGE` 206/306):
+  - **Balena del remolí** (`balenaremoli`, evolució de la Balena big data, Lògica i dades; aigua + arca): rol `whirl`
+    (`tdbWhirl`): zona remolí al camí on hi ha la distracció, que les arrossega cap al centre (`z.pull`), les frena i les
+    fa mal; ×1,4 amb marea alta; especial `remoli` cada 5 (remolí gegant). Bot 203: ~104.
+  - **Reserva de la fosa** (`reservafosa`, Biorock + Boia de reserva, Conservació; natura + llum): rol `reserve` amb una
+    reserva més gran (radi 150, −40 % velocitat, +25 % mal rebut), llum 200 i `aura` +25 % (320).

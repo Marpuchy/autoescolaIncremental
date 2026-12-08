@@ -492,6 +492,13 @@ const TD_DEFENDERS = {
   hidra:       { seesDark: true, darkBonus: 1.4, mode: "abf", subj: "fau", rar: "mh", name: "Hidra de les xemeneies", dmg: 12, rate: 0.45, range: 760, cost: 170, role: "hydra",
                  hydra: { heads: 3, width: 22 }, special: { every: 6, type: "tripleraig", mult: 2.4, width: 38 },
                  desc: "El Peix drac negre, evolucionat a la calor de les xemeneies: un cos amb vetes de lava i tres caps, cada un amb la seua llumeta. Cada cap apunta a una distracció diferent (primer, a les de fosques: hi veu i els fa un 40 % més de mal) i el seu raig travessa totes les que troba en línia. Quan les fumaroles entren en erupció, els tres caps disparen doble. Cada 6, els tres caps ajunten el raig en un de sol, ample, que travessa tot (×2,4)." },
+  // (08/12, món 6 de l'Abisme) la Balena del remolí i la Reserva de la fosa
+  balenaremoli:{ mode: "abi", subj: "dad", rar: "mh", name: "Balena del remolí", dmg: 30, rate: 0.5, range: 320, cost: 170, role: "whirl",
+                 whirl: { radius: 110, slow: 0.6, dur: 2.6, dps: 0.28, pull: 2.2, tide: 1.4 }, special: { every: 5, type: "remoli", radius: 190, dur: 4, mult: 2 },
+                 desc: "La Balena big data, evolucionada: s'ha capbussat al fons de la fosa. Cada vegada que es capbussa, fa un remolí al camí on hi ha una distracció: les que hi entren hi giren (les arrossega cap al centre), van molt lentes i hi perden vida. Amb la marea alta, el remolí és més gran. Cada 5, un remolí gegant que dura més i fa el doble de mal." },
+  reservafosa: { light: { r: 200 }, mode: "abf", subj: "cns", rar: "mh", name: "Reserva de la fosa", dmg: 0, rate: 0.5, range: 300, cost: 170, role: "reserve",
+                 reserve: { radius: 150, slow: 0.4, weak: 0.25 }, aura: { dmg: 0.25, radius: 320 },
+                 desc: "El Biorock i la Boia de reserva marina, fets u: una reserva marina dins de la fosa, amb l'escull que creix al voltant de la boia. Delimita un tros gran de camí (dins del seu abast): les distraccions hi van un 40 % més lentes i reben un 25 % més de mal. Il·lumina el seu tram, i les criatures del voltant (320) fan +25 % de mal." },
   boscsubmari: { mode: "abf", subj: "mnt", rar: "mh", name: "Bosc submarí", dmg: 8.2, rate: 0.75, range: 300, cost: 170, role: "kelpnet", projSpeed: 0.55, regrow: 1,
                  kelpnet: { radius: 70, dur: 6, max: 4, slow: 0.35, stun: 0.4, hitMult: 0.2 }, meadow: { every: 3, radius: 55, dps: 0.5, dur: 9, max: 3, slow: 0.2 }, kelpGrow: { full: 6, max: 2, every: 2.5 },
                  special: { every: 7, type: "temporal", mult: 2, stun: 0.8 },
@@ -522,6 +529,8 @@ const TD_FORGE = {
   clinica:     { world: 304, evolve: "corredor", key: "💎 Pedra de la clínica de l'escull" },
   geotermica:  { world: 205, evolve: "turbina", key: "💎 Pedra de la central geotèrmica" },
   hidra:       { world: 305, evolve: "taurobalena", key: "💎 Pedra de la hidra de les xemeneies" },
+  balenaremoli:{ world: 206, evolve: "balena", key: "💎 Pedra de la balena del remolí" },
+  reservafosa: { world: 306, from: ["biorock", "boiareserva"], key: "📜 Recepta de la reserva de la fosa" },
 };
 
 // Distraccions (enemics). lore: la descripció del bestiari (amb gràcia, com al compendi de l'autoescola); desc: què fa.
@@ -675,6 +684,25 @@ const TD_ENEMIES = {
   fumador:        { name: "El Fumador negre", hp: 3400, speed: 22, lives: 20, mana: 120, saber: 100, size: 170, boss: true, bubbleShield: { every: 5, radius: 230, n: 4, crust: 2 },
                     lore: "Una xemeneia hidrotermal que s'ha arrancat del fons i camina. Pel cap li ix fum negre i, a les del voltant, les cobrix de crosta.",
                     desc: "Cada 5 s cobrix de crosta 4 distraccions del voltant (230): cada crosta para 2 colps." },
+  // (08/12) món 6 de l'Abisme: el Remolí (206 / 306), tot a fosques, amb marea, fumaroles i corrents
+  bucle:          { name: "Bucle infinit", hp: 60, speed: 72, lives: 1, mana: 6, saber: 3, size: 74, loop: { back: 1.1 },
+                    lore: "Un trosset de codi que no sap eixir del seu bucle. Quan l'agafa una corrent, fa una volta i torna a passar.",
+                    desc: "Quan entra en una corrent a favor, fa una volta enrere (1,1 s) i torna a passar (una vegada per corrent)." },
+  ancora:         { name: "Àncora perduda", hp: 110, speed: 44, lives: 1, mana: 6, saber: 3, size: 82, noCurrent: true, stain: { radius: 130, dur: 2.5, mult: 0.6, cd: 3 },
+                    lore: "Una àncora que algú va deixar al fons. Les corrents no la mouen, i on passa, tot s'hi enganxa.",
+                    desc: "Les corrents no li fan res. Quan passa a prop d'una criatura (130), la frena: 2,5 s disparant a un 60 % del ritme." },
+  vortex:         { name: "El Vòrtex de dades", hp: 3000, speed: 24, lives: 15, mana: 110, saber: 90, size: 160, boss: true, currentRush: 1.8, spawn: { type: "bucle", every: 3, max: 8 },
+                    lore: "Un remolí de dades que gira sense parar. Dins hi van caient bucles que no tornen mai a eixir.",
+                    desc: "A les corrents va molt més ràpid (×1,8). Cada 3 s solta un Bucle infinit (fins a 8)." },
+  silenci:        { name: "El Silenci", hp: 3800, speed: 22, lives: 25, mana: 140, saber: 120, size: 175, boss: true, tideFlip: { every: 10 }, blackout: { every: 12, dur: 3 }, eruptCall: { every: 9 },
+                    lore: "El que hi ha al fons de tot: on no arriba cap so, cap llum i cap dada. Mou la marea, apaga les llums i fa bullir les fumaroles.",
+                    desc: "Cada 10 s gira la marea, cada 12 s apaga les llums de les criatures (3 s) i cada 9 s fa entrar en erupció totes les fumaroles." },
+  xarxa:          { name: "La Xarxa d'arrossegament", hp: 2600, speed: 26, lives: 15, mana: 110, saber: 90, size: 160, boss: true, rumor: { radius: 170, mult: 1.35 },
+                    lore: "Una xarxa de pesca abandonada que s'arrossega pel fons i s'ho emporta tot amb ella.",
+                    desc: "Les distraccions que té a prop (170) van un 35 % més ràpid." },
+  reina:          { name: "La Reina de la Marea Negra", hp: 3900, speed: 20, lives: 25, mana: 140, saber: 120, size: 180, boss: true, tideFlip: { every: 10 }, tideHeal: { pct: 0.01 }, eruptCall: { every: 9 },
+                    lore: "El cor de tot el petroli i el fem del mar. On ella mana, la marea puja i baixa quan vol i el fons bull.",
+                    desc: "Cada 10 s gira la marea; amb la marea alta es cura un 1 % cada segon; cada 9 s fa entrar en erupció totes les fumaroles." },
   tortuga:        { name: "La Tortuga d'escombraries", hp: 3400, speed: 22, lives: 20, mana: 120, saber: 100, size: 170, boss: true, tideHeal: { pct: 0.012 },
                     lore: "Una tortuga gegant que du a l'esquena una closca feta de fem del mar. Amb la marea alta, el fem la fa més forta.",
                     desc: "Amb la marea alta es cura un 1,2 % de la vida cada segon." },
@@ -726,8 +754,8 @@ const TD_DEFENDER_ELEMENT = {
 // Les Matrícules d'Honor tenen dos elements: cada colp fa la meitat del dany amb cadascun
 const TD_DEFENDER_ELEMENT2 = { dron: "electric", pimare: "arca", quantic: "buit", spaghetti: "foc", turing: "arca", os: "natura", matriu: "arca", xarxa: "arca", vm: "arca", aguila: "natura", sumatori: "arca", brigada: "natura" };
 // Matrícules de l'Abisme: l'element de les seues ingredients, i el segon, el de l'altra (o el de l'Abisme)
-Object.assign(TD_DEFENDER_ELEMENT, { espiral: "buit", crancreial: "arca", dijkstra: "aigua", observatori: "llum", tonyines: "aigua", boscsubmari: "natura", anell: "electric", geotermica: "aigua", hidra: "ombra", clinica: "aigua" });
-Object.assign(TD_DEFENDER_ELEMENT2, { espiral: "aigua", crancreial: "fisic", dijkstra: "llum", observatori: "fisic", tonyines: "fisic", boscsubmari: "aigua", anell: "aigua", geotermica: "foc", hidra: "foc", clinica: "natura" });
+Object.assign(TD_DEFENDER_ELEMENT, { espiral: "buit", crancreial: "arca", dijkstra: "aigua", observatori: "llum", tonyines: "aigua", boscsubmari: "natura", anell: "electric", geotermica: "aigua", hidra: "ombra", balenaremoli: "aigua", reservafosa: "natura", clinica: "aigua" });
+Object.assign(TD_DEFENDER_ELEMENT2, { espiral: "aigua", crancreial: "fisic", dijkstra: "llum", observatori: "fisic", tonyines: "fisic", boscsubmari: "aigua", anell: "aigua", geotermica: "foc", hidra: "foc", balenaremoli: "arca", reservafosa: "llum", clinica: "natura" });
 for (const [id, d] of Object.entries(TD_DEFENDERS)) { d.el = TD_DEFENDER_ELEMENT[id] || "fisic"; if (TD_DEFENDER_ELEMENT2[id]) d.el2 = TD_DEFENDER_ELEMENT2[id]; }
 // weak: feble a; strong: forta contra; why: per què (al bestiari)
 const TD_ENEMY_ELEMENTS = {
@@ -770,6 +798,12 @@ const TD_ENEMY_ELEMENTS = {
   mareograf:      { weak: "arca", strong: "aigua", why: "Un bon càlcul el torna a calibrar; l'aigua és el que mana." },
   vessament:      { weak: "natura", strong: "aigua", why: "Els bacteris es mengen el petroli; l'aigua només l'escampa." },
   tortuga:        { weak: "foc", strong: "aigua", why: "El foc fon el fem de la closca; a l'aigua, és a casa." },
+  bucle:          { weak: "arca", strong: "aigua", why: "Un bon càlcul troba la condició d'eixida; l'aigua el fa girar més." },
+  ancora:         { weak: "electric", strong: "fisic", why: "El corrent la rovella; els colps, el ferro els aguanta." },
+  vortex:         { weak: "arca", strong: "aigua", why: "Un bon càlcul el desfà; l'aigua és el que el fa girar." },
+  silenci:        { weak: "llum", strong: "ombra", why: "La llum i el soroll el trenquen; a l'ombra, és a casa." },
+  xarxa:          { weak: "foc", strong: "aigua", why: "El foc crema el niló; a l'aigua s'escampa encara més." },
+  reina:          { weak: "natura", strong: "aigua", why: "Els bacteris es mengen el petroli; l'aigua és el seu regne." },
   glitch:         { weak: "arca", strong: "foc", why: "Un bon càlcul el corregix; la calor és el que el fa viure." },
   escoria:        { weak: "aigua", strong: "foc", why: "L'aigua freda la fa esclatar; el foc la torna a fondre." },
   servidor:       { weak: "aigua", strong: "foc", why: "L'aigua el refreda (i el curtcircuita); més calor, encara el fa anar més." },
@@ -852,6 +886,10 @@ Object.assign(TD_ARTIFACTS, {
                desc: lvl => `Una càmera tèrmica que l'ajolot porta a la mà: a la pantalla, el fred és blau i la calor, roig. Les criatures poden apuntar a les distraccions a fosques que estiguen a prop d'una fumarola, i fan +${Math.round(15 * lvl)} % de mal a les de fosques.` },
   sofre:     { name: "Corona de sofre", icon: "👑", slot: "cap", boss: "fumador", world: 305, stat: "light", value: 0.1, stat2: "crystal", value2: 0.1,
                desc: lvl => `Una diadema de cristalls de sofre groc que brillen a fosques. Totes les criatures fan una mica de llum (+${Math.round(10 * lvl)} %) i el cristall aguanta +${Math.round(10 * lvl)} % de vides.` },
+  abissal:   { name: "Pell abissal", icon: "🌌", slot: "pell", boss: "silenci", world: 206, stat: "nearSight", value: 130, stat2: "dmg", value2: 0.05, skin: "abissal",
+               desc: lvl => `L'ajolot es torna negre com el fons, amb punts que brillen com els fotòfors dels peixos abissals. Les criatures hi veuen un poc a fosques: poden apuntar a les distraccions a fosques que tinguen molt a prop (${Math.round(130 * lvl)}), i +${Math.round(5 * lvl)} % de mal.` },
+  pellsofre: { name: "Pell de sofre", icon: "🟡", slot: "pell", boss: "reina", world: 306, stat: "darkDmg", value: 0.12, stat2: "waveMana", value2: 0.1,
+               desc: lvl => `La granoteta es torna groga de sofre, amb cristalls que li brillen a l'esquena. +${Math.round(12 * lvl)} % de mal a les distraccions a fosques i +${Math.round(10 * lvl)} % de maná per onada.` },
   tortuga:   { name: "Closca de tortuga", icon: "🐢", slot: "pell", boss: "tortuga", world: 304, stat: "crystal", value: 0.15, stat2: "tide", value2: 1,
                desc: lvl => `La granoteta du una closca de tortuga a l'esquena, neta de fem. +${Math.round(0.15 * tdArtMult(lvl) * 100)} % de vida del cristall i la marea alta ja no frena cap criatura.` },
 });
@@ -1283,6 +1321,38 @@ TD_WORLDS.push(
 );
 TD_WORLDS.push({ ...TD_WORLDS.find(w => w.id === 205), id: 305, mode: "abf", name: "Les Xemeneies de la Marea Negra", needs: 304,
   waves: TD_WORLDS.find(w => w.id === 205).waves.map(w => w.map(([t, n, g]) => t === "glitch" ? ["escoria", Math.ceil(n * 0.6), g * 1.4] : t === "senyal" ? ["cuc", Math.ceil(n / 2), g * 1.6] : t === "paquet" ? ["llauna", Math.ceil(n / 2), g * 1.6] : [{ interf: "bossa", servidor: "granescoria", glitchmare: "fumador" }[t] || t, n, g])) });
+// ---- Abisme, món 6: el Remolí (206 Informàtica, 306 Forestal; 08/12). El camí és una espiral cap a la fosa del mig (on
+// hi ha el cristall), amb dues entrades (dalt a l'esquerra i a la dreta) que s'ajunten. Tot a fosques (TD_DARK_PLAN[6]),
+// amb marea (la fila de baix queda sota l'aigua), fumaroles a la fosa i corrents. currentsEnd: els trams de corrent es
+// compten des del final del camí (així valen per a les dues entrades). Fons de roca amb cristalls de sofre (rocky).
+TD_WORLDS.push(
+  { id: 206, mode: "abi", name: "El Remolí del Silenci", layout: "Remolí", needs: 205, hp: 1.5, mana: 190, abyss: true, rocky: true,
+    paths: [
+      [[-60, 120], [1300, 120], [1300, 820], [240, 820], [240, 300], [1060, 300], [1060, 640], [480, 640], [480, 470], [700, 470]],
+      [[1500, 470], [1300, 470], [1300, 820], [240, 820], [240, 300], [1060, 300], [1060, 640], [480, 640], [480, 470], [700, 470]],
+    ],
+    currentsEnd: [[2700, 3650, 1.5], [1350, 2080, 0.6], [60, 900, 1.4]],
+    tide: { every: 3, waterY: 700, low: [], sand: [], slow: 0.55, steps: [700] },
+    vents: { at: [[900, 450], [120, 240], [1420, 260], [1420, 650]], every: 9, on: 2.6, r: 240 },
+    slots: [[400, 210], [700, 210], [1000, 210], [400, 730], [700, 730], [1000, 730], [360, 470], [1180, 560], [120, 470], [780, 390], [860, 555], [1180, 380]],
+    crystal: [730, 470], student: [110, 860],
+    ext: { pres: [[[-360, -60], [-160, -60], [-160, 120]], [[1600, 1000], [1560, 1000], [1560, 470]]], slots: [[-290, 330], [-290, 620], [-40, 330], [-40, 620]], view: [-400, -100, 2020, 1136] }, // a l'onada 50
+    waves: [
+      [["bucle", 8, 0.9]],
+      [["bucle", 10, 0.8], ["procrastinacio", 2, 2.2]],
+      [["bucle", 8, 0.7], ["senyal", 6, 0.9]],
+      [["notificacio", 10, 0.6], ["bucle", 6, 0.8]],
+      [["bucle", 8, 0.8], ["vortex", 1, 1], ["procrastinacio", 3, 2]],
+      [["scroll", 8, 1], ["bucle", 8, 0.7]],
+      [["procrastinacio", 5, 1.6], ["bucle", 12, 0.5]],
+      [["bucle", 10, 0.6], ["glitch", 8, 0.7], ["procrastinacio", 4, 1.6]],
+      [["notificacio", 14, 0.4], ["bucle", 10, 0.6], ["ermita", 6, 1]],
+      [["bucle", 14, 0.5], ["silenci", 1, 1], ["scroll", 6, 1], ["procrastinacio", 5, 1.5]],
+    ],
+  },
+);
+TD_WORLDS.push({ ...TD_WORLDS.find(w => w.id === 206), id: 306, mode: "abf", name: "El Remolí de la Marea Negra", needs: 305,
+  waves: TD_WORLDS.find(w => w.id === 206).waves.map(w => w.map(([t, n, g]) => t === "bucle" ? ["ancora", Math.ceil(n * 0.6), g * 1.4] : t === "senyal" ? ["cuc", Math.ceil(n / 2), g * 1.6] : t === "glitch" ? ["escoria", Math.ceil(n / 2), g * 1.6] : t === "ermita" ? ["quitra", Math.ceil(n / 2), g * 1.6] : [{ vortex: "xarxa", silenci: "reina" }[t] || t, n, g])) });
 
 // Un món s'obri quan s'ha superat el d'abans (needs)
 // Un món s'obri quan el d'abans arriba a l'onada 50 (o, de les partides d'abans de les 100 onades, si ja l'havies superat)

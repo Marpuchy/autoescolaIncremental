@@ -410,7 +410,9 @@ function tdbWind(t, mult) {
 }
 // Turbina mareomotriu: hi ha cap tram amb corrent dins de l'abast?
 function tdbTideNear(t) {
-  const W = tdb.world, C = (W.base || W).currents; if (!C) return false;
+  const W = tdb.world, CE = (W.base || W).currentsEnd;
+  if (CE) { const [tx, ty] = tdbTPos(t); return tdb.paths.some(P => CE.some(([a, b]) => { for (let d = a; d <= b; d += 30) { const [x, y] = P.at(P.total - d); if (Math.hypot(x - tx, y - ty) <= t.stats.range) return true; } return false; })); }
+  const C = (W.base || W).currents; if (!C) return false;
   const PP = tdbPath(W.path), off = PP.total - tdbPath((W.base || W).path).total, [tx, ty] = tdbTPos(t);
   for (const [a, b] of C) for (let d = a; d <= b; d += 30) { const [x, y] = PP.at(d + off); if (Math.hypot(x - tx, y - ty) <= t.stats.range) return true; }
   return false;

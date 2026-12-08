@@ -528,6 +528,21 @@ Object.assign(TD_ART, {
         ${core(60, 112, GMH, 2)}</g>`,
       proj: "", throw: { c: [58, 28] },
     }; })(),
+  // Reserva de la fosa (MH, món 6: Biorock + Boia de reserva): la vora d'una fosa (una esquerda fosca al fons), l'escull
+  // de biorock (l'arc de ferros amb el calç blanc i coralls) que creix al voltant de la boia groga de la reserva, amb la
+  // creu i el fanal que il·lumina (.lamp); bombolles que pugen de la fosa
+  reservafosa: {
+    svg: `${runeBase(GMH)}<g class="b"><path d="M8 104 C26 96 44 110 60 102 C76 94 94 108 112 100 L112 112 L8 112 Z" fill="#05070c" stroke="#3a4458" stroke-width="2"/>
+        <path d="M14 104 C30 100 40 106 52 104 M68 100 C82 98 92 104 106 102" stroke="#5a6478" stroke-width="1.2" fill="none" opacity="0.7"/>
+        <path d="M16 102 C16 64 36 46 60 46 C84 46 104 64 104 102" stroke="#7a8494" stroke-width="3" fill="none"/><path d="M30 102 C30 74 44 60 60 60 C76 60 90 74 90 102 M16 84 H104 M24 66 H96" stroke="#7a8494" stroke-width="2" fill="none"/>
+        <path d="M16 102 C16 64 36 46 60 46 C84 46 104 64 104 102" stroke="#f4f2ea" stroke-width="5" fill="none" opacity="0.55" stroke-dasharray="10 6"/>
+        ${[[22, 82, "#ff8ab0"], [36, 58, "#7fe8a8"], [84, 58, "#ffb347"], [98, 82, "#c58cff"], [60, 46, "#7fe8ff"]].map(([x, y, c]) => `<path d="M${x} ${y} l-4 -8 M${x} ${y} l0 -10 M${x} ${y} l4 -8" stroke="${c}" stroke-width="2.4" stroke-linecap="round"/><circle cx="${x}" cy="${y}" r="3" fill="${c}"/>`).join("")}
+        <path d="M60 104 V76" stroke="#2a2a2a" stroke-width="3"/><ellipse cx="60" cy="92" rx="13" ry="7" fill="#f5c02a" stroke="#8a6a10" stroke-width="1.8"/>
+        <path d="M49 88 L71 96 M71 88 L49 96" stroke="#c81e1e" stroke-width="2.6"/><rect x="56" y="68" width="8" height="10" rx="2" fill="#2a2a2a"/>
+        <g class="lamp"><circle cx="60" cy="66" r="12" fill="#fff2b0" opacity="0.25"/><circle cx="60" cy="66" r="4.4" fill="#fff6d0" stroke="#e8a64a" stroke-width="1.4"/></g>
+        <g class="bubs">${[[40, 104], [78, 106], [58, 108]].map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="2.2" fill="none" stroke="#bff4ff" stroke-width="1" style="animation-delay:-${i * 0.8}s"/>`).join("")}</g>
+        ${core(60, 112, GMH, 2)}</g>${sparks(GMH)}`,
+  },
   boscsubmari: {
     svg: `${runeBase(GMH)}<g class="b"><path d="M16 106 Q60 92 104 106 Z" fill="#2a2a18" stroke="#6a5020" stroke-width="2"/>
       <g class="sway s0">${pmKelp(30, 86, "#b08a3a", "#e0c070", 0.2)}</g><g class="sway s1">${pmKelp(50, 98, "#c89a40", "#f0d080", 0)}</g><g class="sway s2">${pmKelp(72, 78, "#a8823a", "#e0c070", 0.4)}</g>
@@ -585,3 +600,7 @@ TD_ART.clinica = { svg: TD_ART.corredor.svg.split(TD_RARITIES.llegendari.color).
     <path d="M24 60 C30 40 42 30 54 26" stroke="#fff" stroke-width="2.4" fill="none" opacity="0.5" stroke-linecap="round"/>
     ${[[30, 90, 0], [92, 84, 0.7], [60, 92, 1.4], [44, 80, 2.1], [78, 96, 2.8]].map(([x, y, d]) => `<circle class="bub" cx="${x}" cy="${y}" r="2.6" fill="none" stroke="#bff8ff" stroke-width="1.2" style="animation-delay:-${d}s"/>`).join("")}
     <g transform="translate(96 30)"><circle r="9" fill="#0a2a3a" stroke="#9ff4ff" stroke-width="2"/><path d="M-5 0 H5 M0 -5 V5" stroke="#7fffc0" stroke-width="3" stroke-linecap="round"/></g>`) };
+// Balena del remolí (MH, món 6, evolució de la Balena big data): la mateixa balena (amb els colors de Matrícula) que es
+// capbussa en un remolí: davall, les espirals de l'aigua que giren (.whirlbase)
+TD_ART.balenaremoli = { ...TD_ART.balena, svg: TD_ART.balena.svg.replace(/<g class="rune">[\s\S]*?<\/g>/, runeBase(GMH))
+  .replace('<g class="b">', `<g class="b"><g class="whirlbase">${[46, 34, 22, 11].map((r, i) => `<ellipse cx="60" cy="100" rx="${r}" ry="${(r * 0.3).toFixed(1)}" fill="none" stroke="${i % 2 ? "#5ad8ff" : "#bff4ff"}" stroke-width="${(3.2 - i * 0.6).toFixed(1)}" stroke-dasharray="${(r * 0.9).toFixed(0)} ${(r * 0.5).toFixed(0)}" stroke-linecap="round" opacity="0.85" style="animation-duration:${(1.4 + i * 0.3).toFixed(1)}s"/>`).join("")}<ellipse cx="60" cy="100" rx="6" ry="2" fill="#02101e"/></g>`) };

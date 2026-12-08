@@ -30,6 +30,7 @@ const TD_DEMO_SCENES = {
                  vents: { at: [[470, 230], [810, 230], [900, 300]], every: 6, on: 2, r: 200 } }, // (08/12: amb fumaroles, perquè es veja que el mal s'acumula)
   hidra:       { view: [400, 130, 760, 540], path: [[1260, 470], [-160, 470]], slots: [[640, 330]], spawn: [["notificacio", "notificacio", "procrastinacio", "notificacio", "notificacio"], 2.2], gap: 0.3, dark: [[0.1, 0.9]],
                  vents: { at: [[500, 600], [800, 600]], every: 6, on: 2, r: 220 } }, // (amb fumaroles: en erupció, dispara doble)
+  balenaremoli:{ view: [380, 150, 780, 540], path: TD_DEMO_ROAD, slots: [[640, 320]], spawn: [["notificacio", "notificacio", "notificacio", "notificacio", "procrastinacio"], 2.4], gap: 0.4 },
   clinica:     { view: [400, 120, 720, 500], path: [[1260, 470], [-160, 470]], slots: [[720, 330], [540, 330]], allies: ["bancpeixos"], spawn: [["notificacio", "notificacio", "procrastinacio", "notificacio"], 2.4], gap: 0.45 },
   boscsubmari: { view: [380, 150, 780, 540], path: TD_DEMO_ROAD, slots: [[640, 320]], spawn: [["notificacio", "notificacio", "notificacio", "procrastinacio"], 2.8], gap: 0.4 },
   fib:       { view: [420, 150, 720, 500], path: TD_DEMO_ROAD, slots: [[640, 320]], spawn: [["notificacio", "notificacio", "procrastinacio", "notificacio"], 2.4], gap: 0.4 },

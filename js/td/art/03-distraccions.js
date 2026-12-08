@@ -5,9 +5,50 @@
 // brilla es veu de lluny (i davall de la foscor, s'endevina)
 const eyeGlow = (x, y, r, c, pupil = true) => `<g class="eyeglow"><circle cx="${x}" cy="${y}" r="${(r * 2.6).toFixed(1)}" fill="${c}" opacity="0.28"/><circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>${pupil ? `<circle cx="${x - r * 0.25}" cy="${y - r * 0.25}" r="${(r * 0.38).toFixed(1)}" fill="#fff"/>` : ""}</g>`;
 const spotGlow = (pts, c) => `<g class="eyeglow">${pts.map(([x, y, r = 2.2]) => `<circle cx="${x}" cy="${y}" r="${(r * 2.2).toFixed(1)}" fill="${c}" opacity="0.22"/><circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`).join("")}</g>`; // (.eyeglow: el que es veu de nit, a fosques)
-const TD_ENEMY_GLOW = { glitch: "#ff5ab0", escoria: "#ff8a3a", servidor: "#ff8a3a", glitchmare: "#ff5ab0", granescoria: "#ff8a3a", fumador: "#ff6a2a", ermita: "#7fd1ff", quitra: "#8a7a5a", ermitagran: "#7fd1ff", mareograf: "#9fe4ff", vessament: "#ff8a3a", tortuga: "#7fe8a8", paquet: "#7fd1ff", llauna: "#ff7a5a", router: "#7fd1ff", fumarolasil: "#ff7a3a", bombona: "#f2c200", illa: "#3cc46a", senyal: "#c58cff", cuc: "#8a7a5a", apagada: "#ffe27a", rap: "#ffe27a", mareanegra: "#ff8a3a", calamar: "#ffe27a", rumor: "#ff9ad8", tribunal: "#ffd27a", spam: "#b8ff4a", forkbomb: "#ff7a2f", videojoc: "#7a5cff", ransomware: "#ff3b4e", reels: "#ff5ab0", deadline: "#ff8a3a", notificacio: "#ffb347", procrastinacio: "#c7a4ff", son: "#7fb8ff", scroll: "#ff8a6a", meme: "#ffd23f", series: "#ff5a4a", diumenge: "#7fb8ff" };
+const TD_ENEMY_GLOW = { bucle: "#7fe8ff", ancora: "#8a9aac", vortex: "#7fe8ff", silenci: "#c58cff", xarxa: "#8ab0c8", reina: "#ff7a5a", glitch: "#ff5ab0", escoria: "#ff8a3a", servidor: "#ff8a3a", glitchmare: "#ff5ab0", granescoria: "#ff8a3a", fumador: "#ff6a2a", ermita: "#7fd1ff", quitra: "#8a7a5a", ermitagran: "#7fd1ff", mareograf: "#9fe4ff", vessament: "#ff8a3a", tortuga: "#7fe8a8", paquet: "#7fd1ff", llauna: "#ff7a5a", router: "#7fd1ff", fumarolasil: "#ff7a3a", bombona: "#f2c200", illa: "#3cc46a", senyal: "#c58cff", cuc: "#8a7a5a", apagada: "#ffe27a", rap: "#ffe27a", mareanegra: "#ff8a3a", calamar: "#ffe27a", rumor: "#ff9ad8", tribunal: "#ffd27a", spam: "#b8ff4a", forkbomb: "#ff7a2f", videojoc: "#7a5cff", ransomware: "#ff3b4e", reels: "#ff5ab0", deadline: "#ff8a3a", notificacio: "#ffb347", procrastinacio: "#c7a4ff", son: "#7fb8ff", scroll: "#ff8a6a", meme: "#ffd23f", series: "#ff5a4a", diumenge: "#7fb8ff" };
 const TD_ENEMY_ART = {
   // ---- Abisme (acte 2), mons 2 i 3. De perfil miren a l'esquerra
+  // ---- món 6 (el Remolí, 08/12)
+  // Bucle infinit: una fletxa de codi que es mossega la cua (un cercle de fletxa amb «while(1)» dins) i dos ullets
+  bucle: `<ellipse cx="50" cy="96" rx="28" ry="3.5" fill="#000" opacity="0.35"/>
+    <g class="loopspin"><path d="M50 24 A28 28 0 1 1 22.6 56" fill="none" stroke="#1a3a5a" stroke-width="12" stroke-linecap="round"/><path d="M50 24 A28 28 0 1 1 22.6 56" fill="none" stroke="#7fe8ff" stroke-width="5" stroke-linecap="round"/>
+      <path d="M14 50 L22 60 L32 50" fill="none" stroke="#7fe8ff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <rect x="34" y="44" width="32" height="20" rx="4" fill="#0a1a2a" stroke="#5ad8ff" stroke-width="1.6"/><text x="50" y="58" text-anchor="middle" font-size="9" font-family="monospace" fill="#bff4ff">∞</text>
+    ${spotGlow([[42, 72, 2.6], [58, 72, 2.6]], "#7fe8ff")}`,
+  // Àncora perduda: una àncora rovellada amb algues i una cadena trencada, que s'arrossega pel fons
+  ancora: `<ellipse cx="50" cy="96" rx="34" ry="4" fill="#000" opacity="0.4"/>
+    <path d="M50 22 V84" stroke="#3a3a40" stroke-width="9" stroke-linecap="round"/><path d="M50 22 V84" stroke="#7a6a5a" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="50" cy="18" r="8" fill="none" stroke="#7a6a5a" stroke-width="4"/><path d="M34 34 H66" stroke="#7a6a5a" stroke-width="5" stroke-linecap="round"/>
+    <path d="M18 66 C20 82 34 90 50 90 C66 90 80 82 82 66" fill="none" stroke="#3a3a40" stroke-width="9" stroke-linecap="round"/><path d="M18 66 C20 82 34 90 50 90 C66 90 80 82 82 66" fill="none" stroke="#8a7a68" stroke-width="5" stroke-linecap="round"/>
+    <path d="M12 60 L18 66 L24 58 M76 58 L82 66 L88 60" fill="none" stroke="#8a7a68" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M44 46 C40 54 48 58 44 66 M56 40 C60 48 52 54 58 62" stroke="#3a7a4a" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M58 10 l6 -4 M64 6 l6 -2" stroke="#5a5048" stroke-width="3" stroke-linecap="round"/>${eyeGlow(44, 30, 2.6, "#c8d4e4")}${eyeGlow(56, 30, 2.6, "#c8d4e4")}`,
+  // El Vòrtex de dades: un remolí d'aigua i dades (0 i 1) que gira, amb un ull al mig
+  vortex: `<ellipse cx="50" cy="96" rx="44" ry="4.5" fill="#000" opacity="0.45"/>
+    <g class="loopspin">${[38, 28, 18].map((r, i) => `<ellipse cx="50" cy="56" rx="${r}" ry="${r * 0.8}" fill="none" stroke="${i % 2 ? "#5ad8ff" : "#bff4ff"}" stroke-width="${6 - i * 1.4}" stroke-linecap="round" stroke-dasharray="${(r * 3.2).toFixed(0)} ${(r * 1.6).toFixed(0)}" transform="rotate(${i * 70} 50 56)"/>`).join("")}
+      ${[[16, 40, "0"], [84, 46, "1"], [26, 78, "1"], [74, 80, "0"], [50, 18, "1"]].map(([x, y, b]) => `<text x="${x}" y="${y}" text-anchor="middle" font-size="10" font-family="monospace" fill="#7fe8ff">${b}</text>`).join("")}</g>
+    <circle cx="50" cy="56" r="9" fill="#02101e" stroke="#5ad8ff" stroke-width="2"/>${eyeGlow(50, 56, 4, "#7fe8ff")}`,
+  // El Silenci: una silueta enorme sense cara, feta de foscor, amb un forat de boca on no hi ha res, i taques lila
+  silenci: `<ellipse cx="50" cy="96" rx="46" ry="5" fill="#000" opacity="0.5"/>
+    <path d="M10 94 C8 60 22 20 50 12 C78 20 92 60 90 94 C80 88 72 96 62 90 C56 96 44 96 38 90 C28 96 20 88 10 94 Z" fill="#05040a" stroke="#3a2a5a" stroke-width="2.4"/>
+    <path d="M24 40 C30 30 40 24 50 22 M76 40 C70 30 60 24 50 22" stroke="#5a3a8a" stroke-width="2" fill="none" opacity="0.6"/>
+    <ellipse cx="50" cy="62" rx="12" ry="16" fill="#000"/><path d="M38 62 C40 50 60 50 62 62" stroke="#c58cff" stroke-width="1.4" fill="none" opacity="0.6"/>
+    ${spotGlow([[30, 70, 2], [70, 70, 2], [40, 82, 1.6], [62, 84, 1.6], [50, 30, 2.2]], "#c58cff")}${eyeGlow(38, 44, 3.4, "#c58cff", false)}${eyeGlow(62, 44, 3.4, "#c58cff", false)}`,
+  // La Xarxa d'arrossegament: una xarxa de pesca enorme, amb els flotadors taronja i el que ha atrapat (llaunes, bosses)
+  xarxa: `<ellipse cx="50" cy="96" rx="46" ry="4.5" fill="#000" opacity="0.45"/>
+    <path d="M6 30 C30 22 70 22 94 30 L84 90 C62 96 38 96 16 90 Z" fill="#14202a" opacity="0.6" stroke="#8ab0c8" stroke-width="2.4"/>
+    ${[18, 32, 46, 60, 74].map(y => `<path d="M${8 + (y - 18) * 0.15} ${y + 12} C34 ${y + 6} 66 ${y + 6} ${92 - (y - 18) * 0.15} ${y + 12}" stroke="#8ab0c8" stroke-width="1.4" fill="none"/>`).join("")}
+    ${[20, 34, 50, 66, 80].map(x => `<path d="M${x} 26 L${x + (x - 50) * 0.1} 92" stroke="#8ab0c8" stroke-width="1.4"/>`).join("")}
+    ${[12, 30, 50, 70, 88].map(x => `<ellipse cx="${x}" cy="27" rx="5" ry="4" fill="#ff8a3a" stroke="#8a3a0a" stroke-width="1"/>`).join("")}
+    <rect x="30" y="58" width="12" height="16" rx="3" fill="#a8b0b8" transform="rotate(-20 36 66)"/><path d="M58 62 C54 72 68 78 70 68 C72 60 62 56 58 62 Z" fill="#e8e8f0" opacity="0.7"/>
+    ${eyeGlow(44, 44, 3.2, "#8ab0c8")}${eyeGlow(58, 44, 3.2, "#8ab0c8")}`,
+  // La Reina de la Marea Negra: una onada de petroli amb corona de fem (llaunes i taps), ulls roigs i la marea a la falda
+  reina: `<ellipse cx="50" cy="96" rx="48" ry="5" fill="#000" opacity="0.5"/>
+    <path d="M4 94 C6 70 16 50 30 40 C26 30 38 22 50 26 C62 22 74 30 70 40 C84 50 94 70 96 94 C82 86 72 96 60 88 C50 96 40 88 30 94 C20 86 12 96 4 94 Z" fill="#0c0a08" stroke="#3a2a1a" stroke-width="2.4"/>
+    <path d="M14 80 C24 72 34 82 44 74 C54 66 64 78 74 70 C82 64 88 72 92 70" stroke="url(#tdb-sheen)" stroke-width="2.4" fill="none" opacity="0.7"/>
+    <g transform="translate(50 22)"><path d="M-18 4 L-14 -10 L-7 -2 L0 -14 L7 -2 L14 -10 L18 4 Z" fill="#5a5048" stroke="#2a221c" stroke-width="1.4"/>
+      <rect x="-15" y="-6" width="6" height="8" rx="1.4" fill="#c83a3a"/><circle cx="0" cy="-4" r="3" fill="#3aa0e8"/><rect x="9" y="-6" width="6" height="8" rx="1.4" fill="#e8c83a"/></g>
+    ${eyeGlow(40, 50, 4, "#ff5a3a")}${eyeGlow(60, 50, 4, "#ff5a3a")}<path d="M40 64 C46 70 54 70 60 64" stroke="#ff5a3a" stroke-width="2" fill="none" opacity="0.7"/>`,
   // ---- món 5 (les Xemeneies, 08/12)
   // Glitch tèrmic: una finestreta d'error trencada en franges desplaçades (cian/magenta), amb un termòmetre que bull i dos
   // ulls de píxel; les franges tremolen (.gl-a/.gl-b)

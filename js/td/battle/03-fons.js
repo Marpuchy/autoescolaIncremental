@@ -196,6 +196,14 @@ function tdbReefBackground(world) {
 }
 // Corrents de l'Abisme: fletxes (›) dins de l'aigua del camí, cap avant (a favor) o cap enrere (en contra), que es mouen
 function tdbCurrentsArt(world) {
+  const CE = (world.base || world).currentsEnd;
+  if (CE) { let s = ""; const seen = new Set(); // (món 6: des del final de cada camí; el tram comú es pinta una vegada)
+    for (const P of tdbWorldPaths(world).map(tdbPath)) for (const [a, b, k] of CE) for (let d = a + 30; d < b; d += 70) {
+      const [x, y] = P.at(P.total - d), key = `${Math.round(x / 20)},${Math.round(y / 20)}`; if (seen.has(key)) continue; seen.add(key);
+      const [x2, y2] = P.at(P.total - d + 4), ang = Math.atan2(y2 - y, x2 - x) * 180 / Math.PI + (k < 1 ? 180 : 0);
+          s += `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${ang.toFixed(1)})"><path class="tdb-current${k < 1 ? " against" : ""}" d="M-10 -14 L6 0 L-10 14" fill="none" stroke="${k < 1 ? "#ff9a7a" : "#7fe8ff"}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g>`;
+    }
+    return `<g class="tdb-currents" pointer-events="none">${s}</g>`; }
   const C = (world.base || world).currents;
   if (!C) return "";
   const PP = tdbPath(world.path), off = PP.total - tdbPath((world.base || world).path).total;

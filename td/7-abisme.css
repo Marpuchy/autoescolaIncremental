@@ -921,3 +921,20 @@ body.tdb-away .tdb-zone.kelpnet .kp { animation-play-state: paused; }
 .tdb-vburst .vb-smoke circle:nth-child(2) { animation-delay: 0.45s; } .tdb-vburst .vb-smoke circle:nth-child(3) { animation-delay: 0.9s; } .tdb-vburst .vb-smoke circle:nth-child(4) { animation-delay: 1.35s; }
 @keyframes vb-smoke { 0% { transform: translateY(20px) scale(0.5); opacity: 0; } 15% { opacity: 0.75; } 100% { transform: translateY(-110px) scale(2); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .tdb-vents.erupt > g > path, .tdb-vents.erupt > g > ellipse, .tdb-vburst .vb-col, .tdb-vburst .vb-smoke circle { animation: none; } }
+/* (08/12) món 6: la Balena del remolí, el remolí que fa al camí, la Reserva de la fosa */
+.tdc-balenaremoli .whirlbase ellipse { animation: wh-dash 1.6s linear infinite; }
+@keyframes wh-dash { to { stroke-dashoffset: -80; } }
+@keyframes wh-spin { to { transform: rotate(-360deg); } }
+.tdb-zone.whirl .whirl { animation: wh-spin 1.4s linear infinite; }
+.tdc-reservafosa .lamp { animation: lv-q 1.6s ease-in-out infinite alternate; }
+.tdc-reservafosa .bubs circle { animation: vt-bub 2.6s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .tdc-balenaremoli .whirlbase ellipse, .tdb-zone.whirl .whirl, .tdc-reservafosa .lamp, .tdc-reservafosa .bubs circle { animation: none; } }
+.loopspin { transform-box: fill-box; transform-origin: center; animation: wh-spin 2.2s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .loopspin { animation: none; } }
+/* (08/12) món 6: roca, fosa i cristalls de sofre */
+.tdb-rocky { pointer-events: none; }
+.tdb-rocky .rk { fill: #12141a; stroke: #2e3442; stroke-width: 1.6; }
+.tdb-rocky .rk-l { stroke: #3e4658; stroke-width: 1.4; fill: none; }
+.tdb-sulfur { pointer-events: none; }
+.tdb-sulfur > g { animation: sofre-glow 2.6s ease-in-out infinite alternate; }
+@media (prefers-reduced-motion: reduce) { .tdb-sulfur > g { animation: none; } }

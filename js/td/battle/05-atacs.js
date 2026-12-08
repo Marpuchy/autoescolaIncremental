@@ -64,7 +64,8 @@ function tdbFire0(t) {
   if (d.role === "observatory") { tdbObsPulse(t); return true; } // (rework 07/12: ja no llança discs, fa polsos)
   if (d.role === "dragon") { tdbDragonShot(t); return true; }
   if (d.role === "ring") { tdbRingPulse(t); return true; }
-  if (d.role === "hydra") { tdbHydraShot(t); return true; } // (la Hidra: tres caps, tres raigs que travessen) // (l'Anell de corrent: un pols de camp, + o −)
+  if (d.role === "hydra") { tdbHydraShot(t); return true; }
+  if (d.role === "whirl") { tdbWhirl(t, targets[0]); return true; } // (la Balena del remolí: un remolí al camí) // (la Hidra: tres caps, tres raigs que travessen) // (l'Anell de corrent: un pols de camp, + o −)
   if (d.sigma && t.rampOn != null) { // el Sumatori no solta la que ja està sumant mentre la tinga a l'abast
     const keep = tdbTargets(t, 99).find(e => e.uid === t.rampOn);
     if (keep) targets[0] = keep;
@@ -816,6 +817,20 @@ function tdbGeoErupt(t) {
     for (const e of tdb.enemies) if (e.hp > 0 && tdbSeeable(e) && tdbDistTo(e, x, y) <= R) { tdbDamage(e, dmg / at.length, t, true); if (!e.def.boss) e.stunT = Math.max(e.stunT || 0, S.stun); }
     tdbNumber(sx, sy - 70, "🌋 erupció!", "#ffb347", true);
   }
+}
+// la Balena del remolí (MH, món 6): cada capbussada fa un remolí al camí on hi ha la distracció; les que hi entren hi
+// giren cap al centre (whirl.pull), van lentes i hi perden vida. Amb la marea alta, més gran. Especial: el remolí gegant
+function tdbWhirl(t, e, big = false) {
+  const D = TD_DEFENDERS[t.id], W = D.whirl, S = D.special;
+  if (!big) { t.shots = (t.shots || 0) + 1; if (S && t.shots % S.every === 0) { tdbSpecial(t, e); return; } }
+  if (!e) return;
+  const P = tdbP(e), dd = e.dist, [x, y] = P.at(dd), hi = typeof tdbTideOf === "function" && tdbTideOf() && tdb.tideHigh ? W.tide : 1;
+  const r = (big ? S.radius : W.radius) * hi, dur = big ? S.dur : W.dur;
+  const html = rs => `<g class="whirl"><circle r="${rs.toFixed(0)}" fill="#0a2a44" opacity="0.35"/>${[1, 0.72, 0.46, 0.24].map((k, i) => `<path class="wh wh${i}" d="M${(rs * k).toFixed(0)} 0 A${(rs * k).toFixed(0)} ${(rs * k).toFixed(0)} 0 1 1 ${(-rs * k * 0.7).toFixed(0)} ${(rs * k * 0.7).toFixed(0)}" fill="none" stroke="${i % 2 ? "#5ad8ff" : "#bff4ff"}" stroke-width="${(4 - i * 0.6).toFixed(1)}" stroke-linecap="round" opacity="0.8"/>`).join("")}<circle r="${(rs * 0.12).toFixed(0)}" fill="#02101e"/></g>`;
+  tdbZone(t, "whirl", [x, y], { radius: r, slow: W.slow, dur, zdps: t.stats.dmg * W.dps * tdbAuraMult(t) * (big ? S.mult : 1), html });
+  const z = tdb.zones.at(-1); Object.assign(z, { P, pd: dd, pull: W.pull }); z.r = r; // (sense l'habilitat al radi: ja ve de la marea)
+  if (t.svg) tdbRestart(t.svg, "dive");
+  if (big) { const [sx, sy] = tdbS(x, y); tdbNumber(sx, sy - r * 0.6, "🌀 remolí!", "#7fe8ff", true); }
 }
 // la Hidra de les xemeneies (MH, món 5): tres caps; cada un apunta a una distracció diferent (primer, les de fosques) i el
 // raig travessa totes les de la línia. Amb les fumaroles en erupció, cada cap dispara dues vegades. Cada special.every, el
