@@ -646,6 +646,32 @@ Decisions de l'usuari:
 - **Abast:** pla complet primer i després el món 1 de cada sala.
 - **Gacha:** criatures noves del planeta, com a l'Abisme (4 per camp).
 
-Pendent de decidir: les mecàniques dels 6 mons (proposades: semàfors, apagons, ferralla que es reconstruïx, metro,
-actualitzacions, cinta transportadora, hologrames, grua magnètica), el món 6 (proposat: l'Abocador), els enemics i caps,
-i les primeres criatures.
+### Mons (08/12)
+
+| # | Mecànica | Què passa |
+|---|---|---|
+| 1 | **Cinta transportadora** | Trams de cinta que porten els enemics més ràpid i mouen la ferralla. |
+| 2 | **Semàfors** | Trams amb semàfor: en roig els enemics es paren i s'amunteguen; en verd ixen de colp. |
+| 3 | **Hologrames** | Anuncis hologràfics que fan enemics falsos: les criatures hi disparen i perden tirs. |
+| 4 | **Ferralla que es reconstruïx** | Els enemics deixen ferralla en morir; si no la trenques amb mal en zona, es torna a muntar un enemic. |
+| 5 | **Apagons** | Cada poques onades, apagada: les criatures que no estan al costat d'un generador es paren. |
+| 6 | **La Torre central** | Món final: el gratacel més alt, es puja planta a planta fins al nucli; totes les mecàniques juntes i el cap gran. |
+
+**Món 1 (enemics compartits per les dues sales):**
+- Enemic nou: la **Bateria inflada** (s'unfla en rebre colps i, en morir, rebenta i empeny les veïnes cap avant).
+- Caps: **El Tamagotchi oblidat** (onada 30: demana atenció; si no l'ataques, creix) i **El Televisor de tub**
+  (onada 50: emet estàtica que encega les criatures).
+
+### Criatures (gacha de la Metròpoli): les primeres, una per camp
+
+- **Engranatge π** (alg): cada volta completa (2π) dispara una ràfega circular.
+- **Braç robòtic bucle** (prg): repetix l'últim colp (for) sobre el mateix enemic, cada volta un poc més ràpid.
+- **Transformador d'alta tensió** (maq): dona corrent a les criatures del costat; aguanta els apagons.
+- **Semàfor lògic** (dad): portes AND/OR; en roig para els enemics que complixen la condició.
+- **Arrel trencaasfalt** (mnt): arrels que trenquen l'asfalt davall del camí, frenen i fan mal; creixen cada onada.
+- **Trampa de càmera** (pin): el flaix marca l'enemic i totes li peguen més.
+- **Colom missatger** (fau): arreplega ferralla i la llança contra els enemics.
+- **Hotel d'insectes** (cns): n'ixen abelles i marietes que piquen en zona.
+
+Pendent: ids i raresa de cada criatura, els mons de la Metròpoli (ids nous, p. ex. 401-406 i 501-506), la Matrícula que
+s'hi endú i les sales dibuixades.
