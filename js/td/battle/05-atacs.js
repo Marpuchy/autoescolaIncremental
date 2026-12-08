@@ -62,7 +62,8 @@ function tdbFire0(t) {
   const targets = tdbTargets(t, n, d.role === "smart" ? "smart" : d.role === "mark" || d.role === "sky" ? "strong" : "first");
   if (!targets.length) return false;
   if (d.role === "observatory") { tdbObsPulse(t); return true; } // (rework 07/12: ja no llança discs, fa polsos)
-  if (d.role === "dragon") { tdbDragonShot(t); return true; } // (el Peix drac negre: raig roig, millor a les de les fosques)
+  if (d.role === "dragon") { tdbDragonShot(t); return true; }
+  if (d.role === "ring") { tdbRingPulse(t); return true; } // (l'Anell de corrent: un pols de camp, + o −)
   if (d.sigma && t.rampOn != null) { // el Sumatori no solta la que ja està sumant mentre la tinga a l'abast
     const keep = tdbTargets(t, 99).find(e => e.uid === t.rampOn);
     if (keep) targets[0] = keep;
@@ -463,7 +464,7 @@ function tdbHit(p, e) {
       .filter(([, dd]) => dd < 220).sort((a, b) => a[1] - b[1]).slice(0, d.splits)
       .forEach(([o]) => { tdbBolt(tdbS(x, y - e.size * 0.45), tdbS(...tdbPos(o)).map((v, i) => v - (i ? o.size * 0.45 : 0)), TD_GLOW.prg); tdbProjectile(p.t, o, dmg * 0.6, { from: [x, y], depth: p.depth - 1 }); });
   }
-  if (d.role === "chain") { tdbPolar(p.t, e, dmg, 0); tdbChain(p.t, e, dmg, p.sp === "overload"); }
+  if (d.role === "chain") tdbChain(p.t, e, dmg, p.sp === "overload");
   if (d.role === "graph") tdbGraph(p.t, e, dmg);
 }
 // Estrella de mar graf: el colp es propaga pel graf (recorregut en amplada): de la distracció tocada a les del costat
@@ -544,15 +545,6 @@ function tdbChain(t, first, dmg, over = false) {
   (tdb.chains ||= []).push({ t, cur: first, hit: new Set([first]), k: 0, jumps: ((over ? S.jumps : c.jumps) + (t.stats.ability > 1 ? 1 : 0)) * (tick ? 2 : 1), dmg, big: over,
     falloff: over ? 1 : c.falloff, wait: 0.06, links: [], zaps: [{ e: first, life: TD_CHAIN_ARC, p: tdbPos(first) }], g, flick: 0 });
 }
-// el Torpede de corrent: cada salt de la cadena canvia de polaritat (el primer colp, +); la que rep les dues fa curtcircuit
-function tdbPolar(t, e, dmg, k) {
-  const P = TD_DEFENDERS[t.id].polar; if (!P || e.hp <= 0) return;
-  e.pol = (e.pol || 0) | (k % 2 ? 2 : 1);
-  if (e.pol !== 3) return;
-  e.pol = 0; const [x, y] = tdbPos(e);
-  tdbBurst("zap", ...tdbS(x, y - e.size * 0.45), P.radius, "#ffe27a"); tdbNumber(...tdbS(x, y - e.size - 26), "⚡ curt!", "#ffe27a", true);
-  for (const o of tdb.enemies) if (o !== e && o.hp > 0 && tdbDistTo(o, x, y) <= P.radius) tdbDamage(o, dmg * P.mult, t, true);
-}
 function tdbChains(dt) {
   for (const ch of tdb.chains) {
     if (!ch.done && (ch.wait -= dt) <= 0) {
@@ -565,7 +557,6 @@ function tdbChains(dt) {
         ch.hit.add(next);
         ch.links.push({ a: ch.cur, b: next, life: TD_CHAIN_ARC, pa: tdbPos(ch.cur), pb: tdbPos(next) });
         tdbDamage(next, ch.dmg * ch.falloff ** ch.k, ch.t, ch.big);
-        tdbPolar(ch.t, next, ch.dmg * ch.falloff ** ch.k, ch.k); // (el Torpede de corrent: + i − alternats)
         if (ch.big) next.stunT = Math.max(next.stunT, TD_DEFENDERS.tesla.special.stun);
         ch.zaps.push({ e: next, life: TD_CHAIN_ARC, p: tdbPos(next) });
         ch.cur = next;
@@ -822,6 +813,39 @@ function tdbPulse(t) {
   g.innerHTML = `<circle r="1" fill="none" stroke="${pc1}" stroke-width="10" opacity="0.25"/><circle r="1" fill="none" stroke="${pc2}" stroke-width="3.5"/>`;
   tdb.pulses.push({ t, x, y, r: 12, max, dmg: t.stats.dmg * tdbAuraMult(t), hit: new Set(), el: g });
 }
+// l'Anell de corrent (MH, món 4): cada descàrrega, un pols de camp que ix de l'anell i pega a totes les de l'abast,
+// alternant la polaritat (+ roig, − blau). La que en té les dues fa curtcircuit: esclata i fa mal a les del voltant.
+// Cada special.every, la tempesta: el pols arriba `grow` més lluny, fa `mult` de mal i les deixa parades `stun` s.
+const TD_RING_COL = ["#ff5a4a", "#5ad8ff"];
+// la força de la neteja (l'Estació i la Clínica): creix amb l'habilitat, el nivell de la carta (+4 % per nivell) i cada
+// millora al combat (+12 % per ◆)
+const tdbCleanPow = c => Math.min(1.5, c.stats.ability) * (1 + 0.04 * ((c.stats.level || 1) - 1)) * (1 + 0.12 * (c.up || 0));
+function tdbRingPulse(t, storm = false) { // (storm: la tempesta, des de TD_SPECIAL_FX)
+  const D = TD_DEFENDERS[t.id], P = D.polar, S = D.special;
+  if (!storm) { t.shots = (t.shots || 0) + 1; if (S && t.shots % S.every === 0) { tdbSpecial(t, null); return; } }
+  const big = storm, k = t.shots % 2, col = big ? "#ffe27a" : TD_RING_COL[k];
+  const [x, y] = tdbTPos(t), R = t.stats.range * (big ? S.grow : 1), dmg = t.stats.dmg * tdbAuraMult(t) * (big ? S.mult : 1);
+  const [sx, sy] = tdbS(x, y).map((v, i) => v - (i ? 40 : 0)), g = el("g", { class: `tdb-ring${big ? " big" : ""}`, transform: `translate(${sx.toFixed(1)} ${sy.toFixed(1)})` }, $("tdb-fx"));
+  const rr = R, dur = big ? 0.7 : 0.45; // (el mapa i la capa tenen la mateixa escala)
+  g.innerHTML = `<animate attributeName="opacity" values="1;1;0" keyTimes="0;0.6;1" dur="${dur + 0.2}s" fill="freeze"/><circle r="${rr.toFixed(0)}" fill="${col}" opacity="0.06"/><circle class="rg-w" r="20" fill="none" stroke="${col}" stroke-width="${big ? 16 : 10}" opacity="0.3"><animate attributeName="r" from="30" to="${rr.toFixed(0)}" dur="${dur}s" fill="freeze"/></circle>
+    <circle r="20" fill="none" stroke="#fff" stroke-width="${big ? 4 : 2.6}" stroke-dasharray="14 10"><animate attributeName="r" from="30" to="${rr.toFixed(0)}" dur="${dur}s" fill="freeze"/></circle>
+    <text y="-${(rr * 0.5).toFixed(0)}" text-anchor="middle" font-size="${big ? 34 : 26}" font-weight="700" fill="${col}" opacity="0.8">${big ? "⚡" : k ? "+" : "−"}</text>`;
+  setTimeout(() => g.remove(), dur * 1000 + 250);
+  if (t.svg) { t.svg.classList.toggle("pol-n", !k); tdbRestart(t.svg, "zap"); }
+  let n = 0;
+  for (const e of tdb.enemies) {
+    if (e.hp <= 0 || !tdbCanHit(e, t) || tdbDistTo(e, x, y) > R) continue;
+    if (n++ < 6) tdbBolt([sx, sy], tdbS(...tdbPos(e)).map((v, i) => v - (i ? e.size * 0.45 : 0)), col);
+    tdbDamage(e, dmg, t, big);
+    if (big && !e.def.boss) e.stunT = Math.max(e.stunT || 0, S.stun);
+    if (e.hp <= 0) continue;
+    e.pol = (e.pol || 0) | (k ? 1 : 2);
+    if (e.pol === 3) { e.pol = 0; const [ex, ey] = tdbPos(e);
+      tdbBurst("zap", ...tdbS(ex, ey - e.size * 0.45), P.radius, "#ffe27a"); tdbNumber(...tdbS(ex, ey - e.size - 26), "⚡ curt!", "#ffe27a", true);
+      for (const o of tdb.enemies) if (o.hp > 0 && tdbDistTo(o, ex, ey) <= P.radius) tdbDamage(o, dmg * P.mult, t, true); }
+  }
+  if (big) tdbNumber(sx, sy - 60, "⚡ tempesta!", "#ffe27a", true);
+}
 function tdbPulses(dt) {
   for (const p of tdb.pulses) {
     p.r += TD_DEFENDERS[p.t.id].pulse * dt;
@@ -876,7 +900,7 @@ function tdbAuraMult(t) {
     if (a && o !== t && (!a.el || tdbHasEl(t.id, a.el)) && Math.hypot(tdb.world.slots[o.slot][0] - x, tdb.world.slots[o.slot][1] - y) <= a.radius) m += a.dmg * Math.min(1.5, o.stats.ability);
     if (TD_DEFENDERS[o.id].amp && tdbAmpOf(o) === t) m += TD_DEFENDERS[o.id].amp.mult * Math.min(1.5, o.stats.ability); // la Tremolosa
   }
-  if (t.cleanUntil > tdb.time && t.cleanBy) m += TD_DEFENDERS[t.cleanBy.id].clean.dmg * Math.min(1.5, t.cleanBy.stats.ability); // (l'Estació de neteja)
+  if (t.cleanUntil > tdb.time && t.cleanBy) m += TD_DEFENDERS[t.cleanBy.id].clean.dmg * tdbCleanPow(t.cleanBy); // (l'Estació de neteja)
   return m;
 }
 // Tremolosa transistor: amplifica una sola criatura, la del costat (dins de l'abast del cable) que més mal fa per segon

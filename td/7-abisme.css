@@ -802,9 +802,27 @@ body.tdb-away .tdb-zone.kelpnet .kp { animation-play-state: paused; }
 .tdc-clinica .bub { animation: cli-bub 3.5s linear infinite; }
 @keyframes cli-bub { from { transform: translateY(0); opacity: 0.9; } to { transform: translateY(-62px); opacity: 0; } }
 .tdb-tower.protected .tdc { filter: drop-shadow(0 0 3px rgba(159, 244, 255, 0.9)) drop-shadow(0 0 8px rgba(127, 240, 255, 0.45)); }
-/* Torpede de corrent: la cua d'anguila ondula i els arcs espurnegen */
-.tdc-torpede .tail { transform-box: view-box; transform-origin: 32px 62px; animation: tp-tail 1.4s ease-in-out infinite alternate; }
-@keyframes tp-tail { to { transform: rotate(-10deg); } }
-.tdc-torpede .arc { animation: tp-arc 0.9s steps(2) infinite; }
-@keyframes tp-arc { 50% { opacity: 0.2; } }
-@media (prefers-reduced-motion: reduce) { .tdc-clinica .dome, .tdc-clinica .bub, .tdc-torpede .tail, .tdc-torpede .arc, .tdc-clinica .tent, .tdc-clinica .ant { animation: none; } }
+/* (08/12) Anell de corrent: l'anell gira i el corrent hi corre; en cada pols s'encén el pol que toca (+ roig, − blau) */
+.tdc-anell .ring { transform-box: view-box; transform-origin: 60px 58px; animation: an-spin 14s linear infinite; }
+@keyframes an-spin { to { transform: rotate(360deg); } }
+.tdc-anell .flow { animation: an-flow 1.2s linear infinite; }
+@keyframes an-flow { to { stroke-dashoffset: -28; } }
+.tdc-anell .halo { opacity: 0.12; transition: opacity 0.2s; }
+.tdc-anell .spark { opacity: 0; }
+.tdc-anell.zap .pp .halo { animation: an-pole 0.45s ease-out; }
+.tdc-anell.zap.pol-n .pp .halo { animation: none; }
+.tdc-anell.zap.pol-n .pn .halo { animation: an-pole 0.45s ease-out; }
+@keyframes an-pole { 0% { opacity: 0.9; transform: scale(1.5); } 100% { opacity: 0.12; transform: scale(1); } }
+.tdc-anell .halo { transform-box: fill-box; transform-origin: center; }
+.tdc-anell.zap .spark { animation: an-spark 0.4s steps(2); }
+@keyframes an-spark { 0%, 100% { opacity: 0; } 50% { opacity: 1; } }
+.tdc-anell.zap .disc { animation: an-disc 0.35s ease-out; transform-box: view-box; transform-origin: 60px 58px; }
+@keyframes an-disc { 40% { transform: scale(1.12); } }
+.tdb-ring { pointer-events: none; }
+/* la Clínica: el peix netejador neda a la vora de la roca i la gamba camina amunt i avall (quan són a casa) */
+.tdc-clinica .wrasse > g { animation: cli-swim 4.5s ease-in-out infinite; }
+@keyframes cli-swim { 0% { transform: translate(22px, 56px) rotate(-18deg); } 25% { transform: translate(30px, 46px) rotate(-6deg); } 50% { transform: translate(40px, 50px) rotate(8deg) scale(-1, 1); }
+  75% { transform: translate(28px, 60px) rotate(-10deg) scale(-1, 1); } 100% { transform: translate(22px, 56px) rotate(-18deg); } }
+.tdc-clinica .shrimp > g { animation: cli-walk 3.2s ease-in-out infinite; }
+@keyframes cli-walk { 0%, 100% { transform: translate(46px, 62px); } 30% { transform: translate(52px, 60px) rotate(-4deg); } 60% { transform: translate(40px, 63px) rotate(3deg); } }
+@media (prefers-reduced-motion: reduce) { .tdc-clinica .dome, .tdc-clinica .bub, .tdc-anell .ring, .tdc-anell .flow, .tdc-clinica .wrasse > g, .tdc-clinica .shrimp > g, .tdc-clinica .tent, .tdc-clinica .ant { animation: none; } }

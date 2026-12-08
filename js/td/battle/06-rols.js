@@ -639,8 +639,12 @@ function tdbCleanerOne(t, c, dt) {
     if (!busy || (c.rest = (c.rest || 0) - dt) > 0) return;
     const taken = t.cls.filter(o => o !== c && o.mode !== "home" && o.mode !== "back").map(o => o.o);
     const cand = Object.values(tdb.towers).filter(o => o !== t && !taken.includes(o) && !TD_CLEAN_NO.includes(TD_DEFENDERS[o.id].role) && (o.cleanUntil || 0) < tdb.time + 1 && Math.hypot(...tdbTPos(o).map((v, k) => v - home[k])) <= t.stats.range);
-    if (!cand.length) return;
-    cand.sort((a, b) => (a.cleanAt || 0) - (b.cleanAt || 0)); c.o = cand[0]; c.mode = "go";
+    if (!cand.length && D.cure && c.kind === "shrimp") { // (la Clínica: la gamba també hi va, encara que el peix ja hi siga)
+      const o = Object.values(tdb.towers).find(o => o !== t && taken.includes(o) && !(o.protectUntil > tdb.time + 2) && Math.hypot(...tdbTPos(o).map((v, k) => v - home[k])) <= t.stats.range);
+      if (o) { c.o = o; c.mode = "go"; }
+    }
+    if (c.mode === "home" && !cand.length) return;
+    if (c.mode === "home") { cand.sort((a, b) => (a.cleanAt || 0) - (b.cleanAt || 0)); c.o = cand[0]; c.mode = "go"; }
   }
   if (c.mode === "go") { if (!tdb.towers[c.o.slot] || tdb.towers[c.o.slot] !== c.o) { c.mode = "back"; return; }
     const [ox, oy] = tdbTPos(c.o); if (go(ox + (c.kind === "shrimp" ? 16 : -18) * (c.face || 1), oy - (c.kind === "shrimp" ? 14 : 34))) { c.mode = "work"; c.work = C.work; } }

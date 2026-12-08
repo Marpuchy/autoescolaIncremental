@@ -43,6 +43,7 @@ const TD_SPECIAL_FX = {
     tdbRestart(O.el, "flash");
     for (const e of tdb.enemies) if (e.hp > 0 && tdbInObs(O, e)) { if (!e.def.boss) e.stunT = Math.max(e.stunT || 0, s.stun); tdbDamage(e, t.stats.dmg * s.mult, t, true); }
     tdbNumber(...tdbS(...tdbTPos(t)).map((v, i) => v - (i ? 90 : 0)), "📸 flaix!", "#fff2b0", true); return; } },
+  tempesta: t => tdbRingPulse(t, true), // l'Anell de corrent: el pols gran (tdbRingPulse)
   netejatotal: (t, s, target, ab, tx, ty) => { { // l'Estació de neteja: totes les del seu abast, a tope alhora
     const home = tdb.world.slots[t.slot];
     for (const o of Object.values(tdb.towers)) { if (o === t || TD_CLEAN_NO.includes(TD_DEFENDERS[o.id].role) || Math.hypot(...tdbTPos(o).map((v, k) => v - home[k])) > t.stats.range) continue;

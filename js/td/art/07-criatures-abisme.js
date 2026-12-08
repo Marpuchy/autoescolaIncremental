@@ -441,21 +441,24 @@ Object.assign(TD_ART, {
     }; })(),
   // Bosc submarí: un bosc de kelp alt (tiges amb flotadors i frondes daurades) que naix d'una pradera de posidònia
   // (cintes verdes als peus), i la falç de la tala. Llança frondes de kelp (com la Tala).
-  // Torpede de corrent: una tremolosa allargada com un torpede (el disc amb el transistor), la cua d'anguila en ona
-  // sinusoidal darrere i els dos pols (+ roig a l'esquerra, − blau a la dreta) que llança per torns
-  torpede: {
-    svg: `${runeBase(GMH)}<g class="b"><circle cx="60" cy="60" r="52" fill="${GQ}" opacity="0.05"/>
-        <g class="tail">${tube("M32 62 C28 50 24 50 20 62 C16 74 12 74 8 62", GQ, 4)}</g>
-        ${tube("M32 62 C38 42 56 36 72 38 C90 40 106 50 110 62 C106 74 90 82 72 84 C56 86 38 80 32 62 Z", GQ, 6)}
-        <circle cx="70" cy="61" r="13" fill="none" stroke="${GQ}" stroke-width="2.4"/>${tube("M56 61 H63 M63 53 V69 M63 56 L74 50 V44 M63 66 L74 72 V78", GQ, 2.2)}
-        <circle cx="99" cy="57" r="2.6" fill="#fff"/><path d="M106 63 L115 62" stroke="${GQ}" stroke-width="2.4" stroke-linecap="round"/>
-        <g class="arc">${tube("M44 50 l5 6 l-4 2 l5 6", "#ffe27a", 2.2)}${tube("M86 44 l-4 6 l4 2 l-4 6", "#ffe27a", 2.2)}</g>
-        ${core(64, 96, GMH, 2.2)}</g>
-      <g class="al"><circle cx="30" cy="24" r="10" fill="#0a1a2a" stroke="#ff5a4a" stroke-width="2.6"/>${tube("M24 24 H36 M30 18 V30", "#ff5a4a", 2.4)}</g>
-      <g class="ar"><circle cx="90" cy="24" r="10" fill="#0a1a2a" stroke="${GQ}" stroke-width="2.6"/>${tube("M84 24 H96", GQ, 2.4)}</g>${sparks(GQ)}`,
-    proj: `<circle r="12" fill="#ffe27a" opacity="0.25"/><circle r="9" fill="#0a1a2a" stroke="#ff5a4a" stroke-width="2.4"/><path d="M-5 0 H5 M0 -5 V5" stroke="#ff5a4a" stroke-width="2.4"/>`,
-    projR: `<circle r="12" fill="${GQ}" opacity="0.25"/><circle r="9" fill="#0a1a2a" stroke="${GQ}" stroke-width="2.4"/><path d="M-5 0 H5" stroke="${GQ}" stroke-width="2.4"/>`, throw: { l: [30, 24], r: [90, 24] },
-  },
+  // Anell de corrent: l'anguila tancada en un anell ondulat (ona sinusoidal) al voltant del disc de la tremolosa, amb el
+  // transistor al mig. L'anell gira (.ring) i porta els dos pols, + (roig) i − (blau); en cada pols (.zap) s'encén el de
+  // la polaritat que toca (.pol-n: la −). No llança res: el pols ix de l'anell (tdbRingPulse).
+  anell: (() => { const f = v => v.toFixed(1), N = 9, R0 = 40, cx = 60, cy = 58;
+    const wave = Array.from({ length: 145 }, (_, i) => { const a = i / 144 * Math.PI * 2, r = R0 + Math.sin(a * N) * 5; return `${i ? "L" : "M"}${f(cx + Math.cos(a) * r)} ${f(cy + Math.sin(a) * r * 0.86)}`; }).join(" ") + " Z";
+    const pole = (a, cls, col, plus) => { const x = cx + Math.cos(a) * R0, y = cy + Math.sin(a) * R0 * 0.86;
+      return `<g class="${cls}"><circle cx="${f(x)}" cy="${f(y)}" r="13" fill="${col}" opacity="0.18" class="halo"/><circle cx="${f(x)}" cy="${f(y)}" r="8.5" fill="#0a1a2a" stroke="${col}" stroke-width="2.4"/>
+        <path d="M${f(x - 4.5)} ${f(y)} H${f(x + 4.5)}${plus ? ` M${f(x)} ${f(y - 4.5)} V${f(y + 4.5)}` : ""}" stroke="${col}" stroke-width="2.4" stroke-linecap="round"/></g>`; };
+    return {
+      svg: `${runeBase(GMH)}<g class="b"><ellipse cx="60" cy="58" rx="54" ry="48" fill="${GQ}" opacity="0.05"/>
+        <g class="ring">${tube(wave, GQ, 4.6)}<path class="flow" d="${wave}" fill="none" stroke="#fff" stroke-width="1.6" stroke-dasharray="6 22" opacity="0.8"/>
+          <path d="M${f(cx + R0 + 3)} ${f(cy - 2)} l7 -3 l-1 6 Z" fill="${GQ}"/><circle cx="${f(cx + R0 - 2)} " cy="${f(cy - 5)}" r="1.6" fill="#fff"/>
+          ${pole(Math.PI * 0.75, "pp", "#ff5a4a", true)}${pole(-Math.PI * 0.25, "pn", "#5ad8ff", false)}</g>
+        <g class="disc"><ellipse cx="60" cy="58" rx="19" ry="16" fill="#0a1a2a" stroke="${GQ}" stroke-width="3"/>
+          ${tube("M50 58 H55 M55 52 V64 M55 54 L64 50 V46 M55 62 L64 66 V70", GQ, 2)}</g>
+        <g class="spark">${tube("M60 34 l3 -5 l-4 -1 l3 -6", "#ffe27a", 2)}${tube("M60 82 l-3 5 l4 1 l-3 6", "#ffe27a", 2)}</g>
+        ${core(60, 104, GMH, 2.2)}</g>${sparks(GQ)}`,
+    }; })(),
   boscsubmari: {
     svg: `${runeBase(GMH)}<g class="b"><path d="M16 106 Q60 92 104 106 Z" fill="#2a2a18" stroke="#6a5020" stroke-width="2"/>
       <g class="sway s0">${pmKelp(30, 86, "#b08a3a", "#e0c070", 0.2)}</g><g class="sway s1">${pmKelp(50, 98, "#c89a40", "#f0d080", 0)}</g><g class="sway s2">${pmKelp(72, 78, "#a8823a", "#e0c070", 0.4)}</g>

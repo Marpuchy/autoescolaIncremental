@@ -201,7 +201,7 @@ function tdbUpdate(dt) {
     if (TD_DEFENDERS[t.id].catch) tdbTryCatch(t, dt); // (el Cranc try/catch i el Cranc reial)
     if (TD_DEFENDERS[t.id].role === "observatory") tdbObserve(t);
     if (TD_DEFENDERS[t.id].role === "crowd") t.svg?.style.setProperty("--crowd", Math.min(1, tdb.enemies.length / 25).toFixed(2));
-    t.cd -= dt * tdbTideMult(t) * (t.lagT > 0 ? t.lagMult : 1) * (t.cleanUntil > tdb.time ? 1 + TD_DEFENDERS[t.cleanBy?.id]?.clean.rate * Math.min(1.5, t.cleanBy.stats.ability) : 1); if (t.lagT > 0) t.lagT -= dt; // (el «lag» del Router caigut; la neteja, més de pressa)
+    t.cd -= dt * tdbTideMult(t) * (t.lagT > 0 ? t.lagMult : 1) * (t.cleanUntil > tdb.time ? 1 + TD_DEFENDERS[t.cleanBy?.id]?.clean.rate * tdbCleanPow(t.cleanBy) : 1); if (t.lagT > 0) t.lagT -= dt; // (el «lag» del Router caigut; la neteja, més de pressa)
     if (t.cd <= 0 && tdbFire(t)) t.cd = 1 / t.stats.rate;
     else if (t.cd < 0) t.cd = 0;
   }

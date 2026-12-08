@@ -447,7 +447,7 @@ const TD_DEFENDERS = {
   // (08/12) l'Estació de neteja ocupa el lloc del Corredor biològic (mateix id, per a no perdre la partida): no ataca, potencia
   corredor:    { mode: "abf", subj: "cns", rar: "llegendari", name: "Estació de neteja", dmg: 0, rate: 1, range: 480, cost: 120, role: "cleaner",
                  clean: { dmg: 0.5, rate: 0.5, dur: 5, work: 0.6, speed: 340 }, special: { every: 6, type: "netejatotal", dur: 3 },
-                 desc: "Una roca amb una gamba netejadora i un peix netejador: als esculls, els peixos grans fan cua perquè els lleven els paràsits. No ataca: el peix netejador i la gamba (més lenta) van, per torns i cadascun a una de diferent, a les criatures del voltant (a la que fa més temps que no s'ha netejat) i, en acabar, la deixen a tope uns segons: +50 % de mal i +50 % de cadència durant 5 s. Cada 6 netejades, neteja total: totes les del seu abast a tope 3 s alhora." },
+                 desc: "Una roca amb una gamba netejadora i un peix netejador: als esculls, els peixos grans fan cua perquè els lleven els paràsits. No ataca: el peix netejador i la gamba (més lenta) van, per torns i cadascun a una de diferent, a les criatures del voltant (a la que fa més temps que no s'ha netejat) i, en acabar, la deixen a tope uns segons: +50 % de mal i +50 % de cadència durant 5 s (més com més nivell té). Cada 6 netejades, neteja total: totes les del seu abast a tope 3 s alhora." },
   santuari:    { mode: "abf", subj: "cns", rar: "mitic", name: "Santuari de cetacis", dmg: 16, rate: 0.35, range: 320, cost: 150, role: "song",
                  song: { slow: 0.35, dur: 1.6 }, special: { every: 6, type: "balenes", push: 160, mult: 3, speed: 420, width: 70 },
                  desc: "Un tros de mar protegit on les balenes geperudes crien. La mare canta: cada pocs segons, el cant fa una ona que arriba a totes les distraccions de l'abast, les frena un 35 % i les fa una mica de mal. Cada 6 cants, migració: una balena passa nadant per tot el camí, des del cristall fins a l'entrada, i fa recular i pega fort a les que troba." },
@@ -471,13 +471,13 @@ const TD_DEFENDERS = {
   tonyines:    { mode: "abf", subj: "fau", rar: "mh", name: "Banc de tonyines", dmg: 27, rate: 0.45, range: 230, cost: 170, role: "tuna",
                  tuna: { len: 520, speed: 620, ahead: 90, frenzy: 4 },
                  desc: "El Banc de peixos, evolucionat: un banc de tonyines caçadores. Cada vegada que ataca, el banc ix disparat per davant de la distracció més avançada del seu abast i recorre el camí cap a l'entrada (520) colpejant totes les que troba al pas. Cada 4 atacs, frenesí: darrere ix una segona passada, encara més ràpida." },
-  // (08/12, món 4 de l'Abisme) el Torpede de corrent i la Clínica de l'escull
-  torpede:     { mode: "abi", subj: "maq", rar: "mh", name: "Torpede de corrent", dmg: 16, rate: 0.75, range: 300, cost: 170, role: "chain", projSpeed: 1.6, light: { r: 120, flash: 1.2 }, hitsDark: true,
-                 chain: { jumps: 5, falloff: 0.88, radius: 220 }, polar: { mult: 0.6, radius: 80 }, amp: { mult: 0.3, radius: 250 }, special: { every: 8, type: "overload", jumps: 9, stun: 0.5 },
-                 desc: "La Tremolosa i l'Anguila de corrent altern, fetes u: una tremolosa allargada com un torpede, amb la cua d'anguila. Llança una descàrrega que salta de distracció en distracció (fins a 5) alternant la polaritat: +, −, +… Les que reben les dues polaritats fan curtcircuit i esclaten (i les del voltant reben mal). A més, com la Tremolosa, amplifica la criatura del costat que més mal fa (+30 %). Cada 8, sobrecàrrega: 9 salts sense perdre força i cada tocada queda parada mig segon. Fa llum en cada descàrrega i pega a la foscor." },
+  // (08/12, món 4 de l'Abisme) l'Anell de corrent i la Clínica de l'escull
+  anell:       { mode: "abi", subj: "maq", rar: "mh", name: "Anell de corrent", dmg: 9, rate: 0.8, range: 230, cost: 170, role: "ring", light: { r: 120, flash: 1.2 }, hitsDark: true,
+                 polar: { mult: 0.7, radius: 90 }, amp: { mult: 0.3, radius: 250 }, special: { every: 6, type: "tempesta", mult: 2.2, grow: 1.3, stun: 0.5 },
+                 desc: "La Tremolosa i l'Anguila de corrent altern, fetes u: l'anguila s'ha tancat en un anell al voltant del disc de la tremolosa, i el corrent hi dona voltes. No llança res: cada descàrrega és un pols de camp que ix de l'anell i pega a totes les distraccions del seu abast, una vegada + (roig) i una altra − (blau). Les que reben les dues polaritats fan curtcircuit i esclaten (i les del voltant reben mal). A més, com la Tremolosa, amplifica la criatura del costat que més mal fa (+30 %). Cada 6, tempesta: l'anell s'eixampla, el pols arriba més lluny, fa el doble de mal i deixa parades mig segon les que toca. Fa llum i pega a la foscor." },
   clinica:     { mode: "abf", subj: "cns", rar: "mh", name: "Clínica de l'escull", dmg: 0, rate: 1, range: 500, cost: 170, role: "cleaner",
                  clean: { dmg: 0.6, rate: 0.6, dur: 6, work: 0.5, speed: 380 }, cure: { protect: 6 }, special: { every: 5, type: "netejatotal", dur: 4 },
-                 desc: "L'Estació de neteja, evolucionada: una clínica de l'escull amb una cúpula de bombolles. El peix netejador i la gamba van a les criatures del voltant i, a més de deixar-les a tope (+60 % de mal i de cadència, 6 s), les curen: els lleven tot el que les frena (adormides, enxarxades, tacades de quitrà, el fred de la marea alta) i les protegeixen 6 s perquè no els en puguen posar cap. Cada 5 netejades, neteja total: totes les del seu abast, curades, protegides i a tope 4 s." },
+                 desc: "L'Estació de neteja, evolucionada: una clínica de l'escull amb una cúpula de bombolles. El peix netejador i la gamba van a les criatures del voltant i, a més de deixar-les a tope (+60 % de mal i de cadència, 6 s), les curen: els lleven tot el que les frena (adormides, enxarxades, tacades de quitrà, el fred de la marea alta) i les protegeixen 6 s perquè no els en puguen posar cap. Com més nivell té (i cada millora al combat), més potent és el que dona. Cada 5 netejades, neteja total: totes les del seu abast, curades, protegides i a tope 4 s." },
   boscsubmari: { mode: "abf", subj: "mnt", rar: "mh", name: "Bosc submarí", dmg: 8.2, rate: 0.75, range: 300, cost: 170, role: "kelpnet", projSpeed: 0.55, regrow: 1,
                  kelpnet: { radius: 70, dur: 6, max: 4, slow: 0.35, stun: 0.4, hitMult: 0.2 }, meadow: { every: 3, radius: 55, dps: 0.5, dur: 9, max: 3, slow: 0.2 }, kelpGrow: { full: 6, max: 2, every: 2.5 },
                  special: { every: 7, type: "temporal", mult: 2, stun: 0.8 },
@@ -504,7 +504,7 @@ const TD_FORGE = {
   observatori: { world: 301, from: ["boiatransecte", "secchi"], key: "📜 Recepta de l'observatori" },
   tonyines:    { world: 302, evolve: "bancpeixos", key: "💎 Pedra del banc de tonyines" },
   boscsubmari: { world: 303, from: ["posidonia", "talakelp"], key: "📜 Recepta del bosc submarí" },
-  torpede:     { world: 204, from: ["tremolosa", "anguilaac"], key: "📜 Recepta del torpede de corrent" },
+  anell:       { world: 204, from: ["tremolosa", "anguilaac"], key: "📜 Recepta de l'anell de corrent" },
   clinica:     { world: 304, evolve: "corredor", key: "💎 Pedra de la clínica de l'escull" },
 };
 
@@ -691,8 +691,8 @@ const TD_DEFENDER_ELEMENT = {
 // Les Matrícules d'Honor tenen dos elements: cada colp fa la meitat del dany amb cadascun
 const TD_DEFENDER_ELEMENT2 = { dron: "electric", pimare: "arca", quantic: "buit", spaghetti: "foc", turing: "arca", os: "natura", matriu: "arca", xarxa: "arca", vm: "arca", aguila: "natura", sumatori: "arca", brigada: "natura" };
 // Matrícules de l'Abisme: l'element de les seues ingredients, i el segon, el de l'altra (o el de l'Abisme)
-Object.assign(TD_DEFENDER_ELEMENT, { espiral: "buit", crancreial: "arca", dijkstra: "aigua", observatori: "llum", tonyines: "aigua", boscsubmari: "natura", torpede: "electric", clinica: "aigua" });
-Object.assign(TD_DEFENDER_ELEMENT2, { espiral: "aigua", crancreial: "fisic", dijkstra: "llum", observatori: "fisic", tonyines: "fisic", boscsubmari: "aigua", torpede: "aigua", clinica: "natura" });
+Object.assign(TD_DEFENDER_ELEMENT, { espiral: "buit", crancreial: "arca", dijkstra: "aigua", observatori: "llum", tonyines: "aigua", boscsubmari: "natura", anell: "electric", clinica: "aigua" });
+Object.assign(TD_DEFENDER_ELEMENT2, { espiral: "aigua", crancreial: "fisic", dijkstra: "llum", observatori: "fisic", tonyines: "fisic", boscsubmari: "aigua", anell: "aigua", clinica: "natura" });
 for (const [id, d] of Object.entries(TD_DEFENDERS)) { d.el = TD_DEFENDER_ELEMENT[id] || "fisic"; if (TD_DEFENDER_ELEMENT2[id]) d.el2 = TD_DEFENDER_ELEMENT2[id]; }
 // weak: feble a; strong: forta contra; why: per què (al bestiari)
 const TD_ENEMY_ELEMENTS = {

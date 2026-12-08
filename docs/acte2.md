@@ -507,9 +507,13 @@ pestanya del planeta on estàs.
   una tortugueta dalt) i el llibre (escut de closca)). Un cap pot canviar el barret de l'ajolot (`TD_AXO_HATS`, `tdAxoSvg(skin, hatK)`):
   amb l'antena, barret-router gris amb leds i el senyal wifi.
 - **Matrícules d'Honor** (`TD_FORGE` 204/304):
-  - **Torpede de corrent** (`torpede`, Tremolosa + Anguila AC; maq, elèctric + aigua): rol `chain` amb `polar` (cada salt
-    alterna + i −; amb les dues, curtcircuit: `tdbPolar`) i `amp` (+30 % a la del costat, com la Tremolosa). Especial
-    `overload` cada 8. Fa llum i pega a la foscor. Bot 203: ~90 de mitjana (MH: espiral 87, dijkstra 115).
+  - **Anell de corrent** (`anell`, Tremolosa + Anguila AC; maq, elèctric + aigua; abans «Torpede», canviat el 08/12):
+    rol `ring` (`tdbRingPulse`): no llança res, cada descàrrega és un pols de camp a totes les de l'abast, alternant + (roig)
+    i − (blau); les que tenen les dues fan curtcircuit (`polar`). `amp` +30 % a la del costat. Especial `tempesta` cada 6
+    (abast ×1,3, mal ×2,2, parades 0,5 s). Dibuix: l'anguila en anell ondulat que gira amb els dos pols i el disc al mig.
+    Bot 203: ~95 de mitjana.
   - **Clínica de l'escull** (`clinica`, evolució de l'Estació de neteja; cns, aigua + natura): rol `cleaner` amb `cure`:
     cada neteja lleva son, enxarxat, taca i el fred de la marea (`tdbCure`) i protegeix 6 s (`t.protectUntil`: el bucle
-    no deixa sleep/lag i `tdbTideMult` torna 1). Neteja total cada 5.
+    no deixa sleep/lag i `tdbTideMult` torna 1). Neteja total cada 5. Si no hi ha cap altra criatura, la gamba també va a la
+    mateixa. A casa, el peix neda i la gamba camina (CSS). La força de la neteja (Estació i Clínica) puja amb el nivell
+    (`tdbCleanPow`: habilitat × +4 %/nivell × +12 %/◆).
