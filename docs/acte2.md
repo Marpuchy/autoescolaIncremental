@@ -559,5 +559,5 @@ pestanya del planeta on estàs.
   - **Hidra de les xemeneies** (`hidra`, evolució del Peix drac negre; ombra + foc): tres caps (`.lure0-2`), rol `hydra`
     (`tdbHydraShot`/`tdbHydraBeam`): cada cap a una distracció (primer les de fosques, ×1,4) i el raig travessa en línia; en
     erupció dispara doble; especial `tripleraig` cada 6 (els tres a la mateixa, ×2,4). Dibuix (08/12): drac de quatre potes vist de cara,
-    cua enrotllada, i tres colls amb caps de peix drac que van per lliure (`.hd0-2` es gronxen; `.aim0-2` s'apunten a la seua
+    cua enrotllada, i tres colls amb caps de peix drac (la llum, dins de la boca: d'allí ixen els raigs) que van per lliure (`.hd0-2` es gronxen; `.aim0-2` s'apunten a la seua
     presa amb `--aim`, ±40°). Disseny propi (no és cap personatge conegut). Bot 303: ~83 amb llum, ~137 a fosques.

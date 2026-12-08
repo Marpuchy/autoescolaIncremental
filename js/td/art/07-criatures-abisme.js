@@ -489,18 +489,16 @@ Object.assign(TD_ART, {
   // .lure0-2). Cada cap va per lliure: es gronxa al seu ritme (.hd0-2) i s'apunta a la seua presa (.aim0-2, --aim)
   hidra: (() => { const f = v => v.toFixed(1), O = "#9a9aac", K = "#0c0a14", K2 = "#1e1a28", L = "#ff7a2a";
     const head = (h, x, y, dir, a, s) => { const c = Math.cos(a * Math.PI / 180), sn = Math.sin(a * Math.PI / 180), P = (u, v) => { const U = u * dir * s, V = v * s; return [x + U * c - V * sn, y + U * sn + V * c]; };
-      const [cx, cy] = P(20, 11), lx = cx + dir * 2, ly = cy + 15;
       return `<g class="aim aim${h}" style="transform-origin:${x}px ${y}px"><g class="hd hd${h}" style="transform-origin:${x}px ${y}px"><g transform="translate(${x} ${y}) rotate(${a}) scale(${dir * s} ${s})">
         <path d="M2 -9 L-5 -17 L6 -12 Z M10 -13 L8 -22 L15 -14 Z M17 -14 L18 -20 L21 -14 Z" fill="${K}" stroke="${O}" stroke-width="0.9" stroke-linejoin="round"/>
         <path d="M-4 -3 C0 -12 12 -16 24 -13 C30 -11 36 -8 40 -4 L36 -2 C28 -5 16 -5 6 1 Z" fill="${K}" stroke="${O}" stroke-width="1.5" stroke-linejoin="round"/>
         <path d="M6 -10 C12 -14 20 -14 27 -11" stroke="#c8c8d8" stroke-width="0.8" fill="none" opacity="0.6"/><circle cx="35" cy="-6" r="0.8" fill="#c8c8d8"/>
         <path d="M5 1 C12 10 24 14 34 9 C37 7 39 4 40 2 L35 2 C27 7 16 7 8 0 Z" fill="${K2}" stroke="${O}" stroke-width="1.3" stroke-linejoin="round"/>
+        <circle cx="27" cy="1.5" r="7" fill="#fff" opacity="0.16"/><circle cx="27" cy="1.5" r="4" fill="#fff" opacity="0.35"/><circle class="lure lure${h}" cx="27" cy="1.5" r="2.4" fill="#fff"/>
         <path d="M12 -3 l0.8 3 M17 -4 l0.8 3.4 M22 -4.6 l0.8 3.4 M27 -4.4 l0.6 3 M31 -3.6 l1.2 6.4 M35.5 -2.6 l0.8 4.4 M14 4 l0.6 -2.6 M19 6 l0.6 -3 M24 7 l0.6 -3.4 M29 6 l1 -6" stroke="#f0f0f8" stroke-width="0.9" stroke-linecap="round"/>
         <ellipse cx="9" cy="-6" rx="3.4" ry="3" fill="#ff4a2a"/><path d="M9 -8.6 v5.2" stroke="#1a0404" stroke-width="1.1"/><circle cx="9.8" cy="-6.8" r="0.7" fill="#fff"/>
         <ellipse class="pof" cx="3" cy="-3" rx="2.2" ry="1.3" fill="#ff8ab0"/>
-        <path d="M-2 0 C0 3 3 4 6 3 M0 -5 C2 -3 2 -1 1 1" stroke="${O}" stroke-width="0.7" fill="none" opacity="0.6"/></g>
-        <path d="M${f(cx)} ${f(cy)} C${f(cx)} ${f(cy + 7)} ${f(lx)} ${f(ly - 8)} ${f(lx)} ${f(ly)}" stroke="${O}" stroke-width="0.9" fill="none"/>
-        <circle cx="${f(lx)}" cy="${f(ly)}" r="5" fill="#fff" opacity="0.2"/><circle class="lure lure${h}" cx="${f(lx)}" cy="${f(ly)}" r="2.6" fill="#fff"/></g></g>`; };
+        <path d="M-2 0 C0 3 3 4 6 3 M0 -5 C2 -3 2 -1 1 1" stroke="${O}" stroke-width="0.7" fill="none" opacity="0.6"/></g></g></g>`; };
     // un coll: el contorn gris, el negre, una franja d'escates (traç discontinu) i espines al llarg (punts donats)
     const neck = (d, sp) => `<path d="${d}" stroke="${O}" stroke-width="10.4" fill="none" stroke-linecap="round"/><path d="${d}" stroke="${K}" stroke-width="7.6" fill="none" stroke-linecap="round"/>
       <path d="${d}" stroke="#3a3448" stroke-width="3" fill="none" stroke-dasharray="2.2 2.4" stroke-linecap="round"/>
