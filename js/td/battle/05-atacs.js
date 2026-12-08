@@ -60,8 +60,7 @@ function tdbFire0(t) {
   const d = TD_DEFENDERS[t.id], ab = t.stats.ability;
   const n = d.role === "multi" ? d.targets + (ab > 1 ? 1 : 0) : d.role === "swarm" ? 2 : 1;
   const targets = tdbTargets(t, n, d.role === "smart" ? "smart" : d.role === "mark" || d.role === "sky" ? "strong" : "first");
-  // (la Central geotèrmica: l'ona de calor és de zona; també ix si n'hi ha a fosques dins de l'abast)
-  if (!targets.length && !(d.geo && tdb.enemies.some(e => e.hp > 0 && tdbSeeable(e) && tdbDistTo(e, ...tdbTPos(t)) <= t.stats.range))) return false;
+  if (!targets.length) return false; // (08/12: cap criatura no dispara si no en veu cap; el mal de zona que ja hi ha, sí que arriba a les de fosques)
   if (d.role === "observatory") { tdbObsPulse(t); return true; } // (rework 07/12: ja no llança discs, fa polsos)
   if (d.role === "dragon") { tdbDragonShot(t); return true; }
   if (d.role === "ring") { tdbRingPulse(t); return true; }

@@ -25,7 +25,7 @@ const TD_DEMO_SCENES = {
   dijkstra:    { view: [380, 150, 780, 540], path: TD_DEMO_ROAD, slots: [[600, 340]], spawn: [["notificacio", "notificacio", "notificacio", "notificacio", "notificacio", "notificacio"], 2.6], gap: 0.3, dark: [[0.1, 0.9]] },
   observatori: { view: [380, 150, 780, 540], path: TD_DEMO_ROAD, slots: [[640, 330]], spawn: [["notificacio", "notificacio", "procrastinacio", "notificacio"], 2.6], gap: 0.5, dark: [[0.1, 0.9]] },
   tonyines:    { view: [380, 150, 780, 540], path: TD_DEMO_ROAD, slots: [[640, 320]], spawn: [["notificacio", "notificacio", "notificacio", "notificacio", "procrastinacio"], 2.6], gap: 0.3 },
-  anell:       { view: [380, 150, 780, 540], path: TD_DEMO_ROAD, slots: [[640, 330], [500, 330]], allies: ["coralgit"], spawn: [["notificacio", "notificacio", "notificacio", "notificacio", "procrastinacio"], 2.6], gap: 0.3, dark: [[0.1, 0.9]] },
+  anell:       { view: [380, 150, 780, 540], path: TD_DEMO_ROAD, slots: [[640, 330], [500, 330]], allies: ["coralgit"], spawn: [["notificacio", "notificacio", "notificacio", "notificacio", "procrastinacio"], 2.6], gap: 0.3 },
   geotermica:  { view: [380, 150, 780, 540], path: TD_DEMO_ROAD, slots: [[640, 330], [500, 330]], allies: ["coralgit"], spawn: [["notificacio", "notificacio", "notificacio", "notificacio", "procrastinacio"], 2.6], gap: 0.3,
                  vents: { at: [[470, 230], [810, 230], [900, 300]], every: 6, on: 2, r: 200 } }, // (08/12: amb fumaroles, perquè es veja que el mal s'acumula)
   hidra:       { view: [400, 130, 760, 540], path: [[1260, 470], [-160, 470]], slots: [[640, 330]], spawn: [["notificacio", "notificacio", "procrastinacio", "notificacio", "notificacio"], 2.2], gap: 0.3, dark: [[0.1, 0.9]],
@@ -126,7 +126,8 @@ function tdDemoBoot() {
   const world = { id: 999, mode: tdRoom, name: "Demostració", path: scene.path, slots: scene.slots, crystal: [-300, 470], student: [-420, 900], waves: [[]], ...(scene.currents ? { currents: scene.currents } : {}), ...(scene.vents ? { vents: scene.vents } : {}), ...(scene.currents || d.mode === "abi" || d.mode === "abf" || typeof TD_DEMO_PHASE === "number" ? { abyss: true } : {}) }; // les de l'Abisme, al fons del mar
   // les que tenen a veure amb la llum (fan llum, veuen a fosques o hi pegen): la demostració és a fosques. Les d'ombra que
   // no hi veuen, no (08/12: a fosques no podien pegar a res i la demostració no ensenyava l'arma)
-  if (d.light || d.seesDark || d.hitsDark || d.secchi || d.obs || (d.abyss && d.el2 === "llum")) world.demoDark = scene.dark || [[0.15, 0.55]];
+  // (una llum que només fa un flaix en disparar —l'Anell de corrent— no destapa res abans: a fosques no dispararia)
+  if ((d.light && !(d.light.flash && !d.hitsDark)) || d.seesDark || d.hitsDark || d.secchi || d.obs || (d.abyss && d.el2 === "llum")) world.demoDark = scene.dark || [[0.15, 0.55]];
   TD_WORLDS.push(world);
   tdOpenBattle(999);
   // la vista s'acosta a on passa tot (el combat sencer seria massa menut dins del llibre)

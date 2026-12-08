@@ -557,8 +557,7 @@ pestanya del planeta on estàs.
     aigua + foc): rol `tidal` amb `geo` i `heat`. No fa cap fumarola: es connecta amb cables elèctrics a les fumaroles del
     mapa a 420 (`tdbGeoLinks`, `tdbGeoCablesHtml`; també a la previsualització). Cada volta, una ona de calor (com les de
     vent de la Turbina, `tdbWind` amb `.heat`) naix al camí i corre cap a l'entrada; +2 de maná; +40 % per fumarola
-    connectada (s'acumula); `aura` +20 % (dibuixada amb cables elèctrics, `.tdb-geocable`); ix també amb distraccions a
-    fosques dins de l'abast. Especial `erupcio` cada 5 (`tdbGeoErupt`): esclaten les fumaroles connectades (o ella, si no
+    connectada (s'acumula); `aura` +20 % (dibuixada amb cables elèctrics, `.tdb-geocable`); no dispara si no en veu cap (com totes). Especial `erupcio` cada 5 (`tdbGeoErupt`): esclaten les fumaroles connectades (o ella, si no
     en té): ×2,5, para, il·lumina. Bot 203 (sense fumaroles): ~47; amb 3, ~100. Demostració amb fumaroles (`scene.vents`).
   - **Hidra de les xemeneies** (`hidra`, evolució del Peix drac negre; ombra + foc): tres caps (`.lure0-2`), rol `hydra`
     (`tdbHydraShot`/`tdbHydraBeam`): cada cap a una distracció (primer les de fosques, ×1,4) i el raig travessa en línia; en
@@ -570,3 +569,6 @@ pestanya del planeta on estàs.
   cerimònia, tot el que venia després quedava amagat dins.
 - **Forja (08/12)**: el dibuix de la Matrícula nova no es veu fins que la tens (a la llista i al pedestal, «?»); el nom i
   els elements sí, quan ja tens la recepta.
+- **Foscor, 08/12 (2)**: cap criatura dispara si no veu cap distracció (`tdbFire0`: la Central ja no ix amb només les de
+  fosques) i l'Anell de corrent ja no té `hitsDark`. A fosques només apunten les que hi veuen (Peix drac, Hidra, Catxalot,
+  Leviatan, i les `hitsDark`: Tremolosa, Kraken, Secchi); el mal de zona que ja hi és (ones, termoclines, esclats) sí que hi arriba.
