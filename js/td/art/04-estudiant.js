@@ -115,8 +115,9 @@ const TD_AXO_SKINS = {
   nuvol:     { body: "#f6f9ff", body2: "#e2ecfe", shade: "#cfdcf8", belly: "#ffffff", line: "#1e2a44", gill: "#9fc8ff", gillL: "#5a8ad8", mouth: "#7aa0e0", tongue: "#bcd6ff" },
   // Pell de fumarola (l'Abisme, món 2): basalt negre amb esquerdes de lava lila (TD_AXO_WEAR.fumarola)
   fumarola:  { body: "#3e3846", body2: "#332e3a", shade: "#2a2530", belly: "#544a5e", line: "#f4ecff", gill: "#a98bff", gillL: "#6b4fd0", mouth: "#7a4bff", tongue: "#c8a8ff" },
-  // Pell de router (l'Abisme, món 4): gris metall blavós, branquies de leds verds; pistes de circuit pel cos (TD_AXO_WEAR.antena)
-  antena:    { body: "#8a9ab0", body2: "#76869c", shade: "#647488", belly: "#d4dce8", line: "#0e1622", gill: "#7fff9a", gillL: "#20a050", mouth: "#3a5a7a", tongue: "#7fd1ff" },
+  // Pell de router (reservada per a un planeta més tecnològic; ara no la dona cap artefacte): gris metall blavós,
+  // branquies de leds verds, pistes de circuit pel cos (TD_AXO_WEAR.router) i el barret-router (HATS.router)
+  router:    { body: "#8a9ab0", body2: "#76869c", shade: "#647488", belly: "#d4dce8", line: "#0e1622", gill: "#7fff9a", gillL: "#20a050", mouth: "#3a5a7a", tongue: "#7fd1ff" },
   biolum:    { body: "#9affb8", body2: "#6af094", shade: "#4fd87c", belly: "#d8ffe4", line: "#0c3a1c", gill: "#2aff7a", gillL: "#10b850", mouth: "#18a04e", tongue: "#7aff9a" },
 };
 const tdAxoSvg = (() => {
@@ -157,7 +158,7 @@ const tdAxoSvg = (() => {
     fumarola:  { d: "#120e18", l: "#3a3046", c: "#241c2c", band: "#7a4bff", star: "#d8c8ff" },
     tunica:    { d: "#0e1230", l: "#2a3270", c: "#1a2050", band: "#ffd27a", star: "#ffd27a" },
     // amb l'antena de l'ermità al cap: barret de router (gris metall, cinta de leds i el senyal wifi en lloc d'estreles)
-    antena:    { d: "#1e242c", l: "#5a6878", c: "#36404c", band: "#1a2a20", star: "#7fff9a" },
+    router:    { d: "#1e242c", l: "#5a6878", c: "#36404c", band: "#1a2a20", star: "#7fff9a" },
   };
   const hat = skin => { const H = HATS[skin] || HATS.leucistic;
     const deco = skin === "nuvol" ? [[-8, -24, 1], [20, -36, 0.7], [-30, -14, 0.6]].map(([x, y, k]) => `<g transform="translate(${x} ${y}) scale(${k})"><path d="M-12 4 C-16 4 -16 -3 -11 -3 C-11 -9 -3 -10 -1 -5 C1 -11 10 -11 11 -5 C16 -6 18 0 15 4 Z" fill="#fff" stroke="#c4d6f6" stroke-width="1.2"/></g>`).join("")
@@ -165,7 +166,7 @@ const tdAxoSvg = (() => {
       : skin === "fumarola" ? `<path d="M-30 -10 l8 -6 l-2 -8 l9 -5 M10 -40 l4 8 l-6 6 M30 -20 l-6 -6" stroke="#7a4bff" stroke-width="4" fill="none" opacity="0.5" stroke-linecap="round"/><path class="lv lv0" d="M-30 -10 l8 -6 l-2 -8 l9 -5 M10 -40 l4 8 l-6 6 M30 -20 l-6 -6" stroke="#d8c8ff" stroke-width="1.4" fill="none" stroke-linecap="round"/>
           <g class="lava">${[[64, -44, 0], [58, -54, 1], [68, -60, 2]].map(([x, y, i]) => `<circle class="fum f${i}" cx="${x}" cy="${y}" r="${5 - i}" fill="#8a7aa0" opacity="0.45"/>`).join("")}</g><circle cx="63" cy="-35" r="4" fill="#7a4bff"/><circle cx="63" cy="-35" r="2" fill="#d8c8ff"/>`
       : skin === "biolum" ? [[-8, -24, 3], [20, -32, 2], [-28, -13, 2], [24, -13, 1.6], [63, -35, 3.4]].map(([x, y, r], i) => `<g class="tw tw${i % 3}"><circle cx="${x}" cy="${y}" r="${r * 2.4}" fill="${H.band}" opacity="0.25"/><circle cx="${x}" cy="${y}" r="${r}" fill="${H.star}"/></g>`).join("")
-      : skin === "antena" ? `${[-40, -28, -16, -4, 8, 20, 32, 44].map((x, i) => `<circle class="tw tw${i % 3}" cx="${x}" cy="-1.5" r="2" fill="${i % 3 === 1 ? "#7fd1ff" : i % 3 === 2 ? "#ffb347" : H.star}"/>`).join("")}
+      : skin === "router" ? `${[-40, -28, -16, -4, 8, 20, 32, 44].map((x, i) => `<circle class="tw tw${i % 3}" cx="${x}" cy="-1.5" r="2" fill="${i % 3 === 1 ? "#7fd1ff" : i % 3 === 2 ? "#ffb347" : H.star}"/>`).join("")}
           <g transform="translate(-6 -22)" stroke="${H.star}" stroke-width="2.6" fill="none" stroke-linecap="round"><path d="M-12 -4 A16 16 0 0 1 12 -4" opacity="0.5"/><path d="M-7 1 A9 9 0 0 1 7 1" opacity="0.8"/><circle cx="0" cy="5" r="2" fill="${H.star}" stroke="none"/></g>
           <path d="M14 -40 l4 -3 M22 -36 l4 -2 M-30 -14 l-4 -2" stroke="#8a5a2a" stroke-width="2" stroke-linecap="round" opacity="0.7"/><circle cx="63" cy="-35" r="4.5" fill="#2a3240" stroke="${H.star}" stroke-width="1.6"/><circle class="tw tw0" cx="63" cy="-35" r="1.8" fill="${H.star}"/>`
       : skin === "tunica" ? `<path d="M-14 -30 A9 9 0 1 0 -4 -18 A7 7 0 1 1 -14 -30 Z" fill="${H.star}"/>${STAR5(18, -32, 4, H.star)}${STAR5(-30, -12, 3, H.star)}${STAR5(26, -14, 2.6, "#fff")}${STAR5(63, -35, 6, H.star)}`
@@ -263,11 +264,24 @@ Object.assign(TD_AXO_WEAR, {
   fumarola: { front: `<g class="lava">${["M40 46 l7 6 l-3 8 l7 6", "M150 44 l-6 7 l4 7 l-7 7", "M70 34 l5 6 l-2 6", "M118 32 l-4 7 l3 5", "M36 92 l8 3 l2 8",
       "M156 94 l-7 4 l-1 8", "M66 116 l6 6 l-3 8", "M124 118 l-5 7 l3 7", "M96 26 l-3 6 l4 5"].map((d, i) => `<path d="${d}" stroke="#7a4bff" stroke-width="4.4" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.45"/><path class="lv lv${i % 3}" d="${d}" stroke="#d8c8ff" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`).join("")}
       ${[[30, 34], [160, 30], [96, 10]].map(([x, y], i) => `<circle class="fum f${i}" cx="${x}" cy="${y}" r="5" fill="#8a7aa0" opacity="0.4"/>`).join("")}</g>` },
+  // les branquies de termoclina (món 4): a cada branquia, filaments que ondulen com la marea, de colors de temperatura
+  // (taronja calent dalt, groc, blau fred baix) i, al mig, la línia de la termoclina que puja i baixa (.thermo)
+  antena: { front: () => { const FAN = "M0 -16 C-2 -22 4 -28 10 -26 C14 -30 22 -28 22 -21 C28 -20 31 -12 26 -7 C32 -3 31 6 25 8 C29 13 26 21 19 20 C17 27 8 28 5 22 C0 24 -2 20 0 16 Z";
+    // cada branquia, pintada de dalt a baix amb els colors de la temperatura (degradat), les línies de les capes d'aigua i
+    // la termoclina (línia blanca de punts) que puja i baixa
+    const side = (x, y, flip) => `<g transform="translate(${x} ${y}) ${flip ? "scale(-1 1)" : ""} rotate(-4)">
+      <path d="${FAN}" fill="url(#tc-grad)" opacity="0.92"/>
+      <path d="M3 -12 Q14 -16 24 -14 M5 -2 Q16 -3 28 -2 M4 9 Q14 12 24 14" stroke="#ffffff" stroke-width="1.1" fill="none" opacity="0.45" stroke-linecap="round"/>
+      <g class="thermo"><path d="M1 0 Q8 -3 15 0 Q22 3 29 0" stroke="#fff" stroke-width="1.8" fill="none" stroke-dasharray="3 2.4" stroke-linecap="round"/></g>
+      ${[[14, -20, 0], [22, 4, 1], [10, 16, 2]].map(([a, b, k]) => `<circle class="bub b${k}" cx="${a}" cy="${b}" r="1.6" fill="none" stroke="#fff" stroke-width="0.8" opacity="0.8"/>`).join("")}</g>`;
+    return `<defs><linearGradient id="tc-grad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff6a3a"/><stop offset="0.35" stop-color="#ffc24a"/><stop offset="0.55" stop-color="#9fe4ff"/><stop offset="1" stop-color="#2a6aff"/></linearGradient></defs>
+      <g class="termoclina">${side(40, 66, true)}${side(152, 66, false)}</g>`; } },
   // la llanterna del rap: una canya fosca que l'ajolot sosté amb la pota de davant esquerra (alçada) i, a la punta,
   // l'esquer del rap, una bombeta que brilla i fa pampallugues
   // l'antena de l'ermità (món 4): una antena de router rovellada clavada al cap, amb el llum de dalt que parpelleja i un
   // cranc ermità menut (amb el seu routeret per closca) enfilat a mitja altura
-  antena: { front: () => `<g class="circuit">${["M66 58 L74 50 H86", "M126 58 L118 50 H106", "M40 86 H50 L56 80", "M152 86 H142 L136 80", "M62 132 V124 L70 118", "M130 132 V124 L122 118"]
+  // (reservat, amb la pell de router: TD_AXO_SKINS.router) pistes de circuit i l'antena de l'ermità al barret
+  router: { front: () => `<g class="circuit">${["M66 58 L74 50 H86", "M126 58 L118 50 H106", "M40 86 H50 L56 80", "M152 86 H142 L136 80", "M62 132 V124 L70 118", "M130 132 V124 L122 118"]
       .map(d => `<path d="${d}" stroke="#3a4c62" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.8"/><path d="${d}" stroke="#c8e4ff" stroke-width="0.9" fill="none" opacity="0.6"/>`).join("")}
       ${[[86, 50, 0], [106, 50, 1], [56, 80, 2], [136, 80, 0], [70, 118, 1], [122, 118, 2], [66, 58, 2], [126, 58, 0]].map(([x, y, i]) => `<circle class="tw tw${i}" cx="${x}" cy="${y}" r="3.2" fill="${["#7fff9a", "#7fd1ff", "#ffb347"][i]}" stroke="#0e1622" stroke-width="0.8"/>`).join("")}</g>
       <g class="antena" transform="translate(116 22) scale(1.45) translate(-122 -30)"><path d="M122 30 L134 -8" stroke="#5a5048" stroke-width="3.6" stroke-linecap="round"/><path d="M122.6 30 L134.4 -6" stroke="#aab3c0" stroke-width="1.2" stroke-linecap="round"/>

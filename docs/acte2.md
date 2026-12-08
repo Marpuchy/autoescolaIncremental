@@ -501,9 +501,12 @@ pestanya del planeta on estàs.
   (`quitra`, `stain`: taca les criatures del voltant, cadència ×0,55 3 s). Caps: Gran ermità (`ermitagran`), Mareògraf
   (`mareograf`, `tideFlip`: inverteix la marea), Vessament (`vessament`, `slick`: deixa taques d'oli que acceleren),
   Tortuga d'escombraries (`tortuga`, `tideHeal`: es cura amb marea alta).
-- **Artefactes**: Pell de router (`antena`, pell, del Mareògraf: +8 % de mal i +15 % contra amagades, foscor o escut;
-  a l'ajolot: cos gris metall amb pistes de circuit i leds, branquies verdes, barret-router i l'antena amb el cranc-router
-  —`TD_AXO_SKINS.antena`, `HATS.antena`, `TD_AXO_WEAR.antena`—) i Closca de tortuga (`tortuga`, pell, de la Tortuga: +15 % de
+- **Artefactes**: Branquies de termoclina (`antena`, branquies, del Mareògraf: +8 % de mal i +15 % contra amagades, foscor
+  o escut; a l'ajolot: les branquies amb un degradat de temperatura —taronja calent dalt, blau fred baix— i la termoclina,
+  una línia de punts que puja i baixa com la marea; `TD_AXO_WEAR.antena`). La **pell de router** (cos gris metall amb circuits,
+  branquies de leds, barret-router amb l'antena: `TD_AXO_SKINS.router`, `HATS.router`, `TD_AXO_WEAR.router`) queda guardada
+  per a un planeta més tecnològic (cap artefacte la dona encara; cal un artefacte amb `skin: "router"` i id `router`)
+  i Closca de tortuga (`tortuga`, pell, de la Tortuga: +15 % de
   vides i immune a la marea; la closca canvia la pell de la granoteta (verd tortuga), la capa (closca amb escuts), la diadema (alga, escutets i
   una tortugueta dalt) i el llibre (escut de closca)). Un cap pot canviar el barret de l'ajolot (`TD_AXO_HATS`, `tdAxoSvg(skin, hatK)`):
   amb l'antena, barret-router gris amb leds i el senyal wifi.

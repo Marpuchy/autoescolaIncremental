@@ -830,3 +830,10 @@ body.tdb-away .tdb-zone.kelpnet .kp { animation-play-state: paused; }
 .tdc-clinica .shrimp > g { animation: cli-walk 3.2s ease-in-out infinite; }
 @keyframes cli-walk { 0%, 100% { transform: translate(46px, 62px); } 30% { transform: translate(52px, 60px) rotate(-4deg); } 60% { transform: translate(40px, 63px) rotate(3deg); } }
 @media (prefers-reduced-motion: reduce) { .tdc-clinica .dome, .tdc-clinica .bub, .tdc-anell .ring, .tdc-anell .flow, .tdc-anell .bolts, .tdc-anell .bolt, .tdc-clinica .wrasse > g, .tdc-clinica .shrimp > g, .tdc-clinica .tent, .tdc-clinica .ant { animation: none; } }
+/* (08/12) les branquies de termoclina: la termoclina puja i baixa com la marea i les bombolletes pugen */
+.termoclina .thermo { animation: tc-tide 3.2s ease-in-out infinite; }
+@keyframes tc-tide { 0%, 100% { transform: translateY(-8px); } 50% { transform: translateY(8px); } }
+.termoclina .bub { animation: tc-bub 2.6s linear infinite; }
+.termoclina .bub.b1 { animation-delay: -0.9s; } .termoclina .bub.b2 { animation-delay: -1.7s; }
+@keyframes tc-bub { from { transform: translateY(4px); opacity: 0; } 30% { opacity: 0.9; } to { transform: translateY(-10px); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .termoclina .thermo, .termoclina .bub { animation: none; } }
