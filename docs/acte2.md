@@ -633,3 +633,19 @@ pestanya del planeta on estàs.
 ## Eixir de les sales de l'Abisme (08/12)
 
 - En eixir de l'Estació del Silenci o de la Cúpula de kelp (botó de baix o la porta), es torna al vestíbul de l'Abisme (les dues portes i l'ascensor a la nau), no a la nau directament. El botó diu «🌊 Vestíbul» (o «🚀 La nau» / «🏠 Habitació» a les sales de la Terra).
+
+## Planeta 3: la Metròpoli (en planificació, 08/12)
+
+Decisions de l'usuari:
+- **Què és:** una ciutat-màquina (el planeta tecnològic; ací pot entrar la pell de router, `router`).
+- **El mal:** l'Oblit hi és la **Obsolescència** (Informàtica: màquines fetes per a trencar-se, que ho obliden tot en
+  reiniciar) i la **Ferralla** (Forestal: la ferralla que ho ofega tot). **Els enemics es compartixen entre les dues
+  sales** en este planeta (no hi ha una llista per sala com a l'Abisme).
+- **Sales:** Marc, el centre de control d'un gratacel (la ciutat de neó pel finestral i pantalles de càmeres); Alba, un
+  parc abandonat entre edificis.
+- **Abast:** pla complet primer i després el món 1 de cada sala.
+- **Gacha:** criatures noves del planeta, com a l'Abisme (4 per camp).
+
+Pendent de decidir: les mecàniques dels 6 mons (proposades: semàfors, apagons, ferralla que es reconstruïx, metro,
+actualitzacions, cinta transportadora, hologrames, grua magnètica), el món 6 (proposat: l'Abocador), els enemics i caps,
+i les primeres criatures.
