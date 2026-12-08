@@ -246,7 +246,30 @@ function tdbVentTick() {
   tdb.ventWas = on; document.querySelectorAll(".tdb-vents, .tdb-vent-glow, .tdb-geovent:not(.prev)").forEach(g => g.classList.toggle("erupt", on));
   if (!on) return;
   const [sx, sy] = tdbS(...V.at[0]); tdbNumber(sx, sy - 60, "🌋 Erupció!", "#ffb347", true);
+  tdbVentBurst(V); // (l'animació de l'erupció a cada fumarola)
   for (const e of tdb.enemies) if (e.def.crustRegen && e.hp > 0) tdbCrust(e, e.def.shield.hits); // (la Gran escòria: la crosta, sencera)
+}
+// l'erupció: a cada boca, una columna de llum que puja, un brollador de lava (gotes que pugen i cauen en arc), espurnes,
+// l'onada de xoc a terra i un plomall de fum que creix. Va a #tdb-fx (per damunt de la foscor) i dura el que l'erupció
+function tdbVentBurst(V) {
+  if (!tdbFxOn?.()) return;
+  const fx = $("tdb-fx"), dur = V.on, f = v => v.toFixed(0);
+  V.at.forEach(([x, y], k) => {
+    const [sx, sy] = tdbS(x, y), h = 70 + (k % 3) * 18, my = sy - h; // (la boca de la xemeneia, com a tdbVentDraw)
+    let seed = 13 + k * 31 + Math.floor(tdb.time); const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    const drops = Array.from({ length: 16 }, (_, i) => { const a = -Math.PI / 2 + (rnd() - 0.5) * 1.3, v = 90 + rnd() * 110, t = 0.9 + rnd() * 0.7, dx = Math.cos(a) * v, up = Math.sin(a) * v, r = 2 + rnd() * 3.4, d0 = (rnd() * (dur - 1)).toFixed(2);
+      return `<circle r="${r.toFixed(1)}" fill="${rnd() < 0.5 ? "#ffb347" : "#ff6a2a"}" opacity="0"><animate attributeName="opacity" values="1;1;0" keyTimes="0;0.7;1" dur="${t.toFixed(2)}s" begin="${d0}s" repeatCount="2"/>
+        <animateMotion path="M0 0 Q${f(dx * 0.5)} ${f(up * 1.2)} ${f(dx)} ${f(up * 0.2 + 60)}" dur="${t.toFixed(2)}s" begin="${d0}s" repeatCount="2"/></circle>`; }).join("");
+    const g = el("g", { class: "tdb-vburst", transform: `translate(${f(sx)} ${f(my)})` }, fx);
+    g.innerHTML = `<animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.08;0.8;1" dur="${dur}s" fill="freeze"/>
+      <ellipse class="vb-col" cx="0" cy="-60" rx="16" ry="70" fill="url(#tdb-vb-g${k})"/>
+      <defs><linearGradient id="tdb-vb-g${k}" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ffe0a0" stop-opacity="0.9"/><stop offset="0.4" stop-color="#ff7a2a" stop-opacity="0.55"/><stop offset="1" stop-color="#ff3a1a" stop-opacity="0"/></linearGradient></defs>
+      <ellipse rx="22" ry="8" fill="#ffd27a" opacity="0.8"><animate attributeName="rx" values="10;26;18;24" dur="0.5s" repeatCount="indefinite"/></ellipse>
+      <circle cy="${h}" r="20" fill="none" stroke="#ff8a3a" stroke-width="5" opacity="0.7"><animate attributeName="r" from="20" to="150" dur="0.8s" fill="freeze"/><animate attributeName="opacity" from="0.7" to="0" dur="0.8s" fill="freeze"/></circle>
+      <g class="vb-smoke">${[0, 1, 2, 3].map(i => `<circle cx="${(i - 1.5) * 9}" cy="${-30 - i * 22}" r="${12 + i * 6}" fill="#2a1e18" opacity="0.65"/>`).join("")}</g>
+      ${drops}`;
+    setTimeout(() => g.remove(), dur * 1000 + 100);
+  });
 }
 // la crosta de l'Escòria, la Gran escòria i les que cobrix el Fumador negre: un escut de hits colps, de lava refredada
 function tdbCrust(e, hits) {

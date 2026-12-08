@@ -543,7 +543,8 @@ pestanya del planeta on estàs.
 - **Fumaroles** (`world.vents`: at, every 9, on 2,6, r 250; `02-foscor.js`): entren en erupció totes alhora
   (`tdbVentOn`, `tdbVentTick`: «🌋 Erupció!») i il·luminen r al voltant (`tdbVentLights`, dins de `tdbLightSources`).
   Dibuix (`tdbVentDraw`): xemeneies de roca negra a `#tdb-lines` (es veuen amb llum) i, a `#tdb-dark`, les brases i
-  bombolles de la boca (sempre visibles); `.erupt` en erupció.
+  bombolles de la boca (sempre visibles); `.erupt` en erupció. A cada erupció, `tdbVentBurst` (a `#tdb-fx`, per
+  damunt de la foscor): columna de llum, brollador de gotes de lava en arc, onada de xoc, plomall de fum, i la xemeneia tremola.
 - **Distraccions**: Glitch tèrmic (`glitch`, `thermal`: només el destapa la llum de les fumaroles), Escòria (`escoria`,
   `crust`: prop d'una fumarola es fa una crosta de 3 colps, `tdbCrust`). Caps: Servidor sobreescalfat (`servidor`, `lag`
   + `heat`: onada de calor), Glitch mare (`glitchmare`, `thermal` + `spawn.darkOnly`: a fosques solta glitchs), Gran
