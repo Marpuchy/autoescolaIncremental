@@ -372,9 +372,18 @@ Per ordre, una part acabada abans de començar la següent, carregant la skill q
 - **🌍 Tornar a la Terra** (`tdGoEarth`, botó de dalt de la nau i a la fitxa de la Terra del mapa): a l'habitació, amb
   `td.a2.last = "terra"`. `tdOnEarth` (es posa en obrir l'habitació, es lleva en obrir la nau) fa que l'eixida de les sales
   d'estudi torne a l'habitació i no a la nau.
-- **Informàtica** (`servidors`; abans sala d'estar; `estar` es redirigix a `servidors`): armaris de servidors, la taula amb els
-  ordinadors (`pc` → Informàtica) i el grimori.
-- **Hivernacle de Botànica**: plantes, el tanc de kelp, la motxilla amb molsa (`bag` → Forestal) i el grimori.
+- **Informàtica** (`servidors`; abans sala d'estar; `estar` es redirigix a `servidors`), tematitzada com un laboratori de
+  hacker (08/12): terra fosc amb circuits lila i cian que s'encenen, feixos de cables per les parets, una pantalla gran de
+  codi al fons, la taula amb els ordinadors (`pc` → Informàtica) i el grimori.
+- **Hivernacle de Botànica** (08/12): un racó de bosc. Terra amb molsa, herba, pedres i un camí de lloses; parets de roca
+  amb molsa i heura que penja; una claraboia. Només les portes són de la nau. La motxilla (`bag` → Forestal) i el grimori.
+  Està buit a posta: s'hi aniran posant els records dels planetes.
+- **Records dels planetes** (`memo` a `tools/nau.js`; ship.js mostra una capa amb `memo` només si tens el Cor d'aquell
+  planeta, `tdHeartHave`):
+  - Terra: a Botànica, les plantes de la serra (carrasca, pi, margalló, llentiscle, romer i farigola), a terra damunt de
+    monticles de molsa; a Informàtica, un rack del món 3 (`memo:rack`).
+  - Abisme: a Botànica, el tanc del kelp; a Informàtica, un tros de cable submarí tallat amb la fibra que brilla
+    (`memo:cable`). Les fitxes dels records són a `SHIP_MEMOS`.
 - **Trofeus**: les vitrines dels Cors.
 - L'ordinador i la motxilla porten a la sala de l'**últim planeta** on has estat (`td.a2.last`, «terra»/«abisme»; es
   posa en entrar a una sala d'estudi, `tdA2Last`).

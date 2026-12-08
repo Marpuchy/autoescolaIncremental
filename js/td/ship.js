@@ -20,7 +20,7 @@ function tdShipIcon() {
 
 // ---- l'interior: cada sala és una escena en perspectiva (tools/nau.js → js/data/ship-art.js); les portes porten d'una a l'altra
 let tdShipRoom = "control";
-const TD_SHIP_BTN = { "sala:abi": "🟣 Estació del Silenci", "sala:abf": "🟢 Cúpula de kelp", pc: "💻 Informàtica", bag: "🎒 Forestal", grimori: "📖 Grimori", cat: "🐈 La gata", exit: "🪐 Mapa", lock: "🔒 Tancada", plant: null, case: null };
+const TD_SHIP_BTN = { "sala:abi": "🟣 Estació del Silenci", "sala:abf": "🟢 Cúpula de kelp", pc: "💻 Informàtica", bag: "🎒 Forestal", grimori: "📖 Grimori", cat: "🐈 La gata", exit: "🪐 Mapa", lock: "🔒 Tancada", plant: null, case: null, memo: null };
 function tdOpenShip(roomId = "control") {
   $("space").hidden = true; cancelAnimationFrame(tdSpaceRaf); document.body.classList.remove("space-open");
   $("ship").hidden = false; tdOnEarth = false;
@@ -41,8 +41,10 @@ function tdShipGo(roomId) {
   // sala de trofeus: a cada vitrina, el Cor d'aquell planeta, si ja l'has salvat (entre el pedestal i el vidre)
   const item = k => { const pl = TD_PLANETS[k].id; if (!tdHeartHave(pl)) return ""; const [x, y, w] = R.slots[k];
     return `<g class="sh-exhibit"><svg x="${x}" y="${y}" width="${w}" height="${w}" viewBox="-60 -60 120 120">${tdHeartSvg(pl)}</svg></g>`; };
+  const shown = l => !l.memo || tdHeartHave(l.memo); // els records de cada planeta (Informàtica i Botànica), quan en tens el Cor
   const layers = R.layers.map((l, i) => {
     const after = R.slotAfter?.[i] != null ? item(R.slotAfter[i]) : "";
+    if (!shown(l)) return after;
     if (!l.spot) return l.svg + after;
     const [x, y, w, h] = l.hit;
     hits.push(`<rect class="hub-hit${l.spot === "lock" ? " locked" : ""}" data-shipspot="${l.spot}" data-art="${i}" tabindex="0" role="button" aria-label="${l.title}" x="${x}" y="${y}" width="${w}" height="${h}" fill="transparent"><title>${l.title}</title></rect>`);
@@ -52,7 +54,7 @@ function tdShipGo(roomId) {
   $("ship-info").hidden = true;
   $("ship-scene").classList.remove("sh-in"); void $("ship-scene").offsetWidth; $("ship-scene").classList.add("sh-in"); // entrar per la porta
   // al mòbil: els mateixos punts, en botons
-  $("ship-actions").innerHTML = R.layers.filter(l => l.spot && TD_SHIP_BTN[l.spot.split(":")[0]] !== null).map(l => `<button data-shipspot="${l.spot}">${l.spot.startsWith("go:") ? (roomId === "abisme" ? `⬆️<span>La nau</span>` : `🚪<span>${SHIP_ART.rooms[l.spot.slice(3)].name}</span>`) : TD_SHIP_BTN[l.spot].replace(" ", "<span>") + "</span>"}</button>`).join("");
+  $("ship-actions").innerHTML = R.layers.filter(l => l.spot && shown(l) && TD_SHIP_BTN[l.spot.split(":")[0]] !== null).map(l => `<button data-shipspot="${l.spot}">${l.spot.startsWith("go:") ? (roomId === "abisme" ? `⬆️<span>La nau</span>` : `🚪<span>${SHIP_ART.rooms[l.spot.slice(3)].name}</span>`) : TD_SHIP_BTN[l.spot].replace(" ", "<span>") + "</span>"}</button>`).join("");
 }
 function tdCloseShip(toMap = true) {
   $("ship").hidden = true;
@@ -68,6 +70,7 @@ function tdShipSpot(id) {
   else if (id === "grimori") tdShipBook();
   else if (id.startsWith("sala:")) { tdFromShip = true; tdCloseShip(false); tdOpenLobby(id.slice(5)); } // les portes del vestíbul de l'Abisme
   else if (id.startsWith("plant:")) tdShipInfo(SHIP_PLANTS[id.slice(6)]);
+  else if (id.startsWith("memo:")) tdShipInfo(SHIP_MEMOS[id.slice(5)]);
   else if (id.startsWith("case:")) { const p = TD_PLANETS.find(x => x.id === id.slice(5));
     tdShipInfo(tdHeartHave(p.id) ? TD_HEARTS[p.id] : { name: "Vitrina buida", sci: p.hidden ? "???" : p.name, text: ["Quan salves este planeta, ací guardaràs el seu Cor."] }); }
   else if (id === "exit") tdCloseShip();
@@ -124,6 +127,11 @@ const SHIP_PLANTS = {
   farigola: { name: "Farigola", sci: "Thymus vulgaris", text: ["Mata menuda i aromàtica de terrenys secs i pedregosos.", "Té timol, que és antisèptic: per això s'usa en infusions i a la cuina.", "Floreix en primavera amb flors menudes blanques o rosades."] },
   llentiscle: { name: "Llentiscle", sci: "Pistacia lentiscus", text: ["Arbust perenne de la màquia, amb les fulles fetes de parells de folíols.", "Els fruits són roigs i després es tornen negres.", "D'ell s'obté una resina aromàtica, el màstic."] },
   kelp: { name: "Kelp gegant", sci: "Macrocystis pyrifera", text: ["Una alga bruna que pot créixer fins a mig metre en un dia i passar dels 40 metres.", "Unes boies plenes de gas la mantenen dreta dins de l'aigua.", "Forma boscos submarins plens de vida, com els de l'Abisme."] },
+};
+// els records de la sala d'Informàtica (un per planeta, quan en tens el Cor)
+const SHIP_MEMOS = {
+  rack: { name: "Rack del món 3", sci: "Record de la Terra · la sala de servidors", text: ["Un dels armaris de servidors on vau aturar els Glitchs, encara amb les llumetes enceses.", "Cada llumeta és un disc o una connexió: verd vol dir que tot va bé.", "El vau desconnectar amb compte i el vau pujar a la nau."] },
+  cable: { name: "Cable submarí", sci: "Record de l'Abisme · el Silenci", text: ["Un tros dels cables que porten internet pel fons del mar, d'un continent a l'altre.", "Per fora, acer i plàstic; per dins, coure per a l'energia dels repetidors i, al mig, uns fils de vidre més prims que un cabell: la fibra òptica.", "La llum que corre per la fibra és el senyal que el Silenci es volia menjar."] },
 };
 function tdShipInfo(info) {
   if (!info) return;

@@ -70,8 +70,10 @@ function door(side, a0, a1, color, locked) {
 const rooms = {};
 function room(id, name, tint, build) {
   const layers = [], add = (svg, spot) => layers.push({ svg, ...(spot || {}) }), extra = {}; // add torna quantes capes hi ha
+  // memo(planeta, fn): les capes que pinta fn són un record d'aquell planeta (ship.js només les mostra si en tens el Cor)
+  const memo = (pl, fn) => { const n = layers.length; fn(); for (let i = n; i < layers.length; i++) layers[i].memo = pl; };
   add(shell(tint));
-  build(add, extra);
+  build(add, extra, memo);
   add(`<rect x="-1600" y="-900" width="4800" height="2700" fill="url(#sh-vignette)" pointer-events="none"/>`);
   rooms[id] = { name, layers, ...extra };
 }
@@ -175,28 +177,73 @@ room("control", "Sala de control", C.control, (add) => {
   doorTo(add, "r", 0.9, 1.9, "hivernacle", "hivernacle de Botànica", C.hivernacle);
 });
 
-// ---------------------------------------------------------------- sala de servidors: els ordinadors i el grimori
-room("servidors", "Sala d'Informàtica", C.servidors, (add) => {
-  // cables pel sostre
+// ---------------------------------------------------------------- sala d'Informàtica: un laboratori de hacker
+// Terra fosc amb circuits que brillen (lila i cian), cables per les parets i una pantalla gran de codi al fons. Els
+// ordinadors i el grimori hi són sempre; els records de cada planeta apareixen quan en tens el Cor (`memo`, ship.js):
+// de la Terra, un rack del món 3 (la sala de servidors); de l'Abisme, un tros de cable submarí amb la fibra que brilla.
+const lin = (pts, attrs) => `<polyline points="${pts.map(p => P(...p).map(r).join(",")).join(" ")}" fill="none" ${attrs}/>`;
+room("servidors", "Sala d'Informàtica", C.servidors, (add, extra, memo) => {
+  // el terra i les parets, foscos (tapen la xapa de la nau)
+  let s = poly([[-W, 0, Z], [W, 0, Z], [W, 0, BACK], [-W, 0, BACK]], `fill="#10131c"`);
+  s += poly([[-W, 0, Z], [-W, 0, BACK], [-W, H, BACK], [-W, H, Z]], `fill="#1a1d2a"`) + poly([[W, 0, Z], [W, 0, BACK], [W, H, BACK], [W, H, Z]], `fill="#1a1d2a"`);
+  s += poly([[-W, 0, BACK], [W, 0, BACK], [W, H, BACK], [-W, H, BACK]], `fill="#161926"`) + poly([[-W, H, Z], [W, H, Z], [W, H, BACK], [-W, H, BACK]], `fill="#0d0f17"`);
+  // panells de les parets (quadrícula fina)
+  for (const y of [0.6, 1.2, 1.8]) s += lin([[-W, y, Z], [-W, y, BACK], [W, y, BACK], [W, y, Z]], `stroke="#262a3c" stroke-width="2"`);
+  for (let z = -0.4; z < BACK; z += 0.75) s += lin([[-W, 0, z], [-W, H, z]], `stroke="#262a3c" stroke-width="2"`) + lin([[W, 0, z], [W, H, z]], `stroke="#262a3c" stroke-width="2"`);
+  // els circuits del terra: pistes en angle recte amb nodes, que s'encenen a polsos
+  const TR = [[[-1.7, -0.6], [-1.7, 0.6], [-1.1, 1.2], [-1.1, 2.6]], [[-0.25, -0.8], [-0.25, 1.0], [-0.6, 1.4], [-0.6, 2.8]], [[0.25, -0.8], [0.25, 0.9], [0.7, 1.35], [0.7, 2.8]],
+    [[1.7, -0.6], [1.7, 0.4], [1.2, 0.9], [1.2, 2.5]], [[-1.1, 2.0], [-1.9, 2.0]], [[1.2, 1.7], [1.95, 1.7]], [[-0.6, 2.2], [0.7, 2.2]]];
+  TR.forEach((t, i) => { const col = i % 2 ? "#5ff0ff" : "#c89aff", pts = t.map(([x, z]) => [x, 0.003, z]);
+    s += lin(pts, `stroke="${col}" stroke-width="5" opacity="0.18"`) + lin(pts, `stroke="${col}" stroke-width="2" opacity="0.85" class="sh-led" style="animation-delay:-${(i * 0.43).toFixed(2)}s"`);
+    for (const p of [pts[0], pts[pts.length - 1]]) { const [px, py] = P(...p); s += `<circle cx="${r(px)}" cy="${r(py)}" r="${r(cam.scale(p[2]) * 0.035)}" fill="#10131c" stroke="${col}" stroke-width="2"/>`; } });
+  add(s);
+  // feixos de cables per les parets (penjant entre suports) i pel sostre
   let cb = "";
+  for (const [x, cols] of [[-W + 0.01, ["#c89aff", "#3a6a9a", "#5ff0ff"]], [W - 0.01, ["#5ff0ff", "#6a4a9a", "#c89aff"]]])
+    cols.forEach((col, j) => { const y = 2.25 - j * 0.07; cb += lin(Array.from({ length: 25 }, (_, i) => { const z = -0.8 + i * 0.17, k = (i % 6) / 6; return [x, y - Math.sin(k * Math.PI) * 0.12, z]; }), `stroke="${col}" stroke-width="3" opacity="0.8"`); });
   for (const x of [-0.6, -0.3, 0.3, 0.6]) cb += line([x, H - 0.02, -0.5], [x, H - 0.02, BACK], `stroke="${x < 0 ? "#3a6a9a" : "#6a4a9a"}" stroke-width="3" opacity="0.7"`);
   add(cb);
-  // armaris de servidors a les dues parets (deixant lliures les portes) i al fons, amb llumetes que parpellegen
-  const rack = (x0, x1, z0, z1, faceSide) => { const b = { x0, x1, y0: 0, y1: 2.0, z0, z1 };
+  // la pantalla gran del fons, amb codi que corre
+  let sc = rect(-0.9, 1.15, 0.9, 2.1, `fill="#2b313b"`) + rect(-0.85, 1.2, 0.85, 2.05, `fill="#06140e"`);
+  for (let i = 0; i < 11; i++) { const w = [1.1, 0.7, 1.3, 0.5, 0.9, 1.2, 0.4, 1.0, 0.8, 1.25, 0.6][i]; sc += rect(-0.78 + (i % 3) * 0.08, 1.96 - i * 0.07, -0.78 + (i % 3) * 0.08 + w, 1.99 - i * 0.07, `fill="${i % 4 === 2 ? "#c89aff" : "#3cff8a"}" opacity="0.75" class="sh-led" style="animation-delay:-${(i * 0.3).toFixed(1)}s"`); }
+  sc += rect(-0.85, 1.2, 0.85, 2.05, `fill="#3cff8a" opacity="0.05"`);
+  add(sc);
+  // al fons, al mig, la taula amb els dos ordinadors
+  const t = { x0: -0.65, x1: 0.65, y0: 0.72, y1: 0.78, z0: BACK - 0.6, z1: BACK - 0.1 };
+  add(shadow(t, 0.03, 0.2) + box({ x0: -0.6, x1: -0.55, y0: 0, y1: 0.72, z0: BACK - 0.55, z1: BACK - 0.5 }, METAL) + box({ x0: 0.55, x1: 0.6, y0: 0, y1: 0.72, z0: BACK - 0.55, z1: BACK - 0.5 }, METAL) + box(t, { front: "#2b313b", side: "#20242c", top: "#3a4250" }));
+  pcs(add, -0.58, 0.78, BACK - 0.3);
+  // ---- records
+  // la Terra: un rack del món 3, amb les llumetes, al fons a l'esquerra (es pot tocar)
+  memo("terra", () => {
+    const b = { x0: -1.75, x1: -1.05, y0: 0, y1: 2.0, z0: BACK - 0.6, z1: BACK - 0.02 };
     let s = shadow(b, 0.03, 0.25) + box(b, { front: "#20242c", side: "#1a1d24", top: "#2b313b" });
-    const f = face(b, faceSide);
+    const f = face(b, "front");
     for (let i = 0; i < 9; i++) { s += quad(f, 0.06, 0.06 + i * 0.1, 0.94, 0.13 + i * 0.1, `fill="#2b313b"`);
       for (let j = 0; j < 5; j++) s += quad(f, 0.1 + j * 0.06, 0.08 + i * 0.1, 0.13 + j * 0.06, 0.11 + i * 0.1, `fill="${["#3cc46a", "#4aa8ff", "#3cc46a", "#f2c200", "#c89aff"][(i + j) % 5]}" class="sh-led" style="animation-delay:${((i * 7 + j * 3) % 13) / 6}s"`);
       s += quad(f, 0.55, 0.085 + i * 0.1, 0.9, 0.1 + i * 0.1, `fill="#141820"`); }
-    add(s); };
-  for (const [z0, z1] of [[2.05, 2.75]]) { rack(-W, -W + 0.55, z0, z1, "right"); rack(W - 0.55, W, z0, z1, "left"); }
-  rack(-1.45, -0.75, BACK - 0.6, BACK - 0.02, "front"); rack(0.75, 1.45, BACK - 0.6, BACK - 0.02, "front");
-  // al fons, al mig, la taula amb els dos ordinadors
-  const t = { x0: -0.65, x1: 0.65, y0: 0.72, y1: 0.78, z0: BACK - 0.6, z1: BACK - 0.1 };
-  add(shadow(t, 0.03, 0.2) + box({ x0: -0.6, x1: -0.55, y0: 0, y1: 0.72, z0: BACK - 0.55, z1: BACK - 0.5 }, METAL) + box({ x0: 0.55, x1: 0.6, y0: 0, y1: 0.72, z0: BACK - 0.55, z1: BACK - 0.5 }, METAL) + box(t, { front: "#4b5361", side: "#3a4250", top: "#5a6270" }));
-  pcs(add, -0.58, 0.78, BACK - 0.3);
-  // el grimori, al passadís
-  lectern(add, -1.0, 1.3, 1, "info");
+    s += quad(f, 0.2, 0.935, 0.8, 0.98, `fill="#3cc46a" opacity="0.9"`); // placa verda: de la Terra
+    add(s, { spot: "memo:rack", title: "Record de la Terra: un rack del món 3", hit: bbox([[b.x0, 0, b.z0], [b.x1, 2.0, b.z0]]) });
+  });
+  // l'Abisme: un tros de cable submarí, de través damunt de dos suports al fons a la dreta, tallat per l'extrem que mira
+  // al passadís: es veuen les capes (acer, coure, gel) i, al mig, les fibres que brillen
+  memo("abisme", () => {
+    const y = 0.62, z = 2.75, x0 = 0.85, x1 = 1.85, R = 0.16;
+    let s = shadow({ x0, x1, z0: z - R, z1: z + R }, 0.03, 0.3);
+    for (const x of [x0 + 0.2, x1 - 0.2]) s += box({ x0: x - 0.06, x1: x + 0.06, y0: 0, y1: y - R + 0.03, z0: z - 0.16, z1: z + 0.16 }, { front: "#3a4250", side: "#2b313b", top: "#4b5361" });
+    s += poly([[x0, y + R, z], [x1, y + R, z], [x1, y - R, z], [x0, y - R, z]], `fill="#363c4a" stroke="#14161c" stroke-width="2"`); // el cos
+    s += poly([[x0, y + R * 0.75, z], [x1, y + R * 0.75, z], [x1, y + R * 0.45, z], [x0, y + R * 0.45, z]], `fill="#3a3f4a" opacity="0.8"`); // brill
+    for (let i = 1; i < 9; i++) { const x = x0 + i * (x1 - x0) / 9; s += line([x, y + R, z], [x + 0.07, y - R, z], `stroke="#22262e" stroke-width="3"`); } // l'armadura, en espiral
+    // la tallada: un oval (el veiem de biaix) amb les capes
+    const [cx, cy] = P(x0, y, z), ry = cam.scale(z) * R, rx = ry * 0.62;
+    const ring = (k, fill, extra = "") => `<ellipse rx="${r(rx * k)}" ry="${r(ry * k)}" fill="${fill}" ${extra}/>`;
+    s += `<g transform="translate(${r(cx)} ${r(cy)})">${ring(1, "#6b7480")}${ring(0.8, "#c07a3a")}${ring(0.62, "#e8d870", 'opacity="0.85"')}${ring(0.44, "#0a1a2a")}
+      ${[[0, 0], [-0.2, -0.18], [0.2, -0.14], [-0.18, 0.18], [0.18, 0.2], [0, -0.3], [0, 0.3]].map(([dx, dy], i) => `<circle cx="${r(dx * rx)}" cy="${r(dy * ry)}" r="${(ry * 0.06 + 0.8).toFixed(1)}" fill="#5ff0ff" class="sh-led" style="animation-delay:-${i * 0.25}s"/>`).join("")}
+      ${ring(0.5, "#5ff0ff", 'opacity="0.2" class="sh-glow"')}
+      ${[[-1, 0.9], [-0.6, 1.3], [-1.3, 0.3]].map(([dx, dy], i) => `<path d="M0 0 q${r(dx * rx * 1.5)} ${r(-dy * ry)} ${r(dx * rx * 2.6)} ${r(-dy * ry * 0.2)}" stroke="#5ff0ff" stroke-width="2" fill="none" opacity="0.85" class="sh-led" style="animation-delay:-${i * 0.5}s"/>`).join("")}</g>`;
+    s += quad(face({ x0: x1 - 0.26, x1: x1 - 0.14, y0: 0, y1: y - R + 0.03, z0: z - 0.16, z1: z + 0.16 }, "front"), 0.1, 0.5, 0.9, 0.75, `fill="#4ad8ff" opacity="0.9"`); // placa blava: de l'Abisme
+    add(s, { spot: "memo:cable", title: "Record de l'Abisme: un tros de cable submarí", hit: bbox([[x0 - 0.1, 0, z], [x1, y + R, z]]) });
+  });
+  lectern(add, -1.0, 1.3, 1, "info"); // el grimori, al passadís (davant dels records)
   doorTo(add, "l", 0.9, 1.9, "trofeus", "sala de trofeus", C.trofeus);
   doorTo(add, "r", 0.9, 1.9, "control", "sala de control", C.control);
 });
@@ -217,42 +264,76 @@ const PLANTS = {
   llentiscle: `<g class="sh-leaf"><path d="M0 0 q-4 -20 -16 -34 M0 0 q4 -22 14 -36 M0 0 V-40" stroke="#6a5a3a" stroke-width="3" fill="none"/>${[[-16, -34], [14, -36], [0, -40], [-8, -22], [8, -24]].map(([x, y]) => `<ellipse cx="${x - 5}" cy="${y}" rx="6" ry="3" fill="#2f6b3a"/><ellipse cx="${x + 5}" cy="${y}" rx="6" ry="3" fill="#3a7a42"/><circle cx="${x}" cy="${y + 5}" r="2.4" fill="#d83a3a"/>`).join("")}</g>`,
   kelp: `<g class="sh-kelp">${[-18, 0, 18].map((x, i) => `<path d="M${x} 0 C${x - 14} -40 ${x + 14} -80 ${x - 6} -${130 + i * 10}" stroke="#8a6a2a" stroke-width="3" fill="none"/>${[30, 60, 90, 115].map((h, j) => `<ellipse cx="${x + (j % 2 ? 10 : -10)}" cy="-${h + i * 4}" rx="9" ry="4" fill="#b8902a" transform="rotate(${j % 2 ? 30 : -30} ${x + (j % 2 ? 10 : -10)} -${h + i * 4})"/><circle cx="${x}" cy="-${h + i * 4 - 6}" r="2.6" fill="#d8b04a"/>`).join("")}`).join("")}</g>`,
 };
-room("hivernacle", "Hivernacle de Botànica", C.hivernacle, (add) => {
-  // barres de llum de cultiu (morades) penjades del sostre
-  let l = "";
-  for (const z of [0.6, 1.6, 2.6]) {
-    l += line([-1.1, H, z], [-1.1, 2.15, z], `stroke="#6b7480" stroke-width="2"`) + line([1.1, H, z], [1.1, 2.15, z], `stroke="#6b7480" stroke-width="2"`);
-    l += box({ x0: -1.2, x1: 1.2, y0: 2.1, y1: 2.16, z0: z - 0.05, z1: z + 0.05 }, { front: "#c89aff", bottom: "#e0c8ff" });
-    l += poly([[-1.2, 2.1, z], [1.2, 2.1, z], [1.6, 0, z + 0.5], [-1.6, 0, z + 0.5]], `fill="#c89aff" opacity="0.05"`);
+// l'hivernacle de Botànica: un racó de bosc dins de la nau. Terra de terra amb molsa i pedres, parets de roca amb heura
+// i molsa, i una claraboia. Només les portes són de la nau. Les plantes (es poden tocar) són records de cada planeta
+// i apareixen quan en tens el Cor (`memo`): de la Terra, les de la serra; de l'Abisme, el tanc del kelp. Hi ha lloc per a més.
+const rnd = (i, k = 1) => (Math.sin(i * 12.9898 + k * 78.233) * 43758.5453) % 1 + (Math.sin(i * 12.9898 + k * 78.233) < 0 ? 1 : 0);
+const blob = (x, y, z, rx, rz, n, seed, attrs) => poly(Array.from({ length: n }, (_, i) => { const a = i / n * Math.PI * 2, k = 0.8 + rnd(i, seed) * 0.35; return [x + Math.cos(a) * rx * k, y, z + Math.sin(a) * rz * k]; }), attrs);
+const wallBlob = (side, y, z, ry, rz, n, seed, attrs) => { const xw = side === "r" ? W - 0.002 : side === "l" ? -W + 0.002 : null;
+  return poly(Array.from({ length: n }, (_, i) => { const a = i / n * Math.PI * 2, k = 0.75 + rnd(i, seed) * 0.4; return xw != null ? [xw, y + Math.sin(a) * ry * k, z + Math.cos(a) * rz * k] : [z + Math.cos(a) * rz * k, y + Math.sin(a) * ry * k, BACK - 0.002]; }), attrs); };
+room("hivernacle", "Hivernacle de Botànica", C.hivernacle, (add, extra, memo) => {
+  // les parets: roca, amb pedres que sobreïxen, vetes de molsa i heura que penja
+  let s = poly([[-W, 0, Z], [-W, 0, BACK], [-W, H, BACK], [-W, H, Z]], `fill="#6a5f52"`) + poly([[W, 0, Z], [W, 0, BACK], [W, H, BACK], [W, H, Z]], `fill="#6a5f52"`);
+  s += poly([[-W, 0, BACK], [W, 0, BACK], [W, H, BACK], [-W, H, BACK]], `fill="#7a6e60"`) + poly([[-W, H, Z], [W, H, Z], [W, H, BACK], [-W, H, BACK]], `fill="#3e362e"`);
+  for (let i = 0; i < 26; i++) { const side = ["l", "r", "b"][i % 3], y = 0.2 + rnd(i, 2) * 2.1, z = side === "b" ? -1.8 + rnd(i, 3) * 3.6 : -0.6 + rnd(i, 3) * 3.9, rr = 0.14 + rnd(i, 4) * 0.2;
+    s += wallBlob(side, y, z, rr * 0.8, rr, 9, i, `fill="${["#7d7062", "#5a5046", "#8a7d6c", "#665a4c"][i % 4]}" stroke="#4a4238" stroke-width="1.5"`); }
+  for (let i = 0; i < 14; i++) { const side = ["l", "r", "b"][i % 3], y = rnd(i, 5) < 0.5 ? 0.25 + rnd(i, 6) * 0.5 : 1.4 + rnd(i, 6) * 0.9, z = side === "b" ? -1.7 + rnd(i, 7) * 3.4 : -0.4 + rnd(i, 7) * 3.6;
+    s += wallBlob(side, y, z, 0.12 + rnd(i, 8) * 0.12, 0.25 + rnd(i, 9) * 0.3, 10, i + 40, `fill="${["#4a7a3a", "#3a6a34", "#5a8a42"][i % 3]}" opacity="0.9"`); }
+  // la claraboia del sostre: llum de dia que cau en un raig
+  s += poly([[-0.7, H - 0.001, 0.9], [0.7, H - 0.001, 0.9], [0.7, H - 0.001, 2.2], [-0.7, H - 0.001, 2.2]], `fill="#cfe8ff" stroke="#4b5361" stroke-width="5"`);
+  s += line([0, H - 0.002, 0.9], [0, H - 0.002, 2.2], `stroke="#4b5361" stroke-width="3"`);
+  // el terra: terra marró, amb clapes de molsa, herba i un camí de lloses al mig
+  s += poly([[-W, 0, Z], [W, 0, Z], [W, 0, BACK], [-W, 0, BACK]], `fill="#5a4630"`);
+  for (let i = 0; i < 16; i++) s += blob(-1.8 + rnd(i, 10) * 3.6, 0.002, -0.4 + rnd(i, 11) * 3.6, 0.25 + rnd(i, 12) * 0.35, 0.18 + rnd(i, 13) * 0.25, 14, i, `fill="${["#3f6e30", "#4a7a3a", "#36602c", "#557f3c"][i % 4]}"`);
+  for (let z = -0.5, i = 0; z < BACK - 0.3; z += 0.42, i++) s += blob((i % 2 ? 0.06 : -0.06), 0.004, z, 0.17, 0.12, 9, i + 70, `fill="#a89c88" stroke="#6a5f52" stroke-width="1.5"`);
+  for (let i = 0; i < 40; i++) { const x = -1.9 + rnd(i, 14) * 3.8, z = -0.5 + rnd(i, 15) * 3.8; if (Math.abs(x) < 0.3) continue; const [px, py] = P(x, 0, z), k = cam.scale(z) / 100;
+    s += `<path d="M${r(px)} ${r(py)} l${r(-3 * k)} ${r(-9 * k)} M${r(px)} ${r(py)} l${r(1 * k)} ${r(-12 * k)} M${r(px)} ${r(py)} l${r(4 * k)} ${r(-8 * k)}" stroke="#6aa04a" stroke-width="${(1.4 * k + 0.4).toFixed(1)}"/>`; }
+  s += poly([[-0.7, 0.003, 0.9], [0.7, 0.003, 0.9], [1.0, 0.003, 2.5], [-1.0, 0.003, 2.5]], `fill="#fff6c8" opacity="0.08"`); // la llum de la claraboia, a terra
+  add(s);
+  // pedres grans per terra (unes poques)
+  let st = "";
+  for (const [x, z, w, h] of [[-1.75, 0.2, 0.35, 0.22], [1.7, 0.4, 0.3, 0.18], [-0.35, 2.9, 0.25, 0.14], [1.75, 1.95, 0.22, 0.12]]) {
+    st += shadow({ x0: x - w / 2, x1: x + w / 2, z0: z - w / 3, z1: z + w / 3 }, 0.03, 0.3);
+    const [px, py] = P(x, 0, z), sc = cam.scale(z);
+    st += `<path d="M${r(px - sc * w / 2)} ${r(py)} q${r(sc * w * 0.05)} ${r(-sc * h * 1.2)} ${r(sc * w * 0.45)} ${r(-sc * h)} q${r(sc * w * 0.35)} ${r(-sc * h * 0.1)} ${r(sc * w * 0.55)} ${r(sc * h)} Z" fill="#8a7d6c" stroke="#5a5046" stroke-width="2"/>`;
+    st += `<path d="M${r(px - sc * w * 0.3)} ${r(py - sc * h * 0.85)} q${r(sc * w * 0.25)} ${r(-sc * h * 0.3)} ${r(sc * w * 0.5)} ${r(-sc * h * 0.05)}" stroke="#5a8a42" stroke-width="${r(sc * 0.05)}" fill="none" stroke-linecap="round"/>`; // molsa per damunt
   }
-  add(l);
+  add(st);
+  // l'heura que penja del sostre
+  let iv = "";
+  for (let i = 0; i < 9; i++) { const side = i % 2 ? "r" : "l", xw = side === "r" ? W - 0.02 : -W + 0.02, z = -0.3 + i * 0.42, len = 0.5 + rnd(i, 20) * 0.8;
+    iv += lin(Array.from({ length: 7 }, (_, j) => [xw, H - j * len / 6, z + Math.sin(j) * 0.05]), `stroke="#3a6a34" stroke-width="2"`);
+    for (let j = 1; j < 7; j++) { const [px, py] = P(xw, H - j * len / 6, z + Math.sin(j) * 0.05), k = cam.scale(z) / 100; iv += `<ellipse cx="${r(px + (j % 2 ? 4 : -4) * k)}" cy="${r(py)}" rx="${r(5 * k)}" ry="${r(3 * k)}" fill="${j % 2 ? "#4a8a3e" : "#5a9a4a"}"/>`; } }
+  add(`<g class="sh-leaf">${iv}</g>`);
   doorTo(add, "b", -0.5, 0.5, "trofeus", "sala de trofeus", C.trofeus);
-  const plant = (id, x, y, z, k = 1) => add(figure(`<g transform="scale(${k})">${PLANTS[id]}</g>`, x, y, z), { spot: `plant:${id}`, title: SHIP_PLANT_NAMES[id], hit: bbox([[x - 0.25 * k, y, z], [x + 0.25 * k, y + 0.5 * k, z]]) });
-  // el tanc del kelp, al fons a la dreta (aigua blava i bambolles)
-  const tk = { x0: 0.95, x1: 1.6, y0: 0, y1: 1.9, z0: BACK - 0.7, z1: BACK - 0.1 };
-  add(shadow(tk, 0.04, 0.25) + box({ ...tk, y1: 0.25 }, { front: "#3a4250", side: "#2b313b", top: "#4b5361" }) + box({ ...tk, y0: 0.25, y1: 1.85 }, { front: "#0f3d70", side: "#0a2a52", top: "#4ad8ff" }, `opacity="0.75"`)
-    + box({ ...tk, y0: 1.85 }, { front: "#3a4250", side: "#2b313b", top: "#4b5361" }));
-  add(figure(`<g transform="scale(1.05)">${PLANTS.kelp}</g>${[[-10, -40], [8, -80], [-4, -120], [12, -150]].map(([x, y], i) => `<circle class="tdsp-bub" cx="${x}" cy="${y}" r="${3 + i % 2}" fill="none" stroke="#bfefff" stroke-width="1.4"/>`).join("")}`, 1.27, 0.25, BACK - 0.4),
-    { spot: "plant:kelp", title: SHIP_PLANT_NAMES.kelp, hit: bbox([[0.95, 0.25, BACK - 0.4], [1.6, 1.85, BACK - 0.4]]) });
-  // del fons cap avant: la carrasca, el margalló (darrere de la porta), la jardinera de l'esquerra i el pi blanc
-  const pot = (x, z, w) => { const pt = { x0: x - w / 2, x1: x + w / 2, y0: 0, y1: 0.4, z0: z - w / 2, z1: z + w / 2 }; add(shadow(pt, 0.05, 0.25) + box(pt, { front: "#b86a3a", side: "#9a5a2e", top: "#3a2618" })); };
-  pot(-1.0, 2.5, 0.55); plant("carrasca", -1.0, 0.4, 2.5, 1.1);
-  const mb = { x0: W - 0.55, x1: W, y0: 0, y1: 0.45, z0: 2.05, z1: 2.6 };
-  add(shadow(mb, 0.03, 0.2) + box(mb, { front: "#6b4a2a", side: "#5a3a1e", top: "#3a2618" }));
-  plant("margallo", W - 0.27, 0.45, 2.3, 1.2);
-  const jb = { x0: -W, x1: -W + 0.6, y0: 0, y1: 0.5, z0: 0.3, z1: 2.1 };
-  add(shadow(jb, 0.03, 0.2) + box(jb, { front: "#6b4a2a", side: "#5a3a1e", top: "#3a2618" }));
-  plant("llentiscle", -W + 0.3, 0.5, 1.8, 1.3);
-  plant("farigola", -W + 0.3, 0.5, 1.2, 1.5);
-  plant("romer", -W + 0.3, 0.5, 0.6, 1.5);
-  pot(0.8, 1.35, 0.5); plant("pi", 0.8, 0.4, 1.35, 0.85);
-  // la motxilla (→ la sala de Forestal de l'últim planeta), a terra entre les plantes, amb molsa que se la menja per baix
+  // les plantes, a terra damunt d'un monticle de molsa
+  const mound = (x, z, w) => shadow({ x0: x - w / 2, x1: x + w / 2, z0: z - w / 3, z1: z + w / 3 }, 0.03, 0.25) + blob(x, 0.01, z, w / 2, w / 3, 12, Math.round(x * 10 + z * 7), `fill="#3f6e30" stroke="#2f5a26" stroke-width="1.5"`);
+  const plant = (id, x, z, k = 1) => add(mound(x, z, 0.45 * k) + figure(`<g transform="scale(${k})">${PLANTS[id]}</g>`, x, 0.02, z), { spot: `plant:${id}`, title: SHIP_PLANT_NAMES[id], hit: bbox([[x - 0.25 * k, 0, z], [x + 0.25 * k, 0.5 * k, z]]) });
+  // la Terra: les plantes de la serra, repartides (la carrasca i el pi al fons a l'esquerra, el margalló al fons a la
+  // dreta i les mates al davant a l'esquerra)
+  memo("terra", () => {
+    plant("carrasca", -1.15, 2.95, 1.25);
+    plant("pi", -1.6, 2.1, 0.95);
+    plant("margallo", 1.55, 2.2, 1.2);
+    plant("llentiscle", -1.5, 1.35, 1.3);
+    plant("romer", -1.55, 0.55, 1.5);
+    plant("farigola", -1.0, 0.05, 1.5);
+  });
+  // la motxilla (→ la sala de Forestal de l'últim planeta), a terra, amb molsa que se la menja per baix
   const MOSS = `<g transform="scale(1.15)">${[[-12, -1, 7, 4], [-4, -2, 8, 5], [6, -1, 8, 4.5], [13, 0, 5, 3], [-8, -6, 5, 3.4], [4, -7, 6, 3.6], [10, -5, 4, 3]].map(([x, y, rx, ry], i) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${["#3a7a3a", "#4a8a3e", "#2f6a34"][i % 3]}"/>`).join("")}
     ${[[-10, -8], [-2, -12], [8, -10], [12, -6], [-6, -16]].map(([x, y]) => `<path d="M${x} ${y + 6} q-2 -4 0 -${6 + (x % 3)}" stroke="#5aa04a" stroke-width="1.6" fill="none"/><circle cx="${x}" cy="${y - 1}" r="1.4" fill="#8ad06a"/>`).join("")}</g>`;
-  const [bx, bz] = [0.15, 2.35];
+  const [bx, bz] = [0.75, 1.5];
   add(`<ellipse cx="${r(P(bx, 0, bz)[0])}" cy="${r(P(bx, 0, bz)[1])}" rx="${r(cam.scale(bz) * 0.3)}" ry="${r(cam.scale(bz) * 0.07)}" fill="#3cc46a" opacity="0.22"/>`
     + figure(`<g transform="scale(1.3)">${BAG}${MOSS}</g>`, bx, 0, bz), { spot: "bag", title: "Motxilla: la sala de Forestal (de l'últim planeta)", hit: bbox([[bx - 0.3, 0, bz], [bx + 0.3, 0.75, bz]]) });
-  lectern(add, -0.55, 1.15, 0.95, "bota"); // el grimori, entre les plantes
+  lectern(add, -0.6, 1.05, 0.95, "bota"); // el grimori, entre les plantes
+  // l'Abisme: el tanc del kelp, al fons a la dreta (aigua blava i bambolles)
+  memo("abisme", () => {
+    const tk = { x0: 0.95, x1: 1.6, y0: 0, y1: 1.9, z0: BACK - 0.7, z1: BACK - 0.1 };
+    add(shadow(tk, 0.04, 0.25) + box({ ...tk, y1: 0.25 }, { front: "#3a4250", side: "#2b313b", top: "#4b5361" }) + box({ ...tk, y0: 0.25, y1: 1.85 }, { front: "#0f3d70", side: "#0a2a52", top: "#4ad8ff" }, `opacity="0.75"`)
+      + box({ ...tk, y0: 1.85 }, { front: "#3a4250", side: "#2b313b", top: "#4b5361" }));
+    add(figure(`<g transform="scale(1.05)">${PLANTS.kelp}</g>${[[-10, -40], [8, -80], [-4, -120], [12, -150]].map(([x, y], i) => `<circle class="tdsp-bub" cx="${x}" cy="${y}" r="${3 + i % 2}" fill="none" stroke="#bfefff" stroke-width="1.4"/>`).join("")}`, 1.27, 0.25, BACK - 0.4),
+      { spot: "plant:kelp", title: SHIP_PLANT_NAMES.kelp, hit: bbox([[0.95, 0.25, BACK - 0.4], [1.6, 1.85, BACK - 0.4]]) });
+  });
   doorTo(add, "r", 0.9, 1.9, "control", "sala de control", C.control);
 });
 
