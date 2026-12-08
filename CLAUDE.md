@@ -96,3 +96,10 @@ HTML + CSS + JavaScript sin dependencias ni compilación. Scripts clásicos que 
 - `CONFIG.debug` siempre desactivado en el repo (la consola dev lo activa solo en local).
 - No subir (push) sin que el usuario lo pida. Antes de subir: skill `publicar`.
 - No tocar la dificultad de escenarios ya publicados sin preguntar.
+- **Reparto de modelos** (lo pide el usuario, para gastar menos): la sesión principal (Sonnet, con Opus de `/advisor`)
+  piensa, diseña y decide; lo mecánico va a subagentes de `.claude/agents/`:
+  - `comprovador` (Haiku): errores de página, demos, balance, capturas y scroll; solo devuelve lo que falla.
+  - `sincronitzador` (Haiku): pasa los cambios de la nube al PC de Marc y commitea (nunca push).
+  - `implementador` (Sonnet): cambios ya decididos y bien especificados.
+  Cada subagente empieza sin contexto: mandarles tareas cerradas y con todos los datos. Lo pequeño, mejor hacerlo
+  directamente. Opus de advisor: antes de empezar algo grande y antes de darlo por acabado.
