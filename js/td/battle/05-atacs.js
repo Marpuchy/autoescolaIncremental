@@ -797,24 +797,26 @@ function tdbDragonShot(t) {
   tdbRedBeam(sx, sy, tx, ty, false);
   tdbDamage(e, t.stats.dmg * tdbAuraMult(t), t);
 }
-// la Central geotèrmica (MH, món 5, evolució de la Turbina): com la Turbina (rol tidal, tdbWind), però l'ona és de calor
-// i naix a la seua fumarola (tdbGeoVentPlace, 06-rols); +geo.vent per fumarola del mapa a prop (tdbGeoVents, s'acumula).
+// la Central geotèrmica (MH, món 5, evolució de la Turbina): com la Turbina (rol tidal, tdbWind), però l'ona és de calor;
+// es connecta amb cables a les fumaroles del mapa a prop (tdbGeoLinks, 06-rols) i fa +geo.vent per cada una (s'acumula).
 // quantes fumaroles del mapa (món 5) té la Central a prop (geo.ventR): cada una, +geo.vent de mal a les ones
-function tdbGeoVents(t) { const V = typeof tdbVentsOf === "function" && tdbVentsOf(), [x, y] = tdbTPos(t); return V ? V.at.filter(([vx, vy]) => Math.hypot(vx - x, vy - y) <= TD_DEFENDERS[t.id].geo.ventR).length : 0; }
-// l'erupció de la fumarola pròpia de la Central (especial): crema les del voltant, les para i il·lumina
+const tdbGeoVents = t => tdbGeoLinks(t).length;
+// l'especial de la Central: fa esclatar les fumaroles a les que està connectada (o, si no en té cap, la mateixa
+// central): cada una crema les del voltant (×mult), les para i il·lumina
 function tdbGeoErupt(t) {
-  const D = TD_DEFENDERS[t.id], G = D.geo, S = D.special, V = t.gvent; if (!V) return;
-  const R = G.blastR, dmg = t.stats.dmg * tdbAuraMult(t) * S.mult * (1 + G.vent * tdbGeoVents(t));
-  tdbFlashAt(V.x, V.y, G.light * 1.4, 1.6);
-  const [sx, sy] = tdbS(V.x, V.y), g = el("g", { class: "tdb-geo big", transform: `translate(${sx.toFixed(0)} ${sy.toFixed(0)})` }, $("tdb-fx")), dur = 0.8;
-  g.innerHTML = `<animate attributeName="opacity" values="1;1;0" keyTimes="0;0.55;1" dur="${dur + 0.2}s" fill="freeze"/><circle r="${R}" fill="#ff7a2a" opacity="0.08"/>
-    <circle r="20" fill="none" stroke="#ff8a3a" stroke-width="18" opacity="0.35"><animate attributeName="r" from="24" to="${R}" dur="${dur}s" fill="freeze"/></circle>
-    <circle r="20" fill="none" stroke="#ffe0a0" stroke-width="4"><animate attributeName="r" from="24" to="${R}" dur="${dur}s" fill="freeze"/></circle>
-    ${Array.from({ length: 10 }, (_, i) => { const a = i / 10 * Math.PI * 2; return `<circle r="6" fill="#ffb347"><animate attributeName="cx" from="0" to="${(Math.cos(a) * R * 0.7).toFixed(0)}" dur="${dur}s" fill="freeze"/><animate attributeName="cy" from="-20" to="${(Math.sin(a) * R * 0.7 - 30).toFixed(0)}" dur="${dur}s" fill="freeze"/></circle>`; }).join("")}`;
-  setTimeout(() => g.remove(), dur * 1000 + 300);
-  V.el?.classList.remove("erupt"); void V.el?.getBoundingClientRect(); V.el?.classList.add("erupt"); setTimeout(() => V.el?.classList.remove("erupt"), 1600);
-  for (const e of tdb.enemies) if (e.hp > 0 && tdbSeeable(e) && tdbDistTo(e, V.x, V.y) <= R) { tdbDamage(e, dmg, t, true); if (!e.def.boss) e.stunT = Math.max(e.stunT || 0, S.stun); }
-  tdbNumber(sx, sy - 70, "🌋 erupció!", "#ffb347", true);
+  const D = TD_DEFENDERS[t.id], G = D.geo, S = D.special, links = tdbGeoLinks(t), at = links.length ? links : [tdbTPos(t)];
+  const R = G.blastR, dmg = t.stats.dmg * tdbAuraMult(t) * S.mult * (1 + G.vent * links.length), dur = 0.8;
+  for (const [x, y] of at) {
+    tdbFlashAt(x, y, G.light * 1.4, 1.6);
+    const [sx, sy] = tdbS(x, y), g = el("g", { class: "tdb-geo big", transform: `translate(${sx.toFixed(0)} ${sy.toFixed(0)})` }, $("tdb-fx"));
+    g.innerHTML = `<animate attributeName="opacity" values="1;1;0" keyTimes="0;0.55;1" dur="${dur + 0.2}s" fill="freeze"/><circle r="${R}" fill="#ff7a2a" opacity="0.08"/>
+      <circle r="20" fill="none" stroke="#ff8a3a" stroke-width="18" opacity="0.35"><animate attributeName="r" from="24" to="${R}" dur="${dur}s" fill="freeze"/></circle>
+      <circle r="20" fill="none" stroke="#ffe0a0" stroke-width="4"><animate attributeName="r" from="24" to="${R}" dur="${dur}s" fill="freeze"/></circle>
+      ${Array.from({ length: 10 }, (_, i) => { const a = i / 10 * Math.PI * 2; return `<circle r="6" fill="#ffb347"><animate attributeName="cx" from="0" to="${(Math.cos(a) * R * 0.7).toFixed(0)}" dur="${dur}s" fill="freeze"/><animate attributeName="cy" from="-20" to="${(Math.sin(a) * R * 0.7 - 30).toFixed(0)}" dur="${dur}s" fill="freeze"/></circle>`; }).join("")}`;
+    setTimeout(() => g.remove(), dur * 1000 + 300);
+    for (const e of tdb.enemies) if (e.hp > 0 && tdbSeeable(e) && tdbDistTo(e, x, y) <= R) { tdbDamage(e, dmg / at.length, t, true); if (!e.def.boss) e.stunT = Math.max(e.stunT || 0, S.stun); }
+    tdbNumber(sx, sy - 70, "🌋 erupció!", "#ffb347", true);
+  }
 }
 // la Hidra de les xemeneies (MH, món 5): tres caps; cada un apunta a una distracció diferent (primer, les de fosques) i el
 // raig travessa totes les de la línia. Amb les fumaroles en erupció, cada cap dispara dues vegades. Cada special.every, el

@@ -780,7 +780,7 @@ function tdbPreview(id) {
         : `<path d="M${-D.transect.len / 2} 0 H${D.transect.len / 2}" transform="translate(${sx.toFixed(0)} ${sy.toFixed(0)}) rotate(${a.toFixed(0)})" class="sp-shape line"/>`; } }
   if (TD_DEFENDERS[id].role === "tidal") { // la Turbina: d'on naixerà l'ona de vent i fins on correrà
     const fake = { id, slot: tdb.pickSlot, stats: tdStats(id) }; tdbWindPreview(fake);
-    if (fake.windEl) { if (TD_DEFENDERS[id].geo) { const V = tdbGeoVentSpot(fake); if (V) fake.windEl.insertAdjacentHTML("beforeend", tdbGeoVentHtml(fake, V, true)); } $("tdb-range").appendChild(fake.windEl); }
+    if (fake.windEl) { if (TD_DEFENDERS[id].geo) fake.windEl.insertAdjacentHTML("beforeend", tdbGeoCablesHtml(fake, true)); $("tdb-range").appendChild(fake.windEl); }
   }
   const [x, y] = tdbS(...tdb.world.slots[tdb.pickSlot]);
   const g = el("g", { class: "tdb-ghost", transform: `translate(${x} ${y})` }, $("tdb-range"));

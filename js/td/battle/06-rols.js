@@ -42,28 +42,16 @@ function tdbObsHtml(segs, preview = false) {
       + g.lamps.map(([x, y], i) => { const [sx, sy] = tdbS(x, y); return preview ? `<circle cx="${sx.toFixed(1)}" cy="${sy.toFixed(1)}" r="7" class="obs-prev-lamp"/>`
         : `<g transform="translate(${sx.toFixed(1)} ${sy.toFixed(1)})"><circle r="18" class="obs-halo" style="animation-delay:-${(i * 0.4).toFixed(1)}s"/><circle r="6" class="obs-lamp" fill="#fff6d0" stroke="#e8a64a" stroke-width="2"/></g>`; }).join(""); }).join("");
 }
-// la Central geotèrmica: la seua fumarola, al costat del camí (geo.side), on naix l'ona, i els cables fins a la central
-function tdbGeoVentSpot(t) {
-  const W = tdbWindSpot(t); if (!W) return null;
-  // (un tros més avall del camí que on naix l'ona, perquè no quede davall de la central, i al costat de la central)
-  const d0 = Math.min(W.P.total - 12, W.d + 85), [x, y] = W.P.at(d0), [x2, y2] = W.P.at(d0 + 10), L = Math.hypot(x2 - x, y2 - y) || 1, [tx, ty] = tdbTPos(t);
-  let nx = -(y2 - y) / L, ny = (x2 - x) / L; if ((tx - x) * nx + (ty - y) * ny < 0) { nx = -nx; ny = -ny; }
-  const k = TD_DEFENDERS[t.id].geo.side; return { x: x + nx * k, y: y + ny * k };
+// la Central geotèrmica: es connecta amb cables elèctrics a les fumaroles del mapa que té a prop (geo.ventR); no en fa cap
+const tdbGeoLinks = t => { const V = typeof tdbVentsOf === "function" && tdbVentsOf(), [x, y] = tdbTPos(t); return V ? V.at.filter(([vx, vy]) => Math.hypot(vx - x, vy - y) <= TD_DEFENDERS[t.id].geo.ventR) : []; };
+function tdbGeoCablesHtml(t, preview = false) {
+  const [tx, ty] = tdbS(...tdbTPos(t)), f = v => v.toFixed(0);
+  return `<g class="tdb-geovent${preview ? " prev" : ""}">${tdbGeoLinks(t).map(([vx, vy], k) => { const [sx, sy] = tdbS(vx, vy), h = 70 + (k % 3) * 18; // (cap a la base de la xemeneia)
+    const mx = (sx + tx) / 2 + (ty - sy) * 0.15, my = (sy + ty) / 2 - (tx - sx) * 0.15 + 20, cab = `M${f(tx)} ${f(ty + 20)} Q${f(mx)} ${f(my)} ${f(sx)} ${f(sy + 6)}`;
+    return `<path d="${cab}" class="gv-cable"/><path d="${cab}" transform="translate(3 4)" class="gv-cable thin"/><path d="${cab}" class="gv-current"/>
+      <g transform="translate(${f(sx)} ${f(sy + 6)})"><rect x="-8" y="-5" width="16" height="10" rx="2" class="gv-box"/><path d="M-3 1 l2 -3 l1 2 l2 -3" class="gv-bolt"/></g>`; }).join("")}</g>`;
 }
-function tdbGeoVentHtml(t, V, preview = false) {
-  const [sx, sy] = tdbS(V.x, V.y), [tx, ty] = tdbS(...tdbTPos(t)), f = v => v.toFixed(0);
-  // el cable: de la central a la fumarola, amb una corba; dos fils (negre amb el corrent groc que hi corre)
-  const mx = (sx + tx) / 2 + (ty - sy) * 0.18, my = (sy + ty) / 2 - (tx - sx) * 0.18, cab = `M${f(tx)} ${f(ty - 20)} Q${f(mx)} ${f(my)} ${f(sx)} ${f(sy - 8)}`;
-  return `<g class="tdb-geovent${preview ? " prev" : ""}"><path d="${cab}" class="gv-cable"/><path d="${cab}" class="gv-current"/><path d="${cab}" transform="translate(4 3)" class="gv-cable thin"/>
-    <g transform="translate(${f(sx)} ${f(sy)}) scale(1.4)"><path d="M-22 10 L-15 -14 L-9 -26 L-5 -36 L5 -36 L9 -24 L15 -12 L22 10 Z" class="gv-rock"/><path d="M-12 -8 l7 3 M6 -20 l-5 4 M-6 4 l9 -3" class="gv-crack"/>
-      <ellipse cy="-36" rx="6" ry="2.6" class="gv-mouth"/><g class="gv-smoke">${[0, 1, 2].map(i => `<circle cx="${(i - 1) * 5}" cy="${-46 - i * 10}" r="${6 + i * 3}" style="animation-delay:-${i * 0.6}s"/>`).join("")}</g>
-      <rect x="10" y="-2" width="10" height="8" rx="2" class="gv-box"/><path d="M13 2 l2 -3 l1 2 l2 -3" class="gv-bolt"/></g></g>`;
-}
-function tdbGeoVentPlace(t) {
-  const V = tdbGeoVentSpot(t); if (!V || !t.windEl) return;
-  t.windEl.insertAdjacentHTML("beforeend", tdbGeoVentHtml(t, V));
-  t.gvent = { ...V, el: t.windEl.lastElementChild };
-}
+function tdbGeoVentPlace(t) { if (!t.windEl) return; t.windEl.insertAdjacentHTML("beforeend", tdbGeoCablesHtml(t)); }
 // Turbina: on naixerà cada ona de vent i fins on correrà (una fletxa discontínua de vent damunt del camí)
 function tdbWindSpot(t) {
   const [tx, ty] = tdbTPos(t); let best = null;

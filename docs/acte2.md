@@ -554,15 +554,12 @@ pestanya del planeta on estàs.
   (`sofre`, cap de la granoteta, del Fumador: `light` 0,1 i `crystal` 0,1; cristalls de sofre que brillen).
 - **Matrícules** (`TD_FORGE` 205/305):
   - **Central geotèrmica** (`geotermica`, evolució de la Turbina mareomotriu —no fusió: l'Anguila AC ja és a l'Anell—;
-    aigua + foc): rol `tidal` amb `geo` i `heat`. En posar-la fa la seua fumarola al costat del camí (`tdbGeoVentSpot`,
-    `tdbGeoVentHtml`: xemeneia, cables elèctrics fins a la central amb el corrent groc; també a la previsualització). Cada
-    volta, una ona de calor (com les de vent de la Turbina, `tdbWind` amb `.heat`) naix a la fumarola i corre cap a
-    l'entrada; +2 de maná; +40 % per fumarola del mapa a 420 (`tdbGeoVents`, s'acumula); `aura` +20 %; ix també amb
-    distraccions a fosques dins de l'abast. Especial `erupcio` cada 5: la seua fumarola esclata (`tdbGeoErupt`, ×2,5, para,
-    il·lumina). La seua fumarola fa llum amb les erupcions del mapa (o cada 9 s). Bot 203 (sense fumaroles): ~47; amb 3, ~100.
-    Demostració amb fumaroles (`scene.vents`).
-    L'aura (+20 %) es dibuixa amb cables elèctrics (`.tdb-geocable`), no amb arrels. La seua fumarola va un tros més avall
-    del camí que on naix l'ona (perquè no quede davall de la central).
+    aigua + foc): rol `tidal` amb `geo` i `heat`. No fa cap fumarola: es connecta amb cables elèctrics a les fumaroles del
+    mapa a 420 (`tdbGeoLinks`, `tdbGeoCablesHtml`; també a la previsualització). Cada volta, una ona de calor (com les de
+    vent de la Turbina, `tdbWind` amb `.heat`) naix al camí i corre cap a l'entrada; +2 de maná; +40 % per fumarola
+    connectada (s'acumula); `aura` +20 % (dibuixada amb cables elèctrics, `.tdb-geocable`); ix també amb distraccions a
+    fosques dins de l'abast. Especial `erupcio` cada 5 (`tdbGeoErupt`): esclaten les fumaroles connectades (o ella, si no
+    en té): ×2,5, para, il·lumina. Bot 203 (sense fumaroles): ~47; amb 3, ~100. Demostració amb fumaroles (`scene.vents`).
   - **Hidra de les xemeneies** (`hidra`, evolució del Peix drac negre; ombra + foc): tres caps (`.lure0-2`), rol `hydra`
     (`tdbHydraShot`/`tdbHydraBeam`): cada cap a una distracció (primer les de fosques, ×1,4) i el raig travessa en línia; en
     erupció dispara doble; especial `tripleraig` cada 6 (els tres a la mateixa, ×2,4; raig de color de foc, `tdbRedBeam(…, fire)`). Demostració amb fumaroles. Dibuix (08/12): drac de quatre potes vist de cara,
@@ -571,3 +568,5 @@ pestanya del planeta on estàs.
 - **Cerimònia de les Matrícules (08/12)**: amb dibuixos de moltes peces (el Peix drac, la Hidra) el pas entre peces és més
   curt (`tdForgeAnim`). I el dibuix del Peix drac negre tenia un `<g>` sense tancar (i el Compilador, un de més): a la
   cerimònia, tot el que venia després quedava amagat dins.
+- **Forja (08/12)**: el dibuix de la Matrícula nova no es veu fins que la tens (a la llista i al pedestal, «?»); el nom i
+  els elements sí, quan ja tens la recepta.

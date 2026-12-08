@@ -263,7 +263,7 @@ function tdForgeHtml() {
   const card = id => { const s2 = state(id), F2 = TD_FORGE[id], k2 = s2 !== "locked", w2 = TD_WORLDS.find(o => o.id === F2.world);
     const mini = x => `<span class="td-fg-mini${td.owned[x] ? "" : " off"}">${tdCreatureSvg(x)}</span>`;
     return `<button class="td-fg-card ${s2}${id === tdForgeSel ? " sel" : ""}" data-forgesel="${id}" aria-pressed="${id === tdForgeSel}">
-      <span class="td-fg-recipe">${tdForgeParts(id).map(mini).join(`<i>+</i>`)}${F2.evolve ? `<i>+</i><span class="td-fg-mini gem${k2 ? "" : " off"}">💎</span>` : ""}<i>→</i><span class="td-fg-mini out">${k2 ? tdCreatureSvg(id) : "?"}</span></span>
+      <span class="td-fg-recipe">${tdForgeParts(id).map(mini).join(`<i>+</i>`)}${F2.evolve ? `<i>+</i><span class="td-fg-mini gem${k2 ? "" : " off"}">💎</span>` : ""}<i>→</i><span class="td-fg-mini out">${td.owned[id] ? tdCreatureSvg(id) : "?"}</span></span>
       <span class="td-fg-cname">${k2 ? TD_DEFENDERS[id].name : "???"}</span>
       <span class="td-fg-cst">${s2 === "ready" ? "✨ Llesta" : s2 === "need" ? "Falta criatura" : `🔒 ${w2?.name}`}</span></button>`; };
   const imbueCard = carry ? `<button class="td-fg-card ${tdA2Gem(tdRoom) ? "ready" : td.a2?.imbued?.[tdRoom] ? "need" : "locked"}${tdForgeSel === "imbue" ? " sel" : ""}" data-forgesel="imbue" aria-pressed="${tdForgeSel === "imbue"}">
@@ -277,7 +277,8 @@ function tdForgeHtml() {
   const ing = id => { const ok = !!td.owned[id]; return ped(tdCreatureSvg(id), `in rar-${TD_DEFENDERS[id].rar}${ok ? "" : " missing"}`, TD_DEFENDERS[id].name, ok ? `Nv. ${td.owned[id].level} ${"★".repeat(tdStars(id))}` : "No la tens"); };
   const gem = ped(`<svg viewBox="0 0 100 100" class="td-fg-gem"><path d="M50 8 L88 40 L50 94 L12 40 Z" fill="#12303f" stroke="#7fe8ff" stroke-width="4" stroke-linejoin="round"/><path d="M12 40 H88 M50 8 L36 40 L50 94 L64 40 Z" stroke="#bff4ff" stroke-width="2" fill="none"/></svg>`,
     `in gem${known ? "" : " missing"}`, "Pedra", known ? "La tens" : `Onada ${TD_IDLE.waves}`);
-  const out = ped(known ? tdCreatureSvg(k) : `<span class="td-fg-q">?</span>`, `out${known ? "" : " unknown"}`, known ? d.name : "???",
+  // (08/12) el dibuix de la nova no es veu fins que ja la tens: el nom i els elements sí (si tens la recepta)
+  const out = ped(td.owned[k] ? tdCreatureSvg(k) : `<span class="td-fg-q">?</span>`, `out${td.owned[k] ? "" : " unknown"}`, known ? d.name : "???",
     known ? `${TD_ELEMENTS[d.el].icon} ${TD_ELEMENTS[d.el].name}${d.el2 ? ` + ${TD_ELEMENTS[d.el2].icon} ${TD_ELEMENTS[d.el2].name}` : ""}` : "Matrícula d'Honor");
   const missing = parts.filter(id => !td.owned[id]).map(id => TD_DEFENDERS[id].name);
   const act = st === "ready" ? `<button class="td-fg-go" data-forge="${k}">${F.from ? "⚗️ Fusionar" : "✨ Evolucionar"}</button>`

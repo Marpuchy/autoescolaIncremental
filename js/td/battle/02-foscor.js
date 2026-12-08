@@ -167,7 +167,6 @@ function tdbLightSources() {
       L.push([...tdbTPos(t), 0, { a: (tdb.time || 0) * li.beam.spin + t.slot * 1.3, half: li.beam.half, len: li.beam.len * lk }]); tdb.lightsMove = true; }
     else if (li?.r && !li.flash) L.push([...tdbTPos(t), li.r * lk]);
     if (t.obs) for (const [x, y] of t.obs.lamps) L.push([x, y, d.obs.light]);
-    if (t.gvent && (tdbVentsOf() ? tdbVentOn() : ((tdb.time || 0) + t.slot) % 9 >= 6.4)) L.push([t.gvent.x, t.gvent.y, d.geo.light]); // (la fumarola de la Central)
     if (d.role === "link" && d.abyss && d.el2 === "llum") for (const o of tdbMycOf(t)) L.push([...tdbTPos(o), 110 * lk]); // (el Tapís de les fosses: les criatures que hi estan connectades fan llum)
   }
   for (const z of tdb.zones) if (z.light) L.push([z.x, z.y, z.light]);
