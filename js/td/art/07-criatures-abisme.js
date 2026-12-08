@@ -231,7 +231,7 @@ Object.assign(TD_ART, {
           ${[[20.0, 89.0], [23.6, 88.2], [27.1, 86.7], [30.7, 84.5]].map(([x, y], i) => `<path d="M${(x - 0.7).toFixed(1)} ${y} L${(x - 0.6 + (i % 2) * 0.4).toFixed(1)} ${(y - 3.6 - (i % 2) * 2.4).toFixed(1)} L${(x + 0.5).toFixed(1)} ${(y - 0.4).toFixed(1)}" fill="none" stroke="#eef4ff" stroke-width="0.7" stroke-linejoin="round"/>`).join("")}
           <g class="barbel"><path d="M24 90.6 C19 97 10 96 6 90 C3.6 86.4 2 83 -1.4 81.2" fill="none" stroke="#c8ccd4" stroke-width="0.9"/><!-- (el fil va cap avant: la llumeta, davant de la boca) -->
             <g class="lure"><circle cx="-2" cy="80.8" r="6" fill="#fff" opacity="0.16"/><circle cx="-2" cy="80.8" r="3" fill="#fff" opacity="0.35"/><circle cx="-2" cy="80.8" r="1.9" fill="#fff"/></g></g></g>
-        </g></g></g>`, // (sense espurnes ni nucli: només la llum del fil)
+        </g></g></g></g>`, // (sense espurnes ni nucli: només la llum del fil) (08/12: faltava tancar el <g class="b">)
       proj: `<circle r="3" fill="#fff"/>`, throw: { c: [34, 55] }, pose,
     }; })(),
   // Gamba pistola amb la forma de la galera (mantis shrimp), de perfil (mira a l'esquerra; es gira cap a on dispara):

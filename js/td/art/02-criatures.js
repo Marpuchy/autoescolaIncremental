@@ -308,8 +308,8 @@ const TD_ART = {
   // Compilador: </> gegant amb un engranatge d'energia damunt; la barra és el seu bastó
   compilador: {
     svg: `${runeBase(TD_GLOW.gold)}<g class="al">${tube("M44 48 L22 72 L44 96 M76 48 L98 72 L76 96", GP, 8)}</g><g class="b">
-      <g class="gear"><circle cx="60" cy="28" r="12" fill="none" stroke="${TD_GLOW.gold}" stroke-width="6" stroke-dasharray="4.4 3"/><circle cx="60" cy="28" r="7" fill="none" stroke="#fff" stroke-width="2"/></g></g>
-      ${tube("M68 46 L52 102", TD_GLOW.gold, 6)}</g>${sparks(TD_GLOW.gold)}`,
+      <g class="gear"><circle cx="60" cy="28" r="12" fill="none" stroke="${TD_GLOW.gold}" stroke-width="6" stroke-dasharray="4.4 3"/><circle cx="60" cy="28" r="7" fill="none" stroke="#fff" stroke-width="2"/></g>
+      ${tube("M68 46 L52 102", TD_GLOW.gold, 6)}</g>${sparks(TD_GLOW.gold)}`, // (08/12: sobrava un </g>)
     proj: tube("M-8 -12 L-20 0 L-8 12 M8 -12 L20 0 L8 12", GP, 5), projScale: 1, throw: { l: [60, 72] },
   },
   // Stack Overflow: una pila de blocs d'energia que trontolla i vessa espurnes per dalt

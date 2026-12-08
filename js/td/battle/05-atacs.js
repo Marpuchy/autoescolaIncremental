@@ -1004,6 +1004,11 @@ function tdbAuraMarks(instant = false) {
       keep.add(key);
       if (layer.querySelector(`[data-roots="${key}"]`)) continue;
       const [ox, oy] = tdbS(...tdb.world.slots[o.slot]), y0 = cy + 34, y1 = oy + 34, mx = (cx + ox) / 2, my = (y0 + y1) / 2;
+      if (TD_DEFENDERS[c.id].geo) { // la Central geotèrmica: cables elèctrics (negres, amb el corrent groc que hi corre) en lloc d'arrels
+        const g = el("g", { class: "tdb-auraroots tdb-geocable grown", "data-roots": key }, layer), d = `M${cx} ${y0} Q${mx} ${my + 30} ${ox} ${y1}`;
+        g.innerHTML = `<path d="${d}" class="gv-cable"/><path d="${d}" transform="translate(3 4)" class="gv-cable thin"/><path d="${d}" class="gv-current"/>
+          ${[[cx, y0], [ox, y1]].map(([x, y]) => `<rect x="${x - 6}" y="${y - 4}" width="12" height="8" rx="2" class="gv-box"/>`).join("")}`;
+        continue; }
       const g = el("g", { class: `tdb-auraroots${instant ? " grown" : ""}`, "data-roots": key }, layer);
       g.innerHTML = [-1, 1].map(s => `<path d="M${cx} ${y0} Q${mx + s * 18} ${my + s * 26} ${ox} ${y1} q${s * 14} -6 ${s * 6} -18 q${-s * 10} -8 ${-s * 18} 2" pathLength="100" class="tdb-auraroot"/>`).join("");
     }

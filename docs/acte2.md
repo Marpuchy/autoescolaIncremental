@@ -561,8 +561,13 @@ pestanya del planeta on estàs.
     distraccions a fosques dins de l'abast. Especial `erupcio` cada 5: la seua fumarola esclata (`tdbGeoErupt`, ×2,5, para,
     il·lumina). La seua fumarola fa llum amb les erupcions del mapa (o cada 9 s). Bot 203 (sense fumaroles): ~47; amb 3, ~100.
     Demostració amb fumaroles (`scene.vents`).
+    L'aura (+20 %) es dibuixa amb cables elèctrics (`.tdb-geocable`), no amb arrels. La seua fumarola va un tros més avall
+    del camí que on naix l'ona (perquè no quede davall de la central).
   - **Hidra de les xemeneies** (`hidra`, evolució del Peix drac negre; ombra + foc): tres caps (`.lure0-2`), rol `hydra`
     (`tdbHydraShot`/`tdbHydraBeam`): cada cap a una distracció (primer les de fosques, ×1,4) i el raig travessa en línia; en
     erupció dispara doble; especial `tripleraig` cada 6 (els tres a la mateixa, ×2,4; raig de color de foc, `tdbRedBeam(…, fire)`). Demostració amb fumaroles. Dibuix (08/12): drac de quatre potes vist de cara,
     cua enrotllada, i tres colls amb caps de peix drac (la llum, dins de la boca: d'allí ixen els raigs) que van per lliure (`.hd0-2` es gronxen; `.aim0-2` s'apunten a la seua
     presa amb `--aim`, ±40°). Disseny propi (no és cap personatge conegut). Bot 303: ~83 amb llum, ~137 a fosques.
+- **Cerimònia de les Matrícules (08/12)**: amb dibuixos de moltes peces (el Peix drac, la Hidra) el pas entre peces és més
+  curt (`tdForgeAnim`). I el dibuix del Peix drac negre tenia un `<g>` sense tancar (i el Compilador, un de més): a la
+  cerimònia, tot el que venia després quedava amagat dins.

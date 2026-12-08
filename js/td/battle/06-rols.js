@@ -45,7 +45,8 @@ function tdbObsHtml(segs, preview = false) {
 // la Central geotèrmica: la seua fumarola, al costat del camí (geo.side), on naix l'ona, i els cables fins a la central
 function tdbGeoVentSpot(t) {
   const W = tdbWindSpot(t); if (!W) return null;
-  const [x, y] = W.P.at(W.d), [x2, y2] = W.P.at(Math.min(W.P.total, W.d + 10)), L = Math.hypot(x2 - x, y2 - y) || 1, [tx, ty] = tdbTPos(t);
+  // (un tros més avall del camí que on naix l'ona, perquè no quede davall de la central, i al costat de la central)
+  const d0 = Math.min(W.P.total - 12, W.d + 85), [x, y] = W.P.at(d0), [x2, y2] = W.P.at(d0 + 10), L = Math.hypot(x2 - x, y2 - y) || 1, [tx, ty] = tdbTPos(t);
   let nx = -(y2 - y) / L, ny = (x2 - x) / L; if ((tx - x) * nx + (ty - y) * ny < 0) { nx = -nx; ny = -ny; }
   const k = TD_DEFENDERS[t.id].geo.side; return { x: x + nx * k, y: y + ny * k };
 }

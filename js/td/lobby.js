@@ -338,7 +338,9 @@ function tdForgeAnim(k) {
   const kNew = 1.45 * S / 132; // escala de la nova (per a passar distàncies de l'escenari al dibuix)
   news.forEach(n => { n.style.opacity = "0"; n.style.transformBox = "fill-box"; n.style.transformOrigin = "center"; });
   box.querySelector(".fs-new .fs-root").style.animation = "none";
-  const T0 = 700, step = Math.max(50, Math.min(110, 1700 / olds.length));
+  // (08/12: amb dibuixos de moltes peces —el Peix drac negre, la Hidra— el pas es fa més curt, perquè la cerimònia
+  // no s'allargue: abans, amb un mínim de 50 ms per peça, podia passar molta estona sense que es veiera res)
+  const T0 = 700, step = Math.max(6, Math.min(110, 1700 / olds.length));
   // 1. desmuntar: cada peça salta, gira i se'n va a fer voltes al nucli
   olds.forEach((n, i) => {
     const [x, y] = centerOf(n), a = Math.random() * 6.283, r = 70 + Math.random() * 60, tx = 690 + Math.cos(a) * r, ty = 300 + Math.sin(a) * r * 0.6;
@@ -352,7 +354,7 @@ function tdForgeAnim(k) {
   });
   box.querySelector(".fs-core").animate([{ r: 0, opacity: 0 }, { r: 70, opacity: 0.9 }], { duration: 900, delay: T0 + 400, fill: "both" });
   // 2. muntar: cada peça de la nova ix del núvol del nucli, vola al seu lloc i encaixa amb un colp
-  const T1 = T0 + olds.length * step + 450, step2 = Math.max(90, Math.min(170, 3200 / news.length));
+  const T1 = T0 + olds.length * step + 450, step2 = Math.max(20, Math.min(170, 3200 / news.length));
   news.forEach((n, i) => {
     const [x, y] = n._c, a = Math.random() * 6.283, sx = 690 + Math.cos(a) * 110, sy = 300 + Math.sin(a) * 70;
     const at = T1 + i * step2;
