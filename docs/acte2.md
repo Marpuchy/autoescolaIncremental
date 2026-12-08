@@ -381,7 +381,7 @@ Per ordre, una part acabada abans de començar la següent, carregant la skill q
   Està buit a posta: s'hi aniran posant els records dels planetes.
 - **Records dels planetes** (`memo` a `tools/nau.js`; ship.js mostra una capa amb `memo` només si tens el Cor d'aquell
   planeta, `tdHeartHave`):
-  - Terra: a Botànica, les plantes de la serra (carrasca, pi, margalló, llentiscle, romer i farigola), a terra damunt de
+  - Terra: a Botànica, les plantes de la serra (carrasca, margalló, llentiscle, romer i farigola), a terra damunt de
     monticles de molsa; a Informàtica, un rack del món 3 (`memo:rack`).
   - Abisme: a Botànica, el tanc del kelp; a Informàtica, un tros de cable submarí tallat amb la fibra que brilla
     (`memo:cable`). Les fitxes dels records són a `SHIP_MEMOS`.

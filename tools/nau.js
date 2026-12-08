@@ -314,11 +314,10 @@ room("hivernacle", "Hivernacle de Botànica", C.hivernacle, (add, extra, memo) =
   // les plantes, a terra damunt d'un monticle de molsa
   const mound = (x, z, w) => shadow({ x0: x - w / 2, x1: x + w / 2, z0: z - w / 3, z1: z + w / 3 }, 0.03, 0.25) + blob(x, 0.01, z, w / 2, w / 3, 12, Math.round(x * 10 + z * 7), `fill="#3f6e30" stroke="#2f5a26" stroke-width="1.5"`);
   const plant = (id, x, z, k = 1) => add(mound(x, z, 0.45 * k) + figure(`<g transform="scale(${k})">${PLANTS[id]}</g>`, x, 0.02, z), { spot: `plant:${id}`, title: SHIP_PLANT_NAMES[id], hit: bbox([[x - 0.25 * k, 0, z], [x + 0.25 * k, 0.5 * k, z]]) });
-  // la Terra: les plantes de la serra, repartides (la carrasca i el pi al fons a l'esquerra, el margalló al fons a la
+  // la Terra: les plantes de la serra, repartides (la carrasca al fons a l'esquerra, el margalló al fons a la
   // dreta i les mates al davant a l'esquerra)
   memo("terra", () => {
     plant("carrasca", -1.15, 2.95, 1.25);
-    plant("pi", -1.6, 2.1, 0.95);
     plant("llentiscle", -1.5, 1.35, 1.3);
     plant("romer", -1.55, 0.55, 1.5);
     plant("farigola", -1.0, 0.05, 1.5);
