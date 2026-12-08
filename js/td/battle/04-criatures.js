@@ -165,7 +165,8 @@ function tdbDualFill(a, b) {
 }
 function tdbDamage(e, amount, src = null, big = false, tick = 0) { // tick: segons d'un dany continu
   if (e.hp <= 0) return;
-  if (e.dark && !tdbSeesDark(src)) return; // (a fosques no hi arriba cap mal, ni de zona ni continu, si l'arma no ho diu: seesDark)
+  // (08/12) a fosques no se les pot apuntar (tdbTargets/tdbCanHit), però el mal de zona, el que roda o travessa i el continu
+  // sí que els arriba (abans no: tornava ací si l'arma no veia a fosques)
   if (e.hideT > 0) { if (!tick && Math.random() < 0.3) { const [hx, hy] = tdbS(...tdbPos(e)); tdbNumber(hx, hy - e.size - 10, "🐚", "#cfe4ff"); } return; } // (el Cranc ermità, dins de la closca: no rep mal)
   if (e.def.flicker && !tick) { // la Interferència: després d'un colp, mig segon que no se li pot pegar (parpelleja)
     if (e.flickT > 0) return;
@@ -214,7 +215,7 @@ function tdbAbyssCollapse(t, s, ab, x, y, sx, sy, lite = false) {
   const R = t.stats.range * (s.area || 1), Rs = tdbS(x + R, y)[0] - sx;
   tdbBurst(lite ? "abyssLite" : "abyss", sx, sy - 40, Rs, "#a98bff");
   tdbRestart(t.svg, "collapse");
-  for (const e of tdb.enemies) if (tdbVisible(e) && tdbDistTo(e, x, y) <= R) {
+  for (const e of tdb.enemies) if (tdbSeeable(e) && tdbDistTo(e, x, y) <= R) {
     e.stunT = Math.max(e.stunT, s.stun * ab); e.el?.classList.add("collapsed"); setTimeout(() => e.el?.classList.remove("collapsed"), 900);
     if (lite) tdbDamage(e, t.stats.dmg * 0.6, t); // (un poc de mal)
     else e.dist = Math.max(0, e.dist - 40); // (el remolí l'arrossega cap enrere)
@@ -284,7 +285,7 @@ function tdbFresa(t, s) {
   for (const z of tdb.zones.filter(z => z.t === t && z.type === "coral")) {
     const R = z.r * s.radius, [sx, sy] = tdbS(z.x, z.y);
     tdbBurst("spawn", sx, sy - 10, tdbS(z.x + R, z.y)[0] - sx, "#ffb0c8");
-    for (const e of tdb.enemies) if (tdbVisible(e) && tdbDistTo(e, z.x, z.y) <= R) tdbDamage(e, t.stats.dmg * s.mult * (z.grow || 1) * Math.min(1.5, ab), t, true);
+    for (const e of tdb.enemies) if (tdbSeeable(e) && tdbDistTo(e, z.x, z.y) <= R) tdbDamage(e, t.stats.dmg * s.mult * (z.grow || 1) * Math.min(1.5, ab), t, true);
     z.grow = Math.min(C.growMax, (z.grow || 1) + 1); z.el.style.setProperty("--g", z.grow);
   }
   tdbNumber(...tdbS(...tdbTPos(t)).map((v, i) => v - (i ? 120 : 0)), "🪸 fresa!", "#ffb0c8", true);

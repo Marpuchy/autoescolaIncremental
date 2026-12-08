@@ -527,3 +527,7 @@ pestanya del planeta on estàs.
 - **Marea alta = buits bloquejats (08/12)**: amb marea alta, els buits de davall de l'aigua (arena i terrassa baixa,
   `tdbSandShut`) no es poden tocar: ni posar, ni obrir el panell (millorar/vendre); si el tenies obert, es tanca en pujar.
   Les criatures que hi havia continuen (lentes, menys les immunes).
+- **Foscor: apuntar vs. pegar (08/12)**: a les de fosques no se les pot apuntar (`tdbTargets`, `tdbCanHit`: només les armes
+  que veuen a fosques), però el mal de zona, el que roda o travessa (l'espiral de l'Espiral àuria, onades, raigs, zones) i el
+  continu sí que els arriba: `tdbDamage` ja no les salta, i els bucles de zona filtren amb `tdbSeeable` (no `tdbVisible`).
+  Els efectes de tot el mapa (col·lapse, etc.) continuen sent només per a les visibles.

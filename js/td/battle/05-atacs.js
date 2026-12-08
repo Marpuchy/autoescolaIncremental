@@ -371,7 +371,7 @@ function tdbHit(p, e) {
     for (const o of tdb.enemies) if (o !== e && o.hp > 0 && tdbDistTo(o, ex, ey) <= d.taylor.radius) tdbDamage(o, dmg * (p.big ? d.taylor.crit / 2 : 0.5), p.t);
   }
   if (d.role === "learn") dmg *= 1 + Math.min(d.learn.max, d.learn.per * (p.t.learn?.[e.type] || 0)); // el Kraken ja coneix eixa classe
-  if (d.role === "kmeans") for (const o of tdb.enemies) if (o !== e && tdbVisible(o) && Math.hypot(...tdbPos(o).map((v, i) => v - tdbPos(e)[i])) <= d.kmeans.radius) tdbDamage(o, dmg * d.kmeans.splash, p.t);
+  if (d.role === "kmeans") for (const o of tdb.enemies) if (o !== e && tdbSeeable(o) && Math.hypot(...tdbPos(o).map((v, i) => v - tdbPos(e)[i])) <= d.kmeans.radius) tdbDamage(o, dmg * d.kmeans.splash, p.t);
   if (p.gcDump) { tdbBurst("gc", ...tdbS(...tdbPos(e)).map((v, i) => v - (i ? e.size * 0.45 : 0)), d.gc.radius, TD_GLOW.prg); for (const o of tdb.enemies) if (o !== e && o.hp > 0 && Math.hypot(...tdbPos(o).map((v, i) => v - tdbPos(e)[i])) <= d.gc.radius) { tdbDamage(o, dmg * 0.5, p.t); if (d.gc.stun && !o.def.boss) o.stunT = Math.max(o.stunT || 0, d.gc.stun); }
     if (d.gc.stun && !e.def.boss) e.stunT = Math.max(e.stunT || 0, d.gc.stun);
     if (d.gc.trash) { const T = d.gc.trash, mine = tdb.zones.filter(z => z.t === p.t && z.type === "brossa"); if (mine.length >= T.max) { mine[0].life = 0; mine[0].el.remove(); mine[0].front?.remove(); }
@@ -405,7 +405,7 @@ function tdbHit(p, e) {
     if (crit) { dmg *= K.critMult; big = true; tdbNumber(...tdbS(x, y - e.size - 30), "💥 crític!", "#ffd23f", true); }
     (tdb.later ||= []).push({ at: tdb.time + K.delay, fn: () => {
       const [sx, sy] = tdbS(x, y - e.size * 0.45); tdbBurst("cavit", sx, sy, R, crit ? "#ffd23f" : "#bff4ff");
-      for (const o of tdb.enemies) if (o.hp > 0 && tdbCanHit(o, t) && tdbDistTo(o, x, y) <= R) tdbDamage(o, k, t, crit);
+      for (const o of tdb.enemies) if (o.hp > 0 && tdbSeeable(o) && tdbDistTo(o, x, y) <= R) tdbDamage(o, k, t, crit);
     } });
   }
   if (d.role === "secchi") { // el disc de Secchi: on toca, una columna d'aigua clara (llum i més mal)
@@ -638,7 +638,7 @@ function tdbClock(t) {
   }
   }
   const mult = (double ? 2 : 1) * tdbAuraMult(t);
-  for (const e of tdb.enemies) if (tdbVisible(e) && tdbDistTo(e, x, y) <= R) tdbDamage(e, t.stats.dmg * mult, t, double);
+  for (const e of tdb.enemies) if (tdbSeeable(e) && tdbDistTo(e, x, y) <= R) tdbDamage(e, t.stats.dmg * mult, t, double);
 }
 // Canya de pescar: el fil va de la punta de la canya (.tip) a l'ham mentre vola i, quan enganxa, a la distracció
 // mentre l'arrossega. Quan acaba d'estirar (o cau), el fil desapareix.
@@ -702,7 +702,7 @@ function tdbWaves(dt) {
   for (const w of tdb.waves) {
     w.r += TD_WAVE_SPEED * dt;
     const ab = w.t.stats.ability;
-    for (const e of tdb.enemies) if (tdbVisible(e) && !w.hit.has(e.uid) && tdbDistTo(e, w.x, w.y) <= w.r) {
+    for (const e of tdb.enemies) if (tdbSeeable(e) && !w.hit.has(e.uid) && tdbDistTo(e, w.x, w.y) <= w.r) {
       w.hit.add(e.uid);
       const R = w.roar ? w.d.special : null; // el gran bramit: més mal, més empenta i més temps parades
       e.dist = Math.max(0, e.dist - w.d.bellow.push * ab * (R ? R.push : 1) * (e.def.boss ? 0.5 : 1));
@@ -761,7 +761,7 @@ function tdbDischarge(t, e, dmg) {
   const c = TD_DEFENDERS[t.id].charge, [x, y] = tdbPos(e), r = c.radius * t.stats.ability;
   const [sx, sy] = tdbS(x, y - e.size * 0.45);
   tdbFx("blast", sx, sy, TD_GLOW.maq, r);
-  for (const o of tdb.enemies) if (tdbVisible(o) && tdbDistTo(o, x, y) <= r) {
+  for (const o of tdb.enemies) if (tdbSeeable(o) && tdbDistTo(o, x, y) <= r) {
     if (o !== e) tdbBolt([sx, sy], tdbS(...tdbPos(o)).map((v, i) => v - (i ? o.size * 0.45 : 0)), TD_GLOW.maq);
     o.stunT = Math.max(o.stunT, c.stun * t.stats.ability);
     tdbDamage(o, dmg, t, true);
@@ -847,7 +847,7 @@ function tdbRingPulse(t, storm = false) { // (storm: la tempesta, des de TD_SPEC
   if (t.svg) { t.svg.classList.toggle("pol-n", !k); tdbRestart(t.svg, "zap"); }
   let n = 0;
   for (const e of tdb.enemies) {
-    if (e.hp <= 0 || !tdbCanHit(e, t) || tdbDistTo(e, x, y) > R) continue;
+    if (e.hp <= 0 || !tdbSeeable(e) || tdbDistTo(e, x, y) > R) continue;
     if (n++ < 6) tdbBolt([sx, sy], tdbS(...tdbPos(e)).map((v, i) => v - (i ? e.size * 0.45 : 0)), col);
     tdbDamage(e, dmg, t, big);
     if (big && !e.def.boss) e.stunT = Math.max(e.stunT || 0, S.stun);

@@ -190,7 +190,7 @@ function tdbFronts(dt) {
       const em = el("ellipse", { class: "tdb-ember", cx: sx.toFixed(1), cy: sy.toFixed(1), rx: 16, ry: 30, fill: TD_DEFENDERS[f.t.id]?.phase >= 3 ? "#7a4bff" : "#ff5a1a", transform: `rotate(${(Math.atan2(sy - by, sx - bx) * 180 / Math.PI).toFixed(1)} ${sx.toFixed(1)} ${sy.toFixed(1)})` }, $("tdb-lines"));
       setTimeout(() => em.remove(), 1400);
     }
-    if (f.roll) { for (const e of tdb.enemies) if (e.hp > 0 && !f.hit.has(e) && tdbVisible(e) && tdbDistTo(e, x, y) < (f.roll.r || (f.roll.mark ? 95 : 60))) { // (la bola de l'Ós d'aigua; l'ombra de la manta, més ampla)
+    if (f.roll) { for (const e of tdb.enemies) if (e.hp > 0 && !f.hit.has(e) && tdbSeeable(e) && tdbDistTo(e, x, y) < (f.roll.r || (f.roll.mark ? 95 : 60))) { // (la bola de l'Ós d'aigua; l'ombra de la manta, més ampla)
       f.hit.add(e); e.dist = Math.max(0, e.dist - f.roll.push); if (!e.def.boss || !f.roll.integral) e.stunT = Math.max(e.stunT, f.roll.stun);
       let m = f.roll.mult;
       if (f.roll.integral) { const I = f.roll.integral, A = e.ints?.[f.t.slot] || 0; if (e.ints) e.ints[f.t.slot] = 0; const k = 1 + Math.min(A * I.k, I.max - 1); m *= k;
@@ -215,7 +215,7 @@ function tdbZones(dt) {
     { const G = z.type === "kelpnet" && TD_DEFENDERS[z.t.id]?.kelpGrow; // el Bosc submarí: la xarxa creix mentre dura i torna a enredar
       if (G) { z.age = (z.age || 0) + dt; z.grow = 1 + Math.min(G.max - 1, z.age / G.full * (G.max - 1)); z.el.style.setProperty("--kg", z.grow.toFixed(2)); z.front?.style.setProperty("--kg", z.grow.toFixed(2));
         if ((z.rehit = (z.rehit ?? G.every) - dt) <= 0) { z.rehit = G.every; z.hit.clear(); } } }
-    for (const e of tdb.enemies) if (tdbVisible(e) && tdbDistTo(e, z.x, z.y) <= z.r) {
+    for (const e of tdb.enemies) if (tdbSeeable(e) && tdbDistTo(e, z.x, z.y) <= z.r) {
       tdbSlow(e, z.slow, 0.25);
       if (z.type === "posidonia") tdbDamage(e, z.t.stats.dmg * (TD_DEFENDERS[z.t.id].seedbed || TD_DEFENDERS[z.t.id].meadow).dps * dt, z.t, false, dt); // la mata fueteja
       if (z.type === "reserve") { const R = TD_DEFENDERS[z.t.id].reserve; e.vuln = Math.max(e.vuln, R.weak); e.vulnT = Math.max(e.vulnT, 0.3); }
@@ -308,7 +308,7 @@ function tdbBridges() {
     if (!b) continue;
     const B = TD_DEFENDERS[t.id].bridge;
     for (const e of tdb.enemies) {
-      if (!tdbVisible(e) || tdbLineDist({ ...b, len: b.len }, ...tdbPos(e)) > b.half) continue;
+      if (!tdbSeeable(e) || tdbLineDist({ ...b, len: b.len }, ...tdbPos(e)) > b.half) continue;
       if ((e.taxed ||= new Set()).has(t.uid)) continue;
       e.taxed.add(t.uid);
       tdbDamage(e, e.hp * tdBridgeTax(t.stats.dmg) * (e.def.boss || e.def.giant ? B.big : 1), t);
@@ -535,7 +535,7 @@ function tdbCavitation(t, s, target) {
   for (let i = 1; i <= n; i++) (tdb.later ||= []).push({ at: tdb.time + i * 0.06, fn: () => {
     const x = tx + Math.cos(a) * len * i / n, y = ty + Math.sin(a) * len * i / n, [sx, sy] = tdbS(x, y);
     tdbBurst("cavit", sx, sy, s.width, "#bff4ff"); tdbFlashAt(x, y, 80, 0.3);
-    for (const e of tdb.enemies) if (e.hp > 0 && !hit.has(e) && tdbCanHit(e, t) && tdbDistTo(e, x, y) <= s.width) {
+    for (const e of tdb.enemies) if (e.hp > 0 && !hit.has(e) && tdbSeeable(e) && tdbDistTo(e, x, y) <= s.width) {
       hit.add(e); tdbDamage(e, t.stats.dmg * s.mult, t, true); e.stunT = Math.max(e.stunT, s.stun * ab); }
   } });
   const [hx, hy] = tdbS(tx, ty); tdbNumber(hx, hy - 110, "💥 cavitació!", "#bff4ff", true);

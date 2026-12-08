@@ -52,7 +52,7 @@ const TD_SPECIAL_FX = {
   raigroig: (t, s, target, ab, tx, ty) => { { // el Peix drac negre: el raig roig llarg travessa totes les de la línia (fins a l'abast)
     if (!target) return;
     const [x0, y0] = tdbThrowFrom(t, "c", ".lure"), [ex, ey] = tdbPos(target), L = Math.hypot(ex - x0, ey - y0) || 1, ux = (ex - x0) / L, uy = (ey - y0) / L, R = t.stats.range * 1.15;
-    for (const e of tdb.enemies) { if (e.hp <= 0 || !tdbCanHit(e, t)) continue; const [px, py] = tdbPos(e), along = (px - x0) * ux + (py - y0) * uy;
+    for (const e of tdb.enemies) { if (e.hp <= 0 || !tdbSeeable(e)) continue; const [px, py] = tdbPos(e), along = (px - x0) * ux + (py - y0) * uy;
       if (along > 0 && along < R && Math.abs((px - x0) * uy - (py - y0) * ux) <= s.width + e.size * 0.3) tdbDamage(e, t.stats.dmg * s.mult * tdbAuraMult(t), t, true); }
     const [sx, sy] = tdbS(x0, y0), [fx, fy] = tdbS(x0 + ux * R, y0 + uy * R); tdbRedBeam(sx, sy, fx, fy, true);
     tdbNumber(...tdbS(ex, ey - target.size - 30), "⚪ raig de llum!", "#ffffff", true); return; } },
@@ -79,12 +79,12 @@ const TD_SPECIAL_FX = {
     if (s.roll) { tdbTunRoll(t, s, x, y); return; } // (l'Ós d'aigua: criptobiosi)
     if (ph === 3) { // (potenciada: lila, només l'abast, i un poc de mal)
       const [sx, sy] = tdbS(x, y - 30); tdbBurst("abyssLite", sx, sy, tdbS(x + s.radius, y)[0] - tdbS(x, y)[0], "#a98bff");
-      for (const e of tdb.enemies) if (tdbVisible(e) && tdbDistTo(e, x, y) <= s.radius) { e.dist = Math.max(0, e.dist - s.push); e.stunT = Math.max(e.stunT, s.stun); tdbDamage(e, t.stats.dmg * 0.6, t); }
+      for (const e of tdb.enemies) if (tdbSeeable(e) && tdbDistTo(e, x, y) <= s.radius) { e.dist = Math.max(0, e.dist - s.push); e.stunT = Math.max(e.stunT, s.stun); tdbDamage(e, t.stats.dmg * 0.6, t); }
       tdbNumber(...tdbS(x, y - 90), "🐻 grrr!", "#a98bff", true);
       return;
     }
     tdbFx("ring", ...tdbS(x, y - 30), "#e8a64a", s.radius);
-    for (const e of tdb.enemies) if (tdbVisible(e) && tdbDistTo(e, x, y) <= s.radius) { e.dist = Math.max(0, e.dist - s.push); e.stunT = Math.max(e.stunT, s.stun); }
+    for (const e of tdb.enemies) if (tdbSeeable(e) && tdbDistTo(e, x, y) <= s.radius) { e.dist = Math.max(0, e.dist - s.push); e.stunT = Math.max(e.stunT, s.stun); }
     tdbNumber(...tdbS(x, y - 90), "🐻 grrr!", "#e8a64a", true);
     return;
   } },
@@ -112,7 +112,7 @@ const TD_SPECIAL_FX = {
     for (const [[sx, sy], r] of spots) {
       if (s.abyss) tdbBurst("lumring", ...tdbS(sx, sy - 30), tdbS(sx + Math.min(r, 260), sy)[0] - tdbS(sx, sy)[0], "#5ff0ff");
       else tdbFx("ring", ...tdbS(sx, sy - 30), ph != null ? "#a98bff" : TD_GLOW.cns, Math.min(r, 260));
-      for (const e of tdb.enemies) if (!hit.has(e) && tdbVisible(e) && tdbDistTo(e, sx, sy) <= r) {
+      for (const e of tdb.enemies) if (!hit.has(e) && tdbSeeable(e) && tdbDistTo(e, sx, sy) <= r) {
         hit.add(e); tdbDamage(e, t.stats.dmg * s.mult, t, true); tdbSlow(e, s.slow, s.dur * Math.min(1.5, ab));
         if (s.abyss) { const [ex, ey] = tdbS(...tdbPos(e)); tdbBurst("lum", ex, ey - e.size * 0.45, 34, "#5ff0ff"); e.el?.classList.add("collapsed"); setTimeout(() => e.el?.classList.remove("collapsed"), 900); }
       }
@@ -125,20 +125,20 @@ const TD_SPECIAL_FX = {
     if (ph >= 3) { // (a l'Abisme: lila i un poc de mal; la 4, marea inversa: onades i més mal)
       const [sx, sy] = tdbS(x, y - 30), rs = tdbS(x + t.stats.range, y)[0] - tdbS(x, y)[0];
       tdbBurst(s.abyss ? "tide" : "abyssLite", sx, sy, rs, s.abyss ? "#5ff0ff" : "#a98bff");
-      for (const e of tdb.enemies) if (tdbVisible(e) && tdbDistTo(e, x, y) <= t.stats.range) {
+      for (const e of tdb.enemies) if (tdbSeeable(e) && tdbDistTo(e, x, y) <= t.stats.range) {
         e.revT = s.dur * Math.min(1.5, ab); tdbRestart(e.el, "warped");
         tdbDamage(e, t.stats.dmg * (s.abyss ? 1.4 : 0.6), t);
       }
       tdbNumber(...tdbS(x, y - 120), s.abyss ? "🌊 A⁻¹" : "A⁻¹", s.abyss ? "#5ff0ff" : "#a98bff", true);
       return;
     }
-    for (const e of tdb.enemies) if (tdbVisible(e) && tdbDistTo(e, x, y) <= t.stats.range) { e.revT = s.dur * Math.min(1.5, ab); tdbRestart(e.el, "warped"); }
+    for (const e of tdb.enemies) if (tdbSeeable(e) && tdbDistTo(e, x, y) <= t.stats.range) { e.revT = s.dur * Math.min(1.5, ab); tdbRestart(e.el, "warped"); }
     tdbNumber(...tdbS(x, y - 120), "A⁻¹", TD_GLOW.alg, true);
     return;
   } },
   fauna: (t, s, target, ab, tx, ty) => { { // els animals creuen el pont: les de davall (o, l'eco, les del voltant de l'objectiu) es queden parades
     const b = t.bridge, [x, y] = b ? [b.x, b.y] : tdbPos(target), r = b ? b.half * 1.6 : 120;
-    for (const e of tdb.enemies) if (tdbVisible(e) && (b ? tdbLineDist(b, ...tdbPos(e)) <= r : tdbDistTo(e, x, y) <= r)) e.stunT = Math.max(e.stunT, s.stun * Math.min(1.5, ab));
+    for (const e of tdb.enemies) if (tdbSeeable(e) && (b ? tdbLineDist(b, ...tdbPos(e)) <= r : tdbDistTo(e, x, y) <= r)) e.stunT = Math.max(e.stunT, s.stun * Math.min(1.5, ab));
     const deer = b?.el?.querySelector(".tdb-bridge-deer");
     if (deer) { tdbRestart(deer, "run"); }
     tdbNumber(...tdbS(x, y - 90), "🦌 pas de fauna", TD_GLOW.cns, true);
@@ -205,7 +205,7 @@ const TD_SPECIAL_FX = {
       + `<circle r="26" fill="#fff" class="tdb-collapse-core"/>`;
     setTimeout(() => g.remove(), 900);
     tdbRestart(t.svg, "collapse");
-    for (const e of tdb.enemies) if (tdbVisible(e) && tdbDistTo(e, x, y) <= t.stats.range * (s.area || 1)) { // (el col·lapse arriba més lluny que el tir)
+    for (const e of tdb.enemies) if (tdbSeeable(e) && tdbDistTo(e, x, y) <= t.stats.range * (s.area || 1)) { // (el col·lapse arriba més lluny que el tir)
       e.stunT = Math.max(e.stunT, s.stun * ab); e.el?.classList.add("collapsed"); setTimeout(() => e.el?.classList.remove("collapsed"), 700);
       tdbBolt([sx, sy - 50], tdbS(...tdbPos(e)).map((v, i) => v - (i ? e.size * 0.45 : 0)), TD_DEFENDERS[t.id].phase != null ? "#9a8cff" : "#ff3b4e");
     }
@@ -230,7 +230,7 @@ const TD_SPECIAL_FX = {
   align: (t, s, target, ab, tx, ty) => { {
     const R = t.stats.range * (s.area || 1); // la paràlisi arriba molt més lluny que el seu tir
     tdbFx("ring", ...tdbS(tx, ty), TD_GLOW.myth, R);
-    for (const e of tdb.enemies) if (tdbVisible(e) && tdbDistTo(e, tx, ty) <= R) {
+    for (const e of tdb.enemies) if (tdbSeeable(e) && tdbDistTo(e, tx, ty) <= R) {
       e.stunT = Math.max(e.stunT, s.dur * ab); e.vuln = Math.max(e.vuln, s.vuln); e.vulnT = s.vulnDur * ab;
     }
     tdbNumber(...tdbS(tx, ty - 120), "λ · diagonalitzat", TD_GLOW.myth, true);

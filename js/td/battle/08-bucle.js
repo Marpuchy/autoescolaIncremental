@@ -211,7 +211,7 @@ function tdbUpdate(dt) {
     const speed = speed0 * (p.d.projSpeed || 1); // la sàmara baixa a poc a poc, girant
     if (p.dir) { // llança que travessa
       p.x += p.dir[0] * speed * dt; p.y += p.dir[1] * speed * dt; p.traveled += speed * dt;
-      for (const e of tdb.enemies) if (tdbCanHit(e, p.t) && !p.hit.has(e.uid) && tdbDistTo(e, p.x, p.y) < 40) { p.hit.add(e.uid); tdbHit(p, e); }
+      for (const e of tdb.enemies) if (tdbSeeable(e) && !p.hit.has(e.uid) && tdbDistTo(e, p.x, p.y) < 40) { p.hit.add(e.uid); tdbHit(p, e); }
       if (p.traveled > p.t.stats.range * (p.sp === "scale" ? 2 : 1.3)) p.done = true;
       continue;
     }
