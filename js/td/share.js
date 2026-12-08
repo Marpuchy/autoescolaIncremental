@@ -12,6 +12,7 @@
 let tdShareOther = null;   // l'última partida d'estudi de l'altre llegida del núvol: { data, at }
 let tdShareTab = "";       // pestanya del correu: "loans" (préstecs) o "mail" (missatges); buida: la que tinga coses noves
 let tdSharePick = "";      // llista oberta per a triar: "ask" (demanar-ne una) o "give" (prestar-ne una)
+let tdSharePlanet = "";    // de quin planeta es mostren les criatures per a triar (buit: el de la sala on estàs)
 
 // Només entre Marc i Alba, cadascú a la seua sala (el perfil comú de proves ja té les dues carreres)
 const tdShareWho = () => (typeof cloudWho === "function" ? cloudWho() : null);
@@ -28,7 +29,7 @@ const tdShareKey = who => `estudi-proves-correu-${who}`;
 function tdShareLocal(who) { try { const d = JSON.parse(localStorage.getItem(tdShareKey(who))); return d && typeof d === "object" ? d : null; } catch { return null; } }
 function tdShareStore() {
   if (!tdShareTest() || !tdShareOn()) return;
-  const owned = Object.fromEntries(Object.entries(td.owned).filter(([id]) => tdModeOf(id) === tdLoanRoom()));
+  const owned = Object.fromEntries(Object.entries(td.owned).filter(([id]) => tdBase(tdModeOf(id)) === tdLoanRoom()));
   const abyss6 = tdClearedIn(tdLoanRoom() === "forestal" ? "abf" : "abi", 6); // (per al Cor de l'Abisme)
   try { localStorage.setItem(tdShareKey(tdShareWho()), JSON.stringify({ share: td.share, loan: td.loan, loan2: td.loan2, owned, abyss6 })); } catch {}
 }
@@ -56,12 +57,12 @@ const tdShareOut = () => (Array.isArray(tdShareOther?.data?.share?.out) ? tdShar
 const tdShareDoneByOther = n => Array.isArray(tdShareOther?.data?.share?.done) && tdShareOther.data.share.done.includes(n);
 function tdShareOtherCreature(id) {
   const o = tdShareOther?.data?.owned?.[id];
-  if (!o || typeof o !== "object" || !TD_DEFENDERS[id] || tdModeOf(id) !== tdShareOtherRoom()) return null;
+  if (!o || typeof o !== "object" || !TD_DEFENDERS[id] || tdBase(tdModeOf(id)) !== tdShareOtherRoom()) return null;
   const stars = Math.max(1, Math.min(Math.floor(Number(o.stars) || 1), tdStarsByCopies(Number(o.copies) || 0, id) || 1));
   return { level: Math.max(1, Math.min(TD_LEVEL_PER_STAR * stars, Math.floor(Number(o.level) || 1))), stars };
 }
 const tdShareOtherList = () => Object.keys(tdShareOther?.data?.owned || {}).filter(id => tdShareOtherCreature(id));
-const tdShareMine = () => Object.keys(td.owned).filter(id => tdModeOf(id) === tdLoanRoom());
+const tdShareMine = () => Object.keys(td.owned).filter(id => tdBase(tdModeOf(id)) === tdLoanRoom());
 
 // Amb la partida de l'altre llegida: la prestada s'actualitza (nivell i estrelles de l'amo) i, si m'ha deixat la que li
 // havia demanat, se'm posa sola al buit. Torna si ha canviat alguna cosa.
@@ -113,12 +114,13 @@ function tdShareAction(btn) {
   const done = () => { td.share.done = [...td.share.done, n].slice(-80); tdSave(); };
   switch (btn.dataset.share) {
     case "pick": tdSharePick = tdSharePick === btn.dataset.pick ? "" : btn.dataset.pick; break;
+    case "planet": tdSharePlanet = btn.dataset.planet; break;
     case "ask":
       if (!tdShareOtherCreature(def) || tdSharePending().some(x => x.k === "ask" && x.def === def)) break;
       tdShareSend({ k: "ask", def }); tdSharePick = "";
       toast(`📨 Has demanat ${TD_DEFENDERS[def].name} a ${tdShareOtherName()}`, "good"); break;
     case "give":
-      if (!td.owned[def] || tdModeOf(def) !== tdLoanRoom()) break;
+      if (!td.owned[def] || tdBase(tdModeOf(def)) !== tdLoanRoom()) break;
       tdShareSend({ k: "give", def }); tdSharePick = "";
       toast(`🎁 Li has enviat ${TD_DEFENDERS[def].name} a ${tdShareOtherName()}: ara l'ha d'acceptar`, "good"); break;
     case "cancel": td.share.out = td.share.out.filter(x => x.n !== n); tdSave(); break;
@@ -161,9 +163,13 @@ function tdShareHtml() {
     const ask = td.share.out.find(x => x.n === m.re);
     return `<li><span class="td-share-note">😕 ${other} no et pot deixar ${ask ? D[ask.def].name : "la criatura"}.</span><span class="td-share-btns">${btn("ok", m.n, "D'acord", "secondary")}</span></li>`;
   };
-  const list = tdSharePick === "ask" ? tdShareOtherList().filter(id => !tdLoanOf(id) && !pend.some(x => x.k === "ask" && x.def === id))
+  // es poden demanar i deixar criatures de qualsevol planeta; es trien per pestanyes (la prestada només val al seu planeta)
+  const pl = tdSharePlanet || tdPlanetOfMode(tdRoom), onPl = id => tdPlanetOfMode(tdModeOf(id)) === pl;
+  const PLS = [["terra", "🌍 La Terra"], ["abisme", "🌊 L'Abisme"]];
+  const tabs = `<div class="td-share-planets" role="tablist">${PLS.map(([k, n]) => `<button class="small ${k === pl ? "" : "secondary"}" role="tab" aria-selected="${k === pl}" data-share="planet" data-planet="${k}">${n}</button>`).join("")}</div>`;
+  const list = tdSharePick === "ask" ? tdShareOtherList().filter(onPl).filter(id => !tdLoanOf(id) && !pend.some(x => x.k === "ask" && x.def === id))
     .map(id => { const c = tdShareOtherCreature(id); return `<button class="td-share-pick" data-share="ask" data-def="${id}">${tdShareCard(id, c.level, c.stars)}</button>`; })
-    : tdSharePick === "give" ? tdShareMine().map(id => `<button class="td-share-pick" data-share="give" data-def="${id}">${tdShareCard(id, td.owned[id].level, tdStars(id))}</button>`) : [];
+    : tdSharePick === "give" ? tdShareMine().filter(onPl).map(id => `<button class="td-share-pick" data-share="give" data-def="${id}">${tdShareCard(id, td.owned[id].level, tdStars(id))}</button>`) : [];
   return `<div class="td-share">
     <div class="td-share-slots">${tdShareSlotHtml(td.loan, 1)}${tdShareSlotHtml(td.loan2, 2)}</div>
     ${tdShareOther.ok ? "" : `<p class="muted">⚠️ Sense connexió: no es pot veure el que t'ha enviat ${other}.</p>`}
@@ -171,7 +177,7 @@ function tdShareHtml() {
     <div class="td-share-acts">
       <button class="${tdSharePick === "ask" ? "" : "secondary"}" data-share="pick" data-pick="ask" aria-pressed="${tdSharePick === "ask"}">📨 Demanar-li'n una</button>
       <button class="${tdSharePick === "give" ? "" : "secondary"}" data-share="pick" data-pick="give" aria-pressed="${tdSharePick === "give"}">🎁 Deixar-li'n una</button></div>
-    ${tdSharePick ? `<div class="td-share-picks">${list.join("") || `<p class="muted">${tdSharePick === "ask" ? `${other} encara no té criatures que li pugues demanar.` : "No tens criatures."}</p>`}</div>` : ""}
+    ${tdSharePick ? `${tabs}<div class="td-share-picks">${list.join("") || `<p class="muted">${tdSharePick === "ask" ? `${other} encara no té criatures d'este planeta que li pugues demanar.` : "No tens criatures d'este planeta."}</p>`}</div>` : ""}
     ${pend.length ? `<ul class="td-share-list sent">${pend.map(m => `<li><span class="td-share-note">${m.k === "ask" ? "📨 Has demanat" : "🎁 Li deixes"} <strong>${D[m.def].name}</strong> · esperant ${other}</span>
       <span class="td-share-btns">${btn("cancel", m.n, "Desfer", "secondary")}</span></li>`).join("")}</ul>` : ""}
   </div>`;

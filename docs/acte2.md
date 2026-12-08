@@ -675,3 +675,13 @@ Decisions de l'usuari:
 
 Pendent: ids i raresa de cada criatura, els mons de la Metròpoli (ids nous, p. ex. 401-406 i 501-506), la Matrícula que
 s'hi endú i les sales dibuixades.
+
+## Revisió de l'Abisme (08/12)
+
+- **Balanç de les Matrícules** (DPS a nivell 1, sola, `bal.py`): Reserva de la fosa 14 → 22 de mal (41 → 64 DPS);
+  Hidra 12 → 15,5 de mal i `darkBonus` 1,4 → 1,08 (fora de la foscor 56 → 72; a fosques igual que abans); Cranc reial
+  150 → 111 (128 → 95); Bosc submarí 8,2 → 11,2 (44 → 60). A la foscor la majoria baixa molt: és a posta (cal dur
+  criatures de llum o de zona).
+- **Correu, préstecs:** es poden demanar i deixar criatures de qualsevol planeta (abans només les de la Terra). En obrir
+  «Demanar-li'n una» o «Deixar-li'n una» hi ha pestanyes per planeta (`tdSharePlanet`); la prestada només val al seu
+  planeta, com sempre.

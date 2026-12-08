@@ -66,6 +66,7 @@
 .td-share-note { font-size: 0.9rem; }
 .td-share-btns { display: flex; gap: 6px; }
 .td-share-acts { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+.td-share-planets { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; }
 .td-share-picks { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 6px; max-height: 38vh; overflow-y: auto; padding: 2px; }
 .td-share-pick { background: #161b28; border: 1px solid #39415a; border-radius: 10px; padding: 6px 8px; color: inherit; font: inherit; cursor: pointer; }
 .td-share-pick:hover, .td-share-pick:focus-visible { border-color: #8b7bff; }
