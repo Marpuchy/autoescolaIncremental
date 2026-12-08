@@ -70,6 +70,7 @@ function tdbBuyUp5() {
   toast("◆ Ara les criatures d'aquest món es poden potenciar fins a ◆◆◆◆◆", "good"); tdbHud();
 }
 function tdbUpgrade(t) {
+  if (tdbSandShut(t.slot)) return; // (davall de l'aigua: espera la marea baixa)
   const cost = tdbUpCost(t);
   if (cost == null || tdb.mana < cost) return;
   tdb.mana -= cost;

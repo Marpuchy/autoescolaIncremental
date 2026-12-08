@@ -818,6 +818,7 @@ function tdbClickMap(ev) {
   const slotEl = ev.target.closest("[data-slot]");
   if (!slotEl) { tdbCloseBottom(); return; }
   const slot = Number(slotEl.dataset.slot), t = tdb.towers[slot];
+  if (tdbSandShut(slot)) { tdbCloseBottom(); const [sx, sy] = tdbS(...tdb.world.slots[slot]); tdbNumber(sx, sy - 40, "🌊 Sota l'aigua: espera la marea baixa", "#9fe4ff", true); return; }
   if (t) {
     tdbCloseBottom();
     tdb.selectedTower = t;
@@ -905,7 +906,7 @@ function initTdBattle() {
     if (!b || !tdb.selectedTower) return;
     if (b.dataset.tp === "up") tdbUpgrade(tdb.selectedTower);
     if (b.dataset.tp === "up5") tdbBuyUp5();
-    if (b.dataset.tp === "sell") tdbSell(tdb.selectedTower);
+    if (b.dataset.tp === "sell" && !tdbSandShut(tdb.selectedTower.slot)) tdbSell(tdb.selectedTower);
     if (b.dataset.tp === "close" || b.dataset.tp === "sell") tdbCloseBottom();
     else if (tdb.selectedTower) tdbShowRange(tdb.selectedTower);
   });

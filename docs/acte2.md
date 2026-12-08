@@ -496,7 +496,7 @@ pestanya del planeta on estàs.
 - **Marea** (`world.tide`, `02-foscor.js`): cada 3 onades canvia (`tdbTideTick`). Alta: els buits baixos (`tide.low`, i qualsevol buit per davall de `waterY`, com els de l'ampliació: `tdbTideLow`) queden
   sota l'aigua i les criatures hi van a `tide.slow` (×0,55, `tdbTideMult` al cd del bucle) — no afecta les d'element aigua,
   ni a Informàtica (abi) les de buit, ni si dus la Closca de tortuga (`tdArtBonus("tide")`). Baixa: ixen 2 buits d'arena
-  (`tide.sand`) que només es poden usar llavors (`tdbSandShut`: no deixa posar; amb marea alta queden tancats).
+  (`tide.sand`) que només es poden usar llavors (amb alta, tots els de davall de l'aigua queden bloquejats) (`tdbSandShut`: no deixa posar; amb marea alta queden tancats).
 - **Distraccions noves**: Cranc ermità (`ermita`, `hermit`: s'amaga a la closca, immune i més lent), Taca de quitrà
   (`quitra`, `stain`: taca les criatures del voltant, cadència ×0,55 3 s). Caps: Gran ermità (`ermitagran`), Mareògraf
   (`mareograf`, `tideFlip`: inverteix la marea), Vessament (`vessament`, `slick`: deixa taques d'oli que acceleren),
@@ -524,3 +524,6 @@ pestanya del planeta on estàs.
 - **Espiral àuria (08/12)**: `immune: true` (cap distracció li posa efectes: son, xarxa, taca, xifrat, lag ni la marea;
   `tdbFree` filtra les criatures a les que es poden posar) i `ramp: { per: 0.1, max: 10 }`: cada cambra a la mateixa
   distracció +10 % de mal (fins a ×2; `e.ramp[uid]`, a `tdbHit`).
+- **Marea alta = buits bloquejats (08/12)**: amb marea alta, els buits de davall de l'aigua (arena i terrassa baixa,
+  `tdbSandShut`) no es poden tocar: ni posar, ni obrir el panell (millorar/vendre); si el tenies obert, es tanca en pujar.
+  Les criatures que hi havia continuen (lentes, menys les immunes).

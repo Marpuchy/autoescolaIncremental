@@ -232,7 +232,9 @@ const tdbFree = t => !TD_DEFENDERS[t.id].immune && !(t.protectUntil > tdb.time);
 // un buit queda davall de l'aigua amb marea alta si està a la llista o (els de l'ampliació de l'onada 50 i qualsevol altre)
 // si està per davall del nivell de l'aigua
 function tdbTideLow(i) { const T = tdbTideOf(), s = tdb.world.slots[i]; return !!T && !T.sand.includes(i) && (T.low.includes(i) || !!s && s[1] > T.waterY); }
-const tdbSandShut = slot => { const T = tdbTideOf(); return !!T && !!tdb.tideHigh && T.sand.includes(slot); };
+// (08/12) amb marea alta, els buits de davall de l'aigua (arena i terrassa baixa) no es poden tocar: ni posar, ni millorar,
+// ni vendre; les criatures que hi havia hi continuen (lentes)
+const tdbSandShut = slot => { const T = tdbTideOf(); return !!T && !!tdb.tideHigh && (T.sand.includes(slot) || tdbTideLow(slot)); };
 function tdbTideTick(dt) {
   if (tdb.slicks?.length) { const n = tdb.slicks.length; tdb.slicks = tdb.slicks.filter(s => s.until > tdb.time); if (tdb.slicks.length !== n) tdbSlicksDraw(); }
   const T = tdbTideOf(); if (!T) return;
@@ -240,6 +242,7 @@ function tdbTideTick(dt) {
   if ((tdb.tideShowT = (tdb.tideShowT || 0) - dt) <= 0) { tdb.tideShowT = 0.5; tdbTideShow(); } // (les que s'hi posen després)
   if (high === tdb.tideHigh) return;
   const first = tdb.tideHigh == null; tdb.tideHigh = high; tdbTideShow();
+  if (high && (tdb.selectedTower && tdbSandShut(tdb.selectedTower.slot) || tdb.pickSlot != null && tdbSandShut(tdb.pickSlot))) tdbCloseBottom(); // (si tenies obert un buit que ara cobrix l'aigua)
   if (!first) { const vb = $("tdb-svg").viewBox.baseVal; tdbNumber(vb.x + vb.width / 2, vb.y + vb.height * 0.3, high ? "🌊 Puja la marea!" : "🏖️ Baixa la marea!", high ? "#7fd4ff" : "#f2d38a", true); }
 }
 // l'aigua (un rectangle amb la superfície ondulada, damunt del fons i davall de les criatures) i les marques dels buits
