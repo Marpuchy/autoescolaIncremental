@@ -446,18 +446,18 @@ Object.assign(TD_ART, {
   // la polaritat que toca (.pol-n: la −). No llança res: el pols ix de l'anell (tdbRingPulse).
   anell: (() => { const f = v => v.toFixed(1), N = 9, R0 = 40, cx = 60, cy = 58;
     // l'ona de l'anguila: la fase corre (l'anell ondula, no només gira) amb un <animate> del traç entre 8 fases
-    const wave = ph => Array.from({ length: 121 }, (_, i) => { const a = i / 120 * Math.PI * 2, r = R0 + Math.sin(a * N + ph) * (5 + Math.sin(a * 2 + ph) * 1.5); return `${i ? "L" : "M"}${f(cx + Math.cos(a) * r)} ${f(cy + Math.sin(a) * r * 0.86)}`; }).join(" ") + " Z";
+    const wave = ph => Array.from({ length: 121 }, (_, i) => { const a = i / 120 * Math.PI * 2, r = R0 + Math.sin(a * N + ph) * (5 + Math.sin(a * 2 + ph) * 1.5); return `${i ? "L" : "M"}${f(cx + Math.cos(a) * r)} ${f(cy + Math.sin(a) * r)}`; }).join(" ") + " Z";
     const ph = Array.from({ length: 9 }, (_, k) => wave(k / 8 * Math.PI * 2)), anim = dur => `<animate attributeName="d" values="${ph.join(";")}" dur="${dur}s" repeatCount="indefinite"/>`;
     const ring = tube(ph[0], GQ, 4.6).replace(/<path ([^>]*)\/>/g, (m, at) => `<path ${at}>${anim(1.8)}</path>`);
     // els rajos del voltant: llampets en zig-zag que canvien de forma (també amb <animate>) i espurnegen
     const bolt = (x, y, a, k) => { const zz = s => Array.from({ length: 5 }, (_, i) => { const t = i / 4, w = i % 4 ? (i % 2 ? 4 : -4) * s : 0; return `${i ? "L" : "M"}${f(x + Math.cos(a) * 14 * t - Math.sin(a) * w)} ${f(y + Math.sin(a) * 14 * t + Math.cos(a) * w)}`; }).join(" ");
       return `<path class="bolt" style="animation-delay:-${(k * 0.17).toFixed(2)}s" d="${zz(1)}" stroke="#ffe27a" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><animate attributeName="d" values="${zz(1)};${zz(-0.6)};${zz(0.4)};${zz(-1)};${zz(1)}" dur="${(0.5 + k * 0.07).toFixed(2)}s" repeatCount="indefinite"/></path>`; };
-    const bolts = [0, 1, 2, 3, 4, 5].map(k => { const a = k / 6 * Math.PI * 2 + 0.3; return bolt(cx + Math.cos(a) * 48, cy + Math.sin(a) * 41, a, k); }).join("");
-    const pole = (a, cls, col, plus) => { const x = cx + Math.cos(a) * R0, y = cy + Math.sin(a) * R0 * 0.86;
+    const bolts = [0, 1, 2, 3, 4, 5].map(k => { const a = k / 6 * Math.PI * 2 + 0.3; return bolt(cx + Math.cos(a) * 48, cy + Math.sin(a) * 48, a, k); }).join("");
+    const pole = (a, cls, col, plus) => { const x = cx + Math.cos(a) * R0, y = cy + Math.sin(a) * R0;
       return `<g class="${cls}"><circle cx="${f(x)}" cy="${f(y)}" r="13" fill="${col}" opacity="0.18" class="halo"/><circle cx="${f(x)}" cy="${f(y)}" r="8.5" fill="#0a1a2a" stroke="${col}" stroke-width="2.4"/>
         <path d="M${f(x - 4.5)} ${f(y)} H${f(x + 4.5)}${plus ? ` M${f(x)} ${f(y - 4.5)} V${f(y + 4.5)}` : ""}" stroke="${col}" stroke-width="2.4" stroke-linecap="round"/></g>`; };
     return {
-      svg: `${runeBase(GMH)}<g class="b"><ellipse cx="60" cy="58" rx="54" ry="48" fill="${GQ}" opacity="0.05"/>
+      svg: `${runeBase(GMH)}<g class="b"><circle cx="60" cy="58" r="52" fill="${GQ}" opacity="0.05"/>
         <g class="ring">${ring}<path class="flow" d="${ph[0]}" fill="none" stroke="#fff" stroke-width="1.6" stroke-dasharray="6 22" opacity="0.8">${anim(1.8)}</path>
           ${pole(Math.PI * 0.75, "pp", "#ff5a4a", true)}${pole(-Math.PI * 0.25, "pn", "#5ad8ff", false)}</g>
         <g class="bolts">${bolts}</g>
