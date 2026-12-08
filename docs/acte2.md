@@ -365,10 +365,11 @@ Per ordre, una part acabada abans de començar la següent, carregant la skill q
 
 
 ## La nau (sales)
-- **Recorregut** (08/12): control → (porta esquerra) Informàtica o (porta dreta) hivernacle de Botànica → (de totes dues)
-  sala de trofeus, que té les dues portes al fons (esquerra Informàtica, dreta Botànica). Ja no hi ha porta tancada.
+- **Recorregut** (08/12): control → (porta esquerra) hivernacle de Botànica o (porta dreta) Informàtica → (de totes dues)
+  sala de trofeus, que té les dues portes al fons (esquerra Botànica, dreta Informàtica). Ja no hi ha porta tancada. A cada
+  sala, la porta per on entres queda a l'altre costat (a Informàtica, control a l'esquerra i trofeus a la dreta).
 - **Control**: finestral (`exit` → mapa: s'ix per la finestra, amb una franja groga), consola, cadira i la gata (`cat`).
-  L'escotilla de la paret dreta ja no hi és: ara hi ha la porta de Botànica.
+  L'escotilla de la paret dreta ja no hi és: ara hi ha la porta d'Informàtica.
 - **🌍 Tornar a la Terra** (`tdGoEarth`, botó de dalt de la nau i a la fitxa de la Terra del mapa): a l'habitació, amb
   `td.a2.last = "terra"`. `tdOnEarth` (es posa en obrir l'habitació, es lleva en obrir la nau) fa que l'eixida de les sales
   d'estudi torne a l'habitació i no a la nau.

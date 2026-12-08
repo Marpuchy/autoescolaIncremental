@@ -172,9 +172,10 @@ room("control", "Sala de control", C.control, (add) => {
   add(ch);
   // la gata, dormint al costat de la cadira
   cat(add, -0.9, 1.3);
-  // les dues portes: a l'esquerra, Informàtica; a la dreta, Botànica (i de totes dues, a la sala de trofeus)
-  doorTo(add, "l", 0.9, 1.9, "servidors", "sala d'Informàtica", C.servidors);
-  doorTo(add, "r", 0.9, 1.9, "hivernacle", "hivernacle de Botànica", C.hivernacle);
+  // les dues portes: a l'esquerra, Botànica; a la dreta, Informàtica (i de totes dues, a la sala de trofeus). A cada sala,
+  // la porta per on entres queda a l'altre costat: si hi vas per la dreta, en entrar la tens a l'esquerra
+  doorTo(add, "l", 0.9, 1.9, "hivernacle", "hivernacle de Botànica", C.hivernacle);
+  doorTo(add, "r", 0.9, 1.9, "servidors", "sala d'Informàtica", C.servidors);
 });
 
 // ---------------------------------------------------------------- sala d'Informàtica: un laboratori de hacker
@@ -244,8 +245,8 @@ room("servidors", "Sala d'Informàtica", C.servidors, (add, extra, memo) => {
     add(s, { spot: "memo:cable", title: "Record de l'Abisme: un tros de cable submarí", hit: bbox([[x0 - 0.1, 0, z], [x1, y + R, z]]) });
   });
   lectern(add, -1.0, 1.3, 1, "info"); // el grimori, al passadís (davant dels records)
-  doorTo(add, "l", 0.9, 1.9, "trofeus", "sala de trofeus", C.trofeus);
-  doorTo(add, "r", 0.9, 1.9, "control", "sala de control", C.control);
+  doorTo(add, "l", 0.9, 1.9, "control", "sala de control", C.control);
+  doorTo(add, "r", 0.9, 1.9, "trofeus", "sala de trofeus", C.trofeus);
 });
 
 // ---------------------------------------------------------------- hivernacle
@@ -306,6 +307,7 @@ room("hivernacle", "Hivernacle de Botànica", C.hivernacle, (add, extra, memo) =
     for (let j = 1; j < 7; j++) { const [px, py] = P(xw, H - j * len / 6, z + Math.sin(j) * 0.05), k = cam.scale(z) / 100; iv += `<ellipse cx="${r(px + (j % 2 ? 4 : -4) * k)}" cy="${r(py)}" rx="${r(5 * k)}" ry="${r(3 * k)}" fill="${j % 2 ? "#4a8a3e" : "#5a9a4a"}"/>`; } }
   add(`<g class="sh-leaf">${iv}</g>`);
   doorTo(add, "b", -0.5, 0.5, "trofeus", "sala de trofeus", C.trofeus);
+  doorTo(add, "r", 0.9, 1.9, "control", "sala de control", C.control); // abans de les plantes: el margalló hi queda davant
   // les plantes, a terra damunt d'un monticle de molsa
   const mound = (x, z, w) => shadow({ x0: x - w / 2, x1: x + w / 2, z0: z - w / 3, z1: z + w / 3 }, 0.03, 0.25) + blob(x, 0.01, z, w / 2, w / 3, 12, Math.round(x * 10 + z * 7), `fill="#3f6e30" stroke="#2f5a26" stroke-width="1.5"`);
   const plant = (id, x, z, k = 1) => add(mound(x, z, 0.45 * k) + figure(`<g transform="scale(${k})">${PLANTS[id]}</g>`, x, 0.02, z), { spot: `plant:${id}`, title: SHIP_PLANT_NAMES[id], hit: bbox([[x - 0.25 * k, 0, z], [x + 0.25 * k, 0.5 * k, z]]) });
@@ -319,14 +321,7 @@ room("hivernacle", "Hivernacle de Botànica", C.hivernacle, (add, extra, memo) =
     plant("romer", -1.55, 0.55, 1.5);
     plant("farigola", -1.0, 0.05, 1.5);
   });
-  // la motxilla (→ la sala de Forestal de l'últim planeta), a terra, amb molsa que se la menja per baix
-  const MOSS = `<g transform="scale(1.15)">${[[-12, -1, 7, 4], [-4, -2, 8, 5], [6, -1, 8, 4.5], [13, 0, 5, 3], [-8, -6, 5, 3.4], [4, -7, 6, 3.6], [10, -5, 4, 3]].map(([x, y, rx, ry], i) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${["#3a7a3a", "#4a8a3e", "#2f6a34"][i % 3]}"/>`).join("")}
-    ${[[-10, -8], [-2, -12], [8, -10], [12, -6], [-6, -16]].map(([x, y]) => `<path d="M${x} ${y + 6} q-2 -4 0 -${6 + (x % 3)}" stroke="#5aa04a" stroke-width="1.6" fill="none"/><circle cx="${x}" cy="${y - 1}" r="1.4" fill="#8ad06a"/>`).join("")}</g>`;
-  const [bx, bz] = [0.75, 1.5];
-  add(`<ellipse cx="${r(P(bx, 0, bz)[0])}" cy="${r(P(bx, 0, bz)[1])}" rx="${r(cam.scale(bz) * 0.3)}" ry="${r(cam.scale(bz) * 0.07)}" fill="#3cc46a" opacity="0.22"/>`
-    + figure(`<g transform="scale(1.3)">${BAG}${MOSS}</g>`, bx, 0, bz), { spot: "bag", title: "Motxilla: la sala de Forestal (de l'últim planeta)", hit: bbox([[bx - 0.3, 0, bz], [bx + 0.3, 0.75, bz]]) });
-  lectern(add, -0.6, 1.05, 0.95, "bota"); // el grimori, entre les plantes
-  // l'Abisme: el tanc del kelp, al fons a la dreta (aigua blava i bambolles)
+  // l'Abisme: el tanc del kelp, al fons a la dreta, darrere de la motxilla (aigua blava i bambolles)
   memo("abisme", () => {
     const tk = { x0: 0.95, x1: 1.6, y0: 0, y1: 1.9, z0: BACK - 0.7, z1: BACK - 0.1 };
     add(shadow(tk, 0.04, 0.25) + box({ ...tk, y1: 0.25 }, { front: "#3a4250", side: "#2b313b", top: "#4b5361" }) + box({ ...tk, y0: 0.25, y1: 1.85 }, { front: "#0f3d70", side: "#0a2a52", top: "#4ad8ff" }, `opacity="0.75"`)
@@ -334,7 +329,13 @@ room("hivernacle", "Hivernacle de Botànica", C.hivernacle, (add, extra, memo) =
     add(figure(`<g transform="scale(1.05)">${PLANTS.kelp}</g>${[[-10, -40], [8, -80], [-4, -120], [12, -150]].map(([x, y], i) => `<circle class="tdsp-bub" cx="${x}" cy="${y}" r="${3 + i % 2}" fill="none" stroke="#bfefff" stroke-width="1.4"/>`).join("")}`, 1.27, 0.25, BACK - 0.4),
       { spot: "plant:kelp", title: SHIP_PLANT_NAMES.kelp, hit: bbox([[0.95, 0.25, BACK - 0.4], [1.6, 1.85, BACK - 0.4]]) });
   });
-  doorTo(add, "r", 0.9, 1.9, "control", "sala de control", C.control);
+  // la motxilla (→ la sala de Forestal de l'últim planeta), a terra, amb molsa que se la menja per baix
+  const MOSS = `<g transform="scale(1.15)">${[[-12, -1, 7, 4], [-4, -2, 8, 5], [6, -1, 8, 4.5], [13, 0, 5, 3], [-8, -6, 5, 3.4], [4, -7, 6, 3.6], [10, -5, 4, 3]].map(([x, y, rx, ry], i) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${["#3a7a3a", "#4a8a3e", "#2f6a34"][i % 3]}"/>`).join("")}
+    ${[[-10, -8], [-2, -12], [8, -10], [12, -6], [-6, -16]].map(([x, y]) => `<path d="M${x} ${y + 6} q-2 -4 0 -${6 + (x % 3)}" stroke="#5aa04a" stroke-width="1.6" fill="none"/><circle cx="${x}" cy="${y - 1}" r="1.4" fill="#8ad06a"/>`).join("")}</g>`;
+  const [bx, bz] = [0.75, 1.5];
+  add(`<ellipse cx="${r(P(bx, 0, bz)[0])}" cy="${r(P(bx, 0, bz)[1])}" rx="${r(cam.scale(bz) * 0.3)}" ry="${r(cam.scale(bz) * 0.07)}" fill="#3cc46a" opacity="0.22"/>`
+    + figure(`<g transform="scale(1.3)">${BAG}${MOSS}</g>`, bx, 0, bz), { spot: "bag", title: "Motxilla: la sala de Forestal (de l'últim planeta)", hit: bbox([[bx - 0.3, 0, bz], [bx + 0.3, 0.75, bz]]) });
+  lectern(add, -0.6, 1.05, 0.95, "bota"); // el grimori, entre les plantes
 });
 
 // ---------------------------------------------------------------- sala de trofeus
@@ -345,8 +346,8 @@ room("trofeus", "Sala de trofeus", C.trofeus, (add, extra) => {
   const spots = { terra: [-1.45, 2.7], abisme: [1.45, 2.7], p3: [-1.45, 1.7], p4: [1.45, 1.7], p5: [-1.45, 0.7], invasio: [1.45, 0.7] };
   const order = PLANETS.map((id, k) => ({ id, k, x: spots[id][0], z: spots[id][1] })).sort((a, b) => b.z - a.z || Math.abs(b.x) - Math.abs(a.x));
   // les portes, al fons (les parets dels costats són per a les vitrines)
-  doorTo(add, "b", -1.25, -0.35, "servidors", "sala d'Informàtica", C.servidors);
-  doorTo(add, "b", 0.35, 1.25, "hivernacle", "hivernacle de Botànica", C.hivernacle);
+  doorTo(add, "b", -1.25, -0.35, "hivernacle", "hivernacle de Botànica", C.hivernacle);
+  doorTo(add, "b", 0.35, 1.25, "servidors", "sala d'Informàtica", C.servidors);
   extra.slots = [];
   for (const v of order) {
     const w = 0.5, ped = { x0: v.x - w / 2, x1: v.x + w / 2, y0: 0, y1: 0.75, z0: v.z - w / 2, z1: v.z + w / 2 };
