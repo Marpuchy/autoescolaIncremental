@@ -242,7 +242,12 @@ function tdbTideDraw() {
   const layer = $("tdb-lines"); if (!layer) return;
   layer.querySelector(".tdb-tide")?.remove(); layer.querySelector(".tdb-steps")?.remove();
   const P = (x, y) => tdbS(x, y).map(v => v.toFixed(0)).join(" "), y0 = T.waterY;
-  let surf = ""; for (let x = -700; x <= 2300; x += 60) surf += ` L${P(x, y0 + (x / 60 % 2 ? 7 : -7))}`;
+  // la superfície: una ona suau que es mou (<animate> del traç entre 4 fases); l'aigua, un degradat que s'enfosquix cap
+  // al fons; i en pujar/baixar, tot l'aigua llisca des de baix (--tide-off, en coordenades de pantalla)
+  const wav = ph => { let d = ""; for (let x = -700; x <= 2300; x += 30) d += ` L${P(x, y0 + Math.sin(x / 70 + ph) * 6 + Math.sin(x / 23 + ph * 2) * 2)}`; return d; };
+  const PH = [0, 1.57, 3.14, 4.71, 6.28].map(wav), surf = PH[0];
+  const an = (pre, post) => `<animate attributeName="d" values="${PH.map(w => pre + w + post).join(";")}" dur="3.2s" repeatCount="indefinite"/>`;
+  const [ax, ay] = tdbS(0, y0), [bx, by] = tdbS(0, y0 + 380), [ox, oy] = tdbS(0, 260).map((v, i) => v - tdbS(0, 0)[i]);
   const g = el("g", { class: "tdb-tide" }); layer.prepend(g);
   // els escalons de roca: a cada vora, una cinglera fosca amb la vora de dalt esberlada i una línia de llum
   let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
@@ -250,7 +255,12 @@ function tdbTideDraw() {
     return `<path class="tide-step" d="M${P(-700, y + 34)} L${P(-700, y)}${top} L${P(2300, y + 34)} Z"/><path class="tide-edge" d="M${P(-700, y)}${top}"/>`; }).join("");
   const g2 = el("g", { class: "tdb-steps" }); layer.prepend(g2); g2.innerHTML = steps;
   layer.querySelectorAll(".tdb-steps").forEach((n, k) => k && n.remove());
-  g.innerHTML = `<path class="tide-water" d="M${P(-700, 1400)} L${P(-700, y0)}${surf} L${P(2300, 1400)} Z"/><path class="tide-surf" d="M${P(-700, y0)}${surf}"/>`;
+  g.style.setProperty("--tide-off", `${ox}px, ${oy}px`);
+  const W0 = `M${P(-700, 1400)} L${P(-700, y0)}`, W1 = ` L${P(2300, 1400)} Z`, S0 = `M${P(-700, y0)}`;
+  g.innerHTML = `<defs><linearGradient id="tdb-tide-g" gradientUnits="userSpaceOnUse" x1="${ax}" y1="${ay}" x2="${bx}" y2="${by}">
+      <stop offset="0" stop-color="#5ac8f0" stop-opacity="0.38"/><stop offset="0.12" stop-color="#2a8ac0" stop-opacity="0.22"/><stop offset="1" stop-color="#0a3a6a" stop-opacity="0.3"/></linearGradient></defs>
+    <g class="tide-g"><path class="tide-water" d="${W0}${surf}${W1}" fill="url(#tdb-tide-g)">${an(W0, W1)}</path>
+    <path class="tide-glow" d="${S0}${surf}">${an(S0, "")}</path><path class="tide-surf" d="${S0}${surf}">${an(S0, "")}</path></g>`;
   tdbTideShow();
 }
 function tdbTideShow() {

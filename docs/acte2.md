@@ -492,7 +492,7 @@ pestanya del planeta on estàs.
 ## Món 4 de l'Abisme: la Marea (08/12)
 - **Mons**: 204 «Els Escalons de la Marea» (abi, necessita 203; hp ×1,3, maná 150) i 304 «Els Escalons de la Marea Negra»
   (abf, mateix camí, distraccions mapejades: ermita→quitra, senyal→cuc, paquet→llauna, interf→bossa, ermitagran→vessament,
-  mareograf→tortuga). Camí en escalons de roca (`tide.steps`: vores pintades a `tdbTideDraw`, `.tdb-steps`).
+  mareograf→tortuga). Camí en escalons de roca (`tide.steps`: vores pintades a `tdbTideDraw`, `.tdb-steps`). L'aigua: degradat, superfície d'escuma que ondula (`<animate>`) i puja des de baix (`--tide-off`).
 - **Marea** (`world.tide`, `02-foscor.js`): cada 3 onades canvia (`tdbTideTick`). Alta: els buits baixos (`tide.low`) queden
   sota l'aigua i les criatures hi van a `tide.slow` (×0,55, `tdbTideMult` al cd del bucle) — no afecta les d'element aigua,
   ni a Informàtica (abi) les de buit, ni si dus la Closca de tortuga (`tdArtBonus("tide")`). Baixa: ixen 2 buits d'arena

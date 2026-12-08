@@ -780,19 +780,19 @@ body.tdb-away .tdb-zone.kelpnet .kp { animation-play-state: paused; }
 /* (08/12) món 4: la marea (l'aigua puja i baixa), els buits sota l'aigua i d'arena, les criatures frenades, el petroli
    del Vessament i les distraccions noves (el Cranc ermità a la closca, les criatures tacades de quitrà) */
 .tdb-tide { pointer-events: none; }
-.tdb-tide .tide-water { fill: #1a6a9a; opacity: 0; transition: opacity 1.4s ease; }
-.tdb-tide .tide-surf { fill: none; stroke: #9fe4ff; stroke-width: 3; opacity: 0; stroke-dasharray: 30 18; animation: tide-surf 3s linear infinite; transition: opacity 1.4s ease; }
-.tdb-tide.high .tide-water { opacity: 0.32; }
-.tdb-tide.high .tide-surf { opacity: 0.7; }
-@keyframes tide-surf { to { stroke-dashoffset: -96; } }
-#tdb-slots .underwater { filter: hue-rotate(160deg) saturate(1.4) brightness(0.8); }
+/* (08/12) la marea: l'aigua puja des de baix (--tide-off) i s'esvaïx en baixar; la superfície, una línia d'escuma clara
+   amb resplendor que ondula. Els buits que queden davall de l'aigua, un poc apagats */
+.tdb-tide .tide-g { transform: translate(var(--tide-off)); opacity: 0; transition: transform 1.8s ease-in-out, opacity 1.4s ease; }
+.tdb-tide.high .tide-g { transform: none; opacity: 1; }
+.tdb-tide .tide-glow { fill: none; stroke: #9fe4ff; stroke-width: 16; opacity: 0.22; stroke-linejoin: round; }
+.tdb-tide .tide-surf { fill: none; stroke: #e8f8ff; stroke-width: 3; opacity: 0.85; stroke-linejoin: round; stroke-linecap: round; }
+#tdb-slots .underwater { opacity: 0.75; }
 #tdb-slots .sand:not(.underwater) { filter: sepia(0.8) saturate(1.6) brightness(1.1); }
 .tdb-tower.tide-slow { filter: saturate(0.5) brightness(0.8) drop-shadow(0 0 4px #4ab8ff); }
 .tdb-tower.stained { filter: brightness(0.5) contrast(1.3) drop-shadow(0 4px 2px #000); }
 .tdb-slick polyline { fill: none; stroke: #0b0a08; stroke-width: 54; stroke-linecap: round; opacity: 0.55; }
 .tdb-enemy.hide > svg { transform: scale(0.82) translateY(6px); transition: transform 0.2s; }
 .tdb-enemy.hide .her-legs, .tdb-enemy.hide .her-eyes { opacity: 0; }
-@media (prefers-reduced-motion: reduce) { .tdb-tide .tide-surf { animation: none; } }
 .tdb-steps { pointer-events: none; }
 .tdb-steps .tide-step { fill: #0a0e14; opacity: 0.55; }
 .tdb-steps .tide-edge { fill: none; stroke: #5a6a7a; stroke-width: 2.4; opacity: 0.55; }
