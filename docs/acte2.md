@@ -377,7 +377,7 @@ Per ordre, una part acabada abans de començar la següent, carregant la skill q
   hacker (08/12): terra fosc amb circuits lila i cian que s'encenen, feixos de cables per les parets, una pantalla gran de
   codi al fons, la taula amb els ordinadors (`pc` → Informàtica) i el grimori.
 - **Hivernacle de Botànica** (08/12): un racó de bosc. Terra amb molsa, herba, pedres i un camí de lloses; parets de roca
-  amb molsa i heura que penja; una claraboia. Només les portes són de la nau. La motxilla (`bag` → Forestal) i el grimori.
+  amb molsa i heura que penja (fixada dalt, creix i s'encongix: `.sh-vine`, no es gronxa); una claraboia. Només les portes són de la nau. La motxilla (`bag` → Forestal) i el grimori.
   Està buit a posta: s'hi aniran posant els records dels planetes.
 - **Records dels planetes** (`memo` a `tools/nau.js`; ship.js mostra una capa amb `memo` només si tens el Cor d'aquell
   planeta, `tdHeartHave`):

@@ -300,12 +300,15 @@ room("hivernacle", "Hivernacle de Botànica", C.hivernacle, (add, extra, memo) =
     st += `<path d="M${r(px - sc * w * 0.3)} ${r(py - sc * h * 0.85)} q${r(sc * w * 0.25)} ${r(-sc * h * 0.3)} ${r(sc * w * 0.5)} ${r(-sc * h * 0.05)}" stroke="#5a8a42" stroke-width="${r(sc * 0.05)}" fill="none" stroke-linecap="round"/>`; // molsa per damunt
   }
   add(st);
-  // l'heura que penja del sostre
+  // l'heura que penja del sostre: fixada dalt, creix i s'encongix (la tija es dibuixa i es desdibuixa amb
+  // stroke-dashoffset, .sh-vine); les fulles de dalt queden sempre i les de baix ixen i se'n van quan hi arriba la punta
   let iv = "";
-  for (let i = 0; i < 9; i++) { const side = i % 2 ? "r" : "l", xw = side === "r" ? W - 0.02 : -W + 0.02, z = -0.3 + i * 0.42, len = 0.5 + rnd(i, 20) * 0.8;
-    iv += lin(Array.from({ length: 7 }, (_, j) => [xw, H - j * len / 6, z + Math.sin(j) * 0.05]), `stroke="#3a6a34" stroke-width="2"`);
-    for (let j = 1; j < 7; j++) { const [px, py] = P(xw, H - j * len / 6, z + Math.sin(j) * 0.05), k = cam.scale(z) / 100; iv += `<ellipse cx="${r(px + (j % 2 ? 4 : -4) * k)}" cy="${r(py)}" rx="${r(5 * k)}" ry="${r(3 * k)}" fill="${j % 2 ? "#4a8a3e" : "#5a9a4a"}"/>`; } }
-  add(`<g class="sh-leaf">${iv}</g>`);
+  for (let i = 0; i < 9; i++) { const side = i % 2 ? "r" : "l", xw = side === "r" ? W - 0.02 : -W + 0.02, z = -0.3 + i * 0.42, len = 0.5 + rnd(i, 20) * 0.8, d = (rnd(i, 21) * 7).toFixed(1);
+    const pts = Array.from({ length: 13 }, (_, j) => [xw, H - j * len / 12, z + Math.sin(j * 0.9) * 0.06]);
+    iv += `<polyline points="${pts.map(p => P(...p).map(r).join(",")).join(" ")}" pathLength="1" class="sh-vine" style="animation-delay:-${d}s" fill="none" stroke="#3a6a34" stroke-width="2" stroke-linecap="round"/>`;
+    for (let j = 2; j < 13; j += 2) { const [px, py] = P(...pts[j]), k = cam.scale(z) / 100, f = j / 12, n = f <= 0.45 ? 0 : Math.min(4, Math.ceil((f - 0.45) / 0.1375));
+      iv += `<ellipse cx="${r(px + (j % 4 ? 4 : -4) * k)}" cy="${r(py)}" rx="${r(5 * k)}" ry="${r(3 * k)}" fill="${j % 4 ? "#4a8a3e" : "#5a9a4a"}"${n ? ` class="sh-vleaf${n}" style="animation-delay:-${d}s"` : ""}/>`; } }
+  add(iv);
   doorTo(add, "b", -0.5, 0.5, "trofeus", "sala de trofeus", C.trofeus);
   doorTo(add, "r", 0.9, 1.9, "control", "sala de control", C.control); // abans de les plantes: el margalló hi queda davant
   // les plantes, a terra damunt d'un monticle de molsa

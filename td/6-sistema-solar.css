@@ -65,3 +65,15 @@
 .sh-exhibit { animation: sh-float 3s ease-in-out infinite alternate; }
 @keyframes sh-float { from { transform: translateY(2px); } to { transform: translateY(-4px); } }
 .sh-heart-glow { animation: tdsp-sun 2.4s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: center; }
+
+/* l'heura de l'hivernacle de la nau: fixada dalt, creix i s'encongix; les fulles de baix ixen quan hi arriba la punta
+   (sh-vleaf1..4: a 0,59 / 0,73 / 0,86 / 1 de llarg; la tija va de 0,45 a 1 en la primera meitat) */
+.sh-vine { stroke-dasharray: 1; animation: sh-vine 7s ease-in-out infinite; }
+@keyframes sh-vine { 0%, 100% { stroke-dashoffset: 0.55; } 50% { stroke-dashoffset: 0; } }
+.sh-vleaf1, .sh-vleaf2, .sh-vleaf3, .sh-vleaf4 { animation: 7s linear infinite; }
+.sh-vleaf1 { animation-name: sh-vl1; } .sh-vleaf2 { animation-name: sh-vl2; } .sh-vleaf3 { animation-name: sh-vl3; } .sh-vleaf4 { animation-name: sh-vl4; }
+@keyframes sh-vl1 { 0%, 22% { opacity: 0; } 26%, 74% { opacity: 1; } 78%, 100% { opacity: 0; } }
+@keyframes sh-vl2 { 0%, 28% { opacity: 0; } 32%, 68% { opacity: 1; } 72%, 100% { opacity: 0; } }
+@keyframes sh-vl3 { 0%, 34% { opacity: 0; } 38%, 62% { opacity: 1; } 66%, 100% { opacity: 0; } }
+@keyframes sh-vl4 { 0%, 42% { opacity: 0; } 46%, 54% { opacity: 1; } 58%, 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .sh-vine { animation: none; stroke-dashoffset: 0; } .sh-vleaf1, .sh-vleaf2, .sh-vleaf3, .sh-vleaf4 { animation: none; } }
