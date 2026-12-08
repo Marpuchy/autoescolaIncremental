@@ -553,10 +553,11 @@ pestanya del planeta on estàs.
   `thermal`: es pot apuntar a les de fosques prop d'una fumarola, `tdbThermalSeen` a `tdbCanHit`) i Corona de sofre
   (`sofre`, cap de la granoteta, del Fumador: `light` 0,1 i `crystal` 0,1; cristalls de sofre que brillen).
 - **Matrícules** (`TD_FORGE` 205/305):
-  - **Central geotèrmica** (`geotermica`, Turbina + Anguila AC; foc + elèctric): rol `geo` (`tdbGeoBlast`), erupcioneta a
+  - **Central geotèrmica** (`geotermica`, evolució de la Turbina mareomotriu —no fusió: l'Anguila AC ja és a l'Anell—; foc + elèctric): rol `geo` (`tdbGeoBlast`), erupcioneta a
     tot l'abast que il·lumina (`tdbFlashAt`); ×1,5 amb una fumarola a 420; `aura` +20 % (320); especial `erupcio` cada 5.
     Bot 203: ~86.
   - **Hidra de les xemeneies** (`hidra`, evolució del Peix drac negre; ombra + foc): tres caps (`.lure0-2`), rol `hydra`
     (`tdbHydraShot`/`tdbHydraBeam`): cada cap a una distracció (primer les de fosques, ×1,4) i el raig travessa en línia; en
-    erupció dispara doble; especial `tripleraig` cada 6 (els tres a la mateixa, ×2,4). Disseny propi de drac de tres
-    caps (no és cap personatge conegut). Bot 303: ~83 amb llum, ~137 a fosques.
+    erupció dispara doble; especial `tripleraig` cada 6 (els tres a la mateixa, ×2,4). Dibuix (08/12): drac de quatre potes vist de cara,
+    cua enrotllada, i tres colls amb caps de peix drac que van per lliure (`.hd0-2` es gronxen; `.aim0-2` s'apunten a la seua
+    presa amb `--aim`, ±40°). Disseny propi (no és cap personatge conegut). Bot 303: ~83 amb llum, ~137 a fosques.

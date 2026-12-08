@@ -873,8 +873,16 @@ body.tdb-away .tdb-zone.kelpnet .kp { animation-play-state: paused; }
 .tdc-hidra .hd1 { animation-duration: 2.7s; animation-delay: -1s; } .tdc-hidra .hd2 { animation-duration: 3.6s; animation-delay: -2s; }
 @keyframes hy-sway { from { transform: rotate(-5deg); } to { transform: rotate(5deg); } }
 .tdc-hidra .lure { filter: drop-shadow(0 0 4px #fff); }
+.tdc-hidra .wing { transform-box: view-box; animation: hy-wing 3.4s ease-in-out infinite alternate; }
+.tdc-hidra .wing.wr { animation-delay: -1.7s; }
+@keyframes hy-wing { to { transform: rotate(4deg) scale(1.03); } }
+.tdc-hidra .wing.wl { animation-name: hy-wingl; } @keyframes hy-wingl { to { transform: rotate(-4deg) scale(1.03); } }
+.tdc-hidra .pof { animation: lv-q 1.4s ease-in-out infinite alternate; }
+.tdc-hidra .aim { transform-box: view-box; transform: rotate(var(--aim, 0deg)); transition: transform 0.25s ease-out; }
+.tdc-hidra .tail { transform-box: view-box; transform-origin: 80px 94px; animation: hy-tail 2.8s ease-in-out infinite alternate; }
+@keyframes hy-tail { to { transform: rotate(-8deg); } }
 .tdc-hidra .veta, .tdc-hidra .ph { animation: lv-q 1.6s ease-in-out infinite alternate; }
 .tdc-hidra .ph1 { animation-delay: -0.5s; } .tdc-hidra .ph2 { animation-delay: -1s; }
 .tdc-hidra.snap .hd { animation: hy-snap 0.3s ease-out; }
 @keyframes hy-snap { 40% { transform: scale(1.08); } }
-@media (prefers-reduced-motion: reduce) { .tdc-geotermica .rotor, .tdc-geotermica .lavacore, .tdc-hidra .hd, .tdc-hidra .veta, .tdc-hidra .ph { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .tdc-geotermica .rotor, .tdc-geotermica .lavacore, .tdc-hidra .hd, .tdc-hidra .veta, .tdc-hidra .ph, .tdc-hidra .tail, .tdc-hidra .wing, .tdc-hidra .pof { animation: none; } }

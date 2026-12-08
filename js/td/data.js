@@ -487,7 +487,7 @@ const TD_DEFENDERS = {
   // (08/12, món 5 de l'Abisme) la Central geotèrmica i la Hidra de les xemeneies
   geotermica:  { mode: "abi", subj: "maq", rar: "mh", name: "Central geotèrmica", dmg: 20, rate: 0.5, range: 260, cost: 170, role: "geo", hitsDark: true,
                  aura: { dmg: 0.2, radius: 320 }, geo: { light: 240, vent: 1.5, ventR: 420 }, special: { every: 5, type: "erupcio", mult: 2.5, grow: 1.3, stun: 0.6 },
-                 desc: "La Turbina mareomotriu i l'Anguila de corrent altern, fetes u: una central que trau energia de la calor del fons. Cada descàrrega fa una erupcioneta al seu voltant: crema totes les distraccions del seu abast i il·lumina la zona (també a fosques). Les criatures del voltant (320) fan +20 % de mal. Si té una fumarola a prop (420), trau un 50 % més de força. Cada 5, una erupció gran: més lluny, ×2,5 de mal i les deixa parades un moment." },
+                 desc: "La Turbina mareomotriu, evolucionada: una central que trau energia de la calor del fons, amb la turbina damunt d'una boca de lava. Cada descàrrega fa una erupcioneta al seu voltant: crema totes les distraccions del seu abast i il·lumina la zona (també a fosques). Les criatures del voltant (320) fan +20 % de mal. Si té una fumarola a prop (420), trau un 50 % més de força. Cada 5, una erupció gran: més lluny, ×2,5 de mal i les deixa parades un moment." },
   hidra:       { seesDark: true, darkBonus: 1.4, mode: "abf", subj: "fau", rar: "mh", name: "Hidra de les xemeneies", dmg: 12, rate: 0.45, range: 760, cost: 170, role: "hydra",
                  hydra: { heads: 3, width: 22 }, special: { every: 6, type: "tripleraig", mult: 2.4, width: 38 },
                  desc: "El Peix drac negre, evolucionat a la calor de les xemeneies: un cos amb vetes de lava i tres caps, cada un amb la seua llumeta. Cada cap apunta a una distracció diferent (primer, a les de fosques: hi veu i els fa un 40 % més de mal) i el seu raig travessa totes les que troba en línia. Quan les fumaroles entren en erupció, els tres caps disparen doble. Cada 6, els tres caps ajunten el raig en un de sol, ample, que travessa tot (×2,4)." },
@@ -519,7 +519,7 @@ const TD_FORGE = {
   boscsubmari: { world: 303, from: ["posidonia", "talakelp"], key: "📜 Recepta del bosc submarí" },
   anell:       { world: 204, from: ["tremolosa", "anguilaac"], key: "📜 Recepta de l'anell de corrent" },
   clinica:     { world: 304, evolve: "corredor", key: "💎 Pedra de la clínica de l'escull" },
-  geotermica:  { world: 205, from: ["turbina", "anguilaac"], key: "📜 Recepta de la central geotèrmica" },
+  geotermica:  { world: 205, evolve: "turbina", key: "💎 Pedra de la central geotèrmica" },
   hidra:       { world: 305, evolve: "taurobalena", key: "💎 Pedra de la hidra de les xemeneies" },
 };
 

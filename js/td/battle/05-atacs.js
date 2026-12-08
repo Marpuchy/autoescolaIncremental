@@ -817,7 +817,9 @@ function tdbHydraBeam(t, h, e, mult, width) {
   for (const o of tdb.enemies) { if (o.hp <= 0 || !tdbSeeable(o)) continue; const [px, py] = tdbPos(o), along = (px - x0) * ux + (py - y0) * uy;
     if (along > 0 && along < R && Math.abs((px - x0) * uy - (py - y0) * ux) <= width + o.size * 0.3) tdbDamage(o, t.stats.dmg * mult * tdbAuraMult(t) * (o.dark ? d.darkBonus || 1 : 1), t, mult > 1); }
   const [sx, sy] = tdbS(x0, y0), [fx, fy] = tdbS(x0 + ux * R, y0 + uy * R); tdbRedBeam(sx, sy, fx, fy, mult > 1);
-  (t.hydraAim ||= [])[h] = Math.atan2(fy - sy, fx - sx) * 180 / Math.PI;
+  // el cap s'hi gira (fins a ±40° del seu repòs; els caps 0 i 1 miren a l'esquerra, el 2 a la dreta)
+  const ang = Math.atan2(fy - sy, fx - sx) * 180 / Math.PI, rest = h === 2 ? 0 : 180, dlt = ((ang - rest + 540) % 360) - 180;
+  t.svg?.querySelector(`.aim${h}`)?.style.setProperty("--aim", `${Math.max(-40, Math.min(40, dlt)).toFixed(0)}deg`);
 }
 function tdbHydraShot(t, again = false) {
   const d = TD_DEFENDERS[t.id], H = d.hydra, all = tdbTargets(t, 99); if (!all.length) return;

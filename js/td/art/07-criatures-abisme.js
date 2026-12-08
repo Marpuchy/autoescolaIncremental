@@ -467,7 +467,7 @@ Object.assign(TD_ART, {
         ${core(60, 104, GMH, 2.2)}</g>${sparks(GQ)}`,
     }; })(),
   // Central geotèrmica (MH, món 5): una boca de lava dins d'una roca (el nucli roent que batega), la turbina damunt amb
-  // les pales que giren (.rotor) i l'anguila embolicada al voltant del pal com un cable, i dues xemeneies que treuen vapor
+  // les pales que giren (.rotor), el corrent que puja pel pal en espiral, i dues xemeneies que treuen vapor (evolució de la Turbina)
   geotermica: {
     svg: `${runeBase(GMH)}<g class="b"><ellipse cx="60" cy="98" rx="46" ry="10" fill="#ff7a2a" opacity="0.08"/>
         ${tube("M16 104 C18 88 30 80 44 82 C50 74 70 74 76 82 C90 80 102 88 104 104 Z", GQ, 3.4)}
@@ -481,31 +481,54 @@ Object.assign(TD_ART, {
         ${core(60, 110, GMH, 2)}</g>${sparks("#ff8a3a")}`,
     proj: "", throw: { c: [60, 92] },
   },
-  // Hidra de les xemeneies (MH, món 5, evolució del Peix drac negre): un cos gros enrotllat amb vetes de lava i tres colls
-  // que pugen, cada un amb un cap de peix drac (boca oberta, dents d'agulla) i el seu fil amb la llumeta (.lure0-2); els
-  // fotòfors del cos i les llumetes; els caps es gronxen cada un al seu ritme (.hd0-2)
-  hidra: (() => { const f = v => v.toFixed(1);
-    // (dir: -1 mira a l'esquerra, 1 a la dreta, en espill i no girat, perquè l'ull quede sempre dalt; a: la inclinació)
+  // Hidra de les xemeneies (MH, món 5, evolució del Peix drac negre; 08/12): un drac de quatre potes vist de cara, negre
+  // amb el contorn gris del peix drac. Darrere, dues aletes de radis com ales (la vora encesa de lava); el pit amb plaques
+  // ventrals i lava a les juntures, les espatles amb escates, les potes de davant obertes amb tres urpes i les de darrere
+  // ajupides als costats; la cua ix per la dreta i acaba en una aleta. Tres colls amb espines, cada un amb un cap de peix
+  // drac (cresta, banyes, boca oberta amb ullals, ull roig, el fotòfor de darrere de l'ull i el fil amb la llumeta,
+  // .lure0-2). Cada cap va per lliure: es gronxa al seu ritme (.hd0-2) i s'apunta a la seua presa (.aim0-2, --aim)
+  hidra: (() => { const f = v => v.toFixed(1), O = "#9a9aac", K = "#0c0a14", K2 = "#1e1a28", L = "#ff7a2a";
     const head = (h, x, y, dir, a, s) => { const c = Math.cos(a * Math.PI / 180), sn = Math.sin(a * Math.PI / 180), P = (u, v) => { const U = u * dir * s, V = v * s; return [x + U * c - V * sn, y + U * sn + V * c]; };
-      const [cx, cy] = P(16, 7), lx = cx + dir * 3, ly = cy + 16;
-      return `<g class="hd hd${h}" style="transform-origin:${x}px ${y}px"><g transform="translate(${x} ${y}) rotate(${a}) scale(${dir * s} ${s})">
-        <path d="M-2 -4 C4 -11 18 -13 30 -7 L34 -3 L27 -2 C20 -5 10 -4 3 1 Z" fill="#0c0a14" stroke="#8a8a9a" stroke-width="1.5"/>
-        <path d="M3 1 C9 9 18 12 26 10 C28 9 30 7 31 5 L27 5 C21 8 13 7 6 0 Z" fill="#0c0a14" stroke="#8a8a9a" stroke-width="1.3"/>
-        <path d="M10 -2 l1.4 3.2 M15 -3 l1.2 3.6 M20 -4 l1 3.4 M25 -4.4 l0.8 3 M12 5 l1 -3 M18 7 l0.8 -3.4 M23 7 l0.6 -3" stroke="#e8e8f0" stroke-width="1"/>
-        <circle cx="7" cy="-5" r="2.8" fill="#ff5a3a"/><circle cx="7.4" cy="-5.4" r="1" fill="#fff"/></g>
-        <path d="M${f(cx)} ${f(cy)} C${f(cx)} ${f(cy + 8)} ${f(lx)} ${f(ly - 8)} ${f(lx)} ${f(ly)}" stroke="#8a8a9a" stroke-width="0.9" fill="none"/>
-        <circle class="lure lure${h}" cx="${f(lx)}" cy="${f(ly)}" r="3" fill="#fff"/></g>`; };
+      const [cx, cy] = P(20, 11), lx = cx + dir * 2, ly = cy + 15;
+      return `<g class="aim aim${h}" style="transform-origin:${x}px ${y}px"><g class="hd hd${h}" style="transform-origin:${x}px ${y}px"><g transform="translate(${x} ${y}) rotate(${a}) scale(${dir * s} ${s})">
+        <path d="M2 -9 L-5 -17 L6 -12 Z M10 -13 L8 -22 L15 -14 Z M17 -14 L18 -20 L21 -14 Z" fill="${K}" stroke="${O}" stroke-width="0.9" stroke-linejoin="round"/>
+        <path d="M-4 -3 C0 -12 12 -16 24 -13 C30 -11 36 -8 40 -4 L36 -2 C28 -5 16 -5 6 1 Z" fill="${K}" stroke="${O}" stroke-width="1.5" stroke-linejoin="round"/>
+        <path d="M6 -10 C12 -14 20 -14 27 -11" stroke="#c8c8d8" stroke-width="0.8" fill="none" opacity="0.6"/><circle cx="35" cy="-6" r="0.8" fill="#c8c8d8"/>
+        <path d="M5 1 C12 10 24 14 34 9 C37 7 39 4 40 2 L35 2 C27 7 16 7 8 0 Z" fill="${K2}" stroke="${O}" stroke-width="1.3" stroke-linejoin="round"/>
+        <path d="M12 -3 l0.8 3 M17 -4 l0.8 3.4 M22 -4.6 l0.8 3.4 M27 -4.4 l0.6 3 M31 -3.6 l1.2 6.4 M35.5 -2.6 l0.8 4.4 M14 4 l0.6 -2.6 M19 6 l0.6 -3 M24 7 l0.6 -3.4 M29 6 l1 -6" stroke="#f0f0f8" stroke-width="0.9" stroke-linecap="round"/>
+        <ellipse cx="9" cy="-6" rx="3.4" ry="3" fill="#ff4a2a"/><path d="M9 -8.6 v5.2" stroke="#1a0404" stroke-width="1.1"/><circle cx="9.8" cy="-6.8" r="0.7" fill="#fff"/>
+        <ellipse class="pof" cx="3" cy="-3" rx="2.2" ry="1.3" fill="#ff8ab0"/>
+        <path d="M-2 0 C0 3 3 4 6 3 M0 -5 C2 -3 2 -1 1 1" stroke="${O}" stroke-width="0.7" fill="none" opacity="0.6"/></g>
+        <path d="M${f(cx)} ${f(cy)} C${f(cx)} ${f(cy + 7)} ${f(lx)} ${f(ly - 8)} ${f(lx)} ${f(ly)}" stroke="${O}" stroke-width="0.9" fill="none"/>
+        <circle cx="${f(lx)}" cy="${f(ly)}" r="5" fill="#fff" opacity="0.2"/><circle class="lure lure${h}" cx="${f(lx)}" cy="${f(ly)}" r="2.6" fill="#fff"/></g></g>`; };
+    // un coll: el contorn gris, el negre, una franja d'escates (traç discontinu) i espines al llarg (punts donats)
+    const neck = (d, sp) => `<path d="${d}" stroke="${O}" stroke-width="10.4" fill="none" stroke-linecap="round"/><path d="${d}" stroke="${K}" stroke-width="7.6" fill="none" stroke-linecap="round"/>
+      <path d="${d}" stroke="#3a3448" stroke-width="3" fill="none" stroke-dasharray="2.2 2.4" stroke-linecap="round"/>
+      ${sp.map(([x, y, r]) => `<path transform="translate(${x} ${y}) rotate(${r}) translate(0 -4)" d="M-2.2 0.6 L0 -5 L2.2 0.6 Z" fill="${K}" stroke="${O}" stroke-width="0.8"/>`).join("")}`;
+    // una pota: cuixa/braç, avantbraç i la mà amb tres urpes
+    const limb = (pts, w, claw) => { const d = `M${pts.map(p => p.join(" ")).join(" L")}`;
+      return `<path d="${d}" stroke="${O}" stroke-width="${w + 2.8}" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" stroke="${K}" stroke-width="${w}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        ${(() => { const [x, y] = pts.at(-1); return `<ellipse cx="${x}" cy="${y + 1}" rx="${w * 0.75}" ry="${w * 0.5}" fill="${K}" stroke="${O}" stroke-width="1.2"/>${[-1, 0, 1].map(k => `<path d="M${x + k * w * 0.45} ${y + 2} q${claw * 0.6 + k * 1.2} 4 ${claw + k * 1.6} 5" stroke="#f0f0f8" stroke-width="1.4" fill="none" stroke-linecap="round"/>`).join("")}`; })()}`; };
+    // les aletes-ala de darrere: radis des de l'espatla i la membrana entre les puntes
+    const wing = (x, y, dir) => { const tips = [[-40, -34], [-52, -18], [-54, 0], [-46, 14], [-32, 22]].map(([u, v]) => [x + u * dir, y + v]);
+      return `<g class="wing w${dir > 0 ? "r" : "l"}" style="transform-origin:${x}px ${y}px"><path d="M${x} ${y} ${tips.map(([u, v], k) => `${k ? "Q" : "L"}${k ? `${f((u + tips[k - 1][0]) / 2 + dir * 3)} ${f((v + tips[k - 1][1]) / 2 + 2)} ` : ""}${f(u)} ${f(v)}`).join(" ")} Z" fill="${K2}" opacity="0.85" stroke="${L}" stroke-width="1.4" stroke-opacity="0.7"/>
+        ${tips.map(([u, v]) => `<path d="M${x} ${y} L${f(u)} ${f(v)}" stroke="${O}" stroke-width="1.6"/><circle cx="${f(u)}" cy="${f(v)}" r="1.4" fill="${L}"/>`).join("")}</g>`; };
     return {
-      svg: `${runeBase(GMH)}<g class="b"><ellipse cx="60" cy="100" rx="44" ry="8" fill="#ff7a2a" opacity="0.08"/>
-        <path d="M18 100 C10 84 24 70 44 74 C60 78 66 92 82 90 C100 88 106 74 98 64" stroke="#8a8a9a" stroke-width="20" fill="none" stroke-linecap="round"/>
-        <path d="M18 100 C10 84 24 70 44 74 C60 78 66 92 82 90 C100 88 106 74 98 64" stroke="#0c0a14" stroke-width="16.6" fill="none" stroke-linecap="round"/>
-        <path class="veta" d="M16 92 C18 82 30 76 42 78 M54 84 C62 90 70 94 80 92 M94 80 C100 76 101 70 98 66" stroke="#ff7a2a" stroke-width="2.2" fill="none" stroke-linecap="round"/>
-        <path d="M28 76 C24 58 24 46 30 36 M58 80 C56 58 58 36 60 22 M94 66 C96 54 96 46 90 36" stroke="#8a8a9a" stroke-width="10" fill="none" stroke-linecap="round"/>
-        <path d="M28 76 C24 58 24 46 30 36 M58 80 C56 58 58 36 60 22 M94 66 C96 54 96 46 90 36" stroke="#0c0a14" stroke-width="7" fill="none" stroke-linecap="round"/>
-        ${[[22, 86], [34, 77], [50, 80], [66, 88], [80, 89], [94, 82], [100, 72]].map(([x, y], i) => `<circle class="ph ph${i % 3}" cx="${x}" cy="${y}" r="1.6" fill="#ffb347"/>`).join("")}
-        ${head(0, 30, 36, -1, 18, 1)}${head(1, 60, 22, -1, 34, 1.05)}${head(2, 90, 36, 1, -18, 1)}
+      svg: `${runeBase(GMH)}<g class="b"><ellipse cx="60" cy="104" rx="48" ry="7" fill="#ff7a2a" opacity="0.1"/>
+        ${wing(44, 62, -1)}${wing(76, 62, 1)}
+        <g class="tail">${neck("M80 94 C96 100 110 94 110 82 C110 74 102 72 100 78", [[92, 97, 20], [104, 92, 60], [110, 82, 100]])}
+          <path d="M100 78 L94 70 L98 79 L92 76 L99 81 Z" fill="${K2}" stroke="${L}" stroke-width="1" stroke-linejoin="round"/></g>
+        ${limb([[38, 84], [26, 92], [28, 101]], 8, -4)}${limb([[82, 84], [94, 92], [92, 101]], 8, 4)}
+        <path d="M34 74 C30 60 44 50 60 50 C76 50 90 60 86 74 C90 84 86 96 74 100 C66 102 54 102 46 100 C34 96 30 84 34 74 Z" fill="${K}" stroke="${O}" stroke-width="1.9"/>
+        ${[[40, 60], [46, 56], [74, 56], [80, 60], [37, 67], [83, 67]].map(([x, y]) => `<path d="M${x - 3} ${y} q3 -3 6 0" stroke="${O}" stroke-width="0.9" fill="none" opacity="0.7"/>`).join("")}
+        ${[62, 69, 76, 83, 90].map((y, k) => { const w = 12 - Math.abs(k - 2) * 1.4; return `<path d="M${60 - w} ${y} Q60 ${y + 3} ${60 + w} ${y} L${60 + w - 0.6} ${y + 5.4} Q60 ${y + 8.4} ${60 - w + 0.6} ${y + 5.4} Z" fill="${K2}" stroke="${O}" stroke-width="0.9"/><path class="veta" d="M${60 - w + 1} ${y + 6.4} Q60 ${y + 9.2} ${60 + w - 1} ${y + 6.4}" stroke="${L}" stroke-width="1.1" fill="none"/>`; }).join("")}
+        <path class="veta" d="M38 78 C42 84 42 90 40 94 M82 78 C78 84 78 90 80 94" stroke="${L}" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+        ${[[44, 70], [76, 70], [42, 80], [78, 80], [46, 90], [74, 90]].map(([x, y], i) => `<circle class="ph ph${i % 3}" cx="${x}" cy="${y}" r="1.5" fill="#ffb347"/>`).join("")}
+        ${limb([[44, 76], [34, 88], [36, 100]], 9, -5)}${limb([[76, 76], [86, 88], [84, 100]], 9, 5)}
+        ${neck("M48 58 C38 54 28 48 22 38", [[40, 53, -70], [32, 49, -60], [26, 44, -45]])}${neck("M60 54 C60 44 59 34 58 24", [[62, 46, 70], [62, 38, 80], [61, 30, 85]])}${neck("M72 58 C82 54 92 48 98 38", [[80, 53, 70], [88, 49, 60], [94, 44, 45]])}
+        ${head(0, 22, 38, -1, 16, 0.78)}${head(1, 58, 24, -1, 34, 0.82)}${head(2, 98, 38, 1, -16, 0.78)}
         ${core(60, 112, GMH, 2)}</g>`,
-      proj: "", throw: { c: [60, 40] },
+      proj: "", throw: { c: [58, 28] },
     }; })(),
   boscsubmari: {
     svg: `${runeBase(GMH)}<g class="b"><path d="M16 106 Q60 92 104 106 Z" fill="#2a2a18" stroke="#6a5020" stroke-width="2"/>
