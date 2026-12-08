@@ -115,6 +115,8 @@ const TD_AXO_SKINS = {
   nuvol:     { body: "#f6f9ff", body2: "#e2ecfe", shade: "#cfdcf8", belly: "#ffffff", line: "#1e2a44", gill: "#9fc8ff", gillL: "#5a8ad8", mouth: "#7aa0e0", tongue: "#bcd6ff" },
   // Pell de fumarola (l'Abisme, món 2): basalt negre amb esquerdes de lava lila (TD_AXO_WEAR.fumarola)
   fumarola:  { body: "#3e3846", body2: "#332e3a", shade: "#2a2530", belly: "#544a5e", line: "#f4ecff", gill: "#a98bff", gillL: "#6b4fd0", mouth: "#7a4bff", tongue: "#c8a8ff" },
+  // Pell de router (l'Abisme, món 4): gris metall blavós, branquies de leds verds; pistes de circuit pel cos (TD_AXO_WEAR.antena)
+  antena:    { body: "#8a9ab0", body2: "#76869c", shade: "#647488", belly: "#d4dce8", line: "#0e1622", gill: "#7fff9a", gillL: "#20a050", mouth: "#3a5a7a", tongue: "#7fd1ff" },
   biolum:    { body: "#9affb8", body2: "#6af094", shade: "#4fd87c", belly: "#d8ffe4", line: "#0c3a1c", gill: "#2aff7a", gillL: "#10b850", mouth: "#18a04e", tongue: "#7aff9a" },
 };
 const tdAxoSvg = (() => {
@@ -265,7 +267,10 @@ Object.assign(TD_AXO_WEAR, {
   // l'esquer del rap, una bombeta que brilla i fa pampallugues
   // l'antena de l'ermità (món 4): una antena de router rovellada clavada al cap, amb el llum de dalt que parpelleja i un
   // cranc ermità menut (amb el seu routeret per closca) enfilat a mitja altura
-  antena: { front: `<g class="antena" transform="translate(116 22) scale(1.45) translate(-122 -30)"><path d="M122 30 L134 -8" stroke="#5a5048" stroke-width="3.6" stroke-linecap="round"/><path d="M122.6 30 L134.4 -6" stroke="#aab3c0" stroke-width="1.2" stroke-linecap="round"/>
+  antena: { front: () => `<g class="circuit">${["M66 58 L74 50 H86", "M126 58 L118 50 H106", "M40 86 H50 L56 80", "M152 86 H142 L136 80", "M62 132 V124 L70 118", "M130 132 V124 L122 118"]
+      .map(d => `<path d="${d}" stroke="#3a4c62" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.8"/><path d="${d}" stroke="#c8e4ff" stroke-width="0.9" fill="none" opacity="0.6"/>`).join("")}
+      ${[[86, 50, 0], [106, 50, 1], [56, 80, 2], [136, 80, 0], [70, 118, 1], [122, 118, 2], [66, 58, 2], [126, 58, 0]].map(([x, y, i]) => `<circle class="tw tw${i}" cx="${x}" cy="${y}" r="3.2" fill="${["#7fff9a", "#7fd1ff", "#ffb347"][i]}" stroke="#0e1622" stroke-width="0.8"/>`).join("")}</g>
+      <g class="antena" transform="translate(116 22) scale(1.45) translate(-122 -30)"><path d="M122 30 L134 -8" stroke="#5a5048" stroke-width="3.6" stroke-linecap="round"/><path d="M122.6 30 L134.4 -6" stroke="#aab3c0" stroke-width="1.2" stroke-linecap="round"/>
       <ellipse cx="121" cy="31" rx="7" ry="3" fill="#3a3028" stroke="#2a2018" stroke-width="1"/>${[[126, 18], [130, 6]].map(([x, y]) => `<path d="M${x - 4} ${y + 1} h8" stroke="#8a5a2a" stroke-width="1.6" stroke-linecap="round"/>`).join("")}
       <circle class="tw tw0" cx="134.5" cy="-9" r="3" fill="#7fff9a"/><circle cx="134.5" cy="-9" r="7" fill="#7fff9a" opacity="0.2"/>
       <g transform="translate(131 14)"><rect x="-1" y="-6" width="11" height="8" rx="2" fill="#2a3240" stroke="#7fd1ff" stroke-width="1"/><circle cx="3" cy="-2" r="1" fill="#7fff9a"/><circle cx="7" cy="-2" r="1" fill="#7fd1ff"/>
@@ -376,7 +381,7 @@ const TD_FROG_SKINS = { setes: { "#6cc96a": "#cf4a34", "#4fa64d": "#a3342a", "#d
 
 // Estudiant amb els artefactes posats. attrs: atributs extra de l'<svg> (posició i mida dins d'un altre SVG)
 let tdAxoUid = 0;
-const TD_AXO_HATS = ["antena"]; // caps que canvien el barret de l'ajolot (tdAxoSvg: HATS)
+const TD_AXO_HATS = []; // caps que canvien el barret de l'ajolot (tdAxoSvg: HATS; les pells ja el canvien soles)
 function tdStudentSvg(equipped = [], attrs = "") {
   const druid = typeof tdRoom !== "undefined" && tdBase(tdRoom) === "forestal"; // al bosc, l'Alba (granoteta druida)
   if (!druid) { // a Informàtica, en Marc (ajolot)

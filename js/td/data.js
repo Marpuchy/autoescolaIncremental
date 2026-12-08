@@ -805,8 +805,8 @@ Object.assign(TD_ARTIFACTS, {
                desc: lvl => `La granoteta es torna de nàcar, blanca i irisada com l'interior d'una petxina. +${Math.round(0.12 * tdArtMult(lvl) * 100)} % de maná per onada.` },
   calamar:   { name: "Bastó del calamar", icon: "🦑", slot: "ma", boss: "calamar", world: 303, stat: "dmg", value: 0.12, stat2: "light", value2: 0.25,
                desc: lvl => `Un bastó de corall amb un calamar bioluminescent enroscat a dalt. +${Math.round(0.12 * tdArtMult(lvl) * 100)} % de dany i i, a la foscor, totes les criatures fan llum al voltant (${Math.round(90 + 240 * 0.25 * tdArtMult(lvl))}) i les que ja en feien, +${Math.round(0.25 * tdArtMult(lvl) * 100)} %.` },
-  antena:    { name: "Antena de l'ermità", icon: "📡", slot: "cap", boss: "mareograf", world: 204, stat: "dmg", value: 0.08, stat2: "hidden", value2: 0.15,
-               desc: lvl => `Una antena de router rovellada, amb un cranc ermità menut enganxat. +${Math.round(0.08 * tdArtMult(lvl) * 100)} % de dany i +${Math.round(0.15 * tdArtMult(lvl) * 100)} % més contra les distraccions amb closca o escut i les que estan a fosques.` },
+  antena:    { name: "Pell de router", icon: "📡", slot: "pell", boss: "mareograf", world: 204, stat: "dmg", value: 0.08, stat2: "hidden", value2: 0.15, skin: "antena",
+               desc: lvl => `L'ajolot es torna gris metall, amb pistes de circuit pel cos, branquies de leds i l'antena rovellada de l'ermità al barret (amb el cranc-router enganxat). +${Math.round(0.08 * tdArtMult(lvl) * 100)} % de dany i +${Math.round(0.15 * tdArtMult(lvl) * 100)} % més contra les distraccions amb closca o escut i les que estan a fosques.` },
   tortuga:   { name: "Closca de tortuga", icon: "🐢", slot: "pell", boss: "tortuga", world: 304, stat: "crystal", value: 0.15, stat2: "tide", value2: 1,
                desc: lvl => `La granoteta du una closca de tortuga a l'esquena, neta de fem. +${Math.round(0.15 * tdArtMult(lvl) * 100)} % de vida del cristall i la marea alta ja no frena cap criatura.` },
 });
