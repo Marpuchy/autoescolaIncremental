@@ -503,7 +503,9 @@ pestanya del planeta on estàs.
   Tortuga d'escombraries (`tortuga`, `tideHeal`: es cura amb marea alta).
 - **Artefactes**: Antena de l'ermità (`antena`, cap, del Mareògraf: +8 % de mal i +15 % contra amagades, foscor o escut;
   dibuix a l'ajolot: antena rovellada amb un cranc-router) i Closca de tortuga (`tortuga`, pell, de la Tortuga: +15 % de
-  vides i immune a la marea; dibuix a la granoteta: closca a l'esquena, `under`).
+  vides i immune a la marea; la closca canvia la pell de la granoteta (verd tortuga), la capa (closca amb escuts), la diadema (alga, escutets i
+  una tortugueta dalt) i el llibre (escut de closca)). Un cap pot canviar el barret de l'ajolot (`TD_AXO_HATS`, `tdAxoSvg(skin, hatK)`):
+  amb l'antena, barret-router gris amb leds i el senyal wifi.
 - **Matrícules d'Honor** (`TD_FORGE` 204/304):
   - **Torpede de corrent** (`torpede`, Tremolosa + Anguila AC; maq, elèctric + aigua): rol `chain` amb `polar` (cada salt
     alterna + i −; amb les dues, curtcircuit: `tdbPolar`) i `amp` (+30 % a la del costat, com la Tremolosa). Especial
