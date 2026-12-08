@@ -264,13 +264,13 @@ Object.assign(TD_AXO_WEAR, {
   fumarola: { front: `<g class="lava">${["M40 46 l7 6 l-3 8 l7 6", "M150 44 l-6 7 l4 7 l-7 7", "M70 34 l5 6 l-2 6", "M118 32 l-4 7 l3 5", "M36 92 l8 3 l2 8",
       "M156 94 l-7 4 l-1 8", "M66 116 l6 6 l-3 8", "M124 118 l-5 7 l3 7", "M96 26 l-3 6 l4 5"].map((d, i) => `<path d="${d}" stroke="#7a4bff" stroke-width="4.4" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.45"/><path class="lv lv${i % 3}" d="${d}" stroke="#d8c8ff" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`).join("")}
       ${[[30, 34], [160, 30], [96, 10]].map(([x, y], i) => `<circle class="fum f${i}" cx="${x}" cy="${y}" r="5" fill="#8a7aa0" opacity="0.4"/>`).join("")}</g>` },
-  // les branquies de termoclina (món 4): a cada branquia, filaments que ondulen com la marea, de colors de temperatura
+  // les branquies de termoclina (món 4; a %BACK%, entre les branquies i el cap, perquè el cap les tape on toca): a cada branquia, filaments que ondulen com la marea, de colors de temperatura
   // (taronja calent dalt, groc, blau fred baix) i, al mig, la línia de la termoclina que puja i baixa (.thermo)
-  antena: { front: () => { const FAN = "M0 -16 C-2 -22 4 -28 10 -26 C14 -30 22 -28 22 -21 C28 -20 31 -12 26 -7 C32 -3 31 6 25 8 C29 13 26 21 19 20 C17 27 8 28 5 22 C0 24 -2 20 0 16 Z";
+  antena: { back: () => { const FAN = "M0 -16 C-2 -22 4 -28 10 -26 C14 -30 22 -28 22 -21 C28 -20 31 -12 26 -7 C32 -3 31 6 25 8 C29 13 26 21 19 20 C17 27 8 28 5 22 C0 24 -2 20 0 16 Z";
     // cada branquia, pintada de dalt a baix amb els colors de la temperatura (degradat), les línies de les capes d'aigua i
     // la termoclina (línia blanca de punts) que puja i baixa
     const side = (x, y, flip) => `<g transform="translate(${x} ${y}) ${flip ? "scale(-1 1)" : ""} rotate(-4)">
-      <path d="${FAN}" fill="url(#tc-grad)" opacity="0.92"/>
+      <path d="${FAN}" fill="url(#tc-grad)"/>
       <path d="M3 -12 Q14 -16 24 -14 M5 -2 Q16 -3 28 -2 M4 9 Q14 12 24 14" stroke="#ffffff" stroke-width="1.1" fill="none" opacity="0.45" stroke-linecap="round"/>
       <g class="thermo"><path d="M1 0 Q8 -3 15 0 Q22 3 29 0" stroke="#fff" stroke-width="1.8" fill="none" stroke-dasharray="3 2.4" stroke-linecap="round"/></g>
       ${[[14, -20, 0], [22, 4, 1], [10, 16, 2]].map(([a, b, k]) => `<circle class="bub b${k}" cx="${a}" cy="${b}" r="1.6" fill="none" stroke="#fff" stroke-width="0.8" opacity="0.8"/>`).join("")}</g>`;
