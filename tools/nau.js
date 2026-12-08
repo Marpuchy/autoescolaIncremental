@@ -316,7 +316,6 @@ room("hivernacle", "Hivernacle de Botànica", C.hivernacle, (add, extra, memo) =
   memo("terra", () => {
     plant("carrasca", -1.15, 2.95, 1.25);
     plant("pi", -1.6, 2.1, 0.95);
-    plant("margallo", 1.55, 2.2, 1.2);
     plant("llentiscle", -1.5, 1.35, 1.3);
     plant("romer", -1.55, 0.55, 1.5);
     plant("farigola", -1.0, 0.05, 1.5);
@@ -329,6 +328,7 @@ room("hivernacle", "Hivernacle de Botànica", C.hivernacle, (add, extra, memo) =
     add(figure(`<g transform="scale(1.05)">${PLANTS.kelp}</g>${[[-10, -40], [8, -80], [-4, -120], [12, -150]].map(([x, y], i) => `<circle class="tdsp-bub" cx="${x}" cy="${y}" r="${3 + i % 2}" fill="none" stroke="#bfefff" stroke-width="1.4"/>`).join("")}`, 1.27, 0.25, BACK - 0.4),
       { spot: "plant:kelp", title: SHIP_PLANT_NAMES.kelp, hit: bbox([[0.95, 0.25, BACK - 0.4], [1.6, 1.85, BACK - 0.4]]) });
   });
+  memo("terra", () => plant("margallo", 1.55, 2.2, 1.2)); // el margalló, davant del tanc i de la porta
   // la motxilla (→ la sala de Forestal de l'últim planeta), a terra, amb molsa que se la menja per baix
   const MOSS = `<g transform="scale(1.15)">${[[-12, -1, 7, 4], [-4, -2, 8, 5], [6, -1, 8, 4.5], [13, 0, 5, 3], [-8, -6, 5, 3.4], [4, -7, 6, 3.6], [10, -5, 4, 3]].map(([x, y, rx, ry], i) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${["#3a7a3a", "#4a8a3e", "#2f6a34"][i % 3]}"/>`).join("")}
     ${[[-10, -8], [-2, -12], [8, -10], [12, -6], [-6, -16]].map(([x, y]) => `<path d="M${x} ${y + 6} q-2 -4 0 -${6 + (x % 3)}" stroke="#5aa04a" stroke-width="1.6" fill="none"/><circle cx="${x}" cy="${y - 1}" r="1.4" fill="#8ad06a"/>`).join("")}</g>`;
