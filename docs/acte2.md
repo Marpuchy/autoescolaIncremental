@@ -365,13 +365,16 @@ Per ordre, una part acabada abans de començar la següent, carregant la skill q
 
 
 ## La nau (sales)
-- **Control**: finestral, consola, cadira, la gata (`cat`) i l'escotilla, gran i centrada a la paret dreta (`exit` → mapa).
+- **Recorregut** (08/12): control → (porta esquerra) Informàtica o (porta dreta) hivernacle de Botànica → (de totes dues)
+  sala de trofeus, que té les dues portes al fons (esquerra Informàtica, dreta Botànica). Ja no hi ha porta tancada.
+- **Control**: finestral (`exit` → mapa: s'ix per la finestra, amb una franja groga), consola, cadira i la gata (`cat`).
+  L'escotilla de la paret dreta ja no hi és: ara hi ha la porta de Botànica.
 - **🌍 Tornar a la Terra** (`tdGoEarth`, botó de dalt de la nau i a la fitxa de la Terra del mapa): a l'habitació, amb
   `td.a2.last = "terra"`. `tdOnEarth` (es posa en obrir l'habitació, es lleva en obrir la nau) fa que l'eixida de les sales
   d'estudi torne a l'habitació i no a la nau.
-- **Servidors** (abans sala d'estar; `estar` es redirigix a `servidors`): armaris de servidors, la taula amb els
+- **Informàtica** (`servidors`; abans sala d'estar; `estar` es redirigix a `servidors`): armaris de servidors, la taula amb els
   ordinadors (`pc` → Informàtica) i el grimori.
-- **Hivernacle**: plantes, el tanc de kelp, la motxilla amb molsa (`bag` → Forestal) i el grimori.
+- **Hivernacle de Botànica**: plantes, el tanc de kelp, la motxilla amb molsa (`bag` → Forestal) i el grimori.
 - **Trofeus**: les vitrines dels Cors.
 - L'ordinador i la motxilla porten a la sala de l'**últim planeta** on has estat (`td.a2.last`, «terra»/«abisme»; es
   posa en entrar a una sala d'estudi, `tdA2Last`).

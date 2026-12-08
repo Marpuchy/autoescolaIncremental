@@ -1,8 +1,9 @@
 // ===== LA NAU (acte 2) =====
 // La base de Marc i Alba: aparcada al mapa del sistema solar (js/td/act2.js). Per dins, cada sala és una escena en
-// perspectiva, com l'habitació, i es passa d'una a l'altra per les portes: control (la gata i l'escotilla → mapa) ⇄
-// sala de servidors (els ordinadors → Informàtica i el grimori) ⇄ hivernacle (la motxilla → Forestal, amb molsa, i el
-// grimori) ⇄ sala de trofeus. L'ordinador i la motxilla porten a la sala de l'últim planeta on has estat.
+// perspectiva, com l'habitació, i es passa d'una a l'altra per les portes. Des de control (la gata; per la finestra
+// s'ix al mapa) hi ha dues portes: la sala d'Informàtica (els ordinadors → Informàtica i el grimori) i l'hivernacle de
+// Botànica (la motxilla → Forestal, amb molsa, i el grimori); totes dues porten a la sala de trofeus. L'ordinador i la
+// motxilla porten a la sala de l'últim planeta on has estat.
 
 // la nau, menuda, al mapa (es pot tocar)
 function tdShipIcon() {
