@@ -29,7 +29,8 @@ function tdShareLocal(who) { try { const d = JSON.parse(localStorage.getItem(tdS
 function tdShareStore() {
   if (!tdShareTest() || !tdShareOn()) return;
   const owned = Object.fromEntries(Object.entries(td.owned).filter(([id]) => tdModeOf(id) === tdLoanRoom()));
-  try { localStorage.setItem(tdShareKey(tdShareWho()), JSON.stringify({ share: td.share, loan: td.loan, loan2: td.loan2, owned })); } catch {}
+  const abyss6 = tdClearedIn(tdLoanRoom() === "forestal" ? "abf" : "abi", 6); // (per al Cor de l'Abisme)
+  try { localStorage.setItem(tdShareKey(tdShareWho()), JSON.stringify({ share: td.share, loan: td.loan, loan2: td.loan2, owned, abyss6 })); } catch {}
 }
 function tdShareRestore() {
   if (!tdShareTest() || !tdShareOn()) return;
@@ -45,7 +46,7 @@ async function tdShareFetch(force = false) {
     tdShareOther = { data: row?.data && typeof row.data === "object" ? row.data : {}, at: Date.now(), ok: true };
   } catch { tdShareOther = { data: tdShareOther?.data || {}, at: Date.now(), ok: tdShareTest() }; }
   const local = tdShareTest() && tdShareLocal(cloudOther()); // proves: el que ha fet l'altre perfil en este navegador
-  if (local) tdShareOther.data = { ...tdShareOther.data, share: local.share, owned: { ...(tdShareOther.data.owned || {}), ...(local.owned || {}) } };
+  if (local) tdShareOther.data = { ...tdShareOther.data, share: local.share, owned: { ...(tdShareOther.data.owned || {}), ...(local.owned || {}) }, abyss6: !!local.abyss6 || tdShareOther.data.abyss6 };
   if (tdShareSync()) tdSave();
   return tdShareOther.data;
 }

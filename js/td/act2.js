@@ -157,8 +157,10 @@ function tdSpaceCard() {
     } else act = `<p>🎓 T'has endut <strong>${TD_DEFENDERS[carry].name}</strong>.</p><button class="secondary" data-space="earth">🌍 Tornar a la Terra</button>`;
     act = `<p>💚 Els savis de la Terra t'han confiat <strong>el Cor de la Terra</strong>: està a la seua vitrina, a la sala de trofeus de la nau.</p>` + act;
   } else if (p.id === "abisme") {
-    act = carry ? `<p>🎓 T'acompanya <strong>${TD_DEFENDERS[carry].name}</strong>, ferida per l'Oblit.</p><button data-space="enter">🌊 Baixar a l'Abisme</button>`
-      : `<p class="muted">Primer has d'eixir de la Terra.</p><button class="secondary" data-planet="terra">🌍 Anar a la Terra</button>`;
+    const heart = typeof tdAbyssHeart === "function" && tdAbyssHeart() ? `<p>💙 Els savis de l'Abisme us han confiat <strong>el Cor de l'Abisme</strong>: està a la seua vitrina, a la nau.</p>`
+      : typeof tdAbyssMine === "function" && tdAbyssMine() ? `<p class="muted">🌊 Has arribat al fons. El Cor de l'Abisme arribarà quan l'altra sala també l'acabe.</p>` : "";
+    act = heart + (carry ? `<p>🎓 T'acompanya <strong>${TD_DEFENDERS[carry].name}</strong>, ferida per l'Oblit.</p><button data-space="enter">🌊 Baixar a l'Abisme</button>`
+      : `<p class="muted">Primer has d'eixir de la Terra.</p><button class="secondary" data-planet="terra">🌍 Anar a la Terra</button>`);
   } else act = `<p class="muted">🔒 Encara no s'hi pot anar.</p>`;
   // els planetes també en una fila de botons (al mòbil, al mapa queden menuts)
   const chips = `<div class="tdsp-chips">${tdPlanetsShown().map(q => `<button class="tdsp-chip${q.id === p.id ? " sel" : ""}" data-planet="${q.id}" aria-pressed="${q.id === p.id}" title="${q.name}">${{ terra: "🌍", abisme: "🌊" }[q.id] || "❔"}</button>`).join("")}</div>`;
@@ -168,6 +170,10 @@ function tdSpaceCard() {
 // En arribar a un planeta, el diari de bord de la nau (un missatge del correu, sense regal)
 const tdA2Mail = () => [...(typeof td !== "undefined" && tdA2Open() ? [{ id: "a2-cor-terra", date: "", from: "Els savis de la Terra", title: "El Cor de la Terra",
   text: "Has acabat els sis mons i l'Oblit ha recular. Però nosaltres sabem que no s'ha rendit: ha anat a buscar els altres planetes.\nEt confiem el Cor de la Terra, on dorm tot el que vau salvar. Guarda'l a la nau i no el perdes: si l'Oblit el troba, la Terra ho oblidarà tot.\nCada planeta té el seu Cor. Salva'ls.", local: true }] : []),
+  ...(typeof td !== "undefined" && tdA2Open() && typeof tdAbyssHeart === "function" && tdAbyssHeart() ? [{ id: "a2-cor-abisme", date: "", from: "Els savis de l'Abisme", title: "El Cor de l'Abisme",
+    text: "Heu arribat al fons de tot, tots dos: la Cúpula i l'Estació han fet recular l'Oblit fins al Remolí, i el Silenci i la Marea Negra s'han desfet.\nNosaltres, els que vivim on no arriba la llum, us confiem el Cor de l'Abisme: una perla negra on gira tot el fons del mar. Guardeu-lo a la nau, al costat del de la Terra.\nL'Oblit fuig cap a un altre planeta. Però ara sabeu que, junts, el podeu fer recular.", local: true }]
+    : typeof td !== "undefined" && tdA2Open() && typeof tdAbyssMine === "function" && tdAbyssMine() ? [{ id: "a2-abisme-espera", date: "", from: "Els savis de l'Abisme", title: "Falta l'altra sala",
+    text: "Has arribat al fons del Remolí i l'Oblit ha recular de la teua sala. Però el Cor de l'Abisme només el donem quan les dues sales, la Cúpula i l'Estació, han arribat al fons.\nQuan l'altra persona també acabe el món 6 de l'Abisme, us el confiarem.", local: true }] : []),
   ...(typeof td !== "undefined" && td.a2?.arrived?.[tdA2Room()] ? [{ id: "a2-abisme-diari", date: "", from: "Diari de bord de la nau", title: "Arribada a l'Abisme",
   text: "Hem eixit de la Terra. Les distraccions que vam fer recular als sis mons només eren l'avantguarda de l'Oblit, la força que es menja el que se sap; el Tribunal ens ho va confessar abans de desfer-se.\nLa nau té dos mòduls: el meu i el teu. En cada planeta es transformen en una sala. Ací, a l'Abisme, l'Oblit té dues cares: el Silenci, als cables submarins, i la Marea Negra, al bosc de kelp.\nNomés una Matrícula d'Honor ha aguantat el salt, i ha arribat ferida. Si salvem els mons d'este planeta, recordarà qui era.",
   local: true }] : [])];

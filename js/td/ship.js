@@ -77,9 +77,33 @@ function tdShipSpot(id) {
 // Els Cors dels planetes: el de la Terra te'l confien els savis en acabar el món 6 de la teua sala (la resta, més avant)
 const TD_HEARTS = {
   terra: { name: "El Cor de la Terra", sci: "Te'l van confiar els savis de la Terra", text: ["Un cristall facetat que sura, amb tota la Terra dins: els mars, els boscos i les arrels que la sostenen.", "Guarda el Saber que vau salvar als sis mons. Mentre el tingueu a la nau, la Terra no oblidarà.", "Els savis van dir que cada planeta en té un, i que l'Oblit els busca tots."] },
+  abisme: { name: "El Cor de l'Abisme", sci: "Te'l van confiar els savis de l'Abisme, quan tots dos vau arribar al fons", text: ["Una perla negra facetada que sura. Dins, el fons del mar gira com un remolí, ple de llumetes que són els peixos que hi viuen.", "Guarda tot el que vau salvar a l'Abisme: els corrents, la marea, les fumaroles i la foscor on encara hi ha vida.", "Només es pot guanyar entre dos: la Cúpula i l'Estació, alhora."] },
 };
-const tdHeartHave = pl => pl === "terra" && typeof tdPlanetDone === "function" && tdPlanetDone(tdA2Room());
+// el Cor de l'Abisme: una perla negra facetada que sura, amb el fons del mar girant dins (remolí i llumetes de
+// bioluminescència), damunt d'una base de corall i cristalls de sofre
+function tdAbyssHeartSvg() {
+  return `<circle r="58" fill="#5ad8ff" opacity="0.08"/><circle r="46" fill="#5ad8ff" opacity="0.1" class="sh-heart-glow"/>
+    <g class="sh-heart-float"><path d="M0 -50 L32 -24 L32 18 L0 46 L-32 18 L-32 -24 Z" fill="#0a1428" stroke="#5ad8ff" stroke-width="3"/>
+    <clipPath id="sh-heart-clip2"><circle r="22"/></clipPath><circle r="22" fill="#04101e"/><g clip-path="url(#sh-heart-clip2)"><g class="sh-heart-land">
+      ${[18, 13, 8].map((r, i) => `<ellipse rx="${r}" ry="${r * 0.6}" fill="none" stroke="${i % 2 ? "#5ad8ff" : "#bff4ff"}" stroke-width="2" stroke-dasharray="${r * 2} ${r}" opacity="0.8"/>`).join("")}
+      ${[[-12, -8], [10, -12], [14, 8], [-8, 12], [2, 4], [-16, 2]].map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="1.4" fill="${i % 2 ? "#7fffd0" : "#ffe27a"}"/>`).join("")}</g></g>
+    <path d="M0 -50 L0 -24 M32 -24 L0 -24 L-32 -24 M0 -24 L-12 -2 M0 -24 L12 -2 M32 18 L0 46 M-32 18 L0 46" stroke="#5ad8ff" stroke-width="1.2" opacity="0.5" fill="none"/>
+    <path d="M-32 -24 L0 -50 L-12 -30 Z" fill="#fff" opacity="0.2"/></g>
+    <path d="M-16 56 l2 -8 l3 8 Z M-6 56 l2 -12 l3 12 Z M10 56 l2 -9 l3 9 Z" fill="#f2d23a" stroke="#8a7010" stroke-width="0.8"/><path d="M4 56 q-2 -6 2 -10 M6 52 q4 -2 6 -6" stroke="#ff8ab0" stroke-width="2.4" fill="none" stroke-linecap="round"/>`;
+}
+const tdHeartHave = pl => pl === "terra" ? typeof tdPlanetDone === "function" && tdPlanetDone(tdA2Room()) : pl === "abisme" ? tdAbyssHeart() : false;
+// (08/12) el Cor de l'Abisme: només quan TOTS DOS heu superat el món 6 de l'Abisme (el de la teua sala i el de l'altre; ho
+// mirem a la partida de l'altre que hi ha al núvol: tdShareOther). El perfil comú de proves té les dues sales a la seua.
+const tdAbyssMine = () => tdClearedIn(tdA2Room() === "forestal" ? "abf" : "abi", 6);
+function tdAbyssOther() {
+  const who = typeof tdShareWho === "function" ? tdShareWho() : null;
+  if (!["marc", "parella"].includes(who)) return tdClearedIn(tdA2Room() === "forestal" ? "abi" : "abf", 6);
+  const D = typeof tdShareOther !== "undefined" && tdShareOther?.data; if (!D) return false;
+  return !!D.abyss6 || (+(D.worlds?.[who === "marc" ? 306 : 206]?.clears) || 0) > 0;
+}
+const tdAbyssHeart = () => tdAbyssMine() && tdAbyssOther();
 function tdHeartSvg(pl) {
+  if (pl === "abisme") return tdAbyssHeartSvg();
   if (pl !== "terra") return "";
   // un cristall facetat que sura (no cal que siga un cor): dins, la Terra, que gira a poc a poc; davall, les arrels que la sostenen
   return `<circle r="56" fill="#7fffd0" opacity="0.1"/><circle r="44" fill="#7fffd0" opacity="0.12" class="sh-heart-glow"/>

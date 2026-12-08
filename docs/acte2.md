@@ -607,3 +607,12 @@ pestanya del planeta on estàs.
   `t.zones`), també a la previsualització (cercle clar `.sp-res`); els llampets ja no ixen del cercle (es retallen a 0,85 r).
   La Reserva de la fosa ocupa l'oval que es veu (com la corda de boies: ry = 0,42 × r, `TD_RES_OVAL`, `z.oval`; la lògica
   ho mira en coordenades de pantalla), i la previsualització i els llampets són d'eixe mateix oval.
+
+## El Cor de l'Abisme (08/12)
+- Es guanya quan **tots dos** heu superat el món 6 de l'Abisme: el de la teua sala (`tdAbyssMine`: 206 Marc, 306 Alba) i
+  el de l'altra (`tdAbyssOther`: a la partida de l'altre del núvol, `tdShareOther.data.worlds`; en la versió de proves, el
+  perfil guarda `abyss6` al seu correu local; el perfil comú ho mira a la seua pròpia partida). `tdAbyssHeart` = les dues.
+- Correu (`tdA2Mail`, act2.js): «El Cor de l'Abisme» dels savis de l'Abisme quan el teniu; mentre només l'ha acabat un,
+  «Falta l'altra sala». A la fitxa del planeta, l'avís corresponent.
+- Vitrina de la sala de trofeus de la nau (`TD_HEARTS.abisme`, `tdAbyssHeartSvg`): una perla negra facetada amb el fons del
+  mar girant dins (remolí i llumetes), damunt de cristalls de sofre i corall; en tocar-la, la fitxa.
