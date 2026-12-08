@@ -598,3 +598,6 @@ pestanya del planeta on estàs.
     fa mal; ×1,4 amb marea alta; especial `remoli` cada 5 (remolí gegant). Bot 203: ~104.
   - **Reserva de la fosa** (`reservafosa`, Biorock + Boia de reserva, Conservació; natura + llum): rol `reserve` amb una
     reserva més gran (radi 150, −40 % velocitat, +25 % mal rebut), llum 200 i `aura` +25 % (320).
+    Dins, terra electrificat (`reserve.elec`: zona amb mal continu = mal × elec; llampets `tdbElecHtml`); l'aura es dibuixa
+    amb barres de ferro cobertes de calç (`calc`, `.tdb-calcbar`). La previsualització ensenya el cercle, els llampets, les
+    boies i l'arc del biorock on anirà.

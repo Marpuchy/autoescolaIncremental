@@ -938,3 +938,14 @@ body.tdb-away .tdb-zone.kelpnet .kp { animation-play-state: paused; }
 .tdb-sulfur { pointer-events: none; }
 .tdb-sulfur > g { animation: sofre-glow 2.6s ease-in-out infinite alternate; }
 @media (prefers-reduced-motion: reduce) { .tdb-sulfur > g { animation: none; } }
+/* (08/12) Reserva de la fosa: el terra electrificat, la previsualització i les barres de calç de l'aura */
+.tdb-elec { pointer-events: none; }
+.tdb-elec .el-arc { fill: none; stroke: #bff4ff; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 3px #5ad8ff); animation: el-flick 1.2s steps(3) infinite; }
+@keyframes el-flick { 0% { opacity: 0.9; } 33% { opacity: 0.1; } 66% { opacity: 0.6; } 100% { opacity: 0; } }
+.tdb-elec.prev .el-arc { animation: none; opacity: 0.45; }
+.tdb-struct-preview .sp-buoy { fill: #f5c02a; stroke: #8a6a10; stroke-width: 1.6; opacity: 0.8; }
+.tdb-struct-preview .sp-reef path { fill: none; stroke: #f4f2ea; stroke-width: 3; stroke-dasharray: 6 4; opacity: 0.8; }
+.tdb-calcbar .cb-bar { fill: none; stroke: #4a5260; stroke-width: 5; stroke-linecap: round; }
+.tdb-calcbar .cb-calc { fill: none; stroke: #f4f2ea; stroke-width: 2.4; stroke-dasharray: 8 6; stroke-linecap: round; opacity: 0.85; }
+.tdb-calcbar .cb-nod { fill: #f4f2ea; stroke: #c8c4b4; stroke-width: 0.8; opacity: 0.9; }
+@media (prefers-reduced-motion: reduce) { .tdb-elec .el-arc { animation: none; opacity: 0.6; } }

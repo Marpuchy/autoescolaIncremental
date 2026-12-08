@@ -12,7 +12,9 @@ function tdbPlaceMarine(t) {
   if (d.role !== "reserve" && d.role !== "transect") return;
   const s = tdbFireSpots(t.slot, t.stats.range)[0];
   if (!s) return;
-  if (d.role === "reserve") { tdbZone(t, "reserve", [s.x, s.y], { ...d.reserve, dur: Infinity }); t.zone = tdb.zones.at(-1); return; }
+  if (d.role === "reserve") { tdbZone(t, "reserve", [s.x, s.y], { ...d.reserve, dur: Infinity, zdps: d.reserve.elec ? t.stats.dmg * d.reserve.elec : 0 }); t.zone = tdb.zones.at(-1);
+    if (d.reserve.elec) t.zone.el.insertAdjacentHTML("afterbegin", tdbElecHtml(tdbS(s.x + t.zone.r, s.y)[0] - tdbS(s.x, s.y)[0])); // (la Reserva de la fosa: el terra electrificat)
+    return; }
   // el transecte: una cinta mètrica groga, de vora a vora del camí, amb un flotador a cada punta
   const T = d.transect, [sx, sy] = tdbS(s.x, s.y), a = s.ang * 180 / Math.PI + (tdb.portrait ? 90 : 0);
   t.tape = { x: s.x, y: s.y, ang: s.ang, len: T.len, half: T.width / 2 };
@@ -20,6 +22,14 @@ function tdbPlaceMarine(t) {
   t.tape.el.innerHTML = `<path d="M${-T.len / 2} 0 H${T.len / 2}" stroke="#2a2016" stroke-width="9" opacity="0.5"/><path d="M${-T.len / 2} 0 H${T.len / 2}" stroke="#f5d04a" stroke-width="6"/>
     ${Array.from({ length: Math.floor(T.len / 14) }, (_, i) => `<path d="M${-T.len / 2 + 7 + i * 14} -3 V${i % 2 ? 0 : 3}" stroke="#2a2016" stroke-width="1.6"/>`).join("")}
     ${[-1, 1].map(k => `<ellipse cx="${k * T.len / 2}" rx="9" ry="7" fill="#ff7a2a" stroke="#ffc23f" stroke-width="2"/>`).join("")}`;
+}
+// el terra electrificat de la Reserva de la fosa: llampets en zig-zag que espurnegen per dins del cercle (també a la
+// previsualització, més apagats)
+function tdbElecHtml(R, preview = false) {
+  let seed = 5; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647, f = v => v.toFixed(0);
+  return `<g class="tdb-elec${preview ? " prev" : ""}"><circle r="${f(R)}" fill="#5ad8ff" opacity="0.07"/>${Array.from({ length: 9 }, (_, k) => { const a = rnd() * 6.283, r0 = rnd() * R * 0.6, x0 = Math.cos(a) * r0, y0 = Math.sin(a) * r0;
+    let d = `M${f(x0)} ${f(y0)}`, x = x0, y = y0; for (let i = 0; i < 4; i++) { x += (rnd() - 0.5) * R * 0.35; y += (rnd() - 0.5) * R * 0.35; d += ` L${f(x)} ${f(y)}`; }
+    return `<path d="${d}" class="el-arc" style="animation-delay:-${(rnd() * 1.2).toFixed(2)}s"/>`; }).join("")}</g>`;
 }
 // Observatori: els trams de cinta (un per braç de tdbFireSpots, centrat al creuament) amb els seus llums. Ho fan servir
 // la col·locació i la previsualització (tdbPreview).

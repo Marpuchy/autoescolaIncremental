@@ -1020,6 +1020,11 @@ function tdbAuraMarks(instant = false) {
       keep.add(key);
       if (layer.querySelector(`[data-roots="${key}"]`)) continue;
       const [ox, oy] = tdbS(...tdb.world.slots[o.slot]), y0 = cy + 34, y1 = oy + 34, mx = (cx + ox) / 2, my = (y0 + y1) / 2;
+      if (TD_DEFENDERS[c.id].calc) { // la Reserva de la fosa: una barra de ferro (com les del biorock) coberta de calç blanca
+        const g = el("g", { class: "tdb-auraroots tdb-calcbar grown", "data-roots": key }, layer), d = `M${cx} ${y0} Q${mx} ${my + 18} ${ox} ${y1}`;
+        const pts = Array.from({ length: 9 }, (_, i) => { const t2 = (i + 0.5) / 9, x = (1 - t2) ** 2 * cx + 2 * (1 - t2) * t2 * mx + t2 * t2 * ox, y = (1 - t2) ** 2 * y0 + 2 * (1 - t2) * t2 * (my + 18) + t2 * t2 * y1; return [x, y]; });
+        g.innerHTML = `<path d="${d}" class="cb-bar"/><path d="${d}" class="cb-calc"/>${pts.map(([x, y], i) => `<ellipse cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" rx="${(4 + (i % 3) * 1.6).toFixed(1)}" ry="${(3 + (i % 2) * 1.4).toFixed(1)}" class="cb-nod"/>`).join("")}`;
+        continue; }
       if (TD_DEFENDERS[c.id].geo) { // la Central geotèrmica: cables elèctrics (negres, amb el corrent groc que hi corre) en lloc d'arrels
         const g = el("g", { class: "tdb-auraroots tdb-geocable grown", "data-roots": key }, layer), d = `M${cx} ${y0} Q${mx} ${my + 30} ${ox} ${y1}`;
         g.innerHTML = `<path d="${d}" class="gv-cable"/><path d="${d}" transform="translate(3 4)" class="gv-cable thin"/><path d="${d}" class="gv-current"/>
