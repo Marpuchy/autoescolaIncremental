@@ -15,7 +15,7 @@ function tdbPlaceMarine(t) {
   if (d.role === "reserve") { // (la Reserva de la fosa, reserve.multi: una zona a cada tram de camí del seu abast —dalt, baix, als costats—, com el Contrafoc)
     for (const p of d.reserve.multi ? spots : [s]) {
       tdbZone(t, "reserve", [p.x, p.y], { ...d.reserve, dur: Infinity, zdps: d.reserve.elec ? t.stats.dmg * d.reserve.elec : 0 }); const z = tdb.zones.at(-1);
-      (t.zones ||= []).push(z); t.zone ||= z;
+      (t.zones ||= []).push(z); t.zone ||= z; if (d.reserve.elec) z.oval = TD_RES_OVAL; // (la Reserva de la fosa: ocupa l'oval que es veu)
       if (d.reserve.elec) z.el.insertAdjacentHTML("afterbegin", tdbElecHtml(tdbS(p.x + z.r, p.y)[0] - tdbS(p.x, p.y)[0])); // (el terra electrificat)
     }
     return; }
@@ -29,12 +29,14 @@ function tdbPlaceMarine(t) {
 }
 // el terra electrificat de la Reserva de la fosa: llampets en zig-zag que espurnegen per dins del cercle (també a la
 // previsualització, més apagats)
+// (oval: la reserva es dibuixa com un oval aplanat, ry = R × TD_RES_OVAL, com la corda de boies; els llampets hi queden dins)
+const TD_RES_OVAL = 0.42;
 function tdbElecHtml(R, preview = false) {
-  let seed = 5; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647, f = v => v.toFixed(0);
-  return `<g class="tdb-elec${preview ? " prev" : ""}"><circle r="${f(R)}" fill="#5ad8ff" opacity="0.07"/>${Array.from({ length: 9 }, (_, k) => { const a = rnd() * 6.283, r0 = rnd() * R * 0.6, x0 = Math.cos(a) * r0, y0 = Math.sin(a) * r0;
-    // (cada punt, dins del cercle: si el zig-zag se n'eixiria, es retalla a 0,85 del radi)
-    const cl = (px, py) => { const L = Math.hypot(px, py), m = R * 0.85; return L > m ? [px / L * m, py / L * m] : [px, py]; };
-    let d = `M${f(x0)} ${f(y0)}`, x = x0, y = y0; for (let i = 0; i < 4; i++) { [x, y] = cl(x + (rnd() - 0.5) * R * 0.35, y + (rnd() - 0.5) * R * 0.35); d += ` L${f(x)} ${f(y)}`; }
+  let seed = 5; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647, f = v => v.toFixed(0), K = TD_RES_OVAL;
+  return `<g class="tdb-elec${preview ? " prev" : ""}"><ellipse rx="${f(R)}" ry="${f(R * K)}" fill="#5ad8ff" opacity="0.07"/>${Array.from({ length: 9 }, (_, k) => { const a = rnd() * 6.283, r0 = rnd() * R * 0.6, x0 = Math.cos(a) * r0, y0 = Math.sin(a) * r0 * K;
+    // (cada punt, dins de l'oval: si el zig-zag se n'eixiria, es retalla a 0,85)
+    const cl = (px, py) => { const L = Math.hypot(px / R, py / (R * K)), m = 0.85; return L > m ? [px / L * m, py / L * m] : [px, py]; };
+    let d = `M${f(x0)} ${f(y0)}`, x = x0, y = y0; for (let i = 0; i < 4; i++) { [x, y] = cl(x + (rnd() - 0.5) * R * 0.35, y + (rnd() - 0.5) * R * 0.35 * K); d += ` L${f(x)} ${f(y)}`; }
     return `<path d="${d}" class="el-arc" style="animation-delay:-${(rnd() * 1.2).toFixed(2)}s"/>`; }).join("")}</g>`;
 }
 // Observatori: els trams de cinta (un per braç de tdbFireSpots, centrat al creuament) amb els seus llums. Ho fan servir
@@ -241,7 +243,9 @@ function tdbZones(dt) {
     { const G = z.type === "kelpnet" && TD_DEFENDERS[z.t.id]?.kelpGrow; // el Bosc submarí: la xarxa creix mentre dura i torna a enredar
       if (G) { z.age = (z.age || 0) + dt; z.grow = 1 + Math.min(G.max - 1, z.age / G.full * (G.max - 1)); z.el.style.setProperty("--kg", z.grow.toFixed(2)); z.front?.style.setProperty("--kg", z.grow.toFixed(2));
         if ((z.rehit = (z.rehit ?? G.every) - dt) <= 0) { z.rehit = G.every; z.hit.clear(); } } }
-    for (const e of tdb.enemies) if (tdbSeeable(e) && tdbDistTo(e, z.x, z.y) <= z.r) {
+    const [zsx, zsy] = z.oval ? tdbS(z.x, z.y) : [0, 0], zr = z.oval ? Math.abs(tdbS(z.x + z.r, z.y)[0] - zsx) || z.r : 0;
+    const inZ = e => z.oval ? (() => { const [ex, ey] = tdbS(...tdbPos(e)); return ((ex - zsx) / zr) ** 2 + ((ey - zsy) / (zr * z.oval)) ** 2 <= 1; })() : tdbDistTo(e, z.x, z.y) <= z.r;
+    for (const e of tdb.enemies) if (tdbSeeable(e) && inZ(e)) {
       tdbSlow(e, z.slow, 0.25);
       if (z.pull && tdbP(e) === z.P) e.dist += (z.pd - e.dist) * Math.min(1, z.pull * dt); // (el remolí de la Balena: cap al centre)
       if (z.type === "posidonia") tdbDamage(e, z.t.stats.dmg * (TD_DEFENDERS[z.t.id].seedbed || TD_DEFENDERS[z.t.id].meadow).dps * dt, z.t, false, dt); // la mata fueteja

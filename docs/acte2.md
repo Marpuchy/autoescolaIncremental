@@ -605,3 +605,5 @@ pestanya del planeta on estàs.
   de l'abast): ix al que té més distraccions i, si en 2,5 s no troba res al seu i n'hi ha en un altre, hi canvia. La Reserva
   de la fosa (`reserve.multi`, radi 120) fa una zona a cada tram de camí del seu abast (`tdbFireSpots`, com el Contrafoc;
   `t.zones`), també a la previsualització (cercle clar `.sp-res`); els llampets ja no ixen del cercle (es retallen a 0,85 r).
+  La Reserva de la fosa ocupa l'oval que es veu (com la corda de boies: ry = 0,42 × r, `TD_RES_OVAL`, `z.oval`; la lògica
+  ho mira en coordenades de pantalla), i la previsualització i els llampets són d'eixe mateix oval.
