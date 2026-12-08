@@ -38,6 +38,7 @@ function tdOpenLobby(room = tdRoom) {
   tdMhApply();
   if (typeof tdA2Gem === "function" && tdA2Gem(tdRoom)) setTimeout(() => toast("💎 Tens la Gemma de l'Abisme: porta-la a l'altar (Fusió) per a imbuir la teua Matrícula"), 600);
   setPlace("td-" + tdRoom + (tdFromShip ? "@nau" : "")); // (@nau: s'hi ha entrat des de la nau, i s'hi torna)
+  $("btn-td-home").textContent = TD_MODE_BASE[tdRoom] && typeof tdA2Open === "function" && tdA2Open() ? "🌊 Vestíbul" : tdFromShip || (typeof tdA2Home === "function" && tdA2Home() && !tdOnEarth) ? "🚀 La nau" : "🏠 Habitació"; // on et porta en eixir
   const sb = document.querySelector('#td-lobby [data-td="student"]'); // icona de l'estudiant: ajolot (Marc) o granoteta (Alba)
   if (sb?.firstChild) sb.firstChild.textContent = tdBase(tdRoom) === "forestal" ? "🐸" : "🎓";
   const settle = () => {
@@ -129,7 +130,7 @@ const TD_PANELS = {
 // al bosc, alguns punts tenen un altre nom
 const TD_PANELS_FOREST = { record: "📒 Quadern de camp", student: "🐸 Estudiant", upgrades: "🟢 Jade", gacha: "🌱 Altar d'invocació", worlds: "🌳 Portal dels mons" };
 function tdSpot(name) {
-  if (name === "exit") { tdCloseLobby(); tdGoHome(); return; } // on s'havia entrat: la nau o l'habitació
+  if (name === "exit") { const r = tdRoom; tdCloseLobby(); tdLeaveRoom(r); return; } // on s'havia entrat: la nau o l'habitació
   if (name === "reset") { if (tdViewingOf) { toast("👀 És la partida de l'altra persona: no es pot reiniciar", "bad"); return; } tdAskRestart(); return; }
   $("td-card").dataset.panel = name;
   if (name === "mail") Promise.all([tdShareFetch(true), typeof cloudMail === "function" && cloudMail(true)]).then(() => { if ($("td-card").dataset.panel === "mail" && !$("td-dialog").hidden) tdRenderPanel(); }); // el correu, sempre al dia
@@ -1053,7 +1054,7 @@ function initTdLobby() {
   scene.addEventListener("keydown", ev => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); activate(ev); } });
   const highlight = (ev, on) => { const s = ev.target.closest?.(".hub-hit"); if (s) $(`td-art-${s.dataset.td}`)?.classList.toggle("hot", on); };
   for (const [type, on] of [["pointerover", true], ["pointerout", false], ["focusin", true], ["focusout", false]]) scene.addEventListener(type, ev => highlight(ev, on));
-  $("btn-td-home").addEventListener("click", () => { tdCloseLobby(); tdGoHome(); });
+  $("btn-td-home").addEventListener("click", () => { const r = tdRoom; tdCloseLobby(); tdLeaveRoom(r); });
   $("td-card-close").addEventListener("click", tdClosePanel);
   $("td-dialog").addEventListener("click", ev => { if (ev.target === $("td-dialog")) tdClosePanel(); });
   $("td-summon").addEventListener("click", tdsTap);

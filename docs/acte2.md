@@ -616,3 +616,7 @@ pestanya del planeta on estàs.
   «Falta l'altra sala». A la fitxa del planeta, l'avís corresponent.
 - Vitrina de la sala de trofeus de la nau (`TD_HEARTS.abisme`, `tdAbyssHeartSvg`): una perla negra facetada amb el fons del
   mar girant dins (remolí i llumetes), damunt de cristalls de sofre i corall; en tocar-la, la fitxa.
+
+## Eixir de les sales de l'Abisme (08/12)
+
+- En eixir de l'Estació del Silenci o de la Cúpula de kelp (botó de baix o la porta), es torna al vestíbul de l'Abisme (les dues portes i l'ascensor a la nau), no a la nau directament. El botó diu «🌊 Vestíbul» (o «🚀 La nau» / «🏠 Habitació» a les sales de la Terra).

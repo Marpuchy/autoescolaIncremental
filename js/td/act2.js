@@ -61,6 +61,13 @@ function tdGoHome() {
   else openRoom();
 }
 
+// Eixir d'una sala d'estudi: de les de l'Abisme (l'Estació o la Cúpula), al vestíbul del planeta (les dues portes i
+// l'ascensor a la nau); de les de la Terra, com sempre (a la nau o a l'habitació)
+function tdLeaveRoom(room) {
+  if (TD_MODE_BASE[room] && tdA2Open()) { tdFromShip = true; tdOpenShip("abisme"); }
+  else tdGoHome();
+}
+
 // Tornar a la Terra des de la nau o del mapa: a l'habitació (el PC i la motxilla porten a les sales de la Terra)
 function tdGoEarth() {
   $("space").hidden = true; document.body.classList.remove("space-open"); cancelAnimationFrame(tdSpaceRaf);
