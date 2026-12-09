@@ -124,7 +124,7 @@ function tdbUpdate(dt) {
       continue;
     }
     if (e.suck) { if ((e.suck.left -= dt) <= 0) { const t = e.suck.t; e.suck = null; tdbKill(e, t); } continue; } // (cap a la boca del Tauró)
-    tdbEnemyAbility(e, dt);
+    if (!(e.forgetT > 0)) tdbEnemyAbility(e, dt); // (la boira del Narval blanc: ha oblidat les habilitats)
     if (e.hooked) { // enganxat a l'ham: el fil el porta fins a la canya i, quan arriba, és pescat
       if ((e.hooked.left -= dt) <= 0) tdbCatch(e);
       continue;
@@ -299,7 +299,7 @@ function tdbDracAnim(t) {
   E.fin?.setAttribute("d", P.fins); E.dots?.setAttribute("d", P.dots); E.dotsOff?.setAttribute("d", P.dotsOff); E.head.setAttribute("transform", P.head);
 }
 function tdbSpeedMult(e) {
-  const d = e.def;
+  const d = e.forgetT > 0 ? tdbForgetDef(e) : e.def;
   let k = 1;
   if (d.shield && e.shield <= 0) k *= d.shield.rush;
   if (d.deadline) k *= 1 + d.deadline.max * (1 - Math.max(0, e.hp) / e.maxHp);
@@ -314,7 +314,7 @@ function tdbSpeedMult(e) {
   if (tdb.slicks?.length && !d.slick) { for (const sl of tdb.slicks) if (sl.P === tdbP(e) && Math.abs(e.dist - sl.d) < sl.len / 2) { k *= sl.mult; break; } } // el petroli del Vessament
   if (tdb.rumors?.length && !d.rumor) { // el Rumor (l'escarabat piloter): les del voltant van més de pressa
     const [x, y] = tdbPos(e);
-    for (const r of tdb.rumors) if (r.hp > 0 && !r.convertT && tdbDistTo(r, x, y) <= r.def.rumor.radius) { k *= r.def.rumor.mult; break; }
+    for (const r of tdb.rumors) if (r.hp > 0 && !r.convertT && !(r.forgetT > 0) && tdbDistTo(r, x, y) <= r.def.rumor.radius) { k *= r.def.rumor.mult; break; }
   }
   return k;
 }

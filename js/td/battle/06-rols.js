@@ -247,7 +247,7 @@ function tdbZones(dt) {
     const inZ = e => z.oval ? (() => { const [ex, ey] = tdbS(...tdbPos(e)); return ((ex - zsx) / zr) ** 2 + ((ey - zsy) / (zr * z.oval)) ** 2 <= 1; })() : tdbDistTo(e, z.x, z.y) <= z.r;
     for (const e of tdb.enemies) if (tdbSeeable(e) && inZ(e)) {
       tdbSlow(e, z.slow, 0.25);
-      if (z.pull && tdbP(e) === z.P) e.dist += (z.pd - e.dist) * Math.min(1, z.pull * dt); // (el remolí de la Balena: cap al centre)
+      if (z.forget) tdbForget(e, z.forget); // (la boira del Narval blanc: obliden les habilitats)
       if (z.type === "posidonia") tdbDamage(e, z.t.stats.dmg * (TD_DEFENDERS[z.t.id].seedbed || TD_DEFENDERS[z.t.id].meadow).dps * dt, z.t, false, dt); // la mata fueteja
       if (z.type === "reserve") { const R = TD_DEFENDERS[z.t.id].reserve; e.vuln = Math.max(e.vuln, R.weak); e.vulnT = Math.max(e.vulnT, 0.3); }
       if (z.vuln) { e.vuln = Math.max(e.vuln, z.vuln); e.vulnT = Math.max(e.vulnT, 0.3); } // (el disc de Secchi: on l'aigua és clara)
@@ -260,6 +260,7 @@ function tdbZones(dt) {
     if (z.life <= 0) { z.el.remove(); z.front?.remove(); }
   }
   tdb.zones = tdb.zones.filter(z => z.life > 0);
+  tdbForgetTick(dt);
 }
 // ---- Lògica i dades i Conservació
 // Montecarlo: millores a l'atzar (t.buff = { kind, left }); les estadístiques es tornen a calcular amb la millora

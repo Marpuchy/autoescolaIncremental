@@ -606,9 +606,16 @@ pestanya del planeta on estàs.
   fosques molt a prop, `tdbNearSight`— i +5 % de mal; ajolot negre amb fotòfors i barret abissal: negre blavós, cinta de fotòfors i l'esquer d'un rap a la punta) i Pell de sofre (`pellsofre`, pell de la
   granoteta, de la Reina: `darkDmg` 0,12 i `waveMana` 0,1; granoteta groga amb cristalls a la capa, la diadema i el llibre).
 - **Matrícules** (`TD_FORGE` 206/306):
-  - **Balena del remolí** (`balenaremoli`, evolució de la Balena big data, Lògica i dades; aigua + arca): rol `whirl`
-    (`tdbWhirl`): zona remolí al camí on hi ha la distracció, que les arrossega cap al centre (`z.pull`), les frena i les
-    fa mal; ×1,4 amb marea alta; especial `remoli` cada 5 (remolí gegant). Bot 203: ~104.
+  - **Narval blanc de la boira** (`balenaremoli`, abans la Balena del remolí, refeta el 08/12 perquè no funcionava;
+    evolució de la Balena big data, Lògica i dades): rol `fog`. Un narval gros, vell i blanc, amb ullal en espiral, que nada
+    per l'aire, amb el ¬ al front. Bufa boira al camí (`tdbFog`, zona `fog`): la negació. Les distraccions de dins obliden (`tdbForget`,
+    `e.forgetT`): no corre `tdbEnemyAbility`, la velocitat no té les seues habilitats (`tdbForgetDef`), no es parteixen
+    ni bifurquen en morir i perden l'escut; reben +30 % de mal (`fog.vuln`) i hi perden vida. Els caps, la meitat de
+    temps. Es gira cap a on bufa i s'hi queda mirant (`tdbFogFace`, `t.faceR`, classe `faceR`). La boira és un núvol de bonys amb textura (filtre
+    `#tdb-fogtex`, `tdbFogCloud`). Abans d'atacar es gira cap a la distracció (0,32 s, `t.fogWait`)
+    i després bufa. Especial cada 5, `psique` (`tdbPsychic`): damunt de la distracció, un cercle màgic de runes lògiques
+    que ocupa just la zona de l'atac (radi 150) i esclata: mal ×1,6 a les de dins (també a fosques) i les adorm 1,8 s (els
+    caps, la meitat). DPS sola a nivell 1: ~85.
   - **Reserva de la fosa** (`reservafosa`, Biorock + Boia de reserva, Conservació; natura + llum): rol `reserve` amb una
     reserva més gran (radi 150, −40 % velocitat, +25 % mal rebut), llum 200 i `aura` +25 % (320).
     Dins, terra electrificat (`reserve.elec`: zona amb mal continu = mal × elec; llampets `tdbElecHtml`); l'aura es dibuixa

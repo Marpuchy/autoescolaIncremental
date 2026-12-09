@@ -65,7 +65,7 @@ function tdbFire0(t) {
   if (d.role === "dragon") { tdbDragonShot(t); return true; }
   if (d.role === "ring") { tdbRingPulse(t); return true; }
   if (d.role === "hydra") { tdbHydraShot(t); return true; }
-  if (d.role === "whirl") { tdbWhirl(t, targets[0]); return true; } // (la Balena del remolí: un remolí al camí) // (la Hidra: tres caps, tres raigs que travessen) // (l'Anell de corrent: un pols de camp, + o −)
+  if (d.role === "fog") { tdbFog(t, targets[0]); return true; } // (el Narval blanc: boira al camí) // (la Hidra: tres caps, tres raigs que travessen) // (l'Anell de corrent: un pols de camp, + o −)
   if (d.sigma && t.rampOn != null) { // el Sumatori no solta la que ja està sumant mentre la tinga a l'abast
     const keep = tdbTargets(t, 99).find(e => e.uid === t.rampOn);
     if (keep) targets[0] = keep;
@@ -818,20 +818,100 @@ function tdbGeoErupt(t) {
     tdbNumber(sx, sy - 70, "🌋 erupció!", "#ffb347", true);
   }
 }
-// la Balena del remolí (MH, món 6): cada capbussada fa un remolí al camí on hi ha la distracció; les que hi entren hi
-// giren cap al centre (whirl.pull), van lentes i hi perden vida. Amb la marea alta, més gran. Especial: el remolí gegant
-function tdbWhirl(t, e, big = false) {
-  const D = TD_DEFENDERS[t.id], W = D.whirl, S = D.special;
-  if (!big) { t.shots = (t.shots || 0) + 1; if (S && t.shots % S.every === 0) { tdbSpecial(t, e); return; } }
-  if (!e) return;
-  const P = tdbP(e), dd = e.dist, [x, y] = P.at(dd), hi = typeof tdbTideOf === "function" && tdbTideOf() && tdb.tideHigh ? W.tide : 1;
-  const r = (big ? S.radius : W.radius) * hi, dur = big ? S.dur : W.dur;
-  const html = rs => `<g class="whirl"><circle r="${rs.toFixed(0)}" fill="#0a2a44" opacity="0.35"/>${[1, 0.72, 0.46, 0.24].map((k, i) => `<path class="wh wh${i}" d="M${(rs * k).toFixed(0)} 0 A${(rs * k).toFixed(0)} ${(rs * k).toFixed(0)} 0 1 1 ${(-rs * k * 0.7).toFixed(0)} ${(rs * k * 0.7).toFixed(0)}" fill="none" stroke="${i % 2 ? "#5ad8ff" : "#bff4ff"}" stroke-width="${(4 - i * 0.6).toFixed(1)}" stroke-linecap="round" opacity="0.8"/>`).join("")}<circle r="${(rs * 0.12).toFixed(0)}" fill="#02101e"/></g>`;
-  tdbZone(t, "whirl", [x, y], { radius: r, slow: W.slow, dur, zdps: t.stats.dmg * W.dps * tdbAuraMult(t) * (big ? S.mult : 1), html });
-  const z = tdb.zones.at(-1); Object.assign(z, { P, pd: dd, pull: W.pull }); z.r = r; // (sense l'habilitat al radi: ja ve de la marea)
-  if (t.svg) tdbRestart(t.svg, "dive");
-  if (big) { const [sx, sy] = tdbS(x, y); tdbNumber(sx, sy - r * 0.6, "🌀 remolí!", "#7fe8ff", true); }
+// el Narval blanc de la boira (MH, món 6; abans la Balena del remolí): bufa boira blanca al camí on hi ha la
+// distracció. És la negació (¬): les que hi entren obliden les seues habilitats (tdbForget), reben més mal (fog.vuln) i
+// hi perden vida. Especial: la boira gegant (més gran, dura més i fa més mal)
+function tdbFog(t, e) {
+  const D = TD_DEFENDERS[t.id], S = D.special;
+  t.shots = (t.shots || 0) + 1;
+  const special = S && t.shots % S.every === 0;
+  if (!e) { if (special) tdbSpecial(t, e); return; }
+  // primer es gira cap a la distracció i, quan ja hi mira, ataca (si ja hi mirava, ataca de seguida)
+  const [x] = tdbPos(e), [hx] = tdb.world.slots[t.slot];
+  const turned = tdbFogFace(t, x - hx);
+  if (turned) t.fogWait = { e, special, left: 0.32 };
+  else if (special) tdbSpecial(t, e); else tdbFogBlow(t, e);
 }
+function tdbFogBlow(t, e) {
+  const F = TD_DEFENDERS[t.id].fog, [x, y] = tdbPos(e);
+  tdbZone(t, "fog", [x, y], { radius: F.radius, slow: F.slow, dur: F.dur, vuln: F.vuln, zdps: t.stats.dmg * F.dps * tdbAuraMult(t), html: tdbFogCloud });
+  tdb.zones.at(-1).forget = F.forget;
+  if (t.svg) tdbRestart(t.svg, "fire");
+}
+// el gir abans d'atacar (es crida cada fotograma, des de tdbForgetTick)
+function tdbFogWaitTick(dt) {
+  for (const t of Object.values(tdb.towers)) if (t.fogWait && (t.fogWait.left -= dt) <= 0) {
+    const { e, special } = t.fogWait; t.fogWait = null;
+    const tg = e.hp > 0 ? e : tdbTargets(t)[0];
+    if (special) tdbSpecial(t, tg); else if (tg) tdbFogBlow(t, tg);
+  }
+}
+// es gira cap a on pega (el dibuix mira a l'esquerra: si la distracció és a la dreta, es dona la volta) i s'hi queda
+// mirant fins al tir següent (t.faceR: es torna a posar si es redibuixa)
+// (torna si s'ha hagut de girar)
+const tdbFogFace = (t, dx) => { if (Math.abs(dx) <= 8 || !!t.faceR === dx > 0) return false; t.faceR = dx > 0; t.svg?.classList.toggle("faceR", t.faceR); return true; };
+// la boira: un núvol de veritat (bonys de diferents mides, amb el filtre de textura #tdb-fogtex) i el ¬ que s'esvaïx
+function tdbFogCloud(rs) {
+  tdbFogDefs();
+  const puffs = [[0, -0.18, 0.42], [-0.42, -0.05, 0.34], [0.44, -0.04, 0.36], [-0.72, 0.1, 0.24], [0.74, 0.1, 0.26], [-0.22, 0.12, 0.34], [0.24, 0.13, 0.32], [0, 0.2, 0.3], [-0.5, -0.24, 0.22], [0.48, -0.26, 0.2]];
+  const layer = (dy, fill, op, k = 1) => puffs.map(([dx, py, pr], i) => `<circle class="fp fp${i % 3}" cx="${(dx * rs).toFixed(0)}" cy="${((py * 0.62 + dy) * rs).toFixed(0)}" r="${(pr * rs * k).toFixed(0)}" fill="${fill}" opacity="${op}"/>`).join("");
+  return `<g class="fogz"><g filter="url(#tdb-fogtex)">${layer(0.08, "#8a98b8", 0.35, 1.05)}${layer(0, "url(#tdb-fogfill)", 0.62)}</g>
+    <text class="fgneg" y="${(-rs * 0.12).toFixed(0)}" text-anchor="middle" font-size="${(rs * 0.45).toFixed(0)}" font-weight="800" fill="#ffffff">¬</text></g>`;
+}
+function tdbFogDefs() {
+  if ($("tdb-fogtex")) return;
+  const d = el("defs", {}, $("tdb-svg"));
+  d.innerHTML = `<filter id="tdb-fogtex" x="-25%" y="-35%" width="150%" height="170%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="7" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="14" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation="1.6"/></filter>
+    <radialGradient id="tdb-fogfill" cx="0.45" cy="0.3" r="0.8"><stop offset="0" stop-color="#ffffff"/><stop offset="0.6" stop-color="#e6ecf8"/><stop offset="1" stop-color="#b8c4dc"/></radialGradient>`;
+}
+// l'atac psíquic (especial del Narval blanc): damunt de la distracció s'obri un cercle màgic (anells de runes lògiques
+// que giren i un hexagrama) que ocupa just la zona de l'atac i esclata. Fa mal a totes les distraccions de dins (també a
+// les de la foscor: és psíquic) i les adorm un moment (els caps, la meitat)
+function tdbPsychic(t, s, target) {
+  const e0 = target?.hp > 0 ? target : tdb.enemies.find(o => o.hp > 0);
+  if (!e0) return;
+  const [ex, ey] = tdbPos(e0);
+  if (t.svg) tdbRestart(t.svg, "psy");
+  // el cercle ocupa just la zona on fa efecte (s.radius, en unitats del mapa)
+  const [sx, sy] = tdbS(ex, ey), rs = tdbS(ex + s.radius, ey)[0] - sx, k = rs / 70, runes = "¬∧∨→↔∀∃⊤⊥";
+  const g = el("g", { class: "tdb-psy", transform: `translate(${sx.toFixed(1)} ${sy.toFixed(1)})` }, $("tdb-fx"));
+  const ring = (r, n, cls, size) => `<g class="${cls}"><circle r="${r}" fill="none" stroke="#c89aff" stroke-width="2.4"/><circle r="${r - 9}" fill="none" stroke="#a86bff" stroke-width="1.2"/>
+    ${Array.from({ length: n }, (_, i) => { const a = i / n * Math.PI * 2, rr = r - 4.5; return `<text x="${(Math.cos(a) * rr).toFixed(1)}" y="${(Math.sin(a) * rr + size * 0.35).toFixed(1)}" font-size="${size}" text-anchor="middle" fill="#efe0ff" transform="rotate(${(a * 180 / Math.PI + 90).toFixed(0)} ${(Math.cos(a) * rr).toFixed(1)} ${(Math.sin(a) * rr).toFixed(1)})">${runes[i % runes.length]}</text>`; }).join("")}</g>`;
+  const hex = [0, 1].map(k => `<path d="${[0, 1, 2].map(i => { const a = (i / 3 + k / 6) * Math.PI * 2 - Math.PI / 2; return `${i ? "L" : "M"}${(Math.cos(a) * 34).toFixed(1)} ${(Math.sin(a) * 34).toFixed(1)}`; }).join(" ")} Z" fill="none" stroke="#e0b8ff" stroke-width="2"/>`).join("");
+  g.innerHTML = `<g transform="scale(${k.toFixed(3)})"><g class="psc"><circle class="psglow" r="70" fill="#a86bff" opacity="0.18"/>${ring(68, 16, "psr1", 10)}${ring(46, 10, "psr2", 9)}<g class="pshex">${hex}</g>
+    <text class="psneg" text-anchor="middle" y="9" font-size="26" font-weight="900" fill="#ffffff">¬</text></g>
+    ${[0, 1].map(i => `<circle class="pswave" style="animation-delay:${0.6 + i * 0.16}s" r="70" fill="#c89aff" fill-opacity="0.25" stroke="${i ? "#e0b8ff" : "#a86bff"}" stroke-width="${4 - i}"/>`).join("")}</g>`;
+  setTimeout(() => g.remove(), 1900);
+  const dmg = t.stats.dmg * s.mult * tdbAuraMult(t);
+  for (const e of [...tdb.enemies]) {
+    if (e.hp <= 0 || tdbDistTo(e, ex, ey) > s.radius) continue;
+    e.stunT = Math.max(e.stunT || 0, s.stun * (e.def.boss ? 0.5 : 1));
+    const [x, y] = tdbS(...tdbPos(e)); tdbNumber(x, y - e.size - 6, "z z", "#e0b8ff");
+    tdbDamage(e, dmg, t, true);
+  }
+  tdbNumber(sx, sy - 80, "¬ psique!", "#e0b8ff", true);
+}
+// Oblidar (la boira del Narval blanc): mentre dura (e.forgetT), la distracció no fa servir les seues habilitats
+// (tdbEnemyAbility no corre, ni el que canvia la velocitat, ni partir-se o bifurcar-se en morir) i l'escut se'n va.
+// Els caps, la meitat de temps
+function tdbForget(e, dur) {
+  if (e.def.boss) dur *= 0.5;
+  if (!(e.forgetT > 0)) {
+    if (e.shield > 0) { e.shield = 0; e.el?.querySelector(".tdb-shieldb")?.remove(); }
+    e.hideT = 0; // (el Cranc ermità ix de la closca)
+    e.el?.classList.add("forgot");
+    const [x, y] = tdbS(...tdbPos(e)); tdbNumber(x, y - e.size, "¬", "#eef4ff", true);
+  }
+  e.forgetT = Math.max(e.forgetT || 0, dur);
+}
+function tdbForgetTick(dt) {
+  tdbFogWaitTick(dt);
+  for (const e of tdb.enemies) if (e.forgetT > 0 && (e.forgetT -= dt) <= 0) { e.forgetT = 0; e.el?.classList.remove("forgot"); }
+}
+// el que queda d'una distracció que ha oblidat: només el que és (per a la velocitat)
+const TD_FORGET_KEEP = ["name", "hp", "speed", "lives", "mana", "saber", "size", "boss", "giant"];
+const tdbForgetDef = e => e.forgetPlain ||= Object.fromEntries(TD_FORGET_KEEP.filter(k => k in e.def).map(k => [k, e.def[k]]));
 // la Hidra de les xemeneies (MH, món 5): tres caps; cada un apunta a una distracció diferent (primer, les de fosques) i el
 // raig travessa totes les de la línia. Amb les fumaroles en erupció, cada cap dispara dues vegades. Cada special.every, el
 // raig triple: els tres caps a la mateixa, ample i ×mult (TD_SPECIAL_FX.tripleraig).

@@ -508,9 +508,10 @@ const TD_DEFENDERS = {
                  hydra: { heads: 3, width: 22 }, special: { every: 6, type: "tripleraig", mult: 2.4, width: 38 },
                  desc: "El Peix drac negre, evolucionat a la calor de les xemeneies: un cos amb vetes de lava i tres caps, cada un amb la seua llumeta. Cada cap apunta a una distracció diferent (primer, a les de fosques: hi veu i els fa un 40 % més de mal) i el seu raig travessa totes les que troba en línia. Quan les fumaroles entren en erupció, els tres caps disparen doble. Cada 6, els tres caps ajunten el raig en un de sol, ample, que travessa tot (×2,4)." },
   // (08/12, món 6 de l'Abisme) la Balena del remolí i la Reserva de la fosa
-  balenaremoli:{ mode: "abi", subj: "dad", rar: "mh", name: "Balena del remolí", dmg: 30, rate: 0.5, range: 320, cost: 170, role: "whirl",
-                 whirl: { radius: 110, slow: 0.6, dur: 2.6, dps: 0.28, pull: 2.2, tide: 1.4 }, special: { every: 5, type: "remoli", radius: 190, dur: 4, mult: 2 },
-                 desc: "La Balena big data, evolucionada: s'ha capbussat al fons de la fosa. Cada vegada que es capbussa, fa un remolí al camí on hi ha una distracció: les que hi entren hi giren (les arrossega cap al centre), van molt lentes i hi perden vida. Amb la marea alta, el remolí és més gran. Cada 5, un remolí gegant que dura més i fa el doble de mal." },
+  // (08/12) la Balena del remolí es refà (mateix id): el Narval blanc de la boira, la negació ¬
+  balenaremoli:{ mode: "abi", subj: "dad", rar: "mh", name: "Narval blanc de la boira", dmg: 30, rate: 0.5, range: 330, cost: 170, role: "fog",
+                 fog: { radius: 120, slow: 0.85, dur: 3, dps: 0.3, vuln: 0.3, forget: 2.5 }, special: { every: 5, type: "psique", radius: 150, mult: 1.6, stun: 1.8 },
+                 desc: "La Balena big data, evolucionada: al fons de la fosa s'ha fet un narval gros, vell i blanc, amb un ullal llarg en espiral, i ara nada per l'aire dins de la seua boira. Bufa boira blanca damunt del camí: és la negació (¬). Les distraccions que hi entren obliden el que són: perden les habilitats (escuts, fugides, curacions, partir-se…), reben un 30 % més de mal i hi perden vida. Els caps només obliden la meitat de temps. Es gira cap a on bufa. Cada 5, l'atac psíquic: damunt de la distracció s'obri un cercle màgic de runes lògiques que esclata; fa mal a totes les que hi ha dins i les adorm un moment (els caps, la meitat)." },
   reservafosa: { light: { r: 200 }, mode: "abf", subj: "cns", rar: "mh", name: "Reserva de la fosa", dmg: 22, rate: 0.5, range: 300, cost: 170, role: "reserve", calc: true,
                  reserve: { radius: 120, slow: 0.4, weak: 0.25, elec: 1, multi: true }, aura: { dmg: 0.25, radius: 320 },
                  desc: "El Biorock i la Boia de reserva marina, fets u: una reserva marina dins de la fosa, amb l'escull que creix al voltant de la boia. Delimita una zona a cada tram de camí del seu abast (dalt, baix, als costats): les distraccions hi van un 40 % més lentes i reben un 25 % més de mal. Dins, el terra està electrificat (com els ferros del biorock): les que hi passen perden vida tota l'estona. Il·lumina el seu tram, i les criatures del voltant (320) fan +25 % de mal: hi està unida amb barres de ferro cobertes de calç." },
@@ -544,7 +545,7 @@ const TD_FORGE = {
   clinica:     { world: 304, evolve: "corredor", key: "💎 Pedra de la clínica de l'escull" },
   geotermica:  { world: 205, evolve: "turbina", key: "💎 Pedra de la central geotèrmica" },
   hidra:       { world: 305, evolve: "taurobalena", key: "💎 Pedra de la hidra de les xemeneies" },
-  balenaremoli:{ world: 206, evolve: "balena", key: "💎 Pedra de la balena del remolí" },
+  balenaremoli:{ world: 206, evolve: "balena", key: "💎 Pedra del narval blanc" },
   reservafosa: { world: 306, from: ["biorock", "boiareserva"], key: "📜 Recepta de la reserva de la fosa" },
 };
 

@@ -921,14 +921,58 @@ body.tdb-away .tdb-zone.kelpnet .kp { animation-play-state: paused; }
 .tdb-vburst .vb-smoke circle:nth-child(2) { animation-delay: 0.45s; } .tdb-vburst .vb-smoke circle:nth-child(3) { animation-delay: 0.9s; } .tdb-vburst .vb-smoke circle:nth-child(4) { animation-delay: 1.35s; }
 @keyframes vb-smoke { 0% { transform: translateY(20px) scale(0.5); opacity: 0; } 15% { opacity: 0.75; } 100% { transform: translateY(-110px) scale(2); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .tdb-vents.erupt > g > path, .tdb-vents.erupt > g > ellipse, .tdb-vburst .vb-col, .tdb-vburst .vb-smoke circle { animation: none; } }
-/* (08/12) món 6: la Balena del remolí, el remolí que fa al camí, la Reserva de la fosa */
-.tdc-balenaremoli .whirlbase ellipse { animation: wh-dash 1.6s linear infinite; }
+/* (08/12) món 6: la Balena blanca de la boira (abans del remolí), la seua boira al camí, la Reserva de la fosa */
+/* gira cap a on bufa (el dibuix mira a l'esquerra) i sura amunt i avall */
+.tdc-balenaremoli .b { transform-box: view-box; transform-origin: 60px 60px; transition: transform 0.3s ease; }
+.tdc-balenaremoli.faceR .b { transform: scaleX(-1); }
+.tdc-balenaremoli .body { animation: bw-float 4.2s ease-in-out infinite; }
+@keyframes bw-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+.tdc-balenaremoli .tail { transform-box: view-box; transform-origin: 98px 62px; animation: bw-tail 2.6s ease-in-out infinite; }
+@keyframes bw-tail { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-8deg); } }
+.tdc-balenaremoli .fogw ellipse { transform-box: fill-box; transform-origin: center; animation: bw-fog 5s ease-in-out infinite alternate; }
+.tdc-balenaremoli .fw1 ellipse { animation-duration: 6.4s; animation-direction: alternate-reverse; }
+@keyframes bw-fog { from { transform: translateX(-5px) scaleX(0.9); } to { transform: translateX(6px) scaleX(1.12); } }
+.tdc-balenaremoli .neg { animation: bw-neg 2.4s ease-in-out infinite alternate; }
+@keyframes bw-neg { from { opacity: 0.55; } to { opacity: 1; filter: drop-shadow(0 0 3px #ff3b4e); } }
+.tdc-balenaremoli .puff { opacity: 0; }
+.tdc-balenaremoli.fire .puff { animation: bw-puff 0.9s ease-out; }
+.tdc-balenaremoli.fire .puff .pf { transform-box: fill-box; transform-origin: center; animation: bw-pf 0.9s ease-out; }
+.tdc-balenaremoli.fire .mouth { transform-box: view-box; transform-origin: 24px 68px; animation: bw-mouth 0.9s ease-out; }
+@keyframes bw-puff { 0% { opacity: 0; } 20% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes bw-pf { from { transform: translateX(6px) scale(0.4); } to { transform: translateX(-14px) scale(1.6); } }
+@keyframes bw-mouth { 30% { transform: scaleY(2.4); } }
+/* l'atac psíquic: el ¬ del front i l'ullal s'encenen de lila */
+.tdc-balenaremoli.psy .neg path:first-child { animation: bw-psyneg 1.2s ease-out; }
+.tdc-balenaremoli.psy .tusk { animation: bw-psytusk 1.2s ease-out; }
+@keyframes bw-psyneg { 30% { stroke: #e0b8ff; filter: drop-shadow(0 0 6px #a86bff); stroke-width: 4.5; } }
+@keyframes bw-psytusk { 30% { filter: drop-shadow(0 0 5px #a86bff) brightness(1.3); } }
+/* el cercle màgic damunt de la distracció: s'obri girant, l'hexagrama s'encén i esclata en ones lila */
+.tdb-psy .psc { animation: bw-psc 1.8s ease-out both; }
+@keyframes bw-psc { 0% { transform: scale(0.2) rotate(-60deg); opacity: 0; } 25% { transform: scale(1.05) rotate(0); opacity: 1; } 70% { transform: scale(1); opacity: 1; } 100% { transform: scale(1.3); opacity: 0; } }
+.tdb-psy .psr1 { animation: bw-spin 3s linear infinite; } .tdb-psy .psr2 { animation: bw-spin 2.2s linear infinite reverse; }
+@keyframes bw-spin { to { transform: rotate(360deg); } }
+.tdb-psy .pshex { animation: bw-hex 1.8s ease-out both; filter: drop-shadow(0 0 4px #a86bff); }
+@keyframes bw-hex { 0%, 20% { opacity: 0; } 40% { opacity: 1; } 100% { opacity: 0.6; transform: rotate(60deg); } }
+.tdb-psy .psneg { filter: drop-shadow(0 0 6px #a86bff); }
+.tdb-psy .psglow { animation: bw-glow 1.8s ease-out both; }
+@keyframes bw-glow { 0% { opacity: 0; } 35% { opacity: 0.35; } 100% { opacity: 0; } }
+.tdb-psy .pswave { opacity: 0; animation: bw-psyring 0.7s ease-out both; }
+@keyframes bw-psyring { from { transform: scale(0.15); opacity: 0.95; } to { transform: scale(1); opacity: 0; } }
+/* la boira al camí: núvols de veritat (bonys que respiren i es desplacen) */
+.tdb-zone.fog .fp { transform-box: fill-box; transform-origin: center; animation: bw-puffz 3.4s ease-in-out infinite alternate; }
+.tdb-zone.fog .fp1 { animation-duration: 4.2s; animation-direction: alternate-reverse; } .tdb-zone.fog .fp2 { animation-duration: 2.8s; }
+@keyframes bw-puffz { from { transform: translate(-3px, 1px) scale(0.94); } to { transform: translate(4px, -2px) scale(1.08); } }
+.tdb-zone.fog .fogz { animation: bw-fogin 0.6s ease-out; }
+@keyframes bw-fogin { from { opacity: 0; transform: scale(0.5); } }
+.tdb-zone.fog .fgneg { opacity: 0.5; animation: bw-negfade 2.4s ease-out forwards; }
+@keyframes bw-negfade { from { opacity: 0.8; transform: translateY(0); } to { opacity: 0; transform: translateY(-20px); } }
+.tde.forgot, .tdb-enemy.forgot { filter: grayscale(0.7) brightness(1.15); }
 @keyframes wh-dash { to { stroke-dashoffset: -80; } }
 @keyframes wh-spin { to { transform: rotate(-360deg); } }
 .tdb-zone.whirl .whirl { animation: wh-spin 1.4s linear infinite; }
 .tdc-reservafosa .lamp { animation: lv-q 1.6s ease-in-out infinite alternate; }
 .tdc-reservafosa .bubs circle { animation: vt-bub 2.6s linear infinite; }
-@media (prefers-reduced-motion: reduce) { .tdc-balenaremoli .whirlbase ellipse, .tdb-zone.whirl .whirl, .tdc-reservafosa .lamp, .tdc-reservafosa .bubs circle { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .tdc-balenaremoli .body, .tdc-balenaremoli .tail, .tdc-balenaremoli .fogw ellipse, .tdc-balenaremoli .neg, .tdb-zone.fog .fp, .tdb-zone.fog .fgneg, .tdb-psy .psc, .tdb-psy .psr1, .tdb-psy .psr2, .tdb-psy .pshex, .tdb-psy .pswave, .tdc-reservafosa .lamp, .tdc-reservafosa .bubs circle { animation: none; } }
 .loopspin { transform-box: fill-box; transform-origin: center; animation: wh-spin 2.2s linear infinite; }
 @media (prefers-reduced-motion: reduce) { .loopspin { animation: none; } }
 /* (08/12) món 6: roca, fosa i cristalls de sofre */
