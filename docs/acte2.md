@@ -737,12 +737,12 @@ Decisions de l'usuari:
 
 ### Criatures de la Metròpoli (09/12)
 
-- **Engranatge π** (`engranatge`, gratacel `mti`, alg, rara, físic; dany 10, 1 tir/s, abast 250, 55 de maná,
+- **Engranatge π** (`engranatge`, gratacel `mti`, alg, **èpica** des del 09/12 (abans rara: només van canviar dany i abast), físic; dany 18, 1 tir/s, abast 290, 55 de maná,
   `role: "gear"`): un engranatge de neó de sis dents amb π a l'eix (`js/td/art/08-criatures-metropoli.js`). Llança la dent
   de dalt (`tdbGearShot`) i gira 60° (`.gw`, `tdbGearTurn`); la dent llançada fa la volta i torna a créixer en 5 tirs
   (`.gti.grow`). Al sisé tir (la volta, 2π) l'especial `gir` (`tdbGearBurst`, estallit `gear`): les sis dents ixen girant
-  cap a fora i peguen a tot el que hi ha a 210 (×2). Demo: escena `gear` (grups de quatre). DPS sol (W=201): 28 (Hipocamp
-  31, Tremolosa 12).
+  cap a fora i peguen a tot el que hi ha a 210 (×2). Demo: escena `gear` (grups de quatre). DPS sol (W=201): 50 (èpiques
+  de l'Abisme: 42-56).
 
 Pendent: les altres 7 criatures (una a una) i els mons 2-6.
 

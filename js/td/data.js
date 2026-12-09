@@ -520,7 +520,7 @@ const TD_DEFENDERS = {
                  special: { every: 7, type: "temporal", mult: 2, stun: 0.8 },
                  desc: "La Posidònia i la Tala de kelp, fetes bosc submarí: talla frondes de kelp i les deixa caure al camí com xarxes que enreden (parada 0,4 s) i frenen; cada 3 tirs hi planta també una mata de posidònia que fueteja el que passa. Les xarxes creixen mentre duren (fins al doble de mal) i tornen a enredar cada 2,5 s. Cada 7 tirs, temporal: una ona arrasa el bosc i totes les seues xarxes cauen de colp damunt de les distraccions (×2 i parada 0,8 s)." },
   // ---- ACTE 2, la Metròpoli (el gratacel, Informàtica): mode "mti"
-  engranatge:  { mode: "mti", subj: "alg", rar: "rar", name: "Engranatge π", dmg: 10, rate: 1, range: 250, cost: 55, role: "gear",
+  engranatge:  { mode: "mti", subj: "alg", rar: "epic", name: "Engranatge π", dmg: 18, rate: 1, range: 290, cost: 55, role: "gear",
                  special: { every: 6, type: "gir", radius: 210, mult: 2 },
                  desc: "Un engranatge de sis dents amb π al botó del mig. Llança la dent de dalt i gira 60° (π/3): la dent que falta va fent la volta i torna a créixer pel camí. Al sisé tir ha fet una volta sencera (2π) i escup totes les dents alhora en una ràfega circular que pega a tot el que hi ha al voltant (210)." },
 };
