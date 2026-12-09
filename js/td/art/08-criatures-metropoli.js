@@ -49,16 +49,18 @@ Object.assign(TD_ART, {
         ${glyphText(60, 47, 8, "Σ", C)}${[52, 67, 82].map((y, v) => `${tube(`M26 ${y} H94`, C, 1.6)}<g class="vareta v${v}">${[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(i => `<g class="bd i${i}">${bead((36 + i * 5.9).toFixed(1), y)}</g>`).join("")}</g>`).join("")}</g>${sparks(C)}`,
       proj: `<circle r="4.4" fill="${C}" opacity="0.3"/>${bead(0, 0)}`, throw: { c: [90, 52] },
     }; })(),
-  // Fractal de neó (alg, llegendària): el triangle de Sierpinski (el gran, .lv1 i .lv2, que s'encenen per torns); llança el
-  // triangle menut de dalt (.al), que en pegar es dividix en tres (estallit «frac»)
+  // Fractal de neó (alg, llegendària): el triangle de Sierpinski (el gran, .lv1 i .lv2, que s'encenen per torns). Les peces
+  // que llança són els triangles del mig, els invertits que toquen les cantonades dels altres (.inn .k0 el gran, .k1–.k3 els
+  // menuts): ixen d'un en un i tornen a créixer
   fractal: (() => { const C = TD_GLOW.alg, f = v => v.toFixed(1);
     const tri = (x, y, s, n) => n === 0 ? `M${f(x)} ${f(y - s)} L${f(x + s * 0.866)} ${f(y + s / 2)} L${f(x - s * 0.866)} ${f(y + s / 2)} Z ` :
       tri(x, y - s / 2, s / 2, n - 1) + tri(x + s * 0.433, y + s / 4, s / 2, n - 1) + tri(x - s * 0.433, y + s / 4, s / 2, n - 1);
-    const small = (x, y, s) => `<path d="${tri(x, y, s, 0)}" fill="${C}" fill-opacity="0.35"/>${tube(tri(x, y, s, 0), C, 2.4)}`;
+    const mid = (x, y, s) => `M${f(x + s * 0.433)} ${f(y - s / 4)} L${f(x)} ${f(y + s / 2)} L${f(x - s * 0.433)} ${f(y - s / 4)} Z`; // el triangle invertit del mig
+    const piece = (d, k) => `<g class="inn k${k}"><path d="${d}" fill="${C}" fill-opacity="0.4"/>${tube(d, C, 2)}</g>`;
     return {
       svg: `${runeBase(C)}<g class="b"><path d="M60 22 L102 94 L18 94 Z" fill="#160f2a"/>
-        <g class="lv lv2">${tube(tri(60, 70, 48, 2), C, 1.8)}</g><g class="lv lv1">${tube(tri(60, 70, 48, 1), C, 2.4)}</g>${tube("M60 22 L101.6 94 L18.4 94 Z", C, 3.4)}
-        <g class="al">${small(60, 34, 12)}</g>${core(60, 70, C, 2.6)}</g>${sparks(C)}`,
-      proj: small(0, 2, 10), throw: { l: [60, 34] },
+        ${piece(mid(60, 70, 48), 0)}${piece(mid(60, 46, 24), 1)}${piece(mid(80.8, 82, 24), 2)}${piece(mid(39.2, 82, 24), 3)}
+        <g class="lv lv2">${tube(tri(60, 70, 48, 2), C, 1.8)}</g><g class="lv lv1">${tube(tri(60, 70, 48, 1), C, 2.4)}</g>${tube("M60 22 L101.6 94 L18.4 94 Z", C, 3.4)}</g>${sparks(C)}`,
+      proj: `<path d="${mid(0, -2, 22)}" fill="${C}" fill-opacity="0.45"/>${tube(mid(0, -2, 22), C, 2.4)}`, throw: { c: [60, 70] },
     }; })(),
 });

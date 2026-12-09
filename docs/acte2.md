@@ -779,7 +779,7 @@ les Matrícules d'Honor. 4 per camp (comuna o rara, èpica, llegendària, mític
   llança la boleta de més a la dreta de la vareta que toca (`tdbAbacShot`, ix de la boleta mateixa) i, buida la vareta,
   s'omple de colp (`.refill`, entren lliscant). DPS sol (W=201): 26.
 - **Fractal de neó** (`fractal`, alg, llegendària, buit; dany 22, 0,8 tirs/s, abast 300, 120): el triangle de Sierpinski
-  (els nivells s'encenen per torns, `.lv`); llança el triangle de dalt (`.al`) i en pegar es dividix en tres que salten a
+  (els nivells s'encenen per torns, `.lv`); llança, d'un en un, els triangles del mig (els invertits, `.inn .k0-3`; ixen i tornen a créixer, `tdbFractalShot`) i en pegar es dividixen en tres que salten a
   les veïnes a 170 (`tdbFractalSplit`, estallit `frac`), cada nivell ×0,6 i més menut, fins a 3 nivells. Demo: `fractal`.
   DPS sol (W=201): 79 (llegendàries: 62-70; la Turbina, de zona, 193).
 - Esbossos de les que falten: `tools/esbossos/esb1.js` (gratacel) i `esb2.js` (parc); es passen al joc una a una.

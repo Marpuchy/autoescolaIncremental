@@ -92,7 +92,7 @@ function tdbFire0(t) {
   }
   const part = (TD_ART[t.id].throw || {}).c ? "c" : t.side ? "r" : "l";
   if (d.role === "gear") { tdbGearShot(t, targets[0]); return true; }
-  if (d.role === "fractal") { tdbProjectile(t, targets[0], t.stats.dmg, { part: "l" }); tdb.projs[tdb.projs.length - 1].frac = 0; return true; }
+  if (d.role === "fractal") { tdbFractalShot(t, targets[0]); return true; }
   if (d.role === "abac") { tdbAbacShot(t, targets[0]); return true; } // (l'Àbac: una boleta) // (l'Engranatge π: la dent de dalt, i gira 60°)
   if (d.role === "pulse") { tdbPulse(t); return true; }
   if (d.pulseEvery && t.shots % d.pulseEvery === 0) tdbPulse(t); // el Pi Mare: un anell del tronc, a més de la pinya
@@ -1236,4 +1236,12 @@ function tdbFractalSplit(p, e) {
     tdbProjectile(p.t, o, p.dmg * F.mult, { from: [x, y - e.size * 0.45], cls: `frac${lv}` });
     const q = tdb.projs[tdb.projs.length - 1]; q.frac = lv; q.fracSeen = [...seen, ...near.map(n => n.uid)]; q.scale *= Math.pow(0.72, lv);
   }
+}
+// el Fractal llança, d'un en un, els triangles del mig (el gran i els tres menuts); el que ix desapareix i torna a créixer
+function tdbFractalShot(t, e) {
+  const k = (t.shots - 1) % 4, sel = `.inn.k${k}`;
+  tdbProjectile(t, e, t.stats.dmg, { from: tdbThrowFrom(t, "c", sel) });
+  const q = tdb.projs[tdb.projs.length - 1]; q.frac = 0; if (k) q.scale *= 0.6; // (els menuts, més menuts)
+  const g = t.svg?.querySelector(sel);
+  if (g) { g.classList.remove("grow"); void g.getBoundingClientRect(); g.style.animationDuration = `${(3.6 / t.stats.rate).toFixed(2)}s`; g.classList.add("grow"); }
 }
