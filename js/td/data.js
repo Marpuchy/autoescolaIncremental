@@ -523,6 +523,8 @@ const TD_DEFENDERS = {
   engranatge:  { mode: "mti", subj: "alg", rar: "epic", name: "Engranatge π", dmg: 18, rate: 1, range: 290, cost: 55, role: "gear",
                  special: { every: 6, type: "gir", radius: 210, mult: 2 },
                  desc: "Un engranatge de sis dents amb π al botó del mig. Llança la dent de dalt i gira 60° (π/3): la dent que falta va fent la volta i torna a créixer pel camí. Al sisé tir ha fet una volta sencera (2π) i escup totes les dents alhora en una ràfega circular que pega a tot el que hi ha al voltant (210)." },
+  bracrobot:   { mode: "mti", subj: "prg", rar: "comu", name: "Braç robòtic bucle", dmg: 12, rate: 1.5, range: 230, cost: 30, role: "single", regrow: 0.6,
+                 desc: "Un braç robòtic de cadena de muntatge, amb «for» al panell de la base. Llança la pinza contra la distracció i li'n torna a créixer una altra al canell." },
 };
 // Com s'aconseguixen les de Matrícula d'Honor: a l'onada 100 del món (world) es guanya la recepta o la pedra
 const TD_FORGE = {
@@ -772,7 +774,7 @@ const TD_DEFENDER_ELEMENT = {
   vm: "buit", aguila: "fisic", sumatori: "buit", brigada: "foc",
   veritat: "electric", grans: "buit", quantif: "arca", montecarlo: "arca",
   gla: "fisic", micorriza: "natura", ecoducte: "fisic", microreserva: "natura",
-  hipocamp: "buit", coralgit: "arca", tremolosa: "electric", estrellagraf: "aigua", engranatge: "fisic",
+  hipocamp: "buit", coralgit: "arca", tremolosa: "electric", estrellagraf: "aigua", engranatge: "fisic", bracrobot: "fisic",
   escullera: "fisic", talakelp: "natura", barrera: "natura",
   secchi: "llum", ctd: "electric", rov: "llum",
   biorock: "electric", corredor: "natura", santuari: "aigua",

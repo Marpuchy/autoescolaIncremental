@@ -744,7 +744,11 @@ Decisions de l'usuari:
   cap a fora i peguen a tot el que hi ha a 210 (×2). Demo: escena `gear` (grups de quatre). DPS sol (W=201): 50 (èpiques
   de l'Abisme: 42-56).
 
-Pendent: les altres 7 criatures (una a una) i els mons 2-6.
+- **Braç robòtic bucle** (`bracrobot`, gratacel `mti`, prg, comuna, físic; dany 12, 1,5 tirs/s, abast 230, 30 de maná,
+  `role: "single"`): un braç de cadena de muntatge amb «for» al panell de la base; llança la pinza del canell (`.al`, gira
+  cap on va) i n'hi torna a créixer una. Sense habilitat (ho va voler així l'usuari). DPS sol (W=201): 16 (Coral git 18).
+
+Pendent: les altres 6 criatures (una a una) i els mons 2-6.
 
 ## Revisió de l'Abisme (08/12)
 
