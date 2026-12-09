@@ -291,7 +291,9 @@ function gratacel() {
 }
 
 // =====================================================================================================================
-// El Parc (Forestal): un parc abandonat entre edificis, a l'hora blava. No té sostre: el cel entre les façanes. Terra
+// El Parc (Forestal): amb la mateixa distribució que les sales d'Alba d'abans (la Cúpula de kelp i el bosc): l'arc dels
+// mons al fons a l'esquerra, el cristall al fons a la dreta, estudiar a la paret dreta, el bestiari davant a la dreta.
+// Un parc abandonat entre edificis, a l'hora blava. No té sostre: el cel entre les façanes. Terra
 // d'asfalt esquerdat amb herba i arrels que el trenquen, un camí de rajoles, bancs vells; la Ferralla s'hi amuntega
 // (pneumàtics, llaunes) però la natura torna a guanyar.
 function parc() {
@@ -318,7 +320,7 @@ function parc() {
     for (let y = 0.25; y < H + 1; y += 0.25) { b += line([-W, y, 0.2], [-W, y, BACK]); b += line([W, y, 0.2], [W, y, BACK]); }
     s += `<g stroke="#2a1a1a" stroke-width="1" opacity="0.5">${b}</g>`;
     // grafit (a la dreta): un cor i unes lletres
-    const gf = face({ x0: W, x1: W + 0.01, y0: 1.3, y1: 2.3, z0: 2.4, z1: 4.0 }, "left");
+    const gf = face({ x0: -W - 0.01, x1: -W, y0: 1.4, y1: 2.4, z0: 6.2, z1: 7.8 }, "right");
     s += `<path d="${pathOn(gf, [[0.1, 0.5], [0.3, 0.2], [0.5, 0.45], [0.7, 0.15], [0.9, 0.5], [0.5, 0.9], [0.1, 0.5]])}" fill="none" stroke="${PK}" stroke-width="4" opacity="0.7"/>`;
     s += `<path d="${pathOn(gf, [[0.15, 0.95], [0.85, 0.95]])}" stroke="${CY}" stroke-width="5" opacity="0.5"/>`;
     // heura que puja per les parets
@@ -331,7 +333,7 @@ function parc() {
     }
     // el terra: asfalt amb esquerdes, clapes d'herba i un camí de rajoles cap al fons
     s += poly([[-W, 0, 0], [W, 0, 0], [W, 0, BACK], [-W, 0, BACK]], `fill="url(#mp-asphalt)"`);
-    for (let i = 0; i < 18; i++) { const x = -W + 0.5 + rnd() * (2 * W - 1), z = 0.6 + rnd() * 7.8; if (Math.abs(x) < 1.4 && Math.abs(z - 4.3) < 0.8) continue;
+    for (let i = 0; i < 18; i++) { const x = -W + 0.5 + rnd() * (2 * W - 1), z = 0.6 + rnd() * 7.8; if (Math.abs(x) < 1.4 && Math.abs(z - 4.6) < 0.8) continue;
       s += `<path d="${ellipseOnFloor(x, z, 0.3 + rnd() * 0.6, 0.15 + rnd() * 0.25, 20, 0.003)}" fill="${rnd() < 0.5 ? "#3f6e30" : "#4a7a3a"}" opacity="0.85"/>`; }
     let cr = "";
     for (let i = 0; i < 12; i++) { let x = -W + rnd() * 2 * W, z = 0.5 + rnd() * 8, pts = [];
@@ -346,14 +348,14 @@ function parc() {
       s += `<polyline points="${pts.map(p => p.map(r).join(",")).join(" ")}" fill="none" stroke="#6a4a2a" stroke-width="7" stroke-linecap="round"/>`;
     }
     // fanals (un apagat, l'altre parpelleja)
-    for (const [x, z, st] of [[-3.6, 6.8, 2], [3.6, 3.0, 1]]) {
+    for (const [x, z, st] of [[-3.6, 6.4, 2], [-3.6, 3.2, 1]]) {
       s += box({ x0: x - 0.04, x1: x + 0.04, y0: 0, y1: 3.2, z0: z - 0.04, z1: z + 0.04 }, { front: "#2a2a34", side: "#1e1e28" });
       s += box({ x0: x - 0.16, x1: x + 0.16, y0: 3.1, y1: 3.3, z0: z - 0.12, z1: z + 0.12 }, { front: "#2a2a34", side: "#1e1e28", bottom: st ? "#ffe8a8" : "#3a3a44" });
       const [lx, ly] = P(x, 3.0, z);
       s += `<ellipse class="${st === 2 ? "ab-flicker" : ""}" cx="${r(lx)}" cy="${r(ly + 30)}" rx="${r(cam.scale(z) * 0.35)}" ry="${r(cam.scale(z) * 0.45)}" fill="#ffe8a8" opacity="0.08"/>`;
     }
     // la Ferralla: un pneumàtic i llaunes per terra
-    { const [tx, ty] = P(3.0, 0, 7.6), k = cam.scale(7.6) / 100;
+    { const [tx, ty] = P(1.0, 0, 8.0), k = cam.scale(8.0) / 100;
       s += `<g transform="translate(${r(tx)} ${r(ty)}) scale(${k.toFixed(3)})"><ellipse cx="0" cy="-12" rx="30" ry="12" fill="#1a1a1e" stroke="#2a2a30" stroke-width="6"/><ellipse cx="0" cy="-12" rx="14" ry="5" fill="#3a4a2a"/></g>`;
       for (const [x, z] of [[-2.6, 2.0], [2.2, 5.4], [-1.6, 7.6]]) { const [cx, cy] = P(x, 0, z), kk = cam.scale(z) / 100;
         s += `<g transform="translate(${r(cx)} ${r(cy)}) scale(${kk.toFixed(3)}) rotate(80)"><rect x="-6" y="-10" width="12" height="20" rx="2" fill="#b0b8c4"/><rect x="-6" y="-4" width="12" height="7" fill="#d04040"/></g>`; } }
@@ -362,7 +364,7 @@ function parc() {
   // ---- porta d'eixida: la reixa rovellada de l'entrada del parc (paret esquerra, al mig)
   {
     let s = "";
-    const dB = { x0: -W - 0.01, x1: -W, y0: 0, y1: 2.4, z0: 4.2, z1: 5.6 };
+    const dB = { x0: -W - 0.01, x1: -W, y0: 0.05, y1: 2.3, z0: 4.3, z1: 5.5 };
     const df = face(dB, "right");
     s += quad(df, -0.1, -0.06, 1.1, 1, `fill="#140e18"`);
     for (let i = 0; i <= 10; i++) s += `<path d="${pathOn(df, [[i / 10, 0.02], [i / 10, 1]])}" stroke="#5a3a24" stroke-width="4"/>`;
@@ -375,29 +377,32 @@ function parc() {
     s += `<g transform="${cam.affine(sp(0.12, -0.22), sp(0.88, -0.22), sp(0.12, -0.08), 68, 28)}">${SIGN_EXIT}</g>`;
     add(s, { spot: "exit", title: "Reixa del parc: tornar", hit: bbox([...corners(dB), df(0.5, -0.22)]) });
   }
-  // ---- portal dels mons: la font seca del fons, amb un arc de pedra on gira el corrent (l'aigua que torna)
+  // ---- portal dels mons: l'arc vell de pedra de l'antiga entrada del parc, dret al fons a l'esquerra, on gira el corrent
+  // (l'aigua que torna); heura i flors per l'arc i un monticle d'herba i runa davall
   {
     let s = "";
-    const [cx, cy] = P(0, 2.05, BACK), sc = cam.scale(BACK), rx = sc * 1.05, ry = sc * 1.35;
+    const PX = -2.5, PZ = 7.7, [cx, cy] = P(PX, 2.9 * 0.48, PZ), sc = cam.scale(PZ), rx = 0.72 * sc, ry = 2.9 * 0.42 * sc;
+    s += `<path d="${ellipseOnFloor(PX, PZ, 1.1, 0.35)}" fill="#000" opacity="0.25"/>`;
     s += `<ellipse cx="${r(cx)}" cy="${r(cy)}" rx="${r(rx * 1.5)}" ry="${r(ry * 1.3)}" fill="url(#mp-portal-glow)"/>`;
-    // l'arc de pedra
-    s += `<path d="M${r(cx - rx * 1.25)} ${r(cy + ry * 1.12)} V${r(cy)} A${r(rx * 1.25)} ${r(ry * 1.18)} 0 0 1 ${r(cx + rx * 1.25)} ${r(cy)} V${r(cy + ry * 1.12)} Z" fill="#6a6474" stroke="#4a4454" stroke-width="4"/>`;
-    for (let i = 0; i < 9; i++) { const a = Math.PI + i / 8 * Math.PI; s += `<path d="M${r(cx + Math.cos(a) * rx * 1.02)} ${r(cy + Math.sin(a) * ry * 1.0)} L${r(cx + Math.cos(a) * rx * 1.25)} ${r(cy + Math.sin(a) * ry * 1.18)}" stroke="#4a4454" stroke-width="2.5"/>`; }
+    const [gx, gy] = P(PX, 0, PZ);
+    s += `<path d="M${r(cx - rx * 1.35)} ${r(gy)} V${r(cy)} A${r(rx * 1.35)} ${r(ry * 1.2)} 0 0 1 ${r(cx + rx * 1.35)} ${r(cy)} V${r(gy)} H${r(cx + rx * 1.02)} V${r(cy)} A${r(rx * 1.02)} ${r(ry * 1.0)} 0 0 0 ${r(cx - rx * 1.02)} ${r(cy)} V${r(gy)} Z" fill="#6a6474" stroke="#4a4454" stroke-width="3"/>`;
+    for (let i = 0; i < 9; i++) { const a = Math.PI + i / 8 * Math.PI; s += `<path d="M${r(cx + Math.cos(a) * rx * 1.02)} ${r(cy + Math.sin(a) * ry * 1.0)} L${r(cx + Math.cos(a) * rx * 1.35)} ${r(cy + Math.sin(a) * ry * 1.2)}" stroke="#4a4454" stroke-width="2"/>`; }
+    for (const yy of [0.25, 0.5, 0.75]) for (const sx of [-1, 1]) s += `<path d="M${r(cx + sx * rx * 1.02)} ${r(cy + (gy - cy) * yy)} H${r(cx + sx * rx * 1.35)}" stroke="#4a4454" stroke-width="2"/>`;
     s += `<ellipse class="sl-portal-fill" cx="${r(cx)}" cy="${r(cy)}" rx="${r(rx)}" ry="${r(ry)}" fill="url(#mp-portal)"/>`;
     s += `<g class="sl-swirl" style="transform-origin:${r(cx)}px ${r(cy)}px">${[0.8, 0.58, 0.36].map((k, i) =>
       `<ellipse cx="${r(cx)}" cy="${r(cy)}" rx="${r(rx * k)}" ry="${r(ry * k)}" fill="none" stroke="${i % 2 ? "#bfffd8" : LEAF}" stroke-width="3" stroke-dasharray="${16 + i * 8} ${14 + i * 6}" opacity="0.7"/>`).join("")}</g>`;
-    // heura i flors per l'arc
-    for (let i = 0; i < 16; i++) { const a = Math.PI + 0.1 + i / 15 * (Math.PI - 0.2), px = cx + Math.cos(a) * rx * 1.15, py = cy + Math.sin(a) * ry * 1.1;
+    for (let i = 0; i < 18; i++) { const a = Math.PI + 0.1 + i / 17 * (Math.PI - 0.2), px = cx + Math.cos(a) * rx * 1.2, py = cy + Math.sin(a) * ry * 1.12;
       s += `<ellipse cx="${r(px)}" cy="${r(py)}" rx="6" ry="4" fill="${i % 2 ? LEAF : LEAF_D}" transform="rotate(${(a * 57).toFixed(0)} ${r(px)} ${r(py)})"/>${i % 4 === 1 ? `<circle cx="${r(px)}" cy="${r(py - 3)}" r="3" fill="${PK}"/>` : ""}`; }
-    // la pica de la font, davant
-    s += box({ x0: -1.4, x1: 1.4, y0: 0, y1: 0.35, z0: BACK - 0.7, z1: BACK }, { front: "#6a6474", top: "#7a7484", side: "#5a5464" });
-    s += poly([[-1.3, 0.351, BACK - 0.62], [1.3, 0.351, BACK - 0.62], [1.3, 0.351, BACK - 0.08], [-1.3, 0.351, BACK - 0.08]], `fill="#3a6a6a" opacity="0.8"`);
-    add(s, { spot: "worlds", title: "La font del parc: anar a un món (combat)", hit: [r(cx - rx * 1.25), r(cy - ry * 1.2), r(rx * 2.5), r(ry * 2.4 + 20)], portal: [r(cx), r(cy), r(rx), r(ry)] });
+    const bw = rx * 1.6, bh = ry * 0.22;
+    s += `<path d="M${r(gx - bw)} ${r(gy)} Q${r(gx - bw * 0.6)} ${r(gy - bh * 1.2)} ${r(gx)} ${r(gy - bh)} Q${r(gx + bw * 0.6)} ${r(gy - bh * 1.3)} ${r(gx + bw)} ${r(gy)} Z" fill="#3f6e30"/>`;
+    for (const [u, c] of [[-0.6, "#6a6474"], [0.1, "#5a5262"], [0.7, "#6a6474"]]) s += `<ellipse cx="${r(gx + bw * u)}" cy="${r(gy - bh * 0.4)}" rx="${r(sc * 0.12)}" ry="${r(sc * 0.07)}" fill="${c}"/>`;
+    s += neon(`M${r(cx - rx)} ${r(cy)} A${r(rx)} ${r(ry)} 0 1 1 ${r(cx + rx)} ${r(cy)} A${r(rx)} ${r(ry)} 0 1 1 ${r(cx - rx)} ${r(cy)}`, "#7fe8c8", 3);
+    add(s, { spot: "worlds", title: "L'arc vell del parc: anar a un món (combat)", hit: [r(cx - rx * 1.3), r(cy - ry * 1.2), r(rx * 2.6), r(ry * 2.4 + 20)], portal: [r(cx), r(cy), r(rx), r(ry)] });
   }
   // ---- cristall de les millores: dins del fanal vell que ja no fa llum (dreta, al fons)
   {
     let s = "";
-    const x = 3.0, z = 7.1;
+    const x = 2.6, z = 7.4;
     s += shadow({ x0: x - 0.3, x1: x + 0.3, z0: z - 0.25, z1: z + 0.25 }, 0.08, 0.35);
     s += box({ x0: x - 0.22, x1: x + 0.22, y0: 0, y1: 0.3, z0: z - 0.22, z1: z + 0.22 }, { front: "#2a2a34", side: "#1e1e28", top: "#3a3a44" });
     s += box({ x0: x - 0.05, x1: x + 0.05, y0: 0.3, y1: 1.0, z0: z - 0.05, z1: z + 0.05 }, { front: "#2a2a34", side: "#1e1e28" });
@@ -414,9 +419,9 @@ function parc() {
   // revistes i un quadern obert
   {
     let s = "";
-    const shB = { x0: -W, x1: -W + 0.8, y0: 0, y1: 2.6, z0: 1.6, z1: 3.6 };
+    const shB = { x0: W - 0.8, x1: W, y0: 0, y1: 2.6, z0: 3.0, z1: 6.3 };
     s += box(shB, { front: "#2a5a3a", side: "#356a46", top: "#1e4a2e" });
-    const sf = face(shB, "right");
+    const sf = face(shB, "left");
     s += quad(sf, 0.05, 0.35, 0.95, 0.82, `fill="#140e18"`);
     s += quad(sf, 0.05, 0.62, 0.95, 0.82, `fill="#8a8a94"`); // la persiana mig alçada
     for (let i = 0; i < 6; i++) s += line(sf(0.05, 0.64 + i * 0.03), sf(0.95, 0.64 + i * 0.03), `stroke="#6a6a74" stroke-width="1.4"`);
@@ -433,7 +438,7 @@ function parc() {
   // ---- banc de pedra amb el grimori obert (esquerra, davant)
   {
     let g = "";
-    const x = -2.2, z = 2.5;
+    const x = -2.3, z = 2.5;
     g += shadow({ x0: x - 0.55, x1: x + 0.55, z0: z - 0.2, z1: z + 0.2 }, 0.1, 0.35);
     g += box({ x0: x - 0.55, x1: x + 0.55, y0: 0.38, y1: 0.48, z0: z - 0.18, z1: z + 0.18 }, { front: "#7a7484", side: "#6a6474", top: "#8a8494" });
     for (const dx of [-0.45, 0.45]) g += box({ x0: x + dx - 0.07, x1: x + dx + 0.07, y0: 0, y1: 0.38, z0: z - 0.14, z1: z + 0.14 }, { front: "#6a6474", side: "#5a5464" });
@@ -450,7 +455,7 @@ function parc() {
   // ---- tauler d'anuncis del parc (dreta): el bestiari. Cartells clavats amb xinxetes (les distraccions «buscades»)
   {
     let s = "";
-    const x = 3.6, z = 4.8;
+    const x = 3.0, z = 2.7;
     s += shadow({ x0: x - 0.4, x1: x + 0.4, z0: z - 0.15, z1: z + 0.15 }, 0.08, 0.35);
     for (const dx of [-0.36, 0.36]) s += box({ x0: x + dx - 0.04, x1: x + dx + 0.04, y0: 0, y1: 1.7, z0: z - 0.04, z1: z + 0.04 }, { front: "#5a3a24", side: "#4a2e1c" });
     const bB = { x0: x - 0.42, x1: x + 0.42, y0: 0.85, y1: 1.65, z0: z - 0.03, z1: z };
@@ -467,7 +472,7 @@ function parc() {
   // ---- el cercle de flors (centre): invocar criatures. Flors que trenquen l'asfalt en rodona i, al mig, una llavor de llum
   {
     let s = "";
-    const z = 4.3;
+    const z = 4.6;
     s += `<path d="${ellipseOnFloor(0, z, 1.25, 0.6)}" fill="#3f6e30" opacity="0.6"/>`;
     s += `<g class="sl-runes">${neon(ellipseOnFloor(0, z, 1.25, 0.6), LEAF, 3)}${neon(ellipseOnFloor(0, z, 0.85, 0.4), AM, 2)}</g>`;
     for (let i = 0; i < 14; i++) { const a = i / 14 * Math.PI * 2, [fx, fy] = P(Math.cos(a) * 1.25, 0, z + Math.sin(a) * 0.6), k = cam.scale(z + Math.sin(a) * 0.6) / 100;
@@ -480,11 +485,11 @@ function parc() {
   }
   // ---- l'estudiant (dreta, davant), damunt d'una manta de pícnic a quadres
   {
-    const X0 = 1.35, X1 = 2.45, Z0 = 2.0, Z1 = 2.85, y = 0.006;
+    const X0 = 0.95, X1 = 2.05, Z0 = 1.9, Z1 = 2.75, y = 0.006;
     let rug = poly([[X0, y, Z0], [X1, y, Z0], [X1, y, Z1], [X0, y, Z1]], `fill="#c84a4a"`);
     for (let i = 1; i < 6; i++) { const x = X0 + i * (X1 - X0) / 6; rug += line([x, y, Z0], [x, y, Z1], `stroke="#f4ecd8" stroke-width="3" opacity="0.6"`); }
     for (let i = 1; i < 4; i++) { const z = Z0 + i * (Z1 - Z0) / 4; rug += line([X0, y, z], [X1, y, z], `stroke="#f4ecd8" stroke-width="3" opacity="0.6"`); }
-    const [sx, sy] = P(1.9, 0, 2.4), k = cam.scale(2.4) / 100;
+    const [sx, sy] = P(1.5, 0, 2.3), k = cam.scale(2.3) / 100;
     rug += `<ellipse cx="${r(sx)}" cy="${r(sy)}" rx="${r(46 * k)}" ry="${r(10 * k)}" fill="#000" opacity="0.3"/>`;
     add(`${rug}<g transform="translate(${r(sx)} ${r(sy)}) scale(${k.toFixed(3)})"><g transform="translate(-50 -101)">%STUDENT%</g></g>`,
       { spot: "student", title: "Estudiant: artefactes", hit: [r(sx - 60 * k), r(sy - 112 * k), r(120 * k), r(120 * k)] });
@@ -492,7 +497,7 @@ function parc() {
   // ---- la bústia roja del parc (esquerra, davant): correu i préstecs. La banderola (td-mailbox-flag) s'alça quan hi ha correu
   {
     let s = "";
-    const x = -1.2, z = 1.7;
+    const x = -1.43, z = 1.8;
     s += shadow({ x0: x - 0.2, x1: x + 0.2, z0: z - 0.15, z1: z + 0.15 }, 0.06, 0.35);
     s += box({ x0: x - 0.03, x1: x + 0.03, y0: 0, y1: 0.75, z0: z - 0.03, z1: z + 0.03 }, { front: "#2a2a34", side: "#1e1e28" });
     const mB = { x0: x - 0.16, x1: x + 0.16, y0: 0.75, y1: 1.0, z0: z - 0.2, z1: z + 0.2 };

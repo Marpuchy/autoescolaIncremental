@@ -17,7 +17,8 @@ HTML + CSS + JavaScript sin dependencias ni compilación. Scripts clásicos que 
 - Salas del juego de estudio: `node tools/sala-estudi.js` (Informàtica, regenera `js/data/td-lobby-art.js`) y
   `node tools/sala-forestal.js` (Forestal, el interior de un árbol: regenera `js/data/td-forest-art.js`).
   Acto 2: `node tools/sala-abisme.js` (salas del Abismo) y `node tools/sala-metropoli.js` (la Metròpoli: gratacel,
-  parc y vestíbul → `js/data/td-metro-art.js`).
+  parc y vestíbul → `js/data/td-metro-art.js`). **En cada planeta nuevo, cada sala copia la distribución de las salas anteriores de
+  su jugador** (la de Marc la del Estació/Informàtica; la de Alba la de la Cúpula/bosc), no una misma para las dos.
 - Escena de la DGT: `node tools/dgt.js` (regenera `js/data/hub-art.js`; motor de perspectiva en `tools/perspectiva.js`).
   Con Playwright (instalado para Python): skill `webapp-testing`, abriendo `index.html` como `file://`.
 - No hay build, lint ni tests automáticos.

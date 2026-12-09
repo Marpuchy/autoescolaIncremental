@@ -705,8 +705,11 @@ Decisions de l'usuari:
 - **El gratacel** (`TD_METRO_I_ART`): la sala de control a l'últim pis, la ciutat de neó pel finestral. Ascensor
   (eixida), la pantalla de la ciutat (mons), càpsula de refrigeració (cristall), arxiu de discs durs (estudiar),
   escriptori de control (grimori), mur de càmeres (bestiari), projector hologràfic (invocar), base de drons (correu).
-- **El parc** (`TD_METRO_F_ART`): un parc abandonat entre edificis. Reixa (eixida), la font seca amb l'arc de pedra
-  (mons), el fanal vell (cristall), el quiosc (estudiar), el banc amb el grimori, el tauler d'anuncis (bestiari), el
+- **Distribució:** cada sala té la de les sales d'abans del mateix jugador (no la mateixa a totes dues): el gratacel, la
+  de l'Estació del Silenci (i l'Informàtica de la Terra); el parc, la de la Cúpula de kelp (i el bosc). Regla per als
+  planetes que vinguen.
+- **El parc** (`TD_METRO_F_ART`): un parc abandonat entre edificis. Reixa (eixida), l'arc vell de pedra al fons a l'esquerra
+  (mons), el fanal vell al fons a la dreta (cristall), el quiosc a la paret dreta (estudiar), el banc amb el grimori, el tauler d'anuncis (bestiari), el
   cercle de flors que trenquen l'asfalt (invocar), la bústia roja (correu).
 - Bestiari, grimori de la nau i préstecs ja tenen la pestanya de la Metròpoli quan hi has arribat.
 
