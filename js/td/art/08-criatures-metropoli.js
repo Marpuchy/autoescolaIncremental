@@ -63,4 +63,17 @@ Object.assign(TD_ART, {
         <g class="lv lv2">${tube(tri(60, 70, 48, 2), C, 1.8)}</g><g class="lv lv1">${tube(tri(60, 70, 48, 1), C, 2.4)}</g>${tube("M60 22 L101.6 94 L18.4 94 Z", C, 3.4)}</g>${sparks(C)}`,
       proj: `<path d="${mid(0, -2, 22)}" fill="${C}" fill-opacity="0.45"/>${tube(mid(0, -2, 22), C, 2.4)}`, throw: { c: [60, 70] },
     }; })(),
+  // Rellotge de la torre (alg, mítica): la torre i l'esfera amb les dotze marques (.tk .k0–.k11, la k0 a les 12); l'agulla
+  // llarga (.mh) avança una hora a cada tir i la curta (.hh), a poc a poc. Llança la marca on apunta l'agulla
+  rellotge: (() => { const C = TD_GLOW.alg, cx = 60, cy = 46, f = v => v.toFixed(1);
+    const tick = i => { const a = i * Math.PI / 6 - Math.PI / 2, r1 = i % 3 ? 20 : 17.5;
+      return `<g class="tk k${i}"><path d="M${f(cx + Math.cos(a) * r1)} ${f(cy + Math.sin(a) * r1)} L${f(cx + Math.cos(a) * 25)} ${f(cy + Math.sin(a) * 25)}" stroke="${C}" stroke-width="5" stroke-linecap="round" opacity="0.4"/><path d="M${f(cx + Math.cos(a) * r1)} ${f(cy + Math.sin(a) * r1)} L${f(cx + Math.cos(a) * 25)} ${f(cy + Math.sin(a) * 25)}" stroke="#fff" stroke-width="${i % 3 ? 2 : 3}" stroke-linecap="round"/></g>`; };
+    return {
+      svg: `${runeBase(C)}<g class="b"><path d="M40 74 H80 V104 H40 Z" fill="#160f2a"/>${tube("M40 74 H80 V104 H40 Z M44 104 V82 Q60 72 76 82 V104", C, 2.6)}${tube("M32 30 L60 8 L88 30", C, 2.4)}
+        <circle cx="${cx}" cy="${cy}" r="32" fill="#160f2a"/>${tube(`M${cx + 32} ${cy} A32 32 0 1 1 ${cx + 31.99} ${cy - 0.4}`, C, 3.6)}${tube(`M${cx + 27} ${cy} A27 27 0 1 1 ${cx + 26.99} ${cy - 0.4}`, C, 1.2, 'opacity="0.6"')}
+        ${[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map(tick).join("")}${glyphText(cx, cy + 15, 6, "mod 12", C)}
+        <g class="hh" style="transform-box:view-box;transform-origin:${cx}px ${cy}px">${tube(`M${cx} ${cy} L${cx + 9} ${cy + 6}`, C, 3)}</g>
+        <g class="mh" style="transform-box:view-box;transform-origin:${cx}px ${cy}px">${tube(`M${cx} ${cy + 4} V${cy - 19}`, "#fff", 2.4)}</g>${core(cx, cy, C, 2.4)}</g>${sparks(C)}`,
+      proj: `<rect x="-6" y="-2" width="12" height="4" rx="2" fill="#fff" stroke="${C}" stroke-width="1.6"/><rect x="-8" y="-4" width="16" height="8" rx="4" fill="${C}" opacity="0.3"/>`, throw: { c: [cx, cy - 22] },
+    }; })(),
 });

@@ -61,3 +61,16 @@
 .tdc-fractal .inn { transform-box: fill-box; transform-origin: center; }
 .tdc-fractal .inn.grow { animation: frac-grow linear forwards; }
 @keyframes frac-grow { 0% { opacity: 0; transform: scale(0.1); } 15% { opacity: 0.3; } 100% { opacity: 1; transform: scale(1); } }
+/* Rellotge de la torre: les agulles avancen a salts (com un rellotge de torre), les marques llançades tornen a créixer;
+   la rebobinada, una esfera fantasma amb les agulles girant cap enrere, i les distraccions tornen enrere amb un rastre */
+.tdc-rellotge .mh { transition: transform 0.25s cubic-bezier(.3, 1.6, .5, 1); }
+.tdc-rellotge .hh { transition: transform 0.6s ease; }
+.tdc-rellotge .tk { transform-box: fill-box; transform-origin: center; }
+.tdc-rellotge .tk.grow { animation: frac-grow linear forwards; }
+.tdb-burst .bz-rw { animation: bz-rw 1.2s ease-out forwards; }
+@keyframes bz-rw { 0% { opacity: 0; transform: scale(0.4); } 20% { opacity: 1; transform: scale(1); } 75% { opacity: 1; } 100% { opacity: 0; transform: scale(1.15); } }
+.tdb-burst .bz-rwh { animation: bz-rwh 1.2s cubic-bezier(.4, 0, .6, 1) forwards; }
+@keyframes bz-rwh { 0% { opacity: 0; transform: rotate(0); } 15% { opacity: 1; } 85% { opacity: 1; } 100% { opacity: 0; transform: rotate(-1080deg); } }
+.tdb-enemy.rewound svg.tde { animation: tdb-rewound 0.7s ease-out; }
+@keyframes tdb-rewound { 0% { filter: drop-shadow(30px 0 0 rgba(157, 139, 255, 0.6)) hue-rotate(180deg) brightness(1.6); opacity: 0.5; } 100% { filter: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .tdc-rellotge .mh, .tdc-rellotge .hh { transition: none; } .tdb-burst .bz-rwh { animation: none; } }

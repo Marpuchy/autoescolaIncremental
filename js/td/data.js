@@ -530,6 +530,9 @@ const TD_DEFENDERS = {
   fractal:     { mode: "mti", subj: "alg", rar: "llegendari", name: "Fractal de neó", dmg: 22, rate: 0.8, range: 300, cost: 120, role: "fractal",
                  fractal: { levels: 3, mult: 0.6, radius: 170 },
                  desc: "El triangle de Sierpinski fet de neó, que s'encén nivell a nivell. Llança el triangle de dalt; en pegar, es dividix en tres triangles més menuts que salten a les distraccions del voltant (170), i cada un es torna a dividir: fins a tres nivells, cada nivell amb el 60 % del mal." },
+  rellotge:    { mode: "mti", subj: "alg", rar: "mitic", name: "Rellotge de la torre", dmg: 45, rate: 0.9, range: 300, cost: 150, role: "torre",
+                 special: { every: 12, type: "rebobina", secs: 12, bossK: 0.5 },
+                 desc: "L'esfera del rellotge de la torre de la ciutat, amb dotze marques: aritmètica mòdul 12. A cada tir llança la marca on apunta l'agulla i l'agulla avança una hora. Quan fa la volta sencera (12 tirs), rebobina: totes les distraccions tornen pel camí on eren fa 12 segons (els caps, la meitat del tros)." },
   bracrobot:   { mode: "mti", subj: "prg", rar: "comu", name: "Braç robòtic bucle", dmg: 12, rate: 1.5, range: 230, cost: 30, role: "single", regrow: 0.6, cable: true,
                  desc: "Un braç robòtic de cadena de muntatge, amb «for» al panell de la base. Llança la pinza, lligada al canell per un cable, contra la distracció; el cable es recull i li'n torna a créixer una altra." },
 };
@@ -781,7 +784,7 @@ const TD_DEFENDER_ELEMENT = {
   vm: "buit", aguila: "fisic", sumatori: "buit", brigada: "foc",
   veritat: "electric", grans: "buit", quantif: "arca", montecarlo: "arca",
   gla: "fisic", micorriza: "natura", ecoducte: "fisic", microreserva: "natura",
-  hipocamp: "buit", coralgit: "arca", tremolosa: "electric", estrellagraf: "aigua", engranatge: "fisic", abac: "arca", fractal: "buit", bracrobot: "fisic", transformador: "electric",
+  hipocamp: "buit", coralgit: "arca", tremolosa: "electric", estrellagraf: "aigua", engranatge: "fisic", abac: "arca", fractal: "buit", rellotge: "arca", bracrobot: "fisic", transformador: "electric",
   escullera: "fisic", talakelp: "natura", barrera: "natura",
   secchi: "llum", ctd: "electric", rov: "llum",
   biorock: "electric", corredor: "natura", santuari: "aigua",

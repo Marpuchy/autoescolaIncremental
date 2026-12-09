@@ -782,6 +782,12 @@ les Matrícules d'Honor. 4 per camp (comuna o rara, èpica, llegendària, mític
   (els nivells s'encenen per torns, `.lv`); llança, d'un en un, els triangles del mig (els invertits, `.inn .k0-3`; ixen i tornen a créixer, `tdbFractalShot`) i en pegar es dividixen en tres que salten a
   les veïnes a 170 (`tdbFractalSplit`, estallit `frac`), cada nivell ×0,6 i més menut, fins a 3 nivells. Demo: `fractal`.
   DPS sol (W=201): 79 (llegendàries: 62-70; la Turbina, de zona, 193).
+- **Rellotge de la torre** (`rellotge`, alg, mítica, arcà; dany 45, 0,9 tirs/s, abast 300, 150, `role: "torre"`): l'esfera
+  amb dotze marques (`.tk .k0-11`); llança la marca on apunta l'agulla (`tdbTowerClockShot`; torna a créixer en una volta)
+  i l'agulla avança una hora (`.mh`, `tdbTowerHands`). Als 12 tirs, l'especial `rebobina` (`tdbRewind`): totes les
+  distraccions tornen on eren fa 12 s (`e.hist`, cada mig segon, només si n'hi ha cap a la partida, `tdb.rewind`); els caps,
+  la meitat del tros. Animació pròpia: esfera fantasma gran amb les agulles girant cap enrere (estallit `rewind`) i les
+  distraccions amb un rastre (`.rewound`). DPS sol: 45 (més la rebobinada, que el bot no compta).
 - Esbossos de les que falten: `tools/esbossos/esb1.js` (gratacel) i `esb2.js` (parc); es passen al joc una a una.
 
 Pendent: les altres criatures (una a una, amb els esbossos) i els mons 2-6.

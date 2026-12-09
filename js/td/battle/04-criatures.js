@@ -9,7 +9,8 @@ function tdbDrawTower(t) {
     `<text class="tdb-tower-lvl" y="62" text-anchor="middle">${tdbDiamonds(t.up)}</text><text class="tdb-zz" x="30" y="-70" opacity="0">Zz</text>`;
   t.svg = t.el.querySelector(".tdc");
   if (t.faceR) t.svg?.classList.add("faceR"); // (el Narval blanc es queda mirant cap on va disparar l'última vegada)
-  if (TD_DEFENDERS[t.id].role === "gear") tdbGearTurn(t, true); // (l'engranatge, girat com estava)
+  if (TD_DEFENDERS[t.id].role === "gear") tdbGearTurn(t, true);
+  if (TD_DEFENDERS[t.id].role === "torre") { tdbTowerHands(t, true); tdb.rewind = true; } // (el rellotge, amb les agulles on eren) // (l'engranatge, girat com estava)
   if (TD_DEFENDERS[t.id].role === "fog") tdbFogCharge(t); // (i l'ullal, carregat com estava)
   t.phase = tdWoundOf(t.id); // acte 2: la Matrícula de la Terra a l'Abisme (la forma i les dades ja són les de la fase: tdMhApply)
   t.el.classList.toggle("wounded", t.phase != null && t.phase < 4);
@@ -341,6 +342,10 @@ function tdbBurst(kind, x, y, r, color, rot = 0) { // rot: graus (els que tenen 
   g.innerHTML = {
     // el Processador abissal: remolí d'aigua fosca (espirals que giren cap a dins), venes de llum i un quadrat-qubit que s'enfonsa
     // la bioluminescència: un esclat de llum (estrela de raigs i un nucli blanc) damunt de cada distracció
+    // el Rellotge de la torre: una esfera fantasma gran amb les agulles que giren cap enrere i dues fletxes de rebobinar
+    rewind: `<circle r="${r}" fill="${color}" fill-opacity="0.12" stroke="${color}" stroke-width="3" class="bz-rw"/>${n(12, (i, a) => `<path d="M${(Math.cos(a) * r * 0.82).toFixed(1)} ${(Math.sin(a) * r * 0.82).toFixed(1)} L${(Math.cos(a) * r * 0.95).toFixed(1)} ${(Math.sin(a) * r * 0.95).toFixed(1)}" stroke="#fff" stroke-width="2.4" stroke-linecap="round" class="bz-rw"/>`)}
+      <g class="bz-rwh"><path d="M0 0 V${(-r * 0.75).toFixed(1)}" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/><path d="M0 0 L${(r * 0.4).toFixed(1)} ${(r * 0.2).toFixed(1)}" stroke="${color}" stroke-width="4" stroke-linecap="round"/></g>
+      <g class="bz-rw">${[0, 180].map(a => `<path d="M${(r * 1.1).toFixed(1)} -8 A${(r * 1.1).toFixed(1)} ${(r * 1.1).toFixed(1)} 0 0 0 ${(r * 0.8).toFixed(1)} ${(-r * 0.75).toFixed(1)} M${(r * 0.8).toFixed(1)} ${(-r * 0.75).toFixed(1)} l2 12 M${(r * 0.8).toFixed(1)} ${(-r * 0.75).toFixed(1)} l12 -2" stroke="${color}" stroke-width="3" fill="none" stroke-linecap="round" transform="rotate(${a})"/>`).join("")}</g>`,
     // el Fractal de neó: el triangle es dividix en tres que s'obrin cap a fora
     frac: `${n(3, (i, a) => `<g transform="rotate(${i * 120})"><g class="bz-tri"><path d="M0 ${(-r * 0.9).toFixed(1)} L${(r * 0.45).toFixed(1)} ${(-r * 0.15).toFixed(1)} L${(-r * 0.45).toFixed(1)} ${(-r * 0.15).toFixed(1)} Z" fill="${color}" fill-opacity="0.3" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></g></g>`)}<circle r="${(r * 0.5).toFixed(1)}" fill="${color}" opacity="0.35" class="bz-gring"/>`,
     // l'Engranatge π: les sis dents ixen girant cap a fora fins a la vora de la volta
@@ -383,7 +388,7 @@ function tdbBurst(kind, x, y, r, color, rot = 0) { // rot: graus (els que tenen 
     // el Pop de Taylor (crítica): la Σ gegant que es forma i esclata en anells
     sigma: `<text class="bz-sig" font-size="${(r * 0.9).toFixed(0)}" font-weight="900" fill="${color}" text-anchor="middle" dy="0.35em">Σ</text>` + [0.5, 0.8, 1].map((k, i) => `<circle r="${(r * k).toFixed(0)}" fill="none" stroke="${color}" stroke-width="3" class="bz-wave" style="animation-delay:${i * 0.08}s"/>`).join(""),
   }[kind];
-  setTimeout(() => g.remove(), kind === "inf" || kind === "abyss" || kind === "abyssLite" || kind === "tide" ? 1400 : 1000);
+  setTimeout(() => g.remove(), kind === "rewind" ? 1300 : kind === "inf" || kind === "abyss" || kind === "abyssLite" || kind === "tide" ? 1400 : 1000);
 }
 // Balena big data: amb prou dades, un bolcat que colpeja totes les distraccions del mapa
 function tdbData(b) {

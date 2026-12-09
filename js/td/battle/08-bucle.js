@@ -132,6 +132,7 @@ function tdbUpdate(dt) {
     if (e.stunT > 0) continue;
     if (e.revT > 0) e.revT -= dt; // A⁻¹: camina cap enrere
     e.dist += (e.revT > 0 ? -0.8 : 1) * e.def.speed * tdbSpeedMult(e) * e.slowMult * (e.skyT > 0 ? 1 - e.skySlow : 1) * (tdb.rushT > 0 ? 1.35 : 1) * (1 - tdArtBonus("slowAll")) * dt;
+    if (tdb.rewind && tdb.time - (e.histT ?? -9) >= 0.5) { e.histT = tdb.time; (e.hist ||= []).push([tdb.time, e.dist]); if (e.hist.length > 30) e.hist.shift(); } // (el Rellotge de la torre: on era cada mig segon)
     if (e.dist >= tdbP(e).total) {
       e.hp = 0;
       e.el.remove();

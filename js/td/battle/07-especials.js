@@ -45,7 +45,8 @@ const TD_SPECIAL_FX = {
     tdbNumber(...tdbS(...tdbTPos(t)).map((v, i) => v - (i ? 90 : 0)), "📸 flaix!", "#fff2b0", true); return; } },
   tempesta: t => tdbRingPulse(t, true),
   erupcio: t => tdbGeoErupt(t),
-  gir: (t, s) => tdbGearBurst(t, s), // l'Engranatge π: la volta sencera, totes les dents alhora
+  gir: (t, s) => tdbGearBurst(t, s),
+  rebobina: (t, s) => tdbRewind(t, s), // el Rellotge de la torre: la volta sencera // l'Engranatge π: la volta sencera, totes les dents alhora
   psique: (t, s, target) => tdbPsychic(t, s, target), // el Narval blanc: la boira gegant // la Central geotèrmica: la seua fumarola entra en erupció
   tripleraig: (t, s, target) => { if (!target) return; for (let h = 0; h < 3; h++) tdbHydraBeam(t, h, target, s.mult, s.width); // la Hidra: els tres caps a la mateixa
     const [ex, ey] = tdbPos(target); tdbNumber(...tdbS(ex, ey - target.size - 30), "🔥 raig triple!", "#ff8a3a", true); }, // l'Anell de corrent: el pols gran (tdbRingPulse)

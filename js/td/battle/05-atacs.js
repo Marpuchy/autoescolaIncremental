@@ -93,6 +93,7 @@ function tdbFire0(t) {
   const part = (TD_ART[t.id].throw || {}).c ? "c" : t.side ? "r" : "l";
   if (d.role === "gear") { tdbGearShot(t, targets[0]); return true; }
   if (d.role === "fractal") { tdbFractalShot(t, targets[0]); return true; }
+  if (d.role === "torre") { tdbTowerClockShot(t, targets[0]); return true; } // (el Rellotge de la torre: la marca de l'hora)
   if (d.role === "abac") { tdbAbacShot(t, targets[0]); return true; } // (l'Àbac: una boleta) // (l'Engranatge π: la dent de dalt, i gira 60°)
   if (d.role === "pulse") { tdbPulse(t); return true; }
   if (d.pulseEvery && t.shots % d.pulseEvery === 0) tdbPulse(t); // el Pi Mare: un anell del tronc, a més de la pinya
@@ -1244,4 +1245,33 @@ function tdbFractalShot(t, e) {
   const q = tdb.projs[tdb.projs.length - 1]; q.frac = 0; if (k) q.scale *= 0.6; // (els menuts, més menuts)
   const g = t.svg?.querySelector(sel);
   if (g) { g.classList.remove("grow"); void g.getBoundingClientRect(); g.style.animationDuration = `${(3.6 / t.stats.rate).toFixed(2)}s`; g.classList.add("grow"); }
+}
+// Rellotge de la torre: llança la marca on apunta l'agulla llarga (desapareix i torna a créixer en una volta) i l'agulla
+// avança una hora. A la volta sencera, l'especial «rebobina» (tdbRewind)
+function tdbTowerClockShot(t, e) {
+  tdb.rewind = true;
+  const k = (t.shots - 1) % 12, sel = `.tk.k${k}`;
+  tdbProjectile(t, e, t.stats.dmg, { from: tdbThrowFrom(t, "c", sel) });
+  const g = t.svg?.querySelector(sel);
+  if (g) { g.classList.remove("grow"); void g.getBoundingClientRect(); g.style.animationDuration = `${(11 / t.stats.rate).toFixed(2)}s`; g.classList.add("grow"); }
+  tdbTowerHands(t);
+}
+function tdbTowerHands(t, snap = false) {
+  const m = t.svg?.querySelector(".mh"), h = t.svg?.querySelector(".hh"); if (!m) return;
+  for (const g of [m, h]) if (g && snap) g.style.transition = "none";
+  m.style.transform = `rotate(${(t.shots || 0) * 30}deg)`; if (h) h.style.transform = `rotate(${(t.shots || 0) * 2.5}deg)`;
+  if (snap) { void m.getBoundingClientRect(); m.style.transition = ""; if (h) h.style.transition = ""; }
+}
+// la volta: totes les distraccions tornen on eren fa «secs» segons (els caps, només una part del tros)
+function tdbRewind(t, s) {
+  const [x, y] = tdbTPos(t), [sx, sy] = tdbS(x, y - 60);
+  tdbBurst("rewind", sx, sy, 70, TD_GLOW.alg); tdbNumber(sx, sy - 80, "⟲ 12 s", TD_GLOW.alg, true);
+  const when = tdb.time - s.secs;
+  for (const e of tdb.enemies) {
+    if (e.hp <= 0 || !e.hist?.length) continue;
+    const old = (e.hist.find(h => h[0] >= when) || e.hist[0])[1], back = Math.max(0, e.dist - old) * (e.def.boss ? s.bossK : 1);
+    if (back < 4) continue;
+    e.dist -= back; e.hist = e.hist.filter(h => h[1] <= e.dist);
+    tdbRestart(e.el, "rewound");
+  }
 }
