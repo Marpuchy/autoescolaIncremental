@@ -750,6 +750,15 @@ les Matrícules d'Honor. 4 per camp (comuna o rara, èpica, llegendària, mític
 | maq | **Transformador** ✓ (comuna) | **Escala mecànica**: un tram amb escala que va en contra (frena i empeny enrere) | **Grua torre**: deixa caure una biga d'acer al llarg del camí (mal en línia i atordiment) | **Accelerador de partícules**: les partícules giren a l'anell cada volta més ràpid; a la velocitat de la llum, col·lisió i explosió |
 | dad | **Semàfor lògic** (rara): portes AND/OR; en roig para les que complixen la condició | **Radar de velocitat**: multa les ràpides; més mal com més corren | **Mapa de calor**: els trams per on més distraccions han passat es tornen rojos i hi fa més mal | **Bessó digital**: clona la criatura més pròxima que més mal fa, un poc més forta; cada onada canvia a una altra (l'anterior queda en espera); si no en pot clonar cap, dispara projectils normals |
 
+**Pla del parc (Alba, decidit 09/12):**
+
+| Camp | Comuna / rara | Èpica | Llegendària | Mítica |
+|---|---|---|---|---|
+| mnt | **Dent de lleó** (comuna): llança llavors de vilà que planegen | **Arrel trencaasfalt**: arrels que trenquen l'asfalt davall del camí, frenen i fan mal; creixen cada onada | **Heura**: s'estén pel camí tram a tram i frena on cobrix; cada onada creix un tram | **Ailant, l'arbre del cel**: cada pocs tirs solta un núvol de sàmares que es repartixen pel mapa; on cauen, brollen i fan mal a les que passen durant l'onada |
+| pin | **Trampa de càmera** (rara): el flaix marca la distracció i totes li peguen més | **Anemòmetre de terrat**: ràfegues de vent que empenyen enrere les que passen | **Estació de qualitat de l'aire**: com més distraccions a l'abast, més puja l'índex (barra de colors); en roig, alerta que alenteix i fa mal a totes les de l'abast | **Sismògraf**: mal en zona que lleva més com més vida total hi ha dins del seu abast |
+| fau | **Colom missatger** (comuna): arreplega ferralla i la llança | **Cérvol perdut a la ciutat**: llança les banyes; com més distraccions té a prop, més nerviós i més ràpid llança (fins a ×2); cada pocs tirs, bot d'esglai i solta les dues banyes alhora | **Falcó pelegrí**: picat que travessa en línia totes les d'un tram | **Rat penat del pont**: ecolocalització; l'ona rebota en les distraccions i l'eco salta en cadena, més mal a cada rebot |
+| cns | **Punt verd** (comuna): llança envasos reciclats | **Hotel d'insectes**: n'ixen abelles i marietes que piquen en zona | **Compactadora de ferralla**: arreplega la ferralla de les que moren i la premsa en un cub; el llança contra la més forta (més ferralla, més mal) | **Horta urbana**: cultiva; cada onada cull i dona maná i millora les criatures del voltant |
+
 - **Engranatge π** (`engranatge`, gratacel `mti`, alg, **èpica** des del 09/12 (abans rara: només van canviar dany i abast), físic; dany 18, 1 tir/s, abast 290, 55 de maná,
   `role: "gear"`): un engranatge de neó de sis dents amb π a l'eix (`js/td/art/08-criatures-metropoli.js`). Llança la dent
   de dalt (`tdbGearShot`) i gira 60° (`.gw`, `tdbGearTurn`); la dent llançada fa la volta i torna a créixer en 5 tirs
