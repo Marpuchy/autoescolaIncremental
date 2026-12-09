@@ -826,25 +826,16 @@ function tdbFog(t, e) {
   t.shots = (t.shots || 0) + 1;
   const special = S && t.shots % S.every === 0;
   if (!e) { if (special) tdbSpecial(t, e); return; }
-  // primer es gira cap a la distracció i, quan ja hi mira, ataca (si ja hi mirava, ataca de seguida)
+  // es gira cap a la distracció (de colp, sense animació) i ataca
   const [x] = tdbPos(e), [hx] = tdb.world.slots[t.slot];
-  const turned = tdbFogFace(t, x - hx);
-  if (turned) t.fogWait = { e, special, left: 0.32 };
-  else if (special) tdbSpecial(t, e); else tdbFogBlow(t, e);
+  tdbFogFace(t, x - hx);
+  if (special) tdbSpecial(t, e); else tdbFogBlow(t, e);
 }
 function tdbFogBlow(t, e) {
   const F = TD_DEFENDERS[t.id].fog, [x, y] = tdbPos(e);
   tdbZone(t, "fog", [x, y], { radius: F.radius, slow: F.slow, dur: F.dur, vuln: F.vuln, zdps: t.stats.dmg * F.dps * tdbAuraMult(t), html: tdbFogCloud });
   tdb.zones.at(-1).forget = F.forget;
   if (t.svg) tdbRestart(t.svg, "fire");
-}
-// el gir abans d'atacar (es crida cada fotograma, des de tdbForgetTick)
-function tdbFogWaitTick(dt) {
-  for (const t of Object.values(tdb.towers)) if (t.fogWait && (t.fogWait.left -= dt) <= 0) {
-    const { e, special } = t.fogWait; t.fogWait = null;
-    const tg = e.hp > 0 ? e : tdbTargets(t)[0];
-    if (special) tdbSpecial(t, tg); else if (tg) tdbFogBlow(t, tg);
-  }
 }
 // es gira cap a on pega (el dibuix mira a l'esquerra: si la distracció és a la dreta, es dona la volta) i s'hi queda
 // mirant fins al tir següent (t.faceR: es torna a posar si es redibuixa)
@@ -906,7 +897,6 @@ function tdbForget(e, dur) {
   e.forgetT = Math.max(e.forgetT || 0, dur);
 }
 function tdbForgetTick(dt) {
-  tdbFogWaitTick(dt);
   for (const e of tdb.enemies) if (e.forgetT > 0 && (e.forgetT -= dt) <= 0) { e.forgetT = 0; e.el?.classList.remove("forgot"); }
 }
 // el que queda d'una distracció que ha oblidat: només el que és (per a la velocitat)

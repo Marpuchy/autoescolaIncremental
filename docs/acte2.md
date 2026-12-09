@@ -612,8 +612,8 @@ pestanya del planeta on estàs.
     `e.forgetT`): no corre `tdbEnemyAbility`, la velocitat no té les seues habilitats (`tdbForgetDef`), no es parteixen
     ni bifurquen en morir i perden l'escut; reben +30 % de mal (`fog.vuln`) i hi perden vida. Els caps, la meitat de
     temps. Es gira cap a on bufa i s'hi queda mirant (`tdbFogFace`, `t.faceR`, classe `faceR`). La boira és un núvol de bonys amb textura (filtre
-    `#tdb-fogtex`, `tdbFogCloud`). Abans d'atacar es gira cap a la distracció (0,32 s, `t.fogWait`)
-    i després bufa. Especial cada 5, `psique` (`tdbPsychic`): damunt de la distracció, un cercle màgic de runes lògiques
+    `#tdb-fogtex`, `tdbFogCloud`). Abans d'atacar es gira cap a la distracció (de colp, sense animació)
+    i bufa. Especial cada 5, `psique` (`tdbPsychic`): damunt de la distracció, un cercle màgic de runes lògiques
     que ocupa just la zona de l'atac (radi 150) i esclata: mal ×1,6 a les de dins (també a fosques) i les adorm 1,8 s (els
     caps, la meitat). DPS sola a nivell 1: ~85.
   - **Reserva de la fosa** (`reservafosa`, Biorock + Boia de reserva, Conservació; natura + llum): rol `reserve` amb una
