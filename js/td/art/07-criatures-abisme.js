@@ -603,17 +603,21 @@ TD_ART.clinica = { svg: TD_ART.corredor.svg.split(TD_RARITIES.llegendari.color).
 // Narval blanc de la boira (MH, món 6, evolució de la Balena big data; abans la Balena del remolí): un narval gros i
 // blanc, vell i enfadat, en forma de gota (cap gros davant, cua prima darrere; aprimat en vertical), que nada per l'aire. L'ullal, blanc com
 // un corn (del color del cos, llis; ix de dalt del morro, ample a la base i inclinat cap avant), es va carregant de llum a cada atac (.tk1-.tk4,
-// data-ch) fins a l'atac psíquic. Boca recta i, al final, l'ull roig; aletes i cua amb la vora lila; el ¬ al front que s'encén; al voltant, jirons de boira (.fogw). En bufar
+// data-ch) fins a l'atac psíquic. Boca recta i, al final, l'ull roig; aletes (la de davant naix del cos, l'altra es veu darrere) i cua amb la vora lila; el ¬ al front que s'encén; al voltant, jirons de boira (.fogw). En bufar
 // (.fire), obri la boca i n'ix boira (.puff). Tot dins de .nv, que és el que es gira (faceR): .b té animacions
 // generals que li taparien el gir
 TD_ART.balenaremoli = { svg: `${runeBase(GMH)}<g class="b"><g class="nv"><g class="fogw fw0"><ellipse cx="40" cy="100" rx="30" ry="7" fill="#eef4ff" opacity="0.35"/><ellipse cx="92" cy="98" rx="22" ry="6" fill="#eef4ff" opacity="0.3"/></g>
   <g class="body"><g transform="matrix(1 0 0 0.84 0 9.9)"><g class="tail"><path d="M100 62 C106 54 110 46 112 38 C116 44 120 46 122 46 C118 54 114 58 108 64 C114 70 118 78 120 86 C114 84 108 78 102 70 Z" fill="#dfe6ee" stroke="#9aa8b8" stroke-width="1.6"/>
       <path d="M112 38 C116 44 120 46 122 46 C118 54 114 58 108 64 C114 70 118 78 120 86" fill="none" stroke="#a86bff" stroke-width="2.2" stroke-linecap="round"/></g>
+    <g class="finb"><path d="M56 82 C68 90 78 98 84 112 C70 108 60 100 54 90 Z" fill="#b8c4d2" stroke="#8a98a8" stroke-width="1.2"/><path d="M56 82 C68 90 78 98 84 112" fill="none" stroke="#8a5ad8" stroke-width="2" stroke-linecap="round" opacity="0.8"/></g>
     <path d="M8 62 C8 38 28 26 50 28 C72 30 92 48 108 62 C94 76 74 92 50 94 C28 96 8 84 8 62 Z" fill="#eef2f6" stroke="#9aa8b8" stroke-width="2"/>
     <path d="M12 76 C24 90 44 94 62 90 C78 86 94 76 104 66 C96 80 76 94 52 96 C30 98 14 90 12 76 Z" fill="#c8d2de"/>
     ${[[40, 34, 4], [52, 32, 3], [62, 38, 4.5], [74, 44, 3.4], [84, 52, 3], [48, 42, 2.4], [68, 50, 2.6], [92, 58, 2.2]].map(([x, y, r]) => `<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${(r * 0.7).toFixed(1)}" fill="#a8b4c4" opacity="0.65"/>`).join("")}
     <path d="M30 34 l7 5 M80 62 l6 2" stroke="#b4c0cc" stroke-width="1.6" stroke-linecap="round"/>
-    <path d="M28 82 C40 92 52 100 58 116 C42 112 30 102 25 90 Z" fill="#dfe6ee" stroke="#9aa8b8" stroke-width="1.4"/><path d="M28 82 C40 92 52 100 58 116" fill="none" stroke="#a86bff" stroke-width="2.2" stroke-linecap="round"/>
+    <g class="fin"><path d="M20 76 C30 80 40 86 46 92 C52 98 56 106 58 116 C44 112 32 104 24 94 C20 88 18 82 20 76 Z" fill="#dde4ec"/>
+      <path d="M46 92 C52 98 56 106 58 116 C44 112 32 104 24 94" fill="none" stroke="#9aa8b8" stroke-width="1.4" stroke-linejoin="round"/>
+      <path d="M46 92 C52 98 56 106 58 116" fill="none" stroke="#a86bff" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M24 82 C32 86 40 92 46 100" fill="none" stroke="#c8d2de" stroke-width="1.2" opacity="0.8"/></g>
     <g class="mouth"><path d="M9 74 L40 74" stroke="#4a5868" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M12 76.5 L38 76.5" stroke="#8a2a3a" stroke-width="1.2" fill="none" opacity="0.55"/></g>
     <g class="eye"><ellipse cx="44" cy="70" rx="3.6" ry="2.8" fill="#1a0a10"/><circle cx="44.4" cy="70" r="1.8" fill="#ff3b4e"/><circle cx="43.6" cy="69.2" r="0.7" fill="#fff"/></g>
     <g class="neg"><path d="M22 40 H32 V45" stroke="${GMH}" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M22 40 H32 V45" stroke="#fff" stroke-width="1" fill="none" opacity="0.8"/></g></g></g>
