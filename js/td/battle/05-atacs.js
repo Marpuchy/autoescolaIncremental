@@ -94,6 +94,7 @@ function tdbFire0(t) {
   if (d.role === "gear") { tdbGearShot(t, targets[0]); return true; }
   if (d.role === "fractal") { tdbFractalShot(t, targets[0]); return true; }
   if (d.role === "torre") { tdbTowerClockShot(t, targets[0]); return true; } // (el Rellotge de la torre: la marca de l'hora)
+  if (d.role === "ping") { tdbProjectile(t, targets[0], t.stats.dmg, { part: "c" }); tdbRestart(t.svg, "pinging"); return true; } // (el Satèl·lit de ping)
   if (d.role === "abac") { tdbAbacShot(t, targets[0]); return true; } // (l'Àbac: una boleta) // (l'Engranatge π: la dent de dalt, i gira 60°)
   if (d.role === "pulse") { tdbPulse(t); return true; }
   if (d.pulseEvery && t.shots % d.pulseEvery === 0) tdbPulse(t); // el Pi Mare: un anell del tronc, a més de la pinya
@@ -346,6 +347,8 @@ function tdbProjectile(t, target, dmg, opts = {}) {
 }
 function tdbHit(p, e) {
   const d = p.d, ab = p.t.stats.ability;
+  if (d.debug) tdbBreakpoint(p.t, e);
+  if (d.role === "ping") { tdbPingHit(p, e); return; } // (el Satèl·lit: el ping arriba; la resposta, després) // (el Dron depurador: el breakpoint es queda al camí)
   if (d.fractal && (p.frac || 0) < d.fractal.levels - 1) tdbFractalSplit(p, e); // (el Fractal de neó: es dividix en tres)
   if (d.light?.flash) tdbFlashAt(...tdbPos(e), d.light.r, d.light.flash); // (la Tremolosa: la descàrrega il·lumina on pega)
   if (p.sigma) { // la Σ cau: colp a tota la zona (més fort a la del mig)
@@ -1273,5 +1276,41 @@ function tdbRewind(t, s) {
     if (back < 4) continue;
     e.dist -= back; e.hist = e.hist.filter(h => h[1] <= e.dist);
     tdbRestart(e.el, "rewound");
+  }
+}
+// Dron depurador: el breakpoint que pega es queda clavat al camí, un poc darrere de la distracció; la primera que hi
+// passa s'atura (tdbBreakpointsTick). Tres per dron com a molt: el més vell desapareix
+function tdbBreakpoint(t, e) {
+  const D = TD_DEFENDERS[t.id].debug, P = tdbP(e), d = Math.max(0, e.dist - 26), [x, y] = tdbS(...P.at(d));
+  const mine = (tdb.bps ||= []).filter(b => b.t === t); if (mine.length >= D.max) tdbBreakpointOff(mine[0]);
+  const g = el("g", { class: "tdb-bp", transform: `translate(${x.toFixed(1)} ${y.toFixed(1)})` }, $("tdb-lines"));
+  g.innerHTML = `<circle r="18" fill="#ff3b4e" opacity="0.18" class="bp-glow"/><circle r="8" fill="#ff3b4e" stroke="#fff" stroke-width="2"/><path d="M-26 0 H-12 M12 0 H26" stroke="#ff3b4e" stroke-width="2" stroke-dasharray="3 3" opacity="0.7"/>`;
+  tdb.bps.push({ t, P, d, el: g, until: tdb.time + D.life });
+}
+function tdbBreakpointOff(b) { b.el?.classList.add("gone"); setTimeout(() => b.el?.remove(), 300); tdb.bps = tdb.bps.filter(o => o !== b); }
+function tdbBreakpointsTick() {
+  for (const b of [...(tdb.bps || [])]) {
+    if (tdb.time > b.until || !tdb.towers[b.t.slot]) { tdbBreakpointOff(b); continue; }
+    const e = tdb.enemies.find(o => o.hp > 0 && tdbP(o) === b.P && o.dist >= b.d - 6 && o.dist <= b.d + 14 && !(o.forgetT > 0));
+    if (!e) continue;
+    const D = TD_DEFENDERS[b.t.id].debug; e.stunT = Math.max(e.stunT, e.def.boss ? D.bossStun : D.stun);
+    const [sx, sy] = tdbS(...tdbPos(e)); tdbNumber(sx, sy - e.size - 18, "⏸ breakpoint", "#ff3b4e"); tdbRestart(e.el, "paused");
+    tdbBreakpointOff(b);
+  }
+}
+// Satèl·lit de ping: el senyal arriba a la distracció i, passada la latència (com més lluny, més), cau del cel el colp de
+// resposta, més fort com més lluny estava
+function tdbPingHit(p, e) {
+  const P = p.d.ping, [tx, ty] = tdbTPos(p.t), dd = tdbDistTo(e, tx, ty), k = Math.min(1, dd / p.t.stats.range);
+  const ms = Math.round(40 + k * P.lat), [sx, sy] = tdbS(...tdbPos(e)); tdbNumber(sx, sy - e.size - 14, `ping ${ms} ms`, TD_GLOW.prg);
+  (tdb.pings ||= []).push({ t: p.t, e, at: tdb.time + ms / 1000, dmg: p.dmg * (1 + k * P.k), ms });
+}
+function tdbPingsTick() {
+  for (const q of [...tdb.pings]) {
+    if (tdb.time < q.at) continue;
+    tdb.pings = tdb.pings.filter(o => o !== q);
+    if (q.e.hp <= 0) continue;
+    const [sx, sy] = tdbS(...tdbPos(q.e)); tdbBurst("pong", sx, sy - q.e.size * 0.4, 40, TD_GLOW.prg);
+    tdbDamage(q.e, q.dmg, q.t, true); tdbNumber(sx, sy - q.e.size - 34, "pong!", "#bfffd8", true);
   }
 }

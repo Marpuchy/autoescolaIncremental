@@ -74,3 +74,28 @@
 .tdb-enemy.rewound svg.tde { animation: tdb-rewound 0.7s ease-out; }
 @keyframes tdb-rewound { 0% { filter: drop-shadow(30px 0 0 rgba(157, 139, 255, 0.6)) hue-rotate(180deg) brightness(1.6); opacity: 0.5; } 100% { filter: none; opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .tdc-rellotge .mh, .tdc-rellotge .hh { transition: none; } .tdb-burst .bz-rwh { animation: none; } }
+/* Dron depurador: sura amb les hèlixs girant; els breakpoints del camí bateguen; la distracció atrapada parpelleja */
+.tdc-drondebug .hover { animation: dd-hover 1.6s ease-in-out infinite; }
+@keyframes dd-hover { 50% { transform: translateY(-4px); } }
+.tdc-drondebug .rot { animation: dd-rot 0.18s linear infinite; }
+@keyframes dd-rot { 50% { transform: scaleX(0.25); } }
+.tdb-bp .bp-glow { transform-box: fill-box; transform-origin: center; animation: bp-glow 1s ease-in-out infinite; }
+@keyframes bp-glow { 50% { transform: scale(1.4); opacity: 0.35; } }
+.tdb-bp { transition: opacity 0.3s; } .tdb-bp.gone { opacity: 0; }
+.tdb-enemy.paused svg.tde { animation: tdb-paused 1.5s steps(2) 1; }
+@keyframes tdb-paused { 0%, 100% { filter: none; } 50% { filter: drop-shadow(0 0 6px #ff3b4e) saturate(0.4); } }
+@media (prefers-reduced-motion: reduce) { .tdc-drondebug .hover, .tdc-drondebug .rot, .tdb-bp .bp-glow { animation: none; } }
+/* Satèl·lit de ping: sura en òrbita; en fer ping, la punta s'encén i els arcs s'obrin; el ping viatja batent; la resposta cau del cel */
+.tdc-satelit .orbit { animation: sat-orbit 4s ease-in-out infinite; }
+@keyframes sat-orbit { 50% { transform: translateY(-3px) rotate(-2deg); } }
+.tdc-satelit .arc { opacity: 0.25; }
+.tdc-satelit.pinging .arc { animation: sat-arc 0.6s ease-out; }
+.tdc-satelit.pinging .a1 { animation-delay: 0.1s; } .tdc-satelit.pinging .a2 { animation-delay: 0.2s; }
+@keyframes sat-arc { 30% { opacity: 1; filter: brightness(1.8); } }
+.tdc-satelit.pinging .tip { animation: sat-tip 0.5s ease-out; }
+@keyframes sat-tip { 30% { fill: #3fdc8a; r: 5; } }
+.pj-satelit .tdb-proj-in > * { transform-box: fill-box; transform-origin: center; animation: sat-ping 0.4s ease-in-out infinite; }
+@keyframes sat-ping { 50% { transform: scale(1.35); opacity: 0.7; } }
+.tdb-burst .bz-beam { animation: bz-beam 0.5s ease-in forwards; }
+@keyframes bz-beam { 0% { opacity: 0; transform: scaleX(0.2); } 25% { opacity: 1; transform: scaleX(1.2); } 100% { opacity: 0; transform: scaleX(0.4); } }
+@media (prefers-reduced-motion: reduce) { .tdc-satelit .orbit, .pj-satelit .tdb-proj-in > * { animation: none; } }

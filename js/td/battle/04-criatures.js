@@ -342,6 +342,9 @@ function tdbBurst(kind, x, y, r, color, rot = 0) { // rot: graus (els que tenen 
   g.innerHTML = {
     // el Processador abissal: remolí d'aigua fosca (espirals que giren cap a dins), venes de llum i un quadrat-qubit que s'enfonsa
     // la bioluminescència: un esclat de llum (estrela de raigs i un nucli blanc) damunt de cada distracció
+    // el Satèl·lit de ping: la resposta, un raig de dalt del tot que cau damunt de la distracció, amb un anell d'impacte
+    pong: `<g class="bz-beam"><rect x="-9" y="-1400" width="18" height="1400" fill="${color}" opacity="0.35"/><rect x="-3.5" y="-1400" width="7" height="1400" fill="#fff"/></g>
+      <ellipse rx="${r}" ry="${(r * 0.4).toFixed(1)}" fill="none" stroke="${color}" stroke-width="4" class="bz-gring"/><circle r="${(r * 0.5).toFixed(1)}" fill="#fff" opacity="0.8" class="bz-gring"/>`,
     // el Rellotge de la torre: una esfera fantasma gran amb les agulles que giren cap enrere i dues fletxes de rebobinar
     rewind: `<circle r="${r}" fill="${color}" fill-opacity="0.12" stroke="${color}" stroke-width="3" class="bz-rw"/>${n(12, (i, a) => `<path d="M${(Math.cos(a) * r * 0.82).toFixed(1)} ${(Math.sin(a) * r * 0.82).toFixed(1)} L${(Math.cos(a) * r * 0.95).toFixed(1)} ${(Math.sin(a) * r * 0.95).toFixed(1)}" stroke="#fff" stroke-width="2.4" stroke-linecap="round" class="bz-rw"/>`)}
       <g class="bz-rwh"><path d="M0 0 V${(-r * 0.75).toFixed(1)}" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/><path d="M0 0 L${(r * 0.4).toFixed(1)} ${(r * 0.2).toFixed(1)}" stroke="${color}" stroke-width="4" stroke-linecap="round"/></g>

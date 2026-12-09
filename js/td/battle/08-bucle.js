@@ -95,6 +95,8 @@ function tdbUpdate(dt) {
   if (tdb.chains?.length) tdbChains(dt);
   if (tdb.waves?.length) tdbWaves(dt);
   if (tdb.zones?.length) tdbZones(dt);
+  if (tdb.bps?.length) tdbBreakpointsTick();
+  if (tdb.pings?.length) tdbPingsTick(); // (les respostes del Satèl·lit de ping) // (els breakpoints del Dron depurador)
   if (tdb.fronts?.length) tdbFronts(dt);
   tdbTapes();
   if (tdb.oils?.length) { for (const o of tdb.oils) o.t -= dt; tdb.oils = tdb.oils.filter(o => o.t > 0); }
