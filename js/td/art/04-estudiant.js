@@ -296,17 +296,17 @@ Object.assign(TD_AXO_WEAR, {
       ${[[14, -20, 0], [22, 4, 1], [10, 16, 2]].map(([a, b, k]) => `<circle class="bub b${k}" cx="${a}" cy="${b}" r="1.6" fill="none" stroke="#fff" stroke-width="0.8" opacity="0.8"/>`).join("")}</g>`;
     return `<defs><linearGradient id="tc-grad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff6a3a"/><stop offset="0.35" stop-color="#ffc24a"/><stop offset="0.55" stop-color="#9fe4ff"/><stop offset="1" stop-color="#2a6aff"/></linearGradient></defs>
       <g class="termoclina">${side(40, 66, true)}${side(152, 66, false)}</g>`; } },
-  // la càmera tèrmica (món 5): l'ajolot la sosté a l'altura del pit amb la pota de davant esquerra; a la pantalla, una silueta
+  // la càmera tèrmica (món 5): l'ajolot la porta baixa, sense alçar el braç, amb la pota de davant esquerra; a la pantalla, una silueta
   // en colors de calor (blau fred, groc, roig) i el punt de mira; la llumeta de gravar parpelleja
-  camera: { hides: ["foot-l"], front: () => `<g class="camera"><path d="M42 124 Q36 116 30 110" stroke="${TD_AXO_SKINS.leucistic.body}" stroke-width="12" fill="none" stroke-linecap="round"/>
-      <g transform="translate(16 98) rotate(-8)"><rect x="-22" y="-16" width="44" height="32" rx="5" fill="#2a2e36" stroke="#14161a" stroke-width="2"/>
+  camera: { hides: ["foot-l"], front: () => `<g class="camera">
+      <g transform="translate(44 136) rotate(-4)"><rect x="-22" y="-16" width="44" height="32" rx="5" fill="#2a2e36" stroke="#14161a" stroke-width="2"/>
         <rect x="-18" y="-12" width="28" height="24" rx="2" fill="url(#cam-heat)"/>
         <path d="M-7 8 C-9 0 -6 -6 -4 -7 C-2 -9 2 -9 3 -6 C6 -4 6 2 4 8 Z" fill="#ff3a2a" opacity="0.85"/><circle cx="-1" cy="-3" r="3" fill="#ffe27a"/>
         <path d="M-4 0 h6 M-1 -3 v6" stroke="#fff" stroke-width="0.9" opacity="0.8"/>
         <rect x="12" y="-12" width="7" height="24" rx="2" fill="#1a1c22"/><circle cx="15.5" cy="-6" r="2" class="tw tw0" fill="#ff3a2a"/><circle cx="15.5" cy="2" r="1.6" fill="#5a6070"/><circle cx="15.5" cy="8" r="1.6" fill="#5a6070"/>
         <rect x="-10" y="16" width="10" height="8" rx="2" fill="#2a2e36" stroke="#14161a" stroke-width="1.4"/></g>
       <defs><linearGradient id="cam-heat" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#2a3aff"/><stop offset="0.45" stop-color="#5ad8ff"/><stop offset="0.7" stop-color="#ffd27a"/><stop offset="1" stop-color="#ff6a3a"/></linearGradient></defs></g>
-      <ellipse cx="30" cy="111" rx="8" ry="7" fill="${TD_AXO_SKINS.leucistic.body}" stroke="${TD_AXO_SKINS.leucistic.line}" stroke-width="1.6"/>` },
+      <ellipse cx="62" cy="146" rx="9" ry="7.5" fill="${TD_AXO_SKINS.leucistic.body}" stroke="${TD_AXO_SKINS.leucistic.line}" stroke-width="1.6"/>` },
   // la llanterna del rap: una canya fosca que l'ajolot sosté amb la pota de davant esquerra (alçada) i, a la punta,
   // l'esquer del rap, una bombeta que brilla i fa pampallugues
   // l'antena de l'ermità (món 4): una antena de router rovellada clavada al cap, amb el llum de dalt que parpelleja i un
