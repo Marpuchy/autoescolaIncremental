@@ -306,7 +306,7 @@ Object.assign(TD_AXO_WEAR, {
         <rect x="12" y="-12" width="7" height="24" rx="2" fill="#1a1c22"/><circle cx="15.5" cy="-6" r="2" class="tw tw0" fill="#ff3a2a"/><circle cx="15.5" cy="2" r="1.6" fill="#5a6070"/><circle cx="15.5" cy="8" r="1.6" fill="#5a6070"/>
         <rect x="-10" y="16" width="10" height="8" rx="2" fill="#2a2e36" stroke="#14161a" stroke-width="1.4"/></g>
       <defs><linearGradient id="cam-heat" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#2a3aff"/><stop offset="0.45" stop-color="#5ad8ff"/><stop offset="0.7" stop-color="#ffd27a"/><stop offset="1" stop-color="#ff6a3a"/></linearGradient></defs></g>
-      <ellipse cx="40" cy="120" rx="11" ry="9" fill="${TD_AXO_SKINS.leucistic.body}" stroke="${TD_AXO_SKINS.leucistic.line}" stroke-width="1.6"/>` },
+      <ellipse cx="40" cy="120" rx="11" ry="9" fill="${TD_AXO_SKINS.leucistic.body}"/>` },
   // la llanterna del rap: una canya fosca que l'ajolot sosté amb la pota de davant esquerra (alçada) i, a la punta,
   // l'esquer del rap, una bombeta que brilla i fa pampallugues
   // l'antena de l'ermità (món 4): una antena de router rovellada clavada al cap, amb el llum de dalt que parpelleja i un
