@@ -602,8 +602,8 @@ TD_ART.clinica = { svg: TD_ART.corredor.svg.split(TD_RARITIES.llegendari.color).
     <g transform="translate(96 30)"><circle r="9" fill="#0a2a3a" stroke="#9ff4ff" stroke-width="2"/><path d="M-5 0 H5 M0 -5 V5" stroke="#7fffc0" stroke-width="3" stroke-linecap="round"/></g>`) };
 // Narval blanc de la boira (MH, món 6, evolució de la Balena big data; abans la Balena del remolí): un narval gros i
 // blanc, vell i enfadat, en forma de gota (cap gros davant, cua prima darrere; aprimat en vertical), que nada per l'aire. L'ullal, blanc com
-// un corn (del color del cos, llis; ix de dalt del morro, ample a la base i inclinat cap avant), es va carregant de llum a cada atac (.tk1-.tk4,
-// data-ch) fins a l'atac psíquic. Boca recta i, al final, l'ull roig; aletes (la de davant naix del cos, l'altra es veu darrere) i cua amb la vora lila; el ¬ al front que s'encén; al voltant, jirons de boira (.fogw). En bufar
+// un corn (del color del cos, llis; naix de dins del cap, ample a la base i inclinat cap avant). A l'espiracle, un cercle
+// lila; damunt, a cada atac es va formant un cercle màgic (.mc1-.mc4, data-ch) fins a l'atac psíquic. Boca recta i, al final, l'ull roig; aletes (la de davant naix del cos, l'altra es veu darrere) i cua amb la vora lila; el ¬ al front que s'encén; al voltant, jirons de boira (.fogw). En bufar
 // (.fire), obri la boca i n'ix boira (.puff). Tot dins de .nv, que és el que es gira (faceR): .b té animacions
 // generals que li taparien el gir
 TD_ART.balenaremoli = { svg: `${runeBase(GMH)}<g class="b"><g class="nv"><g class="fogw fw0"><ellipse cx="40" cy="100" rx="30" ry="7" fill="#eef4ff" opacity="0.35"/><ellipse cx="92" cy="98" rx="22" ry="6" fill="#eef4ff" opacity="0.3"/></g>
@@ -620,11 +620,15 @@ TD_ART.balenaremoli = { svg: `${runeBase(GMH)}<g class="b"><g class="nv"><g clas
       <path d="M24 82 C32 86 40 92 46 100" fill="none" stroke="#c8d2de" stroke-width="1.2" opacity="0.8"/></g>
     <g class="mouth"><path d="M9 74 L40 74" stroke="#4a5868" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M12 76.5 L38 76.5" stroke="#8a2a3a" stroke-width="1.2" fill="none" opacity="0.55"/></g>
     <g class="eye"><ellipse cx="44" cy="70" rx="3.6" ry="2.8" fill="#1a0a10"/><circle cx="44.4" cy="70" r="1.8" fill="#ff3b4e"/><circle cx="43.6" cy="69.2" r="0.7" fill="#fff"/></g>
-    </g></g>
+    </g>
+    <g class="spir"><ellipse cx="41" cy="33.6" rx="3.6" ry="1.7" fill="#5a3a8a"/><ellipse cx="41" cy="33.2" rx="2.4" ry="1" fill="#c89aff"/></g>
+    <g class="mc" transform="translate(41 14) scale(1.3)">
+      <g class="mc1"><ellipse rx="9" ry="3.2" fill="none" stroke="#c89aff" stroke-width="1.4"/><ellipse rx="2.4" ry="0.9" fill="#e0b8ff"/></g>
+      <g class="mc2"><ellipse rx="15" ry="5.4" fill="none" stroke="#a86bff" stroke-width="1.6"/><ellipse rx="13" ry="4.6" fill="none" stroke="#c89aff" stroke-width="0.7"/></g>
+      <g class="mc3"><g class="mcspin">${Array.from({ length: 10 }, (_, i) => { const a = i / 10 * Math.PI * 2; return `<circle cx="${(Math.cos(a) * 14).toFixed(1)}" cy="${(Math.sin(a) * 5).toFixed(1)}" r="0.9" fill="#efe0ff"/>`; }).join("")}</g></g>
+      <g class="mc4"><path d="${[0, 1].map(k => [0, 1, 2].map(i => { const a = (i / 3 + k / 6) * Math.PI * 2 - Math.PI / 2; return `${i ? "L" : "M"}${(Math.cos(a) * 9).toFixed(1)} ${(Math.sin(a) * 3.2).toFixed(1)}`; }).join(" ") + " Z").join(" ")}" fill="none" stroke="#e0b8ff" stroke-width="1"/>
+        <ellipse rx="16" ry="6" fill="#a86bff" opacity="0.22"/></g></g></g>
   <g class="tusk"><path d="M22 57 C16 54 8 50 -8 47.6 C-9 47 -8.6 45.6 -7.6 45.8 C6 44.4 14 42.4 22 40 Z" fill="#eef2f6"/>
-    <path d="M10 51.3 C4 49.6 -2 48.4 -8 47.6 C-9 47 -8.6 45.6 -7.6 45.8 C-2 45.2 4 44.4 11 43.2" fill="none" stroke="#9aa8b8" stroke-width="1.2" stroke-linejoin="round"/>
-    <g class="neg"><path d="M13 44.5 H19 V48.5" stroke="${GMH}" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M13 44.5 H19 V48.5" stroke="#fff" stroke-width="0.8" fill="none" opacity="0.8"/></g>
-    ${[1, 2, 3, 4].map(k => { const u0 = (k - 1) / 4, u1 = k / 4, p = u => [9 - u * 16, 47.6 - u * 1]; const [a, b] = p(u0), [c, d] = p(u1);
-      return `<path class="tk tk${k}" d="M${a.toFixed(1)} ${b.toFixed(1)} L${c.toFixed(1)} ${d.toFixed(1)}" stroke="#c89aff" stroke-width="${(4.2 - k * 0.5).toFixed(1)}" stroke-linecap="round"/>`; }).join("")}</g>
+    <path d="M10 51.3 C4 49.6 -2 48.4 -8 47.6 C-9 47 -8.6 45.6 -7.6 45.8 C-2 45.2 4 44.4 11 43.2" fill="none" stroke="#9aa8b8" stroke-width="1.2" stroke-linejoin="round"/></g>
   <g class="puff">${[[4, 76, 7], [-4, 72, 9], [-12, 78, 8]].map(([x, y, r], i) => `<circle class="pf pf${i}" cx="${x}" cy="${y}" r="${r}" fill="#eef4ff" opacity="0.7"/>`).join("")}</g>
   <g class="fogw fw1"><ellipse cx="24" cy="94" rx="22" ry="6" fill="#eef4ff" opacity="0.4"/><ellipse cx="100" cy="90" rx="20" ry="5" fill="#eef4ff" opacity="0.35"/><ellipse cx="62" cy="108" rx="34" ry="6" fill="#eef4ff" opacity="0.3"/></g></g></g>` };

@@ -608,7 +608,8 @@ pestanya del planeta on estàs.
 - **Matrícules** (`TD_FORGE` 206/306):
   - **Narval blanc de la boira** (`balenaremoli`, abans la Balena del remolí, refeta el 08/12 perquè no funcionava;
     evolució de la Balena big data, Lògica i dades): rol `fog`. Un narval gros, vell, blanc i enfadat, en forma de gota (ull roig, boca
-    gran i baixa), amb l'ullal blanc com un corn que es carrega de lila a cada atac fins al psíquic (`data-ch`), que nada
+    gran i baixa), amb l'ullal blanc com un corn i un cercle lila a l'espiracle, damunt del qual es va formant un cercle màgic a cada
+    atac fins al psíquic (`data-ch`, `.mc1`-`.mc4`), que nada
     per l'aire, amb el ¬ al front. Bufa boira al camí (`tdbFog`, zona `fog`): la negació. Les distraccions de dins obliden (`tdbForget`,
     `e.forgetT`): no corre `tdbEnemyAbility`, la velocitat no té les seues habilitats (`tdbForgetDef`), no es parteixen
     ni bifurquen en morir i perden l'escut; reben +30 % de mal (`fog.vuln`) i hi perden vida. Els caps, la meitat de
