@@ -737,6 +737,19 @@ Decisions de l'usuari:
 
 ### Criatures de la Metròpoli (09/12)
 
+**Normes (de l'usuari):** des d'èpica (inclosa) totes tenen una habilitat pròpia; les comunes i rares són bàsiques (o amb
+un toc propi). Des de llegendària (inclosa), animació pròpia (res d'efectes genèrics). Totes d'un sol element, excepte
+les Matrícules d'Honor. 4 per camp (comuna o rara, èpica, llegendària, mítica) i 2 comunes per jugador.
+
+**Pla del gratacel (Marc, decidit 09/12):**
+
+| Camp | Comuna / rara | Èpica | Llegendària | Mítica |
+|---|---|---|---|---|
+| alg | **Àbac de neó** (rara): llança les boletes de les varetes; quan en buida una (10), es recarrega sencera de colp | **Engranatge π** ✓ | **Fractal de neó**: l'impacte es dividix en 3 còpies menudes que salten a les veïnes, i cada una igual, fins a 3 nivells | **Rellotge de la torre**: aritmètica modular; cada 12 tirs (una volta) rebobina totes les distraccions 12 s enrere pel camí |
+| prg | **Braç robòtic bucle** ✓ (comuna) | **Dron depurador**: deixa breakpoints al camí; la primera que hi passa es queda parada 1,5 s | **Satèl·lit de ping**: fa ping a una distracció; com més tarda la resposta (més lluny del satèl·lit), més fort el colp de resposta, que cau del cel | **Git de la ciutat** (merge conflict): ajunta dues distraccions en una (la vida se suma), però el conflicte els fa mal continu i les marques <<<< i >>>> les alenteixen fins que es resol (mor) |
+| maq | **Transformador** ✓ (comuna) | **Escala mecànica**: un tram amb escala que va en contra (frena i empeny enrere) | **Grua torre**: deixa caure una biga d'acer al llarg del camí (mal en línia i atordiment) | **Accelerador de partícules**: les partícules giren a l'anell cada volta més ràpid; a la velocitat de la llum, col·lisió i explosió |
+| dad | **Semàfor lògic** (rara): portes AND/OR; en roig para les que complixen la condició | **Radar de velocitat**: multa les ràpides; més mal com més corren | **Mapa de calor**: els trams per on més distraccions han passat es tornen rojos i hi fa més mal | **Bessó digital**: clona la criatura més pròxima que més mal fa, un poc més forta; cada onada canvia a una altra (l'anterior queda en espera); si no en pot clonar cap, dispara projectils normals |
+
 - **Engranatge π** (`engranatge`, gratacel `mti`, alg, **èpica** des del 09/12 (abans rara: només van canviar dany i abast), físic; dany 18, 1 tir/s, abast 290, 55 de maná,
   `role: "gear"`): un engranatge de neó de sis dents amb π a l'eix (`js/td/art/08-criatures-metropoli.js`). Llança la dent
   de dalt (`tdbGearShot`) i gira 60° (`.gw`, `tdbGearTurn`); la dent llançada fa la volta i torna a créixer en 5 tirs
