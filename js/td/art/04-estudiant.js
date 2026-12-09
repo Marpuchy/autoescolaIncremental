@@ -451,7 +451,16 @@ const TD_FROG_SKINS = { setes: { "#6cc96a": "#cf4a34", "#4fa64d": "#a3342a", "#d
 // Estudiant amb els artefactes posats. attrs: atributs extra de l'<svg> (posició i mida dins d'un altre SVG)
 let tdAxoUid = 0;
 const TD_AXO_HATS = []; // caps que canvien el barret de l'ajolot (tdAxoSvg: HATS; les pells ja el canvien soles)
+// Cada dibuix de l'estudiant porta els seus id (degradats, retalls) amb un sufix propi: si n'hi ha diversos a la pàgina
+// i el primer està amagat (la sala, la vitrina…), els altres perdien el degradat (la pantalla de la càmera, les branquies)
+let tdStudentUid = 0;
 function tdStudentSvg(equipped = [], attrs = "") {
+  const svg = tdStudentSvg0(equipped, attrs), ids = [...new Set([...svg.matchAll(/\sid="([^"]+)"/g)].map(m => m[1]))];
+  if (!ids.length) return svg;
+  const k = `-s${++tdStudentUid}`;
+  return ids.reduce((out, id) => out.split(`id="${id}"`).join(`id="${id}${k}"`).split(`url(#${id})`).join(`url(#${id}${k})`).split(`href="#${id}"`).join(`href="#${id}${k}"`), svg);
+}
+function tdStudentSvg0(equipped = [], attrs = "") {
   const druid = typeof tdRoom !== "undefined" && tdBase(tdRoom) === "forestal"; // al bosc, l'Alba (granoteta druida)
   if (!druid) { // a Informàtica, en Marc (ajolot)
     // el que va a la pell (la túnica) es pinta primer: el bastó o l'orbe i la mà queden per damunt
