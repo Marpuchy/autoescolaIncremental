@@ -602,8 +602,8 @@ TD_ART.clinica = { svg: TD_ART.corredor.svg.split(TD_RARITIES.llegendari.color).
     <g transform="translate(96 30)"><circle r="9" fill="#0a2a3a" stroke="#9ff4ff" stroke-width="2"/><path d="M-5 0 H5 M0 -5 V5" stroke="#7fffc0" stroke-width="3" stroke-linecap="round"/></g>`) };
 // Narval blanc de la boira (MH, món 6, evolució de la Balena big data; abans la Balena del remolí): un narval gros i
 // blanc, vell i enfadat, en forma de gota (cap gros davant, cua prima darrere; aprimat en vertical), que nada per l'aire. L'ullal, blanc com
-// un corn (ix de dalt del morro, ample a la base i inclinat cap avant), es va carregant de llum a cada atac (.tk1-.tk4,
-// data-ch) fins a l'atac psíquic. Boca recta i, al final, l'ull roig amb la cella arrufada; aletes i cua amb la vora lila; el ¬ al front que s'encén; al voltant, jirons de boira (.fogw). En bufar
+// un corn (del color del cos, llis; ix de dalt del morro, ample a la base i inclinat cap avant), es va carregant de llum a cada atac (.tk1-.tk4,
+// data-ch) fins a l'atac psíquic. Boca recta i, al final, l'ull roig; aletes i cua amb la vora lila; el ¬ al front que s'encén; al voltant, jirons de boira (.fogw). En bufar
 // (.fire), obri la boca i n'ix boira (.puff). Tot dins de .nv, que és el que es gira (faceR): .b té animacions
 // generals que li taparien el gir
 TD_ART.balenaremoli = { svg: `${runeBase(GMH)}<g class="b"><g class="nv"><g class="fogw fw0"><ellipse cx="40" cy="100" rx="30" ry="7" fill="#eef4ff" opacity="0.35"/><ellipse cx="92" cy="98" rx="22" ry="6" fill="#eef4ff" opacity="0.3"/></g>
@@ -613,12 +613,11 @@ TD_ART.balenaremoli = { svg: `${runeBase(GMH)}<g class="b"><g class="nv"><g clas
     <path d="M12 76 C24 90 44 94 62 90 C78 86 94 76 104 66 C96 80 76 94 52 96 C30 98 14 90 12 76 Z" fill="#c8d2de"/>
     ${[[40, 34, 4], [52, 32, 3], [62, 38, 4.5], [74, 44, 3.4], [84, 52, 3], [48, 42, 2.4], [68, 50, 2.6], [92, 58, 2.2]].map(([x, y, r]) => `<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${(r * 0.7).toFixed(1)}" fill="#a8b4c4" opacity="0.65"/>`).join("")}
     <path d="M30 34 l7 5 M80 62 l6 2" stroke="#b4c0cc" stroke-width="1.6" stroke-linecap="round"/>
-    <path d="M30 84 C38 92 46 98 50 108 C40 104 32 98 28 90 Z" fill="#dfe6ee" stroke="#9aa8b8" stroke-width="1.4"/><path d="M30 84 C38 92 46 98 50 108" fill="none" stroke="#a86bff" stroke-width="2" stroke-linecap="round"/>
+    <path d="M28 82 C40 92 52 100 58 116 C42 112 30 102 25 90 Z" fill="#dfe6ee" stroke="#9aa8b8" stroke-width="1.4"/><path d="M28 82 C40 92 52 100 58 116" fill="none" stroke="#a86bff" stroke-width="2.2" stroke-linecap="round"/>
     <g class="mouth"><path d="M9 74 L40 74" stroke="#4a5868" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M12 76.5 L38 76.5" stroke="#8a2a3a" stroke-width="1.2" fill="none" opacity="0.55"/></g>
-    <g class="eye"><path d="M37 62 L49 67" stroke="#5a6878" stroke-width="2.6" stroke-linecap="round"/><ellipse cx="44" cy="70" rx="3.6" ry="2.8" fill="#1a0a10"/><circle cx="44.4" cy="70" r="1.8" fill="#ff3b4e"/><circle cx="43.6" cy="69.2" r="0.7" fill="#fff"/></g>
+    <g class="eye"><ellipse cx="44" cy="70" rx="3.6" ry="2.8" fill="#1a0a10"/><circle cx="44.4" cy="70" r="1.8" fill="#ff3b4e"/><circle cx="43.6" cy="69.2" r="0.7" fill="#fff"/></g>
     <g class="neg"><path d="M22 40 H32 V45" stroke="${GMH}" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M22 40 H32 V45" stroke="#fff" stroke-width="1" fill="none" opacity="0.8"/></g></g></g>
-  <g class="tusk"><path d="M15 54 L-8 47.6 C-9 47 -8.6 45.6 -7.6 45.8 L14 46 Z" fill="#fbfaf4" stroke="#c8c0aa" stroke-width="1"/>
-    ${[0, 1, 2, 3, 4, 5, 6].map(i => `<path d="M${(10 - i * 2.6).toFixed(1)} ${(51.2 - i * 0.5).toFixed(1)} l1.6 ${(3.4 - i * 0.35).toFixed(1)}" stroke="#d4ccb4" stroke-width="1"/>`).join("")}
+  <g class="tusk"><path d="M15 54 L-8 47.6 C-9 47 -8.6 45.6 -7.6 45.8 L14 46 Z" fill="#eef2f6" stroke="#9aa8b8" stroke-width="1.2"/>
     ${[1, 2, 3, 4].map(k => { const u0 = (k - 1) / 4, u1 = k / 4, p = u => [14.5 - u * 21.5, 50 - u * 3.3]; const [a, b] = p(u0), [c, d] = p(u1);
       return `<path class="tk tk${k}" d="M${a.toFixed(1)} ${b.toFixed(1)} L${c.toFixed(1)} ${d.toFixed(1)}" stroke="#c89aff" stroke-width="${(4.2 - k * 0.5).toFixed(1)}" stroke-linecap="round"/>`; }).join("")}</g>
   <g class="puff">${[[4, 76, 7], [-4, 72, 9], [-12, 78, 8]].map(([x, y, r], i) => `<circle class="pf pf${i}" cx="${x}" cy="${y}" r="${r}" fill="#eef4ff" opacity="0.7"/>`).join("")}</g>
