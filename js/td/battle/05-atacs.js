@@ -325,6 +325,7 @@ function tdbProjectile(t, target, dmg, opts = {}) {
   // la peça que es llança desapareix de la criatura mentre vola (es torna a formar en arribar)
   if (!opts.from && opts.part && opts.part !== "c") tdbPartOut(t, opts.part);
   const p = { t, d, target, dmg, x: sx, y: sy, hit: new Set(), traveled: 0, ...opts };
+  if (d.cable) p.from0 = [sx, sy]; // (el Braç robòtic: d'on ix el cable)
   if (p.sp === undefined) p.sp = opts.from ? null : t.boostShot || null;
   if (p.sp === "scale") p.dmg *= d.special.mult; // la llança escalada
   if (d.role === "pierce") { // la llança va recta en la direcció de l'objectiu i travessa

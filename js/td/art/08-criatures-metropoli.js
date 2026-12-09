@@ -23,9 +23,22 @@ Object.assign(TD_ART, {
     const joint = (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#0c1f14"/>${tube(`M${x + r} ${y} A${r} ${r} 0 1 1 ${x + r - 0.01} ${y - 0.3}`, C, 2.6)}`;
     const claw = `<path d="M-8 -5 H-1 V5 H-8 Z" fill="#0c1f14"/>${tube("M-8 -5 H-1 V5 H-8 Z M-1 -3 L6 -10 L14 -6 M-1 3 L6 10 L14 6", C, 2.6)}`;
     return {
-      svg: `${runeBase(C)}<g class="b">${tube("M30 104 H70 V92 H30 Z", C, 3)}<path d="M30 104 H70 V92 H30 Z" fill="#0c1f14" opacity="0.8"/>${glyphText(50, 101.5, 8, "for", C)}
-        ${bar(50, 86, 38, 54, 11)}${bar(38, 54, 70, 36, 9)}${joint(50, 86, 7)}${joint(38, 54, 6)}${joint(70, 36, 4.6)}
-        <g class="al"><g transform="translate(80 31) rotate(-29)">${claw}</g></g>${core(50, 86, C, 2.6)}</g>${sparks(C)}`,
-      proj: claw, throw: { l: [80, 31] },
+      svg: `${runeBase(C)}<g class="b">${tube("M40 104 H80 V92 H40 Z", C, 3)}<path d="M40 104 H80 V92 H40 Z" fill="#0c1f14" opacity="0.8"/>${glyphText(60, 101.5, 8, "for", C)}
+        ${bar(60, 86, 46, 54, 11)}${bar(46, 54, 78, 36, 9)}${joint(60, 86, 7)}${joint(46, 54, 6)}${joint(78, 36, 4.6)}
+        <g class="al"><g transform="translate(88 31) rotate(-29)">${claw}</g></g>${core(60, 86, C, 2.6)}</g>${sparks(C)}`,
+      proj: claw, throw: { l: [88, 31] },
+    }; })(),
+  // Transformador d'alta tensió (maq, comuna): el nucli de ferro (una E de xapes) amb dues bobines enrotllades; a dalt,
+  // dos borns d'alta tensió (aïlladors de plats) i, entre les puntes, l'arc elèctric (.al, la peça que llança: una espurna)
+  transformador: (() => { const C = TD_GLOW.maq, Y = "#ffe27a";
+    const coil = x => `<rect x="${x - 12}" y="56" width="24" height="36" rx="5" fill="#0a1a24"/>${tube(`M${x - 12} 61 Q${x - 12} 56 ${x - 7} 56 H${x + 7} Q${x + 12} 56 ${x + 12} 61 V87 Q${x + 12} 92 ${x + 7} 92 H${x - 7} Q${x - 12} 92 ${x - 12} 87 Z`, C, 2.6)}
+      ${[62, 68, 74, 80, 86].map(y => `<path d="M${x - 11} ${y} Q${x} ${y + 3} ${x + 11} ${y}" stroke="${C}" stroke-width="1.4" fill="none" opacity="0.75"/>`).join("")}`;
+    const bushing = x => `${tube(`M${x} 50 V30`, C, 2.4)}${[46, 40, 34].map(y => `<ellipse cx="${x}" cy="${y}" rx="6" ry="2.2" fill="#0a1a24" stroke="${C}" stroke-width="1.8"/>`).join("")}<circle cx="${x}" cy="28" r="2.6" fill="#fff"/>`;
+    const spark = tube("M-12 0 L-5 -5 L-1 3 L5 -4 L12 1", Y, 2.6);
+    return {
+      svg: `${runeBase(C)}<g class="b"><path d="M28 50 H92 V98 H28 Z" fill="#0a1a24" opacity="0.85"/>${tube("M28 50 H92 V98 H28 Z M28 74 H92", C, 3)}
+        ${coil(44)}${coil(76)}${bushing(46)}${bushing(74)}
+        <g class="al"><g transform="translate(60 26)">${spark}</g></g>${core(60, 74, C, 2.6)}</g>${sparks(C)}`,
+      proj: spark, throw: { l: [60, 26] },
     }; })(),
 });

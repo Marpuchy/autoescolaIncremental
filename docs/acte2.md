@@ -746,9 +746,14 @@ Decisions de l'usuari:
 
 - **Braç robòtic bucle** (`bracrobot`, gratacel `mti`, prg, comuna, físic; dany 12, 1,5 tirs/s, abast 230, 30 de maná,
   `role: "single"`): un braç de cadena de muntatge amb «for» al panell de la base; llança la pinza del canell (`.al`, gira
-  cap on va) i n'hi torna a créixer una. Sense habilitat (ho va voler així l'usuari). DPS sol (W=201): 16 (Coral git 18).
+  cap on va) lligada al canell per un cable (`cable: true`, `.tdb-cable`, es recull en pegar) i n'hi torna a créixer una. La base,
+  centrada damunt del cercle de col·locació. Sense habilitat (ho va voler així l'usuari). DPS sol (W=201): 16 (Coral git 18).
 
-Pendent: les altres 6 criatures (una a una) i els mons 2-6.
+- **Transformador d'alta tensió** (`transformador`, gratacel `mti`, maq, comuna, elèctric; dany 9, 2 tirs/s, abast 220,
+  30 de maná, `role: "single"`): el nucli amb les dues bobines i dos borns d'alta tensió; llança l'espurna de l'arc que hi
+  salta entre les puntes. DPS sol (W=201): 30 (contra notificacions, febles a elèctric; sense element, uns 15).
+
+Pendent: les altres 5 criatures i els mons 2-6.
 
 ## Revisió de l'Abisme (08/12)
 

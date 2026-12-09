@@ -37,3 +37,7 @@
 @media (prefers-reduced-motion: reduce) { .tdc-engranatge .gw { transition: none; } .pj-engranatge .tdb-proj-in > * { animation: none; } }
 .tdb-burst .bz-gring { transform-box: fill-box; transform-origin: center; animation: bz-gring 0.8s ease-out forwards; }
 @keyframes bz-gring { from { transform: scale(0.25) rotate(0deg); opacity: 1; } to { transform: scale(1) rotate(60deg); opacity: 0; } }
+/* Braç robòtic bucle: el cable de la pinza (ix del canell i es recull en pegar) */
+.tdb-cable { stroke: #3fdc8a; stroke-width: 2.6; stroke-linecap: round; stroke-dasharray: 1 1; filter: drop-shadow(0 0 3px #3fdc8a); }
+.tdb-cable.back { animation: tdb-cable-back 0.26s ease-in forwards; }
+@keyframes tdb-cable-back { from { stroke-dasharray: 1 1; } to { stroke-dasharray: 0 1; } }

@@ -232,6 +232,7 @@ function tdbUpdate(dt) {
       inner?.classList.add("tdb-falling");
       setTimeout(() => p.el.remove(), 900);
     } else p.el.remove();
+    if (p.cable) { const c = p.cable; c.classList.add("back"); setTimeout(() => c.remove(), 260); } // (el cable del Braç robòtic: es recull)
   }
   tdb.projs = tdb.projs.filter(p => !p.done);
   // fi de l'onada
@@ -673,6 +674,10 @@ function tdbRender() {
     // les peces simètriques (+, punts, ×) no giren; les fletxes i llances, sí
     const turn = ["bracrobot", "vector", "ifelse", "determinant", "compilador", "bruixola", "aguila", "bancpeixos", "catxalot", "poptaylor"].includes(p.t.id) ? rot : 0;
     p.el.setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${turn.toFixed(0)}) scale(${p.scale})`);
+    if (p.d.cable && p.from0) { // el Braç robòtic: la pinza ix lligada al canell per un cable
+      if (!p.cable) { p.cable = el("path", { class: "tdb-cable", fill: "none", pathLength: "1" }); $("tdb-proj").prepend(p.cable); }
+      const [ax, ay] = tdbS(...p.from0); p.cable.setAttribute("d", `M${ax.toFixed(1)} ${ay.toFixed(1)} L${x.toFixed(1)} ${y.toFixed(1)}`);
+    }
   }
   for (const t of Object.values(tdb.towers)) {
     if (t.fx != null) { // el dron vola (el cercle de runes es queda al buit): es mou el grup .fly, en unitats del dibuix
