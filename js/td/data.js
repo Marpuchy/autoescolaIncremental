@@ -728,6 +728,16 @@ const TD_ENEMIES = {
   diumenge:       { name: "Diumenge a la nit", hp: 2200, speed: 28, lives: 20, mana: 120, saber: 100, size: 160, boss: true, rush: { every: 4, mult: 1.35, dur: 2 },
                     lore: "La nit que tot ho accelera: els deures que no has fet, l'examen de dilluns, l'agenda en blanc. Quan arriba, ja vas tard.",
                     desc: "Cada 4 s accelera tots els enemics un 35 % durant 2 s." },
+  // ---- Acte 2, la Metròpoli (mons 401-406 i 501-506): els enemics són els mateixos a les dues sales
+  bateria:        { name: "Bateria inflada", hp: 58, speed: 66, lives: 1, mana: 6, saber: 3, size: 82, swell: { step: 0.06, max: 1.6 }, burst: { radius: 150, push: 110 },
+                    lore: "Una bateria de mòbil vella, inflada com un globus. Diuen que és perquè la vas deixar carregant tota la nit, cada nit, durant tres anys.",
+                    desc: "Cada colp la unfla un poc més. Quan rebenta, empeny cap avant les distraccions del voltant (110)." },
+  tamagotchi:     { name: "El Tamagotchi oblidat", hp: 2700, speed: 24, lives: 15, mana: 110, saber: 90, size: 150, boss: true, needy: { after: 3, every: 1, grow: 0.06, max: 1.8 },
+                    lore: "Una mascota de butxaca que algú va deixar en un calaix. Encara pita perquè li faces cas, i com més l'oblides, més gran es fa.",
+                    desc: "Si passa 3 s sense rebre cap colp, cada segon creix i guanya un 6 % de vida (fins a un 80 % més)." },
+  televisor:      { name: "El Televisor de tub", hp: 3300, speed: 26, lives: 20, mana: 120, saber: 100, size: 160, boss: true, static: { every: 6, radius: 230, dur: 2 },
+                    lore: "Un televisor de tub que ningú no va voler baixar a la deixalleria. Ja no té canals: només neu i un xiuxiueig que t'atonta.",
+                    desc: "Cada 6 s fa neu: les criatures de prop (230) es queden enceguides 2 s, sense disparar." },
 };
 const TD_WAVE_HP = 0.3; // cada onada, +30 % de vida als enemics
 // Dificultat dels mons: vida de totes les distraccions (×) i saber que donen (×). Ajustat amb tools/td-progres.py
@@ -830,6 +840,9 @@ const TD_ENEMY_ELEMENTS = {
   xarxafantasma:  { weak: "foc", strong: "natura", why: "El niló es fon; entre les algues, s'enreda encara més." },
   tribunal:       { why: "Són tres: cada un és feble a un element diferent (elèctric, foc i natura), el que du damunt del cap, i fort contra un altre." },
   diumenge:       { weak: "arca", strong: "natura", why: "Un encanteri de concentració l'escurça; ni eixir a passejar el salva." },
+  bateria:        { weak: "aigua", strong: "electric", why: "L'aigua la fa curtcircuitar abans de temps; el corrent elèctric, en canvi, la carrega." },
+  tamagotchi:     { weak: "arca", strong: "fisic", why: "Un encanteri d'atenció el calma (ja li fas cas); els colps, la carcassa de plàstic els aguanta." },
+  televisor:      { weak: "electric", strong: "fisic", why: "Una descàrrega li fon el tub; els colps, el vidre gruixut els aguanta." },
 };
 for (const [id, e] of Object.entries(TD_ENEMIES)) Object.assign(e, TD_ENEMY_ELEMENTS[id] || {});
 // Multiplicador d'un element contra una distracció
@@ -925,6 +938,14 @@ const TD_EQUIP_SLOTS_AXO = [
 ];
 const tdEquipSlots = () => typeof tdRoom !== "undefined" && tdBase(tdRoom) === "forestal" ? TD_EQUIP_SLOTS : TD_EQUIP_SLOTS_AXO;
 const tdArtSlot = id => TD_ARTIFACTS[id]?.slot;
+
+// La Metròpoli (món 1): el Televisor de tub (onada 50) dona a cada sala la seua peça
+Object.assign(TD_ARTIFACTS, {
+  antenaconill: { name: "Antena de conill", icon: "📡", slot: "branquies", boss: "televisor", world: 401, stat: "range", value: 0.12,
+               desc: lvl => `Les dues varetes d'antena d'un televisor vell, clavades entre les branquies, amb una boleta a cada punta. +${Math.round(0.12 * tdArtMult(lvl) * 100)} % d'abast.` },
+  coronacables: { name: "Corona de cables reciclats", icon: "🔌", slot: "cap", boss: "televisor", world: 501, stat: "range", value: 0.12,
+               desc: lvl => `Una corona feta de cables de colors trenats, amb clavilles i una bombeta menuda al davant. +${Math.round(0.12 * tdArtMult(lvl) * 100)} % d'abast.` },
+});
 
 // Millores del cristall (es paguen amb saber)
 const TD_UPGRADES = {
@@ -1227,6 +1248,32 @@ TD_WORLDS.push(
 );
 TD_WORLDS.push({ ...TD_WORLDS.find(w => w.id === 201), id: 301, mode: "abf", name: "Corrents de la Marea Negra", // mateix traçat, un altre fons
   waves: TD_WORLDS.find(w => w.id === 201).waves.map(w => w.map(([t, n, g]) => [{ interf: "bossa", cabletrencat: "tacaoli", murena: "xarxafantasma" }[t] || t, n, g])) });
+// ---- Acte 2 · la Metròpoli, món 1: la Cinta transportadora (401 Informàtica, 501 Forestal). Els trams de cinta
+// (currents, com les corrents de l'Abisme) porten les distraccions més ràpid; es dibuixen com cintes amb rodets.
+// Els enemics són els mateixos a les dues sales (a la Metròpoli no canvien de pell)
+TD_WORLDS.push(
+  { id: 401, mode: "mti", name: "La Cinta de l'Obsolescència", layout: "Cinta", hp: 1.2, mana: 0, metro: true,
+    // entra per baix a l'esquerra, puja, travessa per dalt, baixa, torna a la dreta i puja fins al cristall
+    path: [[-60, 760], [480, 760], [480, 220], [1000, 220], [1000, 620], [1380, 620], [1380, 200]],
+    currents: [[80, 470, 1.7], [1130, 1540, 1.7], [2040, 2350, 1.7]],
+    slots: [[300, 600], [300, 400], [660, 420], [760, 620], [800, 80], [1180, 420], [1180, 800], [1200, 140], [1540, 420], [660, 900]],
+    crystal: [1380, 240], student: [110, 470],
+    ext: { pre: [[-360, 300], [-160, 300], [-160, 760]], slots: [[-290, 480], [-290, 700], [-40, 560], [-40, 400]], view: [-400, -100, 2020, 1136] },
+    waves: [
+      [["notificacio", 8, 0.9]],
+      [["notificacio", 8, 0.8], ["bateria", 3, 1.6]],
+      [["bateria", 6, 1.1], ["scroll", 3, 1.4]],
+      [["notificacio", 10, 0.6], ["procrastinacio", 3, 2]],
+      [["bateria", 6, 0.9], ["tamagotchi", 1, 1], ["notificacio", 6, 0.8]],
+      [["scroll", 6, 1], ["bateria", 8, 0.8]],
+      [["procrastinacio", 5, 1.6], ["notificacio", 12, 0.5]],
+      [["bateria", 10, 0.6], ["scroll", 6, 0.9], ["procrastinacio", 3, 1.8]],
+      [["notificacio", 14, 0.4], ["bateria", 10, 0.6], ["procrastinacio", 5, 1.4]],
+      [["bateria", 12, 0.5], ["televisor", 1, 1], ["scroll", 6, 1], ["procrastinacio", 5, 1.5]],
+    ],
+  },
+);
+TD_WORLDS.push({ ...TD_WORLDS.find(w => w.id === 401), id: 501, mode: "mtf", name: "La Cinta de la Ferralla" }); // mateix traçat i enemics, un altre fons
 // ---- Abisme, món 2: Bombolles (202 Informàtica, 302 Forestal). bubbles: [d, cada, encesa] fumaroles al costat del camí
 // (a la distància d del camí): cada «cada» segons trauen una columna de bombolles durant «encesa» segons; la distracció
 // que hi entra queda surant (parada) uns segons, i si li peguen mentre sura, la bombolla esclata i fa mal al voltant

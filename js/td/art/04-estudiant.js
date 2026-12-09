@@ -328,6 +328,13 @@ Object.assign(TD_AXO_WEAR, {
         ${[-1, 0, 1].map(k => `<path d="M${-6 + k * 3} 51 q${k * 2} 5 ${k * 1} 8" stroke="#bff8ff" stroke-width="1" fill="none"/>`).join("")}</g></g>
       <ellipse cx="40" cy="120" rx="11" ry="9" fill="${TD_AXO_SKINS.leucistic.body}"/>` },
 });
+// ---- la Metròpoli (món 1): l'antena de conill, dues varetes d'antena de televisor clavades a les branquies, amb una
+// boleta a cada punta (la llumeta de dalt s'encén i s'apaga)
+Object.assign(TD_AXO_WEAR, {
+  antenaconill: { front: `<g class="antenaconill">${[[30, 52, 10, 8], [162, 52, 182, 8]].map(([x, y, x2, y2], i) => `<ellipse cx="${x}" cy="${y}" rx="7" ry="5" fill="#3a3f48" stroke="#14161a" stroke-width="1.4"/>
+      <path d="M${x} ${y} L${x2} ${y2}" stroke="#8a93a2" stroke-width="3" stroke-linecap="round"/><path d="M${x} ${y} L${x2} ${y2}" stroke="#d8dde6" stroke-width="1" stroke-linecap="round"/>
+      <circle cx="${x2}" cy="${y2}" r="4.4" fill="#cfd6e0" stroke="#5a6270" stroke-width="1.2"/><circle class="ac ac${i}" cx="${x2}" cy="${y2}" r="7" fill="#4ad8ff" opacity="0.4"/>`).join("")}</g>` },
+});
 // Peces dels artefactes: `back` es pinta davall del barret (diadema), `front` damunt de tot.
 // `hides`: parts de la granoteta que deixen de veure's (la mà dreta, si l'artefacte la fa servir: només en té dues)
 const TD_ARTIFACT_WEAR = {
@@ -423,6 +430,16 @@ Object.assign(TD_ARTIFACT_WEAR, {
         <g class="tent">${[-6, -2, 2, 6].map((dx, i) => `<path d="M${104 + dx * 0.7} 39 Q${104 + dx * 1.6} 48 ${104 + dx * (i % 2 ? 0.4 : 1.4)} 56" stroke="#e0c0ff" stroke-width="1.8" fill="none" stroke-linecap="round"/>`).join("")}
           <path d="M102 39 Q92 52 102 62 Q108 66 106 72" stroke="#e0c0ff" stroke-width="2" fill="none" stroke-linecap="round"/></g></g></g>
       <ellipse cx="104" cy="126" rx="11" ry="7.5" fill="#4fa64d" transform="rotate(-12 104 126)"/>`, hides: ["hand-r"] },
+});
+// ---- la Metròpoli (món 1): la corona de cables reciclats, cables de colors trenats en arc, tres clavilles dretes i una
+// bombeta menuda al davant
+Object.assign(TD_ARTIFACT_WEAR, {
+  coronacables: { front: (() => { const arc = (c, dy) => `<path d="M40 ${44 + dy} Q70 ${18 + dy} 100 ${44 + dy}" stroke="${c}" stroke-width="3.4" fill="none" stroke-linecap="round"/>`;
+    const plug = (x, y, r, c) => `<g transform="translate(${x} ${y}) rotate(${r})"><rect x="-3.5" y="-10" width="7" height="9" rx="1.5" fill="${c}" stroke="#2a2e36" stroke-width="0.9"/><path d="M-1.6 -10 v-4 M1.6 -10 v-4" stroke="#d8c070" stroke-width="1.2"/></g>`;
+    return `<g class="coronacables">${arc("#e0514a", 0)}${arc("#ffd23f", 3)}${arc("#4ab8ff", 6)}
+      ${[46, 56, 66, 76, 86, 94].map((x, i) => `<path d="M${x} ${(44 - (1 - ((x - 70) / 30) ** 2) * 13 + 1).toFixed(1)} v4" stroke="#2a2e36" stroke-width="1" opacity="0.6"/>`).join("")}
+      ${plug(52, 36, -30, "#3fdc8a")}${plug(88, 36, 30, "#c58cff")}${plug(70, 30, 0, "#ff8a3a")}
+      <g class="bombeta"><circle cx="70" cy="35" r="8" fill="#ffe27a" opacity="0.3"/><circle cx="70" cy="35" r="4.6" fill="#fff6c0" stroke="#c8963a" stroke-width="1"/><rect x="67.6" y="38.6" width="4.8" height="3" rx="0.8" fill="#8a93a2"/></g></g>`; })() },
 });
 // Pells de la granoteta: color original → nou (cos, potes, panxa, somriure)
 const TD_FROG_SKINS = { setes: { "#6cc96a": "#cf4a34", "#4fa64d": "#a3342a", "#d4f5b5": "#f6e6c8", "#2c5e2c": "#5a1a10" },

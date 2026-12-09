@@ -712,7 +712,7 @@ function tdbCleanerOne(t, c, dt) {
 function tdbCure(t, o) {
   const K = TD_DEFENDERS[t.id].cure; if (!K) return;
   const bad = o.sleepT > 0 || o.lagT > 0 || tdbTideMult(o) < 1;
-  o.sleepT = 0; o.lagT = 0; o.netT = 0; o.el?.classList.remove("netted", "inked", "lured", "stained");
+  o.sleepT = 0; o.lagT = 0; o.netT = 0; o.el?.classList.remove("netted", "inked", "lured", "stained", "tvstatic");
   o.protectUntil = Math.max(o.protectUntil || 0, tdb.time + K.protect * Math.min(1.5, t.stats.ability));
   if (bad) { const [sx, sy] = tdbS(...tdbTPos(o)); tdbNumber(sx, sy - 92, "💧 curada!", "#bfffe0"); }
 }

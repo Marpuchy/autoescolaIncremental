@@ -343,6 +343,20 @@ function tdbEnemyAbility(e, dt) {
     if (e.sparkT >= d.spark.every) { e.sparkT = 0; const [sx, sy] = tdbS(...tdbPos(e)); tdbFx("ring", sx, sy - e.size * 0.3, "#ffe27a", d.spark.radius);
       for (const [t] of near(d.spark.radius)) { t.sleepT = Math.max(t.sleepT, d.spark.dur); tdbFx("pop", ...tdbS(...tdb.world.slots[t.slot]), "#ffe27a"); } }
   }
+  if (d.static) { // el Televisor de tub: fa neu i les criatures de prop es queden enceguides (no disparen)
+    e.staticT = (e.staticT || 0) + dt;
+    if (e.staticT >= d.static.every) { e.staticT = 0; const [sx, sy] = tdbS(...tdbPos(e)); tdbFx("ring", sx, sy - e.size * 0.4, "#d8dde6", d.static.radius);
+      tdbNumber(sx, sy - e.size - 24, "📺 neu", "#d8dde6");
+      for (const [t] of near(d.static.radius)) { t.sleepT = Math.max(t.sleepT, d.static.dur); t.el?.classList.add("tvstatic"); setTimeout(() => t.el?.classList.remove("tvstatic"), d.static.dur * 1000); } }
+  }
+  if (d.needy) { // el Tamagotchi oblidat: si fa estona que no li pegues, creix i guanya vida
+    const N = d.needy; e.hitAt ??= tdb.time;
+    if (tdb.time - e.hitAt >= N.after && (e.growK || 1) < N.max && (e.needT = (e.needT || 0) + dt) >= N.every) {
+      e.needT = 0; const k = Math.min(N.max, (e.growK || 1) * (1 + N.grow)), r = k / (e.growK || 1); e.growK = k;
+      e.maxHp *= r; e.hp *= r; tdbGrowArt(e, k);
+      const [sx, sy] = tdbS(...tdbPos(e)); tdbNumber(sx, sy - e.size * k - 20, "💔 fes-me cas!", "#ff9ad8");
+    }
+  }
   if (d.dive && !e.dived && e.hp < e.maxHp * d.dive.at) { // la Murena: s'amaga a l'escletxa i ix molt més avant
     e.dived = true; const [x0, y0] = tdbS(...tdbPos(e)); tdbFx("ring", x0, y0, "#4ad8ff", 60);
     e.dist = Math.min(tdbP(e).total - 40, e.dist + d.dive.jump); e.el?.classList.add("dive"); setTimeout(() => e.el?.classList.remove("dive"), 600);

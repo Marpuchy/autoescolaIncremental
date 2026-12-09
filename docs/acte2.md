@@ -713,7 +713,29 @@ Decisions de l'usuari:
   cercle de flors que trenquen l'asfalt (invocar), la bústia roja (correu).
 - Bestiari, grimori de la nau i préstecs ja tenen la pestanya de la Metròpoli quan hi has arribat.
 
-Pendent: els mons (401/501, la cinta transportadora), la Bateria inflada i els caps, i les criatures.
+### Fet: la Metròpoli, món 1 · la Cinta (09/12)
+
+- **Mons 401** (gratacel, «La Cinta de l'Obsolescència») i **501** (parc, «La Cinta de la Ferralla»): el mateix traçat
+  (una S que entra per baix a l'esquerra i puja fins al cristall de dalt a la dreta) i les mateixes onades; `metro: true`.
+- **Cintes transportadores**: són `currents` (com les corrents de l'Abisme: els trams porten les distraccions ×1,7), però
+  es dibuixen com cintes amb ratlles que avancen i un rodet a cada punta (`tdbBeltsArt`, `td/8-metropoli.css`).
+- **Fons** (`03-fons.js`): Informàtica, la ciutat de nit vista des de dalt (`tdbNeonCityBackground`: carrers, terrats
+  amb rètols de neó, antenes i finestres); Forestal, el parc abandonat (`tdbScrapParkBackground`: asfalt clivellat amb
+  herba, copes d'arbres i munts de ferralla). L'avinguda té la vora cian o verda.
+- **Enemics** (compartits per les dues sales, mateix dibuix de neó que les de la Terra; les de sempre no canvien de pell):
+  - **Bateria inflada** (`bateria`, feble a aigua, forta contra elèctric): cada colp la unfla (`swell`, fins a ×1,6, el
+    dibuix creix, `tdbGrowArt`); en morir rebenta i empeny cap avant les del voltant (`burst`: 150 de radi, 110 × la unfor).
+  - **El Tamagotchi oblidat** (cap de l'onada 30; feble a arcà, fort contra físic): si passa 3 s sense rebre colps, cada
+    segon creix i guanya un 6 % de vida (fins a +80 %) (`needy`, `e.hitAt`).
+  - **El Televisor de tub** (cap de l'onada 50; feble a elèctric, fort contra físic): cada 6 s fa neu i les criatures de
+    prop (230) queden enceguides 2 s (`static`: `sleepT` i la classe `tvstatic`).
+  - Les habilitats noves respecten l'oblit del Narval (no rebenta ni s'unfla oblidada; la Bombona tampoc esclata).
+- **Artefactes del Televisor** (cada sala el seu, per `world`): **Antena de conill** (`antenaconill`, Marc, branquies,
+  +12 % d'abast: dues varetes amb boletes que s'encenen) i **Corona de cables reciclats** (`coronacables`, Alba, cap,
+  +12 % d'abast: cables de colors trenats, tres clavilles i una bombeta).
+- Balanç provisional (vida ×1,2): s'ajustarà quan hi haja les criatures de la Metròpoli.
+
+Pendent: les 8 criatures (una a una) i els mons 2-6.
 
 ## Revisió de l'Abisme (08/12)
 

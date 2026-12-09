@@ -1,0 +1,27 @@
+/* ===== ESTUDI: acte 2 · la Metròpoli (combat: cintes, fons de ciutat i enemics nous) ===== */
+/* les cintes transportadores: les ratlles avancen cap al cristall */
+.tdb-belt-run { animation: td-belt 0.6s linear infinite; }
+@keyframes td-belt { to { stroke-dashoffset: -30; } }
+.tdb-belt polyline[stroke="#ffd23f"].tdb-belt-run { animation-duration: 0.8s; animation-name: td-belt2; }
+@keyframes td-belt2 { to { stroke-dashoffset: -40; } }
+/* rètols de neó dels terrats: parpellegen de tant en tant */
+.tdb-neon { animation: tdb-neon 4s steps(1) infinite; }
+@keyframes tdb-neon { 0%, 100% { opacity: 0.9; } 46% { opacity: 0.25; } 48% { opacity: 0.9; } 50% { opacity: 0.3; } 52% { opacity: 0.9; } }
+/* el Televisor de tub: les criatures enceguides per la neu */
+.tdb-tower.tvstatic .tdc { filter: grayscale(1) contrast(0.7) brightness(1.3); }
+.tdb-tower.tvstatic { animation: tdb-tvstatic 0.12s steps(2) infinite; }
+@keyframes tdb-tvstatic { 50% { opacity: 0.75; } }
+/* enemics: la bateria inflada tremola, el tamagotchi pita, el televisor fa neu a la pantalla */
+.tde-bateria .bat { transform-box: fill-box; transform-origin: 50% 100%; animation: tde-bat 0.9s ease-in-out infinite; }
+@keyframes tde-bat { 50% { transform: scale(1.04, 0.97); } }
+.tde-tamagotchi .beep { animation: tde-beep 1s steps(1) infinite; }
+@keyframes tde-beep { 50% { opacity: 0; } }
+.tde-tamagotchi .egg { transform-box: fill-box; transform-origin: 50% 100%; animation: tde-wob 1.6s ease-in-out infinite; }
+@keyframes tde-wob { 25% { transform: rotate(-4deg); } 75% { transform: rotate(4deg); } }
+.tde-televisor .snow { animation: tde-snow 0.25s steps(3) infinite; }
+@keyframes tde-snow { 33% { transform: translate(2px, 1px); } 66% { transform: translate(-1px, 2px); } }
+@media (prefers-reduced-motion: reduce) { .tdb-belt-run, .tdb-neon, .tdb-tower.tvstatic, .tde-bateria .bat, .tde-tamagotchi .egg, .tde-televisor .snow { animation: none; } }
+/* peces de l'estudiant: l'antena de conill (les boletes s'encenen per torns) i la bombeta de la corona de cables */
+.antenaconill .ac { animation: tde-beep 1.6s steps(1) infinite; } .antenaconill .ac1 { animation-delay: -0.8s; }
+.coronacables .bombeta { animation: td-hum 2.2s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .antenaconill .ac, .coronacables .bombeta { animation: none; } }

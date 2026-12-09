@@ -1,6 +1,7 @@
 // ===== ESTUDI: COMBAT · els fons de cada món (es dibuixen en obrir el combat) (un tros de js/td/battle/: l'ordre dels <script> importa) =====
 function tdbBackground(world) { return tdbBackgroundOf(world); }
 function tdbBackgroundOf(world) {
+  if ((world.base || world).metro) return (tdBase(world.mode) === "forestal" ? tdbScrapParkBackground(world) : tdbNeonCityBackground(world)) + tdbBeltsArt(world); // acte 2: la Metròpoli
   if ((world.base || world).abyss) return (tdBase(world.mode) === "forestal" ? tdbReefBackground(world) : tdbCableBackground(world)) + tdbCurrentsArt(world); // acte 2: l'Abisme
   if (tdBase(world.mode) === "forestal") return tdbForestBackground(world);
   if ((world.base || world).id === 6) return tdbDefenseBackground(world);
@@ -473,3 +474,77 @@ function tdbBridgesArt(PP) {
     <path d="M-92 -50 H92 M-92 50 H92" stroke="#3a2614" stroke-width="8" stroke-linecap="round"/></g>`).join("");
 }
 
+
+// ---- Acte 2, la Metròpoli. Les cintes transportadores (els trams de world.currents): una banda de goma fosca amb
+// ratlles que avancen cap al cristall, les vores de metall i un rodet a cada punta
+function tdbBeltsArt(world) {
+  const C = (world.base || world).currents; if (!C) return "";
+  const PP = tdbPath(world.path), off = PP.total - tdbPath((world.base || world).path).total;
+  let s = "";
+  for (const [a, b] of C) {
+    const pts = []; for (let d = a; d < b; d += 12) pts.push(PP.at(d + off)); pts.push(PP.at(b + off));
+    const pl = pts.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(" "), line = (w, at) => `<polyline points="${pl}" fill="none" stroke-width="${w}" stroke-linejoin="round" ${at}/>`;
+    const roll = ([x, y], [x2, y2]) => { const ang = Math.atan2(y2 - y, x2 - x) * 180 / Math.PI;
+      return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${ang.toFixed(1)})"><rect x="-9" y="-44" width="18" height="88" rx="8" fill="#5a6270" stroke="#22262e" stroke-width="3"/><path d="M0 -40 V40" stroke="#8a93a2" stroke-width="3"/></g>`; };
+    s += `<g class="tdb-belt" pointer-events="none">${line(92, 'stroke="#000" opacity="0.35" transform="translate(6 12)"')}${line(86, 'stroke="#6a7280"')}${line(72, 'stroke="#1c1f25"')}
+      ${line(66, 'class="tdb-belt-run" stroke="#353a44" stroke-dasharray="10 20"')}${line(3, 'stroke="#ffd23f" stroke-dasharray="14 26" class="tdb-belt-run" opacity="0.7"')}
+      ${roll(pts[0], pts[1])}${roll(pts[pts.length - 1], pts[pts.length - 2])}</g>`;
+  }
+  return s;
+}
+// Informàtica: la ciutat de l'Obsolescència vista des de dalt, de nit. Terrats de gratacels (amb màquines d'aire, antenes
+// i rètols de neó que parpellegen), carrers amb les línies pintades i, pel mig, el camí: una avinguda d'asfalt amb les
+// vores de neó cian
+function tdbNeonCityBackground(world) {
+  const { lines, rnd, spots, f } = tdbSeaKit(world, 401);
+  const neon = ["#4ad8ff", "#ff5ab0", "#c58cff", "#ffd23f", "#3fdc8a"];
+  // carrers de fons: una quadrícula d'avingudes amb les ratlles discontínues
+  let streets = "";
+  for (let x = -300; x < 2000; x += 320) streets += `<path d="M${x} -300 V1300" stroke="#141a26" stroke-width="70"/><path d="M${x} -300 V1300" stroke="#3a4152" stroke-width="2" stroke-dasharray="20 24"/>`;
+  for (let y = -160; y < 1200; y += 300) streets += `<path d="M-500 ${y} H2200" stroke="#141a26" stroke-width="70"/><path d="M-500 ${y} H2200" stroke="#3a4152" stroke-width="2" stroke-dasharray="20 24"/>`;
+  // terrats dels edificis (rectangles vists des de dalt) amb coses damunt
+  const roofs = spots(16, 60).map(([x, y], n) => { const w = 90 + rnd() * 80, h = 70 + rnd() * 70, c = neon[n % neon.length];
+    const top = n % 3 === 0 ? `<rect x="${f(-w / 2 + 12)}" y="${f(-h / 2 + 12)}" width="34" height="24" rx="3" fill="#3a4150" stroke="#1a1e28" stroke-width="2"/><circle cx="${f(-w / 2 + 29)}" cy="${f(-h / 2 + 24)}" r="8" fill="#22262e"/>`
+      : n % 3 === 1 ? `<path d="M${f(w / 2 - 22)} ${f(-h / 2 + 16)} v-26 M${f(w / 2 - 30)} ${f(-h / 2 - 2)} h16" stroke="#8a93a2" stroke-width="3"/><circle class="tdb-led" cx="${f(w / 2 - 22)}" cy="${f(-h / 2 - 10)}" r="4" fill="#ff3a2a" style="animation-delay:${(-rnd() * 2).toFixed(1)}s"/>`
+      : `<rect x="${f(-w / 2 + 14)}" y="${f(h / 2 - 30)}" width="${f(w - 28)}" height="14" rx="4" fill="${c}" class="tdb-neon" style="animation-delay:${(-rnd() * 3).toFixed(1)}s"/>`;
+    return `<g transform="translate(${f(x)} ${f(y)})"><rect x="${f(-w / 2)}" y="${f(-h / 2)}" width="${f(w)}" height="${f(h)}" rx="4" fill="#000" opacity="0.45" transform="translate(10 16)"/>
+      <rect x="${f(-w / 2)}" y="${f(-h / 2)}" width="${f(w)}" height="${f(h)}" rx="4" fill="#1e2433" stroke="${c}" stroke-opacity="0.45" stroke-width="2.4"/>
+      <rect x="${f(-w / 2 + 6)}" y="${f(-h / 2 + 6)}" width="${f(w - 12)}" height="${f(h - 12)}" rx="2" fill="none" stroke="#2c3446" stroke-width="2"/>${top}</g>`; }).join("");
+  // finestres il·luminades dels edificis més baixos (puntets de llum càlida)
+  const windows = spots(10, 40).map(([x, y]) => `<g transform="translate(${f(x)} ${f(y)})">${Array.from({ length: 6 }, (_, i) => `<rect x="${-30 + (i % 3) * 22}" y="${-14 + Math.floor(i / 3) * 18}" width="12" height="9" rx="1.5" fill="${rnd() < 0.6 ? "#ffd27a" : "#2a3040"}" opacity="0.8"/>`).join("")}</g>`).join("");
+  const [cx, cy] = world.crystal;
+  return `<rect x="-1600" y="-900" width="4800" height="2700" fill="#0b0f18"/>
+    <radialGradient id="tdb-vig" gradientUnits="userSpaceOnUse" cx="800" cy="450" r="1150"><stop offset="0.4" stop-color="#000" stop-opacity="0"/><stop offset="0.85" stop-color="#000" stop-opacity="0.55"/></radialGradient>
+    <radialGradient id="tdb-pearl" gradientUnits="userSpaceOnUse" cx="${cx}" cy="${cy}" r="320"><stop offset="0" stop-color="#4ad8ff" stop-opacity="0.22"/><stop offset="1" stop-color="#4ad8ff" stop-opacity="0"/></radialGradient>
+    ${streets}${windows}${roofs}<circle cx="${cx}" cy="${cy}" r="320" fill="url(#tdb-pearl)"/>
+    ${lines(104, 'stroke="#000" opacity="0.45" transform="translate(8 18)"')}${lines(94, 'stroke="#4ad8ff" opacity="0.55"')}${lines(86, 'stroke="#20242e"')}
+    ${lines(2.5, 'stroke="#e6ebf2" stroke-dasharray="26 30" opacity="0.5"')}
+    <rect x="-1600" y="-900" width="4800" height="2700" fill="url(#tdb-vig)" pointer-events="none"/>`;
+}
+// Forestal: un parc abandonat que la Ferralla s'ha menjat. Asfalt clivellat amb herba que ix per les escletxes, copes
+// d'arbres vistes des de dalt, munts de ferralla rovellada (rodes, llaunes, electrodomèstics) i el camí: un passeig vell
+// d'asfalt amb males herbes a les vores
+function tdbScrapParkBackground(world) {
+  const { lines, rnd, spots, f } = tdbSeaKit(world, 501);
+  const grass = Array.from({ length: 34 }, () => `<ellipse cx="${f(-300 + rnd() * 2200)}" cy="${f(-150 + rnd() * 1250)}" rx="${f(70 + rnd() * 150)}" ry="${f(40 + rnd() * 80)}" fill="${rnd() < 0.5 ? "#1f3a22" : "#25442a"}" opacity="0.9"/>`).join("");
+  const cracks = Array.from({ length: 26 }, () => { let x = -300 + rnd() * 2200, y = -150 + rnd() * 1250, d = `M${f(x)} ${f(y)}`;
+    for (let k = 0; k < 4; k++) { x += (rnd() - 0.5) * 120; y += (rnd() - 0.5) * 120; d += ` L${f(x)} ${f(y)}`; }
+    return `<path d="${d}" stroke="#14161a" stroke-width="4" fill="none" stroke-linejoin="round"/><path d="${d}" stroke="#3f7a3a" stroke-width="2" fill="none" stroke-dasharray="3 9" opacity="0.8"/>`; }).join("");
+  const trees = spots(9, 70).map(([x, y]) => { const r = 54 + rnd() * 26;
+    return `<g transform="translate(${f(x)} ${f(y)})"><circle r="${f(r)}" fill="#000" opacity="0.4" transform="translate(12 18)"/><circle r="${f(r)}" fill="#2c5a2e"/>
+      ${[0, 1, 2, 3, 4].map(i => { const a = i * 1.26 + rnd(); return `<circle cx="${f(Math.cos(a) * r * 0.45)}" cy="${f(Math.sin(a) * r * 0.45)}" r="${f(r * 0.5)}" fill="${["#3a7a3a", "#356e34", "#447f3c"][i % 3]}"/>`; }).join("")}
+      <circle cx="${f(-r * 0.25)}" cy="${f(-r * 0.3)}" r="${f(r * 0.3)}" fill="#5a9a4a" opacity="0.6"/></g>`; }).join("");
+  const scrap = spots(8, 55).map(([x, y], n) => `<g transform="translate(${f(x)} ${f(y)}) rotate(${f((rnd() - 0.5) * 50)})"><ellipse rx="54" ry="34" fill="#000" opacity="0.35" transform="translate(8 12)"/>
+      <ellipse rx="52" ry="32" fill="#4a3a2c"/>
+      ${n % 2 ? `<circle cx="-18" cy="-4" r="20" fill="#1a1a1e" stroke="#33333a" stroke-width="6"/><circle cx="-18" cy="-4" r="7" fill="#6a6a72"/>` : `<rect x="-34" y="-22" width="36" height="30" rx="4" fill="#c8ccd2" stroke="#6a6e76" stroke-width="2"/><circle cx="-16" cy="-7" r="9" fill="#3a3e46"/>`}
+      <rect x="6" y="-14" width="30" height="14" rx="3" fill="#a8532a" transform="rotate(20 21 -7)"/><circle cx="24" cy="12" r="8" fill="#b8b03a" stroke="#6a6420" stroke-width="2"/>
+      <path d="M-40 18 q20 -10 44 4" stroke="#3f7a3a" stroke-width="5" fill="none" stroke-linecap="round"/></g>`).join("");
+  const [cx, cy] = world.crystal;
+  return `<rect x="-1600" y="-900" width="4800" height="2700" fill="#2a2c2e"/>
+    <radialGradient id="tdb-vig" gradientUnits="userSpaceOnUse" cx="800" cy="450" r="1150"><stop offset="0.45" stop-color="#000" stop-opacity="0"/><stop offset="0.9" stop-color="#000" stop-opacity="0.5"/></radialGradient>
+    <radialGradient id="tdb-pearl" gradientUnits="userSpaceOnUse" cx="${cx}" cy="${cy}" r="320"><stop offset="0" stop-color="#9fff6a" stop-opacity="0.2"/><stop offset="1" stop-color="#9fff6a" stop-opacity="0"/></radialGradient>
+    ${grass}${cracks}${scrap}${trees}<circle cx="${cx}" cy="${cy}" r="320" fill="url(#tdb-pearl)"/>
+    ${lines(110, 'stroke="#000" opacity="0.35" transform="translate(8 16)"')}${lines(100, 'stroke="#3f7a3a"')}${lines(88, 'stroke="#3a3c40"')}
+    ${lines(70, 'stroke="#44474c" stroke-dasharray="60 12 30 8" opacity="0.8"')}
+    <rect x="-1600" y="-900" width="4800" height="2700" fill="url(#tdb-vig)" pointer-events="none"/>`;
+}

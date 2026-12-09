@@ -191,6 +191,9 @@ function tdbDamage(e, amount, src = null, big = false, tick = 0) { // tick: sego
     else tdbNumber(x, y - e.size, "🛡", "#ff9ad8");
     return;
   }
+  if (src && amount > 0) e.hitAt = tdb.time; // (el Tamagotchi oblidat: no creix mentre li pegues)
+  if (e.def.swell && !tick && amount > 0 && !(e.forgetT > 0)) { // la Bateria inflada: cada colp la unfla un poc més
+    const k = Math.min(e.def.swell.max, (e.growK || 1) + e.def.swell.step); if (k !== e.growK) { e.growK = k; tdbGrowArt(e, k); } }
   const elem = tdbElOf(src), el2 = src && typeof src === "object" ? TD_DEFENDERS[src.id]?.el2 : null;
   const k = el2 ? (tdElemMult(e.def, elem) + tdElemMult(e.def, el2)) / 2 : tdElemMult(e.def, elem);
   const color = el2 ? tdbDualFill(elem, el2) : TD_ELEMENTS[elem]?.color || "#fff";
@@ -482,6 +485,13 @@ function tdbSoul(e) {
     tdbRestart(cr, "feed");
   };
 }
+// Distraccions que creixen (la Bateria inflada, el Tamagotchi oblidat): el dibuix s'escala des dels peus
+function tdbGrowArt(e, k) {
+  if (!e.el) return; let g = e.el.querySelector(".tdb-grow");
+  if (!g) { const sv = e.el.querySelector("svg"); if (!sv) return; g = document.createElementNS("http://www.w3.org/2000/svg", "g"); g.setAttribute("class", "tdb-grow"); sv.before(g); g.appendChild(sv); }
+  g.setAttribute("transform", `scale(${k.toFixed(3)})`);
+  e.el.querySelector(".tdb-hp")?.setAttribute("transform", `translate(0 ${(-e.size * k - 10).toFixed(1)})`);
+}
 function tdbKill(e, byTower) {
   e.hp = 0;
   if (e.def.boss) tdbBossImpact(e);
@@ -492,7 +502,10 @@ function tdbKill(e, byTower) {
   tdb.mana += (tdb.idle ? 0 : e.def.mana) + (byTower ? TD_DEFENDERS[byTower.id].manaOnKill || 0 : 0);
   tdb.saber += e.def.saber * TD_DIFFICULTY.saber * (1 + 0.1 * td.upgrades.saber + tdArtBonus("saber")) * (tdb.idle && tdb.wave > TD_IDLE.extAt ? TD_IDLE.lateSaber : 1);
   if (e.def.splitInto && !(e.forgetT > 0)) for (const off of [-18, 18]) tdbSpawn(e.def.splitInto, Math.max(0, e.dist + off), false, tdbP(e));
-  if (e.def.blast) { const B = e.def.blast, [x, y] = tdbPos(e), [sx, sy] = tdbS(x, y); tdbBurst("cavit", sx, sy - 40, B.radius * 0.6, "#ffe27a"); tdbNumber(sx, sy - 120, "💥", "#ffe27a", true);
+  if (e.def.burst && !(e.forgetT > 0)) { const B = e.def.burst, [x, y] = tdbPos(e), [sx, sy] = tdbS(x, y); // la Bateria inflada: rebenta i empeny les del voltant
+    tdbBurst("cavit", sx, sy - 40, B.radius * 0.5, "#9fff6a"); tdbNumber(sx, sy - 90, "💥", "#9fff6a");
+    for (const o of tdb.enemies) if (o !== e && o.hp > 0 && tdbDistTo(o, x, y) <= B.radius) o.dist = Math.min(tdbP(o).total - 40, o.dist + B.push * (e.growK || 1)); }
+  if (e.def.blast && !(e.forgetT > 0)) { const B = e.def.blast, [x, y] = tdbPos(e), [sx, sy] = tdbS(x, y); tdbBurst("cavit", sx, sy - 40, B.radius * 0.6, "#ffe27a"); tdbNumber(sx, sy - 120, "💥", "#ffe27a", true);
     for (const o of tdb.enemies) if (o !== e && o.hp > 0 && tdbDistTo(o, x, y) <= B.radius) o.boostT = B.dur; }
   if (e.mark) tdbMarkJump(e);
   if (e.def.boss) tdbBossDown(e.type);

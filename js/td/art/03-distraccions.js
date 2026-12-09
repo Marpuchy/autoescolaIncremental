@@ -5,7 +5,7 @@
 // brilla es veu de lluny (i davall de la foscor, s'endevina)
 const eyeGlow = (x, y, r, c, pupil = true) => `<g class="eyeglow"><circle cx="${x}" cy="${y}" r="${(r * 2.6).toFixed(1)}" fill="${c}" opacity="0.28"/><circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>${pupil ? `<circle cx="${x - r * 0.25}" cy="${y - r * 0.25}" r="${(r * 0.38).toFixed(1)}" fill="#fff"/>` : ""}</g>`;
 const spotGlow = (pts, c) => `<g class="eyeglow">${pts.map(([x, y, r = 2.2]) => `<circle cx="${x}" cy="${y}" r="${(r * 2.2).toFixed(1)}" fill="${c}" opacity="0.22"/><circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`).join("")}</g>`; // (.eyeglow: el que es veu de nit, a fosques)
-const TD_ENEMY_GLOW = { bucle: "#7fe8ff", ancora: "#8a9aac", vortex: "#7fe8ff", silenci: "#c58cff", xarxa: "#8ab0c8", reina: "#ff7a5a", glitch: "#ff5ab0", escoria: "#ff8a3a", servidor: "#ff8a3a", glitchmare: "#ff5ab0", granescoria: "#ff8a3a", fumador: "#ff6a2a", ermita: "#7fd1ff", quitra: "#8a7a5a", ermitagran: "#7fd1ff", mareograf: "#9fe4ff", vessament: "#ff8a3a", tortuga: "#7fe8a8", paquet: "#7fd1ff", llauna: "#ff7a5a", router: "#7fd1ff", fumarolasil: "#ff7a3a", bombona: "#f2c200", illa: "#3cc46a", senyal: "#c58cff", cuc: "#8a7a5a", apagada: "#ffe27a", rap: "#ffe27a", mareanegra: "#ff8a3a", calamar: "#ffe27a", rumor: "#ff9ad8", tribunal: "#ffd27a", spam: "#b8ff4a", forkbomb: "#ff7a2f", videojoc: "#7a5cff", ransomware: "#ff3b4e", reels: "#ff5ab0", deadline: "#ff8a3a", notificacio: "#ffb347", procrastinacio: "#c7a4ff", son: "#7fb8ff", scroll: "#ff8a6a", meme: "#ffd23f", series: "#ff5a4a", diumenge: "#7fb8ff" };
+const TD_ENEMY_GLOW = { bateria: "#7ad83a", tamagotchi: "#ff8ac8", televisor: "#ff3a2a", bucle: "#7fe8ff", ancora: "#8a9aac", vortex: "#7fe8ff", silenci: "#c58cff", xarxa: "#8ab0c8", reina: "#ff7a5a", glitch: "#ff5ab0", escoria: "#ff8a3a", servidor: "#ff8a3a", glitchmare: "#ff5ab0", granescoria: "#ff8a3a", fumador: "#ff6a2a", ermita: "#7fd1ff", quitra: "#8a7a5a", ermitagran: "#7fd1ff", mareograf: "#9fe4ff", vessament: "#ff8a3a", tortuga: "#7fe8a8", paquet: "#7fd1ff", llauna: "#ff7a5a", router: "#7fd1ff", fumarolasil: "#ff7a3a", bombona: "#f2c200", illa: "#3cc46a", senyal: "#c58cff", cuc: "#8a7a5a", apagada: "#ffe27a", rap: "#ffe27a", mareanegra: "#ff8a3a", calamar: "#ffe27a", rumor: "#ff9ad8", tribunal: "#ffd27a", spam: "#b8ff4a", forkbomb: "#ff7a2f", videojoc: "#7a5cff", ransomware: "#ff3b4e", reels: "#ff5ab0", deadline: "#ff8a3a", notificacio: "#ffb347", procrastinacio: "#c7a4ff", son: "#7fb8ff", scroll: "#ff8a6a", meme: "#ffd23f", series: "#ff5a4a", diumenge: "#7fb8ff" };
 const TD_ENEMY_ART = {
   // ---- Abisme (acte 2), mons 2 i 3. De perfil miren a l'esquerra
   // ---- món 6 (el Remolí, 08/12)
@@ -357,6 +357,35 @@ const TD_ENEMY_ART = {
     ${tube("M60 10 C34 12 16 34 18 58 C20 82 44 96 68 90 C48 84 34 68 36 48 C38 30 50 16 60 10 Z", "#7fb8ff", 4.4)}
     ${tube("M54 34 H88 V74 H54 Z M54 44 H88", TD_GLOW.bad, 3.4)}
     ${glyphText(71, 66, 16, "DG", "#7fb8ff", "system-ui")}`,
+  // ---- Acte 2, la Metròpoli (els mateixos dibuixos a les dues sales; mateix estil de neó que les de la Terra)
+  // La Bateria inflada: una bateria de mòbil unflada com un globus, amb el llamp de càrrega i les celles enfadades
+  bateria: `<ellipse cx="50" cy="96" rx="26" ry="4" fill="#7ad83a" opacity="0.25"/>
+    <g class="bat"><path d="M26 34 Q24 26 34 26 H66 Q76 26 74 34 Q86 60 76 84 Q74 92 64 92 H36 Q26 92 24 84 Q14 60 26 34 Z" fill="#101a10"/>
+      ${tube("M26 34 Q24 26 34 26 H66 Q76 26 74 34 Q86 60 76 84 Q74 92 64 92 H36 Q26 92 24 84 Q14 60 26 34 Z M42 26 V18 H58 V26", "#7ad83a", 4)}
+      ${tube("M53 52 L44 66 H51 L46 80 L58 62 H51 Z", "#ffe14a", 2.8)}
+      ${tube("M33 38 L44 42 M67 38 L56 42", "#7ad83a", 2.8)}<circle cx="40" cy="46" r="3" fill="#d8ffb0"/><circle cx="60" cy="46" r="3" fill="#d8ffb0"/>
+      <g class="badge">${glyphText(16, 54, 13, "+", TD_GLOW.bad)}${glyphText(85, 54, 13, "−", TD_GLOW.bad)}</g></g>`,
+  // El Tamagotchi oblidat: una mascota de butxaca amb forma d'ou, l'anella del clauer, la pantalleta amb una cara de
+  // píxels trista, tres botons i el globus que pita
+  tamagotchi: `<ellipse cx="50" cy="96" rx="30" ry="4" fill="#ff8ac8" opacity="0.25"/>
+    <g class="egg"><path d="M50 22 C26 22 16 48 18 68 C20 88 34 94 50 94 C66 94 80 88 82 68 C84 48 74 22 50 22 Z" fill="#24101e"/>
+      ${tube("M50 22 C26 22 16 48 18 68 C20 88 34 94 50 94 C66 94 80 88 82 68 C84 48 74 22 50 22 Z M50 22 V18 M43 11 A7 7 0 1 1 43.1 11.5", "#ff8ac8", 4)}
+      ${tube("M32 42 H68 V70 H32 Z", "#ffc8e8", 2.6)}
+      ${[[39, 49], [42, 49], [55, 49], [58, 49], [39, 52], [58, 52], [44, 63], [47, 60], [50, 60], [53, 60], [56, 63], [61, 53]].map(([x, y]) => `<rect x="${x}" y="${y}" width="3" height="3" fill="#ffc8e8"/>`).join("")}
+      ${[[37, 81], [50, 84], [63, 81]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3.6" fill="#ffd23f"/>`).join("")}</g>
+    <g class="beep">${tube("M74 8 h18 v13 h-11 l-4 4 v-4 h-3 z", TD_GLOW.bad, 2.4)}${glyphText(83, 20, 11, "!", TD_GLOW.bad)}</g>`,
+  // El Televisor de tub: una tele vella amb l'antena de conill, la pantalla plena de neu i dos ulls rojos que s'hi
+  // encenen, les rodetes i la reixeta de l'altaveu
+  televisor: (() => { let seed = 7; const r = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    const snow = Array.from({ length: 46 }, () => `<rect x="${(20 + r() * 46).toFixed(1)}" y="${(39 + r() * 38).toFixed(1)}" width="${(1.5 + r() * 3).toFixed(1)}" height="1.6" fill="#cfd6e0" opacity="${(0.3 + r() * 0.6).toFixed(2)}"/>`).join("");
+    return `<ellipse cx="50" cy="96" rx="40" ry="4.5" fill="#cfd6e0" opacity="0.22"/>
+    <path d="M8 28 H92 V90 H8 Z" fill="#14161c"/>
+    ${tube("M17 28 H83 Q92 28 92 37 V81 Q92 90 83 90 H17 Q8 90 8 81 V37 Q8 28 17 28 Z M42 28 L30 6 M58 28 L72 4 M20 90 V96 M80 90 V96", "#e0a060", 4)}
+    ${tube("M24 35 H62 Q70 35 70 43 V74 Q70 82 62 82 H24 Q16 82 16 74 V43 Q16 35 24 35 Z", "#cfd6e0", 3)}
+    <g class="snow">${snow}</g>
+    ${tube("M24 51 L35 55 M60 51 L49 55 M34 72 Q42 67 50 72", TD_GLOW.bad, 2.6)}
+    <g class="eyeglow"><circle cx="30" cy="59" r="4.4" fill="${TD_GLOW.bad}"/><circle cx="54" cy="59" r="4.4" fill="${TD_GLOW.bad}"/></g>
+    ${tube("M81 37 A5 5 0 1 1 80.9 37 M81 51 A5 5 0 1 1 80.9 51 M76 66 H86 M76 72 H86 M76 78 H86", "#e0a060", 2.4)}`; })(),
 };
 
 // ---------------------------------------------------------------- DISTRACCIONS DEL BOSC: les mateixes, disfressades
