@@ -9,6 +9,7 @@ function tdbDrawTower(t) {
     `<text class="tdb-tower-lvl" y="62" text-anchor="middle">${tdbDiamonds(t.up)}</text><text class="tdb-zz" x="30" y="-70" opacity="0">Zz</text>`;
   t.svg = t.el.querySelector(".tdc");
   if (t.faceR) t.svg?.classList.add("faceR"); // (el Narval blanc es queda mirant cap on va disparar l'última vegada)
+  if (TD_DEFENDERS[t.id].role === "fog") tdbFogCharge(t); // (i l'ullal, carregat com estava)
   t.phase = tdWoundOf(t.id); // acte 2: la Matrícula de la Terra a l'Abisme (la forma i les dades ja són les de la fase: tdMhApply)
   t.el.classList.toggle("wounded", t.phase != null && t.phase < 4);
   t.svg.style.setProperty("--regrow", `${tdRegrowTime(t.id)}s`);

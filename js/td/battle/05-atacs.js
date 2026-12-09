@@ -825,6 +825,7 @@ function tdbFog(t, e) {
   const D = TD_DEFENDERS[t.id], S = D.special;
   t.shots = (t.shots || 0) + 1;
   const special = S && t.shots % S.every === 0;
+  tdbFogCharge(t);
   if (!e) { if (special) tdbSpecial(t, e); return; }
   // es gira cap a la distracció (de colp, sense animació) i ataca
   const [x] = tdbPos(e), [hx] = tdb.world.slots[t.slot];
@@ -839,6 +840,8 @@ function tdbFogBlow(t, e) {
 }
 // es gira cap a on pega (el dibuix mira a l'esquerra: si la distracció és a la dreta, es dona la volta) i s'hi queda
 // mirant fins al tir següent (t.faceR: es torna a posar si es redibuixa)
+// l'ullal es carrega de llum a cada atac fins a l'atac psíquic (data-ch: 0-4; es torna a posar si es redibuixa)
+const tdbFogCharge = t => { if (t.svg) t.svg.dataset.ch = String((t.shots || 0) % (TD_DEFENDERS[t.id].special?.every || 5)); };
 // (torna si s'ha hagut de girar)
 const tdbFogFace = (t, dx) => { if (Math.abs(dx) <= 8 || !!t.faceR === dx > 0) return false; t.faceR = dx > 0; t.svg?.classList.toggle("faceR", t.faceR); return true; };
 // la boira: un núvol de veritat (bonys de diferents mides, amb el filtre de textura #tdb-fogtex) i el ¬ que s'esvaïx

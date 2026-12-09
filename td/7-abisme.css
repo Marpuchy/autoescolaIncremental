@@ -939,7 +939,13 @@ body.tdb-away .tdb-zone.kelpnet .kp { animation-play-state: paused; }
 .tdc-balenaremoli .puff { opacity: 0; }
 .tdc-balenaremoli.fire .puff { animation: bw-puff 0.9s ease-out; }
 .tdc-balenaremoli.fire .puff .pf { transform-box: fill-box; transform-origin: center; animation: bw-pf 0.9s ease-out; }
-.tdc-balenaremoli.fire .mouth { transform-box: view-box; transform-origin: 24px 68px; animation: bw-mouth 0.9s ease-out; }
+.tdc-balenaremoli.fire .mouth { transform-box: view-box; transform-origin: 26px 74px; animation: bw-mouth 0.9s ease-out; }
+/* l'ullal es carrega (data-ch = atacs des de l'últim psíquic): cada tram s'encén de lila; amb 4, tot l'ullal brilla */
+.tdc-balenaremoli .tk { opacity: 0; transition: opacity 0.3s; }
+.tdc-balenaremoli[data-ch="1"] .tk1, .tdc-balenaremoli[data-ch="2"] :is(.tk1, .tk2), .tdc-balenaremoli[data-ch="3"] :is(.tk1, .tk2, .tk3),
+.tdc-balenaremoli[data-ch="4"] .tk { opacity: 0.9; filter: drop-shadow(0 0 2px #a86bff); }
+.tdc-balenaremoli[data-ch="4"] .tusk { animation: bw-full 0.8s ease-in-out infinite alternate; }
+@keyframes bw-full { from { filter: drop-shadow(0 0 2px #c89aff); } to { filter: drop-shadow(0 0 7px #a86bff) brightness(1.15); } }
 @keyframes bw-puff { 0% { opacity: 0; } 20% { opacity: 1; } 100% { opacity: 0; } }
 @keyframes bw-pf { from { transform: translateX(6px) scale(0.4); } to { transform: translateX(-14px) scale(1.6); } }
 @keyframes bw-mouth { 30% { transform: scaleY(2.4); } }

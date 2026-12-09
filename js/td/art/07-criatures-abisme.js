@@ -601,20 +601,24 @@ TD_ART.clinica = { svg: TD_ART.corredor.svg.split(TD_RARITIES.llegendari.color).
     ${[[30, 90, 0], [92, 84, 0.7], [60, 92, 1.4], [44, 80, 2.1], [78, 96, 2.8]].map(([x, y, d]) => `<circle class="bub" cx="${x}" cy="${y}" r="2.6" fill="none" stroke="#bff8ff" stroke-width="1.2" style="animation-delay:-${d}s"/>`).join("")}
     <g transform="translate(96 30)"><circle r="9" fill="#0a2a3a" stroke="#9ff4ff" stroke-width="2"/><path d="M-5 0 H5 M0 -5 V5" stroke="#7fffc0" stroke-width="3" stroke-linecap="round"/></g>`) };
 // Narval blanc de la boira (MH, món 6, evolució de la Balena big data; abans la Balena del remolí): un narval gros i
-// blanc, vell, que nada per l'aire. Ullal llarg en espiral, clapes grises al llom, ull menut i brillant i el ¬ al front
-// que s'encén; al voltant, jirons de boira que es mouen (.fogw). En bufar (.fire), obri la boca i n'ix boira (.puff).
-// Tot dins de .nv, que és el que es gira (faceR): .b té animacions generals que li taparien el gir
-TD_ART.balenaremoli = { svg: `${runeBase(GMH)}<g class="b"><g class="nv"><g class="fogw fw0"><ellipse cx="38" cy="100" rx="30" ry="7" fill="#eef4ff" opacity="0.35"/><ellipse cx="90" cy="102" rx="24" ry="6" fill="#eef4ff" opacity="0.3"/></g>
-  <g class="body"><g class="tail"><path d="M98 60 C106 54 110 46 112 38 C116 44 120 46 122 46 C118 52 114 58 106 64 C114 68 118 76 120 84 C114 82 106 78 100 72 Z" fill="#dfe6ee" stroke="#9aa8b8" stroke-width="1.6"/></g>
-    <g class="tusk"><path d="M20 54 L-8 40 L-7 37.4 L21 50 Z" fill="#f4f0e2" stroke="#b8ac90" stroke-width="1"/>
-      ${[0, 1, 2, 3, 4, 5].map(i => `<path d="M${(16 - i * 4.4).toFixed(1)} ${(51.4 - i * 2.1).toFixed(1)} l2.4 2.6" stroke="#b8ac90" stroke-width="1"/>`).join("")}</g>
-    <path d="M14 66 C12 42 32 30 58 30 C84 30 102 44 104 62 C106 80 90 94 62 96 C36 98 16 88 14 74 Z" fill="#eef2f6" stroke="#9aa8b8" stroke-width="2"/>
-    <path d="M18 78 C32 90 56 94 76 92 C92 90 102 80 104 70 C102 86 88 96 64 98 C40 100 22 92 18 82 Z" fill="#c8d2de"/>
-    ${[[44, 38, 4], [56, 35, 3], [66, 40, 4.5], [78, 44, 3.4], [88, 50, 3], [52, 46, 2.4], [72, 50, 2.6]].map(([x, y, r]) => `<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${(r * 0.7).toFixed(1)}" fill="#a8b4c4" opacity="0.65"/>`).join("")}
-    <path d="M34 40 l7 5 M86 56 l6 2" stroke="#b4c0cc" stroke-width="1.6" stroke-linecap="round"/>
-    <path d="M48 84 C56 92 64 96 68 104 C58 102 50 96 46 90 Z" fill="#dfe6ee" stroke="#9aa8b8" stroke-width="1.4"/>
-    <g class="mouth"><path d="M14 68 C20 70 28 70 34 68" stroke="#5a6878" stroke-width="2" fill="none" stroke-linecap="round"/></g>
-    <g class="eye"><circle cx="34" cy="58" r="3.4" fill="#1a2030"/><circle cx="34" cy="58" r="1.6" fill="${GMH}"/><circle cx="33" cy="57" r="0.8" fill="#fff"/></g>
-    <g class="neg"><path d="M22 44 H32 V49" stroke="${GMH}" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M22 44 H32 V49" stroke="#fff" stroke-width="1" fill="none" opacity="0.8"/></g></g>
-  <g class="puff">${[[6, 68, 7], [-2, 64, 9], [-10, 70, 8]].map(([x, y, r], i) => `<circle class="pf pf${i}" cx="${x}" cy="${y}" r="${r}" fill="#eef4ff" opacity="0.7"/>`).join("")}</g>
-  <g class="fogw fw1"><ellipse cx="24" cy="92" rx="22" ry="6" fill="#eef4ff" opacity="0.4"/><ellipse cx="100" cy="90" rx="20" ry="5" fill="#eef4ff" opacity="0.35"/><ellipse cx="62" cy="108" rx="34" ry="6" fill="#eef4ff" opacity="0.3"/></g></g></g>${sparks(GMH)}` };
+// blanc, vell i enfadat, en forma de gota (cap gros davant, cua prima darrere), que nada per l'aire. L'ullal, blanc com
+// un corn, es va carregant de llum a cada atac (.tk1-.tk4, data-ch) fins a l'atac psíquic. Ull roig, baix i davant,
+// amb la cella arrufada; boca gran i baixa; el ¬ al front que s'encén; al voltant, jirons de boira (.fogw). En bufar
+// (.fire), obri la boca i n'ix boira (.puff). Tot dins de .nv, que és el que es gira (faceR): .b té animacions
+// generals que li taparien el gir
+TD_ART.balenaremoli = { svg: `${runeBase(GMH)}<g class="b"><g class="nv"><g class="fogw fw0"><ellipse cx="40" cy="100" rx="30" ry="7" fill="#eef4ff" opacity="0.35"/><ellipse cx="92" cy="98" rx="22" ry="6" fill="#eef4ff" opacity="0.3"/></g>
+  <g class="body"><g class="tail"><path d="M100 62 C106 54 110 46 112 38 C116 44 120 46 122 46 C118 54 114 58 108 64 C114 70 118 78 120 86 C114 84 108 78 102 70 Z" fill="#dfe6ee" stroke="#9aa8b8" stroke-width="1.6"/></g>
+    <path d="M8 62 C8 38 28 26 50 28 C72 30 92 48 108 62 C94 76 74 92 50 94 C28 96 8 84 8 62 Z" fill="#eef2f6" stroke="#9aa8b8" stroke-width="2"/>
+    <path d="M12 76 C24 90 44 94 62 90 C78 86 94 76 104 66 C96 80 76 94 52 96 C30 98 14 90 12 76 Z" fill="#c8d2de"/>
+    ${[[40, 34, 4], [52, 32, 3], [62, 38, 4.5], [74, 44, 3.4], [84, 52, 3], [48, 42, 2.4], [68, 50, 2.6], [92, 58, 2.2]].map(([x, y, r]) => `<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${(r * 0.7).toFixed(1)}" fill="#a8b4c4" opacity="0.65"/>`).join("")}
+    <path d="M30 34 l7 5 M80 62 l6 2" stroke="#b4c0cc" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M46 86 C54 94 62 98 66 106 C56 104 48 98 44 92 Z" fill="#dfe6ee" stroke="#9aa8b8" stroke-width="1.4"/>
+    <g class="mouth"><path d="M9 70 C16 79 30 82 46 78" stroke="#4a5868" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M12 73 C20 79 32 80 42 78" stroke="#8a2a3a" stroke-width="1.4" fill="none" opacity="0.7"/></g>
+    <g class="eye"><path d="M14 55 L29 60" stroke="#5a6878" stroke-width="2.6" stroke-linecap="round"/><ellipse cx="21" cy="64" rx="3.6" ry="2.8" fill="#1a0a10"/><circle cx="21.4" cy="64" r="1.8" fill="#ff3b4e"/><circle cx="20.6" cy="63.2" r="0.7" fill="#fff"/></g>
+    <g class="neg"><path d="M22 40 H32 V45" stroke="${GMH}" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M22 40 H32 V45" stroke="#fff" stroke-width="1" fill="none" opacity="0.8"/></g></g>
+  <g class="tusk"><path d="M11 58 L-6 48 C-7 47 -6 45.6 -5 46 L12 53 Z" fill="#fbfaf4" stroke="#c8c0aa" stroke-width="1"/>
+    ${[0, 1, 2, 3, 4, 5, 6].map(i => `<path d="M${(8 - i * 2.4).toFixed(1)} ${(54.4 - i * 1.3).toFixed(1)} l2 3" stroke="#d4ccb4" stroke-width="1"/>`).join("")}
+    ${[1, 2, 3, 4].map(k => { const u0 = (k - 1) / 4, u1 = k / 4, p = u => [11 - u * 16.5, 55.5 - u * 8.5]; const [a, b] = p(u0), [c, d] = p(u1);
+      return `<path class="tk tk${k}" d="M${a.toFixed(1)} ${b.toFixed(1)} L${c.toFixed(1)} ${d.toFixed(1)}" stroke="#c89aff" stroke-width="${(4.2 - k * 0.5).toFixed(1)}" stroke-linecap="round"/>`; }).join("")}</g>
+  <g class="puff">${[[4, 76, 7], [-4, 72, 9], [-12, 78, 8]].map(([x, y, r], i) => `<circle class="pf pf${i}" cx="${x}" cy="${y}" r="${r}" fill="#eef4ff" opacity="0.7"/>`).join("")}</g>
+  <g class="fogw fw1"><ellipse cx="24" cy="94" rx="22" ry="6" fill="#eef4ff" opacity="0.4"/><ellipse cx="100" cy="90" rx="20" ry="5" fill="#eef4ff" opacity="0.35"/><ellipse cx="62" cy="108" rx="34" ry="6" fill="#eef4ff" opacity="0.3"/></g></g></g>${sparks(GMH)}` };

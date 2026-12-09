@@ -607,7 +607,8 @@ pestanya del planeta on estàs.
   granoteta, de la Reina: `darkDmg` 0,12 i `waveMana` 0,1; granoteta groga amb cristalls a la capa, la diadema i el llibre).
 - **Matrícules** (`TD_FORGE` 206/306):
   - **Narval blanc de la boira** (`balenaremoli`, abans la Balena del remolí, refeta el 08/12 perquè no funcionava;
-    evolució de la Balena big data, Lògica i dades): rol `fog`. Un narval gros, vell i blanc, amb ullal en espiral, que nada
+    evolució de la Balena big data, Lògica i dades): rol `fog`. Un narval gros, vell, blanc i enfadat, en forma de gota (ull roig, boca
+    gran i baixa), amb l'ullal blanc com un corn que es carrega de lila a cada atac fins al psíquic (`data-ch`), que nada
     per l'aire, amb el ¬ al front. Bufa boira al camí (`tdbFog`, zona `fog`): la negació. Les distraccions de dins obliden (`tdbForget`,
     `e.forgetT`): no corre `tdbEnemyAbility`, la velocitat no té les seues habilitats (`tdbForgetDef`), no es parteixen
     ni bifurquen en morir i perden l'escut; reben +30 % de mal (`fog.vuln`) i hi perden vida. Els caps, la meitat de
