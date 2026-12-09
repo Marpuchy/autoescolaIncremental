@@ -63,6 +63,7 @@ const TD_DEMO_SCENES = {
   reserve:   { view: [420, 150, 720, 500], path: TD_DEMO_ROAD, slots: [[640, 330], [820, 330]], allies: ["posidonia"], spawn: [["notificacio", "procrastinacio", "notificacio"], 3], gap: 0.6 },
   amp:       { view: [420, 150, 720, 500], path: TD_DEMO_ROAD, slots: [[600, 320], [790, 320]], allies: ["hipocamp"], spawn: [["notificacio", "notificacio", "procrastinacio"], 3], gap: 0.6 }, // el cable fins a la del costat
   graph:     { view: [420, 150, 720, 500], path: TD_DEMO_ROAD, slots: [[620, 320]], spawn: [["notificacio", "notificacio", "notificacio", "notificacio", "notificacio"], 3.2], gap: 0.25 },
+  gear:      { view: [420, 150, 720, 500], path: TD_DEMO_ROAD, slots: [[640, 360]], spawn: [["notificacio", "notificacio", "procrastinacio", "notificacio"], 3], gap: 0.35 }, // (l'Engranatge π: en grups, perquè la ràfega de la volta en pille moltes)
   integral:  { view: [420, 150, 720, 500], path: TD_DEMO_ROAD, slots: [[640, 320]], spawn: [["procrastinacio", "notificacio"], 3.6], gap: 0.9 }, // les lentes acumulen més àrea
   split:     { view: [420, 150, 720, 500], path: TD_DEMO_ROAD, slots: [[620, 320]], spawn: [["notificacio", "notificacio", "notificacio", "notificacio"], 3.4], gap: 0.3 },
   pierce:    { view: [200, 150, 720, 500], path: TD_DEMO_ROAD, slots: [[380, 330]], spawn: [["notificacio", "notificacio", "notificacio", "notificacio"], 3.6], gap: 0.3 },

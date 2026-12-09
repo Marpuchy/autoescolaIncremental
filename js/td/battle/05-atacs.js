@@ -91,6 +91,7 @@ function tdbFire0(t) {
     if (t.stacks >= d.stacks) { t.stacks = 0; tdbBlast(t); }
   }
   const part = (TD_ART[t.id].throw || {}).c ? "c" : t.side ? "r" : "l";
+  if (d.role === "gear") { tdbGearShot(t, targets[0]); return true; } // (l'Engranatge π: la dent de dalt, i gira 60°)
   if (d.role === "pulse") { tdbPulse(t); return true; }
   if (d.pulseEvery && t.shots % d.pulseEvery === 0) tdbPulse(t); // el Pi Mare: un anell del tronc, a més de la pinya
   if (d.role === "line" || d.role === "bridge" || d.role === "reserve") return true; // (la reserva ja hi és: el tir no fa res) // ja crema sempre / el pont ja hi és: el tir només fa l'animació
@@ -1187,4 +1188,29 @@ function tdbRelines() {
     tdb.lines = tdb.lines.filter(l => !t.lines?.includes(l));
     tdbPlaceLine(t);
   }
+}
+
+// ---- la Metròpoli
+// Engranatge π: llança la dent de dalt (la que hi ha després de t.shots − 1 girs de 60°) i gira 60° més. La dent
+// llançada fa la volta amb l'engranatge i torna a créixer en cinc tirs, just abans de tornar a dalt
+function tdbGearShot(t, e) {
+  const s = t.shots - 1, i = (6 - (s % 6)) % 6;
+  tdbProjectile(t, e, t.stats.dmg, { part: "c" });
+  const g = t.svg?.querySelector(`.gt.t${i} .gti`);
+  if (g) { g.classList.remove("grow"); void g.getBoundingClientRect(); g.style.animationDuration = `${(5 / t.stats.rate).toFixed(2)}s`; g.classList.add("grow"); }
+  tdbGearTurn(t);
+}
+function tdbGearTurn(t, snap = false) {
+  const w = t.svg?.querySelector(".gw"); if (!w) return;
+  if (snap) w.style.transition = "none";
+  w.style.transform = `rotate(${(t.shots || 0) * 60}deg)`;
+  if (snap) { void w.getBoundingClientRect(); w.style.transition = ""; }
+}
+// la volta sencera (2π): escup les sis dents alhora, que ixen girant cap a fora i peguen a tot el que hi ha al voltant
+function tdbGearBurst(t, s) {
+  const [x, y] = tdbTPos(t), [sx, sy] = tdbS(x, y - 50), R = s.radius * Math.min(1.4, t.stats.ability);
+  tdbBurst("gear", sx, sy, tdbS(x + R, y)[0] - tdbS(x, y)[0], TD_GLOW.alg, (t.shots || 0) * 60);
+  tdbNumber(sx, sy - 70, "2π", TD_GLOW.alg, true);
+  for (const e of tdb.enemies) if (e.hp > 0 && !e.convertT && tdbDistTo(e, x, y) <= R) tdbDamage(e, t.stats.dmg * s.mult, t, true);
+  for (const g of t.svg?.querySelectorAll(".gti") || []) { g.classList.remove("grow"); void g.getBoundingClientRect(); g.style.animationDuration = `${(1 / t.stats.rate).toFixed(2)}s`; g.classList.add("grow"); }
 }

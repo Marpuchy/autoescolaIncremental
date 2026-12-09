@@ -25,3 +25,15 @@
 .antenaconill .ac { animation: tde-beep 1.6s steps(1) infinite; } .antenaconill .ac1 { animation-delay: -0.8s; }
 .coronacables .bombeta { animation: td-hum 2.2s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) { .antenaconill .ac, .coronacables .bombeta { animation: none; } }
+/* ---- criatures de la Metròpoli */
+/* Engranatge π: gira 60° a cada tir (amb un poc de rebot, com un trinquet); la dent llançada torna a créixer */
+.tdc-engranatge .gw { transition: transform 0.35s cubic-bezier(.3, 1.5, .5, 1); }
+.tdc-engranatge .gti { transform-box: fill-box; transform-origin: 50% 100%; }
+.tdc-engranatge .gti.grow { animation: gt-grow linear forwards; }
+@keyframes gt-grow { 0% { opacity: 0; transform: scale(0.15); } 12% { opacity: 0.35; } 100% { opacity: 1; transform: scale(1); } }
+.pj-engranatge .tdb-proj-in > * { transform-box: fill-box; transform-origin: center; animation: ab-spin 0.45s linear infinite; }
+.tdb-burst .bz-gt { transform-box: fill-box; transform-origin: center; animation: bz-gt 0.8s cubic-bezier(.2, .7, .4, 1) forwards; }
+@keyframes bz-gt { to { transform: translateY(calc(-1 * var(--r))) rotate(540deg); opacity: 0.15; } }
+@media (prefers-reduced-motion: reduce) { .tdc-engranatge .gw { transition: none; } .pj-engranatge .tdb-proj-in > * { animation: none; } }
+.tdb-burst .bz-gring { transform-box: fill-box; transform-origin: center; animation: bz-gring 0.8s ease-out forwards; }
+@keyframes bz-gring { from { transform: scale(0.25) rotate(0deg); opacity: 1; } to { transform: scale(1) rotate(60deg); opacity: 0; } }

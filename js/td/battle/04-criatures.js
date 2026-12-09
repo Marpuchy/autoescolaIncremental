@@ -9,6 +9,7 @@ function tdbDrawTower(t) {
     `<text class="tdb-tower-lvl" y="62" text-anchor="middle">${tdbDiamonds(t.up)}</text><text class="tdb-zz" x="30" y="-70" opacity="0">Zz</text>`;
   t.svg = t.el.querySelector(".tdc");
   if (t.faceR) t.svg?.classList.add("faceR"); // (el Narval blanc es queda mirant cap on va disparar l'última vegada)
+  if (TD_DEFENDERS[t.id].role === "gear") tdbGearTurn(t, true); // (l'engranatge, girat com estava)
   if (TD_DEFENDERS[t.id].role === "fog") tdbFogCharge(t); // (i l'ullal, carregat com estava)
   t.phase = tdWoundOf(t.id); // acte 2: la Matrícula de la Terra a l'Abisme (la forma i les dades ja són les de la fase: tdMhApply)
   t.el.classList.toggle("wounded", t.phase != null && t.phase < 4);
@@ -340,6 +341,8 @@ function tdbBurst(kind, x, y, r, color, rot = 0) { // rot: graus (els que tenen 
   g.innerHTML = {
     // el Processador abissal: remolí d'aigua fosca (espirals que giren cap a dins), venes de llum i un quadrat-qubit que s'enfonsa
     // la bioluminescència: un esclat de llum (estrela de raigs i un nucli blanc) damunt de cada distracció
+    // l'Engranatge π: les sis dents ixen girant cap a fora fins a la vora de la volta
+    gear: `<circle r="${r}" fill="${color}" fill-opacity="0.1" stroke="${color}" stroke-width="3" stroke-dasharray="8 10" class="bz-gring"/>${n(6, (i) => `<g transform="rotate(${i * 60})"><g class="bz-gt" style="--r:${r}px"><path d="M-6 6 L-5 -6 H5 L6 6" fill="#160f2a" stroke="${color}" stroke-width="3" stroke-linejoin="round"/></g></g>`)}`,
     cavit: `<circle r="${r}" fill="#bff4ff" fill-opacity="0.12" stroke="${color}" stroke-width="3" class="bz-cav"/><circle r="${r * 0.5}" fill="#fff" class="bz-cavflash"/>`,
     spike: `<g class="bz-spike">${[-50, -25, 0, 25, 50].map(d => `<path d="M0 0 L${(Math.sin(d * Math.PI / 180) * r).toFixed(1)} ${(-Math.cos(d * Math.PI / 180) * r).toFixed(1)}" stroke="${color}" stroke-width="3" stroke-linecap="round"/>`).join("")}</g>`,
     lumring: `<circle r="${r}" fill="${color}" class="bz-lz"/><circle r="${r}" fill="none" stroke="${color}" stroke-width="5" class="bz-edge"/><circle r="${r * 0.7}" fill="none" stroke="#a98bff" stroke-width="3" class="bz-edge"/>`,
