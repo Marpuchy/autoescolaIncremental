@@ -754,9 +754,9 @@ les Matrícules d'Honor. 4 per camp (comuna o rara, èpica, llegendària, mític
 
 | Camp | Comuna / rara | Èpica | Llegendària | Mítica |
 |---|---|---|---|---|
-| mnt | **Dent de lleó** (comuna): llança llavors de vilà que planegen | **Arrel trencaasfalt**: arrels que trenquen l'asfalt davall del camí, frenen i fan mal; creixen cada onada | **Heura**: s'estén pel camí tram a tram i frena on cobrix; cada onada creix un tram | **Ailant, l'arbre del cel**: cada pocs tirs solta un núvol de sàmares que es repartixen pel mapa; on cauen, brollen i fan mal a les que passen durant l'onada |
+| mnt | **Dent de lleó** (comuna): llança llavors de vilà que planegen | **Arrel trencaasfalt**: arrels que trenquen l'asfalt davall del camí, frenen i fan mal; creixen cada onada | **Heura**: s'estén pel camí tram a tram i frena on cobrix; cada onada creix un tram | **Ailant, l'arbre del cel**: un arbre com l'Yggdrasil damunt d'una illa flotant; cada pocs tirs solta un núvol de fulles daurades sagrades que es repartixen pel mapa; on cauen, brollen i fan mal a les que passen durant l'onada |
 | pin | **Trampa de càmera** (rara): el flaix marca la distracció i totes li peguen més | **Anemòmetre de terrat**: ràfegues de vent que empenyen enrere les que passen | **Estació de qualitat de l'aire**: com més distraccions a l'abast, més puja l'índex (barra de colors); en roig, alerta que alenteix i fa mal a totes les de l'abast | **Sismògraf**: mal en zona que lleva més com més vida total hi ha dins del seu abast |
-| fau | **Colom missatger** (comuna): arreplega ferralla i la llança | **Cérvol perdut a la ciutat**: llança les banyes; com més distraccions té a prop, més nerviós i més ràpid llança (fins a ×2); cada pocs tirs, bot d'esglai i solta les dues banyes alhora | **Falcó pelegrí**: picat que travessa en línia totes les d'un tram | **Rat penat del pont**: ecolocalització; l'ona rebota en les distraccions i l'eco salta en cadena, més mal a cada rebot |
+| fau | **Colom missatger** (comuna): arreplega ferralla i la llança | **Cérvol perdut a la ciutat**: llança les banyes; com més distraccions té a prop, més nerviós i més ràpid llança (fins a ×2); cada pocs tirs, bot d'esglai i solta les dues banyes alhora | **Falcó pelegrí**: picat que travessa en línia totes les d'un tram | **Rat penat del pont** (home-rat-penat tecnològic, dret, amb ales de varetes metàl·liques): ecolocalització; l'ona rebota en les distraccions i l'eco salta en cadena, més mal a cada rebot |
 | cns | **Punt verd** (comuna): llança envasos reciclats | **Hotel d'insectes**: n'ixen abelles i marietes que piquen en zona | **Compactadora de ferralla**: arreplega la ferralla de les que moren i la premsa en un cub; el llança contra la més forta (més ferralla, més mal) | **Horta urbana**: cultiva; cada onada cull i dona maná i millora les criatures del voltant |
 
 - **Engranatge π** (`engranatge`, gratacel `mti`, alg, **èpica** des del 09/12 (abans rara: només van canviar dany i abast), físic; dany 18, 1 tir/s, abast 290, 55 de maná,
@@ -775,7 +775,16 @@ les Matrícules d'Honor. 4 per camp (comuna o rara, èpica, llegendària, mític
   30 de maná, `role: "single"`): el nucli amb les dues bobines i dos borns d'alta tensió; llança l'espurna de l'arc que hi
   salta entre les puntes. DPS sol (W=201): 30 (contra notificacions, febles a elèctric; sense element, uns 15).
 
-Pendent: les altres 5 criatures i els mons 2-6.
+- **Àbac de neó** (`abac`, alg, rara, arcà; dany 16, 1,5 tirs/s, abast 250, 55): tres varetes de deu boletes (`.v0-2 .i0-9`);
+  llança la boleta de més a la dreta de la vareta que toca (`tdbAbacShot`, ix de la boleta mateixa) i, buida la vareta,
+  s'omple de colp (`.refill`, entren lliscant). DPS sol (W=201): 26.
+- **Fractal de neó** (`fractal`, alg, llegendària, buit; dany 22, 0,8 tirs/s, abast 300, 120): el triangle de Sierpinski
+  (els nivells s'encenen per torns, `.lv`); llança el triangle de dalt (`.al`) i en pegar es dividix en tres que salten a
+  les veïnes a 170 (`tdbFractalSplit`, estallit `frac`), cada nivell ×0,6 i més menut, fins a 3 nivells. Demo: `fractal`.
+  DPS sol (W=201): 79 (llegendàries: 62-70; la Turbina, de zona, 193).
+- Esbossos de les que falten: `tools/esbossos/esb1.js` (gratacel) i `esb2.js` (parc); es passen al joc una a una.
+
+Pendent: les altres criatures (una a una, amb els esbossos) i els mons 2-6.
 
 ## Revisió de l'Abisme (08/12)
 

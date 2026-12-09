@@ -41,3 +41,20 @@
 .tdb-cable { stroke: #3fdc8a; stroke-width: 2.6; stroke-linecap: round; stroke-dasharray: 1 1; filter: drop-shadow(0 0 3px #3fdc8a); }
 .tdb-cable.back { animation: tdb-cable-back 0.26s ease-in forwards; }
 @keyframes tdb-cable-back { from { stroke-dasharray: 1 1; } to { stroke-dasharray: 0 1; } }
+/* Àbac de neó: la boleta llançada desapareix; la vareta buida s'omple de colp (les boletes entren lliscant per l'esquerra) */
+.tdc-abac .bd { transition: opacity 0.12s; }
+.tdc-abac .bd.out { opacity: 0; }
+.tdc-abac .vareta.refill .bd { animation: abac-in 0.45s cubic-bezier(.3, 1.4, .5, 1) backwards; }
+.tdc-abac .vareta.refill .i1 { animation-delay: 0.03s; } .tdc-abac .vareta.refill .i2 { animation-delay: 0.06s; } .tdc-abac .vareta.refill .i3 { animation-delay: 0.09s; }
+.tdc-abac .vareta.refill .i4 { animation-delay: 0.12s; } .tdc-abac .vareta.refill .i5 { animation-delay: 0.15s; } .tdc-abac .vareta.refill .i6 { animation-delay: 0.18s; }
+.tdc-abac .vareta.refill .i7 { animation-delay: 0.21s; } .tdc-abac .vareta.refill .i8 { animation-delay: 0.24s; } .tdc-abac .vareta.refill .i9 { animation-delay: 0.27s; }
+@keyframes abac-in { from { transform: translateX(-30px); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .tdc-abac .vareta.refill .bd { animation: none; } }
+/* Fractal de neó: els nivells s'encenen per torns (del gran al menut) i el triangle llançat es dividix en tres */
+.tdc-fractal .lv { animation: frac-lv 2.4s ease-in-out infinite; }
+.tdc-fractal .lv2 { animation-delay: 0.4s; }
+@keyframes frac-lv { 0%, 100% { opacity: 0.55; } 30% { opacity: 1; filter: brightness(1.5); } }
+.tdb-burst .bz-tri { transform-box: fill-box; transform-origin: 50% 100%; animation: bz-tri 0.6s cubic-bezier(.2, .7, .4, 1) forwards; }
+@keyframes bz-tri { from { transform: translateY(0) scale(1); opacity: 1; } to { transform: translateY(-14px) scale(0.5); opacity: 0; } }
+.pj-fractal .tdb-proj-in > * { transform-box: fill-box; transform-origin: center; animation: ab-spin 0.9s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .tdc-fractal .lv, .pj-fractal .tdb-proj-in > * { animation: none; } }

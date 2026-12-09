@@ -341,6 +341,8 @@ function tdbBurst(kind, x, y, r, color, rot = 0) { // rot: graus (els que tenen 
   g.innerHTML = {
     // el Processador abissal: remolí d'aigua fosca (espirals que giren cap a dins), venes de llum i un quadrat-qubit que s'enfonsa
     // la bioluminescència: un esclat de llum (estrela de raigs i un nucli blanc) damunt de cada distracció
+    // el Fractal de neó: el triangle es dividix en tres que s'obrin cap a fora
+    frac: `${n(3, (i, a) => `<g transform="rotate(${i * 120})"><g class="bz-tri"><path d="M0 ${(-r * 0.9).toFixed(1)} L${(r * 0.45).toFixed(1)} ${(-r * 0.15).toFixed(1)} L${(-r * 0.45).toFixed(1)} ${(-r * 0.15).toFixed(1)} Z" fill="${color}" fill-opacity="0.3" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></g></g>`)}<circle r="${(r * 0.5).toFixed(1)}" fill="${color}" opacity="0.35" class="bz-gring"/>`,
     // l'Engranatge π: les sis dents ixen girant cap a fora fins a la vora de la volta
     gear: `<circle r="${r}" fill="${color}" fill-opacity="0.1" stroke="${color}" stroke-width="3" stroke-dasharray="8 10" class="bz-gring"/>${n(6, (i) => `<g transform="rotate(${i * 60})"><g class="bz-gt" style="--r:${r}px"><path d="M-6 6 L-5 -6 H5 L6 6" fill="#160f2a" stroke="${color}" stroke-width="3" stroke-linejoin="round"/></g></g>`)}`,
     cavit: `<circle r="${r}" fill="#bff4ff" fill-opacity="0.12" stroke="${color}" stroke-width="3" class="bz-cav"/><circle r="${r * 0.5}" fill="#fff" class="bz-cavflash"/>`,

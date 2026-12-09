@@ -41,4 +41,24 @@ Object.assign(TD_ART, {
         <g class="al"><g transform="translate(60 26)">${spark}</g></g>${core(60, 74, C, 2.6)}</g>${sparks(C)}`,
       proj: spark, throw: { l: [60, 26] },
     }; })(),
+  // Àbac de neó (alg, rara): el marc i tres varetes amb deu boletes cada una (.bd .v0–.v2, .i0–.i9); llança la boleta de
+  // més a la dreta de la vareta que toca i, quan la buida, se li torna a omplir de colp (.refill)
+  abac: (() => { const C = TD_GLOW.alg, bead = (x, y) => `<circle cx="${x}" cy="${y}" r="2.9" fill="#fff" stroke="${C}" stroke-width="1.6"/>`;
+    return {
+      svg: `${runeBase(C)}<g class="b"><path d="M24 36 H96 V98 H24 Z" fill="#160f2a"/>${tube("M24 36 H96 V98 H24 Z", C, 3.4)}${tube("M24 36 V30 M96 36 V30 M24 98 V104 M96 98 V104", C, 3)}
+        ${glyphText(60, 47, 8, "Σ", C)}${[52, 67, 82].map((y, v) => `${tube(`M26 ${y} H94`, C, 1.6)}<g class="vareta v${v}">${[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(i => `<g class="bd i${i}">${bead((36 + i * 5.9).toFixed(1), y)}</g>`).join("")}</g>`).join("")}</g>${sparks(C)}`,
+      proj: `<circle r="4.4" fill="${C}" opacity="0.3"/>${bead(0, 0)}`, throw: { c: [90, 52] },
+    }; })(),
+  // Fractal de neó (alg, llegendària): el triangle de Sierpinski (el gran, .lv1 i .lv2, que s'encenen per torns); llança el
+  // triangle menut de dalt (.al), que en pegar es dividix en tres (estallit «frac»)
+  fractal: (() => { const C = TD_GLOW.alg, f = v => v.toFixed(1);
+    const tri = (x, y, s, n) => n === 0 ? `M${f(x)} ${f(y - s)} L${f(x + s * 0.866)} ${f(y + s / 2)} L${f(x - s * 0.866)} ${f(y + s / 2)} Z ` :
+      tri(x, y - s / 2, s / 2, n - 1) + tri(x + s * 0.433, y + s / 4, s / 2, n - 1) + tri(x - s * 0.433, y + s / 4, s / 2, n - 1);
+    const small = (x, y, s) => `<path d="${tri(x, y, s, 0)}" fill="${C}" fill-opacity="0.35"/>${tube(tri(x, y, s, 0), C, 2.4)}`;
+    return {
+      svg: `${runeBase(C)}<g class="b"><path d="M60 22 L102 94 L18 94 Z" fill="#160f2a"/>
+        <g class="lv lv2">${tube(tri(60, 70, 48, 2), C, 1.8)}</g><g class="lv lv1">${tube(tri(60, 70, 48, 1), C, 2.4)}</g>${tube("M60 22 L101.6 94 L18.4 94 Z", C, 3.4)}
+        <g class="al">${small(60, 34, 12)}</g>${core(60, 70, C, 2.6)}</g>${sparks(C)}`,
+      proj: small(0, 2, 10), throw: { l: [60, 34] },
+    }; })(),
 });

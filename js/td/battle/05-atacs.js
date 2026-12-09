@@ -91,7 +91,9 @@ function tdbFire0(t) {
     if (t.stacks >= d.stacks) { t.stacks = 0; tdbBlast(t); }
   }
   const part = (TD_ART[t.id].throw || {}).c ? "c" : t.side ? "r" : "l";
-  if (d.role === "gear") { tdbGearShot(t, targets[0]); return true; } // (l'Engranatge π: la dent de dalt, i gira 60°)
+  if (d.role === "gear") { tdbGearShot(t, targets[0]); return true; }
+  if (d.role === "fractal") { tdbProjectile(t, targets[0], t.stats.dmg, { part: "l" }); tdb.projs[tdb.projs.length - 1].frac = 0; return true; }
+  if (d.role === "abac") { tdbAbacShot(t, targets[0]); return true; } // (l'Àbac: una boleta) // (l'Engranatge π: la dent de dalt, i gira 60°)
   if (d.role === "pulse") { tdbPulse(t); return true; }
   if (d.pulseEvery && t.shots % d.pulseEvery === 0) tdbPulse(t); // el Pi Mare: un anell del tronc, a més de la pinya
   if (d.role === "line" || d.role === "bridge" || d.role === "reserve") return true; // (la reserva ja hi és: el tir no fa res) // ja crema sempre / el pont ja hi és: el tir només fa l'animació
@@ -343,6 +345,7 @@ function tdbProjectile(t, target, dmg, opts = {}) {
 }
 function tdbHit(p, e) {
   const d = p.d, ab = p.t.stats.ability;
+  if (d.fractal && (p.frac || 0) < d.fractal.levels - 1) tdbFractalSplit(p, e); // (el Fractal de neó: es dividix en tres)
   if (d.light?.flash) tdbFlashAt(...tdbPos(e), d.light.r, d.light.flash); // (la Tremolosa: la descàrrega il·lumina on pega)
   if (p.sigma) { // la Σ cau: colp a tota la zona (més fort a la del mig)
     const [ex, ey] = tdbPos(e), R = d.sigma.radius * Math.min(1.4, ab), ph = d.phase;
@@ -1214,4 +1217,23 @@ function tdbGearBurst(t, s) {
   tdbNumber(sx, sy - 70, "2π", TD_GLOW.alg, true);
   for (const e of tdb.enemies) if (e.hp > 0 && !e.convertT && tdbDistTo(e, x, y) <= R) tdbDamage(e, t.stats.dmg * s.mult, t, true);
   for (const g of t.svg?.querySelectorAll(".gti") || []) { g.classList.remove("grow"); void g.getBoundingClientRect(); g.style.animationDuration = `${(1 / t.stats.rate).toFixed(2)}s`; g.classList.add("grow"); }
+}
+// Àbac de neó: llança la boleta de més a la dreta de la vareta que toca (de dalt a baix); quan en buida una, s'omple de colp
+function tdbAbacShot(t, e) {
+  const k = (t.shots - 1) % 30, v = Math.floor(k / 10), i = 9 - (k % 10), sel = `.v${v} .i${i}`;
+  tdbProjectile(t, e, t.stats.dmg, { from: tdbThrowFrom(t, "c", sel) });
+  t.svg?.querySelector(sel)?.classList.add("out");
+  if (i === 0) setTimeout(() => { const r = t.svg?.querySelector(`.v${v}`); if (!r) return; r.querySelectorAll(".out").forEach(b => b.classList.remove("out"));
+    r.classList.remove("refill"); void r.getBoundingClientRect(); r.classList.add("refill"); }, 250);
+}
+// Fractal de neó: el triangle que pega es dividix en tres de més menuts que salten a les veïnes (les que encara no ha tocat
+// eixa branca); cada nivell, el 60 % del mal i un poc més menut
+function tdbFractalSplit(p, e) {
+  const F = p.d.fractal, lv = (p.frac || 0) + 1, [x, y] = tdbPos(e), seen = new Set([...(p.fracSeen || []), e.uid]);
+  const [sx, sy] = tdbS(x, y - e.size * 0.45); tdbBurst("frac", sx, sy, 30 - lv * 6, TD_GLOW.alg);
+  const near = tdb.enemies.filter(o => o.hp > 0 && !o.convertT && !seen.has(o.uid) && tdbDistTo(o, x, y) <= F.radius).sort((a, b) => tdbDistTo(a, x, y) - tdbDistTo(b, x, y)).slice(0, 3);
+  for (const o of near) {
+    tdbProjectile(p.t, o, p.dmg * F.mult, { from: [x, y - e.size * 0.45], cls: `frac${lv}` });
+    const q = tdb.projs[tdb.projs.length - 1]; q.frac = lv; q.fracSeen = [...seen, ...near.map(n => n.uid)]; q.scale *= Math.pow(0.72, lv);
+  }
 }
