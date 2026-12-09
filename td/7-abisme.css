@@ -923,8 +923,10 @@ body.tdb-away .tdb-zone.kelpnet .kp { animation-play-state: paused; }
 @media (prefers-reduced-motion: reduce) { .tdb-vents.erupt > g > path, .tdb-vents.erupt > g > ellipse, .tdb-vburst .vb-col, .tdb-vburst .vb-smoke circle { animation: none; } }
 /* (08/12) món 6: la Balena blanca de la boira (abans del remolí), la seua boira al camí, la Reserva de la fosa */
 /* gira cap a on bufa (el dibuix mira a l'esquerra) i sura amunt i avall */
-.tdc-balenaremoli .b { transform-box: view-box; transform-origin: 60px 60px; }
-.tdc-balenaremoli.faceR .b { transform: scaleX(-1); }
+/* es gira .nv (sense animació); .b té animacions generals que li taparien el gir. Sura .body */
+.tdc-balenaremoli .b { animation: none; }
+.tdc-balenaremoli .nv { transform-box: view-box; transform-origin: 60px 60px; }
+.tdc-balenaremoli.faceR .nv { transform: scaleX(-1); }
 .tdc-balenaremoli .body { animation: bw-float 4.2s ease-in-out infinite; }
 @keyframes bw-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
 .tdc-balenaremoli .tail { transform-box: view-box; transform-origin: 98px 62px; animation: bw-tail 2.6s ease-in-out infinite; }
