@@ -342,6 +342,8 @@ function tdbBurst(kind, x, y, r, color, rot = 0) { // rot: graus (els que tenen 
   g.innerHTML = {
     // el Processador abissal: remolí d'aigua fosca (espirals que giren cap a dins), venes de llum i un quadrat-qubit que s'enfonsa
     // la bioluminescència: un esclat de llum (estrela de raigs i un nucli blanc) damunt de cada distracció
+    // el Git de la ciutat: el merge, dues branques que s'ajunten en un node amb un esclat roig i groc
+    merge: `<path d="M${-r} ${-r * 0.6} Q${-r * 0.3} 0 0 0 M${r} ${-r * 0.6} Q${r * 0.3} 0 0 0" stroke="${color}" stroke-width="4" fill="none" class="bz-mg"/><circle r="${(r * 0.35).toFixed(1)}" fill="#ff8a6a" class="bz-gring"/><circle r="${(r * 0.8).toFixed(1)}" fill="none" stroke="#ffd23f" stroke-width="3" class="bz-gring"/>`,
     // el Satèl·lit de ping: la resposta, un raig de dalt del tot que cau damunt de la distracció, amb un anell d'impacte
     pong: `<g class="bz-beam"><rect x="-9" y="-1400" width="18" height="1400" fill="${color}" opacity="0.35"/><rect x="-3.5" y="-1400" width="7" height="1400" fill="#fff"/></g>
       <ellipse rx="${r}" ry="${(r * 0.4).toFixed(1)}" fill="none" stroke="${color}" stroke-width="4" class="bz-gring"/><circle r="${(r * 0.5).toFixed(1)}" fill="#fff" opacity="0.8" class="bz-gring"/>`,
@@ -513,6 +515,7 @@ function tdbKill(e, byTower) {
   tdb.kills++;
   // als mons de 100 onades les distraccions no donen maná (es guanya en passar l'onada); el de les criatures, sí
   tdb.mana += (tdb.idle ? 0 : e.def.mana) + (byTower ? TD_DEFENDERS[byTower.id].manaOnKill || 0 : 0);
+  if (e.extraMana && !tdb.idle) tdb.mana += e.extraMana; if (e.extraSaber) tdb.saber += e.extraSaber * TD_DIFFICULTY.saber; // (les que s'hi van ajuntar en un merge)
   tdb.saber += e.def.saber * TD_DIFFICULTY.saber * (1 + 0.1 * td.upgrades.saber + tdArtBonus("saber")) * (tdb.idle && tdb.wave > TD_IDLE.extAt ? TD_IDLE.lateSaber : 1);
   if (e.def.splitInto && !(e.forgetT > 0)) for (const off of [-18, 18]) tdbSpawn(e.def.splitInto, Math.max(0, e.dist + off), false, tdbP(e));
   if (e.def.burst && !(e.forgetT > 0)) { const B = e.def.burst, [x, y] = tdbPos(e), [sx, sy] = tdbS(x, y); // la Bateria inflada: rebenta i empeny les del voltant

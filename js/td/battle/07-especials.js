@@ -46,7 +46,8 @@ const TD_SPECIAL_FX = {
   tempesta: t => tdbRingPulse(t, true),
   erupcio: t => tdbGeoErupt(t),
   gir: (t, s) => tdbGearBurst(t, s),
-  rebobina: (t, s) => tdbRewind(t, s), // el Rellotge de la torre: la volta sencera // l'Engranatge π: la volta sencera, totes les dents alhora
+  rebobina: (t, s) => tdbRewind(t, s),
+  merge: (t, s) => tdbGitMerge(t, s), // el Git de la ciutat: el merge en conflicte // el Rellotge de la torre: la volta sencera // l'Engranatge π: la volta sencera, totes les dents alhora
   psique: (t, s, target) => tdbPsychic(t, s, target), // el Narval blanc: la boira gegant // la Central geotèrmica: la seua fumarola entra en erupció
   tripleraig: (t, s, target) => { if (!target) return; for (let h = 0; h < 3; h++) tdbHydraBeam(t, h, target, s.mult, s.width); // la Hidra: els tres caps a la mateixa
     const [ex, ey] = tdbPos(target); tdbNumber(...tdbS(ex, ey - target.size - 30), "🔥 raig triple!", "#ff8a3a", true); }, // l'Anell de corrent: el pols gran (tdbRingPulse)

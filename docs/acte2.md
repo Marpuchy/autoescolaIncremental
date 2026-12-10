@@ -798,6 +798,13 @@ les Matrícules d'Honor. 4 per camp (comuna o rara, èpica, llegendària, mític
   ping (un anell que hi viatja, els arcs de la parabòlica s'obrin, `.pinging`); en arribar diu la latència (40-540 ms
   segons la distància) i, passada, cau del cel el raig de resposta (estallit `pong`, «pong!») amb ×(1 + 1,6 · distància
   / 800) (`tdbPingHit`, `tdbPingsTick`). DPS sol: 76.
+- **Git de la ciutat** (`gitciutat`, prg, mítica, buit; dany 40, 0,9 tirs/s, abast 300, 150, `role: "git"`): el graf de
+  commits (el corrent puja per les branques, `.trunk`; els commits s'encenen per torns); llança els commits d'un en un
+  (`.cm .k0-6`, tornen a créixer; `tdbGitShot`). Cada 6 tirs, l'especial `merge` (`tdbGitMerge`): la més avançada de
+  l'abast s'empassa la més pròxima a 170 (la B hi vola i s'hi fon; vida, maná i saber se sumen, `extraMana`/`extraSaber`),
+  «git merge: CONFLICT», i la fusionada duu `<<<<` i `>>>>` damunt (`.tdb-conflict`): va al 55 % de velocitat i perd un
+  6 % de la vida per segon (com a molt tres colps del Git per segon) fins que mor. Els caps no es fusionen. El bot no el
+  pot mesurar (el merge li desfà els ninots); colp a colp, uns 41 DPS més el conflicte.
 - Esbossos de les que falten: `tools/esbossos/esb1.js` (gratacel) i `esb2.js` (parc); es passen al joc una a una.
 
 Pendent: les altres criatures (una a una, amb els esbossos) i els mons 2-6.

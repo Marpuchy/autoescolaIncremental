@@ -95,6 +95,7 @@ function tdbFire0(t) {
   if (d.role === "fractal") { tdbFractalShot(t, targets[0]); return true; }
   if (d.role === "torre") { tdbTowerClockShot(t, targets[0]); return true; } // (el Rellotge de la torre: la marca de l'hora)
   if (d.role === "ping") { tdbProjectile(t, targets[0], t.stats.dmg, { part: "c" }); tdbRestart(t.svg, "pinging"); return true; } // (el Satèl·lit de ping)
+  if (d.role === "git") { tdbGitShot(t, targets[0]); return true; } // (el Git de la ciutat: un commit)
   if (d.role === "abac") { tdbAbacShot(t, targets[0]); return true; } // (l'Àbac: una boleta) // (l'Engranatge π: la dent de dalt, i gira 60°)
   if (d.role === "pulse") { tdbPulse(t); return true; }
   if (d.pulseEvery && t.shots % d.pulseEvery === 0) tdbPulse(t); // el Pi Mare: un anell del tronc, a més de la pinya
@@ -1312,5 +1313,29 @@ function tdbPingsTick() {
     if (q.e.hp <= 0) continue;
     const [sx, sy] = tdbS(...tdbPos(q.e)); tdbBurst("pong", sx, sy - q.e.size * 0.4, 40, TD_GLOW.prg);
     tdbDamage(q.e, q.dmg, q.t, true); tdbNumber(sx, sy - q.e.size - 34, "pong!", "#bfffd8", true);
+  }
+}
+// Git de la ciutat: llança els commits d'un en un (desapareixen del graf i tornen a créixer)
+function tdbGitShot(t, e) {
+  const k = (t.shots - 1) % 7, sel = `.cm.k${k}`;
+  tdbProjectile(t, e, t.stats.dmg, { from: tdbThrowFrom(t, "c", sel) });
+  const g = t.svg?.querySelector(sel);
+  if (g) { g.classList.remove("grow"); void g.getBoundingClientRect(); g.style.animationDuration = `${(6 / t.stats.rate).toFixed(2)}s`; g.classList.add("grow"); }
+}
+// el merge: la més avançada de l'abast s'empassa la més pròxima (a «radius»); la vida se suma i les dues queden en conflicte
+function tdbGitMerge(t, s) {
+  const [tx, ty] = tdbTPos(t), ok = e => e.hp > 0 && !e.def.boss && !e.convertT && !(e.forgetT > 0) && tdbVisible(e);
+  const A = tdb.enemies.filter(e => ok(e) && tdbDistTo(e, tx, ty) <= t.stats.range).sort((a, b) => b.dist - a.dist)[0]; if (!A) return;
+  const [ax, ay] = tdbPos(A), B = tdb.enemies.filter(e => e !== A && ok(e) && !e.conflict && tdbDistTo(e, ax, ay) <= s.radius).sort((a, b) => tdbDistTo(a, ax, ay) - tdbDistTo(b, ax, ay))[0];
+  if (!B) return;
+  const [bx, by] = tdbS(...tdbPos(B)), [sx, sy] = tdbS(ax, ay);
+  A.hp += B.hp; A.maxHp += B.maxHp; A.extraMana = (A.extraMana || 0) + B.def.mana + (B.extraMana || 0); A.extraSaber = (A.extraSaber || 0) + B.def.saber + (B.extraSaber || 0);
+  B.hp = 0; const bel = B.el; // la B vola cap a la A i s'hi fon
+  bel?.animate([{ transform: `translate(${bx}px, ${by}px)` }, { transform: `translate(${sx}px, ${sy}px) scale(0.3)`, opacity: 0.2 }], { duration: 420, easing: "ease-in" }).finished.then(() => bel.remove(), () => bel.remove());
+  A.conflict = { t, dps: s.dps * t.stats.ability, slow: s.slow };
+  tdbBurst("merge", sx, sy - A.size * 0.45, 46, TD_GLOW.prg); tdbNumber(sx, sy - A.size - 30, "git merge: CONFLICT", "#ff8a6a", true);
+  if (A.el && !A.el.querySelector(".tdb-conflict")) {
+    const g = el("g", { class: "tdb-conflict" }, A.el); const y = -A.size - 22;
+    g.innerHTML = `<text x="-30" y="${y}" text-anchor="end" fill="#ff8a6a">&lt;&lt;&lt;&lt;</text><text x="30" y="${y}" fill="#ffd23f">&gt;&gt;&gt;&gt;</text>`;
   }
 }

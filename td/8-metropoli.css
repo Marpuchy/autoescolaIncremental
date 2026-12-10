@@ -99,3 +99,18 @@
 .tdb-burst .bz-beam { animation: bz-beam 0.5s ease-in forwards; }
 @keyframes bz-beam { 0% { opacity: 0; transform: scaleX(0.2); } 25% { opacity: 1; transform: scaleX(1.2); } 100% { opacity: 0; transform: scaleX(0.4); } }
 @media (prefers-reduced-motion: reduce) { .tdc-satelit .orbit, .pj-satelit .tdb-proj-in > * { animation: none; } }
+/* Git de la ciutat: el corrent puja per les branques, els commits s'encenen per torns, les marques del conflicte tremolen;
+   les distraccions en conflicte duen <<<< i >>>> damunt i tremolen */
+.tdc-gitciutat .trunk { animation: git-flow 1.6s linear infinite; }
+@keyframes git-flow { to { stroke-dashoffset: -36; } }
+.tdc-gitciutat .cm { transform-box: fill-box; transform-origin: center; animation: git-cm 2.8s ease-in-out infinite; }
+.tdc-gitciutat .k1 { animation-delay: 0.4s; } .tdc-gitciutat .k2 { animation-delay: 0.8s; } .tdc-gitciutat .k3 { animation-delay: 1.2s; }
+.tdc-gitciutat .k4 { animation-delay: 0.6s; } .tdc-gitciutat .k5 { animation-delay: 1s; } .tdc-gitciutat .k6 { animation-delay: 1.4s; }
+@keyframes git-cm { 0%, 70%, 100% { filter: none; } 80% { filter: brightness(1.8) drop-shadow(0 0 3px #3fdc8a); } }
+.tdc-gitciutat .cm.grow { animation: frac-grow linear forwards; }
+.tdc-gitciutat .mk { animation: git-mk 0.9s steps(2) infinite; }
+@keyframes git-mk { 50% { transform: translateX(1.5px); } }
+.tdb-conflict text { font: 800 15px ui-monospace, monospace; paint-order: stroke; stroke: #0b0f18; stroke-width: 3px; animation: git-mk 0.5s steps(2) infinite; }
+.tdb-burst .bz-mg { animation: bz-mg 0.6s ease-out forwards; }
+@keyframes bz-mg { from { opacity: 1; stroke-dasharray: 0 200; } to { opacity: 0; stroke-dasharray: 200 0; } }
+@media (prefers-reduced-motion: reduce) { .tdc-gitciutat .trunk, .tdc-gitciutat .cm, .tdc-gitciutat .mk, .tdb-conflict text { animation: none; } }

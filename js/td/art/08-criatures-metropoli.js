@@ -98,4 +98,14 @@ Object.assign(TD_ART, {
         ${glyphText(60, 90, 9, "ping", C)}</g></g></g>${sparks(C)}`,
       proj: `<circle r="10" fill="none" stroke="${C}" stroke-width="2.4" opacity="0.7"/><circle r="5" fill="none" stroke="#fff" stroke-width="1.6"/><circle r="2" fill="#fff"/>`, throw: { c: [60, 26] },
     }; })(),
+  // Git de la ciutat (prg, mítica): el graf de commits, la branca principal (.trunk, el corrent hi puja) i una branca que s'hi
+  // ajunta; els commits (.cm .k0–.k6) s'encenen per torns i són el que llança; al costat, les marques del conflicte
+  gitciutat: (() => { const C = TD_GLOW.prg, D = "#0c1f14", nodes = [[40, 96], [40, 72], [40, 50], [40, 26], [70, 64], [70, 48], [86, 44]];
+    const node = ([x, y], k) => `<g class="cm k${k}"><circle cx="${x}" cy="${y}" r="5.6" fill="${D}"/>${tube(`M${x + 5.6} ${y} A5.6 5.6 0 1 1 ${x + 5.59} ${y - 0.4}`, C, 2.4)}<circle cx="${x}" cy="${y}" r="2" fill="#fff"/></g>`;
+    return {
+      svg: `${runeBase(C)}<g class="b">${tube("M40 100 V22 M40 84 Q40 70 70 64 V40 Q70 30 40 26", C, 3.4)}<path class="trunk" d="M40 100 V22 M40 84 Q40 70 70 64 V40 Q70 30 40 26" stroke="#fff" stroke-width="1.4" fill="none" stroke-dasharray="4 14" opacity="0.8"/>
+        ${tube("M70 64 Q86 58 86 44", C, 2.4, 'opacity="0.8"')}${nodes.map(node).join("")}
+        <g class="mk">${glyphText(86, 84, 9, "&lt;&lt;&lt;&lt;", "#ff8a6a")}${glyphText(86, 98, 9, "&gt;&gt;&gt;&gt;", "#ffd23f")}</g></g>${sparks(C)}`,
+      proj: `<circle r="9" fill="${C}" opacity="0.25"/><circle r="5.6" fill="${D}" stroke="${C}" stroke-width="2.4"/><circle r="2" fill="#fff"/>`, throw: { c: [40, 26] },
+    }; })(),
 });
