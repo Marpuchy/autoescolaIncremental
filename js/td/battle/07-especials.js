@@ -431,10 +431,18 @@ function tdbEscalaSpot([tx, ty], len) {
   for (let d = a; d < b; d += 10) pts.push(tdbS(...best.P.at(d))); pts.push(tdbS(...best.P.at(b)));
   return { ...best, a, b, pl: pts.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(" ") };
 }
+// (10/12) com el Contrafoc: un tram a cada creuament del camí dins de l'abast, en totes les direccions (tdbFireSpots);
+// si no n'hi ha cap, el del punt del camí més pròxim
+function tdbEscalaSpots(slot, range, len) {
+  const spots = tdbFireSpots(slot, range).map(f => tdbEscalaSpot([f.x, f.y], len)).filter(Boolean);
+  return spots.length ? spots : [tdbEscalaSpot(tdb.world.slots[slot], len)].filter(Boolean);
+}
 function tdbEscala(t, s) {
-  const best = tdbEscalaSpot(tdbTPos(t), s.len); if (!best) return;
-  const { a, b, pl } = best;
   (tdb.escales ||= []).filter(E => E.t === t).forEach(tdbEscalaOff);
+  for (const best of tdbEscalaSpots(t.slot, t.stats.range, s.len)) tdbEscalaOne(t, s, best);
+}
+function tdbEscalaOne(t, s, best) {
+  const { a, b, pl } = best;
   const g = el("g", { class: "tdb-escala" }, $("tdb-lines"));
   g.innerHTML = `<polyline points="${pl}" fill="none" stroke="#5ad8ff" stroke-width="84" opacity="0.18" stroke-linejoin="round"/><polyline points="${pl}" fill="none" stroke="#0a1a24" stroke-width="66" stroke-linejoin="round"/>
     <polyline class="esc-run" points="${pl}" fill="none" stroke="#2c4a5a" stroke-width="60" stroke-dasharray="6 14" stroke-linejoin="round"/><polyline class="esc-run" points="${pl}" fill="none" stroke="#ffd23f" stroke-width="3" stroke-dasharray="10 20" opacity="0.8"/>

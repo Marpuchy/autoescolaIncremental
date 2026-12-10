@@ -807,8 +807,9 @@ les Matrícules d'Honor. 4 per camp (comuna o rara, èpica, llegendària, mític
   hi ha conflicte («git merge: CONFLICT», `<<<<` i `>>>>` damunt un moment): a l'altra se li lleva tota la vida que li
   quedava a la menuda (directament, sense escuts). Un cap no mor mai per un merge. Colp a colp, uns 41 DPS.
 - **Escala mecànica** (`escala`, maq, èpica, físic; dany 32, 0,9 tirs/s, abast 270, 80): de perfil, els graons corren cap
-  avall (`.st`) i el passamà es mou; llança el graó de dalt (`.al`). Cada 5 tirs, l'especial `escala` (`tdbEscala`): posa un
-  tram de 170 al camí (el punt més pròxim a ella) que va en contra 4 s (`tdb.escales`, capa `tdb-lines`, «⇣ en contra»): les
+  avall (`.st`) i el passamà es mou; llança el graó de dalt (`.al`). Cada 5 tirs, l'especial `escala` (`tdbEscala`): posa
+  trams de 170, un a cada creuament del camí dins de l'abast en totes les direccions (com el Contrafoc, `tdbEscalaSpots` amb
+  `tdbFireSpots`; si no n'hi ha cap, al punt més pròxim), que van en contra 4 s (`tdb.escales`, capa `tdb-lines`, «⇣ en contra»): les
   distraccions que hi són van cap enrere a ×0,3 (es queden encallades a l'entrada); els caps només van a ×0,45
   (`tdbEscalaK` a `tdbSpeedMult`). En triar el buit es veu on posarà el tram (`tdbEscalaSpot`, a `tdbPreview`). DPS sol: 33
   més el tram.
