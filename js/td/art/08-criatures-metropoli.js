@@ -108,4 +108,14 @@ Object.assign(TD_ART, {
         <g class="mk">${glyphText(86, 84, 9, "&lt;&lt;&lt;&lt;", "#ff8a6a")}${glyphText(86, 98, 9, "&gt;&gt;&gt;&gt;", "#ffd23f")}</g></g>${sparks(C)}`,
       proj: `<circle r="9" fill="${C}" opacity="0.25"/><circle r="5.6" fill="${D}" stroke="${C}" stroke-width="2.4"/><circle r="2" fill="#fff"/>`, throw: { c: [40, 26] },
     }; })(),
+  // Escala mecànica (maq, èpica): de perfil, el bastidor en diagonal amb els graons (.st, corren cap avall: va en contra),
+  // la barana amb el passamà i el graó de dalt (.al, el que llança)
+  escala: (() => { const C = TD_GLOW.maq, D = "#0a1a24", step = `<path d="M-7 -3 H7 V4 H-7 Z" fill="${D}"/>${tube("M-7 -3 H7 V4 M-7 -3 V4", C, 2.2)}`;
+    return {
+      svg: `${runeBase(C)}<g class="b" transform="translate(4 0)"><path d="M16 100 H34 L84 42 H102 V56 H90 L40 106 H16 Z" fill="${D}"/>${tube("M16 100 H34 L84 42 H102 V56 H90 L40 106 H16 Z", C, 3)}
+        <g><g class="st">${tube([0, 1, 2, 3, 4, 5].map(i => `M${(38 + i * 8).toFixed(1)} ${(92 - i * 9.4).toFixed(1)} h8 v-9.4`).join(" "), C, 2)}</g></g>
+        ${tube("M18 86 Q20 78 30 78 L80 22 Q86 16 96 18", C, 3)}<path class="hand" d="M18 86 Q20 78 30 78 L80 22 Q86 16 96 18" stroke="#fff" stroke-width="1.4" fill="none" stroke-dasharray="3 9"/>
+        ${tube("M30 78 V96 M80 22 V44", C, 1.4, 'opacity="0.7"')}<g class="al"><g transform="translate(94 49)">${step}</g></g></g>${sparks(C)}`,
+      proj: step, throw: { l: [98, 49] },
+    }; })(),
 });

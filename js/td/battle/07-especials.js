@@ -47,6 +47,7 @@ const TD_SPECIAL_FX = {
   erupcio: t => tdbGeoErupt(t),
   gir: (t, s) => tdbGearBurst(t, s),
   rebobina: (t, s) => tdbRewind(t, s),
+  escala: (t, s) => tdbEscala(t, s), // l'Escala mecànica: un tram del camí que va en contra
   merge: (t, s) => tdbGitMerge(t, s), // el Git de la ciutat: el merge en conflicte // el Rellotge de la torre: la volta sencera // l'Engranatge π: la volta sencera, totes les dents alhora
   psique: (t, s, target) => tdbPsychic(t, s, target), // el Narval blanc: la boira gegant // la Central geotèrmica: la seua fumarola entra en erupció
   tripleraig: (t, s, target) => { if (!target) return; for (let h = 0; h < 3; h++) tdbHydraBeam(t, h, target, s.mult, s.width); // la Hidra: els tres caps a la mateixa
@@ -418,3 +419,25 @@ function tdbParts(t, dt) {
 }
 const tdbPartReady = (t, part) => { const P = t.parts?.[part]; return !P || (!P.out && P.ready <= 0); };
 
+
+// Escala mecànica: posa un tram d'escala mecànica al camí (el punt del camí més pròxim a ella) que va en contra «dur»
+// segons: les distraccions que hi són van cap enrere (×−back); els caps, només alentides (×boss). tdbSpeedMult ho aplica
+function tdbEscala(t, s) {
+  const [tx, ty] = tdbTPos(t); let best = null;
+  for (const P of tdb.paths) for (let d = 60; d < P.total - 60; d += 10) { const [x, y] = P.at(d), q = Math.hypot(x - tx, y - ty); if (!best || q < best.q) best = { P, d, q }; }
+  if (!best) return;
+  const a = Math.max(0, best.d - s.len / 2), b = Math.min(best.P.total - 40, best.d + s.len / 2);
+  (tdb.escales ||= []).filter(E => E.t === t).forEach(tdbEscalaOff);
+  const pts = []; for (let d = a; d < b; d += 10) pts.push(tdbS(...best.P.at(d))); pts.push(tdbS(...best.P.at(b)));
+  const pl = pts.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(" "), g = el("g", { class: "tdb-escala" }, $("tdb-lines"));
+  g.innerHTML = `<polyline points="${pl}" fill="none" stroke="#5ad8ff" stroke-width="84" opacity="0.18" stroke-linejoin="round"/><polyline points="${pl}" fill="none" stroke="#0a1a24" stroke-width="66" stroke-linejoin="round"/>
+    <polyline class="esc-run" points="${pl}" fill="none" stroke="#2c4a5a" stroke-width="60" stroke-dasharray="6 14" stroke-linejoin="round"/><polyline class="esc-run" points="${pl}" fill="none" stroke="#ffd23f" stroke-width="3" stroke-dasharray="10 20" opacity="0.8"/>
+    <polyline points="${pl}" fill="none" stroke="#5ad8ff" stroke-width="2.4" stroke-dasharray="3 6" transform="translate(0 -36)" opacity="0.8"/><polyline points="${pl}" fill="none" stroke="#5ad8ff" stroke-width="2.4" stroke-dasharray="3 6" transform="translate(0 36)" opacity="0.8"/>`;
+  tdb.escales.push({ t, P: best.P, a, b, until: tdb.time + s.dur, back: s.back, boss: s.boss, el: g });
+  const [mx, my] = tdbS(...best.P.at(best.d)); tdbNumber(mx, my - 50, "⇣ en contra", "#5ad8ff", true);
+}
+function tdbEscalaOff(E) { E.el?.classList.add("gone"); setTimeout(() => E.el?.remove(), 350); tdb.escales = tdb.escales.filter(o => o !== E); }
+function tdbEscalaK(e) {
+  for (const E of tdb.escales) if (tdbP(e) === E.P && e.dist >= E.a && e.dist <= E.b) return e.def.boss ? E.boss : -E.back;
+  return 1;
+}

@@ -95,6 +95,7 @@ function tdbUpdate(dt) {
   if (tdb.chains?.length) tdbChains(dt);
   if (tdb.waves?.length) tdbWaves(dt);
   if (tdb.zones?.length) tdbZones(dt);
+  if (tdb.escales?.length) for (const E of [...tdb.escales]) if (tdb.time > E.until || !tdb.towers[E.t.slot]) tdbEscalaOff(E); // (els trams de l'Escala mecànica s'acaben)
   if (tdb.bps?.length) tdbBreakpointsTick();
   if (tdb.pings?.length) tdbPingsTick(); // (les respostes del Satèl·lit de ping) // (els breakpoints del Dron depurador)
   if (tdb.fronts?.length) tdbFronts(dt);
@@ -307,6 +308,7 @@ function tdbSpeedMult(e) {
   const d = e.forgetT > 0 ? tdbForgetDef(e) : e.def;
   let k = 1;
   if (d.shield && e.shield <= 0) k *= d.shield.rush;
+  if (tdb.escales?.length) k *= tdbEscalaK(e); // (l'Escala mecànica: el tram en contra)
   if (d.deadline) k *= 1 + d.deadline.max * (1 - Math.max(0, e.hp) / e.maxHp);
   const cur = d.noCurrent ? 0 : tdbCurrentAt(e); // (l'Àncora perduda: les corrents no li fan res)
   if (cur) k *= d.drift ? Math.max(0.25, 1 + (cur - 1) * d.drift.mult) : cur; // la bossa de plàstic, el doble

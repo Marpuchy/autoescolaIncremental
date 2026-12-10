@@ -542,6 +542,9 @@ const TD_DEFENDERS = {
   gitciutat:   { mode: "mti", subj: "prg", rar: "mitic", name: "Git de la ciutat", dmg: 40, rate: 0.9, range: 300, cost: 150, role: "git",
                  special: { every: 6, type: "merge", radius: 170 },
                  desc: "El graf de commits de tota la ciutat. Llança els commits (els nodes del graf) d'un en un. Cada 6 tirs fa un merge de dues distraccions properes: si són iguals, es fusionen i la més avançada desapareix; si són diferents, mor la que té menys vida, però hi ha conflicte i a l'altra li lleva tota la vida que li quedava a la menuda. Un cap no desapareix mai per un merge." },
+  escala:      { mode: "mti", subj: "maq", rar: "epic", name: "Escala mecànica", dmg: 32, rate: 0.9, range: 270, cost: 80, role: "single",
+                 special: { every: 5, type: "escala", len: 170, dur: 4, back: 0.3, boss: 0.45 },
+                 desc: "Una escala mecànica de neó. Llança els graons d'un en un. Cada 5 tirs posa un tram d'escala mecànica al camí, el més pròxim a ella, que va en contra durant 4 s: les distraccions que hi pugen van cap enrere (els caps només s'alenteixen)." },
   bracrobot:   { mode: "mti", subj: "prg", rar: "comu", name: "Braç robòtic bucle", dmg: 12, rate: 1.5, range: 230, cost: 30, role: "single", regrow: 0.6, cable: true,
                  desc: "Un braç robòtic de cadena de muntatge, amb «for» al panell de la base. Llança la pinza, lligada al canell per un cable, contra la distracció; el cable es recull i li'n torna a créixer una altra." },
 };
@@ -793,7 +796,7 @@ const TD_DEFENDER_ELEMENT = {
   vm: "buit", aguila: "fisic", sumatori: "buit", brigada: "foc",
   veritat: "electric", grans: "buit", quantif: "arca", montecarlo: "arca",
   gla: "fisic", micorriza: "natura", ecoducte: "fisic", microreserva: "natura",
-  hipocamp: "buit", coralgit: "arca", tremolosa: "electric", estrellagraf: "aigua", engranatge: "fisic", abac: "arca", fractal: "buit", rellotgetorre: "arca", bracrobot: "fisic", drondebug: "electric", satelit: "electric", gitciutat: "buit", transformador: "electric",
+  hipocamp: "buit", coralgit: "arca", tremolosa: "electric", estrellagraf: "aigua", engranatge: "fisic", abac: "arca", fractal: "buit", rellotgetorre: "arca", bracrobot: "fisic", drondebug: "electric", satelit: "electric", gitciutat: "buit", transformador: "electric", escala: "fisic",
   escullera: "fisic", talakelp: "natura", barrera: "natura",
   secchi: "llum", ctd: "electric", rov: "llum",
   biorock: "electric", corredor: "natura", santuari: "aigua",
