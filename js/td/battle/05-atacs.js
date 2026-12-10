@@ -1322,20 +1322,33 @@ function tdbGitShot(t, e) {
   const g = t.svg?.querySelector(sel);
   if (g) { g.classList.remove("grow"); void g.getBoundingClientRect(); g.style.animationDuration = `${(6 / t.stats.rate).toFixed(2)}s`; g.classList.add("grow"); }
 }
-// el merge: la més avançada de l'abast s'empassa la més pròxima (a «radius»); la vida se suma i les dues queden en conflicte
+// una línia de branca de git entre dos punts (es dibuixa i s'esvaïx)
+function tdbLink(x1, y1, x2, y2, color) {
+  const g = el("path", { class: "tdb-link", d: `M${x1.toFixed(1)} ${y1.toFixed(1)} Q${((x1 + x2) / 2).toFixed(1)} ${(Math.min(y1, y2) - 60).toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}`, stroke: color, fill: "none", pathLength: "1" }, $("tdb-proj"));
+  setTimeout(() => g.remove(), 700);
+}
+// el merge apunta a dues distraccions (la més avançada de l'abast i la més pròxima a ella, a «radius»):
+// · si són iguals (el mateix tipus), es fusionen: la més avançada desapareix (mor)
+// · si són diferents, mor la que té menys vida, però hi ha conflicte: a la que en té més li lleva tota la vida que li quedava a la menuda
 function tdbGitMerge(t, s) {
-  const [tx, ty] = tdbTPos(t), ok = e => e.hp > 0 && !e.def.boss && !e.convertT && !(e.forgetT > 0) && tdbVisible(e);
+  const [tx, ty] = tdbTPos(t), ok = e => e.hp > 0 && !e.convertT && !(e.forgetT > 0) && tdbVisible(e);
   const A = tdb.enemies.filter(e => ok(e) && tdbDistTo(e, tx, ty) <= t.stats.range).sort((a, b) => b.dist - a.dist)[0]; if (!A) return;
-  const [ax, ay] = tdbPos(A), B = tdb.enemies.filter(e => e !== A && ok(e) && !e.conflict && tdbDistTo(e, ax, ay) <= s.radius).sort((a, b) => tdbDistTo(a, ax, ay) - tdbDistTo(b, ax, ay))[0];
+  const [ax, ay] = tdbPos(A), B = tdb.enemies.filter(e => e !== A && ok(e) && tdbDistTo(e, ax, ay) <= s.radius).sort((a, b) => tdbDistTo(a, ax, ay) - tdbDistTo(b, ax, ay))[0];
   if (!B) return;
-  const [bx, by] = tdbS(...tdbPos(B)), [sx, sy] = tdbS(ax, ay);
-  A.hp += B.hp; A.maxHp += B.maxHp; A.extraMana = (A.extraMana || 0) + B.def.mana + (B.extraMana || 0); A.extraSaber = (A.extraSaber || 0) + B.def.saber + (B.extraSaber || 0);
-  B.hp = 0; const bel = B.el; // la B vola cap a la A i s'hi fon
-  bel?.animate([{ transform: `translate(${bx}px, ${by}px)` }, { transform: `translate(${sx}px, ${sy}px) scale(0.3)`, opacity: 0.2 }], { duration: 420, easing: "ease-in" }).finished.then(() => bel.remove(), () => bel.remove());
-  A.conflict = { t, dps: s.dps * t.stats.ability, slow: s.slow };
-  tdbBurst("merge", sx, sy - A.size * 0.45, 46, TD_GLOW.prg); tdbNumber(sx, sy - A.size - 30, "git merge: CONFLICT", "#ff8a6a", true);
-  if (A.el && !A.el.querySelector(".tdb-conflict")) {
-    const g = el("g", { class: "tdb-conflict" }, A.el); const y = -A.size - 22;
+  const same = A.type === B.type, dies = same ? A : (A.hp <= B.hp ? A : B), keeps = dies === A ? B : A;
+  if (dies.def.boss) return; // (un cap no desapareix per un merge)
+  const [dx, dy] = tdbS(...tdbPos(dies)), [kx, ky] = tdbS(...tdbPos(keeps));
+  tdbLink(dx, dy - dies.size * 0.45, kx, ky - keeps.size * 0.45, TD_GLOW.prg); // les dues branques que s'ajunten
+  const lost = dies.hp;
+  tdbKill(dies, t);
+  if (same) { tdbBurst("merge", kx, ky - keeps.size * 0.45, 46, TD_GLOW.prg); tdbNumber(kx, ky - keeps.size - 30, "git merge ✓", "#3fdc8a", true); return; }
+  tdbBurst("merge", kx, ky - keeps.size * 0.45, 54, "#ff8a6a"); tdbNumber(kx, ky - keeps.size - 30, "git merge: CONFLICT", "#ff8a6a", true);
+  keeps.hp -= lost; tdbNumber(kx, ky - keeps.size - 8, `−${Math.round(lost)}`, "#ff8a6a", true); // (tota la vida que li quedava a la menuda, sense escuts ni esquives)
+  if (keeps.hp <= 0) tdbKill(keeps, t);
+  if (keeps.el && keeps.hp > 0) {
+    keeps.el.querySelector(".tdb-conflict")?.remove();
+    const g = el("g", { class: "tdb-conflict" }, keeps.el), y = -keeps.size - 22;
     g.innerHTML = `<text x="-30" y="${y}" text-anchor="end" fill="#ff8a6a">&lt;&lt;&lt;&lt;</text><text x="30" y="${y}" fill="#ffd23f">&gt;&gt;&gt;&gt;</text>`;
+    setTimeout(() => g.remove(), 1800);
   }
 }

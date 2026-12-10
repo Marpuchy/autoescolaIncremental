@@ -134,7 +134,6 @@ function tdbUpdate(dt) {
     if (e.stunT > 0) continue;
     if (e.revT > 0) e.revT -= dt; // A⁻¹: camina cap enrere
     e.dist += (e.revT > 0 ? -0.8 : 1) * e.def.speed * tdbSpeedMult(e) * e.slowMult * (e.skyT > 0 ? 1 - e.skySlow : 1) * (tdb.rushT > 0 ? 1.35 : 1) * (1 - tdArtBonus("slowAll")) * dt;
-    if (e.conflict && !(e.forgetT > 0)) tdbDamage(e, Math.min(e.maxHp * e.conflict.dps, e.conflict.t.stats.dmg * 3) * dt, e.conflict.t, true); // (com a molt, 3 colps per segon) // (el conflicte del merge: mal continu)
     if (tdb.rewind && tdb.time - (e.histT ?? -9) >= 0.5) { e.histT = tdb.time; (e.hist ||= []).push([tdb.time, e.dist]); if (e.hist.length > 30) e.hist.shift(); } // (el Rellotge de la torre: on era cada mig segon)
     if (e.dist >= tdbP(e).total) {
       e.hp = 0;
@@ -308,7 +307,6 @@ function tdbSpeedMult(e) {
   const d = e.forgetT > 0 ? tdbForgetDef(e) : e.def;
   let k = 1;
   if (d.shield && e.shield <= 0) k *= d.shield.rush;
-  if (e.conflict) k *= e.conflict.slow; // (el Git de la ciutat: les marques del conflicte l'alenteixen)
   if (d.deadline) k *= 1 + d.deadline.max * (1 - Math.max(0, e.hp) / e.maxHp);
   const cur = d.noCurrent ? 0 : tdbCurrentAt(e); // (l'Àncora perduda: les corrents no li fan res)
   if (cur) k *= d.drift ? Math.max(0.25, 1 + (cur - 1) * d.drift.mult) : cur; // la bossa de plàstic, el doble

@@ -540,8 +540,8 @@ const TD_DEFENDERS = {
                  ping: { k: 1.6, lat: 500, ref: 800 },
                  desc: "Un satèl·lit amb plaques solars i una parabòlica que orbita per damunt de tot el mapa i arriba a qualsevol distracció. Fa ping a una distracció (un senyal que hi viatja) i espera la resposta: com més lluny està, més tarda (la latència, en ms) i més fort és el colp de resposta, un raig que cau del cel (fins a ×2,6 a 800 o més)." },
   gitciutat:   { mode: "mti", subj: "prg", rar: "mitic", name: "Git de la ciutat", dmg: 40, rate: 0.9, range: 300, cost: 150, role: "git",
-                 special: { every: 6, type: "merge", radius: 170, dps: 0.06, slow: 0.55 },
-                 desc: "El graf de commits de tota la ciutat. Llança els commits (els nodes del graf) d'un en un. Cada 6 tirs fa un merge: ajunta dues distraccions properes en una (la vida se suma), però queden en conflicte: les marques <<<< i >>>> les alenteixen i el conflicte els fa mal continu (un 6 % de la vida per segon, com a molt tres colps del Git) fins que es resol (mor). Els caps no es deixen ajuntar." },
+                 special: { every: 6, type: "merge", radius: 170 },
+                 desc: "El graf de commits de tota la ciutat. Llança els commits (els nodes del graf) d'un en un. Cada 6 tirs fa un merge de dues distraccions properes: si són iguals, es fusionen i la més avançada desapareix; si són diferents, mor la que té menys vida, però hi ha conflicte i a l'altra li lleva tota la vida que li quedava a la menuda. Un cap no desapareix mai per un merge." },
   bracrobot:   { mode: "mti", subj: "prg", rar: "comu", name: "Braç robòtic bucle", dmg: 12, rate: 1.5, range: 230, cost: 30, role: "single", regrow: 0.6, cable: true,
                  desc: "Un braç robòtic de cadena de muntatge, amb «for» al panell de la base. Llança la pinza, lligada al canell per un cable, contra la distracció; el cable es recull i li'n torna a créixer una altra." },
 };

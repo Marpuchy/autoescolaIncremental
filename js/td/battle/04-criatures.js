@@ -515,7 +515,6 @@ function tdbKill(e, byTower) {
   tdb.kills++;
   // als mons de 100 onades les distraccions no donen maná (es guanya en passar l'onada); el de les criatures, sí
   tdb.mana += (tdb.idle ? 0 : e.def.mana) + (byTower ? TD_DEFENDERS[byTower.id].manaOnKill || 0 : 0);
-  if (e.extraMana && !tdb.idle) tdb.mana += e.extraMana; if (e.extraSaber) tdb.saber += e.extraSaber * TD_DIFFICULTY.saber; // (les que s'hi van ajuntar en un merge)
   tdb.saber += e.def.saber * TD_DIFFICULTY.saber * (1 + 0.1 * td.upgrades.saber + tdArtBonus("saber")) * (tdb.idle && tdb.wave > TD_IDLE.extAt ? TD_IDLE.lateSaber : 1);
   if (e.def.splitInto && !(e.forgetT > 0)) for (const off of [-18, 18]) tdbSpawn(e.def.splitInto, Math.max(0, e.dist + off), false, tdbP(e));
   if (e.def.burst && !(e.forgetT > 0)) { const B = e.def.burst, [x, y] = tdbPos(e), [sx, sy] = tdbS(x, y); // la Bateria inflada: rebenta i empeny les del voltant

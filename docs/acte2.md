@@ -800,11 +800,11 @@ les Matrícules d'Honor. 4 per camp (comuna o rara, èpica, llegendària, mític
   / 800) (`tdbPingHit`, `tdbPingsTick`). DPS sol: 76.
 - **Git de la ciutat** (`gitciutat`, prg, mítica, buit; dany 40, 0,9 tirs/s, abast 300, 150, `role: "git"`): el graf de
   commits (el corrent puja per les branques, `.trunk`; els commits s'encenen per torns); llança els commits d'un en un
-  (`.cm .k0-6`, tornen a créixer; `tdbGitShot`). Cada 6 tirs, l'especial `merge` (`tdbGitMerge`): la més avançada de
-  l'abast s'empassa la més pròxima a 170 (la B hi vola i s'hi fon; vida, maná i saber se sumen, `extraMana`/`extraSaber`),
-  «git merge: CONFLICT», i la fusionada duu `<<<<` i `>>>>` damunt (`.tdb-conflict`): va al 55 % de velocitat i perd un
-  6 % de la vida per segon (com a molt tres colps del Git per segon) fins que mor. Els caps no es fusionen. El bot no el
-  pot mesurar (el merge li desfà els ninots); colp a colp, uns 41 DPS més el conflicte.
+  (`.cm .k0-6`, tornen a créixer; `tdbGitShot`). Cada 6 tirs, l'especial `merge` (`tdbGitMerge`, regla de l'usuari, 10/12):
+  apunta a dues distraccions (la més avançada de l'abast i la més pròxima a ella, a 170), unides per una branca (`tdbLink`).
+  Si són del mateix tipus, es fusionen i la més avançada mor («git merge ✓»). Si són diferents, mor la que té menys vida i
+  hi ha conflicte («git merge: CONFLICT», `<<<<` i `>>>>` damunt un moment): a l'altra se li lleva tota la vida que li
+  quedava a la menuda (directament, sense escuts). Un cap no mor mai per un merge. Colp a colp, uns 41 DPS.
 - Esbossos de les que falten: `tools/esbossos/esb1.js` (gratacel) i `esb2.js` (parc); es passen al joc una a una.
 
 Pendent: les altres criatures (una a una, amb els esbossos) i els mons 2-6.

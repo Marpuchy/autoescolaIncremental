@@ -114,3 +114,5 @@
 .tdb-burst .bz-mg { animation: bz-mg 0.6s ease-out forwards; }
 @keyframes bz-mg { from { opacity: 1; stroke-dasharray: 0 200; } to { opacity: 0; stroke-dasharray: 200 0; } }
 @media (prefers-reduced-motion: reduce) { .tdc-gitciutat .trunk, .tdc-gitciutat .cm, .tdc-gitciutat .mk, .tdb-conflict text { animation: none; } }
+.tdb-link { stroke-width: 4; stroke-linecap: round; stroke-dasharray: 1 1; filter: drop-shadow(0 0 4px currentColor); animation: tdb-link 0.7s ease-out forwards; }
+@keyframes tdb-link { 0% { stroke-dashoffset: 1; opacity: 1; } 50% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
