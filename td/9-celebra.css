@@ -1,0 +1,32 @@
+/* ===== ESTUDI: combat · les celebracions (càmera lenta dels caps, la peça nova i el premi del món, com al PvZ2) ===== */
+/* càmera lenta: el mapa es destenyix i s'apropa un poquet */
+.tdb-map.slowmo #tdb-svg { animation: tdb-slowmo 1.5s ease-out; }
+@keyframes tdb-slowmo { 0% { filter: saturate(0.3) contrast(1.15); transform: scale(1.03); } 100% { filter: none; transform: none; } }
+/* la peça nova que ix del cap: una carta amb raigs que gira i vola a l'estudiant */
+.tdb-loot { position: absolute; z-index: 30; pointer-events: none; display: grid; justify-items: center; gap: 4px; transform: translate(-50%, -50%); }
+.tdb-loot-rays, .tdb-prize-rays { position: absolute; inset: -60px; border-radius: 50%; background: repeating-conic-gradient(rgba(255, 230, 140, 0.55) 0 10deg, transparent 10deg 30deg);
+  mask: radial-gradient(circle, #000 20%, transparent 70%); -webkit-mask: radial-gradient(circle, #000 20%, transparent 70%); animation: tdb-rays 4s linear infinite; }
+@keyframes tdb-rays { to { transform: rotate(360deg); } }
+.tdb-loot-icon { position: relative; font-size: 54px; line-height: 1; filter: drop-shadow(0 0 12px #ffe27a); }
+.tdb-loot-name { position: relative; font: 600 13px/1.25 system-ui, sans-serif; text-align: center; color: #fff6d0; background: rgba(20, 16, 40, 0.85);
+  border: 2px solid #ffd27a; border-radius: 10px; padding: 4px 10px; white-space: nowrap; }
+.tdb-loot-name b { font-size: 15px; }
+/* el premi del món: cau de l'última distracció, bota i brilla fins que el toques */
+.tdb-prize { position: absolute; z-index: 31; width: 76px; height: 76px; border: 0; padding: 0; background: none; cursor: pointer; transform: translate(-50%, -50%);
+  animation: tdb-prize-drop 0.9s cubic-bezier(.3, 1.6, .5, 1) both, tdb-prize-bob 1.2s 0.9s ease-in-out infinite; }
+.tdb-prize-icon { position: relative; display: block; font-size: 56px; line-height: 76px; filter: drop-shadow(0 0 14px #ffe27a) drop-shadow(0 4px 0 rgba(0, 0, 0, 0.4)); }
+.tdb-prize::after { content: ""; position: absolute; inset: 4px; border-radius: 50%; box-shadow: 0 0 0 3px #ffe27a; animation: tdb-prize-ring 1.2s ease-out infinite; }
+.tdb-prize.taken { animation: none; cursor: default; } .tdb-prize.taken::after { display: none; }
+@keyframes tdb-prize-drop { 0% { transform: translate(-50%, -160%) scale(0.3); opacity: 0; } 60% { transform: translate(-50%, -50%) scale(1.15); opacity: 1; } 100% { transform: translate(-50%, -50%) scale(1); } }
+@keyframes tdb-prize-bob { 50% { transform: translate(-50%, -62%); } }
+@keyframes tdb-prize-ring { from { transform: scale(0.8); opacity: 1; } to { transform: scale(1.6); opacity: 0; } }
+/* la pantalla es torna blanca i torna */
+.tdb-whiteout { position: absolute; inset: 0; z-index: 29; background: #fffdf0; opacity: 0; pointer-events: none; animation: tdb-white 1.6s 0.4s ease-in forwards; transition: opacity 0.6s; }
+.tdb-whiteout.out { animation: none; opacity: 0; }
+@keyframes tdb-white { to { opacity: 1; } }
+/* el premi, al final del combat */
+.tdb-end-prize { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 0 0 10px; padding: 10px; border-radius: 12px;
+  background: radial-gradient(circle, rgba(255, 226, 122, 0.25), transparent 70%); font-weight: 700; color: #fff6d0; }
+.tdb-end-prize-icon { font-size: 44px; filter: drop-shadow(0 0 10px #ffe27a); animation: tdb-prize-bob2 1.4s ease-in-out infinite; }
+@keyframes tdb-prize-bob2 { 50% { transform: translateY(-5px) rotate(-4deg); } }
+@media (prefers-reduced-motion: reduce) { .tdb-map.slowmo #tdb-svg, .tdb-loot-rays, .tdb-prize-rays, .tdb-prize, .tdb-prize::after, .tdb-end-prize-icon { animation: none; } }

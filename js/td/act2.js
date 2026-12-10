@@ -11,7 +11,8 @@ const tdA2Open = () => (TD_ACT2_LIVE || (typeof cloudProd === "function" && !clo
 const TD_METRO_LIVE = false;
 const tdA2Test = () => typeof cloudProd === "function" && !cloudProd();
 const tdA2Unlocked = pl => pl === "terra" || (pl === "abisme" ? tdA2Open()
-  : pl === "metropoli" ? (TD_METRO_LIVE || tdA2Test()) && tdA2Open() && tdPlanetDone(TD_A2_PLANETS.abisme.rooms[tdA2Room()]) : false);
+  : pl === "metropoli" ? (TD_METRO_LIVE || tdA2Test()) && tdA2Open() && tdPlanetDone(TD_A2_PLANETS.abisme.rooms[tdA2Room()])
+    && (typeof tdAbyssHeart !== "function" || tdAbyssHeart()) : false); // (10/12) la Metròpoli, quan TOTS DOS heu passat el món 6 de l'Abisme
 // ja hi has arribat (a l'Abisme, td.a2.arrived; als següents, td.a2.reached[planeta])
 const tdA2Arrived = (pl, room = tdA2Room()) => pl === "terra" || (pl === "abisme" ? !!td.a2?.arrived?.[room] : !!td.a2?.reached?.[pl]?.[room]);
 
@@ -136,7 +137,8 @@ function tdPlanetSvg(look, r) {
 let tdSpaceSel = "abisme", tdSpacePick = null, tdSpaceRaf = 0;
 // com es veu un planeta al mapa: la Metròpoli, desconeguda fins que s'hi pot anar (a la web publicada, fins que estiga oberta)
 const tdPlanetView = p => p.id === "metropoli" && !(TD_METRO_LIVE || tdA2Test()) ? { ...p, name: "???", look: "unknown", lore: p.hint } : p;
-const tdPlanetsShown = () => TD_PLANETS.filter(p => !p.hidden).map(tdPlanetView);
+// (10/12, ho demana l'usuari) al mapa només hi ha els planetes ja desbloquejats: els altres no es veuen (ni com a «???»)
+const tdPlanetsShown = () => TD_PLANETS.filter(p => !p.hidden && tdA2Unlocked(p.id)).map(tdPlanetView);
 function tdOpenSpace() {
   if (!tdA2Open()) return;
   tdSpaceSel = tdA2Arrived("metropoli") ? "metropoli" : tdA2Carry() ? "abisme" : "terra"; tdSpacePick = null;

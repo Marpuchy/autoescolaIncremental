@@ -65,7 +65,7 @@ Object.assign(TD_ART, {
     }; })(),
   // Rellotge de la torre (alg, mítica): la torre i l'esfera amb les dotze marques (.tk .k0–.k11, la k0 a les 12); l'agulla
   // llarga (.mh) avança una hora a cada tir i la curta (.hh), a poc a poc. Llança la marca on apunta l'agulla
-  rellotge: (() => { const C = TD_GLOW.alg, cx = 60, cy = 46, f = v => v.toFixed(1);
+  rellotgetorre: (() => { const C = TD_GLOW.alg, cx = 60, cy = 46, f = v => v.toFixed(1);
     const tick = i => { const a = i * Math.PI / 6 - Math.PI / 2, r1 = i % 3 ? 20 : 17.5;
       return `<g class="tk k${i}"><path d="M${f(cx + Math.cos(a) * r1)} ${f(cy + Math.sin(a) * r1)} L${f(cx + Math.cos(a) * 25)} ${f(cy + Math.sin(a) * 25)}" stroke="${C}" stroke-width="5" stroke-linecap="round" opacity="0.4"/><path d="M${f(cx + Math.cos(a) * r1)} ${f(cy + Math.sin(a) * r1)} L${f(cx + Math.cos(a) * 25)} ${f(cy + Math.sin(a) * 25)}" stroke="#fff" stroke-width="${i % 3 ? 2 : 3}" stroke-linecap="round"/></g>`; };
     return {

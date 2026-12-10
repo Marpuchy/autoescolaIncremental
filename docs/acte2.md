@@ -782,7 +782,7 @@ les Matrícules d'Honor. 4 per camp (comuna o rara, èpica, llegendària, mític
   (els nivells s'encenen per torns, `.lv`); llança, d'un en un, els triangles del mig (els invertits, `.inn .k0-3`; ixen i tornen a créixer, `tdbFractalShot`) i en pegar es dividixen en tres que salten a
   les veïnes a 170 (`tdbFractalSplit`, estallit `frac`), cada nivell ×0,6 i més menut, fins a 3 nivells. Demo: `fractal`.
   DPS sol (W=201): 79 (llegendàries: 62-70; la Turbina, de zona, 193).
-- **Rellotge de la torre** (`rellotge`, alg, mítica, arcà; dany 45, 0,9 tirs/s, abast 300, 150, `role: "torre"`): l'esfera
+- **Rellotge de la torre** (`rellotgetorre`; `rellotge` ja era el Rellotge de CPU de la Terra, alg, mítica, arcà; dany 45, 0,9 tirs/s, abast 300, 150, `role: "torre"`): l'esfera
   amb dotze marques (`.tk .k0-11`); llança la marca on apunta l'agulla (`tdbTowerClockShot`; torna a créixer en una volta)
   i l'agulla avança una hora (`.mh`, `tdbTowerHands`). Als 12 tirs, l'especial `rebobina` (`tdbRewind`): totes les
   distraccions tornen on eren fa 12 s (`e.hist`, cada mig segon, només si n'hi ha cap a la partida, `tdb.rewind`); els caps,
@@ -801,7 +801,8 @@ les Matrícules d'Honor. 4 per camp (comuna o rara, èpica, llegendària, mític
 - **Git de la ciutat** (`gitciutat`, prg, mítica, buit; dany 40, 0,9 tirs/s, abast 300, 150, `role: "git"`): el graf de
   commits (el corrent puja per les branques, `.trunk`; els commits s'encenen per torns); llança els commits d'un en un
   (`.cm .k0-6`, tornen a créixer; `tdbGitShot`). Cada 6 tirs, l'especial `merge` (`tdbGitMerge`, regla de l'usuari, 10/12):
-  apunta a dues distraccions (la més avançada de l'abast i la més pròxima a ella, a 170), unides per una branca (`tdbLink`).
+  apunta a dues distraccions (la més avançada de l'abast i la més pròxima a ella, a 170) i hi llança dues boles daurades
+  alhora (`.gitgold`); quan arriben totes dues, el merge (`tdbGitResolve`), amb una branca que les unix (`tdbLink`).
   Si són del mateix tipus, es fusionen i la més avançada mor («git merge ✓»). Si són diferents, mor la que té menys vida i
   hi ha conflicte («git merge: CONFLICT», `<<<<` i `>>>>` damunt un moment): a l'altra se li lleva tota la vida que li
   quedava a la menuda (directament, sense escuts). Un cap no mor mai per un merge. Colp a colp, uns 41 DPS.
@@ -818,3 +819,8 @@ Pendent: les altres criatures (una a una, amb els esbossos) i els mons 2-6.
 - **Correu, préstecs:** es poden demanar i deixar criatures de qualsevol planeta (abans només les de la Terra). En obrir
   «Demanar-li'n una» o «Deixar-li'n una» hi ha pestanyes per planeta (`tdSharePlanet`); la prestada només val al seu
   planeta, com sempre.
+
+### Mapa del sistema solar (10/12)
+
+Només s'hi veuen els planetes desbloquejats (`tdPlanetsShown` filtra per `tdA2Unlocked`): ni els «???» ni la Metròpoli
+fins que **tots dos** heu passat el món 6 de l'Abisme (`tdAbyssHeart`: el de la teua sala i el de l'altre, del núvol).

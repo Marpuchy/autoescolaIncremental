@@ -228,3 +228,14 @@ que ja tenies comptem que ja les has vistes. Al grimori, les pestanyes amb criat
   el que hi ha cosit).
 - Ajolot: el barret canvia amb la pell (`HATS` dins de `tdAxoSvg`; leucístic, bioluminescent, núvol, fumarola i túnica):
   colors i decoració (estreles, llumetes de neó, núvols, lava i fum, lluna i estreles d'or).
+
+## Celebracions del combat (10/12, `js/td/battle/09-celebra.js`, `td/9-celebra.css`)
+
+- **Cau un cap**: càmera lenta (`tdbSlowmo`: el joc va a ×0,22 uns 1,3-1,8 s, `tdb.slowUntil`/`slowK` a `tdbLoop`, i el mapa
+  es destenyix un moment). Si dona una peça que encara no tenies (`tdbBossDown` la retorna), la peça ix del cap amb raigs,
+  creix i vola cap a l'estudiant (`tdbBossCelebrate`).
+- **S'acaba el món** (l'última distracció de l'última onada, `tdbWaveDone`): com al Plants vs. Zombies 2, l'última deixa
+  caure el premi del món (la recepta o la pedra de Matrícula d'Honor del món, `TD_FORGE[].world`; si no en té, un trofeu),
+  que bota i brilla (`tdbLevelCelebrate`, `.tdb-prize`, `tdb.lastKill`). Es toca (o als 2,5 s) i vola al centre, creix amb
+  raigs, la pantalla es torna blanca i ix el final amb el premi damunt (`tdbFinish(true, false, premi)`, `.tdb-end-prize`).
+- Res d'açò si el combat no es veu o amb «menys moviment» (`tdbJuiceOn`).

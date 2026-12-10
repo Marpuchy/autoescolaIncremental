@@ -349,6 +349,7 @@ function tdbProjectile(t, target, dmg, opts = {}) {
 function tdbHit(p, e) {
   const d = p.d, ab = p.t.stats.ability;
   if (d.debug) tdbBreakpoint(p.t, e);
+  if (p.gitPair) { if (++p.gitPair.n === 2) tdbGitResolve(p.t, p.gitPair.A, p.gitPair.B); return; } // (el Git: les dues boles daurades del merge)
   if (d.role === "ping") { tdbPingHit(p, e); return; } // (el Satèl·lit: el ping arriba; la resposta, després) // (el Dron depurador: el breakpoint es queda al camí)
   if (d.fractal && (p.frac || 0) < d.fractal.levels - 1) tdbFractalSplit(p, e); // (el Fractal de neó: es dividix en tres)
   if (d.light?.flash) tdbFlashAt(...tdbPos(e), d.light.r, d.light.flash); // (la Tremolosa: la descàrrega il·lumina on pega)
@@ -1335,6 +1336,14 @@ function tdbGitMerge(t, s) {
   const A = tdb.enemies.filter(e => ok(e) && tdbDistTo(e, tx, ty) <= t.stats.range).sort((a, b) => b.dist - a.dist)[0]; if (!A) return;
   const [ax, ay] = tdbPos(A), B = tdb.enemies.filter(e => e !== A && ok(e) && tdbDistTo(e, ax, ay) <= s.radius).sort((a, b) => tdbDistTo(a, ax, ay) - tdbDistTo(b, ax, ay))[0];
   if (!B) return;
+  // llança dues boles daurades alhora, una a cada una; quan arriben les dues, el merge (tdbGitResolve)
+  const pair = { n: 0, A, B }, orb = `<circle r="13" fill="#ffd23f" opacity="0.3"/><circle r="8" fill="#ffe27a" stroke="#fff" stroke-width="2"/><circle cx="-2.5" cy="-2.5" r="2.4" fill="#fff"/>`;
+  const from = tdbThrowFrom(t, "c", ".cm.k3");
+  for (const e of [A, B]) tdbProjectile(t, e, 0, { from, html: orb, cls: "gitgold", gitPair: pair, sp: null });
+  tdbRestart(t.svg, "merging");
+}
+function tdbGitResolve(t, A, B) {
+  if (A.hp <= 0 || B.hp <= 0) return; // (si una ja ha caigut pel camí, no hi ha merge)
   const same = A.type === B.type, dies = same ? A : (A.hp <= B.hp ? A : B), keeps = dies === A ? B : A;
   if (dies.def.boss) return; // (un cap no desapareix per un merge)
   const [dx, dy] = tdbS(...tdbPos(dies)), [kx, ky] = tdbS(...tdbPos(keeps));

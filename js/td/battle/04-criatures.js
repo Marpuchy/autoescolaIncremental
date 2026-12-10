@@ -523,14 +523,15 @@ function tdbKill(e, byTower) {
   if (e.def.blast && !(e.forgetT > 0)) { const B = e.def.blast, [x, y] = tdbPos(e), [sx, sy] = tdbS(x, y); tdbBurst("cavit", sx, sy - 40, B.radius * 0.6, "#ffe27a"); tdbNumber(sx, sy - 120, "💥", "#ffe27a", true);
     for (const o of tdb.enemies) if (o !== e && o.hp > 0 && tdbDistTo(o, x, y) <= B.radius) o.boostT = B.dur; }
   if (e.mark) tdbMarkJump(e);
-  if (e.def.boss) tdbBossDown(e.type);
+  { const [kx, ky] = tdbS(...tdbPos(e)); tdb.lastKill = [kx, ky - e.size * 0.4]; } // (d'on ixirà el premi del món, 09-celebra.js)
+  if (e.def.boss) tdbBossCelebrate(e, tdbBossDown(e.type)); // càmera lenta i, si és nova, la peça que dona
 }
 // Un cap derrotat dona el seu artefacte (o el puja de nivell si ja el tens)
 function tdbBossDown(type) {
   const id = Object.keys(TD_ARTIFACTS).find(k => TD_ARTIFACTS[k].boss === type && (TD_ARTIFACTS[k].world || 1) === (tdb.world.base || tdb.world).id);
-  if (!id) return;
+  if (!id) return null;
   const had = td.artifacts[id] || 0;
-  if (had >= 5) return;
+  if (had >= 5) return null;
   td.artifacts[id] = had + 1;
   if (!had && !td.equipped.some(o => tdArtSlot(o) === tdArtSlot(id))) td.equipped.push(id); // si el seu espai està lliure
   tdb.artifactsWon.push(id);
@@ -538,5 +539,6 @@ function tdbBossDown(type) {
   $("tdb-student")?.classList.add("cheer");
   setTimeout(() => $("tdb-student")?.classList.remove("cheer"), 1200);
   toast(`${TD_ARTIFACTS[id].icon} ${had ? `${TD_ARTIFACTS[id].name} puja al nivell ${had + 1}` : `Artefacte nou: ${TD_ARTIFACTS[id].name}`}`, "good");
+  return had ? null : id; // (la peça nova: la celebració la fa eixir del cap)
 }
 

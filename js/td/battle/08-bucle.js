@@ -53,7 +53,7 @@ function tdbLoop(now) {
   const dt = Math.min((now - B.last) / 1000, 0.1);
   B.last = now;
   if (!B.over && !tdbViewing() && !document.hidden && (B.started || B.wave > 0 || !B.idle || B.demo)) { // (amagat, l'avança el rellotge de visibilitychange)
-    let speed = B.speed * tdDevSpeed;
+    let speed = B.speed * tdDevSpeed * (now < (B.slowUntil || 0) ? B.slowK : 1); // (la càmera lenta en caure un cap, 09-celebra.js)
     if (B.bank > 0) { const extra = dt * speed * (TD_IDLE.offlineBoost - 1); B.bank = Math.max(0, B.bank - extra); speed *= TD_IDLE.offlineBoost; } // temps guardat
     let left = dt * speed;
     while (left > 0 && tdb === B && !B.over) { const step = Math.min(left, 0.05); tdbUpdate(step); left -= step; }
@@ -585,7 +585,7 @@ function tdbWaveDone() {
     if (!$("td-battle").hidden) tdbNumber(...tdbS(...tdb.world.crystal), `+${mana} 🔮`, "#b48cff", true);
   }
   tdSave();
-  if (n >= tdbWaveCount()) { tdbFinish(true); return; }
+  if (n >= tdbWaveCount()) { tdbLevelCelebrate(P => tdbFinish(true, false, P)); return; } // (el premi ix de l'última, com al PvZ2)
   tdb.pause = tdb.idle ? 3 : TD_BATTLE.wavePause;
 }
 function tdbBanner(text) {
@@ -613,7 +613,7 @@ function tdbShatter(e) {
   if (B.idle) { setTimeout(() => { if (tdb === B && !B.ended) { $("tdb-crystal")?.classList.remove("shatter"); tdbWaveLost(); } }, 1500); return; }
   setTimeout(() => { if (tdb === B && !B.ended) { B.ended = true; tdbFinish(false); } }, 1500);
 }
-function tdbFinish(won, quiet = false) {
+function tdbFinish(won, quiet = false, prize = null) {
   tdb.over = true; tdb.won = won;
   const id = (tdb.world.base || tdb.world).id;
   if (won) {
@@ -641,7 +641,7 @@ function tdbFinish(won, quiet = false) {
   if (quiet) return;
   if (tdb.idle && $("td-battle").hidden) { toast(`🏆 Has acabat les ${TD_IDLE.waves} onades de «${tdb.world.name}»!`, "good"); return; }
   $("tdb-end-title").textContent = won ? "🏆 Món superat!" : "💥 El cristall s'ha trencat";
-  $("tdb-end-body").innerHTML = `<p>Has arribat a l'onada <strong>${tdb.wave} / ${tdbWaveCount()}</strong> i has eliminat <strong>${tdb.kills}</strong> distraccions.</p>
+  $("tdb-end-body").innerHTML = `${prize ? `<div class="tdb-end-prize"><span class="tdb-end-prize-icon">${prize.icon}</span><span>${prize.name}</span></div>` : ""}<p>Has arribat a l'onada <strong>${tdb.wave} / ${tdbWaveCount()}</strong> i has eliminat <strong>${tdb.kills}</strong> distraccions.</p>
     <p class="tdb-end-saber">✨ +${fmtNum(saber)} de saber</p>
     ${tdb.artifactsWon.map(id => `<p>${TD_ARTIFACTS[id].icon} ${TD_ARTIFACTS[id].name} (nivell ${td.artifacts[id]})</p>`).join("")}
     <p class="muted">Amb el saber pots pujar de nivell les criatures al grimori.</p>`;
