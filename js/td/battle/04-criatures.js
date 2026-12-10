@@ -37,7 +37,7 @@ function tdbThrowFrom(t, side, sel = null) { // (sel: una peça concreta, com el
   }
   const th = TD_ART[t.id].throw || {};
   const [ax, ay] = th[side] || th.l || th.c || [60, 60];
-  const [sx, sy] = tdbS(...tdb.world.slots[t.slot]);
+  const [sx, sy0] = tdbS(...(t.fx != null ? [t.fx, t.fy] : tdb.world.slots[t.slot])), sy = sy0 - (t.alt || 0); // (les que volen: des d'on són)
   const k = 124 / 132;
   return tdbM(sx - 62 + (ax + 6) * k, sy + TDB_TOWER_Y + (ay + 10) * k);
 }

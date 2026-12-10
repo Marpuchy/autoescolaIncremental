@@ -94,7 +94,8 @@ function tdbFire0(t) {
   if (d.role === "gear") { tdbGearShot(t, targets[0]); return true; }
   if (d.role === "fractal") { tdbFractalShot(t, targets[0]); return true; }
   if (d.role === "torre") { tdbTowerClockShot(t, targets[0]); return true; } // (el Rellotge de la torre: la marca de l'hora)
-  if (d.role === "ping") { tdbProjectile(t, targets[0], t.stats.dmg, { part: "c" }); tdbRestart(t.svg, "pinging"); return true; } // (el Satèl·lit de ping)
+  if (d.role === "ping") { tdbProjectile(t, targets[0], t.stats.dmg, { from: tdbThrowFrom(t, "c", ".tip") }); // (des de la punta de la parabòlica, on siga el satèl·lit)
+    tdbRestart(t.svg, "pinging"); return true; } // (el Satèl·lit de ping)
   if (d.role === "git") { tdbGitShot(t, targets[0]); return true; } // (el Git de la ciutat: un commit)
   if (d.role === "accel") { tdbAccelShot(t, targets[0]); return true; } // (l'Accelerador: una partícula, i més velocitat)
   if (d.role === "abac") { tdbAbacShot(t, targets[0]); return true; } // (l'Àbac: una boleta) // (l'Engranatge π: la dent de dalt, i gira 60°)
