@@ -239,3 +239,13 @@ que ja tenies comptem que ja les has vistes. Al grimori, les pestanyes amb criat
   que bota i brilla (`tdbLevelCelebrate`, `.tdb-prize`, `tdb.lastKill`). Es toca (o als 2,5 s) i vola al centre, creix amb
   raigs, la pantalla es torna blanca i ix el final amb el premi damunt (`tdbFinish(true, false, premi)`, `.tdb-end-prize`).
 - Res d'açò si el combat no es veu o amb «menys moviment» (`tdbJuiceOn`).
+
+## Estructures (10/12, `05-atacs.js`)
+
+Les criatures que posen coses al camí des del seu buit (Contrafoc i Brigada, Ecoducte, Reserves, Transecte,
+Observatori, Escala mecànica) comparteixen dues peces:
+- **On van**: `tdbFireSpots(buit, abast)`, una estrela de braços des del buit (els 4 rectes i, des del 10/12, els 4
+  diagonals) fins al primer tram del camí dins de l'abast. Els diagonals només compten trams diagonals: als camins rectes
+  dona els mateixos llocs que abans (comprovat als 420 casos de tots els mons), i ja val per als camins diagonals.
+- **Com es veuen abans d'invocar-les**: el registre `TD_STRUCTS` (`match(D)` i `html(buit, stats, D)`); `tdbPreview` els
+  pinta tots. Una estructura nova només hi ha d'afegir la seua entrada (la Turbina, que mou un element viu, va a part).

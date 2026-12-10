@@ -96,6 +96,7 @@ function tdbUpdate(dt) {
   if (tdb.waves?.length) tdbWaves(dt);
   if (tdb.zones?.length) tdbZones(dt);
   if (tdb.escales?.length) for (const E of [...tdb.escales]) if (tdb.time > E.until || !tdb.towers[E.t.slot]) tdbEscalaOff(E); // (els trams de l'Escala mecànica s'acaben)
+  if (tdb.bigues?.length) tdbBiguesTick(); // (les bigues de la Grua torre, en tocar terra)
   if (tdb.bps?.length) tdbBreakpointsTick();
   if (tdb.pings?.length) tdbPingsTick(); // (les respostes del Satèl·lit de ping) // (els breakpoints del Dron depurador)
   if (tdb.fronts?.length) tdbFronts(dt);
@@ -803,24 +804,9 @@ function tdbSelectCard(id) {
 function tdbPreview(id) {
   if (tdb.pickSlot == null || !id) return tdbShowRange(null);
   tdbShowRange({ slot: tdb.pickSlot, stats: tdStats(id) }, true);
-  if (TD_DEFENDERS[id].role === "line") { // on anirien les línies de foc des d'este buit
-    for (const f of tdbFireSpots(tdb.pickSlot, tdStats(id).range)) {
-      const [sx, sy] = tdbS(f.x, f.y), a = f.ang * 180 / Math.PI + (tdb.portrait ? 90 : 0), L = TD_DEFENDERS.contrafoc.line.len;
-      el("path", { d: `M${-L / 2} 0 H${L / 2}`, transform: `translate(${sx} ${sy}) rotate(${a})`, class: "tdb-line-preview" }, $("tdb-range"));
-    }
-  }
-  // (07/12) les que posen estructures fixes: on aniran, abans d'invocar-les
+  // (07/12) les que posen estructures fixes (TD_STRUCTS, 05-atacs.js): on aniran, abans d'invocar-les
   const D = TD_DEFENDERS[id], st = tdStats(id), prev = el("g", { class: "tdb-struct-preview" }, $("tdb-range"));
-  if (D.role === "observatory") prev.innerHTML = tdbObsHtml(tdbObsSegs(tdb.pickSlot, st.range, D), true);
-  if (["bridge", "reserve", "transect"].includes(D.role)) for (const f of D.reserve?.multi ? tdbFireSpots(tdb.pickSlot, st.range) : [tdbFireSpots(tdb.pickSlot, st.range)[0]]) { // (la Reserva de la fosa: totes les zones)
-    if (f) { const [sx, sy] = tdbS(f.x, f.y), a = f.ang * 180 / Math.PI + (tdb.portrait ? 90 : 0);
-      prev.innerHTML += D.role === "reserve" ? (D.reserve.elec ? `<ellipse cx="${sx.toFixed(0)}" cy="${sy.toFixed(0)}" rx="${(D.reserve.radius * Math.min(1.5, st.ability)).toFixed(0)}" ry="${(D.reserve.radius * Math.min(1.5, st.ability) * TD_RES_OVAL).toFixed(0)}" class="sp-shape sp-res"/>` // (la Reserva de la fosa: l'oval que ocuparà, com la corda de boies)
-          : `<circle cx="${sx.toFixed(0)}" cy="${sy.toFixed(0)}" r="${(D.reserve.radius * Math.min(1.5, st.ability)).toFixed(0)}" class="sp-shape"/>`)
-          + (D.reserve.elec ? `<g transform="translate(${sx.toFixed(0)} ${sy.toFixed(0)})">${tdbElecHtml(D.reserve.radius * Math.min(1.5, st.ability), true)}${Array.from({ length: 10 }, (_, i) => { const a = i / 10 * 6.283, r = D.reserve.radius * Math.min(1.5, st.ability); return `<circle cx="${(Math.cos(a) * r).toFixed(0)}" cy="${(Math.sin(a) * r * TD_RES_OVAL).toFixed(0)}" r="6" class="sp-buoy"/>`; }).join("")}<g class="sp-reef"><path d="M-26 8 C-26 -14 -14 -24 0 -24 C14 -24 26 -14 26 8 M-16 8 C-16 -6 -8 -14 0 -14 C8 -14 16 -6 16 8 M-26 -4 H26" /></g></g>` : "")
-        : D.role === "bridge" ? `<rect x="-75" y="${-D.bridge.width / 2}" width="150" height="${D.bridge.width}" rx="10" transform="translate(${sx.toFixed(0)} ${sy.toFixed(0)}) rotate(${a.toFixed(0)})" class="sp-shape"/>`
-        : `<path d="M${-D.transect.len / 2} 0 H${D.transect.len / 2}" transform="translate(${sx.toFixed(0)} ${sy.toFixed(0)}) rotate(${a.toFixed(0)})" class="sp-shape line"/>`; } }
-  if (D.special?.type === "escala") for (const E of tdbEscalaSpots(tdb.pickSlot, st.range, D.special.len)) { // l'Escala mecànica: on posarà els trams (en totes les direccions)
-    prev.innerHTML += `<polyline points="${E.pl}" class="esc-prev" fill="none" stroke-width="64" stroke-linejoin="round"/><polyline points="${E.pl}" class="esc-prev-steps" fill="none" stroke-width="56" stroke-dasharray="6 14"/>`; }
+  prev.innerHTML = Object.values(TD_STRUCTS).filter(S => S.match(D)).map(S => S.html(tdb.pickSlot, st, D)).join("");
   if (TD_DEFENDERS[id].role === "tidal") { // la Turbina: d'on naixerà l'ona de vent i fins on correrà
     const fake = { id, slot: tdb.pickSlot, stats: tdStats(id) }; tdbWindPreview(fake);
     if (fake.windEl) { if (TD_DEFENDERS[id].geo) fake.windEl.insertAdjacentHTML("beforeend", tdbGeoCablesHtml(fake, true)); $("tdb-range").appendChild(fake.windEl); }

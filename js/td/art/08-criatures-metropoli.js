@@ -63,18 +63,28 @@ Object.assign(TD_ART, {
         <g class="lv lv2">${tube(tri(60, 70, 48, 2), C, 1.8)}</g><g class="lv lv1">${tube(tri(60, 70, 48, 1), C, 2.4)}</g>${tube("M60 22 L101.6 94 L18.4 94 Z", C, 3.4)}</g>${sparks(C)}`,
       proj: `<path d="${mid(0, -2, 22)}" fill="${C}" fill-opacity="0.45"/>${tube(mid(0, -2, 22), C, 2.4)}`, throw: { c: [60, 70] },
     }; })(),
-  // Rellotge de la torre (alg, mítica): la torre i l'esfera amb les dotze marques (.tk .k0–.k11, la k0 a les 12); l'agulla
-  // llarga (.mh) avança una hora a cada tir i la curta (.hh), a poc a poc. Llança la marca on apunta l'agulla
-  rellotgetorre: (() => { const C = TD_GLOW.alg, cx = 60, cy = 46, f = v => v.toFixed(1);
-    const tick = i => { const a = i * Math.PI / 6 - Math.PI / 2, r1 = i % 3 ? 20 : 17.5;
-      return `<g class="tk k${i}"><path d="M${f(cx + Math.cos(a) * r1)} ${f(cy + Math.sin(a) * r1)} L${f(cx + Math.cos(a) * 25)} ${f(cy + Math.sin(a) * 25)}" stroke="${C}" stroke-width="5" stroke-linecap="round" opacity="0.4"/><path d="M${f(cx + Math.cos(a) * r1)} ${f(cy + Math.sin(a) * r1)} L${f(cx + Math.cos(a) * 25)} ${f(cy + Math.sin(a) * 25)}" stroke="#fff" stroke-width="${i % 3 ? 2 : 3}" stroke-linecap="round"/></g>`; };
+  // Rellotge de la torre (alg, mítica): una torre de rellotge (base amb porta en arc, cos, teulada punxeguda amb una
+  // campana al campanar, .bell, que sona en disparar), l'esfera gran amb les dotze marques (.tk .k0–.k11; les de les 12, 3,
+  // 6 i 9 amb el número romà), l'agulla llarga (.mh, avança una hora a cada tir) i la curta (.hh), i, a la finestra de baix,
+  // el pèndol que oscil·la (.pend). Llança la marca on apunta l'agulla
+  rellotgetorre: (() => { const C = TD_GLOW.alg, D = "#160f2a", G = "#ffd27a", cx = 60, cy = 44, R = 27, f = v => v.toFixed(1);
+    const tick = i => { const a = i * Math.PI / 6 - Math.PI / 2, big = i % 3 === 0, r1 = big ? R - 8.5 : R - 6, r2 = R - 2.2;
+      return `<g class="tk k${i}"><path d="M${f(cx + Math.cos(a) * r1)} ${f(cy + Math.sin(a) * r1)} L${f(cx + Math.cos(a) * r2)} ${f(cy + Math.sin(a) * r2)}" stroke="${C}" stroke-width="${big ? 6 : 4.4}" stroke-linecap="round" opacity="0.45"/><path d="M${f(cx + Math.cos(a) * r1)} ${f(cy + Math.sin(a) * r1)} L${f(cx + Math.cos(a) * r2)} ${f(cy + Math.sin(a) * r2)}" stroke="#fff" stroke-width="${big ? 2.8 : 1.8}" stroke-linecap="round"/></g>`; };
+    const roman = [["XII", 0], ["III", 3], ["VI", 6], ["IX", 9]].map(([t, i]) => { const a = i * Math.PI / 6 - Math.PI / 2; return `<text x="${f(cx + Math.cos(a) * (R - 14))}" y="${f(cy + Math.sin(a) * (R - 14) + 2.4)}" text-anchor="middle" font-size="6" font-family="Georgia, serif" font-weight="700" fill="${G}">${t}</text>`; }).join("");
     return {
-      svg: `${runeBase(C)}<g class="b"><path d="M40 74 H80 V104 H40 Z" fill="#160f2a"/>${tube("M40 74 H80 V104 H40 Z M44 104 V82 Q60 72 76 82 V104", C, 2.6)}${tube("M32 30 L60 8 L88 30", C, 2.4)}
-        <circle cx="${cx}" cy="${cy}" r="32" fill="#160f2a"/>${tube(`M${cx + 32} ${cy} A32 32 0 1 1 ${cx + 31.99} ${cy - 0.4}`, C, 3.6)}${tube(`M${cx + 27} ${cy} A27 27 0 1 1 ${cx + 26.99} ${cy - 0.4}`, C, 1.2, 'opacity="0.6"')}
-        ${[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map(tick).join("")}${glyphText(cx, cy + 15, 6, "mod 12", C)}
-        <g class="hh" style="transform-box:view-box;transform-origin:${cx}px ${cy}px">${tube(`M${cx} ${cy} L${cx + 9} ${cy + 6}`, C, 3)}</g>
-        <g class="mh" style="transform-box:view-box;transform-origin:${cx}px ${cy}px">${tube(`M${cx} ${cy + 4} V${cy - 19}`, "#fff", 2.4)}</g>${core(cx, cy, C, 2.4)}</g>${sparks(C)}`,
-      proj: `<rect x="-6" y="-2" width="12" height="4" rx="2" fill="#fff" stroke="${C}" stroke-width="1.6"/><rect x="-8" y="-4" width="16" height="8" rx="4" fill="${C}" opacity="0.3"/>`, throw: { c: [cx, cy - 22] },
+      svg: `${runeBase(C)}<g class="b">
+        <path d="M38 76 H82 V104 H38 Z" fill="${D}"/>${tube("M38 76 H82 V104 H38 Z", C, 2.6)}${tube("M52 104 V92 Q60 84 68 92 V104", C, 2)}
+        <path d="M54 80 H66 V90 H54 Z" fill="#0b0716"/><g class="pend" style="transform-box:view-box;transform-origin:60px 80px">${tube("M60 80 V87", G, 1.4)}<circle cx="60" cy="88" r="2.4" fill="${G}"/></g>
+        ${tube("M30 22 L60 2 L90 22 Z", C, 2.4)}<path d="M30 22 L60 2 L90 22 Z" fill="${D}" opacity="0.85"/>
+        <g class="bell" style="transform-box:view-box;transform-origin:60px 9px"><path d="M55 17 Q55 10 60 10 Q65 10 65 17 Z" fill="${G}" opacity="0.9"/><circle cx="60" cy="18" r="1.4" fill="${G}"/></g>
+        <circle cx="${cx}" cy="${cy}" r="${R + 5}" fill="${D}"/>${tube(`M${cx + R + 5} ${cy} A${R + 5} ${R + 5} 0 1 1 ${cx + R + 4.99} ${cy - 0.4}`, C, 3.4)}
+        <circle cx="${cx}" cy="${cy}" r="${R}" fill="#1d1436"/>${tube(`M${cx + R} ${cy} A${R} ${R} 0 1 1 ${cx + R - 0.01} ${cy - 0.4}`, G, 1.2, 'opacity="0.7"')}
+        <g class="sweep" style="transform-box:view-box;transform-origin:${cx}px ${cy}px"><path d="M${cx} ${cy} L${cx} ${cy - R + 2} A${R - 2} ${R - 2} 0 0 1 ${f(cx + Math.sin(0.5) * (R - 2))} ${f(cy - Math.cos(0.5) * (R - 2))} Z" fill="${C}" opacity="0.18"/></g>
+        ${[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map(tick).join("")}${roman}
+        <g class="hh" style="transform-box:view-box;transform-origin:${cx}px ${cy}px">${tube(`M${cx} ${cy + 3} L${cx} ${cy - 11}`, G, 3.2)}</g>
+        <g class="mh" style="transform-box:view-box;transform-origin:${cx}px ${cy}px">${tube(`M${cx} ${cy + 5} V${cy - 19}`, "#fff", 2.2)}<path d="M${cx - 2.6} ${cy - 16} L${cx} ${cy - 21} L${cx + 2.6} ${cy - 16} Z" fill="#fff"/></g>
+        <circle cx="${cx}" cy="${cy}" r="3" fill="${G}" stroke="#fff" stroke-width="1"/></g>${sparks(C)}`,
+      proj: `<rect x="-8" y="-4" width="16" height="8" rx="4" fill="${C}" opacity="0.3"/><rect x="-6" y="-2" width="12" height="4" rx="2" fill="#fff" stroke="${C}" stroke-width="1.6"/>`, throw: { c: [cx, cy - 22] },
     }; })(),
   // Dron depurador (prg, èpica): un quadricòpter (les hèlixs, .rot, giren) amb la icona del bug a la panxa i, penjat davall,
   // el punt roig del breakpoint (.al, el que llança)
@@ -117,5 +127,35 @@ Object.assign(TD_ART, {
         ${tube("M18 86 Q20 78 30 78 L80 22 Q86 16 96 18", C, 3)}<path class="hand" d="M18 86 Q20 78 30 78 L80 22 Q86 16 96 18" stroke="#fff" stroke-width="1.4" fill="none" stroke-dasharray="3 9"/>
         ${tube("M30 78 V96 M80 22 V44", C, 1.4, 'opacity="0.7"')}<g class="al"><g transform="translate(94 49)">${step}</g></g></g>${sparks(C)}`,
       proj: step, throw: { l: [98, 49] },
+    }; })(),
+  // Grua torre (maq, llegendària): el màstil de gelosia, el braç (.jib, es gronxa i gira en deixar caure la biga) amb el
+  // contrapès i la cabina; del carro penja el cable amb el ganxo (.hk, puja i baixa) i la biga d'acer (.al, la que llança)
+  grua: (() => { const C = TD_GLOW.maq, D = "#0a1a24", box = (d, w = 2.4) => `<path d="${d}" fill="${D}"/>${tube(d, C, w)}`;
+    const beam = `<path d="M-14 -4 H14 V4 H-14 Z" fill="${D}"/>${tube("M-14 -4 H14 V4 H-14 Z", C, 2.2)}${tube("M-12 0 H12", C, 0.9, 'opacity="0.6"')}`;
+    return {
+      svg: `${runeBase(C)}<g class="b">${tube("M44 104 V26 M56 104 V26", C, 3)}${tube([0, 1, 2, 3, 4, 5, 6].map(i => `M44 ${104 - i * 11} L56 ${93 - i * 11}`).join(" "), C, 1.4)}
+        <g class="jib" style="transform-box:view-box;transform-origin:50px 26px">${tube("M14 26 H106 M50 26 L50 12 M50 12 L22 26 M50 12 L100 26", C, 2.6)}${box("M14 26 H28 V38 H14 Z", 2)}${box("M56 28 H66 V38 H56 Z", 1.8)}
+          <g class="hk">${tube("M92 26 V56", C, 1.4)}${tube("M88 56 Q92 64 96 56", C, 2)}<g class="al"><g transform="translate(92 68)">${beam}</g></g></g></g>
+        <circle class="lamp" cx="50" cy="11" r="2.4" fill="#ff3b4e"/></g>${sparks(C)}`,
+      proj: beam, throw: { l: [92, 68] },
+    }; })(),
+  // Accelerador de partícules (maq, mítica): l'anell (vist de dalt, inclinat) sobre una plataforma, amb els tubs del feix
+  // que n'ixen pels costats, vuit imants (bobines amb un llum que s'encén en cadena, .mag) i dues partícules amb estela
+  // (.pa, .pb; giren de veritat per l'anell, offset-path, i cada tir més ràpid: --lap). Al mig, el detector (anells que
+  // giren, .det) amb la «c». A prop de la llum (.light) l'anell es torna blanc
+  accelerador: (() => { const C = TD_GLOW.maq, D = "#0a1a24", ring = "M102 60 A42 24 0 1 1 101.99 59.6";
+    const part = (cls, c, d) => [0, 1, 2, 3].map(k => `<g class="pt ${cls}${k ? " tr" : ""}" style="offset-path:path('${ring}');animation-delay:calc(${d} - var(--lap, 2.2s) * ${(k * 0.025).toFixed(3)})">${k ? `<circle r="${(3.4 - k * 0.6).toFixed(1)}" fill="${c}" opacity="${(0.7 - k * 0.15).toFixed(2)}"/>` : `<circle r="9" fill="${c}" opacity="0.3"/><circle r="4" fill="#fff"/>`}</g>`).join("");
+    const mag = i => { const a = i * Math.PI / 4, x = 60 + Math.cos(a) * 42, y = 60 + Math.sin(a) * 24, deg = (Math.atan2(Math.cos(a) * 24, -Math.sin(a) * 42) * 180 / Math.PI + 90).toFixed(0);
+      return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${deg})"><rect x="-6" y="-5" width="12" height="10" rx="2" fill="${D}" stroke="${C}" stroke-width="1.6"/><path d="M-3 -5 V5 M0 -5 V5 M3 -5 V5" stroke="${C}" stroke-width="0.8" opacity="0.7"/><circle class="mag m${i}" cx="0" cy="-7.5" r="1.8" fill="#24445a"/></g>`; };
+    return {
+      svg: `${runeBase(C)}<g class="b"><ellipse cx="60" cy="66" rx="52" ry="30" fill="#000" opacity="0.35"/>
+        ${tube("M6 60 H18 M102 60 H114", C, 4)}${tube("M6 54 V66 M114 54 V66", C, 2)}
+        <ellipse cx="60" cy="60" rx="42" ry="24" fill="${D}"/><path class="ringglow" d="${ring}" fill="none" stroke="#fff" stroke-width="7" opacity="0"/>${tube(ring, C, 5)}${tube("M90 60 A30 16 0 1 1 89.99 59.7", C, 1.2, 'opacity="0.5"')}
+        ${[0, 1, 2, 3, 4, 5, 6, 7].map(mag).join("")}
+        <g class="det" style="transform-box:view-box;transform-origin:60px 60px"><ellipse cx="60" cy="60" rx="14" ry="9" fill="none" stroke="${C}" stroke-width="1.4" stroke-dasharray="3 3"/></g>
+        <path d="M51 53 H69 V67 H51 Z" fill="${D}"/>${tube("M51 53 H69 V67 H51 Z", C, 2)}<g class="cglyph">${glyphText(60, 64, 9, "c", C)}</g>
+        <circle class="cflash" cx="60" cy="60" r="10" fill="#fff" opacity="0"/>
+        <g class="parts">${part("pa", "#ffe27a", "0s")}${part("pb", "#ff5ab0", "calc(var(--lap, 2.2s) * -0.5)")}</g></g>${sparks(C)}`,
+      proj: `<circle r="10" fill="#ffe27a" opacity="0.35"/><circle r="4.4" fill="#fff"/>`, throw: { c: [60, 36] },
     }; })(),
 });

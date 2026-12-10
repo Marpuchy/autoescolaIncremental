@@ -69,6 +69,8 @@ const TD_DEMO_SCENES = {
   ping:      { view: [420, 150, 720, 500], path: TD_DEMO_ROAD, slots: [[640, 300]], spawn: [["procrastinacio", "notificacio"], 2.4], gap: 1 }, // (el Satèl·lit de ping)
   git:       { view: [420, 150, 720, 500], path: TD_DEMO_ROAD, slots: [[640, 340]], spawn: [["procrastinacio", "notificacio", "notificacio"], 2.4], gap: 0.5 }, // (el Git: n'hi ha d'haver de dos en dos per al merge)
   escala:    { view: [420, 150, 720, 500], path: TD_DEMO_ROAD, slots: [[640, 340]], spawn: [["notificacio", "notificacio", "notificacio"], 2.4], gap: 0.5 }, // (l'Escala mecànica)
+  grua:      { view: [420, 150, 720, 500], path: TD_DEMO_ROAD, slots: [[640, 340]], spawn: [["notificacio", "notificacio", "notificacio", "procrastinacio"], 2.6], gap: 0.4 }, // (la Grua torre: en grup, perquè la biga en pille moltes)
+  accel:     { view: [420, 150, 720, 500], path: TD_DEMO_ROAD, slots: [[640, 340]], spawn: [["notificacio", "notificacio", "procrastinacio", "notificacio"], 2.6], gap: 0.4 }, // (l'Accelerador: en grup, per a la col·lisió)
   gear:      { view: [420, 150, 720, 500], path: TD_DEMO_ROAD, slots: [[640, 360]], spawn: [["notificacio", "notificacio", "procrastinacio", "notificacio"], 3], gap: 0.35 }, // (l'Engranatge π: en grups, perquè la ràfega de la volta en pille moltes)
   integral:  { view: [420, 150, 720, 500], path: TD_DEMO_ROAD, slots: [[640, 320]], spawn: [["procrastinacio", "notificacio"], 3.6], gap: 0.9 }, // les lentes acumulen més àrea
   split:     { view: [420, 150, 720, 500], path: TD_DEMO_ROAD, slots: [[620, 320]], spawn: [["notificacio", "notificacio", "notificacio", "notificacio"], 3.4], gap: 0.3 },

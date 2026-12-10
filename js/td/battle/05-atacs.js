@@ -96,6 +96,7 @@ function tdbFire0(t) {
   if (d.role === "torre") { tdbTowerClockShot(t, targets[0]); return true; } // (el Rellotge de la torre: la marca de l'hora)
   if (d.role === "ping") { tdbProjectile(t, targets[0], t.stats.dmg, { part: "c" }); tdbRestart(t.svg, "pinging"); return true; } // (el Satèl·lit de ping)
   if (d.role === "git") { tdbGitShot(t, targets[0]); return true; } // (el Git de la ciutat: un commit)
+  if (d.role === "accel") { tdbAccelShot(t, targets[0]); return true; } // (l'Accelerador: una partícula, i més velocitat)
   if (d.role === "abac") { tdbAbacShot(t, targets[0]); return true; } // (l'Àbac: una boleta) // (l'Engranatge π: la dent de dalt, i gira 60°)
   if (d.role === "pulse") { tdbPulse(t); return true; }
   if (d.pulseEvery && t.shots % d.pulseEvery === 0) tdbPulse(t); // el Pi Mare: un anell del tronc, a més de la pinya
@@ -1171,15 +1172,22 @@ function tdbDrawLine(l, layer) {
     <path d="M${-l.len / 2} 0 H${l.len / 2}" stroke="#2a1206" stroke-width="16" stroke-linecap="round" opacity="0.75"/>
     <path d="M${-l.len / 2} 0 H${l.len / 2}" stroke="#ff8a3a" stroke-width="5" stroke-linecap="round" class="tdb-embers"/>${flames}`;
 }
-// On posa les línies el Contrafoc (el tallafocs): fa una creu des del seu buit (amunt, avall, esquerra i dreta) i cada
-// braç s'allarga fins al primer carrer que troba dins de l'abast; allí, una línia de foc que travessa el carrer. Els braços
-// que no arriben a cap carrer no posen res (com a molt 4, una per braç). L'Ecoducte fa servir el braç més curt.
+// ---- ESTRUCTURES: les criatures que posen coses al camí des del seu buit (el Contrafoc, l'Ecoducte, la Reserva, el
+// Transecte, l'Escala mecànica…). Totes troben on van amb tdbFireSpots i cada una diu com es veu abans d'invocar-la a
+// TD_STRUCTS (la previsualització de tdbPreview). Una estructura nova només ha d'afegir-hi la seua entrada.
+//
+// On van: des del buit ix una estrela de braços (amunt, avall, esquerra, dreta i, des del 10/12, les quatre diagonals) i
+// cada braç s'allarga fins al primer tram del camí que troba dins de l'abast: allí, una estructura. Els braços que no hi
+// arriben no posen res. Els diagonals només compten trams diagonals (els camins rectes, com els de fins ara, donen els
+// mateixos llocs que abans); així també valen els camins diagonals que vinguen. L'Ecoducte fa servir el braç més curt.
+const TDB_ARMS = [[1, 0], [-1, 0], [0, 1], [0, -1]], TDB_DIAG = [[1, 1], [1, -1], [-1, 1], [-1, -1]].map(([x, y]) => [x / Math.SQRT2, y / Math.SQRT2]);
 function tdbFireSpots(slot, range) {
   const [x, y] = tdb.world.slots[slot], out = [];
-  for (const [rx, ry] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+  for (const [rx, ry, diag] of [...TDB_ARMS, ...TDB_DIAG.map(a => [...a, true])]) {
     let best = null;
     for (const P of tdb.paths) for (const s of P.segs) {
       const dx = s.x1 - s.x0, dy = s.y1 - s.y0, den = rx * dy - ry * dx;
+      if (diag && Math.min(Math.abs(dx), Math.abs(dy)) < 0.2 * s.len) continue; // el braç diagonal només per als trams diagonals
       if (Math.abs(den) < 1e-6 * s.len || Math.abs(den / s.len) < 0.3) continue; // paral·lel al braç: no el creua
       const tr = ((s.x0 - x) * dy - (s.y0 - y) * dx) / den, u = ((s.x0 - x) * ry - (s.y0 - y) * rx) / den; // distància pel braç i punt del tram
       if (tr <= 0 || tr > range || u < 0 || u > 1) continue;
@@ -1189,6 +1197,27 @@ function tdbFireSpots(slot, range) {
   }
   return out.sort((p, q) => p.dist - q.dist);
 }
+// la previsualització de cada estructura: match(D) diu si la criatura en posa; html(slot, st, D) torna el que es veurà
+const tdbSpotAt = f => { const [sx, sy] = tdbS(f.x, f.y); return [sx.toFixed(0), sy.toFixed(0), (f.ang * 180 / Math.PI + (tdb.portrait ? 90 : 0)).toFixed(0)]; };
+const TD_STRUCTS = {
+  // el Contrafoc: les línies de foc
+  line: { match: D => D.role === "line", html: (slot, st, D) => tdbFireSpots(slot, st.range).map(f => { const [sx, sy, a] = tdbSpotAt(f), L = D.line.len;
+    return `<path d="M${-L / 2} 0 H${L / 2}" transform="translate(${sx} ${sy}) rotate(${a})" class="tdb-line-preview"/>`; }).join("") },
+  // l'Observatori: els seus trams de llum
+  observatory: { match: D => D.role === "observatory", html: (slot, st, D) => tdbObsHtml(tdbObsSegs(slot, st.range, D), true) },
+  // l'Ecoducte (el pont), la Reserva (la zona; la de la fosa, totes) i el Transecte (la cinta)
+  marine: { match: D => ["bridge", "reserve", "transect"].includes(D.role), html: (slot, st, D) => (D.reserve?.multi ? tdbFireSpots(slot, st.range) : [tdbFireSpots(slot, st.range)[0]]).filter(Boolean).map(f => {
+    const [sx, sy, a] = tdbSpotAt(f), R = D.reserve ? (D.reserve.radius * Math.min(1.5, st.ability)).toFixed(0) : 0;
+    if (D.role === "bridge") return `<rect x="-75" y="${-D.bridge.width / 2}" width="150" height="${D.bridge.width}" rx="10" transform="translate(${sx} ${sy}) rotate(${a})" class="sp-shape"/>`;
+    if (D.role === "transect") return `<path d="M${-D.transect.len / 2} 0 H${D.transect.len / 2}" transform="translate(${sx} ${sy}) rotate(${a})" class="sp-shape line"/>`;
+    if (!D.reserve.elec) return `<circle cx="${sx}" cy="${sy}" r="${R}" class="sp-shape"/>`;
+    return `<ellipse cx="${sx}" cy="${sy}" rx="${R}" ry="${(R * TD_RES_OVAL).toFixed(0)}" class="sp-shape sp-res"/>` // (la Reserva de la fosa: l'oval que ocuparà, amb la corda de boies)
+      + `<g transform="translate(${sx} ${sy})">${tdbElecHtml(+R, true)}${Array.from({ length: 10 }, (_, i) => { const q = i / 10 * 6.283; return `<circle cx="${(Math.cos(q) * R).toFixed(0)}" cy="${(Math.sin(q) * R * TD_RES_OVAL).toFixed(0)}" r="6" class="sp-buoy"/>`; }).join("")}<g class="sp-reef"><path d="M-26 8 C-26 -14 -14 -24 0 -24 C14 -24 26 -14 26 8 M-16 8 C-16 -6 -8 -14 0 -14 C8 -14 16 -6 16 8 M-26 -4 H26" /></g></g>`;
+  }).join("") },
+  // l'Escala mecànica: els trams en contra
+  escala: { match: D => D.special?.type === "escala", html: (slot, st, D) => tdbEscalaSpots(slot, st.range, D.special.len).map(E =>
+    `<polyline points="${E.pl}" class="esc-prev" fill="none" stroke-width="64" stroke-linejoin="round"/><polyline points="${E.pl}" class="esc-prev-steps" fill="none" stroke-width="56" stroke-dasharray="6 14"/>`).join("") },
+};
 // Quan el camí canvia (el mapa s'amplia), el Contrafoc torna a posar les línies
 function tdbRelines() {
   for (const t of Object.values(tdb.towers)) if (TD_DEFENDERS[t.id].role === "bridge") { t.bridge?.el?.remove(); tdbPlaceBridge(t); }
@@ -1259,7 +1288,7 @@ function tdbTowerClockShot(t, e) {
   tdbProjectile(t, e, t.stats.dmg, { from: tdbThrowFrom(t, "c", sel) });
   const g = t.svg?.querySelector(sel);
   if (g) { g.classList.remove("grow"); void g.getBoundingClientRect(); g.style.animationDuration = `${(11 / t.stats.rate).toFixed(2)}s`; g.classList.add("grow"); }
-  tdbTowerHands(t);
+  tdbTowerHands(t); tdbRestart(t.svg, "dong"); // (la campana sona)
 }
 function tdbTowerHands(t, snap = false) {
   const m = t.svg?.querySelector(".mh"), h = t.svg?.querySelector(".hh"); if (!m) return;
@@ -1360,4 +1389,28 @@ function tdbGitResolve(t, A, B) {
     g.innerHTML = `<text x="-30" y="${y}" text-anchor="end" fill="#ff8a6a">&lt;&lt;&lt;&lt;</text><text x="30" y="${y}" fill="#ffd23f">&gt;&gt;&gt;&gt;</text>`;
     setTimeout(() => g.remove(), 1800);
   }
+}
+// Accelerador de partícules: llança una partícula des de l'anell i les que hi giren van més ràpid (cada tir, una volta
+// més ràpida); al vuité, la col·lisió (l'especial «colisio», tdbCollide) i tornen a començar a poc a poc
+function tdbAccelShot(t, e) {
+  const every = TD_DEFENDERS[t.id].special.every, k = t.shots % every; // (0 = acaba de xocar)
+  tdbProjectile(t, e, t.stats.dmg, { from: tdbThrowFrom(t, "c", ".pt.pa") });
+  tdbAccelLap(t, k / every);
+}
+function tdbAccelLap(t, f) {
+  if (!t.svg) return;
+  t.svg.style.setProperty("--lap", `${(2.2 - f * 1.95).toFixed(2)}s`); // de 2,2 s per volta a 0,25 s
+  t.svg.classList.toggle("light", f >= 0.86);
+}
+// la col·lisió: les partícules xoquen al mig de l'anell (flaix) i l'esclat cau damunt del grup més gran de l'abast
+function tdbCollide(t, s) {
+  const [tx, ty] = tdbTPos(t), cand = tdb.enemies.filter(e => e.hp > 0 && tdbVisible(e) && tdbDistTo(e, tx, ty) <= t.stats.range);
+  tdbRestart(t.svg, "collide");
+  if (!cand.length) return;
+  let best = cand[0], bn = 0;
+  for (const e of cand) { const [x, y] = tdbPos(e), n = cand.filter(o => tdbDistTo(o, x, y) <= s.radius).length; if (n > bn) { bn = n; best = e; } }
+  const [bx, by] = tdbPos(best), [sx, sy] = tdbS(bx, by - best.size * 0.4), [ox, oy] = tdbS(tx, ty - 60);
+  tdbLink(ox, oy, sx, sy, "#ffe27a");
+  setTimeout(() => { if (!tdb || tdb.over) return; tdbBurst("collide", sx, sy, s.radius, "#ffe27a"); tdbShakeMap?.(6, 260); tdbNumber(sx, sy - 70, "E = mc²", "#fff6c0", true); }, 180);
+  for (const e of cand) if (tdbDistTo(e, bx, by) <= s.radius) tdbDamage(e, t.stats.dmg * s.mult * t.stats.ability, t, true);
 }

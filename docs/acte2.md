@@ -782,7 +782,9 @@ les Matrícules d'Honor. 4 per camp (comuna o rara, èpica, llegendària, mític
   (els nivells s'encenen per torns, `.lv`); llança, d'un en un, els triangles del mig (els invertits, `.inn .k0-3`; ixen i tornen a créixer, `tdbFractalShot`) i en pegar es dividixen en tres que salten a
   les veïnes a 170 (`tdbFractalSplit`, estallit `frac`), cada nivell ×0,6 i més menut, fins a 3 nivells. Demo: `fractal`.
   DPS sol (W=201): 79 (llegendàries: 62-70; la Turbina, de zona, 193).
-- **Rellotge de la torre** (`rellotgetorre`; `rellotge` ja era el Rellotge de CPU de la Terra, alg, mítica, arcà; dany 45, 0,9 tirs/s, abast 300, 150, `role: "torre"`): l'esfera
+- **Rellotge de la torre** (redissenyat el 10/12: torre amb porta, teulada i campana que sona en disparar, esfera amb
+  números romans i un escombrat de llum, pèndol que oscil·la; la rebobinada, una esfera fantasma animada: creix girant,
+  agulles i escombrat que fan tres voltes enrere, anell de fletxes al revés, ones de campana i es plega) (`rellotgetorre`; `rellotge` ja era el Rellotge de CPU de la Terra, alg, mítica, arcà; dany 45, 0,9 tirs/s, abast 300, 150, `role: "torre"`): l'esfera
   amb dotze marques (`.tk .k0-11`); llança la marca on apunta l'agulla (`tdbTowerClockShot`; torna a créixer en una volta)
   i l'agulla avança una hora (`.mh`, `tdbTowerHands`). Als 12 tirs, l'especial `rebobina` (`tdbRewind`): totes les
   distraccions tornen on eren fa 12 s (`e.hist`, cada mig segon, només si n'hi ha cap a la partida, `tdb.rewind`); els caps,
@@ -813,6 +815,19 @@ les Matrícules d'Honor. 4 per camp (comuna o rara, èpica, llegendària, mític
   distraccions que hi són van cap enrere a ×0,3 (es queden encallades a l'entrada); els caps només van a ×0,45
   (`tdbEscalaK` a `tdbSpeedMult`). En triar el buit es veu on posarà el tram (`tdbEscalaSpot`, a `tdbPreview`). DPS sol: 33
   més el tram.
+- **Grua torre** (`grua`, maq, llegendària, físic; dany 26, 0,8 tirs/s, abast 300, 120): el braç es gronxa (`.jib`), el
+  ganxo puja i baixa (`.hk`) i el llum de dalt parpelleja; llança la biga menuda del ganxo (`.al`). Cada 5 tirs, l'especial
+  `biga` (`tdbBiga`): el braç gira cap a la més avançada de l'abast i hi deixa caure una biga d'acer de 170 al llarg del
+  camí, centrada en ella. Animació pròpia: l'ombra creix, la biga cau recta de dalt, bota i fa pols; en tocar terra (0,55 s,
+  `tdbBiguesTick`) «CLANC!», sacsejada, ×3 a totes les de davall i atordiment 1,2 s (caps 0,5). DPS sol: 68.
+- **Accelerador de partícules** (redissenyat el 10/12: plataforma, tubs del feix, imants amb bobines i un llum que
+  s'encén en cadena al ritme de les partícules, partícules amb estela, detector que gira, anell que es torna blanc a prop de
+  la llum i flaix blanc al mig en xocar) (`accelerador`, maq, mítica, elèctric; dany 34, 1 tir/s, abast 300, 150, `role: "accel"`):
+  l'anell amb imants i dues partícules que hi giren de veritat (`offset-path`), cada tir més ràpid (`--lap`, de 2,2 s per volta
+  a 0,25 s; `tdbAccelShot`/`tdbAccelLap`); a prop de la llum els imants parpellegen i la «c» brilla (`.light`). Llança una
+  partícula des de l'anell. Al vuité tir, l'especial `colisio` (`tdbCollide`): flaix a l'anell, un raig fins al grup més
+  gran de l'abast i l'esclat (estallit `collide`: flaix, tres ones i raigs, «E = mc²», sacsejada) que pega ×2,5 a totes les
+  de 170. DPS sol: 212 (Catxalot 219).
 - Esbossos de les que falten: `tools/esbossos/esb1.js` (gratacel) i `esb2.js` (parc); es passen al joc una a una.
 
 Pendent: les altres criatures (una a una, amb els esbossos) i els mons 2-6.

@@ -47,7 +47,9 @@ const TD_SPECIAL_FX = {
   erupcio: t => tdbGeoErupt(t),
   gir: (t, s) => tdbGearBurst(t, s),
   rebobina: (t, s) => tdbRewind(t, s),
-  escala: (t, s) => tdbEscala(t, s), // l'Escala mecànica: un tram del camí que va en contra
+  escala: (t, s) => tdbEscala(t, s),
+  biga: (t, s) => tdbBiga(t, s),
+  colisio: (t, s) => tdbCollide(t, s), // l'Accelerador de partícules: a la velocitat de la llum // la Grua torre: la biga d'acer que cau damunt del camí // l'Escala mecànica: un tram del camí que va en contra
   merge: (t, s) => tdbGitMerge(t, s), // el Git de la ciutat: el merge en conflicte // el Rellotge de la torre: la volta sencera // l'Engranatge π: la volta sencera, totes les dents alhora
   psique: (t, s, target) => tdbPsychic(t, s, target), // el Narval blanc: la boira gegant // la Central geotèrmica: la seua fumarola entra en erupció
   tripleraig: (t, s, target) => { if (!target) return; for (let h = 0; h < 3; h++) tdbHydraBeam(t, h, target, s.mult, s.width); // la Hidra: els tres caps a la mateixa
@@ -454,4 +456,39 @@ function tdbEscalaOff(E) { E.el?.classList.add("gone"); setTimeout(() => E.el?.r
 function tdbEscalaK(e) {
   for (const E of tdb.escales) if (tdbP(e) === E.P && e.dist >= E.a && e.dist <= E.b) return e.def.boss ? E.boss : -E.back;
   return 1;
+}
+
+// Grua torre: el braç gira cap a la distracció més avançada de l'abast i hi deixa caure una biga d'acer al llarg del camí
+// (centrada en ella): primer l'ombra que creix, després la biga que cau de dalt; en tocar terra, pega a totes les que hi
+// ha davall i les atordix (el mal, en temps de joc, en caure: TDB_BIGA.fall)
+const TDB_BIGA = { fall: 0.55 };
+function tdbBiga(t, s) {
+  const [tx, ty] = tdbTPos(t), e = tdb.enemies.filter(o => o.hp > 0 && tdbVisible(o) && tdbDistTo(o, tx, ty) <= t.stats.range).sort((a, b) => b.dist - a.dist)[0];
+  if (!e) return;
+  const P = tdbP(e), a = Math.max(0, e.dist - s.len / 2), b = Math.min(P.total - 20, e.dist + s.len / 2);
+  const [x0, y0] = tdbS(...P.at(a)), [x1, y1] = tdbS(...P.at(b)), [ex] = tdbS(...tdbPos(e));
+  // el braç gira cap allà (de perfil: s'inclina i, si és a l'altre costat, es gira)
+  const jib = t.svg?.querySelector(".jib"); if (jib) { jib.classList.remove("swing"); void jib.getBoundingClientRect(); jib.style.setProperty("--dir", ex < tdbS(tx, ty)[0] ? -1 : 1); jib.classList.add("swing"); }
+  const mx = (x0 + x1) / 2, my = (y0 + y1) / 2, ang = Math.atan2(y1 - y0, x1 - x0) * 180 / Math.PI, L = Math.hypot(x1 - x0, y1 - y0) + 20;
+  const g = el("g", { class: "tdb-biga", transform: `translate(${mx.toFixed(1)} ${my.toFixed(1)})` }, $("tdb-fx")), R = `rotate(${ang.toFixed(1)})`; // (cau recta cap avall; el gir, a dins)
+  g.innerHTML = `<g transform="${R}"><rect class="bg-shadow" x="${(-L / 2).toFixed(0)}" y="-14" width="${L.toFixed(0)}" height="28" rx="6" fill="#000" opacity="0.45"/></g>
+    <g class="bg-fall"><g transform="${R}"><rect x="${(-L / 2).toFixed(0)}" y="-16" width="${L.toFixed(0)}" height="32" rx="3" fill="#1a2a36" stroke="#5ad8ff" stroke-width="4"/>
+      <path d="M${(-L / 2 + 6).toFixed(0)} -9 H${(L / 2 - 6).toFixed(0)} M${(-L / 2 + 6).toFixed(0)} 9 H${(L / 2 - 6).toFixed(0)}" stroke="#5ad8ff" stroke-width="2" opacity="0.7"/>
+      ${Array.from({ length: Math.floor(L / 34) }, (_, i) => `<path d="M${(-L / 2 + 17 + i * 34).toFixed(0)} -9 l12 18 M${(-L / 2 + 29 + i * 34).toFixed(0)} -9 l-12 18" stroke="#5ad8ff" stroke-width="1.6" opacity="0.6"/>`).join("")}
+      ${[-1, 1].map(k => `<circle cx="${(k * (L / 2 - 8)).toFixed(0)}" cy="0" r="3.4" fill="#cfd6e0"/>`).join("")}</g></g>
+    <g transform="${R}"><g class="bg-dust">${[-0.4, -0.15, 0.15, 0.4].map((k, i) => `<circle cx="${(k * L).toFixed(0)}" cy="${i % 2 ? 10 : -10}" r="16" fill="#cfd6e0" opacity="0.5"/>`).join("")}</g></g>`;
+  setTimeout(() => g.remove(), 1600);
+  (tdb.bigues ||= []).push({ t, s, P, a, b, at: tdb.time + TDB_BIGA.fall, mx, my });
+}
+function tdbBiguesTick() {
+  for (const B of [...tdb.bigues]) {
+    if (tdb.time < B.at) continue;
+    tdb.bigues = tdb.bigues.filter(o => o !== B);
+    tdbShakeMap?.(5, 220);
+    for (const e of tdb.enemies) if (e.hp > 0 && tdbP(e) === B.P && e.dist >= B.a - 10 && e.dist <= B.b + 10) {
+      tdbDamage(e, B.t.stats.dmg * B.s.mult * B.t.stats.ability, B.t, true);
+      if (e.hp > 0) e.stunT = Math.max(e.stunT, e.def.boss ? B.s.bossStun : B.s.stun);
+    }
+    tdbNumber(B.mx, B.my - 40, "CLANC!", "#5ad8ff", true);
+  }
 }

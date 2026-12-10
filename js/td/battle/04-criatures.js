@@ -10,6 +10,7 @@ function tdbDrawTower(t) {
   t.svg = t.el.querySelector(".tdc");
   if (t.faceR) t.svg?.classList.add("faceR"); // (el Narval blanc es queda mirant cap on va disparar l'última vegada)
   if (TD_DEFENDERS[t.id].role === "gear") tdbGearTurn(t, true);
+  if (TD_DEFENDERS[t.id].role === "accel") tdbAccelLap(t, ((t.shots || 0) % TD_DEFENDERS[t.id].special.every) / TD_DEFENDERS[t.id].special.every); // (les partícules, a la velocitat que anaven)
   if (TD_DEFENDERS[t.id].role === "torre") { tdbTowerHands(t, true); tdb.rewind = true; } // (el rellotge, amb les agulles on eren) // (l'engranatge, girat com estava)
   if (TD_DEFENDERS[t.id].role === "fog") tdbFogCharge(t); // (i l'ullal, carregat com estava)
   t.phase = tdWoundOf(t.id); // acte 2: la Matrícula de la Terra a l'Abisme (la forma i les dades ja són les de la fase: tdMhApply)
@@ -342,15 +343,27 @@ function tdbBurst(kind, x, y, r, color, rot = 0) { // rot: graus (els que tenen 
   g.innerHTML = {
     // el Processador abissal: remolí d'aigua fosca (espirals que giren cap a dins), venes de llum i un quadrat-qubit que s'enfonsa
     // la bioluminescència: un esclat de llum (estrela de raigs i un nucli blanc) damunt de cada distracció
+    // l'Accelerador de partícules: la col·lisió, un flaix blanc, tres ones de xoc i raigs de partícules
+    collide: `<circle r="${(r * 0.35).toFixed(0)}" fill="#fff" class="bz-flash"/>${[0.5, 0.8, 1].map((k, i) => `<circle r="${(r * k).toFixed(0)}" fill="none" stroke="${i ? color : "#fff"}" stroke-width="${6 - i * 1.5}" class="bz-gring" style="animation-delay:${i * 0.08}s"/>`).join("")}
+      ${n(16, (i, a) => `<path d="M${(Math.cos(a) * r * 0.2).toFixed(0)} ${(Math.sin(a) * r * 0.2).toFixed(0)} L${(Math.cos(a) * r * 0.95).toFixed(0)} ${(Math.sin(a) * r * 0.95).toFixed(0)}" stroke="${i % 2 ? "#ff5ab0" : color}" stroke-width="2.4" stroke-linecap="round" class="bz-mg"/>`)}`,
     // el Git de la ciutat: el merge, dues branques que s'ajunten en un node amb un esclat roig i groc
     merge: `<path d="M${-r} ${-r * 0.6} Q${-r * 0.3} 0 0 0 M${r} ${-r * 0.6} Q${r * 0.3} 0 0 0" stroke="${color}" stroke-width="4" fill="none" class="bz-mg"/><circle r="${(r * 0.35).toFixed(1)}" fill="#ff8a6a" class="bz-gring"/><circle r="${(r * 0.8).toFixed(1)}" fill="none" stroke="#ffd23f" stroke-width="3" class="bz-gring"/>`,
     // el Satèl·lit de ping: la resposta, un raig de dalt del tot que cau damunt de la distracció, amb un anell d'impacte
     pong: `<g class="bz-beam"><rect x="-9" y="-1400" width="18" height="1400" fill="${color}" opacity="0.35"/><rect x="-3.5" y="-1400" width="7" height="1400" fill="#fff"/></g>
       <ellipse rx="${r}" ry="${(r * 0.4).toFixed(1)}" fill="none" stroke="${color}" stroke-width="4" class="bz-gring"/><circle r="${(r * 0.5).toFixed(1)}" fill="#fff" opacity="0.8" class="bz-gring"/>`,
-    // el Rellotge de la torre: una esfera fantasma gran amb les agulles que giren cap enrere i dues fletxes de rebobinar
-    rewind: `<circle r="${r}" fill="${color}" fill-opacity="0.12" stroke="${color}" stroke-width="3" class="bz-rw"/>${n(12, (i, a) => `<path d="M${(Math.cos(a) * r * 0.82).toFixed(1)} ${(Math.sin(a) * r * 0.82).toFixed(1)} L${(Math.cos(a) * r * 0.95).toFixed(1)} ${(Math.sin(a) * r * 0.95).toFixed(1)}" stroke="#fff" stroke-width="2.4" stroke-linecap="round" class="bz-rw"/>`)}
-      <g class="bz-rwh"><path d="M0 0 V${(-r * 0.75).toFixed(1)}" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/><path d="M0 0 L${(r * 0.4).toFixed(1)} ${(r * 0.2).toFixed(1)}" stroke="${color}" stroke-width="4" stroke-linecap="round"/></g>
-      <g class="bz-rw">${[0, 180].map(a => `<path d="M${(r * 1.1).toFixed(1)} -8 A${(r * 1.1).toFixed(1)} ${(r * 1.1).toFixed(1)} 0 0 0 ${(r * 0.8).toFixed(1)} ${(-r * 0.75).toFixed(1)} M${(r * 0.8).toFixed(1)} ${(-r * 0.75).toFixed(1)} l2 12 M${(r * 0.8).toFixed(1)} ${(-r * 0.75).toFixed(1)} l12 -2" stroke="${color}" stroke-width="3" fill="none" stroke-linecap="round" transform="rotate(${a})"/>`).join("")}</g>`,
+    // el Rellotge de la torre: apareix una esfera fantasma gran (creix girant), amb 60 marques, els números romans i un
+    // escombrat de llum que gira cap enrere; les agulles fan tres voltes cap enrere a tota velocitat, l'anell de fora gira
+    // al revés amb fletxes de rebobinar, sonen tres ones de campana i al final l'esfera es plega cap a dins
+    rewind: (() => { const R = r * 1.25, f = v => v.toFixed(1), rom = ["XII", "I", "II", "III", "IIII", "V", "VI", "VII", "VIII", "IX", "X", "XI"];
+      return `<g class="bz-rwall">${[0, 1, 2].map(k => `<circle r="${f(R * 0.9)}" fill="none" stroke="#ffd27a" stroke-width="3" class="bz-chime" style="animation-delay:${0.15 + k * 0.28}s"/>`).join("")}
+      <circle r="${f(R)}" fill="#160f2a" fill-opacity="0.7" stroke="${color}" stroke-width="4"/><circle r="${f(R * 0.93)}" fill="none" stroke="#ffd27a" stroke-width="1.4" opacity="0.7"/>
+      ${n(60, (i, a) => `<path d="M${f(Math.cos(a) * R * (i % 5 ? 0.86 : 0.8))} ${f(Math.sin(a) * R * (i % 5 ? 0.86 : 0.8))} L${f(Math.cos(a) * R * 0.91)} ${f(Math.sin(a) * R * 0.91)}" stroke="#fff" stroke-width="${i % 5 ? 1.2 : 2.6}" stroke-linecap="round"/>`)}
+      ${rom.map((t, i) => { const a = i * Math.PI / 6 - Math.PI / 2; return `<text x="${f(Math.cos(a) * R * 0.66)}" y="${f(Math.sin(a) * R * 0.66 + 5)}" text-anchor="middle" font-size="${f(R * 0.13)}" font-family="Georgia, serif" font-weight="700" fill="#ffd27a">${t}</text>`; }).join("")}
+      <g class="bz-sweep"><path d="M0 0 L0 ${f(-R * 0.86)} A${f(R * 0.86)} ${f(R * 0.86)} 0 0 0 ${f(-Math.sin(1.2) * R * 0.86)} ${f(-Math.cos(1.2) * R * 0.86)} Z" fill="${color}" opacity="0.35"/></g>
+      <g class="bz-hh"><path d="M0 6 V${f(-R * 0.45)}" stroke="#ffd27a" stroke-width="6" stroke-linecap="round"/></g>
+      <g class="bz-mh"><path d="M0 8 V${f(-R * 0.75)}" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/><path d="M-5 ${f(-R * 0.68)} L0 ${f(-R * 0.8)} L5 ${f(-R * 0.68)} Z" fill="#fff"/></g>
+      <circle r="6" fill="#ffd27a" stroke="#fff" stroke-width="2"/>
+      <g class="bz-ring">${n(8, (i, a) => `<path d="M${f(Math.cos(a) * R * 1.12)} ${f(Math.sin(a) * R * 1.12)} A${f(R * 1.12)} ${f(R * 1.12)} 0 0 0 ${f(Math.cos(a - 0.45) * R * 1.12)} ${f(Math.sin(a - 0.45) * R * 1.12)}" stroke="${color}" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M${f(Math.cos(a - 0.45) * R * 1.12)} ${f(Math.sin(a - 0.45) * R * 1.12)} l${f(-Math.sin(a - 0.45) * -9 + Math.cos(a - 0.45) * 5)} ${f(Math.cos(a - 0.45) * -9 + Math.sin(a - 0.45) * 5)}" stroke="${color}" stroke-width="4" stroke-linecap="round"/>`)}</g></g>`; })(),
     // el Fractal de neó: el triangle es dividix en tres que s'obrin cap a fora
     frac: `${n(3, (i, a) => `<g transform="rotate(${i * 120})"><g class="bz-tri"><path d="M0 ${(-r * 0.9).toFixed(1)} L${(r * 0.45).toFixed(1)} ${(-r * 0.15).toFixed(1)} L${(-r * 0.45).toFixed(1)} ${(-r * 0.15).toFixed(1)} Z" fill="${color}" fill-opacity="0.3" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></g></g>`)}<circle r="${(r * 0.5).toFixed(1)}" fill="${color}" opacity="0.35" class="bz-gring"/>`,
     // l'Engranatge π: les sis dents ixen girant cap a fora fins a la vora de la volta
@@ -393,7 +406,7 @@ function tdbBurst(kind, x, y, r, color, rot = 0) { // rot: graus (els que tenen 
     // el Pop de Taylor (crítica): la Σ gegant que es forma i esclata en anells
     sigma: `<text class="bz-sig" font-size="${(r * 0.9).toFixed(0)}" font-weight="900" fill="${color}" text-anchor="middle" dy="0.35em">Σ</text>` + [0.5, 0.8, 1].map((k, i) => `<circle r="${(r * k).toFixed(0)}" fill="none" stroke="${color}" stroke-width="3" class="bz-wave" style="animation-delay:${i * 0.08}s"/>`).join(""),
   }[kind];
-  setTimeout(() => g.remove(), kind === "rewind" ? 1300 : kind === "inf" || kind === "abyss" || kind === "abyssLite" || kind === "tide" ? 1400 : 1000);
+  setTimeout(() => g.remove(), kind === "rewind" ? 1700 : kind === "inf" || kind === "abyss" || kind === "abyssLite" || kind === "tide" ? 1400 : 1000);
 }
 // Balena big data: amb prou dades, un bolcat que colpeja totes les distraccions del mapa
 function tdbData(b) {
