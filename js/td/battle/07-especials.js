@@ -325,6 +325,31 @@ function tdbDrone(t, dt) {
   const want = e || Math.hypot(t.fx - home[0], t.fy - home[1]) > 30 ? d.height : 0;
   t.alt = (t.alt || 0) + Math.sign(want - (t.alt || 0)) * Math.min(Math.abs(want - (t.alt || 0)), 260 * dt);
 }
+// La Metròpoli: criatures que van volant pel mapa sense quedar-se damunt de cap distracció (d.roam). El Dron depurador
+// patrulla el camí amunt i avall per un costat; el Satèl·lit de ping fa una òrbita (el·lipse) per damunt de tot el mapa.
+// Disparen des d'on són (tdbTPos); el dibuix es mou amb el grup .fly (com el dron i l'àguila)
+function tdbRoam(t, dt) {
+  const d = TD_DEFENDERS[t.id], R = d.roam, w = tdb.world, home = w.slots[t.slot];
+  if (t.fx == null) [t.fx, t.fy] = home;
+  let gx, gy;
+  if (R.orbit) {
+    const xs = w.path.map(p => p[0]).filter(x => x > -100), ys = w.path.map(p => p[1]);
+    const cx = (Math.min(...xs) + Math.max(...xs)) / 2, cy = (Math.min(...ys) + Math.max(...ys)) / 2, rx = (Math.max(...xs) - Math.min(...xs)) * 0.42, ry = (Math.max(...ys) - Math.min(...ys)) * 0.42;
+    t.orbA ??= Math.atan2((home[1] - cy) / ry, (home[0] - cx) / rx);
+    t.orbA += R.speed * dt; gx = cx + Math.cos(t.orbA) * rx; gy = cy + Math.sin(t.orbA) * ry;
+  } else {
+    const PP = tdbPath(w.path);
+    if (t.patD == null) { let best = 0, bd = 1e9; for (let s = 0; s < PP.total; s += 20) { const [x, y] = PP.at(s), q = Math.hypot(x - home[0], y - home[1]); if (q < bd) { bd = q; best = s; } } t.patD = best; t.patDir = 1; }
+    t.patD += t.patDir * R.speed * dt;
+    if (t.patD > PP.total - 80) t.patDir = -1; if (t.patD < 80) t.patDir = 1;
+    const [x, y] = PP.at(t.patD), [x2, y2] = PP.at(t.patD + 10), n = Math.hypot(x2 - x, y2 - y) || 1;
+    gx = x - (y2 - y) / n * R.off; gy = y + (x2 - x) / n * R.off; // per un costat del camí, no damunt
+  }
+  const dx = gx - t.fx, dy = gy - t.fy, dd = Math.hypot(dx, dy), step = d.fly * dt;
+  if (dd > 1) { const k = Math.min(1, step / dd); t.fx += dx * k; t.fy += dy * k; }
+  t.tilt = dd > 2 ? Math.max(-10, Math.min(10, dx / Math.max(dd, 1) * 10)) : 0;
+  t.alt = (t.alt || 0) + Math.sign(R.height - (t.alt || 0)) * Math.min(Math.abs(R.height - (t.alt || 0)), 200 * dt);
+}
 // Stack Overflow: el desbordament explota per tot el mapa
 // Stack Overflow, la definitiva: damunt de la criatura s'apilen marcs de la pila a tota velocitat (push, push…), la torre
 // trontolla, salta «StackOverflowError» en roig i la pila es desborda: cada bloc ix volant en arc cap a una distracció

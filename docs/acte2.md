@@ -788,14 +788,16 @@ les Matrícules d'Honor. 4 per camp (comuna o rara, èpica, llegendària, mític
   distraccions tornen on eren fa 12 s (`e.hist`, cada mig segon, només si n'hi ha cap a la partida, `tdb.rewind`); els caps,
   la meitat del tros. Animació pròpia: esfera fantasma gran amb les agulles girant cap enrere (estallit `rewind`) i les
   distraccions amb un rastre (`.rewound`). DPS sol: 45 (més la rebobinada, que el bot no compta).
-- **Dron depurador** (`drondebug`, prg, èpica, elèctric; dany 24, 0,9 tirs/s, abast 280, 80, `role: "debug"`): llança el
+- **Dron depurador** (`drondebug`, prg, èpica, elèctric; dany 24, 0,9 tirs/s, abast 260, 80, `role: "debug"`): va volant pel
+  mapa (`roam`, `tdbRoam`: patrulla el camí amunt i avall per un costat, a 80, sense quedar-se damunt de cap) i llança el
   punt roig del breakpoint (`.al`); en pegar, el breakpoint es queda clavat al camí darrere de la distracció
   (`tdbBreakpoint`, capa `tdb-lines`, bateguen) i la primera que hi passa s'atura 1,5 s (caps 0,6; `tdbBreakpointsTick`,
   «⏸ breakpoint»). Tres per dron, 20 s cada un. DPS sol: 46.
-- **Satèl·lit de ping** (`satelit`, prg, llegendària, elèctric; dany 22, 0,75 tirs/s, abast 320, 120, `role: "ping"`): fa
+- **Satèl·lit de ping** (`satelit`, prg, llegendària, elèctric; dany 22, 0,75 tirs/s, abast tot el mapa (4000), 120,
+  `role: "ping"`): orbita per damunt del mapa (`roam.orbit`, una el·lipse al voltant del camí) i fa
   ping (un anell que hi viatja, els arcs de la parabòlica s'obrin, `.pinging`); en arribar diu la latència (40-540 ms
   segons la distància) i, passada, cau del cel el raig de resposta (estallit `pong`, «pong!») amb ×(1 + 1,6 · distància
-  / abast) (`tdbPingHit`, `tdbPingsTick`). DPS sol: 81.
+  / 800) (`tdbPingHit`, `tdbPingsTick`). DPS sol: 76.
 - Esbossos de les que falten: `tools/esbossos/esb1.js` (gratacel) i `esb2.js` (parc); es passen al joc una a una.
 
 Pendent: les altres criatures (una a una, amb els esbossos) i els mons 2-6.

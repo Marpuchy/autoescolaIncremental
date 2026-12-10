@@ -1301,7 +1301,7 @@ function tdbBreakpointsTick() {
 // Satèl·lit de ping: el senyal arriba a la distracció i, passada la latència (com més lluny, més), cau del cel el colp de
 // resposta, més fort com més lluny estava
 function tdbPingHit(p, e) {
-  const P = p.d.ping, [tx, ty] = tdbTPos(p.t), dd = tdbDistTo(e, tx, ty), k = Math.min(1, dd / p.t.stats.range);
+  const P = p.d.ping, [tx, ty] = tdbTPos(p.t), dd = tdbDistTo(e, tx, ty), k = Math.min(1, dd / P.ref);
   const ms = Math.round(40 + k * P.lat), [sx, sy] = tdbS(...tdbPos(e)); tdbNumber(sx, sy - e.size - 14, `ping ${ms} ms`, TD_GLOW.prg);
   (tdb.pings ||= []).push({ t: p.t, e, at: tdb.time + ms / 1000, dmg: p.dmg * (1 + k * P.k), ms });
 }

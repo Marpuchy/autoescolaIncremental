@@ -80,22 +80,22 @@ Object.assign(TD_ART, {
   // el punt roig del breakpoint (.al, el que llança)
   drondebug: (() => { const C = TD_GLOW.prg, R = "#ff3b4e", dot = `<circle r="11" fill="${R}" opacity="0.25"/><circle r="6" fill="${R}" stroke="#fff" stroke-width="1.4"/>`;
     return {
-      svg: `${runeBase(C)}<g class="b"><g class="hover">${tube("M30 46 H90 M60 46 V40 M30 46 V38 M90 46 V38", C, 2.6)}
+      svg: `${runeBase(C)}<g class="fly"><ellipse class="fly-shadow" cx="60" cy="108" rx="24" ry="5" fill="#000" opacity="0.35"/><g class="b"><g class="hover">${tube("M30 46 H90 M60 46 V40 M30 46 V38 M90 46 V38", C, 2.6)}
         <g class="rot r0" style="transform-box:fill-box;transform-origin:center">${tube("M18 38 H42", C, 2.4)}</g><g class="rot r1" style="transform-box:fill-box;transform-origin:center">${tube("M78 38 H102", C, 2.4)}</g>
         <path d="M42 46 H78 Q82 46 82 50 V66 Q82 72 76 72 H44 Q38 72 38 66 V50 Q38 46 42 46 Z" fill="#0c1f14"/>${tube("M42 46 H78 Q82 46 82 50 V66 Q82 72 76 72 H44 Q38 72 38 66 V50 Q38 46 42 46 Z", C, 3)}
         ${tube("M54 54 Q60 50 66 54 V62 Q60 68 54 62 Z M54 58 H48 M66 58 H72 M56 52 L52 48 M64 52 L68 48", C, 1.8)}${tube("M60 72 V82", C, 1.8)}
-        <g class="al"><g transform="translate(60 90)">${dot}</g></g></g></g>${sparks(C)}`,
+        <g class="al"><g transform="translate(60 90)">${dot}</g></g></g></g></g>${sparks(C)}`,
       proj: dot, throw: { l: [60, 90] },
     }; })(),
   // Satèl·lit de ping (prg, llegendària): el cos amb dues ales de plaques solars i la parabòlica, que emet arcs (.arc,
   // s'obrin quan fa ping). El ping és un senyal (un anell), no una peça
   satelit: (() => { const C = TD_GLOW.prg, D = "#0c1f14", box = d => `<path d="${d}" fill="${D}"/>${tube(d, C, 2.6)}`;
     return {
-      svg: `${runeBase(C)}<g class="b"><g class="orbit">${box("M48 50 H72 V74 H48 Z")}
+      svg: `${runeBase(C)}<g class="fly"><ellipse class="fly-shadow" cx="60" cy="108" rx="30" ry="5" fill="#000" opacity="0.3"/><g class="b"><g class="orbit">${box("M48 50 H72 V74 H48 Z")}
         ${[["M14 54 H44 V70 H14 Z", "M24 54 V70 M34 54 V70"], ["M76 54 H106 V70 H76 Z", "M86 54 V70 M96 54 V70"]].map(([d, g]) => box(d) + tube(g, C, 1.2)).join("")}
         ${tube("M44 62 H48 M72 62 H76", C, 2)}${tube("M48 46 Q60 30 72 46", C, 3)}${tube("M60 40 V28", C, 2)}<circle class="tip" cx="60" cy="26" r="3" fill="#fff"/>
         <g class="arcs">${[10, 18, 26].map((r, i) => `<g class="arc a${i}">${tube(`M${60 - r * 0.7} ${26 - r * 0.7} Q60 ${26 - r * 1.1} ${60 + r * 0.7} ${26 - r * 0.7}`, C, 1.6)}</g>`).join("")}</g>
-        ${glyphText(60, 90, 9, "ping", C)}</g></g>${sparks(C)}`,
+        ${glyphText(60, 90, 9, "ping", C)}</g></g></g>${sparks(C)}`,
       proj: `<circle r="10" fill="none" stroke="${C}" stroke-width="2.4" opacity="0.7"/><circle r="5" fill="none" stroke="#fff" stroke-width="1.6"/><circle r="2" fill="#fff"/>`, throw: { c: [60, 26] },
     }; })(),
 });
