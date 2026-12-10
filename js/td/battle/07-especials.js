@@ -422,14 +422,20 @@ const tdbPartReady = (t, part) => { const P = t.parts?.[part]; return !P || (!P.
 
 // Escala mecànica: posa un tram d'escala mecànica al camí (el punt del camí més pròxim a ella) que va en contra «dur»
 // segons: les distraccions que hi són van cap enrere (×−back); els caps, només alentides (×boss). tdbSpeedMult ho aplica
-function tdbEscala(t, s) {
-  const [tx, ty] = tdbTPos(t); let best = null;
+// on aniria el tram des d'un punt (el del camí més pròxim): també per a la previsualització en triar el buit (tdbPreview)
+function tdbEscalaSpot([tx, ty], len) {
+  let best = null;
   for (const P of tdb.paths) for (let d = 60; d < P.total - 60; d += 10) { const [x, y] = P.at(d), q = Math.hypot(x - tx, y - ty); if (!best || q < best.q) best = { P, d, q }; }
-  if (!best) return;
-  const a = Math.max(0, best.d - s.len / 2), b = Math.min(best.P.total - 40, best.d + s.len / 2);
+  if (!best) return null;
+  const a = Math.max(0, best.d - len / 2), b = Math.min(best.P.total - 40, best.d + len / 2), pts = [];
+  for (let d = a; d < b; d += 10) pts.push(tdbS(...best.P.at(d))); pts.push(tdbS(...best.P.at(b)));
+  return { ...best, a, b, pl: pts.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(" ") };
+}
+function tdbEscala(t, s) {
+  const best = tdbEscalaSpot(tdbTPos(t), s.len); if (!best) return;
+  const { a, b, pl } = best;
   (tdb.escales ||= []).filter(E => E.t === t).forEach(tdbEscalaOff);
-  const pts = []; for (let d = a; d < b; d += 10) pts.push(tdbS(...best.P.at(d))); pts.push(tdbS(...best.P.at(b)));
-  const pl = pts.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(" "), g = el("g", { class: "tdb-escala" }, $("tdb-lines"));
+  const g = el("g", { class: "tdb-escala" }, $("tdb-lines"));
   g.innerHTML = `<polyline points="${pl}" fill="none" stroke="#5ad8ff" stroke-width="84" opacity="0.18" stroke-linejoin="round"/><polyline points="${pl}" fill="none" stroke="#0a1a24" stroke-width="66" stroke-linejoin="round"/>
     <polyline class="esc-run" points="${pl}" fill="none" stroke="#2c4a5a" stroke-width="60" stroke-dasharray="6 14" stroke-linejoin="round"/><polyline class="esc-run" points="${pl}" fill="none" stroke="#ffd23f" stroke-width="3" stroke-dasharray="10 20" opacity="0.8"/>
     <polyline points="${pl}" fill="none" stroke="#5ad8ff" stroke-width="2.4" stroke-dasharray="3 6" transform="translate(0 -36)" opacity="0.8"/><polyline points="${pl}" fill="none" stroke="#5ad8ff" stroke-width="2.4" stroke-dasharray="3 6" transform="translate(0 36)" opacity="0.8"/>`;

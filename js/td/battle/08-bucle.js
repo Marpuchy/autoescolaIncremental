@@ -819,6 +819,8 @@ function tdbPreview(id) {
           + (D.reserve.elec ? `<g transform="translate(${sx.toFixed(0)} ${sy.toFixed(0)})">${tdbElecHtml(D.reserve.radius * Math.min(1.5, st.ability), true)}${Array.from({ length: 10 }, (_, i) => { const a = i / 10 * 6.283, r = D.reserve.radius * Math.min(1.5, st.ability); return `<circle cx="${(Math.cos(a) * r).toFixed(0)}" cy="${(Math.sin(a) * r * TD_RES_OVAL).toFixed(0)}" r="6" class="sp-buoy"/>`; }).join("")}<g class="sp-reef"><path d="M-26 8 C-26 -14 -14 -24 0 -24 C14 -24 26 -14 26 8 M-16 8 C-16 -6 -8 -14 0 -14 C8 -14 16 -6 16 8 M-26 -4 H26" /></g></g>` : "")
         : D.role === "bridge" ? `<rect x="-75" y="${-D.bridge.width / 2}" width="150" height="${D.bridge.width}" rx="10" transform="translate(${sx.toFixed(0)} ${sy.toFixed(0)}) rotate(${a.toFixed(0)})" class="sp-shape"/>`
         : `<path d="M${-D.transect.len / 2} 0 H${D.transect.len / 2}" transform="translate(${sx.toFixed(0)} ${sy.toFixed(0)}) rotate(${a.toFixed(0)})" class="sp-shape line"/>`; } }
+  if (D.special?.type === "escala") { const E = tdbEscalaSpot(tdb.world.slots[tdb.pickSlot], D.special.len); // l'Escala mecànica: on posarà els graons
+    if (E) prev.innerHTML += `<polyline points="${E.pl}" class="esc-prev" fill="none" stroke-width="64" stroke-linejoin="round"/><polyline points="${E.pl}" class="esc-prev-steps" fill="none" stroke-width="56" stroke-dasharray="6 14"/>`; }
   if (TD_DEFENDERS[id].role === "tidal") { // la Turbina: d'on naixerà l'ona de vent i fins on correrà
     const fake = { id, slot: tdb.pickSlot, stats: tdStats(id) }; tdbWindPreview(fake);
     if (fake.windEl) { if (TD_DEFENDERS[id].geo) fake.windEl.insertAdjacentHTML("beforeend", tdbGeoCablesHtml(fake, true)); $("tdb-range").appendChild(fake.windEl); }
