@@ -336,23 +336,31 @@ function tdbRoam(t, dt) {
   const d = TD_DEFENDERS[t.id], R = d.roam, w = tdb.world, home = w.slots[t.slot];
   if (t.fx == null) [t.fx, t.fy] = home;
   let gx, gy;
+  const box = w.roamBox; // (a la demostració del grimori: dins del requadre que es veu)
   if (R.orbit) {
     const xs = w.path.map(p => p[0]).filter(x => x > -100), ys = w.path.map(p => p[1]);
-    const cx = (Math.min(...xs) + Math.max(...xs)) / 2, cy = (Math.min(...ys) + Math.max(...ys)) / 2, rx = (Math.max(...xs) - Math.min(...xs)) * 0.42, ry = (Math.max(...ys) - Math.min(...ys)) * 0.42;
+    let cx = (Math.min(...xs) + Math.max(...xs)) / 2, cy = (Math.min(...ys) + Math.max(...ys)) / 2, rx = (Math.max(...xs) - Math.min(...xs)) * 0.42, ry = (Math.max(...ys) - Math.min(...ys)) * 0.42;
+    if (box) { cx = box[0] + box[2] / 2; cy = box[1] + box[3] * 0.5; rx = box[2] * 0.32; ry = box[3] * 0.18; }
     t.orbA ??= Math.atan2((home[1] - cy) / ry, (home[0] - cx) / rx);
     t.orbA += R.speed * dt; gx = cx + Math.cos(t.orbA) * rx; gy = cy + Math.sin(t.orbA) * ry;
   } else {
     const PP = tdbPath(w.path);
     if (t.patD == null) { let best = 0, bd = 1e9; for (let s = 0; s < PP.total; s += 20) { const [x, y] = PP.at(s), q = Math.hypot(x - home[0], y - home[1]); if (q < bd) { bd = q; best = s; } } t.patD = best; t.patDir = 1; }
+    if (t.patLo == null) { // els extrems de la patrulla: tot el camí o, a la demostració, el tros que es veu
+      t.patLo = 80; t.patHi = PP.total - 80;
+      if (box) { const inn = []; for (let d = 0; d < PP.total; d += 10) { const [x, y] = PP.at(d); if (x > box[0] + 90 && x < box[0] + box[2] - 90 && y > box[1] && y < box[1] + box[3]) inn.push(d); }
+        if (inn.length) { t.patLo = inn[0]; t.patHi = inn[inn.length - 1]; } }
+    }
     t.patD += t.patDir * R.speed * dt;
-    if (t.patD > PP.total - 80) t.patDir = -1; if (t.patD < 80) t.patDir = 1;
+    if (t.patD > t.patHi) t.patDir = -1; if (t.patD < t.patLo) t.patDir = 1;
     const [x, y] = PP.at(t.patD), [x2, y2] = PP.at(t.patD + 10), n = Math.hypot(x2 - x, y2 - y) || 1;
     gx = x - (y2 - y) / n * R.off; gy = y + (x2 - x) / n * R.off; // per un costat del camí, no damunt
   }
   const dx = gx - t.fx, dy = gy - t.fy, dd = Math.hypot(dx, dy), step = d.fly * dt;
   if (dd > 1) { const k = Math.min(1, step / dd); t.fx += dx * k; t.fy += dy * k; }
   t.tilt = dd > 2 ? Math.max(-10, Math.min(10, dx / Math.max(dd, 1) * 10)) : 0;
-  t.alt = (t.alt || 0) + Math.sign(R.height - (t.alt || 0)) * Math.min(Math.abs(R.height - (t.alt || 0)), 200 * dt);
+  const H = box ? Math.min(R.height, 40) : R.height; // (a la demostració, més baix: que no isca per dalt)
+  t.alt = (t.alt || 0) + Math.sign(H - (t.alt || 0)) * Math.min(Math.abs(H - (t.alt || 0)), 200 * dt);
 }
 // Stack Overflow: el desbordament explota per tot el mapa
 // Stack Overflow, la definitiva: damunt de la criatura s'apilen marcs de la pila a tota velocitat (push, push…), la torre

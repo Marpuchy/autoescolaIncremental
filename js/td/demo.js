@@ -138,6 +138,7 @@ function tdDemoBoot() {
   // no hi veuen, no (08/12: a fosques no podien pegar a res i la demostració no ensenyava l'arma)
   // (una llum que només fa un flaix en disparar —l'Anell de corrent— no destapa res abans: a fosques no dispararia)
   if ((d.light && !(d.light.flash && !d.hitsDark)) || d.seesDark || d.hitsDark || d.secchi || d.obs || (d.abyss && d.el2 === "llum")) world.demoDark = scene.dark || [[0.15, 0.55]];
+  world.roamBox = scene.view || TD_DEMO_SCENES.default.view; // (les que volen pel mapa —el Dron depurador, el Satèl·lit— no ixen del requadre)
   TD_WORLDS.push(world);
   tdOpenBattle(999);
   // la vista s'acosta a on passa tot (el combat sencer seria massa menut dins del llibre)
