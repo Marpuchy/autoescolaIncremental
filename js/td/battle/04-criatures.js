@@ -411,7 +411,7 @@ function tdbBurst(kind, x, y, r, color, rot = 0) { // rot: graus (els que tenen 
     sonar: [0, 1, 2].map(i => `<path class="bz-ping" style="animation-delay:${i * 0.12}s" d="M${(-r * 0.2).toFixed(0)} ${(-r * 0.6).toFixed(0)} Q${(-r * 0.75).toFixed(0)} 0 ${(-r * 0.2).toFixed(0)} ${(r * 0.6).toFixed(0)}" fill="none" stroke="${color}" stroke-width="5" stroke-linecap="round"/>`).join(""),
     // el Pop de Taylor (crítica): la Σ gegant que es forma i esclata en anells
     sigma: `<text class="bz-sig" font-size="${(r * 0.9).toFixed(0)}" font-weight="900" fill="${color}" text-anchor="middle" dy="0.35em">Σ</text>` + [0.5, 0.8, 1].map((k, i) => `<circle r="${(r * k).toFixed(0)}" fill="none" stroke="${color}" stroke-width="3" class="bz-wave" style="animation-delay:${i * 0.08}s"/>`).join(""),
-  }[kind];
+  }[kind] || TDB_BURST_EXTRA[kind]?.(r, n, color) || ""; // (els del parc, 10-parc.js)
   setTimeout(() => g.remove(), kind === "rewind" ? 1700 : kind === "inf" || kind === "abyss" || kind === "abyssLite" || kind === "tide" ? 1400 : 1000);
 }
 // Balena big data: amb prou dades, un bolcat que colpeja totes les distraccions del mapa
@@ -429,6 +429,7 @@ function tdbData(b) {
 // Acte 2: el que passa quan mor una distracció (el Kraken aprén la seua classe; el Bernat n'arreplega les restes)
 function tdbOnKill(e, src) {
   if (e.counted) return; e.counted = true;
+  tdbParcKill(e); // (la Compactadora del parc: la ferralla)
   if (src && typeof src === "object" && TD_DEFENDERS[src.id]?.role === "learn") {
     const n = ((src.learn ||= {})[e.type] = (src.learn[e.type] || 0) + 1);
     tdbRestart(src.svg, "learnt");

@@ -229,6 +229,13 @@ que ja tenies comptem que ja les has vistes. Al grimori, les pestanyes amb criat
 - Ajolot: el barret canvia amb la pell (`HATS` dins de `tdAxoSvg`; leucístic, bioluminescent, núvol, fumarola i túnica):
   colors i decoració (estreles, llumetes de neó, núvols, lava i fum, lluna i estreles d'or).
 
+## El parc de la Metròpoli (14/12, `js/td/art/09-criatures-parc.js`, `js/td/battle/10-parc.js`, `td/10-parc.css`)
+
+- Les 16 criatures del parc (Forestal, mode `mtf`); el detall és a `docs/acte2.md`. Ganxos nous al motor: `TDB_PARC[role]` a
+  `tdbFire0`, `p.onHit` a `tdbHit`, `TDB_BURST_EXTRA` a `tdbBurst`, `tdbParcTick`/`tdbParcTower` (les que tenen `parcT`) a
+  `tdbUpdate`, `tdbParcWave` a `tdbStartWave`, `tdbParcKill` a `tdbOnKill`, `tdbParcRelines` a `tdbRelines`, i `chainC` (el color
+  del raig) a `tdbChainDraw`. Les peces que llancen: `.pc.kN` i `tdbPc(t, n)`.
+
 ## Celebracions del combat (10/12, `js/td/battle/09-celebra.js`, `td/9-celebra.css`)
 
 - **Cau un cap**: càmera lenta (`tdbSlowmo`: el joc va a ×0,22 uns 1,3-1,8 s, `tdb.slowUntil`/`slowK` a `tdbLoop`, i el mapa

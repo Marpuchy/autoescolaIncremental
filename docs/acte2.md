@@ -844,9 +844,35 @@ les Matrícules d'Honor. 4 per camp (comuna o rara, èpica, llegendària, mític
   i, en pegar, el seu efecte; també les seues habilitats cada «every» tirs (`tdbBessoShot`; un 15 % més fort que la més
   forta de les dues). Es veu en holograma cian damunt del cub (`.holo`, `tdbBessoHolo`). Cada onada canvia (la d'abans,
   una onada en espera; `tdbBessoPick(t, true)` a `tdbStartWave`); sense ningú per clonar, dispara els seus cubs. DPS sol: 43.
-- Esbossos de les que falten: `tools/esbossos/esb1.js` (gratacel) i `esb2.js` (parc); es passen al joc una a una.
+### Criatures del parc (Alba, mode `mtf`, 14/12)
 
-Pendent: les altres criatures (una a una, amb els esbossos) i els mons 2-6.
+Dibuixos: els esbossos aprovats (`tools/esbossos/esb2.js`) passats al joc a `js/td/art/09-criatures-parc.js`, amb les peces
+que llancen per damunt (`.pc.k0…`: ixen volant i tornen a créixer, `tdbPc`). Codi: `js/td/battle/10-parc.js`
+(`TDB_PARC`: els tirs; `TD_SPECIAL_FX`: les habilitats; `tdbParcTower`/`tdbParcTick`/`tdbParcWave`/`tdbParcKill`: els
+ganxos de 08-bucle.js i 04-criatures.js). CSS: `td/10-parc.css`. DPS sol del bot (W=301, criatura a nivell 1):
+
+| Camp | Criatura (id) | Rar. | El. | Què fa | DPS |
+|---|---|---|---|---|---|
+| mnt | Dent de lleó (`dentlleo`) | comuna | natura | bufa les 12 llavors de la bola, que planegen | 14 |
+| mnt | Arrel trencaasfalt (`arrel`) | èpica | natura | trossos d'asfalt; arrels davall del camí (on li passa per davant, `tdbEscalaSpots`) que frenen i fan mal i creixen cada onada (×3 com a molt); cada 6, `trenca` (×2,5, parades 0,6 s) | 45 |
+| mnt | Heura (`heura`) | llegendària | natura | fulles; l'heura cobrix trams del camí (80, +50 per onada, fins a 300), frena i fa mal; cada 6, `enfila` (×2, parades 1 s) | 62 |
+| mnt | Ailant (`ailant`) | mítica | arcà | fulles daurades; cada 5, `fulles`: 6 clapes daurades per tot el mapa que fan mal fins al final de l'onada (12 com a molt) | 104-128 |
+| pin | Trampa de càmera (`trampa`) | rara | elèctric | `role: "mark"`: el flaix marca la més forta (+30 % de mal de tothom) | 30 |
+| pin | Anemòmetre (`anemometre`) | èpica | físic | cassoletes que empenyen 14 enrere; cada 5, `rafega` (×1,5 i 70 enrere; caps 20) | 46 |
+| pin | Estació de qualitat de l'aire (`qualitat`) | llegendària | elèctric | `role: "aqi"`: índex = distraccions a l'abast / 10, el tir fa fins a ×1,8; en roig (≥ 70 %), alerta cada 6 s com a molt (×1,2 i 40 % més lentes 2,5 s) | 68 |
+| pin | Sismògraf (`sismograf`) | mítica | físic | `role: "sismo"`: sacsejada en zona (100) que fa ×(1 + vida total de l'abast / (dany × 40)), fins a ×4; cada 6, `terratremol` | 143 |
+| fau | Colom missatger (`colom`) | comuna | físic | llança ferralla de terra | 14 |
+| fau | Cérvol perdut (`cervolciutat`) | èpica | natura | `role: "cervol"`: les banyes d'una en una; més de pressa com més n'hi ha a l'abast (fins a ×2); cada 5, `esglai`: les dues banyes alhora a les dues més fortes (×2) | 47 |
+| fau | Falcó pelegrí (`falco`) | llegendària | físic | plomes; cada 4, `picat`: travessa un tram de 220 del camí al voltant de la més avançada (×3) | 67 |
+| fau | Rat penat del pont (`ratpenat`) | mítica | arcà | `role: "chain"` amb `falloff: 1,15` (cada rebot, més mal) i color propi (`chainC`); cada 6, `ecoloc` (+40 % de mal rebut 4 s) | 184 |
+| cns | Punt verd (`puntverd`) | comuna | físic | envasos reciclats | 15 |
+| cns | Hotel d'insectes (`hotel`) | èpica | natura | abelles amb picada en zona (60 %, `splash`); cada 6, `picada` (verí 4 s a tot l'abast) | 41 |
+| cns | Compactadora (`compactadora`) | llegendària | físic | `role: "compacta"`: cada mort dins de l'abast, una peça de ferralla (fins a 20); el cub va a la més forta, +30 % per peça, i se les emporta totes | 32* |
+| cns | Horta urbana (`horta`) | mítica | natura | tomates; a l'inici de cada onada (`tdbHarvest`), +25 maná i millora de 20 s (`dany`/`ritme` a torns, el sistema del Montecarlo) a les de l'abast | 35* |
+
+\* El bot no les mesura bé: la Compactadora necessita morts (el bot posa vida infinita) i l'Horta és de suport.
+
+Pendent: els mons 2-6.
 
 ## Revisió de l'Abisme (08/12)
 
@@ -862,3 +888,23 @@ Pendent: les altres criatures (una a una, amb els esbossos) i els mons 2-6.
 
 Només s'hi veuen els planetes desbloquejats (`tdPlanetsShown` filtra per `tdA2Unlocked`): ni els «???» ni la Metròpoli
 fins que **tots dos** heu passat el món 6 de l'Abisme (`tdAbyssHeart`: el de la teua sala i el de l'altre, del núvol).
+
+
+## Decisions preses sense preguntar (14/12, la tasca «Metròpoli: fer tot el pendent»)
+
+L'usuari va demanar fer tota la llista de `docs/pendent-metropoli.md` sense preguntar res i revisar-ho després. El que es
+va triar:
+
+- **Elements del parc**: natura (dent de lleó, arrel, heura, cérvol, hotel, horta), físic (anemòmetre, sismògraf, colom,
+  falcó, punt verd, compactadora), elèctric (trampa, estació d'aire) i arcà (ailant, rat penat).
+- **Arrel i heura** fan servir els mateixos llocs que l'Escala mecànica (`tdbEscalaSpots`: on el camí passa per davant, en
+  totes les direccions) i tenen previsualització en col·locar (`TD_STRUCTS.parc`).
+- **Ailant**: les clapes daurades cauen a l'atzar per tots els camins del mapa; duren fins al final de l'onada.
+- **Sismògraf**: «com més vida hi ha a l'abast, més mal» s'ha fet relatiu al seu dany (vida total / (dany × 40)), perquè
+  servisca igual a la primera onada que a la 100.
+- **Estació d'aire**: l'alerta no és «cada N tirs» sinó quan l'índex arriba al roig (amb 6 s d'espera).
+- **Cérvol**: el bot d'esglai ocupa el tir d'aquell torn (no tira una tercera banya).
+- **Compactadora**: el cub s'emporta tota la ferralla (es torna a omplir amb les morts); el bot la deixa baixa perquè no hi
+  ha morts.
+- **Horta**: la millora de les veïnes és la del Montecarlo (`dany` ×1,6 o `ritme` ×1,5, a torns), 20 s; a la demostració
+  cull cada 10 s.

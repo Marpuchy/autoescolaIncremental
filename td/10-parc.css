@@ -1,0 +1,125 @@
+/* ===== ESTUDI: les criatures del parc de la Metròpoli (Forestal, mode "mtf"; js/td/art/09-criatures-parc.js i
+   js/td/battle/10-parc.js) ===== */
+
+/* les peces del cos que llancen: desapareixen i tornen a créixer */
+.pc { transform-box: fill-box; transform-origin: center; }
+.pc.pcgrow { animation: frac-grow linear forwards; }
+
+/* ---- animacions pròpies (des de llegendària) i els tocs de les altres */
+/* Dent de lleó: la bola es gronxa */
+.tdc-dentlleo .b { transform-box: view-box; transform-origin: 60px 104px; animation: pk-sway 4s ease-in-out infinite; }
+@keyframes pk-sway { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(2deg); } }
+/* Arrel: les arrels bateguen; en esclatar, l'asfalt bota */
+.tdc-arrel .roots-glow { animation: pk-pulse 2.4s ease-in-out infinite; }
+.tdc-arrel.erupt .pcs { animation: pk-hop 0.5s ease-out; }
+@keyframes pk-pulse { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
+@keyframes pk-hop { 30% { transform: translateY(-6px); } }
+/* Heura: les fulles es mouen amb l'aire, i en enfilar-se s'estiren */
+.tdc-heura .pc { animation: pk-leaf 3s ease-in-out infinite; }
+.tdc-heura .pc.pcgrow { animation: frac-grow linear forwards; }
+.tdc-heura .pc.k1, .tdc-heura .pc.k3, .tdc-heura .pc.k5 { animation-delay: -1.5s; }
+.tdc-heura.erupt .b { animation: pk-reach 0.7s ease-out; transform-box: view-box; transform-origin: 60px 104px; }
+@keyframes pk-leaf { 0%, 100% { transform: rotate(-8deg); } 50% { transform: rotate(8deg); } }
+@keyframes pk-reach { 40% { transform: scale(1.05, 1.1); } }
+/* Ailant: l'illa sura, les fulles daurades cauen i brillen; en el núvol, l'arbre esclata de llum */
+.tdc-ailant .b, .tdc-ailant .pcs, .tdc-ailant .fall { animation: pk-float 5s ease-in-out infinite; }
+.tdc-ailant .lf { transform-box: fill-box; transform-origin: center; animation: pk-fall 4s linear infinite; }
+.tdc-ailant .lf.f1 { animation-delay: -1s; } .tdc-ailant .lf.f2 { animation-delay: -2s; } .tdc-ailant .lf.f3 { animation-delay: -3s; }
+.tdc-ailant.erupt .pcs { filter: drop-shadow(0 0 8px #ffd27a); animation: pk-float 5s ease-in-out infinite, pk-glow 0.8s ease-out; }
+@keyframes pk-float { 0%, 100% { transform: translateY(-2px); } 50% { transform: translateY(3px); } }
+@keyframes pk-fall { 0% { transform: translate(0, -6px) rotate(0); opacity: 0; } 15% { opacity: 1; } 100% { transform: translate(6px, 34px) rotate(260deg); opacity: 0; } }
+@keyframes pk-glow { 30% { filter: drop-shadow(0 0 16px #fff1b8); } }
+/* Trampa: el flaix */
+.tdc-trampa.fire .pc { animation: pk-flash 0.35s ease-out; }
+@keyframes pk-flash { 0% { opacity: 1; filter: drop-shadow(0 0 14px #fff); } 100% { opacity: 0.6; } }
+/* Anemòmetre: les cassoletes giren sempre, i molt en la ràfega */
+.tdc-anemometre .rotor { animation: pk-spin 1.6s linear infinite; }
+.tdc-anemometre.gust .rotor { animation: pk-spin 0.25s linear infinite; }
+@keyframes pk-spin { to { transform: rotate(360deg); } }
+/* Estació de qualitat: l'índex i la llum d'alerta */
+.tdc-qualitat .aqi-fill { transition: width 0.3s, fill 0.3s; }
+.tdc-qualitat .aqi-mark { transition: transform 0.3s; }
+.tdc-qualitat.alarm .alarm { animation: pk-alarm 0.25s steps(2) 8; }
+.tdc-qualitat.alarm .b { animation: pk-shake 0.1s linear 10; }
+@keyframes pk-alarm { 0% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes pk-shake { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(1.5px); } }
+/* Sismògraf: el tambor gira, l'agulla tremola més com més amplitud; en el terratrèmol, tot balla */
+.tdc-sismograf .drum { animation: pk-spin 6s linear infinite; }
+.tdc-sismograf .b { animation: pk-shake calc(0.4s - var(--amp, 0) * 0.3s) linear infinite; }
+.tdc-sismograf.quake .b { animation: pk-quake 0.07s linear 12; }
+@keyframes pk-quake { 0%, 100% { transform: translate(0, 0); } 25% { transform: translate(-3px, 1px); } 75% { transform: translate(3px, -1px); } }
+/* Colom: cap amunt i avall */
+.tdc-colom .b { transform-box: view-box; transform-origin: 60px 100px; animation: pk-peck 1.8s ease-in-out infinite; }
+@keyframes pk-peck { 0%, 70%, 100% { transform: rotate(0); } 80% { transform: rotate(-6deg); } }
+/* Cérvol: tremola com més nerviós; el bot d'esglai */
+.tdc-cervolciutat .b { animation: pk-shake calc(0.6s - var(--nerv, 0) * 0.4s) linear infinite; }
+.tdc-cervolciutat.jump .b { animation: pk-jump 0.5s cubic-bezier(.2, .8, .4, 1); }
+@keyframes pk-jump { 40% { transform: translateY(-16px); } }
+/* Falcó: el vent i el picat (desapareix cap avall i torna) */
+.tdc-falco .wind { animation: pk-pulse 0.6s linear infinite; }
+.tdc-falco.dive .b, .tdc-falco.dive .pcs { animation: pk-dive 0.9s ease-in; }
+@keyframes pk-dive { 35% { transform: translateY(40px) scale(0.6); opacity: 0; } 60% { transform: translateY(-30px); opacity: 0; } 100% { transform: none; opacity: 1; } }
+/* Rat penat: les ones del sonar ixen del cap */
+.tdc-ratpenat .sn { animation: pk-sonar 1.8s ease-out infinite; opacity: 0; }
+.tdc-ratpenat .sn.s1 { animation-delay: 0.3s; } .tdc-ratpenat .sn.s2 { animation-delay: 0.6s; }
+.tdc-ratpenat.sonar .sn { animation-duration: 0.5s; }
+@keyframes pk-sonar { 0% { opacity: 0; transform: translateY(6px); } 30% { opacity: 1; } 100% { opacity: 0; transform: translateY(-6px); } }
+/* Hotel: les abelles volen al voltant */
+.tdc-hotel .pc { animation: pk-buzz 1.2s ease-in-out infinite; }
+.tdc-hotel .pc.pcgrow { animation: frac-grow linear forwards; }
+.tdc-hotel .pc.k1 { animation-delay: -0.4s; } .tdc-hotel .pc.k2 { animation-delay: -0.8s; }
+@keyframes pk-buzz { 0%, 100% { transform: translate(0, 0); } 33% { transform: translate(3px, -3px); } 66% { transform: translate(-2px, 2px); } }
+/* Compactadora: el pistó baixa i premsa; el cub creix amb la ferralla */
+.tdc-compactadora .pc { transform: scale(calc(0.7 + var(--scrap, 0) * 0.5)); }
+.tdc-compactadora.press .b { animation: pk-press 0.5s ease-in-out; }
+@keyframes pk-press { 40% { transform: translateY(3px) scaleY(0.96); } }
+/* Horta: les tomates maduren; la collita */
+.tdc-horta .pcs { animation: pk-pulse 3s ease-in-out infinite; }
+.tdc-horta.harvest .b { animation: pk-jump 0.6s ease-out; }
+.tdc-horta.harvest .pcs { filter: drop-shadow(0 0 10px #7fff9a); }
+
+/* ---- al camí: les arrels, l'heura i les fulles daurades */
+.tdb-arrel .ar-crack { fill: none; stroke: #1a1c20; stroke-width: 52; stroke-linejoin: round; opacity: 0.75; }
+.tdb-arrel .ar-root { fill: none; stroke: #7ddc5a; stroke-width: 3; stroke-dasharray: 18 7 4 7; opacity: 0.8; filter: drop-shadow(0 0 4px #7ddc5a); transform: translateY(-10px); }
+.tdb-arrel .ar-root.r2 { stroke-dasharray: 6 12 22 9; transform: translateY(12px); }
+.tdb-arrel.lv2 .ar-root, .tdb-arrel.lv3 .ar-root { stroke-width: 4.5; }
+.tdb-arrel.lv3 .ar-crack { stroke-width: 64; }
+.tdb-arrel.burst .ar-root { animation: pk-rootburst 0.6s ease-out; }
+@keyframes pk-rootburst { 30% { stroke-width: 9; opacity: 1; } }
+.tdb-heura .hv-band { fill: none; stroke: #7ddc5a; stroke-width: 58; stroke-linejoin: round; opacity: 0.12; }
+.tdb-heura .hv-stem { fill: none; stroke: #4aa83a; stroke-width: 3; opacity: 0.9; }
+.tdb-heura .hv-leaf { fill: none; stroke: #9fff6a; stroke-width: 12; stroke-dasharray: 7 22; stroke-linecap: round; opacity: 0.85; transform: translateY(-9px); filter: drop-shadow(0 0 3px #7ddc5a); }
+.tdb-heura .hv-leaf.l2 { stroke-dashoffset: 14; transform: translateY(9px); }
+.tdb-heura .hv-band, .tdb-heura .hv-stem, .tdb-heura .hv-leaf { animation: pk-ivygrow 1.2s ease-out; }
+.tdb-heura.grab .hv-leaf { animation: pk-rootburst 0.7s ease-out; stroke: #d8ff9a; }
+@keyframes pk-ivygrow { from { opacity: 0; } }
+.tdb-arrel.gone, .tdb-heura.gone, .tdb-fulla.gone { transition: opacity 0.35s; opacity: 0; }
+.tdb-fulla { animation: pk-flyin 0.7s cubic-bezier(.3, .6, .5, 1) backwards; }
+.tdb-fulla .fl-glow { fill: #ffd27a; opacity: 0.12; stroke: #ffd27a; stroke-width: 1.5; stroke-dasharray: 4 6; }
+.tdb-fulla .fl-leaf { fill: #ffe9a8; stroke: #ffd27a; stroke-width: 1; }
+.tdb-fulla .fl-sprout { fill: none; stroke: #ffd27a; stroke-width: 2; stroke-linecap: round; transform-box: fill-box; transform-origin: 50% 100%; animation: pk-sprout 2s ease-in-out infinite; }
+@keyframes pk-flyin { from { translate: var(--fx) var(--fy); opacity: 0.4; } }
+@keyframes pk-sprout { 0%, 100% { transform: scaleY(0.8); } 50% { transform: scaleY(1.1); } }
+.parc-prev.ar { stroke: #7ddc5a; opacity: 0.25; stroke-dasharray: 10 6; }
+.parc-prev.hv { stroke: #9fff6a; opacity: 0.25; }
+
+/* ---- el picat del falcó i la ferralla que vola cap a la compactadora */
+.tdb-picat .pk-trail { fill: none; stroke: #3fe0d0; stroke-width: 26; opacity: 0.25; stroke-linejoin: round; animation: pk-fade 0.9s ease-out forwards; }
+.tdb-picat .pk-core { fill: none; stroke: #e8fffb; stroke-width: 3; stroke-linejoin: round; animation: pk-fade 0.9s ease-out forwards; }
+.tdb-picat .pk-bird { animation: pk-flyby 0.45s ease-in forwards; }
+@keyframes pk-flyby { from { transform: translate(var(--x0), var(--y0)); } to { transform: translate(var(--x1), var(--y1)); } }
+@keyframes pk-fade { from { opacity: 1; } to { opacity: 0; } }
+.tdb-scrapfly .sf { fill: #c8925a; stroke: #e8c070; stroke-width: 1; animation: pk-scrap 0.7s ease-in forwards; }
+@keyframes pk-scrap { to { transform: translate(var(--dx), var(--dy)) scale(0.5); opacity: 0.3; } }
+
+/* ---- els esclats */
+.tdb-burst .bz-sis { animation: pk-sis 0.8s ease-out forwards; transform-box: fill-box; transform-origin: center; }
+.tdb-burst .bz-sis.s2 { animation-duration: 0.5s; }
+@keyframes pk-sis { 0% { transform: scale(0.3); opacity: 1; } 100% { transform: scale(1); opacity: 0; } }
+.tdb-burst .bz-gust { transform: rotate(var(--a)); animation: pk-gust 0.7s ease-out forwards; }
+@keyframes pk-gust { 0% { opacity: 1; } 100% { opacity: 0; transform: rotate(var(--a)) translateX(30px); } }
+.tdb-burst .bz-eco { animation: pk-sis 0.7s ease-out backwards; transform-box: fill-box; transform-origin: center; }
+.tdb-burst .bz-bee, .tdb-burst .bz-smog { animation: pk-out 0.9s ease-out forwards; }
+@keyframes pk-out { to { transform: translate(var(--dx), var(--dy)); opacity: 0; } }
+.tdb-burst .bz-leafup { animation: pk-up 0.9s ease-out forwards; }
+@keyframes pk-up { to { transform: translate(var(--dx), -50px); opacity: 0; } }

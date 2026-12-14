@@ -35,6 +35,8 @@ els esbossos aprovats, a `tools/esbossos/esb1.js` (gratacel) i `tools/esbossos/e
 | fau | **Colom missatger** (comuna): arreplega ferralla i la llança | **Cérvol perdut a la ciutat**: llança les banyes; com més distraccions a prop, més ràpid (fins a ×2); cada pocs tirs, bot d'esglai i solta les dues banyes alhora | **Falcó pelegrí**: picat que travessa en línia totes les d'un tram | **Rat penat del pont** (home-rat-penat tecnològic): ecolocalització; l'eco rebota i salta en cadena, més mal a cada rebot |
 | cns | **Punt verd** (comuna): llança envasos reciclats | **Hotel d'insectes**: abelles i marietes que piquen en zona | **Compactadora de ferralla**: arreplega la ferralla de les que moren, la premsa en un cub i el llança a la més forta (més ferralla, més mal) | **Horta urbana**: cultiva; cada onada cull i dona maná i millora les criatures del voltant (res de curar el cristall) |
 
+- [x] **Fet el 14/12** (les 16; detall a `docs/acte2.md`, «Criatures del parc»).
+
 Mateix procés que les del gratacel: dades a `js/td/data.js` (+ element), dibuix a `js/td/art/08-criatures-metropoli.js`
 (a partir de l'esbós), rol/habilitat a `js/td/battle/`, CSS a `td/8-metropoli.css`, escena de demostració a
 `js/td/demo.js`, balanç amb `W=301` (forestal), demostració comprovada, una entrada a `docs/acte2.md`.

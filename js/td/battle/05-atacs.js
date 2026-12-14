@@ -101,6 +101,7 @@ function tdbFire0(t) {
   if (d.role === "semafor") { tdbSemaforShot(t, targets[0]); return true; } // (el Semàfor lògic: una llum)
   if (d.role === "radar") { tdbProjectile(t, targets[0], t.stats.dmg * tdbRadarK(d, targets[0]), { part: "l" }); tdbRadarShow(t, targets[0]); return true; } // (el Radar: la multa, segons la velocitat)
   if (d.role === "heat") { tdbHeatShot(t, targets[0]); return true; } // (el Mapa de calor: un píxel)
+  if (TDB_PARC[d.role]) { TDB_PARC[d.role](t, targets[0], targets); return true; } // (les del parc de la Metròpoli, 10-parc.js)
   if (d.role === "besso") { tdbBessoShot(t, targets[0]); return true; } // (el Bessó digital: com la criatura que clona)
   if (d.role === "abac") { tdbAbacShot(t, targets[0]); return true; } // (l'Àbac: una boleta) // (l'Engranatge π: la dent de dalt, i gira 60°)
   if (d.role === "pulse") { tdbPulse(t); return true; }
@@ -354,6 +355,7 @@ function tdbProjectile(t, target, dmg, opts = {}) {
 }
 function tdbHit(p, e) {
   const d = p.d, ab = p.t.stats.ability;
+  if (p.onHit) p.onHit(p, e); // (les del parc: l'empenta, la picada en zona…)
   if (p.sem != null) tdbSemaforHit(p, e); // (el Semàfor lògic: la llum roja, la condició AND)
   if (d.debug) tdbBreakpoint(p.t, e);
   if (p.gitPair) { if (++p.gitPair.n === 2) tdbGitResolve(p.t, p.gitPair.A, p.gitPair.B); return; } // (el Git: les dues boles daurades del merge)
@@ -613,7 +615,7 @@ function tdbChainDraw(ch) {
     const L = Math.hypot(x1 - x0, y1 - y0), main = tdbZig(x0, y0, x1, y1, Math.max(3, Math.round(L / 14)), Math.min(30, L * 0.3)),
       fork = tdbZig(...tdbForkFrom(x0, y0, x1, y1, Math.min(26, L * 0.5)), 3, 10);
     const ph = TD_DEFENDERS[ch.t.id]?.phase; // (la Matrícula de l'Abisme: el raig va cap al lila de fase en fase)
-    const w = ch.big ? 1.9 : 1, C = ch.big ? [TD_OVER_COLOR, "#d9a8ff", "#c07aff"] : ph != null ? TD_MH_PHASES[ph].bolt : [TD_GLOW.maq, "#e8fbff", "#b8f0ff"]; // la sobrecàrrega, més gros i violeta
+    const w = ch.big ? 1.9 : 1, C = ch.big ? [TD_OVER_COLOR, "#d9a8ff", "#c07aff"] : ph != null ? TD_MH_PHASES[ph].bolt : (TD_DEFENDERS[ch.t.id]?.chainC || [TD_GLOW.maq, "#e8fbff", "#b8f0ff"]); // la sobrecàrrega, més gros i violeta
     return `<g opacity="${Math.min(1, k * 1.8).toFixed(2)}"><polyline points="${main}" fill="none" stroke="${C[0]}" stroke-width="${9 * w}" opacity="0.3" stroke-linejoin="round"/>
       <polyline points="${main}" fill="none" stroke="${C[1]}" stroke-width="${2.6 * w}" stroke-linejoin="round"/><polyline points="${fork}" fill="none" stroke="${C[2]}" stroke-width="1.4" stroke-linejoin="round"/></g>`;
   }).join("") + ch.zaps.map(z => { // espurna damunt de cada distracció tocada, que la seguix
@@ -1226,6 +1228,7 @@ const TD_STRUCTS = {
 };
 // Quan el camí canvia (el mapa s'amplia), el Contrafoc torna a posar les línies
 function tdbRelines() {
+  if (typeof tdbParcRelines === "function") tdbParcRelines(); // (les arrels i l'heura del parc)
   for (const t of Object.values(tdb.towers)) if (TD_DEFENDERS[t.id].role === "bridge") { t.bridge?.el?.remove(); tdbPlaceBridge(t); }
   for (const t of Object.values(tdb.towers)) if (t.zone || t.tape || t.windEl || t.obs) { tdbClearMarine(t); tdbPlaceMarine(t); }
   for (const t of Object.values(tdb.towers)) if (TD_DEFENDERS[t.id].role === "line") {

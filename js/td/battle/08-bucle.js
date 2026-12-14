@@ -96,6 +96,7 @@ function tdbUpdate(dt) {
   if (tdb.waves?.length) tdbWaves(dt);
   if (tdb.zones?.length) tdbZones(dt);
   if (tdb.escales?.length) for (const E of [...tdb.escales]) if (tdb.time > E.until || !tdb.towers[E.t.slot]) tdbEscalaOff(E); // (els trams de l'Escala mecànica s'acaben)
+  if (tdb.parc?.length) tdbParcTick(dt); // (les arrels, l'heura i les fulles daurades del parc)
   if (tdb.bigues?.length) tdbBiguesTick(); // (les bigues de la Grua torre, en tocar terra)
   if (tdb.bps?.length) tdbBreakpointsTick();
   if ((tdb.heatDrawT = (tdb.heatDrawT || 0) + dt) >= 0.5) { tdb.heatDrawT = 0; for (const t of Object.values(tdb.towers)) if (TD_DEFENDERS[t.id].role === "heat") tdbHeatDraw(t); } // (el Mapa de calor, damunt del camí)
@@ -211,6 +212,7 @@ function tdbUpdate(dt) {
     if (TD_DEFENDERS[t.id].catch) tdbTryCatch(t, dt); // (el Cranc try/catch i el Cranc reial)
     if (TD_DEFENDERS[t.id].role === "observatory") tdbObserve(t);
     if (TD_DEFENDERS[t.id].role === "crowd") t.svg?.style.setProperty("--crowd", Math.min(1, tdb.enemies.length / 25).toFixed(2));
+    if (TD_DEFENDERS[t.id].parcT) tdbParcTower(t, dt); // (les del parc: el cérvol nerviós, l'índex de l'aire, l'horta…)
     t.cd -= dt * tdbTideMult(t) * (t.lagT > 0 ? t.lagMult : 1) * (1 + tdbCleanBonus(t, "rate")); if (t.lagT > 0) t.lagT -= dt; // (el «lag» del Router caigut; la neteja, més de pressa)
     if (t.cd <= 0 && tdbFire(t)) t.cd = 1 / t.stats.rate;
     else if (t.cd < 0) t.cd = 0;
@@ -554,6 +556,7 @@ function tdbStartWave() {
   }
   tdb.wave++;
   for (const t of Object.values(tdb.towers)) if (TD_DEFENDERS[t.id].role === "besso") tdbBessoPick(t, true); // (el Bessó digital canvia de criatura cada onada)
+  tdbParcWave(); // (el parc: la collita de l'horta, les arrels i l'heura creixen)
   tdb.started = true;
   tdb.waveRunning = true;
   tdb.pause = 0;
