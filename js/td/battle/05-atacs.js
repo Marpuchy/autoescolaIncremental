@@ -1459,6 +1459,7 @@ function tdbHeatAt(e, cell) { const i = tdb.paths.indexOf(tdbP(e)); return tdb.h
 function tdbHeatShot(t, e) {
   const H = TD_DEFENDERS[t.id].heat, k = Math.min(H.max, tdbHeatAt(e, H.cell) / H.full), n = (t.shots - 1) % 20, sel = `.px.p${n}`;
   tdbProjectile(t, e, t.stats.dmg * (1 + k), { from: tdbThrowFrom(t, "c", sel) });
+  const S = TD_DEFENDERS[t.id].semafor; if (S?.every && t.shots % S.every === 0) { const q = tdb.projs[tdb.projs.length - 1]; q.sem = 0; if (q.el) q.el.style.color = TDB_SEM[0]; } // (la Ciutat intel·ligent: la llum roja)
   const g = t.svg?.querySelector(sel);
   if (g) { g.classList.remove("grow"); void g.getBoundingClientRect(); g.style.animationDuration = `${(8 / t.stats.rate).toFixed(2)}s`; g.classList.add("grow"); }
 }

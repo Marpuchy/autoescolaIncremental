@@ -229,6 +229,17 @@ que ja tenies comptem que ja les has vistes. Al grimori, les pestanyes amb criat
 - Ajolot: el barret canvia amb la pell (`HATS` dins de `tdAxoSvg`; leucístic, bioluminescent, núvol, fumarola i túnica):
   colors i decoració (estreles, llumetes de neó, núvols, lava i fum, lluna i estreles d'or).
 
+## Els mons 2-6 de la Metròpoli (14/12, `js/td/battle/11-metro-mons.js`, `td/11-metro-mons.css`)
+
+- Cada mecànica s'encén amb una propietat del món: `lights` (semàfors), `holos` (anuncis hologràfics que fan distraccions
+  falses, `def.fake`), `scrap` (munts de ferralla, `def.pile`, que només trenca el mal en zona), `blackout` (apagons amb
+  generadors) i `floors` (amb `layouts`: planta a planta, per ordre). El món 6 les junta totes. Detall a `docs/acte2.md`.
+- Ganxos al motor: `tdbMetroK` i `tdbMetroSpeed` a `tdbSpeedMult`, `tdbMetroTick` a `tdbUpdate`, `tdbMetroEnemy` a
+  `tdbEnemyAbility`, `tdbMetroRelines` a `tdbRelines`, `tdbScrapDrop` a `tdbOnKill`, i a `tdbDamage` l'ascensor
+  (`e.liftT`) i el guàrdia (`e.guarded`). Les falses: `tdbKill`/`tdbOnKill` no donen res, `tdbWaveDone` no les espera.
+  `tdbTargets` salta la ferralla; `tdbVisible` salta `e.shadow` (el Lladre de coure a l'apagada). `noGiant` (01-obrir.js,
+  `tdGiantTypes`): distraccions que no ixen mai gegants. `tdb.waveStartT`: quan ha començat l'onada.
+
 ## El parc de la Metròpoli (14/12, `js/td/art/09-criatures-parc.js`, `js/td/battle/10-parc.js`, `td/10-parc.css`)
 
 - Les 16 criatures del parc (Forestal, mode `mtf`); el detall és a `docs/acte2.md`. Ganxos nous al motor: `TDB_PARC[role]` a

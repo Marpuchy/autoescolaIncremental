@@ -149,3 +149,19 @@ Object.assign(TD_ART, {
     proj: tomato(0, 0), throw: { c: [34, 58] } },
 });
 })();
+
+// ---- les Matrícules d'Honor de la Metròpoli (món 6 de cada sala; 14/12): les dues criatures de la fusió, juntes damunt
+// d'una sola base (sense la base de cadascuna), més grans les peces que llancen
+(() => {
+const noBase = svg => svg.replace(/<g class="rune">[\s\S]*?<\/g>/, "");
+Object.assign(TD_ART, {
+  // Ciutat intel·ligent: el Mapa de calor al darrere (gran) i el Semàfor lògic al davant, a l'esquerra
+  ciutatintel: { svg: `${runeBase(TD_GLOW.dad)}<g transform="translate(22 -6) scale(0.86)">${noBase(TD_ART.mapacalor.svg)}</g>
+      <g transform="translate(-4 30) scale(0.62)">${noBase(TD_ART.semaforlogic.svg)}</g>`,
+    proj: TD_ART.mapacalor.proj, throw: { c: [74, 40] } },
+  // Selva urbana: la paret d'heura al darrere i la llosa partida per les arrels al davant
+  selvaurbana: { svg: `${runeBase(TD_GLOW.mnt)}<g transform="translate(18 -8) scale(0.82)">${noBase(TD_ART.heura.svg)}</g>
+      <g transform="translate(-6 30) scale(0.7)">${noBase(TD_ART.arrel.svg)}</g>`,
+    proj: TD_ART.heura.proj, throw: { c: [64, 46] } },
+});
+})();

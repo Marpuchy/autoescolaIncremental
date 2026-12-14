@@ -43,6 +43,8 @@ Mateix procés que les del gratacel: dades a `js/td/data.js` (+ element), dibuix
 
 ## 3. Mons 2-6 de la Metròpoli (402-406 i 502-506, mateix traçat i enemics a les dues sales)
 
+- [x] **Fets el 14/12** (els cinc, a les dues sales; detall a `docs/acte2.md`).
+
 | # | Mecànica | Què passa |
 |---|---|---|
 | 2 | Semàfors | Trams amb semàfor: en roig els enemics es paren i s'amunteguen; en verd ixen de colp. |
@@ -59,7 +61,7 @@ planeta i desbloqueja el que toque (com el Cor de l'Abisme).
 
 ## 4. Al final
 
-- [ ] Matrícules d'Honor de la Metròpoli (fusions, com a l'Abisme: `TD_FORGE` amb `world`).
+- [x] Matrícules d'Honor de la Metròpoli: Ciutat intel·ligent (406) i Selva urbana (506) (14/12; només la del món 6).
 - [ ] Balanç de tots els mons amb `python tools/td-progres.py mti` / `mtf` i de les criatures amb `tools/td-bot.py`.
 - [ ] `TD_METRO_LIVE` es queda `false` fins que l'usuari ho diga.
 - [ ] Comprovacions: errors de pàgina 0, demostracions (`tools/td-demo-check.py`), sense scroll horitzontal a 1440 /

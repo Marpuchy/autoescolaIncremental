@@ -977,6 +977,19 @@ fins que **tots dos** heu passat el món 6 de l'Abisme (`tdAbyssHeart`: el de la
 - `needs`: 405 / 505. `hp` 1,2, maná inicial +260. Bot: Informàtica 9 (etapa 3) i 29 (etapa 5); Forestal 14 i 49 (amb
   `hp` 1,5). És el món més difícil.
 
+### Matrícules d'Honor de la Metròpoli (14/12)
+
+Una per sala, la del món 6 (`TD_FORGE`, recepta): són fusions de dues criatures del mateix camp i fan servir el codi
+de totes dues. Dibuix: les dues criatures juntes damunt d'una sola base (`js/td/art/09-criatures-parc.js`), amb les
+animacions de cadascuna i una brillantor pròpia (`td/10-parc.css`).
+- **Ciutat intel·ligent** (`ciutatintel`, dad, foc + elèctric; dany 55, abast 320, 170): Semàfor lògic + Mapa de calor.
+  És el Mapa de calor (fins a ×2,2 als trams roents) i, cada 3 tirs, el píxel és la llum roja del semàfor (ràpida I
+  feble: parada 1,4 s; `semafor.every`, a `tdbHeatShot`). Cada 6, `calor` ×2,5. DPS sol (W=201, sense trànsit): 79 amb
+  dany 40.
+- **Selva urbana** (`selvaurbana`, mnt, natura + físic; dany 30, abast 310, 170): Heura + Arrel trencaasfalt. L'heura
+  cobrix trams del camí (120, +60 per onada, fins a 360) i, cada 5 tirs, les arrels hi esclaten davall (`trenca`, ×3,
+  parades 0,8 s). DPS sol (W=301): 137.
+
 ## Decisions preses sense preguntar (14/12, la tasca «Metròpoli: fer tot el pendent»)
 
 L'usuari va demanar fer tota la llista de `docs/pendent-metropoli.md` sense preguntar res i revisar-ho després. El que es
@@ -1001,5 +1014,12 @@ va triar:
   salta els semàfors llevava 20 vides). La vida del món s'ha triat perquè el bot passe l'onada 10 a l'etapa mitjana.
 - **Món 4**: la ferralla la trenca només el mal en zona (era la manera més clara de «si no la trenques amb mal en zona»);
   el munt sí que fa esperar l'onada (o el trenques o es munta).
+- **Matrícules**: només n'hi ha dues (la del món 6 de cada sala), fusions de criatures que ja hi eren. Els mons 1-5 de
+  la Metròpoli no en donen (al final del món ix el trofeu, `tdbLevelCelebrate`). Si se'n volen més, com a l'Abisme (una per
+  món), queden per fer.
+- **El món 6 no desbloqueja res**: encara no hi ha planeta 4, així que no hi ha cap «cor» com el de l'Abisme
+  (`tdAbyssHeart`).
+- **Peces dels caps**: cap a la pell (`pell` amb `skin` faria canviar el barret i la pell); a l'ajolot, mà i branquies;
+  a la granota, cap i mà.
 - **Horta**: les tomates esquitxen (per a pujar-la de 35 a 55 sense tocar la collita); la millora de les veïnes és la del Montecarlo (`dany` ×1,6 o `ritme` ×1,5, a torns), 20 s; a la demostració
   cull cada 10 s.

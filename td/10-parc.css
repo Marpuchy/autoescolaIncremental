@@ -123,3 +123,20 @@
 @keyframes pk-out { to { transform: translate(var(--dx), var(--dy)); opacity: 0; } }
 .tdb-burst .bz-leafup { animation: pk-up 0.9s ease-out forwards; }
 @keyframes pk-up { to { transform: translate(var(--dx), -50px); opacity: 0; } }
+
+/* ---- les Matrícules d'Honor de la Metròpoli: les animacions de les dues criatures de la fusió, juntes */
+.tdc-ciutatintel .px, .tdc-ciutatintel .lt { transform-box: fill-box; transform-origin: center; }
+.tdc-ciutatintel .px { animation: heat-px 3.1s ease-in-out infinite; }
+.tdc-ciutatintel .px.grow, .tdc-ciutatintel .lt.grow { animation: frac-grow linear forwards; }
+.tdc-ciutatintel .scan { animation: heat-scan 2s linear infinite; }
+.tdc-ciutatintel .gate { animation: git-mk 2.2s steps(2) infinite; }
+.tdc-ciutatintel.erupt > g { animation: heat-erupt 0.6s ease-out; }
+.tdc-ciutatintel { animation: mh-city 4s ease-in-out infinite; }
+@keyframes mh-city { 0%, 100% { filter: drop-shadow(0 0 4px #ff8a3a); } 50% { filter: drop-shadow(0 0 10px #ffe14a); } }
+.tdc-selvaurbana .pc { animation: pk-leaf 3s ease-in-out infinite; }
+.tdc-selvaurbana .pc.pcgrow { animation: frac-grow linear forwards; }
+.tdc-selvaurbana .pc.k1, .tdc-selvaurbana .pc.k3, .tdc-selvaurbana .pc.k5 { animation-delay: -1.5s; }
+.tdc-selvaurbana .roots-glow { animation: pk-pulse 2.4s ease-in-out infinite; }
+.tdc-selvaurbana.erupt > g { animation: pk-hop 0.5s ease-out; }
+.tdc-selvaurbana { animation: mh-selva 5s ease-in-out infinite; }
+@keyframes mh-selva { 0%, 100% { filter: drop-shadow(0 0 4px #7ddc5a); } 50% { filter: drop-shadow(0 0 12px #c8ff8a); } }

@@ -131,14 +131,16 @@ function tdbBlackDraw(on) {
   const B = tdbMW().blackout;
   let g = $("tdb-fx").querySelector(".tdb-black");
   if (!g) {
-    const [x0, y0] = tdbS(-600, -400), [x1, y1] = tdbS(2200, 1400), id = "blk-mask";
+    const A = tdbS(-600, -400), Bq = tdbS(2200, 1400), id = "blk-mask"; // (al mòbil el mapa està girat: cantonades en qualsevol ordre)
+    const x0 = Math.min(A[0], Bq[0]), y0 = Math.min(A[1], Bq[1]), x1 = Math.max(A[0], Bq[0]), y1 = Math.max(A[1], Bq[1]);
+    const rS = (x, y, r) => { const [sx, sy] = tdbS(x, y), [ex, ey] = tdbS(x + r, y); return Math.hypot(ex - sx, ey - sy); };
     g = el("g", { class: "tdb-black" }, $("tdb-fx"));
-    const holes = B.gens.map(([x, y, r]) => { const [sx, sy] = tdbS(x, y), [rx] = tdbS(x + r, y); return `<circle cx="${sx.toFixed(0)}" cy="${sy.toFixed(0)}" r="${(rx - sx).toFixed(0)}" fill="black"/>`; }).join("");
+    const holes = B.gens.map(([x, y, r]) => { const [sx, sy] = tdbS(x, y); return `<circle cx="${sx.toFixed(0)}" cy="${sy.toFixed(0)}" r="${rS(x, y, r).toFixed(0)}" fill="black"/>`; }).join("");
     g.innerHTML = `<defs><mask id="${id}"><rect x="${x0}" y="${y0}" width="${x1 - x0}" height="${y1 - y0}" fill="white"/>${holes}</mask></defs>
       <rect class="blk" x="${x0}" y="${y0}" width="${x1 - x0}" height="${y1 - y0}" mask="url(#${id})"/>`;
     const gl = el("g", { class: "tdb-gens" }, $("tdb-lines"));
-    gl.innerHTML = B.gens.map(([x, y, r]) => { const [sx, sy] = tdbS(x, y), [rx] = tdbS(x + r, y);
-      return `<g transform="translate(${sx.toFixed(0)} ${sy.toFixed(0)})"><circle r="${(rx - sx).toFixed(0)}" class="gen-r"/><rect x="-20" y="-30" width="40" height="34" rx="5" class="gen-box"/>
+    gl.innerHTML = B.gens.map(([x, y, r]) => { const [sx, sy] = tdbS(x, y);
+      return `<g transform="translate(${sx.toFixed(0)} ${sy.toFixed(0)})"><circle r="${rS(x, y, r).toFixed(0)}" class="gen-r"/><rect x="-20" y="-30" width="40" height="34" rx="5" class="gen-box"/>
         <path d="M2 -24 L-6 -10 H1 L-3 0 L8 -15 H1 Z" class="gen-bolt"/><circle cx="-12" cy="-22" r="2.4" class="gen-led"/></g>`; }).join("");
   }
   if (on !== tdb.blackWas) { tdb.blackWas = on; g.classList.toggle("on", on); $("tdb-lines").querySelector(".tdb-gens")?.classList.toggle("on", on);

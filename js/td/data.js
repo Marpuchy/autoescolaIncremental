@@ -565,6 +565,13 @@ const TD_DEFENDERS = {
                  desc: "Un cub i la seua còpia hologràfica. Clona la criatura de prop que més mal fa i dispara com ella, un 15 % més forta (amb les seues habilitats). Cada onada canvia a una altra (l'anterior queda en espera). Si no en pot clonar cap, dispara els seus cubs." },
   bracrobot:   { mode: "mti", subj: "prg", rar: "comu", name: "Braç robòtic bucle", dmg: 12, rate: 1.5, range: 230, cost: 30, role: "single", regrow: 0.6, cable: true,
                  desc: "Un braç robòtic de cadena de muntatge, amb «for» al panell de la base. Llança la pinza, lligada al canell per un cable, contra la distracció; el cable es recull i li'n torna a créixer una altra." },
+  // ---- les Matrícules d'Honor de la Metròpoli (món 6 de cada sala, fusions; 14/12)
+  ciutatintel: { mode: "mti", subj: "dad", rar: "mh", name: "Ciutat intel·ligent", dmg: 55, rate: 1, range: 320, cost: 170, role: "heat",
+                 heat: { cell: 40, full: 20, max: 1.2 }, semafor: { stop: 1.4, soft: 0.3, fast: 60, weak: 0.6, every: 3 }, special: { every: 6, type: "calor", hot: 0.5, mult: 2.5 },
+                 desc: "El Semàfor lògic i el Mapa de calor, fets u: la ciutat que ho mira tot. Pinta el trànsit al camí i pega més als trams roents (fins a ×2,2); cada 3 tirs, el píxel és la llum roja del semàfor (ràpida I feble: parada 1,4 s). Cada 6 tirs, els trams roents esclaten (×2,5)." },
+  selvaurbana: { mode: "mtf", subj: "mnt", rar: "mh", name: "Selva urbana", dmg: 30, rate: 1, range: 310, cost: 170, role: "pcs", pcs: 6,
+                 ivy: { len: 120, step: 60, max: 360, dps: 1, slow: 0.35 }, special: { every: 5, type: "trenca", mult: 3, stun: 0.8 },
+                 desc: "L'Heura i l'Arrel trencaasfalt, fetes u: la selva es menja la ciutat. L'heura cobrix trams del camí (120, +60 per onada, fins a 360), que frenen i fan mal, i llança les fulles. Cada 5 tirs, les arrels esclaten davall de l'heura: ×3 i parades 0,8 s." },
   // ---- ACTE 2, la Metròpoli (el parc de ferralla, Forestal): mode "mtf" (els dibuixos, de tools/esbossos/esb2.js; el codi, a battle/10-parc.js)
   dentlleo:    { mode: "mtf", subj: "mnt", rar: "comu", name: "Dent de lleó", dmg: 16, rate: 1.4, range: 240, cost: 30, role: "pcs", pcs: 12, projSpeed: 0.5,
                  desc: "Un dent de lleó que ha crescut entre dues lloses. Bufa les llavors de la bola d'una en una, que planegen amb el seu paracaigudes fins a la distracció; la bola es torna a omplir a poc a poc." },
@@ -639,6 +646,9 @@ const TD_FORGE = {
   hidra:       { world: 305, evolve: "taurobalena", key: "💎 Pedra de la hidra de les xemeneies" },
   balenaremoli:{ world: 206, evolve: "balena", key: "💎 Pedra del narval blanc" },
   reservafosa: { world: 306, from: ["biorock", "boiareserva"], key: "📜 Recepta de la reserva de la fosa" },
+  // la Metròpoli (el món 6 de cada sala)
+  ciutatintel: { world: 406, from: ["semaforlogic", "mapacalor"], key: "📜 Recepta de la ciutat intel·ligent" },
+  selvaurbana: { world: 506, from: ["heura", "arrel"], key: "📜 Recepta de la selva urbana" },
 };
 
 // Distraccions (enemics). lore: la descripció del bestiari (amb gràcia, com al compendi de l'autoescola); desc: què fa.
@@ -928,8 +938,8 @@ const TD_DEFENDER_ELEMENT = {
 // Les Matrícules d'Honor tenen dos elements: cada colp fa la meitat del dany amb cadascun
 const TD_DEFENDER_ELEMENT2 = { dron: "electric", pimare: "arca", quantic: "buit", spaghetti: "foc", turing: "arca", os: "natura", matriu: "arca", xarxa: "arca", vm: "arca", aguila: "natura", sumatori: "arca", brigada: "natura" };
 // Matrícules de l'Abisme: l'element de les seues ingredients, i el segon, el de l'altra (o el de l'Abisme)
-Object.assign(TD_DEFENDER_ELEMENT, { espiral: "buit", crancreial: "arca", dijkstra: "aigua", observatori: "llum", tonyines: "aigua", boscsubmari: "natura", anell: "electric", geotermica: "aigua", hidra: "ombra", balenaremoli: "aigua", reservafosa: "natura", clinica: "aigua" });
-Object.assign(TD_DEFENDER_ELEMENT2, { espiral: "aigua", crancreial: "fisic", dijkstra: "llum", observatori: "fisic", tonyines: "fisic", boscsubmari: "aigua", anell: "aigua", geotermica: "foc", hidra: "foc", balenaremoli: "arca", reservafosa: "llum", clinica: "natura" });
+Object.assign(TD_DEFENDER_ELEMENT, { ciutatintel: "foc", selvaurbana: "natura", espiral: "buit", crancreial: "arca", dijkstra: "aigua", observatori: "llum", tonyines: "aigua", boscsubmari: "natura", anell: "electric", geotermica: "aigua", hidra: "ombra", balenaremoli: "aigua", reservafosa: "natura", clinica: "aigua" });
+Object.assign(TD_DEFENDER_ELEMENT2, { ciutatintel: "electric", selvaurbana: "fisic", espiral: "aigua", crancreial: "fisic", dijkstra: "llum", observatori: "fisic", tonyines: "fisic", boscsubmari: "aigua", anell: "aigua", geotermica: "foc", hidra: "foc", balenaremoli: "arca", reservafosa: "llum", clinica: "natura" });
 for (const [id, d] of Object.entries(TD_DEFENDERS)) { d.el = TD_DEFENDER_ELEMENT[id] || "fisic"; if (TD_DEFENDER_ELEMENT2[id]) d.el2 = TD_DEFENDER_ELEMENT2[id]; }
 // weak: feble a; strong: forta contra; why: per què (al bestiari)
 const TD_ENEMY_ELEMENTS = {
