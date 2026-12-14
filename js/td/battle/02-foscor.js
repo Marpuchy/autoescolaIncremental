@@ -219,7 +219,7 @@ function tdWorldForWave(world, n, i = world.layoutI || 0) {
     slots: ext ? [...base.slots, ...base.ext.slots] : base.slots, extended: ext };
 }
 const tdLayoutPick = (world, now) => { const n = (world.base || world).layouts.length; let i;
-  if ((world.base || world).floors) return (now + 1) % n; /* (la Torre de la Metròpoli: planta a planta, per ordre) */
+  if ((world.base || world).floors) return Math.min(now + 1, n - 1); /* (la Torre de la Metròpoli: planta a planta fins al nucli, i s'hi queda) */
   do i = Math.floor(Math.random() * n); while (n > 1 && i === now); return i; };
 
 // ---------------------------------------------------------------- la marea (món 4 de l'Abisme, 08/12)

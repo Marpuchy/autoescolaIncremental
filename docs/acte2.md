@@ -917,13 +917,14 @@ fins que **tots dos** heu passat el món 6 de l'Abisme (`tdAbyssHeart`: el de la
   condició de `tdbWaveDone` no les compta) i s'apaguen als 6 s o en acabar l'onada (`tdbFakesTick`).
 - Enemic nou: **Finestra emergent** (`popup`): en morir en salten dues **Creuetes de tancar** (`popupx`, menudes i
   ràpides, `splitInto`). Febles a foc, fortes a arcà.
-- Caps: **L'Algoritme de recomanacions** (`algoritme`, onada 30): cada 6 s «recomana» dues còpies hologràfiques d'ell
-  (falses). Feble a buit, fort a arcà. **L'Influencer de la plaça** (`influencer`, onada 50): cada 6 s, els likes li fan
+- Caps: **L'Algoritme de recomanacions** (`recomanador`, onada 30; l'id `algoritme` ja era el cap de la Terra): cada 6 s «recomana» dues
+  còpies hologràfiques d'ell (falses, i sense cap habilitat: `tdbEnemyAbility` salta les falses). Feble a buit, fort a arcà. **L'Influencer de la plaça** (`influencer`, onada 50): cada 6 s, els likes li fan
   un escut que para 4 colps (`e.shield`). Feble a aigua, fort a elèctric.
 - Peces de l'Influencer (+10 % de dany): **Branquies de LED** (`branquiesled`, 403) i **Pal de selfie florit**
   (`palselfie`, a la mà de la granota, 503).
-- `needs`: 402 / 502. `hp` 1, maná inicial +180. Bot: Informàtica 19 (etapa 3) i 33 (etapa 5); Forestal 39 (etapa 3, amb
-  `hp` 1,15). Els hologrames fan més mal a les criatures d'un sol tir.
+- `needs`: 402 / 502. `hp` 0,9, maná inicial +200. Bot: Informàtica 19 (etapa 3, dues tirades; amb `hp` 1 eixia 9 o 19,
+  segons la sort, al primer gegant) i 33 (etapa 5, `hp` 1); Forestal 39 (etapa 3, `hp` 1,15). Els hologrames fan més mal
+  a les criatures d'un sol tir.
 
 ### Món 4 de la Metròpoli: la Ferralla (404 El Desballestament · 504 La Deixalleria del Parc, 14/12)
 
@@ -954,8 +955,8 @@ fins que **tots dos** heu passat el món 6 de l'Abisme (`tdAbyssHeart`: el de la
   (230) sense generador s'apaguen. Feble a foc, fort a ombra.
 - Peces de la Nit (+12 % d'abast): **Branquies fosforescents** (`branquiesfosfo`, 405) i **Corona de cuques de llum**
   (`coronacuques`, 505).
-- `needs`: 404 / 504. `hp` 1,4, maná inicial +220. Bot: Informàtica 29 (etapa 3) i 59 (etapa 5, amb `hp` 1,15); Forestal
-  49 (etapa 3, `hp` 1,15).
+- `needs`: 404 / 504. `hp` 1,4, maná inicial +220. Bot: Informàtica 29 (etapa 3, amb `hp` 1,15 i 1,4) i 59 (etapa 5, amb
+  `hp` 1,15); Forestal 49 (etapa 3, amb `hp` 1,15). Sense tornar a mesurar amb 1,4 a l'etapa 5 ni a Forestal.
 
 ### Món 6 de la Metròpoli: la Torre central (406 La Torre Central · 506 La Torre del Parc, 14/12)
 
@@ -974,8 +975,10 @@ fins que **tots dos** heu passat el món 6 de l'Abisme (`tdAbyssHeart`: el de la
   a elèctric.
 - Peces del Nucli (+12 % de dany): **Targeta d'accés del nucli** (`targeta`, a la mà de l'ajolot, 406) i **Corona de la
   Torre** (`coronatorre`, 506).
-- `needs`: 405 / 505. `hp` 1,2, maná inicial +260. Bot: Informàtica 9 (etapa 3) i 29 (etapa 5); Forestal 14 i 49 (amb
-  `hp` 1,5). És el món més difícil.
+- `needs`: 405 / 505. `hp` 1,2, maná inicial +260. El Guàrdia no ix gegant (`noGiant`: un guàrdia gegant blindava tota
+  l'onada 10). Bot: Informàtica 12 (etapa 3) i 29 (etapa 5, abans del canvi del guàrdia); Forestal 19 i 64. És el món
+  més difícil.
+- La Torre puja fins al nucli i s'hi queda (de l'onada 31 en avant, també els caps de la 50, la 70 i la 100).
 
 ### Matrícules d'Honor de la Metròpoli (14/12)
 
@@ -985,7 +988,7 @@ animacions de cadascuna i una brillantor pròpia (`td/10-parc.css`).
 - **Ciutat intel·ligent** (`ciutatintel`, dad, foc + elèctric; dany 55, abast 320, 170): Semàfor lògic + Mapa de calor.
   És el Mapa de calor (fins a ×2,2 als trams roents) i, cada 3 tirs, el píxel és la llum roja del semàfor (ràpida I
   feble: parada 1,4 s; `semafor.every`, a `tdbHeatShot`). Cada 6, `calor` ×2,5. DPS sol (W=201, sense trànsit): 79 amb
-  dany 40.
+  dany 40 (ara 55, sense tornar a mesurar).
 - **Selva urbana** (`selvaurbana`, mnt, natura + físic; dany 30, abast 310, 170): Heura + Arrel trencaasfalt. L'heura
   cobrix trams del camí (120, +60 per onada, fins a 360) i, cada 5 tirs, les arrels hi esclaten davall (`trenca`, ×3,
   parades 0,8 s). DPS sol (W=301): 137.
@@ -1008,7 +1011,8 @@ va triar:
   ha morts.
 - **El bot i el parc**: al banc de proves de W=301 tots els tirs d'un a un donen un 50-55 % del dany nominal (el Braç robòtic
   del gratacel, igual): no és cap error del parc, és com mesura el bot en eixe mapa. Els danys s'han ajustat amb eixe banc.
-- **Noms**: `tdbLightsDraw` ja existia (la llum de l'Abisme); el dels semàfors es diu `tdbSemDraw` (el commit del món 2
+- **Noms**: `algoritme` ja era un cap de la Terra (L'Algoritme): el de la Metròpoli es diu `recomanador` (el commit del món 3
+  el xafava; ho arregla el darrer). `tdbLightsDraw` ja existia (la llum de l'Abisme); el dels semàfors es diu `tdbSemDraw` (el commit del món 2
   el xafava i el del món 3 ho arregla).
 - **Món 2**: el primer gegant del món ix d'entre les distraccions «normals» (`noGiant` per al Patinet: un gegant que es
   salta els semàfors llevava 20 vides). La vida del món s'ha triat perquè el bot passe l'onada 10 a l'etapa mitjana.

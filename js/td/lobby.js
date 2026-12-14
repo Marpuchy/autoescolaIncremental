@@ -633,7 +633,7 @@ const TD_RAR_ORDER = ["comu", "rar", "epic", "llegendari", "mitic", "mh"];
 const tdBeastHome = (() => { let map = null; return id => {
   if (!map) { map = {};
     const put = (t, w) => { if (!t || map[t]) return; map[t] = { planet: tdPlanetOfWorld(w.id), mode: w.mode };
-      const d = TD_ENEMIES[t]; for (const c of [d?.splitInto, d?.spawn?.type].filter(Boolean)) put(c, w); };
+      const d = TD_ENEMIES[t]; for (const c of [d?.splitInto, d?.spawn?.type, d?.drops].filter(Boolean)) put(c, w); }; // (drops: la ferralla, amb el Robot de ferralla)
     for (const w of [...TD_WORLDS].sort((a, b) => a.id - b.id)) for (const wave of w.waves || []) for (const [t] of wave) put(t, w);
   }
   return map[id] || { planet: "terra", mode: "informatic" }; }; })();

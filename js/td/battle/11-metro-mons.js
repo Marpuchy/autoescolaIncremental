@@ -162,7 +162,7 @@ function tdbBlackTick(dt) {
 // el Guàrdia de seguretat: les del voltant reben menys mal (e.guarded, el mira tdbDamage)
 function tdbGuardsTick(dt) {
   if ((tdb.guardT = (tdb.guardT || 0) - dt) > 0) return; tdb.guardT = 0.25;
-  const G = tdb.enemies.filter(e => e.def.guard && e.hp > 0);
+  const G = tdb.enemies.filter(e => e.def.guard && !e.def.fake && e.hp > 0);
   for (const e of tdb.enemies) { const k = G.some(g => g !== e && tdbP(g) === tdbP(e) && Math.abs(g.dist - e.dist) <= g.def.guard.radius) ? G[0].def.guard.armor : 0;
     if (!!k !== !!e.guarded) e.el?.classList.toggle("guarded", !!k); e.guarded = k; }
 }

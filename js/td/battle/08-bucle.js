@@ -336,6 +336,7 @@ function tdbSpeedMult(e) {
 }
 function tdbEnemyAbility(e, dt) {
   const d = e.def;
+  if (d.fake) return; // (els hologrames de la Metròpoli només són la imatge: cap habilitat)
   if (d.sleep && !tdHasArtifact("auriculars")) {
     e.abilityT += dt;
     if (e.abilityT >= d.sleep.every) {
@@ -545,7 +546,8 @@ function tdbStartWave() {
   }
   // món 6: cada 10 onades el camí canvia al de l'altre traçat
   const L0 = (tdb.world.base || tdb.world).layouts;
-  const turn = L0 && tdb.idle && tdb.wave > 0 && tdb.wave % 10 === 0; // a l'onada 11, 21, 31…: un traçat nou a l'atzar
+  // a l'onada 11, 21, 31…: un traçat nou a l'atzar (a la Torre, la planta de dalt; ja al nucli, cap)
+  const turn = L0 && tdb.idle && tdb.wave > 0 && tdb.wave % 10 === 0 && !((tdb.world.base || tdb.world).floors && (tdb.world.layoutI || 0) >= L0.length - 1);
   const nw = L0 && tdb.idle ? tdWorldForWave(tdb.world, tdb.wave + 1, turn ? tdLayoutPick(tdb.world, tdb.world.layoutI || 0) : tdb.world.layoutI || 0) : tdb.world;
   if (L0 && nw.extended && !tdb.world.extended && !turn) { // a la 51 sense canvi de traçat: només s'amplia
     tdb.world = nw; tdb.paths = tdbWorldPaths(tdb.world).map(tdbPath); tdbBuildView(); tdbRelines();

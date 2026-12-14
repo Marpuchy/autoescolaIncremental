@@ -856,7 +856,7 @@ const TD_ENEMIES = {
                     desc: "En tancar-la (en morir), en salten dues creuetes de tancar menudes i ràpides." },
   popupx:         { name: "Creueta de tancar", hp: 10, speed: 84, lives: 1, mana: 1, saber: 1, size: 42, hidden: true,
                     lore: "La X de la cantonada. Mai no és on la busques.", desc: "Menuda i ràpida: ix de la Finestra emergent." },
-  algoritme:      { name: "L'Algoritme de recomanacions", hp: 3100, speed: 24, lives: 15, mana: 110, saber: 90, size: 160, boss: true, mirror: { every: 6, n: 2 },
+  recomanador:    { name: "L'Algoritme de recomanacions", hp: 3100, speed: 24, lives: 15, mana: 110, saber: 90, size: 160, boss: true, mirror: { every: 6, n: 2 },
                     lore: "Sap què vols abans que tu. Una pantalla que només et posa més del mateix, una i una altra vegada, fins que ja no recordes què buscaves.",
                     desc: "Cada 6 s et «recomana» dues còpies hologràfiques d'ell: són falses, però les criatures hi disparen." },
   influencer:     { name: "L'Influencer de la plaça", hp: 3500, speed: 28, lives: 20, mana: 120, saber: 100, size: 160, boss: true, likes: { every: 6, hits: 4 },
@@ -866,7 +866,7 @@ const TD_ENEMIES = {
   ferralla:       { name: "Munt de ferralla", hp: 20, speed: 0, lives: 0, mana: 0, saber: 0, size: 64, pile: true, hidden: true,
                     lore: "El que queda d'una distracció: cargols, cables i xapes. Si no ho escampes, es torna a muntar.",
                     desc: "Quiet al camí. Els tirs d'un a un no el veuen: només el trenca el mal en zona. Als 4 s, es torna a muntar." },
-  robotferralla:  { name: "Robot de ferralla", hp: 62, speed: 44, lives: 1, mana: 6, saber: 3, size: 84, noPile: true,
+  robotferralla:  { name: "Robot de ferralla", hp: 62, speed: 44, lives: 1, mana: 6, saber: 3, size: 84, noPile: true, drops: "ferralla",
                     lore: "Un robot fet de peces que no són seues: un braç de rentadora, un cap de microones, rodes de carro. Camina com pot, però camina.",
                     desc: "Es munta amb la ferralla que no has trencat. Quan mor, ja no en deixa." },
   gruaimant:      { name: "La Grua magnètica", hp: 3200, speed: 22, lives: 15, mana: 110, saber: 90, size: 170, boss: true, magnet: { every: 7, radius: 300 },
@@ -886,7 +886,7 @@ const TD_ENEMIES = {
                     lore: "La nit d'abans de l'examen, quan se'n va la llum i no hi ha manera d'estudiar. Porta la foscor amb ella.",
                     desc: "Les criatures de prop (230) que no tenen un generador al costat s'apaguen i no disparen." },
   // món 6, la Torre central
-  guardia:        { name: "Guàrdia de seguretat", hp: 90, speed: 40, lives: 1, mana: 8, saber: 4, size: 88, guard: { radius: 130, armor: 0.4 },
+  guardia:        { name: "Guàrdia de seguretat", hp: 90, speed: 40, lives: 1, mana: 8, saber: 4, size: 88, noGiant: true, guard: { radius: 130, armor: 0.4 },
                     lore: "Un uniforme, una gorra i una targeta penjada al coll. No et deixa passar, però als que van amb ell, sí.",
                     desc: "Les distraccions que van a prop seu pel camí (130) reben un 40 % menys de mal (ell no)." },
   ascensor:       { name: "L'Ascensor espatllat", hp: 3600, speed: 22, lives: 15, mana: 110, saber: 90, size: 170, boss: true, lift: { every: 8, up: 150, dur: 1.2 },
@@ -1005,7 +1005,7 @@ const TD_ENEMY_ELEMENTS = {
   embus:          { weak: "natura", strong: "fisic", why: "Un carril bici i arbres al carrer el desfan; els colps, la xapa els aguanta." },
   popup:          { weak: "foc", strong: "arca", why: "El foc crema la pantalla; un encanteri només la fa més brillant." },
   popupx:         { weak: "foc", strong: "arca", why: "Com la finestra d'on ix." },
-  algoritme:      { weak: "buit", strong: "arca", why: "El conjunt buit no li dona res per a recomanar; els encanteris, en canvi, li encanten." },
+  recomanador:    { weak: "buit", strong: "arca", why: "El conjunt buit no li dona res per a recomanar; els encanteris, en canvi, li encanten." },
   ferralla:       { weak: "foc", strong: "fisic", why: "El foc la fon; els colps només l'escampen." },
   robotferralla:  { weak: "aigua", strong: "fisic", why: "L'aigua el rovella; els colps, la xapa els aguanta." },
   gruaimant:      { weak: "foc", strong: "electric", why: "La calor desimanta l'imant; el corrent el fa més fort." },
@@ -1495,7 +1495,7 @@ TD_WORLDS.push(
 TD_WORLDS.push({ ...TD_WORLDS.find(w => w.id === 402), id: 502, mode: "mtf", name: "Els Semàfors del Parc", needs: 501 });
 // ---- Metròpoli, món 3: els Hologrames (403 Informàtica, 503 Forestal; 14/12). holos: [d, cada] (11-metro-mons.js)
 TD_WORLDS.push(
-  { id: 403, mode: "mti", name: "L'Avinguda dels Hologrames", layout: "Hologrames", needs: 402, hp: 1.0, mana: 180, metro: true,
+  { id: 403, mode: "mti", name: "L'Avinguda dels Hologrames", layout: "Hologrames", needs: 402, hp: 0.9, mana: 200, metro: true,
     // tres voltes de dalt a baix: entra per l'esquerra, baixa, puja, baixa i acaba al cristall de baix a la dreta
     path: [[-60, 200], [420, 200], [420, 620], [820, 620], [820, 180], [1220, 180], [1220, 700], [1480, 700]],
     holos: [[300, 9], [1100, 10], [1950, 9], [2400, 11]],
@@ -1507,7 +1507,7 @@ TD_WORLDS.push(
       [["popup", 6, 1], ["notificacio", 6, 0.8]],
       [["patinet", 6, 0.9], ["popup", 4, 1.2]],
       [["scroll", 6, 1], ["popup", 8, 0.7]],
-      [["popup", 8, 0.8], ["algoritme", 1, 1], ["bateria", 6, 0.8]],
+      [["popup", 8, 0.8], ["recomanador", 1, 1], ["bateria", 6, 0.8]],
       [["bateria", 8, 0.8], ["procrastinacio", 3, 2]],
       [["popup", 10, 0.6], ["patinet", 6, 0.7]],
       [["bateria", 10, 0.6], ["popup", 8, 0.6], ["procrastinacio", 4, 1.6]],
