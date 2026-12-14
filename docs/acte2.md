@@ -854,8 +854,8 @@ ganxos de 08-bucle.js i 04-criatures.js). CSS: `td/10-parc.css`. DPS sol del bot
 | Camp | Criatura (id) | Rar. | El. | Què fa | DPS |
 |---|---|---|---|---|---|
 | mnt | Dent de lleó (`dentlleo`) | comuna | natura | bufa les 12 llavors de la bola, que planegen | 14 |
-| mnt | Arrel trencaasfalt (`arrel`) | èpica | natura | trossos d'asfalt; arrels davall del camí (on li passa per davant, `tdbEscalaSpots`) que frenen i fan mal i creixen cada onada (×3 com a molt); cada 6, `trenca` (×2,5, parades 0,6 s) | 45 |
-| mnt | Heura (`heura`) | llegendària | natura | fulles; l'heura cobrix trams del camí (80, +50 per onada, fins a 300), frena i fa mal; cada 6, `enfila` (×2, parades 1 s) | 62 |
+| mnt | Arrel trencaasfalt (`arrel`) | èpica | natura | trossos d'asfalt; arrels davall del camí (on li passa per davant, `tdbEscalaSpots`) que frenen i fan mal i creixen cada onada (×3 com a molt); cada 6, `trenca` (×2,5, parades 0,6 s) | 47 |
+| mnt | Heura (`heura`) | llegendària | natura | fulles; l'heura cobrix trams del camí (80, +50 per onada, fins a 300), frena i fa mal; cada 6, `enfila` (×2, parades 1 s) | 61 |
 | mnt | Ailant (`ailant`) | mítica | arcà | fulles daurades; cada 5, `fulles`: 6 clapes daurades per tot el mapa que fan mal fins al final de l'onada (12 com a molt) | 104-128 |
 | pin | Trampa de càmera (`trampa`) | rara | elèctric | `role: "mark"`: el flaix marca la més forta (+30 % de mal de tothom) | 30 |
 | pin | Anemòmetre (`anemometre`) | èpica | físic | cassoletes que empenyen 14 enrere; cada 5, `rafega` (×1,5 i 70 enrere; caps 20) | 46 |
@@ -867,8 +867,8 @@ ganxos de 08-bucle.js i 04-criatures.js). CSS: `td/10-parc.css`. DPS sol del bot
 | fau | Rat penat del pont (`ratpenat`) | mítica | arcà | `role: "chain"` amb `falloff: 1,15` (cada rebot, més mal) i color propi (`chainC`); cada 6, `ecoloc` (+40 % de mal rebut 4 s) | 184 |
 | cns | Punt verd (`puntverd`) | comuna | físic | envasos reciclats | 15 |
 | cns | Hotel d'insectes (`hotel`) | èpica | natura | abelles amb picada en zona (60 %, `splash`); cada 6, `picada` (verí 4 s a tot l'abast) | 41 |
-| cns | Compactadora (`compactadora`) | llegendària | físic | `role: "compacta"`: cada mort dins de l'abast, una peça de ferralla (fins a 20); el cub va a la més forta, +30 % per peça, i se les emporta totes | 32* |
-| cns | Horta urbana (`horta`) | mítica | natura | tomates; a l'inici de cada onada (`tdbHarvest`), +25 maná i millora de 20 s (`dany`/`ritme` a torns, el sistema del Montecarlo) a les de l'abast | 35* |
+| cns | Compactadora (`compactadora`) | llegendària | físic | `role: "compacta"`: cada mort dins de l'abast, una peça de ferralla (fins a 20); el cub va a la més forta, +40 % per peça, i se les emporta totes | 38 (57 amb morts)* |
+| cns | Horta urbana (`horta`) | mítica | natura | tomates que esquitxen (55, la meitat); a l'inici de cada onada (`tdbHarvest`), +25 maná i millora de 20 s (`dany`/`ritme` a torns, el sistema del Montecarlo) a les de l'abast | 55* |
 
 \* El bot no les mesura bé: la Compactadora necessita morts (el bot posa vida infinita) i l'Horta és de suport.
 
@@ -906,5 +906,7 @@ va triar:
 - **Cérvol**: el bot d'esglai ocupa el tir d'aquell torn (no tira una tercera banya).
 - **Compactadora**: el cub s'emporta tota la ferralla (es torna a omplir amb les morts); el bot la deixa baixa perquè no hi
   ha morts.
-- **Horta**: la millora de les veïnes és la del Montecarlo (`dany` ×1,6 o `ritme` ×1,5, a torns), 20 s; a la demostració
+- **El bot i el parc**: al banc de proves de W=301 tots els tirs d'un a un donen un 50-55 % del dany nominal (el Braç robòtic
+  del gratacel, igual): no és cap error del parc, és com mesura el bot en eixe mapa. Els danys s'han ajustat amb eixe banc.
+- **Horta**: les tomates esquitxen (per a pujar-la de 35 a 55 sense tocar la collita); la millora de les veïnes és la del Montecarlo (`dany` ×1,6 o `ritme` ×1,5, a torns), 20 s; a la demostració
   cull cada 10 s.

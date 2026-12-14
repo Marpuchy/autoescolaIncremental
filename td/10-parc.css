@@ -2,8 +2,8 @@
    js/td/battle/10-parc.js) ===== */
 
 /* les peces del cos que llancen: desapareixen i tornen a créixer */
-.pc { transform-box: fill-box; transform-origin: center; }
-.pc.pcgrow { animation: frac-grow linear forwards; }
+.tdc .pc { transform-box: fill-box; transform-origin: center; }
+.tdc .pc.pcgrow { animation: frac-grow linear forwards; }
 
 /* ---- animacions pròpies (des de llegendària) i els tocs de les altres */
 /* Dent de lleó: la bola es gronxa */

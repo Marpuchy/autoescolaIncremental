@@ -605,12 +605,12 @@ const TD_DEFENDERS = {
   hotel:       { mode: "mtf", subj: "cns", rar: "epic", name: "Hotel d'insectes", dmg: 26, rate: 0.9, range: 260, cost: 80, role: "pcs", pcs: 3, splash: { radius: 60, k: 0.6 },
                  special: { every: 6, type: "picada", dps: 0.5, dur: 4 },
                  desc: "Una caseta de fusta amb compartiments per als insectes. Envia les abelles, que piquen en zona (les del voltant, un 60 %). Cada 6 tirs, eixamenada: totes les del seu abast queden picades i perden vida durant 4 s." },
-  compactadora:{ mode: "mtf", subj: "cns", rar: "llegendari", name: "Compactadora de ferralla", dmg: 70, rate: 0.6, range: 290, cost: 120, role: "compacta",
-                 compacta: { k: 0.3, max: 20 },
-                 desc: "Una premsa de ferralla. Arreplega la ferralla de les distraccions que moren dins del seu abast, la premsa en un cub i el llança a la més forta: com més ferralla porta el cub, més mal (+30 % per peça, fins a 20)." },
-  horta:       { mode: "mtf", subj: "cns", rar: "mitic", name: "Horta urbana", dmg: 50, rate: 1, range: 280, cost: 150, role: "pcs", pcs: 3,
+  compactadora:{ mode: "mtf", subj: "cns", rar: "llegendari", name: "Compactadora de ferralla", dmg: 85, rate: 0.6, range: 290, cost: 120, role: "compacta",
+                 compacta: { k: 0.4, max: 20 },
+                 desc: "Una premsa de ferralla. Arreplega la ferralla de les distraccions que moren dins del seu abast, la premsa en un cub i el llança a la més forta: com més ferralla porta el cub, més mal (+40 % per peça, fins a 20)." },
+  horta:       { mode: "mtf", subj: "cns", rar: "mitic", name: "Horta urbana", dmg: 70, rate: 1, range: 280, cost: 150, role: "pcs", pcs: 3, splash: { radius: 55, k: 0.5 },
                  horta: { mana: 25, dur: 20, demo: 10 },
-                 desc: "Un bancal elevat amb tomaqueres, enciams i la regadora. Llança tomates. A l'inici de cada onada cull: dona maná (25) i les criatures del voltant reben una millora de 20 s (més mal o més ritme, a torns)." },
+                 desc: "Un bancal elevat amb tomaqueres, enciams i la regadora. Llança tomates madures, que esclaten i esquitxen les del voltant (la meitat). A l'inici de cada onada cull: dona maná (25) i les criatures del voltant reben una millora de 20 s (més mal o més ritme, a torns)." },
 };
 // Com s'aconseguixen les de Matrícula d'Honor: a l'onada 100 del món (world) es guanya la recepta o la pedra
 const TD_FORGE = {

@@ -23,7 +23,7 @@ const TDB_PARC = {
     if (D.knock) q.onHit = (p, o) => { o.dist = Math.max(0, o.dist - (o.def.boss ? D.knock / 3 : D.knock)); };
     if (D.splash) q.onHit = (p, o) => { const [x, y] = tdbPos(o);
       for (const k of tdb.enemies) if (k !== o && k.hp > 0 && tdbDistTo(k, x, y) <= D.splash.radius) tdbDamage(k, p.dmg * D.splash.k, t);
-      tdbBurst("bees", ...tdbS(x, y - o.size * 0.45), D.splash.radius * 0.8, "#ffd23f"); };
+      tdbBurst(D.horta ? "horta" : "bees", ...tdbS(x, y - o.size * 0.45), D.splash.radius * 0.8, D.horta ? "#ff4a3a" : "#ffd23f"); };
   },
   // l'Estació de qualitat de l'aire: l'índex puja amb les que té a l'abast; en roig, alerta
   aqi(t, e) {
@@ -191,7 +191,7 @@ function tdbParcWave() {
     if (D.roots || D.ivy) { t.grow = Math.min(D.roots ? D.roots.max : 99, (t.grow || 0) + 1); tdbParcBuild(t); }
   }
   // les fulles daurades de l'Ailant duren fins que s'acaba l'onada
-  for (const R of [...(tdb.parc || [])]) if (R.kind === "fulla" && R.wave < tdb.wave - 1) tdbParcOff(R);
+  for (const R of [...(tdb.parc || [])]) if (R.kind === "fulla" && R.wave < tdb.wave) tdbParcOff(R);
 }
 
 // ---- les arrels i l'heura: trams del camí (els mateixos llocs que l'Escala mecànica: tdbEscalaSpots)
