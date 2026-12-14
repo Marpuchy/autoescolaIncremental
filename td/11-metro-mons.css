@@ -55,3 +55,13 @@
 .tdb-enemy .sparks { animation: mm-ping 0.4s steps(2) infinite; }
 .coronacuques .cq, .branquiesfosfo .fs { animation: mm-ping 1.6s ease-in-out infinite; }
 .coronacuques .c1, .branquiesfosfo .f1 { animation-delay: -0.5s; } .coronacuques .c2, .branquiesfosfo .f2 { animation-delay: -1s; }
+
+/* ---- món 6: la Torre (el guàrdia protegix, l'ascensor puja, es puja de planta) */
+.tdb-enemy.guarded svg { filter: drop-shadow(0 0 5px #4ab8ff); }
+.tdb-enemy.lifting { opacity: 0.55; }
+.tdb-enemy .leds .ld { animation: mm-ping 0.8s steps(2) infinite; }
+.tdb-enemy .leds .l1, .tdb-enemy .leds .l3 { animation-delay: -0.4s; }
+#tdb-map.floorup { animation: mm-floor 0.9s ease-out; }
+@keyframes mm-floor { 0% { filter: brightness(2.2); transform: translateY(18px); } 100% { filter: none; transform: none; } }
+.coronatorre .tw { animation: mm-ping 2s steps(2) infinite; }
+.coronatorre .t1 { animation-delay: -0.7s; } .coronatorre .t2 { animation-delay: -1.3s; }

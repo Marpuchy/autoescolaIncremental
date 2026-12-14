@@ -957,6 +957,26 @@ fins que **tots dos** heu passat el món 6 de l'Abisme (`tdAbyssHeart`: el de la
 - `needs`: 404 / 504. `hp` 1,4, maná inicial +220. Bot: Informàtica 29 (etapa 3) i 59 (etapa 5, amb `hp` 1,15); Forestal
   49 (etapa 3, `hp` 1,15).
 
+### Món 6 de la Metròpoli: la Torre central (406 La Torre Central · 506 La Torre del Parc, 14/12)
+
+- Totes les mecàniques juntes: dos semàfors, dos anuncis hologràfics, la ferralla (4,5 s, 30 %) i els apagons (cada 4
+  onades; tres generadors).
+- **Planta a planta**: quatre traçats (`layouts`) pels carrers d'una quadrícula (y 150 / 450 / 760, x 400 / 800 / 1200),
+  amb els buits dins de les illes (valen per a tots). Amb `floors: true`, cada 10 onades es puja a la planta següent per
+  ordre (`tdLayoutPick`; abans era a l'atzar, com al TFG) i la pantalla fa una pujada (`tdbFloorUp`, «PLANTA N»; la
+  quarta és «EL NUCLI DE LA TORRE»). Els semàfors i els anuncis es tornen a posar al camí nou (`tdbMetroRelines`, des
+  de `tdbRelines`); `tdbMetroOff` ara mira el tros `ext.pre` del camí d'ara.
+- Enemic nou: **Guàrdia de seguretat** (`guardia`): les distraccions que van a prop seu pel camí (130) reben un 40 % menys
+  de mal (`e.guarded`, a `tdbDamage`). Feble a arcà, fort a físic.
+- Caps: **L'Ascensor espatllat** (`ascensor`, onada 30): cada 8 s puja (avança 150) i, mentre puja (1,2 s), no se li pot
+  fer res (`e.liftT`). Feble a elèctric, fort a físic. **El Nucli de la Torre** (`nucli`, onada 50, el cap gran): ho fa
+  tot (apagada de 3 s cada 13 s, dues còpies hologràfiques cada 9 s i un escut de 5 colps cada 11 s). Feble a aigua, fort
+  a elèctric.
+- Peces del Nucli (+12 % de dany): **Targeta d'accés del nucli** (`targeta`, a la mà de l'ajolot, 406) i **Corona de la
+  Torre** (`coronatorre`, 506).
+- `needs`: 405 / 505. `hp` 1,2, maná inicial +260. Bot: Informàtica 9 (etapa 3) i 29 (etapa 5); Forestal 14 i 49 (amb
+  `hp` 1,5). És el món més difícil.
+
 ## Decisions preses sense preguntar (14/12, la tasca «Metròpoli: fer tot el pendent»)
 
 L'usuari va demanar fer tota la llista de `docs/pendent-metropoli.md` sense preguntar res i revisar-ho després. El que es

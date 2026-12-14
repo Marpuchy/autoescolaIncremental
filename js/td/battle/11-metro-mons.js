@@ -4,7 +4,20 @@
 // tdbMetroEnemy (cada distracció, cada fotograma: les habilitats dels enemics i caps nous).
 const tdbMW = () => tdb.world.base || tdb.world;
 // la distància d del camí del món base, en el camí d'ara (a l'onada 50 el camí s'allarga pel principi)
-function tdbMetroOff() { const W = tdb.world; if (W._mOff == null) W._mOff = W.base ? tdbPath(W.path).total - tdbPath(W.base.path).total : 0; return W._mOff; }
+function tdbMetroOff() { // el tros nou del principi (ext.pre) o res
+  const W = tdb.world, B = W.base || W;
+  if (W._mOff == null) W._mOff = W.extended && B.ext?.pre && W.path ? tdbPath(W.path).total - tdbPath(W.path.slice(B.ext.pre.length)).total : 0;
+  return W._mOff;
+}
+function tdbMetroRelines() { $("tdb-lines")?.querySelectorAll(".tdb-lights, .tdb-holos").forEach(g => g.remove()); }
+// ---- Món 6: la Torre central. layouts + floors: cada 10 onades es puja a la planta següent (un traçat nou, per ordre)
+function tdbFloorUp() {
+  const n = (tdb.world.base || tdb.world).layouts.length, i = tdb.world.layoutI || 0;
+  tdbBuildView();
+  const [cx, cy] = tdbS(...tdb.world.crystal);
+  tdbNumber(cx - 300, cy - 200, i === n - 1 ? "🏙️ EL NUCLI DE LA TORRE" : `🛗 PLANTA ${i + 1}`, "#ffd23f", true);
+  $("tdb-map")?.classList.remove("floorup"); void $("tdb-map")?.offsetWidth; $("tdb-map")?.classList.add("floorup");
+}
 
 // ---- Món 2: els Semàfors. lights: [d, cada, roig]: un semàfor a la distància d; en roig, les que arriben a la línia
 // s'hi paren (i s'amunteguen); en verd, ixen de colp (més ràpides un moment). Les que tenen runRed se'l salten.
@@ -144,6 +157,14 @@ function tdbBlackTick(dt) {
   }
 }
 
+// el Guàrdia de seguretat: les del voltant reben menys mal (e.guarded, el mira tdbDamage)
+function tdbGuardsTick(dt) {
+  if ((tdb.guardT = (tdb.guardT || 0) - dt) > 0) return; tdb.guardT = 0.25;
+  const G = tdb.enemies.filter(e => e.def.guard && e.hp > 0);
+  for (const e of tdb.enemies) { const k = G.some(g => g !== e && tdbP(g) === tdbP(e) && Math.abs(g.dist - e.dist) <= g.def.guard.radius) ? G[0].def.guard.armor : 0;
+    if (!!k !== !!e.guarded) e.el?.classList.toggle("guarded", !!k); e.guarded = k; }
+}
+
 // ---- cada fotograma
 function tdbMetroTick(dt) {
   const W = tdbMW();
@@ -152,6 +173,7 @@ function tdbMetroTick(dt) {
   if (tdb.enemies.some(e => e.def.fake)) tdbFakesTick(dt);
   if (W.scrap || tdb.enemies.some(e => e.def.pile)) tdbPilesTick(dt);
   if (W.blackout || tdb.forceBlackT) tdbBlackTick(dt);
+  if (tdb.enemies.some(e => e.def.guard) || tdb.guardT) tdbGuardsTick(dt);
 }
 // la velocitat (des de tdbSpeedMult)
 function tdbMetroK(e) {
@@ -164,7 +186,8 @@ function tdbMetroK(e) {
 // cada distracció
 function tdbMetroEnemy(e, d, dt) {
   if (e.greenT > 0) e.greenT -= dt;
-  if (d.mirror || d.likes || d.magnet || d.shed || d.surge || d.night) tdbMetroBosses(e, d, dt);
+  if (d.mirror || d.likes || d.magnet || d.shed || d.surge || d.night || d.lift) tdbMetroBosses(e, d, dt);
+  if (e.liftT > 0) e.liftT -= dt;
   // el Patinet elèctric: cada poc, una acceleració
   if (d.dash) { if ((e.dashT = (e.dashT ?? d.dash.every) - dt) <= 0) { e.dashT = d.dash.every; e.boostDash = d.dash.dur; } if (e.boostDash > 0) e.boostDash -= dt; }
   // l'Embús de l'hora punta: el clàxon empeny cap avant les del voltant
@@ -182,6 +205,10 @@ function tdbMetroEnemy(e, d, dt) {
 }
 // (dins de tdbMetroEnemy) l'Algoritme de recomanacions i l'Influencer
 function tdbMetroBosses(e, d, dt) {
+  if (d.lift && (e.liftCd = (e.liftCd || 0) + dt) >= d.lift.every) { // l'Ascensor espatllat: puja (avança) i, mentre puja, no se li pot fer res
+    e.liftCd = 0; e.liftT = d.lift.dur; e.dist = Math.min(tdbP(e).total - 80, e.dist + d.lift.up); e.el?.classList.add("lifting"); setTimeout(() => e.el?.classList.remove("lifting"), d.lift.dur * 1000);
+    const [sx, sy] = tdbS(...tdbPos(e)); tdbNumber(sx, sy - e.size - 24, "🛗 ding!", "#ffd23f", true);
+  }
   if (d.surge && (e.surgeT = (e.surgeT || 0) + dt) >= d.surge.every) { // la Subestació avariada: una apagada de més
     e.surgeT = 0; tdb.forceBlackT = tdb.time + d.surge.dur; const [sx, sy] = tdbS(...tdbPos(e)); tdbNumber(sx, sy - e.size - 24, "💥 curtcircuit!", "#ffd23f", true);
   }

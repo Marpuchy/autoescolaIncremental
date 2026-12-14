@@ -555,6 +555,7 @@ function tdbStartWave() {
     tdb.paths = tdbWorldPaths(tdb.world).map(tdbPath);
     tdbRelines();
     if ($("td-battle").hidden) tdbBuildView();
+    else if ((tdb.world.base || tdb.world).floors) tdbFloorUp(); // (la Torre: es puja a la planta següent)
     else tdbStorm(); // una tempesta d'arena (de papers, al TFG) tapa la pantalla i, quan s'esvaix, el camí ja és l'altre
   }
   tdb.wave++;

@@ -1228,7 +1228,8 @@ const TD_STRUCTS = {
 };
 // Quan el camí canvia (el mapa s'amplia), el Contrafoc torna a posar les línies
 function tdbRelines() {
-  if (typeof tdbParcRelines === "function") tdbParcRelines(); // (les arrels i l'heura del parc)
+  if (typeof tdbParcRelines === "function") tdbParcRelines();
+  if (typeof tdbMetroRelines === "function") tdbMetroRelines(); // (els semàfors i els anuncis de la Metròpoli, al camí nou) // (les arrels i l'heura del parc)
   for (const t of Object.values(tdb.towers)) if (TD_DEFENDERS[t.id].role === "bridge") { t.bridge?.el?.remove(); tdbPlaceBridge(t); }
   for (const t of Object.values(tdb.towers)) if (t.zone || t.tape || t.windEl || t.obs) { tdbClearMarine(t); tdbPlaceMarine(t); }
   for (const t of Object.values(tdb.towers)) if (TD_DEFENDERS[t.id].role === "line") {

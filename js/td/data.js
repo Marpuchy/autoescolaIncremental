@@ -875,6 +875,17 @@ const TD_ENEMIES = {
   nitfosca:       { name: "La Nit sense llum", hp: 3900, speed: 26, lives: 20, mana: 120, saber: 100, size: 170, boss: true, night: { radius: 230 },
                     lore: "La nit d'abans de l'examen, quan se'n va la llum i no hi ha manera d'estudiar. Porta la foscor amb ella.",
                     desc: "Les criatures de prop (230) que no tenen un generador al costat s'apaguen i no disparen." },
+  // món 6, la Torre central
+  guardia:        { name: "Guàrdia de seguretat", hp: 90, speed: 40, lives: 1, mana: 8, saber: 4, size: 88, guard: { radius: 130, armor: 0.4 },
+                    lore: "Un uniforme, una gorra i una targeta penjada al coll. No et deixa passar, però als que van amb ell, sí.",
+                    desc: "Les distraccions que van a prop seu pel camí (130) reben un 40 % menys de mal (ell no)." },
+  ascensor:       { name: "L'Ascensor espatllat", hp: 3600, speed: 22, lives: 15, mana: 110, saber: 90, size: 170, boss: true, lift: { every: 8, up: 150, dur: 1.2 },
+                    lore: "Fa vint anys que diu «Fora de servei», però de tant en tant, sense avisar, puja. I tu, dins.",
+                    desc: "Cada 8 s puja: avança 150 de colp i, mentre puja (1,2 s), no se li pot fer res." },
+  nucli:          { name: "El Nucli de la Torre", hp: 4600, speed: 22, lives: 25, mana: 150, saber: 130, size: 190, boss: true,
+                    surge: { every: 13, dur: 3 }, mirror: { every: 9, n: 2 }, likes: { every: 11, hits: 5 },
+                    lore: "El cor de la Metròpoli: un servidor gegant al capdamunt de la torre que ho controla tot (els semàfors, els anuncis, la llum). Si cau, la ciutat dorm.",
+                    desc: "Ho fa tot: cada 13 s, apagada de 3 s; cada 9 s, dues còpies hologràfiques d'ell; cada 11 s, un escut que para 5 colps." },
 };
 const TD_WAVE_HP = 0.3; // cada onada, +30 % de vida als enemics
 // Dificultat dels mons: vida de totes les distraccions (×) i saber que donen (×). Ajustat amb tools/td-progres.py
@@ -990,6 +1001,9 @@ const TD_ENEMY_ELEMENTS = {
   gruaimant:      { weak: "foc", strong: "electric", why: "La calor desimanta l'imant; el corrent el fa més fort." },
   lladre:         { weak: "llum", strong: "ombra", why: "Amb llum, el veus i fuig; a l'ombra, és a casa." },
   subestacio:     { weak: "aigua", strong: "electric", why: "L'aigua la curtcircuita del tot; el corrent és el que ja li sobra." },
+  guardia:        { weak: "arca", strong: "fisic", why: "Un encanteri de son el fa badar; els colps, l'armilla els para." },
+  ascensor:       { weak: "electric", strong: "fisic", why: "Una descàrrega li reinicia el quadre; la cabina de ferro aguanta els colps." },
+  nucli:          { weak: "aigua", strong: "electric", why: "Un got d'aigua damunt del servidor i adéu; el corrent el fa anar encara més." },
   nitfosca:       { weak: "foc", strong: "ombra", why: "Un foc l'aclarix; a l'ombra, encara és més negra." },
   golem:          { weak: "electric", strong: "fisic", why: "Una descàrrega li fon les soldadures; els colps, el ferro els aguanta." },
   influencer:     { weak: "aigua", strong: "electric", why: "L'aigua li espatlla el mòbil; el corrent li carrega l'anell de llum." },
@@ -1110,6 +1124,10 @@ Object.assign(TD_ARTIFACTS, {
                desc: lvl => `Branquies que brillen a les fosques, com els adhesius d'estreles del sostre. +${Math.round(0.12 * tdArtMult(lvl) * 100)} % d'abast.` },
   coronacuques: { name: "Corona de cuques de llum", icon: "🪲", slot: "cap", boss: "nitfosca", world: 505, stat: "range", value: 0.12,
                desc: lvl => `Una diadema de jonc amb cuques de llum que s'hi posen i s'encenen per torns. +${Math.round(0.12 * tdArtMult(lvl) * 100)} % d'abast.` },
+  targeta:    { name: "Targeta d'accés del nucli", icon: "🪪", slot: "ma", boss: "nucli", world: 406, stat: "dmg", value: 0.12,
+               desc: lvl => `La targeta del Nucli de la Torre, amb el xip daurat: obri totes les portes de la Metròpoli. +${Math.round(0.12 * tdArtMult(lvl) * 100)} % de dany.` },
+  coronatorre: { name: "Corona de la Torre", icon: "🏙️", slot: "cap", boss: "nucli", world: 506, stat: "dmg", value: 0.12,
+               desc: lvl => `Una corona amb la silueta dels gratacels de la Metròpoli, amb les finestretes enceses. +${Math.round(0.12 * tdArtMult(lvl) * 100)} % de dany.` },
   coronacables: { name: "Corona de cables reciclats", icon: "🔌", slot: "cap", boss: "televisor", world: 501, stat: "range", value: 0.12,
                desc: lvl => `Una corona feta de cables de colors trenats, amb clavilles i una bombeta menuda al davant. +${Math.round(0.12 * tdArtMult(lvl) * 100)} % d'abast.` },
 });
@@ -1537,6 +1555,38 @@ TD_WORLDS.push(
   },
 );
 TD_WORLDS.push({ ...TD_WORLDS.find(w => w.id === 405), id: 505, mode: "mtf", name: "El Parc a les Fosques", needs: 504 });
+// ---- Metròpoli, món 6: la Torre central (406 Informàtica, 506 Forestal; 14/12). Totes les mecàniques juntes i quatre
+// plantes (layouts + floors: cada 10 onades, la següent; la quarta és el nucli). Tots els traçats van pels carrers
+// d'una quadrícula (y 150/450/760, x 400/800/1200) i els buits són dins de les illes, de manera que valen per a tots.
+TD_WORLDS.push(
+  { id: 406, mode: "mti", name: "La Torre Central", layout: "Torre", needs: 405, hp: 1.2, mana: 260, metro: true, floors: true,
+    path: [[-60, 150], [1200, 150], [1200, 450], [400, 450], [400, 760], [1490, 760]],
+    layouts: [
+      [[-60, 150], [1200, 150], [1200, 450], [400, 450], [400, 760], [1490, 760]],
+      [[-60, 150], [400, 150], [400, 450], [800, 450], [800, 150], [1200, 150], [1200, 760], [1490, 760]],
+      [[-60, 150], [400, 150], [400, 760], [800, 760], [800, 450], [1200, 450], [1200, 760], [1490, 760]],
+      [[-60, 150], [800, 150], [800, 450], [400, 450], [400, 760], [1490, 760]],
+    ],
+    lights: [[700, 8, 2.6], [1900, 8, 2.6]], holos: [[1200, 11], [2300, 11]], scrap: { dur: 4.5, k: 0.3 },
+    blackout: { every: 4, start: 6, dur: 6, repeat: 26, gens: [[620, 390, 240], [1020, 390, 240], [1380, 700, 200]] },
+    slots: [[200, 300], [600, 300], [1000, 300], [1400, 300], [200, 605], [600, 605], [1000, 605], [1400, 605], [600, 880], [1000, 880]],
+    crystal: [1490, 755], student: [110, 880],
+    ext: { pre: [[-360, 700], [-160, 700], [-160, 150]], slots: [[-290, 560], [-290, 320], [-40, 320], [-40, 600]], view: [-400, -100, 2020, 1136] },
+    waves: [
+      [["notificacio", 10, 0.8], ["guardia", 1, 1]],
+      [["guardia", 3, 1.6], ["patinet", 6, 0.8]],
+      [["popup", 5, 1], ["guardia", 3, 1.4], ["robotferralla", 4, 1]],
+      [["lladre", 6, 0.9], ["guardia", 4, 1.2]],
+      [["guardia", 4, 1.2], ["ascensor", 1, 1], ["bateria", 6, 0.8]],
+      [["robotferralla", 8, 0.8], ["guardia", 3, 1.5], ["procrastinacio", 3, 2]],
+      [["patinet", 10, 0.6], ["guardia", 5, 1], ["popup", 5, 0.9]],
+      [["lladre", 8, 0.7], ["guardia", 5, 1], ["procrastinacio", 4, 1.6]],
+      [["notificacio", 14, 0.4], ["guardia", 6, 0.9], ["robotferralla", 6, 0.8]],
+      [["guardia", 6, 0.9], ["nucli", 1, 1], ["bateria", 8, 0.7], ["procrastinacio", 5, 1.5]],
+    ],
+  },
+);
+TD_WORLDS.push({ ...TD_WORLDS.find(w => w.id === 406), id: 506, mode: "mtf", name: "La Torre del Parc", needs: 505 });
 // ---- Abisme, món 2: Bombolles (202 Informàtica, 302 Forestal). bubbles: [d, cada, encesa] fumaroles al costat del camí
 // (a la distància d del camí): cada «cada» segons trauen una columna de bombolles durant «encesa» segons; la distracció
 // que hi entra queda surant (parada) uns segons, i si li peguen mentre sura, la bombolla esclata i fa mal al voltant

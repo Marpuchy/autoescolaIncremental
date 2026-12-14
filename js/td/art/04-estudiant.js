@@ -331,6 +331,10 @@ Object.assign(TD_AXO_WEAR, {
 // ---- la Metròpoli (món 1): l'antena de conill, dues varetes d'antena de televisor clavades a les branquies, amb una
 // boleta a cada punta (la llumeta de dalt s'encén i s'apaga)
 Object.assign(TD_AXO_WEAR, {
+  // la targeta d'accés del nucli (món 6): la targeta amb el xip daurat i la cinta, a la mà
+  targeta: { hides: ["foot-l"], front: `<g class="targeta"><g transform="translate(24 108) rotate(-8)"><path d="M-6 -16 Q0 -30 10 -40" stroke="#4ab8ff" stroke-width="3" fill="none"/>
+      <rect x="-14" y="-16" width="28" height="20" rx="3" fill="#f0f4ff" stroke="#5a6270" stroke-width="1.6"/><rect x="-10" y="-11" width="8" height="6" rx="1" fill="#ffd23f"/>
+      <path d="M2 -10 H10 M2 -6 H8 M-10 -1 H10" stroke="#8a93a2" stroke-width="1.4"/></g></g>` },
   // les branquies fosforescents (món 5): punts i estreles que brillen a les fosques per damunt de les branquies
   branquiesfosfo: { front: `<g class="branquiesfosfo">${[[24, 44], [16, 56], [28, 62], [168, 44], [176, 56], [164, 62]].map(([x, y], i) => `<path d="M${x} ${y - 4} L${x + 1.2} ${y - 1.2} L${x + 4} ${y} L${x + 1.2} ${y + 1.2} L${x} ${y + 4} L${x - 1.2} ${y + 1.2} L${x - 4} ${y} L${x - 1.2} ${y - 1.2} Z" fill="#c8ff8a" class="fs f${i % 3}"/>`).join("")}</g>` },
   // l'imant de nevera (món 4): l'imant de ferradura roig amb les puntes de plata, a la mà, amb cargolets enganxats
@@ -446,6 +450,9 @@ Object.assign(TD_ARTIFACT_WEAR, {
 // ---- la Metròpoli (món 1): la corona de cables reciclats, cables de colors trenats en arc, tres clavilles dretes i una
 // bombeta menuda al davant
 Object.assign(TD_ARTIFACT_WEAR, {
+  // la corona de la Torre (món 6): la silueta dels gratacels de la Metròpoli, amb finestretes enceses
+  coronatorre: { front: `<g class="coronatorre"><path d="M40 46 V32 H48 V24 H56 V14 H64 V8 H72 V18 H80 V26 H88 V34 H96 V46 Z" fill="#1a1c2a" stroke="#ffd23f" stroke-width="2"/>
+      ${[[50, 30], [58, 20], [66, 14], [74, 24], [82, 32], [90, 40], [44, 38], [66, 32]].map(([x, y], i) => `<rect x="${x}" y="${y}" width="3" height="3" fill="#ffd23f" class="tw t${i % 3}"/>`).join("")}</g>` },
   // la corona de cuques de llum (món 5): una diadema de jonc amb cuques de llum que s'encenen per torns
   coronacuques: { front: `<g class="coronacuques"><path d="M38 44 Q70 18 102 44" stroke="#8a6a3a" stroke-width="3" fill="none"/><path d="M40 42 Q70 22 100 42" stroke="#c8a060" stroke-width="1.2" fill="none" stroke-dasharray="2 3"/>
       ${[[46, 36], [60, 28], [74, 26], [88, 32], [98, 40]].map(([x, y], i) => `<g transform="translate(${x} ${y})"><ellipse rx="3" ry="2" fill="#3a2a10"/><circle class="cq c${i % 3}" cx="2.4" r="2.6" fill="#e8ff6a"/></g>`).join("")}</g>` },

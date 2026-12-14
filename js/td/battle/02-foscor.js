@@ -218,7 +218,9 @@ function tdWorldForWave(world, n, i = world.layoutI || 0) {
   return { ...base, base, layoutI: i, path: multi ? undefined : paths[0], paths: multi ? paths : undefined,
     slots: ext ? [...base.slots, ...base.ext.slots] : base.slots, extended: ext };
 }
-const tdLayoutPick = (world, now) => { const n = (world.base || world).layouts.length; let i; do i = Math.floor(Math.random() * n); while (n > 1 && i === now); return i; };
+const tdLayoutPick = (world, now) => { const n = (world.base || world).layouts.length; let i;
+  if ((world.base || world).floors) return (now + 1) % n; /* (la Torre de la Metròpoli: planta a planta, per ordre) */
+  do i = Math.floor(Math.random() * n); while (n > 1 && i === now); return i; };
 
 // ---------------------------------------------------------------- la marea (món 4 de l'Abisme, 08/12)
 // world.tide = { every, waterY, low, sand, slow }. La marea puja o baixa cada `every` onades (alta a les tandes senars);

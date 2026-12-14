@@ -189,6 +189,8 @@ function tdbDamage(e, amount, src = null, big = false, tick = 0) { // tick: sego
     for (const o of tdb.enemies) if (o !== e && o.hp > 0 && tdbDistTo(o, x, y) <= 80) tdbDamage(o, amount * 0.4, src, false, 0.0001);
     amount *= 1.3;
   }
+  if (e.liftT > 0 && amount > 0) return; // (l'Ascensor espatllat, mentre puja: no se li pot fer res)
+  if (e.guarded) amount *= 1 - e.guarded; // (el Guàrdia de seguretat de la Torre protegix les del voltant)
   if (e.shield > 0 && !tick) { // l'escut dels Reels (la closca del cranc) para el colp; el dany continu el travessa
     const [x, y] = tdbS(...tdbPos(e));
     if (--e.shield <= 0) { e.el?.querySelector(".tdb-shieldb")?.remove(); tdbNumber(x, y - e.size, "💔", "#ff9ad8", true); tdbFx("ring", x, y - e.size * 0.45, "#ff9ad8", 50); }
