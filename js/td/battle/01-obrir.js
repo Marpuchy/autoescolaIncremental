@@ -111,6 +111,7 @@ function tdWorldExtended(world) {
 }
 const tdWorldBosses = world => [...new Set(world.waves.flat().map(x => x[0]).filter(t => TD_ENEMIES[t]?.boss))];
 const tdWorldTypes = world => [...new Set(world.waves.flat().map(x => x[0]).filter(t => TD_ENEMIES[t] && !TD_ENEMIES[t].boss && !TD_ENEMIES[t].hidden))];
+const tdGiantTypes = world => tdWorldTypes(world).filter(t => !TD_ENEMIES[t].noGiant); // (noGiant: les massa ràpides, com el Patinet, no ixen gegants)
 // Onada n d'un món: la plantilla de les 10 onades del món (sense els caps), cada vegada amb més distraccions; cada 10, una
 // gegant; a la 30, 50, 70 i 100, els caps amb nom
 function tdWaveSpec(world, n) {
@@ -119,7 +120,7 @@ function tdWaveSpec(world, n) {
   const spec = (T.length ? T : src.waves[0]).map(([t, c, g]) => [t, Math.max(1, Math.round(c * grow)), +(g / Math.sqrt(grow)).toFixed(2), ""]);
   const bosses = tdWorldBosses(src);
   if (I.bossWaves[n]) for (const i of I.bossWaves[n]) spec.push([bosses[i] || bosses[0], 1, 3, n === I.waves ? "big" : ""]);
-  else if (n % I.giantEvery === 0) { const types = tdWorldTypes(src); spec.push([types[(n / I.giantEvery) % types.length], 1, 1, "giant"]); }
+  else if (n % I.giantEvery === 0) { const types = tdGiantTypes(src); spec.push([types[(n / I.giantEvery) % types.length], 1, 1, "giant"]); }
   return spec;
 }
 // Vida de les distraccions a l'onada n: puja de pressa al principi i encara més al final (els caps, la meitat)

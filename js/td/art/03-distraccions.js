@@ -5,7 +5,7 @@
 // brilla es veu de lluny (i davall de la foscor, s'endevina)
 const eyeGlow = (x, y, r, c, pupil = true) => `<g class="eyeglow"><circle cx="${x}" cy="${y}" r="${(r * 2.6).toFixed(1)}" fill="${c}" opacity="0.28"/><circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>${pupil ? `<circle cx="${x - r * 0.25}" cy="${y - r * 0.25}" r="${(r * 0.38).toFixed(1)}" fill="#fff"/>` : ""}</g>`;
 const spotGlow = (pts, c) => `<g class="eyeglow">${pts.map(([x, y, r = 2.2]) => `<circle cx="${x}" cy="${y}" r="${(r * 2.2).toFixed(1)}" fill="${c}" opacity="0.22"/><circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`).join("")}</g>`; // (.eyeglow: el que es veu de nit, a fosques)
-const TD_ENEMY_GLOW = { bateria: "#7ad83a", tamagotchi: "#ff8ac8", televisor: "#ff3a2a", bucle: "#7fe8ff", ancora: "#8a9aac", vortex: "#7fe8ff", silenci: "#c58cff", xarxa: "#8ab0c8", reina: "#ff7a5a", glitch: "#ff5ab0", escoria: "#ff8a3a", servidor: "#ff8a3a", glitchmare: "#ff5ab0", granescoria: "#ff8a3a", fumador: "#ff6a2a", ermita: "#7fd1ff", quitra: "#8a7a5a", ermitagran: "#7fd1ff", mareograf: "#9fe4ff", vessament: "#ff8a3a", tortuga: "#7fe8a8", paquet: "#7fd1ff", llauna: "#ff7a5a", router: "#7fd1ff", fumarolasil: "#ff7a3a", bombona: "#f2c200", illa: "#3cc46a", senyal: "#c58cff", cuc: "#8a7a5a", apagada: "#ffe27a", rap: "#ffe27a", mareanegra: "#ff8a3a", calamar: "#ffe27a", rumor: "#ff9ad8", tribunal: "#ffd27a", spam: "#b8ff4a", forkbomb: "#ff7a2f", videojoc: "#7a5cff", ransomware: "#ff3b4e", reels: "#ff5ab0", deadline: "#ff8a3a", notificacio: "#ffb347", procrastinacio: "#c7a4ff", son: "#7fb8ff", scroll: "#ff8a6a", meme: "#ffd23f", series: "#ff5a4a", diumenge: "#7fb8ff" };
+const TD_ENEMY_GLOW = { patinet: "#4ad8ff", embus: "#ffb347", repartidor: "#4ab8ff", bateria: "#7ad83a", tamagotchi: "#ff8ac8", televisor: "#ff3a2a", bucle: "#7fe8ff", ancora: "#8a9aac", vortex: "#7fe8ff", silenci: "#c58cff", xarxa: "#8ab0c8", reina: "#ff7a5a", glitch: "#ff5ab0", escoria: "#ff8a3a", servidor: "#ff8a3a", glitchmare: "#ff5ab0", granescoria: "#ff8a3a", fumador: "#ff6a2a", ermita: "#7fd1ff", quitra: "#8a7a5a", ermitagran: "#7fd1ff", mareograf: "#9fe4ff", vessament: "#ff8a3a", tortuga: "#7fe8a8", paquet: "#7fd1ff", llauna: "#ff7a5a", router: "#7fd1ff", fumarolasil: "#ff7a3a", bombona: "#f2c200", illa: "#3cc46a", senyal: "#c58cff", cuc: "#8a7a5a", apagada: "#ffe27a", rap: "#ffe27a", mareanegra: "#ff8a3a", calamar: "#ffe27a", rumor: "#ff9ad8", tribunal: "#ffd27a", spam: "#b8ff4a", forkbomb: "#ff7a2f", videojoc: "#7a5cff", ransomware: "#ff3b4e", reels: "#ff5ab0", deadline: "#ff8a3a", notificacio: "#ffb347", procrastinacio: "#c7a4ff", son: "#7fb8ff", scroll: "#ff8a6a", meme: "#ffd23f", series: "#ff5a4a", diumenge: "#7fb8ff" };
 const TD_ENEMY_ART = {
   // ---- Abisme (acte 2), mons 2 i 3. De perfil miren a l'esquerra
   // ---- món 6 (el Remolí, 08/12)
@@ -386,6 +386,31 @@ const TD_ENEMY_ART = {
     ${tube("M24 51 L35 55 M60 51 L49 55 M34 72 Q42 67 50 72", TD_GLOW.bad, 2.6)}
     <g class="eyeglow"><circle cx="30" cy="59" r="4.4" fill="${TD_GLOW.bad}"/><circle cx="54" cy="59" r="4.4" fill="${TD_GLOW.bad}"/></g>
     ${tube("M81 37 A5 5 0 1 1 80.9 37 M81 51 A5 5 0 1 1 80.9 51 M76 66 H86 M76 72 H86 M76 78 H86", "#e0a060", 2.4)}`; })(),
+  // ---- món 2, els Semàfors
+  // El Patinet elèctric: de perfil (mira a l'esquerra), el manillar alt amb la pantalleta de la bateria, la plataforma i
+  // les dues rodes, i les línies de velocitat de darrere
+  patinet: `<ellipse cx="50" cy="96" rx="34" ry="4" fill="#4ad8ff" opacity="0.25"/>
+    <g class="ride">${tube("M18 86 H74 M28 86 L22 26 M14 24 H32", "#4ad8ff", 4)}
+      ${tube("M18 86 A9 9 0 1 1 17.9 86 M80 86 A9 9 0 1 1 79.9 86", "#cfd6e0", 3.2)}
+      <rect x="18" y="32" width="11" height="7" rx="1.5" fill="#0a1a24" stroke="#4ad8ff" stroke-width="1.4"/><rect x="20" y="34" width="5" height="3" fill="#7fff6a"/>
+      ${tube("M84 60 H96 M80 70 H94 M86 50 H94", "#4ad8ff", 2, 'opacity="0.55"')}
+      <circle cx="25" cy="48" r="3" fill="${TD_GLOW.bad}"/></g>`,
+  // L'Embús de l'hora punta: tres cotxes apilonats de perfil (miren a l'esquerra), amb els fars encesos, el de dalt tocant
+  // el clàxon (les ones) i un núvol de fum
+  embus: `<ellipse cx="50" cy="96" rx="44" ry="5" fill="#ffb347" opacity="0.25"/>
+    <g class="cars">${[[8, 70, "#ff5a4a"], [40, 74, "#ffd23f"], [22, 44, "#4ab8ff"]].map(([x, y, c]) => `<g transform="translate(${x} ${y})">
+      <path d="M2 14 V6 Q2 2 6 2 H12 L18 -8 H38 L46 2 H50 Q54 2 54 6 V14 Z" fill="#14161c"/>${tube("M2 14 V6 Q2 2 6 2 H12 L18 -8 H38 L46 2 H50 Q54 2 54 6 V14 Z M20 -5 H36 L41 1 H15 Z", c, 2.8)}
+      ${tube("M12 15 A5 5 0 1 1 11.9 15 M44 15 A5 5 0 1 1 43.9 15", "#cfd6e0", 2.4)}<circle cx="4" cy="7" r="2.6" fill="#fff6c0"/></g>`).join("")}
+      <g class="honk">${tube("M18 30 Q12 36 18 42 M12 26 Q2 36 12 46", "#ffb347", 2.6)}</g>
+      <g class="smoke"><circle cx="90" cy="58" r="6" fill="#5a6070" opacity="0.5"/><circle cx="96" cy="48" r="4.4" fill="#5a6070" opacity="0.4"/></g>
+      <circle cx="30" cy="42" r="3" fill="${TD_GLOW.bad}"/><circle cx="40" cy="42" r="3" fill="${TD_GLOW.bad}"/></g>`,
+  // El Repartidor amb pressa: una motxilla quadrada de repartiment, amb rodes, el mòbil que pita damunt i el rellotge
+  repartidor: `<ellipse cx="50" cy="96" rx="32" ry="4" fill="#4ab8ff" opacity="0.25"/>
+    <g class="box"><path d="M20 28 H80 V82 H20 Z" fill="#0a1824"/>${tube("M20 28 H80 V82 H20 Z M20 40 H80 M44 28 V40 H56 V28", "#4ab8ff", 4)}
+      ${tube("M30 92 A6 6 0 1 1 29.9 92 M70 92 A6 6 0 1 1 69.9 92 M30 86 V82 M70 86 V82", "#cfd6e0", 2.6)}
+      ${tube("M33 54 L44 58 M67 54 L56 58 M40 72 Q50 66 60 72", TD_GLOW.bad, 2.6)}<circle cx="40" cy="62" r="3.4" fill="${TD_GLOW.bad}"/><circle cx="60" cy="62" r="3.4" fill="${TD_GLOW.bad}"/>
+      <g class="ping"><rect x="56" y="4" width="16" height="22" rx="3" fill="#0a1824" stroke="#ffd23f" stroke-width="2"/>${glyphText(64, 20, 10, "3'", "#ffd23f")}</g>
+      ${tube("M88 50 H98 M86 60 H96 M88 70 H98", "#4ab8ff", 2, 'opacity="0.55"')}</g>`,
 };
 
 // ---------------------------------------------------------------- DISTRACCIONS DEL BOSC: les mateixes, disfressades

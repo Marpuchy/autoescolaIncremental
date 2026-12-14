@@ -890,6 +890,24 @@ Només s'hi veuen els planetes desbloquejats (`tdPlanetsShown` filtra per `tdA2U
 fins que **tots dos** heu passat el món 6 de l'Abisme (`tdAbyssHeart`: el de la teua sala i el de l'altre, del núvol).
 
 
+### Món 2 de la Metròpoli: els Semàfors (402 Els Semàfors del Centre · 502 Els Semàfors del Parc, 14/12)
+
+- Mecànica (`lights: [d, cada, roig]`, `js/td/battle/11-metro-mons.js`, `td/11-metro-mons.css`): tres semàfors al camí
+  (línia d'aturada al camí i el semàfor al costat, `tdbLightsDraw`). En roig, les que arriben a la línia s'hi paren i
+  s'amunteguen (`tdbLightsK`, des de `tdbSpeedMult` amb `tdbMetroK`); en verd ixen de colp (×1,25 un segon, `e.greenT`).
+  Cada semàfor va desfasat 1,7 s de l'anterior; l'ambre és l'últim 0,8 s del verd. A l'onada 50 (el camí s'allarga pel
+  principi) es desplacen amb `tdbMetroOff`.
+- Enemic nou: **Patinet elèctric** (`patinet`): ràpid (76) i fluix (34), es salta els semàfors (`runRed`), cada 4 s
+  accelera ×1,5 (`dash`). No ix mai gegant (`noGiant`, nou: `tdGiantTypes` a 01-obrir.js). Feble a físic, fort a elèctric.
+- Caps: **L'Embús de l'hora punta** (`embus`, onada 30): cada 5 s, el clàxon fa avançar 45 les del voltant (260). Feble a
+  natura, fort a físic. **El Repartidor amb pressa** (`repartidor`, onada 50): es salta els semàfors i cada 6 s agafa una
+  drecera (avança 120). Feble a aigua, fort a elèctric.
+- Peces del Repartidor (+10 % de ritme): **Timbre de bici** (`timbre`, a la mà de l'ajolot, 402) i **Casc de bici amb
+  flors** (`cascflors`, al cap de la granota, 502).
+- `needs`: 401 / 501. `hp` 1,05, maná inicial +140. Bot (`td-progres.py`, etapes 3 i 5): Informàtica 39 i 67 (el món 1:
+  29 i 48); Forestal 49 a l'etapa 3 (el món 1: 69). A Informàtica hi ha un salt a l'onada 10 (el primer gegant): amb `hp`
+  1,15 el bot s'hi queda.
+
 ## Decisions preses sense preguntar (14/12, la tasca «Metròpoli: fer tot el pendent»)
 
 L'usuari va demanar fer tota la llista de `docs/pendent-metropoli.md` sense preguntar res i revisar-ho després. El que es
@@ -908,5 +926,7 @@ va triar:
   ha morts.
 - **El bot i el parc**: al banc de proves de W=301 tots els tirs d'un a un donen un 50-55 % del dany nominal (el Braç robòtic
   del gratacel, igual): no és cap error del parc, és com mesura el bot en eixe mapa. Els danys s'han ajustat amb eixe banc.
+- **Món 2**: el primer gegant del món ix d'entre les distraccions «normals» (`noGiant` per al Patinet: un gegant que es
+  salta els semàfors llevava 20 vides). La vida del món s'ha triat perquè el bot passe l'onada 10 a l'etapa mitjana.
 - **Horta**: les tomates esquitxen (per a pujar-la de 35 a 55 sense tocar la collita); la millora de les veïnes és la del Montecarlo (`dany` ×1,6 o `ritme` ×1,5, a torns), 20 s; a la demostració
   cull cada 10 s.

@@ -96,6 +96,7 @@ function tdbUpdate(dt) {
   if (tdb.waves?.length) tdbWaves(dt);
   if (tdb.zones?.length) tdbZones(dt);
   if (tdb.escales?.length) for (const E of [...tdb.escales]) if (tdb.time > E.until || !tdb.towers[E.t.slot]) tdbEscalaOff(E); // (els trams de l'Escala mecànica s'acaben)
+  if ((tdb.world.base || tdb.world).metro) tdbMetroTick(dt); // (les mecàniques dels mons de la Metròpoli)
   if (tdb.parc?.length) tdbParcTick(dt); // (les arrels, l'heura i les fulles daurades del parc)
   if (tdb.bigues?.length) tdbBiguesTick(); // (les bigues de la Grua torre, en tocar terra)
   if (tdb.bps?.length) tdbBreakpointsTick();
@@ -315,6 +316,7 @@ function tdbSpeedMult(e) {
   let k = 1;
   if (d.shield && e.shield <= 0) k *= d.shield.rush;
   if (tdb.escales?.length) k *= tdbEscalaK(e);
+  if ((tdb.world.base || tdb.world).metro) k *= tdbMetroK(e) * tdbMetroSpeed(e); // (la Metròpoli: els semàfors, el patinet…)
   if (e.fineT > 0) k *= e.fineK; // (la multa del Radar de velocitat) // (l'Escala mecànica: el tram en contra)
   if (d.deadline) k *= 1 + d.deadline.max * (1 - Math.max(0, e.hp) / e.maxHp);
   const cur = d.noCurrent ? 0 : tdbCurrentAt(e); // (l'Àncora perduda: les corrents no li fan res)
@@ -357,6 +359,7 @@ function tdbEnemyAbility(e, dt) {
     if (e.sparkT >= d.spark.every) { e.sparkT = 0; const [sx, sy] = tdbS(...tdbPos(e)); tdbFx("ring", sx, sy - e.size * 0.3, "#ffe27a", d.spark.radius);
       for (const [t] of near(d.spark.radius)) { t.sleepT = Math.max(t.sleepT, d.spark.dur); tdbFx("pop", ...tdbS(...tdb.world.slots[t.slot]), "#ffe27a"); } }
   }
+  tdbMetroEnemy(e, d, dt); // (els enemics i caps dels mons 2-6 de la Metròpoli, 11-metro-mons.js)
   if (d.static) { // el Televisor de tub: fa neu i les criatures de prop es queden enceguides (no disparen)
     e.staticT = (e.staticT || 0) + dt;
     if (e.staticT >= d.static.every) { e.staticT = 0; const [sx, sy] = tdbS(...tdbPos(e)); tdbFx("ring", sx, sy - e.size * 0.4, "#d8dde6", d.static.radius);

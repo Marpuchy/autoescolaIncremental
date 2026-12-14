@@ -830,6 +830,16 @@ const TD_ENEMIES = {
   televisor:      { name: "El Televisor de tub", hp: 3300, speed: 26, lives: 20, mana: 120, saber: 100, size: 160, boss: true, static: { every: 6, radius: 230, dur: 2 },
                     lore: "Un televisor de tub que ningú no va voler baixar a la deixalleria. Ja no té canals: només neu i un xiuxiueig que t'atonta.",
                     desc: "Cada 6 s fa neu: les criatures de prop (230) es queden enceguides 2 s, sense disparar." },
+  // món 2, els Semàfors
+  patinet:        { name: "Patinet elèctric", hp: 34, speed: 76, lives: 1, mana: 5, saber: 3, size: 76, runRed: true, noGiant: true, dash: { every: 4, mult: 1.5, dur: 0.6 },
+                    lore: "Un patinet de lloguer que algú va deixar tirat a la vorera. Va a tota pastilla, zigzagueja entre la gent i els semàfors no els mira mai.",
+                    desc: "Molt ràpid i fluix. Es salta els semàfors en roig, i cada 4 s accelera un moment (×1,5)." },
+  embus:          { name: "L'Embús de l'hora punta", hp: 3000, speed: 22, lives: 15, mana: 110, saber: 90, size: 170, boss: true, honk: { every: 5, radius: 260, push: 45 },
+                    lore: "Una filera de cotxes que no s'acaba mai, tots tocant el clàxon a la vegada. Ningú no sap qui va primer, però tots tenen pressa.",
+                    desc: "Cada 5 s toca el clàxon: les distraccions del voltant (260) avancen de colp 45." },
+  repartidor:     { name: "El Repartidor amb pressa", hp: 3600, speed: 36, lives: 20, mana: 120, saber: 100, size: 150, boss: true, runRed: true, shortcut: { every: 6, jump: 120 },
+                    lore: "Una motxilla quadrada amb rodes i un mòbil que no para de pitar: «el teu comanda arriba en 3 minuts». Coneix totes les dreceres de la ciutat.",
+                    desc: "Es salta els semàfors. Cada 6 s agafa una drecera i avança de colp 120." },
 };
 const TD_WAVE_HP = 0.3; // cada onada, +30 % de vida als enemics
 // Dificultat dels mons: vida de totes les distraccions (×) i saber que donen (×). Ajustat amb tools/td-progres.py
@@ -935,6 +945,9 @@ const TD_ENEMY_ELEMENTS = {
   bateria:        { weak: "aigua", strong: "electric", why: "L'aigua la fa curtcircuitar abans de temps; el corrent elèctric, en canvi, la carrega." },
   tamagotchi:     { weak: "arca", strong: "fisic", why: "Un encanteri d'atenció el calma (ja li fas cas); els colps, la carcassa de plàstic els aguanta." },
   televisor:      { weak: "electric", strong: "fisic", why: "Una descàrrega li fon el tub; els colps, el vidre gruixut els aguanta." },
+  patinet:        { weak: "fisic", strong: "electric", why: "Un colp i cau de costat; el corrent li carrega la bateria." },
+  embus:          { weak: "natura", strong: "fisic", why: "Un carril bici i arbres al carrer el desfan; els colps, la xapa els aguanta." },
+  repartidor:     { weak: "aigua", strong: "electric", why: "Amb pluja, les comandes es retarden; el corrent li carrega el mòbil i encara corre més." },
 };
 for (const [id, e] of Object.entries(TD_ENEMIES)) Object.assign(e, TD_ENEMY_ELEMENTS[id] || {});
 // Multiplicador d'un element contra una distracció
@@ -1035,6 +1048,10 @@ const tdArtSlot = id => TD_ARTIFACTS[id]?.slot;
 Object.assign(TD_ARTIFACTS, {
   antenaconill: { name: "Antena de conill", icon: "📡", slot: "branquies", boss: "televisor", world: 401, stat: "range", value: 0.12,
                desc: lvl => `Les dues varetes d'antena d'un televisor vell, clavades entre les branquies, amb una boleta a cada punta. +${Math.round(0.12 * tdArtMult(lvl) * 100)} % d'abast.` },
+  timbre:     { name: "Timbre de bici", icon: "🔔", slot: "ma", boss: "repartidor", world: 402, stat: "rate", value: 0.1,
+               desc: lvl => `El timbre platejat d'una bici de repartiment, a la mà; el toques i tothom s'aparta. +${Math.round(0.1 * tdArtMult(lvl) * 100)} % de ritme.` },
+  cascflors:  { name: "Casc de bici amb flors", icon: "⛑️", slot: "cap", boss: "repartidor", world: 502, stat: "rate", value: 0.1,
+               desc: lvl => `Un casc de bici verd amb margarides enganxades i una llumeta al darrere. +${Math.round(0.1 * tdArtMult(lvl) * 100)} % de ritme.` },
   coronacables: { name: "Corona de cables reciclats", icon: "🔌", slot: "cap", boss: "televisor", world: 501, stat: "range", value: 0.12,
                desc: lvl => `Una corona feta de cables de colors trenats, amb clavilles i una bombeta menuda al davant. +${Math.round(0.12 * tdArtMult(lvl) * 100)} % d'abast.` },
 });
@@ -1366,6 +1383,30 @@ TD_WORLDS.push(
   },
 );
 TD_WORLDS.push({ ...TD_WORLDS.find(w => w.id === 401), id: 501, mode: "mtf", name: "La Cinta de la Ferralla" }); // mateix traçat i enemics, un altre fons
+// ---- Metròpoli, món 2: els Semàfors (402 Informàtica, 502 Forestal; 14/12). lights: [d, cada, roig] (11-metro-mons.js)
+TD_WORLDS.push(
+  { id: 402, mode: "mti", name: "Els Semàfors del Centre", layout: "Semàfors", needs: 401, hp: 1.05, mana: 140, metro: true,
+    // entra pel mig, puja, travessa per dalt, baixa fins a baix, torna a pujar i acaba al cristall de la dreta
+    path: [[-60, 450], [300, 450], [300, 150], [760, 150], [760, 750], [1180, 750], [1180, 300], [1400, 300]],
+    lights: [[600, 7, 2.6], [1640, 8, 3], [2500, 7, 2.6]],
+    slots: [[150, 300], [150, 600], [530, 300], [530, 520], [420, 640], [960, 450], [960, 600], [960, 880], [960, 130], [1300, 520], [1360, 140]],
+    crystal: [1400, 295], student: [110, 830],
+    ext: { pre: [[-360, 750], [-160, 750], [-160, 450]], slots: [[-290, 600], [-290, 350], [-40, 600], [-40, 300]], view: [-400, -100, 2020, 1136] },
+    waves: [
+      [["notificacio", 10, 0.8]],
+      [["patinet", 6, 0.9], ["notificacio", 6, 0.8]],
+      [["bateria", 6, 1], ["patinet", 4, 1.2]],
+      [["scroll", 6, 1], ["patinet", 8, 0.6]],
+      [["patinet", 8, 0.7], ["embus", 1, 1], ["notificacio", 8, 0.7]],
+      [["bateria", 8, 0.8], ["procrastinacio", 3, 2]],
+      [["patinet", 12, 0.5], ["scroll", 6, 0.9]],
+      [["bateria", 10, 0.6], ["patinet", 8, 0.6], ["procrastinacio", 4, 1.6]],
+      [["notificacio", 14, 0.4], ["patinet", 10, 0.5], ["procrastinacio", 5, 1.4]],
+      [["patinet", 12, 0.5], ["repartidor", 1, 1], ["bateria", 8, 0.7], ["procrastinacio", 5, 1.5]],
+    ],
+  },
+);
+TD_WORLDS.push({ ...TD_WORLDS.find(w => w.id === 402), id: 502, mode: "mtf", name: "Els Semàfors del Parc", needs: 501 });
 // ---- Abisme, món 2: Bombolles (202 Informàtica, 302 Forestal). bubbles: [d, cada, encesa] fumaroles al costat del camí
 // (a la distància d del camí): cada «cada» segons trauen una columna de bombolles durant «encesa» segons; la distracció
 // que hi entra queda surant (parada) uns segons, i si li peguen mentre sura, la bombolla esclata i fa mal al voltant

@@ -331,6 +331,10 @@ Object.assign(TD_AXO_WEAR, {
 // ---- la Metròpoli (món 1): l'antena de conill, dues varetes d'antena de televisor clavades a les branquies, amb una
 // boleta a cada punta (la llumeta de dalt s'encén i s'apaga)
 Object.assign(TD_AXO_WEAR, {
+  // el timbre de bici (món 2): la campaneta platejada a la mà, amb la paleta
+  timbre: { hides: ["foot-l"], front: `<g class="timbre"><g transform="translate(24 106)"><rect x="-4" y="6" width="8" height="12" rx="2" fill="#2a2e36"/>
+      <path d="M-15 6 Q-15 -14 0 -14 Q15 -14 15 6 Z" fill="#cfd6e0" stroke="#5a6270" stroke-width="1.8"/><path d="M-9 -4 Q0 -10 7 -6" stroke="#fff" stroke-width="2" fill="none" opacity="0.8"/>
+      <circle cx="0" cy="-15" r="2.6" fill="#8a93a2"/><path d="M14 2 L24 -4" stroke="#8a93a2" stroke-width="3" stroke-linecap="round"/></g></g>` },
   antenaconill: { front: `<g class="antenaconill">${[[30, 52, 10, 8], [162, 52, 182, 8]].map(([x, y, x2, y2], i) => `<ellipse cx="${x}" cy="${y}" rx="7" ry="5" fill="#3a3f48" stroke="#14161a" stroke-width="1.4"/>
       <path d="M${x} ${y} L${x2} ${y2}" stroke="#8a93a2" stroke-width="3" stroke-linecap="round"/><path d="M${x} ${y} L${x2} ${y2}" stroke="#d8dde6" stroke-width="1" stroke-linecap="round"/>
       <circle cx="${x2}" cy="${y2}" r="4.4" fill="#cfd6e0" stroke="#5a6270" stroke-width="1.2"/><circle class="ac ac${i}" cx="${x2}" cy="${y2}" r="7" fill="#4ad8ff" opacity="0.4"/>`).join("")}</g>` },
@@ -434,6 +438,11 @@ Object.assign(TD_ARTIFACT_WEAR, {
 // ---- la Metròpoli (món 1): la corona de cables reciclats, cables de colors trenats en arc, tres clavilles dretes i una
 // bombeta menuda al davant
 Object.assign(TD_ARTIFACT_WEAR, {
+  // el casc de bici amb flors (món 2): un casc verd amb ranures, margarides enganxades i la llumeta roja de darrere
+  cascflors: { front: `<g class="cascflors"><path d="M36 46 Q38 16 70 14 Q102 16 104 46 Z" fill="#3fdc8a" stroke="#1a6a3a" stroke-width="2"/>
+      <path d="M52 22 Q56 34 54 44 M70 16 V44 M88 22 Q84 34 86 44" stroke="#1a6a3a" stroke-width="3" fill="none"/>
+      ${[[46, 32], [78, 26], [96, 38]].map(([x, y]) => `<g transform="translate(${x} ${y})">${[0, 72, 144, 216, 288].map(a => `<ellipse rx="2.4" ry="4.6" transform="rotate(${a}) translate(0 -4)" fill="#fff"/>`).join("")}<circle r="2.6" fill="#ffd23f"/></g>`).join("")}
+      <circle class="cl" cx="103" cy="40" r="3" fill="#ff3a2a"/></g>` },
   coronacables: { front: (() => { const arc = (c, dy) => `<path d="M40 ${44 + dy} Q70 ${18 + dy} 100 ${44 + dy}" stroke="${c}" stroke-width="3.4" fill="none" stroke-linecap="round"/>`;
     const plug = (x, y, r, c) => `<g transform="translate(${x} ${y}) rotate(${r})"><rect x="-3.5" y="-10" width="7" height="9" rx="1.5" fill="${c}" stroke="#2a2e36" stroke-width="0.9"/><path d="M-1.6 -10 v-4 M1.6 -10 v-4" stroke="#d8c070" stroke-width="1.2"/></g>`;
     return `<g class="coronacables">${arc("#e0514a", 0)}${arc("#ffd23f", 3)}${arc("#4ab8ff", 6)}
