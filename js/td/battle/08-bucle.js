@@ -98,6 +98,7 @@ function tdbUpdate(dt) {
   if (tdb.escales?.length) for (const E of [...tdb.escales]) if (tdb.time > E.until || !tdb.towers[E.t.slot]) tdbEscalaOff(E); // (els trams de l'Escala mecànica s'acaben)
   if (tdb.bigues?.length) tdbBiguesTick(); // (les bigues de la Grua torre, en tocar terra)
   if (tdb.bps?.length) tdbBreakpointsTick();
+  if ((tdb.heatDrawT = (tdb.heatDrawT || 0) + dt) >= 0.5) { tdb.heatDrawT = 0; for (const t of Object.values(tdb.towers)) if (TD_DEFENDERS[t.id].role === "heat") tdbHeatDraw(t); } // (el Mapa de calor, damunt del camí)
   if (tdb.pings?.length) tdbPingsTick(); // (les respostes del Satèl·lit de ping) // (els breakpoints del Dron depurador)
   if (tdb.fronts?.length) tdbFronts(dt);
   tdbTapes();
@@ -136,6 +137,8 @@ function tdbUpdate(dt) {
     if (e.stunT > 0) continue;
     if (e.revT > 0) e.revT -= dt; // A⁻¹: camina cap enrere
     e.dist += (e.revT > 0 ? -0.8 : 1) * e.def.speed * tdbSpeedMult(e) * e.slowMult * (e.skyT > 0 ? 1 - e.skySlow : 1) * (tdb.rushT > 0 ? 1.35 : 1) * (1 - tdArtBonus("slowAll")) * dt;
+    if (e.fineT > 0) e.fineT -= dt; // (la multa del Radar s'acaba)
+    { const c = Math.floor(e.dist / 40); if (c !== e.heatC) { e.heatC = c; const k = `${tdb.paths.indexOf(tdbP(e))}:${c}`; (tdb.heat ||= new Map()).set(k, (tdb.heat.get(k) || 0) + 1); } } // (el Mapa de calor: el trànsit de cada tros)
     if (tdb.rewind && tdb.time - (e.histT ?? -9) >= 0.5) { e.histT = tdb.time; (e.hist ||= []).push([tdb.time, e.dist]); if (e.hist.length > 30) e.hist.shift(); } // (el Rellotge de la torre: on era cada mig segon)
     if (e.dist >= tdbP(e).total) {
       e.hp = 0;
@@ -309,7 +312,8 @@ function tdbSpeedMult(e) {
   const d = e.forgetT > 0 ? tdbForgetDef(e) : e.def;
   let k = 1;
   if (d.shield && e.shield <= 0) k *= d.shield.rush;
-  if (tdb.escales?.length) k *= tdbEscalaK(e); // (l'Escala mecànica: el tram en contra)
+  if (tdb.escales?.length) k *= tdbEscalaK(e);
+  if (e.fineT > 0) k *= e.fineK; // (la multa del Radar de velocitat) // (l'Escala mecànica: el tram en contra)
   if (d.deadline) k *= 1 + d.deadline.max * (1 - Math.max(0, e.hp) / e.maxHp);
   const cur = d.noCurrent ? 0 : tdbCurrentAt(e); // (l'Àncora perduda: les corrents no li fan res)
   if (cur) k *= d.drift ? Math.max(0.25, 1 + (cur - 1) * d.drift.mult) : cur; // la bossa de plàstic, el doble
@@ -549,6 +553,7 @@ function tdbStartWave() {
     else tdbStorm(); // una tempesta d'arena (de papers, al TFG) tapa la pantalla i, quan s'esvaix, el camí ja és l'altre
   }
   tdb.wave++;
+  for (const t of Object.values(tdb.towers)) if (TD_DEFENDERS[t.id].role === "besso") tdbBessoPick(t, true); // (el Bessó digital canvia de criatura cada onada)
   tdb.started = true;
   tdb.waveRunning = true;
   tdb.pause = 0;

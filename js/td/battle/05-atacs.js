@@ -98,6 +98,10 @@ function tdbFire0(t) {
     tdbRestart(t.svg, "pinging"); return true; } // (el Satèl·lit de ping)
   if (d.role === "git") { tdbGitShot(t, targets[0]); return true; } // (el Git de la ciutat: un commit)
   if (d.role === "accel") { tdbAccelShot(t, targets[0]); return true; } // (l'Accelerador: una partícula, i més velocitat)
+  if (d.role === "semafor") { tdbSemaforShot(t, targets[0]); return true; } // (el Semàfor lògic: una llum)
+  if (d.role === "radar") { tdbProjectile(t, targets[0], t.stats.dmg * tdbRadarK(d, targets[0]), { part: "l" }); tdbRadarShow(t, targets[0]); return true; } // (el Radar: la multa, segons la velocitat)
+  if (d.role === "heat") { tdbHeatShot(t, targets[0]); return true; } // (el Mapa de calor: un píxel)
+  if (d.role === "besso") { tdbBessoShot(t, targets[0]); return true; } // (el Bessó digital: com la criatura que clona)
   if (d.role === "abac") { tdbAbacShot(t, targets[0]); return true; } // (l'Àbac: una boleta) // (l'Engranatge π: la dent de dalt, i gira 60°)
   if (d.role === "pulse") { tdbPulse(t); return true; }
   if (d.pulseEvery && t.shots % d.pulseEvery === 0) tdbPulse(t); // el Pi Mare: un anell del tronc, a més de la pinya
@@ -350,6 +354,7 @@ function tdbProjectile(t, target, dmg, opts = {}) {
 }
 function tdbHit(p, e) {
   const d = p.d, ab = p.t.stats.ability;
+  if (p.sem != null) tdbSemaforHit(p, e); // (el Semàfor lògic: la llum roja, la condició AND)
   if (d.debug) tdbBreakpoint(p.t, e);
   if (p.gitPair) { if (++p.gitPair.n === 2) tdbGitResolve(p.t, p.gitPair.A, p.gitPair.B); return; } // (el Git: les dues boles daurades del merge)
   if (d.role === "ping") { tdbPingHit(p, e); return; } // (el Satèl·lit: el ping arriba; la resposta, després) // (el Dron depurador: el breakpoint es queda al camí)
@@ -1414,4 +1419,85 @@ function tdbCollide(t, s) {
   tdbLink(ox, oy, sx, sy, "#ffe27a");
   setTimeout(() => { if (!tdb || tdb.over) return; tdbBurst("collide", sx, sy, s.radius, "#ffe27a"); tdbShakeMap?.(6, 260); tdbNumber(sx, sy - 70, "E = mc²", "#fff6c0", true); }, 180);
   for (const e of cand) if (tdbDistTo(e, bx, by) <= s.radius) tdbDamage(e, t.stats.dmg * s.mult * t.stats.ability, t, true);
+}
+
+// ---- Dades del gratacel
+// Semàfor lògic: llança les llums per torns (roja, àmbar, verda); la roja és la condició AND: ràpida I feble → parada
+const TDB_SEM = ["#ff3b4e", "#ffb347", "#3fdc8a"];
+function tdbSemaforShot(t, e) {
+  const k = (t.shots - 1) % 3, sel = `.lt.l${k}`;
+  tdbProjectile(t, e, t.stats.dmg, { from: tdbThrowFrom(t, "c", sel), cls: `sem${k}` });
+  const q = tdb.projs[tdb.projs.length - 1]; q.sem = k; if (q.el) q.el.style.color = TDB_SEM[k];
+  const g = t.svg?.querySelector(sel);
+  if (g) { g.classList.remove("grow"); void g.getBoundingClientRect(); g.style.animationDuration = `${(2.6 / t.stats.rate).toFixed(2)}s`; g.classList.add("grow"); }
+}
+function tdbSemaforHit(p, e) {
+  if (p.sem !== 0 || e.hp <= 0) return;
+  const S = p.d.semafor, ok = e.def.speed * tdbSpeedMult(e) >= S.fast && e.hp <= e.maxHp * S.weak, [sx, sy] = tdbS(...tdbPos(e));
+  e.stunT = Math.max(e.stunT, ok ? (e.def.boss ? S.stop / 3 : S.stop) : S.soft);
+  tdbNumber(sx, sy - e.size - 20, ok ? "ràpida ∧ feble: ROIG" : "roig", ok ? "#ff3b4e" : "#ff8a8a", ok);
+}
+// Radar de velocitat: més mal com més corre (la velocitat d'ara, amb tot el que l'alenteix o l'accelera)
+function tdbRadarK(d, e) { const v = e.def.speed * tdbSpeedMult(e); return Math.min(d.radar.max, Math.max(0.6, 1 + (v - d.radar.ref) / d.radar.ref * d.radar.k)); }
+function tdbRadarShow(t, e) { const k = t.svg?.querySelector(".kmh"); if (k) k.textContent = Math.round(e.def.speed * tdbSpeedMult(e) * 1.4); tdbRestart(t.svg, "flash"); }
+// la multa: flaix a la més ràpida de l'abast, ×mult i mitja velocitat uns segons
+function tdbMulta(t, s) {
+  const [tx, ty] = tdbTPos(t), e = tdb.enemies.filter(o => o.hp > 0 && tdbVisible(o) && tdbDistTo(o, tx, ty) <= t.stats.range).sort((a, b) => b.def.speed * tdbSpeedMult(b) - a.def.speed * tdbSpeedMult(a))[0];
+  if (!e) return;
+  const kmh = Math.round(e.def.speed * tdbSpeedMult(e) * 1.4), [sx, sy] = tdbS(...tdbPos(e));
+  tdbRestart(t.svg, "flash"); tdbBurst("multa", sx, sy - e.size * 0.45, 46, "#fff6c0");
+  tdbDamage(e, t.stats.dmg * s.mult * t.stats.ability, t, true);
+  e.fineT = s.dur; e.fineK = s.slow;
+  tdbNumber(sx, sy - e.size - 30, `MULTA · ${kmh} km/h`, "#ff3b4e", true);
+}
+// Mapa de calor: el trànsit de cada tros de camí (tdb.heat; cada distracció que hi entra suma 1, 08-bucle.js)
+function tdbHeatAt(e, cell) { const i = tdb.paths.indexOf(tdbP(e)); return tdb.heat?.get(`${i}:${Math.floor(e.dist / cell)}`) || 0; }
+function tdbHeatShot(t, e) {
+  const H = TD_DEFENDERS[t.id].heat, k = Math.min(H.max, tdbHeatAt(e, H.cell) / H.full), n = (t.shots - 1) % 20, sel = `.px.p${n}`;
+  tdbProjectile(t, e, t.stats.dmg * (1 + k), { from: tdbThrowFrom(t, "c", sel) });
+  const g = t.svg?.querySelector(sel);
+  if (g) { g.classList.remove("grow"); void g.getBoundingClientRect(); g.style.animationDuration = `${(8 / t.stats.rate).toFixed(2)}s`; g.classList.add("grow"); }
+}
+const TDB_HEAT = ["#2a6aff", "#3fd8ff", "#7fff6a", "#ffe14a", "#ff8a3a", "#ff3b4e"];
+// la capa del mapa: els trossos del camí dins de l'abast, pintats segons el trànsit (es repinta cada mig segon)
+function tdbHeatDraw(t) {
+  const H = TD_DEFENDERS[t.id].heat, [tx, ty] = tdbTPos(t);
+  let g = $("tdb-lines").querySelector(`.tdb-heat[data-s="${t.slot}"]`);
+  if (!g) { g = el("g", { class: "tdb-heat", "data-s": t.slot }, $("tdb-lines")); }
+  let html = "";
+  tdb.paths.forEach((P, i) => { for (let d = 0; d < P.total; d += H.cell) { const [x, y] = P.at(d + H.cell / 2); if (Math.hypot(x - tx, y - ty) > t.stats.range) continue;
+    const h = Math.min(1, (tdb.heat?.get(`${i}:${Math.floor(d / H.cell)}`) || 0) / H.full); if (h < 0.04) continue;
+    const [sx, sy] = tdbS(x, y); html += `<rect x="${(sx - 20).toFixed(0)}" y="${(sy - 20).toFixed(0)}" width="40" height="40" rx="6" fill="${TDB_HEAT[Math.min(5, Math.floor(h * 6))]}" opacity="${(0.12 + h * 0.3).toFixed(2)}"/>`; } });
+  g.innerHTML = html;
+}
+// els trams roents esclaten: ×mult a les que hi ha damunt
+function tdbCalor(t, s) {
+  const H = TD_DEFENDERS[t.id].heat, [tx, ty] = tdbTPos(t);
+  for (const e of tdb.enemies) if (e.hp > 0 && tdbDistTo(e, tx, ty) <= t.stats.range && tdbHeatAt(e, H.cell) / H.full >= s.hot) {
+    const [sx, sy] = tdbS(...tdbPos(e)); tdbBurst("heat", sx, sy - 10, 34, "#ff8a3a"); tdbDamage(e, t.stats.dmg * s.mult * t.stats.ability, t, true);
+  }
+  tdbRestart(t.svg, "erupt");
+}
+// Bessó digital: tria la criatura de prop que més mal ha fet (no la de l'onada passada) i la fa en holograma
+function tdbBessoPick(t, rotate = false) { // rotate: canvi d'onada (la d'abans queda en espera)
+  const [tx, ty] = tdbTPos(t), prev = rotate ? t.clone?.slot : -1;
+  const c = Object.values(tdb.towers).filter(o => o !== t && TD_DEFENDERS[o.id].role !== "besso" && o.slot !== prev && Math.hypot(...tdbTPos(o).map((v, i) => v - [tx, ty][i])) <= t.stats.range * 1.3)
+    .sort((a, b) => (b.dealt || 0) - (a.dealt || 0))[0] || null;
+  t.clone = c; t.cloneShots = 0; tdbBessoHolo(t);
+  if (c && tdbSeen?.()) { const [sx, sy] = tdbS(tx, ty - 90); tdbNumber(sx, sy, `clona: ${TD_DEFENDERS[c.id].name}`, TD_GLOW.dad, true); }
+}
+function tdbBessoHolo(t) { // l'holograma de la que clona (o el cub ratllat, si cap)
+  const c = t.clone, h = t.svg?.querySelector(".holo"), cube = t.svg?.querySelector(".holo-cube");
+  if (h) h.innerHTML = c ? `<g transform="translate(54 22) scale(0.42)">${TD_ART[c.id].svg}</g>` : "";
+  cube?.setAttribute("opacity", c ? 0 : 1);
+  t.svg?.classList.toggle("cloning", !!c);
+}
+function tdbBessoShot(t, e) {
+  const c = t.clone && tdb.towers[t.clone.slot] === t.clone ? t.clone : null;
+  if (!c) { if (t.clone || !t.pickedOnce) { t.pickedOnce = true; tdbBessoPick(t); } tdbProjectile(t, e, t.stats.dmg, { part: "c" }); return; }
+  const D = TD_DEFENDERS[c.id], B = TD_DEFENDERS[t.id].besso;
+  tdbProjectile(t, e, Math.max(c.stats.dmg, t.stats.dmg) * B.boost, { from: tdbThrowFrom(t, "c", ".holo"), html: TD_ART[c.id].proj || TD_ART[t.id].proj, cls: "holoshot" });
+  const q = tdb.projs[tdb.projs.length - 1]; q.d = D; // (en pegar, fa el que faria ella)
+  t.cloneShots++;
+  if (D.special && t.cloneShots % D.special.every === 0) { const id = t.id; try { t.id = c.id; tdbSpecial(t, e); } catch (err) { /* (alguna habilitat no es pot clonar) */ } finally { t.id = id; } }
 }

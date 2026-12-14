@@ -18,11 +18,11 @@ els esbossos aprovats, a `tools/esbossos/esb1.js` (gratacel) i `tools/esbossos/e
 
 ## 1. Criatures del gratacel que falten (Marc, mode `mti`, camp Dades `dad`)
 
-- [ ] **Semàfor lògic** (rara): portes AND/OR; en roig para les distraccions que complixen la condició (per exemple,
+- [x] **Semàfor lògic** (rara): portes AND/OR; en roig para les distraccions que complixen la condició (per exemple,
       ràpides I febles). Rara: tir bàsic amb el seu toc.
-- [ ] **Radar de velocitat** (èpica): multa les ràpides; més mal com més corren.
-- [ ] **Mapa de calor** (llegendària): els trams per on més distraccions han passat es tornen rojos i hi fa més mal.
-- [ ] **Bessó digital** (mítica): clona la criatura més pròxima que més mal fa, un poc més forta; cada onada canvia a una
+- [x] **Radar de velocitat** (èpica): multa les ràpides; més mal com més corren.
+- [x] **Mapa de calor** (llegendària): els trams per on més distraccions han passat es tornen rojos i hi fa més mal.
+- [x] **Bessó digital** (mítica): clona la criatura més pròxima que més mal fa, un poc més forta; cada onada canvia a una
       altra (l'anterior queda en espera). Si no en pot clonar cap, és el model normal disparant projectils normals fins
       que puga canviar.
 

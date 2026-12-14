@@ -10,6 +10,7 @@ function tdbDrawTower(t) {
   t.svg = t.el.querySelector(".tdc");
   if (t.faceR) t.svg?.classList.add("faceR"); // (el Narval blanc es queda mirant cap on va disparar l'última vegada)
   if (TD_DEFENDERS[t.id].role === "gear") tdbGearTurn(t, true);
+  if (TD_DEFENDERS[t.id].role === "besso") setTimeout(() => tdb?.towers[t.slot] === t && (t.clone ? tdbBessoHolo(t) : tdbBessoPick(t)), 0); // (en posar-lo o redibuixar-lo: què clona)
   if (TD_DEFENDERS[t.id].role === "accel") tdbAccelLap(t, ((t.shots || 0) % TD_DEFENDERS[t.id].special.every) / TD_DEFENDERS[t.id].special.every); // (les partícules, a la velocitat que anaven)
   if (TD_DEFENDERS[t.id].role === "torre") { tdbTowerHands(t, true); tdb.rewind = true; } // (el rellotge, amb les agulles on eren) // (l'engranatge, girat com estava)
   if (TD_DEFENDERS[t.id].role === "fog") tdbFogCharge(t); // (i l'ullal, carregat com estava)
@@ -206,6 +207,7 @@ function tdbDamage(e, amount, src = null, big = false, tick = 0) { // tick: sego
   amount *= (1 + e.vuln) * (1 + (e.mark || 0) + (e.skyT > 0 ? e.sky : 0)) * k * (e.def.boss || e.def.giant ? 1 + tdArtBonus("bossDmg") : 1); // l'orbe abissal: més dany a caps i gegants
   if (src && typeof src === "object" && !tick && TD_DEFENDERS[src.id]) for (const b of Object.values(tdb.towers)) if (TD_DEFENDERS[b.id].bigdata) tdbData(b);
   if (src && typeof src === "object" && TD_DEFENDERS[src.id]) (tdb.dmg ||= {})[src.id] = (tdb.dmg[src.id] || 0) + Math.max(0, Math.min(amount, e.hp)); // per a l'estadística (el que de veritat lleva)
+  if (src && typeof src === "object" && src.slot != null) src.dealt = (src.dealt || 0) + Math.max(0, Math.min(amount, e.hp)); // (per criatura: el Bessó digital clona la que més en fa)
   e.hp -= amount;
   if (!tick && amount > 0) tdbHitFlash(e);
   const [x, y] = tdbS(...tdbPos(e)), cls = k > 1 ? "weak" : k < 1 ? "strong" : "";
@@ -346,6 +348,10 @@ function tdbBurst(kind, x, y, r, color, rot = 0) { // rot: graus (els que tenen 
     // l'Accelerador de partícules: la col·lisió, un flaix blanc, tres ones de xoc i raigs de partícules
     collide: `<circle r="${(r * 0.35).toFixed(0)}" fill="#fff" class="bz-flash"/>${[0.5, 0.8, 1].map((k, i) => `<circle r="${(r * k).toFixed(0)}" fill="none" stroke="${i ? color : "#fff"}" stroke-width="${6 - i * 1.5}" class="bz-gring" style="animation-delay:${i * 0.08}s"/>`).join("")}
       ${n(16, (i, a) => `<path d="M${(Math.cos(a) * r * 0.2).toFixed(0)} ${(Math.sin(a) * r * 0.2).toFixed(0)} L${(Math.cos(a) * r * 0.95).toFixed(0)} ${(Math.sin(a) * r * 0.95).toFixed(0)}" stroke="${i % 2 ? "#ff5ab0" : color}" stroke-width="2.4" stroke-linecap="round" class="bz-mg"/>`)}`,
+    // el Radar de velocitat: el flaix de la multa (un rectangle blanc com una foto) i el marc de la càmera
+    multa: `<rect x="${-r}" y="${-r * 0.7}" width="${2 * r}" height="${1.4 * r}" rx="6" fill="#fff" class="bz-flash"/><path d="M${-r} ${-r * 0.4} V${-r * 0.7} H${-r * 0.6} M${r * 0.6} ${-r * 0.7} H${r} V${-r * 0.4} M${r} ${r * 0.4} V${r * 0.7} H${r * 0.6} M${-r * 0.6} ${r * 0.7} H${-r} V${r * 0.4}" stroke="#ff3b4e" stroke-width="3" fill="none" class="bz-gring"/>`,
+    // el Mapa de calor: un tros de camí que esclata de calor (quadrets que pugen)
+    heat: `${n(6, (i, a) => `<rect x="${(Math.cos(a) * r * 0.5 - 5).toFixed(0)}" y="${(Math.sin(a) * r * 0.5 - 5).toFixed(0)}" width="10" height="10" rx="2" fill="${["#ffe14a", "#ff8a3a", "#ff3b4e"][i % 3]}" class="bz-gt" style="--r:${r}px"/>`)}<circle r="${(r * 0.6).toFixed(0)}" fill="#ff3b4e" opacity="0.35" class="bz-gring"/>`,
     // el Git de la ciutat: el merge, dues branques que s'ajunten en un node amb un esclat roig i groc
     merge: `<path d="M${-r} ${-r * 0.6} Q${-r * 0.3} 0 0 0 M${r} ${-r * 0.6} Q${r * 0.3} 0 0 0" stroke="${color}" stroke-width="4" fill="none" class="bz-mg"/><circle r="${(r * 0.35).toFixed(1)}" fill="#ff8a6a" class="bz-gring"/><circle r="${(r * 0.8).toFixed(1)}" fill="none" stroke="#ffd23f" stroke-width="3" class="bz-gring"/>`,
     // el Satèl·lit de ping: la resposta, un raig de dalt del tot que cau damunt de la distracció, amb un anell d'impacte

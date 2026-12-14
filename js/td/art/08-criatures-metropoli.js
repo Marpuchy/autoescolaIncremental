@@ -158,4 +158,45 @@ Object.assign(TD_ART, {
         <g class="parts">${part("pa", "#ffe27a", "0s")}${part("pb", "#ff5ab0", "calc(var(--lap, 2.2s) * -0.5)")}</g></g>${sparks(C)}`,
       proj: `<circle r="10" fill="#ffe27a" opacity="0.35"/><circle r="4.4" fill="#fff"/>`, throw: { c: [60, 36] },
     }; })(),
+  // Semàfor lògic (dad, rara): el semàfor amb visera i, al costat, la porta AND. Les tres llums (.lt .l0 roja, .l1 àmbar,
+  // .l2 verda) són el que llança, per torns; la que ix s'apaga i torna a encendre's
+  semaforlogic: (() => { const C = TD_GLOW.dad, D = "#211c08";
+    const lt = (y, c, k) => `<g class="lt l${k}"><circle cx="60" cy="${y}" r="13" fill="${c}" opacity="0.18"/><circle cx="60" cy="${y}" r="8" fill="${c}" opacity="0.9"/><circle cx="57.5" cy="${y - 2.5}" r="2.2" fill="#fff" opacity="0.7"/></g>`;
+    return {
+      svg: `${runeBase(C)}<g class="b">${tube("M60 104 V84", C, 3)}<path d="M46 18 H74 Q78 18 78 22 V82 Q78 86 74 86 H46 Q42 86 42 82 V22 Q42 18 46 18 Z" fill="${D}"/>${tube("M46 18 H74 Q78 18 78 22 V82 Q78 86 74 86 H46 Q42 86 42 82 V22 Q42 18 46 18 Z", C, 3)}
+        ${lt(32, "#ff3b4e", 0)}${lt(52, "#ffb347", 1)}${lt(72, "#3fdc8a", 2)}${[32, 52, 72].map(y => tube(`M50 ${y - 9} Q60 ${y - 14} 70 ${y - 9}`, C, 1.4)).join("")}
+        <g class="gate">${tube("M82 40 H92 Q104 40 104 50 Q104 60 92 60 H82 Z M76 46 H82 M76 54 H82 M104 50 H110", C, 2.2)}${glyphText(92, 53, 6, "AND", C)}</g></g>${sparks(C)}`,
+      proj: `<circle r="11" fill="currentColor" opacity="0.25"/><circle r="6" fill="currentColor"/><circle cx="-2" cy="-2" r="1.8" fill="#fff"/>`, throw: { c: [60, 32] },
+    }; })(),
+  // Radar de velocitat (dad, èpica): la caixa de la càmera de trànsit al pal, la lent (que fa el flaix), les ones del radar
+  // (.wv, bateguen) i la pantalla dels km/h (.kmh, mostra la velocitat de l'última); llança la multa (.al, el paper que ix)
+  radarvel: (() => { const C = TD_GLOW.dad, D = "#211c08", ticket = `<path d="M-8 -6 H8 V6 H-8 Z" fill="#fff6d0" stroke="${C}" stroke-width="1.6"/><path d="M-5 -2 H5 M-5 1.5 H3" stroke="#ff3b4e" stroke-width="1.4"/>`;
+    return {
+      svg: `${runeBase(C)}<g class="b">${tube("M60 104 V64", C, 3.4)}<path d="M32 30 H86 Q90 30 90 34 V60 Q90 64 86 64 H32 Q28 64 28 60 V34 Q28 30 32 30 Z" fill="${D}"/>${tube("M32 30 H86 Q90 30 90 34 V60 Q90 64 86 64 H32 Q28 64 28 60 V34 Q28 30 32 30 Z", C, 3)}
+        <circle cx="42" cy="47" r="9" fill="${D}"/>${tube("M51 47 A9 9 0 1 1 50.99 46.6", C, 2.4)}<circle class="lens" cx="42" cy="47" r="3.6" fill="#fff"/>
+        <path d="M56 38 H84 V56 H56 Z" fill="#0b0904"/>${tube("M56 38 H84 V56 H56 Z", C, 1.8)}<text class="kmh" x="70" y="51" text-anchor="middle" font-size="10" font-family="ui-monospace, monospace" font-weight="800" fill="#ff8a6a">88</text>
+        ${[8, 15, 22].map((r, i) => `<g class="wv w${i}">${tube(`M${(24 - r * 0.5).toFixed(1)} ${(47 - r).toFixed(1)} Q${(24 - r * 1.2).toFixed(1)} 47 ${(24 - r * 0.5).toFixed(1)} ${(47 + r).toFixed(1)}`, C, 1.8)}</g>`).join("")}
+        ${glyphText(70, 76, 7, "km/h", C)}<g class="al"><g transform="translate(76 70)">${ticket}</g></g></g>${sparks(C)}`,
+      proj: ticket, throw: { l: [76, 70] },
+    }; })(),
+  // Mapa de calor (dad, llegendària): una pantalla amb la quadrícula de colors (de blau a roig, .px; parpellegen com un
+  // mapa viu) i l'escala de color al costat; llança els píxels de la pantalla
+  mapacalor: (() => { const C = TD_GLOW.dad, D = "#211c08", cols = ["#2a6aff", "#3fd8ff", "#7fff6a", "#ffe14a", "#ff8a3a", "#ff3b4e"], v = [[0, 1, 2, 3, 2], [1, 3, 4, 5, 3], [2, 4, 5, 4, 2], [1, 2, 3, 2, 1]];
+    let n = 0;
+    return {
+      svg: `${runeBase(C)}<g class="b">${tube("M60 104 V90 M46 104 H74", C, 3)}<path d="M20 28 H100 V90 H20 Z" fill="${D}"/>${tube("M20 28 H100 V90 H20 Z", C, 3)}
+        ${v.map((row, j) => row.map((k, i) => `<rect class="px p${n++}" x="${26 + i * 12}" y="${34 + j * 13}" width="11" height="12" rx="1.5" fill="${cols[k]}" opacity="0.85" style="animation-delay:${(-((i * 7 + j * 3) % 10) * 0.31).toFixed(2)}s"/>`).join("")).join("")}
+        ${cols.map((c, i) => `<rect x="88" y="${78 - i * 8}" width="6" height="7" fill="${c}"/>`).join("")}<path class="scan" d="M22 34 H86" stroke="#fff" stroke-width="1.2" opacity="0.5"/></g>${sparks(C)}`,
+      proj: `<rect x="-6" y="-6" width="12" height="12" rx="2" fill="#ff8a3a" stroke="#fff" stroke-width="1.4"/><rect x="-9" y="-9" width="18" height="18" rx="4" fill="#ff3b4e" opacity="0.25"/>`, throw: { c: [56, 50] },
+    }; })(),
+  // Bessó digital (dad, mítica): un cub sòlid i, al costat, la seua còpia hologràfica (ratllada, .holo-cube); quan clona una
+  // criatura, en lloc del cub hologràfic hi ix el dibuix d'eixa criatura en holograma (.holo, el posa tdbBessoPick)
+  besso: (() => { const C = TD_GLOW.dad, D = "#211c08", cube = (x, y, s, dash) => { const d = `M${x} ${y} h${s} v${s} h${-s} Z M${x} ${y} l${s / 2} ${-s / 2} h${s} v${s} l${-s / 2} ${s / 2} M${x + s} ${y} l${s / 2} ${-s / 2}`;
+      return dash ? tube(d, C, 2, 'stroke-dasharray="4 3" opacity="0.8"') : `<path d="M${x} ${y} h${s} v${s} h${-s} Z" fill="${D}"/>${tube(d, C, 3)}`; };
+    return {
+      svg: `${runeBase(C)}<g class="b" transform="translate(4 0)">${cube(22, 56, 30, false)}<g class="holo-cube">${cube(64, 40, 30, true)}</g><g class="holo"></g>
+        <g class="beam">${tube("M52 56 L64 40 M52 86 L64 70", C, 1.2, 'stroke-dasharray="2 4" opacity="0.7"')}</g>${glyphText(37, 76, 9, "1", C)}<g class="tag">${glyphText(79, 60, 9, "1'", C)}</g>
+        <path class="scanl" d="M60 30 H100" stroke="#bff" stroke-width="1" opacity="0.6"/></g>${sparks(C)}`,
+      proj: `<path d="M-6 -2 h8 v8 h-8 Z M-6 -2 l4 -4 h8 v8 l-4 4 M2 -2 l4 -4" fill="none" stroke="${C}" stroke-width="2"/>`, throw: { c: [37, 70] },
+    }; })(),
 });

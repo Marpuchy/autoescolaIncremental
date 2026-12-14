@@ -828,6 +828,22 @@ les Matrícules d'Honor. 4 per camp (comuna o rara, èpica, llegendària, mític
   partícula des de l'anell. Al vuité tir, l'especial `colisio` (`tdbCollide`): flaix a l'anell, un raig fins al grup més
   gran de l'abast i l'esclat (estallit `collide`: flaix, tres ones i raigs, «E = mc²», sacsejada) que pega ×2,5 a totes les
   de 170. DPS sol: 212 (Catxalot 219).
+- **Semàfor lògic** (`semaforlogic`, dad, rara, elèctric; dany 15, 1,4 tirs/s, abast 250, 55, `role: "semafor"`): llança
+  les seues llums per torns (`.lt .l0-2`); la roja és la porta AND: si la distracció és ràpida (≥ 70) I feble (≤ mitja
+  vida), parada 1,2 s (caps, un terç), si no, un instant (`tdbSemaforShot`/`tdbSemaforHit`). DPS sol: 28.
+- **Radar de velocitat** (`radarvel`, dad, èpica, elèctric; dany 22, 1 tir/s, abast 290, 80, `role: "radar"`): llança
+  multes (`.al`), més mal com més corre (×0,6-2, `tdbRadarK`), la pantalla diu els km/h; cada 5 tirs, l'especial `multa`
+  (`tdbMulta`): flaix a la més ràpida, ×3 i mitja velocitat 3 s (`e.fineT`). DPS sol: 48.
+- **Mapa de calor** (`mapacalor`, dad, llegendària, foc; dany 46, 0,9 tirs/s, abast 300, 120, `role: "heat"`): compta el
+  trànsit per trossos de 40 del camí (`tdb.heat`, 08-bucle.js) i el pinta damunt del camí dins de l'abast (`tdbHeatDraw`,
+  de blau a roig); pega fins al doble als trossos roents (`tdbHeatShot`, llança els píxels de la pantalla, que parpellegen
+  i tenen una línia d'escaneig). Cada 6 tirs, l'especial `calor` (`tdbCalor`): els trossos roents (≥ 60 %) esclaten, ×2.
+  DPS sol: 33 (sense trànsit; amb el camí roent, uns 66).
+- **Bessó digital** (`besso`, dad, mítica, buit; dany 60, 1 tir/s, abast 300, 150, `role: "besso"`): clona la criatura de
+  prop (abast ×1,3) que més mal ha fet (`t.dealt`, nou: el mal de cada criatura) i dispara com ella, amb el seu projectil
+  i, en pegar, el seu efecte; també les seues habilitats cada «every» tirs (`tdbBessoShot`; un 15 % més fort que la més
+  forta de les dues). Es veu en holograma cian damunt del cub (`.holo`, `tdbBessoHolo`). Cada onada canvia (la d'abans,
+  una onada en espera; `tdbBessoPick(t, true)` a `tdbStartWave`); sense ningú per clonar, dispara els seus cubs. DPS sol: 43.
 - Esbossos de les que falten: `tools/esbossos/esb1.js` (gratacel) i `esb2.js` (parc); es passen al joc una a una.
 
 Pendent: les altres criatures (una a una, amb els esbossos) i els mons 2-6.

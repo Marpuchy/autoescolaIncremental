@@ -71,6 +71,10 @@ const TD_DEMO_SCENES = {
   escala:    { view: [420, 150, 720, 500], path: TD_DEMO_ROAD, slots: [[640, 340]], spawn: [["notificacio", "notificacio", "notificacio"], 2.4], gap: 0.5 }, // (l'Escala mecànica)
   grua:      { view: [420, 150, 720, 500], path: TD_DEMO_ROAD, slots: [[640, 340]], spawn: [["notificacio", "notificacio", "notificacio", "procrastinacio"], 2.6], gap: 0.4 }, // (la Grua torre: en grup, perquè la biga en pille moltes)
   accel:     { view: [420, 150, 720, 500], path: TD_DEMO_ROAD, slots: [[640, 340]], spawn: [["notificacio", "notificacio", "procrastinacio", "notificacio"], 2.6], gap: 0.4 }, // (l'Accelerador: en grup, per a la col·lisió)
+  semafor:   { view: [420, 150, 720, 500], path: TD_DEMO_ROAD, slots: [[640, 340]], spawn: [["notificacio", "procrastinacio", "notificacio"], 2.4], gap: 0.6 }, // (el Semàfor lògic)
+  radar:     { view: [420, 150, 720, 500], path: TD_DEMO_ROAD, slots: [[640, 340]], spawn: [["notificacio", "procrastinacio", "notificacio", "notificacio"], 2.4], gap: 0.5 }, // (el Radar: de velocitats diferents)
+  heat:      { view: [420, 150, 720, 500], path: TD_DEMO_ROAD, slots: [[640, 340]], spawn: [["notificacio", "notificacio", "notificacio", "notificacio"], 1.6], gap: 0.3 }, // (el Mapa de calor: molt de trànsit, que s'escalfe)
+  besso:     { view: [380, 150, 780, 540], path: TD_DEMO_ROAD, slots: [[640, 330], [500, 330]], allies: ["engranatge"], spawn: [["notificacio", "notificacio", "procrastinacio", "notificacio"], 2.4], gap: 0.4 }, // (el Bessó: clona l'Engranatge del costat)
   gear:      { view: [420, 150, 720, 500], path: TD_DEMO_ROAD, slots: [[640, 360]], spawn: [["notificacio", "notificacio", "procrastinacio", "notificacio"], 3], gap: 0.35 }, // (l'Engranatge π: en grups, perquè la ràfega de la volta en pille moltes)
   integral:  { view: [420, 150, 720, 500], path: TD_DEMO_ROAD, slots: [[640, 320]], spawn: [["procrastinacio", "notificacio"], 3.6], gap: 0.9 }, // les lentes acumulen més àrea
   split:     { view: [420, 150, 720, 500], path: TD_DEMO_ROAD, slots: [[620, 320]], spawn: [["notificacio", "notificacio", "notificacio", "notificacio"], 3.4], gap: 0.3 },

@@ -184,3 +184,32 @@
 .tdc-accelerador.collide .b { animation: acc-collide 0.6s ease-out; }
 @keyframes acc-collide { 15% { filter: brightness(2.2) drop-shadow(0 0 10px #ffe27a); } }
 @media (prefers-reduced-motion: reduce) { .tdc-rellotgetorre .pend, .tdc-rellotgetorre .sweep, .tdc-accelerador .pt, .tdc-accelerador .mag, .tdc-accelerador .det, .tdb-burst .bz-rwall, .tdb-burst .bz-mh, .tdb-burst .bz-ring { animation: none; } }
+/* ---- Dades del gratacel */
+/* Semàfor lògic: les llums llançades s'apaguen i tornen; la porta AND batega quan la roja para algú */
+.tdc-semaforlogic .lt { transform-box: fill-box; transform-origin: center; }
+.tdc-semaforlogic .lt.grow { animation: frac-grow linear forwards; }
+.tdc-semaforlogic .gate { animation: git-mk 2.2s steps(2) infinite; }
+.tdb-proj.sem0, .tdb-proj.sem1, .tdb-proj.sem2 { filter: drop-shadow(0 0 6px currentColor); }
+/* Radar de velocitat: les ones bateguen d'una en una, la lent fa el flaix i la pantalla diu els km/h */
+.tdc-radarvel .wv { animation: radar-wv 1.2s ease-out infinite; opacity: 0.3; } .tdc-radarvel .w1 { animation-delay: 0.2s; } .tdc-radarvel .w2 { animation-delay: 0.4s; }
+@keyframes radar-wv { 30% { opacity: 1; } }
+.tdc-radarvel.flash .lens { animation: radar-flash 0.4s ease-out; }
+@keyframes radar-flash { 20% { r: 9; fill: #fff; filter: drop-shadow(0 0 8px #fff); } }
+/* Mapa de calor: els píxels de la pantalla canvien de calor a poc a poc i una línia d'escaneig baixa; en esclatar, tot roig.
+   Al camí, els trossos transitats pintats de blau a roig */
+.tdc-mapacalor .px { animation: heat-px 3.1s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes heat-px { 50% { opacity: 0.45; } }
+.tdc-mapacalor .px.grow { animation: frac-grow linear forwards; }
+.tdc-mapacalor .scan { animation: heat-scan 2s linear infinite; }
+@keyframes heat-scan { from { transform: translateY(0); } to { transform: translateY(50px); } }
+.tdc-mapacalor.erupt .b { animation: heat-erupt 0.6s ease-out; }
+@keyframes heat-erupt { 25% { filter: sepia(1) saturate(4) hue-rotate(-30deg) brightness(1.4); } }
+.tdb-heat rect { transition: fill 0.5s, opacity 0.5s; }
+/* Bessó digital: el raig que copia, la línia d'escaneig i l'holograma de la criatura clonada (cian, parpellejant, ratllat) */
+.tdc-besso .beam { animation: git-flow 1.4s linear infinite; }
+.tdc-besso .scanl { animation: heat-scan 1.6s linear infinite; }
+.tdc-besso .holo { filter: drop-shadow(0 0 3px #7ff) sepia(1) hue-rotate(140deg) saturate(3) brightness(1.2); opacity: 0.75; animation: besso-holo 2.4s steps(1) infinite; }
+@keyframes besso-holo { 0%, 100% { opacity: 0.75; } 48% { opacity: 0.4; transform: translateX(1px); } 50% { opacity: 0.8; transform: none; } }
+.tdc-besso.cloning .tag { filter: drop-shadow(0 0 4px #7ff); }
+.tdb-proj.holoshot .tdb-proj-in { filter: sepia(1) hue-rotate(140deg) saturate(3) drop-shadow(0 0 5px #7ff); }
+@media (prefers-reduced-motion: reduce) { .tdc-semaforlogic .gate, .tdc-radarvel .wv, .tdc-mapacalor .px, .tdc-mapacalor .scan, .tdc-besso .beam, .tdc-besso .scanl, .tdc-besso .holo { animation: none; } }
