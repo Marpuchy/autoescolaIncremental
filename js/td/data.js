@@ -865,6 +865,16 @@ const TD_ENEMIES = {
   golem:          { name: "El Gòlem de ferralla", hp: 3800, speed: 24, lives: 20, mana: 120, saber: 100, size: 175, boss: true, shed: { at: [0.75, 0.5, 0.25], n: 3 },
                     lore: "Tota la ferralla de la ciutat, ajuntada en un sol cos. Cada vegada que li pegues, se'n desprén un tros, i cada tros vol tornar a ser alguna cosa.",
                     desc: "A cada quart de vida que perd, se'n desprenen 3 munts de ferralla (que es tornen a muntar si no els trenques)." },
+  // món 5, els Apagons
+  lladre:         { name: "Lladre de coure", hp: 52, speed: 50, lives: 1, mana: 6, saber: 3, size: 80, thief: { fast: 1.5 },
+                    lore: "Una ombra amb unes tisores de tallar cable i una bossa plena de coure. Quan s'apaga la llum, és quan treballa.",
+                    desc: "A l'apagada, lluny dels generadors, no es veu (no se li pot disparar) i corre un 50 % més." },
+  subestacio:     { name: "La Subestació avariada", hp: 3300, speed: 22, lives: 15, mana: 110, saber: 90, size: 170, boss: true, surge: { every: 9, dur: 4 },
+                    lore: "Una caseta de formigó amb el rètol de «Perill: alta tensió» i un brunzit que no para. Cada poc, salta tot.",
+                    desc: "Cada 9 s fa un curtcircuit: apagada de 4 s, encara que no toque." },
+  nitfosca:       { name: "La Nit sense llum", hp: 3900, speed: 26, lives: 20, mana: 120, saber: 100, size: 170, boss: true, night: { radius: 230 },
+                    lore: "La nit d'abans de l'examen, quan se'n va la llum i no hi ha manera d'estudiar. Porta la foscor amb ella.",
+                    desc: "Les criatures de prop (230) que no tenen un generador al costat s'apaguen i no disparen." },
 };
 const TD_WAVE_HP = 0.3; // cada onada, +30 % de vida als enemics
 // Dificultat dels mons: vida de totes les distraccions (×) i saber que donen (×). Ajustat amb tools/td-progres.py
@@ -978,6 +988,9 @@ const TD_ENEMY_ELEMENTS = {
   ferralla:       { weak: "foc", strong: "fisic", why: "El foc la fon; els colps només l'escampen." },
   robotferralla:  { weak: "aigua", strong: "fisic", why: "L'aigua el rovella; els colps, la xapa els aguanta." },
   gruaimant:      { weak: "foc", strong: "electric", why: "La calor desimanta l'imant; el corrent el fa més fort." },
+  lladre:         { weak: "llum", strong: "ombra", why: "Amb llum, el veus i fuig; a l'ombra, és a casa." },
+  subestacio:     { weak: "aigua", strong: "electric", why: "L'aigua la curtcircuita del tot; el corrent és el que ja li sobra." },
+  nitfosca:       { weak: "foc", strong: "ombra", why: "Un foc l'aclarix; a l'ombra, encara és més negra." },
   golem:          { weak: "electric", strong: "fisic", why: "Una descàrrega li fon les soldadures; els colps, el ferro els aguanta." },
   influencer:     { weak: "aigua", strong: "electric", why: "L'aigua li espatlla el mòbil; el corrent li carrega l'anell de llum." },
   repartidor:     { weak: "aigua", strong: "electric", why: "Amb pluja, les comandes es retarden; el corrent li carrega el mòbil i encara corre més." },
@@ -1093,6 +1106,10 @@ Object.assign(TD_ARTIFACTS, {
                desc: lvl => `Un imant de ferradura roig i plata, a la mà; tot el que és de ferro s'hi acosta (també el maná). +${Math.round(0.12 * tdArtMult(lvl) * 100)} % de maná per onada.` },
   coronallandes: { name: "Corona de llandes", icon: "🥫", slot: "cap", boss: "golem", world: 504, stat: "waveMana", value: 0.12,
                desc: lvl => `Una corona feta d'anelles de llauna enllaçades, amb un tap de suro al mig. +${Math.round(0.12 * tdArtMult(lvl) * 100)} % de maná per onada.` },
+  branquiesfosfo: { name: "Branquies fosforescents", icon: "✨", slot: "branquies", boss: "nitfosca", world: 405, stat: "range", value: 0.12,
+               desc: lvl => `Branquies que brillen a les fosques, com els adhesius d'estreles del sostre. +${Math.round(0.12 * tdArtMult(lvl) * 100)} % d'abast.` },
+  coronacuques: { name: "Corona de cuques de llum", icon: "🪲", slot: "cap", boss: "nitfosca", world: 505, stat: "range", value: 0.12,
+               desc: lvl => `Una diadema de jonc amb cuques de llum que s'hi posen i s'encenen per torns. +${Math.round(0.12 * tdArtMult(lvl) * 100)} % d'abast.` },
   coronacables: { name: "Corona de cables reciclats", icon: "🔌", slot: "cap", boss: "televisor", world: 501, stat: "range", value: 0.12,
                desc: lvl => `Una corona feta de cables de colors trenats, amb clavilles i una bombeta menuda al davant. +${Math.round(0.12 * tdArtMult(lvl) * 100)} % d'abast.` },
 });
@@ -1496,6 +1513,30 @@ TD_WORLDS.push(
   },
 );
 TD_WORLDS.push({ ...TD_WORLDS.find(w => w.id === 404), id: 504, mode: "mtf", name: "La Deixalleria del Parc", needs: 503 });
+// ---- Metròpoli, món 5: els Apagons (405 Informàtica, 505 Forestal; 14/12). blackout (11-metro-mons.js)
+TD_WORLDS.push(
+  { id: 405, mode: "mti", name: "El Barri dels Apagons", layout: "Apagons", needs: 404, hp: 1.4, mana: 220, metro: true,
+    // tres carrers llargs en zig-zag, de dalt a baix
+    path: [[-60, 160], [1240, 160], [1240, 460], [300, 460], [300, 760], [1500, 760]],
+    blackout: { every: 3, start: 5, dur: 7, repeat: 22, gens: [[680, 310, 200], [680, 610, 200], [1250, 610, 190]] },
+    slots: [[200, 310], [520, 310], [840, 310], [1100, 310], [1400, 310], [520, 610], [840, 610], [1100, 610], [150, 610], [700, 880], [1100, 880]],
+    crystal: [1500, 755], student: [110, 860],
+    ext: { pre: [[-360, 760], [-160, 760], [-160, 160]], slots: [[-290, 600], [-290, 320], [-40, 460], [-40, 300]], view: [-400, -100, 2020, 1136] },
+    waves: [
+      [["notificacio", 10, 0.8]],
+      [["lladre", 5, 1], ["notificacio", 6, 0.8]],
+      [["robotferralla", 5, 1], ["lladre", 4, 1.2]],
+      [["popup", 5, 1], ["lladre", 6, 0.8]],
+      [["lladre", 8, 0.8], ["subestacio", 1, 1], ["patinet", 6, 0.8]],
+      [["bateria", 8, 0.8], ["procrastinacio", 3, 2]],
+      [["lladre", 10, 0.6], ["robotferralla", 5, 0.9]],
+      [["bateria", 10, 0.6], ["lladre", 8, 0.6], ["procrastinacio", 4, 1.6]],
+      [["notificacio", 14, 0.4], ["lladre", 10, 0.5], ["procrastinacio", 5, 1.4]],
+      [["lladre", 12, 0.5], ["nitfosca", 1, 1], ["bateria", 8, 0.7], ["procrastinacio", 5, 1.5]],
+    ],
+  },
+);
+TD_WORLDS.push({ ...TD_WORLDS.find(w => w.id === 405), id: 505, mode: "mtf", name: "El Parc a les Fosques", needs: 504 });
 // ---- Abisme, món 2: Bombolles (202 Informàtica, 302 Forestal). bubbles: [d, cada, encesa] fumaroles al costat del camí
 // (a la distància d del camí): cada «cada» segons trauen una columna de bombolles durant «encesa» segons; la distracció
 // que hi entra queda surant (parada) uns segons, i si li peguen mentre sura, la bombolla esclata i fa mal al voltant

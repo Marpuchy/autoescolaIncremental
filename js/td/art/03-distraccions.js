@@ -5,7 +5,7 @@
 // brilla es veu de lluny (i davall de la foscor, s'endevina)
 const eyeGlow = (x, y, r, c, pupil = true) => `<g class="eyeglow"><circle cx="${x}" cy="${y}" r="${(r * 2.6).toFixed(1)}" fill="${c}" opacity="0.28"/><circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>${pupil ? `<circle cx="${x - r * 0.25}" cy="${y - r * 0.25}" r="${(r * 0.38).toFixed(1)}" fill="#fff"/>` : ""}</g>`;
 const spotGlow = (pts, c) => `<g class="eyeglow">${pts.map(([x, y, r = 2.2]) => `<circle cx="${x}" cy="${y}" r="${(r * 2.2).toFixed(1)}" fill="${c}" opacity="0.22"/><circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`).join("")}</g>`; // (.eyeglow: el que es veu de nit, a fosques)
-const TD_ENEMY_GLOW = { ferralla: "#e8c070", robotferralla: "#e8c070", gruaimant: "#ffd23f", golem: "#e8c070", popup: "#ff5ab0", popupx: "#ff5ab0", algoritme: "#c58cff", influencer: "#ff9ad8", patinet: "#4ad8ff", embus: "#ffb347", repartidor: "#4ab8ff", bateria: "#7ad83a", tamagotchi: "#ff8ac8", televisor: "#ff3a2a", bucle: "#7fe8ff", ancora: "#8a9aac", vortex: "#7fe8ff", silenci: "#c58cff", xarxa: "#8ab0c8", reina: "#ff7a5a", glitch: "#ff5ab0", escoria: "#ff8a3a", servidor: "#ff8a3a", glitchmare: "#ff5ab0", granescoria: "#ff8a3a", fumador: "#ff6a2a", ermita: "#7fd1ff", quitra: "#8a7a5a", ermitagran: "#7fd1ff", mareograf: "#9fe4ff", vessament: "#ff8a3a", tortuga: "#7fe8a8", paquet: "#7fd1ff", llauna: "#ff7a5a", router: "#7fd1ff", fumarolasil: "#ff7a3a", bombona: "#f2c200", illa: "#3cc46a", senyal: "#c58cff", cuc: "#8a7a5a", apagada: "#ffe27a", rap: "#ffe27a", mareanegra: "#ff8a3a", calamar: "#ffe27a", rumor: "#ff9ad8", tribunal: "#ffd27a", spam: "#b8ff4a", forkbomb: "#ff7a2f", videojoc: "#7a5cff", ransomware: "#ff3b4e", reels: "#ff5ab0", deadline: "#ff8a3a", notificacio: "#ffb347", procrastinacio: "#c7a4ff", son: "#7fb8ff", scroll: "#ff8a6a", meme: "#ffd23f", series: "#ff5a4a", diumenge: "#7fb8ff" };
+const TD_ENEMY_GLOW = { lladre: "#8e7dff", subestacio: "#ffd23f", nitfosca: "#8e7dff", ferralla: "#e8c070", robotferralla: "#e8c070", gruaimant: "#ffd23f", golem: "#e8c070", popup: "#ff5ab0", popupx: "#ff5ab0", algoritme: "#c58cff", influencer: "#ff9ad8", patinet: "#4ad8ff", embus: "#ffb347", repartidor: "#4ab8ff", bateria: "#7ad83a", tamagotchi: "#ff8ac8", televisor: "#ff3a2a", bucle: "#7fe8ff", ancora: "#8a9aac", vortex: "#7fe8ff", silenci: "#c58cff", xarxa: "#8ab0c8", reina: "#ff7a5a", glitch: "#ff5ab0", escoria: "#ff8a3a", servidor: "#ff8a3a", glitchmare: "#ff5ab0", granescoria: "#ff8a3a", fumador: "#ff6a2a", ermita: "#7fd1ff", quitra: "#8a7a5a", ermitagran: "#7fd1ff", mareograf: "#9fe4ff", vessament: "#ff8a3a", tortuga: "#7fe8a8", paquet: "#7fd1ff", llauna: "#ff7a5a", router: "#7fd1ff", fumarolasil: "#ff7a3a", bombona: "#f2c200", illa: "#3cc46a", senyal: "#c58cff", cuc: "#8a7a5a", apagada: "#ffe27a", rap: "#ffe27a", mareanegra: "#ff8a3a", calamar: "#ffe27a", rumor: "#ff9ad8", tribunal: "#ffd27a", spam: "#b8ff4a", forkbomb: "#ff7a2f", videojoc: "#7a5cff", ransomware: "#ff3b4e", reels: "#ff5ab0", deadline: "#ff8a3a", notificacio: "#ffb347", procrastinacio: "#c7a4ff", son: "#7fb8ff", scroll: "#ff8a6a", meme: "#ffd23f", series: "#ff5a4a", diumenge: "#7fb8ff" };
 const TD_ENEMY_ART = {
   // ---- Abisme (acte 2), mons 2 i 3. De perfil miren a l'esquerra
   // ---- món 6 (el Remolí, 08/12)
@@ -462,6 +462,28 @@ const TD_ENEMY_ART = {
       ${tube("M22 40 Q6 50 8 72 M78 40 Q94 50 92 72 M30 80 V94 M70 80 V94", "#8a93a2", 4)}
       <g class="cog" style="transform-box:fill-box;transform-origin:center;animation:ab-spin 3s linear infinite"><circle cx="50" cy="56" r="9" fill="none" stroke="#ffd23f" stroke-width="3" stroke-dasharray="4 3"/></g>
       ${[[26, 44], [74, 44], [26, 70], [74, 70]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.8" fill="#cfd6e0"/>`).join("")}</g>`,
+  // ---- món 5, els Apagons
+  // El Lladre de coure: una ombra encaputxada (mira a l'esquerra), amb les tisores de tallar cable i la bossa de coure
+  lladre: `<ellipse cx="50" cy="96" rx="28" ry="4" fill="#8e7dff" opacity="0.25"/>
+    <g class="thief"><path d="M36 30 Q36 12 52 12 Q68 12 68 30 L74 90 H30 Z" fill="#0e0c18"/>${tube("M36 30 Q36 12 52 12 Q68 12 68 30 L74 90 H30 Z M38 32 Q52 40 66 32", "#8e7dff", 3.4)}
+      <circle cx="44" cy="26" r="3" fill="${TD_GLOW.bad}"/><circle cx="54" cy="26" r="3" fill="${TD_GLOW.bad}"/>
+      ${tube("M32 54 L14 46 M14 46 L8 40 M14 46 L8 52", "#cfd6e0", 2.6)}<circle cx="18" cy="50" r="3" fill="none" stroke="#cfd6e0" stroke-width="1.8"/>
+      <path d="M68 52 Q90 50 88 74 Q86 84 74 82 Z" fill="#3a1e10" stroke="#e08a4a" stroke-width="2.4"/>${tube("M72 62 Q80 58 84 66 M74 70 Q80 68 84 74", "#e08a4a", 1.8)}</g>`,
+  // La Subestació avariada: una caseta amb el senyal de perill, aïlladors de porcellana dalt i espurnes
+  subestacio: `<ellipse cx="50" cy="96" rx="40" ry="5" fill="#ffd23f" opacity="0.25"/>
+    <g class="sub"><path d="M14 40 H86 V92 H14 Z" fill="#16141a"/>${tube("M14 40 H86 V92 H14 Z M14 40 L50 22 L86 40", "#cfd6e0", 3.4)}
+      ${[26, 50, 74].map(x => tube(`M${x} 22 V8 M${x - 4} 12 H${x + 4} M${x - 3} 16 H${x + 3}`, "#e8e0d0", 2.4)).join("")}
+      <path d="M50 50 L64 76 H36 Z" fill="#ffd23f"/>${tube("M51 56 L46 66 H52 L48 74", "#16141a", 2)}
+      <circle cx="30" cy="58" r="3.4" fill="${TD_GLOW.bad}"/><circle cx="70" cy="58" r="3.4" fill="${TD_GLOW.bad}"/>
+      <g class="sparks">${tube("M26 6 L20 0 M74 6 L82 2 M50 4 L52 -4", "#ffd23f", 2)}</g></g>`,
+  // La Nit sense llum: un núvol negre amb una lluna amagada, una bombeta fosa penjant i estreles apagades
+  nitfosca: `<ellipse cx="50" cy="96" rx="40" ry="5" fill="#8e7dff" opacity="0.25"/>
+    <g class="nit"><path d="M14 60 Q8 40 26 36 Q30 16 52 20 Q72 12 80 32 Q96 36 90 56 Q90 70 72 70 H30 Q14 72 14 60 Z" fill="#0b0a14"/>
+      ${tube("M14 60 Q8 40 26 36 Q30 16 52 20 Q72 12 80 32 Q96 36 90 56 Q90 70 72 70 H30 Q14 72 14 60 Z", "#8e7dff", 3.4)}
+      ${tube("M62 28 A12 12 0 1 0 70 50 A9 9 0 1 1 62 28", "#d8d0ff", 2.2, 'opacity="0.55"')}
+      <circle cx="38" cy="46" r="3.6" fill="${TD_GLOW.bad}"/><circle cx="50" cy="46" r="3.6" fill="${TD_GLOW.bad}"/>
+      ${tube("M48 70 V78", "#8a93a2", 2)}<path d="M42 80 Q42 92 48 92 Q54 92 54 80 Q54 76 48 76 Q42 76 42 80 Z" fill="#2a2830" stroke="#8a93a2" stroke-width="2"/>
+      ${tube("M45 84 L51 88 M51 84 L45 88", "#5a5868", 1.4)}</g>`,
 };
 
 // ---------------------------------------------------------------- DISTRACCIONS DEL BOSC: les mateixes, disfressades

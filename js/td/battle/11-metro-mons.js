@@ -102,6 +102,48 @@ function tdbPileRise(p) { // es torna a muntar
   return r;
 }
 
+// ---- Món 5: els Apagons. blackout: { every, start, dur, repeat, gens: [[x, y, r]] }: a les onades múltiples de «every»,
+// apagada (comença als «start» s de l'onada, dura «dur» i torna cada «repeat»): el mapa es fa fosc i les criatures que no
+// estan al costat d'un generador (dins del seu radi) no disparen. Els generadors són fixos i es veuen sempre.
+function tdbBlackOn() {
+  const B = tdbMW().blackout;
+  if (!B || !tdb.waveRunning) return !!(tdb.forceBlackT > tdb.time);
+  if (tdb.forceBlackT > tdb.time) return true;
+  if (tdb.wave % B.every) return false;
+  const t = tdb.time - (tdb.waveStartT ?? tdb.time);
+  return t >= B.start && (t - B.start) % B.repeat < B.dur;
+}
+const tdbPowered = (x, y) => (tdbMW().blackout?.gens || []).some(([gx, gy, r]) => Math.hypot(x - gx, y - gy) <= r);
+function tdbBlackDraw(on) {
+  const B = tdbMW().blackout;
+  let g = $("tdb-fx").querySelector(".tdb-black");
+  if (!g) {
+    const [x0, y0] = tdbS(-600, -400), [x1, y1] = tdbS(2200, 1400), id = "blk-mask";
+    g = el("g", { class: "tdb-black" }, $("tdb-fx"));
+    const holes = B.gens.map(([x, y, r]) => { const [sx, sy] = tdbS(x, y), [rx] = tdbS(x + r, y); return `<circle cx="${sx.toFixed(0)}" cy="${sy.toFixed(0)}" r="${(rx - sx).toFixed(0)}" fill="black"/>`; }).join("");
+    g.innerHTML = `<defs><mask id="${id}"><rect x="${x0}" y="${y0}" width="${x1 - x0}" height="${y1 - y0}" fill="white"/>${holes}</mask></defs>
+      <rect class="blk" x="${x0}" y="${y0}" width="${x1 - x0}" height="${y1 - y0}" mask="url(#${id})"/>`;
+    const gl = el("g", { class: "tdb-gens" }, $("tdb-lines"));
+    gl.innerHTML = B.gens.map(([x, y, r]) => { const [sx, sy] = tdbS(x, y), [rx] = tdbS(x + r, y);
+      return `<g transform="translate(${sx.toFixed(0)} ${sy.toFixed(0)})"><circle r="${(rx - sx).toFixed(0)}" class="gen-r"/><rect x="-20" y="-30" width="40" height="34" rx="5" class="gen-box"/>
+        <path d="M2 -24 L-6 -10 H1 L-3 0 L8 -15 H1 Z" class="gen-bolt"/><circle cx="-12" cy="-22" r="2.4" class="gen-led"/></g>`; }).join("");
+  }
+  if (on !== tdb.blackWas) { tdb.blackWas = on; g.classList.toggle("on", on); $("tdb-lines").querySelector(".tdb-gens")?.classList.toggle("on", on);
+    if (on) { const [cx, cy] = tdbS(...tdb.world.crystal); tdbNumber(cx - 200, cy - 120, "⚡ APAGADA", "#ffd23f", true); } }
+}
+function tdbBlackTick(dt) {
+  const on = tdbBlackOn();
+  tdbBlackDraw(on);
+  for (const t of Object.values(tdb.towers)) {
+    const off = on && !tdbPowered(...tdbTPos(t));
+    if (off && tdbFree(t)) t.sleepT = Math.max(t.sleepT || 0, 0.1);
+    t.el?.classList.toggle("unpowered", off);
+  }
+  for (const e of tdb.enemies) if (e.def.thief) { // el Lladre de coure: a fosques no es veu (fora dels generadors)
+    const sh = on && !tdbPowered(...tdbPos(e)); if (sh !== !!e.shadow) { e.shadow = sh; e.el?.classList.toggle("shadow", sh); }
+  }
+}
+
 // ---- cada fotograma
 function tdbMetroTick(dt) {
   const W = tdbMW();
@@ -109,18 +151,20 @@ function tdbMetroTick(dt) {
   if (W.holos) tdbHolosTick(dt);
   if (tdb.enemies.some(e => e.def.fake)) tdbFakesTick(dt);
   if (W.scrap || tdb.enemies.some(e => e.def.pile)) tdbPilesTick(dt);
+  if (W.blackout || tdb.forceBlackT) tdbBlackTick(dt);
 }
 // la velocitat (des de tdbSpeedMult)
 function tdbMetroK(e) {
   const W = tdbMW(); let k = 1;
   if (W.lights) k *= tdbLightsK(e);
+  if (e.def.thief && e.shadow) k *= e.def.thief.fast; // (el Lladre de coure, a fosques, corre més)
   if (e.def.pile) return 0; // (la ferralla, quieta)
   return k;
 }
 // cada distracció
 function tdbMetroEnemy(e, d, dt) {
   if (e.greenT > 0) e.greenT -= dt;
-  if (d.mirror || d.likes || d.magnet || d.shed) tdbMetroBosses(e, d, dt);
+  if (d.mirror || d.likes || d.magnet || d.shed || d.surge || d.night) tdbMetroBosses(e, d, dt);
   // el Patinet elèctric: cada poc, una acceleració
   if (d.dash) { if ((e.dashT = (e.dashT ?? d.dash.every) - dt) <= 0) { e.dashT = d.dash.every; e.boostDash = d.dash.dur; } if (e.boostDash > 0) e.boostDash -= dt; }
   // l'Embús de l'hora punta: el clàxon empeny cap avant les del voltant
@@ -138,6 +182,13 @@ function tdbMetroEnemy(e, d, dt) {
 }
 // (dins de tdbMetroEnemy) l'Algoritme de recomanacions i l'Influencer
 function tdbMetroBosses(e, d, dt) {
+  if (d.surge && (e.surgeT = (e.surgeT || 0) + dt) >= d.surge.every) { // la Subestació avariada: una apagada de més
+    e.surgeT = 0; tdb.forceBlackT = tdb.time + d.surge.dur; const [sx, sy] = tdbS(...tdbPos(e)); tdbNumber(sx, sy - e.size - 24, "💥 curtcircuit!", "#ffd23f", true);
+  }
+  if (d.night && (e.nightT = (e.nightT || 0) + dt) >= 0.5) { // la Nit sense llum: les criatures de prop (sense generador) s'apaguen
+    e.nightT = 0; const [x, y] = tdbPos(e);
+    for (const t of Object.values(tdb.towers)) { const [tx, ty] = tdbTPos(t); if (Math.hypot(tx - x, ty - y) <= d.night.radius && !tdbPowered(tx, ty) && tdbFree(t)) t.sleepT = Math.max(t.sleepT || 0, 0.6); }
+  }
   if (d.magnet && (e.magT = (e.magT || 0) + dt) >= d.magnet.every) { // la Grua magnètica: la ferralla del voltant es munta ara mateix
     e.magT = 0; const [x, y] = tdbPos(e), [sx, sy] = tdbS(x, y); tdbFx("ring", sx, sy - e.size * 0.4, "#e8c070", d.magnet.radius); tdbNumber(sx, sy - e.size - 24, "🧲 imant!", "#e8c070", true);
     for (const p of tdb.enemies.filter(o => o.def.pile && o.hp > 0 && tdbDistTo(o, x, y) <= d.magnet.radius)) tdbPileRise(p);

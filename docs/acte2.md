@@ -941,6 +941,22 @@ fins que **tots dos** heu passat el món 6 de l'Abisme (`tdAbyssHeart`: el de la
 - `needs`: 403 / 503. `hp` 1,1, maná inicial +200. Bot: Informàtica 19 (etapa 3, amb `hp` 1 i 1,1) i 54 (etapa 5, `hp` 1);
   Forestal 59 (etapa 3, `hp` 1): el parc té molt de mal en zona i la ferralla li costa poc.
 
+### Món 5 de la Metròpoli: els Apagons (405 El Barri dels Apagons · 505 El Parc a les Fosques, 14/12)
+
+- Mecànica (`blackout: { every: 3, start: 5, dur: 7, repeat: 22, gens }`): a les onades múltiples de 3, apagada als 5 s
+  de l'onada (7 s; torna cada 22 s). El mapa es fa fosc menys els cercles dels tres generadors (`tdbBlackDraw`, una
+  màscara); les criatures que no són dins del cercle d'un generador no disparen (`t.sleepT`, `.unpowered`). Els
+  generadors es veuen sempre (el radi, ratllat). `tdb.waveStartT` (nou) marca l'inici de cada onada.
+- Enemic nou: **Lladre de coure** (`lladre`): a l'apagada, lluny dels generadors, no es veu (`e.shadow`, nou a
+  `tdbVisible`) i corre un 50 % més. Feble a llum, fort a ombra.
+- Caps: **La Subestació avariada** (`subestacio`, onada 30): cada 9 s, curtcircuit: apagada de 4 s encara que no toque
+  (`tdb.forceBlackT`). Feble a aigua, fort a elèctric. **La Nit sense llum** (`nitfosca`, onada 50): les criatures de prop
+  (230) sense generador s'apaguen. Feble a foc, fort a ombra.
+- Peces de la Nit (+12 % d'abast): **Branquies fosforescents** (`branquiesfosfo`, 405) i **Corona de cuques de llum**
+  (`coronacuques`, 505).
+- `needs`: 404 / 504. `hp` 1,4, maná inicial +220. Bot: Informàtica 29 (etapa 3) i 59 (etapa 5, amb `hp` 1,15); Forestal
+  49 (etapa 3, `hp` 1,15).
+
 ## Decisions preses sense preguntar (14/12, la tasca «Metròpoli: fer tot el pendent»)
 
 L'usuari va demanar fer tota la llista de `docs/pendent-metropoli.md` sense preguntar res i revisar-ho després. El que es

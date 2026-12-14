@@ -331,6 +331,8 @@ Object.assign(TD_AXO_WEAR, {
 // ---- la Metròpoli (món 1): l'antena de conill, dues varetes d'antena de televisor clavades a les branquies, amb una
 // boleta a cada punta (la llumeta de dalt s'encén i s'apaga)
 Object.assign(TD_AXO_WEAR, {
+  // les branquies fosforescents (món 5): punts i estreles que brillen a les fosques per damunt de les branquies
+  branquiesfosfo: { front: `<g class="branquiesfosfo">${[[24, 44], [16, 56], [28, 62], [168, 44], [176, 56], [164, 62]].map(([x, y], i) => `<path d="M${x} ${y - 4} L${x + 1.2} ${y - 1.2} L${x + 4} ${y} L${x + 1.2} ${y + 1.2} L${x} ${y + 4} L${x - 1.2} ${y + 1.2} L${x - 4} ${y} L${x - 1.2} ${y - 1.2} Z" fill="#c8ff8a" class="fs f${i % 3}"/>`).join("")}</g>` },
   // l'imant de nevera (món 4): l'imant de ferradura roig amb les puntes de plata, a la mà, amb cargolets enganxats
   imant: { hides: ["foot-l"], front: `<g class="imant"><g transform="translate(24 106) rotate(-10)"><path d="M-14 -16 V2 Q-14 16 0 16 Q14 16 14 2 V-16 H6 V2 Q6 8 0 8 Q-6 8 -6 2 V-16 Z" fill="#c03a2a" stroke="#6a1a12" stroke-width="1.6"/>
       <rect x="-14" y="-22" width="8" height="7" fill="#cfd6e0" stroke="#5a6270" stroke-width="1"/><rect x="6" y="-22" width="8" height="7" fill="#cfd6e0" stroke="#5a6270" stroke-width="1"/>
@@ -444,6 +446,9 @@ Object.assign(TD_ARTIFACT_WEAR, {
 // ---- la Metròpoli (món 1): la corona de cables reciclats, cables de colors trenats en arc, tres clavilles dretes i una
 // bombeta menuda al davant
 Object.assign(TD_ARTIFACT_WEAR, {
+  // la corona de cuques de llum (món 5): una diadema de jonc amb cuques de llum que s'encenen per torns
+  coronacuques: { front: `<g class="coronacuques"><path d="M38 44 Q70 18 102 44" stroke="#8a6a3a" stroke-width="3" fill="none"/><path d="M40 42 Q70 22 100 42" stroke="#c8a060" stroke-width="1.2" fill="none" stroke-dasharray="2 3"/>
+      ${[[46, 36], [60, 28], [74, 26], [88, 32], [98, 40]].map(([x, y], i) => `<g transform="translate(${x} ${y})"><ellipse rx="3" ry="2" fill="#3a2a10"/><circle class="cq c${i % 3}" cx="2.4" r="2.6" fill="#e8ff6a"/></g>`).join("")}</g>` },
   // la corona de llandes (món 4): anelles de llauna enllaçades fent una corona, amb un tap de suro al davant
   coronallandes: { front: `<g class="coronallandes">${[40, 50, 60, 70, 80, 90, 100].map((x, i) => { const y = 40 - (1 - ((x - 70) / 30) ** 2) * 12;
       return `<ellipse cx="${x}" cy="${y.toFixed(1)}" rx="6" ry="4.4" fill="none" stroke="#cfd6e0" stroke-width="2.4"/><ellipse cx="${x}" cy="${y.toFixed(1)}" rx="2" ry="1.4" fill="#8a93a2"/>`; }).join("")}

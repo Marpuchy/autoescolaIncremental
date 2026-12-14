@@ -559,6 +559,7 @@ function tdbStartWave() {
   }
   tdb.wave++;
   for (const t of Object.values(tdb.towers)) if (TD_DEFENDERS[t.id].role === "besso") tdbBessoPick(t, true); // (el Bessó digital canvia de criatura cada onada)
+  tdb.waveStartT = tdb.time; // (els apagons de la Metròpoli compten des d'ací)
   tdbParcWave(); // (el parc: la collita de l'horta, les arrels i l'heura creixen)
   tdb.started = true;
   tdb.waveRunning = true;

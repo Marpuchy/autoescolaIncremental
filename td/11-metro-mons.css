@@ -41,3 +41,17 @@
 .tdb-enemy.pile .tdb-hp-bar { fill: #e8c070; }
 .tdb-enemy.pile.shake svg { animation: pk-shake 0.08s linear infinite; }
 .tdb-enemy .mag { animation: mm-honk 0.8s ease-in-out infinite; }
+
+/* ---- món 5: l'apagada (el mapa fosc menys els cercles dels generadors), els generadors i les criatures sense corrent */
+.tdb-black .blk { fill: #04050a; opacity: 0; transition: opacity 0.6s; pointer-events: none; }
+.tdb-black.on .blk { opacity: 0.72; }
+.tdb-gens .gen-r { fill: #ffd23f; opacity: 0.05; stroke: #ffd23f; stroke-width: 2; stroke-dasharray: 8 8; }
+.tdb-gens.on .gen-r { opacity: 0.12; }
+.tdb-gens .gen-box { fill: #16141a; stroke: #ffd23f; stroke-width: 2.4; }
+.tdb-gens .gen-bolt { fill: #ffd23f; }
+.tdb-gens .gen-led { fill: #3fdc8a; animation: mm-ping 1s steps(2) infinite; }
+.tdb-tower.unpowered, g.unpowered { filter: grayscale(0.9) brightness(0.45); }
+.tdb-enemy.shadow { opacity: 0.25; }
+.tdb-enemy .sparks { animation: mm-ping 0.4s steps(2) infinite; }
+.coronacuques .cq, .branquiesfosfo .fs { animation: mm-ping 1.6s ease-in-out infinite; }
+.coronacuques .c1, .branquiesfosfo .f1 { animation-delay: -0.5s; } .coronacuques .c2, .branquiesfosfo .f2 { animation-delay: -1s; }

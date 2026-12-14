@@ -155,7 +155,7 @@ const tdbPos = e => {
   return [h.from[0] + (h.to[0] - h.from[0]) * q, h.from[1] + (h.to[1] - h.from[1]) * q];
 };
 const tdbSeeable = e => !(e.def.stealth && e.dist < e.def.stealth * tdbP(e).total && !(e.revealT > 0)) && !e.convertT && e.hp > 0; // l'escaneig del dron les fa visibles
-const tdbVisible = e => !e.dark && tdbSeeable(e); // (a l'Abisme, les que són a fosques tampoc: tdbDarkUpdate)
+const tdbVisible = e => !e.dark && !e.shadow && tdbSeeable(e); // (shadow: el Lladre de coure, a l'apagada de la Metròpoli) // (a l'Abisme, les que són a fosques tampoc: tdbDarkUpdate)
 
 // src: la criatura que pega (o directament l'element). L'element decidix el multiplicador (feble ×2, forta ×0,3) i
 // el color del número; si és feble, el número ix gran, i si és forta, menut i apagat. Sense element (null): dany pur.
