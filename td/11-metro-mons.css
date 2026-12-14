@@ -19,3 +19,20 @@
 @keyframes mm-ride { 50% { transform: translateY(-1px); } }
 /* les peces de l'estudiant */
 .cascflors .cl { animation: mm-ping 1s steps(2) infinite; }
+
+/* ---- món 3: els anuncis hologràfics i les distraccions falses */
+.tdb-holos .hb-pole { stroke: #5a6270; stroke-width: 4; }
+.tdb-holos .hb-box { fill: #140c22; stroke: #c58cff; stroke-width: 2.4; filter: drop-shadow(0 0 6px #c58cff); }
+.tdb-holos .hb-txt { stroke: #ff9ad8; stroke-width: 3; stroke-linecap: round; opacity: 0.8; }
+.tdb-holos .hb-dot { fill: #4ad8ff; animation: mm-ping 1s steps(2) infinite; }
+.tdb-holos .hb-beam { stroke: #4ad8ff; stroke-width: 10; opacity: 0; stroke-linecap: round; }
+.tdb-holos .hb.on .hb-beam { animation: mm-beam 0.8s ease-out; }
+@keyframes mm-beam { 0% { opacity: 0.55; } 100% { opacity: 0; } }
+.tdb-enemy.holo svg { filter: drop-shadow(0 0 6px #4ad8ff) hue-rotate(160deg) saturate(0.6); opacity: 0.55; animation: mm-flicker 0.9s steps(3) infinite; }
+.tdb-enemy.holo .tdb-hp { display: none; }
+.tdb-enemy.holo-off { transition: opacity 0.3s; opacity: 0; }
+@keyframes mm-flicker { 0% { opacity: 0.6; } 40% { opacity: 0.35; } 70% { opacity: 0.55; } }
+.tdb-enemy .hearts { animation: mm-ping 1.4s ease-in-out infinite; }
+.branquiesled .led { animation: mm-led 1.8s linear infinite; }
+.branquiesled .l1 { animation-delay: -0.6s; } .branquiesled .l2 { animation-delay: -1.2s; }
+@keyframes mm-led { 0%, 100% { filter: hue-rotate(0); } 50% { filter: hue-rotate(180deg); } }

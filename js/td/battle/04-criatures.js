@@ -428,7 +428,7 @@ function tdbData(b) {
 }
 // Acte 2: el que passa quan mor una distracció (el Kraken aprén la seua classe; el Bernat n'arreplega les restes)
 function tdbOnKill(e, src) {
-  if (e.counted) return; e.counted = true;
+  if (e.counted || e.def.fake) return; e.counted = true;
   tdbParcKill(e); // (la Compactadora del parc: la ferralla)
   if (src && typeof src === "object" && TD_DEFENDERS[src.id]?.role === "learn") {
     const n = ((src.learn ||= {})[e.type] = (src.learn[e.type] || 0) + 1);
@@ -528,6 +528,7 @@ function tdbGrowArt(e, k) {
   e.el.querySelector(".tdb-hp")?.setAttribute("transform", `translate(0 ${(-e.size * k - 10).toFixed(1)})`);
 }
 function tdbKill(e, byTower) {
+  if (e.def.fake) { tdbFakeOff(e); return; } // (els hologrames de la Metròpoli: s'esvaïxen, no donen res)
   e.hp = 0;
   if (e.def.boss) tdbBossImpact(e);
   tdbDissolve(e);

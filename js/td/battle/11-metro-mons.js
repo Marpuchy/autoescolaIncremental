@@ -21,7 +21,7 @@ function tdbLightsK(e) {
   if (e.atRed) { e.atRed = false; e.greenT = 1.1; }
   return 1;
 }
-function tdbLightsDraw() {
+function tdbSemDraw() {
   const W = tdbMW(), off = tdbMetroOff(), P = tdb.paths[0];
   let g = $("tdb-lines").querySelector(".tdb-lights");
   if (!g) {
@@ -37,10 +37,48 @@ function tdbLightsDraw() {
     n.setAttribute("class", `tl ${red ? "red" : amber ? "amber" : "green"}`); });
 }
 
+// ---- Món 3: els Hologrames. holos: [d, cada]: anuncis hologràfics al costat del camí; cada «cada» segons en fan dos
+// distraccions falses (def.fake) a eixe punt del camí. Les criatures hi disparen (un colp i s'esvaïxen): tirs perduts.
+// No donen res (ni maná, ni saber, ni ferralla), no lleven vides, no fan esperar l'onada i s'apaguen als 6 s.
+function tdbHoloSpawn(type, d, P = tdb.paths[0], src = null) {
+  const e = tdbSpawn(type, Math.max(0, Math.min(P.total - 90, d)), false, P);
+  e.def = { ...e.def, fake: true, lives: 0, mana: 0, saber: 0, boss: false, giant: false }; e.hp = e.maxHp = 1; e.fakeT = 6;
+  e.el.classList.add("holo"); e.el.classList.remove("boss");
+  if (src) { e.size = src.size; e.el.querySelector("svg")?.setAttribute("opacity", "0.9"); }
+  return e;
+}
+function tdbHolosDraw() {
+  const W = tdbMW(), off = tdbMetroOff(), P = tdb.paths[0];
+  if ($("tdb-lines").querySelector(".tdb-holos")) return;
+  const g = el("g", { class: "tdb-holos" }, $("tdb-lines"));
+  g.innerHTML = W.holos.map(([d], i) => { const [x, y] = tdbS(...P.at(d + off)), [x2, y2] = tdbS(...P.at(d + off + 4)), nx = -(y2 - y), ny = x2 - x, L = Math.hypot(nx, ny) || 1;
+    const bx = x + nx / L * 70, by = y + ny / L * 70;
+    return `<g class="hb" transform="translate(${bx.toFixed(0)} ${by.toFixed(0)})"><path d="M0 0 V26" class="hb-pole"/><rect x="-34" y="-30" width="68" height="34" rx="4" class="hb-box"/>
+      <path d="M-26 -20 H6 M-26 -12 H18 M-26 -4 H-2" class="hb-txt"/><circle cx="22" cy="-18" r="6" class="hb-dot"/>
+      <path d="M0 4 L${(x - bx).toFixed(0)} ${(y - by).toFixed(0)}" class="hb-beam"/></g>`; }).join("");
+}
+function tdbHolosTick(dt) {
+  const W = tdbMW(), off = tdbMetroOff();
+  tdbHolosDraw();
+  if (tdb.waveRunning) W.holos.forEach(([d, every], i) => {
+    tdb.holoT ||= []; if ((tdb.holoT[i] = (tdb.holoT[i] ?? every * 0.5) - dt) > 0) return; tdb.holoT[i] = every;
+    const real = tdb.enemies.filter(e => !e.def.fake && !e.def.boss), types = real.length ? real.map(e => e.type) : ["notificacio"];
+    for (let k = 0; k < 2; k++) tdbHoloSpawn(types[Math.floor(Math.random() * types.length)], d + off - 30 + k * 60);
+    $("tdb-lines").querySelectorAll(".tdb-holos .hb")[i]?.classList.remove("on"); void $("tdb-lines").offsetWidth; $("tdb-lines").querySelectorAll(".tdb-holos .hb")[i]?.classList.add("on");
+  });
+}
+// les falses s'apaguen soles (i quan s'acaba l'onada)
+function tdbFakesTick(dt) {
+  for (const e of [...tdb.enemies]) if (e.def.fake && ((e.fakeT -= dt) <= 0 || !tdb.waveRunning || e.dist > tdbP(e).total - 80)) tdbFakeOff(e);
+}
+function tdbFakeOff(e) { e.hp = 0; e.counted = true; e.el?.classList.add("holo-off"); const g = e.el; setTimeout(() => g?.remove(), 300); tdb.enemies = tdb.enemies.filter(o => o !== e); }
+
 // ---- cada fotograma
 function tdbMetroTick(dt) {
   const W = tdbMW();
-  if (W.lights) tdbLightsDraw();
+  if (W.lights) tdbSemDraw();
+  if (W.holos) tdbHolosTick(dt);
+  if (tdb.enemies.some(e => e.def.fake)) tdbFakesTick(dt);
 }
 // la velocitat (des de tdbSpeedMult)
 function tdbMetroK(e) {
@@ -51,6 +89,7 @@ function tdbMetroK(e) {
 // cada distracció
 function tdbMetroEnemy(e, d, dt) {
   if (e.greenT > 0) e.greenT -= dt;
+  if (d.mirror || d.likes) tdbMetroBosses(e, d, dt);
   // el Patinet elèctric: cada poc, una acceleració
   if (d.dash) { if ((e.dashT = (e.dashT ?? d.dash.every) - dt) <= 0) { e.dashT = d.dash.every; e.boostDash = d.dash.dur; } if (e.boostDash > 0) e.boostDash -= dt; }
   // l'Embús de l'hora punta: el clàxon empeny cap avant les del voltant
@@ -64,6 +103,18 @@ function tdbMetroEnemy(e, d, dt) {
     e.cutT = 0; const [sx, sy] = tdbS(...tdbPos(e));
     tdbBurst("rafega", sx, sy - e.size * 0.4, 80, "#4ab8ff"); e.dist = Math.min(tdbP(e).total - 60, e.dist + d.shortcut.jump);
     const [nx, ny] = tdbS(...tdbPos(e)); tdbNumber(nx, ny - e.size - 24, "📦 drecera!", "#4ab8ff", true);
+  }
+}
+// (dins de tdbMetroEnemy) l'Algoritme de recomanacions i l'Influencer
+function tdbMetroBosses(e, d, dt) {
+  if (d.mirror && (e.mirT = (e.mirT || 0) + dt) >= d.mirror.every) { // l'Algoritme: et recomana més del mateix (còpies falses d'ell)
+    e.mirT = 0; const [sx, sy] = tdbS(...tdbPos(e)); tdbNumber(sx, sy - e.size - 24, "▶ et pot interessar", "#c58cff", true);
+    for (let k = 0; k < d.mirror.n; k++) tdbHoloSpawn(e.type, e.dist + (k ? 70 : -70), tdbP(e), e);
+  }
+  if (d.likes && (e.likeT = (e.likeT || 0) + dt) >= d.likes.every) { // l'Influencer: els likes el protegixen
+    e.likeT = 0; const [sx, sy] = tdbS(...tdbPos(e)); e.shield = d.likes.hits;
+    if (!e.el.querySelector(".tdb-shieldb")) e.el.insertAdjacentHTML("beforeend", `<g class="tdb-shieldb"><ellipse cy="${(-e.size * 0.45).toFixed(1)}" rx="${(e.size * 0.56).toFixed(1)}" ry="${(e.size * 0.56).toFixed(1)}" fill="#ff5ab0" opacity="0.12" stroke="#ff9ad8" stroke-width="3" stroke-dasharray="6 5"/></g>`);
+    tdbNumber(sx, sy - e.size - 24, `❤ ×${d.likes.hits}`, "#ff9ad8", true);
   }
 }
 const tdbMetroSpeed = e => (e.boostDash > 0 ? e.def.dash.mult : 1);

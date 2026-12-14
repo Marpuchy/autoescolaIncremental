@@ -331,6 +331,8 @@ Object.assign(TD_AXO_WEAR, {
 // ---- la Metròpoli (món 1): l'antena de conill, dues varetes d'antena de televisor clavades a les branquies, amb una
 // boleta a cada punta (la llumeta de dalt s'encén i s'apaga)
 Object.assign(TD_AXO_WEAR, {
+  // les branquies de LED (món 3): tires de llum de colors enrotllades a les branquies, que canvien de color
+  branquiesled: { front: `<g class="branquiesled">${[[30, 52, -1], [162, 52, 1]].map(([x, y, s]) => [0, 1, 2].map(k => `<path d="M${x} ${y + k * 10 - 10} q${s * -14} -4 ${s * -22} ${-6 + k * 4}" stroke="${["#ff5ab0", "#4ad8ff", "#ffd23f"][k]}" stroke-width="3.4" fill="none" stroke-linecap="round" class="led l${k}"/>`).join("")).join("")}</g>` },
   // el timbre de bici (món 2): la campaneta platejada a la mà, amb la paleta
   timbre: { hides: ["foot-l"], front: `<g class="timbre"><g transform="translate(24 106)"><rect x="-4" y="6" width="8" height="12" rx="2" fill="#2a2e36"/>
       <path d="M-15 6 Q-15 -14 0 -14 Q15 -14 15 6 Z" fill="#cfd6e0" stroke="#5a6270" stroke-width="1.8"/><path d="M-9 -4 Q0 -10 7 -6" stroke="#fff" stroke-width="2" fill="none" opacity="0.8"/>
@@ -438,6 +440,11 @@ Object.assign(TD_ARTIFACT_WEAR, {
 // ---- la Metròpoli (món 1): la corona de cables reciclats, cables de colors trenats en arc, tres clavilles dretes i una
 // bombeta menuda al davant
 Object.assign(TD_ARTIFACT_WEAR, {
+  // el pal de selfie florit (món 3): el pal a la mà dreta, amb heura enrotllada i una flor rosa on anava el mòbil
+  palselfie: { front: `<g class="palselfie"><path d="M104 158 L106 70" stroke="#8a93a2" stroke-width="4" stroke-linecap="round"/>
+      <path d="M105 150 Q98 140 106 130 Q113 120 105 110 Q98 100 106 90 Q112 82 106 74" stroke="#3fdc8a" stroke-width="2.4" fill="none"/>
+      ${[[101, 136], [110, 116], [101, 98], [110, 84]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="3.6" ry="2.2" fill="#3fdc8a"/>`).join("")}
+      <g transform="translate(106 62)">${[0, 60, 120, 180, 240, 300].map(a => `<ellipse rx="4" ry="8" transform="rotate(${a}) translate(0 -8)" fill="#ff9ad8"/>`).join("")}<circle r="5" fill="#ffd23f"/></g></g>` },
   // el casc de bici amb flors (món 2): un casc verd amb ranures, margarides enganxades i la llumeta roja de darrere
   cascflors: { front: `<g class="cascflors"><path d="M36 46 Q38 16 70 14 Q102 16 104 46 Z" fill="#3fdc8a" stroke="#1a6a3a" stroke-width="2"/>
       <path d="M52 22 Q56 34 54 44 M70 16 V44 M88 22 Q84 34 86 44" stroke="#1a6a3a" stroke-width="3" fill="none"/>

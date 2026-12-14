@@ -248,7 +248,7 @@ function tdbUpdate(dt) {
   }
   tdb.projs = tdb.projs.filter(p => !p.done);
   // fi de l'onada
-  if (tdb.waveRunning && !tdb.spawnQueue.length && !tdb.enemies.length) tdbWaveDone();
+  if (tdb.waveRunning && !tdb.spawnQueue.length && !tdb.enemies.some(e => !e.def.fake)) tdbWaveDone(); // (els hologrames no fan esperar)
 }
 // Velocitat pròpia: els Reels sense escut corren; la data d'entrega va més ràpid com menys vida li queda
 // Abisme: la corrent del tram on està (els trams es compten sobre el camí del món sense l'ampliació de l'onada 50)

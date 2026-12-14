@@ -5,7 +5,7 @@
 // brilla es veu de lluny (i davall de la foscor, s'endevina)
 const eyeGlow = (x, y, r, c, pupil = true) => `<g class="eyeglow"><circle cx="${x}" cy="${y}" r="${(r * 2.6).toFixed(1)}" fill="${c}" opacity="0.28"/><circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>${pupil ? `<circle cx="${x - r * 0.25}" cy="${y - r * 0.25}" r="${(r * 0.38).toFixed(1)}" fill="#fff"/>` : ""}</g>`;
 const spotGlow = (pts, c) => `<g class="eyeglow">${pts.map(([x, y, r = 2.2]) => `<circle cx="${x}" cy="${y}" r="${(r * 2.2).toFixed(1)}" fill="${c}" opacity="0.22"/><circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`).join("")}</g>`; // (.eyeglow: el que es veu de nit, a fosques)
-const TD_ENEMY_GLOW = { patinet: "#4ad8ff", embus: "#ffb347", repartidor: "#4ab8ff", bateria: "#7ad83a", tamagotchi: "#ff8ac8", televisor: "#ff3a2a", bucle: "#7fe8ff", ancora: "#8a9aac", vortex: "#7fe8ff", silenci: "#c58cff", xarxa: "#8ab0c8", reina: "#ff7a5a", glitch: "#ff5ab0", escoria: "#ff8a3a", servidor: "#ff8a3a", glitchmare: "#ff5ab0", granescoria: "#ff8a3a", fumador: "#ff6a2a", ermita: "#7fd1ff", quitra: "#8a7a5a", ermitagran: "#7fd1ff", mareograf: "#9fe4ff", vessament: "#ff8a3a", tortuga: "#7fe8a8", paquet: "#7fd1ff", llauna: "#ff7a5a", router: "#7fd1ff", fumarolasil: "#ff7a3a", bombona: "#f2c200", illa: "#3cc46a", senyal: "#c58cff", cuc: "#8a7a5a", apagada: "#ffe27a", rap: "#ffe27a", mareanegra: "#ff8a3a", calamar: "#ffe27a", rumor: "#ff9ad8", tribunal: "#ffd27a", spam: "#b8ff4a", forkbomb: "#ff7a2f", videojoc: "#7a5cff", ransomware: "#ff3b4e", reels: "#ff5ab0", deadline: "#ff8a3a", notificacio: "#ffb347", procrastinacio: "#c7a4ff", son: "#7fb8ff", scroll: "#ff8a6a", meme: "#ffd23f", series: "#ff5a4a", diumenge: "#7fb8ff" };
+const TD_ENEMY_GLOW = { popup: "#ff5ab0", popupx: "#ff5ab0", algoritme: "#c58cff", influencer: "#ff9ad8", patinet: "#4ad8ff", embus: "#ffb347", repartidor: "#4ab8ff", bateria: "#7ad83a", tamagotchi: "#ff8ac8", televisor: "#ff3a2a", bucle: "#7fe8ff", ancora: "#8a9aac", vortex: "#7fe8ff", silenci: "#c58cff", xarxa: "#8ab0c8", reina: "#ff7a5a", glitch: "#ff5ab0", escoria: "#ff8a3a", servidor: "#ff8a3a", glitchmare: "#ff5ab0", granescoria: "#ff8a3a", fumador: "#ff6a2a", ermita: "#7fd1ff", quitra: "#8a7a5a", ermitagran: "#7fd1ff", mareograf: "#9fe4ff", vessament: "#ff8a3a", tortuga: "#7fe8a8", paquet: "#7fd1ff", llauna: "#ff7a5a", router: "#7fd1ff", fumarolasil: "#ff7a3a", bombona: "#f2c200", illa: "#3cc46a", senyal: "#c58cff", cuc: "#8a7a5a", apagada: "#ffe27a", rap: "#ffe27a", mareanegra: "#ff8a3a", calamar: "#ffe27a", rumor: "#ff9ad8", tribunal: "#ffd27a", spam: "#b8ff4a", forkbomb: "#ff7a2f", videojoc: "#7a5cff", ransomware: "#ff3b4e", reels: "#ff5ab0", deadline: "#ff8a3a", notificacio: "#ffb347", procrastinacio: "#c7a4ff", son: "#7fb8ff", scroll: "#ff8a6a", meme: "#ffd23f", series: "#ff5a4a", diumenge: "#7fb8ff" };
 const TD_ENEMY_ART = {
   // ---- Abisme (acte 2), mons 2 i 3. De perfil miren a l'esquerra
   // ---- món 6 (el Remolí, 08/12)
@@ -411,6 +411,30 @@ const TD_ENEMY_ART = {
       ${tube("M33 54 L44 58 M67 54 L56 58 M40 72 Q50 66 60 72", TD_GLOW.bad, 2.6)}<circle cx="40" cy="62" r="3.4" fill="${TD_GLOW.bad}"/><circle cx="60" cy="62" r="3.4" fill="${TD_GLOW.bad}"/>
       <g class="ping"><rect x="56" y="4" width="16" height="22" rx="3" fill="#0a1824" stroke="#ffd23f" stroke-width="2"/>${glyphText(64, 20, 10, "3'", "#ffd23f")}</g>
       ${tube("M88 50 H98 M86 60 H96 M88 70 H98", "#4ab8ff", 2, 'opacity="0.55"')}</g>`,
+  // ---- món 3, els Hologrames
+  // La Finestra emergent: una finestra d'anunci amb la barra de dalt, la creueta, «GUANYA!» i un botó que parpelleja
+  popup: `<ellipse cx="50" cy="96" rx="30" ry="4" fill="#ff5ab0" opacity="0.25"/>
+    <g class="win"><path d="M14 26 H86 V84 H14 Z" fill="#1a0c18"/>${tube("M14 26 H86 V84 H14 Z M14 38 H86", "#ff5ab0", 3.6)}
+      ${tube("M74 29 L81 35 M81 29 L74 35", "#fff", 2.2)}${glyphText(50, 58, 13, "GUANYA!", "#ffd23f")}
+      <g class="ping"><rect x="34" y="66" width="32" height="11" rx="4" fill="#ff5ab0"/>${glyphText(50, 75, 8, "CLICA", "#1a0c18")}</g>
+      <circle cx="24" cy="48" r="3" fill="${TD_GLOW.bad}"/></g>`,
+  // La Creueta de tancar: només la X dins d'un quadradet, que fuig
+  popupx: `<ellipse cx="50" cy="94" rx="20" ry="3" fill="#ff5ab0" opacity="0.25"/>
+    <path d="M28 30 H72 V74 H28 Z" fill="#1a0c18"/>${tube("M28 30 H72 V74 H28 Z", "#ff5ab0", 4)}${tube("M38 40 L62 64 M62 40 L38 64", "#fff", 5)}`,
+  // L'Algoritme de recomanacions: una pantalla amb el botó de «play» i, dalt, una fila de miniatures iguals que
+  // es repetixen; un ull rodó que t'observa al mig del play
+  algoritme: `<ellipse cx="50" cy="96" rx="40" ry="5" fill="#c58cff" opacity="0.25"/>
+    <g class="feed"><path d="M10 32 H90 V86 H10 Z" fill="#140c22"/>${tube("M10 32 H90 V86 H10 Z", "#c58cff", 4)}
+      ${[14, 34, 54, 74].map(x => `<rect x="${x}" y="12" width="14" height="10" rx="2" fill="#2a1c44" stroke="#c58cff" stroke-width="1.4"/><path d="M${x + 5} 14.5 L${x + 10} 17 L${x + 5} 19.5 Z" fill="#c58cff"/>`).join("")}
+      ${tube("M38 44 L66 59 L38 74 Z", "#fff", 3.4)}<circle cx="46" cy="59" r="5" fill="${TD_GLOW.bad}"/>
+      <rect x="16" y="78" width="68" height="3" rx="1.5" fill="#2a1c44"/><rect class="bar" x="16" y="78" width="46" height="3" rx="1.5" fill="#ff3a2a"/></g>`,
+  // L'Influencer de la plaça: l'anell de llum, el mòbil al pal de selfie, els cors que suren
+  influencer: `<ellipse cx="50" cy="96" rx="32" ry="4" fill="#ff9ad8" opacity="0.25"/>
+    <g class="infl">${tube("M50 92 V58 M40 92 L50 80 L60 92", "#8a93a2", 3)}
+      <circle cx="50" cy="36" r="26" fill="none" stroke="#fff6e0" stroke-width="7" opacity="0.9"/><circle cx="50" cy="36" r="26" fill="none" stroke="#ffd23f" stroke-width="2"/>
+      <rect x="39" y="20" width="22" height="34" rx="4" fill="#14101a" stroke="#ff9ad8" stroke-width="3"/>
+      <circle cx="46" cy="34" r="2.8" fill="${TD_GLOW.bad}"/><circle cx="54" cy="34" r="2.8" fill="${TD_GLOW.bad}"/>${tube("M45 42 Q50 46 55 42", "#ff9ad8", 2)}
+      <g class="hearts"><path d="M82 18 c-3 -5 -10 -2 -7 4 l7 7 l7 -7 c3 -6 -4 -9 -7 -4 Z" fill="#ff5ab0"/><path d="M16 24 c-2 -3 -7 -1 -5 3 l5 5 l5 -5 c2 -4 -3 -6 -5 -3 Z" fill="#ff5ab0" opacity="0.7"/></g></g>`,
 };
 
 // ---------------------------------------------------------------- DISTRACCIONS DEL BOSC: les mateixes, disfressades

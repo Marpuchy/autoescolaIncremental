@@ -908,6 +908,23 @@ fins que **tots dos** heu passat el món 6 de l'Abisme (`tdAbyssHeart`: el de la
   29 i 48); Forestal 49 a l'etapa 3 (el món 1: 69). A Informàtica hi ha un salt a l'onada 10 (el primer gegant): amb `hp`
   1,15 el bot s'hi queda.
 
+### Món 3 de la Metròpoli: els Hologrames (403 L'Avinguda dels Hologrames · 503 El Passeig dels Hologrames, 14/12)
+
+- Mecànica (`holos: [d, cada]`): quatre anuncis hologràfics al costat del camí (`tdbHolosDraw`); cada «cada» segons, el
+  raig de l'anunci projecta dues distraccions falses al camí (`tdbHoloSpawn`: una còpia de les que hi ha, translúcida i
+  cian, `def.fake`). Un colp i s'esvaïxen (`tdbKill` → `tdbFakeOff`): les criatures perden el tir. No donen maná, saber
+  ni ferralla (`tdbOnKill` les salta), no lleven vides (s'apaguen abans del cristall), no fan esperar l'onada (la
+  condició de `tdbWaveDone` no les compta) i s'apaguen als 6 s o en acabar l'onada (`tdbFakesTick`).
+- Enemic nou: **Finestra emergent** (`popup`): en morir en salten dues **Creuetes de tancar** (`popupx`, menudes i
+  ràpides, `splitInto`). Febles a foc, fortes a arcà.
+- Caps: **L'Algoritme de recomanacions** (`algoritme`, onada 30): cada 6 s «recomana» dues còpies hologràfiques d'ell
+  (falses). Feble a buit, fort a arcà. **L'Influencer de la plaça** (`influencer`, onada 50): cada 6 s, els likes li fan
+  un escut que para 4 colps (`e.shield`). Feble a aigua, fort a elèctric.
+- Peces de l'Influencer (+10 % de dany): **Branquies de LED** (`branquiesled`, 403) i **Pal de selfie florit**
+  (`palselfie`, a la mà de la granota, 503).
+- `needs`: 402 / 502. `hp` 1, maná inicial +180. Bot: Informàtica 19 (etapa 3) i 33 (etapa 5); Forestal 39 (etapa 3, amb
+  `hp` 1,15). Els hologrames fan més mal a les criatures d'un sol tir.
+
 ## Decisions preses sense preguntar (14/12, la tasca «Metròpoli: fer tot el pendent»)
 
 L'usuari va demanar fer tota la llista de `docs/pendent-metropoli.md` sense preguntar res i revisar-ho després. El que es
@@ -926,6 +943,8 @@ va triar:
   ha morts.
 - **El bot i el parc**: al banc de proves de W=301 tots els tirs d'un a un donen un 50-55 % del dany nominal (el Braç robòtic
   del gratacel, igual): no és cap error del parc, és com mesura el bot en eixe mapa. Els danys s'han ajustat amb eixe banc.
+- **Noms**: `tdbLightsDraw` ja existia (la llum de l'Abisme); el dels semàfors es diu `tdbSemDraw` (el commit del món 2
+  el xafava i el del món 3 ho arregla).
 - **Món 2**: el primer gegant del món ix d'entre les distraccions «normals» (`noGiant` per al Patinet: un gegant que es
   salta els semàfors llevava 20 vides). La vida del món s'ha triat perquè el bot passe l'onada 10 a l'etapa mitjana.
 - **Horta**: les tomates esquitxen (per a pujar-la de 35 a 55 sense tocar la collita); la millora de les veïnes és la del Montecarlo (`dany` ×1,6 o `ritme` ×1,5, a torns), 20 s; a la demostració

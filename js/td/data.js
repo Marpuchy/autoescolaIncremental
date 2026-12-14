@@ -840,6 +840,18 @@ const TD_ENEMIES = {
   repartidor:     { name: "El Repartidor amb pressa", hp: 3600, speed: 36, lives: 20, mana: 120, saber: 100, size: 150, boss: true, runRed: true, shortcut: { every: 6, jump: 120 },
                     lore: "Una motxilla quadrada amb rodes i un mòbil que no para de pitar: «el teu comanda arriba en 3 minuts». Coneix totes les dreceres de la ciutat.",
                     desc: "Es salta els semàfors. Cada 6 s agafa una drecera i avança de colp 120." },
+  // món 3, els Hologrames
+  popup:          { name: "Finestra emergent", hp: 44, speed: 54, lives: 1, mana: 6, saber: 3, size: 80, splitInto: "popupx",
+                    lore: "«Has guanyat un premi!» Una finestra que apareix quan menys t'ho esperes, i quan la tanques te n'ix una altra.",
+                    desc: "En tancar-la (en morir), en salten dues creuetes de tancar menudes i ràpides." },
+  popupx:         { name: "Creueta de tancar", hp: 10, speed: 84, lives: 1, mana: 1, saber: 1, size: 42, hidden: true,
+                    lore: "La X de la cantonada. Mai no és on la busques.", desc: "Menuda i ràpida: ix de la Finestra emergent." },
+  algoritme:      { name: "L'Algoritme de recomanacions", hp: 3100, speed: 24, lives: 15, mana: 110, saber: 90, size: 160, boss: true, mirror: { every: 6, n: 2 },
+                    lore: "Sap què vols abans que tu. Una pantalla que només et posa més del mateix, una i una altra vegada, fins que ja no recordes què buscaves.",
+                    desc: "Cada 6 s et «recomana» dues còpies hologràfiques d'ell: són falses, però les criatures hi disparen." },
+  influencer:     { name: "L'Influencer de la plaça", hp: 3500, speed: 28, lives: 20, mana: 120, saber: 100, size: 160, boss: true, likes: { every: 6, hits: 4 },
+                    lore: "Un anell de llum, un mòbil en un pal i un somriure que no s'apaga. Diu que t'ensenyarà a estudiar millor, però primer, publicitat.",
+                    desc: "Cada 6 s, els likes li fan un escut que para 4 colps." },
 };
 const TD_WAVE_HP = 0.3; // cada onada, +30 % de vida als enemics
 // Dificultat dels mons: vida de totes les distraccions (×) i saber que donen (×). Ajustat amb tools/td-progres.py
@@ -947,6 +959,10 @@ const TD_ENEMY_ELEMENTS = {
   televisor:      { weak: "electric", strong: "fisic", why: "Una descàrrega li fon el tub; els colps, el vidre gruixut els aguanta." },
   patinet:        { weak: "fisic", strong: "electric", why: "Un colp i cau de costat; el corrent li carrega la bateria." },
   embus:          { weak: "natura", strong: "fisic", why: "Un carril bici i arbres al carrer el desfan; els colps, la xapa els aguanta." },
+  popup:          { weak: "foc", strong: "arca", why: "El foc crema la pantalla; un encanteri només la fa més brillant." },
+  popupx:         { weak: "foc", strong: "arca", why: "Com la finestra d'on ix." },
+  algoritme:      { weak: "buit", strong: "arca", why: "El conjunt buit no li dona res per a recomanar; els encanteris, en canvi, li encanten." },
+  influencer:     { weak: "aigua", strong: "electric", why: "L'aigua li espatlla el mòbil; el corrent li carrega l'anell de llum." },
   repartidor:     { weak: "aigua", strong: "electric", why: "Amb pluja, les comandes es retarden; el corrent li carrega el mòbil i encara corre més." },
 };
 for (const [id, e] of Object.entries(TD_ENEMIES)) Object.assign(e, TD_ENEMY_ELEMENTS[id] || {});
@@ -1052,6 +1068,10 @@ Object.assign(TD_ARTIFACTS, {
                desc: lvl => `El timbre platejat d'una bici de repartiment, a la mà; el toques i tothom s'aparta. +${Math.round(0.1 * tdArtMult(lvl) * 100)} % de ritme.` },
   cascflors:  { name: "Casc de bici amb flors", icon: "⛑️", slot: "cap", boss: "repartidor", world: 502, stat: "rate", value: 0.1,
                desc: lvl => `Un casc de bici verd amb margarides enganxades i una llumeta al darrere. +${Math.round(0.1 * tdArtMult(lvl) * 100)} % de ritme.` },
+  branquiesled: { name: "Branquies de LED", icon: "💡", slot: "branquies", boss: "influencer", world: 403, stat: "dmg", value: 0.1,
+               desc: lvl => `Unes tires de LED de colors enrotllades a les branquies, que canvien de color com l'anell de llum d'un influencer. +${Math.round(0.1 * tdArtMult(lvl) * 100)} % de dany.` },
+  palselfie:  { name: "Pal de selfie florit", icon: "🤳", slot: "ma", boss: "influencer", world: 503, stat: "dmg", value: 0.1,
+               desc: lvl => `El pal de selfie de l'Influencer, ara amb heura enrotllada i una flor on anava el mòbil. +${Math.round(0.1 * tdArtMult(lvl) * 100)} % de dany.` },
   coronacables: { name: "Corona de cables reciclats", icon: "🔌", slot: "cap", boss: "televisor", world: 501, stat: "range", value: 0.12,
                desc: lvl => `Una corona feta de cables de colors trenats, amb clavilles i una bombeta menuda al davant. +${Math.round(0.12 * tdArtMult(lvl) * 100)} % d'abast.` },
 });
@@ -1407,6 +1427,30 @@ TD_WORLDS.push(
   },
 );
 TD_WORLDS.push({ ...TD_WORLDS.find(w => w.id === 402), id: 502, mode: "mtf", name: "Els Semàfors del Parc", needs: 501 });
+// ---- Metròpoli, món 3: els Hologrames (403 Informàtica, 503 Forestal; 14/12). holos: [d, cada] (11-metro-mons.js)
+TD_WORLDS.push(
+  { id: 403, mode: "mti", name: "L'Avinguda dels Hologrames", layout: "Hologrames", needs: 402, hp: 1.0, mana: 180, metro: true,
+    // tres voltes de dalt a baix: entra per l'esquerra, baixa, puja, baixa i acaba al cristall de baix a la dreta
+    path: [[-60, 200], [420, 200], [420, 620], [820, 620], [820, 180], [1220, 180], [1220, 700], [1480, 700]],
+    holos: [[300, 9], [1100, 10], [1950, 9], [2400, 11]],
+    slots: [[80, 420], [210, 60], [620, 180], [620, 420], [620, 820], [1020, 400], [1020, 60], [1020, 850], [1380, 450], [1400, 880], [260, 620]],
+    crystal: [1480, 695], student: [110, 830],
+    ext: { pre: [[-360, 700], [-160, 700], [-160, 200]], slots: [[-290, 560], [-290, 320], [-40, 480], [-40, 330]], view: [-400, -100, 2020, 1136] },
+    waves: [
+      [["notificacio", 10, 0.8]],
+      [["popup", 6, 1], ["notificacio", 6, 0.8]],
+      [["patinet", 6, 0.9], ["popup", 4, 1.2]],
+      [["scroll", 6, 1], ["popup", 8, 0.7]],
+      [["popup", 8, 0.8], ["algoritme", 1, 1], ["bateria", 6, 0.8]],
+      [["bateria", 8, 0.8], ["procrastinacio", 3, 2]],
+      [["popup", 10, 0.6], ["patinet", 6, 0.7]],
+      [["bateria", 10, 0.6], ["popup", 8, 0.6], ["procrastinacio", 4, 1.6]],
+      [["notificacio", 14, 0.4], ["popup", 10, 0.5], ["procrastinacio", 5, 1.4]],
+      [["popup", 12, 0.5], ["influencer", 1, 1], ["bateria", 8, 0.7], ["procrastinacio", 5, 1.5]],
+    ],
+  },
+);
+TD_WORLDS.push({ ...TD_WORLDS.find(w => w.id === 403), id: 503, mode: "mtf", name: "El Passeig dels Hologrames", needs: 502 });
 // ---- Abisme, món 2: Bombolles (202 Informàtica, 302 Forestal). bubbles: [d, cada, encesa] fumaroles al costat del camí
 // (a la distància d del camí): cada «cada» segons trauen una columna de bombolles durant «encesa» segons; la distracció
 // que hi entra queda surant (parada) uns segons, i si li peguen mentre sura, la bombolla esclata i fa mal al voltant
