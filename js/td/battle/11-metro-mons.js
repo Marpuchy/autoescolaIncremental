@@ -73,23 +73,54 @@ function tdbFakesTick(dt) {
 }
 function tdbFakeOff(e) { e.hp = 0; e.counted = true; e.el?.classList.add("holo-off"); const g = e.el; setTimeout(() => g?.remove(), 300); tdb.enemies = tdb.enemies.filter(o => o !== e); }
 
+// ---- Món 4: la Ferralla que es reconstruïx. scrap: { dur, k }: cada distracció que mor (no els caps, ni les gegants, ni
+// les falses, ni les que en són: noPile) deixa un munt de ferralla al camí (una «distracció» quieta, `ferralla`, amb
+// def.pile: els tirs d'un a un no la veuen, tdbTargets; el mal en zona, sí). Si en «dur» segons no l'han trencada, es
+// torna a muntar: ix un Robot de ferralla. El munt sí que fa esperar l'onada (o el trenques o es munta).
+function tdbScrapDrop(e) {
+  const d = e.def;
+  if (d.boss || d.giant || d.fake || d.pile || d.noPile || e.kind === "giant") return;
+  tdbScrapPile(tdbP(e), e.dist, e.maxHp);
+}
+function tdbScrapPile(P, dist, hp) {
+  const S = tdbMW().scrap, p = tdbSpawn("ferralla", dist, false, P);
+  p.hp = p.maxHp = Math.max(8, hp * S.k); p.pileT = S.dur; p.el.classList.add("pile");
+  return p;
+}
+function tdbPilesTick(dt) {
+  for (const p of [...tdb.enemies]) if (p.def.pile && p.hp > 0) {
+    p.pileT -= dt;
+    if (p.pileT < 1.2) p.el?.classList.add("shake");
+    if (p.pileT <= 0) tdbPileRise(p);
+  }
+}
+function tdbPileRise(p) { // es torna a muntar
+  const [sx, sy] = tdbS(...tdbPos(p));
+  tdbFakeOff(p); tdbBurst("rafega", sx, sy - 20, 50, "#e8c070");
+  const r = tdbSpawn("robotferralla", p.dist, false, tdbP(p));
+  tdbNumber(sx, sy - 60, "🔩 es munta!", "#e8c070", true);
+  return r;
+}
+
 // ---- cada fotograma
 function tdbMetroTick(dt) {
   const W = tdbMW();
   if (W.lights) tdbSemDraw();
   if (W.holos) tdbHolosTick(dt);
   if (tdb.enemies.some(e => e.def.fake)) tdbFakesTick(dt);
+  if (W.scrap || tdb.enemies.some(e => e.def.pile)) tdbPilesTick(dt);
 }
 // la velocitat (des de tdbSpeedMult)
 function tdbMetroK(e) {
   const W = tdbMW(); let k = 1;
   if (W.lights) k *= tdbLightsK(e);
+  if (e.def.pile) return 0; // (la ferralla, quieta)
   return k;
 }
 // cada distracció
 function tdbMetroEnemy(e, d, dt) {
   if (e.greenT > 0) e.greenT -= dt;
-  if (d.mirror || d.likes) tdbMetroBosses(e, d, dt);
+  if (d.mirror || d.likes || d.magnet || d.shed) tdbMetroBosses(e, d, dt);
   // el Patinet elèctric: cada poc, una acceleració
   if (d.dash) { if ((e.dashT = (e.dashT ?? d.dash.every) - dt) <= 0) { e.dashT = d.dash.every; e.boostDash = d.dash.dur; } if (e.boostDash > 0) e.boostDash -= dt; }
   // l'Embús de l'hora punta: el clàxon empeny cap avant les del voltant
@@ -107,6 +138,16 @@ function tdbMetroEnemy(e, d, dt) {
 }
 // (dins de tdbMetroEnemy) l'Algoritme de recomanacions i l'Influencer
 function tdbMetroBosses(e, d, dt) {
+  if (d.magnet && (e.magT = (e.magT || 0) + dt) >= d.magnet.every) { // la Grua magnètica: la ferralla del voltant es munta ara mateix
+    e.magT = 0; const [x, y] = tdbPos(e), [sx, sy] = tdbS(x, y); tdbFx("ring", sx, sy - e.size * 0.4, "#e8c070", d.magnet.radius); tdbNumber(sx, sy - e.size - 24, "🧲 imant!", "#e8c070", true);
+    for (const p of tdb.enemies.filter(o => o.def.pile && o.hp > 0 && tdbDistTo(o, x, y) <= d.magnet.radius)) tdbPileRise(p);
+  }
+  if (d.shed) { // el Gòlem de ferralla: a cada quart de vida que perd, se'n desprenen munts de ferralla
+    e.shedI ??= 0;
+    while (e.shedI < d.shed.at.length && e.hp <= e.maxHp * d.shed.at[e.shedI]) { e.shedI++;
+      for (let k = 0; k < d.shed.n; k++) tdbScrapPile(tdbP(e), Math.max(0, e.dist - 50 - k * 45), e.maxHp * 0.02);
+      const [sx, sy] = tdbS(...tdbPos(e)); tdbNumber(sx, sy - e.size - 24, "🔩 es desfà!", "#e8c070", true); }
+  }
   if (d.mirror && (e.mirT = (e.mirT || 0) + dt) >= d.mirror.every) { // l'Algoritme: et recomana més del mateix (còpies falses d'ell)
     e.mirT = 0; const [sx, sy] = tdbS(...tdbPos(e)); tdbNumber(sx, sy - e.size - 24, "▶ et pot interessar", "#c58cff", true);
     for (let k = 0; k < d.mirror.n; k++) tdbHoloSpawn(e.type, e.dist + (k ? 70 : -70), tdbP(e), e);

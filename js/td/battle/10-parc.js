@@ -45,7 +45,7 @@ const TDB_PARC = {
   cervol(t, e) { tdbProjectile(t, e, t.stats.dmg, { from: tdbPc(t, 2, (t.shots - 1) % 2, 2) }); },
   // la Compactadora: el cub de ferralla, a la més forta; s'endú tota la ferralla que ha arreplegat
   compacta(t) {
-    const C = TD_DEFENDERS[t.id].compacta, e = tdbInRange(t).sort((a, b) => b.hp - a.hp)[0];
+    const C = TD_DEFENDERS[t.id].compacta, e = tdbInRange(t).filter(o => !o.def.pile).sort((a, b) => b.hp - a.hp)[0];
     if (!e) return;
     const n = t.scrap || 0;
     tdbProjectile(t, e, t.stats.dmg * (1 + n * C.k), { from: tdbPc(t, 1) });

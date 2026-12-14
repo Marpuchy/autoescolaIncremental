@@ -852,6 +852,19 @@ const TD_ENEMIES = {
   influencer:     { name: "L'Influencer de la plaça", hp: 3500, speed: 28, lives: 20, mana: 120, saber: 100, size: 160, boss: true, likes: { every: 6, hits: 4 },
                     lore: "Un anell de llum, un mòbil en un pal i un somriure que no s'apaga. Diu que t'ensenyarà a estudiar millor, però primer, publicitat.",
                     desc: "Cada 6 s, els likes li fan un escut que para 4 colps." },
+  // món 4, la Ferralla que es reconstruïx
+  ferralla:       { name: "Munt de ferralla", hp: 20, speed: 0, lives: 0, mana: 0, saber: 0, size: 64, pile: true, hidden: true,
+                    lore: "El que queda d'una distracció: cargols, cables i xapes. Si no ho escampes, es torna a muntar.",
+                    desc: "Quiet al camí. Els tirs d'un a un no el veuen: només el trenca el mal en zona. Als 4 s, es torna a muntar." },
+  robotferralla:  { name: "Robot de ferralla", hp: 62, speed: 44, lives: 1, mana: 6, saber: 3, size: 84, noPile: true,
+                    lore: "Un robot fet de peces que no són seues: un braç de rentadora, un cap de microones, rodes de carro. Camina com pot, però camina.",
+                    desc: "Es munta amb la ferralla que no has trencat. Quan mor, ja no en deixa." },
+  gruaimant:      { name: "La Grua magnètica", hp: 3200, speed: 22, lives: 15, mana: 110, saber: 90, size: 170, boss: true, magnet: { every: 7, radius: 300 },
+                    lore: "La grua del desballestament, amb l'imant gros penjat. Tot el que és de ferro hi vola, i el que hi vola, torna a caminar.",
+                    desc: "Cada 7 s, l'imant: tota la ferralla del voltant (300) es torna a muntar ara mateix." },
+  golem:          { name: "El Gòlem de ferralla", hp: 3800, speed: 24, lives: 20, mana: 120, saber: 100, size: 175, boss: true, shed: { at: [0.75, 0.5, 0.25], n: 3 },
+                    lore: "Tota la ferralla de la ciutat, ajuntada en un sol cos. Cada vegada que li pegues, se'n desprén un tros, i cada tros vol tornar a ser alguna cosa.",
+                    desc: "A cada quart de vida que perd, se'n desprenen 3 munts de ferralla (que es tornen a muntar si no els trenques)." },
 };
 const TD_WAVE_HP = 0.3; // cada onada, +30 % de vida als enemics
 // Dificultat dels mons: vida de totes les distraccions (×) i saber que donen (×). Ajustat amb tools/td-progres.py
@@ -962,6 +975,10 @@ const TD_ENEMY_ELEMENTS = {
   popup:          { weak: "foc", strong: "arca", why: "El foc crema la pantalla; un encanteri només la fa més brillant." },
   popupx:         { weak: "foc", strong: "arca", why: "Com la finestra d'on ix." },
   algoritme:      { weak: "buit", strong: "arca", why: "El conjunt buit no li dona res per a recomanar; els encanteris, en canvi, li encanten." },
+  ferralla:       { weak: "foc", strong: "fisic", why: "El foc la fon; els colps només l'escampen." },
+  robotferralla:  { weak: "aigua", strong: "fisic", why: "L'aigua el rovella; els colps, la xapa els aguanta." },
+  gruaimant:      { weak: "foc", strong: "electric", why: "La calor desimanta l'imant; el corrent el fa més fort." },
+  golem:          { weak: "electric", strong: "fisic", why: "Una descàrrega li fon les soldadures; els colps, el ferro els aguanta." },
   influencer:     { weak: "aigua", strong: "electric", why: "L'aigua li espatlla el mòbil; el corrent li carrega l'anell de llum." },
   repartidor:     { weak: "aigua", strong: "electric", why: "Amb pluja, les comandes es retarden; el corrent li carrega el mòbil i encara corre més." },
 };
@@ -1072,6 +1089,10 @@ Object.assign(TD_ARTIFACTS, {
                desc: lvl => `Unes tires de LED de colors enrotllades a les branquies, que canvien de color com l'anell de llum d'un influencer. +${Math.round(0.1 * tdArtMult(lvl) * 100)} % de dany.` },
   palselfie:  { name: "Pal de selfie florit", icon: "🤳", slot: "ma", boss: "influencer", world: 503, stat: "dmg", value: 0.1,
                desc: lvl => `El pal de selfie de l'Influencer, ara amb heura enrotllada i una flor on anava el mòbil. +${Math.round(0.1 * tdArtMult(lvl) * 100)} % de dany.` },
+  imant:      { name: "Imant de nevera", icon: "🧲", slot: "ma", boss: "golem", world: 404, stat: "waveMana", value: 0.12,
+               desc: lvl => `Un imant de ferradura roig i plata, a la mà; tot el que és de ferro s'hi acosta (també el maná). +${Math.round(0.12 * tdArtMult(lvl) * 100)} % de maná per onada.` },
+  coronallandes: { name: "Corona de llandes", icon: "🥫", slot: "cap", boss: "golem", world: 504, stat: "waveMana", value: 0.12,
+               desc: lvl => `Una corona feta d'anelles de llauna enllaçades, amb un tap de suro al mig. +${Math.round(0.12 * tdArtMult(lvl) * 100)} % de maná per onada.` },
   coronacables: { name: "Corona de cables reciclats", icon: "🔌", slot: "cap", boss: "televisor", world: 501, stat: "range", value: 0.12,
                desc: lvl => `Una corona feta de cables de colors trenats, amb clavilles i una bombeta menuda al davant. +${Math.round(0.12 * tdArtMult(lvl) * 100)} % d'abast.` },
 });
@@ -1451,6 +1472,30 @@ TD_WORLDS.push(
   },
 );
 TD_WORLDS.push({ ...TD_WORLDS.find(w => w.id === 403), id: 503, mode: "mtf", name: "El Passeig dels Hologrames", needs: 502 });
+// ---- Metròpoli, món 4: la Ferralla que es reconstruïx (404 Informàtica, 504 Forestal; 14/12). scrap (11-metro-mons.js)
+TD_WORLDS.push(
+  { id: 404, mode: "mti", name: "El Desballestament", layout: "Ferralla", needs: 403, hp: 1.1, mana: 200, metro: true,
+    // puja, fa una M per dalt i baixa fins al cristall de la dreta
+    path: [[-60, 700], [360, 700], [360, 160], [760, 160], [760, 520], [1060, 520], [1060, 160], [1420, 160], [1420, 560], [1490, 560]],
+    scrap: { dur: 4, k: 0.35 },
+    slots: [[200, 560], [200, 300], [560, 330], [560, 640], [900, 330], [900, 700], [900, 70], [1240, 330], [1240, 700], [1560, 360], [200, 850]],
+    crystal: [1490, 555], student: [1540, 860],
+    ext: { pre: [[-360, 160], [-160, 160], [-160, 700]], slots: [[-290, 320], [-290, 560], [-40, 400], [-40, 560]], view: [-400, -100, 2020, 1136] },
+    waves: [
+      [["notificacio", 10, 0.8]],
+      [["robotferralla", 5, 1], ["notificacio", 6, 0.8]],
+      [["popup", 5, 1], ["robotferralla", 4, 1.2]],
+      [["bateria", 6, 1], ["robotferralla", 6, 0.8]],
+      [["robotferralla", 8, 0.8], ["gruaimant", 1, 1], ["patinet", 6, 0.8]],
+      [["bateria", 8, 0.8], ["procrastinacio", 3, 2]],
+      [["robotferralla", 10, 0.6], ["popup", 5, 0.9]],
+      [["bateria", 10, 0.6], ["robotferralla", 8, 0.6], ["procrastinacio", 4, 1.6]],
+      [["notificacio", 14, 0.4], ["robotferralla", 10, 0.5], ["procrastinacio", 5, 1.4]],
+      [["robotferralla", 12, 0.5], ["golem", 1, 1], ["bateria", 8, 0.7], ["procrastinacio", 5, 1.5]],
+    ],
+  },
+);
+TD_WORLDS.push({ ...TD_WORLDS.find(w => w.id === 404), id: 504, mode: "mtf", name: "La Deixalleria del Parc", needs: 503 });
 // ---- Abisme, món 2: Bombolles (202 Informàtica, 302 Forestal). bubbles: [d, cada, encesa] fumaroles al costat del camí
 // (a la distància d del camí): cada «cada» segons trauen una columna de bombolles durant «encesa» segons; la distracció
 // que hi entra queda surant (parada) uns segons, i si li peguen mentre sura, la bombolla esclata i fa mal al voltant

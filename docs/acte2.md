@@ -925,6 +925,22 @@ fins que **tots dos** heu passat el món 6 de l'Abisme (`tdAbyssHeart`: el de la
 - `needs`: 402 / 502. `hp` 1, maná inicial +180. Bot: Informàtica 19 (etapa 3) i 33 (etapa 5); Forestal 39 (etapa 3, amb
   `hp` 1,15). Els hologrames fan més mal a les criatures d'un sol tir.
 
+### Món 4 de la Metròpoli: la Ferralla (404 El Desballestament · 504 La Deixalleria del Parc, 14/12)
+
+- Mecànica (`scrap: { dur: 4, k: 0,35 }`): cada distracció que mor (no els caps, les gegants, les falses ni les que porten
+  `noPile`) deixa un **Munt de ferralla** al camí (`ferralla`, `def.pile`, amb un 35 % de la vida que tenia). Està quiet,
+  no dona res i els tirs d'un a un no el veuen (`tdbTargets` el salta): només el trenca el mal en zona. Als 4 s, si encara
+  hi és, tremola i es torna a muntar: ix un Robot de ferralla (`tdbPileRise`). El munt fa esperar l'onada.
+- Enemic nou: **Robot de ferralla** (`robotferralla`): el que es munta (i també ve a les onades); quan mor ja no en deixa.
+  Feble a aigua, fort a físic.
+- Caps: **La Grua magnètica** (`gruaimant`, onada 30): cada 7 s l'imant munta ara mateix tota la ferralla del voltant
+  (300). Feble a foc, fort a elèctric. **El Gòlem de ferralla** (`golem`, onada 50): a cada quart de vida que perd se
+  n'escapen 3 munts. Feble a elèctric, fort a físic.
+- Peces del Gòlem (+12 % de maná per onada): **Imant de nevera** (`imant`, a la mà de l'ajolot, 404) i **Corona de
+  llandes** (`coronallandes`, 504).
+- `needs`: 403 / 503. `hp` 1,1, maná inicial +200. Bot: Informàtica 19 (etapa 3, amb `hp` 1 i 1,1) i 54 (etapa 5, `hp` 1);
+  Forestal 59 (etapa 3, `hp` 1): el parc té molt de mal en zona i la ferralla li costa poc.
+
 ## Decisions preses sense preguntar (14/12, la tasca «Metròpoli: fer tot el pendent»)
 
 L'usuari va demanar fer tota la llista de `docs/pendent-metropoli.md` sense preguntar res i revisar-ho després. El que es
@@ -947,5 +963,7 @@ va triar:
   el xafava i el del món 3 ho arregla).
 - **Món 2**: el primer gegant del món ix d'entre les distraccions «normals» (`noGiant` per al Patinet: un gegant que es
   salta els semàfors llevava 20 vides). La vida del món s'ha triat perquè el bot passe l'onada 10 a l'etapa mitjana.
+- **Món 4**: la ferralla la trenca només el mal en zona (era la manera més clara de «si no la trenques amb mal en zona»);
+  el munt sí que fa esperar l'onada (o el trenques o es munta).
 - **Horta**: les tomates esquitxen (per a pujar-la de 35 a 55 sense tocar la collita); la millora de les veïnes és la del Montecarlo (`dany` ×1,6 o `ritme` ×1,5, a torns), 20 s; a la demostració
   cull cada 10 s.

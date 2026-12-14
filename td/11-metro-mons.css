@@ -36,3 +36,8 @@
 .branquiesled .led { animation: mm-led 1.8s linear infinite; }
 .branquiesled .l1 { animation-delay: -0.6s; } .branquiesled .l2 { animation-delay: -1.2s; }
 @keyframes mm-led { 0%, 100% { filter: hue-rotate(0); } 50% { filter: hue-rotate(180deg); } }
+
+/* ---- món 4: la ferralla (tremola quan s'està a punt de muntar) */
+.tdb-enemy.pile .tdb-hp-bar { fill: #e8c070; }
+.tdb-enemy.pile.shake svg { animation: pk-shake 0.08s linear infinite; }
+.tdb-enemy .mag { animation: mm-honk 0.8s ease-in-out infinite; }

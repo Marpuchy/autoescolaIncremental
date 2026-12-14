@@ -331,6 +331,10 @@ Object.assign(TD_AXO_WEAR, {
 // ---- la Metròpoli (món 1): l'antena de conill, dues varetes d'antena de televisor clavades a les branquies, amb una
 // boleta a cada punta (la llumeta de dalt s'encén i s'apaga)
 Object.assign(TD_AXO_WEAR, {
+  // l'imant de nevera (món 4): l'imant de ferradura roig amb les puntes de plata, a la mà, amb cargolets enganxats
+  imant: { hides: ["foot-l"], front: `<g class="imant"><g transform="translate(24 106) rotate(-10)"><path d="M-14 -16 V2 Q-14 16 0 16 Q14 16 14 2 V-16 H6 V2 Q6 8 0 8 Q-6 8 -6 2 V-16 Z" fill="#c03a2a" stroke="#6a1a12" stroke-width="1.6"/>
+      <rect x="-14" y="-22" width="8" height="7" fill="#cfd6e0" stroke="#5a6270" stroke-width="1"/><rect x="6" y="-22" width="8" height="7" fill="#cfd6e0" stroke="#5a6270" stroke-width="1"/>
+      <path d="M-10 -26 l-2 -5 M10 -26 l3 -4" stroke="#8a93a2" stroke-width="2" stroke-linecap="round"/></g></g>` },
   // les branquies de LED (món 3): tires de llum de colors enrotllades a les branquies, que canvien de color
   branquiesled: { front: `<g class="branquiesled">${[[30, 52, -1], [162, 52, 1]].map(([x, y, s]) => [0, 1, 2].map(k => `<path d="M${x} ${y + k * 10 - 10} q${s * -14} -4 ${s * -22} ${-6 + k * 4}" stroke="${["#ff5ab0", "#4ad8ff", "#ffd23f"][k]}" stroke-width="3.4" fill="none" stroke-linecap="round" class="led l${k}"/>`).join("")).join("")}</g>` },
   // el timbre de bici (món 2): la campaneta platejada a la mà, amb la paleta
@@ -440,6 +444,10 @@ Object.assign(TD_ARTIFACT_WEAR, {
 // ---- la Metròpoli (món 1): la corona de cables reciclats, cables de colors trenats en arc, tres clavilles dretes i una
 // bombeta menuda al davant
 Object.assign(TD_ARTIFACT_WEAR, {
+  // la corona de llandes (món 4): anelles de llauna enllaçades fent una corona, amb un tap de suro al davant
+  coronallandes: { front: `<g class="coronallandes">${[40, 50, 60, 70, 80, 90, 100].map((x, i) => { const y = 40 - (1 - ((x - 70) / 30) ** 2) * 12;
+      return `<ellipse cx="${x}" cy="${y.toFixed(1)}" rx="6" ry="4.4" fill="none" stroke="#cfd6e0" stroke-width="2.4"/><ellipse cx="${x}" cy="${y.toFixed(1)}" rx="2" ry="1.4" fill="#8a93a2"/>`; }).join("")}
+      <rect x="64" y="16" width="12" height="12" rx="3" fill="#c8925a" stroke="#6a4420" stroke-width="1.4"/></g>` },
   // el pal de selfie florit (món 3): el pal a la mà dreta, amb heura enrotllada i una flor rosa on anava el mòbil
   palselfie: { front: `<g class="palselfie"><path d="M104 158 L106 70" stroke="#8a93a2" stroke-width="4" stroke-linecap="round"/>
       <path d="M105 150 Q98 140 106 130 Q113 120 105 110 Q98 100 106 90 Q112 82 106 74" stroke="#3fdc8a" stroke-width="2.4" fill="none"/>

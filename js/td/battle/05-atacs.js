@@ -4,7 +4,7 @@
 const tdbTPos = t => t.fx != null ? [t.fx, t.fy] : tdb.world.slots[t.slot];
 function tdbTargets(t, n = 1, mode = "first") {
   const [tx, ty] = tdbTPos(t);
-  const inRange = tdb.enemies.filter(e => tdbCanHit(e, t) && tdbDistTo(e, tx, ty) <= t.stats.range);
+  const inRange = tdb.enemies.filter(e => !e.def.pile && tdbCanHit(e, t) && tdbDistTo(e, tx, ty) <= t.stats.range); // (la ferralla del món 4 de la Metròpoli: només el mal en zona)
   if (mode === "smart") {
     const strong = inRange.filter(e => e.def.boss || e.maxHp >= 100);
     inRange.sort(strong.length ? (a, b) => b.hp - a.hp : (a, b) => b.def.speed - a.def.speed);

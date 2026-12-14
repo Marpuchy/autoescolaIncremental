@@ -429,7 +429,8 @@ function tdbData(b) {
 // Acte 2: el que passa quan mor una distracció (el Kraken aprén la seua classe; el Bernat n'arreplega les restes)
 function tdbOnKill(e, src) {
   if (e.counted || e.def.fake) return; e.counted = true;
-  tdbParcKill(e); // (la Compactadora del parc: la ferralla)
+  tdbParcKill(e);
+  if ((tdb.world.base || tdb.world).scrap) tdbScrapDrop(e); // (el món 4 de la Metròpoli: la ferralla que es torna a muntar) // (la Compactadora del parc: la ferralla)
   if (src && typeof src === "object" && TD_DEFENDERS[src.id]?.role === "learn") {
     const n = ((src.learn ||= {})[e.type] = (src.learn[e.type] || 0) + 1);
     tdbRestart(src.svg, "learnt");

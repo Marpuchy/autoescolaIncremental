@@ -5,7 +5,7 @@
 // brilla es veu de lluny (i davall de la foscor, s'endevina)
 const eyeGlow = (x, y, r, c, pupil = true) => `<g class="eyeglow"><circle cx="${x}" cy="${y}" r="${(r * 2.6).toFixed(1)}" fill="${c}" opacity="0.28"/><circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>${pupil ? `<circle cx="${x - r * 0.25}" cy="${y - r * 0.25}" r="${(r * 0.38).toFixed(1)}" fill="#fff"/>` : ""}</g>`;
 const spotGlow = (pts, c) => `<g class="eyeglow">${pts.map(([x, y, r = 2.2]) => `<circle cx="${x}" cy="${y}" r="${(r * 2.2).toFixed(1)}" fill="${c}" opacity="0.22"/><circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`).join("")}</g>`; // (.eyeglow: el que es veu de nit, a fosques)
-const TD_ENEMY_GLOW = { popup: "#ff5ab0", popupx: "#ff5ab0", algoritme: "#c58cff", influencer: "#ff9ad8", patinet: "#4ad8ff", embus: "#ffb347", repartidor: "#4ab8ff", bateria: "#7ad83a", tamagotchi: "#ff8ac8", televisor: "#ff3a2a", bucle: "#7fe8ff", ancora: "#8a9aac", vortex: "#7fe8ff", silenci: "#c58cff", xarxa: "#8ab0c8", reina: "#ff7a5a", glitch: "#ff5ab0", escoria: "#ff8a3a", servidor: "#ff8a3a", glitchmare: "#ff5ab0", granescoria: "#ff8a3a", fumador: "#ff6a2a", ermita: "#7fd1ff", quitra: "#8a7a5a", ermitagran: "#7fd1ff", mareograf: "#9fe4ff", vessament: "#ff8a3a", tortuga: "#7fe8a8", paquet: "#7fd1ff", llauna: "#ff7a5a", router: "#7fd1ff", fumarolasil: "#ff7a3a", bombona: "#f2c200", illa: "#3cc46a", senyal: "#c58cff", cuc: "#8a7a5a", apagada: "#ffe27a", rap: "#ffe27a", mareanegra: "#ff8a3a", calamar: "#ffe27a", rumor: "#ff9ad8", tribunal: "#ffd27a", spam: "#b8ff4a", forkbomb: "#ff7a2f", videojoc: "#7a5cff", ransomware: "#ff3b4e", reels: "#ff5ab0", deadline: "#ff8a3a", notificacio: "#ffb347", procrastinacio: "#c7a4ff", son: "#7fb8ff", scroll: "#ff8a6a", meme: "#ffd23f", series: "#ff5a4a", diumenge: "#7fb8ff" };
+const TD_ENEMY_GLOW = { ferralla: "#e8c070", robotferralla: "#e8c070", gruaimant: "#ffd23f", golem: "#e8c070", popup: "#ff5ab0", popupx: "#ff5ab0", algoritme: "#c58cff", influencer: "#ff9ad8", patinet: "#4ad8ff", embus: "#ffb347", repartidor: "#4ab8ff", bateria: "#7ad83a", tamagotchi: "#ff8ac8", televisor: "#ff3a2a", bucle: "#7fe8ff", ancora: "#8a9aac", vortex: "#7fe8ff", silenci: "#c58cff", xarxa: "#8ab0c8", reina: "#ff7a5a", glitch: "#ff5ab0", escoria: "#ff8a3a", servidor: "#ff8a3a", glitchmare: "#ff5ab0", granescoria: "#ff8a3a", fumador: "#ff6a2a", ermita: "#7fd1ff", quitra: "#8a7a5a", ermitagran: "#7fd1ff", mareograf: "#9fe4ff", vessament: "#ff8a3a", tortuga: "#7fe8a8", paquet: "#7fd1ff", llauna: "#ff7a5a", router: "#7fd1ff", fumarolasil: "#ff7a3a", bombona: "#f2c200", illa: "#3cc46a", senyal: "#c58cff", cuc: "#8a7a5a", apagada: "#ffe27a", rap: "#ffe27a", mareanegra: "#ff8a3a", calamar: "#ffe27a", rumor: "#ff9ad8", tribunal: "#ffd27a", spam: "#b8ff4a", forkbomb: "#ff7a2f", videojoc: "#7a5cff", ransomware: "#ff3b4e", reels: "#ff5ab0", deadline: "#ff8a3a", notificacio: "#ffb347", procrastinacio: "#c7a4ff", son: "#7fb8ff", scroll: "#ff8a6a", meme: "#ffd23f", series: "#ff5a4a", diumenge: "#7fb8ff" };
 const TD_ENEMY_ART = {
   // ---- Abisme (acte 2), mons 2 i 3. De perfil miren a l'esquerra
   // ---- món 6 (el Remolí, 08/12)
@@ -435,6 +435,33 @@ const TD_ENEMY_ART = {
       <rect x="39" y="20" width="22" height="34" rx="4" fill="#14101a" stroke="#ff9ad8" stroke-width="3"/>
       <circle cx="46" cy="34" r="2.8" fill="${TD_GLOW.bad}"/><circle cx="54" cy="34" r="2.8" fill="${TD_GLOW.bad}"/>${tube("M45 42 Q50 46 55 42", "#ff9ad8", 2)}
       <g class="hearts"><path d="M82 18 c-3 -5 -10 -2 -7 4 l7 7 l7 -7 c3 -6 -4 -9 -7 -4 Z" fill="#ff5ab0"/><path d="M16 24 c-2 -3 -7 -1 -5 3 l5 5 l5 -5 c2 -4 -3 -6 -5 -3 Z" fill="#ff5ab0" opacity="0.7"/></g></g>`,
+  // ---- món 4, la Ferralla
+  // El Munt de ferralla: cargols, una xapa, un cable i un engranatge amuntegats (sense cara: encara no és res)
+  ferralla: `<ellipse cx="50" cy="90" rx="36" ry="5" fill="#e8c070" opacity="0.25"/>
+    <path d="M14 90 Q22 66 40 70 Q50 56 64 66 Q82 62 88 90 Z" fill="#1c1812"/>${tube("M14 90 Q22 66 40 70 Q50 56 64 66 Q82 62 88 90", "#e8c070", 3)}
+    ${tube("M30 80 L44 74 M58 72 L70 80 M48 64 Q40 54 52 50", "#8a93a2", 2.4)}<circle cx="64" cy="78" r="6" fill="none" stroke="#cfd6e0" stroke-width="2.4" stroke-dasharray="3 2"/>`,
+  // El Robot de ferralla: un cap de microones amb la porta com a cara, un cos de bidó, un braç de rentadora i rodes de carro
+  robotferralla: `<ellipse cx="50" cy="96" rx="30" ry="4" fill="#e8c070" opacity="0.25"/>
+    <g class="bot"><path d="M28 12 H72 V38 H28 Z" fill="#1c1812"/>${tube("M28 12 H72 V38 H28 Z M34 17 H58 V33 H34 Z M64 18 V32", "#e8c070", 3)}
+      <circle cx="42" cy="25" r="3" fill="${TD_GLOW.bad}"/><circle cx="51" cy="25" r="3" fill="${TD_GLOW.bad}"/>
+      <path d="M32 40 H68 V80 H32 Z" fill="#1c1812"/>${tube("M32 40 H68 V80 H32 Z M32 52 H68 M32 66 H68", "#cfd6e0", 3)}
+      ${tube("M32 48 Q16 52 18 66 M68 48 L80 60 L74 70", "#e8c070", 3.4)}<circle cx="18" cy="70" r="6" fill="none" stroke="#e8c070" stroke-width="2.6"/>
+      ${tube("M38 90 A5 5 0 1 1 37.9 90 M62 90 A5 5 0 1 1 61.9 90 M38 84 V80 M62 84 V80", "#8a93a2", 2.4)}</g>`,
+  // La Grua magnètica: el braç de la grua amb l'imant de ferradura penjat i ferralla enganxada
+  gruaimant: `<ellipse cx="50" cy="96" rx="40" ry="5" fill="#e8c070" opacity="0.25"/>
+    <g class="crane">${tube("M20 94 V10 H86 M20 24 L34 10 M20 40 L50 10", "#ffd23f", 3.4)}${tube("M76 10 V40", "#8a93a2", 2)}
+      <path d="M60 42 H92 V54 Q92 76 76 76 Q60 76 60 54 Z M68 54 Q68 66 76 66 Q84 66 84 54 V48 H68 Z" fill="#c03a2a" stroke="#ff8a6a" stroke-width="2"/>
+      <rect x="60" y="42" width="8" height="10" fill="#cfd6e0"/><rect x="84" y="42" width="8" height="10" fill="#cfd6e0"/>
+      ${tube("M62 80 L56 90 M76 80 V92 M90 80 L94 88", "#e8c070", 2.4)}<circle cx="72" cy="58" r="3" fill="${TD_GLOW.bad}"/><circle cx="80" cy="58" r="3" fill="${TD_GLOW.bad}"/>
+      <g class="mag">${tube("M52 70 Q44 64 48 56 M100 70 Q106 64 102 56", "#ff8a6a", 2, 'opacity="0.7"')}</g></g>`,
+  // El Gòlem de ferralla: un cos gros de xapes reblades, un cap de bidó amb dos fars rojos, braços de tubs i un cor
+  // d'engranatge que gira
+  golem: `<ellipse cx="50" cy="96" rx="40" ry="5" fill="#e8c070" opacity="0.25"/>
+    <g class="golem"><path d="M22 34 H78 L84 80 H16 Z" fill="#1c1812"/>${tube("M22 34 H78 L84 80 H16 Z M30 34 L26 80 M70 34 L74 80 M20 56 H80", "#e8c070", 3.4)}
+      <path d="M36 10 H64 V32 H36 Z" fill="#1c1812"/>${tube("M36 10 H64 V32 H36 Z M36 18 H64", "#cfd6e0", 3)}<circle cx="44" cy="25" r="3.6" fill="${TD_GLOW.bad}"/><circle cx="56" cy="25" r="3.6" fill="${TD_GLOW.bad}"/>
+      ${tube("M22 40 Q6 50 8 72 M78 40 Q94 50 92 72 M30 80 V94 M70 80 V94", "#8a93a2", 4)}
+      <g class="cog" style="transform-box:fill-box;transform-origin:center;animation:ab-spin 3s linear infinite"><circle cx="50" cy="56" r="9" fill="none" stroke="#ffd23f" stroke-width="3" stroke-dasharray="4 3"/></g>
+      ${[[26, 44], [74, 44], [26, 70], [74, 70]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.8" fill="#cfd6e0"/>`).join("")}</g>`,
 };
 
 // ---------------------------------------------------------------- DISTRACCIONS DEL BOSC: les mateixes, disfressades
