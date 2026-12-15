@@ -241,3 +241,98 @@ for (const [id, M] of Object.entries(TD_MH_METRO)) {
 
 }
 })();
+
+// ---- (15/12, vespre) transformacions amb història (no un dibuix damunt de l'altre): cada fase canvia peces concretes.
+// TD_MH_METRO_STAGE[id](k) dibuixa la fase k (1-4); la 4 és la forma final i substituïx TD_MH_METRO[id].svg.
+const TD_MH_METRO_STAGE = {};
+// Hidra biònica: 1, s'encén un nucli al pit i en ixen venes de circuit; 2, des del nucli, el cos i els colls es cobrixen
+// de plaques i vèrtebres de metall (la lava es fa corrent cian); 3, les potes i la cua es fan pistons i dos caps ja són
+// màquina (el del mig, a mitges: visera i mandíbula de metall); 4, els tres caps de màquina i les ales, aletes de radiador
+TD_MH_METRO_STAGE.hidra = k => { const f = v => v.toFixed(1), O = "#9a9aac", K = "#0c0a14", K2 = "#1e1a28", L = "#ff7a2a", C = "#4af0ff", R = "#ff4a5a", MO = "#9aa0aa", MK = "#22262e";
+  const met = k >= 2, LV = met ? C : L; // la lava es fa corrent
+  // cap orgànic (el de l'Abisme) i cap de màquina, amb el mateix punt i gir
+  const headOrg = (h, x, y, dir, a, s, half = false) => `<g class="aim aim${h}" style="transform-origin:${x}px ${y}px"><g class="hd hd${h}" style="transform-origin:${x}px ${y}px"><g transform="translate(${x} ${y}) rotate(${a}) scale(${dir * s} ${s})">
+    <path d="M2 -9 L-5 -17 L6 -12 Z M10 -13 L8 -22 L15 -14 Z M17 -14 L18 -20 L21 -14 Z" fill="${K}" stroke="${O}" stroke-width="0.9" stroke-linejoin="round"/>
+    <path d="M-4 -3 C0 -12 12 -16 24 -13 C30 -11 36 -8 40 -4 L36 -2 C28 -5 16 -5 6 1 Z" fill="${K}" stroke="${O}" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="M5 1 C12 10 24 14 34 9 C37 7 39 4 40 2 L35 2 C27 7 16 7 8 0 Z" fill="${half ? MK : K2}" stroke="${half ? MO : O}" stroke-width="1.3" stroke-linejoin="round"/>
+    <path d="M12 -3 l0.8 3 M17 -4 l0.8 3.4 M22 -4.6 l0.8 3.4 M27 -4.4 l0.6 3 M31 -3.6 l1.2 6.4 M14 4 l0.6 -2.6 M19 6 l0.6 -3 M24 7 l0.6 -3.4" stroke="#f0f0f8" stroke-width="0.9" stroke-linecap="round"/>
+    ${half ? `<path d="M2 -12 L22 -14 L24 -8 L4 -6 Z" fill="${MK}" stroke="${MO}" stroke-width="1.2"/><path d="M6 -10 L20 -11" stroke="${R}" stroke-width="2.2" stroke-linecap="round"/><path d="M6 -10 L20 -11" stroke="${R}" stroke-width="6" opacity="0.25" stroke-linecap="round"/>${[8, 14, 20].map(x => `<circle cx="${x}" cy="-7" r="0.7" fill="#cfd6e0"/>`).join("")}`
+      : `<ellipse cx="9" cy="-6" rx="3.4" ry="3" fill="#ff4a2a"/><path d="M9 -8.6 v5.2" stroke="#1a0404" stroke-width="1.1"/><circle cx="9.8" cy="-6.8" r="0.7" fill="#fff"/>`}
+    <circle cx="27" cy="1.5" r="4" fill="#fff" opacity="0.35"/><circle class="lure lure${h}" cx="27" cy="1.5" r="2.4" fill="#fff"/></g></g></g>`;
+  const headMec = (h, x, y, dir, a, s) => `<g class="aim aim${h}" style="transform-origin:${x}px ${y}px"><g class="hd hd${h}" style="transform-origin:${x}px ${y}px"><g transform="translate(${x} ${y}) rotate(${a}) scale(${dir * s * 1.5} ${s * 1.5})">
+    ${tube("M-6 -9 L-14 -17 M-1 -11 L-4 -20", C, 1.1)}<path d="M-8 -6 L6 -11 L22 -6 L26 -1 L8 0 L-8 2 Z" fill="${MK}" stroke="${MO}" stroke-width="1.3" stroke-linejoin="round"/>
+    <path d="M-4 4 L22 4 L17 9 L-2 9 Z" fill="#1a1d24" stroke="${MO}" stroke-width="1.1"/><path d="M8 0 L26 -1 L22 4 L8 4 Z" fill="${R}" opacity="0.35"/>
+    ${[10, 14, 18].map(dx => `<path d="M${dx} 0 l1.2 2.2 l1.2 -2.2 M${dx} 4 l1.2 -2 l1.2 2" stroke="#fff" stroke-width="0.7" fill="none"/>`).join("")}
+    <path d="M0 -7 L12 -8.6" stroke="${R}" stroke-width="2.2" stroke-linecap="round"/><path d="M0 -7 L12 -8.6" stroke="${R}" stroke-width="6" opacity="0.25" stroke-linecap="round"/>
+    <circle cx="-4" cy="-2" r="1.6" fill="#5a6270"/><circle cx="20" cy="-3" r="0.7" fill="#cfd6e0"/><circle class="lure lure${h}" cx="24" cy="1.5" r="1.8" fill="${C}"/></g></g></g>`;
+  // coll: orgànic (escates) o de vèrtebres de metall amb un cable
+  const neck = (d, sp, metal) => metal
+    ? `<path d="${d}" stroke="${MO}" stroke-width="10" fill="none" stroke-linecap="round"/><path d="${d}" stroke="${MK}" stroke-width="7.4" fill="none" stroke-linecap="round"/><path d="${d}" stroke="${MO}" stroke-width="6" fill="none" stroke-dasharray="1.6 3.2"/><path d="${d}" stroke="${C}" stroke-width="1" fill="none" opacity="0.8"/>`
+    : `<path d="${d}" stroke="${O}" stroke-width="10.4" fill="none" stroke-linecap="round"/><path d="${d}" stroke="${K}" stroke-width="7.6" fill="none" stroke-linecap="round"/><path d="${d}" stroke="#3a3448" stroke-width="3" fill="none" stroke-dasharray="2.2 2.4" stroke-linecap="round"/>
+      ${sp.map(([x, y, r]) => `<path transform="translate(${x} ${y}) rotate(${r}) translate(0 -4)" d="M-2.2 0.6 L0 -5 L2.2 0.6 Z" fill="${K}" stroke="${O}" stroke-width="0.8"/>`).join("")}`;
+  // pota: orgànica o pistó (tija brillant, articulacions amb cargol)
+  const limb = (pts, w, claw, metal) => { const d = `M${pts.map(p => p.join(" ")).join(" L")}`, [x, y] = pts.at(-1);
+    return metal ? `<path d="${d}" stroke="${MO}" stroke-width="${w + 2}" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" stroke="${MK}" stroke-width="${w - 1}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="${d}" stroke="#cfd6e0" stroke-width="1.4" fill="none" opacity="0.6"/>${pts.map(([px, py]) => `<circle cx="${px}" cy="${py}" r="${w * 0.42}" fill="${MK}" stroke="${MO}" stroke-width="1"/><circle cx="${px}" cy="${py}" r="1" fill="${C}"/>`).join("")}
+        <path d="M${x - w * 0.8} ${y + 2} h${w * 1.6} l-1 3 h${-w * 1.6 + 2} Z" fill="${MK}" stroke="${MO}" stroke-width="1"/>`
+      : `<path d="${d}" stroke="${O}" stroke-width="${w + 2.8}" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" stroke="${K}" stroke-width="${w}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <ellipse cx="${x}" cy="${y + 1}" rx="${w * 0.75}" ry="${w * 0.5}" fill="${K}" stroke="${O}" stroke-width="1.2"/>${[-1, 0, 1].map(q => `<path d="M${x + q * w * 0.45} ${y + 2} q${claw * 0.6 + q * 1.2} 4 ${claw + q * 1.6} 5" stroke="#f0f0f8" stroke-width="1.4" fill="none" stroke-linecap="round"/>`).join("")}`; };
+  // ales: membrana de lava (1-2), costelles de metall (3), aletes de radiador (4)
+  const wing = (x, y, dir) => { const tips = [[-40, -34], [-52, -18], [-54, 0], [-46, 14], [-32, 22]].map(([u, v]) => [x + u * dir, y + v]);
+    if (k >= 4) return `<g class="wing w${dir > 0 ? "r" : "l"}" style="transform-origin:${x}px ${y}px">${tips.map(([u, v], i) => `<path d="M${x} ${y} L${f(u)} ${f(v)}" stroke="${MO}" stroke-width="5" stroke-linecap="round"/><path d="M${x} ${y} L${f(u)} ${f(v)}" stroke="${MK}" stroke-width="3" stroke-linecap="round"/><circle cx="${f(u)}" cy="${f(v)}" r="1.8" fill="${C}"/>`).join("")}
+      ${[0.4, 0.7].map(t => `<path d="M${tips.map(([u, v]) => `${f(x + (u - x) * t)} ${f(y + (v - y) * t)}`).join(" L")}" stroke="${C}" stroke-width="1" fill="none" opacity="0.7"/>`).join("")}</g>`;
+    return `<g class="wing w${dir > 0 ? "r" : "l"}" style="transform-origin:${x}px ${y}px"><path d="M${x} ${y} ${tips.map(([u, v], i) => `${i ? "Q" : "L"}${i ? `${f((u + tips[i - 1][0]) / 2 + dir * 3)} ${f((v + tips[i - 1][1]) / 2 + 2)} ` : ""}${f(u)} ${f(v)}`).join(" ")} Z" fill="${K2}" opacity="0.85" stroke="${k >= 3 ? C : L}" stroke-width="1.4" stroke-opacity="0.7"/>
+      ${tips.map(([u, v]) => `<path d="M${x} ${y} L${f(u)} ${f(v)}" stroke="${k >= 3 ? MO : O}" stroke-width="${k >= 3 ? 2.4 : 1.6}"/><circle cx="${f(u)}" cy="${f(v)}" r="1.4" fill="${k >= 3 ? C : L}"/>`).join("")}</g>`; };
+  const body = "M34 74 C30 60 44 50 60 50 C76 50 90 60 86 74 C90 84 86 96 74 100 C66 102 54 102 46 100 C34 96 30 84 34 74 Z";
+  const reactor = k === 1
+    ? `<circle cx="60" cy="78" r="9" fill="${C}" opacity="0.18"/><circle cx="60" cy="78" r="4.4" fill="#0c1a1a" stroke="${C}" stroke-width="1.6"/><circle cx="60" cy="78" r="1.8" fill="#fff"/>
+       ${tube("M60 82 V94 M56 76 L44 70 M64 76 L76 70 M57 81 L46 88 M63 81 L74 88", C, 0.9)}`
+    : `<circle cx="60" cy="78" r="12" fill="${C}" opacity="0.15"/><circle cx="60" cy="78" r="7.4" fill="#0c1a1a" stroke="${MO}" stroke-width="2"/><circle cx="60" cy="78" r="5" fill="none" stroke="${C}" stroke-width="1.6"/>${core(60, 78, C, 2.4)}`;
+  return `${runeBase(k >= 3 ? TD_GLOW.fau : GMH)}<g class="b"><ellipse cx="60" cy="104" rx="48" ry="7" fill="${k >= 2 ? C : L}" opacity="0.1"/>
+    ${wing(44, 62, -1)}${wing(76, 62, 1)}
+    <g class="tail">${neck("M80 94 C96 100 110 94 110 82 C110 74 102 72 100 78", [[92, 97, 20], [104, 92, 60], [110, 82, 100]], k >= 3)}
+      ${k >= 3 ? `<path d="M100 78 L94 72 L101 76 Z M100 78 L95 80" stroke="${C}" stroke-width="1.4" fill="${MK}"/><circle cx="100" cy="78" r="2" fill="${C}"/>` : `<path d="M100 78 L94 70 L98 79 L92 76 L99 81 Z" fill="${K2}" stroke="${L}" stroke-width="1" stroke-linejoin="round"/>`}</g>
+    ${limb([[38, 84], [26, 92], [28, 101]], 8, -4, k >= 3)}${limb([[82, 84], [94, 92], [92, 101]], 8, 4, k >= 3)}
+    <path d="${body}" fill="${met ? MK : K}" stroke="${met ? MO : O}" stroke-width="1.9"/>
+    ${met ? `${tube("M36 70 H84 M34 86 H86", MO, 0.9, 'opacity="0.7"')}${[[40, 62], [80, 62], [36, 78], [84, 78], [42, 94], [78, 94], [52, 56], [68, 56]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1" fill="#cfd6e0"/>`).join("")}`
+      : [[40, 60], [46, 56], [74, 56], [80, 60], [37, 67], [83, 67]].map(([x, y]) => `<path d="M${x - 3} ${y} q3 -3 6 0" stroke="${O}" stroke-width="0.9" fill="none" opacity="0.7"/>`).join("")}
+    ${met ? "" : [62, 69, 76, 83, 90].map((y, q) => { const w = 12 - Math.abs(q - 2) * 1.4; return `<path d="M${60 - w} ${y} Q60 ${y + 3} ${60 + w} ${y} L${60 + w - 0.6} ${y + 5.4} Q60 ${y + 8.4} ${60 - w + 0.6} ${y + 5.4} Z" fill="${K2}" stroke="${O}" stroke-width="0.9"/><path class="veta" d="M${60 - w + 1} ${y + 6.4} Q60 ${y + 9.2} ${60 + w - 1} ${y + 6.4}" stroke="${L}" stroke-width="1.1" fill="none"/>`; }).join("")}
+    <path class="veta" d="M38 78 C42 84 42 90 40 94 M82 78 C78 84 78 90 80 94" stroke="${LV}" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+    ${reactor}
+    ${limb([[44, 76], [34, 88], [36, 100]], 9, -5, k >= 3)}${limb([[76, 76], [86, 88], [84, 100]], 9, 5, k >= 3)}
+    ${neck("M48 58 C38 54 28 48 22 38", [[40, 53, -70], [32, 49, -60], [26, 44, -45]], met)}${neck("M60 54 C60 44 59 34 58 24", [[62, 46, 70], [62, 38, 80], [61, 30, 85]], met)}${neck("M72 58 C82 54 92 48 98 38", [[80, 53, 70], [88, 49, 60], [94, 44, 45]], met)}
+    ${k >= 3 ? headMec(0, 22, 38, -1, 16, 0.78) : headOrg(0, 22, 38, -1, 16, 0.78)}
+    ${k >= 4 ? headMec(1, 58, 24, -1, 34, 0.82) : headOrg(1, 58, 24, -1, 34, 0.82, k === 3)}
+    ${k >= 3 ? headMec(2, 98, 38, 1, -16, 0.78) : headOrg(2, 98, 38, 1, -16, 0.78)}
+    ${core(60, 112, k >= 3 ? TD_GLOW.fau : GMH, 2)}</g>${k >= 2 ? sparks(C) : ""}`; };
+TD_MH_METRO.hidra.svg = TD_MH_METRO_STAGE.hidra(4);
+TD_MH_METRO.hidra.phases = [TD_MH_METRO.hidra.phases[0], ...[1, 2, 3].map(TD_MH_METRO_STAGE.hidra)];
+// Cranc del camió del fem: 1, al cap del contenidor s'encén el llum taronja; 2, el contenidor es fa caixa de camió
+// (panells, barra d'elevació, rodes) i la pinça { esquerra, garra hidràulica; 3, la } també, i les 5 llums de la
+// ferralla; 4, la caixa plena de ferralla, el tub d'escapament que fuma i el llum que gira amb els raigs
+TD_MH_METRO_STAGE.crancreial = k => { const G = GP, A = "#ffb347", MO = "#9aa0aa", MK = "#22262e";
+  const grab = (x, y, dir) => `${tube(`M${60 + dir * 26} 76 L${x + dir * 6} ${y + 10}`, MO, 3.4)}${tube(`M${60 + dir * 26} 76 L${x + dir * 6} ${y + 10}`, "#cfd6e0", 1.2)}
+    <circle cx="${x + dir * 6}" cy="${y + 10}" r="3.4" fill="${MK}" stroke="${MO}" stroke-width="1.2"/><circle cx="${x + dir * 6}" cy="${y + 10}" r="1.2" fill="${A}"/>
+    ${tube(`M${x + dir * 6} ${y + 10} L${x} ${y - 4} L${x - dir * 4} ${y - 12} M${x + dir * 6} ${y + 10} L${x + dir * 10} ${y - 4} L${x + dir * 8} ${y - 12}`, A, 2.4)}`;
+  const brace = (side) => side < 0 ? `<g class="al">${glyphText(18, 70, 30, "{", G)}</g>` : `<g class="ar">${glyphText(102, 70, 30, "}", G)}</g>`;
+  const box = k >= 2;
+  return `${runeBase(k >= 2 ? G : GMH)}<g class="b">
+    <g class="legs">${tube("M40 84 Q22 86 12 104 M42 88 Q30 96 24 108 M44 80 Q24 76 10 88 M80 84 Q98 86 108 104 M78 88 Q90 96 96 108 M76 80 Q96 76 110 88", G, 2.8)}
+      ${[[18, 96], [102, 96], [16, 82], [104, 82]].map(([x, y]) => `<path d="M${x} ${y} l3 -4 l1 5" stroke="${G}" stroke-width="1.4" fill="none"/>`).join("")}</g>
+    ${k >= 2 ? [[42, 100], [78, 100]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="6" fill="#14161a" stroke="${MO}" stroke-width="2"/><circle cx="${x}" cy="${y}" r="2.2" fill="${MO}"/>`).join("") : ""}
+    <path d="M30 82 C30 62 90 62 90 82 C90 94 76 100 60 100 C44 100 30 94 30 82 Z" fill="#0f2a1c" stroke="${G}" stroke-width="3"/>
+    ${k >= 3 ? `<path d="M33 88 C40 96 80 96 87 88" stroke="${A}" stroke-width="3" fill="none" stroke-dasharray="4 4"/>` : ""}
+    ${[36, 46, 56, 64, 74, 84].map((x, i) => k >= 4 ? `<circle cx="${x + 2}" cy="${68 + (i % 2) * 2}" r="1.6" fill="#cfd6e0" stroke="${MO}" stroke-width="0.6"/>` : `<path d="M${x} ${70 + (i % 2) * 2} l2 -5 l2 5" fill="${G}" opacity="0.8"/>`).join("")}
+    <path d="M38 40 H82 L86 70 H34 Z" fill="${box ? "#0f2418" : "#08160f"}" stroke="${G}" stroke-width="2.6"/>
+    ${k >= 4 ? `<g>${[[44, 62, 0], [54, 58, 1], [66, 61, 2], [76, 59, 0], [50, 50, 2], [70, 50, 1]].map(([x, y, q]) => q === 0 ? `<rect x="${x - 4}" y="${y - 3}" width="8" height="6" rx="1" fill="#c8925a" transform="rotate(${x % 30 - 15} ${x} ${y})"/>` : q === 1 ? `<circle cx="${x}" cy="${y}" r="3.6" fill="none" stroke="${MO}" stroke-width="2" stroke-dasharray="2 1.4"/>` : `<path d="M${x - 5} ${y + 2} L${x + 4} ${y - 4} L${x + 6} ${y - 1} L${x - 3} ${y + 5} Z" fill="#b8b03a"/>`).join("")}</g>`
+      : `<path class="gc-fill" d="M37 68 H83 L80 43 H40 Z" fill="${G}" opacity="0.45"/>`}
+    ${box ? tube("M37 50 H83 M36 60 H84", G, 1, 'opacity="0.6"') + tube("M48 40 V70 M60 40 V70 M72 40 V70", G, 0.9, 'opacity="0.45"') + tube("M84 44 L92 40 V66 L86 68", MO, 1.6) : tube("M48 40 V70 M60 40 V70 M72 40 V70", G, 1.1, 'opacity="0.45"') + tube("M54 50 l6 -8 l6 8 M66 58 l-4 7 h-8 M50 58 l4 7", G, 1.6)}
+    ${tube("M34 38 H86", box ? MO : G, 3)}
+    ${k >= 3 ? [0, 1, 2, 3, 4].map(i => `<rect class="led l${i}" x="${41 + i * 8}" y="63" width="5" height="4" rx="1" fill="${i < (k >= 4 ? 5 : 2) ? A : "#2a2e36"}" stroke="${A}" stroke-width="0.6"/>`).join("") : ""}
+    ${k >= 1 ? `<rect x="56" y="29" width="8" height="7" rx="2.4" fill="${A}"/><rect x="55" y="35" width="10" height="3" fill="${MO}"/>${k >= 4 ? `<g class="beacon"><path d="M60 32 L46 22 M60 32 L74 22" stroke="${A}" stroke-width="5" opacity="0.3" stroke-linecap="round"/></g>` : `<circle cx="60" cy="32" r="${k * 3 + 3}" fill="${A}" opacity="0.2"/>`}` : ""}
+    ${k >= 4 ? `${tube("M86 46 V30 h4", MO, 2.4)}<circle cx="93" cy="26" r="4" fill="#5a6270" opacity="0.6"/><circle cx="98" cy="20" r="5" fill="#5a6270" opacity="0.4"/>` : ""}
+    ${tube("M52 88 L49 78 M68 88 L71 78", "#ff9a6a", 1.8)}<circle cx="49" cy="76" r="2.8" fill="#fff"/><circle cx="71" cy="76" r="2.8" fill="#fff"/>
+    ${core(60, 92, k >= 2 ? G : GMH, 2.4)}</g>
+    ${k >= 2 ? grab(14, 56, -1) : brace(-1)}${k >= 3 ? grab(106, 56, 1) : brace(1)}${sparks(k >= 2 ? A : G)}`; };
+TD_MH_METRO.crancreial.svg = TD_MH_METRO_STAGE.crancreial(4);
+TD_MH_METRO.crancreial.phases = [TD_MH_METRO.crancreial.phases[0], ...[1, 2, 3].map(TD_MH_METRO_STAGE.crancreial)];

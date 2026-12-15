@@ -1130,3 +1130,9 @@ l'Abisme). Cada forma canvia un dels dos elements per un de ciutat. Esbossos bas
   guspires gira · Central: el vapor puja, el trèvol batega · Narval: taques i fum · Reflector: el feix escombra ·
   Estornells: el núvol respira · Farmàcia: la creu fa pampallugues, els bitxos volen · Hidra: els caps es mouen, la
   visera escaneja · Jardí: les plantes es mouen · Selva: les enfiladisses es gronxen.
+- **Transformacions amb història** (15/12, vespre; ho va demanar l'usuari: «no un png damunt de l'altre»): cada fase
+  canvia peces concretes (`TD_MH_METRO_STAGE[id](k)`, k = 1-4; la 4 és la forma final). Fetes de prova, la **Hidra
+  biònica** (1 nucli al pit amb venes de circuit → 2 cos i colls de metall, la lava es fa corrent cian → 3 potes i cua
+  de pistó, dos caps de màquina i el del mig a mitges → 4 tots tres caps i aletes de radiador) i el **Cranc del camió
+  del fem** (1 llum taronja → 2 caixa de camió, rodes i la { feta garra → 3 la } també i les llums → 4 caixa plena,
+  tub d'escapament, el llum que gira). Les altres 10 (històries ja aprovades), quan l'usuari done el vistiplau a aquestes.

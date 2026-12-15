@@ -9,7 +9,7 @@
 .mtform.tdc-espiral .hhead { animation: mm2-nod 2.6s ease-in-out infinite; transform-origin: 0 0; }
 @keyframes mm2-nod { 50% { transform: rotate(-8deg); } }
 /* Cranc del camió del fem: el llum taronja gira, les pinces fan grapa, les llums de la ferralla */
-.mtform.tdc-crancreial .beacon { transform-box: view-box; transform-origin: 60px 7px; animation: mm2-spin 1.2s linear infinite; }
+.mtform.tdc-crancreial .beacon { transform-box: view-box; transform-origin: 60px 32px; animation: mm2-spin 1.2s linear infinite; }
 @keyframes mm2-spin { to { transform: rotate(360deg); } }
 .mtform.tdc-crancreial .clawl .pinch { transform-box: view-box; transform-origin: 7px 44px; animation: mm2-pinch 2.4s ease-in-out infinite; }
 .mtform.tdc-crancreial .clawr .pinch { transform-box: view-box; transform-origin: 113px 44px; animation: mm2-pinch 2.4s ease-in-out infinite reverse; }
