@@ -67,17 +67,23 @@ M.geotermica = { name: "Central nuclear", el: ["electric", "foc"], svg: (() => {
     ${tref(62, 72, 10)}${box("M84 100 V82 A16 16 0 0 1 116 82 V100 Z", NEON.amber, 2.2, "#1e140a")}<circle cx="100" cy="82" r="5" fill="${NEON.amber}" opacity="0.5"/>${core(100, 84, NEON.amber, 2)}
     ${tube("M84 88 C76 88 70 96 62 96", "#8a93a2", 1.4)}${tube("M12 102 L22 44 L32 102 M15 84 H29 M18 66 H26 M12 102 L29 84 M32 102 L15 84 M14 54 H30 M22 44 V40", "#8a93a2", 1.2)}${tube("M14 54 Q28 60 42 50 M30 54 Q36 58 42 56", NEON.yellow, 0.9, 'opacity="0.7"')}</g>${sparks(Y)}`; })() };
 
-// 6 · Narval del smog (Narval blanc de la boira): el narval, ara gris i lila del fum de la ciutat, amb l'ullal en espiral de
-// neó, nedant dins d'un núvol de smog amb rètols apagats; al costat, el ¬
-M.balenaremoli = { name: "Narval del smog", el: ["ombra", "arca"], svg: (() => { const G = "#a98bff";
-  return `${runeBase(G)}<g class="b"><g opacity="0.85">${[[22, 88, 20], [46, 92, 22], [74, 90, 24], [98, 86, 18], [34, 78, 14], [88, 76, 14]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#3a3448" opacity="0.55"/>`).join("")}</g>
-    <g opacity="0.55"><rect x="12" y="62" width="22" height="12" rx="2" fill="none" stroke="#6a6280" stroke-width="1.4"/><path d="M16 68 H30" stroke="#6a6280" stroke-width="1.4" stroke-dasharray="3 2"/>
-      <path d="M92 58 l8 -8 l8 8 l-8 8 Z" fill="none" stroke="#6a6280" stroke-width="1.4"/></g>
-    ${box("M24 54 C28 36 52 28 76 34 C92 38 100 46 104 50 L114 38 L112 56 L116 70 L102 60 C92 70 70 76 48 72 C34 70 24 64 24 54 Z", G, 2.4, "#2a2638")}
-    ${tube("M24 50 L-2 34", NEON.cyan, 2.6)}${tube("M20 47 l2 -3 M14 44 l2 -3 M8 40 l2 -3 M3 37 l2 -3", "#fff", 0.8)}
-    <circle cx="38" cy="50" r="2.6" fill="${NEON.pink}"/><circle cx="38.6" cy="49.4" r="0.9" fill="#fff"/>${tube("M44 64 Q52 72 62 66", G, 1.4)}
-    ${[[56, 42], [66, 40], [74, 46], [62, 50]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.6" fill="#6a6280"/>`).join("")}${glyphText(84, 60, 14, "¬", G)}
-    <path d="M30 40 C26 34 30 28 36 30" stroke="#8a8098" stroke-width="2" fill="none" opacity="0.6"/></g>${sparks(G)}`; })() };
+// 6 · Narval del smog (Narval blanc de la boira): el mateix narval blanc, vell i enfadat (el dibuix de l'Abisme), ara
+// tacat de sutge i amb la llum de neó de la ciutat a la panxa; la boira és smog gris i lila, i dins s'hi veuen rètols
+// apagats i un fanal mort; l'ullal porta anelles de neó en espiral
+M.balenaremoli = { name: "Narval del smog", el: ["ombra", "arca"], svg: (() => {
+  const signs = `<g class="smogsigns" opacity="0.6"><path d="M90 30 V100" stroke="#4a4458" stroke-width="2"/><path d="M90 30 Q90 24 96 24 H102" stroke="#4a4458" stroke-width="2" fill="none"/><path d="M100 24 h6 l-2 4 h-2 Z" fill="#3a3448"/>
+    <rect x="-2" y="14" width="30" height="16" rx="2" fill="#17141f" stroke="#5a5070" stroke-width="1.4"/><path d="M3 22 H23" stroke="${NEON.pink}" stroke-width="1.6" opacity="0.35" stroke-dasharray="4 2 6 3"/>
+    <path d="M104 74 l7 -7 l7 7 l-7 7 Z" fill="none" stroke="#5a5070" stroke-width="1.4"/></g>`;
+  const rings = [-4, 2, 8, 14].map((x, k) => { const y = 47 - (x + 8) * 0.2; return `<ellipse cx="${x}" cy="${f(y + 0.6)}" rx="1.4" ry="${f(2.4 + k * 0.4)}" fill="none" stroke="${NEON.cyan}" stroke-width="1.2"/>`; }).join("");
+  return TD_ART.balenaremoli.svg
+    .replace('<g class="nv">', `<g class="nv">${signs}`)
+    .split('fill="#eef4ff" opacity="0.35"').join('fill="#6a6280" opacity="0.55"').split('fill="#eef4ff" opacity="0.3"').join('fill="#5a5470" opacity="0.5"').split('fill="#eef4ff" opacity="0.4"').join('fill="#6a6280" opacity="0.55"')
+    .split('fill="#eef4ff" opacity="0.7"').join('fill="#8a8098" opacity="0.75"')
+    .replace('fill="#eef2f6" stroke="#9aa8b8" stroke-width="2"/>', `fill="#e6e4ee" stroke="#9a94b0" stroke-width="2"/>`)
+    .replace('<path d="M12 76 C24 90 44 94 62 90 C78 86 94 76 104 66 C96 80 76 94 52 96 C30 98 14 90 12 76 Z" fill="#c8d2de"/>',
+      `<path d="M12 76 C24 90 44 94 62 90 C78 86 94 76 104 66 C96 80 76 94 52 96 C30 98 14 90 12 76 Z" fill="#b8b2cc"/><path d="M14 80 C26 92 46 96 64 92 C80 88 94 78 103 68" stroke="${NEON.pink}" stroke-width="1.6" fill="none" opacity="0.8"/><path d="M14 80 C26 92 46 96 64 92 C80 88 94 78 103 68" stroke="${NEON.pink}" stroke-width="5" fill="none" opacity="0.18"/>`)
+    .split('fill="#a8b4c4" opacity="0.65"').join('fill="#5a5468" opacity="0.6"')
+    .replace('</g>\n  <g class="puff">', `${rings}</g>\n  <g class="puff">`); })() };
 
 // 7 · Reflector del terrat (Observatori submarí): un terrat amb heura, el dipòsit d'aigua i un reflector gros sobre la forquilla
 // que apunta amunt; el feix, ample, cap al cel
