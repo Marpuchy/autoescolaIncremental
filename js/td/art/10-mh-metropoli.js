@@ -67,23 +67,39 @@ M.geotermica = { name: "Central nuclear", el: ["electric", "foc"], svg: (() => {
     ${tref(62, 72, 10)}${box("M84 100 V82 A16 16 0 0 1 116 82 V100 Z", NEON.amber, 2.2, "#1e140a")}<circle cx="100" cy="82" r="5" fill="${NEON.amber}" opacity="0.5"/>${core(100, 84, NEON.amber, 2)}
     ${tube("M84 88 C76 88 70 96 62 96", "#8a93a2", 1.4)}${tube("M12 102 L22 44 L32 102 M15 84 H29 M18 66 H26 M12 102 L29 84 M32 102 L15 84 M14 54 H30 M22 44 V40", "#8a93a2", 1.2)}${tube("M14 54 Q28 60 42 50 M30 54 Q36 58 42 56", NEON.yellow, 0.9, 'opacity="0.7"')}</g>${sparks(Y)}`; })() };
 
-// 6 · Narval del smog (Narval blanc de la boira): el mateix narval blanc, vell i enfadat (el dibuix de l'Abisme), ara
-// tacat de sutge i amb la llum de neó de la ciutat a la panxa; la boira és smog gris i lila, i dins s'hi veuen rètols
-// apagats i un fanal mort; l'ullal porta anelles de neó en espiral
+// 6 · Narval del smog (Narval blanc de la boira): el narval blanc s'ha fet de ciutat. Nada en diagonal, amunt, entre
+// el smog; la pell, grisa de sutge per dalt i blanca per baix, amb la llum rosa de neó a la panxa; du una màscara de gas
+// amb el filtre i ulleres de neó (l'ull roig, darrere del vidre); l'ullal és un tub de neó en espiral rosa i cian; de
+// l'espiracle li ix fum, i el ¬ hi brilla. Davall, el banc de smog amb un rètol i un fanal apagats
 M.balenaremoli = { name: "Narval del smog", el: ["ombra", "arca"], svg: (() => {
-  const signs = `<g class="smogsigns" opacity="0.6"><path d="M90 30 V100" stroke="#4a4458" stroke-width="2"/><path d="M90 30 Q90 24 96 24 H102" stroke="#4a4458" stroke-width="2" fill="none"/><path d="M100 24 h6 l-2 4 h-2 Z" fill="#3a3448"/>
-    <rect x="-2" y="14" width="30" height="16" rx="2" fill="#17141f" stroke="#5a5070" stroke-width="1.4"/><path d="M3 22 H23" stroke="${NEON.pink}" stroke-width="1.6" opacity="0.35" stroke-dasharray="4 2 6 3"/>
-    <path d="M104 74 l7 -7 l7 7 l-7 7 Z" fill="none" stroke="#5a5070" stroke-width="1.4"/></g>`;
-  const rings = [-4, 2, 8, 14].map((x, k) => { const y = 47 - (x + 8) * 0.2; return `<ellipse cx="${x}" cy="${f(y + 0.6)}" rx="1.4" ry="${f(2.4 + k * 0.4)}" fill="none" stroke="${NEON.cyan}" stroke-width="1.2"/>`; }).join("");
-  return TD_ART.balenaremoli.svg
-    .replace('<g class="nv">', `<g class="nv">${signs}`)
-    .split('fill="#eef4ff" opacity="0.35"').join('fill="#6a6280" opacity="0.55"').split('fill="#eef4ff" opacity="0.3"').join('fill="#5a5470" opacity="0.5"').split('fill="#eef4ff" opacity="0.4"').join('fill="#6a6280" opacity="0.55"')
-    .split('fill="#eef4ff" opacity="0.7"').join('fill="#8a8098" opacity="0.75"')
-    .replace('fill="#eef2f6" stroke="#9aa8b8" stroke-width="2"/>', `fill="#e6e4ee" stroke="#9a94b0" stroke-width="2"/>`)
-    .replace('<path d="M12 76 C24 90 44 94 62 90 C78 86 94 76 104 66 C96 80 76 94 52 96 C30 98 14 90 12 76 Z" fill="#c8d2de"/>',
-      `<path d="M12 76 C24 90 44 94 62 90 C78 86 94 76 104 66 C96 80 76 94 52 96 C30 98 14 90 12 76 Z" fill="#b8b2cc"/><path d="M14 80 C26 92 46 96 64 92 C80 88 94 78 103 68" stroke="${NEON.pink}" stroke-width="1.6" fill="none" opacity="0.8"/><path d="M14 80 C26 92 46 96 64 92 C80 88 94 78 103 68" stroke="${NEON.pink}" stroke-width="5" fill="none" opacity="0.18"/>`)
-    .split('fill="#a8b4c4" opacity="0.65"').join('fill="#5a5468" opacity="0.6"')
-    .replace('</g>\n  <g class="puff">', `${rings}</g>\n  <g class="puff">`); })() };
+  const V = "#a98bff", P = NEON.pink, C = NEON.cyan;
+  const body = "M14 64 C14 42 32 30 54 32 C74 34 92 48 104 60 C92 74 74 86 52 88 C30 90 14 82 14 64 Z";
+  const tusk = `<path d="M18 61 L-20 52 L-21 50.4 L18 54 Z" fill="#26222e" stroke="#5a5470" stroke-width="1"/><path d="M18 57.5 L-20 51.2" stroke="${C}" stroke-width="5" opacity="0.18"/>`
+    + [14, 8, 2, -4, -10, -16].map((x, k) => { const w = 3.4 - k * 0.35, y = 57.5 - (18 - x) * 0.165; return `<path d="M${f(x + 1.6)} ${f(y - w)} L${f(x - 1.6)} ${f(y + w)}" stroke="${k % 2 ? C : P}" stroke-width="2" stroke-linecap="round"/>`; }).join("")
+    + `<circle cx="-20.5" cy="51.2" r="1.6" fill="#fff"/><circle cx="-20.5" cy="51.2" r="4" fill="${C}" opacity="0.3"/>`;
+  return `${runeBase(V)}<g class="b"><g class="nv">
+    <g class="smogsigns" opacity="0.55"><path d="M98 34 V104" stroke="#4a4458" stroke-width="2"/><path d="M98 34 Q98 28 104 28 H110" stroke="#4a4458" stroke-width="2" fill="none"/>
+      <rect x="0" y="80" width="28" height="14" rx="2" fill="#17141f" stroke="#5a5070" stroke-width="1.4"/><path d="M5 87 H23" stroke="${P}" stroke-width="1.6" opacity="0.4" stroke-dasharray="4 2 6 3"/></g>
+    <g class="fogw fw0">${[[18, 100, 22, 7], [52, 104, 30, 8], [92, 100, 24, 7]].map(([x, y, rx, ry]) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="#5a5470" opacity="0.55"/>`).join("")}</g>
+    <g class="body" transform="rotate(-14 60 60)">
+      <g class="tail"><path d="M100 58 C108 50 112 42 114 34 C118 40 122 42 124 42 C120 50 116 56 110 62 C116 68 120 76 122 84 C116 82 110 76 104 68 Z" fill="#bcb6cc" stroke="#7a7490" stroke-width="1.4"/>
+        <path d="M114 34 C118 40 122 42 124 42 C120 50 116 56 110 62 C116 68 120 76 122 84" fill="none" stroke="${V}" stroke-width="2.4" stroke-linecap="round"/></g>
+      <defs><linearGradient id="nsm-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a849c"/><stop offset="0.55" stroke-color="#c8c4d6" stop-color="#cfcbdc"/><stop offset="1" stop-color="#f2f0f8"/></linearGradient></defs>
+      <path d="${body}" fill="url(#nsm-g)" stroke="#6a6480" stroke-width="2"/>
+      <path d="M18 74 C30 86 50 90 68 86 C82 82 94 74 102 64" stroke="${P}" stroke-width="5" fill="none" opacity="0.2"/><path d="M18 74 C30 86 50 90 68 86 C82 82 94 74 102 64" stroke="${P}" stroke-width="1.6" fill="none"/>
+      ${["M40 38 q8 4 14 2", "M60 40 q10 6 18 4", "M76 50 q6 4 12 4", "M50 48 q6 3 10 2"].map(d => `<path d="${d}" stroke="#4a4458" stroke-width="2.6" fill="none" stroke-linecap="round" opacity="0.55"/>`).join("")}
+      <g class="fin"><path d="M40 78 C48 84 54 92 56 104 C44 100 36 92 32 82 Z" fill="#dcd8e6" stroke="#7a7490" stroke-width="1.2"/><path d="M40 78 C48 84 54 92 56 104" fill="none" stroke="${V}" stroke-width="2.2" stroke-linecap="round"/></g>
+      <g class="mouth"><path d="M12 66 C12 60 18 58 24 60 L34 64 C36 70 32 76 24 76 C16 76 12 72 12 66 Z" fill="#26222e" stroke="#5a5470" stroke-width="1.4"/>
+        <circle cx="22" cy="70" r="5" fill="#16141c" stroke="${C}" stroke-width="1.6"/><path d="M19 70 h6 M22 67 v6" stroke="${C}" stroke-width="0.9" opacity="0.8"/><path d="M34 64 Q44 56 52 50" stroke="#26222e" stroke-width="2.4" fill="none"/></g>
+      <g class="eye"><circle cx="40" cy="58" r="6" fill="#1a0a10" stroke="${C}" stroke-width="1.8"/><circle cx="40" cy="58" r="9" fill="${C}" opacity="0.15"/><circle cx="40.6" cy="58" r="2.2" fill="#ff3b4e"/><circle cx="39.6" cy="57" r="0.8" fill="#fff"/><path d="M46 56 Q60 48 76 50" stroke="#26222e" stroke-width="2" fill="none"/></g>
+      <g class="spir"><ellipse cx="52" cy="33" rx="3.6" ry="1.7" fill="#3a3448"/><ellipse cx="52" cy="32.6" rx="2.2" ry="0.9" fill="${V}"/></g>
+      <g class="tusk">${tusk}</g>
+    </g>
+    <g class="smogpuff">${[[48, 22, 5], [44, 12, 7], [50, 2, 8], [42, -6, 6]].map(([x, y, r], i) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#6a6280" opacity="${0.6 - i * 0.1}"/>`).join("")}${glyphText(50, 6, 10, "¬", V)}</g>
+    <g class="mc" transform="translate(48 -4) scale(1.1)"><g class="mc1"><ellipse rx="9" ry="3.2" fill="none" stroke="#c89aff" stroke-width="1.4"/></g></g>
+    <g class="puff">${[[0, 66, 6], [-8, 62, 8], [-14, 70, 7]].map(([x, y, r], i) => `<circle class="pf pf${i}" cx="${x}" cy="${y}" r="${r}" fill="#8a8098" opacity="0.7"/>`).join("")}</g>
+    <g class="fogw fw1">${[[26, 94, 20, 6], [100, 92, 18, 5]].map(([x, y, rx, ry]) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="#6a6280" opacity="0.5"/>`).join("")}</g>
+  </g></g>`; })() };
 
 // 7 · Reflector del terrat (Observatori submarí): un terrat amb heura, el dipòsit d'aigua i un reflector gros sobre la forquilla
 // que apunta amunt; el feix, ample, cap al cel
