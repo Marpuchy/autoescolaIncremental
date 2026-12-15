@@ -245,7 +245,7 @@ function tdBannerBg(s) {
     ${stars}${glyphs}${land}</svg>`;
 }
 let tdAltarTab = "summon"; // altar: invocar o Fusió (Matrícula d'Honor)
-const tdForgeHow = k => { const F = TD_FORGE[k], w = TD_WORLDS.find(o => o.id === F.world);
+const tdForgeHow = k => { const F = TD_FORGE[k]; if (!F) return "encara sense recepta (de prova)"; const w = TD_WORLDS.find(o => o.id === F.world);
   return `${F.from ? F.from.map(id => TD_DEFENDERS[id].name).join(" + ") : `${TD_DEFENDERS[F.evolve].name} + pedra`} · onada ${TD_IDLE.waves} de «${w?.name}»`; };
 // Fusió: les receptes de la sala (Matrícula d'Honor). Cada una s'obri a l'onada 100 d'un món
 // Forja: al mig, l'altar amb la fusió triada (la nova damunt d'un pedestal i les ingredients als costats, unides per
