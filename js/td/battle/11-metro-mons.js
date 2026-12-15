@@ -39,11 +39,13 @@ function tdbMetroDir(i, j, pts) { const k = pts[i].findIndex(d => d != null), P 
 
 // ---- Món 2: els Semàfors. lights: [x, y, cada, roig]: un semàfor a cada punt; en roig, les que arriben a la línia s'hi
 // paren (i s'amunteguen); en verd, ixen de colp (més ràpides un moment). Les que tenen runRed se'l salten.
-function tdbLightRed(i, L) { return ((tdb.time + i * 1.7) % L[2]) < L[3]; }
+// (15/12) l'esprai de grafiti i el casc de bici: el roig dura més (tdb.redEx s)
+const tdbRedEx = () => tdb.redEx ??= tdArtBonus("redLong");
+function tdbLightRed(i, L) { const x = tdbRedEx(); return ((tdb.time + i * 1.7) % (L[2] + x)) < L[3] + x; }
 function tdbLightsK(e) {
   const W = tdbMW();
   if (e.greenT > 0) return 1.25;
-  if (e.def.runRed) return 1;
+  if (e.def.runRed) return 1 - Math.min(0.6, 0.3 * tdbRedEx()); // (i les que se'l salten, més lentes)
   tdbMetroPrep();
   const pi = tdb.paths.indexOf(tdbP(e));
   for (let i = 0; i < W.lights.length; i++) {
@@ -66,7 +68,7 @@ function tdbSemDraw() {
         <rect x="-11" y="-46" width="22" height="48" rx="6" class="tl-box"/><circle cx="0" cy="-34" r="6" class="tl-r"/><circle cx="0" cy="-20" r="6" class="tl-a"/><circle cx="0" cy="-6" r="6" class="tl-g"/></g></g>`;
     }).join("");
   }
-  g.querySelectorAll(".tl").forEach(n => { const i = +n.dataset.i, L = W.lights[i], red = tdbLightRed(i, L), amber = !red && ((tdb.time + i * 1.7) % L[2]) > L[2] - 0.8;
+  g.querySelectorAll(".tl").forEach(n => { const i = +n.dataset.i, L = W.lights[i], red = tdbLightRed(i, L), per = L[2] + tdbRedEx(), amber = !red && ((tdb.time + i * 1.7) % per) > per - 0.8;
     n.setAttribute("class", `tl ${red ? "red" : amber ? "amber" : "green"}`); });
 }
 
@@ -144,8 +146,8 @@ function tdbBlackOn() {
   if (!B || !tdb.waveRunning) return !!(tdb.forceBlackT > tdb.time);
   if (tdb.forceBlackT > tdb.time) return true;
   if (tdb.wave % B.every) return false;
-  const t = tdb.time - (tdb.waveStartT ?? tdb.time);
-  return t >= B.start && (t - B.start) % B.repeat < B.dur;
+  const t = tdb.time - (tdb.waveStartT ?? tdb.time), k = 1 + Math.min(0.6, tdb.genSlow ??= tdArtBonus("genSlow")); // (15/12) la pell de circuit i la de molsa urbana
+  return t >= B.start * k && (t - B.start * k) % (B.repeat * k) < B.dur;
 }
 const tdbPowered = (x, y) => (tdbMW().blackout?.gens || []).some(([gx, gy, r]) => Math.hypot(x - gx, y - gy) <= r);
 function tdbBlackDraw(on) {
@@ -171,8 +173,9 @@ function tdbBlackTick(dt) {
   const on = tdbBlackOn();
   tdbBlackDraw(on);
   for (const t of Object.values(tdb.towers)) {
-    const off = on && !tdbPowered(...tdbTPos(t));
-    if (off && tdbFree(t)) t.sleepT = Math.max(t.sleepT || 0, 0.1);
+    const off = on && !tdbPowered(...tdbTPos(t)), sight = tdb.blackSight ??= tdArtBonus("blackSight"); // (15/12) amb la pell de neó o de cuques, veuen de prop
+    t.blind = off && sight > 0 ? sight : 0;
+    if (off && !t.blind && tdbFree(t)) t.sleepT = Math.max(t.sleepT || 0, 0.1);
     t.el?.classList.toggle("unpowered", off);
   }
   for (const e of tdb.enemies) if (e.def.thief) { // el Lladre de coure: a fosques no es veu (fora dels generadors)

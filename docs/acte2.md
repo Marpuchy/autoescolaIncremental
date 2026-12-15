@@ -1081,3 +1081,22 @@ va triar:
   a la granota, cap i mà.
 - **Horta**: les tomates esquitxen (per a pujar-la de 35 a 55 sense tocar la collita); la millora de les veïnes és la del Montecarlo (`dany` ×1,6 o `ritme` ×1,5, a torns), 20 s; a la demostració
   cull cada 10 s.
+
+## Revisió de l'usuari (15/12, migdia): peces de la Metròpoli, Falcó i Compactadora
+- **Efectes de les peces** (stat + efecte de la mecànica del seu món; les d'en Marc i l'Alba del mateix cap, el mateix;
+  `stat2` llegit amb `tdArtBonus`): Televisor `bossMetro` (+20 % de mal als caps de la Metròpoli, `tdbDamage`);
+  Repartidor `redLong` (el roig dura +0,5 s i les que se'l salten, un 15 % més lentes; `tdbLightRed`/`tdbLightsK`);
+  Influencer `holoSkip` (no es disparen hologrames; `tdbTargets`); Gòlem `scrapMana` (+3 de maná per munt de ferralla
+  trencat; `tdbOnKill`); Nit fosca `blackSight` (a l'apagada, les criatures sense generador veuen a 120: `t.blind`, el
+  mira `tdbTargets`); Nucli `genSlow` (les apagades arriben un 30 % més tard, màxim 60 %; `tdbBlackOn`).
+- **Ajolot, idees noves triades per l'usuari** (mateixos ids, per les partides): `antenaconill` → Branquies de cables,
+  `branquiesled` → Branquies de pantalla (totes dues amb `noGills`: amaguen les branquies), `timbre` → Esprai de grafiti
+  neó, `imant` → Comandament de la tele, `pellfosfo` → Pell de rètol de neó (la clau de pell `fosfo` es queda; barret nou).
+- **La mà**: sense braç; el cerclet de la pota, darrere de l'objecte (`tdAxoPaw`). A la granota, el de la mà, darrere
+  del bastó (Pal de selfie, Bastó de ferralla).
+- **Pells de la granota**: `TD_FROG_SKIN_FX` (body/over): cuques de llum que volen i plaques que s'encenen; asfalt
+  granulat amb esquerdes, molsa que creix, la ratlla groga, un brot i heura que s'enfila, espores.
+- **Falcó**: `face: true` + `tdbFace` (es gira cap a on dispara; també al picat).
+- **Compactadora**: la ulti (`special.manual`) ja no va per tirs: arreplega amb el braç les peces de ferralla de terra
+  (`def.bits` dels enemics de metall, `tdbBitsDrop`, i els munts del món 4) i amb 5 (`compacta.need`) la llança. La demo
+  porta patinets, robots i el lladre.

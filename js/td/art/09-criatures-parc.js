@@ -146,7 +146,7 @@ Object.assign(TD_ART, {
   // (14/12) el falcó pelegrí: la forma de l'esbós aprovat (en picat, les ales plegades cap enrere) i, damunt, els detalls:
   // el casc fosc, les bigoteres, l'anell groc dels ulls, el bec ganxut, el pit barrat, les primàries de les ales, la cua
   // barrada i les urpes. Tot l'ocell és .bird (s'inclina cap a la distracció i ix disparat: el picat)
-  falco: { svg: `${runeBase(GF)}<g class="bird" style="transform-box:view-box;transform-origin:60px 92px">${A.falco.replace(/<g class="rune">[\s\S]*?<\/g>/, "").replace(/<g class="spk"[\s\S]*$/, "")}
+  falco: { svg: `${runeBase(GF)}<g class="face"><g class="bird" style="transform-box:view-box;transform-origin:60px 92px">${A.falco.replace(/<g class="rune">[\s\S]*?<\/g>/, "").replace(/<g class="spk"[\s\S]*$/, "")}
       ${tube("M84 70 L96 88 M80 74 L90 92 M76 78 L84 94 M36 70 L24 88 M40 74 L30 92 M44 78 L36 94", GF, 1.2, 'opacity="0.8"')}
       ${[52, 58, 64, 70, 76].map(y => `<path d="M${56 - (y - 52) / 12} ${y} l${4 + (y - 52) / 12} 3 l${4 + (y - 52) / 12} -3" stroke="#e8ffd8" stroke-width="1.1" fill="none" opacity="0.8"/>`).join("")}
       ${tube("M56 90 H64 M57 95 H63 M58 99 H62", "#e8ffd8", 1, 'opacity="0.7"')}
@@ -156,7 +156,7 @@ Object.assign(TD_ART, {
       <circle cx="56.6" cy="31.4" r="0.9" fill="#fff"/><circle cx="64.6" cy="31.4" r="0.9" fill="#fff"/>
       <path d="M57.5 25 L60 18 L62.5 25 Q60 28 57.5 25 Z" fill="#ffd23f" stroke="#8a6a10" stroke-width="0.8"/>
       <path d="M53 82 q-3 3 -1 6 M67 82 q3 3 1 6" stroke="#ffd23f" stroke-width="2" fill="none" stroke-linecap="round"/>
-      <g class="pcs">${[[34, 64, -40], [86, 64, 40], [60, 92, 0]].map(([x, y, a], i) => pc(i, feather(x, y, a))).join("")}</g></g>`,
+      <g class="pcs">${[[34, 64, -40], [86, 64, 40], [60, 92, 0]].map(([x, y, a], i) => pc(i, feather(x, y, a))).join("")}</g></g></g>`,
     proj: feather(0, 0, 90), throw: { c: [60, 64] } },
   // (14/12) el rat penat del pont, nou: penjat cap per avall d'una biga de ferro (dalt), embolicat amb les ales de plaques
   // amb varetes; el cap, baix, amb dues orelles enormes que són altaveus (cons amb anells, a l'estil d'un Noibat), una
@@ -187,7 +187,7 @@ Object.assign(TD_ART, {
       <g class="piston">${tube("M60 36 V52", GC, 4)}${box("M34 52 H86 V60 H34 Z", GC, 2.2)}</g>
       ${pc(0, `<g class="bale">${box("M40 68 H80 V100 H40 Z", "#c8925a", 2)}${tube("M40 76 L60 72 L80 80 M40 88 L56 84 L80 92 M52 68 L48 100 M68 68 L72 100", "#e8c070", 1.4)}
         <circle cx="50" cy="82" r="3.4" fill="#6a6e76"/><rect x="62" y="90" width="9" height="5" fill="#a8532a"/><circle cx="72" cy="74" r="2.6" fill="#b8b03a"/></g>`)}
-      ${core(60, 29, GC, 2.4)}</g><text class="scrapn" x="60" y="15" text-anchor="middle" font-size="9" font-weight="800" fill="#e8c070">0</text>`,
+      ${core(60, 29, GC, 2.4)}<g class="arm"><path d="M98 40 H108 V62 L102 70 M108 62 L114 70" fill="none" stroke="${GC}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="108" cy="40" r="3" fill="${GC}"/></g>${[0, 1, 2, 3, 4].map(i => `<rect class="bitl" x="10" y="${92 - i * 10}" width="8" height="7" rx="1.5"/>`).join("")}</g><text class="scrapn" x="60" y="15" text-anchor="middle" font-size="9" font-weight="800" fill="#e8c070">0</text>`,
     proj: `<rect x="-9" y="-9" width="18" height="18" rx="2" fill="#c8925a" stroke="#e8c070" stroke-width="1.6"/><path d="M-9 -2 L0 -4 L9 2 M-3 -9 L-5 9" stroke="#6a6e76" stroke-width="1.2"/><circle cx="4" cy="4" r="2" fill="#b8b03a"/>`, throw: { c: [60, 84] } },
   horta: { svg: A.horta + `<g class="drops">${[0, 1, 2].map(i => `<path class="dp d${i}" d="M${92 + i * 4} 66 q-2 4 0 6 q2 -2 0 -6 Z" fill="#7fd1ff"/>`).join("")}</g><g class="pcs">${[[30, 50], [38, 58], [32, 68]].map(([x, y], i) => pc(i, tomato(x, y))).join("")}</g><g class="harvest"></g>`,
     proj: tomato(0, 0), throw: { c: [34, 58] } },

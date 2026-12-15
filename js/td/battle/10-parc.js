@@ -152,7 +152,7 @@ Object.assign(TD_SPECIAL_FX, {
     if (!E || !t.svg) return;
     const [tx, ty] = tdbS(...tdbTPos(t)), [x0, y0] = tdbS(...E.P.at(E.b)), [x1, y1] = tdbS(...E.P.at(E.a)), dur = 1.1;
     const ang = (x, y, X, Y) => Math.atan2(Y - y, X - x) * 180 / Math.PI;
-    t.svg.style.setProperty("--tilt", `${Math.max(-50, Math.min(50, ang(tx, ty - 60, x0, y0) + 90 - 180)).toFixed(0)}deg`);
+    t.svg.style.setProperty("--face", `${(ang(tx, ty - 60, x0, y0) + 90).toFixed(0)}deg`); t.svg.style.setProperty("--tilt", "0deg"); // (15/12) es gira cap al tram
     tdbRestart(t.svg, "aim");
     tdbLater(0.26, () => {
       if (!tdb || tdb.over) return;
@@ -212,6 +212,7 @@ function tdbAqiAlarm(t, A) {
 function tdbScrapShow(t) { const n = t.svg?.querySelector(".scrapn"); if (n) n.textContent = t.scrap || 0; t.svg?.style.setProperty("--scrap", Math.min(1, (t.scrap || 0) / 10).toFixed(2)); }
 function tdbParcKill(e) {
   const [x, y] = tdbPos(e);
+  if (e.def.bits) tdbBitsDrop(e, x, y);
   for (const t of Object.values(tdb.towers)) {
     const C = TD_DEFENDERS[t.id].compacta;
     if (!C || Math.hypot(x - tdbTPos(t)[0], y - tdbTPos(t)[1]) > t.stats.range) continue;
@@ -223,6 +224,52 @@ function tdbParcKill(e) {
       g.innerHTML = `<g class="sf">${tdEnemySvg(e.def.art || e.type).replace("<svg ", `<svg x="${-s / 2}" y="${-s / 2}" width="${s}" height="${s}" `)}</g>`;
       setTimeout(() => g.remove(), 900); setTimeout(() => { if (t.svg) tdbRestart(t.svg, "gulp"); }, 800); }
   }
+}
+
+// ---- (15/12) la ferralla de terra: les distraccions de metall (def.bits) deixen anar peces quan moren (si hi ha una
+// premsa al camp). La Compactadora les arreplega amb el braç (i també els munts de ferralla del món 4) i, amb «need», la ulti
+const TDB_BIT_ART = [
+  `<path d="M-6 -3 L0 -7 L6 -3 V3 L0 7 L-6 3 Z" fill="#9aa0aa" stroke="#e8c070" stroke-width="1.4"/><circle r="2.4" fill="#2a2e36"/>`,
+  `<rect x="-7" y="-5" width="14" height="10" rx="2" fill="#c8925a" stroke="#e8c070" stroke-width="1.4"/><path d="M-7 -1 H7" stroke="#6a6e76" stroke-width="1.2"/>`,
+  `<path d="M-8 2 L6 -6 L8 -3 L-6 5 Z" fill="#b8b03a" stroke="#e8c070" stroke-width="1.2"/><circle cx="6" cy="-5" r="2" fill="#6a6e76"/>`,
+  `<circle r="6" fill="none" stroke="#9aa0aa" stroke-width="2.6" stroke-dasharray="3 2"/><circle r="2" fill="#a8532a"/>`];
+function tdbBitsDrop(e, x, y) {
+  if (!Object.values(tdb.towers).some(t => TD_DEFENDERS[t.id].compacta)) return;
+  tdb.bits ||= [];
+  for (let i = 0; i < e.def.bits; i++) {
+    const bx = x + (Math.random() - 0.5) * 50, by = y + (Math.random() - 0.5) * 30, [sx, sy] = tdbS(bx, by);
+    const g = el("g", { class: "tdb-bit", transform: `translate(${sx.toFixed(0)} ${sy.toFixed(0)})` }, $("tdb-lines"));
+    g.innerHTML = `<g class="bt" style="--r:${Math.floor(Math.random() * 360)}deg">${TDB_BIT_ART[Math.floor(Math.random() * TDB_BIT_ART.length)]}</g>`;
+    tdb.bits.push({ x: bx, y: by, el: g, until: tdb.time + 30 });
+  }
+}
+function tdbBitsShow(t) { const C = TD_DEFENDERS[t.id].compacta; t.svg?.querySelectorAll(".bitl").forEach((n, i) => n.classList.toggle("on", i < (t.bits || 0))); t.svg?.classList.toggle("full", (t.bits || 0) >= C.need); }
+function tdbBitsGrab(t, dt) {
+  const C = TD_DEFENDERS[t.id].compacta;
+  if (tdb.bits?.length) tdb.bits = tdb.bits.filter(b => { const ok = b.el.isConnected && tdb.time < b.until; if (!ok) b.el.remove(); return ok; });
+  if ((t.bits || 0) >= C.need) { // la ulti, quan hi ha a qui tirar-la
+    const e = tdbInRange(t).filter(o => !o.def.pile && !o.def.fake)[0];
+    if (e) { t.bits -= C.need; tdbBitsShow(t); tdbSpecial(t, e); }
+    return;
+  }
+  if ((t.grabT = (t.grabT || 0) - dt) > 0) return;
+  const [tx, ty] = tdbTPos(t), R = t.stats.range;
+  const bit = (tdb.bits || []).find(b => Math.hypot(b.x - tx, b.y - ty) <= R);
+  const pile = !bit && tdb.enemies.find(p => p.def.pile && p.hp > 0 && tdbDistTo(p, tx, ty) <= R);
+  if (!bit && !pile) return;
+  t.grabT = C.grab;
+  const [x, y] = bit ? [bit.x, bit.y] : tdbPos(pile);
+  if (bit) { bit.el.remove(); tdb.bits.splice(tdb.bits.indexOf(bit), 1); }
+  else tdbDamage(pile, pile.hp + 1, t, true); // (el munt, a la premsa: ja no es torna a muntar)
+  t.bits = (t.bits || 0) + 1; tdbRestart(t.svg, "grab");
+  if (tdbFxOn?.()) { // el braç de la premsa: la peça vola fins a la tremuja
+    const [sx, sy] = tdbS(x, y), [qx, qy] = tdbS(tx, ty), g = el("g", { class: "tdb-scrapfly bitfly" }, $("tdb-fx"));
+    g.style.setProperty("--dx", `${(qx + 30 - sx).toFixed(0)}px`); g.style.setProperty("--dy", `${(qy - 95 - sy).toFixed(0)}px`);
+    g.setAttribute("transform", `translate(${sx.toFixed(0)} ${sy.toFixed(0)})`);
+    g.innerHTML = `<path class="claw" d="M0 0 L-6 -10 M0 0 L6 -10 M0 0 V-14" stroke="#c9a0ff" stroke-width="2.4" stroke-linecap="round"/><g class="sf" transform="scale(1.6)">${TDB_BIT_ART[Math.floor(Math.random() * TDB_BIT_ART.length)]}</g>`;
+    setTimeout(() => g.remove(), 900);
+  }
+  setTimeout(() => { if (t.svg) tdbBitsShow(t); }, 750);
 }
 
 // ---- l'horta: la collita (maná i una millora a les del voltant)
@@ -341,6 +388,7 @@ function tdbSmartLights(t, dt) {
 function tdbParcTower(t, dt) {
   const D = TD_DEFENDERS[t.id];
   if (D.ciutat) { if (tdb.towers[t.slot] === t) tdbSmartLights(t, dt); }
+  if (D.compacta && tdb.towers[t.slot] === t) tdbBitsGrab(t, dt);
   if ((D.roots || D.ivy) && !t.parcOn) tdbParcBuild(t);
   if (D.cervol) { // el cérvol, nerviós: com més n'hi ha a prop, més de pressa
     const k = Math.min(D.cervol.max, 1 + tdbInRange(t).length / D.cervol.n);
@@ -350,7 +398,7 @@ function tdbParcTower(t, dt) {
   if (D.horta && tdb.demo && (t.harvT = (t.harvT ?? 3) - dt) <= 0) { t.harvT = D.horta.demo; tdbHarvest(t); } // (a la demostració no hi ha onades)
   if ((D.roots || D.ivy) && tdb.demo && (t.growT = (t.growT ?? 6) - dt) <= 0) { t.growT = 6; t.grow = ((t.grow || 0) + 1) % (D.roots ? D.roots.max + 1 : 5); tdbParcBuild(t); } // (a la demostració creixen soles: es veu com)
 }
-for (const D of Object.values(TD_DEFENDERS)) if (D.roots || D.ivy || D.cervol || D.aqi || D.horta || D.ciutat) D.parcT = true; // (les que fan alguna cosa a cada fotograma)
+for (const D of Object.values(TD_DEFENDERS)) if (D.roots || D.ivy || D.cervol || D.aqi || D.horta || D.ciutat || D.compacta) D.parcT = true; // (les que fan alguna cosa a cada fotograma)
 function tdbParcRelines() { for (const t of Object.values(tdb.towers)) { if (t.parcOn) tdbParcBuild(t); if (t.smart) { t.smart.forEach(L => L.g.remove()); t.smart = null; } } }
 
 // ---- la previsualització en col·locar (les arrels i l'heura)

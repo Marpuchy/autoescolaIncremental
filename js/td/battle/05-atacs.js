@@ -4,7 +4,8 @@
 const tdbTPos = t => t.fx != null ? [t.fx, t.fy] : tdb.world.slots[t.slot];
 function tdbTargets(t, n = 1, mode = "first") {
   const [tx, ty] = tdbTPos(t);
-  const inRange = tdb.enemies.filter(e => !e.def.pile && tdbCanHit(e, t) && tdbDistTo(e, tx, ty) <= t.stats.range); // (la ferralla del món 4 de la Metròpoli: només el mal en zona)
+  const R = t.blind ? Math.min(t.stats.range, t.blind) : t.stats.range, noFake = tdb.holoSkip ??= tdArtBonus("holoSkip") > 0; // (15/12) a l'apagada amb la pell de neó o de cuques; les branquies de pantalla i el pal de selfie
+  const inRange = tdb.enemies.filter(e => !e.def.pile && !(noFake && e.def.fake) && tdbCanHit(e, t) && tdbDistTo(e, tx, ty) <= R); // (la ferralla del món 4 de la Metròpoli: només el mal en zona)
   if (mode === "smart") {
     const strong = inRange.filter(e => e.def.boss || e.maxHp >= 100);
     inRange.sort(strong.length ? (a, b) => b.hp - a.hp : (a, b) => b.def.speed - a.def.speed);
@@ -14,6 +15,12 @@ function tdbTargets(t, n = 1, mode = "first") {
 }
 // Habilitats que canvien el tir següent (la llança escalada, la llavor que arrela, la sobrecàrrega, la mel, el gran
 // bramit): tdbSpecial ho apunta a t.boostShot i el tir d'eixe mateix atac ho porta (p.sp)
+// (15/12) les que es giren cap a l'objectiu (def.face): el cap, cap a la distracció (--face, a la criatura)
+function tdbFace(t, e) {
+  if (!t.svg || !e) return;
+  const [tx, ty] = tdbS(...tdbTPos(t)), [ex, ey] = tdbS(...tdbPos(e));
+  t.svg.style.setProperty("--face", `${(Math.atan2(ey - e.size * 0.4 - (ty - 60), ex - tx) * 180 / Math.PI + 90).toFixed(0)}deg`);
+}
 const TD_SHOT_SPECIALS = ["scale", "sprout", "overload", "honey", "roar"];
 function tdbFire(t) {
   const r = tdbFire0(t);
@@ -81,11 +88,12 @@ function tdbFire0(t) {
     return false;
   }
   t.shots++;
+  if (d.face) tdbFace(t, targets[0]); // (15/12) el Falcó es gira cap a on dispara
   // animació: la peça que llança (alterna esquerra / dreta si en té dues)
   t.side = nextSide;
   tdbRestart(t.svg, "fire");
   // especial cada N atacs
-  if (d.special && d.role !== "bridge" && t.shots % d.special.every === 0) tdbSpecial(t, targets[0]); // (l'Ecoducte, per les que passen)
+  if (d.special && !d.special.manual && d.role !== "bridge" && t.shots % d.special.every === 0) tdbSpecial(t, targets[0]); // (l'Ecoducte, per les que passen)
   if (d.role === "stacks") {
     t.stacks++;
     if (t.stacks >= d.stacks) { t.stacks = 0; tdbBlast(t); }

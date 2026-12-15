@@ -214,3 +214,18 @@
 @keyframes ai-shake { 20% { transform: rotate(-4deg); } 50% { transform: rotate(3deg); } 75% { transform: rotate(-1deg); } }
 /* Heura: s'enfila (la paret es mou cap amunt) */
 .tdc-heura .pcs { animation: pk-float 4s ease-in-out infinite; }
+
+/* (15/12) Compactadora: el braç que arreplega la ferralla de terra i les 5 llums de la ulti */
+.tdc-compactadora .bitl { fill: #1a0f24; stroke: #e8c070; stroke-width: 1.2; transition: fill 0.2s; }
+.tdc-compactadora .bitl.on { fill: #e8c070; filter: drop-shadow(0 0 3px #e8c070); }
+.tdc-compactadora.full .bitl.on { animation: cp-full 0.4s ease-in-out infinite alternate; }
+@keyframes cp-full { to { fill: #fff2c0; } }
+.tdc-compactadora .arm { transform-box: view-box; transform-origin: 108px 40px; }
+.tdc-compactadora.grab .arm { animation: cp-grab 0.6s ease-in-out; }
+@keyframes cp-grab { 40% { transform: rotate(-35deg) translateY(6px); } }
+.tdb-bit .bt { transform: rotate(var(--r)); animation: bt-drop 0.4s cubic-bezier(.3, 1.6, .6, 1); filter: drop-shadow(0 0 3px #e8c07088); }
+@keyframes bt-drop { from { transform: translateY(-24px) rotate(var(--r)); opacity: 0; } }
+.tdb-scrapfly.bitfly .sf { filter: none; }
+.tdb-scrapfly.bitfly .claw { animation: pk-scrap 0.85s cubic-bezier(.4, 0, .8, .6) forwards; }
+/* (15/12) Falcó: es gira cap a on dispara */
+.tdc-falco .face { transform-box: view-box; transform-origin: 60px 58px; transform: rotate(var(--face, 0deg)); transition: transform 0.25s ease-out; }

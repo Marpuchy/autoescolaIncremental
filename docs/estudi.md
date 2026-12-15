@@ -274,3 +274,9 @@ Observatori, Escala mecànica) comparteixen dues peces:
   dona els mateixos llocs que abans (comprovat als 420 casos de tots els mons), i ja val per als camins diagonals.
 - **Com es veuen abans d'invocar-les**: el registre `TD_STRUCTS` (`match(D)` i `html(buit, stats, D)`); `tdbPreview` els
   pinta tots. Una estructura nova només hi ha d'afegir la seua entrada (la Turbina, que mou un element viu, va a part).
+
+### 15/12 (migdia)
+Peces de la Metròpoli amb efecte de la mecànica del seu món (`bossMetro`, `redLong`, `holoSkip`, `scrapMana`,
+`blackSight`, `genSlow`); ajolot redissenyat (cables, pantalla, esprai, comandament, rètol de neó); cerclet de la mà
+darrere dels objectes de mà; pells de la granota amb efectes (`TD_FROG_SKIN_FX`); Falcó que es gira (`face`);
+Compactadora amb ulti per ferralla de terra (`def.bits`, 5 peces). Detall a `docs/acte2.md`.

@@ -146,8 +146,9 @@ const TD_AXO_SKINS = {
   // Pell de router (reservada per a un planeta més tecnològic; ara no la dona cap artefacte): gris metall blavós,
   // branquies de leds verds, pistes de circuit pel cos (TD_AXO_WEAR.router) i el barret-router (HATS.router)
   // Pell abissal (l'Abisme, món 6): negre blavós com el fons, panxa fosca i branquies blau elèctric; els fotòfors, a TD_AXO_WEAR.abissal
-  // Pell fosforescent (la Metròpoli, món 5): blau de nit amb punts i estreles que brillen (TD_AXO_WEAR.pellfosfo)
-  fosfo:     { body: "#2a3256", body2: "#232a4a", shade: "#1a2040", belly: "#3a4470", line: "#d8ffb8", gill: "#c8ff8a", gillL: "#7ad83a", mouth: "#4a5a90", tongue: "#c8ff8a" },
+  // (15/12) Pell de rètol de neó (la Metròpoli, món 5; la clau «fosfo» és la de la pell fosforescent d'abans): fosca com
+  // la nit, amb els ulls i les branquies rosa neó; el tub de neó del contorn i el rètol, a TD_AXO_WEAR.pellfosfo
+  fosfo:     { body: "#221a36", body2: "#1c162e", shade: "#140f22", belly: "#2e2446", line: "#ff6ae0", gill: "#ff4ad8", gillL: "#ffc0f4", mouth: "#0c0814", tongue: "#ff4ad8" },
   abissal:   { body: "#1a1e30", body2: "#141828", shade: "#0c0f1c", belly: "#2a3048", line: "#6a7aa8", gill: "#5ad8ff", gillL: "#2a6aa8", mouth: "#0a0c18", tongue: "#5ad8ff" },
   router:    { body: "#8a9ab0", body2: "#76869c", shade: "#647488", belly: "#d4dce8", line: "#0e1622", gill: "#7fff9a", gillL: "#20a050", mouth: "#3a5a7a", tongue: "#7fd1ff" },
   biolum:    { body: "#9affb8", body2: "#6af094", shade: "#4fd87c", belly: "#d8ffe4", line: "#0c3a1c", gill: "#2aff7a", gillL: "#10b850", mouth: "#18a04e", tongue: "#7aff9a" },
@@ -193,8 +194,8 @@ const tdAxoSvg = (() => {
     router:    { d: "#1e242c", l: "#5a6878", c: "#36404c", band: "#1a2a20", star: "#7fff9a" },
     // pell abissal: negre blavós com el fons, cinta blau elèctric amb fotòfors i, a la punta, l'esquer d'un rap abissal
     abissal:   { d: "#0a0d1a", l: "#262c48", c: "#141828", band: "#1a3a6a", star: "#5ad8ff" },
-    // pell fosforescent: blau de nit amb estreles i una lluna d'adhesiu que brillen (verd fluorescent)
-    fosfo:     { d: "#141a34", l: "#3a4470", c: "#232a4a", band: "#7ad83a", star: "#c8ff8a" },
+    // (15/12) pell de rètol de neó: barret fosc amb la cinta de neó rosa i, en lloc d'estreles, figures de tub de neó
+    fosfo:     { d: "#120e1c", l: "#2e2448", c: "#1c1630", band: "#ff4ad8", star: "#4af0ff" },
   };
   const hat = skin => { const H = HATS[skin] || HATS.leucistic;
     const deco = skin === "nuvol" ? [[-8, -24, 1], [20, -36, 0.7], [-30, -14, 0.6]].map(([x, y, k]) => `<g transform="translate(${x} ${y}) scale(${k})"><path d="M-12 4 C-16 4 -16 -3 -11 -3 C-11 -9 -3 -10 -1 -5 C1 -11 10 -11 11 -5 C16 -6 18 0 15 4 Z" fill="#fff" stroke="#c4d6f6" stroke-width="1.2"/></g>`).join("")
@@ -209,8 +210,9 @@ const tdAxoSvg = (() => {
           ${[[-8, -26, 2.2], [18, -34, 1.6], [-28, -14, 1.6], [26, -16, 1.3]].map(([x, y, r], i) => `<g class="tw tw${(i + 1) % 3}"><circle cx="${x}" cy="${y}" r="${r * 2.6}" fill="${H.star}" opacity="0.18"/><circle cx="${x}" cy="${y}" r="${r}" fill="#b8f4ff"/></g>`).join("")}
           <path d="M63 -35 C70 -30 72 -20 68 -12" stroke="#262c48" stroke-width="2.2" fill="none" stroke-linecap="round"/>
           <g class="tw tw1"><circle cx="68" cy="-10" r="9" fill="${H.star}" opacity="0.22"/><circle cx="68" cy="-10" r="4.2" fill="${H.star}"/><circle cx="67" cy="-11.4" r="1.6" fill="#fff"/></g>`
-      : skin === "fosfo" ? `${[[-8, -24, 6], [20, -34, 3.6], [-30, -13, 3.4], [26, -14, 2.8], [4, -40, 2.4]].map(([x, y, r], i) => `<g class="tw tw${i % 3}"><circle cx="${x}" cy="${y}" r="${r * 1.8}" fill="${H.star}" opacity="0.18"/>${STAR5(x, y, r, H.star)}</g>`).join("")}
-          <path d="M58 -42 A9 9 0 1 0 68 -28 A7 7 0 1 1 58 -42 Z" fill="${H.star}" class="tw tw1"/>`
+      : skin === "fosfo" ? `${[[-8, -24, 7, H.star, 0], [63, -35, 5.5, H.band, 1]].map(([x, y, r, c, k]) => { const d = [0,1,2,3,4,5,6,7,8,9].map(i => { const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r * 0.45 : r; return `${i ? "L" : "M"}${(x + Math.cos(a) * rr).toFixed(1)} ${(y + Math.sin(a) * rr).toFixed(1)}`; }).join(" ") + " Z";
+            return `<path d="${d}" stroke="${c}" stroke-width="5" fill="none" opacity="0.25" stroke-linejoin="round"/><path class="nf n${k}" d="${d}" stroke="${c}" stroke-width="1.8" fill="none" stroke-linejoin="round"/>`; }).join("")}
+          <path d="M20 -28 C16 -34 10 -30 14 -25 L20 -20 L26 -25 C30 -30 24 -34 20 -28 Z" stroke="${H.band}" stroke-width="1.6" fill="none" class="nf n2"/><circle cx="-30" cy="-13" r="1.6" fill="${H.star}"/><circle cx="26" cy="-12" r="1.3" fill="${H.band}"/>`
       : skin === "tunica" ? `<path d="M-14 -30 A9 9 0 1 0 -4 -18 A7 7 0 1 1 -14 -30 Z" fill="${H.star}"/>${STAR5(18, -32, 4, H.star)}${STAR5(-30, -12, 3, H.star)}${STAR5(26, -14, 2.6, "#fff")}${STAR5(63, -35, 6, H.star)}`
       : `${STAR5(-8, -24, 7, H.star)}<circle cx="20" cy="-32" r="1.8" fill="${H.star}"/><circle cx="-28" cy="-13" r="1.6" fill="${H.star}"/><circle cx="24" cy="-13" r="1.3" fill="#fff"/>${STAR5(63, -35, 5.5, H.star)}`;
     return `<ellipse cx="0" cy="3" rx="72" ry="13" fill="${H.d}"/><path d="M-66 5 A66 10 0 0 0 66 5" stroke="${H.l}" stroke-width="2" fill="none" opacity="0.7"/>
@@ -524,6 +526,7 @@ function tdStudentSvg0(equipped = [], attrs = "") {
     const hatK = equipped.find(id => TD_AXO_HATS.includes(id)); // (un cap que canvia el barret)
     let art = tdAxoSvg(skin, hatK).replace("%BACK%", w.map(x => part(x.back)).join("")).replace("%FRONT%", w.map(x => part(x.front)).join(""));
     for (const cls of w.flatMap(x => x.hides || [])) art = art.replace(new RegExp(`<path class="${cls}"[^>]*/>`, "g"), "");
+    if (w.some(x => x.noGills)) art = art.replace(/<g class="branquies">[\s\S]*?<\/g><\/g>/, ""); // (15/12) les branquies de cables o de pantalla en fan les veus
     // les peces pintades amb el color de l'ajolot (la mà que agafa el bastó) agafen el de la pell que porta
     if (skin && TD_AXO_SKINS[skin]) for (const k of ["body", "body2", "shade"]) art = art.split(TD_AXO_SKINS.leucistic[k]).join(TD_AXO_SKINS[skin][k]);
     // ids únics per dibuix: si n'hi ha dos a la pàgina (la sala, amagada, i el combat), el retall de la boca no es perd
@@ -536,8 +539,98 @@ function tdStudentSvg0(equipped = [], attrs = "") {
   const paint = str => Object.entries(skin).reduce((t, [a, b]) => t.split(a).join(b), str);
   const skinId = equipped.find(id => TD_FROG_SKINS[id]) || "base"; // (la pell també canvia la diadema i el llibre)
   const front = paint(tdDruidBook(TD_STUDENT_FRONT, skinId));
-  return `<svg viewBox="-4 -12 152 160" class="td-student-svg druid" aria-label="Estudiant (granoteta)" overflow="visible" ${attrs}>${tdDruidBack(skinId)}${paint(TD_STUDENT_BACK)}
-    ${w.map(x => x.back || "").join("")}${tdDruidHat(skinId)}${w.flatMap(x => x.hides || []).reduce((f, cls) => f.replace(new RegExp(`<ellipse class="${cls}"[^>]*/>`), ""), front)}${w.map(x => paint(x.front || "")).join("")}</svg>`;
+  const FX = TD_FROG_SKIN_FX[skinId] || {}; // (15/12) la pell: detall i efectes (cuques de llum que volen, molsa que creix)
+  return `<svg viewBox="-4 -12 152 160" class="td-student-svg druid" aria-label="Estudiant (granoteta)" overflow="visible" ${attrs}>${tdDruidBack(skinId)}${paint(TD_STUDENT_BACK)}${FX.body || ""}
+    ${w.map(x => x.back || "").join("")}${tdDruidHat(skinId)}${w.flatMap(x => x.hides || []).reduce((f, cls) => f.replace(new RegExp(`<ellipse class="${cls}"[^>]*/>`), ""), front)}${w.map(x => paint(x.front || "")).join("")}${FX.over || ""}</svg>`;
 }
+// ---- (15/12) la Metròpoli, peces noves de l'ajolot (en Marc va triar les idees): branquies de cables i de pantalla, l'esprai
+// de grafiti i el comandament de la tele a la pota, i la pell de rètol de neó. Les de la pota l'alcen i l'agafen de veritat:
+// el braç i el palmell (el cercle) van darrere de l'objecte (tdAxoPaw; el color, el de la pell que porta)
+const tdAxoPaw = (x, y) => ({ back: `<ellipse cx="${x + 4}" cy="${y + 4}" rx="11" ry="9" fill="${TD_AXO_SKINS.leucistic.body}"/>`, front: "" }); // (15/12) sense braç: el cerclet de la pota, darrere de l'objecte
+Object.assign(TD_AXO_WEAR, {
+  // Branquies de cables (Televisor, món 1): a cada costat, tres cables de colors que fan de ventall, amb una clavilla a cada
+  // punta (jack, USB i endoll), que espurnegen per torns
+  antenaconill: { noGills: true, back: (() => {
+    const plug = [ // (cap a +x)
+      `<rect x="-1" y="-4" width="10" height="8" rx="2" fill="#2a2e36"/><rect x="9" y="-2.2" width="9" height="4.4" fill="#d8dde6"/><path d="M13 -2.2 v4.4 M16 -2.2 v4.4" stroke="#5a6270" stroke-width="0.9"/><circle cx="19" r="2.3" fill="#d8dde6"/>`,
+      `<rect x="-1" y="-5" width="10" height="10" rx="2" fill="#2a2e36"/><rect x="9" y="-4" width="11" height="8" fill="#d8dde6" stroke="#5a6270" stroke-width="0.8"/><rect x="12.5" y="-2.2" width="2.4" height="1.8" fill="#5a6270"/><rect x="16" y="-2.2" width="2.4" height="1.8" fill="#5a6270"/>`,
+      `<rect x="-1" y="-6.5" width="11" height="13" rx="3.5" fill="#f2f2f2" stroke="#8a93a2" stroke-width="1"/><path d="M10 -3 h7 M10 3 h7" stroke="#d8dde6" stroke-width="2.4" stroke-linecap="round"/><path d="M2 -3 v6" stroke="#c4c9d2" stroke-width="1"/>`];
+    const side = (sx, cols) => [[48, 56, 22, 30], [46, 66, 14, 62], [48, 76, 22, 96]].map(([x0, y0, x1, y1], k) => {
+      const X0 = sx < 0 ? x0 : 192 - x0, X1 = sx < 0 ? x1 : 192 - x1, cx = (X0 + X1) / 2, cy = (y0 + y1) / 2 + (k - 1) * 6 - 6;
+      const a = Math.atan2(y1 - cy, X1 - cx) * 180 / Math.PI, d = `M${X0} ${y0} Q${cx} ${cy} ${X1} ${y1}`;
+      return `<path d="${d}" stroke="#14161a" stroke-width="8.5" fill="none" stroke-linecap="round"/><path d="${d}" stroke="${cols[k]}" stroke-width="6.4" fill="none" stroke-linecap="round"/><path d="${d}" stroke="#fff" stroke-width="1.2" fill="none" opacity="0.35" transform="translate(0 -1.4)"/>
+        <g transform="translate(${X1} ${y1}) rotate(${a.toFixed(0)})">${plug[k]}<g class="spk s${(k + (sx > 0 ? 1 : 0)) % 3}" transform="translate(22 0)"><path d="M0 0 l4 -4 l-1 3 l5 -2 M0 0 l5 2 l-2 1 l5 3" stroke="#ffe14a" stroke-width="1.4" fill="none" stroke-linecap="round"/><circle r="4" fill="#ffe14a" opacity="0.35"/></g></g>`; }).join("");
+    return `<g class="cables">${side(-1, ["#ff4a6a", "#ffd23f", "#4ad8ff"])}${side(1, ["#7fff9a", "#c58cff", "#ff9a3a"])}</g>`; })() },
+  // Branquies de pantalla (Influencer, món 3): tres tires de píxels LED a cada costat, on passen cors i «m'agrada»
+  branquiesled: { noGills: true, back: (() => {
+    const HEART = [".X.X.", "XXXXX", "XXXXX", ".XXX.", "..X.."], LIKE = ["..X..", ".XX..", "XXXXX", "XXXXX", "XXXX."];
+    const px = (P, ox, c) => P.map((r, j) => [...r].map((q, i) => q === "X" ? `<rect x="${(ox + i * 1.7).toFixed(1)}" y="${(-4.2 + j * 1.7).toFixed(1)}" width="1.5" height="1.5" fill="${c}"/>` : "").join("")).join("");
+    const strip = (k, f) => `<g transform="translate(0 ${(k - 1) * 13}) rotate(${[-22, 0, 22][k]})"><rect x="-4" y="-6.5" width="40" height="13" rx="4" fill="#0c0f16" stroke="#3a4050" stroke-width="1.4"/>
+      <rect x="-4" y="-6.5" width="40" height="13" rx="4" fill="none" stroke="${["#ff4ad8", "#4af0ff", "#ffd23f"][k]}" stroke-width="3" opacity="0.3" class="led l${k}"/>
+      <g clip-path="url(#scr-clip)"><g class="scr c${k}">${[0, 1, 2, 3, 4, 5].map(n => px(n % 2 ? LIKE : HEART, n * 12, n % 2 ? "#4af0ff" : ["#ff4a8a", "#ff4ad8", "#ffd23f"][(n / 2 + k) % 3 | 0])).join("")}</g></g>
+      <path d="M-2 -3 H34 M-2 0 H34 M-2 3 H34" stroke="#0c0f16" stroke-width="0.4" opacity="0.6"/></g>`;
+    return `<defs><clipPath id="scr-clip"><rect x="-1" y="-5" width="35" height="10" rx="3"/></clipPath></defs><g class="pantalla">
+      <g transform="translate(48 66) scale(-1 1)">${[0, 1, 2].map(k => strip(k)).join("")}</g><g transform="translate(144 66)">${[0, 1, 2].map(k => strip(k)).join("")}</g></g>`; })() },
+  // Esprai de grafiti neó (Repartidor, món 2): la llauna negra amb la franja rosa que regalima, a la pota; de la boquilla
+  // ix un núvol de pintura rosa i cian
+  timbre: { hides: ["foot-l"], front: (() => { const P = tdAxoPaw(30, 112);
+    return `<g class="esprai">${P.back}<g transform="translate(30 112) rotate(-10)">
+      <rect x="-8.5" y="-28" width="17" height="42" rx="3.5" fill="#1c1a26" stroke="#0a0a10" stroke-width="1.4"/>
+      <path d="M-8.5 -17 H8.5 V-6 H-8.5 Z" fill="#ff4ad8"/><path d="M-5 -6 q0 6 1.6 8 q1.6 -2 0.8 -8 Z M2 -6 q0 4 1.2 5 q1.2 -1 0.6 -5 Z" fill="#ff4ad8"/>
+      <path d="M-3 -14 l1.4 3 l3 0.4 l-2.2 2 l0.6 3 l-2.8 -1.4 l-2.8 1.4 l0.6 -3 l-2.2 -2 l3 -0.4 Z" fill="#4af0ff" transform="translate(3 0)"/>
+      <path d="M5 -24 V10" stroke="#fff" stroke-width="2" opacity="0.2" stroke-linecap="round"/>
+      <path d="M-8.5 -28 Q0 -37 8.5 -28 Z" fill="#cfd6e0" stroke="#5a6270" stroke-width="1"/><rect x="-3.4" y="-38" width="6.8" height="5.4" rx="1.2" fill="#2a2e36"/><circle cx="-3.4" cy="-35.6" r="1.1" fill="#ff4ad8"/></g>
+      <g class="mist">${[0, 1, 2, 3, 4].map(i => `<circle class="ms m${i}" cx="20" cy="74" r="${3 + i * 0.6}" fill="${i % 2 ? "#4af0ff" : "#ff4ad8"}"/>`).join("")}</g>${P.front}</g>`; })() },
+  // Comandament de la tele (Gòlem, món 4): un comandament vell amb botons de colors, a la pota, que apunta amunt i fa
+  // el raig infraroig (roig, a polsos)
+  imant: { hides: ["foot-l"], front: (() => { const P = tdAxoPaw(30, 114);
+    return `<g class="comandament">${P.back}<g transform="translate(30 114) rotate(-24)">
+      <rect x="-7.5" y="-40" width="15" height="50" rx="5.5" fill="#2a2e36" stroke="#101216" stroke-width="1.4"/><path d="M4 -36 V4" stroke="#fff" stroke-width="1.6" opacity="0.15" stroke-linecap="round"/>
+      <path d="M-3 -40 Q0 -44 3 -40 Z" fill="#7a1a24"/><circle cx="0" cy="-33" r="2.6" fill="#ff3a4a"/>
+      ${["#ff3a4a", "#3fdc6a", "#ffd23f", "#4a8aff"].map((c, i) => `<rect x="${-5.6 + i * 3}" y="-27.5" width="2.2" height="2.2" rx="0.6" fill="${c}"/>`).join("")}
+      ${[0, 1, 2].map(r => [0, 1, 2].map(c => `<circle cx="${-3.6 + c * 3.6}" cy="${-20 + r * 4}" r="1.2" fill="#8a93a2"/>`).join("")).join("")}
+      <circle cx="0" cy="-2" r="3.6" fill="none" stroke="#8a93a2" stroke-width="1.2"/><circle cx="0" cy="-2" r="1.2" fill="#cfd6e0"/>
+      <g class="ir">${[-14, 0, 14].map(a => `<path d="M0 -44 L${(Math.sin(a * Math.PI / 180) * 26).toFixed(1)} ${(-44 - Math.cos(a * Math.PI / 180) * 26).toFixed(1)}" stroke="#ff3a5a" stroke-width="1.6" stroke-dasharray="3 3" stroke-linecap="round"/>`).join("")}
+        <path d="M-7 -54 A9 9 0 0 1 7 -54 M-11 -62 A14 14 0 0 1 11 -62" stroke="#ff3a5a" stroke-width="1.2" fill="none"/></g></g>${P.front}</g>`; })() },
+  // Pell de rètol de neó (Nit fosca, món 5): el tub de neó rosa que ressegueix el cap (amb les grapes que el subjecten i un
+  // tros que fa pampallugues, com un rètol vell), el del cos en cian i, a la panxa, un rètol menut que diu «OBERT»
+  pellfosfo: { front: () => { const head = "M156 70 A60 43 0 1 0 36 70 A60 43 0 1 0 156 70 Z", cos = "M78 106 H114 Q130 106 130 120 V128 Q130 142 114 142 H78 Q62 142 62 128 V120 Q62 106 78 106 Z";
+    const tube = (d, c, k, extra = "") => `<path d="${d}" stroke="${c}" stroke-width="7" fill="none" opacity="0.22" ${extra}/><path class="nf n${k}" d="${d}" stroke="${c}" stroke-width="2.6" fill="none" ${extra}/><path d="${d}" stroke="#fff" stroke-width="0.8" fill="none" opacity="0.6" ${extra}/>`;
+    return `<g class="neo">${tube(head, "#ff4ad8", 0, 'stroke-dasharray="150 10 40 6 400"')}${tube("M68 32 A60 43 0 0 1 96 27", "#ff4ad8", 3)}${tube(cos, "#4af0ff", 1)}
+      ${[[38, 84], [154, 84], [66, 33], [126, 33], [64, 116], [128, 116]].map(([x, y]) => `<rect x="${x - 2.5}" y="${y - 2.5}" width="5" height="5" rx="1" fill="#5a6270" stroke="#2a2e36" stroke-width="0.8"/>`).join("")}
+      <path d="M152 70 Q170 88 166 112" stroke="#2a2e36" stroke-width="1.6" fill="none"/>
+      <g class="nf n2"><text x="96" y="131" text-anchor="middle" font-size="9.5" font-weight="900" font-family="system-ui, sans-serif" letter-spacing="0.6" fill="none" stroke="#ffe14a" stroke-width="2.4" opacity="0.3">OBERT</text>
+        <text x="96" y="131" text-anchor="middle" font-size="9.5" font-weight="900" font-family="system-ui, sans-serif" letter-spacing="0.6" fill="#fff7c0" stroke="#ffe14a" stroke-width="0.6">OBERT</text></g></g>`; } },
+});
+// ---- (15/12) la granoteta: el cerclet de la mà, darrere dels bastons nous i les pells amb més detall i efectes
+Object.assign(TD_ARTIFACT_WEAR.bastoferralla, { hides: ["hand-r"] });
+TD_ARTIFACT_WEAR.bastoferralla.front = `<ellipse cx="105" cy="126" rx="11" ry="7.5" fill="#4fa64d" transform="rotate(-12 105 126)"/>` + TD_ARTIFACT_WEAR.bastoferralla.front; // (el cerclet de la mà, darrere del bastó)
+Object.assign(TD_ARTIFACT_WEAR.palselfie, { hides: ["hand-r"] });
+TD_ARTIFACT_WEAR.palselfie.front = `<ellipse cx="105" cy="128" rx="11" ry="7.5" fill="#4fa64d" transform="rotate(-12 105 128)"/>` + TD_ARTIFACT_WEAR.palselfie.front; // (el cerclet de la mà, darrere del bastó)
+// el que la pell afig a la granoteta: «body», damunt del cos (davall del llibre i les mans) i «over», damunt de tot
+const TD_FROG_SKIN_FX = (() => {
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const inBody = (x, y) => ((x - 70) / 50) ** 2 + ((y - 106) / 36) ** 2 < 1 && ((x - 70) / 34) ** 2 + ((y - 118) / 24) ** 2 > 1 && y < 134;
+  const pts = n => { const P = []; while (P.length < n) { const x = 20 + rnd() * 100, y = 72 + rnd() * 62; if (inBody(x, y)) P.push([x, y]); } return P; };
+  const fly = (x, y, i) => `<g transform="translate(${x} ${y})"><g class="ff f${i}"><circle r="7" fill="#e8ff6a" opacity="0.2"/><path class="wg" d="M-1 -3 q-6 -5 -7 1 Z M1 -3 q6 -5 7 1 Z" fill="#cfe4ff" opacity="0.55"/>
+    <ellipse cy="-1.6" rx="2" ry="2.8" fill="#3a2a10"/><circle class="cq c${i % 3}" cy="2" r="2.4" fill="#f4ff9a"/></g></g>`;
+  return {
+    // cuques de llum: taques fosques de granota, plaques que s'encenen com l'abdomen d'una cuca i cuques que volen al voltant
+    cuquesllum: { body: `<g class="frogfx">${[[22, 108, 3], [32, 124, 2.4], [112, 104, 3.2], [118, 122, 2.6], [50, 84, 2.2], [90, 84, 2.4], [26, 74, 2.4], [114, 72, 2.4], [58, 50, 2], [82, 48, 2]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#14281c" opacity="0.7"/>`).join("")}
+        ${[[36, 108, 0], [104, 108, 1], [70, 84, 2], [24, 92, 1], [116, 90, 0], [50, 128, 2], [90, 128, 0]].map(([x, y, k]) => `<circle cx="${x}" cy="${y}" r="6.5" fill="#e8ff6a" opacity="0.16"/><circle class="cq c${k}" cx="${x}" cy="${y}" r="2.6" fill="#f4ffb0"/>`).join("")}
+        <path d="M44 116 Q70 128 96 116" stroke="#e8ff6a" stroke-width="2" fill="none" opacity="0.25" stroke-dasharray="2 4" stroke-linecap="round"/></g>`,
+      over: `<g class="frogfx">${[[8, 84], [134, 70], [18, 34], [124, 28], [4, 128], [138, 118]].map(([x, y], i) => fly(x, y, i)).join("")}</g>` },
+    // molsa urbana: pell d'asfalt (granulada), esquerdes amb molsa que hi creix, la ratlla groga gastada a la panxa, un
+    // brot al cap i heura que s'enfila pel costat; espores que pugen
+    molsaurb: { body: `<g class="frogfx">${pts(70).map(([x, y], i) => `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(0.6 + rnd() * 0.9).toFixed(1)}" fill="${i % 3 ? "#5a625a" : "#c4ccc0"}" opacity="0.8"/>`).join("")}
+        ${["M28 90 l6 6 l-2 7 l7 5", "M110 86 l-5 7 l3 6 l-6 6", "M30 54 l5 6 l-2 5", "M108 52 l-4 5 l3 6", "M44 132 l6 -4 l5 3", "M96 132 l-5 -4 l-6 3", "M66 80 l3 5 l-2 4"].map(d => `<path d="${d}" stroke="#2a3028" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`).join("")}
+        ${[[34, 96, 0], [39, 108, 1], [106, 99, 2], [103, 111, 0], [33, 62, 1], [107, 62, 2], [56, 131, 0], [85, 131, 1], [67, 87, 2]].map(([x, y, k]) => `<g transform="translate(${x} ${y})"><g class="ms m${k}"><circle cx="-2" r="2.6" fill="#3f7a2a"/><circle cx="2" cy="-1" r="2.4" fill="#5aa83a"/><circle cy="-3" r="2" fill="#7ac84e"/></g></g>`).join("")}
+        <path d="M44 120 Q70 130 96 120" stroke="#e8c84a" stroke-width="3" fill="none" stroke-dasharray="7 5" opacity="0.55"/><path d="M50 124 l3 -1 M78 127 l4 0" stroke="#c8d4b0" stroke-width="3" opacity="0.6"/>
+        <g transform="translate(70 46)"><g class="sw"><path d="M0 0 C-1 -6 1 -10 0 -14" stroke="#5aa83a" stroke-width="1.8" fill="none"/><path d="M0 -10 C-6 -14 -9 -10 -7 -7 C-4 -7 -2 -8 0 -10 Z M0 -13 C5 -18 9 -14 7 -11 C4 -11 2 -11 0 -13 Z" fill="#7ac84e" stroke="#2f6a22" stroke-width="0.6"/></g></g></g>`,
+      over: `<g class="frogfx"><path d="M12 144 C8 130 16 120 14 108 C12 98 20 92 26 90" stroke="#3f7a2a" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+        ${[[12, 134, -30], [15, 120, 20], [14, 106, -20], [22, 93, 30]].map(([x, y, r], i) => `<g transform="translate(${x} ${y}) rotate(${r})"><g class="sw s${i % 2}"><path d="M0 0 l-6 -3 l2 -5 l4 3 l4 -4 l2 5 Z" fill="#5aa83a" stroke="#2f6a22" stroke-width="0.7"/></g></g>`).join("")}
+        ${[[30, 96], [108, 90], [70, 60], [50, 120], [94, 122]].map(([x, y], i) => `<circle class="sp p${i % 3}" cx="${x}" cy="${y}" r="1.3" fill="#c8f0a0"/>`).join("")}</g>` },
+  };
+})();
 const TD_STUDENT_SVG = tdStudentSvg();
 
