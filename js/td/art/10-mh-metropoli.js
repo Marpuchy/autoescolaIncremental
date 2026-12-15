@@ -67,12 +67,15 @@ M.geotermica = { name: "Central nuclear", el: ["electric", "foc"], svg: (() => {
     ${tref(62, 72, 10)}${box("M84 100 V82 A16 16 0 0 1 116 82 V100 Z", NEON.amber, 2.2, "#1e140a")}<circle cx="100" cy="82" r="5" fill="${NEON.amber}" opacity="0.5"/>${core(100, 84, NEON.amber, 2)}
     ${tube("M84 88 C76 88 70 96 62 96", "#8a93a2", 1.4)}${tube("M12 102 L22 44 L32 102 M15 84 H29 M18 66 H26 M12 102 L29 84 M32 102 L15 84 M14 54 H30 M22 44 V40", "#8a93a2", 1.2)}${tube("M14 54 Q28 60 42 50 M30 54 Q36 58 42 56", NEON.yellow, 0.9, 'opacity="0.7"')}</g>${sparks(Y)}`; })() };
 
-// 6 · Narval del smog (Narval blanc de la boira): el narval blanc s'ha fet de ciutat. Nada en diagonal, amunt, entre
+// 6 · Narval verinós (Narval blanc de la boira): el narval blanc s'ha fet de ciutat. Nada en diagonal, amunt, entre
 // el smog; contaminat: la pell negra amb tons verds, taques tòxiques que brillen i degota; tots els detalls, en verds
 // i groc àcid (la llum de la panxa, l'ullal, la màscara, les vores); du una màscara de gas
 // amb el filtre i ulleres de neó (l'ull roig, darrere del vidre); l'ullal és un tub de neó en espiral rosa i cian; de
 // l'espiracle li ix fum, i el ¬ hi brilla. Davall, el banc de smog amb un rètol i un fanal apagats
-M.balenaremoli = { name: "Narval del smog", el: ["ombra", "arca"], svg: (() => {
+M.balenaremoli = { name: "Narval verinós", el: ["ombra", "arca"],
+  // (15/12, proposta d'habilitats, encara per fer) tot de verí: la boira és tòxica
+  desc: "El Narval blanc, emmetzinat per la ciutat: negre i verd, amb la màscara de gas i l'ullal de neó tòxic. Bufa boira verinosa damunt del camí: les distraccions que hi entren queden enverinades (perden vida tota l'estona, i el verí s'acumula), obliden les habilitats, no es poden amagar a fosques ni saltar-se semàfors, i els hologrames s'hi desfan. Les que moren enverinades esclaten en un núvol que encomana el verí a les del voltant. Cada 8 atacs, pluja àcida: plou verí damunt de tota la boira, molt de mal i les deixa corroïdes (reben més mal) uns segons.",
+  svg: (() => {
   const V = "#9aff6a", P = "#d8ff4a", C = "#5affb0"; // (15/12) tot en verds tòxics, a joc amb el cos contaminat
   const body = "M14 64 C14 42 32 30 54 32 C74 34 92 48 104 60 C92 74 74 86 52 88 C30 90 14 82 14 64 Z";
   const tusk = `<path d="M18 61 L-20 52 L-21 50.4 L18 54 Z" fill="#26222e" stroke="#5a5470" stroke-width="1"/><path d="M18 57.5 L-20 51.2" stroke="${C}" stroke-width="5" opacity="0.18"/>`

@@ -1110,8 +1110,10 @@ l'Abisme). Cada forma canvia un dels dos elements per un de ciutat. Esbossos bas
   Compactadora, 5 peces → la recollida: un camió recorre el camí) · Estrella de Dijkstra → **Plànol del metro** (elèctric
   + llum; estacions al camí, línia exprés) · Anell de corrent → **Anell d'alta tensió** (elèctric + físic; a l'apagada fa
   de generador; curtcircuit de barri) · Central geotèrmica → **Central nuclear** (elèctric + foc; ona de calor que fon la
-  ferralla, alimenta els generadors) · Narval blanc → **Narval del smog** (ombra + arcà; a la boira no hi ha hologrames,
-  ni saltar-se semàfors, ni amagar-se a fosques).
+  ferralla, alimenta els generadors) · Narval blanc → **Narval verinós** (ombra + arcà; tot de verí: la boira enverina
+  —verí acumulable—, a dins no hi ha hologrames, ni saltar-se semàfors, ni amagar-se a fosques; les que moren enverinades
+  encomanen el verí; cada 8 atacs, pluja àcida: molt de mal i corroïdes. Dibuix: negre i verd contaminat, màscara de gas,
+  ullal de neó tòxic).
 - Alba: Observatori submarí → **Reflector del terrat** (llum + elèctric; il·lumina a l'apagada i desfà hologrames) ·
   Banc de tonyines → **Murmuri d'estornells** (ombra + físic) · Clínica de l'escull → **Farmàcia de guàrdia** (llum +
   natura; potencia i torna el corrent, **sense curar**) · Hidra de les xemeneies → **Hidra biònica** (ombra + elèctric;
