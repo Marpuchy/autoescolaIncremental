@@ -67,14 +67,14 @@ M.geotermica = { name: "Central nuclear", el: ["electric", "foc"], svg: (() => {
     ${tref(62, 72, 10)}${box("M84 100 V82 A16 16 0 0 1 116 82 V100 Z", NEON.amber, 2.2, "#1e140a")}<circle cx="100" cy="82" r="5" fill="${NEON.amber}" opacity="0.5"/>${core(100, 84, NEON.amber, 2)}
     ${tube("M84 88 C76 88 70 96 62 96", "#8a93a2", 1.4)}${tube("M12 102 L22 44 L32 102 M15 84 H29 M18 66 H26 M12 102 L29 84 M32 102 L15 84 M14 54 H30 M22 44 V40", "#8a93a2", 1.2)}${tube("M14 54 Q28 60 42 50 M30 54 Q36 58 42 56", NEON.yellow, 0.9, 'opacity="0.7"')}</g>${sparks(Y)}`; })() };
 
-// 6 · Narval verinós (Narval blanc de la boira): el narval blanc s'ha fet de ciutat. Nada en diagonal, amunt, entre
+// 6 · Narval radioactiu (Narval blanc de la boira): el narval blanc s'ha fet de ciutat. Nada en diagonal, amunt, entre
 // el smog; contaminat: la pell negra amb tons verds, taques tòxiques que brillen i degota; tots els detalls, en verds
 // i groc àcid (la llum de la panxa, l'ullal, la màscara, les vores); du una màscara de gas
 // amb el filtre i ulleres de neó (l'ull roig, darrere del vidre); l'ullal és un tub de neó en espiral rosa i cian; de
 // l'espiracle li ix fum, i el ¬ hi brilla. Davall, el banc de smog amb un rètol i un fanal apagats
-M.balenaremoli = { name: "Narval verinós", el: ["ombra", "arca"],
-  // (15/12, proposta d'habilitats, encara per fer) tot de verí: la boira és tòxica
-  desc: "El Narval blanc, emmetzinat per la ciutat: negre i verd, amb la màscara de gas i l'ullal de neó tòxic. Bufa boira verinosa damunt del camí: les distraccions que hi entren queden enverinades (perden vida tota l'estona, i el verí s'acumula), obliden les habilitats, no es poden amagar a fosques ni saltar-se semàfors, i els hologrames s'hi desfan. Les que moren enverinades esclaten en un núvol que encomana el verí a les del voltant. Cada 8 atacs, pluja àcida: plou verí damunt de tota la boira, molt de mal i les deixa corroïdes (reben més mal) uns segons.",
+M.balenaremoli = { name: "Narval radioactiu", el: ["ombra", "arca"],
+  // (15/12, proposta d'habilitats, encara per fer) tot de radiació: la boira és un núvol radioactiu
+  desc: "El Narval blanc, contaminat per la ciutat: negre i verd, amb la màscara de gas, el filtre amb el trèvol de la radiació i l'ullal de neó que brilla. Bufa un núvol radioactiu damunt del camí: les distraccions que hi entren s'irradien (perden vida tota l'estona, i com més estona hi estan, més dosi i més mal), obliden les habilitats, no es poden amagar a fosques ni saltar-se semàfors, i els hologrames s'hi desfan. Les que moren irradiades esclaten en un pols que irradia les del voltant. Cada 8 atacs, pluja radioactiva: cau damunt de tot el núvol, molt de mal i les deixa febles (reben més mal) uns segons.",
   svg: (() => {
   const V = "#9aff6a", P = "#d8ff4a", C = "#5affb0"; // (15/12) tot en verds tòxics, a joc amb el cos contaminat
   const body = "M14 64 C14 42 32 30 54 32 C74 34 92 48 104 60 C92 74 74 86 52 88 C30 90 14 82 14 64 Z";
@@ -96,7 +96,7 @@ M.balenaremoli = { name: "Narval verinós", el: ["ombra", "arca"],
       <path d="M56 86 q2 6 0 10 M74 84 q-1 5 1 8" stroke="#7aff6a" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.6"/>
       <g class="fin"><path d="M40 78 C48 84 54 92 56 104 C44 100 36 92 32 82 Z" fill="#1c2e20" stroke="#3a6a3a" stroke-width="1.2"/><path d="M40 78 C48 84 54 92 56 104" fill="none" stroke="${V}" stroke-width="2.2" stroke-linecap="round"/></g>
       <g class="mouth"><path d="M12 66 C12 60 18 58 24 60 L34 64 C36 70 32 76 24 76 C16 76 12 72 12 66 Z" fill="#2a2e2a" stroke="#7a8a7a" stroke-width="1.4"/>
-        <circle cx="22" cy="70" r="5" fill="#16141c" stroke="${C}" stroke-width="1.6"/><path d="M19 70 h6 M22 67 v6" stroke="${C}" stroke-width="0.9" opacity="0.8"/><path d="M34 64 Q44 56 52 50" stroke="#7a8a7a" stroke-width="2.4" fill="none"/></g>
+        <circle cx="22" cy="70" r="5" fill="#16141c" stroke="${C}" stroke-width="1.6"/><circle cx="22" cy="70" r="0.9" fill="${P}"/>${[0, 120, 240].map(k => { const r = (k - 90) * Math.PI / 180, p0 = (k - 120) * Math.PI / 180, p1 = (k - 60) * Math.PI / 180; return `<path d="M${f(22 + Math.cos(p0) * 1.6)} ${f(70 + Math.sin(p0) * 1.6)} L${f(22 + Math.cos(p0) * 4)} ${f(70 + Math.sin(p0) * 4)} A4 4 0 0 1 ${f(22 + Math.cos(p1) * 4)} ${f(70 + Math.sin(p1) * 4)} L${f(22 + Math.cos(p1) * 1.6)} ${f(70 + Math.sin(p1) * 1.6)} Z" fill="${P}"/>`; }).join("")}<path d="M34 64 Q44 56 52 50" stroke="#7a8a7a" stroke-width="2.4" fill="none"/></g>
       <g class="eye"><circle cx="40" cy="58" r="6" fill="#1a0a10" stroke="${C}" stroke-width="1.8"/><circle cx="40" cy="58" r="9" fill="${C}" opacity="0.15"/><circle cx="40.6" cy="58" r="2.2" fill="#ff3b4e"/><circle cx="39.6" cy="57" r="0.8" fill="#fff"/><path d="M46 56 Q60 48 76 50" stroke="#7a8a7a" stroke-width="2" fill="none"/></g>
       <g class="spir"><ellipse cx="52" cy="33" rx="3.6" ry="1.7" fill="#0a100a"/><ellipse cx="52" cy="32.6" rx="2.2" ry="0.9" fill="${V}"/></g>
       <g class="tusk">${tusk}</g>
