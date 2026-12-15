@@ -58,9 +58,9 @@ const TD_DEMO_SCENES = {
   reef:      { view: [420, 150, 720, 500], path: TD_DEMO_ROAD, slots: [[640, 320]], spawn: [["notificacio", "notificacio", "procrastinacio", "notificacio"], 3], gap: 0.5 },
   kelpnet:   { view: [420, 150, 720, 500], path: TD_DEMO_ROAD, slots: [[640, 320]], spawn: [["notificacio", "notificacio", "notificacio", "procrastinacio"], 2.8], gap: 0.4 },
   coral:     { view: [380, 150, 800, 560], path: TD_DEMO_ROAD, slots: [[640, 320]], spawn: [["notificacio", "notificacio", "notificacio", "procrastinacio", "notificacio"], 2.6], gap: 0.35 },
-  transect:  { view: [420, 150, 720, 500], path: TD_DEMO_ROAD, slots: [[640, 330], [820, 330]], allies: ["bancpeixos"], spawn: [["notificacio", "notificacio", "notificacio"], 2.8], gap: 0.5 },
+  transect:  { view: [420, 150, 720, 500], path: TD_DEMO_ROAD, slots: [[820, 330], [600, 330]], allies: ["bancpeixos"], spawn: [["notificacio", "notificacio", "notificacio"], 2.8], gap: 0.5 },
   crowd:     { view: [420, 150, 720, 500], path: TD_DEMO_ROAD, slots: [[640, 320]], spawn: [["notificacio", "notificacio", "notificacio", "notificacio", "notificacio", "notificacio"], 2.2], gap: 0.3 },
-  reserve:   { view: [420, 150, 720, 500], path: TD_DEMO_ROAD, slots: [[640, 330], [820, 330]], allies: ["posidonia"], spawn: [["notificacio", "procrastinacio", "notificacio"], 3], gap: 0.6 },
+  reserve:   { view: [420, 150, 720, 500], path: TD_DEMO_ROAD, slots: [[820, 330], [600, 330]], allies: ["posidonia"], spawn: [["notificacio", "procrastinacio", "notificacio"], 3], gap: 0.6 },
   amp:       { view: [420, 150, 720, 500], path: TD_DEMO_ROAD, slots: [[600, 320], [790, 320]], allies: ["hipocamp"], spawn: [["notificacio", "notificacio", "procrastinacio"], 3], gap: 0.6 }, // el cable fins a la del costat
   graph:     { view: [420, 150, 720, 500], path: TD_DEMO_ROAD, slots: [[620, 320]], spawn: [["notificacio", "notificacio", "notificacio", "notificacio", "notificacio"], 3.2], gap: 0.25 },
   fractal:   { view: [420, 150, 720, 500], path: TD_DEMO_ROAD, slots: [[640, 340]], spawn: [["notificacio", "notificacio", "notificacio", "procrastinacio", "notificacio"], 3.4], gap: 0.4 }, // (el Fractal de neó: en grup, perquè es dividisca)
@@ -71,9 +71,25 @@ const TD_DEMO_SCENES = {
   escala:    { view: [420, 150, 720, 500], path: TD_DEMO_ROAD, slots: [[640, 340]], spawn: [["notificacio", "notificacio", "notificacio"], 2.4], gap: 0.5 }, // (l'Escala mecànica)
   grua:      { view: [420, 150, 720, 500], path: TD_DEMO_ROAD, slots: [[640, 340]], spawn: [["notificacio", "notificacio", "notificacio", "procrastinacio"], 2.6], gap: 0.4 }, // (la Grua torre: en grup, perquè la biga en pille moltes)
   accel:     { view: [420, 150, 720, 500], path: TD_DEMO_ROAD, slots: [[640, 340]], spawn: [["notificacio", "notificacio", "procrastinacio", "notificacio"], 2.6], gap: 0.4 }, // (l'Accelerador: en grup, per a la col·lisió)
-  semafor:   { view: [420, 150, 720, 500], path: TD_DEMO_ROAD, slots: [[640, 340]], spawn: [["notificacio", "procrastinacio", "notificacio"], 2.4], gap: 0.6 }, // (el Semàfor lògic)
-  radar:     { view: [420, 150, 720, 500], path: TD_DEMO_ROAD, slots: [[640, 340]], spawn: [["notificacio", "procrastinacio", "notificacio", "notificacio"], 2.4], gap: 0.5 }, // (el Radar: de velocitats diferents)
+  semafor:   { view: [420, 150, 720, 500], path: TD_DEMO_ROAD, slots: [[640, 340]], spawn: [["patinet", "notificacio", "procrastinacio", "patinet"], 2.4], gap: 0.6 }, // (14/12) patinets: ràpids i febles, el roig els para // (el Semàfor lògic)
+  radar:     { view: [420, 150, 720, 500], path: TD_DEMO_ROAD, slots: [[640, 340]], spawn: [["patinet", "procrastinacio", "notificacio", "patinet"], 2.4], gap: 0.5 }, // (14/12) patinets ràpids: la multa // (el Radar: de velocitats diferents)
   heat:      { view: [420, 150, 720, 500], path: TD_DEMO_ROAD, slots: [[640, 340]], spawn: [["notificacio", "notificacio", "notificacio", "notificacio"], 1.6], gap: 0.3 }, // (el Mapa de calor: molt de trànsit, que s'escalfe)
+  // (14/12) el parc: les distraccions que calen perquè es veja l'habilitat; les que afeblixen (marquen, alenteixen) van
+  // abans (també a la Boia del transecte, la Reserva i l'Àguila) (a la dreta: el camí va de dreta a esquerra) i l'aliada que en trau profit, després
+  qualitat:  { view: [420, 150, 720, 500], path: TD_DEMO_ROAD, slots: [[820, 330], [560, 330]], allies: ["colom"], spawn: [["notificacio", "notificacio", "notificacio", "notificacio", "notificacio", "notificacio", "notificacio", "notificacio", "notificacio", "notificacio", "procrastinacio"], 3.4], gap: 0.2 }, // (moltes alhora: l'índex puja al roig i salta l'alerta)
+  trampa:    { view: [420, 150, 720, 500], path: TD_DEMO_ROAD, slots: [[840, 330], [560, 330]], allies: ["colom"], spawn: [["procrastinacio", "notificacio", "notificacio"], 3], gap: 0.6 }, // (el flaix marca la forta; el colom, després, hi pega més)
+  sismograf: { view: [420, 150, 720, 500], path: TD_DEMO_ROAD, slots: [[640, 330]], spawn: [["procrastinacio", "procrastinacio", "notificacio", "notificacio", "notificacio", "procrastinacio"], 3.4], gap: 0.3 }, // (molta vida junta: la sacsejada fa més mal)
+  cervolciutat: { view: [420, 150, 720, 500], path: TD_DEMO_ROAD, slots: [[640, 330]], spawn: [["notificacio", "notificacio", "notificacio", "notificacio", "notificacio", "notificacio", "notificacio"], 3], gap: 0.25 }, // (moltes a prop: es posa nerviós)
+  hotel:     { view: [420, 150, 720, 500], path: TD_DEMO_ROAD, slots: [[640, 330]], spawn: [["notificacio", "notificacio", "notificacio", "notificacio", "notificacio"], 2.8], gap: 0.22 }, // (en grup: la picada en zona)
+  falco:     { view: [420, 150, 720, 500], path: TD_DEMO_ROAD, slots: [[640, 330]], spawn: [["notificacio", "notificacio", "notificacio", "notificacio", "procrastinacio"], 2.8], gap: 0.25 }, // (en filera: el picat les travessa)
+  ratpenat:  { view: [420, 150, 720, 500], path: TD_DEMO_ROAD, slots: [[640, 330]], spawn: [["notificacio", "notificacio", "notificacio", "notificacio", "notificacio"], 3], gap: 0.35 }, // (l'eco salta d'una a l'altra)
+  compactadora: { view: [420, 150, 720, 500], path: TD_DEMO_ROAD, slots: [[600, 330], [840, 330]], allies: ["dentlleo"], spawn: [["notificacio", "notificacio", "notificacio", "procrastinacio", "notificacio"], 2.6], gap: 0.35 }, // (la dent de lleó en mata davant: la ferralla va a la premsa)
+  horta:     { view: [380, 150, 780, 540], path: TD_DEMO_ROAD, slots: [[640, 330], [470, 330], [810, 330]], allies: ["dentlleo", "colom"], spawn: [["notificacio", "notificacio", "procrastinacio", "notificacio"], 3], gap: 0.45 }, // (les del costat reben la millora de la collita)
+  heura:     { view: [420, 150, 720, 500], path: TD_DEMO_ROAD, slots: [[640, 330]], spawn: [["notificacio", "notificacio", "notificacio", "notificacio"], 3], gap: 0.4 },
+  arrel:     { view: [420, 150, 720, 500], path: TD_DEMO_ROAD, slots: [[640, 330]], spawn: [["notificacio", "notificacio", "notificacio", "notificacio"], 3], gap: 0.4 },
+  ailant:    { view: [380, 150, 780, 540], path: TD_DEMO_ROAD, slots: [[640, 330]], spawn: [["notificacio", "notificacio", "notificacio", "procrastinacio", "notificacio"], 3], gap: 0.4 },
+  selvaurbana: { view: [420, 150, 720, 500], path: TD_DEMO_ROAD, slots: [[640, 330]], spawn: [["notificacio", "notificacio", "notificacio", "procrastinacio", "notificacio"], 3], gap: 0.35 },
+  ciutatintel: { view: [420, 150, 720, 500], path: TD_DEMO_ROAD, slots: [[640, 330]], spawn: [["notificacio", "procrastinacio", "notificacio", "notificacio", "notificacio"], 2.4], gap: 0.3 },
   besso:     { view: [380, 150, 780, 540], path: TD_DEMO_ROAD, slots: [[640, 330], [500, 330]], allies: ["engranatge"], spawn: [["notificacio", "notificacio", "procrastinacio", "notificacio"], 2.4], gap: 0.4 }, // (el Bessó: clona l'Engranatge del costat)
   gear:      { view: [420, 150, 720, 500], path: TD_DEMO_ROAD, slots: [[640, 360]], spawn: [["notificacio", "notificacio", "procrastinacio", "notificacio"], 3], gap: 0.35 }, // (l'Engranatge π: en grups, perquè la ràfega de la volta en pille moltes)
   integral:  { view: [420, 150, 720, 500], path: TD_DEMO_ROAD, slots: [[640, 320]], spawn: [["procrastinacio", "notificacio"], 3.6], gap: 0.9 }, // les lentes acumulen més àrea
@@ -121,7 +137,7 @@ const TD_DEMO_SCENES = {
   vm:        { view: [200, 150, 720, 500], path: TD_DEMO_ROAD, slots: [[380, 330]], spawn: [["notificacio", "notificacio", "notificacio", "procrastinacio", "notificacio"], 3], gap: 0.35 },
   sumatori:  { view: [600, 150, 760, 540], path: TD_DEMO_ROAD, slots: [[1000, 340]], spawn: [["procrastinacio", "procrastinacio", "notificacio"], 3.4], gap: 0.9 },
   brigada:   { view: [120, 120, 1100, 760], path: TD_DEMO_ROAD, slots: [[640, 320]], spawn: [["notificacio", "notificacio", "procrastinacio", "notificacio", "notificacio"], 3], gap: 0.5 },
-  aguila:    { view: [220, 60, 1180, 843], path: TD_DEMO_ROAD, slots: [[440, 320], [700, 320]], allies: ["pi"], spawn: [["procrastinacio", "notificacio", "notificacio", "procrastinacio"], 3.4], gap: 0.6 },
+  aguila:    { view: [220, 60, 1180, 843], path: TD_DEMO_ROAD, slots: [[700, 320], [440, 320]], allies: ["pi"], spawn: [["procrastinacio", "notificacio", "notificacio", "procrastinacio"], 3.4], gap: 0.6 },
   xarxa:     { view: [300, 130, 900, 620], path: TD_DEMO_ROAD, slots: [[640, 320], [400, 320], [880, 320]], allies: ["pi", "prismatics"], spawn: [["notificacio", "notificacio", "notificacio", "procrastinacio"], 3], gap: 0.5 },
   microreserva: { path: TD_DEMO_ROAD, slots: [[640, 320]], spawn: [["notificacio", "notificacio", "notificacio"], 3], gap: 0.6 },
 };
@@ -137,7 +153,9 @@ function tdDemoBoot() {
   td.owned = Object.fromEntries(ids.map(id => [id, { copies: 1, level: 1, stars: 1 }]));
   td.team = ids.slice();
   // el món de la demostració: el cristall i l'estudiant queden fora de la vista
-  const world = { id: 999, mode: tdRoom, name: "Demostració", path: scene.path, slots: scene.slots, crystal: [-300, 470], student: [-420, 900], waves: [[]], ...(scene.currents ? { currents: scene.currents } : {}), ...(scene.vents ? { vents: scene.vents } : {}), ...(scene.currents || d.mode === "abi" || d.mode === "abf" || typeof TD_DEMO_PHASE === "number" ? { abyss: true } : {}) }; // les de l'Abisme, al fons del mar
+  // (14/12) el fons del planeta de la criatura (l'Abisme, la Metròpoli), no sempre el de la Terra
+  const PL = TD_MODE_PLANET[tdRoom], planet = PL === "metropoli" ? { metro: true } : PL === "abisme" ? { abyss: true } : {};
+  const world = { id: 999, mode: tdRoom, name: "Demostració", ...planet, path: scene.path, slots: scene.slots, crystal: [-300, 470], student: [-420, 900], waves: [[]], ...(scene.currents ? { currents: scene.currents } : {}), ...(scene.vents ? { vents: scene.vents } : {}), ...(scene.currents || d.mode === "abi" || d.mode === "abf" || typeof TD_DEMO_PHASE === "number" ? { abyss: true } : {}) }; // les de l'Abisme, al fons del mar
   // les que tenen a veure amb la llum (fan llum, veuen a fosques o hi pegen): la demostració és a fosques. Les d'ombra que
   // no hi veuen, no (08/12: a fosques no podien pegar a res i la demostració no ensenyava l'arma)
   // (una llum que només fa un flaix en disparar —l'Anell de corrent— no destapa res abans: a fosques no dispararia)
@@ -175,5 +193,6 @@ function tdDemoBoot() {
     requestAnimationFrame(spawn);
   };
   requestAnimationFrame(spawn);
+  try { parent !== window && parent.postMessage({ tdDemo: TD_DEMO_ID }, "*"); } catch (e) { /* (sense pare) */ } // (14/12) el grimori sap que ha arrancat
 }
 tdDemoBoot();

@@ -566,9 +566,9 @@ const TD_DEFENDERS = {
   bracrobot:   { mode: "mti", subj: "prg", rar: "comu", name: "Braç robòtic bucle", dmg: 12, rate: 1.5, range: 230, cost: 30, role: "single", regrow: 0.6, cable: true,
                  desc: "Un braç robòtic de cadena de muntatge, amb «for» al panell de la base. Llança la pinza, lligada al canell per un cable, contra la distracció; el cable es recull i li'n torna a créixer una altra." },
   // ---- les Matrícules d'Honor de la Metròpoli (món 6 de cada sala, fusions; 14/12)
-  ciutatintel: { mode: "mti", subj: "dad", rar: "mh", name: "Ciutat intel·ligent", dmg: 55, rate: 1, range: 320, cost: 170, role: "heat",
-                 heat: { cell: 40, full: 20, max: 1.2 }, semafor: { stop: 1.4, soft: 0.3, fast: 60, weak: 0.6, every: 3 }, special: { every: 6, type: "calor", hot: 0.5, mult: 2.5 },
-                 desc: "El Semàfor lògic i el Mapa de calor, fets u: la ciutat que ho mira tot. Pinta el trànsit al camí i pega més als trams roents (fins a ×2,2); cada 3 tirs, el píxel és la llum roja del semàfor (ràpida I feble: parada 1,4 s). Cada 6 tirs, els trams roents esclaten (×2,5)." },
+  ciutatintel: { mode: "mti", subj: "dad", rar: "mh", name: "Ciutat intel·ligent", dmg: 50, rate: 1, range: 320, cost: 170, role: "ciutat",
+                 ciutat: { lights: 3, every: 3, need: 3, radius: 80, red: 1.3, bossSlow: 0.5 }, special: { every: 6, type: "xarxa", mult: 1.2, per: 0.2, max: 3 },
+                 desc: "El Semàfor lògic i el Mapa de calor, fets u: una ciutat en miniatura amb la torre de control. Llança paquets de dades. Posa semàfors intel·ligents als carrers del seu abast (fins a 3): cada 3 s miren el trànsit i, si hi ha 3 distraccions o més a prop, es posen en roig 1,3 s (els caps només s'alenteixen). Cada 6 tirs, xarxa de dades: enllaça totes les del seu abast i els fa ×1,2, i un 20 % més per cada una que hi ha a la xarxa (fins a ×3)." },
   selvaurbana: { mode: "mtf", subj: "mnt", rar: "mh", name: "Selva urbana", dmg: 30, rate: 1, range: 310, cost: 170, role: "pcs", pcs: 6,
                  ivy: { len: 120, step: 60, max: 360, dps: 1, slow: 0.35 }, special: { every: 5, type: "trenca", mult: 3, stun: 0.8 },
                  desc: "L'Heura i l'Arrel trencaasfalt, fetes u: la selva es menja la ciutat. L'heura cobrix trams del camí (120, +60 per onada, fins a 360), que frenen i fan mal, i llança les fulles. Cada 5 tirs, les arrels esclaten davall de l'heura: ×3 i parades 0,8 s." },
@@ -581,9 +581,9 @@ const TD_DEFENDERS = {
   heura:       { mode: "mtf", subj: "mnt", rar: "llegendari", name: "Heura", dmg: 26, rate: 0.9, range: 290, cost: 120, role: "pcs", pcs: 6,
                  ivy: { len: 80, step: 50, max: 300, dps: 0.8, slow: 0.3 }, special: { every: 6, type: "enfila", mult: 2, stun: 1 },
                  desc: "Un tros de paret coberta d'heura. Llança les fulles. L'heura s'estén pel camí, tram a tram, a cada lloc on li passa per davant: frena i fa mal a les que hi passen, i cada onada creix un tram més. Cada 6 tirs, s'enfila: atrapa totes les que hi ha damunt (×2, parades 1 s)." },
-  ailant:      { mode: "mtf", subj: "mnt", rar: "mitic", name: "Ailant, l'arbre del cel", dmg: 40, rate: 0.9, range: 310, cost: 150, role: "pcs", pcs: 8,
+  ailant:      { mode: "mtf", subj: "mnt", rar: "mitic", name: "Ailant, l'arbre del cel", dmg: 40, rate: 0.9, range: 310, cost: 150, role: "pcs", pcs: 8, fly: 260, roam: { orbit: true, speed: 0.16, height: 130 },
                  special: { every: 5, type: "fulles", n: 6, radius: 44, dps: 0.7, dur: 25, max: 12 },
-                 desc: "Un arbre com l'Yggdrasil, damunt d'una illa flotant. Llança les fulles daurades sagrades. Cada 5 tirs, un núvol de fulles daurades es repartix per tot el mapa (no només pel seu abast): on cauen, brollen i fan mal a les que hi passen fins que s'acaba l'onada (com a molt 12)." },
+                 desc: "Un arbre immens, de tronc retorçat i arrels a l'aire, damunt d'una illa que sura i orbita per damunt de tot el mapa. Llança les fulles daurades sagrades a les que té a prop. Cada 5 tirs, un núvol de fulles daurades es repartix per tot el mapa (no només pel seu abast): on cauen, brollen i fan mal a les que hi passen fins que s'acaba l'onada (com a molt 12)." },
   trampa:      { mode: "mtf", subj: "pin", rar: "rar", name: "Trampa de càmera", dmg: 15, rate: 1.1, range: 260, cost: 55, role: "mark", mark: 0.3,
                  desc: "Una càmera de fototrampeig lligada a un tronc. El flaix fa una foto a la distracció més forta i la marca: totes les criatures li fan un 30 % més de mal." },
   anemometre:  { mode: "mtf", subj: "pin", rar: "epic", name: "Anemòmetre de terrat", dmg: 22, rate: 1, range: 270, cost: 80, role: "pcs", pcs: 3, knock: 14,
@@ -604,20 +604,20 @@ const TD_DEFENDERS = {
                  special: { every: 4, type: "picat", len: 220, mult: 3 },
                  desc: "Un falcó pelegrí en picat, l'animal més ràpid. Llança les plomes. Cada 4 tirs, es llança en picat i travessa en línia tot un tram del camí (220): pega a totes les que hi ha (×3)." },
   ratpenat:    { mode: "mtf", subj: "fau", rar: "mitic", name: "Rat penat del pont", dmg: 30, rate: 0.9, range: 300, cost: 150, role: "chain", projSpeed: 1.4,
-                 chain: { jumps: 5, falloff: 1.15, radius: 220 }, chainC: ["#3fe0d0", "#e8fffb", "#a8fff4"],
+                 chain: { jumps: 5, falloff: 1.15, radius: 220 }, chainC: ["#3fe0d0", "#e8fffb", "#a8fff4"], sonic: true,
                  special: { every: 6, type: "ecoloc", vuln: 0.4, dur: 4, mult: 1.5 },
-                 desc: "L'home-rat-penat tecnològic que viu davall del pont. Llança ecos: l'eco rebota d'una distracció a la més pròxima fins a 5 vegades, i cada rebot fa un 15 % més de mal. Cada 6 tirs, ecolocalització: les del seu abast queden localitzades 4 s (reben un 40 % més de mal de tothom)." },
+                 desc: "Un rat penat robot penjat cap per avall d'una biga del pont, amb dues orelles grans que són altaveus. Llança ones de so: l'eco rebota d'una distracció a la més pròxima fins a 5 vegades, i cada rebot fa un 15 % més de mal. Cada 6 tirs, ecolocalització: les del seu abast queden localitzades 4 s (reben un 40 % més de mal de tothom)." },
   puntverd:    { mode: "mtf", subj: "cns", rar: "comu", name: "Punt verd", dmg: 15, rate: 1.6, range: 230, cost: 30, role: "pcs", pcs: 3,
                  desc: "Un contenidor de reciclatge. Llança els envasos (llandes, botelles i brics) que algú hi ha tirat ben separats." },
   hotel:       { mode: "mtf", subj: "cns", rar: "epic", name: "Hotel d'insectes", dmg: 26, rate: 0.9, range: 260, cost: 80, role: "pcs", pcs: 3, splash: { radius: 60, k: 0.6 },
                  special: { every: 6, type: "picada", dps: 0.5, dur: 4 },
                  desc: "Una caseta de fusta amb compartiments per als insectes. Envia les abelles, que piquen en zona (les del voltant, un 60 %). Cada 6 tirs, eixamenada: totes les del seu abast queden picades i perden vida durant 4 s." },
   compactadora:{ mode: "mtf", subj: "cns", rar: "llegendari", name: "Compactadora de ferralla", dmg: 85, rate: 0.6, range: 290, cost: 120, role: "compacta",
-                 compacta: { k: 0.4, max: 20 },
-                 desc: "Una premsa de ferralla. Arreplega la ferralla de les distraccions que moren dins del seu abast, la premsa en un cub i el llança a la més forta: com més ferralla porta el cub, més mal (+40 % per peça, fins a 20)." },
-  horta:       { mode: "mtf", subj: "cns", rar: "mitic", name: "Horta urbana", dmg: 70, rate: 1, range: 280, cost: 150, role: "pcs", pcs: 3, splash: { radius: 55, k: 0.5 },
+                 compacta: { k: 0.4, max: 20 }, special: { every: 5, type: "blocs", len: 200, n: 5, mult: 1.5, stun: 0.6 },
+                 desc: "Una premsa de ferralla. Arreplega la ferralla de les distraccions que moren dins del seu abast, la premsa en un cub i el llança a la més forta: com més ferralla porta el cub, més mal (+40 % per peça, fins a 20). Cada 5 tirs, bales de ferralla cauen del cel al llarg d'un tram del camí (×1,5, més com més ferralla té, i atordixen un moment)." },
+  horta:       { mode: "mtf", subj: "cns", rar: "mitic", name: "Horta urbana", dmg: 150, rate: 0.45, range: 280, cost: 150, role: "pcs", pcs: 3, tomato: { radius: 40, k: 0.5, slow: 0.4, dur: 5, max: 5 },
                  horta: { mana: 25, dur: 20, demo: 10 },
-                 desc: "Un bancal elevat amb tomaqueres, enciams i la regadora. Llança tomates madures, que esclaten i esquitxen les del voltant (la meitat). A l'inici de cada onada cull: dona maná (25) i les criatures del voltant reben una millora de 20 s (més mal o més ritme, a torns)." },
+                 desc: "Un bancal elevat amb tomaqueres, enciams i la regadora. Llança tomates madures a poc a poc: esclaten, esquitxen les del voltant (la meitat) i es queden al terra 5 s, on les que hi passen van un 40 % més lentes. A l'inici de cada onada cull: dona maná (25) i les criatures del voltant reben una millora de 20 s (més mal o més ritme, a torns)." },
 };
 // Com s'aconseguixen les de Matrícula d'Honor: a l'onada 100 del món (world) es guanya la recepta o la pedra
 const TD_FORGE = {
@@ -1128,16 +1128,17 @@ Object.assign(TD_ARTIFACTS, {
                desc: lvl => `El pal de selfie de l'Influencer, ara amb heura enrotllada i una flor on anava el mòbil. +${Math.round(0.1 * tdArtMult(lvl) * 100)} % de dany.` },
   imant:      { name: "Imant de nevera", icon: "🧲", slot: "ma", boss: "golem", world: 404, stat: "waveMana", value: 0.12,
                desc: lvl => `Un imant de ferradura roig i plata, a la mà; tot el que és de ferro s'hi acosta (també el maná). +${Math.round(0.12 * tdArtMult(lvl) * 100)} % de maná per onada.` },
-  coronallandes: { name: "Corona de llandes", icon: "🥫", slot: "cap", boss: "golem", world: 504, stat: "waveMana", value: 0.12,
-               desc: lvl => `Una corona feta d'anelles de llauna enllaçades, amb un tap de suro al mig. +${Math.round(0.12 * tdArtMult(lvl) * 100)} % de maná per onada.` },
-  branquiesfosfo: { name: "Branquies fosforescents", icon: "✨", slot: "branquies", boss: "nitfosca", world: 405, stat: "range", value: 0.12,
-               desc: lvl => `Branquies que brillen a les fosques, com els adhesius d'estreles del sostre. +${Math.round(0.12 * tdArtMult(lvl) * 100)} % d'abast.` },
-  coronacuques: { name: "Corona de cuques de llum", icon: "🪲", slot: "cap", boss: "nitfosca", world: 505, stat: "range", value: 0.12,
-               desc: lvl => `Una diadema de jonc amb cuques de llum que s'hi posen i s'encenen per torns. +${Math.round(0.12 * tdArtMult(lvl) * 100)} % d'abast.` },
-  targeta:    { name: "Targeta d'accés del nucli", icon: "🪪", slot: "ma", boss: "nucli", world: 406, stat: "dmg", value: 0.12,
-               desc: lvl => `La targeta del Nucli de la Torre, amb el xip daurat: obri totes les portes de la Metròpoli. +${Math.round(0.12 * tdArtMult(lvl) * 100)} % de dany.` },
-  coronatorre: { name: "Corona de la Torre", icon: "🏙️", slot: "cap", boss: "nucli", world: 506, stat: "dmg", value: 0.12,
-               desc: lvl => `Una corona amb la silueta dels gratacels de la Metròpoli, amb les finestretes enceses. +${Math.round(0.12 * tdArtMult(lvl) * 100)} % de dany.` },
+  // (14/12) 2 de pell, 2 de branquies i 2 de mà per a l'ajolot; 2 de cap, 2 de mà i 2 de pell per a la granota
+  pellfosfo:  { name: "Pell fosforescent", icon: "✨", slot: "pell", boss: "nitfosca", world: 405, stat: "range", value: 0.12, skin: "fosfo",
+               desc: lvl => `Una pell blau de nit plena de puntets i estreles que brillen a les fosques, com els adhesius del sostre. Canvia també el barret. +${Math.round(0.12 * tdArtMult(lvl) * 100)} % d'abast.` },
+  pellcircuit: { name: "Pell de circuit", icon: "🔌", slot: "pell", boss: "nucli", world: 406, stat: "dmg", value: 0.12, skin: "router",
+               desc: lvl => `La pell del Nucli de la Torre: gris metall amb pistes de circuit, branquies de leds verds i el barret-router amb l'antena. +${Math.round(0.12 * tdArtMult(lvl) * 100)} % de dany.` },
+  bastoferralla: { name: "Bastó de ferralla reciclada", icon: "🔧", slot: "ma", boss: "golem", world: 504, stat: "waveMana", value: 0.12,
+               desc: lvl => `Un tub vell amb cargols, una clau anglesa lligada i un engranatge dalt, on ha crescut una flor. +${Math.round(0.12 * tdArtMult(lvl) * 100)} % de maná per onada.` },
+  cuquesllum: { name: "Pell de cuques de llum", icon: "🪲", slot: "pell", boss: "nitfosca", world: 505, stat: "range", value: 0.12,
+               desc: lvl => `Una pell verd de nit amb punts que s'encenen; la capa porta cuques de llum, i la diadema i el llibre també. +${Math.round(0.12 * tdArtMult(lvl) * 100)} % d'abast.` },
+  molsaurb:   { name: "Pell de molsa urbana", icon: "🧱", slot: "pell", boss: "nucli", world: 506, stat: "dmg", value: 0.12,
+               desc: lvl => `La pell de la ciutat que es menja la selva: gris d'asfalt amb molsa a les esquerdes i heura per la capa; la diadema, de rajoles i heura. +${Math.round(0.12 * tdArtMult(lvl) * 100)} % de dany.` },
   coronacables: { name: "Corona de cables reciclats", icon: "🔌", slot: "cap", boss: "televisor", world: 501, stat: "range", value: 0.12,
                desc: lvl => `Una corona feta de cables de colors trenats, amb clavilles i una bombeta menuda al davant. +${Math.round(0.12 * tdArtMult(lvl) * 100)} % d'abast.` },
 });
@@ -1472,12 +1473,12 @@ TD_WORLDS.push({ ...TD_WORLDS.find(w => w.id === 401), id: 501, mode: "mtf", nam
 // ---- Metròpoli, món 2: els Semàfors (402 Informàtica, 502 Forestal; 14/12). lights: [d, cada, roig] (11-metro-mons.js)
 TD_WORLDS.push(
   { id: 402, mode: "mti", name: "Els Semàfors del Centre", layout: "Semàfors", needs: 401, hp: 1.05, mana: 140, metro: true,
-    // entra pel mig, puja, travessa per dalt, baixa fins a baix, torna a pujar i acaba al cristall de la dreta
-    path: [[-60, 450], [300, 450], [300, 150], [760, 150], [760, 750], [1180, 750], [1180, 300], [1400, 300]],
-    lights: [[600, 7, 2.6], [1640, 8, 3], [2500, 7, 2.6]],
-    slots: [[150, 300], [150, 600], [530, 300], [530, 520], [420, 640], [960, 450], [960, 600], [960, 880], [960, 130], [1300, 520], [1360, 140]],
-    crystal: [1400, 295], student: [110, 830],
-    ext: { pre: [[-360, 750], [-160, 750], [-160, 450]], slots: [[-290, 600], [-290, 350], [-40, 600], [-40, 300]], view: [-400, -100, 2020, 1136] },
+    // (14/12) més gran (vista de 2200) i amb dues entrades; els buits, lluny de tots els camins
+    view: [-300, -150, 2200, 1238],
+    paths: [[[-360, 250], [400, 250], [400, 650], [1000, 650], [1000, 350], [1500, 350], [1500, 820], [1820, 820]], [[1250, -210], [1250, 120], [700, 120], [700, 350], [1000, 350], [1500, 350], [1500, 820], [1820, 820]]],
+    lights: [[400, 450, 7, 2.6], [1000, 500, 8, 3], [1250, 20, 7, 2.6], [1500, 600, 8, 3]], // (14/12) [x, y, cada, roig]: punts dels camins
+    slots: [[1650, 630], [1350, 550], [1290, 230], [870, 470], [1190, 470], [590, 470], [1630, 450], [1610, 950], [1370, 730], [1470, 230], [570, 290], [1070, -30], [270, 450], [1430, 930], [850, 770]],
+    crystal: [1820, 815], student: [-170, 960],
     waves: [
       [["notificacio", 10, 0.8]],
       [["patinet", 6, 0.9], ["notificacio", 6, 0.8]],
@@ -1496,12 +1497,12 @@ TD_WORLDS.push({ ...TD_WORLDS.find(w => w.id === 402), id: 502, mode: "mtf", nam
 // ---- Metròpoli, món 3: els Hologrames (403 Informàtica, 503 Forestal; 14/12). holos: [d, cada] (11-metro-mons.js)
 TD_WORLDS.push(
   { id: 403, mode: "mti", name: "L'Avinguda dels Hologrames", layout: "Hologrames", needs: 402, hp: 0.9, mana: 200, metro: true,
-    // tres voltes de dalt a baix: entra per l'esquerra, baixa, puja, baixa i acaba al cristall de baix a la dreta
-    path: [[-60, 200], [420, 200], [420, 620], [820, 620], [820, 180], [1220, 180], [1220, 700], [1480, 700]],
-    holos: [[300, 9], [1100, 10], [1950, 9], [2400, 11]],
-    slots: [[80, 420], [210, 60], [620, 180], [620, 420], [620, 820], [1020, 400], [1020, 60], [1020, 850], [1380, 450], [1400, 880], [260, 620]],
-    crystal: [1480, 695], student: [110, 830],
-    ext: { pre: [[-360, 700], [-160, 700], [-160, 200]], slots: [[-290, 560], [-290, 320], [-40, 480], [-40, 330]], view: [-400, -100, 2020, 1136] },
+    // (14/12) més gran (vista de 2200) i amb dues entrades; els buits, lluny de tots els camins
+    view: [-300, -150, 2200, 1238],
+    paths: [[[-360, 120], [450, 120], [450, 520], [80, 520], [80, 900], [880, 900], [880, 470], [1320, 470], [1320, 830], [1820, 830]], [[1960, -210], [1600, 150], [1120, 150], [880, 470], [1320, 470], [1320, 830], [1820, 830]]],
+    holos: [[250, 120, 9], [300, 520, 10], [500, 900, 9], [1350, 150, 10], [1320, 650, 11]], // (14/12) [x, y, cada]: punts dels camins
+    slots: [[1090, 590], [1130, 350], [1510, 670], [1310, 310], [250, 710], [290, 330], [1530, 950], [1190, 750], [1350, 950], [870, 290], [750, 670], [1690, 710], [1450, 490], [1710, 950], [750, 470]],
+    crystal: [1820, 825], student: [-170, 700],
     waves: [
       [["notificacio", 10, 0.8]],
       [["popup", 6, 1], ["notificacio", 6, 0.8]],
@@ -1520,12 +1521,12 @@ TD_WORLDS.push({ ...TD_WORLDS.find(w => w.id === 403), id: 503, mode: "mtf", nam
 // ---- Metròpoli, món 4: la Ferralla que es reconstruïx (404 Informàtica, 504 Forestal; 14/12). scrap (11-metro-mons.js)
 TD_WORLDS.push(
   { id: 404, mode: "mti", name: "El Desballestament", layout: "Ferralla", needs: 403, hp: 1.1, mana: 200, metro: true,
-    // puja, fa una M per dalt i baixa fins al cristall de la dreta
-    path: [[-60, 700], [360, 700], [360, 160], [760, 160], [760, 520], [1060, 520], [1060, 160], [1420, 160], [1420, 560], [1490, 560]],
+    // (14/12) més gran (vista de 2200) i amb dues entrades; els buits, lluny de tots els camins
+    view: [-300, -150, 2200, 1238],
+    paths: [[[-360, 90], [600, 90], [600, 450], [1100, 450], [1100, 140], [1560, 140], [1560, 700], [1820, 700]], [[-360, 960], [300, 960], [700, 750], [1100, 750], [1100, 450], [1100, 140], [1560, 140], [1560, 700], [1820, 700]]],
     scrap: { dur: 4, k: 0.35 },
-    slots: [[200, 560], [200, 300], [560, 330], [560, 640], [900, 330], [900, 700], [900, 70], [1240, 330], [1240, 700], [1560, 360], [200, 850]],
-    crystal: [1490, 555], student: [1540, 860],
-    ext: { pre: [[-360, 160], [-160, 160], [-160, 700]], slots: [[-290, 320], [-290, 560], [-40, 400], [-40, 560]], view: [-400, -100, 2020, 1136] },
+    slots: [[1330, 270], [1690, 490], [950, 570], [970, 290], [1690, 310], [1430, 550], [1410, 10], [1230, 10], [1230, 430], [770, 570], [1630, 830], [790, 290], [470, 290], [1690, 130], [1450, 750]],
+    crystal: [1820, 695], student: [1650, 1000],
     waves: [
       [["notificacio", 10, 0.8]],
       [["robotferralla", 5, 1], ["notificacio", 6, 0.8]],
@@ -1544,12 +1545,12 @@ TD_WORLDS.push({ ...TD_WORLDS.find(w => w.id === 404), id: 504, mode: "mtf", nam
 // ---- Metròpoli, món 5: els Apagons (405 Informàtica, 505 Forestal; 14/12). blackout (11-metro-mons.js)
 TD_WORLDS.push(
   { id: 405, mode: "mti", name: "El Barri dels Apagons", layout: "Apagons", needs: 404, hp: 1.4, mana: 220, metro: true,
-    // tres carrers llargs en zig-zag, de dalt a baix
-    path: [[-60, 160], [1240, 160], [1240, 460], [300, 460], [300, 760], [1500, 760]],
-    blackout: { every: 3, start: 5, dur: 7, repeat: 22, gens: [[680, 310, 200], [680, 610, 200], [1250, 610, 190]] },
-    slots: [[200, 310], [520, 310], [840, 310], [1100, 310], [1400, 310], [520, 610], [840, 610], [1100, 610], [150, 610], [700, 880], [1100, 880]],
-    crystal: [1500, 755], student: [110, 860],
-    ext: { pre: [[-360, 760], [-160, 760], [-160, 160]], slots: [[-290, 600], [-290, 320], [-40, 460], [-40, 300]], view: [-400, -100, 2020, 1136] },
+    // (14/12) més gran (vista de 2200) i amb dues entrades; els buits, lluny de tots els camins
+    view: [-300, -150, 2200, 1238],
+    paths: [[[-360, 190], [1400, 190], [1400, 520], [200, 520], [200, 860], [1820, 860]], [[1760, -210], [1760, 330], [1400, 520], [200, 520], [200, 860], [1820, 860]]],
+    blackout: { every: 3, start: 5, dur: 7, repeat: 22, gens: [[340, 360, 240], [1040, 360, 240], [700, 690, 240], [1430, 690, 240]] },
+    slots: [[390, 690], [1230, 710], [1050, 710], [870, 710], [690, 710], [1210, 370], [1410, 710], [410, 390], [1030, 390], [850, 390], [670, 390], [230, 390], [1530, 310], [1590, 670], [70, 710]],
+    crystal: [1820, 855], student: [-170, 1000],
     waves: [
       [["notificacio", 10, 0.8]],
       [["lladre", 5, 1], ["notificacio", 6, 0.8]],
@@ -1570,18 +1571,19 @@ TD_WORLDS.push({ ...TD_WORLDS.find(w => w.id === 405), id: 505, mode: "mtf", nam
 // d'una quadrícula (y 150/450/760, x 400/800/1200) i els buits són dins de les illes, de manera que valen per a tots.
 TD_WORLDS.push(
   { id: 406, mode: "mti", name: "La Torre Central", layout: "Torre", needs: 405, hp: 1.2, mana: 260, metro: true, floors: true,
-    path: [[-60, 150], [1200, 150], [1200, 450], [400, 450], [400, 760], [1490, 760]],
+    // (14/12) més gran (vista de 2200) i amb dues entrades; els buits, lluny de tots els camins
+    view: [-300, -150, 2200, 1238],
+    paths: [[[-360, 100], [1300, 100], [1300, 450], [300, 450], [300, 800], [1820, 800]], [[-360, 450], [300, 450], [300, 800], [1820, 800]]],
     layouts: [
-      [[-60, 150], [1200, 150], [1200, 450], [400, 450], [400, 760], [1490, 760]],
-      [[-60, 150], [400, 150], [400, 450], [800, 450], [800, 150], [1200, 150], [1200, 760], [1490, 760]],
-      [[-60, 150], [400, 150], [400, 760], [800, 760], [800, 450], [1200, 450], [1200, 760], [1490, 760]],
-      [[-60, 150], [800, 150], [800, 450], [400, 450], [400, 760], [1490, 760]],
+      [[[-360, 100], [1300, 100], [1300, 450], [300, 450], [300, 800], [1820, 800]], [[-360, 450], [300, 450], [300, 800], [1820, 800]]],
+      [[[-360, 100], [300, 100], [300, 450], [800, 450], [800, 100], [1300, 100], [1300, 800], [1820, 800]], [[300, 1150], [300, 800], [800, 800], [800, 450], [800, 100], [1300, 100], [1300, 800], [1820, 800]]],
+      [[[-360, 100], [300, 100], [300, 800], [800, 800], [800, 450], [1300, 450], [1300, 800], [1820, 800]], [[800, 1150], [800, 800], [800, 450], [1300, 450], [1300, 800], [1820, 800]]],
+      [[[-360, 100], [1300, 100], [1300, 450], [800, 450], [800, 800], [1820, 800]], [[300, 1150], [300, 450], [800, 450], [800, 800], [1820, 800]]],
     ],
-    lights: [[700, 8, 2.6], [1900, 8, 2.6]], holos: [[1200, 11], [2300, 11]], scrap: { dur: 4.5, k: 0.3 },
-    blackout: { every: 4, start: 6, dur: 6, repeat: 26, gens: [[620, 390, 240], [1020, 390, 240], [1380, 700, 200]] },
-    slots: [[200, 300], [600, 300], [1000, 300], [1400, 300], [200, 605], [600, 605], [1000, 605], [1400, 605], [600, 880], [1000, 880]],
-    crystal: [1490, 755], student: [110, 880],
-    ext: { pre: [[-360, 700], [-160, 700], [-160, 150]], slots: [[-290, 560], [-290, 320], [-40, 320], [-40, 600]], view: [-400, -100, 2020, 1136] },
+    lights: [[1300, 275, 8, 2.6], [800, 275, 8, 2.6], [300, 625, 8, 2.6], [1050, 800, 8, 2.6]], holos: [[550, 100, 11], [1050, 450, 11], [550, 800, 11]], scrap: { dur: 4.5, k: 0.3 },
+    blackout: { every: 4, start: 6, dur: 6, repeat: 26, gens: [[550, 625, 210], [1050, 275, 210], [1440, 450, 230]] },
+    slots: [[50, 275], [50, 625], [50, 975], [460, 275], [640, 275], [460, 625], [640, 625], [460, 975], [640, 975], [960, 275], [1140, 275], [960, 625], [1140, 625], [960, 975], [1140, 975], [1560, 275], [1560, 625]],
+    crystal: [1820, 795], student: [-170, 1000],
     waves: [
       [["notificacio", 10, 0.8], ["guardia", 1, 1]],
       [["guardia", 3, 1.6], ["patinet", 6, 0.8]],
@@ -1740,11 +1742,18 @@ TD_WORLDS.push(
 TD_WORLDS.push({ ...TD_WORLDS.find(w => w.id === 206), id: 306, mode: "abf", name: "El Remolí de la Marea Negra", needs: 305,
   waves: TD_WORLDS.find(w => w.id === 206).waves.map(w => w.map(([t, n, g]) => t === "bucle" ? ["ancora", Math.ceil(n * 0.6), g * 1.4] : t === "senyal" ? ["cuc", Math.ceil(n / 2), g * 1.6] : t === "glitch" ? ["escoria", Math.ceil(n / 2), g * 1.6] : t === "ermita" ? ["quitra", Math.ceil(n / 2), g * 1.6] : [{ vortex: "xarxa", silenci: "reina" }[t] || t, n, g])) });
 
+// (14/12) l'usuari: «la dificultat dels enemics és massa baixa, es passen tots els nivells molt fàcil» (a l'Abisme i a la
+// Metròpoli). La vida de les distraccions (també dels caps) va pujant fins a ×hpRamp a l'onada 30 i des d'ahí es queda
+// (les primeres onades, igual que abans: amb tot multiplicat des de l'onada 1, el bot no passava de la 9). Per a tornar-ho
+// a ajustar, només cal canviar-ho ací. Es fa a tdbSpawn (04-criatures.js).
+const TD_ACT2_HP = { abyss: 2.2, metro: 1.6 }, TD_ACT2_RAMP = 30;
+for (const w of TD_WORLDS) if (w.abyss || w.metro) w.hpRamp = TD_ACT2_HP[w.abyss ? "abyss" : "metro"];
+
 // Un món s'obri quan s'ha superat el d'abans (needs)
 // Un món s'obri quan el d'abans arriba a l'onada 50 (o, de les partides d'abans de les 100 onades, si ja l'havies superat)
 const tdWorldShut = w => !!w.needs && !(typeof td !== "undefined" && (td.worlds?.[w.needs]?.clears > 0 || td.worlds?.[w.needs]?.best >= TD_IDLE.openAt));
 // Vida que lleven al cristall les que hi arriben, segons el món (el 2 com abans el 6, ×2,25; i el 6, cinc vegades això).
 // A més, les distraccions normals (no els caps ni els gegants) en lleven més com més avançada l'onada: +1 cada 50 (×3 a la 100)
 const TD_LIVES_WORLD = [1, 2.25, 4.5, 6.75, 9, 11.25], TD_LIVES_WAVE = 50;
-const tdLivesMult = w => TD_LIVES_WORLD[Math.min(TD_LIVES_WORLD.length, tdWorldNum(w)) - 1] || 1;
+const tdLivesMult = w => (TD_LIVES_WORLD[Math.min(TD_LIVES_WORLD.length, tdWorldNum(w)) - 1] || 1) * ((w.base || w).livesK || 1); // (14/12) livesK: els mons de la Metròpoli amb dues entrades, la meitat
 const tdWorldNum = w => TD_WORLDS.filter(o => o.mode === w.mode).findIndex(o => o.id === (w.base || w).id) + 1; // per id: el món 6 canvia d'objecte en canviar el camí

@@ -993,6 +993,56 @@ animacions de cadascuna i una brillantor pròpia (`td/10-parc.css`).
   cobrix trams del camí (120, +60 per onada, fins a 360) i, cada 5 tirs, les arrels hi esclaten davall (`trenca`, ×3,
   parades 0,8 s). DPS sol (W=301): 137.
 
+## Revisió de l'usuari de la Metròpoli (14/12, tarda)
+
+- **Notes**: el 8 o més d'un examen final dona la mítica del camp **del planeta on s'està** (`tdExamMythic`, state.js;
+  abans, sempre la de la Terra). El registre d'estudi deixa **corregir o esborrar** cada nota (botó a cada nota, formulari
+  davall; `tdEditExam`): els pergamins de la diferència es sumen o es resten (sense baixar de 0) i, si passa a ser un 8
+  d'un final, dona la mítica. Les notes s'identifiquen per la posició (n'hi ha d'importades amb la mateixa hora).
+- **Demostracions del grimori**: ja no són `loading="lazy"` (al mòbil algunes no arrancaven); `tddemo.html` avisa amb
+  `postMessage` quan ha arrancat i, si en 5 s no ho ha fet, es torna a carregar (dues vegades com a molt,
+  `tdArenaWatch`); mentrestant diu «Carregant la demostració…». Cada demostració té el fons del planeta de la criatura
+  (`abyss`/`metro` al món de la demostració). Escenes noves al parc amb les distraccions que calen (moltes per a
+  l'Estació d'aire i el Cérvol, en filera per al Falcó, molta vida per al Sismògraf…) i, a les que afeblixen (la
+  Trampa, l'Estació), l'aliada que en trau profit va després (el camí va de dreta a esquerra).
+- **Dificultat** (l'Abisme i la Metròpoli): la vida de les distraccions puja fins a ×2,2 (l'Abisme) i ×1,6 (la
+  Metròpoli) a l'onada 30 (`hpRamp`, `TD_ACT2_HP`, `TD_ACT2_RAMP`, a data.js; es fa a `tdbSpawn`). Multiplicar-ho tot
+  des de l'onada 1 feia un mur a les primeres onades (al bot, de la 99 a la 9).
+- **Peces**: ara 2 i 2 i 2. Ajolot: Antena de conill i Branquies de LED (branquies), Timbre de bici i Imant de nevera
+  (mà), **Pell fosforescent** (`pellfosfo`, 405; barret amb estreles fluorescents) i **Pell de circuit** (`pellcircuit`,
+  406; la pell de router reservada, amb el barret-router). Granota: Corona de cables i Casc de bici amb flors (cap), Pal
+  de selfie florit i **Bastó de ferralla reciclada** (`bastoferralla`, 504) (mà), **Pell de cuques de llum**
+  (`cuquesllum`, 505) i **Pell de molsa urbana** (`molsaurb`, 506): cadascuna canvia colors, capa, diadema, punta i
+  emblema del llibre. Fora les branquies fosforescents, la targeta d'accés i les corones de llandes, de cuques i de la
+  Torre (encara no les tenia ningú).
+- **Mons 2-6, més grans i amb dues entrades** (`view: [-300, -150, 2200, 1238]`, `paths`, sense `ext`), alguns trams en
+  diagonal; 15-17 buits triats lluny de tots els camins (`tools` no: un script de proves). Els semàfors i els anuncis ara
+  són **punts del mapa** (`lights: [x, y, cada, roig]`, `holos: [x, y, cada]`) i valen per a tots els camins que hi
+  passen (`tdbMetroPts`), també a cada planta de la Torre. Es veuen **des que s'obri el mapa**, i els generadors i
+  l'apagada també (`tdbMetroDraw`, des de `tdbBuildView`). La vida base de cada món és la d'abans (més la pujada fins a
+  l'onada 30). Es va provar que cada fuga llevara la meitat de vides (`livesK`, a `tdLivesMult`), però s'ha deixat sense
+  posar: ho feia tot més fàcil. El vol del Dron i del Satèl·lit ja no fallen en mons amb diversos camins (`tdbRoam`).
+- **Parc**: l'Arrel només fa arrels damunt del camí (`tdbRootsHtml`); l'Heura és una tija amb fulles d'heura que creix
+  (les fulles noves ixen una darrere l'altra; a la demostració creix sola cada 6 s, `tdbIvyHtml`); l'Ailant orbita pel
+  mapa com el Satèl·lit (`roam`) i la descripció ja no diu Yggdrasil; l'Anemòmetre gira al voltant del pal (`scaleY` +
+  `rotate`); el Sismògraf obri esquerdes al mapa que es tornen a tancar (`tdbCracks`); el Falcó, dibuix nou (a la
+  cornisa) i el picat el fa ell (s'inclina i ix disparat, travessa el tram i torna); el Rat penat, dibuix nou (penjat cap
+  per avall d'una biga, orelles-altaveu) i els rebots són ones de so (`sonic`, `tdbSonicDraw`); la Compactadora arreplega
+  les distraccions de veritat (arrugades, volen a la tremuja), premsa amb el pistó i, cada 5 tirs, bales de ferralla
+  cauen del cel (`blocs`); l'Horta dispara a poc a poc (0,45) i la tomata es queda al terra 5 s i alenteix (`tomato`).
+  Més animació a l'Estació (fum segons l'índex), l'Horta (regadora, collita) i l'Ailant.
+- **Matrícules**: Ciutat intel·ligent, nova (`role: "ciutat"`): una ciutat en miniatura; llança paquets de dades, posa
+  semàfors intel·ligents als creuaments del seu abast que es posen en roig quan hi ha embús (3 o més, 1,3 s) i, cada 6
+  tirs, la xarxa de dades (×1,2 i +20 % per distracció enllaçada, fins a ×3). Selva urbana, dibuix nou fet d'una peça
+  (llosa partida, arrels, paret de rajoles amb heura i un arbret).
+- `tdbLater` (10-parc.js): coses que passen d'ací a uns segons **de joc** (el picat, les bales): abans eren de rellotge i
+  ni el ×2 ni el bot les respectaven.
+- Bot (DPS sol): Falcó 68, Compactadora 73, Horta 67, Ciutat intel·ligent 212, Selva urbana 137.
+- Progrés (`td-progres.py`, que ara posa cada criatura al buit lliure que més camí cobreix, no en l'ordre dels buits: als
+  mapes nous l'ordre feia que dues tirades iguals donaren 9 i 19): etapes 3 i 5. Informàtica: món 2, 9 i 27; món 4, 7 i
+  32; món 6, 6 i 40. Forestal: món 2, 47 i 49; món 6, 6 i 29. Tot molt més difícil que abans (el món 2 d'Informàtica
+  era 39 i 67). La caiguda de l'etapa mitjana és el primer gegant (onada 10).
+
 ## Decisions preses sense preguntar (14/12, la tasca «Metròpoli: fer tot el pendent»)
 
 L'usuari va demanar fer tota la llista de `docs/pendent-metropoli.md` sense preguntar res i revisar-ho després. El que es

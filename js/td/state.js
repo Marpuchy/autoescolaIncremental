@@ -588,13 +588,40 @@ function tdRegisterExam(subj, nota, final, cls = "") {
   tdRecordDay();
   let mythic = null;
   if (final && nota >= TD_MYTHIC_GRADE) {
-    const id = Object.keys(TD_DEFENDERS).find(k => TD_DEFENDERS[k].subj === subj && TD_DEFENDERS[k].rar === "mitic");
+    const id = tdExamMythic(subj);
     if (id) mythic = tdGrant(id);
     td.boost[subj] = true; // i el camp queda potenciat per sempre
   }
   tdLog(subj, `${final ? "🎓 Examen final" : "📄 Examen parcial"}: ${String(nota).replace(".", ",")}${cls ? ` · ${cls}` : ""}`, rolls, !!mythic);
   tdSave();
   return { rolls, mythic };
+}
+// (14/12) la mítica que dona el 8 del final és la del planeta on s'està (la sala d'ara), no sempre la de la Terra
+function tdExamMythic(subj) {
+  const all = Object.keys(TD_DEFENDERS).filter(k => TD_DEFENDERS[k].subj === subj && TD_DEFENDERS[k].rar === "mitic");
+  const room = typeof tdRoom !== "undefined" ? tdRoom : null;
+  return all.find(k => tdModeOf(k) === room) || all.find(k => tdModeOf(k) === TD_SUBJECTS[subj].mode) || all[0] || null;
+}
+// (14/12) corregir o esborrar una nota del registre (per si algú s'equivoca en apuntar-la): els pergamins de la diferència
+// es sumen o es resten (sense baixar de 0); si passa a ser un 8 o més d'un final, dona la mítica com si s'haguera apuntat així
+function tdEditExam(i, nota, final, cls = "") { // i: la posició a td.record.exams (n'hi ha d'importades amb la mateixa hora)
+  const e = td.record.exams[i];
+  if (!e) return null;
+  if (nota == null) { // esborrar
+    td.pergamins[e.f] = Math.max(0, (td.pergamins[e.f] || 0) - tdExamRolls(e.nota));
+    td.record.exams = td.record.exams.filter(x => x !== e);
+    tdLog(e.f, `🗑️ Nota esborrada: ${String(e.nota).replace(".", ",")}`, 0); tdSave(); return { deleted: true };
+  }
+  nota = Math.round(Number(nota) * 10) / 10;
+  if (!(nota >= 0 && nota <= 10)) return null;
+  const was = e.final && e.nota >= TD_MYTHIC_GRADE, delta = tdExamRolls(nota) - tdExamRolls(e.nota);
+  td.pergamins[e.f] = Math.max(0, (td.pergamins[e.f] || 0) + delta);
+  const old = e.nota; Object.assign(e, { nota, final: !!final, cls: TD_SUBJECTS[e.f].classes.includes(cls) ? cls : "" });
+  let mythic = null;
+  if (e.final && nota >= TD_MYTHIC_GRADE && !was) { const id = tdExamMythic(e.f); if (id) mythic = tdGrant(id); td.boost[e.f] = true; }
+  tdLog(e.f, `✏️ Nota corregida: ${String(old).replace(".", ",")} → ${String(nota).replace(".", ",")}`, Math.max(0, delta), !!mythic);
+  tdSave();
+  return { delta, mythic };
 }
 function tdLog(subj, what, rolls, mythic = false) {
   td.log.unshift({ t: Date.now(), subj, what, rolls, mythic });

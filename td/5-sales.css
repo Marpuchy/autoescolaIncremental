@@ -550,3 +550,12 @@ body.tdb-away .tdb-slide, body.tdb-away .tdb-wind, body.tdb-away .tdb-grass { an
 /* amb el 7é buit de l'equip (i els préstecs), totes les cartes en una fila: es fan un poc més estretes */
 .tdb-pick-cards { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
 
+/* (14/12) les notes del registre es poden corregir: cada nota és un botó i s'obri el formulari davall */
+button.td-rec-grade { border: 0; color: inherit; font: inherit; font-weight: 800; cursor: pointer; }
+button.td-rec-grade:hover, button.td-rec-grade.editing { outline: 2px solid #7fd1ff; }
+.td-rec-edit { margin-top: 10px; padding: 10px; border-radius: 10px; background: #18223a; display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; }
+.td-rec-edit strong { flex-basis: 100%; }
+.td-rec-edit input[type="number"] { width: 5em; }
+.td-rec-edit select { max-width: 100%; }
+.td-rec-edit-btns { display: flex; gap: 6px; flex-wrap: wrap; }
+.td-rec-edit small { flex-basis: 100%; }

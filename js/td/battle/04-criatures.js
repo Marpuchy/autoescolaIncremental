@@ -119,7 +119,8 @@ function tdbSpawn(type, dist = 0, small = false, P = null, kind = "") {
   if (kind === "big") { const G = TD_IDLE.bigBoss; def = { ...def, size: def.size * G.size, hp: def.hp * G.hp }; }
   // camí: el que se li diu (les que naixen d'una altra van pel mateix) o, si n'hi ha diversos, un per torns
   P ||= tdb.paths[(tdb.pathTurn = ((tdb.pathTurn ?? -1) + 1) % tdb.paths.length)];
-  const hp = def.hp * TD_DIFFICULTY.hp * (tdb.world.hp || 1) * (tdb.idle ? tdIdleHp(tdb.wave, def.boss) : 1 + TD_WAVE_HP * (def.boss ? 0.5 : 1) * (tdb.wave - 1)); // els caps ja són durs: pugen la meitat per onada
+  const ramp = (tdb.world.base || tdb.world).hpRamp && tdb.idle ? 1 + ((tdb.world.base || tdb.world).hpRamp - 1) * Math.min(1, (tdb.wave - 1) / TD_ACT2_RAMP) : 1; // (l'acte 2, cada vegada més dur)
+  const hp = ramp * def.hp * TD_DIFFICULTY.hp * (tdb.world.hp || 1) * (tdb.idle ? tdIdleHp(tdb.wave, def.boss) : 1 + TD_WAVE_HP * (def.boss ? 0.5 : 1) * (tdb.wave - 1)); // els caps ja són durs: pugen la meitat per onada
   const e = { uid: ++tdb.uid, type, def, P, hp, maxHp: hp, dist, slowT: 0, slowMult: 1, stunT: 0, vuln: 0, vulnT: 0,
     dotT: 0, dot: 0, abilityT: 0, convertT: 0, size: def.size, shield: def.shield ? def.shield.hits : 0, kind };
   e.el = el("g", { class: `tdb-enemy${def.boss || def.giant ? " boss" : ""}${def.giant ? " giant" : ""}` }, $("tdb-enemies"));

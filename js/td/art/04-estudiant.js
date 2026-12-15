@@ -16,10 +16,14 @@ const TD_STUDENT_HAT = `<g class="hat"><path d="M30 46 L66 2 Q70 -2 74 2 L110 46
 // Al bosc, la granoteta és druida: caputxa de molsa i capa de fulles darrere, corona de branquetes amb fulles i una
 // floreta (en lloc del barret de mag) i el llibre d'herbes (pell verda amb una fulla) en lloc del grimori.
 // La capa de darrere també canvia amb la pell: color i el que hi ha cosit (fulles, bolets, molsa i falgueres, petxines)
-const TD_DRUID_CAPE = { base: ["#2f4a26", "#1c2e16"], setes: ["#5a2218", "#2a0e08"], molsa: ["#34501e", "#1c2e10"], nacre: ["#5e5688", "#30284e"], tortuga: ["#7a5a2a", "#3a2810"], pellsofre: ["#8a7a14", "#3a3008"] };
+const TD_DRUID_CAPE = { base: ["#2f4a26", "#1c2e16"], setes: ["#5a2218", "#2a0e08"], molsa: ["#34501e", "#1c2e10"], nacre: ["#5e5688", "#30284e"], tortuga: ["#7a5a2a", "#3a2810"], pellsofre: ["#8a7a14", "#3a3008"], cuquesllum: ["#1c2a4a", "#0c1428"], molsaurb: ["#4a4e52", "#26282c"] };
 function tdDruidBack(skin = "base") {
   const [c, k] = TD_DRUID_CAPE[skin] || TD_DRUID_CAPE.base, spots = [[18, 132, -30], [26, 112, -20], [114, 112, 20], [122, 132, 30], [14, 100, -40], [126, 100, 40]];
-  const deco = ([x, y, r], i) => skin === "pellsofre" // cristalls de sofre a la capa
+  const deco = ([x, y, r], i) => skin === "cuquesllum" // cuques de llum a la capa (l'abdomen s'encén)
+    ? `<g transform="rotate(${r} ${x} ${y})"><ellipse cx="${x}" cy="${y - 2}" rx="3" ry="4" fill="#3a2a10"/><circle class="cq c${i % 3}" cx="${x}" cy="${y + 3}" r="3.6" fill="#e8ff6a"/><circle cx="${x}" cy="${y + 3}" r="8" fill="#e8ff6a" opacity="0.18"/></g>`
+    : skin === "molsaurb" // rajoles amb heura enfilada
+    ? `<g transform="rotate(${r} ${x} ${y})"><rect x="${x - 9}" y="${y - 5}" width="18" height="10" rx="1" fill="#8a5a3a" stroke="#3a2418" stroke-width="1"/><path d="M${x - 9} ${y} H${x + 9} M${x} ${y - 5} V${y}" stroke="#3a2418" stroke-width="0.8"/><path d="M${x - 8} ${y + 6} L${x - 4} ${y + 1} L${x - 1} ${y + 5} L${x + 3} ${y} L${x + 6} ${y + 4}" stroke="#5aa83a" stroke-width="2" fill="none"/></g>`
+    : skin === "pellsofre" // cristalls de sofre a la capa
     ? `<path transform="rotate(${r} ${x} ${y})" d="M${x - 5} ${y + 6} L${x - 4} ${y - 4} L${x} ${y - 10} L${x + 4} ${y - 4} L${x + 5} ${y + 6} Z" fill="#f2d23a" stroke="#8a7010" stroke-width="1.1"/><path d="M${x} ${y - 9} V${y + 5}" stroke="#fff6b0" stroke-width="0.8" opacity="0.7" transform="rotate(${r} ${x} ${y})"/>`
     : skin === "tortuga" // escuts de closca de tortuga (hexàgons ambre)
     ? `<path transform="rotate(${r} ${x} ${y})" d="M${x - 10} ${y} L${x - 5} ${y - 9} H${x + 5} L${x + 10} ${y} L${x + 5} ${y + 9} H${x - 5} Z" fill="#a8803a" stroke="#4a3418" stroke-width="1.4"/>`
@@ -30,13 +34,17 @@ function tdDruidBack(skin = "base") {
     : skin === "nacre"
     ? `<g transform="translate(${x} ${y}) rotate(${r})"><path d="M0 5 L-8 -6 Q0 -12 8 -6 Z" fill="#e6e0f2" stroke="#9a90b8" stroke-width="0.9"/>${[-5, -2.5, 0, 2.5, 5].map(dx => `<path d="M0 5 L${dx * 1.4} -8" stroke="#b8b0d8" stroke-width="0.6"/>`).join("")}</g>`
     : `<path d="M${x - 9} ${y} Q${x} ${y - 7} ${x + 9} ${y} Q${x} ${y + 7} ${x - 9} ${y} Z" fill="#4f7a34" stroke="#2a4a1c" stroke-width="1.2" transform="rotate(${r} ${x} ${y})"/>`;
-  const tip = skin === "pellsofre" ? `<path d="M64 24 L66 6 L70 0 L74 6 L76 24 Z" fill="#f2d23a" stroke="#8a7010" stroke-width="1.4"/><path d="M70 2 V22" stroke="#fff6b0" stroke-width="1"/>`
+  const tip = skin === "cuquesllum" ? `<path d="M70 26 C62 18 58 10 62 2" stroke="#3a5a8a" stroke-width="2" fill="none"/><circle class="cq c1" cx="62" cy="2" r="4" fill="#e8ff6a"/><circle cx="62" cy="2" r="9" fill="#e8ff6a" opacity="0.2"/>`
+    : skin === "molsaurb" ? `<path d="M70 26 C64 18 60 10 60 2" stroke="#5aa83a" stroke-width="2.4" fill="none"/>${[6, 12, 18].map(y => `<path d="M${61 + y / 6} ${y} l-5 -2 l2 -4 l4 3 M${61 + y / 6} ${y} l5 -3 l-1 -4 l-3 4" stroke="#7ac84e" stroke-width="1.6" fill="#5aa83a"/>`).join("")}`
+    : skin === "pellsofre" ? `<path d="M64 24 L66 6 L70 0 L74 6 L76 24 Z" fill="#f2d23a" stroke="#8a7010" stroke-width="1.4"/><path d="M70 2 V22" stroke="#fff6b0" stroke-width="1"/>`
     : skin === "tortuga" ? `<path d="M70 26 C62 18 60 10 64 2 C66 10 68 16 70 26" fill="#5a9a4a" stroke="#2a5a22" stroke-width="1.6"/><path d="M70 26 C76 18 80 12 78 6" stroke="#5a9a4a" stroke-width="2.4" fill="none" stroke-linecap="round"/>`
     : skin === "setes" ? `<path d="M70 26 C64 18 62 12 64 6" stroke="${k}" stroke-width="2" fill="none"/><path d="M56 8 Q64 -6 72 8 Z" fill="#cf4a34" stroke="#5a1a10" stroke-width="1.2"/><circle cx="62" cy="3" r="1.4" fill="#fff6e8"/><circle cx="67" cy="5" r="1.1" fill="#fff6e8"/>`
     : skin === "molsa" ? `<path d="M70 26 C62 18 58 8 60 0" stroke="#4f7a24" stroke-width="2" fill="none"/>${[2, 6, 10, 14, 18].map((y, i) => `<path d="M${60 + i * 2} ${y} q-6 0 -8 -3 M${60 + i * 2} ${y} q6 -1 7 -4" stroke="#8ac84e" stroke-width="2" fill="none" stroke-linecap="round"/>`).join("")}`
     : skin === "nacre" ? `<path d="M70 26 C64 20 60 12 62 6" stroke="${k}" stroke-width="2" fill="none"/><path d="M62 6 C54 6 52 -4 60 -6 C66 -7 68 -1 64 2 C62 3 60 1 61 -1" fill="#f4eefc" stroke="#9a90b8" stroke-width="1.2"/>`
     : `<path d="M70 26 C58 18 52 8 56 0 C62 10 66 16 70 26" fill="${c}" stroke="${k}" stroke-width="2"/>`;
-  const dots = skin === "pellsofre" ? [[48, 66, -14], [70, 60, 0], [92, 66, 14], [40, 92, -20], [70, 88, 4], [100, 92, 20]].map(([x, y, r]) => `<g transform="rotate(${r} ${x} ${y})"><path d="M${x - 6} ${y + 8} L${x - 5} ${y - 5} L${x} ${y - 13} L${x + 5} ${y - 5} L${x + 6} ${y + 8} Z" fill="#f2d23a" stroke="#8a7010" stroke-width="1.3"/><path d="M${x} ${y - 11} V${y + 6} M${x - 4} ${y - 4} L${x} ${y}" stroke="#fff6b0" stroke-width="0.9" opacity="0.7"/></g>`).join("")
+  const dots = skin === "cuquesllum" ? [[40, 70], [70, 60], [100, 70], [30, 104], [56, 96], [86, 96], [110, 104], [70, 124]].map(([x, y], i) => `<circle class="cq c${i % 3}" cx="${x}" cy="${y}" r="2.6" fill="#e8ff6a"/>`).join("")
+    : skin === "molsaurb" ? `<path d="M20 140 Q34 110 52 112 Q66 90 88 104 Q106 92 122 118" stroke="#5aa83a" stroke-width="3" fill="none"/>${[[34, 118], [58, 104], [88, 104], [112, 112]].map(([x, y]) => `<path d="M${x} ${y} l-6 -4 l3 -6 l5 5 l5 -6 l2 7 Z" fill="#5aa83a" stroke="#2f6a22" stroke-width="0.8"/>`).join("")}`
+    : skin === "pellsofre" ? [[48, 66, -14], [70, 60, 0], [92, 66, 14], [40, 92, -20], [70, 88, 4], [100, 92, 20]].map(([x, y, r]) => `<g transform="rotate(${r} ${x} ${y})"><path d="M${x - 6} ${y + 8} L${x - 5} ${y - 5} L${x} ${y - 13} L${x + 5} ${y - 5} L${x + 6} ${y + 8} Z" fill="#f2d23a" stroke="#8a7010" stroke-width="1.3"/><path d="M${x} ${y - 11} V${y + 6} M${x - 4} ${y - 4} L${x} ${y}" stroke="#fff6b0" stroke-width="0.9" opacity="0.7"/></g>`).join("")
     : skin === "tortuga" ? [[50, 62], [90, 62], [70, 84], [42, 96], [98, 96]].map(([x, y]) => `<path d="M${x - 12} ${y} L${x - 6} ${y - 11} H${x + 6} L${x + 12} ${y} L${x + 6} ${y + 11} H${x - 6} Z" fill="#a8803a" stroke="#4a3418" stroke-width="1.6"/><path d="M${x - 5} ${y - 3} q5 -4 10 0" stroke="#e0c080" stroke-width="1.2" fill="none" opacity="0.7"/>`).join("")
       + `<path d="M12 130 Q70 116 128 130" stroke="#e0b860" stroke-width="3" fill="none"/>`
     : skin === "setes" ? [[34, 96], [50, 70], [92, 74], [106, 98], [30, 124], [112, 128]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3" fill="#fff6e8" opacity="0.8"/>`).join("")
@@ -54,10 +62,17 @@ const TD_DRUID_LOOK = {
   nacre: { band: "#c4bcdc", twig: "#9a90b8", book: ["#8a80b0", "#b8b0d8", "#4a3e6a"], trim: "#ffffff" },
   tortuga: { band: "#4a7a3a", twig: "#6a4a22", book: ["#6a4a1e", "#8a6a2a", "#3a2810"], trim: "#e0b860" },
   pellsofre: { band: "#c8a818", twig: "#5a4a14", book: ["#6a5a10", "#9a8418", "#2a2406"], trim: "#ffe24a" },
+  cuquesllum: { band: "#2a3a5a", twig: "#3a2a1a", book: ["#1c2a4a", "#2a3a6a", "#0c1428"], trim: "#e8ff6a" },
+  molsaurb: { band: "#6a6e72", twig: "#4a3a2a", book: ["#4a4e52", "#62676c", "#26282c"], trim: "#7ac84e" },
 };
 function tdDruidHat(skin = "base") {
   const L = TD_DRUID_LOOK[skin] || TD_DRUID_LOOK.base, spots = [[30, 46, -30], [42, 42, -15], [56, 39, -5], [84, 39, 5], [98, 42, 15], [110, 46, 30]];
-  const item = ([x, y, r], i) => skin === "pellsofre" // cristallets de sofre a la diadema
+  const item = ([x, y, r], i) => skin === "cuquesllum" // cuques de llum posades a la diadema
+    ? `<g transform="rotate(${r} ${x} ${y})"><ellipse cx="${x}" cy="${y - 1}" rx="2.4" ry="3.2" fill="#3a2a10"/><circle class="cq c${i % 3}" cx="${x}" cy="${y + 2.6}" r="2.8" fill="#e8ff6a"/></g>`
+    : skin === "molsaurb" // rajoletes i fulles d'heura
+    ? i % 2 ? `<rect transform="rotate(${r} ${x} ${y})" x="${x - 5}" y="${y - 3.5}" width="10" height="7" rx="1" fill="#8a5a3a" stroke="#3a2418" stroke-width="0.9"/>`
+      : `<path transform="rotate(${r} ${x} ${y})" d="M${x} ${y + 3} l-5 -3 l2 -5 l3 3 l3 -4 l2 5 Z" fill="#5aa83a" stroke="#2f6a22" stroke-width="0.9"/>`
+    : skin === "pellsofre" // cristallets de sofre a la diadema
     ? `<path transform="rotate(${r} ${x} ${y})" d="M${x - 3} ${y + 3} L${x - 2.4} ${y - 3} L${x} ${y - 8} L${x + 2.4} ${y - 3} L${x + 3} ${y + 3} Z" fill="#f2d23a" stroke="#8a7010" stroke-width="0.9"/>`
     : skin === "tortuga" // fulletes d'alga i escutets de closca
     ? i % 2 ? `<path transform="rotate(${r} ${x} ${y})" d="M${x - 6} ${y} L${x - 3} ${y - 5} H${x + 3} L${x + 6} ${y} L${x + 3} ${y + 5} H${x - 3} Z" fill="#a8803a" stroke="#4a3418" stroke-width="1"/>`
@@ -69,7 +84,9 @@ function tdDruidHat(skin = "base") {
     : skin === "nacre" // petxines de pelegrí i perles
     ? `<g transform="translate(${x} ${y}) rotate(${r})"><path d="M0 4 L-7 -5 Q0 -10 7 -5 Z" fill="#f4eefc" stroke="#9a90b8" stroke-width="0.9"/>${[-4, -2, 0, 2, 4].map(dx => `<path d="M0 4 L${dx * 1.3} -7" stroke="#c8bede" stroke-width="0.6"/>`).join("")}<circle cx="${i % 2 ? 9 : -9}" cy="2" r="2.2" fill="#fffaff" stroke="#c8c0dc" stroke-width="0.6"/></g>`
     : `<path d="M${x - 8} ${y} Q${x} ${y - 7} ${x + 8} ${y} Q${x} ${y + 6} ${x - 8} ${y} Z" fill="#6fbf4a" stroke="#2f6a22" stroke-width="1.2" transform="rotate(${r} ${x} ${y})"/>`;
-  const top = skin === "pellsofre" ? `<g transform="translate(70 34)"><circle r="14" fill="#ffe24a" opacity="0.15"/>${[-8, 0, 8].map((x, i) => `<path d="M${x - 4} 4 L${x - 3} -6 L${x} ${-12 - (i === 1 ? 5 : 0)} L${x + 3} -6 L${x + 4} 4 Z" fill="#f2d23a" stroke="#8a7010" stroke-width="1.1"/>`).join("")}</g>`
+  const top = skin === "cuquesllum" ? `<g transform="translate(70 34)"><circle r="12" fill="#e8ff6a" opacity="0.18"/><ellipse cy="-2" rx="4" ry="5.4" fill="#3a2a10"/><path d="M-4 -5 q-7 -4 -9 2 M4 -5 q7 -4 9 2" stroke="#cfe4ff" stroke-width="1.6" fill="#cfe4ff" opacity="0.6"/><circle class="cq c0" cy="4" r="4.4" fill="#e8ff6a"/></g>`
+    : skin === "molsaurb" ? `<g transform="translate(70 36)"><rect x="-9" y="-6" width="18" height="11" rx="1.5" fill="#8a5a3a" stroke="#3a2418" stroke-width="1.2"/><path d="M-9 -0.5 H9 M0 -6 V-0.5 M-4 -0.5 V5 M5 -0.5 V5" stroke="#3a2418" stroke-width="0.9"/><path d="M-10 -6 Q-2 -14 8 -10" stroke="#5aa83a" stroke-width="2" fill="none"/><path d="M8 -10 l-3 -4 l5 -1 Z M-3 -12 l-4 -2 l2 -4 Z" fill="#7ac84e"/></g>`
+    : skin === "pellsofre" ? `<g transform="translate(70 34)"><circle r="14" fill="#ffe24a" opacity="0.15"/>${[-8, 0, 8].map((x, i) => `<path d="M${x - 4} 4 L${x - 3} -6 L${x} ${-12 - (i === 1 ? 5 : 0)} L${x + 3} -6 L${x + 4} 4 Z" fill="#f2d23a" stroke="#8a7010" stroke-width="1.1"/>`).join("")}</g>`
     : skin === "tortuga" ? `<g transform="translate(70 34)"><ellipse cx="0" cy="0" rx="9" ry="6.5" fill="#7a9a4a" stroke="#2a3a18" stroke-width="1.2"/><path d="M-4 -3 L4 -3 M-5 1 H5 M0 -5 V5" stroke="#3a4a1e" stroke-width="0.9"/>
       <circle cx="11" cy="-1" r="3.2" fill="#8ac06a" stroke="#2a3a18" stroke-width="1"/><circle cx="12" cy="-2" r="0.9" fill="#0a1a08"/>${[[-7, 5], [6, 5], [-8, -4], [5, -5]].map(([a, b]) => `<ellipse cx="${a}" cy="${b}" rx="2.6" ry="1.6" fill="#8ac06a"/>`).join("")}</g>`
     : skin === "setes" ? `<g transform="translate(70 37)"><path d="M0 4 V-4" stroke="#f6e6c8" stroke-width="4"/><path d="M-10 -2 Q0 -18 10 -2 Z" fill="#cf4a34" stroke="#5a1a10" stroke-width="1.2"/>${[[-4, -8], [3, -10], [5, -5], [-6, -4]].map(([a, b]) => `<circle cx="${a}" cy="${b}" r="1.4" fill="#fff6e8"/>`).join("")}</g>`
@@ -97,6 +114,8 @@ const TD_BOOK_EMBLEM = {
   nacre: `<path d="${bkD("M50 88 L12 34 Q50 4 88 34 Z")}" fill="#fffaff" stroke="#ffffff" stroke-width="1"/>${[18, 32, 50, 68, 82].map(u => `<path d="${bkD(`M50 88 L${u} ${u === 50 ? 12 : u < 50 ? 26 - (u - 18) * 0.4 : 26 - (82 - u) * 0.4}`)}" stroke="#b8b0d8" stroke-width="0.8"/>`).join("")}
     <path d="${bkD("M40 88 L60 88 L58 96 L42 96 Z")}" fill="#fffaff" stroke="#b8b0d8" stroke-width="0.8"/>`,
 };
+TD_BOOK_EMBLEM.cuquesllum = `<ellipse cx="${bkPt(50, 40)[0].toFixed(1)}" cy="${bkPt(50, 40)[1].toFixed(1)}" rx="3" ry="4.4" fill="#3a2a10"/>${bkDot(50, 62, 5, "#e8ff6a")}${bkDot(30, 30, 1.6, "#e8ff6a")}${bkDot(74, 24, 1.4, "#e8ff6a")}${bkDot(76, 76, 1.4, "#e8ff6a")}`;
+TD_BOOK_EMBLEM.molsaurb = `<path d="${bkD("M14 30 L86 30 L86 70 L14 70 Z")}" fill="#8a5a3a" stroke="#c8d4b0" stroke-width="1"/><path d="${bkD("M14 50 L86 50 M50 30 L50 50 M32 50 L32 70 M68 50 L68 70")}" stroke="#3a2418" stroke-width="0.9" fill="none"/><path d="${bkD("M10 84 Q30 40 60 44 Q80 46 90 14")}" stroke="#7ac84e" stroke-width="1.6" fill="none"/>`;
 TD_BOOK_EMBLEM.pellsofre = `<path d="${bkD("M50 12 L62 34 L58 84 L42 84 L38 34 Z")}" fill="#f2d23a" stroke="#ffe24a" stroke-width="1.2"/><path d="${bkD("M50 12 L50 84 M38 34 L50 46 L62 34")}" stroke="#fff6b0" stroke-width="1" fill="none"/>`;
 TD_BOOK_EMBLEM.tortuga = `<path d="${bkD("M50 14 L80 30 L80 66 L50 84 L20 66 L20 30 Z")}" fill="#a8803a" stroke="#e0b860" stroke-width="1.2"/><path d="${bkD("M50 34 L64 42 L64 58 L50 66 L36 58 L36 42 Z")}" fill="#7a5a2a" stroke="#e0b860" stroke-width="1"/>
     <path d="${bkD("M50 14 L50 34 M80 30 L64 42 M80 66 L64 58 M50 84 L50 66 M20 66 L36 58 M20 30 L36 42")}" stroke="#e0b860" stroke-width="1"/>`;
@@ -127,6 +146,8 @@ const TD_AXO_SKINS = {
   // Pell de router (reservada per a un planeta més tecnològic; ara no la dona cap artefacte): gris metall blavós,
   // branquies de leds verds, pistes de circuit pel cos (TD_AXO_WEAR.router) i el barret-router (HATS.router)
   // Pell abissal (l'Abisme, món 6): negre blavós com el fons, panxa fosca i branquies blau elèctric; els fotòfors, a TD_AXO_WEAR.abissal
+  // Pell fosforescent (la Metròpoli, món 5): blau de nit amb punts i estreles que brillen (TD_AXO_WEAR.pellfosfo)
+  fosfo:     { body: "#2a3256", body2: "#232a4a", shade: "#1a2040", belly: "#3a4470", line: "#d8ffb8", gill: "#c8ff8a", gillL: "#7ad83a", mouth: "#4a5a90", tongue: "#c8ff8a" },
   abissal:   { body: "#1a1e30", body2: "#141828", shade: "#0c0f1c", belly: "#2a3048", line: "#6a7aa8", gill: "#5ad8ff", gillL: "#2a6aa8", mouth: "#0a0c18", tongue: "#5ad8ff" },
   router:    { body: "#8a9ab0", body2: "#76869c", shade: "#647488", belly: "#d4dce8", line: "#0e1622", gill: "#7fff9a", gillL: "#20a050", mouth: "#3a5a7a", tongue: "#7fd1ff" },
   biolum:    { body: "#9affb8", body2: "#6af094", shade: "#4fd87c", belly: "#d8ffe4", line: "#0c3a1c", gill: "#2aff7a", gillL: "#10b850", mouth: "#18a04e", tongue: "#7aff9a" },
@@ -172,6 +193,8 @@ const tdAxoSvg = (() => {
     router:    { d: "#1e242c", l: "#5a6878", c: "#36404c", band: "#1a2a20", star: "#7fff9a" },
     // pell abissal: negre blavós com el fons, cinta blau elèctric amb fotòfors i, a la punta, l'esquer d'un rap abissal
     abissal:   { d: "#0a0d1a", l: "#262c48", c: "#141828", band: "#1a3a6a", star: "#5ad8ff" },
+    // pell fosforescent: blau de nit amb estreles i una lluna d'adhesiu que brillen (verd fluorescent)
+    fosfo:     { d: "#141a34", l: "#3a4470", c: "#232a4a", band: "#7ad83a", star: "#c8ff8a" },
   };
   const hat = skin => { const H = HATS[skin] || HATS.leucistic;
     const deco = skin === "nuvol" ? [[-8, -24, 1], [20, -36, 0.7], [-30, -14, 0.6]].map(([x, y, k]) => `<g transform="translate(${x} ${y}) scale(${k})"><path d="M-12 4 C-16 4 -16 -3 -11 -3 C-11 -9 -3 -10 -1 -5 C1 -11 10 -11 11 -5 C16 -6 18 0 15 4 Z" fill="#fff" stroke="#c4d6f6" stroke-width="1.2"/></g>`).join("")
@@ -186,6 +209,8 @@ const tdAxoSvg = (() => {
           ${[[-8, -26, 2.2], [18, -34, 1.6], [-28, -14, 1.6], [26, -16, 1.3]].map(([x, y, r], i) => `<g class="tw tw${(i + 1) % 3}"><circle cx="${x}" cy="${y}" r="${r * 2.6}" fill="${H.star}" opacity="0.18"/><circle cx="${x}" cy="${y}" r="${r}" fill="#b8f4ff"/></g>`).join("")}
           <path d="M63 -35 C70 -30 72 -20 68 -12" stroke="#262c48" stroke-width="2.2" fill="none" stroke-linecap="round"/>
           <g class="tw tw1"><circle cx="68" cy="-10" r="9" fill="${H.star}" opacity="0.22"/><circle cx="68" cy="-10" r="4.2" fill="${H.star}"/><circle cx="67" cy="-11.4" r="1.6" fill="#fff"/></g>`
+      : skin === "fosfo" ? `${[[-8, -24, 6], [20, -34, 3.6], [-30, -13, 3.4], [26, -14, 2.8], [4, -40, 2.4]].map(([x, y, r], i) => `<g class="tw tw${i % 3}"><circle cx="${x}" cy="${y}" r="${r * 1.8}" fill="${H.star}" opacity="0.18"/>${STAR5(x, y, r, H.star)}</g>`).join("")}
+          <path d="M58 -42 A9 9 0 1 0 68 -28 A7 7 0 1 1 58 -42 Z" fill="${H.star}" class="tw tw1"/>`
       : skin === "tunica" ? `<path d="M-14 -30 A9 9 0 1 0 -4 -18 A7 7 0 1 1 -14 -30 Z" fill="${H.star}"/>${STAR5(18, -32, 4, H.star)}${STAR5(-30, -12, 3, H.star)}${STAR5(26, -14, 2.6, "#fff")}${STAR5(63, -35, 6, H.star)}`
       : `${STAR5(-8, -24, 7, H.star)}<circle cx="20" cy="-32" r="1.8" fill="${H.star}"/><circle cx="-28" cy="-13" r="1.6" fill="${H.star}"/><circle cx="24" cy="-13" r="1.3" fill="#fff"/>${STAR5(63, -35, 5.5, H.star)}`;
     return `<ellipse cx="0" cy="3" rx="72" ry="13" fill="${H.d}"/><path d="M-66 5 A66 10 0 0 0 66 5" stroke="${H.l}" stroke-width="2" fill="none" opacity="0.7"/>
@@ -331,12 +356,6 @@ Object.assign(TD_AXO_WEAR, {
 // ---- la Metròpoli (món 1): l'antena de conill, dues varetes d'antena de televisor clavades a les branquies, amb una
 // boleta a cada punta (la llumeta de dalt s'encén i s'apaga)
 Object.assign(TD_AXO_WEAR, {
-  // la targeta d'accés del nucli (món 6): la targeta amb el xip daurat i la cinta, a la mà
-  targeta: { hides: ["foot-l"], front: `<g class="targeta"><g transform="translate(24 108) rotate(-8)"><path d="M-6 -16 Q0 -30 10 -40" stroke="#4ab8ff" stroke-width="3" fill="none"/>
-      <rect x="-14" y="-16" width="28" height="20" rx="3" fill="#f0f4ff" stroke="#5a6270" stroke-width="1.6"/><rect x="-10" y="-11" width="8" height="6" rx="1" fill="#ffd23f"/>
-      <path d="M2 -10 H10 M2 -6 H8 M-10 -1 H10" stroke="#8a93a2" stroke-width="1.4"/></g></g>` },
-  // les branquies fosforescents (món 5): punts i estreles que brillen a les fosques per damunt de les branquies
-  branquiesfosfo: { front: `<g class="branquiesfosfo">${[[24, 44], [16, 56], [28, 62], [168, 44], [176, 56], [164, 62]].map(([x, y], i) => `<path d="M${x} ${y - 4} L${x + 1.2} ${y - 1.2} L${x + 4} ${y} L${x + 1.2} ${y + 1.2} L${x} ${y + 4} L${x - 1.2} ${y + 1.2} L${x - 4} ${y} L${x - 1.2} ${y - 1.2} Z" fill="#c8ff8a" class="fs f${i % 3}"/>`).join("")}</g>` },
   // l'imant de nevera (món 4): l'imant de ferradura roig amb les puntes de plata, a la mà, amb cargolets enganxats
   imant: { hides: ["foot-l"], front: `<g class="imant"><g transform="translate(24 106) rotate(-10)"><path d="M-14 -16 V2 Q-14 16 0 16 Q14 16 14 2 V-16 H6 V2 Q6 8 0 8 Q-6 8 -6 2 V-16 Z" fill="#c03a2a" stroke="#6a1a12" stroke-width="1.6"/>
       <rect x="-14" y="-22" width="8" height="7" fill="#cfd6e0" stroke="#5a6270" stroke-width="1"/><rect x="6" y="-22" width="8" height="7" fill="#cfd6e0" stroke="#5a6270" stroke-width="1"/>
@@ -450,16 +469,13 @@ Object.assign(TD_ARTIFACT_WEAR, {
 // ---- la Metròpoli (món 1): la corona de cables reciclats, cables de colors trenats en arc, tres clavilles dretes i una
 // bombeta menuda al davant
 Object.assign(TD_ARTIFACT_WEAR, {
-  // la corona de la Torre (món 6): la silueta dels gratacels de la Metròpoli, amb finestretes enceses
-  coronatorre: { front: `<g class="coronatorre"><path d="M40 46 V32 H48 V24 H56 V14 H64 V8 H72 V18 H80 V26 H88 V34 H96 V46 Z" fill="#1a1c2a" stroke="#ffd23f" stroke-width="2"/>
-      ${[[50, 30], [58, 20], [66, 14], [74, 24], [82, 32], [90, 40], [44, 38], [66, 32]].map(([x, y], i) => `<rect x="${x}" y="${y}" width="3" height="3" fill="#ffd23f" class="tw t${i % 3}"/>`).join("")}</g>` },
-  // la corona de cuques de llum (món 5): una diadema de jonc amb cuques de llum que s'encenen per torns
-  coronacuques: { front: `<g class="coronacuques"><path d="M38 44 Q70 18 102 44" stroke="#8a6a3a" stroke-width="3" fill="none"/><path d="M40 42 Q70 22 100 42" stroke="#c8a060" stroke-width="1.2" fill="none" stroke-dasharray="2 3"/>
-      ${[[46, 36], [60, 28], [74, 26], [88, 32], [98, 40]].map(([x, y], i) => `<g transform="translate(${x} ${y})"><ellipse rx="3" ry="2" fill="#3a2a10"/><circle class="cq c${i % 3}" cx="2.4" r="2.6" fill="#e8ff6a"/></g>`).join("")}</g>` },
-  // la corona de llandes (món 4): anelles de llauna enllaçades fent una corona, amb un tap de suro al davant
-  coronallandes: { front: `<g class="coronallandes">${[40, 50, 60, 70, 80, 90, 100].map((x, i) => { const y = 40 - (1 - ((x - 70) / 30) ** 2) * 12;
-      return `<ellipse cx="${x}" cy="${y.toFixed(1)}" rx="6" ry="4.4" fill="none" stroke="#cfd6e0" stroke-width="2.4"/><ellipse cx="${x}" cy="${y.toFixed(1)}" rx="2" ry="1.4" fill="#8a93a2"/>`; }).join("")}
-      <rect x="64" y="16" width="12" height="12" rx="3" fill="#c8925a" stroke="#6a4420" stroke-width="1.4"/></g>` },
+  // el bastó de ferralla reciclada (món 4): un tub gris amb cargols, una clau anglesa lligada, un engranatge dalt i una
+  // flor que hi ha crescut
+  bastoferralla: { front: `<g class="bastoferralla"><path d="M104 158 L106 66" stroke="#6a6e76" stroke-width="6" stroke-linecap="round"/><path d="M104 158 L106 66" stroke="#9aa0aa" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+      ${[140, 116, 92].map(y => `<rect x="${(100.5 + (158 - y) * 0.022).toFixed(1)}" y="${y}" width="9" height="5" rx="1.5" fill="#a8532a" stroke="#5a2a10" stroke-width="0.8"/>`).join("")}
+      <path d="M98 126 L113 104 M95 128 a4 4 0 1 0 6 -2 M110 100 l6 -2 l-2 6" stroke="#cfd6e0" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+      <g transform="translate(106 60)"><circle r="10" fill="none" stroke="#b8b03a" stroke-width="4" stroke-dasharray="4 3"/><circle r="4" fill="#5a5420"/>
+        ${[0, 72, 144, 216, 288].map(a => `<ellipse rx="2.4" ry="4.4" transform="rotate(${a}) translate(0 -4.6)" fill="#ff9ad8"/>`).join("")}<circle r="2" fill="#ffd23f"/></g></g>` },
   // el pal de selfie florit (món 3): el pal a la mà dreta, amb heura enrotllada i una flor rosa on anava el mòbil
   palselfie: { front: `<g class="palselfie"><path d="M104 158 L106 70" stroke="#8a93a2" stroke-width="4" stroke-linecap="round"/>
       <path d="M105 150 Q98 140 106 130 Q113 120 105 110 Q98 100 106 90 Q112 82 106 74" stroke="#3fdc8a" stroke-width="2.4" fill="none"/>
@@ -482,11 +498,14 @@ const TD_FROG_SKINS = { setes: { "#6cc96a": "#cf4a34", "#4fa64d": "#a3342a", "#d
   molsa: { "#6cc96a": "#5a8a34", "#4fa64d": "#3f6a24", "#d4f5b5": "#cfe4a0", "#2c5e2c": "#1f3a12" }, // pell de molsa (món 5 del bosc)
   nacre: { "#6cc96a": "#e6e0f2", "#4fa64d": "#c4bcdc", "#d4f5b5": "#fffaff", "#2c5e2c": "#5a4a7a" }, // pell de nàcar (l'Abisme, món 2)
   pellsofre: { "#6cc96a": "#e8c830", "#4fa64d": "#c8a818", "#d4f5b5": "#fff4b0", "#2c5e2c": "#5a4a08" }, // pell de sofre (l'Abisme, món 6)
-  tortuga: { "#6cc96a": "#8ab05a", "#4fa64d": "#6a8a3e", "#d4f5b5": "#f0e4b0", "#2c5e2c": "#2a3a18" } }; // closca de tortuga (l'Abisme, món 4): pell de tortuga marina
+  tortuga: { "#6cc96a": "#8ab05a", "#4fa64d": "#6a8a3e", "#d4f5b5": "#f0e4b0", "#2c5e2c": "#2a3a18" }, // closca de tortuga (l'Abisme, món 4): pell de tortuga marina
+  cuquesllum: { "#6cc96a": "#3a6a4a", "#4fa64d": "#2a5038", "#d4f5b5": "#d8ffa8", "#2c5e2c": "#14281c" }, // (14/12) pell de cuques de llum (la Metròpoli, món 5)
+  molsaurb: { "#6cc96a": "#8a948a", "#4fa64d": "#6a7468", "#d4f5b5": "#c8d4b0", "#2c5e2c": "#2a3028" } }; // (14/12) pell de molsa urbana (la Metròpoli, món 6): gris d'asfalt // closca de tortuga (l'Abisme, món 4): pell de tortuga marina
 
 // Estudiant amb els artefactes posats. attrs: atributs extra de l'<svg> (posició i mida dins d'un altre SVG)
 let tdAxoUid = 0;
-const TD_AXO_HATS = []; // caps que canvien el barret de l'ajolot (tdAxoSvg: HATS; les pells ja el canvien soles)
+const TD_AXO_HATS = [];
+TD_AXO_WEAR.pellcircuit = TD_AXO_WEAR.router; // (14/12) la pell de circuit del Nucli: la pell de router reservada (pistes de circuit) // caps que canvien el barret de l'ajolot (tdAxoSvg: HATS; les pells ja el canvien soles)
 // Cada dibuix de l'estudiant porta els seus id (degradats, retalls) amb un sufix propi: si n'hi ha diversos a la pàgina
 // i el primer està amagat (la sala, la vitrina…), els altres perdien el degradat (la pantalla de la càmera, les branquies)
 let tdStudentUid = 0;

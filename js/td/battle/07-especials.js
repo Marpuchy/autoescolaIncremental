@@ -340,13 +340,13 @@ function tdbRoam(t, dt) {
   let gx, gy;
   const box = w.roamBox; // (a la demostració del grimori: dins del requadre que es veu)
   if (R.orbit) {
-    const xs = w.path.map(p => p[0]).filter(x => x > -100), ys = w.path.map(p => p[1]);
+    const all = tdbWorldPaths(w).flat(), xs = all.map(p => p[0]).filter(x => x > -100), ys = all.map(p => p[1]); // (14/12) tots els camins (n'hi ha amb dues entrades)
     let cx = (Math.min(...xs) + Math.max(...xs)) / 2, cy = (Math.min(...ys) + Math.max(...ys)) / 2, rx = (Math.max(...xs) - Math.min(...xs)) * 0.42, ry = (Math.max(...ys) - Math.min(...ys)) * 0.42;
     if (box) { cx = box[0] + box[2] / 2; cy = box[1] + box[3] * 0.5; rx = box[2] * 0.32; ry = box[3] * 0.18; }
     t.orbA ??= Math.atan2((home[1] - cy) / ry, (home[0] - cx) / rx);
     t.orbA += R.speed * dt; gx = cx + Math.cos(t.orbA) * rx; gy = cy + Math.sin(t.orbA) * ry;
   } else {
-    const PP = tdbPath(w.path);
+    const PP = tdb.paths[0]; // (el camí d'ara: el primer, si n'hi ha diversos)
     if (t.patD == null) { let best = 0, bd = 1e9; for (let s = 0; s < PP.total; s += 20) { const [x, y] = PP.at(s), q = Math.hypot(x - home[0], y - home[1]); if (q < bd) { bd = q; best = s; } } t.patD = best; t.patDir = 1; }
     if (t.patLo == null) { // els extrems de la patrulla: tot el camí o, a la demostració, el tros que es veu
       t.patLo = 80; t.patHi = PP.total - 80;

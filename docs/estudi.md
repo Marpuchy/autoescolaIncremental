@@ -240,6 +240,13 @@ que ja tenies comptem que ja les has vistes. Al grimori, les pestanyes amb criat
   `tdbTargets` salta la ferralla; `tdbVisible` salta `e.shadow` (el Lladre de coure a l'apagada). `noGiant` (01-obrir.js,
   `tdGiantTypes`): distraccions que no ixen mai gegants. `tdb.waveStartT`: quan ha començat l'onada.
 
+## Canvis de la revisió del 14/12 (tarda; detall a `docs/acte2.md`, «Revisió de l'usuari de la Metròpoli»)
+
+- `tdExamMythic` (la mítica del final, la del planeta d'ara) i `tdEditExam` (corregir o esborrar notes del registre).
+- Grimori: `tdArenaWatch` (la demostració es recarrega si no arranca) i el fons del planeta a la demostració.
+- Mons: `view` (mons més grans), `livesK`, `hpRamp`; `tdbLater` (temps de joc) i `tdbMetroDraw` (el que es veu des del
+  principi).
+
 ## El parc de la Metròpoli (14/12, `js/td/art/09-criatures-parc.js`, `js/td/battle/10-parc.js`, `td/10-parc.css`)
 
 - Les 16 criatures del parc (Forestal, mode `mtf`); el detall és a `docs/acte2.md`. Ganxos nous al motor: `TDB_PARC[role]` a

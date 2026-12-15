@@ -279,7 +279,7 @@ function tdbRedrawStudent() {
 function tdbBuildView() {
   tdb.portrait = innerWidth < innerHeight * 0.9;
   const svg = $("tdb-svg");
-  const V = tdb.world.extended ? tdb.world.ext.view : [0, 0, 1600, 900]; // el mapa ampliat (onada 51+) es veu més lluny
+  const V = tdb.world.extended ? tdb.world.ext.view : (tdb.world.base || tdb.world).view || [0, 0, 1600, 900]; // el mapa ampliat (onada 51+) es veu més lluny; (14/12) alguns mons ja són més grans (view)
   svg.setAttribute("viewBox", (tdb.portrait ? [900 - V[1] - V[3], V[0], V[3], V[2]] : V).join(" "));
   svg.innerHTML = "";
   const root = el("g", { id: "tdb-root" }, svg); // tot el combat (el portal de la sala el mostra amb un <use>)
@@ -316,6 +316,7 @@ function tdbBuildView() {
   for (const t of Object.values(tdb.towers)) if (t.bridge) tdbDrawBridge(t);
   el("g", { id: "tdb-proj" }, play);
   el("g", { id: "tdb-fx" }, play);
+  if (typeof tdbMetroDraw === "function" && (tdb.world.base || tdb.world).metro) tdbMetroDraw(); // (14/12) els semàfors, els anuncis i els generadors es veuen des del principi
   // estudiant a la cantonada, amb els artefactes que porta
   const [stx, sty] = tdbS(...tdb.world.student);
   // torre arcana on està l'estudiant: plataforma rúnica i cos de pedra que es perd cap avall

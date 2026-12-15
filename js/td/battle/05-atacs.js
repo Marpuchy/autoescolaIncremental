@@ -608,8 +608,20 @@ function tdbChainEnd(e, keep) {
   if (e.hp > 0) keep.splice(0, 2, ...tdbPos(e));
   return tdbS(keep[0], keep[1] - e.size * 0.45);
 }
+// (14/12) el Rat penat del pont: els rebots són ones de so (una ona sinusoïdal i anells a cada distracció), no raigs
+function tdbSonicDraw(ch) {
+  const C = TD_DEFENDERS[ch.t.id].chainC;
+  ch.g.innerHTML = ch.links.map(l => {
+    const [x0, y0] = tdbChainEnd(l.a, l.pa), [x1, y1] = tdbChainEnd(l.b, l.pb), k = l.life / TD_CHAIN_ARC, L = Math.hypot(x1 - x0, y1 - y0) || 1, ux = (x1 - x0) / L, uy = (y1 - y0) / L;
+    const n = Math.max(8, Math.round(L / 8)), ph = (1 - k) * 9, pts = Array.from({ length: n + 1 }, (_, i) => { const u = i / n, a = Math.sin(u * L / 14 - ph) * 7 * Math.sin(u * Math.PI);
+      return `${(x0 + ux * u * L - uy * a).toFixed(1)},${(y0 + uy * u * L + ux * a).toFixed(1)}`; }).join(" ");
+    return `<g opacity="${Math.min(1, k * 1.8).toFixed(2)}"><polyline points="${pts}" fill="none" stroke="${C[0]}" stroke-width="9" opacity="0.25" stroke-linejoin="round"/><polyline points="${pts}" fill="none" stroke="${C[1]}" stroke-width="2.4" stroke-linejoin="round"/></g>`;
+  }).join("") + ch.zaps.map(z => { const [x, y] = tdbChainEnd(z.e, z.p), k = z.life / TD_CHAIN_ARC, r = z.e.size * 0.4;
+    return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})" opacity="${Math.min(1, k * 1.6).toFixed(2)}">${[0.5, 0.85, 1.2].map(q => `<circle r="${(r * q * (1.6 - k * 0.6)).toFixed(1)}" fill="none" stroke="${C[q < 0.6 ? 1 : 0]}" stroke-width="2" stroke-dasharray="6 4"/>`).join("")}</g>`; }).join("");
+}
 function tdbChainDraw(ch) {
   if (!tdbFxOn()) { ch.g.innerHTML = ""; return; }
+  if (TD_DEFENDERS[ch.t.id]?.sonic) { tdbSonicDraw(ch); return; }
   ch.g.innerHTML = ch.links.map(l => {
     const [x0, y0] = tdbChainEnd(l.a, l.pa), [x1, y1] = tdbChainEnd(l.b, l.pb), k = l.life / TD_CHAIN_ARC;
     const L = Math.hypot(x1 - x0, y1 - y0), main = tdbZig(x0, y0, x1, y1, Math.max(3, Math.round(L / 14)), Math.min(30, L * 0.3)),

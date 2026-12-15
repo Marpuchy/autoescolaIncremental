@@ -164,7 +164,20 @@ function tdRenderPanel() {
     for (const sel of [".tdbook-tabs", ".tdbook-head", ".tdbook-page.right", ".tdbook-nav"]) swap(sel);
     for (const [cls, top] of scr) { const n = cls === body.className ? body : body.querySelector("." + cls.trim().split(/\s+/).join(".")); if (n) n.scrollTop = top; }
   } else body.innerHTML = html;
+  tdArenaWatch();
   tdLobbyHud();
+}
+// (14/12) la demostració del grimori de vegades no arrancava (es quedava en negre, al mòbil): ja no és «lazy» i, si en
+// 5 s no ha avisat que ha arrancat (tddemo.html fa postMessage), es torna a carregar (dues vegades com a molt)
+const tdArenaOk = new WeakSet();
+addEventListener("message", ev => { if (!ev.data?.tdDemo) return; for (const f of document.querySelectorAll("iframe.tdbook-arena")) if (f.contentWindow === ev.source) { tdArenaOk.add(f); f.classList.add("ready"); } });
+function tdArenaWatch() {
+  for (const f of document.querySelectorAll("iframe.tdbook-arena")) {
+    if (f.dataset.watch) continue; f.dataset.watch = "0";
+    const check = () => { if (!f.isConnected || tdArenaOk.has(f)) return; const n = Number(f.dataset.watch) + 1; if (n > 2) return;
+      f.dataset.watch = n; f.src = f.getAttribute("src"); setTimeout(check, 5000); };
+    setTimeout(check, 5000);
+  }
 }
 const tdSubjTabs = () => `<div class="td-tabs">${tdFields().map(s => [s, TD_SUBJECTS[s]]).map(([s, d]) =>
   `<button class="td-tab s-${s}${tdSubj === s ? " on" : ""}" data-subj="${s}">${d.icon} ${d.short}</button>`).join("")}</div>`;
@@ -741,7 +754,7 @@ function tdCreaturePages(id) {
           <span>${next ? `${next.have} / ${next.need}` : "MÀX"}</span></div>
         ${tdCanBuyCopy(id) ? `<button class="secondary small tdbook-buy" data-buy="${id}" ${(td.stelles[tdBase(tdModeOf(id))] || 0) < tdCopyPrice(id) ? "disabled" : ""} title="Tens ${td.stelles[tdBase(tdModeOf(id))] || 0} ${TD_POINTS[tdBase(tdModeOf(id))].name}">+1 còpia · ${TD_POINTS[tdBase(tdModeOf(id))].icon} ${tdCopyPrice(id)}</button>` : ""}
         ${next && next.have >= next.need ? `<button class="tdbook-ascend" data-ascend="${id}" ${td.saber < tdAscendCost(id) ? "disabled" : ""}>⭐ Pujar a ★${st.stars + 1} · ✨ ${fmtNum(tdAscendCost(id))}</button>` : ""}</div></div>
-      <iframe class="tdbook-arena" src="tddemo.html?d=${id}${r.wound != null ? `&w=${r.wound}` : ""}" title="Demostració: ${d.name} en combat" tabindex="-1" loading="lazy"></iframe></div>`,
+      <iframe class="tdbook-arena" src="tddemo.html?d=${id}${r.wound != null ? `&w=${r.wound}` : ""}" title="Demostració: ${d.name} en combat" tabindex="-1"></iframe></div>`,
     `<p class="tdbook-text">${d.desc}</p>${d.rar === "mh" ? `<p class="tdbook-text muted">Matrícula d'Honor: ${tdForgeHow(id)}.</p>` : ""}${tdWoundHtml(id, r)}
      <table class="tdbook-stats"><tr><th>Nivell</th><td>${o.level} / ${cap}${cap < TD_LEVEL_MAX ? ` <span class="muted">(més amb ★${st.stars + 1})</span>` : ""}</td></tr><tr><th>Dany</th><td>${tdDmgText(id, st.dmg)}</td></tr>
        <tr><th>Velocitat</th><td>${st.rate.toFixed(2)} / s</td></tr><tr><th>Abast</th><td>${Math.round(st.range)}</td></tr><tr><th>Cost</th><td>🔮 ${d.cost}</td></tr>
@@ -762,7 +775,7 @@ function tdReadPages(id, { where = "", extra = "" } = {}) {
       <div class="tdbook-id"><h3 class="tdbook-name">${d.name}</h3><div class="tdbook-rar" style="color:${r.color}">${r.name}</div>
         ${st ? `<div class="tdbook-stars">${tdStarStr(st.stars)}</div>` : ""}${where ? `<div class="tdbook-where">${where}</div>` : ""}
         ${into ? `<div class="tdbook-fused">🎓 Fusionada en ${TD_DEFENDERS[into].name}</div>` : ""}${extra}</div></div>
-      <iframe class="tdbook-arena" src="tddemo.html?d=${id}${r.wound != null ? `&w=${r.wound}` : ""}" title="Demostració: ${d.name} en combat" tabindex="-1" loading="lazy"></iframe></div>`,
+      <iframe class="tdbook-arena" src="tddemo.html?d=${id}${r.wound != null ? `&w=${r.wound}` : ""}" title="Demostració: ${d.name} en combat" tabindex="-1"></iframe></div>`,
     `<p class="tdbook-text">${d.desc}</p>${into ? `<p class="tdbook-text muted">La vas fusionar per a fer ${TD_DEFENDERS[into].name}: ja no es pot portar a l'equip, però ací es queda escrita.</p>` : ""}
      <table class="tdbook-stats">${st ? `<tr><th>Nivell</th><td>${o.level}</td></tr>` : ""}<tr><th>Dany</th><td>${st ? tdDmgText(id, st.dmg) : d.dmg}</td></tr>
        <tr><th>Velocitat</th><td>${(st ? st.rate : d.rate).toFixed(2)} / s</td></tr><tr><th>Abast</th><td>${Math.round(st ? st.range : d.range)}</td></tr>
@@ -860,6 +873,7 @@ function tdToggleTeam(id) {
   tdRenderPanel();
 }
 // ---- registre (el llibre de la prestatgeria): tot el que s'ha apuntat per camp (activitats, pàgines, exàmens i notes)
+let tdRecEdit = null; // (14/12) la nota que s'està corregint (la seua posició a td.record.exams)
 function tdRecordHtml() {
   if (!tdFields().includes(tdSubj)) tdSubj = tdFields()[0];
   const R = td.record, f = tdSubj, F = TD_SUBJECTS[f], acts = R.acts[f] || {};
@@ -869,7 +883,14 @@ function tdRecordHtml() {
   const byCls = F.classes.map(c => [c, ex.filter(e => e.cls === c)]).filter(([, l]) => l.length);
   const noCls = ex.filter(e => !e.cls);
   const date = t => t ? new Date(t).toLocaleDateString("ca", { day: "numeric", month: "short" }) : "";
-  const grade = e => `<span class="td-rec-grade${e.nota >= 5 ? "" : " fail"}${e.final ? " final" : ""}" title="${e.final ? "Final" : "Parcial"} · ${date(e.t)}">${fmt(e.nota)}</span>`;
+  const grade = e => `<button class="td-rec-grade${e.nota >= 5 ? "" : " fail"}${e.final ? " final" : ""}${tdRecEdit === R.exams.indexOf(e) ? " editing" : ""}" data-recedit="${R.exams.indexOf(e)}" title="${e.final ? "Final" : "Parcial"} · ${date(e.t)} · toca per a corregir-la">${fmt(e.nota)}</button>`;
+  const ed = R.exams[tdRecEdit]?.f === f ? R.exams[tdRecEdit] : null, edI = tdRecEdit;
+  const editor = ed && !tdViewingOf ? `<div class="td-rec-edit"><strong>✏️ Corregir la nota del ${date(ed.t)}</strong>
+      <label>Nota <input id="td-recnota" type="number" min="0" max="10" step="0.1" value="${ed.nota}"></label>
+      <label><input id="td-recfinal" type="checkbox"${ed.final ? " checked" : ""}> Examen final</label>
+      ${F.classes.length ? `<label>Assignatura <select id="td-reccls"><option value="">Sense assignatura</option>${F.classes.map(c => `<option${c === ed.cls ? " selected" : ""}>${c}</option>`).join("")}</select></label>` : ""}
+      <div class="td-rec-edit-btns"><button class="primary small" data-recsave="${edI}">Desa</button><button class="secondary small" data-recdel="${edI}">Esborra-la</button><button class="secondary small" data-recx="1">Cancel·la</button></div>
+      <small class="muted">Els pergamins de la diferència es sumen o es resten.</small></div>` : "";
   return `<div class="td-record"><button class="secondary small td-rec-back" data-go="study">← Prestatgeria</button>
     <div class="td-rec-sum"><span>📅 <strong>${R.days.length}</strong> dies estudiant</span><span>📚 <strong>${all}</strong> coses apuntades</span>
       <span>🎓 <strong>${R.exams.filter(e => tdFields().includes(e.f)).length}</strong> exàmens · mitjana <strong>${fmt(avg(R.exams.filter(e => tdFields().includes(e.f))))}</strong></span></div>
@@ -881,7 +902,7 @@ function tdRecordHtml() {
       <section><h4>🎓 Notes</h4>
         ${byCls.length || noCls.length ? `<ul class="td-rec-exams">${byCls.map(([c, l]) => `<li><span>${c}</span><span class="td-rec-grades">${l.map(grade).join("")}</span><small>mitjana ${fmt(avg(l))}</small></li>`).join("")}
           ${noCls.length ? `<li><span>Sense assignatura</span><span class="td-rec-grades">${noCls.map(grade).join("")}</span><small>mitjana ${fmt(avg(noCls))}</small></li>` : ""}</ul>
-          <p class="muted">Vora daurada: examen final. En roig: suspés.</p>` : `<p class="muted">Encara no has apuntat cap examen de ${F.name}: es fa al llibre d'exàmens de la prestatgeria.</p>`}</section></div></div>`;
+          <p class="muted">Vora daurada: examen final. En roig: suspés. Toca una nota per a corregir-la o esborrar-la.</p>${editor}` : `<p class="muted">Encara no has apuntat cap examen de ${F.name}: es fa al llibre d'exàmens de la prestatgeria.</p>`}</section></div></div>`;
 }
 
 const tdBestiaryHtml = () => tdBookHtml("bestiary");
@@ -1098,6 +1119,18 @@ function initTdLobby() {
     else if (ds.examclose) { tdExamOpen = null; tdRenderPanel(); }
     else if (ds.examcls) { tdExamClass[tdExamOpen] = ds.examcls; const v = $("td-nota")?.value; tdRenderPanel(); if (v) $("td-nota").value = v; }
     else if (ds.exam) tdDoExam(ds.exam);
+    else if (ds.recedit) { tdRecEdit = tdRecEdit === Number(ds.recedit) ? null : Number(ds.recedit); tdRenderPanel(); }
+    else if (ds.recx) { tdRecEdit = null; tdRenderPanel(); }
+    else if (ds.recsave != null || ds.recdel != null) { // (14/12) corregir o esborrar una nota del registre
+      if (tdViewingOf) { toast("👀 És la partida de l'altra persona: no es pot canviar", "bad"); return; }
+      const t = Number(ds.recsave ?? ds.recdel);
+      const r = ds.recdel != null ? tdEditExam(t, null) : tdEditExam(t, $("td-recnota")?.value, $("td-recfinal")?.checked, $("td-reccls")?.value || "");
+      if (!r) { toast("La nota ha de ser entre 0 i 10", "bad"); return; }
+      tdRecEdit = null;
+      if (r.mythic) tdReveal([r.mythic]);
+      toast(r.deleted ? "🗑️ Nota esborrada" : r.mythic ? `✨ Nota corregida i nova mítica: ${TD_DEFENDERS[r.mythic.id || r.mythic]?.name || ""}` : `✏️ Nota corregida${r.delta ? ` (${r.delta > 0 ? "+" : ""}${r.delta} pergamins)` : ""}`, "good");
+      tdRenderPanel();
+    }
     else if (ds.lvl) {
       if (tdLevelUp(ds.lvl)) {
         if (TD_ABILITY_LEVELS.includes(td.owned[ds.lvl].level)) toast(`✨ ${TD_DEFENDERS[ds.lvl].name}: l'habilitat especial millora!`, "good");

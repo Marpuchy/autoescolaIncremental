@@ -476,6 +476,8 @@
 .tdbook-id .tdbook-buy, .tdbook-id .tdbook-ascend { margin-top: 3px; }
 .tdbook-arena { width: 100%; height: 100%; min-height: 150px; border: 0; display: block; border-radius: 12px; background: #07090f;
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 45%, transparent), 0 6px 14px rgba(0, 0, 0, 0.3); }
+/* (14/12) mentre carrega, un avís (abans pareixia que no hi havia demostració) */
+iframe.tdbook-arena:not(.ready) { background: #07090f url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='40'%3E%3Ctext x='120' y='26' text-anchor='middle' font-family='system-ui' font-size='15' fill='%23aab3c0'%3ECarregant la demostraci%C3%B3%E2%80%A6%3C/text%3E%3C/svg%3E") center / 240px 40px no-repeat; }
 @media (max-width: 700px) { .tdbook-arena { min-height: 190px; } .tdbook-head .tdbook-art { width: 92px; height: 92px; } }
 .tdb-auraroots.grown .tdb-auraroot { animation: none; stroke-dashoffset: 0; }
 

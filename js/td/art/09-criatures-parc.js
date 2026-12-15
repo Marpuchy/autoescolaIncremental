@@ -24,7 +24,7 @@ A.heura = (() => { const ivy = (x, y, a, s) => `<path d="M0 0 L${s * 0.2} ${-s *
   return `${runeBase(GM)}<g class="b">${box("M26 28 H94 V104 H26 Z", "#6a6e76", 2.4)}${tube([40, 52, 64, 76, 88].map((y, i) => `M26 ${y} H94 ` + [0, 1, 2].map(k => `M${f(26 + (i % 2 ? 11 : 22) + k * 23)} ${y - 12} V${y}`).join(" ")).join(" "), "#4a4e56", 1.4)}
   ${tube("M40 104 C36 86 50 74 44 58 C40 46 52 38 50 26 M44 74 C60 70 66 60 80 62 C88 64 90 52 86 42 M48 90 C64 92 74 84 90 88", GM, 2.6)}
   ${[[44, 58, -30, 12], [50, 28, -80, 12], [80, 62, 10, 13], [86, 42, -60, 12], [62, 68, 40, 11], [90, 88, 0, 12], [36, 84, 200, 12], [70, 88, 120, 10], [48, 44, 160, 10]].map(([x, y, a, s]) => ivy(x, y, a, s)).join("")}</g>${sparks(GM)}`; })();
-// Ailant, l'arbre del cel: un arbre com l'Yggdrasil (tronc gruixut i retorçut, arrels que abracen la roca i copa ampla
+// Ailant, l'arbre del cel: un arbre immens (tronc gruixut i retorçut, arrels que abracen la roca i copa ampla
 // en capes) damunt d'una illa flotant; entre les fulles, les fulles daurades sagrades (les que llançarà)
 A.ailant = (() => { const G = "#ffd27a", gold = (x, y, a, s = 7) => `<path d="M0 0 C${s * 0.4} ${-s * 0.4} ${s * 0.8} ${-s * 0.25} ${s} 0 C${s * 0.8} ${s * 0.25} ${s * 0.4} ${s * 0.4} 0 0 Z" transform="translate(${f(x)} ${f(y)}) rotate(${a})" fill="#ffe9a8" stroke="${G}" stroke-width="1.2"/>`;
   return `${runeBase(GM)}<g class="b">
@@ -120,14 +120,22 @@ Object.assign(TD_ART, {
     proj: `<path d="M-6 -3 L5 -5 L7 2 L-3 6 Z" fill="#26282c" stroke="#8a8ea0" stroke-width="1.6"/><path d="M-2 0 L3 -1" stroke="${GM}" stroke-width="1.4"/>`, throw: { c: [60, 74] } },
   heura: { svg: A.heura + `<g class="pcs">${[[44, 58, -30], [80, 62, 10], [86, 42, -60], [62, 68, 40], [90, 88, 0], [48, 44, 160]].map(([x, y, a], i) => pc(i, ivy(x, y, a, 13, "#9fff6a"))).join("")}</g>`,
     proj: ivy(-6, 0, 0, 13, "#9fff6a"), throw: { c: [60, 60] } },
-  ailant: { svg: A.ailant + `<g class="pcs">${[[24, 34, -20], [40, 26, 30], [56, 20, -40], [74, 16, 20], [90, 30, -10], [98, 42, 40], [34, 46, 60], [82, 48, 10]].map(([x, y, a], i) => pc(i, gold(x, y, a, 9))).join("")}</g>
-    <g class="fall">${[[30, 52], [70, 50], [92, 56], [50, 58]].map(([x, y], i) => `<g class="lf f${i}">${gold(x, y, 30 * i, 6)}</g>`).join("")}</g>`,
+  ailant: { svg: `${runeBase(GM)}<g class="fly"><ellipse class="fly-shadow" cx="60" cy="108" rx="30" ry="6" fill="#000" opacity="0.3"/>${A.ailant.replace(/<g class="rune">[\s\S]*?<\/g>/, "")}<g class="pcs">${[[24, 34, -20], [40, 26, 30], [56, 20, -40], [74, 16, 20], [90, 30, -10], [98, 42, 40], [34, 46, 60], [82, 48, 10]].map(([x, y, a], i) => pc(i, gold(x, y, a, 9))).join("")}</g>
+    <g class="fall">${[[30, 52], [70, 50], [92, 56], [50, 58]].map(([x, y], i) => `<g class="lf f${i}">${gold(x, y, 30 * i, 6)}</g>`).join("")}</g></g>`, // (14/12) l'illa vola i orbita pel mapa (com el satèl·lit): .fly
+   
     proj: gold(-5, 0, 0, 11), throw: { c: [60, 28] } },
   trampa: { svg: A.trampa + pc(0, `<rect x="42" y="54" width="12" height="4" fill="#fff" opacity="0.95"/><circle cx="48" cy="56" r="8" fill="#fff6c0" opacity="0.35"/>`),
     proj: `<g><rect x="-8" y="-9" width="16" height="18" rx="1.5" fill="#fff6e0" stroke="${GN}" stroke-width="1.4"/><rect x="-6" y="-7" width="12" height="10" fill="#22160a"/><circle cx="0" cy="-2" r="3" fill="${GN}"/></g>`, throw: { c: [48, 56] } },
-  anemometre: { svg: A.anemometre.replace(/<path d="M\d+ \d+ A8 8 0 0 0 \d+ \d+ Z"[^>]*\/>/g, "") + `<g class="rotor" style="transform-box:view-box;transform-origin:60px 30px">${tube("M60 34 L28 26 M60 34 L92 26 M60 34 L60 12", GN, 2.4)}${[[28, 26], [92, 26], [60, 12]].map(([x, y], i) => pc(i, cup(x, y))).join("")}</g>`,
-    proj: cup(0, -2), throw: { c: [60, 26] } },
+  // (14/12) el rotor gira de veritat al voltant del pal (eix vertical), vist un poc des de dalt: els tres braços amb les
+  // cassoletes es dibuixen des de dalt i el grup s'aplana (scaleY) i gira (rotate): .rotor > .spin (td/10-parc.css)
+  anemometre: { svg: A.anemometre.replace(/<path d="M\d+ \d+ A8 8 0 0 0 \d+ \d+ Z"[^>]*\/>/g, "").replace(/<path d="M60 34 L28 26 M60 34 L92 26 M60 34 L60 12"[^>]*\/>/g, "")
+      + `<g class="rotor" style="transform-box:view-box;transform-origin:60px 30px"><g class="spin" style="transform-box:view-box;transform-origin:60px 30px">
+      ${[0, 120, 240].map((a, i) => { const r = a * Math.PI / 180, x = 60 + Math.cos(r) * 30, y = 30 + Math.sin(r) * 30, cx = x - Math.sin(r) * 5, cy = y + Math.cos(r) * 5;
+        return `<path d="M60 30 L${f(x)} ${f(y)}" stroke="${GN}" stroke-width="2.6" stroke-linecap="round"/>${pc(i, `<circle cx="${f(cx)}" cy="${f(cy)}" r="8" fill="#22160a" stroke="${GN}" stroke-width="2.4"/><path d="M${f(cx - Math.cos(r) * 7)} ${f(cy - Math.sin(r) * 7)} A7 7 0 0 1 ${f(cx + Math.cos(r) * 7)} ${f(cy + Math.sin(r) * 7)}" fill="${GN}" opacity="0.55"/>`)}`; }).join("")}</g>
+      <circle cx="60" cy="30" r="4" fill="${GN}"/></g>`,
+    proj: cup(0, -2), throw: { c: [60, 30] } },
   qualitat: { svg: A.qualitat + `<g class="aqi"><rect class="aqi-fill" x="38" y="70" width="0" height="12" fill="#fff" opacity="0.35"/><path class="aqi-mark" d="M38 66 l3 -4 l3 4" stroke="#fff" stroke-width="1.4" fill="none"/></g><circle class="alarm" cx="60" cy="18" r="5" fill="#ff3b4e" opacity="0"/>
+    <g class="smog">${[0, 1, 2].map(i => `<circle class="sm m${i}" cx="${48 + i * 12}" cy="14" r="${5 + i}" fill="#6a5a7a"/>`).join("")}</g>
     <g class="pcs">${["#3fdc8a", "#9fe86a", "#ffe14a", "#ff8a3a", "#ff3b4e", "#a03aff"].map((c, i) => pc(i, `<circle cx="${42 + i * 7.6}" cy="62" r="2.4" fill="${c}"/>`)).join("")}</g>`,
     proj: `<circle r="6" fill="#ff8a3a" opacity="0.35"/><circle r="3" fill="#ffe14a"/><circle cx="4" cy="-3" r="1.6" fill="#a03aff"/>`, throw: { c: [60, 62] } },
   sismograf: { svg: A.sismograf + `<g class="drum" style="transform-box:view-box;transform-origin:60px 62px"><path d="M28 62 A32 16 0 0 0 92 62" stroke="${GN}" stroke-width="1" stroke-dasharray="4 6" fill="none" opacity="0.6"/></g>` + pc(0, `<circle cx="60" cy="49" r="3" fill="#ff8a6a"/>`),
@@ -135,17 +143,55 @@ Object.assign(TD_ART, {
   colom: { svg: A.colom + `<g class="pcs">${[[70, 102], [78, 100], [62, 104]].map(([x, y], i) => pc(i, `<g transform="translate(${x} ${y})">${scrap[i]}</g>`)).join("")}</g>`,
     proj: `<g transform="scale(1.5)">${scrap[0]}</g>`, throw: { c: [70, 100] } },
   cervolciutat: { svg: A.cervolciutat, proj: tube("M0 10 C-4 0 -8 -6 -16 -12 M-8 -2 L-16 0 M-12 -8 L-14 -16", "#e8ffd8", 3), throw: { c: [60, 26] } },
-  falco: { svg: A.falco + `<g class="pcs">${[[34, 64, -40], [86, 64, 40], [60, 92, 0]].map(([x, y, a], i) => pc(i, feather(x, y, a))).join("")}</g><g class="wind">${tube("M20 30 L14 14 M100 30 L106 14 M60 112 V120", GF, 1.2, 'opacity="0.6"')}</g>`,
-    proj: feather(0, 0, 90), throw: { c: [60, 64] } },
-  ratpenat: { svg: A.ratpenat + `<g class="sonar">${[10, 18, 26].map((r, i) => `<path class="sn s${i}" d="M${60 - r * 0.8} ${f(20 - r * 0.2)} Q60 ${f(20 - r * 0.9)} ${60 + r * 0.8} ${f(20 - r * 0.2)}" stroke="${GF}" stroke-width="2" fill="none"/>`).join("")}</g>`,
-    proj: `<circle r="10" fill="none" stroke="${GF}" stroke-width="2.4"/><circle r="5" fill="none" stroke="#fff" stroke-width="1.6"/>`, throw: { c: [60, 52] } },
+  // (14/12) el falcó pelegrí, nou: posat dalt d'una cornisa, de perfil (mira a l'esquerra), amb el casc fosc, la
+  // bigotera, l'anell groc de l'ull, el bec ganxut, el pit barrat i les ales plegades amb les primàries llargues.
+  // Tot l'ocell és .bird (s'inclina cap a la distracció i ix disparat: el picat)
+  falco: { svg: `${runeBase(GF)}<g class="b">${box("M24 96 H96 V104 H24 Z", GF, 2.4)}${tube("M30 96 V104 M44 96 V104 M58 96 V104 M72 96 V104 M86 96 V104", GF, 1)}
+      <g class="bird" style="transform-box:view-box;transform-origin:60px 92px">
+        <path d="M52 30 C40 30 36 42 40 52 C42 66 50 82 62 92 L80 98 L74 86 C82 74 80 50 70 38 C66 32 60 30 52 30 Z" fill="#08201e"/>
+        ${tube("M52 30 C40 30 36 42 40 52 C42 66 50 82 62 92 L80 98 L74 86 C82 74 80 50 70 38 C66 32 60 30 52 30 Z", GF, 3)}
+        <path d="M44 28 C38 30 36 38 40 44 L52 44 C56 38 54 30 44 28 Z" fill="#14302c" stroke="${GF}" stroke-width="2"/>
+        ${tube("M44 44 C44 50 46 54 48 56", GF, 2.6)}
+        <circle cx="45" cy="37" r="4.6" fill="#ffd23f"/><circle cx="45" cy="37" r="2.6" fill="#08201e"/><circle cx="44" cy="36" r="0.9" fill="#fff"/>
+        <path d="M39 38 L31 41 L36 45 L40 43 Z" fill="#ffd23f" stroke="#8a6a10" stroke-width="1"/>
+        ${tube("M44 58 q6 -2 10 2 M44 66 q7 -2 12 2 M47 74 q6 -2 10 2", "#e8ffd8", 1.6)}
+        <path d="M60 46 C74 48 82 66 80 84 L92 100 L72 92 C62 82 58 64 60 46 Z" fill="#0c2a26" stroke="${GF}" stroke-width="2.4" stroke-linejoin="round"/>
+        ${tube("M66 56 C72 64 74 74 74 84 M70 52 C78 62 80 74 80 86", GF, 1.4)}
+        <g class="pcs">${[[78, 92, 30], [86, 98, 40], [72, 96, 20]].map(([x, y, a], i) => pc(i, feather(x, y, a))).join("")}</g>
+        <path d="M58 92 l-4 6 M64 94 l-2 6" stroke="#ffd23f" stroke-width="2.2" stroke-linecap="round"/></g></g>`,
+    proj: feather(0, 0, 90), throw: { c: [72, 90] } },
+  // (14/12) el rat penat del pont, nou: penjat cap per avall d'una biga de ferro (dalt), embolicat amb les ales de plaques
+  // amb varetes; el cap, baix, amb dues orelles enormes que són altaveus (cons amb anells, a l'estil d'un Noibat), una
+  // visera amb l'ull i les ones de so que ixen de les orelles (.sn)
+  ratpenat: { svg: `${runeBase(GF)}<g class="b">
+      <path d="M6 8 H114 V20 H6 Z" fill="#14181e" stroke="#8a93a2" stroke-width="2.4"/>${tube("M6 8 L22 20 L38 8 L54 20 L70 8 L86 20 L102 8 L114 18", "#5a6270", 1.6)}
+      ${[16, 104].map(x => `<circle cx="${x}" cy="14" r="2" fill="#cfd6e0"/>`).join("")}
+      <g class="hang" style="transform-box:view-box;transform-origin:60px 20px">
+        ${tube("M54 20 V28 M66 20 V28 M50 28 H58 M62 28 H70", "#cfd6e0", 2.4)}
+        <path d="M44 30 Q60 24 76 30 L80 62 Q60 72 40 62 Z" fill="#08201e"/>${tube("M44 30 Q60 24 76 30 L80 62 Q60 72 40 62 Z", GF, 3)}
+        <path d="M44 32 Q26 46 32 66 L42 62 Z M76 32 Q94 46 88 66 L78 62 Z" fill="#0c2a26" stroke="${GF}" stroke-width="2.2" stroke-linejoin="round"/>
+        ${tube("M40 36 L34 58 M80 36 L86 58 M50 38 V62 M60 36 V66 M70 38 V62", "#7ab8b0", 1.2)}
+        <path d="M46 66 Q60 60 74 66 Q76 82 60 86 Q44 82 46 66 Z" fill="#08201e" stroke="${GF}" stroke-width="2.6"/>
+        <rect x="50" y="70" width="20" height="6" rx="3" fill="#14302c" stroke="${GF}" stroke-width="1.4"/><circle cx="60" cy="73" r="2.4" fill="#ff3b4e"/>
+        ${[[-1, 34], [1, 86]].map(([s2, x]) => `<g transform="translate(${x} 80) rotate(${s2 * 34})"><path d="M-15 -8 L15 -8 L11 22 Q0 34 -11 22 Z" fill="#0c2a26" stroke="${GF}" stroke-width="2.6" stroke-linejoin="round"/>
+          <circle cx="0" cy="16" r="10" fill="#14302c" stroke="#e8fffb" stroke-width="1.6"/><circle cx="0" cy="16" r="6.4" fill="none" stroke="${GF}" stroke-width="1.4"/><circle class="spk" cx="0" cy="16" r="3" fill="${GF}"/>${tube("M-11 -2 H11", "#7ab8b0", 1.2)}</g>`).join("")}
+        <path d="M56 86 L60 92 L64 86" fill="none" stroke="#e8fffb" stroke-width="1.6"/></g></g>
+    <g class="sonar">${[12, 22, 32].map((r, i) => `<path class="sn s${i}" d="M${(60 - r).toFixed(0)} ${(96 + r * 0.2).toFixed(0)} Q60 ${(96 + r * 0.9).toFixed(0)} ${(60 + r).toFixed(0)} ${(96 + r * 0.2).toFixed(0)}" stroke="${GF}" stroke-width="2.2" fill="none"/>`).join("")}</g>`,
+    proj: `<circle r="10" fill="none" stroke="${GF}" stroke-width="2.4" stroke-dasharray="5 3"/><circle r="5.5" fill="none" stroke="#fff" stroke-width="1.6"/><circle r="2" fill="${GF}"/>`, throw: { c: [60, 98] } },
   puntverd: { svg: A.puntverd + `<g class="pcs">${pc(0, `<rect x="40" y="30" width="7" height="11" rx="2" fill="#cfd6e0" stroke="#7fff9a" stroke-width="1.2"/>`)}${pc(1, `<path d="M56 40 V30 Q56 26 59 26 Q62 26 62 30 V40 Z" fill="#7fd1ff" opacity="0.8" stroke="#fff" stroke-width="1"/>`)}${pc(2, `<rect x="68" y="32" width="10" height="9" rx="1.5" fill="#c8925a" stroke="#e8c070" stroke-width="1"/>`)}</g>`,
     proj: `<rect x="-4" y="-6" width="8" height="12" rx="2" fill="#cfd6e0" stroke="#7fff9a" stroke-width="1.4"/><path d="M-4 -2 H4" stroke="#ff3b4e" stroke-width="1.4"/>`, throw: { c: [59, 34] } },
   hotel: { svg: A.hotel + `<g class="pcs">${[[22, 40], [100, 52], [24, 70]].map(([x, y], i) => pc(i, bee(x, y))).join("")}</g>`,
     proj: bee(0, 0), throw: { c: [22, 40] } },
-  compactadora: { svg: A.compactadora.replace("${tube(\"M60 44 V56\", GC, 4)}", "") + pc(0, `<rect x="52" y="76" width="16" height="16" rx="2" fill="#c8925a" stroke="#e8c070" stroke-width="1.4"/>`) + `<text class="scrapn" x="60" y="22" text-anchor="middle" font-size="8" font-weight="800" fill="#e8c070">0</text>`,
-    proj: `<rect x="-8" y="-8" width="16" height="16" rx="2" fill="#c8925a" stroke="#e8c070" stroke-width="1.6"/><path d="M-8 -2 L0 -4 L8 2 M-3 -8 L-5 8" stroke="#6a6e76" stroke-width="1.2"/>`, throw: { c: [60, 84] } },
-  horta: { svg: A.horta + `<g class="pcs">${[[30, 50], [38, 58], [32, 68]].map(([x, y], i) => pc(i, tomato(x, y))).join("")}</g><g class="harvest"></g>`,
+  // (14/12) la premsa de veritat: la tremuja de dalt (on entra la ferralla de les que moren), el cilindre, el pistó amb
+  // la placa (.piston, baixa a premsar) i, a la cambra, la bala de ferralla (.bale, creix amb la ferralla que porta)
+  compactadora: { svg: `${runeBase(GC)}<g class="b">${box("M22 20 H98 V104 H22 Z", GC, 3)}${tube("M28 60 V104 M92 60 V104", GC, 1.4)}
+      ${box("M36 22 H84 V36 H36 Z", GC, 2.4)}<path d="M84 8 H104 L96 26 H88 Z" fill="#1a0f24" stroke="${GC}" stroke-width="2.2" stroke-linejoin="round"/>
+      <g class="piston">${tube("M60 36 V52", GC, 4)}${box("M34 52 H86 V60 H34 Z", GC, 2.2)}</g>
+      ${pc(0, `<g class="bale">${box("M40 68 H80 V100 H40 Z", "#c8925a", 2)}${tube("M40 76 L60 72 L80 80 M40 88 L56 84 L80 92 M52 68 L48 100 M68 68 L72 100", "#e8c070", 1.4)}
+        <circle cx="50" cy="82" r="3.4" fill="#6a6e76"/><rect x="62" y="90" width="9" height="5" fill="#a8532a"/><circle cx="72" cy="74" r="2.6" fill="#b8b03a"/></g>`)}
+      ${core(60, 29, GC, 2.4)}</g><text class="scrapn" x="60" y="15" text-anchor="middle" font-size="9" font-weight="800" fill="#e8c070">0</text>`,
+    proj: `<rect x="-9" y="-9" width="18" height="18" rx="2" fill="#c8925a" stroke="#e8c070" stroke-width="1.6"/><path d="M-9 -2 L0 -4 L9 2 M-3 -9 L-5 9" stroke="#6a6e76" stroke-width="1.2"/><circle cx="4" cy="4" r="2" fill="#b8b03a"/>`, throw: { c: [60, 84] } },
+  horta: { svg: A.horta + `<g class="drops">${[0, 1, 2].map(i => `<path class="dp d${i}" d="M${92 + i * 4} 66 q-2 4 0 6 q2 -2 0 -6 Z" fill="#7fd1ff"/>`).join("")}</g><g class="pcs">${[[30, 50], [38, 58], [32, 68]].map(([x, y], i) => pc(i, tomato(x, y))).join("")}</g><g class="harvest"></g>`,
     proj: tomato(0, 0), throw: { c: [34, 58] } },
 });
 })();
@@ -153,15 +199,34 @@ Object.assign(TD_ART, {
 // ---- les Matrícules d'Honor de la Metròpoli (món 6 de cada sala; 14/12): les dues criatures de la fusió, juntes damunt
 // d'una sola base (sense la base de cadascuna), més grans les peces que llancen
 (() => {
+const pc = (k, inner) => `<g class="pc k${k}">${inner}</g>`; // (les mateixes ajudes que a dalt)
+const ivy = (x, y, a, s, c = TD_GLOW.mnt) => `<path d="M0 0 L${s * 0.2} ${-s * 0.5} L${s * 0.5} ${-s * 0.7} L${s * 0.55} ${-s * 0.35} L${s} ${-s * 0.45} L${s * 0.75} 0 L${s} ${s * 0.45} L${s * 0.55} ${s * 0.35} L${s * 0.5} ${s * 0.7} L${s * 0.2} ${s * 0.5} Z" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${a})" fill="#0f1f08" stroke="${c}" stroke-width="1.6" stroke-linejoin="round"/>`;
+const GM = TD_GLOW.mnt;
 const noBase = svg => svg.replace(/<g class="rune">[\s\S]*?<\/g>/, "");
 Object.assign(TD_ART, {
-  // Ciutat intel·ligent: el Mapa de calor al darrere (gran) i el Semàfor lògic al davant, a l'esquerra
-  ciutatintel: { svg: `${runeBase(TD_GLOW.dad)}<g transform="translate(22 -6) scale(0.86)">${noBase(TD_ART.mapacalor.svg)}</g>
-      <g transform="translate(-4 30) scale(0.62)">${noBase(TD_ART.semaforlogic.svg)}</g>`,
-    proj: TD_ART.mapacalor.proj, throw: { c: [74, 40] } },
-  // Selva urbana: la paret d'heura al darrere i la llosa partida per les arrels al davant
-  selvaurbana: { svg: `${runeBase(TD_GLOW.mnt)}<g transform="translate(18 -8) scale(0.82)">${noBase(TD_ART.heura.svg)}</g>
-      <g transform="translate(-6 30) scale(0.7)">${noBase(TD_ART.arrel.svg)}</g>`,
-    proj: TD_ART.heura.proj, throw: { c: [64, 46] } },
+  // (14/12) Ciutat intel·ligent, nova: una ciutat en miniatura (tres gratacels amb finestres) i, al mig, la torre de
+  // control amb l'antena i el semàfor; una xarxa de dades (punts i línies) uneix els edificis. Llança paquets de dades
+  ciutatintel: { svg: `${runeBase(TD_GLOW.dad)}<g class="b">
+      ${[[22, 50, 22], [80, 40, 24]].map(([x, y, w], k) => `<path d="M${x} ${y} H${x + w} V102 H${x} Z" fill="#211c08"/>${tube(`M${x} ${y} H${x + w} V102 H${x} Z`, TD_GLOW.dad, 2.4)}
+        ${Array.from({ length: 10 }, (_, i) => `<rect class="win w${(i + k) % 3}" x="${x + 4 + (i % 2) * (w / 2 - 1)}" y="${y + 6 + Math.floor(i / 2) * 10}" width="${w / 2 - 8}" height="5" fill="#ffe14a"/>`).join("")}`).join("")}
+      <path d="M48 30 H72 V102 H48 Z" fill="#211c08"/>${tube("M48 30 H72 V102 H48 Z M60 30 V12 M54 18 H66", TD_GLOW.dad, 3)}
+      <g class="lights">${["#ff3b4e", "#ffb347", "#3fdc8a"].map((c, i) => `<circle class="lt l${i}" cx="60" cy="${44 + i * 13}" r="5" fill="${c}"/>`).join("")}</g>
+      <g class="ant">${[8, 14, 20].map(r => `<path d="M${60 - r * 0.7} ${12 - r * 0.5} A${r} ${r} 0 0 1 ${60 + r * 0.7} ${12 - r * 0.5}" stroke="${TD_GLOW.dad}" stroke-width="1.6" fill="none"/>`).join("")}</g>
+      <g class="net">${tube("M33 46 L60 26 L92 36 M33 46 L60 84 L92 36", "#7fd1ff", 1.2, 'stroke-dasharray="3 3"')}${[[33, 46], [60, 26], [92, 36], [60, 84]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2.6" fill="#7fd1ff"/>`).join("")}</g>
+      <circle cx="60" cy="12" r="3" fill="#fff"/></g>`,
+    proj: `<rect x="-6" y="-6" width="12" height="12" rx="2" fill="#7fd1ff" stroke="#fff" stroke-width="1.2" transform="rotate(45)"/><path d="M-3 0 H3 M0 -3 V3" stroke="#14202a" stroke-width="1.4"/>`, throw: { c: [60, 12] } },
+  // (14/12) Selva urbana, nova i feta d'una peça: una llosa d'asfalt partida i aixecada per arrels gruixudes; de
+  // l'esquerda creix un tros de paret de rajoles, l'heura s'hi enfila i el corona un arbret; les fulles de l'heura són
+  // el que llança
+  selvaurbana: { svg: `${runeBase(GM)}<g class="b">
+      <path d="M14 82 L54 74 L58 94 L18 100 Z M64 72 L104 80 L100 100 L62 94 Z" fill="#26282c" stroke="#8a8ea0" stroke-width="2" stroke-linejoin="round"/>
+      ${tube("M24 90 L34 84 M84 82 L94 90 M40 80 L44 92", "#5a5e6a", 1.2)}
+      <g class="roots">${tube("M60 104 C58 96 50 92 40 96 C30 100 22 96 16 104 M60 104 C62 94 72 90 82 94 C92 98 98 94 104 104 M60 96 C56 88 58 80 60 72", "#8a6a3a", 4)}${tube("M44 94 q-4 4 -2 10 M78 92 q6 4 6 10", "#8a6a3a", 2)}</g>
+      <path d="M42 30 H78 V74 H42 Z" fill="#3a2418"/>${[0, 1, 2, 3, 4].map(r => [0, 1, 2].map(c => `<rect x="${42 + c * 12 + (r % 2) * 6 - (r % 2 && c === 2 ? 6 : 0)}" y="${30 + r * 9}" width="${r % 2 && c === 2 ? 6 : 11}" height="8" fill="#8a5a3a" stroke="#3a2418" stroke-width="0.8"/>`).join("")).join("")}
+      ${tube("M42 30 H78 V74 H42 Z", "#c8925a", 2)}
+      ${tube("M60 74 C54 64 64 56 58 46 C52 38 62 32 60 22 M52 70 C46 62 48 52 44 44 M68 70 C74 60 72 50 76 42", "#5aa83a", 2.4)}
+      <g class="crown">${[[60, 14, 12], [50, 20, 9], [70, 20, 9]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#1f4a22" stroke="${GM}" stroke-width="2"/>`).join("")}${tube("M60 22 V30", "#8a6a3a", 3)}</g>
+      <g class="pcs">${[[56, 62, -30], [62, 50, 20], [56, 38, -20], [46, 56, 160], [72, 54, 10], [70, 44, -40]].map(([x, y, a], i) => pc(i, ivy(x, y, a, 9, "#9fff6a"))).join("")}</g></g>`,
+    proj: TD_ART.heura.proj, throw: { c: [60, 50] } },
 });
 })();

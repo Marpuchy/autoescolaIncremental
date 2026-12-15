@@ -3,13 +3,6 @@
 // tdbMetroK (la velocitat de cada distracció, des de tdbSpeedMult), tdbMetroTick (cada fotograma, des de tdbUpdate) i
 // tdbMetroEnemy (cada distracció, cada fotograma: les habilitats dels enemics i caps nous).
 const tdbMW = () => tdb.world.base || tdb.world;
-// la distància d del camí del món base, en el camí d'ara (a l'onada 50 el camí s'allarga pel principi)
-function tdbMetroOff() { // el tros nou del principi (ext.pre) o res
-  const W = tdb.world, B = W.base || W;
-  if (W._mOff == null) W._mOff = W.extended && B.ext?.pre && W.path ? tdbPath(W.path).total - tdbPath(W.path.slice(B.ext.pre.length)).total : 0;
-  return W._mOff;
-}
-function tdbMetroRelines() { $("tdb-lines")?.querySelectorAll(".tdb-lights, .tdb-holos").forEach(g => g.remove()); }
 // ---- Món 6: la Torre central. layouts + floors: cada 10 onades es puja a la planta següent (un traçat nou, per ordre)
 function tdbFloorUp() {
   const n = (tdb.world.base || tdb.world).layouts.length, i = tdb.world.layoutI || 0;
@@ -19,38 +12,65 @@ function tdbFloorUp() {
   $("tdb-map")?.classList.remove("floorup"); void $("tdb-map")?.offsetWidth; $("tdb-map")?.classList.add("floorup");
 }
 
-// ---- Món 2: els Semàfors. lights: [d, cada, roig]: un semàfor a la distància d; en roig, les que arriben a la línia
-// s'hi paren (i s'amunteguen); en verd, ixen de colp (més ràpides un moment). Les que tenen runRed se'l salten.
-function tdbLightRed(i, L) { return ((tdb.time + i * 1.7) % L[1]) < L[2]; }
+// ---- (14/12) els semàfors i els anuncis són punts del mapa ([x, y, …]): valen per a tots els camins que hi passen (els
+// mons tenen dues entrades, i la Torre canvia de camí a cada planta). tdbMetroPts: on cau cada punt de cada camí (la
+// distància d per al camí i), o res si el camí no hi passa
+function tdbMetroPts(list) {
+  return list.map(([x, y]) => tdb.paths.map(P => { let best = null;
+    for (let d = 0; d <= P.total; d += 4) { const [px, py] = P.at(d), q = Math.hypot(px - x, py - y); if (q < 9 && (!best || q < best.q)) best = { d, q }; }
+    return best ? best.d : null; }));
+}
+function tdbMetroPrep() { // (es refà quan canvien els camins: tdbMetroRelines)
+  const W = tdbMW();
+  if (W.lights && !tdb.lightPts) tdb.lightPts = tdbMetroPts(W.lights);
+  if (W.holos && !tdb.holoPts) tdb.holoPts = tdbMetroPts(W.holos);
+}
+function tdbMetroRelines() { tdb.lightPts = tdb.holoPts = null; $("tdb-lines")?.querySelectorAll(".tdb-lights, .tdb-holos").forEach(g => g.remove()); tdbMetroDraw(); }
+// el que es veu des que s'obri el mapa (abans de la primera onada)
+function tdbMetroDraw() {
+  const W = tdbMW(); tdbMetroPrep();
+  if (W.lights) tdbSemDraw();
+  if (W.holos) tdbHolosDraw();
+  if (W.blackout) { tdb.blackWas = undefined; tdbBlackDraw(tdbBlackOn()); }
+}
+// la direcció del camí al punt (per a girar la línia d'aturada)
+function tdbMetroDir(i, j, pts) { const k = pts[i].findIndex(d => d != null), P = tdb.paths[k], d = pts[i][k]; const [x, y] = tdbS(...P.at(d)), [x2, y2] = tdbS(...P.at(Math.min(P.total, d + 4)));
+  return { x, y, a: Math.atan2(y2 - y, x2 - x) * 180 / Math.PI, P, d }; }
+
+// ---- Món 2: els Semàfors. lights: [x, y, cada, roig]: un semàfor a cada punt; en roig, les que arriben a la línia s'hi
+// paren (i s'amunteguen); en verd, ixen de colp (més ràpides un moment). Les que tenen runRed se'l salten.
+function tdbLightRed(i, L) { return ((tdb.time + i * 1.7) % L[2]) < L[3]; }
 function tdbLightsK(e) {
   const W = tdbMW();
   if (e.greenT > 0) return 1.25;
-  if (e.def.runRed || tdb.paths.indexOf(tdbP(e)) > 0) return 1;
-  const off = tdbMetroOff();
+  if (e.def.runRed) return 1;
+  tdbMetroPrep();
+  const pi = tdb.paths.indexOf(tdbP(e));
   for (let i = 0; i < W.lights.length; i++) {
-    const L = W.lights[i], d = L[0] + off;
-    if (e.dist >= d - 46 && e.dist <= d && tdbLightRed(i, L)) { e.atRed = true; return 0; }
+    const d = tdb.lightPts[i]?.[pi];
+    if (d != null && e.dist >= d - 46 && e.dist <= d && tdbLightRed(i, W.lights[i])) { e.atRed = true; return 0; }
   }
   if (e.atRed) { e.atRed = false; e.greenT = 1.1; }
   return 1;
 }
 function tdbSemDraw() {
-  const W = tdbMW(), off = tdbMetroOff(), P = tdb.paths[0];
+  const W = tdbMW(); tdbMetroPrep();
   let g = $("tdb-lines").querySelector(".tdb-lights");
   if (!g) {
     g = el("g", { class: "tdb-lights" }, $("tdb-lines"));
     g.innerHTML = W.lights.map((L, i) => {
-      const d = L[0] + off, [x, y] = tdbS(...P.at(d)), [x2, y2] = tdbS(...P.at(d + 4)), a = Math.atan2(y2 - y, x2 - x) * 180 / Math.PI;
+      if (!tdb.lightPts[i].some(d => d != null)) return ""; // (a la Torre, en aquesta planta no hi passa cap camí)
+      const { x, y, a } = tdbMetroDir(i, 0, tdb.lightPts);
       return `<g class="tl" data-i="${i}" transform="translate(${x.toFixed(0)} ${y.toFixed(0)}) rotate(${a.toFixed(0)})">
         <path d="M0 -36 V36" class="tl-stop"/><g transform="translate(-14 -58) rotate(${(-a).toFixed(0)})"><path d="M0 0 V34" class="tl-pole"/>
         <rect x="-11" y="-46" width="22" height="48" rx="6" class="tl-box"/><circle cx="0" cy="-34" r="6" class="tl-r"/><circle cx="0" cy="-20" r="6" class="tl-a"/><circle cx="0" cy="-6" r="6" class="tl-g"/></g></g>`;
     }).join("");
   }
-  g.querySelectorAll(".tl").forEach(n => { const i = +n.dataset.i, L = W.lights[i], red = tdbLightRed(i, L), amber = !red && ((tdb.time + i * 1.7) % L[1]) > L[1] - 0.8;
+  g.querySelectorAll(".tl").forEach(n => { const i = +n.dataset.i, L = W.lights[i], red = tdbLightRed(i, L), amber = !red && ((tdb.time + i * 1.7) % L[2]) > L[2] - 0.8;
     n.setAttribute("class", `tl ${red ? "red" : amber ? "amber" : "green"}`); });
 }
 
-// ---- Món 3: els Hologrames. holos: [d, cada]: anuncis hologràfics al costat del camí; cada «cada» segons en fan dos
+// ---- Món 3: els Hologrames. holos: [x, y, cada]: anuncis hologràfics al costat del camí; cada «cada» segons en fan dos
 // distraccions falses (def.fake) a eixe punt del camí. Les criatures hi disparen (un colp i s'esvaïxen): tirs perduts.
 // No donen res (ni maná, ni saber, ni ferralla), no lleven vides, no fan esperar l'onada i s'apaguen als 6 s.
 function tdbHoloSpawn(type, d, P = tdb.paths[0], src = null) {
@@ -61,23 +81,24 @@ function tdbHoloSpawn(type, d, P = tdb.paths[0], src = null) {
   return e;
 }
 function tdbHolosDraw() {
-  const W = tdbMW(), off = tdbMetroOff(), P = tdb.paths[0];
+  const W = tdbMW(); tdbMetroPrep();
   if ($("tdb-lines").querySelector(".tdb-holos")) return;
   const g = el("g", { class: "tdb-holos" }, $("tdb-lines"));
-  g.innerHTML = W.holos.map(([d], i) => { const [x, y] = tdbS(...P.at(d + off)), [x2, y2] = tdbS(...P.at(d + off + 4)), nx = -(y2 - y), ny = x2 - x, L = Math.hypot(nx, ny) || 1;
-    const bx = x + nx / L * 70, by = y + ny / L * 70;
+  g.innerHTML = W.holos.map((H, i) => { if (!tdb.holoPts[i].some(d => d != null)) return `<g class="hb"></g>`;
+    const { x, y, a } = tdbMetroDir(i, 0, tdb.holoPts), r = (a - 90) * Math.PI / 180, bx = x + Math.cos(r) * 70, by = y + Math.sin(r) * 70;
     return `<g class="hb" transform="translate(${bx.toFixed(0)} ${by.toFixed(0)})"><path d="M0 0 V26" class="hb-pole"/><rect x="-34" y="-30" width="68" height="34" rx="4" class="hb-box"/>
       <path d="M-26 -20 H6 M-26 -12 H18 M-26 -4 H-2" class="hb-txt"/><circle cx="22" cy="-18" r="6" class="hb-dot"/>
       <path d="M0 4 L${(x - bx).toFixed(0)} ${(y - by).toFixed(0)}" class="hb-beam"/></g>`; }).join("");
 }
 function tdbHolosTick(dt) {
-  const W = tdbMW(), off = tdbMetroOff();
+  const W = tdbMW();
   tdbHolosDraw();
-  if (tdb.waveRunning) W.holos.forEach(([d, every], i) => {
-    tdb.holoT ||= []; if ((tdb.holoT[i] = (tdb.holoT[i] ?? every * 0.5) - dt) > 0) return; tdb.holoT[i] = every;
+  if (tdb.waveRunning) W.holos.forEach((H, i) => {
+    tdb.holoT ||= []; if ((tdb.holoT[i] = (tdb.holoT[i] ?? H[2] * 0.5) - dt) > 0) return; tdb.holoT[i] = H[2];
+    const k = tdb.holoPts[i].findIndex(d => d != null); if (k < 0) return;
     const real = tdb.enemies.filter(e => !e.def.fake && !e.def.boss), types = real.length ? real.map(e => e.type) : ["notificacio"];
-    for (let k = 0; k < 2; k++) tdbHoloSpawn(types[Math.floor(Math.random() * types.length)], d + off - 30 + k * 60);
-    $("tdb-lines").querySelectorAll(".tdb-holos .hb")[i]?.classList.remove("on"); void $("tdb-lines").offsetWidth; $("tdb-lines").querySelectorAll(".tdb-holos .hb")[i]?.classList.add("on");
+    for (let j = 0; j < 2; j++) tdbHoloSpawn(types[Math.floor(Math.random() * types.length)], tdb.holoPts[i][k] - 30 + j * 60, tdb.paths[k]);
+    const n = $("tdb-lines").querySelectorAll(".tdb-holos .hb")[i]; n?.classList.remove("on"); void $("tdb-lines").offsetWidth; n?.classList.add("on");
   });
 }
 // les falses s'apaguen soles (i quan s'acaba l'onada)
@@ -170,6 +191,7 @@ function tdbGuardsTick(dt) {
 // ---- cada fotograma
 function tdbMetroTick(dt) {
   const W = tdbMW();
+  if ($("tdb-lines")?.querySelector(".tdb-smart")) tdbSmartGone(); // (els semàfors de la Ciutat intel·ligent, si l'han venuda)
   if (W.lights) tdbSemDraw();
   if (W.holos) tdbHolosTick(dt);
   if (tdb.enemies.some(e => e.def.fake)) tdbFakesTick(dt);
