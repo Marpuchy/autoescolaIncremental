@@ -25,6 +25,9 @@ const TD_DEMO_SCENES = {
   observatoriMetro: { view: [380, 150, 780, 540], path: [[1400, 470], [300, 470]], slots: [[640, 330]], spawn: [["notificacio", "procrastinacio", "notificacio", "notificacio", "procrastinacio"], 2.2], gap: 0.35 },
   tonyinesMetro: { view: [380, 150, 780, 540], path: [[1400, 470], [300, 470]], slots: [[640, 330]], spawn: [["notificacio", "notificacio", "procrastinacio", "notificacio", "notificacio", "notificacio"], 2], gap: 0.3 },
   crancreialMetro: { view: [380, 150, 780, 540], path: [[1400, 470], [300, 470]], slots: [[600, 320]], spawn: [["patinet", "robotferralla", "lladre", "patinet", "robotferralla", "patinet"], 1.8], gap: 0.3 },
+  // (15/12) les Matrícules noves de la Metròpoli: la Nau entre hologrames (holo: cada quants segons en salten dos)
+  nauping:     { view: [380, 150, 780, 540], path: [[1400, 470], [300, 470]], slots: [[640, 330]], spawn: [["notificacio", "procrastinacio", "notificacio", "notificacio", "procrastinacio"], 2.4], gap: 0.4, holo: 3 },
+  gatscarrer:  { view: [380, 150, 780, 540], path: [[1400, 470], [300, 470]], slots: [[640, 330]], spawn: [["notificacio", "notificacio", "procrastinacio", "notificacio", "notificacio", "notificacio"], 2.2], gap: 0.35 },
   crancreial:  { view: [380, 150, 780, 540], path: [[1400, 470], [300, 470]], slots: [[600, 320]], spawn: [["notificacio", "notificacio", "notificacio", "procrastinacio", "notificacio"], 2.4], gap: 0.3 },
   dijkstra:    { view: [380, 150, 780, 540], path: TD_DEMO_ROAD, slots: [[600, 340]], spawn: [["notificacio", "notificacio", "notificacio", "notificacio", "notificacio", "notificacio"], 2.6], gap: 0.3, dark: [[0.1, 0.9]] },
   observatori: { view: [380, 150, 780, 540], path: TD_DEMO_ROAD, slots: [[640, 330]], spawn: [["notificacio", "notificacio", "procrastinacio", "notificacio"], 2.6], gap: 0.5, dark: [[0.1, 0.9]] },
@@ -198,6 +201,8 @@ function tdDemoBoot() {
       next = tdb.time + every;
       group.forEach((type, i) => tdb.spawnQueue.push([type, i ? gap : 0.01]));
     }
+    if (scene.holo && typeof tdbHoloSpawn === "function" && tdb.time >= (tdb.demoHoloT ?? 1.5)) { tdb.demoHoloT = tdb.time + scene.holo; // (els hologrames, com al món 3)
+      const P = tdb.paths[0]; for (const k of [0.22, 0.3]) tdbHoloSpawn("notificacio", P.total * k, P); }
     tdb.mana = 1e9;
     requestAnimationFrame(spawn);
   };

@@ -4,7 +4,7 @@
 // tdbParcTower) i el seu especial (TD_SPECIAL_FX, ací davall). Res reciclat de l'Abisme: projectils i efectes propis.
 
 // ---- eines: un projectil que vola d'un punt a l'altre (corba) i pega en arribar; capes d'efecte que s'esvaïxen
-const tdbMtTop = t => { const [x, y] = tdbS(...tdbTPos(t)); return [x, y - 40]; }; // (la boca: el mig del dibuix, perquè el tir isca de la criatura)
+const tdbMtTop = t => { const [x, y] = tdbS(...tdbTPos(t)); return [x, y - 40 - (t.alt || 0)]; }; // (la boca: el mig del dibuix, perquè el tir isca de la criatura)
 // (els <animateMotion> compten des de l'inici del document: els nous han de començar ara, si no apareixen ja al final)
 const tdbMtNow = () => ($("tdb-svg")?.getCurrentTime?.() || 0).toFixed(2) + "s";
 // Jardí vertical: la zona és un parterre (terra, una tanca de bardissa amb flors i reg), no la reserva marina electrificada
@@ -94,6 +94,7 @@ function tdbMhPowered(t) {
 function tdbMhMetroTick(t, dt) {
   const D = TD_DEFENDERS[t.id];
   if (!D.metro || tdb.towers[t.slot] !== t) return;
+  if (typeof tdbMhNouTick === "function") tdbMhNouTick(t, dt); // (les Matrícules noves de la Metròpoli: 13-mh-noves.js)
   if (D.mtShot === "capsula" && (t.capT = (t.capT ?? 0.5) - dt) <= 0) { t.capT = 1 / t.stats.rate; tdbMtCapsule(t); }
   if (D.special?.type === "cubgegant") { // el Cranc: les llums de la ferralla i, quan n'hi ha prou, el cub gegant
     const need = D.special.need; t.svg?.querySelectorAll(".led").forEach((n, i) => n.setAttribute("fill", i < Math.round((t.scrap || 0) / need * 5) ? "#ffb347" : "#2a2e36"));

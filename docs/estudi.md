@@ -309,3 +309,9 @@ la forma imbuïda (`TD_MH_METRO_DATA`, `js/td/battle/12-mh-metro.js`). Detall a 
     alenteixen i curen; crescuda que arrossega.
   - Pergamins: als mons 1-4 de cada sala (les tres noves i Ciutat intel·ligent / Selva urbana, que passarien del 6 al 4);
     al 5, la versió potenciada; el 6, per decidir.
+- **Les dues de prova ja combaten** (15/12): `nauping` i `gatscarrer` són a `TD_DEFENDERS` (rar "mh", sense recepta encara:
+  només es veuen a les demostracions, tddemo.html?d=nauping). Combat a js/td/battle/13-mh-noves.js (tirs `laserping` i
+  `gat` a TDB_MT_SHOT, especials `abduccio` i `colonia`, pas `tdbMhNouTick` cridat des de `tdbMhMetroTick`).
+  Nau: vola amb `roam` (com el Dron depurador), es gira cap on va (`.dir`), escaneja cada 2,5 s (`scan`: hologrames fora,
+  les altres marcades). Gats: emboscada ×2 al primer colp a cada una (`e.gats`), esgarrapada (dot d'ombra), `darkSight`.
+  La demostració de la Nau fa saltar hologrames (`holo` a l'escena, demo.js).

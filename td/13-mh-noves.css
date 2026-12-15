@@ -53,4 +53,12 @@
 .tdc-riurenat .fly { animation: mn-fly 3.4s ease-in-out infinite; }
 @keyframes mn-fly { 0%, 100% { transform: translate(0, 0); } 30% { transform: translate(10px, -4px); } 65% { transform: translate(-8px, 3px); } }
 .tdc-riurenat .wing { transform-box: fill-box; transform-origin: center; animation: mn-rotor 0.12s linear infinite; }
+/* al combat: el ping del làser, l'escaneig, el raig tractor i la que s'enduu */
+.tdb-mtfx .mn-ping, .tdb-mtfx .mn-scan { transform-box: fill-box; transform-origin: center; animation: mn-ring 0.5s ease-out both; }
+.tdb-mtfx .mn-scan { animation-duration: 0.8s; }
+@keyframes mn-ring { from { transform: scale(0.2); opacity: 1; } to { transform: scale(1); opacity: 0; } }
+.tdb-mtfx .mn-tractor { transform-box: fill-box; transform-origin: center; animation: mn-tractor 0.6s ease-in infinite; }
+@keyframes mn-tractor { from { transform: translateY(0) scale(1); opacity: 0.9; } to { transform: translateY(-60px) scale(0.4); opacity: 0; } }
+.mn-abduct > svg, .mn-abduct > g { animation: mn-lift 0.8s ease-in both; }
+@keyframes mn-lift { to { transform: translateY(-50px) scale(0.6); opacity: 0.2; } }
 @media (prefers-reduced-motion: reduce) { .tdc-nauping *, .tdc-gatscarrer *, .tdc-gratacel *, .tdc-mecha *, .tdc-parallamps *, .tdc-riurenat * { animation: none !important; } }

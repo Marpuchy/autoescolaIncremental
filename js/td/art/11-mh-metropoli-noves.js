@@ -12,7 +12,7 @@ const M = {};
 // ping al llom (fa ping: les ones), els rotors del dron depurador a les ales, la cabina amb el pilot (un cursor >_),
 // ullets de babord amb codi, i els motors de darrere amb la flama rosa i cian
 M.nauping = { name: "Nau de ping", el: ["electric", "llum"], svg: (() => { const G = TD_GLOW.prg;
-  return `${runeBase(G)}<ellipse cx="60" cy="106" rx="30" ry="5" fill="#000" opacity="0.35"/><g class="b"><g class="hover">
+  return `${runeBase(G)}<g class="fly"><ellipse class="fly-shadow" cx="60" cy="106" rx="30" ry="5" fill="#000" opacity="0.35"/><g class="b"><g class="hover"><g class="dir">
     <g class="flame">${fillD("M10 51 L-6 55 L-14 58 L-6 61 L10 65 Z", N.pink, 0.55)}${fillD("M10 53 L-2 58 L10 63 Z", "#fff", 0.9)}${fillD("M11 66 L0 69.5 L11 73 Z", N.cyan, 0.6)}</g>
     ${box("M44 48 L30 26 H42 L62 48 Z", G, 2.2, "#0c1a14")}${box("M44 70 L30 92 H42 L62 70 Z", G, 2.2, "#0c1a14")}
     <g class="rotor r1"><ellipse cx="36" cy="25" rx="10" ry="2.2" fill="${N.white}" opacity="0.5"/></g><g class="rotor r2"><ellipse cx="36" cy="93" rx="10" ry="2.2" fill="${N.white}" opacity="0.5"/></g>
@@ -26,7 +26,7 @@ M.nauping = { name: "Nau de ping", el: ["electric", "llum"], svg: (() => { const
     ${tube("M62 46 V38", "#8a93a2", 1.4)}<path d="M54 32 Q62 44 70 32" fill="#1a1e26" stroke="${G}" stroke-width="1.8"/><circle cx="62" cy="34" r="1.8" fill="${N.yellow}"/>
     <g class="ping">${[7, 12, 17].map((r, i) => `<path class="pw w${i}" d="M${62 - r * 0.7} ${30 - r * 0.6} A${r} ${r} 0 0 1 ${62 + r * 0.7} ${30 - r * 0.6}" stroke="${G}" stroke-width="1.4" fill="none"/>`).join("")}</g>
     ${[[22, 59, N.red], [112, 59, N.white]].map(([x, y, c]) => `<circle class="navl" cx="${x}" cy="${y}" r="1.8" fill="${c}"/>`).join("")}
-    </g></g>${sparks(N.cyan)}`; })() };
+    </g></g></g></g>${sparks(N.cyan)}`; })() };
 
 // Colònia de gats de carrer (Fauna): un racó de carreró de nit. Una paret de rajoles amb un rètol de neó d'una espina de
 // peix; dalt de la paret, un gat que camina amb la cua alçada; a la dreta, el contenidor amb la tapa oberta i un gat assegut
@@ -112,3 +112,5 @@ M.riurenat = { name: "Riu renaturalitzat", el: ["aigua", "natura"], svg: (() => 
     ${core(61, 82, W, 2.2)}</g>${sparks(G)}`; })() };
 return M;
 })();
+// (15/12) les dues de prova ja són criatures (TD_DEFENDERS): el seu dibuix
+Object.assign(TD_ART, { nauping: { svg: TD_MH_NOVES.nauping.svg, throw: { c: [62, 34] } }, gatscarrer: { svg: TD_MH_NOVES.gatscarrer.svg, throw: { c: [86, 50] } } });
