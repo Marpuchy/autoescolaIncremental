@@ -295,3 +295,17 @@ la forma imbuïda (`TD_MH_METRO_DATA`, `js/td/battle/12-mh-metro.js`). Detall a 
   eliminats: recollida, expres, fusio, focus, tapes. Les demostracions de fases 4-5 es fan a la Metròpoli (`demo.js`).
 - **Retocs** (15/12, nit): els projectils ixen de la criatura (els <animateMotion> nous comencen a l'hora actual, `tdbMtNow`); el raig combinat de la hidra va recte des d'ella; el Jardí vertical té un parterre (`tdMtGardenHtml`, `reserve.garden`) sense terra electrificat; la Central nuclear es connecta amb cables (`cable`), no amb arrels; la pluja radioactiva, més gran i més alta.
 - **Pluja radioactiva** (15/12): fa mal en 3 ruixats a tot el que hi ha davall del cercle (no sols a les que hi havia a l'abast en llançar-la), ×0,6 del multiplicador cada ruixat.
+
+- **Matrícules d'Honor noves de la Metròpoli** (15/12, nit): una per assignatura. Dibuixos i animacions de repòs fets
+  (`TD_MH_NOVES`, js/td/art/11-mh-metropoli-noves.js; td/13-mh-noves.css); encara no són criatures: falten habilitats i
+  receptes. Ids reservats i receptes acordades (mai amb mítiques: llegendària + èpica de la mateixa assignatura):
+  - Gratacel fractal (`gratacel`, alg, llum + buit): Fractal de neó + Engranatge π. Tirs que es dividixen en còpies.
+  - Nau de ping (`nauping`, prg, elèctric + llum): Satèl·lit de ping + Dron depurador. Una nau que va i ve pel mapa.
+  - Mecha de neó (`mecha`, maq, elèctric + físic): Grua torre + Escala mecànica. Punys coet i potada que atordix.
+  - Parallamps de la tempesta (`parallamps`, pin, elèctric + aigua; no hi ha element aire): Estació de qualitat de l'aire
+    + Anemòmetre de terrat. Llamps i ràfegues que empenyen enrere.
+  - Colònia de gats de carrer (`gatscarrer`, fau, ombra + físic): Falcó pelegrí + Cérvol perdut. Emboscades.
+  - Riu renaturalitzat (`riurenat`, cns, aigua + natura): Compactadora de ferralla + Hotel d'insectes. Trams d'aigua que
+    alenteixen i curen; crescuda que arrossega.
+  - Pergamins: als mons 1-4 de cada sala (les tres noves i Ciutat intel·ligent / Selva urbana, que passarien del 6 al 4);
+    al 5, la versió potenciada; el 6, per decidir.
