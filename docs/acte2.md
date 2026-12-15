@@ -1038,6 +1038,7 @@ animacions de cadascuna i una brillantor pròpia (`td/10-parc.css`).
 - **Millores de les aliades** (l'Horta, el Montecarlo): ja no són una icona damunt; la criatura brilla del color de la
   millora (dany: roig; ritme: blau; abast: verd; especial: groc) i té un anell de llum amb ones als peus (`tdbApplyBuff`,
   `.tdb-buffed`, td/5-sales.css).
+- **Accelerador de partícules**: el feix de la col·lisió va recte, directe al grup (`tdbLink(…, straight)`), no fa arc.
 - `tdbLater` (10-parc.js): coses que passen d'ací a uns segons **de joc** (el picat, les bales): abans eren de rellotge i
   ni el ×2 ni el bot les respectaven.
 - Bot (DPS sol): Falcó 68, Compactadora 73, Horta 67, Ciutat intel·ligent 212, Selva urbana 137.

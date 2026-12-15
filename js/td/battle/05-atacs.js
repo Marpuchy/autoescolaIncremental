@@ -1375,8 +1375,8 @@ function tdbGitShot(t, e) {
   if (g) { g.classList.remove("grow"); void g.getBoundingClientRect(); g.style.animationDuration = `${(6 / t.stats.rate).toFixed(2)}s`; g.classList.add("grow"); }
 }
 // una línia de branca de git entre dos punts (es dibuixa i s'esvaïx)
-function tdbLink(x1, y1, x2, y2, color) {
-  const g = el("path", { class: "tdb-link", d: `M${x1.toFixed(1)} ${y1.toFixed(1)} Q${((x1 + x2) / 2).toFixed(1)} ${(Math.min(y1, y2) - 60).toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}`, stroke: color, fill: "none", pathLength: "1" }, $("tdb-proj"));
+function tdbLink(x1, y1, x2, y2, color, straight = false) { // (straight: recte, sense fer arc; l'Accelerador de partícules)
+  const g = el("path", { class: `tdb-link${straight ? " straight" : ""}`, d: straight ? `M${x1.toFixed(1)} ${y1.toFixed(1)} L${x2.toFixed(1)} ${y2.toFixed(1)}` : `M${x1.toFixed(1)} ${y1.toFixed(1)} Q${((x1 + x2) / 2).toFixed(1)} ${(Math.min(y1, y2) - 60).toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}`, stroke: color, fill: "none", pathLength: "1" }, $("tdb-proj"));
   setTimeout(() => g.remove(), 700);
 }
 // el merge apunta a dues distraccions (la més avançada de l'abast i la més pròxima a ella, a «radius»):
@@ -1432,7 +1432,7 @@ function tdbCollide(t, s) {
   let best = cand[0], bn = 0;
   for (const e of cand) { const [x, y] = tdbPos(e), n = cand.filter(o => tdbDistTo(o, x, y) <= s.radius).length; if (n > bn) { bn = n; best = e; } }
   const [bx, by] = tdbPos(best), [sx, sy] = tdbS(bx, by - best.size * 0.4), [ox, oy] = tdbS(tx, ty - 60);
-  tdbLink(ox, oy, sx, sy, "#ffe27a");
+  tdbLink(ox, oy, sx, sy, "#ffe27a", true); // (14/12) el feix va recte, directe a la col·lisió
   setTimeout(() => { if (!tdb || tdb.over) return; tdbBurst("collide", sx, sy, s.radius, "#ffe27a"); tdbShakeMap?.(6, 260); tdbNumber(sx, sy - 70, "E = mc²", "#fff6c0", true); }, 180);
   for (const e of cand) if (tdbDistTo(e, bx, by) <= s.radius) tdbDamage(e, t.stats.dmg * s.mult * t.stats.ability, t, true);
 }

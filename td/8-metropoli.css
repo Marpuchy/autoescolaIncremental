@@ -102,6 +102,8 @@
 @keyframes bz-mg { from { opacity: 1; stroke-dasharray: 0 200; } to { opacity: 0; stroke-dasharray: 200 0; } }
 @media (prefers-reduced-motion: reduce) { .tdc-gitciutat .trunk, .tdc-gitciutat .cm, .tdc-gitciutat .mk, .tdb-conflict text { animation: none; } }
 .tdb-link { stroke-width: 4; stroke-linecap: round; stroke-dasharray: 1 1; filter: drop-shadow(0 0 4px currentColor); animation: tdb-link 0.7s ease-out forwards; }
+/* (14/12) el feix recte de l'Accelerador: més gruixut i brillant, com un raig de partícules */
+.tdb-link.straight { stroke-width: 7; filter: drop-shadow(0 0 6px #ffe27a) drop-shadow(0 0 14px #ff5ab0); }
 @keyframes tdb-link { 0% { stroke-dashoffset: 1; opacity: 1; } 50% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
 /* Git de la ciutat: les dues boles daurades del merge (giren i deixen estela) i el graf que s'encén en llançar-les */
 .tdb-proj.gitgold .tdb-proj-in { filter: drop-shadow(0 0 8px #ffd23f); }
