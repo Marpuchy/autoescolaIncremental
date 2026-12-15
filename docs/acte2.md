@@ -1100,3 +1100,20 @@ va triar:
 - **Compactadora**: la ulti (`special.manual`) ja no va per tirs: arreplega amb el braç les peces de ferralla de terra
   (`def.bits` dels enemics de metall, `tdbBitsDrop`, i els munts del món 4) i amb 5 (`compacta.need`) la llança. La demo
   porta patinets, robots i el lladre.
+
+## Les Matrícules de l'Abisme imbuïdes a la Metròpoli (15/12, esbossos)
+Decidit amb l'usuari: la **Gemma de neó** es dona en passar el món 5 de la Metròpoli i s'imbuïx a l'altar (com a
+l'Abisme). Cada forma canvia un dels dos elements per un de ciutat. Esbossos base a `js/td/art/10-mh-metropoli.js`
+(`TD_MH_METRO[id] = { name, el, svg }`), encara sense habilitats ni animacions (primer, el vistiplau dels dibuixos).
+- Marc: Espiral àuria → **Rotonda àuria** (buit + llum; la cambra del 8 es queda com una rotonda: hi fan una volta i
+  reben mal Fibonacci) · Cranc reial → **Cranc del camió del fem** (elèctric + físic; arreplega ferralla de terra com la
+  Compactadora, 5 peces → la recollida: un camió recorre el camí) · Estrella de Dijkstra → **Plànol del metro** (elèctric
+  + llum; estacions al camí, línia exprés) · Anell de corrent → **Anell d'alta tensió** (elèctric + físic; a l'apagada fa
+  de generador; curtcircuit de barri) · Central geotèrmica → **Central nuclear** (elèctric + foc; ona de calor que fon la
+  ferralla, alimenta els generadors) · Narval blanc → **Narval del smog** (ombra + arcà; a la boira no hi ha hologrames,
+  ni saltar-se semàfors, ni amagar-se a fosques).
+- Alba: Observatori submarí → **Reflector del terrat** (llum + elèctric; il·lumina a l'apagada i desfà hologrames) ·
+  Banc de tonyines → **Murmuri d'estornells** (ombra + físic) · Clínica de l'escull → **Farmàcia de guàrdia** (llum +
+  natura; potencia i torna el corrent, **sense curar**) · Hidra de les xemeneies → **Hidra biònica** (ombra + elèctric;
+  veu a fosques; les tapes de claveguera la fan disparar doble) · Reserva de la fosa → **Jardí vertical** (natura +
+  físic; la ferralla de dins es fa jardinera) · Bosc submarí → **Selva de l'autopista** (natura + físic).

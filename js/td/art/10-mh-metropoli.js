@@ -1,0 +1,157 @@
+// ===== ESTUDI: DIBUIXOS · les Matrícules de l'Abisme imbuïdes a la Metròpoli (la Gemma de neó, en passar el món 5) =====
+// (15/12) Esbossos base per a revisar (encara sense habilitats ni animacions). Cada una canvia un dels dos elements per un
+// de ciutat. TD_MH_METRO[id] = { name, el: [primer, segon], svg } (viewBox -6 -10 132 132, com TD_MH_FORMS).
+const TD_MH_METRO = (() => {
+const f = v => v.toFixed(1);
+const fillD = (d, c, o = 1) => `<path d="${d}" fill="${c}" opacity="${o}"/>`;
+const box = (d, c, w = 2.4, bg = "#0e0c16") => `${fillD(d, bg)}${tube(d, c, w)}`;
+const NEON = { pink: "#ff4ad8", cyan: "#4af0ff", amber: "#ffb347", red: "#ff4a5a", green: "#3fdc6a", yellow: "#ffe14a", white: "#eef2ff" };
+const M = {};
+
+// 1 · Rotonda àuria (Espiral àuria): l'espiral àuria feta aparcament en espiral vist des de dalt, amb el carril, la línia
+// del mig i cotxes (llums blanques i roges); al cap de fora, el cap del cavallet de mar; els quadres de Fibonacci, illes de cases
+M.espiral = { name: "Rotonda àuria", el: ["buit", "llum"], svg: (() => {
+  const C = [60, 60], b = Math.log(1.618) / (Math.PI / 2), pt = (t, k = 1) => { const r = 1.15 * Math.exp(b * t) * k, a = t + 2.2; return [C[0] + Math.cos(a) * r, C[1] + Math.sin(a) * r]; };
+  const sp = (k, dr = 0) => { let d = ""; for (let t = 2.6; t <= 12.2; t += 0.12) { const [x, y] = pt(t); const [cx, cy] = [x - C[0], y - C[1]], L = Math.hypot(cx, cy) || 1; d += `${d ? "L" : "M"}${f(x + cx / L * dr)} ${f(y + cy / L * dr)} `; } return d; };
+  const blocks = [[16, 14, 22, 22], [82, 12, 22, 16], [84, 70, 20, 26], [14, 72, 24, 20]].map(([x, y, w, h]) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="2" fill="#141028" stroke="${TD_GLOW.alg}" stroke-width="0.8" opacity="0.6"/>${[0, 1, 2].map(i => `<rect x="${x + 3 + i * 6}" y="${y + 4}" width="3" height="3" fill="${NEON.yellow}" opacity="${0.3 + (i % 2) * 0.4}"/>`).join("")}`).join("");
+  const [hx, hy] = pt(12.2), cars = [4.4, 6.2, 8, 9.6, 11].map((t, i) => { const [x, y] = pt(t); return `<circle cx="${f(x)}" cy="${f(y)}" r="1.6" fill="${i % 2 ? NEON.white : NEON.red}"/><circle cx="${f(x)}" cy="${f(y)}" r="4" fill="${i % 2 ? NEON.white : NEON.red}" opacity="0.25"/>`; }).join("");
+  return `${runeBase(TD_GLOW.alg)}<g class="b">${blocks}<path d="${sp(1)}" stroke="#141022" stroke-width="12" fill="none" stroke-linecap="round"/>
+    ${tube(sp(1, -5.5), TD_GLOW.alg, 1.8)}${tube(sp(1, 5.5), NEON.yellow, 1.8)}<path d="${sp(1)}" stroke="${NEON.yellow}" stroke-width="1" fill="none" stroke-dasharray="3 4" opacity="0.8"/>${cars}
+    <g transform="translate(${f(hx)} ${f(hy)}) rotate(-20)">${box("M-6 -2 C-6 -14 6 -16 12 -10 L26 -12 L26 -6 L12 -4 C10 4 0 6 -6 -2 Z", TD_GLOW.alg, 2.2, "#1a1430")}
+      ${tube("M-2 -12 L-6 -20 M2 -14 L2 -22 M6 -14 L10 -21", NEON.yellow, 1.6)}<circle cx="5" cy="-8" r="2.4" fill="${NEON.yellow}"/><circle cx="5.6" cy="-8.6" r="0.8" fill="#fff"/></g>
+    ${core(60, 60, NEON.yellow, 3.4)}</g>${sparks(NEON.yellow)}`; })() };
+
+// 2 · Cranc del camió del fem (Cranc reial): el contenidor de la closca, un camió del fem amb el llum taronja que gira; les
+// pinces { } són braços hidràulics de grapa; a la tremuja, la ferralla que arreplega (5 llums: les peces per a la ulti)
+M.crancreial = { name: "Cranc del camió del fem", el: ["electric", "fisic"], svg: (() => { const G = TD_GLOW.prg, A = NEON.amber;
+  return `${runeBase(G)}<g class="b">${tube("M30 80 L16 72 L8 82 M30 86 L14 86 L8 96 M90 80 L104 72 L112 82 M90 86 L106 86 L112 96 M36 92 L28 102 M84 92 L92 102", G, 2.2)}
+    ${box("M26 70 Q26 94 60 96 Q94 94 94 70 Z", G, 2.6, "#0c1a12")}
+    ${box("M28 36 H92 L96 70 H24 Z", G, 2.6, "#0f2418")}${tube("M28 46 H92 M30 58 H90", G, 1, 'opacity="0.6"')}${tube("M40 36 V70 M60 36 V70 M80 36 V70", G, 0.9, 'opacity="0.45"')}
+    ${box("M30 28 H90 L92 36 H28 Z", G, 2, "#14301e")}<path d="M44 22 Q46 12 58 14 L70 18 L64 28 Z M66 16 l6 -6 M52 14 l-2 -6" fill="#3a3f48" stroke="#9aa0aa" stroke-width="1.4"/>
+    <rect x="57" y="4" width="6" height="6" rx="2" fill="${A}"/><path d="M60 7 L48 0 M60 7 L72 0" stroke="${A}" stroke-width="5" opacity="0.25"/>
+    ${tube("M24 60 L8 50 L6 38 M8 50 L18 40", A, 2.4)}${tube("M4 34 Q0 40 6 44 M10 34 Q16 38 12 44", "#cfd6e0", 2)}
+    ${tube("M96 60 L112 50 L114 38 M112 50 L102 40", A, 2.4)}${tube("M116 34 Q120 40 114 44 M110 34 Q104 38 108 44", "#cfd6e0", 2)}
+    ${[0, 1, 2, 3, 4].map(i => `<rect x="${41 + i * 8}" y="62" width="5" height="4" rx="1" fill="${i < 3 ? A : "#2a2e36"}" stroke="${A}" stroke-width="0.6"/>`).join("")}
+    <circle cx="48" cy="82" r="4" fill="#0c1a12" stroke="${G}" stroke-width="1.6"/><circle cx="72" cy="82" r="4" fill="#0c1a12" stroke="${G}" stroke-width="1.6"/><circle cx="48" cy="82" r="1.6" fill="#fff"/><circle cx="72" cy="82" r="1.6" fill="#fff"/>
+    ${core(60, 50, G, 3)}</g>${sparks(A)}`; })() };
+
+// 3 · Plànol del metro (Estrella de Dijkstra): l'estrella feta plànol de metro, cinc línies de colors amb colzes de 45°,
+// estacions blanques i l'intercanviador al mig; un tren de llum hi corre
+M.dijkstra = { name: "Plànol del metro", el: ["electric", "llum"], svg: (() => {
+  const L = [["M60 54 V30 L50 20 V8", NEON.red], ["M60 54 H80 L94 40 H108", NEON.cyan], ["M60 54 L74 68 V82 L86 94", NEON.green], ["M60 54 L46 68 V82 L34 94", NEON.yellow], ["M60 54 H40 L26 40 H12", NEON.pink]];
+  const st = [[50, 20], [50, 8], [80, 54], [108, 40], [74, 82], [86, 94], [46, 82], [34, 94], [40, 54], [12, 40], [60, 36], [94, 40], [26, 40]];
+  return `${runeBase(TD_GLOW.dad)}<g class="b"><circle cx="60" cy="54" r="50" fill="#0c0e18" opacity="0.7"/>${L.map(([d, c]) => tube(d, c, 3.2)).join("")}
+    ${st.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3.4" fill="#fff" stroke="#0c0e18" stroke-width="1.6"/>`).join("")}
+    <circle cx="60" cy="54" r="8" fill="#fff" stroke="#0c0e18" stroke-width="2.4"/><circle cx="60" cy="54" r="5" fill="none" stroke="${TD_GLOW.dad}" stroke-width="1.6"/>
+    <g transform="translate(86 47) rotate(-45)"><rect x="-7" y="-3" width="14" height="6" rx="3" fill="${NEON.white}"/><circle cx="6" r="5" fill="${NEON.white}" opacity="0.3"/></g>
+    ${core(60, 54, TD_GLOW.dad, 2.4)}</g>${sparks(TD_GLOW.dad)}`; })() };
+
+// 4 · Anell d'alta tensió (Anell de corrent): l'anell és un cable d'alta tensió amb aïlladors de ceràmica, damunt d'una
+// torreta amb el senyal de perill; dins, l'anguila feta de guspires que hi dona voltes
+M.anell = { name: "Anell d'alta tensió", el: ["electric", "fisic"], svg: (() => { const G = TD_GLOW.maq;
+  const ins = Array.from({ length: 8 }, (_, i) => { const a = i * Math.PI / 4, x = 60 + Math.cos(a) * 34, y = 48 + Math.sin(a) * 34;
+    return `<g transform="translate(${f(x)} ${f(y)}) rotate(${f(a * 180 / Math.PI + 90)})">${[-4, 0, 4].map(dx => `<ellipse cx="${dx}" rx="2" ry="5.4" fill="#e8e2d8" stroke="#8a6a50" stroke-width="0.8"/>`).join("")}</g>`; }).join("");
+  return `${runeBase(G)}<g class="b">${tube("M44 104 L52 80 H68 L76 104 M48 92 H72 M52 80 L66 104 M68 80 L54 104", "#8a93a2", 1.8)}
+    ${box("M52 74 L60 60 L68 74 Z", NEON.yellow, 1.6, "#2a2408")}<path d="M60 64 L57 70 H61 L59 73" stroke="#2a2408" stroke-width="1.4" fill="none"/>
+    <circle cx="60" cy="48" r="34" fill="none" stroke="#1a1e28" stroke-width="9"/>${tube("M94 48 A34 34 0 1 1 93.99 47.6", G, 3)}${ins}
+    ${tube("M60 26 C74 26 82 36 82 48 C82 60 72 70 60 70 C48 70 38 60 38 48 C38 40 44 32 52 30", NEON.yellow, 1.6)}
+    <path d="M52 30 l3 -4 l-1 3 l4 -2" stroke="${NEON.yellow}" stroke-width="1.6" fill="none"/><circle cx="60" cy="26" r="2" fill="#fff"/>
+    ${glyphText(50, 52, 13, "+", NEON.red)}${glyphText(70, 52, 13, "−", G)}${core(60, 48, G, 2.6)}</g>${sparks(NEON.yellow)}`; })() };
+
+// 5 · Central nuclear (Central geotèrmica): la torre de refrigeració (hiperbòlica) amb el núvol de vapor, la cúpula del
+// reactor al costat amb el trèvol de la radiació que brilla, i els cables
+M.geotermica = { name: "Central nuclear", el: ["electric", "foc"], svg: (() => { const G = TD_GLOW.maq, Y = NEON.yellow;
+  const tref = (x, y, r) => `<g transform="translate(${x} ${y})"><circle r="${r * 0.25}" fill="${Y}"/>${[0, 120, 240].map(a => `<path d="M0 0 L${f(Math.cos((a - 90 - 30) * Math.PI / 180) * r)} ${f(Math.sin((a - 90 - 30) * Math.PI / 180) * r)} A${r} ${r} 0 0 1 ${f(Math.cos((a - 90 + 30) * Math.PI / 180) * r)} ${f(Math.sin((a - 90 + 30) * Math.PI / 180) * r)} Z" fill="${Y}" transform="scale(1)" opacity="0.95"/>`).join("")}<circle r="${r * 0.42}" fill="none" stroke="#1a1608" stroke-width="${r * 0.12}"/></g>`;
+  return `${runeBase(G)}<g class="b">${[[48, 14, 14], [62, 8, 16], [76, 16, 12], [56, 24, 10]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#cfd8e8" opacity="0.22"/>`).join("")}
+    ${box("M40 100 C46 76 46 56 42 34 H82 C78 56 78 76 84 100 Z", G, 2.6, "#0c1622")}${tube("M44 46 H80 M45 70 H79", G, 0.9, 'opacity="0.5"')}
+    ${tref(62, 72, 10)}${box("M84 100 V82 A16 16 0 0 1 116 82 V100 Z", NEON.amber, 2.2, "#1e140a")}<circle cx="100" cy="82" r="5" fill="${NEON.amber}" opacity="0.5"/>${core(100, 84, NEON.amber, 2)}
+    ${tube("M84 88 C76 88 70 96 62 96", "#8a93a2", 1.4)}${tube("M12 102 L22 44 L32 102 M15 84 H29 M18 66 H26 M12 102 L29 84 M32 102 L15 84 M14 54 H30 M22 44 V40", "#8a93a2", 1.2)}${tube("M14 54 Q28 60 42 50 M30 54 Q36 58 42 56", NEON.yellow, 0.9, 'opacity="0.7"')}</g>${sparks(Y)}`; })() };
+
+// 6 · Narval del smog (Narval blanc de la boira): el narval, ara gris i lila del fum de la ciutat, amb l'ullal en espiral de
+// neó, nedant dins d'un núvol de smog amb rètols apagats; al costat, el ¬
+M.balenaremoli = { name: "Narval del smog", el: ["ombra", "arca"], svg: (() => { const G = "#a98bff";
+  return `${runeBase(G)}<g class="b"><g opacity="0.85">${[[22, 88, 20], [46, 92, 22], [74, 90, 24], [98, 86, 18], [34, 78, 14], [88, 76, 14]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#3a3448" opacity="0.55"/>`).join("")}</g>
+    <g opacity="0.55"><rect x="12" y="62" width="22" height="12" rx="2" fill="none" stroke="#6a6280" stroke-width="1.4"/><path d="M16 68 H30" stroke="#6a6280" stroke-width="1.4" stroke-dasharray="3 2"/>
+      <path d="M92 58 l8 -8 l8 8 l-8 8 Z" fill="none" stroke="#6a6280" stroke-width="1.4"/></g>
+    ${box("M24 54 C28 36 52 28 76 34 C92 38 100 46 104 50 L114 38 L112 56 L116 70 L102 60 C92 70 70 76 48 72 C34 70 24 64 24 54 Z", G, 2.4, "#2a2638")}
+    ${tube("M24 50 L-2 34", NEON.cyan, 2.6)}${tube("M20 47 l2 -3 M14 44 l2 -3 M8 40 l2 -3 M3 37 l2 -3", "#fff", 0.8)}
+    <circle cx="38" cy="50" r="2.6" fill="${NEON.pink}"/><circle cx="38.6" cy="49.4" r="0.9" fill="#fff"/>${tube("M44 64 Q52 72 62 66", G, 1.4)}
+    ${[[56, 42], [66, 40], [74, 46], [62, 50]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.6" fill="#6a6280"/>`).join("")}${glyphText(84, 60, 14, "¬", G)}
+    <path d="M30 40 C26 34 30 28 36 30" stroke="#8a8098" stroke-width="2" fill="none" opacity="0.6"/></g>${sparks(G)}`; })() };
+
+// 7 · Reflector del terrat (Observatori submarí): un terrat amb heura, el dipòsit d'aigua i un reflector gros sobre la forquilla
+// que apunta amunt; el feix, ample, cap al cel
+M.observatori = { name: "Reflector del terrat", el: ["llum", "electric"], svg: (() => { const G = TD_GLOW.pin;
+  return `${runeBase(G)}<g class="b"><path d="M70 40 L118 -8 L92 -10 L56 34 Z" fill="${NEON.white}" opacity="0.14"/><path d="M66 38 L108 -6" stroke="${NEON.white}" stroke-width="3" opacity="0.25"/>
+    ${box("M14 78 H106 V102 H14 Z", "#6a6e76", 2, "#1a1c22")}${tube([22, 40, 58, 76, 94].map(x => `M${x} 84 h8 v6 h-8 Z`).join(" "), NEON.yellow, 0.9, 'opacity="0.6"')}
+    ${tube("M14 78 C20 70 26 76 30 70 M106 78 C100 72 96 78 92 72", TD_GLOW.mnt, 1.6)}
+    ${box("M18 56 H36 V76 H18 Z", "#8a93a2", 1.6, "#22252c")}${tube("M20 76 L18 78 M34 76 L36 78 M18 62 H36", "#8a93a2", 1)}
+    ${tube("M60 78 V62 M48 78 L60 62 L72 78", "#8a93a2", 2)}${tube("M48 56 L60 62 L72 56", G, 2.2)}
+    <g transform="translate(60 48) rotate(-40)">${box("M-14 -10 H10 L14 -14 V14 L10 10 H-14 Z", G, 2.4, "#1e1608")}<ellipse cx="13" cy="0" rx="4" ry="14" fill="${NEON.white}"/><ellipse cx="13" cy="0" rx="8" ry="18" fill="${NEON.white}" opacity="0.3"/>
+      ${tube("M-14 -6 H6 M-14 6 H6", G, 0.9, 'opacity="0.6"')}</g>${core(60, 48, G, 2)}</g>${sparks(G)}`; })() };
+
+// 8 · Murmuri d'estornells (Banc de tonyines): un núvol de centenars d'estornells que fa la forma d'una tonyina gegant
+// damunt dels cables d'un fanal
+M.tonyines = { name: "Murmuri d'estornells", el: ["ombra", "fisic"], svg: (() => { const G = TD_GLOW.fau;
+  let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const inFish = (x, y) => (((x - 58) / 44) ** 2 + ((y - 44) / (18 - Math.abs(x - 58) * 0.12)) ** 2 < 1) || (x > 96 && x < 112 && Math.abs(y - 44) < (x - 96) * 1.1);
+  const birds = []; while (birds.length < 280) { const x = 8 + rnd() * 106, y = 18 + rnd() * 52; if (inFish(x, y)) birds.push([x, y, rnd()]); }
+  return `${runeBase(G)}<g class="b">${tube("M18 104 V64 Q18 56 26 56 H32", "#8a93a2", 1.8)}<circle cx="32" cy="58" r="3" fill="${NEON.amber}"/><circle cx="32" cy="58" r="8" fill="${NEON.amber}" opacity="0.25"/>
+    ${tube("M-2 80 Q40 92 80 80 T124 78", "#4a5060", 1, 'opacity="0.8"')}${tube("M-2 86 Q40 98 80 86 T124 84", "#4a5060", 1, 'opacity="0.8"')}
+    <path d="M14 44 C30 26 70 22 96 40 L112 28 L106 44 L112 60 L96 48 C70 66 30 62 14 44 Z" fill="${G}" opacity="0.08"/>
+    ${birds.map(([x, y, k]) => `<path d="M${f(x - 1.8)} ${f(y - 0.8)} L${f(x)} ${f(y + 0.4)} L${f(x + 1.8)} ${f(y - 0.8)}" stroke="${k < 0.15 ? "#fff" : k < 0.55 ? G : "#1f3a3a"}" stroke-width="1" fill="none"/>`).join("")}
+    <circle cx="30" cy="42" r="2.2" fill="#fff"/>${[[44, 80], [52, 82], [86, 80]].map(([x, y]) => `<path d="M${x} ${y} q2 -4 4 0 M${x + 2} ${y - 1} v-2" stroke="#1f3a3a" stroke-width="1.6" fill="none"/>`).join("")}</g>${sparks(G)}`; })() };
+
+// 9 · Farmàcia de guàrdia (Clínica de l'escull): una caseta amb la creu verda de neó, el tendal, el taulell amb pots i,
+// al voltant, les marietes i les abelles que fan de netejadores
+M.clinica = { name: "Farmàcia de guàrdia", el: ["llum", "natura"], svg: (() => { const G = TD_GLOW.cns, V = NEON.green;
+  const lady = (x, y, a) => `<g transform="translate(${x} ${y}) rotate(${a})"><ellipse rx="4" ry="3.4" fill="#e83a2a"/><path d="M0 -3.4 V3.4" stroke="#111" stroke-width="0.8"/><circle cx="-1.8" cy="-0.6" r="0.9" fill="#111"/><circle cx="1.6" cy="1" r="0.9" fill="#111"/><circle cx="-4" r="1.6" fill="#111"/></g>`;
+  const bee = (x, y) => `<g transform="translate(${x} ${y})"><ellipse rx="4" ry="2.8" fill="#ffd23f"/><path d="M-1 -2.6 V2.6 M1.6 -2.4 V2.4" stroke="#111" stroke-width="1"/><ellipse cx="-1" cy="-4" rx="2.6" ry="1.6" fill="#cfe4ff" opacity="0.7"/><ellipse cx="2" cy="-4" rx="2.4" ry="1.4" fill="#cfe4ff" opacity="0.7"/></g>`;
+  return `${runeBase(G)}<g class="b">${box("M22 50 H98 V102 H22 Z", G, 2.4, "#160f20")}
+    <path d="M16 50 L22 36 H98 L104 50 Z" fill="${V}" opacity="0.85"/>${[0, 1, 2, 3, 4, 5, 6].map(i => `<path d="M${16 + i * 12.6} 50 q6.3 6 12.6 0" fill="${i % 2 ? "#e8fff0" : V}"/>`).join("")}
+    ${box("M30 62 H70 V94 H30 Z", "#5ad8ff", 1.6, "#0c1622")}${tube("M30 74 H70 M30 86 H70", "#5ad8ff", 0.9)}
+    ${[[34, 68, NEON.pink], [42, 68, NEON.yellow], [52, 69, V], [60, 68, "#fff"], [36, 80, NEON.cyan], [46, 80, NEON.pink], [58, 80, NEON.yellow]].map(([x, y, c]) => `<rect x="${x}" y="${y}" width="5" height="6" rx="1.4" fill="${c}" opacity="0.85"/>`).join("")}
+    ${box("M76 62 H92 V102 H76 Z", G, 1.6, "#1e1430")}<circle cx="89" cy="82" r="1.4" fill="${G}"/>
+    <g transform="translate(60 18)"><rect x="-13" y="-13" width="26" height="26" rx="3" fill="#0c1a10"/>${tube("M-4 -10 H4 V-4 H10 V4 H4 V10 H-4 V4 H-10 V-4 H-4 Z", V, 2)}</g>${tube("M60 31 V36", "#8a93a2", 1.4)}
+    ${lady(16, 30, -20)}${lady(104, 72, 30)}${bee(100, 26)}${bee(14, 78)}${core(60, 18, V, 1.8)}</g>${sparks(V)}`; })() };
+
+// 10 · Hidra biònica (Hidra de les xemeneies): un drac de tres caps fet màquina: colls de vèrtebres metàl·liques amb
+// cables, caps amb visera de leds i mandíbules de pistó, el pit amb el reactor, potes hidràuliques
+M.hidra = { name: "Hidra biònica", el: ["ombra", "electric"], svg: (() => { const G = TD_GLOW.fau, R = NEON.red;
+  const head = (x, y, a, fl = 1) => `<g transform="translate(${x} ${y}) scale(${fl} 1) rotate(${a})">${tube("M-6 -9 L-16 -18 M-2 -11 L-6 -22", G, 1.4)}
+    ${box("M-12 -8 L4 -13 L20 -7 L24 -2 L6 -1 L-12 0 Z", "#9aa0aa", 1.8, "#22262e")}${box("M-8 3 L20 4 L15 10 L-4 9 Z", "#9aa0aa", 1.4, "#1a1d24")}
+    <path d="M6 -1 L24 -2 L20 4 L6 3 Z" fill="${R}" opacity="0.35"/>${[8, 12, 16].map(dx => `<path d="M${dx} -1 l1.4 2.6 l1.4 -2.6 M${dx} 4 l1.4 -2.4 l1.4 2.4" stroke="#fff" stroke-width="0.8" fill="none"/>`).join("")}
+    <path d="M-2 -9 L10 -10" stroke="${R}" stroke-width="2.6" stroke-linecap="round"/><path d="M-2 -9 L10 -10" stroke="${R}" stroke-width="7" opacity="0.25" stroke-linecap="round"/>
+    <circle cx="-8" cy="-3" r="2" fill="#5a6270"/><path d="M-12 -3 H-16" stroke="${G}" stroke-width="1.2"/></g>`;
+  const neck = (x0, y0, x1, y1) => { const n = 6; let s = ""; for (let i = 0; i <= n; i++) { const t = i / n, x = x0 + (x1 - x0) * t, y = y0 + (y1 - y0) * t - Math.sin(t * Math.PI) * 6; s += `<rect x="${f(x - 4.5)}" y="${f(y - 3)}" width="9" height="6" rx="2" fill="#2a2e36" stroke="#8a93a2" stroke-width="1"/>`; } return s; };
+  return `${runeBase(G)}<g class="b">${tube("M44 74 C40 60 30 54 24 40 M76 74 C80 60 90 54 96 40 M60 66 V26", G, 1, 'opacity="0.5"')}
+    ${neck(46, 70, 26, 40)}${neck(74, 70, 94, 40)}${neck(60, 66, 60, 26)}
+    ${box("M38 96 L34 80 C34 66 46 62 60 62 C74 62 86 66 86 80 L82 96 Z", "#9aa0aa", 2.2, "#1a1d24")}${tube("M42 72 H78 M40 84 H80", "#5a6270", 1)}
+    <circle cx="60" cy="80" r="7" fill="#0c1a1a" stroke="${G}" stroke-width="2"/>${core(60, 80, G, 2.8)}
+    ${tube("M40 96 L34 104 M28 104 H40 M80 96 L86 104 M80 104 H92", "#9aa0aa", 2)}${tube("M86 88 C100 90 108 98 112 92", "#8a93a2", 2)}
+    ${head(28, 36, -10, -1)}${head(92, 36, -10)}${head(62, 20, -24)}</g>${sparks(R)}`; })() };
+
+// 11 · Jardí vertical (Reserva de la fosa): un tros de façana feta jardí, jardineres en fileres amb plantes que pengen i la
+// canonada del reg; al peu, l'asfalt esquerdat i un pneumàtic de ferralla fet jardinera
+M.reservafosa = { name: "Jardí vertical", el: ["natura", "fisic"], svg: (() => { const G = TD_GLOW.cns, N = TD_GLOW.mnt;
+  const plant = (x, y, k) => [0, 1, 2].map(i => `<path d="M${x + i * 8 - 8} ${y} q${(i - 1) * 3} ${-6 - k * 2} ${(i - 1) * 6} ${-9 - k}" stroke="${N}" stroke-width="1.8" fill="none"/><circle cx="${x + i * 8 - 8 + (i - 1) * 6}" cy="${y - 9 - k}" r="1.8" fill="${[NEON.pink, NEON.yellow, "#fff"][(i + k) % 3]}"/>`).join("") + `<path d="M${x - 10} ${y} q-2 8 -1 14 M${x + 10} ${y} q3 7 1 12" stroke="${N}" stroke-width="1.4" fill="none" opacity="0.8"/>`;
+  return `${runeBase(G)}<g class="b">${box("M24 8 H96 V92 H24 Z", "#6a6e76", 2, "#1a1c22")}${tube("M24 30 H96 M24 54 H96 M24 76 H96", "#3a3e46", 0.8)}
+    ${tube("M92 8 V92 M92 26 H28 M92 50 H28 M92 72 H28", NEON.cyan, 1, 'opacity="0.6"')}
+    ${[[30, 26], [54, 26], [78, 26], [30, 50], [54, 50], [78, 50], [30, 72], [54, 72], [78, 72]].map(([x, y], i) => `${box(`M${x - 4} ${y} H${x + 14} V${y + 5} H${x - 4} Z`, G, 1.2, "#2a1a10")}${plant(x + 5, y, i % 3)}`).join("")}
+    <path d="M10 94 H110 V102 H10 Z" fill="#26282c"/>${tube("M30 94 l4 4 l-2 4 M86 94 l-3 5 l4 3", "#6a6e76", 1)}
+    <ellipse cx="102" cy="96" rx="12" ry="5" fill="#16181c" stroke="#5a6270" stroke-width="2.4"/>${plant(102, 94, 1)}${core(60, 50, G, 2)}</g>${sparks(N)}`; })() };
+
+// 12 · Selva de l'autopista (Bosc submarí): un tram d'autopista elevada (pilars i tauler) que la selva s'ha menjat:
+// heures i enfiladisses que pengen, bardisses i el cartell verd de la carretera tapat de fulles
+M.boscsubmari = { name: "Selva de l'autopista", el: ["natura", "fisic"], svg: (() => { const G = TD_GLOW.mnt;
+  const lf = (x, y, a, s = 6) => `<path d="M0 0 L${s * 0.2} ${-s * 0.5} L${s * 0.55} ${-s * 0.35} L${s} ${-s * 0.45} L${s * 0.75} 0 L${s} ${s * 0.45} L${s * 0.55} ${s * 0.35} L${s * 0.2} ${s * 0.5} Z" transform="translate(${x} ${y}) rotate(${a})" fill="${G}" opacity="0.9"/>`;
+  return `${runeBase(G)}<g class="b">${box("M28 52 H40 V104 H28 Z", "#8a93a2", 1.8, "#22252c")}${box("M80 52 H92 V104 H80 Z", "#8a93a2", 1.8, "#22252c")}
+    ${box("M4 40 H116 V54 H4 Z", "#8a93a2", 2.2, "#2a2d34")}${tube("M8 47 H20 M30 47 H42 M52 47 H64 M74 47 H86 M96 47 H108", NEON.yellow, 0.9)}${tube("M4 36 H116", "#8a93a2", 1.2)}${tube("M10 36 V40 M30 36 V40 M50 36 V40 M70 36 V40 M90 36 V40 M110 36 V40", "#8a93a2", 1)}
+    ${box("M46 8 H86 V28 H46 Z", "#3fdc6a", 1.6, "#0f4a24")}${glyphText(62, 22, 9, "A-7", "#e8fff0", "system-ui, sans-serif")}${tube("M56 28 V36 M76 28 V36", "#8a93a2", 1.2)}
+    ${tube("M14 54 C12 66 18 74 14 88 M24 54 C26 62 22 70 26 78 M46 54 C44 64 50 72 46 84 M72 54 C76 60 70 70 74 82 M100 54 C102 66 96 76 102 90 M110 54 C108 60 112 66 108 72", G, 1.6)}
+    ${[[14, 66, 30], [16, 82, -20], [24, 70, 60], [46, 66, 10], [48, 80, -40], [72, 66, 90], [74, 78, 20], [100, 66, -30], [102, 84, 40], [108, 70, 10], [80, 14, -30], [84, 24, 60], [50, 12, 200], [30, 40, -60], [94, 40, 30], [60, 36, 120]].map(([x, y, a]) => lf(x, y, a)).join("")}
+    ${[[22, 102, 14], [56, 104, 18], [100, 102, 14]].map(([x, y, r]) => `<path d="M${x - r} ${y} Q${x} ${y - r * 1.2} ${x + r} ${y} Z" fill="#14300c" stroke="${G}" stroke-width="1.4"/>`).join("")}
+    ${core(60, 47, G, 1.8)}</g>${sparks(G)}`; })() };
+
+return M;
+})();
