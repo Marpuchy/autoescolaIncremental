@@ -1025,8 +1025,8 @@ animacions de cadascuna i una brillantor pròpia (`td/10-parc.css`).
 - **Parc**: l'Arrel només fa arrels damunt del camí (`tdbRootsHtml`); l'Heura és una tija amb fulles d'heura que creix
   (les fulles noves ixen una darrere l'altra; a la demostració creix sola cada 6 s, `tdbIvyHtml`); l'Ailant orbita pel
   mapa com el Satèl·lit (`roam`) i la descripció ja no diu Yggdrasil; l'Anemòmetre gira al voltant del pal (`scaleY` +
-  `rotate`); el Sismògraf obri esquerdes al mapa que es tornen a tancar (`tdbCracks`); el Falcó, dibuix nou (a la
-  cornisa) i el picat el fa ell (s'inclina i ix disparat, travessa el tram i torna); el Rat penat, dibuix nou (penjat cap
+  `rotate`); el Sismògraf obri esquerdes al mapa que es tornen a tancar (`tdbCracks`); el Falcó torna a la forma de l'esbós (l'usuari: «la d'abans estava bé»)
+  amb detalls (casc, bigoteres, anell groc dels ulls, bec ganxut, pit barrat, primàries, cua barrada i urpes) i el picat el fa ell (s'inclina i ix disparat, travessa el tram i torna); el Rat penat, dibuix nou (penjat cap
   per avall d'una biga, orelles-altaveu) i els rebots són ones de so (`sonic`, `tdbSonicDraw`); la Compactadora arreplega
   les distraccions de veritat (arrugades, volen a la tremuja), premsa amb el pistó i, cada 5 tirs, bales de ferralla
   cauen del cel (`blocs`); l'Horta dispara a poc a poc (0,45) i la tomata es queda al terra 5 s i alenteix (`tomato`).

@@ -143,23 +143,21 @@ Object.assign(TD_ART, {
   colom: { svg: A.colom + `<g class="pcs">${[[70, 102], [78, 100], [62, 104]].map(([x, y], i) => pc(i, `<g transform="translate(${x} ${y})">${scrap[i]}</g>`)).join("")}</g>`,
     proj: `<g transform="scale(1.5)">${scrap[0]}</g>`, throw: { c: [70, 100] } },
   cervolciutat: { svg: A.cervolciutat, proj: tube("M0 10 C-4 0 -8 -6 -16 -12 M-8 -2 L-16 0 M-12 -8 L-14 -16", "#e8ffd8", 3), throw: { c: [60, 26] } },
-  // (14/12) el falcó pelegrí, nou: posat dalt d'una cornisa, de perfil (mira a l'esquerra), amb el casc fosc, la
-  // bigotera, l'anell groc de l'ull, el bec ganxut, el pit barrat i les ales plegades amb les primàries llargues.
-  // Tot l'ocell és .bird (s'inclina cap a la distracció i ix disparat: el picat)
-  falco: { svg: `${runeBase(GF)}<g class="b">${box("M24 96 H96 V104 H24 Z", GF, 2.4)}${tube("M30 96 V104 M44 96 V104 M58 96 V104 M72 96 V104 M86 96 V104", GF, 1)}
-      <g class="bird" style="transform-box:view-box;transform-origin:60px 92px">
-        <path d="M52 30 C40 30 36 42 40 52 C42 66 50 82 62 92 L80 98 L74 86 C82 74 80 50 70 38 C66 32 60 30 52 30 Z" fill="#08201e"/>
-        ${tube("M52 30 C40 30 36 42 40 52 C42 66 50 82 62 92 L80 98 L74 86 C82 74 80 50 70 38 C66 32 60 30 52 30 Z", GF, 3)}
-        <path d="M44 28 C38 30 36 38 40 44 L52 44 C56 38 54 30 44 28 Z" fill="#14302c" stroke="${GF}" stroke-width="2"/>
-        ${tube("M44 44 C44 50 46 54 48 56", GF, 2.6)}
-        <circle cx="45" cy="37" r="4.6" fill="#ffd23f"/><circle cx="45" cy="37" r="2.6" fill="#08201e"/><circle cx="44" cy="36" r="0.9" fill="#fff"/>
-        <path d="M39 38 L31 41 L36 45 L40 43 Z" fill="#ffd23f" stroke="#8a6a10" stroke-width="1"/>
-        ${tube("M44 58 q6 -2 10 2 M44 66 q7 -2 12 2 M47 74 q6 -2 10 2", "#e8ffd8", 1.6)}
-        <path d="M60 46 C74 48 82 66 80 84 L92 100 L72 92 C62 82 58 64 60 46 Z" fill="#0c2a26" stroke="${GF}" stroke-width="2.4" stroke-linejoin="round"/>
-        ${tube("M66 56 C72 64 74 74 74 84 M70 52 C78 62 80 74 80 86", GF, 1.4)}
-        <g class="pcs">${[[78, 92, 30], [86, 98, 40], [72, 96, 20]].map(([x, y, a], i) => pc(i, feather(x, y, a))).join("")}</g>
-        <path d="M58 92 l-4 6 M64 94 l-2 6" stroke="#ffd23f" stroke-width="2.2" stroke-linecap="round"/></g></g>`,
-    proj: feather(0, 0, 90), throw: { c: [72, 90] } },
+  // (14/12) el falcó pelegrí: la forma de l'esbós aprovat (en picat, les ales plegades cap enrere) i, damunt, els detalls:
+  // el casc fosc, les bigoteres, l'anell groc dels ulls, el bec ganxut, el pit barrat, les primàries de les ales, la cua
+  // barrada i les urpes. Tot l'ocell és .bird (s'inclina cap a la distracció i ix disparat: el picat)
+  falco: { svg: `${runeBase(GF)}<g class="bird" style="transform-box:view-box;transform-origin:60px 92px">${A.falco.replace(/<g class="rune">[\s\S]*?<\/g>/, "").replace(/<g class="spk"[\s\S]*$/, "")}
+      ${tube("M84 70 L96 88 M80 74 L90 92 M76 78 L84 94 M36 70 L24 88 M40 74 L30 92 M44 78 L36 94", GF, 1.2, 'opacity="0.8"')}
+      ${[52, 58, 64, 70, 76].map(y => `<path d="M${56 - (y - 52) / 12} ${y} l${4 + (y - 52) / 12} 3 l${4 + (y - 52) / 12} -3" stroke="#e8ffd8" stroke-width="1.1" fill="none" opacity="0.8"/>`).join("")}
+      ${tube("M56 90 H64 M57 95 H63 M58 99 H62", "#e8ffd8", 1, 'opacity="0.7"')}
+      <path d="M50 36 Q60 12 70 36 Q66 31 60 30 Q54 31 50 36 Z" fill="#14302c" stroke="${GF}" stroke-width="1.6"/>
+      ${tube("M54 35 Q52 40 55 45 M66 35 Q68 40 65 45", GF, 2.4)}
+      <circle cx="56" cy="32" r="3.2" fill="#08201e" stroke="#ffd23f" stroke-width="1.6"/><circle cx="64" cy="32" r="3.2" fill="#08201e" stroke="#ffd23f" stroke-width="1.6"/>
+      <circle cx="56.6" cy="31.4" r="0.9" fill="#fff"/><circle cx="64.6" cy="31.4" r="0.9" fill="#fff"/>
+      <path d="M57.5 25 L60 18 L62.5 25 Q60 28 57.5 25 Z" fill="#ffd23f" stroke="#8a6a10" stroke-width="0.8"/>
+      <path d="M53 82 q-3 3 -1 6 M67 82 q3 3 1 6" stroke="#ffd23f" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <g class="pcs">${[[34, 64, -40], [86, 64, 40], [60, 92, 0]].map(([x, y, a], i) => pc(i, feather(x, y, a))).join("")}</g></g>`,
+    proj: feather(0, 0, 90), throw: { c: [60, 64] } },
   // (14/12) el rat penat del pont, nou: penjat cap per avall d'una biga de ferro (dalt), embolicat amb les ales de plaques
   // amb varetes; el cap, baix, amb dues orelles enormes que són altaveus (cons amb anells, a l'estil d'un Noibat), una
   // visera amb l'ull i les ones de so que ixen de les orelles (.sn)
