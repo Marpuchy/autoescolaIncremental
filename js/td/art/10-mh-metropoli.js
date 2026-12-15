@@ -68,7 +68,7 @@ M.geotermica = { name: "Central nuclear", el: ["electric", "foc"], svg: (() => {
     ${tube("M84 88 C76 88 70 96 62 96", "#8a93a2", 1.4)}${tube("M12 102 L22 44 L32 102 M15 84 H29 M18 66 H26 M12 102 L29 84 M32 102 L15 84 M14 54 H30 M22 44 V40", "#8a93a2", 1.2)}${tube("M14 54 Q28 60 42 50 M30 54 Q36 58 42 56", NEON.yellow, 0.9, 'opacity="0.7"')}</g>${sparks(Y)}`; })() };
 
 // 6 · Narval del smog (Narval blanc de la boira): el narval blanc s'ha fet de ciutat. Nada en diagonal, amunt, entre
-// el smog; la pell, grisa de sutge per dalt i blanca per baix, amb la llum rosa de neó a la panxa; du una màscara de gas
+// el smog; contaminat: la pell negra amb tons verds, taques tòxiques que brillen i degota; la llum rosa de neó a la panxa; du una màscara de gas
 // amb el filtre i ulleres de neó (l'ull roig, darrere del vidre); l'ullal és un tub de neó en espiral rosa i cian; de
 // l'espiracle li ix fum, i el ¬ hi brilla. Davall, el banc de smog amb un rètol i un fanal apagats
 M.balenaremoli = { name: "Narval del smog", el: ["ombra", "arca"], svg: (() => {
@@ -82,17 +82,19 @@ M.balenaremoli = { name: "Narval del smog", el: ["ombra", "arca"], svg: (() => {
       <rect x="0" y="80" width="28" height="14" rx="2" fill="#17141f" stroke="#5a5070" stroke-width="1.4"/><path d="M5 87 H23" stroke="${P}" stroke-width="1.6" opacity="0.4" stroke-dasharray="4 2 6 3"/></g>
     <g class="fogw fw0">${[[18, 100, 22, 7], [52, 104, 30, 8], [92, 100, 24, 7]].map(([x, y, rx, ry]) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="#5a5470" opacity="0.55"/>`).join("")}</g>
     <g class="body" transform="rotate(-14 60 60)">
-      <g class="tail"><path d="M100 58 C108 50 112 42 114 34 C118 40 122 42 124 42 C120 50 116 56 110 62 C116 68 120 76 122 84 C116 82 110 76 104 68 Z" fill="#bcb6cc" stroke="#7a7490" stroke-width="1.4"/>
+      <g class="tail"><path d="M100 58 C108 50 112 42 114 34 C118 40 122 42 124 42 C120 50 116 56 110 62 C116 68 120 76 122 84 C116 82 110 76 104 68 Z" fill="#142018" stroke="#3a6a3a" stroke-width="1.4"/>
         <path d="M114 34 C118 40 122 42 124 42 C120 50 116 56 110 62 C116 68 120 76 122 84" fill="none" stroke="${V}" stroke-width="2.4" stroke-linecap="round"/></g>
-      <defs><linearGradient id="nsm-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a849c"/><stop offset="0.55" stroke-color="#c8c4d6" stop-color="#cfcbdc"/><stop offset="1" stop-color="#f2f0f8"/></linearGradient></defs>
-      <path d="${body}" fill="url(#nsm-g)" stroke="#6a6480" stroke-width="2"/>
+      <defs><linearGradient id="nsm-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#080c0a"/><stop offset="0.6" stop-color="#121c14"/><stop offset="1" stop-color="#22382a"/></linearGradient></defs>
+      <path d="${body}" fill="url(#nsm-g)" stroke="#3a6a3a" stroke-width="2"/>
       <path d="M18 74 C30 86 50 90 68 86 C82 82 94 74 102 64" stroke="${P}" stroke-width="5" fill="none" opacity="0.2"/><path d="M18 74 C30 86 50 90 68 86 C82 82 94 74 102 64" stroke="${P}" stroke-width="1.6" fill="none"/>
-      ${["M40 38 q8 4 14 2", "M60 40 q10 6 18 4", "M76 50 q6 4 12 4", "M50 48 q6 3 10 2"].map(d => `<path d="${d}" stroke="#4a4458" stroke-width="2.6" fill="none" stroke-linecap="round" opacity="0.55"/>`).join("")}
-      <g class="fin"><path d="M40 78 C48 84 54 92 56 104 C44 100 36 92 32 82 Z" fill="#dcd8e6" stroke="#7a7490" stroke-width="1.2"/><path d="M40 78 C48 84 54 92 56 104" fill="none" stroke="${V}" stroke-width="2.2" stroke-linecap="round"/></g>
-      <g class="mouth"><path d="M12 66 C12 60 18 58 24 60 L34 64 C36 70 32 76 24 76 C16 76 12 72 12 66 Z" fill="#26222e" stroke="#5a5470" stroke-width="1.4"/>
-        <circle cx="22" cy="70" r="5" fill="#16141c" stroke="${C}" stroke-width="1.6"/><path d="M19 70 h6 M22 67 v6" stroke="${C}" stroke-width="0.9" opacity="0.8"/><path d="M34 64 Q44 56 52 50" stroke="#26222e" stroke-width="2.4" fill="none"/></g>
-      <g class="eye"><circle cx="40" cy="58" r="6" fill="#1a0a10" stroke="${C}" stroke-width="1.8"/><circle cx="40" cy="58" r="9" fill="${C}" opacity="0.15"/><circle cx="40.6" cy="58" r="2.2" fill="#ff3b4e"/><circle cx="39.6" cy="57" r="0.8" fill="#fff"/><path d="M46 56 Q60 48 76 50" stroke="#26222e" stroke-width="2" fill="none"/></g>
-      <g class="spir"><ellipse cx="52" cy="33" rx="3.6" ry="1.7" fill="#3a3448"/><ellipse cx="52" cy="32.6" rx="2.2" ry="0.9" fill="${V}"/></g>
+      ${["M40 38 q8 4 14 2", "M60 40 q10 6 18 4", "M76 50 q6 4 12 4", "M50 48 q6 3 10 2"].map(d => `<path d="${d}" stroke="#7aff6a" stroke-width="1.8" fill="none" stroke-linecap="round" opacity="0.45"/>`).join("")}
+      ${[[62, 66, 2], [80, 62, 1.5], [56, 78, 1.6], [72, 76, 1.2]].map(([x, y, r], k) => `<circle cx="${x}" cy="${y}" r="${r * 2}" fill="#7aff6a" opacity="0.1"/><circle class="tox t${k % 3}" cx="${x}" cy="${y}" r="${r}" fill="#9aff6a" opacity="0.6"/>`).join("")}
+      <path d="M56 86 q2 6 0 10 M74 84 q-1 5 1 8" stroke="#7aff6a" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.6"/>
+      <g class="fin"><path d="M40 78 C48 84 54 92 56 104 C44 100 36 92 32 82 Z" fill="#1c2e20" stroke="#3a6a3a" stroke-width="1.2"/><path d="M40 78 C48 84 54 92 56 104" fill="none" stroke="${V}" stroke-width="2.2" stroke-linecap="round"/></g>
+      <g class="mouth"><path d="M12 66 C12 60 18 58 24 60 L34 64 C36 70 32 76 24 76 C16 76 12 72 12 66 Z" fill="#2a2e2a" stroke="#7a8a7a" stroke-width="1.4"/>
+        <circle cx="22" cy="70" r="5" fill="#16141c" stroke="${C}" stroke-width="1.6"/><path d="M19 70 h6 M22 67 v6" stroke="${C}" stroke-width="0.9" opacity="0.8"/><path d="M34 64 Q44 56 52 50" stroke="#7a8a7a" stroke-width="2.4" fill="none"/></g>
+      <g class="eye"><circle cx="40" cy="58" r="6" fill="#1a0a10" stroke="${C}" stroke-width="1.8"/><circle cx="40" cy="58" r="9" fill="${C}" opacity="0.15"/><circle cx="40.6" cy="58" r="2.2" fill="#ff3b4e"/><circle cx="39.6" cy="57" r="0.8" fill="#fff"/><path d="M46 56 Q60 48 76 50" stroke="#7a8a7a" stroke-width="2" fill="none"/></g>
+      <g class="spir"><ellipse cx="52" cy="33" rx="3.6" ry="1.7" fill="#0a100a"/><ellipse cx="52" cy="32.6" rx="2.2" ry="0.9" fill="${V}"/></g>
       <g class="tusk">${tusk}</g>
     </g>
     <g class="smogpuff">${[[48, 22, 5], [44, 12, 7], [50, 2, 8], [42, -6, 6]].map(([x, y, r], i) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#6a6280" opacity="${0.6 - i * 0.1}"/>`).join("")}${glyphText(50, 6, 10, "¬", V)}</g>
