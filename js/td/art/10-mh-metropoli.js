@@ -263,7 +263,7 @@ TD_MH_METRO_STAGE.hidra = k => { const f = v => v.toFixed(1), O = "#9a9aac", K =
     ${tube("M-6 -9 L-14 -17 M-1 -11 L-4 -20", C, 1.1)}<path d="M-8 -6 L6 -11 L22 -6 L26 -1 L8 0 L-8 2 Z" fill="${MK}" stroke="${MO}" stroke-width="1.3" stroke-linejoin="round"/>
     <path d="M-4 4 L22 4 L17 9 L-2 9 Z" fill="#1a1d24" stroke="${MO}" stroke-width="1.1"/><path d="M8 0 L26 -1 L22 4 L8 4 Z" fill="${R}" opacity="0.35"/>
     ${[10, 14, 18].map(dx => `<path d="M${dx} 0 l1.2 2.2 l1.2 -2.2 M${dx} 4 l1.2 -2 l1.2 2" stroke="#fff" stroke-width="0.7" fill="none"/>`).join("")}
-    <path d="M0 -7 L12 -8.6" stroke="${R}" stroke-width="2.2" stroke-linecap="round"/><path d="M0 -7 L12 -8.6" stroke="${R}" stroke-width="6" opacity="0.25" stroke-linecap="round"/>
+    <g class="visor2"><path d="M0 -7 L12 -8.6" stroke="${R}" stroke-width="2.2" stroke-linecap="round"/><path d="M0 -7 L12 -8.6" stroke="${R}" stroke-width="6" opacity="0.25" stroke-linecap="round"/></g>
     <circle cx="-4" cy="-2" r="1.6" fill="#5a6270"/><circle cx="20" cy="-3" r="0.7" fill="#cfd6e0"/><circle class="lure lure${h}" cx="24" cy="1.5" r="1.8" fill="${C}"/></g></g></g>`;
   // coll: orgànic (escates) o de vèrtebres de metall amb un cable
   const neck = (d, sp, metal) => metal
@@ -413,7 +413,7 @@ set("anell", k => { const cx = 60, cy = 58, R0 = 40;
 // línia elèctrica on era l'altra xemeneia i el núvol de vapor gran
 set("geotermica", k => { const lava = k >= 3 ? N.cyan : "#ff7a2a";
   const tower = k >= 2 ? (k === 2 ? `<path d="M44 82 C48 70 48 62 46 56 H74 C72 62 72 70 76 82 Z" fill="#0c1622" stroke="${GQ}" stroke-width="2.4"/>`
-    : `<path d="M40 84 C46 64 46 46 42 26 H78 C74 46 74 64 80 84 Z" fill="#0c1622" stroke="${GQ}" stroke-width="2.6"/>${tube("M44 40 H76 M45 66 H75", GQ, 0.9, 'opacity="0.5"')}${tref(60, 62, 8)}`) : "";
+    : `<path d="M40 84 C46 64 46 46 42 26 H78 C74 46 74 64 80 84 Z" fill="#0c1622" stroke="${GQ}" stroke-width="2.6"/>${tube("M44 40 H76 M45 66 H75", GQ, 0.9, 'opacity="0.5"')}<g class="tref">${tref(60, 62, 8)}</g>`) : "";
   const steam = k >= 3 ? `<g class="steamtop">${[[52, 18, 8], [62, 12, 10], [70, 18, 7]].concat(k >= 4 ? [[46, 8, 9], [60, 2, 12], [76, 6, 8]] : []).map(([x, y, r], i) => `<circle class="steam s${i % 4}" cx="${x}" cy="${y}" r="${r}" fill="#cfd8e8" opacity="0.22"/>`).join("")}</g>` : "";
   return `${runeBase(k >= 2 ? GQ : GMH)}<g class="b"><ellipse cx="60" cy="98" rx="46" ry="10" fill="${lava}" opacity="0.08"/>
     ${tube("M16 104 C18 88 30 80 44 82 C50 74 70 74 76 82 C90 80 102 88 104 104 Z", k >= 3 ? MO : GQ, 3.4)}
