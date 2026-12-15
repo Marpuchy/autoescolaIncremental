@@ -207,6 +207,7 @@ function tdbFire0(t) {
     const tg = targets.slice().sort((a, b) => b.dist - a.dist)[0], T = d.tuna, P = tdbP(tg), [x, y] = P.at(Math.min(P.total, tg.dist + T.ahead));
     tdbRestart(t.svg, "hunt");
     tdbTunRoll(t, { roll: { len: T.len, speed: T.speed, push: 0, stun: 0, mult: 1, r: 70 } }, x, y, false, { html: TD_ROLL_ART.tuna, cls: "tdb-tuna", label: null });
+    if (d.special && d.metro && (t.shots || 0) % d.special.every === 0) tdbSpecial(t, tg); // (15/12) imbuïda a la Metròpoli: el murmuri
     if (T.frenzy && (t.shots || 0) % T.frenzy === 0) { // frenesí: darrere, una segona passada
       (tdb.later ||= []).push({ at: tdb.time + 0.35, fn: () => tdbTunRoll(t, { roll: { len: T.len, speed: T.speed * 1.15, push: 0, stun: 0, mult: 1, r: 70 } }, x, y, false, { html: TD_ROLL_ART.tuna, cls: "tdb-tuna frenzy", label: "🐟 frenesí!", color: "#ff8a7a" }) }); }
     return true;
@@ -982,7 +983,7 @@ function tdbObsPulse(t) {
     tdb.pulses.push({ t, x, y, r: 6, max, dmg, hit, el: g });
     if (els[i]) tdbRestart(els[i], "pop");
   });
-  if (big) { tdbRestart(t.svg, "popall"); TD_SPECIAL_FX.obsflash(t, d.special); } // (el flaix de la cinta va amb el pols gran)
+  if (big) { tdbRestart(t.svg, "popall"); if (d.special.type === "obsflash") TD_SPECIAL_FX.obsflash(t, d.special); else tdbSpecial(t, null); } // (el flaix de la cinta va amb el pols gran; imbuïda a la Metròpoli, el focus)
 }
 function tdbPulse(t) {
   const pc = TD_ART[t.id].throw?.pulse; // d'on ix l'anell (el Pi Mare: del tronc tallat, al mig)

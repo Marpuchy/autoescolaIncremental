@@ -540,3 +540,10 @@ set("boscsubmari", k => { const green = s => s.split('<g class="sway s').join('<
   if (k === 3) return B_.boscsubmari.replace('<g class="b">', `<g class="b"><g opacity="0.75" style="filter:hue-rotate(55deg) saturate(1.4)">${(A_.boscsubmari.match(/<g class="sway s[\s\S]*?<\/g>(?=<g class="sway|\s*\$\{|\s*<path d="M22 104)/g) || []).join("")}</g>`);
   return B_.boscsubmari; });
 })();
+
+// (15/12) la cerimònia d'imbuir amb la Gemma de neó (les de l'Abisme no tenen efecte propi a TD_IMBUE_FX): anells de
+// neó que giren, guspires que parpellegen i el contorn d'un rètol que es dibuixa
+const TD_IMBUE_NEO = `<circle class="ifx-a" cx="60" cy="58" r="44" fill="none" stroke="#ff4ad8" stroke-width="2.4" stroke-dasharray="14 10"/>
+  <circle class="ifx-b" cx="60" cy="58" r="34" fill="none" stroke="#4af0ff" stroke-width="2" stroke-dasharray="6 8"/>
+  <rect class="ifx-draw" x="18" y="16" width="84" height="84" rx="10" fill="none" stroke="#ffe14a" stroke-width="2" pathLength="100"/>
+  ${[[20, 30], [100, 34], [24, 92], [96, 88], [60, 8], [60, 108]].map(([x, y], i) => `<path class="ifx-c" style="animation-delay:-${i * 0.07}s" d="M${x} ${y} l4 -5 l-1 4 l5 -2" stroke="${i % 2 ? "#4af0ff" : "#ff4ad8"}" stroke-width="2" fill="none"/>`).join("")}`;

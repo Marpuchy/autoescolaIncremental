@@ -46,9 +46,14 @@ let tdA2TestLvl = null;
 function tdA2Phase(mode) {
   if (tdA2TestLvl != null && !cloudProd()) return tdA2TestLvl;
   const n = [1, 2, 3, 4, 5, 6].filter(w => tdClearedIn(mode, w)).length;
-  return td.a2?.imbued?.[mode] && TD_MODE_PLANET[mode] === "abisme" ? 4 : TD_MH_PHASES.reduce((p, ph, i) => i < 4 && n >= ph.worlds ? i : p, 0); // (la 4, la forma abissal, només a l'Abisme)
+  return td.a2?.imbued?.[mode] && tdA2GemPlanet(mode) ? 4 : TD_MH_PHASES.reduce((p, ph, i) => i < 4 && n >= ph.worlds ? i : p, 0); // (la 4, la forma abissal, només a l'Abisme)
 }
-const tdA2Gem = mode => TD_MODE_PLANET[mode] === "abisme" && tdClearedIn(mode, 5) && !td.a2?.imbued?.[mode] && !!tdA2Carry(tdBase(mode)); // la tens i encara no l'has usada
+// (15/12) la gemma: la de l'Abisme i, a la Metròpoli, la Gemma de neó (en passar el món 5 de cada planeta)
+const tdA2GemPlanet = mode => ["abisme", "metropoli"].includes(TD_MODE_PLANET[mode]);
+const TD_A2_GEM = { abisme: { name: "Gemma de l'Abisme", fill: "#2a1060", line: "#a98bff", in: "#5ff0ff", text: "La Gemma de l'Abisme s'ha fos amb l'arma: ja no és de la Terra, és de les fosses.", from: "Ve de la Terra", out: "Del fons de l'Abisme", hint: "La gemma es fon amb l'arma que t'has endut de la Terra. El que en surt només ho sap l'Abisme." },
+  metropoli: { name: "Gemma de neó", fill: "#2a0a2a", line: "#ff4ad8", in: "#4af0ff", text: "La Gemma de neó s'ha fos amb l'arma: ja no és de l'Abisme, és de la ciutat.", from: "Ve de l'Abisme", out: "Dels carrers de la Metròpoli", hint: "La gemma es fon amb l'arma que t'has endut de l'Abisme. El que en surt només ho sap la ciutat." } };
+const tdA2GemOf = mode => TD_A2_GEM[TD_MODE_PLANET[mode]] || TD_A2_GEM.abisme;
+const tdA2Gem = mode => tdA2GemPlanet(mode) && tdClearedIn(mode, 5) && !td.a2?.imbued?.[mode] && !!tdA2Carry(tdBase(mode)); // la tens i encara no l'has usada
 // Imbuir: la gemma entra a l'arma i es fa la forma abissal (amb una animació que la revela)
 function tdA2Imbue(mode) {
   if (!tdA2Gem(mode) && !(tdA2TestLvl != null && !cloudProd())) return;
@@ -56,11 +61,12 @@ function tdA2Imbue(mode) {
   (td.a2.imbued ||= {})[mode] = true; if (!cloudProd()) tdA2TestLvl = null;
   tdSave(); tdMhApply();
   const ov = document.createElement("div");
-  ov.className = "td-imbue"; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-label", "La Gemma de l'Abisme");
-  ov.innerHTML = `<div class="tdim-stage"><div class="tdim-old">${tdFormSvg(id, 3)}</div><svg class="tdim-fx ifx-${id}" viewBox="-6 -10 132 132" aria-hidden="true">${TD_IMBUE_FX[id] || ""}</svg><div class="tdim-new">${tdFormSvg(id, 4)}</div>
-    <svg class="tdim-gem" viewBox="-20 -26 40 52" aria-hidden="true"><path d="M0 -24 L16 -6 L0 24 L-16 -6 Z" fill="#2a1060" stroke="#a98bff" stroke-width="2.4"/><path d="M-16 -6 H16 M0 -24 L-6 -6 L0 24 L6 -6 Z" fill="none" stroke="#5ff0ff" stroke-width="1.4"/><circle cx="-5" cy="-12" r="2.4" fill="#fff"/></svg>
+  const G = tdA2GemOf(mode);
+  ov.className = `td-imbue${TD_MODE_PLANET[mode] === "metropoli" ? " neo" : ""}`; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-label", `La ${G.name}`);
+  ov.innerHTML = `<div class="tdim-stage"><div class="tdim-old">${tdFormSvg(id, 3)}</div><svg class="tdim-fx ifx-${id}${TD_IMBUE_FX[id] ? "" : " ifx-neo"}" viewBox="-6 -10 132 132" aria-hidden="true">${TD_IMBUE_FX[id] || TD_IMBUE_NEO}</svg><div class="tdim-new">${tdFormSvg(id, 4)}</div>
+    <svg class="tdim-gem" viewBox="-20 -26 40 52" aria-hidden="true"><path d="M0 -24 L16 -6 L0 24 L-16 -6 Z" fill="${G.fill}" stroke="${G.line}" stroke-width="2.4"/><path d="M-16 -6 H16 M0 -24 L-6 -6 L0 24 L6 -6 Z" fill="none" stroke="${G.in}" stroke-width="1.4"/><circle cx="-5" cy="-12" r="2.4" fill="#fff"/></svg>
     <div class="tdim-flash"></div></div>
-    <h3 class="tdim-name">${TD_DEFENDERS[id].name}</h3><p class="tdim-text">La Gemma de l'Abisme s'ha fos amb l'arma: ja no és de la Terra, és de les fosses.</p>
+    <h3 class="tdim-name">${TD_DEFENDERS[id].name}</h3><p class="tdim-text">${G.text}</p>
     <button class="tdim-ok">Continuar</button>`;
   document.body.append(ov);
   const close = () => { ov.remove(); tdRenderLobby?.(); tdSpot("grimori"); tdBook = { tab: TD_DEFENDERS[id].subj, page: tdBookList("grimori", TD_DEFENDERS[id].subj).indexOf(id) + 1 }; tdRenderPanel(); };

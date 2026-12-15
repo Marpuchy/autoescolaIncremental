@@ -243,7 +243,7 @@ function tdbBitsDrop(e, x, y) {
     tdb.bits.push({ x: bx, y: by, el: g, until: tdb.time + 30 });
   }
 }
-function tdbBitsShow(t) { const C = TD_DEFENDERS[t.id].compacta; t.svg?.querySelectorAll(".bitl").forEach((n, i) => n.classList.toggle("on", i < (t.bits || 0))); t.svg?.classList.toggle("full", (t.bits || 0) >= C.need); }
+function tdbBitsShow(t) { const C = TD_DEFENDERS[t.id].compacta; t.svg?.querySelectorAll(".bitl, .led").forEach((n, i) => n.classList.toggle("on", i < (t.bits || 0))); t.svg?.classList.toggle("full", (t.bits || 0) >= C.need); }
 function tdbBitsGrab(t, dt) {
   const C = TD_DEFENDERS[t.id].compacta;
   if (tdb.bits?.length) tdb.bits = tdb.bits.filter(b => { const ok = b.el.isConnected && tdb.time < b.until; if (!ok) b.el.remove(); return ok; });
@@ -387,6 +387,7 @@ function tdbSmartLights(t, dt) {
 // cada criatura del parc, a cada fotograma
 function tdbParcTower(t, dt) {
   const D = TD_DEFENDERS[t.id];
+  if (D.mtT) { tdbMhMetroTick(t, dt); return; } // (15/12) les Matrícules de l'Abisme imbuïdes a la Metròpoli
   if (D.ciutat) { if (tdb.towers[t.slot] === t) tdbSmartLights(t, dt); }
   if (D.compacta && tdb.towers[t.slot] === t) tdbBitsGrab(t, dt);
   if ((D.roots || D.ivy) && !t.parcOn) tdbParcBuild(t);

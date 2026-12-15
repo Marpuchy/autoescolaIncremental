@@ -58,6 +58,94 @@ const TD_MH_PHASES = [
   { name: "Potenciada", color: "#9e94f0", mult: 1, worlds: 3, bolt: ["#9a8cff", "#f0ecff", "#c8b8ff"] },
   { name: "Abissal", color: "#a98bff", mult: 1.3, worlds: 5, bolt: ["#a98bff", "#f4eeff", "#5ff0ff"] },
 ];
+// (15/12) Les Matrícules de l'Abisme a la Metròpoli: el nom, els elements de la forma imbuïda (un dels dos, de ciutat),
+// la descripció de cada fase (0-4) i què canvia a la 4 (la Gemma de neó, en passar el món 5). Dibuixos: TD_MH_METRO (art/)
+const TD_MH_METRO_DATA = {
+  espiral: { name: "Rotonda àuria", el: "buit", el2: "llum", desc: [
+    "Ha arribat a la Metròpoli apagada: la closca, grisa i esquerdada, i el cavallet de mar ajupit. Només llança una cambra, com qualsevol comuna.",
+    "S'hi acostuma: algú li ha pintat la línia del carril per damunt de la closca i, al costat, hi ha un con. Fa més mal, però encara dispara a una sola.",
+    "Desperta: la closca es fa asfalt i l'espiral, una rampa per on pugen els primers cotxes. Torna a sumar Fibonacci a cada colp. Encara no recorda l'espiral gran.",
+    "Potenciada: les cambres de la closca ja són illes de cases amb finestres enceses i el cap del cavallet brilla de neó. Torna el seu especial.",
+    "Imbuïda amb la Gemma de neó: un aparcament en espiral amb fanals, el senyal de rotonda i cotxes que hi donen voltes. Buit i llum: cada 8 tirs, una rotonda al camí; les que hi entren hi donen voltes (van molt lentes) i reben mal Fibonacci, cada segon més (1, 1, 2, 3, 5…)."],
+    phase4: { special: { every: 8, type: "rotonda", radius: 100, dur: 5, slow: 0.7, base: 0.25 } } },
+  crancreial: { name: "Cranc del camió del fem", el: "electric", el2: "fisic", desc: [
+    "Ha arribat a la Metròpoli tombat: el contenidor buit i les pinces { } sense força. Només llança una clau, com qualsevol comuna.",
+    "S'hi acostuma: damunt del contenidor se li encén un llum taronja de camió. Fa més mal, però encara dispara a una sola.",
+    "Desperta: el contenidor es fa caixa de camió, amb rodes, i la pinça { és una urpa hidràulica. Torna a recollir el fem.",
+    "Potenciada: la } també és urpa i s'encenen les llums de la ferralla. Torna el seu especial.",
+    "Imbuïda amb la Gemma de neó: el camió del fem sencer, la caixa plena, el tub d'escapament que fuma i el llum que gira. Elèctric i físic: arreplega amb les urpes la ferralla de terra (les peces que deixen les de metall i els munts) i, amb 5, fa la recollida: el camió s'emporta les 5 més febles de l'abast (molt de mal) i les fa recular."],
+    phase4: { compacta: { k: 0, max: 0, need: 5, grab: 0.5 }, special: { every: 5, manual: true, type: "recollida", n: 5, mult: 3, push: 90 } } },
+  dijkstra: { name: "Plànol del metro", el: "electric", el2: "llum", desc: [
+    "Ha arribat a la Metròpoli apagada: l'estrella grisa i el graf trencat. Només llança un node, com qualsevol comuna.",
+    "S'hi acostuma: un braç s'encén com una línia de metro roja, amb estacions. Fa més mal, però encara dispara a una sola.",
+    "Desperta: tres braços ja són línies i l'estrella es doblega a 45°, com un plànol. Torna a buscar el camí més curt.",
+    "Potenciada: les cinc línies i l'intercanviador al mig. Torna el seu especial.",
+    "Imbuïda amb la Gemma de neó: el plànol del metro, amb el tren que hi corre. Elèctric i llum: cada 8 tirs, la línia exprés: un tren de llum passa per totes les de l'abast, de la més avançada a la darrere, i pega a cada una (×1,6)."],
+    phase4: { special: { every: 8, type: "expres", mult: 1.6 } } },
+  anell: { name: "Anell d'alta tensió", el: "electric", el2: "fisic", desc: [
+    "Ha arribat a la Metròpoli apagat: l'anguila quieta i l'anell sense corrent. Només llança una espurna, com qualsevol comuna.",
+    "S'hi acostuma: l'anell es folra de cable negre d'alta tensió. Fa més mal, però encara dispara a una sola.",
+    "Desperta: li ixen els primers aïlladors de ceràmica i, davall, comença la torreta. Torna el pols del camp.",
+    "Potenciada: tots els aïlladors i la torreta sencera; l'anguila es desfà en guspires. Torna el seu especial.",
+    "Imbuïda amb la Gemma de neó: un anell d'alta tensió damunt d'una torreta, amb les guspires que hi giren i el senyal de perill. Elèctric i físic: fa de generador (a l'apagada, les criatures fins a 160 tenen corrent) i, cada 8 tirs, curtcircuit de barri: totes les de l'abast reben les dues polaritats a la vegada, esclaten (×2) i es queden parades un moment."],
+    phase4: { power: 160, special: { every: 8, type: "curtcircuit", mult: 2, stun: 0.6 } } },
+  geotermica: { name: "Central nuclear", el: "electric", el2: "foc", desc: [
+    "Ha arribat a la Metròpoli freda: la lava apagada i la turbina parada. Només llança una espurna de calor, com qualsevol comuna.",
+    "S'hi acostuma: al terra apareix el trèvol de la radiació. Fa més mal, però encara dispara a una sola.",
+    "Desperta: la turbina s'atura i creix la torre de refrigeració al voltant del pal. Torna l'onada de calor.",
+    "Potenciada: la torre sencera i, al costat, la cúpula del reactor; el vapor ix del terra. Torna el seu especial.",
+    "Imbuïda amb la Gemma de neó: la central amb la torre, el reactor i el pal de la línia elèctrica. Elèctric i foc: dona corrent (a l'apagada, les criatures fins a 200 en tenen), fon els munts de ferralla de l'abast (ja no es tornen a muntar) i, cada 9 tirs, fusió: totes les de l'abast reben molt de mal (×1,8) i es queden cremant uns segons."],
+    phase4: { power: 200, melt: true, special: { every: 9, type: "fusio", mult: 1.8, burn: 0.3, dur: 3 } } },
+  balenaremoli: { name: "Narval radioactiu", el: "ombra", el2: "arca", desc: [
+    "Ha arribat a la Metròpoli gris i esgotat: no bufa boira. Només llança un raig de fred, com qualsevol comuna.",
+    "S'hi acostuma: el blanc se li taca de sutge de la ciutat. Fa més mal, però encara dispara a una sola.",
+    "Desperta: el cos se li fa negre i verd des de la cua i li creix la màscara de gas. Torna a bufar la boira de la negació.",
+    "Potenciada: tot el cos contaminat i l'ullal a mig encendre. Torna el seu especial.",
+    "Imbuïda amb la Gemma de neó: el narval radioactiu, negre i verd, amb la màscara de gas, el trèvol al filtre i l'ullal de neó. Ombra i arcà: la boira és un núvol radioactiu; les que hi entren s'irradien (perden vida, i com més estona hi estan, més dosi i més mal), obliden les habilitats, no es poden saltar els semàfors i els hologrames s'hi desfan. Cada 6 bufades, pluja radioactiva: totes les de l'abast reben molt de mal (×1,5) i queden febles (+30 % de mal) uns segons."],
+    phase4: { fog: { radius: 130, slow: 0.85, dur: 3.5, dps: 0.45, vuln: 0.3, forget: 2.5, dose: 0.12 }, special: { every: 6, type: "pluja", mult: 1.5, vuln: 0.3, dur: 4 } } },
+  observatori: { name: "Reflector del terrat", el: "llum", el2: "electric", desc: [
+    "Ha arribat a la Metròpoli encallada: la boia, grisa i torta. Només llança un disc, com qualsevol comuna.",
+    "S'hi acostuma: l'heura li puja per la boia. Fa més mal, però encara dispara a una sola.",
+    "Desperta: la boia s'enfonsa i al seu lloc s'alça un terrat amb el dipòsit d'aigua. Torna a fer els polsos.",
+    "Potenciada: el llum es fa reflector i comença a escombrar el cel. Torna el seu especial.",
+    "Imbuïda amb la Gemma de neó: un terrat amb el reflector que escombra el cel. Llum i elèctric: il·lumina (a l'apagada, les criatures fins a 260 continuen veient) i, cada 8 tirs, el focus: desfà tots els hologrames de l'abast i les altres queden marcades (+30 % de mal) uns segons."],
+    phase4: { power: 260, special: { every: 8, type: "focus", vuln: 0.3, dur: 4 } } },
+  tonyines: { name: "Murmuri d'estornells", el: "ombra", el2: "fisic", desc: [
+    "Ha arribat a la Metròpoli sense aigua: el banc, gris i quiet. Només llança una tonyina, com qualsevol comuna.",
+    "S'hi acostuma: algunes tonyines menudes ja són ocells. Fa més mal, però encara dispara a una sola.",
+    "Desperta: la meitat del banc són estornells i la tonyina gran es comença a desfer en ocells. Torna el banc.",
+    "Potenciada: la tonyina gran ja és una bandada amb la seua forma, damunt dels cables d'un fanal. Torna el seu especial.",
+    "Imbuïda amb la Gemma de neó: centenars d'estornells que fan la forma d'una tonyina gegant. Ombra i físic: cada 8 tirs, el murmuri: la bandada passa per tot el camí i pega a totes les distraccions del mapa (×0,9)."],
+    phase4: { special: { every: 8, type: "murmuri", mult: 0.9 } } },
+  clinica: { name: "Farmàcia de guàrdia", el: "llum", el2: "natura", desc: [
+    "Ha arribat a la Metròpoli tancada: la cúpula grisa i buida. Només llança una bombolla, com qualsevol comuna.",
+    "S'hi acostuma: a la cúpula hi apareix la creu verda i arriba una marieta. Fa més mal, però encara dispara a una sola.",
+    "Desperta: la cúpula es fa tendal i, darrere, s'alcen les parets de la caseta. Torna a potenciar.",
+    "Potenciada: ja és una farmàcia, amb els prestatges a mig omplir; arriben les marietes i les abelles. Torna el seu especial.",
+    "Imbuïda amb la Gemma de neó: la farmàcia de guàrdia, plena, amb la creu que fa pampallugues. Llum i natura: a més de potenciar, torna el corrent a les criatures fins a 200 a l'apagada i les desperta si alguna distracció les ha adormides. No cura."],
+    phase4: { power: 200, wake: 200 } },
+  hidra: { name: "Hidra biònica", el: "ombra", el2: "electric", desc: [
+    "Ha arribat a la Metròpoli freda: la lava apagada i els tres caps caiguts. Només llança una flama, com qualsevol comuna.",
+    "S'hi acostuma: se li encén un nucli al pit, amb venes de circuit. Fa més mal, però encara dispara a una sola.",
+    "Desperta: des del nucli, el cos i els colls es cobrixen de metall i la lava es fa corrent. Tornen els tres caps.",
+    "Potenciada: les potes i la cua són pistons i dos caps ja són màquina; el del mig, a mitges. Torna el seu especial.",
+    "Imbuïda amb la Gemma de neó: un drac de tres caps fet màquina, amb aletes de radiador. Ombra i elèctric: veu a fosques (l'apagada no l'adorm) i, cada 8 tirs, les tapes de claveguera salten: durant 4 s, els tres caps disparen el doble de ràpid."],
+    phase4: { darkSight: true, special: { every: 8, type: "tapes", dur: 4 } } },
+  reservafosa: { name: "Jardí vertical", el: "natura", el2: "fisic", desc: [
+    "Ha arribat a la Metròpoli trencada: l'arc de biorock, gris i esquerdat. Només llança un tros de calç, com qualsevol comuna.",
+    "S'hi acostuma: l'arc s'esquerda i hi creix molsa. Fa més mal, però encara dispara a una sola.",
+    "Desperta: darrere, una paret de rajola a mig fer amb les primeres jardineres. Torna a marcar les reserves.",
+    "Potenciada: la paret plena de jardineres, amb l'esquelet de l'arc. Torna el seu especial.",
+    "Imbuïda amb la Gemma de neó: una façana feta jardí, amb jardineres plenes i la canonada del reg. Natura i físic: els munts de ferralla que cauen a l'abast es fan jardineres (ja no es tornen a muntar) i les reserves fan més mal."],
+    phase4: { melt: true, reserve: { radius: 130, slow: 0.4, weak: 0.3, elec: 1.4, multi: true } } },
+  boscsubmari: { name: "Selva de l'autopista", el: "natura", el2: "fisic", desc: [
+    "Ha arribat a la Metròpoli sec: el kelp gris i caigut. Només llança una fronda, com qualsevol comuna.",
+    "S'hi acostuma: el kelp es fa heura, verd i amb fulles. Fa més mal, però encara dispara a una sola.",
+    "Desperta: davall de l'heura s'alcen els pilars d'una autopista. Torna a fer la xarxa.",
+    "Potenciada: el tauler de l'autopista es tanca dalt, amb el cartell A-7 tapat de fulles. Torna el seu especial.",
+    "Imbuïda amb la Gemma de neó: una autopista que la selva s'ha menjat. Natura i físic: cada 9 tirs, la selva: un tram del camí s'omple d'enfiladisses durant 5 s; les que hi entren queden enganxades un segon i hi perden vida."],
+    phase4: { special: { every: 9, type: "selva", len: 220, dur: 5, root: 1, dps: 0.5 } } },
+};
 // per Matrícula: el segon element de la forma abissal, el nom, la descripció de cada fase i què canvia a la 4
 const TD_MH_ABYSS = {
   quantic: { el2: "aigua", name: "Processador abissal",

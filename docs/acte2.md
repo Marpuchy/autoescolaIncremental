@@ -1144,3 +1144,16 @@ l'Abisme). Cada forma canvia un dels dos elements per un de ciutat. Esbossos bas
   tendal i parets → prestatges a mig omplir → plena) · Jardí (esquerdes i molsa → paret a mig fer → plena amb l'esquelet de
   l'arc) · Selva (kelp fet heura → pilars → tauler i cartell). Totes les formes 4 conserven ara la silueta de la de
   l'Abisme quan la història ho demana.
+- **Habilitats i Gemma de neó** (15/12, nit): ja funcionen. Dades a `TD_MH_METRO_DATA` (data.js: nom, `el`/`el2` de
+  ciutat, descripció de cada fase i `phase4`); `tdMhPhaseDef` les fa servir quan la Matrícula és de l'Abisme
+  (`metro: true`, `mtT`/`parcT`: pas per fotograma `tdbMhMetroTick`, `js/td/battle/12-mh-metro.js`). `tdMhApply` i
+  `tdFormSvg` pinten les fases amb `TD_MH_METRO` (classe `.mtform`). La gemma: `tdA2GemPlanet` (Abisme i Metròpoli),
+  `TD_A2_GEM`/`tdA2GemOf` (nom, colors i textos de cada una), la mateixa pestanya Fusió i la mateixa cerimònia
+  (`TD_IMBUE_NEO`, `.td-imbue.neo`). A la fitxa, la fase 4 es diu «Imbuïda» (rosa).
+  Especials nous (`TD_SPECIAL_FX`): `rotonda` (zona amb mal Fibonacci cada segon), `recollida` (amb 5 peces de
+  ferralla de terra, `compacta` + `tdbBitsGrab`; la demo `crancreialMetro` porta enemics de metall), `expres`, `curtcircuit`,
+  `fusio` (cremen: `burnSrc`), `pluja` (cada 6 bufades), `focus` (des del pols gran de l'observatori), `murmuri` (des del
+  banc de tonyines), `tapes` (`hasteT`: dispara el doble) i `selva` (tres zones al llarg del camí). Passius: `power`
+  (corrent a l'apagada, `tdbMhPowered` a `tdbBlackTick`), `darkSight`, `melt` (munts de ferralla fora), `wake` (la
+  Farmàcia desperta, no cura), `fog.dose` (la dosi del Narval; hologrames fora; `redLockT`: no es salten el semàfor).
+  Provat amb `tddemo.html?d=<id>&w=4`: els 12 fan la forma i l'especial (la Reserva/Jardí no en té, només passius).

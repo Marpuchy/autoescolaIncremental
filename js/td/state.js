@@ -318,17 +318,19 @@ function tdMhApply() {
     const p = tdWoundOf(id);
     TD_DEFENDERS[id] = p == null ? o : tdMhPhaseDef(id, p);
     if (typeof TD_ART !== "undefined") {
-      const forms = typeof TD_MH_FORMS !== "undefined" && TD_MH_FORMS[id];
-      TD_ART[id] = p == null ? TD_ART_ORIG[id] : forms ? forms[p] : { ...TD_ART_ORIG[id], cls: `ph${p} ph-generic` };
+      const forms = typeof TD_MH_FORMS !== "undefined" && TD_MH_FORMS[id], mt = typeof TD_MH_METRO !== "undefined" && TD_MH_METRO[id]; // (15/12) les de l'Abisme, a la Metròpoli
+      TD_ART[id] = p == null ? TD_ART_ORIG[id] : forms ? forms[p] : mt ? { ...TD_ART_ORIG[id], svg: p >= 4 ? mt.svg : mt.phases[p], cls: mt.cls } : { ...TD_ART_ORIG[id], cls: `ph${p} ph-generic` };
     }
   }
 }
 function tdMhPhaseDef(id, p) {
-  const o = TD_DEF_ORIG[id], ab = TD_MH_ABYSS[id] || {};
+  const o = TD_DEF_ORIG[id], ab = TD_MH_ABYSS[id] || (typeof TD_MH_METRO_DATA !== "undefined" && TD_MH_METRO_DATA[id]) || {}; // (les de l'Abisme, a la Metròpoli: TD_MH_METRO_DATA)
   const desc = ab.desc?.[p] || o.desc;
   if (p <= 1) return { subj: o.subj, rar: o.rar, mode: o.mode, name: o.name, dmg: o.dmg, rate: o.rate, range: o.range, cost: o.cost, role: "single", el: o.el, phase: p, desc }; // com una comuna
   if (p === 2) { const d = { ...o, phase: p, desc }; delete d.special; delete d.sigma; return d; } // (el Sumatori: la Σ és el seu especial)
   if (p === 3) return { ...o, phase: p, desc };
+  if (typeof TD_MH_METRO_DATA !== "undefined" && TD_MH_METRO_DATA[id]) // (la forma imbuïda amb la Gemma de neó: un element de ciutat i el seu pas per fotograma, tdbMhMetroTick)
+    return { ...o, ...(ab.phase4 || {}), phase: p, desc, name: ab.name, el: ab.el, el2: ab.el2, metro: true, mtT: true, parcT: true };
   return { ...o, ...(ab.phase4 || {}), phase: p, desc, name: ab.name || o.name, el2: ab.el2 || o.el2, abyss: true };
 }
 function tdStats(id, up = 0) {

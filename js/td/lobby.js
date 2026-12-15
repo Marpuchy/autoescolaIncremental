@@ -254,19 +254,20 @@ let tdForgeSel = null;
 // A l'Abisme, la Fusió és on s'imbueix la Matrícula amb la Gemma de l'Abisme (la forma que en ix, un misteri)
 function tdImbueHtml() {
   const id = tdA2Carry(tdBase(tdRoom)), done = !!td.a2?.imbued?.[tdRoom], gem = tdA2Gem(tdRoom);
-  if (!id) return `<div class="td-forge2 empty"><p class="muted">No t'has endut cap Matrícula de la Terra.</p></div>`;
+  const G = tdA2GemOf(tdRoom); // (15/12) la de l'Abisme o la de neó
+  if (!id) return `<div class="td-forge2 empty"><p class="muted">No t'has endut cap Matrícula ${TD_MODE_PLANET[tdRoom] === "metropoli" ? "de l'Abisme" : "de la Terra"}.</p></div>`;
   const ped = (inner, cls, label, sub = "") => `<div class="td-fg-ped ${cls}"><div class="td-fg-art">${inner}</div><div class="td-fg-stone"></div><strong>${label}</strong>${sub ? `<small>${sub}</small>` : ""}</div>`;
-  const gemSvg = `<svg viewBox="0 0 100 100" class="td-fg-gem abyss"><path d="M50 6 L86 40 L50 96 L14 40 Z" fill="#2a1060" stroke="#a98bff" stroke-width="4" stroke-linejoin="round"/><path d="M14 40 H86 M50 6 L36 40 L50 96 L64 40 Z" stroke="#5ff0ff" stroke-width="2" fill="none"/><circle cx="38" cy="26" r="4" fill="#fff"/></svg>`;
-  if (done) return `<div class="td-forge2 imbue"><div class="td-fg-altar done"><div class="td-fg-runes" aria-hidden="true"></div><div class="td-fg-row">${ped(tdFormSvg(id, 4), "out abyss", TD_DEFENDERS[id].name, "Imbuïda amb la Gemma de l'Abisme")}</div></div></div>`;
-  const act = gem ? `<button class="td-fg-go imbue" data-imbue="1">💎 Imbuir</button>` : `<span class="td-fg-note">🔒 La Gemma de l'Abisme, en superar el <strong>món 5</strong> de l'Abisme</span>`;
+  const gemSvg = `<svg viewBox="0 0 100 100" class="td-fg-gem abyss"><path d="M50 6 L86 40 L50 96 L14 40 Z" fill="${G.fill}" stroke="${G.line}" stroke-width="4" stroke-linejoin="round"/><path d="M14 40 H86 M50 6 L36 40 L50 96 L64 40 Z" stroke="${G.in}" stroke-width="2" fill="none"/><circle cx="38" cy="26" r="4" fill="#fff"/></svg>`;
+  if (done) return `<div class="td-forge2 imbue"><div class="td-fg-altar done"><div class="td-fg-runes" aria-hidden="true"></div><div class="td-fg-row">${ped(tdFormSvg(id, 4), "out abyss", TD_DEFENDERS[id].name, `Imbuïda amb la ${G.name}`)}</div></div></div>`;
+  const act = gem ? `<button class="td-fg-go imbue" data-imbue="1">💎 Imbuir</button>` : `<span class="td-fg-note">🔒 La ${G.name}, en superar el <strong>món 5</strong> ${TD_MODE_PLANET[tdRoom] === "metropoli" ? "de la Metròpoli" : "de l'Abisme"}</span>`;
   return `<div class="td-forge2 imbue"><div class="td-fg-altar ${gem ? "ready" : "locked"}"><div class="td-fg-runes" aria-hidden="true"></div>
-      <div class="td-fg-row">${ped(tdFormSvg(id, 3), `in rar-mh`, TD_DEFENDERS[id].name, "Ve de la Terra")}<b class="td-fg-sign">✦</b>${ped(`<span class="td-fg-q">?</span>`, "out unknown", "???", "Del fons de l'Abisme")}<b class="td-fg-sign">✦</b>${ped(gemSvg, `in gem abyss${gem ? "" : " missing"}`, "Gemma de l'Abisme", gem ? "La tens" : "Món 5")}</div>
+      <div class="td-fg-row">${ped(tdFormSvg(id, 3), `in rar-mh`, TD_DEFENDERS[id].name, G.from)}<b class="td-fg-sign">✦</b>${ped(`<span class="td-fg-q">?</span>`, "out unknown", "???", G.out)}<b class="td-fg-sign">✦</b>${ped(gemSvg, `in gem abyss${gem ? "" : " missing"}`, G.name, gem ? "La tens" : "Món 5")}</div>
       <div class="td-fg-act">${act}</div></div>
-    <p class="td-fg-hint muted">La gemma es fon amb l'arma que t'has endut de la Terra. El que en surt només ho sap l'Abisme.</p></div>`;
+    <p class="td-fg-hint muted">${G.hint}</p></div>`;
 }
 function tdForgeHtml() {
   // (a l'Abisme hi ha les dues coses: imbuir la Matrícula de la Terra i les Matrícules pròpies de l'Abisme)
-  const abyss = TD_MODE_PLANET[tdRoom] === "abisme"; // (imbuir amb la gemma: només a l'Abisme)
+  const abyss = tdA2GemPlanet(tdRoom); // (imbuir amb la gemma: a l'Abisme i, des del 15/12, a la Metròpoli)
   const list = Object.keys(TD_FORGE).filter(k => tdModeOf(k) === tdRoom && !td.owned[k]);
   if (abyss && !list.length) return tdA2Gem(tdRoom) || td.a2?.imbued?.[tdRoom] ? tdImbueHtml()
     : `<div class="td-forge2 empty"><div class="td-forge2-done">🎓</div><p><strong>Ja tens totes les Matrícules d'Honor d'aquesta sala.</strong></p></div>`;
@@ -286,7 +287,7 @@ function tdForgeHtml() {
       <span class="td-fg-cst">${s2 === "ready" ? "✨ Llesta" : s2 === "need" ? "Falta criatura" : `🔒 ${w2?.name}`}</span></button>`; };
   const imbueCard = carry ? `<button class="td-fg-card ${tdA2Gem(tdRoom) ? "ready" : td.a2?.imbued?.[tdRoom] ? "need" : "locked"}${tdForgeSel === "imbue" ? " sel" : ""}" data-forgesel="imbue" aria-pressed="${tdForgeSel === "imbue"}">
       <span class="td-fg-recipe"><span class="td-fg-mini">${tdCreatureSvg(carry)}</span><i>+</i><span class="td-fg-mini gem">💎</span></span>
-      <span class="td-fg-cname">${TD_DEFENDERS[carry].name}</span><span class="td-fg-cst">${td.a2?.imbued?.[tdRoom] ? "Imbuïda" : tdA2Gem(tdRoom) ? "✨ Imbuir" : "🔒 Gemma de l'Abisme"}</span></button>` : "";
+      <span class="td-fg-cname">${TD_DEFENDERS[carry].name}</span><span class="td-fg-cst">${td.a2?.imbued?.[tdRoom] ? "Imbuïda" : tdA2Gem(tdRoom) ? "✨ Imbuir" : `🔒 ${tdA2GemOf(tdRoom).name}`}</span></button>` : "";
   const listHtml = `<div class="td-fg-list" role="list" aria-label="Receptes">${imbueCard}${list.map(card).join("")}</div>`;
   if (abyss && tdForgeSel === "imbue") return tdImbueHtml().replace(/<\/div>\s*$/, `${listHtml}</div>`);
   const k = tdForgeSel, F = TD_FORGE[k], st = state(k), d = TD_DEFENDERS[k], parts = tdForgeParts(k), w = TD_WORLDS.find(o => o.id === F.world);
@@ -718,19 +719,20 @@ function tdIndexPages(tab, list) {
 // a l'Abisme, la fase de la Matrícula de la Terra (i, en proves, triar-la i triar quina t'endus)
 function tdWoundHtml(id, r) {
   if (r.wound == null) return "";
-  const p = r.wound, carry = tdA2Carry(tdBase(tdRoom)) === id, ph = TD_MH_PHASES[p], next = TD_MH_PHASES[p + 1];
+  const p = r.wound, carry = tdA2Carry(tdBase(tdRoom)) === id, neo = TD_MODE_PLANET[tdRoom] === "metropoli", next = TD_MH_PHASES[p + 1];
+  const ph = neo && p >= 4 ? { ...TD_MH_PHASES[4], name: "Imbuïda", color: "#ff4ad8" } : TD_MH_PHASES[p]; // (15/12) a la Metròpoli, la de neó
   // (la fase abissal és una sorpresa: fins que arriba, la 3 es mostra com si fora l'última)
-  const what = ["tir normal, sense habilitat", "tir normal, sense habilitat", "habilitat, sense especial", "habilitat i especial: ja està adaptada", "forma final, fusionada amb l'Abisme, amb segon element"][p];
+  const what = ["tir normal, sense habilitat", "tir normal, sense habilitat", "habilitat, sense especial", "habilitat i especial: ja està adaptada", neo ? "forma final, imbuïda amb la Gemma de neó, amb un element de ciutat" : "forma final, fusionada amb l'Abisme, amb segon element"][p];
   const state = `<p class="tdbook-text" style="color:${ph.color}"><strong>${p >= 3 ? "" : `Fase ${p} · `}${ph.name}</strong>: ${Math.round(ph.mult * 100)} % del mal, ${what}.${next && p < 3 ? ` Següent fase en superar el món ${next.worlds} ${tdPlanetDe(TD_MODE_PLANET[tdRoom])}.` : ""}</p>`;
-  const test = cloudProd() ? "" : `<div class="tdbook-wtest"><span class="muted">🧪 Proves · fase:</span>${TD_MH_PHASES.slice(0, TD_MODE_PLANET[tdRoom] === "abisme" ? 5 : 4).map((f, n) => `<button class="tdbook-filter${p === n ? " on" : ""}" data-wlvl="${n}" title="${f.name}" style="--fc:${f.color}">${n}</button>`).join("")}
+  const test = cloudProd() ? "" : `<div class="tdbook-wtest"><span class="muted">🧪 Proves · fase:</span>${TD_MH_PHASES.slice(0, tdA2GemPlanet(tdRoom) ? 5 : 4).map((f, n) => `<button class="tdbook-filter${p === n ? " on" : ""}" data-wlvl="${n}" title="${f.name}" style="--fc:${f.color}">${n}</button>`).join("")}
       ${carry ? `<span class="muted">· és la que t'has endut</span>` : `<button class="tdbook-filter" data-wcarry="${id}">Endur-me-la</button>`}</div>`;
-  const gem = carry && tdA2Gem(tdRoom) ? `<p class="tdbook-text" style="color:#5ff0ff">💎 Tens la Gemma de l'Abisme: porta-la a l'altar (Fusió) per a imbuir aquesta arma.</p>` : "";
+  const gem = carry && tdA2Gem(tdRoom) ? `<p class="tdbook-text" style="color:${tdA2GemOf(tdRoom).in}">💎 Tens la ${tdA2GemOf(tdRoom).name}: porta-la a l'altar (Fusió) per a imbuir aquesta arma.</p>` : "";
   return state + gem + test;
 }
 // la categoria que es mostra (a l'Abisme, la Matrícula de la Terra en té una per fase, verdosa i grisenca; l'abissal, lila)
 function tdShownRar(id) {
   const d = TD_DEFENDERS[id];
-  if (d.phase != null) return { ...TD_MH_PHASES[d.phase], wound: d.phase };
+  if (d.phase != null) return { ...TD_MH_PHASES[d.phase], ...(d.metro ? { name: "Imbuïda", color: "#ff4ad8" } : {}), wound: d.phase };
   return { ...TD_RARITIES[d.rar], wound: null };
 }
 function tdCreaturePages(id) {

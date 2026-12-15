@@ -280,3 +280,5 @@ Peces de la Metròpoli amb efecte de la mecànica del seu món (`bossMetro`, `re
 `blackSight`, `genSlow`); ajolot redissenyat (cables, pantalla, esprai, comandament, rètol de neó); cerclet de la mà
 darrere dels objectes de mà; pells de la granota amb efectes (`TD_FROG_SKIN_FX`); Falcó que es gira (`face`);
 Compactadora amb ulti per ferralla de terra (`def.bits`, 5 peces). Detall a `docs/acte2.md`.
+Matrícules de l'Abisme a la Metròpoli: formes per fases amb història, animacions, Gemma de neó (món 5) i habilitats de
+la forma imbuïda (`TD_MH_METRO_DATA`, `js/td/battle/12-mh-metro.js`). Detall a `docs/acte2.md`.

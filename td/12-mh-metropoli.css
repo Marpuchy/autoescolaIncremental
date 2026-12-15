@@ -66,3 +66,18 @@
 .mtform.tdc-dijkstra .train { animation: mm2-train2 3s ease-in-out infinite; }
 @keyframes mm2-train2 { 0%, 100% { transform: translate(-6px, -2px); } 50% { transform: translate(6px, 2px); } }
 .mtform.tdc-anell .bolt2 { animation: mm2-blink 0.5s steps(2) infinite; }
+/* (15/12) la cerimònia de la Gemma de neó */
+.td-imbue.neo .tdim-flash { background: radial-gradient(circle, #fff0fb, #ff4ad888 40%, transparent 70%); }
+.tdim-fx.ifx-neo { filter: drop-shadow(0 0 6px #ff4ad8); }
+/* combat: la rotonda, la recollida, el tren exprés, el curtcircuit, la fusió, la pluja radioactiva, el focus, el murmuri,
+   les tapes i la selva (js/td/battle/12-mh-metro.js) */
+.tdb-rotonda .rt-ring { animation: td-spin 1.6s linear infinite; transform-box: fill-box; transform-origin: center; }
+.tdb-mtfx { pointer-events: none; animation: mt-fade 0.9s ease-out forwards; }
+@keyframes mt-fade { 0% { opacity: 1; } 100% { opacity: 0; } }
+.tdb-mtfx .mt-truck { animation: mt-drive 0.9s ease-in-out forwards; }
+@keyframes mt-drive { from { transform: translateX(var(--from)); } to { transform: translateX(var(--to)); } }
+.tdb-mtfx .mt-rain { animation: mt-rain 0.7s linear infinite; }
+@keyframes mt-rain { from { transform: translateY(-30px); } to { transform: translateY(10px); } }
+.tdb-zone.selva .sv-leaf { animation: st-sway 1.6s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 100%; }
+.tdc.tapes .hd { animation-duration: 0.6s !important; }
+.tdc.tapes { filter: drop-shadow(0 0 6px #ff4a5a); }

@@ -45,7 +45,7 @@ function tdbLightRed(i, L) { const x = tdbRedEx(); return ((tdb.time + i * 1.7) 
 function tdbLightsK(e) {
   const W = tdbMW();
   if (e.greenT > 0) return 1.25;
-  if (e.def.runRed) return 1 - Math.min(0.6, 0.3 * tdbRedEx()); // (i les que se'l salten, més lentes)
+  if (e.def.runRed && !tdbRedLocked(e)) return 1 - Math.min(0.6, 0.3 * tdbRedEx()); // (dins del núvol del Narval radioactiu, no se'l salten) // (i les que se'l salten, més lentes)
   tdbMetroPrep();
   const pi = tdb.paths.indexOf(tdbP(e));
   for (let i = 0; i < W.lights.length; i++) {
@@ -173,7 +173,7 @@ function tdbBlackTick(dt) {
   const on = tdbBlackOn();
   tdbBlackDraw(on);
   for (const t of Object.values(tdb.towers)) {
-    const off = on && !tdbPowered(...tdbTPos(t)), sight = tdb.blackSight ??= tdArtBonus("blackSight"); // (15/12) amb la pell de neó o de cuques, veuen de prop
+    const off = on && !tdbPowered(...tdbTPos(t)) && !tdbMhPowered(t), sight = tdb.blackSight ??= tdArtBonus("blackSight"); // (15/12) amb la pell de neó o de cuques, veuen de prop
     t.blind = off && sight > 0 ? sight : 0;
     if (off && !t.blind && tdbFree(t)) t.sleepT = Math.max(t.sleepT || 0, 0.1);
     t.el?.classList.toggle("unpowered", off);

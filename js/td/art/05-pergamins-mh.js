@@ -18,6 +18,8 @@ function tdCreatureSvg(id, extraClass = "") {
 // Una criatura dibuixada amb una de les seues formes de l'Abisme (TD_MH_FORMS), sense tocar TD_ART
 function tdFormSvg(id, p) {
   const f = typeof TD_MH_FORMS !== "undefined" && TD_MH_FORMS[id]?.[p];
+  const mt = !f && typeof TD_MH_METRO !== "undefined" && TD_MH_METRO[id]; // (15/12) les de l'Abisme a la Metròpoli
+  if (mt) return `<svg viewBox="-6 -10 132 132" class="tdc tdc-${id} ${mt.cls}" aria-hidden="true" overflow="visible">${p >= 4 ? mt.svg : mt.phases[p]}</svg>`;
   if (!f) return tdCreatureSvg(id);
   return `<svg viewBox="-6 -10 132 132" class="tdc tdc-${id} ${f.cls || ""}" aria-hidden="true" overflow="visible">${f.svg}</svg>`;
 }

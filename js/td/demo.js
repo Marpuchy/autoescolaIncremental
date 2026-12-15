@@ -21,6 +21,8 @@ const TD_DEMO_SCENES = {
   default:   { view: [420, 150, 720, 500], path: TD_DEMO_ROAD, slots: [[640, 320]], spawn: [["notificacio"], 1.3] },
   // Matrícules d'Honor de l'Abisme
   espiral:     { view: [380, 150, 780, 540], path: TD_DEMO_ROAD, slots: [[640, 320]], spawn: [["procrastinacio", "notificacio", "notificacio", "procrastinacio", "notificacio"], 3], gap: 0.5 },
+  // (15/12) el Cranc del camió del fem: les de metall deixen ferralla a terra; l'arreplega i, amb 5, fa la recollida
+  crancreialMetro: { view: [380, 150, 780, 540], path: [[1400, 470], [300, 470]], slots: [[600, 320]], spawn: [["patinet", "robotferralla", "lladre", "patinet", "robotferralla", "patinet"], 1.8], gap: 0.3 },
   crancreial:  { view: [380, 150, 780, 540], path: [[1400, 470], [300, 470]], slots: [[600, 320]], spawn: [["notificacio", "notificacio", "notificacio", "procrastinacio", "notificacio"], 2.4], gap: 0.3 },
   dijkstra:    { view: [380, 150, 780, 540], path: TD_DEMO_ROAD, slots: [[600, 340]], spawn: [["notificacio", "notificacio", "notificacio", "notificacio", "notificacio", "notificacio"], 2.6], gap: 0.3, dark: [[0.1, 0.9]] },
   observatori: { view: [380, 150, 780, 540], path: TD_DEMO_ROAD, slots: [[640, 330]], spawn: [["notificacio", "notificacio", "procrastinacio", "notificacio"], 2.6], gap: 0.5, dark: [[0.1, 0.9]] },
@@ -147,7 +149,8 @@ function tdDemoBoot() {
   tdMhApply();
   const d = TD_DEFENDERS[TD_DEMO_ID];
   tdRoom = tdModeOf(TD_DEMO_ID);
-  const scene = TD_DEMO_SCENES[TD_DEMO_ID] || TD_DEMO_SCENES[d.special?.type === "align" ? "lambda" : d.role] || TD_DEMO_SCENES.default;
+  const scene = (TD_DEMO_PHASE === 4 && TD_DEMO_SCENES[TD_DEMO_ID + "Metro"]) || TD_DEMO_SCENES[TD_DEMO_ID] || // (15/12) la forma imbuïda a la Metròpoli pot tenir la seua
+    TD_DEMO_SCENES[d.special?.type === "align" ? "lambda" : d.role] || TD_DEMO_SCENES.default;
   const ids = [TD_DEMO_ID, ...(scene.allies || [])];
   td = tdNewState();
   td.owned = Object.fromEntries(ids.map(id => [id, { copies: 1, level: 1, stars: 1 }]));
