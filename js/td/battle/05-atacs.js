@@ -67,7 +67,9 @@ function tdbFire0(t) {
   const d = TD_DEFENDERS[t.id], ab = t.stats.ability;
   const n = d.role === "multi" ? d.targets + (ab > 1 ? 1 : 0) : d.role === "swarm" ? 2 : 1;
   const targets = tdbTargets(t, n, d.role === "smart" ? "smart" : d.role === "mark" || d.role === "sky" ? "strong" : "first");
-  if (!targets.length) return false; // (08/12: cap criatura no dispara si no en veu cap; el mal de zona que ja hi ha, sí que arriba a les de fosques)
+  if (!targets.length) return false;
+  if (d.mtShot && tdbMtShot(t, targets)) return true; // (15/12) les de l'Abisme a la Metròpoli, fases 3-4: el seu tir propi
+  // (08/12: cap criatura no dispara si no en veu cap; el mal de zona que ja hi ha, sí que arriba a les de fosques)
   if (d.role === "observatory") { tdbObsPulse(t); return true; } // (rework 07/12: ja no llança discs, fa polsos)
   if (d.role === "dragon") { tdbDragonShot(t); return true; }
   if (d.role === "ring") { tdbRingPulse(t); return true; }
@@ -875,7 +877,7 @@ function tdbFog(t, e) {
 }
 function tdbFogBlow(t, e) {
   const F = TD_DEFENDERS[t.id].fog, [x, y] = tdbPos(e);
-  tdbZone(t, "fog", [x, y], { radius: F.radius, slow: F.slow, dur: F.dur, vuln: F.vuln, zdps: t.stats.dmg * F.dps * tdbAuraMult(t), html: tdbFogCloud });
+  tdbZone(t, "fog", [x, y], { radius: F.radius, slow: F.slow, dur: F.dur, vuln: F.vuln, zdps: t.stats.dmg * F.dps * tdbAuraMult(t), html: F.rad ? tdbRadCloud : tdbFogCloud }); // (el Narval radioactiu: núvol verd)
   tdb.zones.at(-1).forget = F.forget;
   if (t.svg) tdbRestart(t.svg, "fire");
 }
@@ -953,7 +955,7 @@ function tdbHydraBeam(t, h, e, mult, width) {
   const d = TD_DEFENDERS[t.id], [x0, y0] = tdbThrowFrom(t, "c", `.lure${h}`), [ex, ey] = tdbPos(e), L = Math.hypot(ex - x0, ey - y0) || 1, ux = (ex - x0) / L, uy = (ey - y0) / L, R = t.stats.range * 1.1;
   for (const o of tdb.enemies) { if (o.hp <= 0 || !tdbSeeable(o)) continue; const [px, py] = tdbPos(o), along = (px - x0) * ux + (py - y0) * uy;
     if (along > 0 && along < R && Math.abs((px - x0) * uy - (py - y0) * ux) <= width + o.size * 0.3) tdbDamage(o, t.stats.dmg * mult * tdbAuraMult(t) * (o.dark ? d.darkBonus || 1 : 1), t, mult > 1); }
-  const [sx, sy] = tdbS(x0, y0), [fx, fy] = tdbS(x0 + ux * R, y0 + uy * R); tdbRedBeam(sx, sy, fx, fy, mult > 1, mult > 1); // (el triple, de color de foc)
+  const [sx, sy] = tdbS(x0, y0), [fx, fy] = tdbS(x0 + ux * R, y0 + uy * R); tdbRedBeam(sx, sy, fx, fy, mult > 1, mult > 1 && !d.laser, !!d.laser); // (el triple, de color de foc; la Hidra biònica, làser roig)
   // el cap s'hi gira (fins a ±40° del seu repòs; els caps 0 i 1 miren a l'esquerra, el 2 a la dreta)
   const ang = Math.atan2(fy - sy, fx - sx) * 180 / Math.PI, rest = h === 2 ? 0 : 180, dlt = ((ang - rest + 540) % 360) - 180;
   t.svg?.querySelector(`.aim${h}`)?.style.setProperty("--aim", `${Math.max(-40, Math.min(40, dlt)).toFixed(0)}deg`);
@@ -966,8 +968,8 @@ function tdbHydraShot(t, again = false) {
   if (t.svg) tdbRestart(t.svg, "snap");
   if (!again && typeof tdbVentOn === "function" && tdbVentOn()) setTimeout(() => { if (tdb && t.svg?.isConnected) tdbHydraShot(t, true); }, 220); // (en erupció, doble)
 }
-function tdbRedBeam(sx, sy, tx, ty, big, fire = false) {
-  const g = el("g", { class: `tdb-redbeam${big ? " big" : ""}${fire ? " fire" : ""}` }, $("tdb-fx"));
+function tdbRedBeam(sx, sy, tx, ty, big, fire = false, laser = false) {
+  const g = el("g", { class: `tdb-redbeam${big ? " big" : ""}${fire ? " fire" : ""}${laser ? " laser" : ""}` }, $("tdb-fx"));
   g.innerHTML = `<line x1="${sx.toFixed(0)}" y1="${sy.toFixed(0)}" x2="${tx.toFixed(0)}" y2="${ty.toFixed(0)}" class="rb-glow"/><line x1="${sx.toFixed(0)}" y1="${sy.toFixed(0)}" x2="${tx.toFixed(0)}" y2="${ty.toFixed(0)}" class="rb-core"/><circle cx="${tx.toFixed(0)}" cy="${ty.toFixed(0)}" r="${big ? 14 : 8}" class="rb-hit"/>`;
   setTimeout(() => g.remove(), big ? 500 : 320);
 }

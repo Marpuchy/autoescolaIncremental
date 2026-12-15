@@ -34,10 +34,8 @@
 .mtform.tdc-balenaremoli .smogpuff .s1 { animation-delay: -0.75s; } .mtform.tdc-balenaremoli .smogpuff .s2 { animation-delay: -1.5s; } .mtform.tdc-balenaremoli .smogpuff .s3 { animation-delay: -2.25s; }
 @keyframes mm2-puff { 50% { transform: translateY(-3px) scale(1.12); } }
 .mtform.tdc-balenaremoli .neg { animation: mm2-pulse 2.2s ease-in-out infinite; }
-/* Reflector del terrat: el feix escombra el cel */
-.mtform.tdc-observatori .sweep { transform-box: view-box; transform-origin: 60px 44px; animation: mm2-sweep 5s ease-in-out infinite; }
-@keyframes mm2-sweep { 0%, 100% { transform: rotate(-14deg); } 50% { transform: rotate(14deg); } }
-.mtform.tdc-observatori .beam { animation: mm2-pulse 1.3s ease-in-out infinite; }
+/* Reflector del terrat: el vidre del reflector brilla (sense feix que gira: el feix només quan dispara) */
+.mtform.tdc-observatori .lens { animation: mm2-pulse 1.6s ease-in-out infinite; }
 /* Murmuri d'estornells: el núvol respira i cada part es mou a destemps */
 .mtform.tdc-tonyines .flock { transform-box: view-box; transform-origin: 60px 44px; animation: mm2-breathe 4s ease-in-out infinite; }
 @keyframes mm2-breathe { 0%, 100% { transform: scale(1, 1); } 30% { transform: scale(1.06, 0.9) skewX(-4deg); } 65% { transform: scale(0.95, 1.08) skewX(3deg); } }
@@ -71,7 +69,8 @@
 .tdim-fx.ifx-neo { filter: drop-shadow(0 0 6px #ff4ad8); }
 /* combat: la rotonda, la recollida, el tren exprés, el curtcircuit, la fusió, la pluja radioactiva, el focus, el murmuri,
    les tapes i la selva (js/td/battle/12-mh-metro.js) */
-.tdb-rotonda .rt-ring { animation: td-spin 1.6s linear infinite; transform-box: fill-box; transform-origin: center; }
+.tdb-rotonda .rt-lane { animation: rt-lane 0.9s linear infinite; } .tdb-rotonda .rt-lane2 { animation: rt-lane 1.6s linear infinite reverse; }
+@keyframes rt-lane { to { stroke-dashoffset: -32; } }
 .tdb-mtfx { pointer-events: none; animation: mt-fade 0.9s ease-out forwards; }
 @keyframes mt-fade { 0% { opacity: 1; } 100% { opacity: 0; } }
 .tdb-mtfx .mt-truck { animation: mt-drive 0.9s ease-in-out forwards; }
@@ -81,3 +80,22 @@
 .tdb-zone.selva .sv-leaf { animation: st-sway 1.6s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 100%; }
 .tdc.tapes .hd { animation-duration: 0.6s !important; }
 .tdc.tapes { filter: drop-shadow(0 0 6px #ff4a5a); }
+/* (15/12, nit) els tirs i els especials propis de les fases 3-4 (js/td/battle/12-mh-metro.js) */
+.tdb-mtproj { pointer-events: none; }
+.tdb-mtproj .mt-spin { animation: td-spin 0.5s linear infinite; transform-box: fill-box; transform-origin: center; }
+.tdb-mtfx.flash { animation-duration: 0.5s; }
+.tdb-mtfx.rain { animation: mt-fade 1.6s ease-in forwards; }
+.tdb-mtfx .mt-circle { transform-box: fill-box; transform-origin: center; animation: mt-circle 0.4s ease-out both; }
+@keyframes mt-circle { from { transform: scale(0.2); opacity: 0; } }
+.tdb-mtfx .mt-runes { animation: rt-lane 0.8s linear infinite; }
+.tdb-mtfx .mt-drop { animation: mt-drop 0.45s linear infinite; }
+@keyframes mt-drop { from { transform: translateY(0); opacity: 1; } to { transform: translateY(var(--fall, 60px)); opacity: 0.2; } }
+.tdb-mtfx .mt-shape { animation: mt-breathe 0.55s ease-in-out; transform-box: fill-box; transform-origin: center; }
+@keyframes mt-breathe { from { transform: scale(0.6); opacity: 0; } }
+.tdb-zone .radz .radtref { animation: mm2-pulse 1.2s ease-in-out infinite; } .tdb-zone .radz .rt1 { animation-delay: -0.4s; } .tdb-zone .radz .rt2 { animation-delay: -0.8s; }
+.tdb-zone .radz .radp { animation: rad-up 1.6s ease-out infinite; } .tdb-zone .radz .rp1 { animation-delay: -0.5s; } .tdb-zone .radz .rp2 { animation-delay: -1s; }
+@keyframes rad-up { from { transform: translateY(0); opacity: 1; } to { transform: translateY(-34px); opacity: 0; } }
+.tdb-redbeam.laser .rb-glow { stroke: #ff2a3a; opacity: 0.45; }
+.tdb-redbeam.laser .rb-core { stroke: #ff6a74; stroke-width: 3; }
+.tdb-redbeam.laser .rb-hit { fill: #ff2a3a; }
+@media (prefers-reduced-motion: reduce) { .tdb-mtproj .mt-spin, .tdb-mtfx *, .tdb-zone .radz *, .tdb-rotonda * { animation: none !important; } }

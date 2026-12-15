@@ -719,10 +719,10 @@ function tdIndexPages(tab, list) {
 // a l'Abisme, la fase de la Matrícula de la Terra (i, en proves, triar-la i triar quina t'endus)
 function tdWoundHtml(id, r) {
   if (r.wound == null) return "";
-  const p = r.wound, carry = tdA2Carry(tdBase(tdRoom)) === id, neo = TD_MODE_PLANET[tdRoom] === "metropoli", next = TD_MH_PHASES[p + 1];
-  const ph = neo && p >= 4 ? { ...TD_MH_PHASES[4], name: "Imbuïda", color: "#ff4ad8" } : TD_MH_PHASES[p]; // (15/12) a la Metròpoli, la de neó
+  const p = r.wound, carry = tdA2Carry(tdBase(tdRoom)) === id, neo = TD_MODE_PLANET[tdRoom] === "metropoli";
+  const ph = (neo ? TD_MH_PHASES_METRO : TD_MH_PHASES)[p], next = (neo ? TD_MH_PHASES_METRO : TD_MH_PHASES)[p + 1]; // (15/12) a la Metròpoli, noms de ciutat
   // (la fase abissal és una sorpresa: fins que arriba, la 3 es mostra com si fora l'última)
-  const what = ["tir normal, sense habilitat", "tir normal, sense habilitat", "habilitat, sense especial", "habilitat i especial: ja està adaptada", neo ? "forma final, imbuïda amb la Gemma de neó, amb un element de ciutat" : "forma final, fusionada amb l'Abisme, amb segon element"][p];
+  const what = ["tir normal, sense habilitat", "tir normal, sense habilitat", "habilitat, sense especial", "habilitat i especial: ja està adaptada", neo ? "forma final de neó, imbuïda amb la Gemma de neó, amb un element de ciutat" : "forma final, fusionada amb l'Abisme, amb segon element"][p];
   const state = `<p class="tdbook-text" style="color:${ph.color}"><strong>${p >= 3 ? "" : `Fase ${p} · `}${ph.name}</strong>: ${Math.round(ph.mult * 100)} % del mal, ${what}.${next && p < 3 ? ` Següent fase en superar el món ${next.worlds} ${tdPlanetDe(TD_MODE_PLANET[tdRoom])}.` : ""}</p>`;
   const test = cloudProd() ? "" : `<div class="tdbook-wtest"><span class="muted">🧪 Proves · fase:</span>${TD_MH_PHASES.slice(0, tdA2GemPlanet(tdRoom) ? 5 : 4).map((f, n) => `<button class="tdbook-filter${p === n ? " on" : ""}" data-wlvl="${n}" title="${f.name}" style="--fc:${f.color}">${n}</button>`).join("")}
       ${carry ? `<span class="muted">· és la que t'has endut</span>` : `<button class="tdbook-filter" data-wcarry="${id}">Endur-me-la</button>`}</div>`;
@@ -732,7 +732,7 @@ function tdWoundHtml(id, r) {
 // la categoria que es mostra (a l'Abisme, la Matrícula de la Terra en té una per fase, verdosa i grisenca; l'abissal, lila)
 function tdShownRar(id) {
   const d = TD_DEFENDERS[id];
-  if (d.phase != null) return { ...TD_MH_PHASES[d.phase], ...(d.metro ? { name: "Imbuïda", color: "#ff4ad8" } : {}), wound: d.phase };
+  if (d.phase != null) return { ...(d.metroMH ? TD_MH_PHASES_METRO : TD_MH_PHASES)[d.phase], wound: d.phase };
   return { ...TD_RARITIES[d.rar], wound: null };
 }
 function tdCreaturePages(id) {

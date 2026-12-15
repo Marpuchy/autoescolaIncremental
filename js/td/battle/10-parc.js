@@ -234,7 +234,7 @@ const TDB_BIT_ART = [
   `<path d="M-8 2 L6 -6 L8 -3 L-6 5 Z" fill="#b8b03a" stroke="#e8c070" stroke-width="1.2"/><circle cx="6" cy="-5" r="2" fill="#6a6e76"/>`,
   `<circle r="6" fill="none" stroke="#9aa0aa" stroke-width="2.6" stroke-dasharray="3 2"/><circle r="2" fill="#a8532a"/>`];
 function tdbBitsDrop(e, x, y) {
-  if (!Object.values(tdb.towers).some(t => TD_DEFENDERS[t.id].compacta)) return;
+  if (!Object.values(tdb.towers).some(t => TD_DEFENDERS[t.id].compacta?.need)) return; // (només la Compactadora les arreplega)
   tdb.bits ||= [];
   for (let i = 0; i < e.def.bits; i++) {
     const bx = x + (Math.random() - 0.5) * 50, by = y + (Math.random() - 0.5) * 30, [sx, sy] = tdbS(bx, by);

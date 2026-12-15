@@ -22,6 +22,8 @@ const TD_DEMO_SCENES = {
   // Matrícules d'Honor de l'Abisme
   espiral:     { view: [380, 150, 780, 540], path: TD_DEMO_ROAD, slots: [[640, 320]], spawn: [["procrastinacio", "notificacio", "notificacio", "procrastinacio", "notificacio"], 3], gap: 0.5 },
   // (15/12) el Cranc del camió del fem: les de metall deixen ferralla a terra; l'arreplega i, amb 5, fa la recollida
+  observatoriMetro: { view: [380, 150, 780, 540], path: [[1400, 470], [300, 470]], slots: [[640, 330]], spawn: [["notificacio", "procrastinacio", "notificacio", "notificacio", "procrastinacio"], 2.2], gap: 0.35 },
+  tonyinesMetro: { view: [380, 150, 780, 540], path: [[1400, 470], [300, 470]], slots: [[640, 330]], spawn: [["notificacio", "notificacio", "procrastinacio", "notificacio", "notificacio", "notificacio"], 2], gap: 0.3 },
   crancreialMetro: { view: [380, 150, 780, 540], path: [[1400, 470], [300, 470]], slots: [[600, 320]], spawn: [["patinet", "robotferralla", "lladre", "patinet", "robotferralla", "patinet"], 1.8], gap: 0.3 },
   crancreial:  { view: [380, 150, 780, 540], path: [[1400, 470], [300, 470]], slots: [[600, 320]], spawn: [["notificacio", "notificacio", "notificacio", "procrastinacio", "notificacio"], 2.4], gap: 0.3 },
   dijkstra:    { view: [380, 150, 780, 540], path: TD_DEMO_ROAD, slots: [[600, 340]], spawn: [["notificacio", "notificacio", "notificacio", "notificacio", "notificacio", "notificacio"], 2.6], gap: 0.3, dark: [[0.1, 0.9]] },
@@ -148,17 +150,21 @@ function tdDemoBoot() {
   if (!TD_DEFENDERS[TD_DEMO_ID]) return;
   tdMhApply();
   const d = TD_DEFENDERS[TD_DEMO_ID];
-  tdRoom = tdModeOf(TD_DEMO_ID);
-  const scene = (TD_DEMO_PHASE === 4 && TD_DEMO_SCENES[TD_DEMO_ID + "Metro"]) || TD_DEMO_SCENES[TD_DEMO_ID] || // (15/12) la forma imbuïda a la Metròpoli pot tenir la seua
+  const mtMH = typeof TD_DEMO_PHASE === "number" && typeof TD_MH_METRO_DATA !== "undefined" && !!TD_MH_METRO_DATA[TD_DEMO_ID]; // (15/12) les de l'Abisme amb fase: a la Metròpoli
+  tdRoom = mtMH ? (tdModeOf(TD_DEMO_ID) === "abi" ? "mti" : "mtf") : tdModeOf(TD_DEMO_ID);
+  const scene0 = (TD_DEMO_PHASE >= 3 && TD_DEMO_SCENES[TD_DEMO_ID + "Metro"]) || TD_DEMO_SCENES[TD_DEMO_ID] || // (15/12) les fases 3-4 a la Metròpoli poden tenir la seua
     TD_DEMO_SCENES[d.special?.type === "align" ? "lambda" : d.role] || TD_DEMO_SCENES.default;
+  // (a la Metròpoli no hi ha corrents ni fumaroles de l'Abisme)
+  const scene = mtMH ? (({ currents, vents, ...rest }) => rest)(scene0) : scene0;
   const ids = [TD_DEMO_ID, ...(scene.allies || [])];
   td = tdNewState();
   td.owned = Object.fromEntries(ids.map(id => [id, { copies: 1, level: 1, stars: 1 }]));
   td.team = ids.slice();
+  if (mtMH && typeof tdA2Carry === "undefined") window.tdA2Carry = () => TD_DEMO_ID; // (la que t'has endut de l'Abisme: va al deck de la Metròpoli; la demostració no carrega act2.js)
   // el món de la demostració: el cristall i l'estudiant queden fora de la vista
   // (14/12) el fons del planeta de la criatura (l'Abisme, la Metròpoli), no sempre el de la Terra
   const PL = TD_MODE_PLANET[tdRoom], planet = PL === "metropoli" ? { metro: true } : PL === "abisme" ? { abyss: true } : {};
-  const world = { id: 999, mode: tdRoom, name: "Demostració", ...planet, path: scene.path, slots: scene.slots, crystal: [-300, 470], student: [-420, 900], waves: [[]], ...(scene.currents ? { currents: scene.currents } : {}), ...(scene.vents ? { vents: scene.vents } : {}), ...(scene.currents || d.mode === "abi" || d.mode === "abf" || typeof TD_DEMO_PHASE === "number" ? { abyss: true } : {}) }; // les de l'Abisme, al fons del mar
+  const world = { id: 999, mode: tdRoom, name: "Demostració", ...planet, path: scene.path, slots: scene.slots, crystal: [-300, 470], student: [-420, 900], waves: [[]], ...(scene.currents ? { currents: scene.currents } : {}), ...(scene.vents ? { vents: scene.vents } : {}), ...(!mtMH && (scene.currents || d.mode === "abi" || d.mode === "abf" || typeof TD_DEMO_PHASE === "number") ? { abyss: true } : {}) }; // les de l'Abisme, al fons del mar
   // les que tenen a veure amb la llum (fan llum, veuen a fosques o hi pegen): la demostració és a fosques. Les d'ombra que
   // no hi veuen, no (08/12: a fosques no podien pegar a res i la demostració no ensenyava l'arma)
   // (una llum que només fa un flaix en disparar —l'Anell de corrent— no destapa res abans: a fosques no dispararia)

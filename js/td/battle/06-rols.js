@@ -728,7 +728,7 @@ function tdbCleanerDraw(t) {
   if (!t.cls) return;
   t.clEls ||= {};
   for (const c of t.cls) {
-    let g = t.clEls[c.kind]; if (!g?.isConnected) { g = t.clEls[c.kind] = el("g", { class: "tdb-cleanfish" }, $("tdb-fx")); g.innerHTML = TD_CLEANER_SVG[c.kind]; }
+    let g = t.clEls[c.kind]; if (!g?.isConnected) { g = t.clEls[c.kind] = el("g", { class: "tdb-cleanfish" }, $("tdb-fx")); g.innerHTML = (TD_DEFENDERS[t.id].bugs ? TD_CLEANER_BUGS : TD_CLEANER_SVG)[c.kind]; } // (la Farmàcia: marietes i abelles)
     const [sx, sy] = tdbS(c.x, c.y), wig = c.mode === "work" ? Math.sin(tdb.time * (c.kind === "shrimp" ? 18 : 30)) * (c.kind === "shrimp" ? 2 : 4) : 0;
     g.style.display = c.mode === "home" ? "none" : ""; // (a casa es veu al dibuix de la roca)
     g.setAttribute("transform", `translate(${(sx + wig).toFixed(1)} ${sy.toFixed(1)}) scale(${(c.face || 1) * 1.3} 1.3)`);

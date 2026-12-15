@@ -326,11 +326,16 @@ function tdMhApply() {
 function tdMhPhaseDef(id, p) {
   const o = TD_DEF_ORIG[id], ab = TD_MH_ABYSS[id] || (typeof TD_MH_METRO_DATA !== "undefined" && TD_MH_METRO_DATA[id]) || {}; // (les de l'Abisme, a la Metròpoli: TD_MH_METRO_DATA)
   const desc = ab.desc?.[p] || o.desc;
-  if (p <= 1) return { subj: o.subj, rar: o.rar, mode: o.mode, name: o.name, dmg: o.dmg, rate: o.rate, range: o.range, cost: o.cost, role: "single", el: o.el, phase: p, desc }; // com una comuna
-  if (p === 2) { const d = { ...o, phase: p, desc }; delete d.special; delete d.sigma; return d; } // (el Sumatori: la Σ és el seu especial)
-  if (p === 3) return { ...o, phase: p, desc };
-  if (typeof TD_MH_METRO_DATA !== "undefined" && TD_MH_METRO_DATA[id]) // (la forma imbuïda amb la Gemma de neó: un element de ciutat i el seu pas per fotograma, tdbMhMetroTick)
-    return { ...o, ...(ab.phase4 || {}), phase: p, desc, name: ab.name, el: ab.el, el2: ab.el2, metro: true, mtT: true, parcT: true };
+  if (p <= 1) return { subj: o.subj, rar: o.rar, mode: o.mode, name: o.name, dmg: o.dmg, rate: o.rate, range: o.range, cost: o.cost, role: "single", el: o.el, phase: p, desc, ...(TD_MH_METRO_DATA?.[id] ? { metroMH: true } : {}) }; // com una comuna
+  if (p === 2) { const d = { ...o, phase: p, desc, ...(TD_MH_METRO_DATA?.[id] ? { metroMH: true } : {}) }; delete d.special; delete d.sigma; return d; } // (el Sumatori: la Σ és el seu especial)
+  if (p === 3 && !TD_MH_METRO_DATA?.[id]) return { ...o, phase: p, desc };
+  if (typeof TD_MH_METRO_DATA !== "undefined" && TD_MH_METRO_DATA[id]) { // (15/12) les de l'Abisme a la Metròpoli
+    // des de la 3 («Sobrecarregada»), el seu atac propi (mt: tdbMtShot) i l'especial nou, més fluix; a la 4 («De neó»), sencer,
+    // amb els passius i un element de ciutat. El pas per fotograma: tdbMhMetroTick
+    const S4 = ab.phase4?.special, base = { ...o, ...(ab.mt || {}), mtShot: ab.mt?.shot || null, phase: p, desc, metro: true, metroMH: true, mtT: true, parcT: true };
+    if (p === 3) return { ...base, special: S4 ? { ...S4, every: S4.every + 2, mult: (S4.mult || 1) * 0.7, n: S4.n && Math.max(2, S4.n - 1), gens: S4.gens && S4.gens - 1, trains: S4.trains && S4.trains - 1, weak3: true } : o.special };
+    return { ...base, ...(ab.phase4 || {}), name: ab.name, el: ab.el, el2: ab.el2 };
+  }
   return { ...o, ...(ab.phase4 || {}), phase: p, desc, name: ab.name || o.name, el2: ab.el2 || o.el2, abyss: true };
 }
 function tdStats(id, up = 0) {

@@ -1157,3 +1157,14 @@ l'Abisme). Cada forma canvia un dels dos elements per un de ciutat. Esbossos bas
   (corrent a l'apagada, `tdbMhPowered` a `tdbBlackTick`), `darkSight`, `melt` (munts de ferralla fora), `wake` (la
   Farmàcia desperta, no cura), `fog.dose` (la dosi del Narval; hologrames fora; `redLockT`: no es salten el semàfor).
   Provat amb `tddemo.html?d=<id>&w=4`: els 12 fan la forma i l'especial (la Reserva/Jardí no en té, només passius).
+
+- **Atacs propis de ciutat** (15/12, matinada): les formes imbuïdes ja no reciclen animacions de l'Abisme a les fases 4 i 5
+  (codi 3 i 4). Noms de fase de ciutat a `TD_MH_PHASES_METRO`: Desconnectada → Reiniciant → Connectada → Sobrecarregada → De neó.
+  A la fase Sobrecarregada (codi 3) ja tenen tret propi (`mt.shot` a `TD_MH_METRO_DATA`, executat per `tdbMtShot` a
+  `12-mh-metro.js`) i una versió afeblida de l'especial (`weak3`); a De neó, l'especial sencer i potenciat.
+  Trets: cotxe (Fibonacci), cub de ferralla, vagó en cadena, arcs elèctrics, neutró, feix de reflector (enlluerna), bandada
+  d'estornells, càpsula, test de jardinera, asfalt. Especials nous: rotonda (els carrils giren, no el cercle), cubgegant
+  (el cranc recull ferralla dels morts i llança un cub), horapunta, curtcircuit, reaccio (central nuclear elèctrica i de
+  llum, il·lumina la foscor), pluja (cercle màgic verd radioactiu sobre els enemics), senyal, murmuri, guardia (farmàcia:
+  marietes i abelles, no crancs), raigcombinat (hidra: làsers rojos i raig combinat), jardineres, selva. Especials vells
+  eliminats: recollida, expres, fusio, focus, tapes. Les demostracions de fases 4-5 es fan a la Metròpoli (`demo.js`).
