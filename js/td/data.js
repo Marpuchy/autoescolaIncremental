@@ -666,13 +666,25 @@ const TD_DEFENDERS = {
   ciutatintel: { mode: "mti", subj: "dad", rar: "mh", name: "Ciutat intel·ligent", dmg: 50, rate: 1, range: 320, cost: 170, role: "ciutat",
                  ciutat: { lights: 3, every: 3, need: 3, radius: 80, red: 1.3, bossSlow: 0.5 }, special: { every: 6, type: "xarxa", mult: 1.2, per: 0.2, max: 3 },
                  desc: "El Semàfor lògic i el Mapa de calor, fets u: una ciutat en miniatura amb la torre de control. Llança paquets de dades. Posa semàfors intel·ligents als carrers del seu abast (fins a 3): cada 3 s miren el trànsit i, si hi ha 3 distraccions o més a prop, es posen en roig 1,3 s (els caps només s'alenteixen). Cada 6 tirs, xarxa de dades: enllaça totes les del seu abast i els fa ×1,2, i un 20 % més per cada una que hi ha a la xarxa (fins a ×3)." },
-  // (15/12) les Matrícules noves de la Metròpoli (una per assignatura; de prova a les demostracions, encara sense recepta)
+  // (16/12) les Matrícules noves de la Metròpoli (una per assignatura; receptes a TD_FORGE, mons 1-4)
+  gratacel:    { mode: "mti", subj: "alg", rar: "mh", name: "Gratacel fractal", dmg: 40, rate: 1, range: 290, cost: 170, role: "single", power: 200,
+                 metro: true, mtT: true, parcT: true, mtShot: "fractal", branch: { every: 3, gens: 2, fall: 0.6, jump: 170 }, special: { every: 8, type: "replica", n: 2, dur: 6, rate: 0.5, mult: 0.6 },
+                 desc: "El Fractal de neó i l'Engranatge π, fets u: un gratacel que es replica a si mateix. Llança un feix de llum; cada 3 tirs, el feix es ramifica en Y (1 → 2 → 4). Les seues finestres donen corrent a les del voltant a les apagades. Cada 8 tirs, rèplica: naixen dos gratacels menuts al seu costat que disparen 6 s." },
   nauping:     { mode: "mti", subj: "prg", rar: "mh", name: "Nau de ping", dmg: 46, rate: 1.1, range: 250, cost: 170, role: "single", fly: 170, roam: { speed: 110, height: 60, off: 90 },
                  metro: true, mtT: true, parcT: true, mtShot: "laserping", scan: { every: 2.5, radius: 260, reveal: 2.5 }, special: { every: 7, type: "abduccio", stun: 1.6, mult: 1.5 },
                  desc: "El Satèl·lit de ping i el Dron depurador, fets u: una nau espacial que va i ve pel camí i dispara un làser de ping a la que té més a prop. Cada 2,5 s fa ping al seu voltant: els hologrames s'esvaïxen i les de veritat queden marcades. Cada 7 tirs, abducció: un raig tractor alça la més forta (que no siga cap) i la torna al principi del camí; als caps, els atordix 1,6 s." },
-  gatscarrer:  { mode: "mtf", subj: "fau", rar: "mh", name: "Colònia de gats de carrer", dmg: 40, rate: 1, range: 290, cost: 170, role: "single", darkSight: true,
+  mecha:       { mode: "mti", subj: "maq", rar: "mh", name: "Mecha de neó", dmg: 70, rate: 0.7, range: 270, cost: 170, role: "single",
+                 metro: true, mtT: true, parcT: true, mtShot: "puny", fistR: 70, grapple: { every: 3, pull: 90 }, special: { every: 6, type: "potada", radius: 120, mult: 2.4, stun: 1 },
+                 desc: "La Grua torre i l'Escala mecànica, fetes u: un robot gegant de fàbrica. Llança el puny coet, que pega fort amb esquitx i torna al braç. Cada 3 s, el ganxo de grua agafa una distracció de metall i l'arrossega cap arrere. Cada 6 tirs, potada: salta damunt del grup més atapeït, ×2,4, l'atordix 1 s i fa una ona." },
+  parallamps:  { mode: "mtf", subj: "pin", rar: "mh", name: "Parallamps de la tempesta", dmg: 36, rate: 1.1, range: 300, cost: 170, role: "single",
+                 metro: true, mtT: true, parcT: true, mtShot: "llamp", arc2: { k: 0.7, jump: 150 }, gust: { every: 4, push: 50, boss: 15 }, special: { every: 7, type: "tempesta", dur: 5, radius: 150, every2: 0.45, mult: 0.9, slow: 0.3 },
+                 desc: "L'Estació de qualitat de l'aire i l'Anemòmetre de terrat, fets u: un parallamps que crida la tempesta. Un llamp cau del núvol sobre la distracció i salta a una altra. Cada 4 s, una ràfega de vent empeny un poc arrere les del seu abast. Cada 7 tirs, tempesta: un núvol damunt d'un tram del camí 5 s, amb llamps i pluja que alenteix." },
+  gatscarrer:  { mode: "mtf", subj: "fau", rar: "mh", name: "Colònia de gats de carrer", dmg: 34, rate: 1, range: 290, cost: 170, role: "single", darkSight: true,
                  metro: true, mtT: true, parcT: true, mtShot: "gat", scratch: { dps: 0.35, dur: 3 }, ambush: 2, special: { every: 6, type: "colonia", n: 6, mult: 1.4 },
                  desc: "El Falcó pelegrí i el Cérvol perdut, fets u: una colònia de gats d'un carreró. Un gat salta sobre la distracció, l'esgarrapa (fa mal uns segons) i torna. Emboscada: el primer colp a cada distracció que li entra a l'abast fa el doble. Veuen a fosques: les apagades no els adormen. Cada 6 tirs, la colònia: sis gats salten alhora sobre sis distraccions." },
+  riurenat:    { mode: "mtf", subj: "cns", rar: "mh", name: "Riu renaturalitzat", dmg: 30, rate: 1, range: 280, cost: 170, role: "single",
+                 metro: true, mtT: true, parcT: true, mtShot: "raig", jet: { slow: 0.3, dur: 1.2 }, river: { max: 3, radius: 70, slow: 0.25, wet: 0.35, wetDur: 3 }, special: { every: 7, type: "crescuda", mult: 1.8, push: 140, boss: 40 },
+                 desc: "La Compactadora de ferralla i l'Hotel d'insectes, fets u: el riu que torna a eixir davall de l'asfalt. Llança un raig d'aigua que alenteix i obri trams de riu al camí (fins a 3): alenteixen i mullen; les mullades reben un 35 % més de mal elèctric. Cada 7 tirs, crescuda: una ona recorre el camí, ×1,8, i les empeny arrere." },
   selvaurbana: { mode: "mtf", subj: "mnt", rar: "mh", name: "Selva urbana", dmg: 30, rate: 1, range: 310, cost: 170, role: "pcs", pcs: 6,
                  ivy: { len: 120, step: 60, max: 360, dps: 1, slow: 0.35 }, special: { every: 5, type: "trenca", mult: 3, stun: 0.8 },
                  desc: "L'Heura i l'Arrel trencaasfalt, fetes u: la selva es menja la ciutat. L'heura cobrix trams del camí (120, +60 per onada, fins a 360), que frenen i fan mal, i llança les fulles. Cada 5 tirs, les arrels esclaten davall de l'heura: ×3 i parades 0,8 s." },
@@ -751,8 +763,15 @@ const TD_FORGE = {
   balenaremoli:{ world: 206, evolve: "balena", key: "💎 Pedra del narval blanc" },
   reservafosa: { world: 306, from: ["biorock", "boiareserva"], key: "📜 Recepta de la reserva de la fosa" },
   // la Metròpoli (el món 6 de cada sala)
-  ciutatintel: { world: 406, from: ["semaforlogic", "mapacalor"], key: "📜 Recepta de la ciutat intel·ligent" },
-  selvaurbana: { world: 506, from: ["heura", "arrel"], key: "📜 Recepta de la selva urbana" },
+  // (16/12) una per assignatura: als mons 1-4 de cada sala (al 5, la potenciada; el 6, per decidir). Mai amb mítiques
+  gratacel:    { world: 401, from: ["fractal", "engranatge"], key: "📜 Recepta del gratacel fractal" },
+  nauping:     { world: 402, from: ["satelit", "drondebug"], key: "📜 Recepta de la nau de ping" },
+  mecha:       { world: 403, from: ["grua", "escala"], key: "📜 Recepta del mecha de neó" },
+  ciutatintel: { world: 404, from: ["semaforlogic", "mapacalor"], key: "📜 Recepta de la ciutat intel·ligent" },
+  parallamps:  { world: 501, from: ["qualitat", "anemometre"], key: "📜 Recepta del parallamps de la tempesta" },
+  gatscarrer:  { world: 502, from: ["falco", "cervolciutat"], key: "📜 Recepta de la colònia de gats de carrer" },
+  riurenat:    { world: 503, from: ["compactadora", "hotel"], key: "📜 Recepta del riu renaturalitzat" },
+  selvaurbana: { world: 504, from: ["heura", "arrel"], key: "📜 Recepta de la selva urbana" },
 };
 
 // Distraccions (enemics). lore: la descripció del bestiari (amb gràcia, com al compendi de l'autoescola); desc: què fa.
@@ -1042,8 +1061,8 @@ const TD_DEFENDER_ELEMENT = {
 // Les Matrícules d'Honor tenen dos elements: cada colp fa la meitat del dany amb cadascun
 const TD_DEFENDER_ELEMENT2 = { dron: "electric", pimare: "arca", quantic: "buit", spaghetti: "foc", turing: "arca", os: "natura", matriu: "arca", xarxa: "arca", vm: "arca", aguila: "natura", sumatori: "arca", brigada: "natura" };
 // Matrícules de l'Abisme: l'element de les seues ingredients, i el segon, el de l'altra (o el de l'Abisme)
-Object.assign(TD_DEFENDER_ELEMENT, { nauping: "electric", gatscarrer: "ombra", ciutatintel: "foc", selvaurbana: "natura", espiral: "buit", crancreial: "arca", dijkstra: "aigua", observatori: "llum", tonyines: "aigua", boscsubmari: "natura", anell: "electric", geotermica: "aigua", hidra: "ombra", balenaremoli: "aigua", reservafosa: "natura", clinica: "aigua" });
-Object.assign(TD_DEFENDER_ELEMENT2, { nauping: "llum", gatscarrer: "fisic", ciutatintel: "electric", selvaurbana: "fisic", espiral: "aigua", crancreial: "fisic", dijkstra: "llum", observatori: "fisic", tonyines: "fisic", boscsubmari: "aigua", anell: "aigua", geotermica: "foc", hidra: "foc", balenaremoli: "arca", reservafosa: "llum", clinica: "natura" });
+Object.assign(TD_DEFENDER_ELEMENT, { nauping: "electric", gatscarrer: "ombra", gratacel: "llum", mecha: "electric", parallamps: "electric", riurenat: "aigua", ciutatintel: "foc", selvaurbana: "natura", espiral: "buit", crancreial: "arca", dijkstra: "aigua", observatori: "llum", tonyines: "aigua", boscsubmari: "natura", anell: "electric", geotermica: "aigua", hidra: "ombra", balenaremoli: "aigua", reservafosa: "natura", clinica: "aigua" });
+Object.assign(TD_DEFENDER_ELEMENT2, { nauping: "llum", gatscarrer: "fisic", gratacel: "buit", mecha: "fisic", parallamps: "aigua", riurenat: "natura", ciutatintel: "electric", selvaurbana: "fisic", espiral: "aigua", crancreial: "fisic", dijkstra: "llum", observatori: "fisic", tonyines: "fisic", boscsubmari: "aigua", anell: "aigua", geotermica: "foc", hidra: "foc", balenaremoli: "arca", reservafosa: "llum", clinica: "natura" });
 for (const [id, d] of Object.entries(TD_DEFENDERS)) { d.el = TD_DEFENDER_ELEMENT[id] || "fisic"; if (TD_DEFENDER_ELEMENT2[id]) d.el2 = TD_DEFENDER_ELEMENT2[id]; }
 // weak: feble a; strong: forta contra; why: per què (al bestiari)
 const TD_ENEMY_ELEMENTS = {

@@ -112,5 +112,7 @@ M.riurenat = { name: "Riu renaturalitzat", el: ["aigua", "natura"], svg: (() => 
     ${core(61, 82, W, 2.2)}</g>${sparks(G)}`; })() };
 return M;
 })();
-// (15/12) les dues de prova ja són criatures (TD_DEFENDERS): el seu dibuix
-Object.assign(TD_ART, { nauping: { svg: TD_MH_NOVES.nauping.svg, throw: { c: [62, 34] } }, gatscarrer: { svg: TD_MH_NOVES.gatscarrer.svg, throw: { c: [86, 50] } } });
+// (16/12) ja són criatures (TD_DEFENDERS): el seu dibuix
+Object.assign(TD_ART, { nauping: { svg: TD_MH_NOVES.nauping.svg, throw: { c: [62, 34] } }, gatscarrer: { svg: TD_MH_NOVES.gatscarrer.svg, throw: { c: [86, 50] } },
+  gratacel: { svg: TD_MH_NOVES.gratacel.svg, throw: { c: [60, 20] } }, mecha: { svg: TD_MH_NOVES.mecha.svg, throw: { c: [99, 72] } },
+  parallamps: { svg: TD_MH_NOVES.parallamps.svg, throw: { c: [60, 10] } }, riurenat: { svg: TD_MH_NOVES.riurenat.svg, throw: { c: [60, 70] } } });

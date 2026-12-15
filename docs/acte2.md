@@ -1190,3 +1190,11 @@ l'Abisme). Cada forma canvia un dels dos elements per un de ciutat. Esbossos bas
   Nau: vola amb `roam` (com el Dron depurador), es gira cap on va (`.dir`), escaneja cada 2,5 s (`scan`: hologrames fora,
   les altres marcades). Gats: emboscada ×2 al primer colp a cada una (`e.gats`), esgarrapada (dot d'ombra), `darkSight`.
   La demostració de la Nau fa saltar hologrames (`holo` a l'escena, demo.js).
+- **Les sis ja són criatures, amb recepta** (16/12): `gratacel` (401), `nauping` (402), `mecha` (403) i Ciutat intel·ligent
+  (404, abans 406) a Informàtica; `parallamps` (501), `gatscarrer` (502), `riurenat` (503) i Selva urbana (504, abans 506)
+  a Forestal (TD_FORGE; llegendària + èpica). Combat a 13-mh-noves.js: tirs `fractal` (es ramifica en Y cada 3), `puny`
+  (esquitx, `fistR`), `llamp` (salta a una altra, `arc2`), `raig` (alenteix i obri trams de riu `riu`, fins a 3); especials
+  `replica`, `potada`, `tempesta`, `crescuda`; pas `tdbMhNouTick2` (ganxo `grapple` a les de metall, ràfega `gust`, el riu
+  mulla: `e.wetT`/`e.wet`, que tdbDamage fa servir per a +35 % de mal elèctric). El Gratacel dona corrent (`power`).
+  Bot (DPS/100 maná vs mediana): Gratacel 101 %, Nau 121 %, Mecha 114 %, Parallamps 141 %, Gats 155 % aprox. (dmg 34), Riu 133 %
+  (Ciutat intel·ligent 164 %, Selva urbana 94 %). tdForgeHow ja no peta si una Matrícula no té recepta.
