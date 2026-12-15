@@ -272,8 +272,11 @@ function tdbApplyBuff(t) {
   if (b === "abast") s.range *= 1.3;
   if (b === "especial" && !TD_DEFENDERS[t.id].special) s.dmg *= 1.3; // sense especial: una mica més de dany
   t.stats = s;
+  // (14/12) la millora ja no és una icona: la criatura brilla del color de la millora i té un anell de llum als peus
   t.el?.querySelector(".tdb-buff")?.remove();
-  if (b && t.el) t.el.insertAdjacentHTML("beforeend", `<g class="tdb-buff"><circle cx="46" cy="-58" r="17" fill="#141826" stroke="${TD_BUFFS[b][1]}" stroke-width="3"/><text x="46" y="-51" text-anchor="middle" font-size="19">${TD_BUFFS[b][0]}</text></g>`);
+  t.el?.classList.toggle("tdb-buffed", !!b);
+  if (b && t.el) { t.el.style.setProperty("--buff", TD_BUFFS[b][1]);
+    t.el.insertAdjacentHTML("afterbegin", `<g class="tdb-buff"><ellipse cy="34" rx="70" ry="25" fill="${TD_BUFFS[b][1]}" opacity="0.18"/><ellipse cy="34" rx="70" ry="25" fill="none" stroke="${TD_BUFFS[b][1]}" stroke-width="3"/><ellipse class="tdb-buff-wave" cy="34" rx="70" ry="25" fill="none" stroke="${TD_BUFFS[b][1]}" stroke-width="2"/></g>`); }
 }
 function tdbRoll(t, n) { // tira els daus: n aliades a l'atzar (totes, amb n = Infinity) reben una millora a l'atzar
   const D = TD_DEFENDERS[t.id].buff || TD_DEFENDERS.montecarlo.buff, pool = Object.values(tdb.towers).filter(o => o.id !== "montecarlo" && TD_DEFENDERS[o.id].role !== "bridge");

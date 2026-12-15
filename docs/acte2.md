@@ -1035,6 +1035,9 @@ animacions de cadascuna i una brillantor pròpia (`td/10-parc.css`).
   semàfors intel·ligents als creuaments del seu abast que es posen en roig quan hi ha embús (3 o més, 1,3 s) i, cada 6
   tirs, la xarxa de dades (×1,2 i +20 % per distracció enllaçada, fins a ×3). Selva urbana, dibuix nou fet d'una peça
   (llosa partida, arrels, paret de rajoles amb heura i un arbret).
+- **Millores de les aliades** (l'Horta, el Montecarlo): ja no són una icona damunt; la criatura brilla del color de la
+  millora (dany: roig; ritme: blau; abast: verd; especial: groc) i té un anell de llum amb ones als peus (`tdbApplyBuff`,
+  `.tdb-buffed`, td/5-sales.css).
 - `tdbLater` (10-parc.js): coses que passen d'ací a uns segons **de joc** (el picat, les bales): abans eren de rellotge i
   ni el ×2 ni el bot les respectaven.
 - Bot (DPS sol): Falcó 68, Compactadora 73, Horta 67, Ciutat intel·ligent 212, Selva urbana 137.

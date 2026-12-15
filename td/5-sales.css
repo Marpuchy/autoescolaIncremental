@@ -297,7 +297,12 @@ body.tdb-away #tdb-svg .tdb-num { animation: none !important; }
 .tdc-microreserva .grow > g:nth-child(2) { animation-delay: -0.9s; }
 .tdc-microreserva .grow > g:nth-child(3) { animation-delay: -1.7s; }
 /* millora del Montecarlo damunt de la criatura */
-.tdb-buff { animation: tdb-buff-pop 0.4s cubic-bezier(.3, 1.6, .5, 1); transform-box: fill-box; transform-origin: center; }
+.tdb-buff { animation: tdb-buff-pop 0.4s cubic-bezier(.3, 1.6, .5, 1); transform-box: fill-box; transform-origin: center; pointer-events: none; }
+/* (14/12) la criatura millorada brilla (del color de la millora) i l'anell dels peus fa ones */
+.tdb-tower.tdb-buffed svg { animation: tdb-buff-glow 1.6s ease-in-out infinite; }
+@keyframes tdb-buff-glow { 0%, 100% { filter: drop-shadow(0 0 4px var(--buff)) brightness(1.08); } 50% { filter: drop-shadow(0 0 12px var(--buff)) drop-shadow(0 0 22px var(--buff)) brightness(1.25); } }
+.tdb-buff-wave { transform-box: fill-box; transform-origin: center; animation: tdb-buff-wave 1.6s ease-out infinite; }
+@keyframes tdb-buff-wave { from { transform: scale(0.85); opacity: 0.9; } to { transform: scale(1.3); opacity: 0; } }
 @keyframes tdb-buff-pop { from { transform: scale(0.2); opacity: 0; } }
 /* xarxa de la Micorriza entre criatures: fils lila */
 .tdb-myc .tdb-auraroot { stroke: #c58cff; stroke-width: 4; opacity: 0.75; }
