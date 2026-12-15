@@ -1119,3 +1119,14 @@ l'Abisme). Cada forma canvia un dels dos elements per un de ciutat. Esbossos bas
   natura; potencia i torna el corrent, **sense curar**) · Hidra de les xemeneies → **Hidra biònica** (ombra + elèctric;
   veu a fosques; les tapes de claveguera la fan disparar doble) · Reserva de la fosa → **Jardí vertical** (natura +
   físic; la ferralla de dins es fa jardinera) · Bosc submarí → **Selva de l'autopista** (natura + físic).
+- **Formes de pas (fases 0-3) a la Metròpoli** (15/12, esbossos): `TD_MH_METRO[id].phases`. 0 ferida (el dibuix de
+  l'Abisme, gris, caigut i esquerdat) · 1 s'hi acostuma (torna un poc el color i la ciutat s'hi enganxa: peces «a»
+  per Matrícula) · 2 desperta (tot el color, peces «a» + «b» i la base de neó rosa) · 3 potenciada (la forma de la
+  Metròpoli amb restes de l'Abisme: algues i percebes) · 4 imbuïda (`TD_MH_METRO[id].svg`). Encara no s'usen al joc
+  (la fase de la Matrícula portada a la Metròpoli continua amb el filtre `ph-generic`).
+- **Animacions de repòs** de les formes de la Metròpoli (15/12): `td/12-mh-metropoli.css`, només amb la classe
+  `.mtform` (`TD_MH_METRO[id].cls`) per no tocar les de l'Abisme (mateix id). Rotonda: la línia del mig corre i els
+  cotxes s'encenen · Cranc: el llum taronja gira, les pinces fan grapa · Metro: el tren va i ve · Anell: l'anguila de
+  guspires gira · Central: el vapor puja, el trèvol batega · Narval: taques i fum · Reflector: el feix escombra ·
+  Estornells: el núvol respira · Farmàcia: la creu fa pampallugues, els bitxos volen · Hidra: els caps es mouen, la
+  visera escaneja · Jardí: les plantes es mouen · Selva: les enfiladisses es gronxen.
