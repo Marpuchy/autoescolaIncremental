@@ -95,7 +95,7 @@ const TD_MH_METRO_DATA = {
     "Desperta: la turbina s'atura i creix la torre de refrigeració al voltant del pal. Torna l'onada de calor.",
     "Sobrecarregada: la torre sencera i, al costat, la cúpula del reactor; el vapor ix del terra. Ara dispara neutrons, verds i grocs, i fa llum a les fosques. Cada 10, una reacció en cadena més curta.",
     "De neó: la central amb la torre, el reactor i el pal de la línia elèctrica. Elèctric i llum: neutrons; fa llum (a les fosques, fins a 230) i corrent (a l'apagada, les criatures fins a 200 en tenen); cada 8, reacció en cadena: el neutró pega i es partix en dos, i cada un en dos més (fissió), de distracció en distracció."],
-    mt: { dmg: 34, role: "single", shot: "neutro", light: { r: 170 }, geo: null }, phase4: { power: 200, light: { r: 230 }, special: { every: 8, type: "reaccio", gens: 3, mult: 1.3, fall: 0.8 } } },
+    mt: { dmg: 34, role: "single", shot: "neutro", light: { r: 170 }, geo: null, cable: true }, phase4: { power: 200, light: { r: 230 }, special: { every: 8, type: "reaccio", gens: 3, mult: 1.3, fall: 0.8 } } },
   balenaremoli: { name: "Narval radioactiu", el: "ombra", el2: "arca", desc: [
     "Ha arribat a la Metròpoli gris i esgotat: no bufa boira. Només llança un raig de fred, com qualsevol comuna.",
     "S'hi acostuma: el blanc se li taca de sutge de la ciutat. Fa més mal, però encara dispara a una sola.",
@@ -137,7 +137,7 @@ const TD_MH_METRO_DATA = {
     "Desperta: darrere, una paret de rajola a mig fer amb les primeres jardineres. Torna a marcar les reserves.",
     "Sobrecarregada: la paret plena de jardineres, amb l'esquelet de l'arc. Ara llança testos amb flors que es trenquen damunt de la distracció. Cada 10, dues jardineres al camí.",
     "De neó: una façana feta jardí. Natura i físic: els testos, les reserves que fan més mal, i els munts de ferralla de l'abast es fan jardineres (ja no es tornen a muntar); cada 8, cauen tres jardineres al camí i hi fan zones de flors que enganxen i fan mal."],
-    mt: { shot: "test" }, phase4: { melt: true, reserve: { radius: 130, slow: 0.4, weak: 0.3, elec: 1.4, multi: true }, special: { every: 8, type: "jardineres", n: 3, len: 240, dur: 5, root: 0.8, dps: 0.5 } } },
+    mt: { shot: "test", reserve: { radius: 120, slow: 0.4, weak: 0.25, elec: 1, multi: true, garden: true, html: rs => tdMtGardenHtml(rs) } }, phase4: { melt: true, reserve: { radius: 130, slow: 0.4, weak: 0.3, elec: 1.4, multi: true, garden: true, html: rs => tdMtGardenHtml(rs) }, special: { every: 8, type: "jardineres", n: 3, len: 240, dur: 5, root: 0.8, dps: 0.5 } } },
   boscsubmari: { name: "Selva de l'autopista", el: "natura", el2: "fisic", desc: [
     "Ha arribat a la Metròpoli sec: el kelp gris i caigut. Només llança una fronda, com qualsevol comuna.",
     "S'hi acostuma: el kelp es fa heura, verd i amb fulles. Fa més mal, però encara dispara a una sola.",

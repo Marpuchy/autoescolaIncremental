@@ -4,13 +4,23 @@
 // tdbParcTower) i el seu especial (TD_SPECIAL_FX, ací davall). Res reciclat de l'Abisme: projectils i efectes propis.
 
 // ---- eines: un projectil que vola d'un punt a l'altre (corba) i pega en arribar; capes d'efecte que s'esvaïxen
-const tdbMtTop = t => { const [x, y] = tdbS(...tdbTPos(t)); return [x, y - 64]; };
+const tdbMtTop = t => { const [x, y] = tdbS(...tdbTPos(t)); return [x, y - 40]; }; // (la boca: el mig del dibuix, perquè el tir isca de la criatura)
+// (els <animateMotion> compten des de l'inici del document: els nous han de començar ara, si no apareixen ja al final)
+const tdbMtNow = () => ($("tdb-svg")?.getCurrentTime?.() || 0).toFixed(2) + "s";
+// Jardí vertical: la zona és un parterre (terra, una tanca de bardissa amb flors i reg), no la reserva marina electrificada
+function tdMtGardenHtml(rs) {
+  const ring = n => Array.from({ length: n }, (_, i) => { const a = i / n * Math.PI * 2; return [Math.cos(a) * rs, Math.sin(a) * rs * 0.42]; });
+  return `<ellipse rx="${rs}" ry="${rs * 0.42}" fill="#2a1a10" opacity="0.45"/><ellipse rx="${rs * 0.86}" ry="${rs * 0.34}" fill="none" stroke="#5a3a1a" stroke-width="2" stroke-dasharray="10 6" opacity="0.7"/>
+    ${ring(16).map(([x, y], i) => `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(7 + i % 3).toFixed(0)}" fill="${i % 2 ? "#2f8a3a" : "#3fae4a"}" stroke="#1a5a24" stroke-width="1.2"/>`).join("")}
+    ${ring(8).map(([x, y], i) => `<circle cx="${(x * 1.01).toFixed(1)}" cy="${(y * 1.01 - 4).toFixed(1)}" r="2.6" fill="${["#ff4ad8", "#ffe14a", "#fff", "#4af0ff"][i % 4]}"/>`).join("")}
+    ${[-0.45, 0, 0.45].map(k => `<g class="sv-leaf"><path d="M${(k * rs).toFixed(0)} 2 q-3 -9 0 -16" stroke="#3fdc6a" stroke-width="2" fill="none"/><circle cx="${(k * rs).toFixed(0)}" cy="-16" r="3" fill="#ff4ad8"/></g>`).join("")}`;
+}
 const tdbHead = e => { const [x, y] = tdbS(...tdbPos(e)); return [x, y - e.size * 0.45]; };
 const tdbMtFx = (html, ms = 900, cls = "") => { const g = el("g", { class: `tdb-mtfx ${cls}` }, $("tdb-fx")); g.innerHTML = html; setTimeout(() => g.remove(), ms); return g; };
 function tdbMtFly([x0, y0], [x1, y1], art, dur, onHit, arc = 0.35, spin = false) {
   const mx = (x0 + x1) / 2, my = Math.min(y0, y1) - Math.hypot(x1 - x0, y1 - y0) * arc, d = `M${x0.toFixed(0)} ${y0.toFixed(0)} Q${mx.toFixed(0)} ${my.toFixed(0)} ${x1.toFixed(0)} ${y1.toFixed(0)}`;
   const g = el("g", { class: "tdb-mtproj" }, $("tdb-fx"));
-  g.innerHTML = `<g${spin ? ' class="mt-spin"' : ""}>${art}</g><animateMotion dur="${dur}s" path="${d}" rotate="${spin ? 0 : "auto"}" fill="freeze"/>`;
+  g.innerHTML = `<g${spin ? ' class="mt-spin"' : ""}>${art}</g><animateMotion begin="${tdbMtNow()}" dur="${dur}s" path="${d}" rotate="${spin ? 0 : "auto"}" fill="freeze"/>`;
   tdbLater(dur, () => { g.remove(); if (tdb && !tdb.over) onHit?.(); });
 }
 const tdbMtNear = (e, R, skip) => tdb.enemies.filter(o => o !== e && o.hp > 0 && !o.def.pile && !skip.has(o) && tdbVisible(o) && Math.hypot(...tdbPos(o).map((v, i) => v - tdbPos(e)[i])) <= R)
@@ -149,7 +159,7 @@ Object.assign(TD_SPECIAL_FX, {
   horapunta: (t, s, target, ab) => {
     for (let k = 0; k < s.trains; k++) tdbLater(k * 0.35, () => { if (!tdb || tdb.over) return; const P = tdb.paths[k % tdb.paths.length] || tdbP(target), c = MT_LINE[k % 5];
       const pts = Array.from({ length: 24 }, (_, i) => tdbS(...P.at(P.total * (1 - i / 23)))), d = "M" + pts.map(([x, y]) => `${x.toFixed(0)} ${y.toFixed(0)}`).join(" L");
-      const g = el("g", { class: "tdb-mtproj" }, $("tdb-fx")); g.innerHTML = `<path d="${d}" stroke="${c}" stroke-width="5" fill="none" opacity="0.5" stroke-linecap="round"/><g>${MT_ART.vago(c)}<g transform="translate(-19 0)">${MT_ART.vago(c)}</g><g transform="translate(-38 0)">${MT_ART.vago(c)}</g><animateMotion dur="1.4s" path="${d}" rotate="auto" fill="freeze"/></g>`;
+      const g = el("g", { class: "tdb-mtproj" }, $("tdb-fx")); g.innerHTML = `<path d="${d}" stroke="${c}" stroke-width="5" fill="none" opacity="0.5" stroke-linecap="round"/><g>${MT_ART.vago(c)}<g transform="translate(-19 0)">${MT_ART.vago(c)}</g><g transform="translate(-38 0)">${MT_ART.vago(c)}</g><animateMotion begin="${tdbMtNow()}" dur="1.4s" path="${d}" rotate="auto" fill="freeze"/></g>`;
       setTimeout(() => g.remove(), 1500);
       for (const o of tdb.enemies) if (o.hp > 0 && !o.def.pile && tdbP(o) === P) tdbLater(1.4 * (1 - o.dist / P.total), () => { if (o.hp > 0) tdbDamage(o, t.stats.dmg * s.mult * ab, t, true); }); });
     const [tx, ty] = tdbMtTop(t); tdbNumber(tx, ty - 60, "🚇 hora punta!", "#4af0ff", true);
@@ -173,12 +183,12 @@ Object.assign(TD_SPECIAL_FX, {
   // Narval radioactiu: invoca un cercle màgic verd damunt de les distraccions i en plou radiació
   pluja: (t, s, target, ab) => {
     const all = tdbInRange(t).filter(o => !o.def.pile); if (!all.length) return;
-    const xs = all.map(o => tdbHead(o)), cx = xs.reduce((a, p) => a + p[0], 0) / xs.length, cy = Math.min(...xs.map(p => p[1])) - 70, R = Math.max(60, (Math.max(...xs.map(p => p[0])) - Math.min(...xs.map(p => p[0]))) / 2 + 30);
-    const circle = `<g class="mt-circle"><ellipse cx="${cx.toFixed(0)}" cy="${cy.toFixed(0)}" rx="${R.toFixed(0)}" ry="${(R * 0.3).toFixed(0)}" fill="#9aff6a" opacity="0.12" stroke="#9aff6a" stroke-width="3"/>
+    const xs = all.map(o => tdbHead(o)), cx = xs.reduce((a, p) => a + p[0], 0) / xs.length, cy = Math.max(70, Math.min(...xs.map(p => p[1])) - 150), R = Math.max(110, (Math.max(...xs.map(p => p[0])) - Math.min(...xs.map(p => p[0]))) / 2 + 60);
+    const circle = `<g class="mt-circle"><ellipse cx="${cx.toFixed(0)}" cy="${cy.toFixed(0)}" rx="${R.toFixed(0)}" ry="${(R * 0.3).toFixed(0)}" fill="#9aff6a" opacity="0.12" stroke="#9aff6a" stroke-width="5"/>
       <ellipse class="mt-runes" cx="${cx.toFixed(0)}" cy="${cy.toFixed(0)}" rx="${(R * 0.8).toFixed(0)}" ry="${(R * 0.24).toFixed(0)}" fill="none" stroke="#d8ff4a" stroke-width="2" stroke-dasharray="6 5"/>
-      <text x="${cx.toFixed(0)}" y="${(cy + 6).toFixed(0)}" text-anchor="middle" font-size="18" font-weight="800" fill="#d8ff4a">☢</text></g>`;
-    const rain = Array.from({ length: Math.round(R / 8) }, (_, i) => { const x = cx - R * 0.8 + (i / Math.max(1, Math.round(R / 8) - 1)) * R * 1.6; return `<path class="mt-drop" style="animation-delay:-${(i * 0.13 % 0.6).toFixed(2)}s" d="M${x.toFixed(0)} ${(cy + 8).toFixed(0)} l-3 12" stroke="#9aff6a" stroke-width="2.6" stroke-linecap="round"/>`; }).join("");
-    tdbMtFx(circle + `<g class="mt-rainbox" style="--fall:${(Math.max(...xs.map(p => p[1])) - cy).toFixed(0)}px">${rain}</g>`, 1600, "rain");
+      <text x="${cx.toFixed(0)}" y="${(cy + 6).toFixed(0)}" text-anchor="middle" font-size="34" font-weight="800" fill="#d8ff4a">☢</text></g>`;
+    const rain = Array.from({ length: Math.round(R / 6) }, (_, i) => { const x = cx - R * 0.8 + (i / Math.max(1, Math.round(R / 6) - 1)) * R * 1.6; return `<path class="mt-drop" style="animation-delay:-${(i * 0.13 % 0.6).toFixed(2)}s" d="M${x.toFixed(0)} ${(cy + 8).toFixed(0)} l-4 20" stroke="#9aff6a" stroke-width="4" stroke-linecap="round"/>`; }).join("");
+    tdbMtFx(circle + `<g class="mt-rainbox" style="--fall:${(Math.max(...xs.map(p => p[1])) - cy).toFixed(0)}px">${rain}</g>`, 2000, "rain");
     tdbLater(0.5, () => { for (const o of all) { if (o.hp <= 0) continue; if (o.def.fake) { tdbDamage(o, o.hp + 1, t, true); continue; } tdbDamage(o, t.stats.dmg * s.mult * ab, t, true); o.vuln = Math.max(o.vuln, s.vuln); o.vulnT = Math.max(o.vulnT, s.dur * ab); } });
     tdbNumber(cx, cy - 30, "☢️ pluja radioactiva!", "#9aff6a", true);
   },
@@ -208,12 +218,16 @@ Object.assign(TD_SPECIAL_FX, {
     tdbNumber(sx, sy - 150, "✚ guàrdia nocturna!", "#3fdc6a", true);
   },
   // Hidra biònica: els tres caps junten un làser enorme que travessa un tram del camí
-  raigcombinat: (t, s, target, ab) => {
-    const e = target || tdbInRange(t)[0]; if (!e) return; const E = tdbEscalaSpot(tdbPos(e), s.len); if (!E) return;
-    const [ax, ay] = tdbS(...E.P.at(E.a)), [bx, by] = tdbS(...E.P.at(E.b)), [tx, ty] = tdbMtTop(t);
-    tdbMtFx(`${[-14, 0, 14].map(dx => `<line x1="${tx + dx}" y1="${ty}" x2="${((ax + bx) / 2).toFixed(0)}" y2="${((ay + by) / 2 - 20).toFixed(0)}" stroke="#ff2a3a" stroke-width="3" opacity="0.8"/>`).join("")}
-      <line x1="${ax.toFixed(0)}" y1="${(ay - 20).toFixed(0)}" x2="${bx.toFixed(0)}" y2="${(by - 20).toFixed(0)}" stroke="#ff2a3a" stroke-width="34" opacity="0.3" stroke-linecap="round"/><line x1="${ax.toFixed(0)}" y1="${(ay - 20).toFixed(0)}" x2="${bx.toFixed(0)}" y2="${(by - 20).toFixed(0)}" stroke="#ffd0d4" stroke-width="8" stroke-linecap="round"/>`, 700, "flash");
-    for (const o of tdb.enemies) if (o.hp > 0 && !o.def.pile && tdbP(o) === E.P && o.dist >= E.a - 10 && o.dist <= E.b + 10) tdbDamage(o, t.stats.dmg * s.mult * ab, t, true);
+  raigcombinat: (t, s, target, ab) => { // (recte des de la hidra cap a la primera, travessant tot el que hi ha en línia)
+    const e = target || tdbInRange(t).filter(o => !o.def.pile)[0]; if (!e) return;
+    const [ox, oy] = tdbTPos(t), [px, py] = tdbPos(e), L0 = Math.hypot(px - ox, py - oy) || 1, ux = (px - ox) / L0, uy = (py - oy) / L0, L = Math.max(s.len, L0 + 120);
+    const [tx, ty] = tdbMtTop(t), [ex, ey] = tdbS(ox + ux * L, oy + uy * L), ey2 = ey - 20;
+    const fx = tx + (ex - tx) * 0.12, fy = ty + (ey2 - ty) * 0.12; // (el focus on s'ajunten els tres caps)
+    tdbMtFx(`${[-16, 0, 16].map(dx => `<line x1="${tx + dx}" y1="${ty - 10}" x2="${fx.toFixed(0)}" y2="${fy.toFixed(0)}" stroke="#ff2a3a" stroke-width="3" opacity="0.9"/>`).join("")}
+      <circle cx="${fx.toFixed(0)}" cy="${fy.toFixed(0)}" r="16" fill="#ff2a3a" opacity="0.5"/><circle cx="${fx.toFixed(0)}" cy="${fy.toFixed(0)}" r="7" fill="#ffe0e4"/>
+      <line x1="${fx.toFixed(0)}" y1="${fy.toFixed(0)}" x2="${ex.toFixed(0)}" y2="${ey2.toFixed(0)}" stroke="#ff2a3a" stroke-width="36" opacity="0.3" stroke-linecap="round"/><line x1="${fx.toFixed(0)}" y1="${fy.toFixed(0)}" x2="${ex.toFixed(0)}" y2="${ey2.toFixed(0)}" stroke="#ffd0d4" stroke-width="9" stroke-linecap="round"/>`, 700, "flash");
+    for (const o of tdb.enemies) { if (o.hp <= 0 || o.def.pile) continue; const [qx, qy] = tdbPos(o), k = (qx - ox) * ux + (qy - oy) * uy;
+      if (k >= 0 && k <= L && Math.abs((qx - ox) * uy - (qy - oy) * ux) <= 34) tdbDamage(o, t.stats.dmg * s.mult * ab, t, true); }
     tdbShakeMap?.(4, 200); tdbNumber(tx, ty - 60, "🔴 raig combinat!", "#ff4a5a", true);
   },
   // Jardí vertical: cauen jardineres al camí i hi fan zones de flors que enganxen i fan mal

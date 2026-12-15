@@ -1168,3 +1168,4 @@ l'Abisme). Cada forma canvia un dels dos elements per un de ciutat. Esbossos bas
   llum, il·lumina la foscor), pluja (cercle màgic verd radioactiu sobre els enemics), senyal, murmuri, guardia (farmàcia:
   marietes i abelles, no crancs), raigcombinat (hidra: làsers rojos i raig combinat), jardineres, selva. Especials vells
   eliminats: recollida, expres, fusio, focus, tapes. Les demostracions de fases 4-5 es fan a la Metròpoli (`demo.js`).
+- **Retocs** (15/12, nit): els projectils ixen de la criatura (els <animateMotion> nous comencen a l'hora actual, `tdbMtNow`); el raig combinat de la hidra va recte des d'ella; el Jardí vertical té un parterre (`tdMtGardenHtml`, `reserve.garden`) sense terra electrificat; la Central nuclear es connecta amb cables (`cable`), no amb arrels; la pluja radioactiva, més gran i més alta.

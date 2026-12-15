@@ -16,7 +16,7 @@ function tdbPlaceMarine(t) {
     for (const p of d.reserve.multi ? spots : [s]) {
       tdbZone(t, "reserve", [p.x, p.y], { ...d.reserve, dur: Infinity, zdps: d.reserve.elec ? t.stats.dmg * d.reserve.elec : 0 }); const z = tdb.zones.at(-1);
       (t.zones ||= []).push(z); t.zone ||= z; if (d.reserve.elec) z.oval = TD_RES_OVAL; // (la Reserva de la fosa: ocupa l'oval que es veu)
-      if (d.reserve.elec) z.el.insertAdjacentHTML("afterbegin", tdbElecHtml(tdbS(p.x + z.r, p.y)[0] - tdbS(p.x, p.y)[0])); // (el terra electrificat)
+      if (d.reserve.elec && !d.reserve.garden) z.el.insertAdjacentHTML("afterbegin", tdbElecHtml(tdbS(p.x + z.r, p.y)[0] - tdbS(p.x, p.y)[0])); // (el terra electrificat)
     }
     return; }
   // el transecte: una cinta mètrica groga, de vora a vora del camí, amb un flotador a cada punta
