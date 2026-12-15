@@ -189,7 +189,11 @@ Object.assign(TD_SPECIAL_FX, {
       <text x="${cx.toFixed(0)}" y="${(cy + 6).toFixed(0)}" text-anchor="middle" font-size="34" font-weight="800" fill="#d8ff4a">☢</text></g>`;
     const rain = Array.from({ length: Math.round(R / 6) }, (_, i) => { const x = cx - R * 0.8 + (i / Math.max(1, Math.round(R / 6) - 1)) * R * 1.6; return `<path class="mt-drop" style="animation-delay:-${(i * 0.13 % 0.6).toFixed(2)}s" d="M${x.toFixed(0)} ${(cy + 8).toFixed(0)} l-4 20" stroke="#9aff6a" stroke-width="4" stroke-linecap="round"/>`; }).join("");
     tdbMtFx(circle + `<g class="mt-rainbox" style="--fall:${(Math.max(...xs.map(p => p[1])) - cy).toFixed(0)}px">${rain}</g>`, 2000, "rain");
-    tdbLater(0.5, () => { for (const o of all) { if (o.hp <= 0) continue; if (o.def.fake) { tdbDamage(o, o.hp + 1, t, true); continue; } tdbDamage(o, t.stats.dmg * s.mult * ab, t, true); o.vuln = Math.max(o.vuln, s.vuln); o.vulnT = Math.max(o.vulnT, s.dur * ab); } });
+    // (fa mal a tot el que hi ha davall del cercle mentre plou: 3 ruixats, no sols a les que hi havia en llançar-la)
+    for (let k = 0; k < 3; k++) tdbLater(0.45 + k * 0.45, () => { if (!tdb || tdb.over) return;
+      for (const o of tdb.enemies) { if (o.hp <= 0 || o.def.pile) continue; const [hx, hy] = tdbHead(o); if (Math.abs(hx - cx) > R || hy < cy) continue;
+        if (o.def.fake) { tdbDamage(o, o.hp + 1, t, true); continue; }
+        tdbDamage(o, t.stats.dmg * s.mult * 0.6 * ab, t, true); tdbBurst("rafega", hx, hy, 18, "#9aff6a"); o.vuln = Math.max(o.vuln, s.vuln); o.vulnT = Math.max(o.vulnT, s.dur * ab); } });
     tdbNumber(cx, cy - 30, "☢️ pluja radioactiva!", "#9aff6a", true);
   },
   // Reflector del terrat: el senyal al cel (un símbol enorme damunt; les de sota, enlluernades i marcades)
