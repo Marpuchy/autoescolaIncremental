@@ -35,7 +35,7 @@
 @keyframes mm2-puff { 50% { transform: translateY(-3px) scale(1.12); } }
 .mtform.tdc-balenaremoli .neg { animation: mm2-pulse 2.2s ease-in-out infinite; }
 /* Reflector del terrat: el feix escombra el cel */
-.mtform.tdc-observatori .sweep { transform-box: view-box; transform-origin: 60px 52px; animation: mm2-sweep 5s ease-in-out infinite; }
+.mtform.tdc-observatori .sweep { transform-box: view-box; transform-origin: 60px 44px; animation: mm2-sweep 5s ease-in-out infinite; }
 @keyframes mm2-sweep { 0%, 100% { transform: rotate(-14deg); } 50% { transform: rotate(14deg); } }
 .mtform.tdc-observatori .beam { animation: mm2-pulse 1.3s ease-in-out infinite; }
 /* Murmuri d'estornells: el núvol respira i cada part es mou a destemps */

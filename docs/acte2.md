@@ -1135,4 +1135,12 @@ l'Abisme). Cada forma canvia un dels dos elements per un de ciutat. Esbossos bas
   biònica** (1 nucli al pit amb venes de circuit → 2 cos i colls de metall, la lava es fa corrent cian → 3 potes i cua
   de pistó, dos caps de màquina i el del mig a mitges → 4 tots tres caps i aletes de radiador) i el **Cranc del camió
   del fem** (1 llum taronja → 2 caixa de camió, rodes i la { feta garra → 3 la } també i les llums → 4 caixa plena,
-  tub d'escapament, el llum que gira). Les altres 10 (històries ja aprovades), quan l'usuari done el vistiplau a aquestes.
+  tub d'escapament, el llum que gira). Les altres 10, amb les històries aprovades (15/12, nit): Rotonda (carril pintat → rampa d'asfalt amb cotxes →
+  illes de cases i cap de neó → fanals i senyal) · Metro (una línia → tres i l'estrella a 45° → cinc i l'intercanviador → el
+  tren) · Anell (folrat de cable → aïlladors i torreta → l'anguila es desfà en guspires → senyal de perill) · Central (trèvol
+  al terra → torre de refrigeració → cúpula del reactor → pal de la línia i núvol) · Narval (blanc tacat → negre des de la
+  cua i màscara → ullal a mitges → sencer; un id de degradat per fase) · Reflector (heura → terrat i dipòsit → reflector →
+  feix ample) · Estornells (tonyines que es fan ocells → la gran es desfà → bandada amb fanal) · Farmàcia (creu i marieta →
+  tendal i parets → prestatges a mig omplir → plena) · Jardí (esquerdes i molsa → paret a mig fer → plena amb l'esquelet de
+  l'arc) · Selva (kelp fet heura → pilars → tauler i cartell). Totes les formes 4 conserven ara la silueta de la de
+  l'Abisme quan la història ho demana.

@@ -336,3 +336,207 @@ TD_MH_METRO_STAGE.crancreial = k => { const G = GP, A = "#ffb347", MO = "#9aa0aa
     ${k >= 2 ? grab(14, 56, -1) : brace(-1)}${k >= 3 ? grab(106, 56, 1) : brace(1)}${sparks(k >= 2 ? A : G)}`; };
 TD_MH_METRO.crancreial.svg = TD_MH_METRO_STAGE.crancreial(4);
 TD_MH_METRO.crancreial.phases = [TD_MH_METRO.crancreial.phases[0], ...[1, 2, 3].map(TD_MH_METRO_STAGE.crancreial)];
+
+// ---- (15/12, vespre) les altres deu, amb les històries aprovades. Totes parteixen del dibuix de l'Abisme i, peça a peça,
+// arriben a la forma de la Metròpoli (la 4, que ara també manté la silueta de l'Abisme, com la Hidra i el Cranc)
+(() => {
+const f = v => v.toFixed(1), N = { pink: "#ff4ad8", cyan: "#4af0ff", amber: "#ffb347", red: "#ff4a5a", green: "#3fdc6a", yellow: "#ffe14a", white: "#eef2ff" };
+const MO = "#9aa0aa", MK = "#22262e";
+const tref = (x, y, r, c = N.yellow) => `<g transform="translate(${x} ${y})"><circle r="${f(r * 1.15)}" fill="#1a1608"/>${[0, 120, 240].map(k => { const p0 = (k - 120) * Math.PI / 180, p1 = (k - 60) * Math.PI / 180;
+  return `<path d="M${f(Math.cos(p0) * r * 0.4)} ${f(Math.sin(p0) * r * 0.4)} L${f(Math.cos(p0) * r)} ${f(Math.sin(p0) * r)} A${r} ${r} 0 0 1 ${f(Math.cos(p1) * r)} ${f(Math.sin(p1) * r)} L${f(Math.cos(p1) * r * 0.4)} ${f(Math.sin(p1) * r * 0.4)} Z" fill="${c}"/>`; }).join("")}<circle r="${f(r * 0.22)}" fill="${c}"/></g>`;
+const ins = (x, y, a = 0) => `<g transform="translate(${f(x)} ${f(y)}) rotate(${f(a)})">${[-3.4, 0, 3.4].map(d => `<ellipse cx="${d}" rx="1.7" ry="4.6" fill="#e8e2d8" stroke="#8a6a50" stroke-width="0.7"/>`).join("")}</g>`;
+const lf = (x, y, a, s = 5, c = TD_GLOW.mnt) => `<path d="M0 0 L${s * 0.2} ${-s * 0.5} L${s * 0.55} ${-s * 0.35} L${s} ${-s * 0.45} L${s * 0.75} 0 L${s} ${s * 0.45} L${s * 0.55} ${s * 0.35} L${s * 0.2} ${s * 0.5} Z" transform="translate(${x} ${y}) rotate(${a})" fill="${c}"/>`;
+const bird = (x, y, c = TD_GLOW.fau, w = 1.1) => `<path d="M${f(x - 2)} ${f(y - 0.9)} L${f(x)} ${f(y + 0.5)} L${f(x + 2)} ${f(y - 0.9)}" stroke="${c}" stroke-width="${w}" fill="none"/>`;
+const cone = (x, y) => `<path d="M${x - 5} ${y} L${x} ${y - 13} L${x + 5} ${y} Z" fill="#ff7a2a"/><path d="M${x - 3.4} ${y - 5} H${x + 3.4}" stroke="#fff" stroke-width="1.6"/><rect x="${x - 7}" y="${y - 1}" width="14" height="2.4" rx="1" fill="#2a2e36"/>`;
+const set = (id, fn) => { TD_MH_METRO_STAGE[id] = fn; TD_MH_METRO[id].svg = fn(4); TD_MH_METRO[id].phases = [TD_MH_METRO[id].phases[0], fn(1), fn(2), fn(3)]; };
+
+// 1 · Rotonda àuria: 1, es pinta la línia del carril damunt de la closca; 2, la closca es fa asfalt i l'espiral, rampa
+// amb els primers cotxes; 3, les cambres es fan illes de cases i el cap, de neó; 4, fanals, més cotxes i el senyal de rotonda
+set("espiral", k => { const GOLD = "#ffc23f", S = "M64 72 a4 4 0 0 1 -4 -4 a7 7 0 0 1 7 -7 a11 11 0 0 1 11 11 a18 18 0 0 1 -18 18 a29 29 0 0 1 -29 -29 a29 29 0 0 1 29 -29";
+  const sept = [[64, 72, 58, 66], [64, 72, 70, 60], [64, 72, 79, 72], [64, 72, 60, 91], [64, 72, 30, 68], [64, 72, 40, 40], [64, 72, 86, 56]];
+  const ch = `<path d="M-7 7 A14 14 0 0 1 7 -7 L7 7 Z" fill="${k >= 3 ? "#141028" : "#2a1e08"}" stroke="${k >= 3 ? GA : GOLD}" stroke-width="2.2"/>${k >= 3 ? `<rect x="-1" y="0" width="3" height="3" fill="${N.yellow}"/><rect x="3" y="-4" width="3" height="3" fill="${N.yellow}" opacity="0.5"/>` : `<path d="M-3 7 A10 10 0 0 1 7 -3" fill="none" stroke="#fff3c0" stroke-width="1"/>`}`;
+  const blocks = k >= 3 ? [[14, 14, 20, 18], [88, 10, 20, 16], [92, 84, 18, 20], [8, 82, 20, 16]].slice(0, k >= 4 ? 4 : 2).map(([x, y, w, h]) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="2" fill="#141028" stroke="${GA}" stroke-width="0.9"/>${[0, 1, 2].map(i => `<rect x="${x + 3 + i * 6}" y="${y + 4}" width="3" height="3" fill="${N.yellow}" opacity="${0.3 + (i % 2) * 0.5}"/>`).join("")}`).join("") : "";
+  const cars = k >= 2 ? [[60, 90, N.red], [32, 58, N.white], [52, 33, N.red], [78, 46, N.white], [70, 74, N.red], [36, 82, N.white], [80, 66, N.red]].slice(0, k === 2 ? 2 : k === 3 ? 4 : 7).map(([x, y, c], i) => `<g class="car c${i % 3}"><circle cx="${x}" cy="${y}" r="1.7" fill="${c}"/><circle cx="${x}" cy="${y}" r="4.4" fill="${c}" opacity="0.25"/></g>`).join("") : "";
+  return `${runeBase(k >= 2 ? GA : GMH)}<g class="b">${blocks}<circle cx="57" cy="62" r="32" fill="${k >= 2 ? "#141022" : "#1a1430"}" stroke="${GA}" stroke-width="2.4"/>
+    ${k >= 2 ? "" : `<circle class="area" cx="57" cy="62" r="30" fill="${GOLD}"/>`}${k >= 3 ? "" : sept.map(([a, b, c, d]) => `<path d="M${a} ${b} L${c} ${d}" stroke="${GA}" stroke-width="1.2" opacity="0.55"/>`).join("")}
+    <g class="spir">${k >= 2 ? `<path d="${S}" stroke="#0c0a16" stroke-width="10" fill="none" stroke-linecap="round"/>${tube(S, GOLD, 1.4)}` : tube(S, GOLD, 4.4)}</g>
+    ${k >= 1 ? `<path class="lane" d="${S}" stroke="${N.yellow}" stroke-width="1.2" fill="none" stroke-dasharray="3 4"/>` : ""}${cars}
+    <g class="head">${tube("M80 48 C86 40 82 32 86 26 C76 14 64 20 66 32", k >= 3 ? GA : GA, 6)}${tube("M85 25 L100 31", GA, 4.2)}${tube("M71 17 l2 -7 M77 16 l4 -6 M82 19 l6 -4", k >= 3 ? N.yellow : GA, 1.8)}${k >= 3 ? `<circle cx="77" cy="26" r="2.4" fill="${N.yellow}"/><circle cx="77" cy="26" r="5" fill="${N.yellow}" opacity="0.3"/>` : ""}</g>
+    <g class="fin">${tube("M89 34 l8 -2 M89 40 l8 1", GA, 1.6, 'opacity="0.8"')}</g>
+    <g class="tail">${tube("M40 88 C34 100 22 102 20 94 C18 87 27 85 29 91", GA, 4.4)}</g>
+    ${k >= 1 ? cone(k >= 4 ? 102 : 20, 106) : ""}${k >= 4 ? `${tube("M12 106 V70 Q12 64 18 64", MO, 1.6)}<circle cx="19" cy="65" r="2.4" fill="${N.yellow}"/><circle cx="19" cy="65" r="7" fill="${N.yellow}" opacity="0.2"/>
+      <g transform="translate(104 46)"><circle r="7" fill="#1a4aa8" stroke="#fff" stroke-width="1.2"/><path d="M-3 2 A3.4 3.4 0 1 1 2 3 M2 3 l-2 -1 M2 3 l0.4 -2.2" stroke="#fff" stroke-width="1.2" fill="none"/></g>` : ""}
+    ${core(64, 72, k >= 2 ? N.yellow : GMH, 3)}</g>
+    <g class="al"><g transform="translate(24 40)">${ch}</g></g><g class="ar"><g transform="translate(104 66) rotate(90)">${ch}</g></g>${sparks(k >= 2 ? N.yellow : GOLD)}`; });
+
+// 3 · Plànol del metro: 1, un braç de l'estrella s'encén com la línia roja amb estacions; 2, tres braços ja són línies i
+// l'estrella es doblega a 45°; 3, les cinc línies i l'intercanviador al mig (de l'estrella, només el contorn); 4, el tren
+set("dijkstra", k => { const C = TD_GLOW.dad, cols = [N.red, N.cyan, N.green, N.yellow, N.pink], order = [0, 1, 4, 2, 3];
+  const P = [0, 1, 2, 3, 4].map(i => { const a = -Math.PI / 2 + i * Math.PI * 2 / 5; return [60 + Math.cos(a) * 40, 66 + Math.sin(a) * 40, a]; });
+  const arm = ([x, y, a]) => { const n = a + Math.PI / 2, w = 9, bx = 60 + Math.cos(n) * w, by = 66 + Math.sin(n) * w, cx = 60 - Math.cos(n) * w, cy = 66 - Math.sin(n) * w, mx = (60 + x) / 2 + Math.cos(n) * 3, my = (66 + y) / 2 + Math.sin(n) * 3;
+    return `M${f(bx)} ${f(by)} Q${f(mx + Math.cos(n) * 4)} ${f(my + Math.sin(n) * 4)} ${f(x)} ${f(y)} Q${f(mx - Math.cos(n) * 6)} ${f(my - Math.sin(n) * 6)} ${f(cx)} ${f(cy)}`; };
+  const node = ([x, y], r = 6) => `<circle cx="${f(x)}" cy="${f(y)}" r="${r}" fill="#1a1608" stroke="${C}" stroke-width="2.6"/><circle cx="${f(x)}" cy="${f(y)}" r="2.2" fill="#fff"/>`;
+  const lines = order.slice(0, [0, 1, 3, 5, 5][k]);
+  // la línia de metro d'un braç: del centre, recta, un colze de 45° i fins a la punta
+  const line = i => { const [x, y, a] = P[i], ex = 60 + Math.cos(a) * 22, ey = 66 + Math.sin(a) * 22, b = a + (i % 2 ? 0.45 : -0.45), tx = ex + Math.cos(b) * 20, ty = ey + Math.sin(b) * 20;
+    return { d: `M60 66 L${f(ex)} ${f(ey)} L${f(tx)} ${f(ty)}`, st: [[ex, ey], [(ex + tx) / 2, (ey + ty) / 2], [tx, ty]] }; };
+  const star = k >= 3 ? `<path d="${P.map(arm).join(" ")} Z" fill="none" stroke="${C}" stroke-width="1.2" stroke-dasharray="3 4" opacity="0.5"/>`
+    : `<path d="${P.map(arm).join(" ")} Z" fill="${k >= 2 ? "#14100a" : "#2a2008"}" stroke="${C}" stroke-width="2.6" stroke-linejoin="round"/>`;
+  const graph = k >= 3 ? "" : P.map((p, i) => P.slice(i + 1).map(q => `<path d="M${f(p[0])} ${f(p[1])} L${f(q[0])} ${f(q[1])}" stroke="${C}" stroke-width="1" opacity="${k >= 2 ? 0.15 : 0.4}"/>`).join("")).join("");
+  const L = lines.map(i => { const l = line(i); return `${tube(l.d, cols[i], 3.2)}${l.st.map(([x, y]) => `<circle class="st s${Math.round(x + y) % 3}" cx="${f(x)}" cy="${f(y)}" r="3.2" fill="#fff" stroke="#0c0e18" stroke-width="1.5"/>`).join("")}`; }).join("");
+  const tips = [0, 1, 2, 3, 4].filter(i => !lines.includes(i));
+  const train = k >= 4 ? (() => { const l = line(1); return `<g class="train"><g transform="translate(${f(l.st[1][0])} ${f(l.st[1][1])}) rotate(${f(Math.atan2(l.st[2][1] - l.st[0][1], l.st[2][0] - l.st[0][0]) * 180 / Math.PI)})"><rect x="-7" y="-3" width="14" height="6" rx="3" fill="${N.white}"/><circle cx="6" r="5" fill="${N.white}" opacity="0.3"/></g></g>`; })() : "";
+  return `${runeBase(k >= 2 ? C : GMH)}<g class="b"><circle cx="60" cy="66" r="54" fill="${C}" opacity="0.06"/>${star}${graph}${L}
+    ${k >= 2 ? "" : `<g class="sp">${tube(`M${f(P[1][0])} ${f(P[1][1])} L60 66 L${f(P[3][0])} ${f(P[3][1])}`, GMH, 2.4)}</g>`}
+    ${k >= 3 ? `<circle cx="60" cy="66" r="9" fill="#fff" stroke="#0c0e18" stroke-width="2.6"/><circle cx="60" cy="66" r="5.6" fill="none" stroke="${C}" stroke-width="1.8"/>` : node([60, 66], 8)}${train}${core(60, 66, k >= 2 ? C : GMH, 2.4)}</g>
+    <g class="al">${tips.map(i => `<g class="n${i}">${node(P[i])}</g>`).join("")}</g>${sparks(C)}`; });
+
+// 4 · Anell d'alta tensió: 1, l'anell es folra de cable negre; 2, ixen els primers aïlladors i, davall, comença la torreta;
+// 3, tots els aïlladors i la torreta sencera; l'anguila es desfà en guspires; 4, les guspires giren dins i el senyal de perill
+set("anell", k => { const cx = 60, cy = 58, R0 = 40;
+  const wave = Array.from({ length: 121 }, (_, i) => { const a = i / 120 * Math.PI * 2, r = R0 + Math.sin(a * 9) * 5; return `${i ? "L" : "M"}${f(cx + Math.cos(a) * r)} ${f(cy + Math.sin(a) * r)}`; }).join(" ") + " Z";
+  const nIns = [0, 0, 4, 8, 8][k], insul = Array.from({ length: nIns }, (_, i) => { const a = i * Math.PI * 2 / nIns + (nIns === 4 ? Math.PI / 4 : 0); return ins(cx + Math.cos(a) * R0, cy + Math.sin(a) * R0, a * 180 / Math.PI + 90); }).join("");
+  const pole = (a, col, plus) => { const x = cx + Math.cos(a) * R0, y = cy + Math.sin(a) * R0;
+    return `<circle cx="${f(x)}" cy="${f(y)}" r="8.5" fill="#0a1a2a" stroke="${col}" stroke-width="2.4"/><path d="M${f(x - 4.5)} ${f(y)} H${f(x + 4.5)}${plus ? ` M${f(x)} ${f(y - 4.5)} V${f(y + 4.5)}` : ""}" stroke="${col}" stroke-width="2.4" stroke-linecap="round"/>`; };
+  const tower = k >= 2 ? (k === 2 ? tube("M46 112 L50 100 H70 L74 112 M48 106 H72", MO, 1.8) : tube("M44 112 L52 94 H68 L76 112 M48 104 H72 M52 94 L68 112 M68 94 L52 112", MO, 1.8)) : "";
+  const eel = k >= 3 ? `<g class="eel">${[0, 1, 2, 3, 4, 5].map(i => { const a = i * Math.PI / 3, x = cx + Math.cos(a) * 26, y = cy + Math.sin(a) * 26; return `<path d="M${f(x)} ${f(y)} l3 -3 l-1 3 l4 -2" stroke="${N.yellow}" stroke-width="1.6" fill="none" stroke-linecap="round"/><circle cx="${f(x)}" cy="${f(y)}" r="1.4" fill="#fff"/>`; }).join("")}</g>` : "";
+  return `${runeBase(k >= 2 ? GQ : GMH)}<g class="b"><circle cx="60" cy="58" r="52" fill="${GQ}" opacity="0.05"/>${tower}
+    ${k >= 1 ? `<circle cx="${cx}" cy="${cy}" r="${R0}" fill="none" stroke="#14161c" stroke-width="${k >= 3 ? 10 : 8}"/><circle cx="${cx}" cy="${cy}" r="${R0}" fill="none" stroke="#3a3e48" stroke-width="1" stroke-dasharray="2 4"/>` : ""}
+    ${k >= 4 ? tube(`M${cx + R0} ${cy} A${R0} ${R0} 0 1 1 ${cx + R0 - 0.01} ${cy - 0.4}`, GQ, 2.6) : tube(wave, GQ, k >= 3 ? 1.6 : k >= 1 ? 2.8 : 4.6, k >= 3 ? 'stroke-dasharray="6 5"' : "")}
+    ${insul}${pole(Math.PI * 0.75, "#ff5a4a", true)}${pole(-Math.PI * 0.25, "#5ad8ff", false)}
+    ${k >= 4 ? `<path d="M52 66 L60 52 L68 66 Z" fill="#2a2408" stroke="${N.yellow}" stroke-width="1.6"/><path d="M60 55 L57 61 H61 L59 64" stroke="${N.yellow}" stroke-width="1.3" fill="none"/>`
+      : `<g class="disc"><ellipse cx="60" cy="58" rx="${k >= 3 ? 12 : 19}" ry="${k >= 3 ? 10 : 16}" fill="#0a1a2a" stroke="${GQ}" stroke-width="3"/>${k >= 3 ? "" : tube("M50 58 H55 M55 52 V64 M55 54 L64 50 V46 M55 62 L64 66 V70", GQ, 2)}</g>`}
+    ${eel}${core(60, k >= 2 ? 116 : 104, k >= 2 ? GQ : GMH, 2.2)}</g>${sparks(N.yellow)}`; });
+
+// 5 · Central nuclear: 1, al terra apareix el trèvol; 2, la turbina s'atura i creix la torre de refrigeració al voltant del pal;
+// 3, la torre sencera i, al costat, la cúpula del reactor (una xemeneia se'n va); el vapor ix del terra; 4, el pal de la
+// línia elèctrica on era l'altra xemeneia i el núvol de vapor gran
+set("geotermica", k => { const lava = k >= 3 ? N.cyan : "#ff7a2a";
+  const tower = k >= 2 ? (k === 2 ? `<path d="M44 82 C48 70 48 62 46 56 H74 C72 62 72 70 76 82 Z" fill="#0c1622" stroke="${GQ}" stroke-width="2.4"/>`
+    : `<path d="M40 84 C46 64 46 46 42 26 H78 C74 46 74 64 80 84 Z" fill="#0c1622" stroke="${GQ}" stroke-width="2.6"/>${tube("M44 40 H76 M45 66 H75", GQ, 0.9, 'opacity="0.5"')}${tref(60, 62, 8)}`) : "";
+  const steam = k >= 3 ? `<g class="steamtop">${[[52, 18, 8], [62, 12, 10], [70, 18, 7]].concat(k >= 4 ? [[46, 8, 9], [60, 2, 12], [76, 6, 8]] : []).map(([x, y, r], i) => `<circle class="steam s${i % 4}" cx="${x}" cy="${y}" r="${r}" fill="#cfd8e8" opacity="0.22"/>`).join("")}</g>` : "";
+  return `${runeBase(k >= 2 ? GQ : GMH)}<g class="b"><ellipse cx="60" cy="98" rx="46" ry="10" fill="${lava}" opacity="0.08"/>
+    ${tube("M16 104 C18 88 30 80 44 82 C50 74 70 74 76 82 C90 80 102 88 104 104 Z", k >= 3 ? MO : GQ, 3.4)}
+    <ellipse class="lavacore" cx="60" cy="92" rx="18" ry="7" fill="${lava}"/><ellipse cx="60" cy="92" rx="10" ry="3.6" fill="${k >= 3 ? "#e8ffff" : "#ffe0a0"}"/>
+    ${k >= 1 && k < 3 ? tref(36, 96, 5) : ""}
+    ${k >= 4 ? tube("M22 104 L28 50 L34 104 M24 86 H32 M26 68 H30 M22 104 L32 86 M34 104 L24 86 M22 58 H34 M28 50 V46", MO, 1.3) + tube("M22 58 Q40 64 44 56", N.yellow, 0.9, 'opacity="0.7"') : tube("M28 88 V58", GQ, 3) + tube("M23 58 H33", GQ, 3)}
+    ${k >= 3 ? `<path d="M84 104 V88 A14 14 0 0 1 112 88 V104 Z" fill="#1e140a" stroke="${N.amber}" stroke-width="2.2"/><circle class="glow" cx="98" cy="90" r="4" fill="${N.amber}" opacity="0.6"/>${k >= 4 ? tref(98, 97, 3.4) : ""}` : tube("M92 88 V58", GQ, 3) + tube("M87 58 H97", GQ, 3)}
+    <g class="steam">${(k >= 3 ? [20, 46, 76] : [28, 92]).map((x, i) => `<path d="M${x} ${k >= 3 ? 84 : 52} q-5 -7 0 -14 q5 -7 0 -14" stroke="#e8f4ff" stroke-width="2.2" fill="none" opacity="0.6" style="animation-delay:-${i * 0.6}s"/>`).join("")}</g>
+    ${tower}
+    ${k >= 2 ? "" : `${tube("M58 82 L59 40 H61 L62 82", GQ, 3)}${tube("M56 76 C46 72 46 66 56 64 C66 62 66 56 56 54 C46 52 48 46 58 44", "#ffe27a", 2.6)}`}
+    ${k >= 3 ? "" : `<g class="${k >= 2 ? "" : "rotor"}">${[0, 120, 240].map(r => `<path transform="rotate(${r} 60 ${k >= 2 ? 50 : 36})" d="M60 ${k >= 2 ? 50 : 36} C56 ${k >= 2 ? 40 : 26} 58 ${k >= 2 ? 28 : 14} 60 ${k >= 2 ? 22 : 8} C62 ${k >= 2 ? 28 : 14} 64 ${k >= 2 ? 40 : 26} 60 ${k >= 2 ? 50 : 36} Z" fill="#0a1a2a" stroke="${k >= 2 ? "#4a5060" : GQ}" stroke-width="2.2"/>`).join("")}</g>`}
+    ${steam}${core(60, 110, k >= 2 ? GQ : GMH, 2)}</g>${sparks(k >= 3 ? N.yellow : "#ff8a3a")}`; });
+})();
+
+// 6 · Narval radioactiu: 1, el narval blanc (ja amb la postura nova) es taca de sutge; 2, el cos es va fent negre i verd
+// des de la cua i li creix la màscara de gas; 3, tot el cos contaminat, l'ullal s'encén a mitges i comença el fum; 4, l'ullal
+// de neó sencer, el fum amb el ¬
+(() => { const FIN = TD_MH_METRO.balenaremoli.svg, rep = (s, pairs) => pairs.reduce((a, [x, y]) => a.split(x).join(y), s);
+  const DARK = '<stop offset="0" stop-color="#080c0a"/><stop offset="0.6" stop-color="#121c14"/><stop offset="1" stop-color="#22382a"/>';
+  const noMask = s => s.replace(/<g class="mouth">[\s\S]*?<\/g>\n      <g class="eye">/, `<g class="mouth"><path d="M14 68 C20 74 28 74 34 68" stroke="#7a7490" stroke-width="1.6" fill="none"/></g>\n      <g class="eye">`);
+  const noSmoke = s => s.replace(/<g class="smogpuff">[\s\S]*?<\/g><\/g>/, "");
+  const fewSmoke = s => s.replace(/<g class="neg">[\s\S]*?<\/g><\/g>/, "</g>");
+  const noTox = s => s.replace(/<circle cx="\d+" cy="\d+" r="[\d.]+" fill="#7aff6a" opacity="0.1"\/><circle class="tox[^>]*\/>/g, "");
+  const white = s => rep(s, [[DARK, '<stop offset="0" stop-color="#bcb8cc"/><stop offset="0.6" stop-color="#e2e0ec"/><stop offset="1" stop-color="#f6f4fa"/>'], ['#9aff6a', '#a98bff'], ['#d8ff4a', '#f0eef8'], ['#5affb0', '#c8c4e8'],
+    ['#7aff6a', '#4a4458'], ['#3a6a3a', '#9a94b0'], ['#142018', '#d8d4e6'], ['#1c2e20', '#e0dcea'], ['#3a4a3c', '#c8ccd8'], ['#4a5a4a', '#d8dce6'], ['#5a6a5a', '#e0e4ee'], ['#9aff6a', '#a98bff']]);
+  const tuskWhite = s => s.replace(/<g class="tusk">[\s\S]*?<\/g>/, m => m.replace(/stroke="#(?:5affb0|d8ff4a|c8c4e8|f0eef8)" stroke-width="2"/g, 'stroke="#f0eef8" stroke-width="2"'));
+  const tuskHalf = s => { let n = 0; return s.replace(/<g class="tusk">[\s\S]*?<\/g>/, m => m.replace(/stroke="#(?:5affb0|d8ff4a)" stroke-width="2"/g, x => n++ < 3 ? x : 'stroke="#c8c4d0" stroke-width="2"')); };
+  const st = k => k >= 4 ? FIN
+    : k === 3 ? fewSmoke(tuskHalf(FIN))
+    : k === 2 ? tuskWhite(noSmoke(noTox(rep(FIN, [['<linearGradient id="nsm-g" x1="0" y1="0" x2="0" y2="1">', '<linearGradient id="nsm-g" x1="1" y1="0" x2="0" y2="0">'],
+        [DARK, '<stop offset="0" stop-color="#080c0a"/><stop offset="0.42" stop-color="#1a2a1e"/><stop offset="0.62" stop-color="#8a8a98"/><stop offset="1" stop-color="#eeecf4"/>'], ['#3a4a3c', '#7a8478'], ['#4a5a4a', '#8a9488']]))))
+    : tuskWhite(noSmoke(noTox(noMask(white(FIN)))));
+  const st0 = st, uid = k => st0(k).split("nsm-g").join(`nsm-g${k}`); // (un id de degradat per fase: si n'hi ha diverses a la pàgina, cada una el seu)
+  TD_MH_METRO_STAGE.balenaremoli = uid; TD_MH_METRO.balenaremoli.phases = [TD_MH_METRO.balenaremoli.phases[0], uid(1), uid(2), uid(3)];
+  if (false) TD_MH_METRO.balenaremoli.phases = [TD_MH_METRO.balenaremoli.phases[0], st(1), st(2), st(3)];
+})();
+
+(() => {
+const f = v => v.toFixed(1), N = { pink: "#ff4ad8", cyan: "#4af0ff", amber: "#ffb347", red: "#ff4a5a", green: "#3fdc6a", yellow: "#ffe14a", white: "#eef2ff" };
+const MO = "#9aa0aa", GMt = TD_GLOW.mnt;
+const lf = (x, y, a, s = 5, c = GMt) => `<path d="M0 0 L${s * 0.2} ${-s * 0.5} L${s * 0.55} ${-s * 0.35} L${s} ${-s * 0.45} L${s * 0.75} 0 L${s} ${s * 0.45} L${s * 0.55} ${s * 0.35} L${s * 0.2} ${s * 0.5} Z" transform="translate(${x} ${y}) rotate(${a})" fill="${c}"/>`;
+const bird = (x, y, c, w = 1) => `<path d="M${f(x - 1.9)} ${f(y - 0.9)} L${f(x)} ${f(y + 0.5)} L${f(x + 1.9)} ${f(y - 0.9)}" stroke="${c}" stroke-width="${w}" fill="none"/>`;
+const set = (id, fn) => { TD_MH_METRO_STAGE[id] = fn; TD_MH_METRO[id].svg = fn(4); TD_MH_METRO[id].phases = [TD_MH_METRO[id].phases[0], fn(1), fn(2), fn(3)]; };
+
+// 7 · Reflector del terrat: 1, l'heura puja per la boia; 2, la boia s'enfonsa: al seu lloc s'alça un terrat amb el dipòsit
+// (on era el rodet); 3, el llum es fa reflector i comença el feix; 4, el feix ample que escombra i l'heura per les vores
+set("observatori", k => { const G = TD_GLOW.pin, top = k >= 2 ? 78 : 100, yT = k >= 3 ? 58 : 44; // (a la 3, la boia ja s'ha enfonsat: queda un pal curt)
+  const ivy = k >= 1 ? `${tube(`M52 ${top} C48 ${top - 14} 56 ${Math.max(yT + 4, top - 30)} 52 ${yT + 4}`, GMt, 1.4)}${[[52, top - 8, -60], [50, top - 18, -120], [54, Math.max(yT + 10, top - 28), -40], [51, yT + 8, -100]].map(([x, y, a]) => lf(x, y, a, 5)).join("")}` : "";
+  const roof = k >= 2 ? `<path d="M14 ${top} H106 V104 H14 Z" fill="#1a1c22" stroke="#6a6e76" stroke-width="2"/>${[22, 40, 76, 94].map(x => `<path d="M${x} 86 h8 v6 h-8 Z" fill="none" stroke="${N.yellow}" stroke-width="0.9" opacity="0.6"/>`).join("")}
+    <path d="M18 56 H36 V76 H18 Z" fill="#22252c" stroke="#8a93a2" stroke-width="1.6"/>${tube("M20 76 L18 78 M34 76 L36 78 M18 62 H36", "#8a93a2", 1)}${k >= 4 ? tube("M14 78 C20 70 26 76 30 70 M106 78 C100 72 96 78 92 72", GMt, 1.6) : ""}` : "";
+  const lamp = k >= 3 ? `<g class="${k >= 4 ? "sweep" : ""}"><path class="beam" d="${k >= 4 ? "M66 34 L114 -14 L88 -16 L56 28 Z" : "M66 34 L96 0 L86 -2 L60 30 Z"}" fill="${N.white}" opacity="${k >= 4 ? 0.16 : 0.12}"/>
+      <g transform="translate(60 42) rotate(-40)"><path d="M-11 -8 H8 L11 -11 V11 L8 8 H-11 Z" fill="#1e1608" stroke="${G}" stroke-width="2.2"/><ellipse cx="10" rx="3" ry="11" fill="${N.white}"/><ellipse cx="10" rx="6" ry="14" fill="${N.white}" opacity="0.3"/></g></g>${tube("M50 58 L60 50 L70 58", G, 2)}`
+    : `${tube("M60 36 V22", "#c8d0d8", 2)}<path d="M52 26 L60 18 L68 26 M60 18 V30" stroke="#f5d04a" stroke-width="3" fill="none"/><g class="lamp"><circle cx="60" cy="14" r="9" fill="#fff6d0" opacity="0.35"/><circle cx="60" cy="14" r="4" fill="#fff6d0" stroke="#e8a64a" stroke-width="1.6"/></g>`;
+  return `${runeBase(k >= 2 ? G : GMH)}<g class="b">${k >= 2 ? "" : `<ellipse cx="60" cy="100" rx="30" ry="7" fill="#0a2a3a" stroke="#5ad8ff" stroke-width="1.4" opacity="0.8"/>`}
+    ${k >= 4 ? tube(`M56 ${top} L58 ${yT} H62 L64 ${top}`, MO, 2.2) : `<path d="M50 ${top} L53 ${yT} H67 L70 ${top} Z" fill="#f5d04a" stroke="#a8862a" stroke-width="2"/><path d="M52 ${yT + 18} H68${top > 80 ? " M51 80 H69" : ""}" stroke="#e8582a" stroke-width="5"/>`}
+    ${k >= 3 ? "" : `<path d="M44 44 H76 L72 36 H48 Z" fill="#2a3a52" stroke="#8ab0d8" stroke-width="1.6"/>${[50, 56, 62, 68].map(x => `<path d="M${x} 37 V43" stroke="#8ab0d8" stroke-width="0.8"/>`).join("")}`}
+    ${lamp}${roof}${ivy}
+    ${k >= 2 ? "" : `<circle cx="34" cy="92" r="10" fill="#2a2016" stroke="${GN}" stroke-width="2.4"/><circle cx="34" cy="92" r="3.4" fill="${GN}"/><path d="M42 90 C50 88 50 70 52 66" stroke="#f5d04a" stroke-width="3" fill="none"/>`}
+    ${core(60, k >= 2 ? 108 : 92, k >= 2 ? G : GMH, 2.2)}</g>${sparks(GN)}`; });
+
+// 8 · Murmuri d'estornells: 1, algunes tonyines del banc ja són ocells; 2, la meitat; la tonyina gran comença a desfer-se
+// en ocells; 3, la gran ja és una bandada amb la seua forma, i arriben el fanal i els cables; 4, tot és bandada
+set("tonyines", k => { const G = TD_GLOW.fau, T = TD_ART.tonyines;
+  let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  // la forma de la tonyina gran (centrada en 58,64 com al dibuix de l'Abisme), plena d'ocells
+  const inFish = (x, y) => { const u = (x - 58) / 0.95, v = (y - 64) / 0.95; return ((u / 44) ** 2 + (v / 17) ** 2 < 1) || (u < -40 && u > -62 && Math.abs(v) < (-40 - u) * 1.1); };
+  const birds = []; while (birds.length < 300) { const x = 0 + rnd() * 120, y = 36 + rnd() * 56; if (inFish(x, y)) birds.push([x, y, rnd()]); }
+  const nB = [0, 0, 90, 220, 300][k];
+  const flock = nB ? `<g class="flock">${[0, 1, 2].map(g => `<g class="fl f${g}">${birds.slice(0, nB).filter((_, i) => i % 3 === g).map(([x, y, q]) => bird(x, y, q < 0.15 ? "#fff" : q < 0.55 ? G : "#1f3a3a")).join("")}</g>`).join("")}</g>` : "";
+  // el banc de menudes (8 que giren): a la 1, 3 ja són ocells; a la 2, 5; a la 3, totes
+  const nSmallBirds = [0, 3, 5, 8, 8][k];
+  const school = Array.from({ length: 8 }, (_, i) => { const rx = 32 + (i * 7) % 16, ry = 15 + (i * 5) % 11, cx = 60 + ((i * 3) % 7) - 3, cy = 54 + ((i * 4) % 9) - 4, dur = 4.4 + ((i * 13) % 30) / 10, s = 0.42 + (i % 3) * 0.06;
+    const path = `M${cx - rx} ${cy} a${rx} ${ry} 0 1 0 ${2 * rx} 0 a${rx} ${ry} 0 1 0 ${-2 * rx} 0`, isB = i < nSmallBirds;
+    return `<g opacity="0.85"><g class="tf">${isB ? `<g transform="scale(2.4)">${bird(0, 0, G, 1.2)}</g>` : T.tuna(s)}</g><animateMotion dur="${dur.toFixed(1)}s" begin="-${(i * 0.83 % dur).toFixed(2)}s" repeatCount="indefinite" rotate="${isB ? 0 : "auto"}" path="${path}"/></g>`; }).join("");
+  const city = k >= 3 ? `${tube("M14 106 V70 Q14 62 22 62 H28", "#8a93a2", 1.8)}<circle cx="28" cy="64" r="3" fill="${N.amber}"/><circle cx="28" cy="64" r="8" fill="${N.amber}" opacity="0.25"/>
+    ${tube("M-2 98 Q40 108 80 98 T124 96", "#4a5060", 1, 'opacity="0.8"')}${k >= 4 ? tube("M-2 104 Q40 114 80 104 T124 102", "#4a5060", 1, 'opacity="0.8"') : ""}` : "";
+  return `${runeBase(k >= 2 ? G : GMH)}<g class="b">${k >= 3 ? "" : `<ellipse cx="60" cy="60" rx="50" ry="34" fill="#0a2a4a" opacity="${k >= 2 ? 0.2 : 0.35}"/>`}${city}
+    ${k >= 4 ? "" : `<g class="school">${school}</g>`}
+    ${k <= 2 ? `<g class="boss" opacity="${k === 2 ? 0.55 : 1}"><g transform="translate(58 64)">${T.big(0.95)}</g></g>` : `<path d="M14 64 C30 46 70 42 96 60 L112 48 L106 64 L112 80 L96 68 C70 86 30 82 14 64 Z" fill="${G}" opacity="0.06"/>`}
+    ${flock}${k >= 3 ? `<circle cx="91" cy="60" r="2" fill="#fff"/>` : ""}${core(60, 100, k >= 2 ? G : GMH, 2.2)}</g>${sparks(GF)}`; });
+})();
+
+(() => {
+const N = { green: "#3fdc6a", yellow: "#ffe14a" }, GMt = TD_GLOW.mnt;
+const lf = (x, y, a, s = 5, c = GMt) => `<path d="M0 0 L${s * 0.2} ${-s * 0.5} L${s * 0.55} ${-s * 0.35} L${s} ${-s * 0.45} L${s * 0.75} 0 L${s} ${s * 0.45} L${s * 0.55} ${s * 0.35} L${s * 0.2} ${s * 0.5} Z" transform="translate(${x} ${y}) rotate(${a})" fill="${c}"/>`;
+const set = (id, fn) => { TD_MH_METRO_STAGE[id] = fn; TD_MH_METRO[id].svg = fn(4); TD_MH_METRO[id].phases = [TD_MH_METRO[id].phases[0], fn(1), fn(2), fn(3)]; };
+const lady = (x, y, a) => `<g transform="translate(${x} ${y}) rotate(${a})"><g class="bug b0"><ellipse rx="4" ry="3.4" fill="#e83a2a"/><path d="M0 -3.4 V3.4" stroke="#111" stroke-width="0.8"/><circle cx="-1.8" cy="-0.6" r="0.9" fill="#111"/><circle cx="1.6" cy="1" r="0.9" fill="#111"/><circle cx="-4" r="1.6" fill="#111"/></g></g>`;
+const cross = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><rect x="-13" y="-13" width="26" height="26" rx="3" fill="#0c1a10"/>${tube("M-4 -10 H4 V-4 H10 V4 H4 V10 H-4 V4 H-10 V-4 H-4 Z", N.green, 2)}</g>`;
+const A_ = {}, B_ = {}; for (const id of ["clinica", "reservafosa", "boscsubmari"]) { A_[id] = TD_ART[id].svg; B_[id] = TD_MH_METRO[id].svg; }
+const body = s => s.replace(/^[\s\S]*?<g class="b">/, "").replace(/<\/g>(?:<g class="sparks"[\s\S]*)?$/, ""); // (el contingut de .b, per a pintar-lo dins d'una altra)
+
+// 9 · Farmàcia de guàrdia: 1, a la cúpula hi apareix la creu verda i arriba una marieta; 2, la cúpula es fa tendal i,
+// darrere, s'alcen les parets de la caseta; 3, ja és la farmàcia: els prestatges a mig omplir i arriben les marietes i
+// les abelles (de l'escull, només una roca amb algues als peus); 4, plena
+set("clinica", k => {
+  if (k === 1) return A_.clinica.replace('<g class="b">', `<g class="b">`) .replace(/(<\/g>)([^<]*<g class="sparks|$)/, `${cross(60, 30, 0.6)}${lady(98, 56, 20)}$1$2`);
+  if (k === 2) return A_.clinica.replace('<g class="b">', `<g class="b"><path d="M22 50 H98 V104 H22 Z" fill="#160f20" stroke="${TD_GLOW.cns}" stroke-width="2.4" opacity="0.9"/><path d="M76 62 H92 V104 H76 Z" fill="#1e1430" stroke="${TD_GLOW.cns}" stroke-width="1.6"/>`)
+    .replace(/<path class="dome" d="([^"]+)"[^>]*\/>/, (m, d) => `<path class="dome" d="${d}" fill="none" stroke="${N.green}" stroke-width="9" stroke-dasharray="12 10" opacity="0.85"/><path d="${d}" fill="none" stroke="#e8fff0" stroke-width="9" stroke-dasharray="10 12" stroke-dashoffset="-12" opacity="0.7"/>`)
+    .replace(/(<\/g>)([^<]*<g class="sparks|$)/, `${cross(60, 12, 0.7)}${lady(104, 72, 30)}$1$2`);
+  let n = 0, b = 0; const s = B_.clinica;
+  if (k === 3) return s.replace(/<rect x="\d+" y="\d+" width="5" height="6" rx="1.4" fill="[^"]+" opacity="0.85"\/>/g, m => n++ % 2 ? "" : m)
+    .replace(/<g transform="translate\((?:104 72|14 78)\)[^>]*>[\s\S]*?<\/g><\/g>/g, "")
+    .replace(/(<g class="b">)/, `$1<path d="M8 104 C10 94 22 92 30 98 C34 94 40 96 42 104 Z" fill="#2a2a34" stroke="#6a6e7a" stroke-width="1.4"/><path d="M14 98 q-2 -8 2 -12 M22 96 q2 -8 -1 -12" stroke="#5aa86a" stroke-width="1.6" fill="none"/>`);
+  return s; });
+
+// 11 · Jardí vertical: 1, l'arc de biorock s'esquerda i hi creix molsa; 2, darrere, la paret de rajola a mig fer amb les
+// primeres jardineres; 3, la paret plena (de l'arc, només l'esquelet de ferro) i el pneumàtic fet jardinera; 4, sencer
+set("reservafosa", k => { const arc = "M16 102 C16 64 36 46 60 46 C84 46 104 64 104 102";
+  const moss = [[20, 82], [30, 60], [44, 50], [76, 50], [90, 60], [100, 82]].map(([x, y]) => `<g transform="translate(${x} ${y})"><circle cx="-2" r="2.6" fill="#3f7a2a"/><circle cx="2" cy="-1" r="2.4" fill="#5aa83a"/><circle cy="-3" r="2" fill="#7ac84e"/></g>`).join("");
+  const cracks = `${["M28 62 l4 4 l-2 4", "M58 46 l2 6 l-3 4", "M92 64 l-4 5 l2 4"].map(d => `<path d="${d}" stroke="#0a0a0e" stroke-width="2" fill="none" stroke-linecap="round"/>`).join("")}`;
+  if (k === 1) return A_.reservafosa.replace(/(<\/g>)([^<]*<g class="sparks|$)/, `${cracks}${moss}$1$2`);
+  if (k === 2) return A_.reservafosa.replace('<path d="M60 104 V76"', `<defs><clipPath id="jv-low2"><rect x="0" y="64" width="120" height="60"/></clipPath></defs><g clip-path="url(#jv-low2)">${body(B_.reservafosa).replace(/<ellipse cx="102"[\s\S]*$/, "")}</g><path d="M60 104 V76"`)
+    .replace(/(<\/g>)([^<]*<g class="sparks|$)/, `${cracks}${moss}$1$2`);
+  if (k === 3) return B_.reservafosa.replace('<g class="b">', `<g class="b"><path d="${arc}" stroke="#7a8494" stroke-width="2" fill="none" opacity="0.7"/><path d="M30 102 C30 74 44 60 60 60 C76 60 90 74 90 102" stroke="#7a8494" stroke-width="1.4" fill="none" opacity="0.5"/>`);
+  return B_.reservafosa; });
+
+// 12 · Selva de l'autopista: 1, el kelp es fa heura (verd, amb fulles); 2, davall s'alcen els pilars i la llosa d'asfalt;
+// 3, el tauler de l'autopista es tanca dalt i hi apareix el cartell A-7 tapat de fulles (encara hi penja l'heura del kelp); 4, sencer
+set("boscsubmari", k => { const green = s => s.split('<g class="sway s').join('<g style="filter:hue-rotate(55deg) saturate(1.4) brightness(1.05)" class="sway s');
+  const leaves = [[30, 60, -30], [36, 40, 40], [50, 70, -60], [56, 48, 20], [72, 56, -20], [76, 36, 60]].map(([x, y, a]) => lf(x, y, a, 6)).join("");
+  const pillars = `<path d="M28 60 H40 V104 H28 Z" fill="#22252c" stroke="#8a93a2" stroke-width="1.8"/><path d="M80 60 H92 V104 H80 Z" fill="#22252c" stroke="#8a93a2" stroke-width="1.8"/><path d="M10 104 H110 V110 H10 Z" fill="#26282c"/>`;
+  if (k === 1) return green(A_.boscsubmari).replace('<g class="sickle">', `${leaves}<g class="sickle">`);
+  if (k === 2) return green(A_.boscsubmari).replace('<g class="sickle">', `${pillars}${leaves}<g class="sickle">`);
+  if (k === 3) return B_.boscsubmari.replace('<g class="b">', `<g class="b"><g opacity="0.75" style="filter:hue-rotate(55deg) saturate(1.4)">${(A_.boscsubmari.match(/<g class="sway s[\s\S]*?<\/g>(?=<g class="sway|\s*\$\{|\s*<path d="M22 104)/g) || []).join("")}</g>`);
+  return B_.boscsubmari; });
+})();
