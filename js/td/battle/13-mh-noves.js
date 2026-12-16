@@ -98,6 +98,10 @@ const tdbMnRiverHtml = rs => `<ellipse rx="${rs}" ry="${rs * 0.42}" fill="#0a2a4
 const TD_RIVER = { across: 116, along: 210 }; // (16/12) el riu corre pel camí (horitzontal on el camí ho és), un poc més llarg
 function tdbMnRiverRect(z, p) {
   z.ang = p.ang; const a = p.ang * 180 / Math.PI + (tdb.portrait ? 90 : 0), W = TD_RIVER.across, H = TD_RIVER.along;
+  // cap on va l'ona: contra les distraccions, cap a l'entrada del camí (com la crescuda), en pantalla
+  let best = null; for (const P of tdb.paths) for (let d = 0; d <= P.total; d += 8) { const [qx, qy] = P.at(d), q = Math.hypot(qx - z.x, qy - z.y); if (!best || q < best.q) best = { q, P, d }; }
+  if (best) { const [ax, ay] = tdbS(...best.P.at(Math.min(best.P.total, best.d + 10))), [bx, by] = tdbS(...best.P.at(Math.max(0, best.d - 10))), vx = bx - ax, vy = by - ay, r = a * Math.PI / 180;
+    z.flowS = (vx * -Math.sin(r) + vy * Math.cos(r)) >= 0 ? 1 : -1; z.flowX = vx >= 0 ? 1 : -1; }
   z.el.innerHTML = `<g transform="rotate(${a.toFixed(1)})"><rect x="${-W / 2}" y="${-H / 2}" width="${W}" height="${H}" rx="10" fill="#0a2a46" opacity="0.75"/>
     <path d="M${-W / 2} ${-H / 2} V${H / 2} M${W / 2} ${-H / 2} V${H / 2}" stroke="#4ab8ff" stroke-width="3"/>
     ${[-0.3, 0, 0.3].map((k, i) => `<path class="mn-wave w${i}" d="M${(k * W).toFixed(0)} ${(-H * 0.44).toFixed(0)} q-6 ${(H * 0.055).toFixed(0)} 0 ${(H * 0.11).toFixed(0)} t0 ${(H * 0.11).toFixed(0)} t0 ${(H * 0.11).toFixed(0)} t0 ${(H * 0.11).toFixed(0)} t0 ${(H * 0.11).toFixed(0)} t0 ${(H * 0.11).toFixed(0)} t0 ${(H * 0.11).toFixed(0)} t0 ${(H * 0.11).toFixed(0)}" stroke="#bfe8ff" stroke-width="1.8" fill="none" opacity="0.7"/>`).join("")}
@@ -203,10 +207,10 @@ function tdbMhNouTick2(t, dt) {
       for (const o of inn) { o.wetT = tdb.time + D.river.wetDur; o.wet = D.river.wet; }
       z.waveT = (z.waveT ?? 0.3) - dt; if (z.waveT > 0) continue;
       if (!inn.length) { z.waveT = 0.2; continue; } z.waveT = W.every;
-      // l'ona (com la de la crescuda) recorre el riu de punta a punta, i el seu front ocupa tot l'ample
+      // l'ona (com la de la crescuda) recorre el riu de punta a punta contra les distraccions, dreta i mirant cap on va; el front ocupa tot l'ample
       const [x, y] = tdbS(z.x, z.y), a = (z.ang || 0) * 180 / Math.PI + (tdb.portrait ? 90 : 0), RW = TD_RIVER.across, RH = TD_RIVER.along;
-      tdbMtFx(`<g transform="translate(${x.toFixed(0)} ${y.toFixed(0)}) rotate(${a.toFixed(1)})"><g class="mn-wavecross" style="--w:${RH}px">
-        <rect x="${-RW / 2 + 4}" y="-14" width="${RW - 8}" height="28" rx="12" fill="#4ab8ff" opacity="0.35"/>${[-0.3, 0, 0.3].map(k => `<g transform="translate(${(k * RW).toFixed(0)} 0) rotate(90)">${MN_ART.ona}</g>`).join("")}</g></g>`, 900);
+      tdbMtFx(`<g transform="translate(${x.toFixed(0)} ${y.toFixed(0)}) rotate(${a.toFixed(1)})"><g class="mn-wavecross" style="--w:${RH}px;--s:${z.flowS || 1}">
+        <rect x="${-RW / 2 + 4}" y="-14" width="${RW - 8}" height="28" rx="12" fill="#4ab8ff" opacity="0.35"/>${[-0.3, 0, 0.3].map(k => `<g transform="translate(${(k * RW).toFixed(0)} 0) rotate(${(-a).toFixed(1)}) scale(${z.flowX || 1} 1)">${MN_ART.ona}</g>`).join("")}</g></g>`, 900);
       for (const o of inn) tdbDamage(o, t.stats.dmg * W.mult, t);
     }
     if (zs.length && D.special && (t.mqT = (t.mqT ?? D.special.every) - dt) <= 0) { // la plaga: cada tant, si hi ha a qui picar

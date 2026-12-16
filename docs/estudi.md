@@ -335,3 +335,4 @@ la forma imbuïda (`TD_MH_METRO_DATA`, `js/td/battle/12-mh-metro.js`). Detall a 
   piquen (dot de natura i alentiment). Bot: 95 % de la mediana. Retirats el tir `raig` i l'especial `crescuda`.
 - **Riu, forma** (16/12): cada tram és un rectangle de vora a vora del camí (`TD_RIVER` = { across 116, along 120 }, `tdbMnRiverRect`, girat com el camí; la previsualització també). L'ona que passa és la de l'antiga crescuda, gran, i creua el riu de vora a vora (`.mn-wavecross`).
 - **Riu i núvol** (16/12): el riu corre pel camí (horitzontal on el camí ho és), `TD_RIVER.along` 210 i radi 105; l'ona el recorre de punta a punta amb el front de tot l'ample. El núvol del Parallamps (dibuix i tempesta), en capes amb opacitat diferent.
+- **Ona del riu** (16/12): va contra les distraccions, cap a l'entrada del camí (`z.flowS`), i es dibuixa dreta i mirant cap on va (`z.flowX`), com la de la crescuda.
