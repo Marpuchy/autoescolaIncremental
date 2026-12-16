@@ -77,4 +77,6 @@
 @keyframes mn-mq { to { translate: 1.5px -1.5px; } }
 .tdb-mtfx .mn-buzz { animation: mn-buzz 0.6s ease-in-out infinite; }
 @keyframes mn-buzz { 50% { translate: 3px -3px; } }
+.tdb-mtfx .mn-wavecross { animation: mn-wavecross 0.9s ease-in-out both; }
+@keyframes mn-wavecross { from { transform: translateX(calc(var(--w) * -0.5)); opacity: 0; } 15%, 80% { opacity: 1; } to { transform: translateX(calc(var(--w) * 0.5)); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .tdc-nauping *, .tdc-gatscarrer *, .tdc-gratacel *, .tdc-mecha *, .tdc-parallamps *, .tdc-riurenat * { animation: none !important; } }

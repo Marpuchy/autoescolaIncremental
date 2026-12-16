@@ -1208,3 +1208,4 @@ l'Abisme). Cada forma canvia un dels dos elements per un de ciutat. Esbossos bas
   `tdbMnRiverHtml`. Quan hi ha distraccions dins, hi passen ones (`waves`: cada 1,1 s, ×1,5) i queden mullades (+35 %
   elèctric). Especial nou, plaga de mosquits (`mosquits`, cada 9 s si hi ha a qui picar): eixams que ixen del riu i
   piquen (dot de natura i alentiment). Bot: 95 % de la mediana. Retirats el tir `raig` i l'especial `crescuda`.
+- **Riu, forma** (16/12): cada tram és un rectangle de vora a vora del camí (`TD_RIVER` = { across 116, along 120 }, `tdbMnRiverRect`, girat com el camí; la previsualització també). L'ona que passa és la de l'antiga crescuda, gran, i creua el riu de vora a vora (`.mn-wavecross`).

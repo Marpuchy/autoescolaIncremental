@@ -1241,6 +1241,7 @@ const TD_STRUCTS = {
     const [sx, sy, a] = tdbSpotAt(f), R = D.reserve ? (D.reserve.radius * Math.min(1.5, st.ability)).toFixed(0) : 0;
     if (D.role === "bridge") return `<rect x="-75" y="${-D.bridge.width / 2}" width="150" height="${D.bridge.width}" rx="10" transform="translate(${sx} ${sy}) rotate(${a})" class="sp-shape"/>`;
     if (D.role === "transect") return `<path d="M${-D.transect.len / 2} 0 H${D.transect.len / 2}" transform="translate(${sx} ${sy}) rotate(${a})" class="sp-shape line"/>`;
+    if (D.reserve.river) return `<rect x="${-TD_RIVER.across / 2}" y="${-TD_RIVER.along / 2}" width="${TD_RIVER.across}" height="${TD_RIVER.along}" rx="8" transform="translate(${sx} ${sy}) rotate(${a})" class="sp-shape"/>`; // (el Riu renaturalitzat)
     if (!D.reserve.elec) return `<circle cx="${sx}" cy="${sy}" r="${R}" class="sp-shape"/>`;
     return `<ellipse cx="${sx}" cy="${sy}" rx="${R}" ry="${(R * TD_RES_OVAL).toFixed(0)}" class="sp-shape sp-res"/>` // (la Reserva de la fosa: l'oval que ocuparà, amb la corda de boies)
       + `<g transform="translate(${sx} ${sy})">${tdbElecHtml(+R, true)}${Array.from({ length: 10 }, (_, i) => { const q = i / 10 * 6.283; return `<circle cx="${(Math.cos(q) * R).toFixed(0)}" cy="${(Math.sin(q) * R * TD_RES_OVAL).toFixed(0)}" r="6" class="sp-buoy"/>`; }).join("")}<g class="sp-reef"><path d="M-26 8 C-26 -14 -14 -24 0 -24 C14 -24 26 -14 26 8 M-16 8 C-16 -6 -8 -14 0 -14 C8 -14 16 -6 16 8 M-26 -4 H26" /></g></g>`;

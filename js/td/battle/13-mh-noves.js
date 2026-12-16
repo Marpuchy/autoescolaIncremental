@@ -94,6 +94,17 @@ const tdbMnRiverHtml = rs => `<ellipse rx="${rs}" ry="${rs * 0.42}" fill="#0a2a4
   ${[-0.5, 0, 0.5].map((k, i) => `<path class="mn-wave w${i}" d="M${(-rs * 0.6).toFixed(0)} ${(k * rs * 0.25).toFixed(0)} q${(rs * 0.15).toFixed(0)} -5 ${(rs * 0.3).toFixed(0)} 0 t${(rs * 0.3).toFixed(0)} 0 t${(rs * 0.3).toFixed(0)} 0 t${(rs * 0.3).toFixed(0)} 0" stroke="#bfe8ff" stroke-width="1.6" fill="none" opacity="0.7"/>`).join("")}
   <path d="M${(-rs * 0.85).toFixed(0)} -4 q-2 -12 2 -20 M${(rs * 0.8).toFixed(0)} -2 q3 -12 -1 -22" stroke="#7ddc5a" stroke-width="2" fill="none"/><ellipse cx="${(rs * 0.3).toFixed(0)}" cy="${(rs * 0.12).toFixed(0)}" rx="7" ry="2.6" fill="#2a6a3a" stroke="#7ddc5a" stroke-width="1"/>`;
 
+// (16/12) el tram de riu: un rectangle de vora a vora del camí (across: de través; along: pel camí), girat com el camí
+const TD_RIVER = { across: 116, along: 120 };
+function tdbMnRiverRect(z, p) {
+  z.ang = p.ang; const a = p.ang * 180 / Math.PI + (tdb.portrait ? 90 : 0), W = TD_RIVER.across, H = TD_RIVER.along;
+  z.el.innerHTML = `<g transform="rotate(${a.toFixed(1)})"><rect x="${-W / 2}" y="${-H / 2}" width="${W}" height="${H}" rx="10" fill="#0a2a46" opacity="0.75"/>
+    <path d="M${-W / 2} ${-H / 2} H${W / 2} M${-W / 2} ${H / 2} H${W / 2}" stroke="#4ab8ff" stroke-width="3"/>
+    ${[-0.3, 0, 0.3].map((k, i) => `<path class="mn-wave w${i}" d="M${-W * 0.42} ${(k * H).toFixed(0)} q${(W * 0.07).toFixed(0)} -6 ${(W * 0.14).toFixed(0)} 0 t${(W * 0.14).toFixed(0)} 0 t${(W * 0.14).toFixed(0)} 0 t${(W * 0.14).toFixed(0)} 0 t${(W * 0.14).toFixed(0)} 0 t${(W * 0.14).toFixed(0)} 0" stroke="#bfe8ff" stroke-width="1.8" fill="none" opacity="0.7"/>`).join("")}
+    ${[[-W / 2 - 4, -H / 2 + 6], [W / 2 + 4, H / 2 - 8], [-W / 2 - 2, H / 2 - 10]].map(([x, y]) => `<path d="M${x} ${y} q-2 -12 2 -22 M${x + 5} ${y} q2 -10 -1 -18" stroke="#7ddc5a" stroke-width="2.2" fill="none"/>`).join("")}
+    <ellipse cx="${W * 0.22}" cy="${H * 0.15}" rx="8" ry="3" fill="#2a6a3a" stroke="#7ddc5a" stroke-width="1"/><circle cx="${W * 0.24}" cy="${H * 0.13}" r="2" fill="#ff4ad8"/></g>`;
+}
+
 Object.assign(TDB_MT_SHOT, {
   // Gratacel fractal: un feix de llum; cada «branch.every» tirs es ramifica en Y (cada branca, dues més)
   fractal(t, [e], D) { const B = D.branch, n = t.frN = (t.frN || 0) + 1, from = tdbMtTop(t), to = tdbHead(e);
@@ -188,8 +199,10 @@ function tdbMhNouTick2(t, dt) {
       for (const o of inn) { o.wetT = tdb.time + D.river.wetDur; o.wet = D.river.wet; }
       z.waveT = (z.waveT ?? 0.3) - dt; if (z.waveT > 0) continue;
       if (!inn.length) { z.waveT = 0.2; continue; } z.waveT = W.every;
-      const [x, y] = tdbS(z.x, z.y), R = tdbS(z.x + z.r, z.y)[0] - x;
-      tdbMtFx(`<g class="mn-wavepass" style="--d:${(R * 1.6).toFixed(0)}px">${[0, 1].map(i => `<path style="animation-delay:${i * 0.12}s" d="M${(x - R * 0.8).toFixed(0)} ${(y - R * 0.2 + i * R * 0.25).toFixed(0)} q${(R * 0.12).toFixed(0)} -9 ${(R * 0.24).toFixed(0)} 0 t${(R * 0.24).toFixed(0)} 0" stroke="#e8f8ff" stroke-width="3" fill="none" stroke-linecap="round"/>`).join("")}</g>`, 800);
+      // l'ona (com la de la crescuda) creua el riu de vora a vora, del tot ample, i ocupa tot el tram
+      const [x, y] = tdbS(z.x, z.y), a = (z.ang || 0) * 180 / Math.PI + (tdb.portrait ? 90 : 0), RW = TD_RIVER.across, RH = TD_RIVER.along;
+      tdbMtFx(`<g transform="translate(${x.toFixed(0)} ${y.toFixed(0)}) rotate(${a.toFixed(1)})"><g class="mn-wavecross" style="--w:${RW}px">
+        <rect x="-14" y="${-RH / 2 + 4}" width="28" height="${RH - 8}" rx="12" fill="#4ab8ff" opacity="0.35"/>${[-0.3, 0, 0.3].map(k => `<g transform="translate(0 ${(k * RH).toFixed(0)})">${MN_ART.ona}</g>`).join("")}</g></g>`, 900);
       for (const o of inn) tdbDamage(o, t.stats.dmg * W.mult, t);
     }
     if (zs.length && D.special && (t.mqT = (t.mqT ?? D.special.every) - dt) <= 0) { // la plaga: cada tant, si hi ha a qui picar
