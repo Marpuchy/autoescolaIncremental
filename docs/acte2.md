@@ -1224,3 +1224,7 @@ l'Abisme). Cada forma canvia un dels dos elements per un de ciutat. Esbossos bas
   (`TD_CRYS_SABER`) i unix els cristalls de tots els planetes d'aquella sala (`td.crysUnion[base]`, camp nou): cada millora
   queda al nivell més alt que tinga en qualsevol planeta (`tdCrysMerge` en canviar de sala) i pot pujar 30 nivells més
   (`TD_UP_EXTRA`, `tdUpMax`), amb el preu més suau (×1,08 per nivell passat el 30, `TD_UP_SOFT`). Reiniciar ho perd.
+- **Prova en 3 situacions** (16/12; script de proves: 40 distraccions per tot el camí, 3 a prop del buit més proper al
+  camí, 3 a la vora de l'abast). Es deixen les especialistes; s'ajusten les que destacaven o fallaven a les tres:
+  Mapa de calor 64→35, Sismògraf 21→14, Horta 250→172, Mecha 78→50, Gratacel 52→46; Dron depurador 24→50, Escala
+  mecànica 32→46, Rat penat 15→21, Rellotge de la torre 86→119, Nau de ping 30→37, Fractal de neó 22→29, Satèl·lit 15→22.
