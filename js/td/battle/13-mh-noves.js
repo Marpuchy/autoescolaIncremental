@@ -95,12 +95,12 @@ const tdbMnRiverHtml = rs => `<ellipse rx="${rs}" ry="${rs * 0.42}" fill="#0a2a4
   <path d="M${(-rs * 0.85).toFixed(0)} -4 q-2 -12 2 -20 M${(rs * 0.8).toFixed(0)} -2 q3 -12 -1 -22" stroke="#7ddc5a" stroke-width="2" fill="none"/><ellipse cx="${(rs * 0.3).toFixed(0)}" cy="${(rs * 0.12).toFixed(0)}" rx="7" ry="2.6" fill="#2a6a3a" stroke="#7ddc5a" stroke-width="1"/>`;
 
 // (16/12) el tram de riu: un rectangle de vora a vora del camí (across: de través; along: pel camí), girat com el camí
-const TD_RIVER = { across: 116, along: 120 };
+const TD_RIVER = { across: 116, along: 210 }; // (16/12) el riu corre pel camí (horitzontal on el camí ho és), un poc més llarg
 function tdbMnRiverRect(z, p) {
   z.ang = p.ang; const a = p.ang * 180 / Math.PI + (tdb.portrait ? 90 : 0), W = TD_RIVER.across, H = TD_RIVER.along;
   z.el.innerHTML = `<g transform="rotate(${a.toFixed(1)})"><rect x="${-W / 2}" y="${-H / 2}" width="${W}" height="${H}" rx="10" fill="#0a2a46" opacity="0.75"/>
-    <path d="M${-W / 2} ${-H / 2} H${W / 2} M${-W / 2} ${H / 2} H${W / 2}" stroke="#4ab8ff" stroke-width="3"/>
-    ${[-0.3, 0, 0.3].map((k, i) => `<path class="mn-wave w${i}" d="M${-W * 0.42} ${(k * H).toFixed(0)} q${(W * 0.07).toFixed(0)} -6 ${(W * 0.14).toFixed(0)} 0 t${(W * 0.14).toFixed(0)} 0 t${(W * 0.14).toFixed(0)} 0 t${(W * 0.14).toFixed(0)} 0 t${(W * 0.14).toFixed(0)} 0 t${(W * 0.14).toFixed(0)} 0" stroke="#bfe8ff" stroke-width="1.8" fill="none" opacity="0.7"/>`).join("")}
+    <path d="M${-W / 2} ${-H / 2} V${H / 2} M${W / 2} ${-H / 2} V${H / 2}" stroke="#4ab8ff" stroke-width="3"/>
+    ${[-0.3, 0, 0.3].map((k, i) => `<path class="mn-wave w${i}" d="M${(k * W).toFixed(0)} ${(-H * 0.44).toFixed(0)} q-6 ${(H * 0.055).toFixed(0)} 0 ${(H * 0.11).toFixed(0)} t0 ${(H * 0.11).toFixed(0)} t0 ${(H * 0.11).toFixed(0)} t0 ${(H * 0.11).toFixed(0)} t0 ${(H * 0.11).toFixed(0)} t0 ${(H * 0.11).toFixed(0)} t0 ${(H * 0.11).toFixed(0)} t0 ${(H * 0.11).toFixed(0)}" stroke="#bfe8ff" stroke-width="1.8" fill="none" opacity="0.7"/>`).join("")}
     ${[[-W / 2 - 4, -H / 2 + 6], [W / 2 + 4, H / 2 - 8], [-W / 2 - 2, H / 2 - 10]].map(([x, y]) => `<path d="M${x} ${y} q-2 -12 2 -22 M${x + 5} ${y} q2 -10 -1 -18" stroke="#7ddc5a" stroke-width="2.2" fill="none"/>`).join("")}
     <ellipse cx="${W * 0.22}" cy="${H * 0.15}" rx="8" ry="3" fill="#2a6a3a" stroke="#7ddc5a" stroke-width="1"/><circle cx="${W * 0.24}" cy="${H * 0.13}" r="2" fill="#ff4ad8"/></g>`;
 }
@@ -155,7 +155,11 @@ Object.assign(TD_SPECIAL_FX, {
   tempesta: (t, s, target, ab) => {
     const e0 = target || tdbInRange(t)[0]; if (!e0) return;
     const [wx, wy] = tdbPos(e0), [x, y] = tdbS(wx, wy), R = tdbS(wx + s.radius, wy)[0] - x, cy = Math.max(60, y - 190), dur = s.dur * Math.min(1.5, ab);
-    const cloud = [[-0.6, 6, 0.32], [-0.25, -6, 0.4], [0.15, -8, 0.38], [0.5, 4, 0.3], [0, 10, 0.34]].map(([k, dy, r]) => `<circle cx="${(x + k * R).toFixed(0)}" cy="${(cy + dy).toFixed(0)}" r="${(r * R).toFixed(0)}" fill="#2a2e3e"/>`).join("");
+    const cloud = [ // (16/12) capes amb opacitat diferent: darrere, clares i transparents; davant, fosques; reflexos dalt
+      [-0.75, -2, 0.3, "#5a6280", 0.35], [-0.4, -16, 0.4, "#5a6280", 0.4], [0.05, -22, 0.44, "#5a6280", 0.38], [0.45, -14, 0.36, "#5a6280", 0.35], [0.8, 0, 0.28, "#5a6280", 0.3],
+      [-0.55, 2, 0.34, "#3e4560", 0.65], [-0.15, -8, 0.42, "#3e4560", 0.7], [0.3, -6, 0.4, "#3e4560", 0.68], [0.65, 4, 0.3, "#3e4560", 0.6],
+      [-0.35, 12, 0.34, "#262a3a", 0.92], [0.05, 10, 0.4, "#262a3a", 0.95], [0.45, 12, 0.34, "#262a3a", 0.92], [-0.2, -24, 0.16, "#8a92b0", 0.22], [0.25, -28, 0.18, "#8a92b0", 0.2]]
+      .map(([k, dy, r, c, o]) => `<circle cx="${(x + k * R).toFixed(0)}" cy="${(cy + dy).toFixed(0)}" r="${(r * R).toFixed(0)}" fill="${c}" opacity="${o}"/>`).join("");
     const rain = Array.from({ length: Math.round(R / 7) }, (_, i) => { const xx = x - R * 0.8 + i / Math.max(1, Math.round(R / 7) - 1) * R * 1.6; return `<path class="mt-drop" style="animation-delay:-${(i * 0.11 % 0.5).toFixed(2)}s" d="M${xx.toFixed(0)} ${(cy + R * 0.3).toFixed(0)} l-3 14" stroke="#4af0ff" stroke-width="2.4" stroke-linecap="round"/>`; }).join("");
     const ms = dur * 1000 / Math.max(1, tdb.speed || 1); tdbMtFx(`<g class="mn-storm">${cloud}</g><g class="mt-rainbox" style="--fall:${(y - cy - R * 0.3).toFixed(0)}px">${rain}</g>`, ms, "mn-long").style.animationDuration = `${ms}ms`;
     for (let k = 0; k * s.every2 < dur; k++) tdbLater(0.2 + k * s.every2, () => { if (!tdb || tdb.over) return;
@@ -199,10 +203,10 @@ function tdbMhNouTick2(t, dt) {
       for (const o of inn) { o.wetT = tdb.time + D.river.wetDur; o.wet = D.river.wet; }
       z.waveT = (z.waveT ?? 0.3) - dt; if (z.waveT > 0) continue;
       if (!inn.length) { z.waveT = 0.2; continue; } z.waveT = W.every;
-      // l'ona (com la de la crescuda) creua el riu de vora a vora, del tot ample, i ocupa tot el tram
+      // l'ona (com la de la crescuda) recorre el riu de punta a punta, i el seu front ocupa tot l'ample
       const [x, y] = tdbS(z.x, z.y), a = (z.ang || 0) * 180 / Math.PI + (tdb.portrait ? 90 : 0), RW = TD_RIVER.across, RH = TD_RIVER.along;
-      tdbMtFx(`<g transform="translate(${x.toFixed(0)} ${y.toFixed(0)}) rotate(${a.toFixed(1)})"><g class="mn-wavecross" style="--w:${RW}px">
-        <rect x="-14" y="${-RH / 2 + 4}" width="28" height="${RH - 8}" rx="12" fill="#4ab8ff" opacity="0.35"/>${[-0.3, 0, 0.3].map(k => `<g transform="translate(0 ${(k * RH).toFixed(0)})">${MN_ART.ona}</g>`).join("")}</g></g>`, 900);
+      tdbMtFx(`<g transform="translate(${x.toFixed(0)} ${y.toFixed(0)}) rotate(${a.toFixed(1)})"><g class="mn-wavecross" style="--w:${RH}px">
+        <rect x="${-RW / 2 + 4}" y="-14" width="${RW - 8}" height="28" rx="12" fill="#4ab8ff" opacity="0.35"/>${[-0.3, 0, 0.3].map(k => `<g transform="translate(${(k * RW).toFixed(0)} 0) rotate(90)">${MN_ART.ona}</g>`).join("")}</g></g>`, 900);
       for (const o of inn) tdbDamage(o, t.stats.dmg * W.mult, t);
     }
     if (zs.length && D.special && (t.mqT = (t.mqT ?? D.special.every) - dt) <= 0) { // la plaga: cada tant, si hi ha a qui picar

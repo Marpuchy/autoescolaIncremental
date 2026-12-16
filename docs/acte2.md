@@ -1209,3 +1209,4 @@ l'Abisme). Cada forma canvia un dels dos elements per un de ciutat. Esbossos bas
   elèctric). Especial nou, plaga de mosquits (`mosquits`, cada 9 s si hi ha a qui picar): eixams que ixen del riu i
   piquen (dot de natura i alentiment). Bot: 95 % de la mediana. Retirats el tir `raig` i l'especial `crescuda`.
 - **Riu, forma** (16/12): cada tram és un rectangle de vora a vora del camí (`TD_RIVER` = { across 116, along 120 }, `tdbMnRiverRect`, girat com el camí; la previsualització també). L'ona que passa és la de l'antiga crescuda, gran, i creua el riu de vora a vora (`.mn-wavecross`).
+- **Riu i núvol** (16/12): el riu corre pel camí (horitzontal on el camí ho és), `TD_RIVER.along` 210 i radi 105; l'ona el recorre de punta a punta amb el front de tot l'ample. El núvol del Parallamps (dibuix i tempesta), en capes amb opacitat diferent.
