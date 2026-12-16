@@ -82,6 +82,8 @@ Object.assign(MN_ART, {
     <path d="M-6 -4 L-18 0 L-6 4 Z" fill="#ff4ad8" opacity="0.7"/><path d="M-6 -2 L-12 0 L-6 2 Z" fill="#fff"/>`,
   // la bota del Mecha, que cau de dalt (potada)
   bota: `<g transform="scale(1.6)"><path d="M-14 -22 H6 V-6 H16 C20 -6 22 -2 22 2 H-14 Z" fill="#0c1a24" stroke="${TD_GLOW.maq}" stroke-width="2"/><path d="M-12 -16 H4 M-12 -10 H4" stroke="${TD_GLOW.maq}" stroke-width="1" opacity="0.6"/><path d="M-14 2 H22" stroke="#8a93a2" stroke-width="3"/></g>`,
+  // l'eixam de mosquits del Riu (uns quants punts amb ales)
+  eixam: `<g transform="scale(2.2)">${[[-6, -2], [0, -6], [5, 0], [-2, 4], [6, -7]].map(([x, y], i) => `<g class="mq m${i}" transform="translate(${x} ${y})"><ellipse rx="1.6" ry="1" fill="#1a1e10"/><ellipse cx="-0.6" cy="-1.4" rx="1.6" ry="0.7" fill="#cfe8ff" opacity="0.7"/><ellipse cx="0.6" cy="-1.4" rx="1.6" ry="0.7" fill="#cfe8ff" opacity="0.7"/></g>`).join("")}</g>`,
   // la crescuda del Riu: una ona (mirant a +x)
   ona: `<g transform="scale(1.4)"><path d="M-22 6 C-18 -6 -6 -14 6 -12 C14 -10 18 -4 14 0 C10 -6 2 -4 2 2 C2 6 8 8 12 6 L-22 6 Z" fill="#1a5a8a" stroke="#4ab8ff" stroke-width="2" stroke-linejoin="round"/>
     <path d="M-16 2 C-12 -4 -4 -8 4 -8" stroke="#e8f8ff" stroke-width="1.4" fill="none"/>${[[-10, -12], [0, -16], [10, -14]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.6" fill="#e8f8ff"/>`).join("")}</g>`,
@@ -113,14 +115,6 @@ Object.assign(TDB_MT_SHOT, {
   // Parallamps: el llamp cau del núvol i salta a una altra
   llamp(t, [e], D) { const [x, y] = tdbHead(e); tdbBolt([x + (Math.random() - 0.5) * 60, y - 230], [x, y], "#ffe14a"); tdbDamage(e, t.stats.dmg, t);
     const o = tdbMtNear(e, D.arc2.jump, new Set([e]))[0]; if (o) { tdbBolt([x, y], tdbHead(o), "#ffe14a"); tdbDamage(o, t.stats.dmg * D.arc2.k, t); } },
-  // Riu renaturalitzat: el raig d'aigua alenteix i, on pega, obri un tram de riu (si no n'hi ha ja)
-  raig(t, [e], D) { const from = tdbMtTop(t), to = tdbHead(e), J = D.jet, R = D.river;
-    tdbMtFx(`${tdbMnLine(from, to, "#4ab8ff", 4)}${[0.3, 0.55, 0.8].map(k => `<circle cx="${(from[0] + (to[0] - from[0]) * k).toFixed(0)}" cy="${(from[1] + (to[1] - from[1]) * k).toFixed(0)}" r="3" fill="#e8f8ff"/>`).join("")}`, 320, "flash");
-    tdbDamage(e, t.stats.dmg, t); tdbSlow(e, J.slow, J.dur);
-    const mine = tdb.zones.filter(z => z.t === t && z.type === "riu" && z.life > 0), [x, y] = tdbPos(e);
-    if (mine.some(z => Math.hypot(z.x - x, z.y - y) < z.r)) return;
-    if (mine.length >= R.max) { mine[0].life = 0; mine[0].el.remove(); }
-    tdbZone(t, "riu", [x, y], { radius: R.radius, slow: R.slow, dur: 14, html: tdbMnRiverHtml }); },
 });
 
 Object.assign(TD_SPECIAL_FX, {
@@ -159,16 +153,15 @@ Object.assign(TD_SPECIAL_FX, {
       tdbBolt([hx + (Math.random() - 0.5) * 40, cy + R * 0.2], [hx, hy], "#ffe14a"); tdbDamage(o, t.stats.dmg * s.mult * ab, t, true); });
     tdbNumber(x, cy - R * 0.5, "⛈️ tempesta!", "#ffe14a", true);
   },
-  // Riu renaturalitzat: crescuda. Una ona recorre el camí des del final cap a l'entrada i empeny arrere
-  crescuda: (t, s, target, ab) => {
-    for (const P of tdb.paths) {
-      const pts = Array.from({ length: 24 }, (_, i) => tdbS(...P.at(P.total * (1 - i / 23)))), d = "M" + pts.map(([x, y]) => `${x.toFixed(0)} ${y.toFixed(0)}`).join(" L");
-      const g = el("g", { class: "tdb-mtproj" }, $("tdb-fx")); g.innerHTML = `<path d="${d}" stroke="#4ab8ff" stroke-width="26" fill="none" opacity="0.18" stroke-linecap="round"/><g>${MN_ART.ona}<animateMotion begin="${tdbMtNow()}" dur="1.4s" path="${d}" rotate="auto" fill="freeze"/></g>`;
-      setTimeout(() => g.remove(), 1500);
-      for (const o of tdb.enemies) if (o.hp > 0 && !o.def.pile && tdbP(o) === P) tdbLater(1.4 * (1 - o.dist / P.total), () => { if (o.hp <= 0) return;
-        tdbDamage(o, t.stats.dmg * s.mult * ab, t, true); o.dist = Math.max(0, o.dist - (o.def.boss ? s.boss : s.push)); o.wetT = tdb.time + 3; o.wet = TD_DEFENDERS[t.id].river.wet; });
-    }
-    const [tx, ty] = tdbMtTop(t); tdbNumber(tx, ty - 60, "🌊 crescuda!", "#4ab8ff", true);
+  // (16/12) Riu renaturalitzat: plaga de mosquits. De cada tram de riu ixen eixams que piquen les de l'abast
+  mosquits: (t, s, target, ab) => {
+    const zs = (t.zones || []).filter(z => z.life > 0), pool = tdbInRange(t).filter(o => !o.def.pile).slice(0, s.n); if (!zs.length || !pool.length) return;
+    pool.forEach((e, i) => { const z = zs[i % zs.length], from = tdbS(z.x, z.y);
+      tdbLater(i * 0.07, () => { if (!tdb || tdb.over || e.hp <= 0) return;
+        tdbMtFly([from[0] + (Math.random() - 0.5) * 30, from[1] - 10], tdbHead(e), MN_ART.eixam, 0.6, () => { if (e.hp <= 0) return; const [hx, hy] = tdbHead(e);
+          e.dot = Math.max(e.dotT > 0 ? e.dot : 0, t.stats.dmg * s.dps * ab); e.dotT = Math.max(e.dotT, s.dur); e.dotEl = "natura"; tdbSlow(e, s.slow, s.dur);
+          tdbMtFx(`<g class="mn-buzz" transform="translate(${hx.toFixed(0)} ${(hy - 6).toFixed(0)})">${MN_ART.eixam}</g>`, s.dur * 1000 / Math.max(1, tdb.speed || 1)); }, 0.25); }); });
+    const [x, y] = tdbS(zs[0].x, zs[0].y); tdbNumber(x, y - 50, "🦟 plaga de mosquits!", "#9aff6a", true);
   },
 });
 
@@ -189,7 +182,18 @@ function tdbMhNouTick2(t, dt) {
       tdbMtFx(`<g class="mn-wind">${[-0.3, 0, 0.3].map((k, i) => `<path style="animation-delay:${(i * 0.1).toFixed(1)}s" d="M${(sx - R * 0.6).toFixed(0)} ${(sy + 40 + k * 80).toFixed(0)} q${(R * 0.3).toFixed(0)} -18 ${(R * 0.6).toFixed(0)} 0 t${(R * 0.6).toFixed(0)} 0" stroke="#e8f4ff" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.7"/>`).join("")}</g>`, 700);
       tdbNumber(sx, sy - 90, "💨", "#e8f4ff"); }
   }
-  if (D.river) for (const o of tdb.enemies) o.el?.classList.toggle("mn-wet", o.wetT > tdb.time); // (es veu qui va mullada)
-  if (D.river) for (const z of tdb.zones) if (z.t === t && z.type === "riu" && z.life > 0) // el riu mulla
-    for (const o of tdb.enemies) if (o.hp > 0 && tdbDistTo(o, z.x, z.y) <= z.r) { o.wetT = tdb.time + D.river.wetDur; o.wet = D.river.wet; }
+  if (D.river) { // (16/12) el riu: quan hi ha distraccions dins, hi passen les ones; les que el creuen, mullades
+    const zs = (t.zones || []).filter(z => z.life > 0), W = D.waves;
+    for (const z of zs) { const inn = tdb.enemies.filter(o => o.hp > 0 && !o.def.pile && tdbDistTo(o, z.x, z.y) <= z.r);
+      for (const o of inn) { o.wetT = tdb.time + D.river.wetDur; o.wet = D.river.wet; }
+      z.waveT = (z.waveT ?? 0.3) - dt; if (z.waveT > 0) continue;
+      if (!inn.length) { z.waveT = 0.2; continue; } z.waveT = W.every;
+      const [x, y] = tdbS(z.x, z.y), R = tdbS(z.x + z.r, z.y)[0] - x;
+      tdbMtFx(`<g class="mn-wavepass" style="--d:${(R * 1.6).toFixed(0)}px">${[0, 1].map(i => `<path style="animation-delay:${i * 0.12}s" d="M${(x - R * 0.8).toFixed(0)} ${(y - R * 0.2 + i * R * 0.25).toFixed(0)} q${(R * 0.12).toFixed(0)} -9 ${(R * 0.24).toFixed(0)} 0 t${(R * 0.24).toFixed(0)} 0" stroke="#e8f8ff" stroke-width="3" fill="none" stroke-linecap="round"/>`).join("")}</g>`, 800);
+      for (const o of inn) tdbDamage(o, t.stats.dmg * W.mult, t);
+    }
+    if (zs.length && D.special && (t.mqT = (t.mqT ?? D.special.every) - dt) <= 0) { // la plaga: cada tant, si hi ha a qui picar
+      const any = tdbInRange(t).some(o => !o.def.pile); t.mqT = any ? D.special.every : 0.5; if (any) tdbSpecial(t, null); }
+    for (const o of tdb.enemies) o.el?.classList.toggle("mn-wet", o.wetT > tdb.time); // (es veu qui va mullada)
+  }
 }

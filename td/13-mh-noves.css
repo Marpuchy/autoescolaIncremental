@@ -67,8 +67,14 @@
 .tdb-mtfx.mn-replica .mn-mini { transform-box: fill-box; transform-origin: 50% 100%; animation: mn-grow 0.4s ease-out both; }
 @keyframes mn-grow { from { transform: scale(0.1); } }
 .tdb-mtfx .mn-storm { animation: mn-cloud 3s ease-in-out infinite; }
-.tdb-zone.riu .mn-wave { stroke-dasharray: 10 8; animation: mn-flow 1.2s linear infinite; } .tdb-zone.riu .w1 { animation-delay: -0.4s; } .tdb-zone.riu .w2 { animation-delay: -0.8s; }
+.tdb-zone .mn-wave { stroke-dasharray: 10 8; animation: mn-flow 1.2s linear infinite; } .tdb-zone .mn-wave.w1 { animation-delay: -0.4s; } .tdb-zone .mn-wave.w2 { animation-delay: -0.8s; }
 .mn-wet > svg { filter: drop-shadow(0 0 4px #4ab8ff) saturate(0.8); }
 .tdb-mtfx.mn-long { animation: mn-hold 5s linear forwards; } /* (els que duren uns segons: la durada, en línia) */
 @keyframes mn-hold { 0%, 88% { opacity: 1; } 100% { opacity: 0; } }
+.tdb-mtfx .mn-wavepass path { animation: mn-wavepass 0.8s ease-in-out both; }
+@keyframes mn-wavepass { from { transform: translateX(0); opacity: 0; } 20% { opacity: 1; } to { transform: translateX(var(--d)); opacity: 0; } }
+.mq { animation: mn-mq 0.25s ease-in-out infinite alternate; } .mq.m1, .mq.m3 { animation-delay: -0.12s; }
+@keyframes mn-mq { to { translate: 1.5px -1.5px; } }
+.tdb-mtfx .mn-buzz { animation: mn-buzz 0.6s ease-in-out infinite; }
+@keyframes mn-buzz { 50% { translate: 3px -3px; } }
 @media (prefers-reduced-motion: reduce) { .tdc-nauping *, .tdc-gatscarrer *, .tdc-gratacel *, .tdc-mecha *, .tdc-parallamps *, .tdc-riurenat * { animation: none !important; } }

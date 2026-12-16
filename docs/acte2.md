@@ -1203,3 +1203,8 @@ l'Abisme). Cada forma canvia un dels dos elements per un de ciutat. Esbossos bas
   intel·ligent llum + elèctric (abans foc). El Mecha dispara el puny del dibuix (`.fist` s'amaga mentre vola). El núvol
   del Parallamps, sense vores. Als mons, la Matrícula que donen no es veu fins acabar-los (o tindre ja la recepta):
   «🎓 ??? · una sorpresa» (`tdWorldMhHtml`).
+- **Riu renaturalitzat, refet** (16/12): ja no llança res. És `role: "reserve"` amb `reserve.multi` (com la Reserva de la
+  fosa: obri un tram de riu a cada tram de camí del seu abast, amb la previsualització en col·locar-lo), `html` =
+  `tdbMnRiverHtml`. Quan hi ha distraccions dins, hi passen ones (`waves`: cada 1,1 s, ×1,5) i queden mullades (+35 %
+  elèctric). Especial nou, plaga de mosquits (`mosquits`, cada 9 s si hi ha a qui picar): eixams que ixen del riu i
+  piquen (dot de natura i alentiment). Bot: 95 % de la mediana. Retirats el tir `raig` i l'especial `crescuda`.
