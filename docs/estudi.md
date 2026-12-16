@@ -323,3 +323,8 @@ la forma imbuïda (`TD_MH_METRO_DATA`, `js/td/battle/12-mh-metro.js`). Detall a 
   mulla: `e.wetT`/`e.wet`, que tdbDamage fa servir per a +35 % de mal elèctric). El Gratacel dona corrent (`power`).
   Bot (DPS/100 maná vs mediana): Gratacel 101 %, Nau 121 %, Mecha 114 %, Parallamps 141 %, Gats 155 % aprox. (dmg 34), Riu 133 %
   (Ciutat intel·ligent 164 %, Selva urbana 94 %). tdForgeHow ja no peta si una Matrícula no té recepta.
+- **Retocs del 16/12**: la Nau de ping orbita com el Satèl·lit (`roam.orbit`, abast 4000) i el seu tir (`pingcel`) puja
+  al cel i cau damunt; com més lluny, més mal (`far`: +1 per cada 500, fins a ×2,2). Elements: Nau llum + ombra; Ciutat
+  intel·ligent llum + elèctric (abans foc). El Mecha dispara el puny del dibuix (`.fist` s'amaga mentre vola). El núvol
+  del Parallamps, sense vores. Als mons, la Matrícula que donen no es veu fins acabar-los (o tindre ja la recepta):
+  «🎓 ??? · una sorpresa» (`tdWorldMhHtml`).

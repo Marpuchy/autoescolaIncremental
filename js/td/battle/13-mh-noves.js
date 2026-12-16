@@ -17,6 +17,12 @@ Object.assign(TDB_MT_SHOT, {
     tdbMtFx(`<line x1="${tx.toFixed(0)}" y1="${ty.toFixed(0)}" x2="${x.toFixed(0)}" y2="${y.toFixed(0)}" stroke="${TD_GLOW.prg}" stroke-width="9" opacity="0.3" stroke-linecap="round"/><line x1="${tx.toFixed(0)}" y1="${ty.toFixed(0)}" x2="${x.toFixed(0)}" y2="${y.toFixed(0)}" stroke="#e8fff2" stroke-width="2.6" stroke-linecap="round"/>
       <circle class="mn-ping" cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="14" fill="none" stroke="${TD_GLOW.prg}" stroke-width="2.4"/>`, 380, "flash");
     tdbDamage(e, t.stats.dmg, t); },
+  // (16/12) Nau de ping: el ping puja de la nau cap al cel i el raig cau damunt de la distracció; com més lluny, més mal
+  pingcel(t, [e], D) { const [tx, ty] = tdbMtTop(t), [x, y] = tdbHead(e), [ax, ay] = tdbTPos(t), [ex, ey] = tdbPos(e), far = Math.hypot(ex - ax, ey - ay), k = 1 + Math.min(D.far.max, far / D.far.per);
+    tdbMtFx(`${tdbMnLine([tx, ty], [tx, ty - 260], TD_GLOW.prg, 3)}<circle class="mn-ping" cx="${tx.toFixed(0)}" cy="${ty.toFixed(0)}" r="12" fill="none" stroke="${TD_GLOW.prg}" stroke-width="2"/>`, 300, "flash");
+    tdbLater(0.22 + far / 3000, () => { if (!tdb || tdb.over || e.hp <= 0) return; const [hx, hy] = tdbHead(e);
+      tdbMtFx(`${tdbMnLine([hx, hy - 420], [hx, hy], TD_GLOW.prg, 4 + (k - 1) * 3)}<circle class="mn-ping" cx="${hx.toFixed(0)}" cy="${hy.toFixed(0)}" r="${(14 + (k - 1) * 12).toFixed(0)}" fill="none" stroke="${TD_GLOW.prg}" stroke-width="2.4"/>`, 380, "flash");
+      tdbDamage(e, t.stats.dmg * k, t); if (k > 1.6) tdbNumber(hx, hy - 30, `📡 ×${k.toFixed(1).replace(".", ",")}`, TD_GLOW.prg); }); },
   // Colònia de gats: un gat salta en arc des del carreró, esgarrapa i torna; el primer colp a cada una, emboscada (×2)
   gat(t, [e], D) { const from = tdbMtTop(t), to = tdbHead(e);
     tdbMtFly(from, to, MN_ART.gat, 0.42, () => { if (e.hp <= 0) return; const [x, y] = tdbHead(e), met = (e.gats ||= new Set()), first = !met.has(t.uid); met.add(t.uid);
@@ -55,8 +61,8 @@ function tdbMhNouTick(t, dt) {
   const D = TD_DEFENDERS[t.id];
   tdbMhNouTick2(t, dt);
   if (D.roam && t.svg) { // la nau mira cap on va
-    const dx = (t.fx ?? 0) - (t.lastFx ?? t.fx ?? 0); t.lastFx = t.fx;
-    if (Math.abs(dx) > 0.05) { const left = dx < 0; if (left !== !!t.goLeft) { t.goLeft = left; t.svg.querySelector(".dir")?.setAttribute("transform", left ? "translate(120 0) scale(-1 1)" : ""); } }
+    t.dirAcc = (t.dirAcc || 0) + (t.fx ?? 0) - (t.lastFx ?? t.fx ?? 0); t.lastFx = t.fx; const dx = t.dirAcc;
+    if (Math.abs(dx) > 8) { t.dirAcc = 0; const left = dx < 0; if (left !== !!t.goLeft) { t.goLeft = left; t.svg.querySelector(".dir")?.setAttribute("transform", left ? "translate(120 0) scale(-1 1)" : ""); } }
   }
   if (D.scan && (t.scanT = (t.scanT ?? 1) - dt) <= 0) { // el ping: destapa els hologrames
     t.scanT = D.scan.every; const [x, y] = tdbTPos(t), [sx, sy] = tdbMtTop(t);
@@ -98,7 +104,9 @@ Object.assign(TDB_MT_SHOT, {
       front = next; if (!front.length) break; }
     tdbNumber(to[0], to[1] - 30, "⑂ fractal", TD_GLOW.alg); },
   // Mecha de neó: el puny coet, amb esquitx, i torna al braç
-  puny(t, [e], D) { const from = tdbMtTop(t);
+  puny(t, [e], D) { // (16/12) el puny ix disparat del braç del dibuix i hi torna
+    const fist = t.svg?.querySelector(".fist"), from = fist ? tdbS(...tdbThrowFrom(t, "c", ".fist")) : tdbMtTop(t);
+    if (fist) { fist.style.opacity = 0; clearTimeout(t.fistTO); t.fistTO = setTimeout(() => { fist.style.opacity = ""; }, 900 / Math.max(1, tdb.speed || 1)); }
     tdbMtFly(from, tdbHead(e), MN_ART.puny, 0.32, () => { if (e.hp <= 0) return; const [x, y] = tdbPos(e), [hx, hy] = tdbHead(e);
       tdbDamage(e, t.stats.dmg, t); for (const o of tdb.enemies) if (o !== e && o.hp > 0 && !o.def.pile && tdbDistTo(o, x, y) <= D.fistR) tdbDamage(o, t.stats.dmg * 0.5, t);
       tdbBurst("rafega", hx, hy, 34, "#ffb347"); tdbMtFly([hx, hy], from, MN_ART.puny, 0.3, null, 0.1); }, 0.12); },
@@ -142,7 +150,7 @@ Object.assign(TD_SPECIAL_FX, {
   tempesta: (t, s, target, ab) => {
     const e0 = target || tdbInRange(t)[0]; if (!e0) return;
     const [wx, wy] = tdbPos(e0), [x, y] = tdbS(wx, wy), R = tdbS(wx + s.radius, wy)[0] - x, cy = Math.max(60, y - 190), dur = s.dur * Math.min(1.5, ab);
-    const cloud = [[-0.6, 6, 0.32], [-0.25, -6, 0.4], [0.15, -8, 0.38], [0.5, 4, 0.3], [0, 10, 0.34]].map(([k, dy, r]) => `<circle cx="${(x + k * R).toFixed(0)}" cy="${(cy + dy).toFixed(0)}" r="${(r * R).toFixed(0)}" fill="#2a2e3e" stroke="#6a7088" stroke-width="2"/>`).join("");
+    const cloud = [[-0.6, 6, 0.32], [-0.25, -6, 0.4], [0.15, -8, 0.38], [0.5, 4, 0.3], [0, 10, 0.34]].map(([k, dy, r]) => `<circle cx="${(x + k * R).toFixed(0)}" cy="${(cy + dy).toFixed(0)}" r="${(r * R).toFixed(0)}" fill="#2a2e3e"/>`).join("");
     const rain = Array.from({ length: Math.round(R / 7) }, (_, i) => { const xx = x - R * 0.8 + i / Math.max(1, Math.round(R / 7) - 1) * R * 1.6; return `<path class="mt-drop" style="animation-delay:-${(i * 0.11 % 0.5).toFixed(2)}s" d="M${xx.toFixed(0)} ${(cy + R * 0.3).toFixed(0)} l-3 14" stroke="#4af0ff" stroke-width="2.4" stroke-linecap="round"/>`; }).join("");
     const ms = dur * 1000 / Math.max(1, tdb.speed || 1); tdbMtFx(`<g class="mn-storm">${cloud}</g><g class="mt-rainbox" style="--fall:${(y - cy - R * 0.3).toFixed(0)}px">${rain}</g>`, ms, "mn-long").style.animationDuration = `${ms}ms`;
     for (let k = 0; k * s.every2 < dur; k++) tdbLater(0.2 + k * s.every2, () => { if (!tdb || tdb.over) return;

@@ -78,7 +78,7 @@ M.mecha = { name: "Mecha de neó", el: ["electric", "fisic"], svg: (() => { cons
     ${tube("M60 22 V14", "#8a93a2", 1.4)}<circle cx="60" cy="13" r="2" fill="${A}"/>
     ${box("M22 38 H36 V50 H22 Z M84 38 H98 V50 H84 Z", G, 2, "#14222c")}
     <g class="armL">${tube("M28 50 L22 70", "#8a93a2", 4)}${tube("M22 70 V82", "#cfd6e0", 1.2)}<path d="M22 82 C16 82 16 90 22 90 C26 90 27 86 25 84" fill="none" stroke="${A}" stroke-width="2.6" stroke-linecap="round"/></g>
-    <g class="armR">${tube("M92 50 L98 66", "#8a93a2", 4)}${box("M92 66 H106 V78 H92 Z", A, 2, "#2a1a0a")}${tube("M95 69 V75 M99 69 V75 M103 69 V75", A, 0.9)}<g class="flame">${fillD("M94 78 L99 90 L104 78 Z", N.pink, 0.6)}${fillD("M96 78 L99 85 L102 78 Z", "#fff", 0.9)}</g></g>
+    <g class="armR">${tube("M92 50 L98 66", "#8a93a2", 4)}<g class="fist">${box("M92 66 H106 V78 H92 Z", A, 2, "#2a1a0a")}${tube("M95 69 V75 M99 69 V75 M103 69 V75", A, 0.9)}<g class="flame">${fillD("M94 78 L99 90 L104 78 Z", N.pink, 0.6)}${fillD("M96 78 L99 85 L102 78 Z", "#fff", 0.9)}</g></g></g>
     </g>${sparks(N.cyan)}`; })() };
 
 // Parallamps de la tempesta (Quadern de camp): al terrat, la torre del parallamps amb les cassoletes de l'anemòmetre que
@@ -90,7 +90,7 @@ M.parallamps = { name: "Parallamps de la tempesta", el: ["electric", "aigua"], s
     <g class="cups"><circle cx="60" cy="40" r="15" fill="none"/>${[0, 120, 240].map(a => `<g transform="rotate(${a} 60 40)">${tube("M60 40 H72", "#cfd6e0", 1)}<path d="M72 36.6 A3.4 3.4 0 0 1 72 43.4 Z" fill="${G}"/></g>`).join("")}</g><circle cx="60" cy="40" r="1.8" fill="#cfd6e0"/>
     ${box("M78 70 H104 V92 H78 Z", G, 2, "#1e140a")}<rect x="82" y="74" width="18" height="10" rx="1.4" fill="#081018" stroke="${N.cyan}" stroke-width="1"/><path class="graph" d="M83 82 L87 78 L90 80 L94 75 L99 77" stroke="${N.green || "#3fdc6a"}" stroke-width="1.2" fill="none"/>${tube("M82 88 H92", G, 0.8)}
     ${box("M16 82 H40 V92 H16 Z", "#8a93a2", 1.2, "#1a1c22")}${tube("M20 82 V76 H26 M32 82 V78", "#8a93a2", 1.2)}
-    <g class="cloud">${[[34, -10, 11], [50, -14, 14], [70, -14, 13], [86, -9, 10], [60, -6, 12]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#2a2e3e" stroke="#6a7088" stroke-width="1.4"/>`).join("")}</g>
+    <g class="cloud">${[[34, -10, 11], [50, -14, 14], [70, -14, 13], [86, -9, 10], [60, -6, 12]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#2a2e3e"/>`).join("")}</g>
     <g class="rain">${[30, 42, 78, 90].map((x, i) => `<path class="drop d${i}" d="M${x} 4 l-2 6" stroke="${N.cyan}" stroke-width="1.4" stroke-linecap="round" opacity="0.7"/>`).join("")}</g>
     <g class="bolt"><path d="M66 2 L56 11 L64 11 L58 19" stroke="${Y}" stroke-width="6" opacity="0.3" fill="none" stroke-linejoin="round"/><path d="M66 2 L56 11 L64 11 L58 19" stroke="${Y}" stroke-width="2.2" fill="none" stroke-linejoin="round"/><path d="M66 2 L56 11 L64 11 L58 19" stroke="#fff" stroke-width="0.8" fill="none"/></g>
     ${core(60, 21, Y, 2)}</g>${sparks(Y)}`; })() };

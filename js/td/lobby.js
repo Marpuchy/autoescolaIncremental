@@ -917,6 +917,9 @@ function tdWorldMhHtml(w) {
   const k = Object.keys(TD_FORGE).find(id => TD_FORGE[id].world === w.id);
   if (!k) return "";
   const d = TD_DEFENDERS[k], o = td.owned[k], F = TD_FORGE[k];
+  // (16/12) no es mostra què dona fins que s'acaba: abans, només un misteri (ho demana el Marc)
+  if (!o && !td.forge.includes(k) && !(td.worlds[w.id]?.clears > 0)) return `<div class="td-world-mh secret" title="Acaba'l per a saber què dona"><span class="td-world-mh-art td-world-mh-q">?</span>
+    <span class="td-world-mh-txt"><b>🎓 ???</b><span>Onada ${TD_IDLE.waves}: una sorpresa</span></span></div>`;
   const stars = o ? tdStars(k) : 0, next = o ? tdNextStar(k) : null; // les Matrícules: 1 còpia per estrela (tdStarCopies)
   const what = o ? (!next ? "★ màxim: cada passada, saber" : next.have >= next.need ? `Ja pots pujar-la a ★${stars + 1} (al grimori)` : `+1 còpia cada passada · ${next.have}/${next.need} per a ★${stars + 1}`)
     : td.forge.includes(k) ? (F.from ? "📜 Recepta a l'altar → Fusió" : "💎 Pedra a l'altar → Fusió") : `Onada ${TD_IDLE.waves}: ${F.from ? "📜 recepta" : "💎 pedra"}`;

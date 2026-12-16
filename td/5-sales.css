@@ -548,6 +548,7 @@ body.tdb-away .tdb-slide, body.tdb-away .tdb-wind, body.tdb-away .tdb-grass { an
 .td-world-mh.own { border-color: #ff3b4e; box-shadow: 0 0 10px #ff3b4e33; }
 .td-world-mh-art svg { width: 44px; height: 44px; display: block; }
 .td-world-mh:not(.own) .td-world-mh-art { filter: grayscale(0.6) brightness(0.8); }
+.td-world-mh-q { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; border: 2px dashed currentColor; font: 800 24px/1 system-ui; opacity: 0.6; } /* (16/12) encara no se sap què dona */
 .td-world-mh-txt { display: flex; flex-direction: column; min-width: 0; font-size: 0.75rem; color: #c8b8c8; line-height: 1.25; }
 .td-world-mh-txt b { color: #ffd0d6; font-size: 0.78rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .td-world-mh-st { color: #ffc23f; letter-spacing: -1px; }
