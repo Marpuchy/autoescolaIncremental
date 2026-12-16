@@ -85,7 +85,7 @@ function tdNewsFor(spot) {
 function tdRenderLobby() {
   const student = tdStudentSvg(td.equipped, `x="0" y="0" width="100" height="105"`);
   // el cristall de la sala és el mateix que el de la finestra de millores: s'encén igual
-  const ups = Object.keys(TD_UPGRADES), frac = ups.reduce((a, id) => a + td.upgrades[id], 0) / ups.reduce((a, id) => a + TD_UPGRADES[id].max, 0);
+  const ups = Object.keys(TD_UPGRADES), frac = ups.reduce((a, id) => a + td.upgrades[id], 0) / ups.reduce((a, id) => a + tdUpMax(id), 0);
   const crystal = (tdBase(tdRoom) === "forestal" ? tdJadeSvg : tdCrystalSvg)(frac).replace("<svg ", `<svg x="-42" y="-64" width="84" height="114" `);
   const spots = [];
   const ART = TD_ROOMS[tdRoom].art();
@@ -994,12 +994,12 @@ function tdUpGain(id, lvl) {
 }
 function tdUpgradesHtml() {
   const ids = Object.keys(TD_UPGRADES);
-  const total = ids.reduce((s, id) => s + td.upgrades[id], 0), max = ids.reduce((s, id) => s + TD_UPGRADES[id].max, 0);
+  const total = ids.reduce((s, id) => s + td.upgrades[id], 0), max = ids.reduce((s, id) => s + tdUpMax(id), 0);
   const node = (id, i) => {
-    const u = TD_UPGRADES[id], lvl = td.upgrades[id], full = lvl >= u.max, cost = tdUpgradeCost(id);
+    const u = TD_UPGRADES[id], M = tdUpMax(id), lvl = td.upgrades[id], full = lvl >= M, cost = tdUpgradeCost(id);
     const jade = t => tdBase(tdRoom) === "forestal" ? t.replace(/Cristall/g, "Jade").replace(/cristall/g, "jade") : t; // al bosc, el cristall és el jade
     return `<div class="td-cnode td-cnode-${i}"><div class="td-cnode-head"><span class="td-up-icon">${tdBase(tdRoom) === "forestal" && u.icon === "💎" ? "🟢" : u.icon}</span><strong>${jade(u.name)}</strong></div>
-      <div class="td-cnode-bar"><div style="width:${100 * lvl / u.max}%"></div><span>${lvl} / ${u.max}</span></div>
+      <div class="td-cnode-bar"><div style="width:${100 * lvl / M}%"></div><span>${lvl} / ${M}</span></div>
       <div class="muted">${jade(u.desc)}${lvl ? ` · ara ${jade(u.per(lvl))}` : ""}</div>
       ${full ? "" : `<div class="td-cnode-next">Següent: ${jade(u.per(lvl + 1))} <span title="Quant puja respecte del que ja tens: cada nivell suma el mateix, però com més en tens, menys es nota">(${lvl ? `+${tdUpGain(id, lvl)} % més` : "el primer"})</span></div>`}
       <button data-up="${id}" ${full || td.saber < cost ? "disabled" : ""}>${full ? "Màxim" : `✨ ${fmtNum(cost)}`}</button></div>`;

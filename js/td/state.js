@@ -17,6 +17,7 @@ function tdNewState() {
     upgrades: { vida: 0, mana: 0, saber: 0 },          // millores del cristall de la sala on s'està (upRoom)
     upRoom: "informatic",                             // cada sala té el seu cristall: les millores no es compartixen
     upBank: {},                                       // millores dels cristalls de les altres sales
+    crysUnion: {},                                    // (16/12) sala base → true: el món 6 de la Metròpoli ha unit els cristalls dels planetes (+30 nivells)
     artifacts: {},                                    // id → nivell
     equipped: [],                                     // artefactes que porta l'estudiant
     worlds: {},                                       // id → { best: onada, clears: vegades, run: { snap, tens, speed }, scrolls: [onades amb pergamins ja donats] }
@@ -113,7 +114,8 @@ function tdLoad(fromRaw = null) { // fromRaw: una partida que no és la d'este d
     // cristalls: cada sala el seu. Les partides d'abans tenien unes millores per a tot: són de la sala on es jugava
     if (!TD_UP_ROOMS.includes(data.upRoom)) td.upRoom = td.artRoom;
     if (!td.upBank || typeof td.upBank !== "object") td.upBank = {};
-    const okUps = u => Object.fromEntries(Object.keys(TD_UPGRADES).map(id => [id, Math.max(0, Math.min(TD_UPGRADES[id].max, Math.floor(Number(u?.[id]) || 0)))]));
+    if (!td.crysUnion || typeof td.crysUnion !== "object") td.crysUnion = {};
+    const okUps = u => Object.fromEntries(Object.keys(TD_UPGRADES).map(id => [id, Math.max(0, Math.min(TD_UPGRADES[id].max + TD_UP_EXTRA, Math.floor(Number(u?.[id]) || 0)))]));
     td.upgrades = okUps(td.upgrades);
     for (const k of Object.keys(td.upBank)) { if (k === td.upRoom || !TD_UP_ROOMS.includes(k)) delete td.upBank[k]; else td.upBank[k] = okUps(td.upBank[k]); }
     for (const [m, n] of Object.entries(td.stelles)) if (!TD_POINTS[m] || !(n >= 0)) delete td.stelles[m];
@@ -536,7 +538,24 @@ function tdUseRoomUpgrades(room) {
   td.upgrades = td.upBank[room] || { vida: 0, mana: 0, saber: 0 };
   delete td.upBank[room];
   td.upRoom = room;
+  tdCrysMerge();
   tdSave();
+}
+// (16/12) Acabar el món 6 de la Metròpoli unix els cristalls de tots els planetes d'aquella sala (els d'ara i els que
+// vindran): cada millora queda al nivell més alt que tinga en qualsevol d'ells, i en pujar-ne una, puja a tots (el de la
+// sala on s'està sempre és el més alt). A més, cada millora pot pujar 30 nivells més (TD_UP_EXTRA), amb el preu més suau.
+const TD_UP_EXTRA = 30, TD_UP_SOFT = 1.08, TD_CRYS_SABER = 100000;
+const tdCrysOpen = (room = td.upRoom) => !!td.crysUnion?.[tdBase(room)];
+const tdUpMax = id => TD_UPGRADES[id].max + (tdCrysOpen() ? TD_UP_EXTRA : 0);
+function tdCrysMerge() {
+  if (!tdCrysOpen()) return;
+  const b = tdBase(td.upRoom);
+  for (const [r, u] of Object.entries(td.upBank)) if (tdBase(r) === b) for (const k of Object.keys(TD_UPGRADES)) td.upgrades[k] = Math.max(td.upgrades[k] || 0, u[k] || 0);
+}
+function tdCrysUnlock(room) { // (del món 6 de la Metròpoli, la primera vegada)
+  if (tdCrysOpen(room)) return false;
+  td.crysUnion[tdBase(room)] = true; td.saber += TD_CRYS_SABER; tdCrysMerge(); tdSave();
+  return true;
 }
 function tdUseRoomArtifacts(room) {
   if (td.artRoom === room) { tdSortRoomArtifacts(); return; }
@@ -646,10 +665,11 @@ function tdLevelUp(id) {
   tdSave();
   return true;
 }
-const tdUpgradeCost = id => Math.round(TD_UPGRADES[id].base * TD_UPGRADES[id].growth ** td.upgrades[id]);
+const tdUpgradeCost = id => { const u = TD_UPGRADES[id], l = td.upgrades[id]; // (passat el nivell 30, el preu puja més suau)
+  return Math.round(u.base * u.growth ** Math.min(l, u.max) * TD_UP_SOFT ** Math.max(0, l - u.max)); };
 function tdBuyUpgrade(id) {
   const u = TD_UPGRADES[id];
-  if (!u || td.upgrades[id] >= u.max || td.saber < tdUpgradeCost(id)) return false;
+  if (!u || td.upgrades[id] >= tdUpMax(id) || td.saber < tdUpgradeCost(id)) return false;
   td.saber -= tdUpgradeCost(id);
   td.upgrades[id]++;
   tdSave();
@@ -663,6 +683,7 @@ function tdRestart() {
   for (const o of Object.values(td.owned)) o.level = 1;
   td.upgrades = { vida: 0, mana: 0, saber: 0 };
   td.upBank = {}; // es perden les dels dos cristalls, com els mons
+  td.crysUnion = {}; // (i la unió dels cristalls, que venia d'acabar un món)
   td.worlds = {};
   tdSave();
 }

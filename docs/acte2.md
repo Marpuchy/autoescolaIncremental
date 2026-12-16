@@ -1211,3 +1211,16 @@ l'Abisme). Cada forma canvia un dels dos elements per un de ciutat. Esbossos bas
 - **Riu, forma** (16/12): cada tram és un rectangle de vora a vora del camí (`TD_RIVER` = { across 116, along 120 }, `tdbMnRiverRect`, girat com el camí; la previsualització també). L'ona que passa és la de l'antiga crescuda, gran, i creua el riu de vora a vora (`.mn-wavecross`).
 - **Riu i núvol** (16/12): el riu corre pel camí (horitzontal on el camí ho és), `TD_RIVER.along` 210 i radi 105; l'ona el recorre de punta a punta amb el front de tot l'ample. El núvol del Parallamps (dibuix i tempesta), en capes amb opacitat diferent.
 - **Ona del riu** (16/12): va contra les distraccions, cap a l'entrada del camí (`z.flowS`), i es dibuixa dreta i mirant cap on va (`z.flowX`), com la de la crescuda.
+- **Balanç de la Metròpoli per raresa** (16/12): DPS objectiu al bot (nivell 1, només dany): comuna 10, rara 20, èpica 28,
+  llegendària 38, mítica 75, Matrícula 95 (±15 %). Canvis de `dmg`: Transformador 9→6, Braç robòtic 12→16, Àbac 16→29,
+  Engranatge 18→32, Radar 22→16, Cérvol perdut 30→25, Satèl·lit 22→15, Falcó 36→25, Mapa de calor 46→64, Grua 26→40,
+  Heura 26→31, Rellotge de la torre 45→86, Sismògraf 34→21, Rat penat 30→15, Horta 150→250, Ailant 40→22, Ciutat
+  intel·ligent 50→32, Gratacel 40→52, Mecha 70→78, Gats 40→30, Selva urbana 30→42; ones del Riu ×1,9. Sense tocar (la
+  seua força no és el dany directe): Git de la ciutat, Bessó digital, Compactadora. Els mons publicats, igual.
+- **Dificultat de la Metròpoli** (16/12): `TD_ACT2_HP.metro` 1,6 → 1,2 i `TD_METRO_EASE` 0,7 (la vida de cada món ×0,7).
+  Bot (`td-progres`, món 1): Forestal Nv5★1 49, final 65; Informàtica, el bot no sap jugar l'equip de Matrícules (posa
+  comunes i no arriba mai a 170 de maná): cal provar-ho amb equips fixos.
+- **Cristall unit** (16/12): acabar el món 6 de la Metròpoli (406/506) la primera vegada dona 100.000 de saber
+  (`TD_CRYS_SABER`) i unix els cristalls de tots els planetes d'aquella sala (`td.crysUnion[base]`, camp nou): cada millora
+  queda al nivell més alt que tinga en qualsevol planeta (`tdCrysMerge` en canviar de sala) i pot pujar 30 nivells més
+  (`TD_UP_EXTRA`, `tdUpMax`), amb el preu més suau (×1,08 per nivell passat el 30, `TD_UP_SOFT`). Reiniciar ho perd.
