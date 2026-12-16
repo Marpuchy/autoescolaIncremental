@@ -185,9 +185,8 @@ Object.assign(TD_SPECIAL_FX, {
   pluja: (t, s, target, ab) => {
     const all = tdbInRange(t).filter(o => !o.def.pile); if (!all.length) return;
     const xs = all.map(o => tdbHead(o)), cx = xs.reduce((a, p) => a + p[0], 0) / xs.length, cy = Math.max(70, Math.min(...xs.map(p => p[1])) - 150), R = Math.max(110, (Math.max(...xs.map(p => p[0])) - Math.min(...xs.map(p => p[0]))) / 2 + 60);
-    const circle = `<g class="mt-circle"><ellipse cx="${cx.toFixed(0)}" cy="${cy.toFixed(0)}" rx="${R.toFixed(0)}" ry="${(R * 0.3).toFixed(0)}" fill="#9aff6a" opacity="0.12" stroke="#9aff6a" stroke-width="5"/>
-      <ellipse class="mt-runes" cx="${cx.toFixed(0)}" cy="${cy.toFixed(0)}" rx="${(R * 0.8).toFixed(0)}" ry="${(R * 0.24).toFixed(0)}" fill="none" stroke="#d8ff4a" stroke-width="2" stroke-dasharray="6 5"/>
-      <text x="${cx.toFixed(0)}" y="${(cy + 6).toFixed(0)}" text-anchor="middle" font-size="34" font-weight="800" fill="#d8ff4a">☢</text></g>`;
+    // (16/12) el cercle màgic és el del Narval blanc (tdbPsyCircle), però verd i amb el ☢ al mig
+    const circle = `<g class="tdb-psy green" transform="translate(${cx.toFixed(0)} ${cy.toFixed(0)})">${tdbPsyCircle(R / 70, { a: "#9aff6a", b: "#3fdc4a", c: "#eaffd8", d: "#d8ff4a", sym: "☢", runes: "☢⚠∀∃¬∧∨→" })}</g>`;
     const rain = Array.from({ length: Math.round(R / 6) }, (_, i) => { const x = cx - R * 0.8 + (i / Math.max(1, Math.round(R / 6) - 1)) * R * 1.6; return `<path class="mt-drop" style="animation-delay:-${(i * 0.13 % 0.6).toFixed(2)}s" d="M${x.toFixed(0)} ${(cy + 8).toFixed(0)} l-4 20" stroke="#9aff6a" stroke-width="4" stroke-linecap="round"/>`; }).join("");
     tdbMtFx(circle + `<g class="mt-rainbox" style="--fall:${(Math.max(...xs.map(p => p[1])) - cy).toFixed(0)}px">${rain}</g>`, 2000, "rain");
     // (fa mal a tot el que hi ha davall del cercle mentre plou: 3 ruixats, no sols a les que hi havia en llançar-la)

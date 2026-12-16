@@ -902,6 +902,16 @@ function tdbFogDefs() {
     <feDisplacementMap in="SourceGraphic" in2="n" scale="14" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation="1.6"/></filter>
     <radialGradient id="tdb-fogfill" cx="0.45" cy="0.3" r="0.8"><stop offset="0" stop-color="#ffffff"/><stop offset="0.6" stop-color="#e6ecf8"/><stop offset="1" stop-color="#b8c4dc"/></radialGradient>`;
 }
+// (16/12) el cercle màgic del Narval, a part: el Narval radioactiu de la Metròpoli el fa servir igual, però verd
+const TD_PSY_PAL = { a: "#c89aff", b: "#a86bff", c: "#efe0ff", d: "#e0b8ff", sym: "¬", runes: "¬∧∨→↔∀∃⊤⊥" };
+function tdbPsyCircle(k, P = TD_PSY_PAL) { const runes = P.runes;
+  const ring = (r, n, cls, size) => `<g class="${cls}"><circle r="${r}" fill="none" stroke="${P.a}" stroke-width="2.4"/><circle r="${r - 9}" fill="none" stroke="${P.b}" stroke-width="1.2"/>
+    ${Array.from({ length: n }, (_, i) => { const a = i / n * Math.PI * 2, rr = r - 4.5; return `<text x="${(Math.cos(a) * rr).toFixed(1)}" y="${(Math.sin(a) * rr + size * 0.35).toFixed(1)}" font-size="${size}" text-anchor="middle" fill="${P.c}" transform="rotate(${(a * 180 / Math.PI + 90).toFixed(0)} ${(Math.cos(a) * rr).toFixed(1)} ${(Math.sin(a) * rr).toFixed(1)})">${runes[i % runes.length]}</text>`; }).join("")}</g>`;
+  const hex = [0, 1].map(k => `<path d="${[0, 1, 2].map(i => { const a = (i / 3 + k / 6) * Math.PI * 2 - Math.PI / 2; return `${i ? "L" : "M"}${(Math.cos(a) * 34).toFixed(1)} ${(Math.sin(a) * 34).toFixed(1)}`; }).join(" ")} Z" fill="none" stroke="${P.d}" stroke-width="2"/>`).join("");
+  return `<g transform="scale(${k.toFixed(3)})"><g class="psc"><circle class="psglow" r="70" fill="${P.b}" opacity="0.18"/>${ring(68, 16, "psr1", 10)}${ring(46, 10, "psr2", 9)}<g class="pshex">${hex}</g>
+    <text class="psneg" text-anchor="middle" y="9" font-size="26" font-weight="900" fill="#ffffff">${P.sym}</text></g>
+    ${[0, 1].map(i => `<circle class="pswave" style="animation-delay:${0.6 + i * 0.16}s" r="70" fill="${P.a}" fill-opacity="0.25" stroke="${i ? P.d : P.b}" stroke-width="${4 - i}"/>`).join("")}</g>`;
+}
 // l'atac psíquic (especial del Narval blanc): damunt de la distracció s'obri un cercle màgic (anells de runes lògiques
 // que giren i un hexagrama) que ocupa just la zona de l'atac i esclata. Fa mal a totes les distraccions de dins (també a
 // les de la foscor: és psíquic) i les adorm un moment (els caps, la meitat)
@@ -913,12 +923,7 @@ function tdbPsychic(t, s, target) {
   // el cercle ocupa just la zona on fa efecte (s.radius, en unitats del mapa)
   const [sx, sy] = tdbS(ex, ey), rs = tdbS(ex + s.radius, ey)[0] - sx, k = rs / 70, runes = "¬∧∨→↔∀∃⊤⊥";
   const g = el("g", { class: "tdb-psy", transform: `translate(${sx.toFixed(1)} ${sy.toFixed(1)})` }, $("tdb-fx"));
-  const ring = (r, n, cls, size) => `<g class="${cls}"><circle r="${r}" fill="none" stroke="#c89aff" stroke-width="2.4"/><circle r="${r - 9}" fill="none" stroke="#a86bff" stroke-width="1.2"/>
-    ${Array.from({ length: n }, (_, i) => { const a = i / n * Math.PI * 2, rr = r - 4.5; return `<text x="${(Math.cos(a) * rr).toFixed(1)}" y="${(Math.sin(a) * rr + size * 0.35).toFixed(1)}" font-size="${size}" text-anchor="middle" fill="#efe0ff" transform="rotate(${(a * 180 / Math.PI + 90).toFixed(0)} ${(Math.cos(a) * rr).toFixed(1)} ${(Math.sin(a) * rr).toFixed(1)})">${runes[i % runes.length]}</text>`; }).join("")}</g>`;
-  const hex = [0, 1].map(k => `<path d="${[0, 1, 2].map(i => { const a = (i / 3 + k / 6) * Math.PI * 2 - Math.PI / 2; return `${i ? "L" : "M"}${(Math.cos(a) * 34).toFixed(1)} ${(Math.sin(a) * 34).toFixed(1)}`; }).join(" ")} Z" fill="none" stroke="#e0b8ff" stroke-width="2"/>`).join("");
-  g.innerHTML = `<g transform="scale(${k.toFixed(3)})"><g class="psc"><circle class="psglow" r="70" fill="#a86bff" opacity="0.18"/>${ring(68, 16, "psr1", 10)}${ring(46, 10, "psr2", 9)}<g class="pshex">${hex}</g>
-    <text class="psneg" text-anchor="middle" y="9" font-size="26" font-weight="900" fill="#ffffff">¬</text></g>
-    ${[0, 1].map(i => `<circle class="pswave" style="animation-delay:${0.6 + i * 0.16}s" r="70" fill="#c89aff" fill-opacity="0.25" stroke="${i ? "#e0b8ff" : "#a86bff"}" stroke-width="${4 - i}"/>`).join("")}</g>`;
+  g.innerHTML = tdbPsyCircle(k);
   setTimeout(() => g.remove(), 1900);
   const dmg = t.stats.dmg * s.mult * tdbAuraMult(t);
   for (const e of [...tdb.enemies]) {
@@ -1336,7 +1341,7 @@ function tdbRewind(t, s) {
   tdbBurst("rewind", sx, sy, 70, TD_GLOW.alg); tdbNumber(sx, sy - 80, "⟲ 12 s", TD_GLOW.alg, true);
   const when = tdb.time - s.secs;
   for (const e of tdb.enemies) {
-    if (e.hp <= 0 || !e.hist?.length) continue;
+    if (e.hp <= 0 || !e.hist?.length || tdbDistTo(e, x, y) > t.stats.range) continue; // (16/12) només les del seu abast
     const old = (e.hist.find(h => h[0] >= when) || e.hist[0])[1], back = Math.max(0, e.dist - old) * (e.def.boss ? s.bossK : 1);
     if (back < 4) continue;
     e.dist -= back; e.hist = e.hist.filter(h => h[1] <= e.dist);
@@ -1507,13 +1512,28 @@ function tdbCalor(t, s) {
   }
   tdbRestart(t.svg, "erupt");
 }
-// Bessó digital: tria la criatura de prop que més mal ha fet (no la de l'onada passada) i la fa en holograma
-function tdbBessoPick(t, rotate = false) { // rotate: canvi d'onada (la d'abans queda en espera)
-  const [tx, ty] = tdbTPos(t), prev = rotate ? t.clone?.slot : -1;
-  const c = Object.values(tdb.towers).filter(o => o !== t && TD_DEFENDERS[o.id].role !== "besso" && o.slot !== prev && Math.hypot(...tdbTPos(o).map((v, i) => v - [tx, ty][i])) <= t.stats.range * 1.3)
-    .sort((a, b) => (b.dealt || 0) - (a.dealt || 0))[0] || null;
-  t.clone = c; t.cloneShots = 0; tdbBessoHolo(t);
-  if (c && tdbSeen?.()) { const [sx, sy] = tdbS(tx, ty - 90); tdbNumber(sx, sy, `clona: ${TD_DEFENDERS[c.id].name}`, TD_GLOW.dad, true); }
+// (16/12) Bessó digital: imita del tot la criatura més forta del seu abast (dany per segon), sense esperar: es fa
+// ella en holograma (el seu dibuix, si vola, vola; els seus tirs, la seua habilitat i tot) amb el dany ×boost. Es torna a
+// triar a cada onada, en posar-lo i quan la que imita ja no hi és. Mentre imita, t.id és el de la imitada i t.realId,
+// «besso» (es guarda, es puja i es ven com a Bessó: tdbSnap, tdbUpCost, tdbApplyBuff)
+function tdbBessoPick(t) {
+  const real = t.realId || t.id, own = tdStats(real, t.up), [tx, ty] = tdb.world.slots[t.slot];
+  const c = Object.values(tdb.towers).filter(o => o !== t && !o.realId && TD_DEFENDERS[o.id].role !== "besso" && Math.hypot(...tdbTPos(o).map((v, i) => v - [tx, ty][i])) <= own.range * 1.3)
+    .sort((a, b) => b.stats.dmg * b.stats.rate - a.stats.dmg * a.stats.rate)[0] || null;
+  if (c === t.clone && (c ? t.realId : !t.realId)) return;
+  tdbBessoBecome(t, c);
+  if (c && tdbSeen?.()) { const [sx, sy] = tdbS(tx, ty - 90); tdbNumber(sx, sy, `imita: ${TD_DEFENDERS[c.id].name}`, TD_GLOW.dad, true); }
+}
+function tdbBessoBecome(t, c) {
+  const real = t.realId || t.id;
+  t.lines?.forEach(l => l.el?.remove()); if (t.lines) { tdb.lines = tdb.lines.filter(l => !t.lines.includes(l)); t.lines = null; }
+  t.bridge?.el?.remove(); t.bridge = null; tdbClearMarine(t); // (el que havia posat la d'abans, fora)
+  for (const k of ["fx", "fy", "alt", "w", "orbA", "patD", "patLo", "patHi", "throwAt", "charge", "grow", "parcOn", "zones", "zone"]) delete t[k];
+  t.clone = c; t.shots = 0; t.cd = 0.3;
+  if (c) { t.realId = real; t.id = c.id; } else { t.id = real; delete t.realId; }
+  tdbApplyBuff(t); tdbDrawTower(t);
+  if (c) { const D = TD_DEFENDERS[c.id]; if (D.role === "line") tdbPlaceLine(t); if (D.role === "bridge") tdbPlaceBridge(t); tdbPlaceMarine(t); }
+  tdbAuraMarks();
 }
 function tdbBessoHolo(t) { // l'holograma de la que clona (o el cub ratllat, si cap)
   const c = t.clone, h = t.svg?.querySelector(".holo"), cube = t.svg?.querySelector(".holo-cube");
@@ -1523,7 +1543,7 @@ function tdbBessoHolo(t) { // l'holograma de la que clona (o el cub ratllat, si 
 }
 function tdbBessoShot(t, e) {
   const c = t.clone && tdb.towers[t.clone.slot] === t.clone ? t.clone : null;
-  if (!c) { if (t.clone || !t.pickedOnce) { t.pickedOnce = true; tdbBessoPick(t); } tdbProjectile(t, e, t.stats.dmg, { part: "c" }); return; }
+  if (!c) { if (!t.pickedOnce) { t.pickedOnce = true; tdbBessoPick(t); } if (!t.realId) tdbProjectile(t, e, t.stats.dmg, { part: "c" }); return; }
   const D = TD_DEFENDERS[c.id], B = TD_DEFENDERS[t.id].besso;
   tdbProjectile(t, e, Math.max(c.stats.dmg, t.stats.dmg) * B.boost, { from: tdbThrowFrom(t, "c", ".holo"), html: TD_ART[c.id].proj || TD_ART[t.id].proj, cls: "holoshot" });
   const q = tdb.projs[tdb.projs.length - 1]; q.d = D; // (en pegar, fa el que faria ella)

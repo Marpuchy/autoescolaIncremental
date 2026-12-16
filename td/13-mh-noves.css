@@ -80,3 +80,5 @@
 .tdb-mtfx .mn-wavecross { animation: mn-wavecross 0.9s ease-in-out both; }
 @keyframes mn-wavecross { from { transform: translateY(calc(var(--w) * -0.5 * var(--s, 1))); opacity: 0; } 15%, 80% { opacity: 1; } to { transform: translateY(calc(var(--w) * 0.5 * var(--s, 1))); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .tdc-nauping *, .tdc-gatscarrer *, .tdc-gratacel *, .tdc-mecha *, .tdc-parallamps *, .tdc-riurenat * { animation: none !important; } }
+/* (16/12) el Bessó digital quan imita una altra criatura: és ella, però en holograma */
+.tdb-tower.besso-holo > svg { opacity: 0.88; filter: saturate(0.55) brightness(1.15) drop-shadow(0 0 6px #4af0ff); }

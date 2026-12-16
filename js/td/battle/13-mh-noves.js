@@ -19,9 +19,10 @@ Object.assign(TDB_MT_SHOT, {
     tdbDamage(e, t.stats.dmg, t); },
   // (16/12) Nau de ping: el ping puja de la nau cap al cel i el raig cau damunt de la distracció; com més lluny, més mal
   pingcel(t, [e], D) { const [tx, ty] = tdbMtTop(t), [x, y] = tdbHead(e), [ax, ay] = tdbTPos(t), [ex, ey] = tdbPos(e), far = Math.hypot(ex - ax, ey - ay), k = 1 + Math.min(D.far.max, far / D.far.per);
-    tdbMtFx(`${tdbMnLine([tx, ty], [tx, ty - 260], TD_GLOW.prg, 3)}<circle class="mn-ping" cx="${tx.toFixed(0)}" cy="${ty.toFixed(0)}" r="12" fill="none" stroke="${TD_GLOW.prg}" stroke-width="2"/>`, 300, "flash");
+    const sky = ($("tdb-svg")?.viewBox?.baseVal?.y ?? 0) - 20; // (16/12) fins dalt de tot de la pantalla, a pujar i a baixar
+    tdbMtFx(`${tdbMnLine([tx, ty], [tx, sky], TD_GLOW.prg, 3)}<circle class="mn-ping" cx="${tx.toFixed(0)}" cy="${ty.toFixed(0)}" r="12" fill="none" stroke="${TD_GLOW.prg}" stroke-width="2"/>`, 300, "flash");
     tdbLater(0.22 + far / 3000, () => { if (!tdb || tdb.over || e.hp <= 0) return; const [hx, hy] = tdbHead(e);
-      tdbMtFx(`${tdbMnLine([hx, hy - 420], [hx, hy], TD_GLOW.prg, 4 + (k - 1) * 3)}<circle class="mn-ping" cx="${hx.toFixed(0)}" cy="${hy.toFixed(0)}" r="${(14 + (k - 1) * 12).toFixed(0)}" fill="none" stroke="${TD_GLOW.prg}" stroke-width="2.4"/>`, 380, "flash");
+      tdbMtFx(`${tdbMnLine([hx, sky], [hx, hy], TD_GLOW.prg, 4 + (k - 1) * 3)}<circle class="mn-ping" cx="${hx.toFixed(0)}" cy="${hy.toFixed(0)}" r="${(14 + (k - 1) * 12).toFixed(0)}" fill="none" stroke="${TD_GLOW.prg}" stroke-width="2.4"/>`, 380, "flash");
       tdbDamage(e, t.stats.dmg * k, t); if (k > 1.6) tdbNumber(hx, hy - 30, `📡 ×${k.toFixed(1).replace(".", ",")}`, TD_GLOW.prg); }); },
   // Colònia de gats: un gat salta en arc des del carreró, esgarrapa i torna; el primer colp a cada una, emboscada (×2)
   gat(t, [e], D) { const from = tdbMtTop(t), to = tdbHead(e);

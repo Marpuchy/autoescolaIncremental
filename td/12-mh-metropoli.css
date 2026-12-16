@@ -99,3 +99,9 @@
 .tdb-redbeam.laser .rb-core { stroke: #ff6a74; stroke-width: 3; }
 .tdb-redbeam.laser .rb-hit { fill: #ff2a3a; }
 @media (prefers-reduced-motion: reduce) { .tdb-mtproj .mt-spin, .tdb-mtfx *, .tdb-zone .radz *, .tdb-rotonda * { animation: none !important; } }
+
+/* (16/12) el cercle màgic de la pluja radioactiva: el del Narval blanc, en verd */
+.tdb-psy.green .pshex { filter: drop-shadow(0 0 4px #3fdc4a); } .tdb-psy.green .psneg { filter: drop-shadow(0 0 6px #3fdc4a); }
+/* (16/12) el Narval radioactiu: en disparar, la màscara no puja (com la boca del Narval blanc); el filtre s'unfla un poc */
+.mtform.tdc-balenaremoli.fire .mouth { transform-box: view-box; transform-origin: 22px 70px; animation: mm-maskpuff 0.9s ease-out; }
+@keyframes mm-maskpuff { 30% { transform: scale(1.14); } }

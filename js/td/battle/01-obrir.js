@@ -137,7 +137,7 @@ function tdbBank() {
 // Com comença l'onada: per a repetir-la si es perd (i, després de cada múltiple de 10, per a poder-hi tornar)
 function tdbSnap() {
   const run = tdRun(tdb.world.id), snap = { wave: tdb.wave, mana: Math.floor(tdb.mana),
-    towers: Object.values(tdb.towers).map(t => [t.slot, t.id, t.up, t.spent]), ...(tdb.dbl ? { dbl: true } : {}), ...(tdb.up5 ? { up5: true } : {}), ...(tdb.nolim ? { nolim: true } : {}), ...((tdb.world.base || tdb.world).layouts ? { layout: tdb.world.layoutI || 0 } : {}),
+    towers: Object.values(tdb.towers).map(t => [t.slot, t.realId || t.id, t.up, t.spent]), ...(tdb.dbl ? { dbl: true } : {}), ...(tdb.up5 ? { up5: true } : {}), ...(tdb.nolim ? { nolim: true } : {}), ...((tdb.world.base || tdb.world).layouts ? { layout: tdb.world.layoutI || 0 } : {}),
     dmg: Object.fromEntries(Object.entries(tdb.dmg || {}).map(([k, v]) => [k, Math.round(v)])) };
   run.run = { ...(run.run || {}), snap, speed: tdb.speed };
   if (tdb.wave > 1 && (tdb.wave - 1) % 10 === 0) run.run.tens = snap;
@@ -164,6 +164,9 @@ function tdbRestore(snap) {
   tdb.lives = tdbMaxLives();
   tdbBuildView();
   for (const [slot, id, up, spent] of snap.towers) tdbPut(slot, id, up, spent);
+  // (16/12) l'heura i les arrels creixen una vegada per onada: en tornar (F5, onada perduda), la mida que tocaria per
+  // les onades ja fetes, no la del principi (la Selva urbana, l'Heura i l'Arrel trencaasfalt)
+  for (const t of Object.values(tdb.towers)) { const D = TD_DEFENDERS[t.id]; if (D.roots || D.ivy) t.grow = Math.min(D.roots ? D.roots.max : Math.ceil((D.ivy.max - D.ivy.len) / D.ivy.step), Math.max(0, tdb.wave)); }
   tdbPruneTeam();
   tdb.started = true;
   tdb.pause = 3;

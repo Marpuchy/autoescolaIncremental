@@ -10,7 +10,8 @@ function tdbDrawTower(t) {
   t.svg = t.el.querySelector(".tdc");
   if (t.faceR) t.svg?.classList.add("faceR"); // (el Narval blanc es queda mirant cap on va disparar l'última vegada)
   if (TD_DEFENDERS[t.id].role === "gear") tdbGearTurn(t, true);
-  if (TD_DEFENDERS[t.id].role === "besso") setTimeout(() => tdb?.towers[t.slot] === t && (t.clone ? tdbBessoHolo(t) : tdbBessoPick(t)), 0); // (en posar-lo o redibuixar-lo: què clona)
+  if (t.realId) t.el.classList.add("besso-holo"); // (16/12) el Bessó digital fet la que imita: en holograma
+  else if (TD_DEFENDERS[t.id].role === "besso") setTimeout(() => tdb?.towers[t.slot] === t && !t.realId && tdbBessoPick(t), 0); // (en posar-lo: què imita)
   if (TD_DEFENDERS[t.id].role === "accel") tdbAccelLap(t, ((t.shots || 0) % TD_DEFENDERS[t.id].special.every) / TD_DEFENDERS[t.id].special.every); // (les partícules, a la velocitat que anaven)
   if (TD_DEFENDERS[t.id].role === "torre") { tdbTowerHands(t, true); tdb.rewind = true; } // (el rellotge, amb les agulles on eren) // (l'engranatge, girat com estava)
   if (TD_DEFENDERS[t.id].role === "fog") tdbFogCharge(t); // (i l'ullal, carregat com estava)
@@ -68,7 +69,7 @@ function tdbRefreshStats() {
   for (const t of Object.values(tdb.towers)) tdbApplyBuff(t); // el dibuix no canvia: només dany, ritme, abast… (i la millora del Montecarlo, si en té)
 }
 const tdbUpMax = () => tdb.nolim ? TD_UP_INF : tdb.up5 ? 4 : 2; // ◆◆◆, ◆◆◆◆◆ amb els 5.000, sense límit amb els 15.000
-const tdbUpCost = t => t.up >= tdbUpMax() ? null : Math.round(TD_DEFENDERS[t.id].cost * tdUpCost(t.up));
+const tdbUpCost = t => t.up >= tdbUpMax() ? null : Math.round(TD_DEFENDERS[t.realId || t.id].cost * tdUpCost(t.up)); // (el Bessó, quan imita, es puja com a Bessó)
 const tdbDiamonds = up => up < 5 ? "◆".repeat(up + 1) : `◆${up + 1}`;
 function tdbBuyUp5() {
   if (tdb.up5 || !tdb.idle || tdb.mana < TD_UP5_COST) return;
@@ -92,7 +93,7 @@ function tdbUpgrade(t) {
 // (el mateix maná que vendre-les: si no, traure-les de l'equip seria una venda al 100 %); t'ho diu
 function tdbPruneTeam() {
   if (!tdb) return;
-  const deck = tdDeck(tdb.world.mode), out = Object.values(tdb.towers).filter(t => !deck.includes(t.id));
+  const deck = tdDeck(tdb.world.mode), out = Object.values(tdb.towers).filter(t => !deck.includes(t.realId || t.id));
   if (!out.length) return;
   let back = 0;
   for (const t of out) { back += Math.round(t.spent * TD_BATTLE.sellBack); tdbSell(t); }
@@ -211,7 +212,7 @@ function tdbDamage(e, amount, src = null, big = false, tick = 0) { // tick: sego
     * (e.def.boss && (tdb.world.base || tdb.world).metro ? 1 + tdArtBonus("bossMetro") : 1); // (15/12) les branquies de cables i la corona de cables // l'orbe abissal: més dany a caps i gegants
   if (e.wetT > tdb.time && (elem === "electric" || el2 === "electric")) amount *= 1 + (e.wet || 0); // (15/12) mullada pel Riu renaturalitzat: més mal elèctric
   if (src && typeof src === "object" && !tick && TD_DEFENDERS[src.id]) for (const b of Object.values(tdb.towers)) if (TD_DEFENDERS[b.id].bigdata) tdbData(b);
-  if (src && typeof src === "object" && TD_DEFENDERS[src.id]) (tdb.dmg ||= {})[src.id] = (tdb.dmg[src.id] || 0) + Math.max(0, Math.min(amount, e.hp)); // per a l'estadística (el que de veritat lleva)
+  if (src && typeof src === "object" && TD_DEFENDERS[src.id]) (tdb.dmg ||= {})[src.realId || src.id] = (tdb.dmg[src.realId || src.id] || 0) + Math.max(0, Math.min(amount, e.hp)); // per a l'estadística (el que de veritat lleva)
   if (src && typeof src === "object" && src.slot != null) src.dealt = (src.dealt || 0) + Math.max(0, Math.min(amount, e.hp)); // (per criatura: el Bessó digital clona la que més en fa)
   e.hp -= amount;
   if (!tick && amount > 0) tdbHitFlash(e);

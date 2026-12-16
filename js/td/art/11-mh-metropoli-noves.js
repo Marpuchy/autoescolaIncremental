@@ -53,17 +53,20 @@ M.gatscarrer = { name: "Colònia de gats de carrer", el: ["ombra", "fisic"], svg
 
 // Gratacel fractal (Matemàtiques): un gratacel de neó que es replica a si mateix: de cada terrat en naixen dos de més
 // menuts, i d'aquests dos més (tres generacions). Finestres enceses, i a cada punta una antena amb llum
-M.gratacel = { name: "Gratacel fractal", el: ["llum", "buit"], svg: (() => { const G = TD_GLOW.alg; let out = "", k = 0;
-  const tower = (x, y, w, h, d) => { const id = k++;
-    out += box(`M${x - w / 2} ${y} V${y - h} L${x} ${y - h - w * 0.35} L${x + w / 2} ${y - h} V${y} Z`, G, Math.max(1, 2.6 - d * 0.6), "#120e26");
+M.gratacel = { name: "Gratacel fractal", el: ["llum", "buit"], svg: (() => { const G = TD_GLOW.alg; let k = 0;
+  // (16/12) les còpies van darrere i més arrimades a la de davant, que és més gran: cada torre dibuixa primer les seues
+  // dues filles (que naixen darrere del seu terrat) i després ella
+  const tower = (x, y, w, h, d) => { const id = k++; let me = "", kids = "";
+    me += box(`M${x - w / 2} ${y} V${y - h} L${x} ${y - h - w * 0.35} L${x + w / 2} ${y - h} V${y} Z`, G, Math.max(1, 2.6 - d * 0.6), "#120e26");
     const rows = Math.max(2, Math.round(h / (6 - d))), cols = d ? 2 : 3;
-    for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) out += `<rect class="win w${(r + c + id) % 3}" x="${(x - w / 2 + w * (c + 0.5) / cols - w / cols * 0.25).toFixed(1)}" y="${(y - h + 2 + r * (h - 3) / rows).toFixed(1)}" width="${(w / cols * 0.5).toFixed(1)}" height="${((h - 3) / rows * 0.55).toFixed(1)}" fill="${(r + c) % 4 ? N.yellow : "#2a2450"}" opacity="0.9"/>`;
+    for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) me += `<rect class="win w${(r + c + id) % 3}" x="${(x - w / 2 + w * (c + 0.5) / cols - w / cols * 0.25).toFixed(1)}" y="${(y - h + 2 + r * (h - 3) / rows).toFixed(1)}" width="${(w / cols * 0.5).toFixed(1)}" height="${((h - 3) / rows * 0.55).toFixed(1)}" fill="${(r + c) % 4 ? N.yellow : "#2a2450"}" opacity="0.9"/>`;
     const top = y - h - w * 0.35;
-    if (d < 2) { const w2 = w * 0.55, h2 = h * 0.52; tower(x - w * 0.62, top + 4, w2, h2, d + 1); tower(x + w * 0.62, top + 4, w2, h2, d + 1);
-      out += tube(`M${x - w * 0.62} ${top + 4} L${x} ${top} L${x + w * 0.62} ${top + 4}`, G, 1, 'opacity="0.6"'); }
-    else out += `${tube(`M${x} ${top} V${top - 5}`, G, 0.8)}<circle class="tip t${id % 3}" cx="${x}" cy="${top - 6}" r="1.6" fill="${N.pink}"/>`; };
-  tower(60, 104, 26, 44, 0);
-  return `${runeBase(G)}<g class="b">${out}${core(60, 72, N.yellow, 2.4)}</g>${sparks(N.yellow)}`; })() };
+    if (d < 2) { const w2 = w * 0.55, h2 = h * 0.62, dx = w * 0.4, base = y - h * 0.55; // (darrere, arrimades, des de mitja altura)
+      kids = tower(x - dx, base, w2, h2, d + 1) + tower(x + dx, base, w2, h2, d + 1); }
+    else me += `${tube(`M${x} ${top} V${top - 5}`, G, 0.8)}<circle class="tip t${id % 3}" cx="${x}" cy="${top - 6}" r="1.6" fill="${N.pink}"/>`;
+    return kids + me; };
+  const out = tower(60, 106, 34, 54, 0);
+  return `${runeBase(G)}<g class="b">${out}${core(60, 74, N.yellow, 2.4)}</g>${sparks(N.yellow)}`; })() };
 
 // Mecha de neó (Màquina): un robot gegant de fàbrica. Al pit, l'anell de l'accelerador de partícules (hi corre una
 // partícula); un braç és el ganxo de la grua i l'altre, el puny coet; les cames són dues escales mecàniques amb els graons

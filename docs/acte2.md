@@ -1228,3 +1228,16 @@ l'Abisme). Cada forma canvia un dels dos elements per un de ciutat. Esbossos bas
   camí, 3 a la vora de l'abast). Es deixen les especialistes; s'ajusten les que destacaven o fallaven a les tres:
   Mapa de calor 64→35, Sismògraf 21→14, Horta 250→172, Mecha 78→50, Gratacel 52→46; Dron depurador 24→50, Escala
   mecànica 32→46, Rat penat 15→21, Rellotge de la torre 86→119, Nau de ping 30→37, Fractal de neó 22→29, Satèl·lit 15→22.
+- **Retocs del 16/12 (matí)**: l'Heura, l'Arrel i la Selva urbana, en tornar d'un F5 o d'una onada perduda, tenen la
+  mida de les onades fetes (`tdbRestore`). El raig de la Nau puja i baixa fins dalt de tot de la pantalla. El Rellotge
+  de la torre només rebobina les del seu abast. La pluja del Narval radioactiu fa servir el cercle màgic del Narval
+  blanc en verd (`tdbPsyCircle`, amb paleta). La màscara del Narval radioactiu, en disparar, ja no puja: el filtre
+  s'unfla un poc. Els generadors de les apagades (`.tdb-gens`) ja no tapen els buits (als mons 5 i 6 no es podia posar
+  res en alguns). El Gratacel: les còpies, darrere i arrimades; la de davant, més gran.
+- **Bessó digital** (16/12): imita del tot la criatura més forta del seu abast (dany × ritme), sense esperar ni
+  saltar-se la de l'onada passada: `tdbBessoBecome` li posa `t.id` = la imitada i `t.realId` = "besso" (dibuix en
+  holograma `.besso-holo`, vola si vola, els seus tirs, habilitats i rols de col·locació). Es guarda, es puja, es ven i
+  compta per a l'equip com a Bessó (`realId` a la foto de l'onada, `tdbUpCost`, `tdbPruneTeam`, `tdbApplyBuff` amb el
+  dany ×boost). Torna a triar a cada onada i quan la imitada ja no hi és.
+- **Dificultat de la Metròpoli (en curs)**: `TD_METRO_EASE` 0,5; vida dels mons ordenada (401 0,8 · 402 0,95 · 403 1,05
+  · 404 1,15 · 405 1,3 · 406 1,4); Tamagotchi 2700→1800 i Televisor 3300→2200 (15 vides).

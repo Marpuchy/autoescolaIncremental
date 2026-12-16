@@ -178,6 +178,7 @@ function tdbUpdate(dt) {
         t.burst--; t.burstT = 0.12;
       }
     }
+    if (t.realId && tdb.towers[t.clone?.slot] !== t.clone) tdbBessoPick(t); // (16/12) la que imitava el Bessó ja no hi és
     if (t.pending) {
       t.pending.wait -= dt;
       if (t.pending.wait <= 0) {
@@ -562,7 +563,7 @@ function tdbStartWave() {
     else tdbStorm(); // una tempesta d'arena (de papers, al TFG) tapa la pantalla i, quan s'esvaix, el camí ja és l'altre
   }
   tdb.wave++;
-  for (const t of Object.values(tdb.towers)) if (TD_DEFENDERS[t.id].role === "besso") tdbBessoPick(t, true); // (el Bessó digital canvia de criatura cada onada)
+  for (const t of Object.values(tdb.towers)) if (TD_DEFENDERS[t.realId || t.id].role === "besso") tdbBessoPick(t); // (el Bessó digital torna a triar cada onada)
   tdb.waveStartT = tdb.time; // (els apagons de la Metròpoli compten des d'ací)
   tdbParcWave(); // (el parc: la collita de l'horta, les arrels i l'heura creixen)
   tdb.started = true;
