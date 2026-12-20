@@ -4,7 +4,7 @@
 // torna on era. Mentre està fora: el bucle del combat va amb el rellotge d'aquella finestra (la pestanya pot estar
 // amagada), i $ i document.querySelector… també busquen dins d'ella. A més, el joc es pot instal·lar com a app
 // (manifest.webmanifest i sw.js): finestra pròpia, sense barra del navegador, amb icona a l'escriptori.
-let tdPipWin = null, tdPipDoc = null;
+let tdPipWin = null, tdPipDoc = null, tdPipClosing = false;
 const tdPipOk = () => "documentPictureInPicture" in window; // (també amb file://: Chrome la deixa obrir si la pàgina és segura)
 const tdbRaf = f => (tdPipWin || window).requestAnimationFrame(f); // (el bucle del combat: el rellotge de la finestra on es veu)
 const tdbWin = () => tdPipWin || window; // (la mida de la finestra on es veu el combat)
@@ -21,9 +21,13 @@ async function tdPipOpen() {
     if (n.tagName === "LINK") { const l = tdPipDoc.createElement("link"); l.rel = "stylesheet"; l.href = n.href; tdPipDoc.head.append(l); }
     else tdPipDoc.head.append(n.cloneNode(true));
   }
-  const sync = () => { tdPipDoc.body.className = document.body.className + " tdb-pip"; }; sync();
+  // (la finestra: les classes de la pàgina, però sempre com a sala d'estudi oberta, encara que la pàgina estiga a l'autoescola)
+  const sync = () => { tdPipDoc.body.className = document.body.className.replace(/\btdb-away\b/g, "") + " td-open tdb-pip"; }; sync();
   const mo = new MutationObserver(sync); mo.observe(document.body, { attributes: true, attributeFilter: ["class"] });
-  const shut = new MutationObserver(() => { if (B.hidden) w.close(); }); shut.observe(B, { attributes: true, attributeFilter: ["hidden"] }); // (s'ix del combat: es tanca)
+  // (20/12) mentre és fora, la pàgina es pot fer servir per a tot (la sala, l'autoescola, els tests): el combat no s'amaga
+  // perquè la pàgina canvie; només es tanca la finestra si el combat s'acaba (tdStopBattle) o si s'ix amb 🚪
+  const shut = new MutationObserver(() => { if (!B.hidden) return; if (tdb && !tdPipClosing) B.hidden = false; else w.close(); });
+  shut.observe(B, { attributes: true, attributeFilter: ["hidden"] });
   const ph = document.createComment("td-battle"); B.before(ph); tdPipDoc.body.append(B);
   // que les cerques del document també troben el combat a la finestra
   const D = document, orig = { id: D.getElementById, q: D.querySelector, qa: D.querySelectorAll };
@@ -37,9 +41,14 @@ async function tdPipOpen() {
   w.addEventListener("pagehide", () => {
     mo.disconnect(); shut.disconnect(); Object.assign(D, { getElementById: orig.id, querySelector: orig.q, querySelectorAll: orig.qa });
     ph.replaceWith(B); tdPipWin = tdPipDoc = null; tdPipBtn();
+    // el combat torna a la pàgina: es mira si s'estava a la sala; si no (l'autoescola, l'habitació…), continua amagat
+    if (tdPipClosing) tdPipClosing = false; // (🚪: tdCloseBattle ja l'amaga i obri la sala)
+    else if (tdb && !$("td-lobby").hidden) tdbShow(); // (a la pàgina s'estava a la sala: es torna a veure el combat)
+    else B.hidden = true; // (s'estava a l'autoescola o a l'habitació: el combat continua sol, com sempre)
     if (tdb) { tdbBuildView(); tdb.last = performance.now(); tdbRaf(tdbLoop); }
   });
   tdPipBtn();
+  if (typeof tdOpenLobby === "function") tdOpenLobby(tdRoom); // (a la pàgina, la sala: d'allí es pot anar a tot arreu)
   if (tdb) { tdbBuildView(); tdb.last = performance.now(); tdbRaf(tdbLoop); } // (el bucle passa al rellotge de la finestra)
 }
 function tdPipBtn() { const b = $("tdb-pip"); if (!b) return; b.hidden = false; b.textContent = tdPipWin ? "📌 Tornar" : "📌"; b.title = tdPipWin ? "Tornar el combat a la pàgina" : "Finestra flotant: el combat en una finestra a part, sempre davant"; }

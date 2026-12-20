@@ -249,8 +249,9 @@ function tdOpenBattle(worldId = 1, background = false) {
 }
 // Mostra la pantalla del combat (el combat ja pot estar en marxa)
 function tdbShow() {
-  if (typeof roomOpen === "function" && roomOpen()) closeRoom();
-  $("td-lobby").hidden = true;
+  const pip = typeof tdPipWin !== "undefined" && tdPipWin; // (a la finestra flotant: la pàgina es queda com està)
+  if (!pip && typeof roomOpen === "function" && roomOpen()) closeRoom();
+  if (!pip) $("td-lobby").hidden = true; else pip.focus?.();
   $("td-battle").hidden = false;
   document.body.classList.add("td-open");
   tdbBuildView();
@@ -264,6 +265,7 @@ function tdbShow() {
 }
 // Eixir del combat: als mons de 100 onades continua en segon pla (el portal de la sala el deixa veure)
 function tdCloseBattle(toLobby = true) {
+  if (typeof tdPipWin !== "undefined" && tdPipWin) { tdPipClosing = true; tdPipWin.close(); } // (🚪 a la finestra flotant: es tanca)
   if (tdb && !tdb.idle) { if (!tdb.over || (tdb.shattering && !tdb.ended)) { tdb.ended = true; tdbFinish(false, true); } tdb = null; }
   else if (tdb) { tdbBank(); tdbCloseBottom(); tdSave(); }
   $("td-battle").hidden = true;
