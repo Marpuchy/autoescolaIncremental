@@ -6,7 +6,7 @@
 // Coordenades del mapa: 1600 × 900. En pantalles verticals el mapa es gira (tdbS) però els dibuixos es queden drets.
 const SVGNS = "http://www.w3.org/2000/svg";
 let tdb = null; // combat en marxa
-const tdBattleOpen = () => !!tdb && !$("td-battle").hidden;
+const tdBattleOpen = () => !!tdb && !$("td-battle").hidden && !(typeof tdPipWin !== "undefined" && tdPipWin); // (a la finestra flotant no compta: la pàgina és lliure, i l'autoescola hi corre)
 
 // ---------------------------------------------------------------- camí
 function tdbPath(points) {
