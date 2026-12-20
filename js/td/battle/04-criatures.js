@@ -53,7 +53,7 @@ function tdbPlace(slot, id) {
   if (tdbSandShut(slot)) return false; // (món 4: els buits d'arena, només amb la marea baixa)
   tdb.mana -= cost;
   const t = { uid: ++tdb.uid, slot, id, up: 0, cd: 0.3, shots: 0, stacks: 0, sleepT: 0, side: 0, spent: cost, burst: 0 };
-  t.stats = tdStats(id, 0);
+  t.stats = tdStats(id, 0, tdbPl());
   tdb.towers[slot] = t;
   tdbDrawTower(t);
   if (!tdb.demo) tdbSummonFromStudent(t); // a la demostració del grimori ja hi són des del principi

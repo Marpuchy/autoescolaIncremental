@@ -169,7 +169,7 @@ function tdDemoBoot() {
   const ids = [TD_DEMO_ID, ...(scene.allies || [])];
   td = tdNewState();
   td.owned = Object.fromEntries(ids.map(id => [id, { copies: 1, level: 1, stars: 1 }]));
-  td.team = ids.slice();
+  td.team = ids.slice(); td.uniqTeam = { [tdRoom]: ids.filter(tdUniq) }; // (les Úniques van a part)
   if (mtMH && typeof tdA2Carry === "undefined") window.tdA2Carry = () => TD_DEMO_ID; // (la que t'has endut de l'Abisme: va al deck de la Metròpoli; la demostració no carrega act2.js)
   // el món de la demostració: el cristall i l'estudiant queden fora de la vista
   // (14/12) el fons del planeta de la criatura (l'Abisme, la Metròpoli), no sempre el de la Terra

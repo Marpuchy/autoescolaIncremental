@@ -798,7 +798,7 @@ function tdbRenderDeck() {
 function tdbPickInfo() {
   const id = tdb.pickId;
   if (!id) return "";
-  const d = TD_DEFENDERS[id], s = tdStats(id), full = tdbFull(id), can = tdb.mana >= d.cost && !full;
+  const d = TD_DEFENDERS[id], s = tdStats(id, 0, tdbPl()), full = tdbFull(id), can = tdb.mana >= d.cost && !full;
   return `<div class="tdb-pick-info"><div class="tdb-panel-info"><strong>${d.name}</strong> ${tdElemTag(d.el, d.el2)} <span class="td-stars">${"★".repeat(s.stars)}</span> · Nv. ${s.level}
       <div class="muted">⚔️ ${tdDmgText(id, s.dmg)} · ⏱ ${s.rate.toFixed(1)}/s · 🎯 ${Math.round(s.range)} · ${fmtNum(s.dmg * s.rate * (d.randDmg ? (d.randDmg[0] + d.randDmg[1]) / 2 : 1))} de dany/s</div><div class="tdb-panel-desc">${d.desc}</div></div>
     <button data-place="${id}" ${can ? "" : "disabled"}>${full ? `Màxim al mapa (${tdbLimit(id)})` : can ? `✨ Invocar · 🔮 ${d.cost}` : `🔮 Et falten ${Math.ceil(d.cost - tdb.mana)}`}</button></div>`;
@@ -822,12 +822,12 @@ function tdbSelectCard(id) {
 }
 function tdbPreview(id) {
   if (tdb.pickSlot == null || !id) return tdbShowRange(null);
-  tdbShowRange({ slot: tdb.pickSlot, stats: tdStats(id) }, true);
+  tdbShowRange({ slot: tdb.pickSlot, stats: tdStats(id, 0, tdbPl()) }, true);
   // (07/12) les que posen estructures fixes (TD_STRUCTS, 05-atacs.js): on aniran, abans d'invocar-les
-  const D = TD_DEFENDERS[id], st = tdStats(id), prev = el("g", { class: "tdb-struct-preview" }, $("tdb-range"));
+  const D = TD_DEFENDERS[id], st = tdStats(id, 0, tdbPl()), prev = el("g", { class: "tdb-struct-preview" }, $("tdb-range"));
   prev.innerHTML = Object.values(TD_STRUCTS).filter(S => S.match(D)).map(S => S.html(tdb.pickSlot, st, D)).join("");
   if (TD_DEFENDERS[id].role === "tidal") { // la Turbina: d'on naixerà l'ona de vent i fins on correrà
-    const fake = { id, slot: tdb.pickSlot, stats: tdStats(id) }; tdbWindPreview(fake);
+    const fake = { id, slot: tdb.pickSlot, stats: tdStats(id, 0, tdbPl()) }; tdbWindPreview(fake);
     if (fake.windEl) { if (TD_DEFENDERS[id].geo) fake.windEl.insertAdjacentHTML("beforeend", tdbGeoCablesHtml(fake, true)); $("tdb-range").appendChild(fake.windEl); }
   }
   const [x, y] = tdbS(...tdb.world.slots[tdb.pickSlot]);

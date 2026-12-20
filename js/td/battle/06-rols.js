@@ -267,8 +267,8 @@ function tdbZones(dt) {
 // Montecarlo: millores a l'atzar (t.buff = { kind, left }); les estadístiques es tornen a calcular amb la millora
 const TD_BUFFS = { dany: ["⚔️", "#ff8a6a"], ritme: ["⏩", "#5ad8ff"], abast: ["🎯", "#7fff9a"], especial: ["✨", "#ffc23f"] };
 function tdbApplyBuff(t) {
-  const s = tdStats(t.id, t.up), b = t.buff?.kind;
-  if (t.realId) { const own = tdStats(t.realId, t.up); s.dmg = Math.max(t.clone?.stats?.dmg || s.dmg, own.dmg) * TD_DEFENDERS[t.realId].besso.boost; } // (el Bessó que imita: el dany de la més forta, ×boost)
+  const s = tdStats(t.id, t.up, tdbPl()), b = t.buff?.kind;
+  if (t.realId) { const own = tdStats(t.realId, t.up, tdbPl()); s.dmg = Math.max(t.clone?.stats?.dmg || s.dmg, own.dmg) * TD_DEFENDERS[t.realId].besso.boost; } // (el Bessó que imita: el dany de la més forta, ×boost)
   if (b === "dany") s.dmg *= 1.6;
   if (b === "ritme") s.rate *= 1.5;
   if (b === "abast") s.range *= 1.3;

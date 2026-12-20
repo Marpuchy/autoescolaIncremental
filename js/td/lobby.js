@@ -782,7 +782,7 @@ function tdCreaturePages(id) {
        ${d.special?.type === "align" ? `<tr><th>Paràlisi</th><td>${String(+(d.special.dur * st.ability).toFixed(1)).replace(".", ",")} s <span class="muted">(puja amb l'habilitat)</span></td></tr>` : ""}
        <tr><th>Habilitat</th><td>×${st.ability.toFixed(2).replace(".", ",")} <span class="tdbook-steps">${steps.map(([t, on]) => `<span class="${on ? "on" : ""}">${t}</span>`).join("")}</span></td></tr></table>
      <div class="tdbook-btns tdbook-fix">${lvlBtn}
-       <button class="secondary" data-team="${id}" title="${td.team.includes(id) ? "Traure de l'equip" : "Posar a l'equip"}">${td.team.includes(id) ? "➖" : "➕"}<span class="lbl"> Equip</span></button>
+       <button class="secondary" data-team="${id}" title="${tdInTeam(id) ? "Traure de l'equip" : "Posar a l'equip"}">${tdInTeam(id) ? "➖" : "➕"}<span class="lbl"> Equip</span></button>
        <button class="secondary tdbook-fav${td.favs.includes(id) ? " on" : ""}" data-fav="${id}" aria-pressed="${td.favs.includes(id)}" title="Preferida: ix primer a la llista de l'equip">${td.favs.includes(id) ? "★" : "☆"}<span class="lbl"> Preferida</span></button></div>`]; // (08/12: els botons de millorar, fixos baix de la pàgina: .tdbook-fix, sempre a la vista)
 }
 // Pàgines només de lectura (les criatures fusionades i el grimori de la nau): dibuix, combat de demostració, què fa i
@@ -844,7 +844,7 @@ function tdTeamPages() {
       <div class="tdbook-filters">${filters.map(([f, l]) => `<button class="tdbook-filter${tdTeamFilter === f ? " on" : ""}" data-filter="${f}">${l}</button>`).join("")}</div>
       <div class="tdbook-filters tdbook-sorts"><span class="muted">Ordenar:</span>${Object.entries(TD_TEAM_SORTS).map(([k, [l]]) => `<button class="tdbook-filter${tdTeamSort === k ? " on" : ""}" data-tsort="${k}" aria-pressed="${tdTeamSort === k}">${l}</button>`).join("")}</div>
       ${owned.length ? "" : `<p class="tdbook-text muted">${tdTeamFilter === "fav" ? "Encara no tens preferides: marca-les amb ☆ a les pàgines del grimori." : "No en tens cap d'aquest camp."}</p>`}
-      <div class="tdbook-owned">${owned.map(id => `<button class="tdbook-mini rar-${TD_DEFENDERS[id].rar}${td.team.includes(id) ? " inteam" : ""}${td.favs.includes(id) ? " fav" : ""}" data-team="${id}" title="${TD_DEFENDERS[id].name} · ${TD_ELEMENTS[TD_DEFENDERS[id].el].name} · ${TD_DEFENDERS[id].cost} de maná">${tdElemDot(id)}${tdCreatureSvg(id)}<span class="tdbook-cost">🔮 ${TD_DEFENDERS[id].cost}</span></button>`).join("")}</div>`];
+      <div class="tdbook-owned">${owned.map(id => `<button class="tdbook-mini rar-${TD_DEFENDERS[id].rar}${tdInTeam(id) ? " inteam" : ""}${td.favs.includes(id) ? " fav" : ""}" data-team="${id}" title="${TD_DEFENDERS[id].name} · ${TD_ELEMENTS[TD_DEFENDERS[id].el].name} · ${TD_DEFENDERS[id].cost} de maná">${tdElemDot(id)}${tdCreatureSvg(id)}<span class="tdbook-cost">🔮 ${TD_DEFENDERS[id].cost}</span></button>`).join("")}</div>`];
 }
 // Passar pàgina com en un llibre de veritat: la fulla gira sobre el llom (davant, la pàgina vella; darrere, la nova)
 // i el que hi ha davall no canvia fins que la fulla cau. En mòbil (una pàgina damunt de l'altra), es fon.
@@ -880,14 +880,14 @@ function tdTurnPage(dir, to = null) {
 }
 function tdToggleTeam(id) {
   if (!td.owned[id]) return;
-  const mine = tdTeam(tdModeOf(id));
-  if (td.team.includes(id)) {
+  const mine = tdTeam(tdModeOf(id)), uq = tdUniq(id) ? (td.uniqTeam[tdRoom] ||= []) : null; // (les Úniques: l'equip d'esta sala)
+  if (tdInTeam(id)) {
     if (mine.length <= 1) { toast("Cal almenys una criatura a l'equip", "bad"); return; }
-    td.team = td.team.filter(t => t !== id);
+    if (uq) td.uniqTeam[tdRoom] = uq.filter(t => t !== id); else td.team = td.team.filter(t => t !== id);
     if (tdb?.world.mode === tdModeOf(id)) tdbPruneTeam(); // si el món va sol, ix del camp ara
   } else {
     if (mine.length >= tdTeamMax(tdModeOf(id))) { toast(`L'equip ja té ${tdTeamMax(tdModeOf(id))} criatures: trau-ne una abans`, "bad"); return; }
-    td.team.push(id);
+    if (uq) uq.push(id); else td.team.push(id);
   }
   tdSave();
   tdRenderPanel();

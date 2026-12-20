@@ -102,6 +102,8 @@ function tdbPortalSnap() {
 const tdbPortalSeen = () => typeof tdLobbyOpen === "function" && tdLobbyOpen() && $("td-dialog").hidden && !document.getElementById("td-forge-show") && !!document.querySelector("#td-lobby-scene.portal-live"); // amb una finestra damunt, el portal no es veu
 const tdbFxOn = () => tdbSeen(); // efectes (espurnes, raigs, ànimes, trossos): només amb el combat davant
 const tdbViewing = () => typeof tdViewingOf !== "undefined" && !!tdViewingOf; // mirant la partida de l'altra persona: el combat espera
+// (20/12) el planeta del combat (les Úniques fan el mal del planeta del món, encara que la pàgina siga en una altra sala)
+const tdbPl = () => tdPlanetOf((tdb?.world.base || tdb?.world)?.mode);
 const tdIdleWorld = w => !w.demo && TD_WORLDS.includes(w) && w.id !== 999;
 const tdRun = id => td.worlds[id] || (td.worlds[id] = { best: 0, clears: 0 });
 function tdWorldExtended(world) {
@@ -176,7 +178,7 @@ function tdbRestore(snap) {
 function tdbPut(slot, id, up = 0, spent = 0) { // una criatura, sense pagar-la ni animació (en tornar a una onada)
   if (!TD_DEFENDERS[id] || !tdb.world.slots[slot] || tdb.towers[slot]) return;
   const t = { uid: ++tdb.uid, slot, id, up: Math.max(0, Math.min(tdbUpMax(), up | 0)), cd: 0.3, shots: 0, stacks: 0, sleepT: 0, side: 0, spent: spent || TD_DEFENDERS[id].cost, burst: 0 };
-  t.stats = tdStats(id, t.up);
+  t.stats = tdStats(id, t.up, tdbPl());
   tdb.towers[slot] = t;
   tdbDrawTower(t);
   if (TD_DEFENDERS[id].role === "line") tdbPlaceLine(t);

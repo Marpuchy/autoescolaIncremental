@@ -11,6 +11,7 @@ function tdNewState() {
     boost: {},                                        // camps potenciats (un 8+ a un examen final): millors probabilitats
     owned: { sumador: { copies: 1, level: 1 }, puntcoma: { copies: 1, level: 1 } }, // les dues primeres criatures
     team: ["sumador", "puntcoma"],
+    uniqTeam: {},                                     // (20/12) les criatures Úniques de l'equip de cada sala (tdTeam)
     favs: [],                                         // criatures preferides (grimori)
     mail: [],                                         // missatges del correu ja recollits (id de TD_MAIL)
     saber: 0,
@@ -110,7 +111,10 @@ function tdLoad(fromRaw = null) { // fromRaw: una partida que no és la d'este d
       for (const [id, l] of Object.entries(td.artBank[k].artifacts)) dst.artifacts[id] = Math.max(dst.artifacts[id] || 0, l);
       delete td.artBank[k];
     }
-    td.team = td.team.filter(id => td.owned[id]).filter((id, i, a) => a.slice(0, i).filter(o => tdModeOf(o) === tdModeOf(id)).length < tdTeamMax(tdModeOf(id)));
+    // (20/12) les Úniques: el seu equip per sala (només sales que existixen i criatures que tens; cap a td.team)
+    const uq = td.uniqTeam && typeof td.uniqTeam === "object" ? td.uniqTeam : {}; td.uniqTeam = {};
+    for (const m of ["informatic", "forestal", ...Object.keys(TD_MODE_BASE)]) if (Array.isArray(uq[m])) td.uniqTeam[m] = [...new Set(uq[m].filter(id => tdUniq(id) && td.owned[id]))];
+    td.team = td.team.filter(id => td.owned[id] && !tdUniq(id)).filter((id, i, a) => a.slice(0, i).filter(o => tdModeOf(o) === tdModeOf(id)).length < tdTeamMax(tdModeOf(id)));
     // cristalls: cada sala el seu. Les partides d'abans tenien unes millores per a tot: són de la sala on es jugava
     if (!TD_UP_ROOMS.includes(data.upRoom)) td.upRoom = td.artRoom;
     if (!td.upBank || typeof td.upBank !== "object") td.upBank = {};
@@ -237,7 +241,9 @@ const tdDeck = mode => { if (typeof TD_SB_DECK !== "undefined") return TD_SB_DEC
 const TD_TEAM_SIZE = 6;
 const tdTeamMax = mode => TD_TEAM_SIZE + (tdClearedIn(tdBase(mode), 6) ? 1 : 0) // (el buit de més es queda entre mons: a l'Abisme també)
   + (tdClearedIn(TD_A2_PLANETS.metropoli.rooms[tdBase(mode)], 6) ? 1 : 0); // (20/12) i un altre en acabar el món 6 de la Metròpoli: a tots els planetes
-const tdTeam = mode => td.team.filter(id => tdModeOf(id) === mode);
+// (les Úniques van a part: td.uniqTeam[sala], perquè cada sala té el seu equip i elles són de totes)
+const tdTeam = mode => [...td.team.filter(id => !tdUniq(id) && tdModeOf(id) === mode), ...(td.uniqTeam?.[mode] || []).filter(id => td.owned[id])];
+const tdInTeam = id => tdUniq(id) ? tdTeam(tdRoom).includes(id) : td.team.includes(id);
 // Primera vegada en una sala: les dues criatures comunes de la carrera i 5 pergamins de cada camp
 function tdStartRoom(mode) {
   const fields = tdFieldsOf(mode);
@@ -343,7 +349,7 @@ function tdMhPhaseDef(id, p) {
   }
   return { ...o, ...(ab.phase4 || {}), phase: p, desc, name: ab.name || o.name, el2: ab.el2 || o.el2, abyss: true };
 }
-function tdStats(id, up = 0) {
+function tdStats(id, up = 0, pl = null) { // pl: el planeta del combat (si no, el de la sala on estàs)
   const loan = !td.owned[id] ? tdLoanOf(id) : null; // la prestada va amb el nivell i les estrelles de l'amo
   const d = TD_DEFENDERS[id], o = td.owned[id] || loan || { level: 1 };
   const stars = loan ? loan.stars : Math.max(1, tdStars(id));
@@ -352,7 +358,7 @@ function tdStats(id, up = 0) {
   // la Matrícula ferida de l'acte 2: a l'Abisme fa menys mal segons com està de restaurada (i no té especial: tdbSpecial)
   const wound = tdWoundOf(id); // (la Matrícula de la Terra a l'Abisme: segons la fase)
   return {
-    dmg: d.dmg * dmgMult * (wound != null ? tdMhPhaseMult(wound) : 1) * (d.uniq ? TD_UNIQ_PLANET[tdHerePlanet()] || 1 : 1), // (les Úniques, segons el planeta)
+    dmg: d.dmg * dmgMult * (wound != null ? tdMhPhaseMult(wound) : 1) * (d.uniq ? TD_UNIQ_PLANET[pl || tdHerePlanet()] || 1 : 1), // (les Úniques, segons el planeta)
     rate: d.rate * (1 + 0.05 * (stars - 1)) * (1 + tdArtBonus("rate")),
     range: d.range * (1 + tdArtBonus("range")),
     ability: tdAbility(stars, o.level), // ★3, ★5 i els nivells 10 i 20 milloren l'habilitat (durades, zones, objectius)
@@ -519,7 +525,12 @@ function tdGiftCreature(id) {
   if (!TD_DEFENDERS[id]) return;
   const o = td.owned[id] ||= { copies: 0, level: 1 };
   o.copies = tdMaxCopies(id); o.stars = TD_STAR_COPIES.length;
-  if (!td.team.includes(id) && tdTeam(tdModeOf(id)).length < tdTeamMax(tdModeOf(id))) td.team.push(id);
+  // a l'equip de cada sala de la teua carrera (la Terra, l'Abisme i la Metròpoli) on hi haja lloc
+  const base = typeof tdRoom !== "undefined" && tdRoom ? tdBase(tdRoom) : TD_SUBJECTS[TD_DEFENDERS[id].subj].mode;
+  for (const m of [base, ...Object.keys(TD_MODE_BASE).filter(k => TD_MODE_BASE[k] === base)]) {
+    const L = td.uniqTeam[m] ||= [];
+    if (!L.includes(id) && tdTeam(m).length < tdTeamMax(m)) L.push(id);
+  }
 }
 
 // ---------------------------------------------------------------- estudi registrat → pergamins

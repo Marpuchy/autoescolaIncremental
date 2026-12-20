@@ -390,8 +390,8 @@ la forma imbuïda (`TD_MH_METRO_DATA`, `js/td/battle/12-mh-metro.js`). Detall a 
   No ixen a l'altar (`tdPool` i el cartell de l'altar les excloen), no es fusionen, no es presten (`tdShareMine`,
   `tdCleanLoan`) i no van al grimori de la nau. Arriben a ★5 (`tdGiftCreature`) i pugen de nivell amb saber.
 - Serveixen a **totes les sales i planetes**: `tdModeOf` d'una Única és la sala on estàs (`tdRoom`), així entren a
-  l'equip (ocupen un buit normal, el mateix a totes les sales), al grimori (pestanya «🎁 Úniques», `tdBookList(…, "uniq")`)
-  i al combat. El dany s'ajusta al planeta: `TD_UNIQ_PLANET` (Terra ×1, Abisme ×1,4, Metròpoli ×1,5; amb el bot, com
+  l'equip (ocupen un buit normal de cada sala: `td.uniqTeam[sala]`, a part de `td.team`; `tdTeam` les afegix i `tdInTeam` diu si hi són a la sala on estàs; en rebre-les entren a totes les sales de la carrera on hi haja lloc), al grimori (pestanya «🎁 Úniques», `tdBookList(…, "uniq")`)
+  i al combat. El dany s'ajusta al planeta del combat (`tdStats(id, up, tdbPl())`; fora del combat, el de la sala): `TD_UNIQ_PLANET` (Terra ×1, Abisme ×1,4, Metròpoli ×1,5; amb el bot, com
   les mítiques de cada planeta).
 - **Granoteta reina** (`granreina`, aigua + llum; regal d'aniversari d'Alba): llança el ceptre (`.al`), aura +25 %
   (340), especial «Decret reial» (`decret`, cada 12): totes les criatures, millora de dany uns segons.

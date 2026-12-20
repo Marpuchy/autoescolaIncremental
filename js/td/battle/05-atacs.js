@@ -1518,7 +1518,7 @@ function tdbCalor(t, s) {
 // triar a cada onada, en posar-lo i quan la que imita ja no hi és. Mentre imita, t.id és el de la imitada i t.realId,
 // «besso» (es guarda, es puja i es ven com a Bessó: tdbSnap, tdbUpCost, tdbApplyBuff)
 function tdbBessoPick(t) {
-  const real = t.realId || t.id, own = tdStats(real, t.up), [tx, ty] = tdb.world.slots[t.slot];
+  const real = t.realId || t.id, own = tdStats(real, t.up, tdbPl()), [tx, ty] = tdb.world.slots[t.slot];
   const c = Object.values(tdb.towers).filter(o => o !== t && !o.realId && TD_DEFENDERS[o.id].role !== "besso" && Math.hypot(...tdbTPos(o).map((v, i) => v - [tx, ty][i])) <= own.range * 1.3)
     .sort((a, b) => b.stats.dmg * b.stats.rate - a.stats.dmg * a.stats.rate)[0] || null;
   if (c === t.clone && (c ? t.realId : !t.realId)) return;
