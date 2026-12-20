@@ -1573,7 +1573,7 @@ TD_WORLDS.push({ ...TD_WORLDS.find(w => w.id === 201), id: 301, mode: "abf", nam
 // (currents, com les corrents de l'Abisme) porten les distraccions més ràpid; es dibuixen com cintes amb rodets.
 // Els enemics són els mateixos a les dues sales (a la Metròpoli no canvien de pell)
 TD_WORLDS.push(
-  { id: 401, mode: "mti", name: "La Cinta de l'Obsolescència", layout: "Cinta", hp: 0.8, mana: 0, metro: true,
+  { id: 401, mode: "mti", name: "La Cinta de l'Obsolescència", layout: "Cinta", hp: 0.3, mana: 0, metro: true,
     // entra per baix a l'esquerra, puja, travessa per dalt, baixa, torna a la dreta i puja fins al cristall
     path: [[-60, 760], [480, 760], [480, 220], [1000, 220], [1000, 620], [1380, 620], [1380, 200]],
     currents: [[80, 470, 1.7], [1130, 1540, 1.7], [2040, 2350, 1.7]],
@@ -1597,7 +1597,7 @@ TD_WORLDS.push(
 TD_WORLDS.push({ ...TD_WORLDS.find(w => w.id === 401), id: 501, mode: "mtf", name: "La Cinta de la Ferralla" }); // mateix traçat i enemics, un altre fons
 // ---- Metròpoli, món 2: els Semàfors (402 Informàtica, 502 Forestal; 14/12). lights: [d, cada, roig] (11-metro-mons.js)
 TD_WORLDS.push(
-  { id: 402, mode: "mti", name: "Els Semàfors del Centre", layout: "Semàfors", needs: 401, hp: 0.95, mana: 140, metro: true,
+  { id: 402, mode: "mti", name: "Els Semàfors del Centre", layout: "Semàfors", needs: 401, hp: 0.8, mana: 140, metro: true,
     // (14/12) més gran (vista de 2200) i amb dues entrades; els buits, lluny de tots els camins
     view: [-300, -150, 2200, 1238],
     paths: [[[-360, 250], [400, 250], [400, 650], [1000, 650], [1000, 350], [1500, 350], [1500, 820], [1820, 820]], [[1250, -210], [1250, 120], [700, 120], [700, 350], [1000, 350], [1500, 350], [1500, 820], [1820, 820]]],
@@ -1621,7 +1621,7 @@ TD_WORLDS.push(
 TD_WORLDS.push({ ...TD_WORLDS.find(w => w.id === 402), id: 502, mode: "mtf", name: "Els Semàfors del Parc", needs: 501 });
 // ---- Metròpoli, món 3: els Hologrames (403 Informàtica, 503 Forestal; 14/12). holos: [d, cada] (11-metro-mons.js)
 TD_WORLDS.push(
-  { id: 403, mode: "mti", name: "L'Avinguda dels Hologrames", layout: "Hologrames", needs: 402, hp: 1.05, mana: 200, metro: true,
+  { id: 403, mode: "mti", name: "L'Avinguda dels Hologrames", layout: "Hologrames", needs: 402, hp: 0.88, mana: 200, metro: true,
     // (14/12) més gran (vista de 2200) i amb dues entrades; els buits, lluny de tots els camins
     view: [-300, -150, 2200, 1238],
     paths: [[[-360, 120], [450, 120], [450, 520], [80, 520], [80, 900], [880, 900], [880, 470], [1320, 470], [1320, 830], [1820, 830]], [[1960, -210], [1600, 150], [1120, 150], [880, 470], [1320, 470], [1320, 830], [1820, 830]]],
@@ -1645,7 +1645,7 @@ TD_WORLDS.push(
 TD_WORLDS.push({ ...TD_WORLDS.find(w => w.id === 403), id: 503, mode: "mtf", name: "El Passeig dels Hologrames", needs: 502 });
 // ---- Metròpoli, món 4: la Ferralla que es reconstruïx (404 Informàtica, 504 Forestal; 14/12). scrap (11-metro-mons.js)
 TD_WORLDS.push(
-  { id: 404, mode: "mti", name: "El Desballestament", layout: "Ferralla", needs: 403, hp: 1.15, mana: 200, metro: true,
+  { id: 404, mode: "mti", name: "El Desballestament", layout: "Ferralla", needs: 403, hp: 0.92, mana: 200, metro: true,
     // (14/12) més gran (vista de 2200) i amb dues entrades; els buits, lluny de tots els camins
     view: [-300, -150, 2200, 1238],
     paths: [[[-360, 90], [600, 90], [600, 450], [1100, 450], [1100, 140], [1560, 140], [1560, 700], [1820, 700]], [[-360, 960], [300, 960], [700, 750], [1100, 750], [1100, 450], [1100, 140], [1560, 140], [1560, 700], [1820, 700]]],
@@ -1669,7 +1669,7 @@ TD_WORLDS.push(
 TD_WORLDS.push({ ...TD_WORLDS.find(w => w.id === 404), id: 504, mode: "mtf", name: "La Deixalleria del Parc", needs: 503 });
 // ---- Metròpoli, món 5: els Apagons (405 Informàtica, 505 Forestal; 14/12). blackout (11-metro-mons.js)
 TD_WORLDS.push(
-  { id: 405, mode: "mti", name: "El Barri dels Apagons", layout: "Apagons", needs: 404, hp: 1.3, mana: 220, metro: true,
+  { id: 405, mode: "mti", name: "El Barri dels Apagons", layout: "Apagons", needs: 404, hp: 1.05, mana: 220, metro: true,
     // (14/12) més gran (vista de 2200) i amb dues entrades; els buits, lluny de tots els camins
     view: [-300, -150, 2200, 1238],
     paths: [[[-360, 190], [1400, 190], [1400, 520], [200, 520], [200, 860], [1820, 860]], [[1760, -210], [1760, 330], [1400, 520], [200, 520], [200, 860], [1820, 860]]],
@@ -1695,7 +1695,7 @@ TD_WORLDS.push({ ...TD_WORLDS.find(w => w.id === 405), id: 505, mode: "mtf", nam
 // plantes (layouts + floors: cada 10 onades, la següent; la quarta és el nucli). Tots els traçats van pels carrers
 // d'una quadrícula (y 150/450/760, x 400/800/1200) i els buits són dins de les illes, de manera que valen per a tots.
 TD_WORLDS.push(
-  { id: 406, mode: "mti", name: "La Torre Central", layout: "Torre", needs: 405, hp: 1.4, mana: 260, metro: true, floors: true,
+  { id: 406, mode: "mti", name: "La Torre Central", layout: "Torre", needs: 405, hp: 0.85, mana: 260, metro: true, floors: true,
     // (14/12) més gran (vista de 2200) i amb dues entrades; els buits, lluny de tots els camins
     view: [-300, -150, 2200, 1238],
     paths: [[[-360, 100], [1300, 100], [1300, 450], [300, 450], [300, 800], [1820, 800]], [[-360, 450], [300, 450], [300, 800], [1820, 800]]],

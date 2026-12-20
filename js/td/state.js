@@ -234,7 +234,8 @@ const tdDeck = mode => { const t = tdTeam(mode);
 
 // L'equip es guarda tot junt, però cada carrera porta les seues 6 criatures (7 quan has passat l'onada 100 del seu món 6)
 const TD_TEAM_SIZE = 6;
-const tdTeamMax = mode => TD_TEAM_SIZE + (tdClearedIn(tdBase(mode), 6) ? 1 : 0); // (el buit de més es queda entre mons: a l'Abisme també)
+const tdTeamMax = mode => TD_TEAM_SIZE + (tdClearedIn(tdBase(mode), 6) ? 1 : 0) // (el buit de més es queda entre mons: a l'Abisme també)
+  + (tdClearedIn(TD_A2_PLANETS.metropoli.rooms[tdBase(mode)], 6) ? 1 : 0); // (20/12) i un altre en acabar el món 6 de la Metròpoli: a tots els planetes
 const tdTeam = mode => td.team.filter(id => tdModeOf(id) === mode);
 // Primera vegada en una sala: les dues criatures comunes de la carrera i 5 pergamins de cada camp
 function tdStartRoom(mode) {

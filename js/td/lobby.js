@@ -61,6 +61,19 @@ function tdOpenLobby(room = tdRoom) {
   document.body.classList.add("td-open");
   tdRenderLobby();
 }
+// (20/12) les sales a on es pot anar des d'una sala: les de la teua línia (Marc, Informàtica; Alba, Forestal) de la Terra
+// i dels planetes on ja has arribat; en proves, totes les de tots els planetes
+function tdRoomsList() {
+  const test = typeof tdA2Test === "function" && tdA2Test(), base = typeof tdA2Room === "function" ? tdA2Room() : tdBase(tdRoom);
+  const lines = test ? ["informatic", "forestal"] : [base], out = [];
+  for (const pl of ["terra", ...Object.keys(TD_A2_PLANETS)]) for (const l of lines) {
+    const r = pl === "terra" ? l : TD_A2_PLANETS[pl].rooms[l];
+    if (!TD_ROOMS[r] || (pl !== "terra" && !test && !(typeof tdA2Unlocked === "function" && tdA2Unlocked(pl) && tdA2Arrived(pl, l)))) continue;
+    out.push({ room: r, pl });
+  }
+  return out;
+}
+const tdRoomsPopHtml = () => `<b>🧭 Anar a…</b>${tdRoomsList().map(({ room, pl }) => `<button data-room="${room}" ${room === tdRoom ? 'class="on" aria-current="true"' : ""}>${tdPlanetIcon(pl)} ${TD_ROOMS[room].title.replace(/^\S+\s/, "")}</button>`).join("")}`;
 function tdCloseLobby() {
   tdClosePanel();
   cloudTdLeave(); cloudVisitBanner(); // en eixir de la sala, s'acaba la visita
@@ -1087,6 +1100,12 @@ function initTdLobby() {
   const highlight = (ev, on) => { const s = ev.target.closest?.(".hub-hit"); if (s) $(`td-art-${s.dataset.td}`)?.classList.toggle("hot", on); };
   for (const [type, on] of [["pointerover", true], ["pointerout", false], ["focusin", true], ["focusout", false]]) scene.addEventListener(type, ev => highlight(ev, on));
   $("btn-td-home").addEventListener("click", () => { const r = tdRoom; tdCloseLobby(); tdLeaveRoom(r); });
+  // (20/12) 🧭: a qualsevol altra sala (de la Terra o dels planetes on ja s'ha arribat; en proves, a totes); L: a l'autoescola
+  $("btn-td-rooms").addEventListener("click", e => { e.stopPropagation(); const p = $("td-rooms-pop"); p.hidden = !p.hidden; if (!p.hidden) p.innerHTML = tdRoomsPopHtml(); });
+  $("td-rooms-pop").addEventListener("click", e => { const b = e.target.closest("[data-room]"); if (!b) return; const r = b.dataset.room; $("td-rooms-pop").hidden = true;
+    if (r === tdRoom) return; tdClosePanel(); tdFromShip = false; tdOnEarth = !TD_MODE_PLANET[r]; tdOpenLobby(r); });
+  document.addEventListener("click", e => { if (!e.target.closest("#td-rooms-pop, #btn-td-rooms")) $("td-rooms-pop").hidden = true; });
+  $("btn-td-dgt").addEventListener("click", () => { $("td-rooms-pop").hidden = true; tdCloseLobby(); goRoomSpot("dgt"); });
   $("td-card-close").addEventListener("click", tdClosePanel);
   $("td-dialog").addEventListener("click", ev => { if (ev.target === $("td-dialog")) tdClosePanel(); });
   $("td-summon").addEventListener("click", tdsTap);

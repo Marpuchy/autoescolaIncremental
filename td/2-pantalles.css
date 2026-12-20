@@ -166,3 +166,15 @@
 .td-aslot { width: 86px; height: 70px; border: 1px dashed #ffc23f; border-radius: 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 1.6rem; text-align: center; }
 .td-aslot small { font-size: 0.75rem; color: #aab3c0; line-height: 1.1; }
 
+/* (20/12) 🧭 Sales (anar a qualsevol altra sala) i L (a l'autoescola), a la barra de dalt de les sales */
+#td-lobby-top { position: relative; }
+.td-top-mini { padding-inline: 10px; }
+#td-lobby-top .td-top-l { font-weight: 900; color: #fff; background: #2a62d4; border-color: #5a8af0; min-width: 36px; }
+.td-rooms-pop { position: absolute; right: 8px; top: calc(100% + 6px); z-index: 60; display: grid; gap: 6px; min-width: 240px; max-width: calc(100vw - 16px);
+  padding: 10px; border-radius: 12px; background: #151a28; border: 2px solid #9d8bff; box-shadow: 0 10px 30px #0008; }
+.td-rooms-pop[hidden] { display: none; }
+.td-rooms-pop b { color: #c9bfff; font-size: 14px; }
+.td-rooms-pop button { text-align: left; padding: 8px 10px; border-radius: 8px; background: #1e2436; color: #e8ecff; border: 1px solid #39405a; font: 600 14px system-ui; cursor: pointer; }
+.td-rooms-pop button:hover { border-color: #9d8bff; }
+.td-rooms-pop button.on { border-color: #9d8bff; background: #2a2450; cursor: default; }
+@media (max-width: 600px) { .td-top-mini span { display: none; } }

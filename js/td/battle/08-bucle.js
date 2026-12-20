@@ -644,7 +644,7 @@ function tdbFinish(won, quiet = false, prize = null) {
       if (tdLoan2Open()) toast("🤝 Desbloquejat: el segon buit de préstec (al correu de la sala)", "good");
     }
     if (tdb.idle && (id === 406 || id === 506) && tdRun(id).clears === 1 && tdCrysUnlock(tdb.world.mode)) // (16/12) el món 6 de la Metròpoli
-      toast(`💎 Desbloquejat: el cristall és el mateix a tots els planetes (el millor de cada millora) i cada millora pot pujar 30 nivells més · +${fmtNum(TD_CRYS_SABER)} de saber`, "good");
+      toast(`💎 Desbloquejat: el cristall és el mateix a tots els planetes (el millor de cada millora), cada millora pot pujar 30 nivells més i a l'equip hi caben ${tdTeamMax(tdb.world.mode)} criatures a tots els planetes · +${fmtNum(TD_CRYS_SABER)} de saber`, "good");
     if (tdb.idle && (id === 5 || id === 105) && tdRun(id).clears === 1) toast(`∞ Desbloquejat: als combats d'aquesta sala, després del ×2, pots pagar ${fmtNum(TD_NOLIMIT_COST)} de maná per a posar totes les criatures iguals que vulgues`, "good");
     // onada 100: la recepta (o la pedra) de Matrícula d'Honor del món
     if (tdb.idle) for (const [k, F] of Object.entries(TD_FORGE)) if (F.world === id) {

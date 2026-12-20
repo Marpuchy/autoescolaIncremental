@@ -1241,3 +1241,10 @@ l'Abisme). Cada forma canvia un dels dos elements per un de ciutat. Esbossos bas
   dany ×boost). Torna a triar a cada onada i quan la imitada ja no hi és.
 - **Dificultat de la Metròpoli (en curs)**: `TD_METRO_EASE` 0,5; vida dels mons ordenada (401 0,8 · 402 0,95 · 403 1,05
   · 404 1,15 · 405 1,3 · 406 1,4); Tamagotchi 2700→1800 i Televisor 3300→2200 (15 vides).
+- **20/12**: a totes les sales (les de tirades, llibres i portals), a la barra de dalt: 🧭 Sales (`tdRoomsList`, anar a
+  la sala de la teua línia de qualsevol planeta on ja has arribat; en proves, a totes) i la L (directe a l'autoescola,
+  `goRoomSpot("dgt")`, amb les regles de visita). El món 6 de la Metròpoli dona, a més, un buit més a l'equip a tots els
+  planetes (`tdTeamMax`: 6 + Terra 6 + Metròpoli 6). Dificultat de la Metròpoli tancada al bot: vida 401 0,3 · 402 0,8 ·
+  403 0,88 · 404 0,92 · 405 1,05 · 406 0,85 (×`TD_METRO_EASE` 0,5). Resultats: ★1 Nv5, món 1: Forestal 100, Informàtica 85
+  (a penes); món 2: 49 (no); Nv15★3: món 2 69/99, món 3 59/79; Nv25★5: món 4 87/99, món 5 100/100, món 6 39/69 (el bot
+  no sap usar la llum a les apagades). **`TD_METRO_LIVE` = true: la Metròpoli, oberta.**

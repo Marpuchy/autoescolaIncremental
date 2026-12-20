@@ -8,7 +8,7 @@ const tdA2Room = () => tdLoanRoom(); // la sala de qui juga: Marc, Informàtica;
 const tdA2Open = () => (TD_ACT2_LIVE || (typeof cloudProd === "function" && !cloudProd())) && tdPlanetDone(tdA2Room()); // els 6 mons de la Terra, amb les 100 onades
 // La Metròpoli: tancada a la web publicada fins que tinga mons i criatures (així ningú tria Matrícula per a un planeta
 // buit). S'hi passa igual que de la Terra a l'Abisme: amb els 6 mons de l'Abisme de la teua sala superats
-const TD_METRO_LIVE = false;
+const TD_METRO_LIVE = true; // (20/12) oberta: ja té els mons, les criatures, les Matrícules i la dificultat ajustada
 const tdA2Test = () => typeof cloudProd === "function" && !cloudProd();
 const tdA2Unlocked = pl => pl === "terra" || (pl === "abisme" ? tdA2Open()
   : pl === "metropoli" ? (TD_METRO_LIVE || tdA2Test()) && tdA2Open() && tdPlanetDone(TD_A2_PLANETS.abisme.rooms[tdA2Room()])
