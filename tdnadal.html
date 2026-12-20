@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sala de Nadal · camp de proves</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3CclipPath id='c'%3E%3Crect x='2' y='2' width='60' height='60' rx='14'/%3E%3C/clipPath%3E%3C/defs%3E%3Cg clip-path='url%28%23c%29'%3E%3Crect width='32' height='64' fill='%231c1638'/%3E%3Crect x='32' width='32' height='64' fill='%2310301e'/%3E%3C/g%3E%3Cpath d='M32 22c-6-5-14-6-22-5v30c8-1 16 0 22 5z' fill='%232d2560' stroke='%23b48cff' stroke-width='4' stroke-linejoin='round'/%3E%3Cpath d='M32 22c6-5 14-6 22-5v30c-8-1-16 0-22 5z' fill='%231f5233' stroke='%236fdc7a' stroke-width='4' stroke-linejoin='round'/%3E%3Cpath d='M38 41c1-8 6-12 12-13-1 7-5 12-12 13z' fill='%236fdc7a'/%3E%3Cpath d='M38 41l7-8' stroke='%231f5233' stroke-width='1.5'/%3E%3Cpath d='M14 26h12M14 32h12M14 38h9' stroke='%23b48cff' stroke-width='2.2' stroke-linecap='round' opacity='.75'/%3E%3Cpath d='M32 4l3 7 7 3-7 3-3 7-3-7-7-3 7-3z' fill='%23ffc23f'/%3E%3C/svg%3E">
+  <!-- La sala de Nadal (js/td/nadal-camp.js): el combat de veritat dins d'un iframe, amb les Matrícules triades, sense guardar res -->
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="td/1-base.css">
+  <link rel="stylesheet" href="td/2-pantalles.css">
+  <link rel="stylesheet" href="td/3-combat.css">
+  <link rel="stylesheet" href="td/4-llibres.css">
+  <link rel="stylesheet" href="td/5-sales.css">
+  <link rel="stylesheet" href="td/6-sistema-solar.css">
+  <link rel="stylesheet" href="td/7-abisme.css">
+  <link rel="stylesheet" href="td/8-metropoli.css">
+  <link rel="stylesheet" href="td/9-celebra.css">
+  <link rel="stylesheet" href="td/10-parc.css">
+  <link rel="stylesheet" href="td/11-metro-mons.css">
+  <link rel="stylesheet" href="td/12-mh-metropoli.css">
+  <link rel="stylesheet" href="td/13-mh-noves.css">
+  <link rel="stylesheet" href="td/14-uniques.css">
+  <style>
+    html, body { margin: 0; background: #07090f; overflow: hidden; }
+    #td-battle { animation: none; }
+    #tdb-pip, #tdb-hold, #tdb-stats { display: none !important; }
+    .sb-toast { position: fixed; left: 50%; top: 64px; transform: translateX(-50%); z-index: 50; padding: 8px 14px; border-radius: 10px; background: #1a2232; color: #fff; font: 600 14px system-ui; box-shadow: 0 4px 16px #0008; pointer-events: none; transition: opacity 0.4s; }
+  </style>
+</head>
+<body class="td-open">
+  <div id="td-lobby" hidden></div>
+  <div id="td-battle" class="td-screen">
+    <div class="tdb-top" id="tdb-top">
+      <span class="tdb-world" id="tdb-world"></span>
+      <span title="Onada">🌊 <strong id="tdb-wave"></strong></span>
+      <span title="Vida del cristall">💎 <strong id="tdb-lives"></strong></span>
+      <span title="Maná: per a posar i potenciar criatures">🔮 <strong id="tdb-mana"></strong></span>
+      <span title="Saber guanyat">✨ <strong id="tdb-saber"></strong></span>
+      <span class="tdb-bank" id="tdb-bank" hidden title="Temps que el joc ha estat tancat: el combat va més ràpid fins que s'acaba"></span>
+      <span class="tdb-lost" id="tdb-lost" hidden>↺ Es torna a fer l'onada</span>
+      <button id="tdb-next" class="tdb-next"></button>
+      <button id="tdb-hold" class="secondary small tdb-hold" hidden title="Quan acabe aquesta onada, el combat s'espera fins que li dones a Continuar (per a reorganitzar les criatures)"></button>
+      <button id="tdb-best" class="secondary small" title="Bestiari: debilitats i resistències de les distraccions d'aquest món" aria-label="Bestiari">📖</button>
+      <button id="tdb-stats" class="secondary small" title="Estadística: quin dany ha fet cada criatura en aquest món" aria-label="Estadística de dany">📊</button>
+      <button id="tdb-speed" class="secondary small">▶ ×1</button>
+      <button id="tdb-pip" class="secondary small" hidden title="Finestra flotant: el combat en una finestra a part, sempre davant">📌</button>
+      <button id="tdb-exit" class="secondary small" title="Tornar a la sala">🚪</button>
+    </div>
+    <div class="tdb-map" id="tdb-map"><svg id="tdb-svg" preserveAspectRatio="xMidYMid meet" aria-label="Mapa del combat"></svg>
+      <div class="tdb-banner" id="tdb-banner"></div></div>
+    <div class="tdb-bottom"><div class="tdb-deck" id="tdb-deck"></div><div class="tdb-panel" id="tdb-panel" hidden></div></div>
+    <div id="tdb-bestiary" hidden></div>
+    <div id="tdb-statsbox" hidden></div>
+    <div id="tdb-end" hidden><div class="td-card tdb-end-card"><h2 id="tdb-end-title"></h2><div id="tdb-end-body"></div>
+      <div class="tdb-end-btns"><button class="secondary" id="tdb-end-retry">↻ Tornar a jugar</button><button id="tdb-end-lobby">📚 Tornar a la sala</button></div></div></div>
+  </div>
+  <script src="js/config.js"></script>
+  <script src="js/util.js"></script>
+  <script src="js/td/data.js"></script>
+  <script src="js/td/art/01-base.js"></script>
+  <script src="js/td/art/02-criatures.js"></script>
+  <script src="js/td/art/03-distraccions.js"></script>
+  <script src="js/td/art/04-estudiant.js"></script>
+  <script src="js/td/art/05-pergamins-mh.js"></script>
+  <script src="js/td/art/06-criatures-forestal.js"></script>
+  <script src="js/td/art/07-criatures-abisme.js"></script>
+  <script src="js/td/art/08-criatures-metropoli.js"></script>
+  <script src="js/td/art/09-criatures-parc.js"></script>
+  <script src="js/td/art/10-mh-metropoli.js"></script>
+  <script src="js/td/art/11-mh-metropoli-noves.js"></script>
+  <script src="js/td/art/12-uniques.js"></script>
+  <script src="js/td/state.js"></script>
+  <script src="js/td/battle/01-obrir.js"></script>
+  <script src="js/td/battle/02-foscor.js"></script>
+  <script src="js/td/battle/03-fons.js"></script>
+  <script src="js/td/battle/04-criatures.js"></script>
+  <script src="js/td/battle/05-atacs.js"></script>
+  <script src="js/td/battle/06-rols.js"></script>
+  <script src="js/td/battle/07-especials.js"></script>
+  <script src="js/td/battle/08-bucle.js"></script>
+  <script src="js/td/battle/09-celebra.js"></script>
+  <script src="js/td/battle/10-parc.js"></script>
+  <script src="js/td/battle/11-metro-mons.js"></script>
+  <script src="js/td/battle/12-mh-metro.js"></script>
+  <script src="js/td/battle/13-mh-noves.js"></script>
+  <script src="js/td/battle/14-uniques.js"></script>
+  <script src="js/td/finestra.js"></script>
+  <script src="js/td/nadal-camp.js"></script>
+</body>
+</html>

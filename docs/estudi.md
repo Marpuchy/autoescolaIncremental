@@ -384,3 +384,30 @@ la forma imbuïda (`TD_MH_METRO_DATA`, `js/td/battle/12-mh-metro.js`). Detall a 
   `img/app-192.png` i `img/app-512.png`; el botó «⬇ App» de la barra de les sales només ix quan el navegador ho permet.
 - **Premis dels mons sense Matrícula** (20/12): `TD_WORLD_PRIZES` / `tdWorldPrizeHtml` al portal dels mons (5 i 6 de cada planeta: Sense límit, el buit i el Cor de la Terra, les Gemmes, el Cor de l'Abisme, el Cristall unit); com la Matrícula, es veu quan ja l'has acabat (abans, «🎁 ???»).
 - **Mentre el combat és a la finestra flotant** (20/12): la pàgina torna a la sala i es pot fer servir per a tot (l'autoescola, els tests…); el combat no s'amaga encara que la pàgina canvie (`shut` el torna a mostrar si encara hi ha `tdb`), `tdbShow` no amaga la sala, 🚪 tanca la finestra, i en tancar-la el combat només es torna a veure a la pàgina si s'estava a la sala. `tdBattleOpen` no compta el combat de la finestra (l'autoescola corre a la pàgina mentrestant).
+
+## (20/12) Criatures Úniques i l'esdeveniment de Nadal
+- **Raresa Única** (`TD_RARITIES.unica`, color #3ee8a8, valor 100, límit 1 al mapa): criatures de regal (`uniq: true`).
+  No ixen a l'altar (`tdPool` i el cartell de l'altar les excloen), no es fusionen, no es presten (`tdShareMine`,
+  `tdCleanLoan`) i no van al grimori de la nau. Arriben a ★5 (`tdGiftCreature`) i pugen de nivell amb saber.
+- Serveixen a **totes les sales i planetes**: `tdModeOf` d'una Única és la sala on estàs (`tdRoom`), així entren a
+  l'equip (ocupen un buit normal, el mateix a totes les sales), al grimori (pestanya «🎁 Úniques», `tdBookList(…, "uniq")`)
+  i al combat. El dany s'ajusta al planeta: `TD_UNIQ_PLANET` (Terra ×1, Abisme ×1,4, Metròpoli ×1,5; amb el bot, com
+  les mítiques de cada planeta).
+- **Granoteta reina** (`granreina`, aigua + llum; regal d'aniversari d'Alba): llança el ceptre (`.al`), aura +25 %
+  (340), especial «Decret reial» (`decret`, cada 12): totes les criatures, millora de dany uns segons.
+- **Tió** (`tio`, foc + natura; regal de Nadal per als dos): llança regals que esclaten en confeti (`giftBlast`, 80 ×0,6,
+  `tdbUqGiftHit`), especial «Caga tió» (`cagatio`, cada 10): 8 regals del cel damunt de les de l'abast i +40 de maná.
+- Codi: `js/td/art/12-uniques.js` (dibuixos), `js/td/battle/14-uniques.js` (efectes), `td/14-uniques.css` (animacions
+  de repòs pròpies). Demostracions a `TD_DEMO_SCENES`.
+- **Correu**: `gift.creature` (només en els del codi, `local`) dona una Única i n'ensenya la cerimònia (`tdReveal`).
+  `show: [des de, fins a]` (dd/mm/aaaa, inclosos, al dia d'ací: `tdInDates`) fa que un missatge només isca en eixes dates.
+  Missatges: `nadal-2026` (tots, del 20/12 al 6/1, el Tió) i `aniversari-alba-2026` (`who: "parella"`, la Granoteta
+  reina; el text es pot canviar sense canviar l'id: el regal no es torna a donar).
+- **Sala de Nadal** (`js/td/nadal.js`, `td/15-nadal.css`, `TD_XMAS`): del 20/12 al 6/1 (a la versió de proves,
+  sempre) hi ha una trampilla al terra de l'habitació (`tdXmasRoom`, i el botó 🎄 al mòbil) que baixa a una sala de la nau
+  decorada. La consola obri el **camp de proves**: tries fins a 8 Matrícules d'Honor dels mons on has passat l'onada
+  100 (`TD_FORGE[id].world`) i un d'eixos mons; s'obri `tdnadal.html` (`js/td/nadal-camp.js`) en un iframe: el combat
+  de veritat amb Nv. 25, ★5, ◆◆◆◆◆, la forma més forta que coneixes (la de la Terra, abissal si has arribat a l'Abisme; la
+  de l'Abisme, de neó si has arribat a la Metròpoli: `TD_SB_PHASE` a `tdWoundOf`), maná infinit, el cristall no es trenca
+  i les onades no s'acaben. L'iframe té una partida nova en memòria (`tdSave` no fa res, `TD_SB_DECK` a `tdDeck`) i no
+  carrega el núvol: comprovat que el `localStorage` queda idèntic.

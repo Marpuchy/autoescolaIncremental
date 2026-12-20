@@ -212,7 +212,7 @@ const tdCleanShare = s => ({ out: Array.isArray(s?.out) ? s.out.filter(m => m &&
   done: Array.isArray(s?.done) ? s.done.filter(Number.isFinite).slice(-80) : [] });
 // Criatura prestada: només una de bona (una que existix, d'una persona coneguda, amb nivell i estrelles possibles)
 function tdCleanLoan(l) {
-  if (!l || typeof l !== "object" || !TD_DEFENDERS[l.def] || !["marc", "parella"].includes(l.from)) return null;
+  if (!l || typeof l !== "object" || !TD_DEFENDERS[l.def] || tdUniq(l.def) || !["marc", "parella"].includes(l.from)) return null;
   const stars = Math.max(1, Math.min(TD_STAR_COPIES.length, Math.floor(Number(l.stars) || 1)));
   return { def: l.def, from: l.from, stars, level: Math.max(1, Math.min(TD_LEVEL_PER_STAR * stars, TD_LEVEL_MAX, Math.floor(Number(l.level) || 1))), t: Number(l.t) || 0 };
 }
@@ -227,7 +227,8 @@ const tdLoanHere = (id, mode) => !!TD_DEFENDERS[id] && tdPlanetOfMode(tdModeOf(i
 const tdLoansFor = mode => tdBase(mode) === tdLoanRoom() ? tdLoans().map(l => l.def).filter(id => !td.owned[id] && tdLoanHere(id, mode)) : [];
 const tdLoanRoom = () => (typeof cloudWho === "function" && cloudWho() === "parella" ? "forestal" : "informatic");
 // Les criatures que es poden posar en un combat: l'equip de la carrera i, si n'hi ha, la prestada
-const tdDeck = mode => { const t = tdTeam(mode);
+const tdDeck = mode => { if (typeof TD_SB_DECK !== "undefined") return TD_SB_DECK; // (la sala de Nadal: les Matrícules triades)
+  const t = tdTeam(mode);
   const loans = tdLoansFor(mode).filter(l => !t.includes(l));
   if (TD_MODE_BASE[mode]) { const c = typeof tdA2Carry === "function" ? tdA2Carry(tdBase(mode)) : null; return c ? [c, ...t.filter(x => x !== c), ...loans.filter(l => l !== c)] : [...t, ...loans]; } // l'Abisme: la Matrícula ferida, sempre
   return [...t, ...loans]; };
@@ -305,6 +306,7 @@ const tdAbility = (stars, level) => 1 + 0.3 * (stars >= 3) + 0.3 * (stars >= 5) 
 // Acte 2: la fase (0–4) de la Matrícula de la Terra a l'Abisme (null si no ho és o no som a l'Abisme)
 function tdWoundOf(id) {
   if (typeof TD_DEMO_PHASE === "number") return id === TD_DEMO_ID ? TD_DEMO_PHASE : null; // (la demostració del grimori)
+  if (typeof TD_SB_PHASE !== "undefined") return TD_SB_PHASE[id] ?? null; // (la sala de Nadal: cada Matrícula, en la forma més forta)
   const mode = typeof tdRoom !== "undefined" ? tdRoom : null; // (els combats de l'Abisme només s'obrin des de la seua sala)
   // (la que t'acompanya és la del planeta d'abans: la de la Terra a l'Abisme, la de l'Abisme a la Metròpoli)
   if (!mode || !TD_MODE_BASE[mode] || typeof tdA2Carry !== "function" || TD_MH_ORIG(id)?.rar !== "mh" || !tdA2FromPrev(id, mode)) return null;
@@ -350,7 +352,7 @@ function tdStats(id, up = 0) {
   // la Matrícula ferida de l'acte 2: a l'Abisme fa menys mal segons com està de restaurada (i no té especial: tdbSpecial)
   const wound = tdWoundOf(id); // (la Matrícula de la Terra a l'Abisme: segons la fase)
   return {
-    dmg: d.dmg * dmgMult * (wound != null ? tdMhPhaseMult(wound) : 1),
+    dmg: d.dmg * dmgMult * (wound != null ? tdMhPhaseMult(wound) : 1) * (d.uniq ? TD_UNIQ_PLANET[tdHerePlanet()] || 1 : 1), // (les Úniques, segons el planeta)
     rate: d.rate * (1 + 0.05 * (stars - 1)) * (1 + tdArtBonus("rate")),
     range: d.range * (1 + tdArtBonus("range")),
     ability: tdAbility(stars, o.level), // ★3, ★5 i els nivells 10 i 20 milloren l'habilitat (durades, zones, objectius)
@@ -383,7 +385,7 @@ function tdRollRarity(subj) {
 function tdPool(subj, rar) {
   // (només les de la sala on s'està: l'Abisme té les seues)
   const room = typeof tdRoom !== "undefined" ? tdRoom : null;
-  return Object.keys(TD_DEFENDERS).filter(id => TD_DEFENDERS[id].subj === subj && TD_DEFENDERS[id].rar === rar && (!room || tdModeOf(id) === room));
+  return Object.keys(TD_DEFENDERS).filter(id => TD_DEFENDERS[id].subj === subj && TD_DEFENDERS[id].rar === rar && !TD_DEFENDERS[id].uniq && (!room || tdModeOf(id) === room));
 }
 // Dona una còpia d'una criatura. Torna què ha passat (nova, puja d'estrela, saber per les sobrants)
 function tdGrant(id) {
@@ -476,7 +478,12 @@ const tdMhMail = () => td.mhComp ? [{ id: "mh-copies-2026-11", date: "24/11/2026
   text: "Ara les Matrícules d'Honor pugen d'estrella amb una còpia per estrela, i cada vegada que tornes a passar l'onada 100 del seu món te'n dona una. Les teues han tornat a ★1; ací tens la compensació per les estrelles que tenien.",
   gift: { saber: td.mhComp.saber, stelles: td.mhComp.points }, local: true }] : [];
 // (els del codi amb who: només per a eixa persona; el perfil comú de proves els veu tots)
-const tdMailForMe = m => !m.who || typeof cloudWho !== "function" || [m.who, "comu"].includes(cloudWho());
+const tdMailForMe = m => (!m.who || typeof cloudWho !== "function" || [m.who, "comu"].includes(cloudWho())) && tdMailInTime(m);
+// (20/12) show: [des de, fins a] (dd/mm/aaaa, els dos dies inclosos, al dia d'ací): els missatges d'un esdeveniment.
+// Fora de les dates no ixen (si ja l'has recollit, tampoc: el regal ja és teu)
+const tdDateKey = d => { const m = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(d || ""); return m ? `${m[3]}-${m[2].padStart(2, "0")}-${m[1].padStart(2, "0")}` : ""; };
+const tdInDates = (show, day = tdDayKey()) => !show || (day >= tdDateKey(show[0]) && day <= tdDateKey(show[1]));
+const tdMailInTime = m => tdInDates(m.show);
 // Els missatges, en ordre d'arribada (els últims, primer): la data del núvol, la del missatge (dd/mm/aaaa) o, si no en
 // porta (els del diari de bord), quan va aparéixer per primera vegada en aquest dispositiu
 const TD_MAIL_SEEN_KEY = "estudi-correu-arribada";
@@ -500,10 +507,19 @@ function tdClaimMail(id) {
   if (!m || td.mail.includes(id)) return false;
   for (const [s, n] of tdMailScrolls(m)) td.pergamins[s] += n;
   if (m.gift?.saber) td.saber += Math.max(0, m.local ? m.gift.saber : Math.min(1e6, m.gift.saber | 0));
+  if (m.local && m.gift?.creature) tdGiftCreature(m.gift.creature); // (20/12) una criatura Única (només en els del codi)
   if (m.local && m.gift?.stelles) for (const [mode, n] of Object.entries(m.gift.stelles)) if (TD_POINTS[mode]) td.stelles[mode] = (td.stelles[mode] || 0) + Math.max(0, n | 0);
   td.mail.push(id);
   tdSave();
   return true;
+}
+
+// Una criatura de regal (les Úniques): arriba a ★5 (no se'n poden traure més còpies) i puja de nivell amb saber
+function tdGiftCreature(id) {
+  if (!TD_DEFENDERS[id]) return;
+  const o = td.owned[id] ||= { copies: 0, level: 1 };
+  o.copies = tdMaxCopies(id); o.stars = TD_STAR_COPIES.length;
+  if (!td.team.includes(id) && tdTeam(tdModeOf(id)).length < tdTeamMax(tdModeOf(id))) td.team.push(id);
 }
 
 // ---------------------------------------------------------------- estudi registrat → pergamins

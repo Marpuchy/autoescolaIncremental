@@ -23,6 +23,8 @@
   <link rel="stylesheet" href="td/11-metro-mons.css">
   <link rel="stylesheet" href="td/12-mh-metropoli.css">
   <link rel="stylesheet" href="td/13-mh-noves.css">
+  <link rel="stylesheet" href="td/14-uniques.css">
+  <link rel="stylesheet" href="td/15-nadal.css">
 </head>
 <body>
   <!-- Filtre del cop: barreja els colors amb un poc de roig (sense tocar la saturació ni la forma) -->
@@ -144,6 +146,7 @@
       <button data-room="study">💻<span>Informàtica</span></button>
       <button data-room="forestal">🎒<span>Forestal</span></button>
       <button data-room="space" hidden>🪐<span>Sistema solar</span></button>
+      <button data-room="xmas" hidden>🎄<span>Nadal</span></button>
       <button data-room="settings">⚙️<span>Ajustos</span></button>
     </nav>
   </div>
@@ -156,6 +159,14 @@
     <div id="ship-scene"></div>
     <nav class="hub-actions room-actions" id="ship-actions" aria-label="Llocs de la sala"></nav>
     <div id="ship-info" hidden></div>
+  </div>
+
+  <!-- SALA DE NADAL (js/td/nadal.js, del 20/12 al 6/1): per la trampilla de l'habitació. El camp de proves, en un iframe -->
+  <div id="xmas" hidden>
+    <div class="hub-top tdsp-top"><h2>🎄 La nau · Sala de Nadal</h2><span class="sh-top-btns"><button class="small secondary" data-xmas="up">🏠 Tornar a l'habitació</button></span></div>
+    <div id="xmas-scene"></div>
+    <nav class="hub-actions room-actions" aria-label="Llocs de la sala"><button data-xmas="camp">🕹️<span>Camp de proves</span></button><button data-xmas="tree">🎄<span>L'arbre</span></button><button data-xmas="up">🪜<span>Habitació</span></button></nav>
+    <div id="xmas-info" hidden></div>
   </div>
 
   <!-- JOC D'ESTUDI (tower defense gacha): sala (js/td/lobby.js) i combat (js/td/battle/). S'hi entra per l'ordinador de l'habitació. -->
@@ -380,6 +391,7 @@
   <script src="js/td/art/09-criatures-parc.js"></script>
   <script src="js/td/art/10-mh-metropoli.js"></script>
   <script src="js/td/art/11-mh-metropoli-noves.js"></script>
+  <script src="js/td/art/12-uniques.js"></script>
   <script src="js/data/td-lobby-art.js"></script>
   <script src="js/data/td-forest-art.js"></script>
   <script src="js/td/state.js"></script>
@@ -396,7 +408,9 @@
   <script src="js/td/battle/11-metro-mons.js"></script>
   <script src="js/td/battle/12-mh-metro.js"></script>
   <script src="js/td/battle/13-mh-noves.js"></script>
+  <script src="js/td/battle/14-uniques.js"></script>
   <script src="js/td/finestra.js"></script>
+  <script src="js/td/nadal.js"></script>
   <script src="js/td/lobby.js"></script>
   <script src="js/td/share.js"></script>
   <script src="js/td/act2.js"></script>

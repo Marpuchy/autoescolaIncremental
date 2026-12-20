@@ -19,6 +19,9 @@ const TD_DEMO_U = [[1640, 300], [330, 300], [330, 640], [1760, 640]];           
 // allies: les amigues; spawn: [distraccions que ixen juntes, segons entre grups]; gap: segons entre les d'un grup.
 const TD_DEMO_SCENES = {
   default:   { view: [420, 150, 720, 500], path: TD_DEMO_ROAD, slots: [[640, 320]], spawn: [["notificacio"], 1.3] },
+  // (20/12) les Úniques: la Granoteta reina amb dues amigues (l'aura i el decret), el Tió amb un grup atapeït (el confeti)
+  granreina: { view: [380, 150, 780, 540], path: TD_DEMO_ROAD, slots: [[640, 330], [480, 330], [800, 330]], allies: ["vector", "vector"], spawn: [["notificacio", "notificacio", "procrastinacio", "notificacio", "notificacio"], 2.4], gap: 0.35 },
+  tio:       { view: [380, 150, 780, 540], path: TD_DEMO_ROAD, slots: [[640, 330]], spawn: [["notificacio", "notificacio", "notificacio", "procrastinacio", "notificacio", "notificacio"], 2.2], gap: 0.22 },
   // Matrícules d'Honor de l'Abisme
   espiral:     { view: [380, 150, 780, 540], path: TD_DEMO_ROAD, slots: [[640, 320]], spawn: [["procrastinacio", "notificacio", "notificacio", "procrastinacio", "notificacio"], 3], gap: 0.5 },
   // (15/12) el Cranc del camió del fem: les de metall deixen ferralla a terra; l'arreplega i, amb 5, fa la recollida

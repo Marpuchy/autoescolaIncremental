@@ -255,7 +255,12 @@ const tdBase = m => TD_MODE_BASE[m] || m;
 const tdFieldsOf = mode => Object.keys(TD_SUBJECTS).filter(s => TD_SUBJECTS[s].mode === tdBase(mode));
 // Temps que tarda a tornar a créixer la peça que llança una criatura (regrow a la seua fitxa; per defecte 0,7 s)
 const tdRegrowTime = id => TD_DEFENDERS[id].regrow || 0.7;
-const tdModeOf = id => TD_DEFENDERS[id].mode || TD_SUBJECTS[TD_DEFENDERS[id].subj].mode;
+// (20/12) les Úniques són de la sala on estàs (totes): així entren a l'equip, al grimori i al combat de qualsevol sala
+const tdUniq = id => !!TD_DEFENDERS[id]?.uniq;
+const tdModeOf = id => TD_DEFENDERS[id].uniq ? (typeof tdRoom !== "undefined" && tdRoom ? tdRoom : TD_SUBJECTS[TD_DEFENDERS[id].subj].mode)
+  : TD_DEFENDERS[id].mode || TD_SUBJECTS[TD_DEFENDERS[id].subj].mode;
+// el dany de les Úniques, segons el planeta: com una mítica d'eixe planeta
+const TD_UNIQ_PLANET = { terra: 1, abisme: 1.4, metropoli: 1.5 }; // (20/12: amb el bot, a Nv. 1 com les mítiques de cada planeta)
 
 // Punts d'estrella (espores al bosc): els dona una tirada quan el camp no té criatura d'aquella raresa (no tots tenen
 // les cinc) i, a vegades (TD_POINT_SWAP), una tirada per davall de llegendari en lloc de la còpia. Quants: TD_POINT_GAIN.
@@ -272,6 +277,14 @@ const TD_MYTHIC_COPY = 1000; // una còpia d'una mítica que ja tens (al grimori
 // Correu de la sala: missatges de l'equip, sobretot per a compensar errors del joc. Cada un es recull una vegada per
 // partida (td.mail guarda els recollits). gift.pergamins: tants de cada camp (de les dues sales). Els nous, a dalt.
 const TD_MAIL = [
+  // (20/12) l'aniversari d'Alba (8/12, amb retard) i l'esdeveniment de Nadal (del 20/12 al 6/1: show). Regalen una
+  // criatura Única (gift.creature: només en els del codi). Els ids no es canvien: el regal es recull una sola vegada
+  { id: "nadal-2026", date: "20/12/2026", show: ["20/12/2026", "06/01/2027"], local: true, from: "L'equip de l'estudi", title: "🎄 Bon Nadal!",
+    text: "Fins al 6 de gener, Nadal a l'estudi:\n• Un regal per a tu: el Tió, una criatura Única. Llança els regals que té davall de la manta, que esclaten en confeti, i de tant en tant «caga» una pluja de regals i maná. Serveix a totes les sales i a tots els planetes, ja arriba a ★5 i puja de nivell amb saber (al grimori, a la pestanya 🎁 Úniques).\n• A l'habitació ha aparegut una trampilla: baixa a la sala de Nadal de la nau. Allà pots provar les Matrícules d'Honor dels mons que ja has passat, totes al màxim, amb maná infinit i distraccions sense fi. És només per jugar: no guarda res.\n\nBones festes!",
+    gift: { creature: "tio" } },
+  { id: "aniversari-alba-2026", date: "20/12/2026", who: "parella", local: true, from: "Marc", title: "🎂 Per molts anys, Alba!",
+    text: "El 8 de desembre vas fer anys i el regal arriba una mica tard, però arriba: la Granoteta reina, una criatura Única només per a tu. Asseguda al seu nenúfar, llança el ceptre i fa més forts els del seu voltant, i amb el «Decret reial» totes les criatures del mapa pugen de dany. Serveix a totes les sales i a tots els planetes, ja arriba a ★5 i puja de nivell amb saber (al grimori, a la pestanya 🎁 Úniques).\n\nPer molts anys! 💚",
+    gift: { creature: "granreina" } },
   // (15/12) compensació pels errors arreglats dels mons d'abans (la Metròpoli encara no es veu a la web publicada: no se'n parla)
   { id: "pegat-2026-12-15", date: "15/12/2026", from: "L'equip de l'estudi", title: "Notes del pegat (15/12) i perdó pels errors",
     text: "Errors arreglats:\n• El 8 o més de l'examen final donava sempre la mítica de la Terra, encara que estigueres a l'Abisme. Ara dona la del planeta on estàs.\n• Si t'equivocaves en apuntar una nota, no es podia canviar. Ara, al registre d'estudi, toca una nota per a corregir-la o esborrar-la (els pergamins de la diferència es tornen o es lleven).\n• Al mòbil, algunes demostracions del grimori no arrancaven. Ara, si no arranca, es torna a carregar sola, i cada demostració té el fons del seu planeta.\n\nCanvis:\n• L'Abisme és més difícil: les distraccions van guanyant vida fins a l'onada 30 (les primeres onades, igual que abans).\n• Les criatures que reben una millora d'una altra ja no porten una icona: brillen del color de la millora.\n\nAcí tens uns pergamins per les molèsties!",
@@ -306,10 +319,13 @@ const TD_RARITIES = {
   mitic:      { name: "Mític",      chance: 0,     color: "#ff5ab0", value: 100 },
   // Matrícula d'Honor: no ix mai a l'altar; s'aconseguix a l'onada 100 d'un món (fusió o evolució, TD_FORGE)
   mh:         { name: "Matrícula d'Honor", chance: 0, color: "#ff3b4e", value: 200 },
+  // (20/12) Única: criatures de regal (el correu). No ixen a l'altar ni es fusionen; arriben a ★5 i serveixen a totes
+  // les sales i planetes (TD_UNIQ_PLANET: el seu dany s'ajusta al planeta on estàs)
+  unica:      { name: "Única", chance: 0, color: "#3ee8a8", value: 100 },
 };
 // Quantes criatures iguals es poden posar alhora en un mapa, segons la raresa (perquè no s'omplin tots els buits de la
 // mateixa). Pagant 10.000 de maná en el combat, el límit es dobla per a aquella partida del món (es guarda amb l'onada).
-const TD_PLACE_LIMIT = { comu: 4, rar: 3, epic: 3, llegendari: 2, mitic: 1, mh: 1 };
+const TD_PLACE_LIMIT = { comu: 4, rar: 3, epic: 3, llegendari: 2, mitic: 1, mh: 1, unica: 1 };
 const TD_LIMIT_DOUBLE_COST = 10000;
 // Abans del ×2 de límit: pagant 5.000 de maná, les criatures d'aquell món es poden potenciar fins a ◆◆◆◆◆ (normalment, ◆◆◆).
 // Es guarda amb l'onada (tdb.up5, va en el snapshot). El ×2 de límit ix després d'este.
@@ -689,6 +705,14 @@ const TD_DEFENDERS = {
   selvaurbana: { mode: "mtf", subj: "mnt", rar: "mh", name: "Selva urbana", dmg: 42, rate: 1, range: 310, cost: 170, role: "pcs", pcs: 6,
                  ivy: { len: 120, step: 60, max: 360, dps: 1, slow: 0.35 }, special: { every: 5, type: "trenca", mult: 3, stun: 0.8 },
                  desc: "L'Heura i l'Arrel trencaasfalt, fetes u: la selva es menja la ciutat. L'heura cobrix trams del camí (120, +60 per onada, fins a 360), que frenen i fan mal, i llança les fulles. Cada 5 tirs, les arrels esclaten davall de l'heura: ×3 i parades 0,8 s." },
+  // ---- (20/12) Úniques: regals del correu (rar: "unica", uniq: true). Serveixen a totes les sales i planetes; el subj
+  // només dona el color. Els dibuixos, a js/td/art/12-uniques.js; el codi, a battle/14-uniques.js
+  granreina:   { uniq: true, subj: "cns", rar: "unica", name: "Granoteta reina", dmg: 26, rate: 0.9, range: 320, cost: 150, role: "single",
+                 aura: { radius: 340, dmg: 0.25 }, special: { every: 12, type: "decret", dur: 4, mult: 1.6 },
+                 desc: "El regal d'aniversari d'Alba (8 de desembre). Una reina granoteta asseguda al seu nenúfar: llança el ceptre, que torna a la seua mà, i les criatures que té a prop fan un 25 % més de dany. Cada 12 atacs, «Decret reial»: totes les criatures del mapa, a tope de dany uns segons." },
+  tio:         { uniq: true, subj: "mnt", rar: "unica", name: "Tió", dmg: 22, rate: 0.8, range: 300, cost: 150, role: "single", alt: true, giftBlast: { radius: 80, k: 0.6 },
+                 special: { every: 10, type: "cagatio", n: 8, mult: 1.5, mana: 40 },
+                 desc: "El regal de Nadal. El tió amb la barretina i la manta: llança els regals que té davall de la manta, que esclaten en confeti i fan mal al voltant. Cada 10 regals, «Caga tió»: una pluja de regals per tot l'abast i maná per a posar criatures." },
   // ---- ACTE 2, la Metròpoli (el parc de ferralla, Forestal): mode "mtf" (els dibuixos, de tools/esbossos/esb2.js; el codi, a battle/10-parc.js)
   dentlleo:    { mode: "mtf", subj: "mnt", rar: "comu", name: "Dent de lleó", dmg: 16, rate: 1.4, range: 240, cost: 30, role: "pcs", pcs: 12, projSpeed: 0.5,
                  desc: "Un dent de lleó que ha crescut entre dues lloses. Bufa les llavors de la bola d'una en una, que planegen amb el seu paracaigudes fins a la distracció; la bola es torna a omplir a poc a poc." },
@@ -1039,7 +1063,7 @@ const TD_ELEMENTS = {
   ombra:    { name: "Ombra",    icon: "🌑", color: "#8e7dff", always: true }, // la foscor abissal: el Leviatan del límit (com que sempre fa el doble, té la meitat de mal a la fitxa)
 };
 const TD_ELEM_WEAK = 2, TD_ELEM_STRONG = 0.3; // feble: el doble de dany; forta: menys d'un terç
-const TD_DEFENDER_ELEMENT = {
+const TD_DEFENDER_ELEMENT = { granreina: "aigua", tio: "foc",
   sumador: "buit", vector: "buit", determinant: "buit", lambda: "buit",
   puntcoma: "arca", ifelse: "arca", compilador: "buit", stack: "arca",
   rellotge: "electric", tesla: "electric", resistencia: "electric", condensador: "electric",
@@ -1060,7 +1084,7 @@ const TD_DEFENDER_ELEMENT = {
   anguilaac: "electric", turbina: "aigua", catxalot: "aigua", pallasso: "arca", balena: "aigua", kraken: "arca",
 };
 // Les Matrícules d'Honor tenen dos elements: cada colp fa la meitat del dany amb cadascun
-const TD_DEFENDER_ELEMENT2 = { dron: "electric", pimare: "arca", quantic: "buit", spaghetti: "foc", turing: "arca", os: "natura", matriu: "arca", xarxa: "arca", vm: "arca", aguila: "natura", sumatori: "arca", brigada: "natura" };
+const TD_DEFENDER_ELEMENT2 = { granreina: "llum", tio: "natura", dron: "electric", pimare: "arca", quantic: "buit", spaghetti: "foc", turing: "arca", os: "natura", matriu: "arca", xarxa: "arca", vm: "arca", aguila: "natura", sumatori: "arca", brigada: "natura" };
 // Matrícules de l'Abisme: l'element de les seues ingredients, i el segon, el de l'altra (o el de l'Abisme)
 Object.assign(TD_DEFENDER_ELEMENT, { nauping: "llum", gatscarrer: "ombra", gratacel: "llum", mecha: "electric", parallamps: "electric", riurenat: "aigua", ciutatintel: "llum", selvaurbana: "natura", espiral: "buit", crancreial: "arca", dijkstra: "aigua", observatori: "llum", tonyines: "aigua", boscsubmari: "natura", anell: "electric", geotermica: "aigua", hidra: "ombra", balenaremoli: "aigua", reservafosa: "natura", clinica: "aigua" });
 Object.assign(TD_DEFENDER_ELEMENT2, { nauping: "ombra", gatscarrer: "fisic", gratacel: "buit", mecha: "fisic", parallamps: "aigua", riurenat: "natura", ciutatintel: "electric", selvaurbana: "fisic", espiral: "aigua", crancreial: "fisic", dijkstra: "llum", observatori: "fisic", tonyines: "fisic", boscsubmari: "aigua", anell: "aigua", geotermica: "foc", hidra: "foc", balenaremoli: "arca", reservafosa: "llum", clinica: "natura" });

@@ -1,0 +1,31 @@
+/* ===== ESTUDI: les criatures Úniques (js/td/art/12-uniques.js): animacions de repòs pròpies i efectes del combat ===== */
+/* Granoteta reina: respira, la capa oneja, la corona brilla i la gota del ceptre batega */
+.tdc-granreina .head { transform-box: fill-box; transform-origin: 50% 100%; animation: uq-breathe 3s ease-in-out infinite; }
+@keyframes uq-breathe { 50% { transform: translateY(-1.5px) scale(1.02, 0.98); } }
+.tdc-granreina .crown { animation: uq-bob 3s ease-in-out infinite; }
+@keyframes uq-bob { 50% { transform: translateY(-1.5px); filter: brightness(1.35); } }
+.tdc-granreina .cape { transform-box: fill-box; transform-origin: 50% 0%; animation: uq-cape 4s ease-in-out infinite; }
+@keyframes uq-cape { 50% { transform: skewX(3deg) scaleX(1.03); } }
+.tdc-granreina .scepter { animation: uq-glow 1.6s ease-in-out infinite; }
+@keyframes uq-glow { 50% { filter: brightness(1.5) drop-shadow(0 0 3px #4fd1ff); } }
+.tdc-granreina .lily { animation: uq-float 5s ease-in-out infinite; }
+@keyframes uq-float { 50% { transform: translateY(1px); } }
+/* Tió: la barretina va i ve, el tronc es gronxa una miqueta, la neu cau i els regals botinen */
+.tdc-tio .cap { transform-box: fill-box; transform-origin: 90% 100%; animation: uq-cap 2.4s ease-in-out infinite; }
+@keyframes uq-cap { 50% { transform: rotate(-8deg); } }
+.tdc-tio .log, .tdc-tio .blanket { transform-box: view-box; transform-origin: 60px 104px; animation: uq-rock 3.2s ease-in-out infinite; }
+@keyframes uq-rock { 50% { transform: rotate(1.5deg); } }
+.tdc-tio .snow circle { animation: uq-snow 3s linear infinite; }
+@keyframes uq-snow { 0% { transform: translateY(-6px); opacity: 0; } 20% { opacity: 1; } 100% { transform: translateY(40px); opacity: 0; } }
+.tdc-tio .hop { animation: uq-hop 1.8s ease-in-out infinite; }
+@keyframes uq-hop { 0%, 70%, 100% { transform: none; } 80% { transform: translateY(-3px); } }
+/* «Caga tió»: el tronc fa un bot */
+.tdc-tio.caga .log, .tdc-tio.caga .blanket { animation: uq-caga 0.5s ease-out; }
+@keyframes uq-caga { 40% { transform: translateY(-6px) rotate(-3deg); } }
+/* efectes */
+.uq-confeti rect { animation: uq-conf 0.8s ease-out forwards; }
+@keyframes uq-conf { to { transform: translateY(18px); opacity: 0; } }
+
+.uq-decret { animation: uq-dec 1.2s ease-out forwards; }
+@keyframes uq-dec { 0% { opacity: 0; transform: scale(0.6); } 20% { opacity: 1; } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .tdc-granreina *, .tdc-tio * { animation: none !important; } }

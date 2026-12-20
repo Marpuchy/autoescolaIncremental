@@ -29,7 +29,7 @@ const tdShareKey = who => `estudi-proves-correu-${who}`;
 function tdShareLocal(who) { try { const d = JSON.parse(localStorage.getItem(tdShareKey(who))); return d && typeof d === "object" ? d : null; } catch { return null; } }
 function tdShareStore() {
   if (!tdShareTest() || !tdShareOn()) return;
-  const owned = Object.fromEntries(Object.entries(td.owned).filter(([id]) => tdBase(tdModeOf(id)) === tdLoanRoom()));
+  const owned = Object.fromEntries(Object.entries(td.owned).filter(([id]) => !tdUniq(id) && tdBase(tdModeOf(id)) === tdLoanRoom()));
   const abyss6 = tdClearedIn(tdLoanRoom() === "forestal" ? "abf" : "abi", 6); // (per al Cor de l'Abisme)
   try { localStorage.setItem(tdShareKey(tdShareWho()), JSON.stringify({ share: td.share, loan: td.loan, loan2: td.loan2, owned, abyss6 })); } catch {}
 }
@@ -62,7 +62,7 @@ function tdShareOtherCreature(id) {
   return { level: Math.max(1, Math.min(TD_LEVEL_PER_STAR * stars, Math.floor(Number(o.level) || 1))), stars };
 }
 const tdShareOtherList = () => Object.keys(tdShareOther?.data?.owned || {}).filter(id => tdShareOtherCreature(id));
-const tdShareMine = () => Object.keys(td.owned).filter(id => tdBase(tdModeOf(id)) === tdLoanRoom());
+const tdShareMine = () => Object.keys(td.owned).filter(id => !tdUniq(id) && tdBase(tdModeOf(id)) === tdLoanRoom()); // (les Úniques no es presten)
 
 // Amb la partida de l'altre llegida: la prestada s'actualitza (nivell i estrelles de l'amo) i, si m'ha deixat la que li
 // havia demanat, se'm posa sola al buit. Torna si ha canviat alguna cosa.
@@ -120,7 +120,7 @@ function tdShareAction(btn) {
       tdShareSend({ k: "ask", def }); tdSharePick = "";
       toast(`📨 Has demanat ${TD_DEFENDERS[def].name} a ${tdShareOtherName()}`, "good"); break;
     case "give":
-      if (!td.owned[def] || tdBase(tdModeOf(def)) !== tdLoanRoom()) break;
+      if (!td.owned[def] || tdUniq(def) || tdBase(tdModeOf(def)) !== tdLoanRoom()) break;
       tdShareSend({ k: "give", def }); tdSharePick = "";
       toast(`🎁 Li has enviat ${TD_DEFENDERS[def].name} a ${tdShareOtherName()}: ara l'ha d'acceptar`, "good"); break;
     case "cancel": td.share.out = td.share.out.filter(x => x.n !== n); tdSave(); break;

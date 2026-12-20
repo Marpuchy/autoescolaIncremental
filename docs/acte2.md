@@ -1248,3 +1248,8 @@ l'Abisme). Cada forma canvia un dels dos elements per un de ciutat. Esbossos bas
   403 0,88 · 404 0,92 · 405 1,05 · 406 0,85 (×`TD_METRO_EASE` 0,5). Resultats: ★1 Nv5, món 1: Forestal 100, Informàtica 85
   (a penes); món 2: 49 (no); Nv15★3: món 2 69/99, món 3 59/79; Nv25★5: món 4 87/99, món 5 100/100, món 6 39/69 (el bot
   no sap usar la llum a les apagades). **`TD_METRO_LIVE` = true: la Metròpoli, oberta.**
+
+## (20/12) Les Úniques i la sala de Nadal
+Les criatures Úniques (la Granoteta reina i el Tió) serveixen a tots els planetes, amb el dany de cada planeta
+(`TD_UNIQ_PLANET`). La sala de Nadal és una sala de la nau a què s'arriba per la trampilla de l'habitació; el seu camp
+de proves deixa provar les Matrícules de qualsevol planeta en la seua forma més forta. Detall a `docs/estudi.md`.

@@ -23,6 +23,7 @@ function openRoom() {
   // acte 2: per la finestra es veu la nau, esperant fora; fins que eixes de la Terra, la finestra (i el botó) brillen
   const ready = sp && typeof tdA2Carry === "function" && !tdA2Carry(tdA2Room());
   roomShip(sp);
+  if (typeof tdXmasRoom === "function") tdXmasRoom(); // (Nadal: la trampilla del terra)
   $("room-art-space")?.classList.toggle("room-news", ready);
   document.querySelectorAll('button[data-room="space"]').forEach(b => b.classList.toggle("room-news", ready));
 }
@@ -59,7 +60,8 @@ function goRoomSpot(name) {
     if (cloudWho() && !cloudCanWrite("autoescola") && !cloudViewing("autoescola")) { cloudVisitAutoescola(); return; }
     closeRoom(); openHub(); return;
   }
-  if (name === "settings") { openSettings(); return; }                // la vitrina: ajustos
+  if (name === "settings") { openSettings(); return; }
+  if (name === "xmas") { if (typeof tdXmasOn === "function" && tdXmasOn()) tdOpenXmas(); return; } // (Nadal: la trampilla)                // la vitrina: ajustos
   if (name === "space") { if (tdA2Open()) tdOpenSpace(); return; }     // la finestra: el sistema solar (acte 2)
   if (name === "study" || name === "forestal") tdFromShip = false;     // s'hi entra des de l'habitació: s'hi torna
   if (name === "study") { closeRoom(); tdOpenLobby("informatic"); }     // l'ordinador: sala d'estudi d'Informàtica

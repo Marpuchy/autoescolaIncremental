@@ -152,7 +152,7 @@ const TD_SHIP_PLACES = ["terra", "abisme", "metropoli"];
 const tdShipPlace = id => TD_SHIP_PLACES.indexOf(tdPlanetOf(tdModeOf(id))); // 0 la Terra, 1 l'Abisme, 2 la Metròpoli
 function tdShipBookList(tab) {
   const room = tdA2Room();
-  return Object.keys(TD_DEFENDERS).filter(id => TD_DEFENDERS[id].subj === tab && tdBase(tdModeOf(id)) === room && TD_ART[id] && !TD_MERGED[id])
+  return Object.keys(TD_DEFENDERS).filter(id => TD_DEFENDERS[id].subj === tab && !tdUniq(id) && tdBase(tdModeOf(id)) === room && TD_ART[id] && !TD_MERGED[id])
     .sort((a, b) => tdShipPlace(a) - tdShipPlace(b) || TD_RAR_ORDER.indexOf(TD_DEFENDERS[a].rar) - TD_RAR_ORDER.indexOf(TD_DEFENDERS[b].rar));
 }
 function tdShipBook(tab = tdShipBk.tab, page = tdShipBk.page) {

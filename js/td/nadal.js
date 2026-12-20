@@ -1,0 +1,168 @@
+// ===== ESDEVENIMENT DE NADAL (del 20/12 al 6/1) · la sala de Nadal de la nau =====
+// A l'habitació apareix una trampilla al terra: baixa a una sala de la nau decorada (l'arbre, llums, neu per les
+// finestres). La consola obri el camp de proves: tries Matrícules d'Honor dels mons que ja has passat i un d'eixos mons,
+// i el combat de veritat s'obri en un iframe (tdnadal.html + js/td/nadal-camp.js): Nv. 25, ★5, la forma més forta,
+// maná infinit i onades sense fi. No dona res ni guarda res (l'iframe té una partida nova en memòria).
+// Fora de les dates no es veu (a la versió de proves, sempre).
+const TD_XMAS = { show: ["20/12/2026", "06/01/2027"], max: 8 };
+const tdXmasOn = () => tdInDates(TD_XMAS.show) || (typeof cloudProd === "function" && !cloudProd());
+
+// ---- la trampilla de l'habitació (al terra de fusta, entre la motxilla i la calaixera)
+function tdXmasRoom() {
+  const svg = $("room-scene")?.querySelector("svg"); if (!svg) return;
+  svg.querySelectorAll(".room-xmas").forEach(n => n.remove());
+  const on = tdXmasOn();
+  document.querySelectorAll('[data-room="xmas"]').forEach(b => { b.hidden = !on; });
+  if (!on) return;
+  const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+  g.setAttribute("class", "room-xmas hub-art"); g.id = "room-art-xmas";
+  // en perspectiva: la vora de davant més ampla. Taulons, la frontissa, l'anella i un llaç; per les escletxes ix llum
+  g.innerHTML = `<path d="M968 708 L1070 708 L1088 770 L952 770 Z" fill="#000" opacity="0.18" transform="translate(3 3)"/>
+    <path class="rx-glow" d="M968 708 L1070 708 L1088 770 L952 770 Z" fill="#ffd86a" opacity="0.35"/>
+    <path d="M970 710 L1068 710 L1085 767 L955 767 Z" fill="#8a5a32" stroke="#4a2e16" stroke-width="3"/>
+    ${[0.25, 0.5, 0.75].map(k => `<path d="M${(970 + 98 * k).toFixed(0)} 710 L${(955 + 130 * k).toFixed(0)} 767" stroke="#4a2e16" stroke-width="2"/>`).join("")}
+    <path d="M962 724 L1076 724 M958 752 L1081 752" stroke="#3a3a40" stroke-width="4" opacity="0.8"/>
+    <ellipse cx="1020" cy="742" rx="9" ry="5" fill="none" stroke="#c8c8d0" stroke-width="2.4"/>
+    <path d="M1020 710 V767 M965 738 H1078" stroke="#d02a2a" stroke-width="5" opacity="0.9"/>
+    <g transform="translate(1020 738)"><path d="M0 0 C-14 -12 -22 -2 -12 4 Z M0 0 C14 -12 22 -2 12 4 Z" fill="#e83a3a" stroke="#8a1a1a" stroke-width="1.4"/><circle r="3.4" fill="#ff5a5a"/>
+      <path d="M-2 3 L-8 14 M2 3 L8 14" stroke="#e83a3a" stroke-width="3" stroke-linecap="round"/></g>
+    ${[[960, 700], [1080, 698], [1094, 760], [946, 772]].map(([x, y], i) => `<path class="rx-spark" style="animation-delay:${i * 0.5}s" d="M${x} ${y - 6} L${x + 1.6} ${y - 1.6} L${x + 6} ${y} L${x + 1.6} ${y + 1.6} L${x} ${y + 6} L${x - 1.6} ${y + 1.6} L${x - 6} ${y} L${x - 1.6} ${y - 1.6} Z" fill="#fff6c8"/>`).join("")}
+    <rect class="hub-hit" data-room="xmas" tabindex="0" role="button" aria-label="Trampilla: la sala de Nadal" x="940" y="694" width="160" height="86" fill="transparent"><title>Trampilla: la sala de Nadal</title></rect>`;
+  svg.appendChild(g);
+}
+
+// ---- la sala de Nadal (una sala de la nau, en perspectiva, com les altres)
+function tdXmasScene() {
+  const star = (x, y, r) => `<path d="M${x} ${y - r} L${x + r * 0.3} ${y - r * 0.3} L${x + r} ${y} L${x + r * 0.3} ${y + r * 0.3} L${x} ${y + r} L${x - r * 0.3} ${y + r * 0.3} L${x - r} ${y} L${x - r * 0.3} ${y - r * 0.3} Z"`;
+  const bulbs = ["#ff4a4a", "#ffd23f", "#4ae08a", "#4ab8ff", "#ff7ad8"];
+  // l'arbre: tres pisos de branques, garlanda de llums que parpellegen, boles i l'estrela
+  const tiers = [[760, 210, 170], [640, 170, 150], [530, 130, 130], [430, 90, 110]];
+  const tree = `<g class="xm-tree">
+    <rect x="502" y="760" width="36" height="46" fill="#5a3a1e" stroke="#3a2410" stroke-width="3"/>
+    ${tiers.map(([y, w, h]) => `<path d="M${520 - w} ${y} Q520 ${y - 20} ${520 + w} ${y} L520 ${y - h} Z" fill="#1f6a3a" stroke="#0f3a1e" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M${520 - w * 0.6} ${y - 14} Q520 ${y - 34} ${520 + w * 0.6} ${y - 14}" stroke="#2f8a4a" stroke-width="4" fill="none"/>`).join("")}
+    ${tiers.map(([y, w], k) => `<path d="M${520 - w * 0.9} ${y - 12} Q520 ${y + 14} ${520 + w * 0.85} ${y - 30}" stroke="#2a2a2a" stroke-width="1.6" fill="none"/>
+      ${Array.from({ length: 7 }, (_, i) => { const t = (i + 0.5) / 7, x = 520 - w * 0.9 + (w * 1.75) * t, yy = y - 12 + (Math.sin(t * Math.PI) * 18) - 18 * t;
+        return `<circle class="xm-bulb b${(i + k) % 3}" cx="${x.toFixed(0)}" cy="${yy.toFixed(0)}" r="6" fill="${bulbs[(i + k) % 5]}"/>`; }).join("")}`).join("")}
+    ${[[455, 700, "#d02a2a"], [600, 690, "#ffd23f"], [470, 590, "#4ab8ff"], [575, 575, "#ff7ad8"], [505, 480, "#d02a2a"], [545, 420, "#4ae08a"], [430, 750, "#c0c8d8"], [640, 745, "#4ab8ff"]].map(([x, y, c]) =>
+      `<circle cx="${x}" cy="${y}" r="11" fill="${c}" stroke="#fff" stroke-width="1.4" opacity="0.95"/><circle cx="${x - 3}" cy="${y - 4}" r="3" fill="#fff" opacity="0.6"/>`).join("")}
+    <g class="xm-star">${star(520, 300, 34)} fill="#ffd23f" stroke="#fff3b0" stroke-width="3"/><circle cx="520" cy="300" r="48" fill="#ffd23f" opacity="0.18"/></g></g>`;
+  const gift = (x, y, w, h, c, r) => `<g><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="${c}" stroke="#0008" stroke-width="2"/>
+    <path d="M${x + w / 2} ${y} V${y + h} M${x} ${y + h * 0.45} H${x + w}" stroke="${r}" stroke-width="6"/>
+    <path d="M${x + w / 2} ${y} c-14 -16 -26 -4 0 0 c14 -16 26 -4 0 0" fill="none" stroke="${r}" stroke-width="4"/></g>`;
+  const gifts = `<g class="xm-gifts">${gift(400, 790, 70, 56, "#c02a2a", "#ffd23f")}${gift(590, 798, 84, 50, "#2a6ac0", "#fff")}${gift(486, 812, 54, 40, "#2a8a3a", "#ff4a4a")}${gift(352, 818, 44, 34, "#8a3ac0", "#ffd23f")}</g>`;
+  // les finestres rodones de la nau: estels i neu que cau (és Nadal a tot l'univers)
+  const port = (cx, cy, r) => `<g><circle cx="${cx}" cy="${cy}" r="${r + 14}" fill="#5a6474" stroke="#2b313b" stroke-width="4"/>
+    <clipPath id="xm-p${cx}"><circle cx="${cx}" cy="${cy}" r="${r}"/></clipPath><circle cx="${cx}" cy="${cy}" r="${r}" fill="#0a1430"/>
+    <g clip-path="url(#xm-p${cx})">${Array.from({ length: 9 }, (_, i) => `<circle cx="${cx - r + ((i * 37) % (2 * r))}" cy="${cy - r + ((i * 53) % (2 * r))}" r="1.6" fill="#fff" opacity="0.8"/>`).join("")}
+      <g class="xm-snow">${Array.from({ length: 12 }, (_, i) => `<circle cx="${cx - r + ((i * 29) % (2 * r))}" cy="${cy - r - 10 + ((i * 41) % (2 * r))}" r="${2 + (i % 3)}" fill="#fff" style="animation-delay:${(-i * 0.37).toFixed(2)}s"/>`).join("")}</g></g>
+    ${[0, 60, 120, 180, 240, 300].map(a => `<circle cx="${(cx + Math.cos(a * Math.PI / 180) * (r + 7)).toFixed(0)}" cy="${(cy + Math.sin(a * Math.PI / 180) * (r + 7)).toFixed(0)}" r="3" fill="#2b313b"/>`).join("")}</g>`;
+  // la garlanda del sostre, amb llums
+  const garland = `<path d="M360 160 Q560 230 800 165 Q1040 230 1240 160" stroke="#1f6a3a" stroke-width="12" fill="none" stroke-linecap="round"/>
+    ${Array.from({ length: 16 }, (_, i) => { const t = i / 15, seg = t < 0.5 ? t * 2 : (t - 0.5) * 2, x0 = t < 0.5 ? 360 : 800, x = x0 + 440 * seg, y = 160 + 4 * 45 * seg * (1 - seg) + (t < 0.5 ? 5 * seg : 5 * (1 - seg));
+      return `<circle class="xm-bulb b${i % 3}" cx="${x.toFixed(0)}" cy="${(y + 6).toFixed(0)}" r="6" fill="${bulbs[i % 5]}"/>`; }).join("")}`;
+  // la consola del camp de proves: una taula amb l'holograma d'un camí i una Matrícula
+  const consola = `<g class="xm-console"><path d="M1040 640 L1300 640 L1330 760 L1010 760 Z" fill="#3a4252" stroke="#1a1e26" stroke-width="4"/>
+    <path d="M1010 760 L1330 760 L1330 790 L1010 790 Z" fill="#262c38"/><rect x="1060" y="650" width="220" height="24" rx="6" fill="#141a24"/>
+    ${[0, 1, 2, 3, 4].map(i => `<circle cx="${1078 + i * 46}" cy="662" r="6" fill="${bulbs[i]}" class="xm-bulb b${i % 3}"/>`).join("")}
+    <g class="xm-holo"><path d="M1070 690 L1270 690 L1250 620 L1090 620 Z" fill="#4af0ff" opacity="0.08"/>
+      <path d="M1060 640 L1110 470 M1280 640 L1230 470" stroke="#4af0ff" stroke-width="1.4" opacity="0.4"/>
+      <rect x="1100" y="440" width="140" height="150" rx="10" fill="#0a2030" stroke="#4af0ff" stroke-width="3" opacity="0.85"/>
+      <path d="M1114 560 H1160 V500 H1226" stroke="#4af0ff" stroke-width="5" fill="none" opacity="0.7"/>
+      <path d="M1170 470 L1176 486 L1192 486 L1180 496 L1184 512 L1170 502 L1156 512 L1160 496 L1148 486 L1164 486 Z" fill="#ff3b4e" stroke="#ffd0d6" stroke-width="2"/>
+      <text x="1170" y="580" text-anchor="middle" font-size="15" font-weight="800" fill="#bff8ff" font-family="system-ui">CAMP DE PROVES</text></g></g>`;
+  // l'escala per on has baixat (la trampilla, al sostre)
+  const ladder = `<g class="xm-ladder"><path d="M170 40 L330 40 L310 90 L190 90 Z" fill="#1a1e26" stroke="#5a6474" stroke-width="4"/>
+    <path d="M205 90 L180 860 M295 90 L320 860" stroke="#8a94a4" stroke-width="10" stroke-linecap="round"/>
+    ${Array.from({ length: 11 }, (_, i) => { const y = 140 + i * 68, k = (y - 90) / 770; return `<path d="M${(205 - 25 * k).toFixed(0)} ${y} L${(295 + 25 * k).toFixed(0)} ${y}" stroke="#a8b2c2" stroke-width="7" stroke-linecap="round"/>`; }).join("")}
+    <circle cx="250" cy="64" r="22" fill="#ffd86a" opacity="0.25"/></g>`;
+  const panels = `${[0.2, 0.4, 0.6, 0.8].map(k => `<path d="M${360 + 880 * k} 140 V640" stroke="#2b313b" stroke-width="3"/>`).join("")}
+    <path d="M360 430 H1240" stroke="#2b313b" stroke-width="3"/>
+    ${Array.from({ length: 7 }, (_, i) => `<path d="M${(360 - 360 * (i + 1) / 7).toFixed(0)} ${(640 + 260 * (i + 1) / 7).toFixed(0)} L${(1240 + 360 * (i + 1) / 7).toFixed(0)} ${(640 + 260 * (i + 1) / 7).toFixed(0)}" stroke="#1e2430" stroke-width="2"/>`).join("")}
+    ${[-3, -2, -1, 0, 1, 2, 3].map(i => `<path d="M${800 + i * 126} 640 L${800 + i * 330} 900" stroke="#1e2430" stroke-width="2"/>`).join("")}`;
+  const snowFloor = `<ellipse cx="520" cy="842" rx="250" ry="34" fill="#e8f2ff" opacity="0.12"/>`; // (la catifa de neu, davall de l'arbre)
+  return `<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet" aria-label="La sala de Nadal">
+    <rect width="1600" height="900" fill="#0b0f18"/>
+    <path d="M0 0 H1600 L1240 140 H360 Z" fill="#1a1f2a"/><path d="M0 0 L360 140 V640 L0 900 Z" fill="#202634"/><path d="M1600 0 L1240 140 V640 L1600 900 Z" fill="#202634"/>
+    <rect x="360" y="140" width="880" height="500" fill="#2a3140"/><path d="M360 640 H1240 L1600 900 H0 Z" fill="#161b24"/>
+    ${panels}${[700, 860, 1020].map(x => port(x, 320, 54)).join("")}${garland}
+    <path d="M0 0 L360 140 M1600 0 L1240 140 M360 640 L0 900 M1240 640 L1600 900" stroke="#0e1218" stroke-width="4"/>
+    ${ladder}${snowFloor}${tree}${gifts}${consola}
+    <g class="xm-wreath"><circle cx="1420" cy="330" r="54" fill="none" stroke="#1f6a3a" stroke-width="22"/>${Array.from({ length: 8 }, (_, i) => `<circle cx="${(1420 + Math.cos(i * 0.785) * 54).toFixed(0)}" cy="${(330 + Math.sin(i * 0.785) * 54).toFixed(0)}" r="6" fill="#e83a3a"/>`).join("")}
+      <path d="M1420 384 c-18 -4 -26 14 -10 16 Z M1420 384 c18 -4 26 14 10 16 Z" fill="#e83a3a"/></g>
+    ${[["camp", 1000, 420, 350, 390, "Consola: el camp de proves"], ["tree", 300, 250, 440, 560, "L'arbre de Nadal"], ["up", 150, 30, 200, 560, "Escala: tornar a l'habitació"]].map(([s, x, y, w, h, t]) =>
+      `<rect class="hub-hit" data-xmas="${s}" tabindex="0" role="button" aria-label="${t}" x="${x}" y="${y}" width="${w}" height="${h}" fill="transparent"><title>${t}</title></rect>`).join("")}
+  </svg>`;
+}
+
+function tdOpenXmas() {
+  if (typeof closeRoom === "function") closeRoom();
+  $("xmas").hidden = false; document.body.classList.add("xmas-open");
+  $("xmas-scene").innerHTML = tdXmasScene();
+  $("xmas-info").hidden = true;
+}
+function tdCloseXmas() {
+  tdXmasCampClose();
+  $("xmas").hidden = true; document.body.classList.remove("xmas-open");
+  if (typeof openRoom === "function") openRoom();
+}
+
+// ---- el camp de proves: què es pot triar
+// les Matrícules dels mons que ja has passat (la del món: TD_FORGE[id].world) i la seua forma més forta, si ja l'has vista:
+// les de la Terra, l'abissal (fase 4) si ja has arribat a l'Abisme; les de l'Abisme, la de neó si ja has arribat a la Metròpoli
+const tdXmasReached = pl => !!(pl === "abisme" ? td.a2?.arrived && Object.values(td.a2.arrived).some(Boolean) : td.a2?.reached?.[pl] && Object.values(td.a2.reached[pl]).some(Boolean));
+function tdXmasPhase(id) {
+  const pl = tdPlanetOfWorld(TD_FORGE[id].world);
+  if (pl === "terra" && TD_MH_ABYSS[id] && tdXmasReached("abisme")) return 4;
+  if (pl === "abisme" && typeof TD_MH_METRO_DATA !== "undefined" && TD_MH_METRO_DATA[id] && tdXmasReached("metropoli")) return 4;
+  return null;
+}
+const tdXmasMhs = () => Object.keys(TD_FORGE).filter(id => TD_DEFENDERS[id] && TD_MH_ORIG(id).rar === "mh" && (td.worlds?.[TD_FORGE[id].world]?.clears || 0) > 0)
+  .sort((a, b) => TD_FORGE[a].world - TD_FORGE[b].world);
+const tdXmasWorlds = () => TD_WORLDS.filter(w => !w.soon && w.id < 900 && (td.worlds?.[w.id]?.clears || 0) > 0);
+let tdXmasSel = [], tdXmasWorld = null;
+function tdXmasPicker() {
+  const mhs = tdXmasMhs(), worlds = tdXmasWorlds();
+  tdXmasSel = tdXmasSel.filter(id => mhs.includes(id));
+  if (!worlds.some(w => w.id === tdXmasWorld)) tdXmasWorld = worlds[worlds.length - 1]?.id ?? null;
+  const box = $("xmas-info");
+  const name = id => { const p = tdXmasPhase(id); return p === 4 ? (TD_MH_ABYSS[id]?.name || TD_MH_METRO_DATA?.[id]?.name || TD_DEFENDERS[id].name) : TD_MH_ORIG(id).name; };
+  box.innerHTML = `<div class="td-card xm-card" role="dialog" aria-label="Camp de proves"><button class="small secondary hub-card-close" data-xmas="close" aria-label="Tancar">✕</button>
+    <h3>🎄 Camp de proves</h3>
+    ${!mhs.length ? `<p class="muted">Encara no has passat l'onada 100 de cap món: quan ho faces, ací podràs provar la seua Matrícula d'Honor.</p>` : `
+    <p class="muted">Tria fins a ${TD_XMAS.max} Matrícules d'Honor dels mons que has passat i on jugar. Totes van al màxim (Nv. 25, ★5, ◆◆◆◆◆ i la forma més forta que coneixes), amb maná infinit i distraccions sense fi. Només és per jugar: no guarda res.</p>
+    <label class="xm-world">🗺️ Món: <select data-xmas-world>${worlds.map(w => `<option value="${w.id}"${w.id === tdXmasWorld ? " selected" : ""}>${tdPlanetIcon(tdPlanetOfWorld(w.id))} ${w.name}</option>`).join("")}</select></label>
+    <div class="xm-mhs">${mhs.map(id => `<button class="xm-mh${tdXmasSel.includes(id) ? " on" : ""}" data-xmas-mh="${id}" aria-pressed="${tdXmasSel.includes(id)}"><span class="xm-mh-art">${tdCreatureSvg(id)}</span><span>${name(id)}</span>${tdXmasPhase(id) === 4 ? `<em>${tdPlanetOfWorld(TD_FORGE[id].world) === "terra" ? "abissal" : "de neó"}</em>` : ""}</button>`).join("")}</div>
+    <div class="xm-go"><span class="muted">${tdXmasSel.length} / ${TD_XMAS.max}</span><button data-xmas="go"${tdXmasSel.length ? "" : " disabled"}>▶ Començar</button></div>`}</div>`;
+  box.hidden = false;
+}
+function tdXmasCampOpen() {
+  if (!tdXmasSel.length || tdXmasWorld == null) return;
+  const m = tdXmasSel.map(id => { const p = tdXmasPhase(id); return p == null ? id : `${id}:${p}`; }).join(",");
+  tdXmasCampClose();
+  const o = document.createElement("div"); o.id = "xmas-camp";
+  o.innerHTML = `<iframe title="Camp de proves" src="tdnadal.html?m=${encodeURIComponent(m)}&w=${tdXmasWorld}"></iframe>`;
+  $("xmas").appendChild(o);
+  $("xmas-info").hidden = true;
+}
+function tdXmasCampClose() { $("xmas-camp")?.remove(); }
+addEventListener("message", ev => { if (ev.data?.tdSandbox === "close" && ev.source === $("xmas-camp")?.querySelector("iframe")?.contentWindow) tdXmasCampClose(); });
+
+function initXmas() {
+  const go = id => {
+    if (id === "up") tdCloseXmas();
+    else if (id === "tree") toast("🎄 Bon Nadal! Baix de l'arbre, el Tió: mira el correu de la sala", "good");
+    else if (id === "camp") tdXmasPicker();
+    else if (id === "close") $("xmas-info").hidden = true;
+    else if (id === "go") tdXmasCampOpen();
+  };
+  $("xmas").addEventListener("click", ev => {
+    const mh = ev.target.closest("[data-xmas-mh]");
+    if (mh) { const id = mh.dataset.xmasMh; tdXmasSel = tdXmasSel.includes(id) ? tdXmasSel.filter(x => x !== id) : tdXmasSel.length < TD_XMAS.max ? [...tdXmasSel, id] : tdXmasSel; tdXmasPicker(); return; }
+    const b = ev.target.closest("[data-xmas]"); if (b) { go(b.dataset.xmas); return; }
+    if (ev.target === $("xmas-info")) $("xmas-info").hidden = true;
+  });
+  $("xmas").addEventListener("change", ev => { if (ev.target.matches("[data-xmas-world]")) tdXmasWorld = Number(ev.target.value); });
+  $("xmas-scene").addEventListener("keydown", ev => { const b = ev.target.closest?.("[data-xmas]"); if (b && (ev.key === "Enter" || ev.key === " ")) { ev.preventDefault(); go(b.dataset.xmas); } });
+}
+initXmas();

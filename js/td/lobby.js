@@ -423,7 +423,7 @@ function tdGachaHtml() {
 function tdSummonHtml() {
   const s = tdSubj, F = TD_SUBJECTS[s], p = td.pity[s] || { epic: 0, llegendari: 0, mitic: 0 }, n = td.pergamins[s] || 0, P = TD_POINTS[tdBase(tdRoom)];
   const ord = ["comu", "rar", "epic", "llegendari", "mitic"]; // el que pot eixir, de menys a més rar
-  const pool = Object.entries(TD_DEFENDERS).filter(([id, d]) => d.subj === s && d.rar !== "mh" && !tdForgedInto(id) && tdModeOf(id) === tdRoom).sort((a, b) => ord.indexOf(a[1].rar) - ord.indexOf(b[1].rar));
+  const pool = Object.entries(TD_DEFENDERS).filter(([id, d]) => d.subj === s && d.rar !== "mh" && !d.uniq && !tdForgedInto(id) && tdModeOf(id) === tdRoom).sort((a, b) => ord.indexOf(a[1].rar) - ord.indexOf(b[1].rar));
   const R = tdRates(s), boost = !!td.boost[s], pct = x => String(+(x * 100).toFixed(1)).replace(".", ",") + " %";
   const small = pool.filter(([, d]) => !["llegendari", "mitic"].includes(d.rar)), feat = pool.filter(([, d]) => ["llegendari", "mitic"].includes(d.rar));
   const card = ([id, d]) => `<div class="td-banner-c rar-${d.rar}" title="${d.name} · ${TD_RARITIES[d.rar].name} · ${pct(R[d.rar])}${d.rar === "mitic" ? ` (segura amb un ${TD_MYTHIC_GRADE} o més a l'examen final)` : ""}">
@@ -654,7 +654,7 @@ const TD_TEAM_SORTS = {
   lvl: ["⬆️ Nivell", (a, b) => (td.owned[b].level - td.owned[a].level) || (tdStars(b) - tdStars(a))],
   role: ["🎯 Tipus", (a, b) => TD_DEFENDERS[a].role.localeCompare(TD_DEFENDERS[b].role)],
 };
-const TD_RAR_ORDER = ["comu", "rar", "epic", "llegendari", "mitic", "mh"];
+const TD_RAR_ORDER = ["comu", "rar", "epic", "llegendari", "mitic", "mh", "unica"];
 // Bestiari per planetes: de quin planeta (i a l'Abisme, de quina sala) és cada distracció, pel primer món on ix (les que
 // ixen d'una altra —els scrolls menuts, les pestanyes— van amb la que les trau)
 const tdBeastHome = (() => { let map = null; return id => {
@@ -676,10 +676,13 @@ function tdBookList(kind, tab) {
   // (només les de la sala on s'està: a l'Abisme, les seues i la Matrícula que t'has endut, ferida)
   const here = id => tdModeOf(id) === tdRoom || (!!TD_MODE_BASE[tdRoom] && typeof tdA2Carry === "function" && (id === tdA2Carry(tdBase(tdRoom))
     || (!cloudProd() && TD_DEFENDERS[id].rar === "mh" && tdA2FromPrev(id, tdRoom)))); // (en proves, totes les Matrícules de la sala)
-  return Object.keys(TD_DEFENDERS).filter(id => TD_DEFENDERS[id].subj === tab && here(id)).sort((a, b) => TD_RAR_ORDER.indexOf(TD_DEFENDERS[a].rar) - TD_RAR_ORDER.indexOf(TD_DEFENDERS[b].rar));
+  if (tab === "uniq") return Object.keys(TD_DEFENDERS).filter(id => tdUniq(id) && td.owned[id]); // (20/12) les Úniques: només les que t'han regalat
+  return Object.keys(TD_DEFENDERS).filter(id => TD_DEFENDERS[id].subj === tab && !tdUniq(id) && here(id)).sort((a, b) => TD_RAR_ORDER.indexOf(TD_DEFENDERS[a].rar) - TD_RAR_ORDER.indexOf(TD_DEFENDERS[b].rar));
 }
 function tdBookHtml(kind) {
-  const tabs = kind === "bestiary" ? tdBeastTabs() : [...tdFields().map(s => [s, `${TD_SUBJECTS[s].icon} ${TD_SUBJECTS[s].short}`]), ["team", "⚔️ Equip"]];
+  const tabs = kind === "bestiary" ? tdBeastTabs() : [...tdFields().map(s => [s, `${TD_SUBJECTS[s].icon} ${TD_SUBJECTS[s].short}`]),
+    ...(Object.keys(td.owned).some(tdUniq) ? [["uniq", "🎁 Úniques"]] : []), ["team", "⚔️ Equip"]];
+  if (kind !== "bestiary" && !tabs.some(([t]) => t === tdBook.tab)) tdBook = { tab: tabs[0][0], page: 0 };
   if (kind === "bestiary" && !tabs.some(([t]) => t === tdBook.tab)) tdBook = { tab: tdPlanetOf(tdRoom), page: 0 }; // (de primeres, el del planeta on estàs)
   const tab = tdBook.tab;
   const theme = kind === "bestiary" ? (tdBase(tdRoom) === "forestal" ? "best forest" : "best") : tab;
@@ -704,6 +707,7 @@ function tdBookHtml(kind) {
 // Índex del camp: a l'esquerra, la introducció; a la dreta, l'índex (només text i pàgina).
 // Les que no tens ixen amb interrogants.
 const TD_FIELD_INTRO = {
+  uniq: "Les criatures que t'han regalat: cadascuna és l'única que hi ha.",
   alg: "Criatures fetes de símbols matemàtics: sumes, vectors, matrius i determinants que prenen vida amb el que estudies. Colpegen fort i controlen el camí.",
   prg: "Criatures fetes de codi: puntuació, condicions i compiladors. Ràpides, llestes i plenes de trucs.",
   fau: "Criatures de la fauna: caça i pesca. Observen de lluny, enganxen i arrosseguen, enverinen i fan recular les distraccions pel camí.",
@@ -714,7 +718,7 @@ const TD_FIELD_INTRO = {
   cns: "Criatures de la conservació del medi: glans, fongs, passos de fauna i flora protegida. Cuiden el camí i fan créixer coses on passen les distraccions.",
 };
 function tdIndexPages(tab, list) {
-  const f = TD_SUBJECTS[tab], have = list.filter(tdKnown).length;
+  const f = tab === "uniq" ? { icon: "🎁", name: "Úniques", classes: [] } : TD_SUBJECTS[tab], have = list.filter(tdKnown).length;
   const row = (id, i) => {
     const d = TD_DEFENDERS[id], o = tdKnown(id);
     const rr = tdShownRar(id);
@@ -724,8 +728,9 @@ function tdIndexPages(tab, list) {
   };
   return [`<div class="tdbook-intro"><div class="tdbook-intro-icon">${f.icon}</div><h3 class="tdbook-name">${f.name}</h3>
       <p class="tdbook-text">${TD_FIELD_INTRO[tab] || ""}</p>
-      <p class="tdbook-text muted"><strong>Assignatures:</strong> ${f.classes.join(", ")}.</p>
-      <p class="tdbook-text muted">Invoca-les a l'altar amb pergamins de ${f.name}; la mítica és raríssima a l'altar, però és segura amb un ${TD_MYTHIC_GRADE} o més en un examen final.</p>
+      ${tab === "uniq" ? `<p class="tdbook-text muted">Criatures de regal: no ixen a l'altar. Arriben a ★5, pugen de nivell amb saber i serveixen a totes les sales i a tots els planetes (fan el mal que toca al planeta on estàs).</p>`
+        : `<p class="tdbook-text muted"><strong>Assignatures:</strong> ${f.classes.join(", ")}.</p>
+      <p class="tdbook-text muted">Invoca-les a l'altar amb pergamins de ${f.name}; la mítica és raríssima a l'altar, però és segura amb un ${TD_MYTHIC_GRADE} o més en un examen final.</p>`}
       <p class="tdbook-intro-count">En tens <strong>${have}</strong> de <strong>${list.length}</strong></p></div>`,
     `<h3 class="tdbook-name">Índex</h3><ol class="tdbook-index">${list.map(row).join("")}</ol>`];
 }
@@ -1048,7 +1053,7 @@ function tdMailHtml() {
 }
 // missatges de l'equip amb regals (es recullen una vegada)
 let tdMailOpen = null; // el missatge obert del correu (els altres, plegats)
-const tdMailHasGift = m => !!(tdMailScrolls(m).length || m.gift?.saber || (m.local && m.gift?.stelles && Object.values(m.gift.stelles).some(n => n > 0)));
+const tdMailHasGift = m => !!(tdMailScrolls(m).length || m.gift?.saber || (m.local && TD_DEFENDERS[m.gift?.creature]) || (m.local && m.gift?.stelles && Object.values(m.gift.stelles).some(n => n > 0)));
 function tdTeamMailHtml() {
   const fields = Object.keys(TD_SUBJECTS).filter(s => tdFields().includes(s));
   const E = tdMailEsc; // els del núvol venen de la base de dades: sempre escapats
@@ -1061,6 +1066,7 @@ function tdTeamMailHtml() {
       ${!got ? `<span class="td-mail-new">${gift ? "🎁" : "Nou"}</span>` : ""}<span class="td-mail-arrow" aria-hidden="true">${open ? "▴" : "▾"}</span></button>
     ${open ? `<div class="td-mail-body"><p>${E(m.text).replace(/\n/g, "<br>")}</p>
     ${gift ? `<div class="td-mail-gift">🎁 ${[...tdMailScrolls(m).filter(([s]) => typeof m.gift.pergamins === "object" || fields.includes(s)).map(([s, n]) => `${tdScrollSvg(s)} ${n} de ${TD_SUBJECTS[s].short}`),
+      ...(m.local && TD_DEFENDERS[m.gift.creature] ? [`${TD_DEFENDERS[m.gift.creature].name} (criatura Única, ★5)`] : []),
       ...(m.gift.saber ? [`✨ ${fmtNum(Math.round(Number(m.gift.saber) || 0))} de saber`] : []),
       ...(m.local && m.gift.stelles ? Object.entries(m.gift.stelles).filter(([k, n]) => TD_POINTS[k] && n > 0).map(([k, n]) => `${TD_POINTS[k].icon} ${n | 0} ${TD_POINTS[k].name}`) : [])].join(" · ")}</div>
     ${got ? `<div class="muted">✔ Recollit</div>` : tdViewingOf ? `<div class="muted">És la partida de l'altra persona</div>` : `<button data-mail="${E(m.id)}">Recollir</button>`}` : ""}</div>` : ""}</article>`; }).join("") || `<p class="muted">No tens cap missatge.</p>`}</div>`;
@@ -1198,7 +1204,8 @@ function initTdLobby() {
       if (m && !tdViewingOf && !tdMailHasGift(m) && tdClaimMail(m.id)) { tdLobbyHud(); tdMailboxFlag(); } // sense regal: llegit en obrir-lo
       tdRenderPanel();
     }
-    else if (ds.mail) { if (tdClaimMail(ds.mail)) { toast("🎁 Regal recollit!", "good"); tdRenderPanel(); tdLobbyHud(); tdMailboxFlag(); } }
+    else if (ds.mail) { if (tdClaimMail(ds.mail)) { toast("🎁 Regal recollit!", "good"); tdRenderPanel(); tdLobbyHud(); tdMailboxFlag();
+      const c = tdMailList().find(x => x.id === ds.mail)?.gift?.creature; if (c && TD_DEFENDERS[c]) tdReveal([{ id: c, isNew: true, stars: 5, saber: 0 }]); } } // (la criatura Única: es veu com quan ix a l'altar)
     else if (ds.ascend) { if (tdAscend(ds.ascend)) { toast(`⭐ ${TD_DEFENDERS[ds.ascend].name} puja a ★${tdStars(ds.ascend)}!`, "good"); tdRenderPanel(); } }
     else if (ds.eslot) { tdEquipSlot = ds.eslot; tdRenderPanel(); }
   });
