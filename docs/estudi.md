@@ -375,7 +375,7 @@ la forma imbuïda (`TD_MH_METRO_DATA`, `js/td/battle/12-mh-metro.js`). Detall a 
   no sap usar la llum a les apagades). **`TD_METRO_LIVE` = true: la Metròpoli, oberta.**
 
 ## Finestra flotant i app (20/12)
-- 📌 a la barra del combat (`#tdb-pip`) i «📌 Fixar» a la de les sales (`#btn-td-pip`: el món en marxa o l'últim; js/td/finestra.js): trau el combat a una finestra a part, sempre davant
+- 📌 a la barra del combat (`#tdb-pip`) (js/td/finestra.js; només al combat): trau el combat a una finestra a part, sempre davant
   (Document Picture-in-Picture; Chrome/Edge d'escriptori, també amb file://; si no hi és, avisa). `#td-battle` es mou sencer
   a la finestra i torna en tancar-la (o en eixir del combat). Mentre és fora: el bucle va amb el rellotge d'aquella
   finestra (`tdbRaf`), no compta com a «amagat» encara que la pestanya ho estiga, la mida és la de la finestra

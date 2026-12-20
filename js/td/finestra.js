@@ -54,13 +54,7 @@ async function tdInstallApp() { if (!tdInstallEvt) return; tdInstallEvt.prompt()
 
 addEventListener("DOMContentLoaded", () => {
   $("tdb-pip")?.addEventListener("click", tdPipToggle);
-  // des de la sala: el món que està en marxa (o l'últim), a la finestra flotant
-  $("btn-td-pip")?.addEventListener("click", () => {
-    if (tdPipWin) { tdPipWin.focus?.(); return; }
-    const w = tdb ? (tdb.world.base || tdb.world).id : td.idle?.world;
-    if (!w) { toast("📌 Primer obri un món: després el pots fixar en una finestra a part", "bad"); return; }
-    tdOpenBattle(w); if (!$("td-battle").hidden) tdPipOpen();
-  });
+
   document.querySelectorAll(".btn-install").forEach(b => b.addEventListener("click", tdInstallApp));
   tdPipBtn();
 });
