@@ -30,7 +30,10 @@ async function tdPipOpen() {
   D.getElementById = function (id) { return orig.id.call(D, id) || tdPipDoc?.getElementById(id) || null; };
   D.querySelector = function (s) { return orig.q.call(D, s) || tdPipDoc?.querySelector(s) || null; };
   D.querySelectorAll = function (s) { const a = [...orig.qa.call(D, s)]; return tdPipDoc ? a.concat([...tdPipDoc.querySelectorAll(s)]) : a; };
-  let rz = 0; w.addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => tdb && tdbBuildView(), 200); });
+  // (20/12) tot escala amb la finestra (barres, menús i mapa): com si fora una pantalla de 1300×820 encongida
+  const fit = () => { tdPipDoc.documentElement.style.zoom = Math.max(0.4, Math.min(1, w.innerWidth / 1300, w.innerHeight / 820)).toFixed(3); };
+  fit();
+  let rz = 0; w.addEventListener("resize", () => { fit(); clearTimeout(rz); rz = setTimeout(() => tdb && tdbBuildView(), 200); });
   w.addEventListener("pagehide", () => {
     mo.disconnect(); shut.disconnect(); Object.assign(D, { getElementById: orig.id, querySelector: orig.q, querySelectorAll: orig.qa });
     ph.replaceWith(B); tdPipWin = tdPipDoc = null; tdPipBtn();
