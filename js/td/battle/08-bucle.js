@@ -49,10 +49,10 @@ function tdbFx(kind, x, y, color, r = 60) {
 function tdbLoop(now) {
   const B = tdb;
   if (!B || (!B.idle && $("td-battle").hidden)) return; // els mons de 100 onades continuen encara que no es miren
-  if (now < (B.stopUntil || 0)) { B.last = now; requestAnimationFrame(tdbLoop); return; } // pausa d'impacte (mort d'un cap)
+  if (now < (B.stopUntil || 0)) { B.last = now; tdbRaf(tdbLoop); return; } // pausa d'impacte (mort d'un cap)
   const dt = Math.min((now - B.last) / 1000, 0.1);
   B.last = now;
-  if (!B.over && !tdbViewing() && !document.hidden && (B.started || B.wave > 0 || !B.idle || B.demo)) { // (amagat, l'avança el rellotge de visibilitychange)
+  if (!B.over && !tdbViewing() && !(document.hidden && !tdPipWin) && (B.started || B.wave > 0 || !B.idle || B.demo)) { // (amagat, l'avança el rellotge de visibilitychange)
     let speed = B.speed * tdDevSpeed * (now < (B.slowUntil || 0) ? B.slowK : 1); // (la càmera lenta en caure un cap, 09-celebra.js)
     if (B.bank > 0) { const extra = dt * speed * (TD_IDLE.offlineBoost - 1); B.bank = Math.max(0, B.bank - extra); speed *= TD_IDLE.offlineBoost; } // temps guardat
     let left = dt * speed;
@@ -63,7 +63,7 @@ function tdbLoop(now) {
   const seen = tdbSeen();
   document.body.classList.toggle("tdb-away", !seen);
   if (seen || (tdbPortalSeen() && now - (B.drawn || 0) > 160)) { B.drawn = now; tdbRender(); if (!seen) tdbPortalSnap(); }
-  requestAnimationFrame(tdbLoop);
+  tdbRaf(tdbLoop);
 }
 function tdbUpdate(dt) {
   tdb.time += dt;
@@ -1007,7 +1007,7 @@ function initTdBattle() {
   };
   document.addEventListener("visibilitychange", () => {
     clearInterval(hiddenTimer);
-    if (!tdb?.idle) return;
+    if (!tdb?.idle || tdPipWin) return; // (a la finestra flotant, el combat continua: no és temps de fora)
     if (document.hidden) {
       tdb.hiddenAt = Date.now(); tdb.savedAt = Date.now();
       td.idle = { world: (tdb.world.base || tdb.world).id, at: Date.now() }; tdSave();
@@ -1023,7 +1023,7 @@ function initTdBattle() {
   let lastPortrait = null;
   addEventListener("resize", () => {
     if (!tdBattleOpen()) return;
-    const p = innerWidth < innerHeight * 0.9;
+    const p = tdbWin().innerWidth < tdbWin().innerHeight * 0.9;
     if (p !== lastPortrait && p !== tdb.portrait) { lastPortrait = p; tdbBuildView(); }
   });
 }

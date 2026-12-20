@@ -373,3 +373,12 @@ la forma imbuïda (`TD_MH_METRO_DATA`, `js/td/battle/12-mh-metro.js`). Detall a 
   403 0,88 · 404 0,92 · 405 1,05 · 406 0,85 (×`TD_METRO_EASE` 0,5). Resultats: ★1 Nv5, món 1: Forestal 100, Informàtica 85
   (a penes); món 2: 49 (no); Nv15★3: món 2 69/99, món 3 59/79; Nv25★5: món 4 87/99, món 5 100/100, món 6 39/69 (el bot
   no sap usar la llum a les apagades). **`TD_METRO_LIVE` = true: la Metròpoli, oberta.**
+
+## Finestra flotant i app (20/12)
+- 📌 a la barra del combat (`#tdb-pip`, js/td/finestra.js): trau el combat a una finestra a part, sempre davant
+  (Document Picture-in-Picture; només Chrome/Edge d'escriptori i amb http(s), no amb file://). `#td-battle` es mou sencer
+  a la finestra i torna en tancar-la (o en eixir del combat). Mentre és fora: el bucle va amb el rellotge d'aquella
+  finestra (`tdbRaf`), no compta com a «amagat» encara que la pestanya ho estiga, la mida és la de la finestra
+  (`tdbWin`), i `document.getElementById/querySelector/querySelectorAll` també busquen dins d'ella.
+- El joc s'instal·la com a app: `manifest.webmanifest`, `sw.js` (no guarda res en memòria cau) i les icones
+  `img/app-192.png` i `img/app-512.png`; el botó «⬇ App» de la barra de les sales només ix quan el navegador ho permet.

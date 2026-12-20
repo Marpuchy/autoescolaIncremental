@@ -243,7 +243,7 @@ function tdOpenBattle(worldId = 1, background = false) {
   if (run?.snap) { tdb.speed = tdbSpeeds().includes(run.speed) ? run.speed : 1; tdbRestore(run.snap); }
   else tdbBuildView();
   tdb.last = performance.now();
-  requestAnimationFrame(tdbLoop);
+  tdbRaf(tdbLoop);
   if (tdb.idle) { td.idle = { world: world.id, at: Date.now() }; tdSave(); }
   if (!background) tdbShow();
 }
@@ -280,7 +280,7 @@ function tdbRedrawStudent() {
     `<title>Estudiant${td.equipped.length ? ": " + td.equipped.map(id => TD_ARTIFACTS[id].name).join(", ") : ""}</title>`;
 }
 function tdbBuildView() {
-  tdb.portrait = innerWidth < innerHeight * 0.9;
+  tdb.portrait = tdbWin().innerWidth < tdbWin().innerHeight * 0.9; // (la finestra on es veu: la pàgina o la flotant)
   const svg = $("tdb-svg");
   const V = tdb.world.extended ? tdb.world.ext.view : (tdb.world.base || tdb.world).view || [0, 0, 1600, 900]; // el mapa ampliat (onada 51+) es veu més lluny; (14/12) alguns mons ja són més grans (view)
   svg.setAttribute("viewBox", (tdb.portrait ? [900 - V[1] - V[3], V[0], V[3], V[2]] : V).join(" "));
