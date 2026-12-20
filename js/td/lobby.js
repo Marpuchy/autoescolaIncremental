@@ -926,9 +926,26 @@ const tdGrimoriHtml = () => tdBookHtml("grimori");
 // ---- portal (mons)
 // La Matrícula d'Honor que dona el món a l'onada 100: la primera vegada, la recepta o la pedra; si ja la tens, una còpia
 // cada vegada que el tornes a acabar (les còpies la pugen d'estrela)
+// (20/12) el que dona acabar els mons que no donen Matrícula (es veu, com la Matrícula, quan ja l'has acabat)
+const TD_WORLD_PRIZES = {
+  5: ["∞", "Sense límit", "Al combat, després del ×2: totes les criatures iguals que vulgues"], 105: "5",
+  6: ["👥", "Un buit més a l'equip", "I el Cor de la Terra: s'obri l'Abisme"], 106: "6",
+  205: ["💎", "Gemma de l'Abisme", "A l'altar: imbuir la teua Matrícula"], 305: "205",
+  206: ["🫀", "El Cor de l'Abisme", "S'obri la Metròpoli"], 306: "206",
+  405: ["💎", "Gemma de neó", "A l'altar: imbuir la teua Matrícula"], 505: "405",
+  406: ["💎", "Cristall unit", "Per a tots els planetes · +1 buit · +100.000 ✨"], 506: "406",
+};
+function tdWorldPrizeHtml(w) {
+  let P = TD_WORLD_PRIZES[w.id]; if (typeof P === "string") P = TD_WORLD_PRIZES[P]; if (!P) return "";
+  const done = td.worlds[w.id]?.clears > 0;
+  if (!done) return `<div class="td-world-mh secret" title="Acaba'l per a saber què dona"><span class="td-world-mh-art td-world-mh-q">?</span>
+    <span class="td-world-mh-txt"><b>🎁 ???</b><span>Onada ${TD_IDLE.waves}: una sorpresa</span></span></div>`;
+  return `<div class="td-world-mh own prize" title="${P[1]}: ${P[2]}"><span class="td-world-mh-art td-world-mh-ico">${P[0]}</span>
+    <span class="td-world-mh-txt"><b>🎁 ${P[1]}</b><span>${P[2]}</span></span></div>`;
+}
 function tdWorldMhHtml(w) {
   const k = Object.keys(TD_FORGE).find(id => TD_FORGE[id].world === w.id);
-  if (!k) return "";
+  if (!k) return tdWorldPrizeHtml(w);
   const d = TD_DEFENDERS[k], o = td.owned[k], F = TD_FORGE[k];
   // (16/12) no es mostra què dona fins que s'acaba: abans, només un misteri (ho demana el Marc)
   if (!o && !td.forge.includes(k) && !(td.worlds[w.id]?.clears > 0)) return `<div class="td-world-mh secret" title="Acaba'l per a saber què dona"><span class="td-world-mh-art td-world-mh-q">?</span>

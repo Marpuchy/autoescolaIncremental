@@ -382,3 +382,4 @@ la forma imbuïda (`TD_MH_METRO_DATA`, `js/td/battle/12-mh-metro.js`). Detall a 
   (`tdbWin`), tot escala amb la mida de la finestra (`zoom` del document, com una pantalla de 1300×820), i `document.getElementById/querySelector/querySelectorAll` també busquen dins d'ella.
 - El joc s'instal·la com a app: `manifest.webmanifest`, `sw.js` (no guarda res en memòria cau) i les icones
   `img/app-192.png` i `img/app-512.png`; el botó «⬇ App» de la barra de les sales només ix quan el navegador ho permet.
+- **Premis dels mons sense Matrícula** (20/12): `TD_WORLD_PRIZES` / `tdWorldPrizeHtml` al portal dels mons (5 i 6 de cada planeta: Sense límit, el buit i el Cor de la Terra, les Gemmes, el Cor de l'Abisme, el Cristall unit); com la Matrícula, es veu quan ja l'has acabat (abans, «🎁 ???»).
