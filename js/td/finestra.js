@@ -5,13 +5,14 @@
 // amagada), i $ i document.querySelector… també busquen dins d'ella. A més, el joc es pot instal·lar com a app
 // (manifest.webmanifest i sw.js): finestra pròpia, sense barra del navegador, amb icona a l'escriptori.
 let tdPipWin = null, tdPipDoc = null;
-const tdPipOk = () => "documentPictureInPicture" in window && location.protocol !== "file:";
+const tdPipOk = () => "documentPictureInPicture" in window; // (també amb file://: Chrome la deixa obrir si la pàgina és segura)
 const tdbRaf = f => (tdPipWin || window).requestAnimationFrame(f); // (el bucle del combat: el rellotge de la finestra on es veu)
 const tdbWin = () => tdPipWin || window; // (la mida de la finestra on es veu el combat)
 
 async function tdPipOpen() {
   if (tdPipWin) { tdPipWin.focus?.(); return; }
-  const B = $("td-battle"); if (!B || B.hidden || !tdPipOk()) return;
+  const B = $("td-battle"); if (!B || B.hidden) return;
+  if (!tdPipOk()) { toast("📌 La finestra flotant necessita Chrome o Edge d'ordinador (actualitzat)", "bad"); return; }
   let w;
   try { w = await documentPictureInPicture.requestWindow({ width: 760, height: 480 }); } catch { toast("⚠️ No s'ha pogut obrir la finestra flotant", "bad"); return; }
   tdPipWin = w; tdPipDoc = w.document;
@@ -38,7 +39,7 @@ async function tdPipOpen() {
   tdPipBtn();
   if (tdb) { tdbBuildView(); tdb.last = performance.now(); tdbRaf(tdbLoop); } // (el bucle passa al rellotge de la finestra)
 }
-function tdPipBtn() { const b = $("tdb-pip"); if (!b) return; b.hidden = !tdPipOk(); b.textContent = tdPipWin ? "📌 Tornar" : "📌"; b.title = tdPipWin ? "Tornar el combat a la pàgina" : "Finestra flotant: el combat en una finestra a part, sempre davant"; }
+function tdPipBtn() { const b = $("tdb-pip"); if (!b) return; b.hidden = false; b.textContent = tdPipWin ? "📌 Tornar" : "📌"; b.title = tdPipWin ? "Tornar el combat a la pàgina" : "Finestra flotant: el combat en una finestra a part, sempre davant"; }
 function tdPipToggle() { if (tdPipWin) tdPipWin.close(); else tdPipOpen(); }
 
 // ---- el joc com a app (instal·lar-lo: finestra pròpia, icona a l'escriptori i a la barra de tasques)
@@ -50,6 +51,13 @@ async function tdInstallApp() { if (!tdInstallEvt) return; tdInstallEvt.prompt()
 
 addEventListener("DOMContentLoaded", () => {
   $("tdb-pip")?.addEventListener("click", tdPipToggle);
+  // des de la sala: el món que està en marxa (o l'últim), a la finestra flotant
+  $("btn-td-pip")?.addEventListener("click", () => {
+    if (tdPipWin) { tdPipWin.focus?.(); return; }
+    const w = tdb ? (tdb.world.base || tdb.world).id : td.idle?.world;
+    if (!w) { toast("📌 Primer obri un món: després el pots fixar en una finestra a part", "bad"); return; }
+    tdOpenBattle(w); if (!$("td-battle").hidden) tdPipOpen();
+  });
   document.querySelectorAll(".btn-install").forEach(b => b.addEventListener("click", tdInstallApp));
   tdPipBtn();
 });
