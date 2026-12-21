@@ -10,15 +10,25 @@
 @keyframes uq-glow { 50% { filter: brightness(1.5) drop-shadow(0 0 3px #4fd1ff); } }
 .tdc-granreina .lily { animation: uq-float 5s ease-in-out infinite; }
 @keyframes uq-float { 50% { transform: translateY(1px); } }
+.tdc-granreina .ripple ellipse { transform-box: fill-box; transform-origin: center; animation: uq-ripple 3s ease-out infinite; }
+.tdc-granreina .ripple ellipse + ellipse { animation-delay: -1.5s; }
+@keyframes uq-ripple { 0% { transform: scale(0.85); opacity: 0.7; } 100% { transform: scale(1.12); opacity: 0; } }
+.tdc-granreina .rays { transform-box: view-box; transform-origin: 94px 20px; animation: uq-rays 8s linear infinite; }
+@keyframes uq-rays { to { transform: rotate(360deg); } }
+.tdc-granreina .collar circle { animation: uq-glow 2.4s ease-in-out infinite; }
 /* Tió: la barretina va i ve, el tronc es gronxa una miqueta, la neu cau i els regals botinen */
 .tdc-tio .cap { transform-box: fill-box; transform-origin: 90% 100%; animation: uq-cap 2.4s ease-in-out infinite; }
 @keyframes uq-cap { 50% { transform: rotate(-8deg); } }
 .tdc-tio .log, .tdc-tio .blanket { transform-box: view-box; transform-origin: 60px 104px; animation: uq-rock 3.2s ease-in-out infinite; }
 @keyframes uq-rock { 50% { transform: rotate(1.5deg); } }
-.tdc-tio .snow circle { animation: uq-snow 3s linear infinite; }
 @keyframes uq-snow { 0% { transform: translateY(-6px); opacity: 0; } 20% { opacity: 1; } 100% { transform: translateY(40px); opacity: 0; } }
 .tdc-tio .hop { animation: uq-hop 1.8s ease-in-out infinite; }
 @keyframes uq-hop { 0%, 70%, 100% { transform: none; } 80% { transform: translateY(-3px); } }
+.tdc-tio .ember { animation: uq-ember 1.3s ease-in-out infinite; }
+@keyframes uq-ember { 30% { opacity: 0.6; } 60% { opacity: 1; filter: brightness(1.6); } }
+.tdc-tio .branch { transform-box: fill-box; transform-origin: 0% 100%; animation: uq-branch 3.6s ease-in-out infinite; }
+@keyframes uq-branch { 50% { transform: rotate(-6deg); } }
+.tdc-tio .snow path { animation: uq-snow 3.4s linear infinite; }
 /* «Caga tió»: el tronc fa un bot */
 .tdc-tio.caga .log, .tdc-tio.caga .blanket { animation: uq-caga 0.5s ease-out; }
 @keyframes uq-caga { 40% { transform: translateY(-6px) rotate(-3deg); } }
