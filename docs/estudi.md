@@ -396,7 +396,8 @@ la forma imbuïda (`TD_MH_METRO_DATA`, `js/td/battle/12-mh-metro.js`). Detall a 
 - **Granoteta reina** (`granreina`, aigua + llum; regal d'aniversari d'Alba): llança el ceptre (`.al`), aura +25 %
   (340), especial «Decret reial» (`decret`, cada 12): totes les criatures, millora de dany uns segons.
 - **Tió** (`tio`, foc + natura; regal de Nadal per als dos): llança regals que esclaten en confeti (`giftBlast`, 80 ×0,6,
-  `tdbUqGiftHit`), especial «Caga tió» (`cagatio`, cada 10): 8 regals del cel damunt de les de l'abast i +40 de maná.
+  `tdbUqGiftHit`), especial «Caga tió» (`cagatio`, cada 10): fa força (tremola, aixeca la manta i tanca els ulls) i caga 8 regals pel cul (`.butt`, `throw.c`) que volen en arc fins a les de l'abast, i +40 de maná.
+- Les dues Úniques porten **ulls que parpellegen** (`.eye`, excepció a la regla de les criatures sense ulls: ho va demanar Marc).
 - Codi: `js/td/art/12-uniques.js` (dibuixos), `js/td/battle/14-uniques.js` (efectes), `td/14-uniques.css` (animacions
   de repòs pròpies). Demostracions a `TD_DEMO_SCENES`.
 - **Correu**: `gift.creature` (només en els del codi, `local`) dona una Única i n'ensenya la cerimònia (`tdReveal`).

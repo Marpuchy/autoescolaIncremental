@@ -1,4 +1,8 @@
 /* ===== ESTUDI: les criatures Úniques (js/td/art/12-uniques.js): animacions de repòs pròpies i efectes del combat ===== */
+/* els ulls de les Úniques: parpellegen (cada una amb el seu ritme) */
+.tdc-granreina .eye, .tdc-tio .eye { transform-box: fill-box; transform-origin: center; animation: uq-blink 4.2s infinite; }
+.tdc-tio .eye { animation-duration: 5.3s; animation-delay: -1.1s; }
+@keyframes uq-blink { 0%, 92%, 100% { transform: none; } 95% { transform: scaleY(0.1); } }
 /* Granoteta reina: respira, la capa oneja, la corona brilla i la gota del ceptre batega */
 .tdc-granreina .head { transform-box: fill-box; transform-origin: 50% 100%; animation: uq-breathe 3s ease-in-out infinite; }
 @keyframes uq-breathe { 50% { transform: translateY(-1.5px) scale(1.02, 0.98); } }
@@ -29,9 +33,15 @@
 .tdc-tio .branch { transform-box: fill-box; transform-origin: 0% 100%; animation: uq-branch 3.6s ease-in-out infinite; }
 @keyframes uq-branch { 50% { transform: rotate(-6deg); } }
 .tdc-tio .snow path { animation: uq-snow 3.4s linear infinite; }
-/* «Caga tió»: el tronc fa un bot */
-.tdc-tio.caga .log, .tdc-tio.caga .blanket { animation: uq-caga 0.5s ease-out; }
-@keyframes uq-caga { 40% { transform: translateY(-6px) rotate(-3deg); } }
+/* «Caga tió»: s'arrupix fent força (tremola), la manta s'aixeca pel darrere i els ulls es tanquen fort */
+.tdc-tio.caga .log { animation: uq-caga 1.6s ease-in-out; }
+.tdc-tio.caga .blanket { animation: uq-lift 1.6s ease-in-out; transform-box: view-box; transform-origin: 50px 56px; }
+.tdc-tio.caga .eye { animation: uq-squeeze 1.6s ease-in-out; }
+@keyframes uq-caga { 0%, 100% { transform: none; } 10%, 30%, 50%, 70% { transform: translateX(-1px) scaleY(0.96); } 20%, 40%, 60%, 80% { transform: translateX(1px) scaleY(0.96); } }
+@keyframes uq-lift { 15%, 85% { transform: rotate(-7deg); } }
+@keyframes uq-squeeze { 10%, 85% { transform: scaleY(0.15); } }
+.uq-puff { animation: uq-puff 0.5s ease-out forwards; transform-box: fill-box; transform-origin: center; }
+@keyframes uq-puff { 0% { transform: scale(0.4); opacity: 0.9; } 100% { transform: scale(1.6) translateX(6px); opacity: 0; } }
 /* efectes */
 .uq-confeti rect { animation: uq-conf 0.8s ease-out forwards; }
 @keyframes uq-conf { to { transform: translateY(18px); opacity: 0; } }

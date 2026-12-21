@@ -27,22 +27,30 @@ Object.assign(TD_SPECIAL_FX, {
     }
     tdbNumber(x, y - 70, "👑 decret reial!", "#ffc23f", true);
   },
-  // Tió: «Caga tió». Una pluja de regals del cel damunt de les distraccions de l'abast (mal i confeti) i maná
+  // Tió: «Caga tió». Fa força (s'arrupix), aixeca la manta i caga regals pel cul (el final del tronc, .butt): volen en
+  // arc fins a les distraccions de l'abast i esclaten en confeti. I dona maná
   cagatio: (t, s, target, ab) => {
     const pool = tdbInRange(t).filter(o => !o.def.pile), [x, y] = tdbMtTop(t);
     if (t.svg) tdbRestart(t.svg, "caga");
     tdbNumber(x, y - 70, "🎁 caga tió!", "#ff6a5a", true);
     tdb.mana += s.mana; tdbNumber(x, y - 40, `+${s.mana} maná`, "#e8c070");
+    const [bx, by] = tdbS(...tdbThrowFrom(t, "c", ".butt"));
     if (!pool.length) return;
     const art = TD_ART.tio.proj, D = TD_DEFENDERS.tio.giftBlast;
     for (let i = 0; i < s.n; i++) {
-      const e = pool[i % pool.length], [ex, ey] = tdbS(...tdbPos(e)), jx = (Math.random() - 0.5) * 30;
-      tdbLater(i * 0.12, () => tdbMtFly([ex + jx, ey - 320], [ex + jx, ey - e.size * 0.3], `<g transform="scale(1.6)">${art}</g>`, 0.45, () => {
-        if (e.hp <= 0) return;
-        const [wx, wy] = tdbPos(e);
-        tdbUqConfetti(...tdbS(wx, wy - e.size * 0.4), tdbS(wx + D.radius, wy)[0] - tdbS(wx, wy)[0]);
-        for (const o of tdb.enemies) if (o.hp > 0 && !o.def.pile && tdbDistTo(o, wx, wy) <= D.radius) tdbDamage(o, t.stats.dmg * s.mult * (o === e ? 1 : D.k), t, true);
-      }, 0, true));
+      const e = pool[i % pool.length];
+      tdbLater(0.35 + i * 0.14, () => {
+        if (!tdb || e.hp <= 0) return;
+        // la bufada de cada regal que ix
+        tdbMtFx(`<g transform="translate(${bx.toFixed(0)} ${by.toFixed(0)})"><g class="uq-puff">${[[0, 0, 7], [6, -4, 5], [5, 5, 4.5]].map(([dx, dy, r]) => `<circle cx="${dx}" cy="${dy}" r="${r}" fill="#f0e6d6" opacity="0.8"/>`).join("")}</g></g>`, 500);
+        const [ex, ey] = tdbS(...tdbPos(e)), jx = (Math.random() - 0.5) * 24;
+        tdbMtFly([bx, by], [ex + jx, ey - e.size * 0.3], `<g transform="scale(1.5)">${art}</g>`, 0.6, () => {
+          if (e.hp <= 0) return;
+          const [wx, wy] = tdbPos(e);
+          tdbUqConfetti(...tdbS(wx, wy - e.size * 0.4), tdbS(wx + D.radius, wy)[0] - tdbS(wx, wy)[0]);
+          for (const o of tdb.enemies) if (o.hp > 0 && !o.def.pile && tdbDistTo(o, wx, wy) <= D.radius) tdbDamage(o, t.stats.dmg * s.mult * (o === e ? 1 : D.k), t, true);
+        }, 0.6, true);
+      });
     }
   },
 });
