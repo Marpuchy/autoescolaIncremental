@@ -5,3 +5,6 @@ Thumbs.db
 
 # Claude Code (ajustos locals de cada persona)
 .claude/settings.local.json
+
+# Python
+__pycache__/

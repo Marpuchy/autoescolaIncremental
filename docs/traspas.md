@@ -109,7 +109,7 @@ dibujo en habitación, salas y nave (`js/zones.js`). Ver `docs/estudi.md`, últi
    por tandas**: legendarias y míticas (`13-metropoli-precisa.js`), Matrículas (`14-metropoli-mh.js`) y las 36 formas de neón
    (`15-neo-precisa.js`). El Falcó se cambió por el Mapache del contenedor (`mapatxe`).
 2. (Hecho) La carta de Marc para Alba dice «feliç cum, <3», palabra por palabra. No cambiar el id.
-3. Sin comprobar: que `save_game` de Supabase acepte partidas con las criaturas nuevas (la función no está en el repo).
-4. El evento de Navidad va del 20/12 al 6/1: a Alba no le llega hasta que se suba.
+3. (Hecho, 22/12) `save_game` acepta cualquier campo (jsonb, máx. 2 MB) y guarda copia en `saves_history`.
+4. (Hecho, 22/12) Subido a la web: Navidad (hasta el 6/1) y la Metròpoli.
 
 Pruebas rápidas: `python tools/proves/galeria.py granreina,tio salida.png 640 2` y `python tools/proves/formes.py crancreial salida.png`.
