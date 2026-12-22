@@ -304,7 +304,7 @@ la forma imbuïda (`TD_MH_METRO_DATA`, `js/td/battle/12-mh-metro.js`). Detall a 
   - Mecha de neó (`mecha`, maq, elèctric + físic): Grua torre + Escala mecànica. Punys coet i potada que atordix.
   - Parallamps de la tempesta (`parallamps`, pin, elèctric + aigua; no hi ha element aire): Estació de qualitat de l'aire
     + Anemòmetre de terrat. Llamps i ràfegues que empenyen enrere.
-  - Colònia de gats de carrer (`gatscarrer`, fau, ombra + físic): Falcó pelegrí + Cérvol perdut. Emboscades.
+  - Colònia de gats de carrer (`gatscarrer`, fau, ombra + físic): Mapatxe del contenidor + Cérvol perdut. Emboscades.
   - Riu renaturalitzat (`riurenat`, cns, aigua + natura): Compactadora de ferralla + Hotel d'insectes. Trams d'aigua que
     alenteixen i curen; crescuda que arrossega.
   - Pergamins: als mons 1-4 de cada sala (les tres noves i Ciutat intel·ligent / Selva urbana, que passarien del 6 al 4);

@@ -56,12 +56,25 @@
 .tdc-cervolciutat .b { animation: pk-shake calc(0.6s - var(--nerv, 0) * 0.4s) linear infinite; }
 .tdc-cervolciutat.jump .b { animation: pk-jump 0.5s cubic-bezier(.2, .8, .4, 1); }
 @keyframes pk-jump { 40% { transform: translateY(-16px); } }
-/* Falcó: el vent i el picat (desapareix cap avall i torna) */
-.tdc-falco .bird { animation: fk-idle 3s ease-in-out infinite; }
-@keyframes fk-idle { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-2deg) translateY(-1px); } }
-.tdc-falco.aim .bird { animation: fk-aim 0.3s ease-in forwards; }
-@keyframes fk-aim { to { transform: rotate(var(--tilt, -30deg)) translateY(4px); } }
-.tdc-falco.away .bird { opacity: 0; transition: opacity 0.1s; }
+/* Mapatxe (22/12): parpelleja, mou la cua i trau el cap; en llançar, la tapa bota; amb el robatori (.away) la tapa cau
+   damunt del contenidor i, quan torna (.torna), ix de colp amb la tapa al cap */
+.tdc-mapatxe .ull, .tdc-mapatxe .pc { transform-box: fill-box; transform-origin: 50% 50%; }
+.tdc-mapatxe .ull { animation: mx-ull 4.6s linear infinite; }
+@keyframes mx-ull { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(0.08); } }
+.tdc-mapatxe .cua { transform-box: view-box; transform-origin: 88px 72px; animation: mx-cua 2.8s ease-in-out infinite; }
+@keyframes mx-cua { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(8deg); } }
+.tdc-mapatxe .cap, .tdc-mapatxe .tapa { animation: mx-guaita 4.6s ease-in-out infinite; }
+@keyframes mx-guaita { 0%, 55%, 100% { transform: none; } 65%, 85% { transform: translateY(5px); } }
+.tdc-mapatxe .mans { transform-box: view-box; transform-origin: 60px 74px; }
+.tdc-mapatxe.fire .tapa { animation: mx-tapa 0.34s ease-out; }
+@keyframes mx-tapa { 40% { transform: translateY(-9px) rotate(-3deg); } }
+.tdc-mapatxe.fire .mans { animation: mx-mans 0.34s ease-out; }
+@keyframes mx-mans { 35% { transform: translateY(-9px); } }
+.tdc-mapatxe.away .cap, .tdc-mapatxe.away .mans, .tdc-mapatxe.away .cua { visibility: hidden; animation: none; }
+.tdc-mapatxe.away .tapa { transform-box: view-box; transform-origin: 60px 17px; animation: mx-cau 0.32s cubic-bezier(.5, 0, .9, .6) forwards; }
+@keyframes mx-cau { 30% { transform: translateY(-14px) rotate(20deg); } to { transform: translateY(48px) rotate(11deg); } }
+.tdc-mapatxe.torna .cap, .tdc-mapatxe.torna .tapa { animation: mx-ix 0.45s cubic-bezier(.2, 1.7, .5, 1); }
+@keyframes mx-ix { from { transform: translateY(40px); } }
 /* Rat penat: les ones del sonar ixen del cap */
 .tdc-ratpenat .hang { animation: rp-swing 4s ease-in-out infinite; }
 @keyframes rp-swing { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
@@ -116,14 +129,16 @@
 .parc-prev.ar { stroke: #7ddc5a; opacity: 0.25; stroke-dasharray: 10 6; }
 .parc-prev.hv { stroke: #9fff6a; opacity: 0.25; }
 
-/* ---- el picat del falcó i la ferralla que vola cap a la compactadora */
-.tdb-falco .pk-trail { fill: none; stroke: #3fe0d0; stroke-width: 30; opacity: 0; stroke-linejoin: round; animation: fk-trail var(--dur) linear forwards; }
-@keyframes fk-trail { 45% { opacity: 0; } 55% { opacity: 0.35; } 100% { opacity: 0; } }
-.tdb-falco .pk-bird { animation: fk-fly var(--dur) cubic-bezier(.5, 0, .5, 1) forwards; filter: drop-shadow(0 0 6px #3fe0d0); }
-@keyframes fk-fly { 0% { transform: translate(var(--x0), var(--y0)) rotate(var(--r1)); }
-  40% { transform: translate(var(--x1), var(--y1)) rotate(var(--r1)); } 45% { transform: translate(var(--x1), var(--y1)) rotate(var(--r2)); }
-  70% { transform: translate(var(--x2), var(--y2)) rotate(var(--r2)); } 75% { transform: translate(var(--x2), var(--y2)) rotate(var(--r3)); }
-  100% { transform: translate(var(--x0), var(--y0)) rotate(var(--r3)); opacity: 0.4; } }
+/* ---- el robatori del mapatxe (bot d'anada, grapada, bot de tornada amb el botí) i la ferralla que vola cap a la compactadora */
+.tdb-lladre .ll-x { animation: ll-x var(--dur) linear forwards; }
+@keyframes ll-x { 0% { transform: translate(var(--x0), var(--y0)); } 42%, 54% { transform: translate(var(--x1), var(--y1)); } 100% { transform: translate(var(--x0), var(--y0)); } }
+.tdb-lladre .ll-y { animation: ll-y var(--dur) forwards; }
+@keyframes ll-y { 0% { transform: none; animation-timing-function: cubic-bezier(.2, .7, .6, 1); } 20% { transform: translateY(-70px); animation-timing-function: cubic-bezier(.5, 0, .9, .5); }
+  42%, 54% { transform: none; animation-timing-function: cubic-bezier(.2, .7, .6, 1); } 77% { transform: translateY(-60px); animation-timing-function: cubic-bezier(.5, 0, .9, .5); } 100% { transform: none; } }
+.tdb-lladre .ll-r { animation: ll-r var(--dur) ease-in-out forwards; filter: drop-shadow(0 0 5px #3fe0d088); }
+@keyframes ll-r { 0% { transform: scale(0.8); } 20% { transform: rotate(calc(var(--m) * 16deg)); } 42% { transform: scale(1.12, 0.88); } 48% { transform: scale(0.94, 1.08); } 77% { transform: rotate(calc(var(--m) * -14deg)); } 100% { transform: scale(0.8); } }
+.tdb-lladre .ll-b { animation: ll-b var(--dur) step-end forwards; opacity: 0; }
+@keyframes ll-b { 0% { opacity: 0; } 46% { opacity: 1; } 100% { opacity: 1; } }
 .tdb-picat .pk-trail { fill: none; stroke: #3fe0d0; stroke-width: 26; opacity: 0.25; stroke-linejoin: round; animation: pk-fade 0.9s ease-out forwards; }
 .tdb-picat .pk-core { fill: none; stroke: #e8fffb; stroke-width: 3; stroke-linejoin: round; animation: pk-fade 0.9s ease-out forwards; }
 .tdb-picat .pk-bird { animation: pk-flyby 0.45s ease-in forwards; }
@@ -227,5 +242,3 @@
 @keyframes bt-drop { from { transform: translateY(-24px) rotate(var(--r)); opacity: 0; } }
 .tdb-scrapfly.bitfly .sf { filter: none; }
 .tdb-scrapfly.bitfly .claw { animation: pk-scrap 0.85s cubic-bezier(.4, 0, .8, .6) forwards; }
-/* (15/12) Falcó: es gira cap a on dispara */
-.tdc-falco .face { transform-box: view-box; transform-origin: 60px 58px; transform: rotate(var(--face, 0deg)); transition: transform 0.25s ease-out; }

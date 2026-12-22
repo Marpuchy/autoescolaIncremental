@@ -67,11 +67,6 @@ A.cervolciutat = `${runeBase(GF)}<g class="b"><path d="M48 104 V78 Q60 70 72 78 
   ${tube("M48 46 L38 42 M72 46 L82 42", GF, 2.6)}<circle cx="53" cy="52" r="2.4" fill="#fff"/><circle cx="67" cy="52" r="2.4" fill="#fff"/><ellipse cx="60" cy="66" rx="4" ry="3" fill="${GF}"/>
   <g class="pc k0">${tube("M54 40 C50 30 46 24 38 18 M46 26 L38 28 M42 20 L40 12", "#e8ffd8", 3)}</g><g class="pc k1">${tube("M66 40 C70 30 74 24 82 18 M74 26 L82 28 M78 20 L80 12", "#e8ffd8", 3)}</g>
   <path d="M90 104 L96 82 L102 104 Z" fill="#ff7a2f" opacity="0.85"/>${tube("M91.5 98 H100.5 M93.5 90 H98.5", "#fff", 1.6)}</g>${sparks(GF)}`;
-// Falcó pelegrí: en picat, el cap davant (a dalt) i les ales plegades cap enrere en punta de fletxa
-A.falco = `${runeBase(GF)}<g class="b"><g transform="rotate(180 60 58)"><path d="M60 98 L50 66 L26 24 L52 48 L60 16 L68 48 L94 24 L70 66 Z" fill="#08201e"/>
-  ${tube("M60 98 L50 66 L26 24 L52 48 L60 16 L68 48 L94 24 L70 66 Z", GF, 3)}${tube("M60 24 V88 M52 54 L60 48 L68 54 M50 40 L60 34 L70 40", GF, 1.4, 'opacity="0.7"')}</g>
-  ${tube("M54 30 Q60 20 66 30", "#e8ffd8", 2)}<circle cx="56" cy="32" r="2" fill="#fff"/><circle cx="64" cy="32" r="2" fill="#fff"/>${tube("M58 26 L60 22 L62 26", "#ffd23f", 2)}
-  ${tube("M36 100 L32 108 M84 100 L88 108 M60 106 V112", GF, 1.2, 'opacity="0.5"')}</g>${sparks(GF)}`;
 // Rat penat del pont: un home-rat-penat tecnològic, dret: cap de rat penat amb orelles grans i ulls de led, cos prim
 // amb plaques, braços que són les ales (membranes amb varetes metàl·liques i reblons) i l'emissor de l'eco al pit
 A.ratpenat = `${runeBase(GF)}<g class="b">
@@ -110,7 +105,6 @@ const ivy = (x, y, a, s, c = GM) => `<path d="M0 0 L${s * 0.2} ${-s * 0.5} L${s 
 const cup = (x, y) => `<path d="M${x - 7} ${y} A7 7 0 0 0 ${x + 7} ${y} Z" fill="#22160a" stroke="${GN}" stroke-width="2.2"/>`;
 const bee = (x, y) => `<g transform="translate(${x} ${y})"><ellipse rx="5" ry="3.4" fill="#ffd23f"/><path d="M-2 -3.4 V3.4 M1.4 -3.4 V3.4" stroke="#14100a" stroke-width="1.4"/><ellipse cx="-1" cy="-4.6" rx="3.4" ry="2.2" fill="#fff" opacity="0.75"/></g>`;
 const tomato = (x, y) => `<g transform="translate(${x} ${y})"><circle r="4.4" fill="#ff4a3a" stroke="#fff" stroke-width="0.8"/><path d="M-2 -4 L0 -2.4 L2 -4" stroke="#3fdc8a" stroke-width="1.2" fill="none"/></g>`;
-const feather = (x, y, a) => `<g transform="translate(${x} ${y}) rotate(${a})"><path d="M0 -8 Q4 0 0 8 Q-4 0 0 -8 Z" fill="#08201e" stroke="${GF}" stroke-width="1.4"/><path d="M0 -7 V8" stroke="#e8ffd8" stroke-width="0.8"/></g>`;
 const scrap = ["<circle r='3.6' fill='#6a6e76' stroke='#cfd6e0' stroke-width='1'/>", "<rect x='-3' y='-4' width='6' height='8' rx='1.4' fill='#a8532a' stroke='#e8c070' stroke-width='1'/>", "<path d='M-4 -2 h8 v4 h-8 Z' fill='#b8b03a' stroke='#6a6420' stroke-width='1'/>"];
 Object.assign(TD_ART, {
   dentlleo: { svg: A.dentlleo + `<g class="pcs">${Array.from({ length: 12 }, (_, i) => { const a = i * Math.PI * 2 / 12 + 0.13; return pc(i, seed(60 + Math.cos(a) * 21, 42 + Math.sin(a) * 21, a * 180 / Math.PI + 90)); }).join("")}</g>`,
@@ -143,21 +137,6 @@ Object.assign(TD_ART, {
   colom: { svg: A.colom + `<g class="pcs">${[[70, 102], [78, 100], [62, 104]].map(([x, y], i) => pc(i, `<g transform="translate(${x} ${y})">${scrap[i]}</g>`)).join("")}</g>`,
     proj: `<g transform="scale(1.5)">${scrap[0]}</g>`, throw: { c: [70, 100] } },
   cervolciutat: { svg: A.cervolciutat, proj: tube("M0 10 C-4 0 -8 -6 -16 -12 M-8 -2 L-16 0 M-12 -8 L-14 -16", "#e8ffd8", 3), throw: { c: [60, 26] } },
-  // (14/12) el falcó pelegrí: la forma de l'esbós aprovat (en picat, les ales plegades cap enrere) i, damunt, els detalls:
-  // el casc fosc, les bigoteres, l'anell groc dels ulls, el bec ganxut, el pit barrat, les primàries de les ales, la cua
-  // barrada i les urpes. Tot l'ocell és .bird (s'inclina cap a la distracció i ix disparat: el picat)
-  falco: { svg: `${runeBase(GF)}<g class="face"><g class="bird" style="transform-box:view-box;transform-origin:60px 92px">${A.falco.replace(/<g class="rune">[\s\S]*?<\/g>/, "").replace(/<g class="spk"[\s\S]*$/, "")}
-      ${tube("M84 70 L96 88 M80 74 L90 92 M76 78 L84 94 M36 70 L24 88 M40 74 L30 92 M44 78 L36 94", GF, 1.2, 'opacity="0.8"')}
-      ${[52, 58, 64, 70, 76].map(y => `<path d="M${56 - (y - 52) / 12} ${y} l${4 + (y - 52) / 12} 3 l${4 + (y - 52) / 12} -3" stroke="#e8ffd8" stroke-width="1.1" fill="none" opacity="0.8"/>`).join("")}
-      ${tube("M56 90 H64 M57 95 H63 M58 99 H62", "#e8ffd8", 1, 'opacity="0.7"')}
-      <path d="M50 36 Q60 12 70 36 Q66 31 60 30 Q54 31 50 36 Z" fill="#14302c" stroke="${GF}" stroke-width="1.6"/>
-      ${tube("M54 35 Q52 40 55 45 M66 35 Q68 40 65 45", GF, 2.4)}
-      <circle cx="56" cy="32" r="3.2" fill="#08201e" stroke="#ffd23f" stroke-width="1.6"/><circle cx="64" cy="32" r="3.2" fill="#08201e" stroke="#ffd23f" stroke-width="1.6"/>
-      <circle cx="56.6" cy="31.4" r="0.9" fill="#fff"/><circle cx="64.6" cy="31.4" r="0.9" fill="#fff"/>
-      <path d="M57.5 25 L60 18 L62.5 25 Q60 28 57.5 25 Z" fill="#ffd23f" stroke="#8a6a10" stroke-width="0.8"/>
-      <path d="M53 82 q-3 3 -1 6 M67 82 q3 3 1 6" stroke="#ffd23f" stroke-width="2" fill="none" stroke-linecap="round"/>
-      <g class="pcs">${[[34, 64, -40], [86, 64, 40], [60, 92, 0]].map(([x, y, a], i) => pc(i, feather(x, y, a))).join("")}</g></g></g>`,
-    proj: feather(0, 0, 90), throw: { c: [60, 64] } },
   // (14/12) el rat penat del pont, nou: penjat cap per avall d'una biga de ferro (dalt), embolicat amb les ales de plaques
   // amb varetes; el cap, baix, amb dues orelles enormes que són altaveus (cons amb anells, a l'estil d'un Noibat), una
   // visera amb l'ull i les ones de so que ixen de les orelles (.sn)

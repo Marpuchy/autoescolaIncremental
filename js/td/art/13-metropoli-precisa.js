@@ -105,21 +105,31 @@ const set = (id, o) => Object.assign(TD_ART[id], o);
     <circle class="alarm" cx="60" cy="14" r="6" fill="#ff3b4e" opacity="0"/><g class="smog">${[0, 1, 2].map(i => `<circle class="sm m${i}" cx="${48 + i * 12}" cy="8" r="${5 + i}" fill="#6a5a7a"/>`).join("")}</g>
     <g class="pcs">${K.map((k, i) => pc(i, C(40.6 + i * 7.667, 65, 2.3, k))).join("")}</g>${sparks(c)}`, throw: { c: [60, 65] } }); }
 
-{ // Falcó pelegrí en picat, vist des de dalt (.face el gira cap a la distracció): cos de gota, les ales plegades amb el colze
-  // avant i les rèmiges juntes fins a la punta, la cua barrada, el casc amb el bigot i el bec ganxut. Les plomes (.pc), el que llança
-  const c = G.fau, b = "#08201e", b2 = "#0f3632", W = "#e8ffd8", Y = "#ffd23f";
-  const ploma = (x, y, a) => `<g transform="translate(${x} ${y}) rotate(${a})">${P("M-0.6 -11 C2.8 -8 3.4 0 1.6 9 L0 11 L-1.6 9 C-3 2 -3 -6 -0.6 -11 Z", "#14504a")}${N("M-0.6 -11 C2.8 -8 3.4 0 1.6 9 L0 11 L-1.6 9 C-3 2 -3 -6 -0.6 -11 Z", c, 1.2)}${D("M-0.4 -9 L0 13", W, 0.8, 0.9)}</g>`;
-  const bird = `${B("M54 84 L51.5 110 Q60 114 68.5 110 L66 84 Z", b, c, 2)}${D("M53.2 95 Q60 98 66.8 95 M52.6 101 Q60 104 67.4 101 M52 107 Q60 110 68 107", W, 1.5, 0.7)}
-    ${mir(X => `${B(`M${X(7)} 36 C${X(18)} 34 ${X(29)} 41 ${X(32)} 54 C${X(34.5)} 70 ${X(30)} 90 ${X(20)} 108 C${X(19)} 97 ${X(15)} 88 ${X(8)} 80 Z`, b, c, 2.6)}
-      ${D(`M${X(30.4)} 60 C${X(30.6)} 76 ${X(26.6)} 92 ${X(20)} 106 M${X(26.4)} 62 C${X(27)} 76 ${X(24)} 91 ${X(19.6)} 103 M${X(22.2)} 64 C${X(23)} 76 ${X(21.6)} 89 ${X(18.8)} 99 M${X(17.8)} 66 C${X(19)} 76 ${X(18.4)} 86 ${X(17)} 94 M${X(13.4)} 68 C${X(14.6)} 75 ${X(14.6)} 82 ${X(14)} 88`, c, 1.1, 0.85)}
-      ${D(`M${X(10)} 62 C${X(17)} 66 ${X(25)} 65 ${X(31)} 58 M${X(10)} 53 C${X(16)} 57 ${X(24)} 55 ${X(29)} 48`, W, 1.1, 0.6)}`)}
-    ${B("M60 30 C68 33 71 44 70 56 C69 70 65 82 60 90 C55 82 51 70 50 56 C49 44 52 33 60 30 Z", b2, c, 2)}
-    ${D([48, 55, 62, 69, 76].map((y, i) => { const w = 6.4 - i * 0.9; return `M${f(60 - w)} ${y} L60 ${y + 3} L${f(60 + w)} ${y}`; }).join(" "), W, 1.1, 0.6)}
-    ${B("M60 11 C65.4 12 69.6 18 69.6 26 C69.4 33 66 37.6 60 38.4 C54 37.6 50.6 33 50.4 26 C50.4 18 54.6 12 60 11 Z", "#0b2a27", c, 2.2)}
-    ${mir(X => `${P(`M${X(9.2)} 25 C${X(9.4)} 31 ${X(7.4)} 35 ${X(3.4)} 37.4 C${X(4.8)} 33.6 ${X(5.6)} 30.6 ${X(5.8)} 27.4 Z`, W, 0.85)}<ellipse cx="${X(8)}" cy="21.4" rx="1.9" ry="2.7" fill="#08120f" stroke="${Y}" stroke-width="1.3"/>`)}${D("M55 32 Q60 35 65 32 M56.6 27.6 Q60 29.8 63.4 27.6", c, 1, 0.6)}
-    ${P("M56 14.6 C56.4 9 58 5 60 2.4 C62 5 63.6 9 64 14.6 Q60 17 56 14.6 Z", Y)}${D("M56 14.6 C56.4 9 58 5 60 2.4 C62 5 63.6 9 64 14.6 Q60 17 56 14.6 Z", "#fff3c0", 0.9, 1)}${P("M58.6 5 L60 2.4 L61.4 5 L60 8.4 Z", "#5a3c08")}${C(58.4, 12, 0.6, "#5a3c08")}${C(61.6, 12, 0.6, "#5a3c08")}`;
-  set("falco", { svg: `${runeBase(c)}<g class="face"><g class="bird" style="transform-box:view-box;transform-origin:60px 92px"><g class="b">${bird}</g><g class="pcs">${[[37.4, 75, 6], [82.6, 75, -6], [60, 98, 0]].map(([x, y, r], i) => pc(i, ploma(x, y, r))).join("")}</g></g></g>${sparks(c)}`,
-    bird, proj: ploma(0, 0, 90) }); }
+{ // Mapatxe del contenidor (en lloc del Falcó pelegrí, 22/12): el lladre del parc. Ix del contenidor (.bido) amb les mans a la vora
+  // (.mans) i la tapa de casc (.tapa: cau damunt del contenidor quan ell és fora); .ull parpelleja i .cua es mou. A terra, el botí
+  // que llança (.pc): una llanda, una raspa de peix i una poma mossegada. `rac` és ell sencer, botant (el robatori); `boti`, el que furta
+  const c = G.fau, b = "#08201e", b2 = "#0f3632", W = "#e8ffd8", Y = "#ffd23f", S = "#c9d6e6", O = "#ff9a4a", bs = "#1a2430", bs2 = "#22303e";
+  const ull = (x, y, r) => `<g class="ull">${C(x, y, r, Y)}${C(x, y, f(r * 0.6), "#08120f")}${C(x + r * 0.3, y - r * 0.3, f(r * 0.24), "#fff")}</g>`;
+  const cuaM = (() => { const pts = [[86, 72], [104, 72], [114, 58], [106, 40]], q = t => { const u = 1 - t, k = [u*u*u, 3*u*u*t, 3*u*t*t, t*t*t], d = [-3*u*u, 3*u*u - 6*u*t, 6*u*t - 3*t*t, 3*t*t], S2 = (a, m) => pts.reduce((n, v, i) => n + v[m] * a[i], 0), dx = S2(d, 0), dy = S2(d, 1), L = Math.hypot(dx, dy); return [S2(k, 0), S2(k, 1), -dy / L, dx / L]; };
+    const w = t => 7 * (t < 0.75 ? 1 : Math.sqrt(Math.max(0, 1 - ((t - 0.75) / 0.25) ** 2))), ts = Array.from({ length: 25 }, (_, i) => i / 24), vora = g => ts.map(t => { const [x, y, a, e] = q(t); return `${f(x + a * w(t) * g)} ${f(y + e * w(t) * g)}`; });
+    const an = [0.34, 0.52, 0.7, 0.86].map(t => { const A = q(t - 0.045), Z = q(t + 0.045), k = 0.84; return P(`M${f(A[0] + A[2] * w(t) * k)} ${f(A[1] + A[3] * w(t) * k)} L${f(Z[0] + Z[2] * w(t) * k)} ${f(Z[1] + Z[3] * w(t) * k)} L${f(Z[0] - Z[2] * w(t) * k)} ${f(Z[1] - Z[3] * w(t) * k)} L${f(A[0] - A[2] * w(t) * k)} ${f(A[1] - A[3] * w(t) * k)} Z`, W, 0.9); }).join("");
+    return B(`M${vora(1).join(" L")} L${vora(-1).reverse().join(" L")} Z`, b2, c, 2) + an; })();
+  const cap = `${mir(X => B(`M${X(15)} 25 C${X(17)} 14 ${X(27)} 13 ${X(29)} 21 C${X(30)} 28 ${X(27)} 33 ${X(23)} 35 Z`, b, c, 2) + P(`M${X(19)} 25 C${X(20)} 19 ${X(25)} 18 ${X(26)} 23 C${X(26)} 27 ${X(24.6)} 29 ${X(23)} 30 Z`, W, 0.7))}
+    ${B("M60 20 C74 20 85 27 88 38 C91 45 95 49 97 53 C90 57 84 60 78 63 C72 69 66 72 60 72 C54 72 48 69 42 63 C36 60 30 57 23 53 C25 49 29 45 32 38 C35 27 46 20 60 20 Z", b2, c, 2.3)}
+    ${mir(X => P(`M${X(3)} 38 C${X(9)} 31 ${X(18)} 31 ${X(26)} 37 L${X(28)} 41 C${X(19)} 36.6 ${X(11)} 37 ${X(4)} 44 Z`, W, 0.92) + P(`M${X(4.6)} 45 C${X(11)} 38 ${X(20)} 38 ${X(30)} 46 L${X(34)} 52 C${X(26)} 57 ${X(14)} 58 ${X(7)} 53 Z`, "#050d0c") + P(`M${X(6.6)} 55 C${X(13)} 60 ${X(22)} 59 ${X(28)} 57 C${X(22)} 61 ${X(14)} 66 ${X(8)} 67 Z`, W, 0.92))}${ull(47, 47.6, 4)}${ull(73, 47.6, 4)}
+    ${P("M54 57 C56 54 64 54 66 57 C66 62 63 66 60 66.6 C57 66 54 62 54 57 Z", W)}${P("M56 57 Q60 54.4 64 57 Q63 61 60 62 Q57 61 56 57 Z", "#08120f")}`;
+  const mans = mir(X => B(`M${X(15)} 67 C${X(15)} 63 ${X(27)} 63 ${X(27)} 67 V76 C${X(27)} 80 ${X(24)} 80 ${X(23.6)} 77 C${X(23)} 81 ${X(19.4)} 81 ${X(19)} 77 C${X(18.4)} 80 ${X(15)} 80 ${X(15)} 76 Z`, b, c, 1.8));
+  const tapa = `<g transform="rotate(-11 60 17)">${B("M34 19 C36 9 46 4 60 4 C74 4 84 9 86 19 Z", bs2, S, 2)}${B("M29 18 H91 V23 H29 Z", bs, S, 1.8)}${N("M53 4 V-1 H67 V4", S, 1.9)}${D("M46 9 C43 11 41 13 40 16", "#fff", 1.6, 0.8)}</g>`;
+  const bido = `${B("M31 76 H89 L84 109 H36 Z", bs, S, 2.1)}${D("M42 82 L44 104 M51 82 L52 104 M60 82 V104 M69 82 L68 104 M78 82 L76 104", S, 2, 0.55)}${B("M27 70 H93 V77 H27 Z", bs2, S, 2)}${D("M34 97 L41 92 M80 104 L85 99", O, 2, 0.9)}`;
+  const coses = [ // centrades en (0, 0)
+    `${B("M-5 -7 H5 V7 H-5 Z", bs2, S, 1.5)}${P("M-5 -3 H5 V3.4 H-5 Z", "#ff5a4a")}${D("M-5 -3 H5 M-5 3.4 H5", S, 0.9, 1)}${N("M-5 -7 L3 -11.6", S, 1.3)}`,
+    `${N("M-8 0 H5", W, 1.6)}${N("M-4.6 -4 V4 M-1 -5 V5 M2.6 -4 V4", W, 1.2)}${B("M5 -4.4 C10 -4 12 -1.4 12.6 0 C12 1.4 10 4 5 4.4 Z", b, W, 1.4)}${C(8.4, -1, 0.9, W)}${B("M-8 0 L-12.6 -4.6 L-11 0 L-12.6 4.6 Z", b, W, 1.3)}`,
+    `${B("M0 -5 C4 -8 9 -5 8.4 -1 C5.4 -1.4 4.4 1.4 6.6 3.4 C5 7.4 2.4 8.6 0 7.4 C-3.6 9 -8.4 5 -8.4 -0.4 C-8.4 -5.4 -4 -7.6 0 -5 Z", "#4a1210", "#ff6a5a", 1.6)}${N("M0 -5 C0 -8 1 -9.6 2.6 -10.6", "#c8925a", 1.3)}${P("M1 -8 C-2 -11.6 -5.4 -10.6 -6 -10 C-4.4 -7.4 -1.6 -7 1 -8 Z", "#8fd45a")}`];
+  const boti = `${B("M-2 -9 H2 L2.8 -6.2 L5.4 -8 L8 -5.4 L6.2 -2.8 L9 -2 V2 L6.2 2.8 L8 5.4 L5.4 8 L2.8 6.2 L2 9 H-2 L-2.8 6.2 L-5.4 8 L-8 5.4 L-6.2 2.8 L-9 2 V-2 L-6.2 -2.8 L-8 -5.4 L-5.4 -8 L-2.8 -6.2 Z", "#3a2a0a", Y, 1.6)}${C(0, 0, 2.8, "#0b0f18")}`;
+  const rac = `${cuaM}${B("M42 58 C36 76 42 94 60 96 C78 94 84 76 78 58 Z", b2, c, 2.2)}${P("M50 64 C48 78 52 88 60 89 C68 88 72 78 70 64 Z", W, 0.85)}${mir(X => B(`M${X(9)} 92 C${X(8)} 99 ${X(20)} 100 ${X(20)} 94 L${X(17)} 88 Z`, b, c, 1.8))}${cap}<g transform="translate(0 10)">${mans}</g>`;
+  TD_ART.mapatxe = { svg: `${runeBase(c)}<g class="b"><g class="cua">${cuaM}</g><g class="cap">${cap}</g>${bido}<g class="tapa">${tapa}</g><g class="mans">${mans}</g></g>
+    <g class="pcs">${[[17, 100, 0], [106, 103, -14], [97, 90, 12]].map(([x, y, r], i) => pc(i, `<g transform="translate(${x} ${y}) rotate(${r})">${coses[i]}</g>`)).join("")}</g>${sparks(c)}`,
+    proj: `<g transform="scale(1.3)">${coses[0]}</g>`, projs: coses.map(x => `<g transform="scale(1.3)">${x}</g>`), rac, boti, throw: { c: [60, 66] } }; }
 
 { // Compactadora de ferralla: una premsa hidràulica: la biga de dalt i les dues columnes, el cilindre amb la canya i el plat amb
   // nervis (.piston, baixa), la bala lligada amb fleixos (.bale, creix amb la ferralla), la tremuja, el braç amb la grapa i els cinc llums

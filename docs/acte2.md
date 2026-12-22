@@ -863,7 +863,7 @@ ganxos de 08-bucle.js i 04-criatures.js). CSS: `td/10-parc.css`. DPS sol del bot
 | pin | Sismògraf (`sismograf`) | mítica | físic | `role: "sismo"`: sacsejada en zona (100) que fa ×(1 + vida total de l'abast / (dany × 40)), fins a ×4; cada 6, `terratremol` | 143 |
 | fau | Colom missatger (`colom`) | comuna | físic | llança ferralla de terra | 14 |
 | fau | Cérvol perdut (`cervolciutat`) | èpica | natura | `role: "cervol"`: les banyes d'una en una; més de pressa com més n'hi ha a l'abast (fins a ×2); cada 5, `esglai`: les dues banyes alhora a les dues més fortes (×2) | 47 |
-| fau | Falcó pelegrí (`falco`) | llegendària | físic | plomes; cada 4, `picat`: travessa un tram de 220 del camí al voltant de la més avançada (×3) | 67 |
+| fau | Mapatxe del contenidor (`mapatxe`; 22/12, en lloc del Falcó pelegrí) | llegendària | físic | llança el que troba al fem (`projs`: llanda, raspa, poma); cada 5, `robatori`: bota sobre la més forta (×2,5), que rep +35 % de mal de totes 5 s, i dona 8 de maná la primera vegada de cada una | com el Falcó (−7 %) |
 | fau | Rat penat del pont (`ratpenat`) | mítica | arcà | `role: "chain"` amb `falloff: 1,15` (cada rebot, més mal) i color propi (`chainC`); cada 6, `ecoloc` (+40 % de mal rebut 4 s) | 184 |
 | cns | Punt verd (`puntverd`) | comuna | físic | envasos reciclats | 15 |
 | cns | Hotel d'insectes (`hotel`) | èpica | natura | abelles amb picada en zona (60 %, `splash`); cada 6, `picada` (verí 4 s a tot l'abast) | 41 |
@@ -1179,7 +1179,7 @@ l'Abisme). Cada forma canvia un dels dos elements per un de ciutat. Esbossos bas
   - Mecha de neó (`mecha`, maq, elèctric + físic): Grua torre + Escala mecànica. Punys coet i potada que atordix.
   - Parallamps de la tempesta (`parallamps`, pin, elèctric + aigua; no hi ha element aire): Estació de qualitat de l'aire
     + Anemòmetre de terrat. Llamps i ràfegues que empenyen enrere.
-  - Colònia de gats de carrer (`gatscarrer`, fau, ombra + físic): Falcó pelegrí + Cérvol perdut. Emboscades.
+  - Colònia de gats de carrer (`gatscarrer`, fau, ombra + físic): Mapatxe del contenidor + Cérvol perdut. Emboscades.
   - Riu renaturalitzat (`riurenat`, cns, aigua + natura): Compactadora de ferralla + Hotel d'insectes. Trams d'aigua que
     alenteixen i curen; crescuda que arrossega.
   - Pergamins: als mons 1-4 de cada sala (les tres noves i Ciutat intel·ligent / Selva urbana, que passarien del 6 al 4);
@@ -1259,6 +1259,11 @@ Marc va provar un estil minimalista i el va descartar («han perdut qualitat»):
 cada dibuix, però amb les formes exactes i amb sentit** (proporcions reals, peces que encaixen, simetries calculades, tres gruixos
 de línia: contorn, peça i detall). Ajudes: `TD_FI` (`N` traç de neó, `B` peça, `D` detall, `mir` simetria, `pc`) a
 `js/td/art/13-metropoli-precisa.js`, que substituïx els dibuixos antics (08-, 09- i 11-) conservant les classes que mouen el combat.
-- Fetes: les 8 llegendàries. El picat del Falcó usa `TD_ART.falco.bird`; la pantalla de l'Estació de qualitat de l'aire mostra la
+- Fetes: les 8 llegendàries. La pantalla de l'Estació de qualitat de l'aire mostra la
   lectura de veritat (`.aqiv`).
 - Pendents: 8 mítiques, 8 Matrícules i 36 formes de neó (fases 2, 3 i 4).
+- **El Falcó pelegrí, canviat pel Mapatxe del contenidor** (`mapatxe`; ho va decidir Marc). Lore: el lladre del parc, que ha aprés a
+  viure de la Ferralla. `falco` és a `TD_MERGED`: qui el tinguera conserva còpies, nivell, estrelles, equip i favorits. Dibuix a
+  `13-metropoli-precisa.js` (`rac`: ell sencer, botant; `boti`: la peça que furta); habilitat `robatori` a `10-parc.js`
+  (`.tdb-lladre`); mentre és fora, la tapa cau damunt del contenidor (`.away`) i en tornar ix de colp (`.torna`).
+  La Colònia de gats de carrer es fa ara amb el Mapatxe i el Cérvol.

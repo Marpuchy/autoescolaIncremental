@@ -90,7 +90,7 @@ function tdbFire0(t) {
     return false;
   }
   t.shots++;
-  if (d.face) tdbFace(t, targets[0]); // (15/12) el Falcó es gira cap a on dispara
+  if (d.face) tdbFace(t, targets[0]); // (15/12) les que es giren cap a on disparen (def.face)
   // animació: la peça que llança (alterna esquerra / dreta si en té dues)
   t.side = nextSide;
   tdbRestart(t.svg, "fire");

@@ -351,7 +351,8 @@ const TD_MH_COPIES = [1, 2, 3, 4, 5];
 // Criatures retirades (menys varietat, més qualitat): les còpies que en tenies passen a la de la mateixa raresa
 // (matriu també era una criatura retirada que anava al Vector; el seu id es va tornar a fer servir per a la Matriu inversa
 // i la convertia en Vector en carregar: ja no hi és. Els id retirats no es tornen a fer servir mai.)
-const TD_MERGED = { escalar: "sumador", transposada: "vector", comentari: "puntcoma", bucle: "ifelse", recursio: "ifelse" };
+const TD_MERGED = { escalar: "sumador", transposada: "vector", comentari: "puntcoma", bucle: "ifelse", recursio: "ifelse",
+  falco: "mapatxe" }; // (22/12) el Falcó pelegrí de la Metròpoli, canviat pel Mapatxe abans de publicar-la
 const TD_DEFENDERS = {
   // ---- Matemàtiques
   sumador:     { subj: "alg", rar: "comu", name: "Sumador", dmg: 6, rate: 1.6, range: 230, cost: 30, role: "single", alt: true,
@@ -697,7 +698,7 @@ const TD_DEFENDERS = {
                  desc: "L'Estació de qualitat de l'aire i l'Anemòmetre de terrat, fets u: un parallamps que crida la tempesta. Un llamp cau del núvol sobre la distracció i salta a una altra. Cada 4 s, una ràfega de vent empeny un poc arrere les del seu abast. Cada 7 tirs, tempesta: un núvol damunt d'un tram del camí 5 s, amb llamps i pluja que alenteix." },
   gatscarrer:  { mode: "mtf", subj: "fau", rar: "mh", name: "Colònia de gats de carrer", dmg: 30, rate: 1, range: 290, cost: 170, role: "single", darkSight: true,
                  metro: true, mtT: true, parcT: true, mtShot: "gat", scratch: { dps: 0.35, dur: 3 }, ambush: 2, special: { every: 6, type: "colonia", n: 6, mult: 1.4 },
-                 desc: "El Falcó pelegrí i el Cérvol perdut, fets u: una colònia de gats d'un carreró. Un gat salta sobre la distracció, l'esgarrapa (fa mal uns segons) i torna. Emboscada: el primer colp a cada distracció que li entra a l'abast fa el doble. Veuen a fosques: les apagades no els adormen. Cada 6 tirs, la colònia: sis gats salten alhora sobre sis distraccions." },
+                 desc: "El Mapatxe del contenidor i el Cérvol perdut, fets u: una colònia de gats d'un carreró. Un gat salta sobre la distracció, l'esgarrapa (fa mal uns segons) i torna. Emboscada: el primer colp a cada distracció que li entra a l'abast fa el doble. Veuen a fosques: les apagades no els adormen. Cada 6 tirs, la colònia: sis gats salten alhora sobre sis distraccions." },
   riurenat:    { mode: "mtf", subj: "cns", rar: "mh", name: "Riu renaturalitzat", dmg: 30, rate: 1, range: 200, cost: 170, role: "reserve",
                  metro: true, mtT: true, parcT: true, reserve: { radius: 105, slow: 0.25, weak: 0, multi: true, river: true, html: rs => tdbMnRiverHtml(rs) },
                  waves: { every: 1.1, mult: 1.9 }, river: { wet: 0.35, wetDur: 3 }, special: { every: 9, type: "mosquits", n: 8, dps: 0.5, dur: 4, slow: 0.2 },
@@ -741,9 +742,9 @@ const TD_DEFENDERS = {
   cervolciutat:{ mode: "mtf", subj: "fau", rar: "epic", name: "Cérvol perdut a la ciutat", dmg: 25, rate: 0.9, range: 260, cost: 80, role: "cervol",
                  cervol: { n: 6, max: 2 }, special: { every: 5, type: "esglai", mult: 2 },
                  desc: "Un cérvol jove perdut entre cons de trànsit. Llança les banyes, una i una (i li tornen a créixer). Com més distraccions té a prop, més nerviós: dispara més de pressa (fins al doble). Cada 5 tirs, bot d'esglai: solta les dues banyes alhora contra les dues més fortes (×2)." },
-  falco:       { mode: "mtf", subj: "fau", rar: "llegendari", name: "Falcó pelegrí", dmg: 25, rate: 1, range: 300, cost: 120, role: "pcs", pcs: 3, face: true,
-                 special: { every: 4, type: "picat", len: 220, mult: 3 },
-                 desc: "Un falcó pelegrí en picat, l'animal més ràpid. Llança les plomes. Cada 4 tirs, es llança en picat i travessa en línia tot un tram del camí (220): pega a totes les que hi ha (×3)." },
+  mapatxe:     { mode: "mtf", subj: "fau", rar: "llegendari", name: "Mapatxe del contenidor", dmg: 40, rate: 1, range: 300, cost: 120, role: "pcs", pcs: 3,
+                 special: { every: 5, type: "robatori", mult: 2.5, vuln: 0.35, dur: 5, mana: 8 },
+                 desc: "El lladre del parc: viu en un contenidor i porta la tapa de casc. Llança el que troba al fem: una llanda, una raspa, una poma mossegada. Cada 5 tirs, el robatori: ix d'un bot, li furta una peça a la més forta (×2,5) i torna al contenidor. La robada queda desmuntada: rep un 35 % més de mal de totes durant 5 s. La primera vegada que en roba una, a més, et dona 8 de maná." },
   ratpenat:    { mode: "mtf", subj: "fau", rar: "mitic", name: "Rat penat del pont", dmg: 21, rate: 0.9, range: 300, cost: 150, role: "chain", projSpeed: 1.4,
                  chain: { jumps: 5, falloff: 1.15, radius: 220 }, chainC: ["#3fe0d0", "#e8fffb", "#a8fff4"], sonic: true,
                  special: { every: 6, type: "ecoloc", vuln: 0.4, dur: 4, mult: 1.5 },
@@ -794,7 +795,7 @@ const TD_FORGE = {
   mecha:       { world: 403, from: ["grua", "escala"], key: "📜 Recepta del mecha de neó" },
   ciutatintel: { world: 404, from: ["semaforlogic", "mapacalor"], key: "📜 Recepta de la ciutat intel·ligent" },
   parallamps:  { world: 501, from: ["qualitat", "anemometre"], key: "📜 Recepta del parallamps de la tempesta" },
-  gatscarrer:  { world: 502, from: ["falco", "cervolciutat"], key: "📜 Recepta de la colònia de gats de carrer" },
+  gatscarrer:  { world: 502, from: ["mapatxe", "cervolciutat"], key: "📜 Recepta de la colònia de gats de carrer" },
   riurenat:    { world: 503, from: ["compactadora", "hotel"], key: "📜 Recepta del riu renaturalitzat" },
   selvaurbana: { world: 504, from: ["heura", "arrel"], key: "📜 Recepta de la selva urbana" },
 };
@@ -1074,7 +1075,7 @@ const TD_DEFENDER_ELEMENT = { granreina: "aigua", tio: "foc",
   vm: "buit", aguila: "fisic", sumatori: "buit", brigada: "foc",
   veritat: "electric", grans: "buit", quantif: "arca", montecarlo: "arca",
   gla: "fisic", micorriza: "natura", ecoducte: "fisic", microreserva: "natura",
-  hipocamp: "buit", coralgit: "arca", tremolosa: "electric", estrellagraf: "aigua", engranatge: "fisic", abac: "arca", fractal: "buit", rellotgetorre: "arca", bracrobot: "fisic", drondebug: "electric", satelit: "electric", gitciutat: "buit", transformador: "electric", escala: "fisic", grua: "fisic", accelerador: "electric", semaforlogic: "electric", radarvel: "electric", mapacalor: "foc", besso: "buit", dentlleo: "natura", arrel: "natura", heura: "natura", ailant: "arca", trampa: "electric", anemometre: "fisic", qualitat: "electric", sismograf: "fisic", colom: "fisic", cervolciutat: "natura", falco: "fisic", ratpenat: "arca", puntverd: "fisic", hotel: "natura", compactadora: "fisic", horta: "natura",
+  hipocamp: "buit", coralgit: "arca", tremolosa: "electric", estrellagraf: "aigua", engranatge: "fisic", abac: "arca", fractal: "buit", rellotgetorre: "arca", bracrobot: "fisic", drondebug: "electric", satelit: "electric", gitciutat: "buit", transformador: "electric", escala: "fisic", grua: "fisic", accelerador: "electric", semaforlogic: "electric", radarvel: "electric", mapacalor: "foc", besso: "buit", dentlleo: "natura", arrel: "natura", heura: "natura", ailant: "arca", trampa: "electric", anemometre: "fisic", qualitat: "electric", sismograf: "fisic", colom: "fisic", cervolciutat: "natura", mapatxe: "fisic", ratpenat: "arca", puntverd: "fisic", hotel: "natura", compactadora: "fisic", horta: "natura",
   escullera: "fisic", talakelp: "natura", barrera: "natura",
   secchi: "llum", ctd: "electric", rov: "llum",
   biorock: "electric", corredor: "natura", santuari: "aigua",

@@ -22,7 +22,7 @@ const TDB_PARC = {
   // el tir bàsic del parc: una peça del cos (llavor, fulla, ploma, envàs…); amb `knock`, empenta; amb `splash`, en zona
   pcs(t, e) {
     const D = TD_DEFENDERS[t.id];
-    tdbProjectile(t, e, t.stats.dmg, { from: tdbPc(t, D.pcs) });
+    tdbProjectile(t, e, t.stats.dmg, { from: tdbPc(t, D.pcs), html: TD_ART[t.id].projs?.[(t.shots - 1) % D.pcs] }); // (projs: el Mapatxe, cada vegada una cosa)
     const q = tdb.projs[tdb.projs.length - 1];
     if (D.knock) q.onHit = (p, o) => { o.dist = Math.max(0, o.dist - (o.def.boss ? D.knock / 3 : D.knock)); };
     if (D.tomato) q.onHit = (p, o) => { const [x, y] = tdbPos(o); tdbTomato(t, tdbP(o), o.dist, D.tomato); // (14/12) l'Horta: la tomata es queda al terra i alenteix
@@ -145,28 +145,32 @@ Object.assign(TD_SPECIAL_FX, {
     tdbRestart(t.svg, "jump");
     t.skip = true; // (ja ha tirat les dues: el tir d'ara no en tira una tercera)
   },
-  // (14/12) Falcó: s'inclina cap a la més avançada i ix disparat ell: baixa en picat fins al tram, el travessa
-  // (pega a totes les que hi ha, ×3) i torna a la cornisa
-  picat: (t, s, target, ab) => {
-    const e = tdbInRange(t).sort((a, b) => b.dist - a.dist)[0] || target, E = tdbEscalaSpot(tdbPos(e), s.len);
-    if (!E || !t.svg) return;
-    const [tx, ty] = tdbS(...tdbTPos(t)), [x0, y0] = tdbS(...E.P.at(E.b)), [x1, y1] = tdbS(...E.P.at(E.a)), dur = 1.1;
-    const ang = (x, y, X, Y) => Math.atan2(Y - y, X - x) * 180 / Math.PI;
-    t.svg.style.setProperty("--face", `${(ang(tx, ty - 60, x0, y0) + 90).toFixed(0)}deg`); t.svg.style.setProperty("--tilt", "0deg"); // (15/12) es gira cap al tram
-    tdbRestart(t.svg, "aim");
-    tdbLater(0.26, () => {
+  // (22/12) Mapatxe: el robatori. Ix del contenidor d'un bot (la tapa hi cau damunt), cau sobre la més forta, li furta una peça
+  // i se'n torna amb ella. La robada, desmuntada: més mal de tothom. El maná, només la primera vegada de cada distracció
+  robatori: (t, s, target, ab) => {
+    const forta = () => tdbInRange(t).filter(o => !o.def.pile).sort((a, b) => b.hp - a.hp)[0];
+    let e = forta() || target;
+    if (!e) return;
+    const dur = 1.1, hit = 0.42, [tx, ty] = tdbS(...tdbTPos(t));
+    const d = Math.min(tdbP(e).total, e.dist + (e.stunT > 0 ? 0 : e.def.speed * tdbSpeedMult(e) * dur * hit)), [x, y] = tdbS(...tdbP(e).at(d)); // on serà quan hi arribe
+    if (tdbFxOn?.() ?? true) {
+      const g = el("g", { class: "tdb-lladre" }, $("tdb-fx"));
+      for (const [k, n] of Object.entries({ "--x0": tx, "--y0": ty - 70, "--x1": x, "--y1": y - e.size * 0.6 })) g.style.setProperty(k, `${n.toFixed(0)}px`);
+      g.style.setProperty("--dur", `${dur}s`); g.style.setProperty("--m", x < tx ? -1 : 1);
+      g.innerHTML = `<g class="ll-x"><g class="ll-y"><g class="ll-r"><g transform="scale(0.62) translate(-60 -60)">${TD_ART.mapatxe.rac}</g><g class="ll-b"><g transform="translate(0 20) scale(1.5)">${TD_ART.mapatxe.boti}</g></g></g></g></g>`;
+      t.svg?.classList.add("away");
+      setTimeout(() => { g.remove(); if (t.svg) { t.svg.classList.remove("away"); tdbRestart(t.svg, "torna"); } }, dur * 1000);
+    }
+    tdbLater(dur * hit, () => {
       if (!tdb || tdb.over) return;
-      const g = el("g", { class: "tdb-falco" }, $("tdb-fx"));
-      const v = { "--x0": tx, "--y0": ty - 60, "--x1": x0, "--y1": y0 - 20, "--x2": x1, "--y2": y1 - 20 };
-      for (const [k, n] of Object.entries(v)) g.style.setProperty(k, `${n.toFixed(0)}px`);
-      g.style.setProperty("--r1", `${(ang(tx, ty - 60, x0, y0) - 180).toFixed(0)}deg`); g.style.setProperty("--r2", `${(ang(x0, y0, x1, y1) - 180).toFixed(0)}deg`); g.style.setProperty("--r3", `${(ang(x1, y1, tx, ty - 60) - 180).toFixed(0)}deg`);
-      g.style.setProperty("--dur", `${dur}s`);
-      g.innerHTML = `<polyline points="${E.pl}" class="pk-trail"/><g class="pk-bird"><g transform="scale(0.85) rotate(-90) translate(-60 -58)">${TD_ART.falco.bird}</g></g>`;
-      t.svg.classList.add("away");
-      tdbLater(dur * 0.55, () => { if (!tdb || tdb.over) return; // a mitjan picat: travessa el tram
-        for (const o of tdb.enemies) if (o.hp > 0 && tdbP(o) === E.P && o.dist >= E.a - 10 && o.dist <= E.b + 10) { tdbDamage(o, t.stats.dmg * s.mult * ab, t, true); const [ox, oy] = tdbS(...tdbPos(o)); tdbBurst("rafega", ox, oy - o.size * 0.4, 30, TD_GLOW.fau); }
-        tdbNumber(...tdbS(...E.P.at(E.d)).map((v, i) => v - (i ? 50 : 0)), "picat", TD_GLOW.fau, true); });
-      setTimeout(() => { g.remove(); t.svg?.classList.remove("away"); }, dur * 1000 + 50);
+      if (e.hp <= 0) e = forta(); // (ja havia caigut: la més forta d'ara)
+      if (!e) return;
+      const [ex, ey] = tdbS(...tdbPos(e));
+      tdbBurst("rafega", ex, ey - e.size * 0.5, 34, "#ffd23f");
+      e.vuln = Math.max(e.vuln, s.vuln); e.vulnT = Math.max(e.vulnT, s.dur * Math.min(1.5, ab));
+      if (!e.robbed) { e.robbed = true; tdb.mana += s.mana; tdbLater(dur * (1 - hit), () => { if (tdb && !tdb.over) tdbNumber(tx, ty - 120, `+${s.mana} maná`, "#ffd23f", true); }); }
+      tdbNumber(ex, ey - e.size - 26, "robada!", "#ffd23f", true);
+      tdbDamage(e, t.stats.dmg * s.mult * ab, t, true);
     });
   },
   // Rat penat: ecolocalització, les de l'abast queden localitzades (més mal de tothom)
