@@ -1297,4 +1297,4 @@ Cada lloc tenia algú que hi va resistir l'Oblit. La seua firma ix esborrada fin
 - **Abisme:** Nora (telegrafista de l'Estació) i Marina (bussejadora de la Cúpula). Un any porta amb porta sense parlar-se, per culpa del Silenci.
 - **Metròpoli:** R-07, «Set» (robot vigilant del gratacel) i Roser (jardinera del parc). S'ajudaven a recordar.
 - **La nau** parla d'ella mateixa. L'última pàgina només insinua l'Invasió creuada: «l'Oblit comença separant dos que es parlaven».
-- Un planeta nou: dues persones (una per sala), un vestíbul amb les dues veus, i 8 notes. La pintada del parc diu «M + A».
+- Un planeta nou: dues persones (una per sala), un vestíbul amb les dues veus, i 8 notes. La pintada del parc és una flor dins del cor (sense inicials: ho va demanar Marc).
