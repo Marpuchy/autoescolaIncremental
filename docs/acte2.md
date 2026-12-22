@@ -1275,7 +1275,8 @@ de línia: contorn, peça i detall). Ajudes: `TD_FI` (`N` traç de neó, `B` pe�
 - Tanda 2 (22/12): la Central (dues torres, el nucli obert i el trèvol gegant on era la turbina), el Narval (radiografia: l'esquelet de neó),
   el Reflector (el senyal al cel és el disc de Secchi) i el Murmuri (la bandada en forma de tonyina que bota damunt de la ciutat; `bandada()` reparteix
   els ocells per una espina de Bézier). Arreglat: a la forma 2, el Reflector no té especial i `tdbObsPulse` fallava.
-- Pendents: clinica, hidra, reservafosa, boscsubmari.
+- Tanda 3 (22/12): la Farmàcia (l'edifici és la creu, amb el 24 h), la Hidra (màquina sencera; els caps continuen als punts d'`.aim` i `.lure`), el
+  Jardí (torre amb balcons d'arbres i l'arc de portal) i la Selva (tres arbres alcen l'autopista). **Les 36 formes, fetes.**
 - **El Falcó pelegrí, canviat pel Mapatxe del contenidor** (`mapatxe`; ho va decidir Marc). Lore: el lladre del parc, que ha aprés a
   viure de la Ferralla. `falco` és a `TD_MERGED`: qui el tinguera conserva còpies, nivell, estrelles, equip i favorits. Dibuix a
   `13-metropoli-precisa.js` (`rac`: ell sencer, botant; `boti`: la peça que furta); habilitat `robatori` a `10-parc.js`

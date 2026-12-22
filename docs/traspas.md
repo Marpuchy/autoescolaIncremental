@@ -94,9 +94,9 @@ neón original y la intención de cada dibujo, con formas precisas y con sentido
 están en minimalista (lo pidió antes de descartarlo: preguntarle). Cara solo en animales y robots.
 
 **Pendiente:**
-1. Redibujar con precisión las legendarias (**hechas**, `js/td/art/13-metropoli-precisa.js`), míticas (8) y Matrículas (8) de la
-   Metròpoli y las 3 últimas formas (2, 3 y 4) de las 12 Matrículas de neón, por tandas y enseñando cada una. Conservar las
-   clases que animan el CSS y el combate y los `throw` / `proj`.
+1. Preguntar a Marc si la Granoteta reina y el Tió pasan al estilo preciso. El resto de la Metròpoli está **redibujado y aprobado
+   por tandas**: legendarias y míticas (`13-metropoli-precisa.js`), Matrículas (`14-metropoli-mh.js`) y las 36 formas de neón
+   (`15-neo-precisa.js`). El Falcó se cambió por el Mapache del contenedor (`mapatxe`).
 2. La carta de Marc para Alba: el mensaje `aniversari-alba-2026` (`TD_MAIL`) lleva un texto provisional firmado por él.
    Cambiar solo el texto, nunca el id.
 3. Sin comprobar: que `save_game` de Supabase acepte partidas con las criaturas nuevas (la función no está en el repo).
