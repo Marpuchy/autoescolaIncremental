@@ -707,10 +707,10 @@ const TD_DEFENDERS = {
                  desc: "L'Heura i l'Arrel trencaasfalt, fetes u: la selva es menja la ciutat. L'heura cobrix trams del camí (120, +60 per onada, fins a 360), que frenen i fan mal, i llança les fulles. Cada 5 tirs, les arrels esclaten davall de l'heura: ×3 i parades 0,8 s." },
   // ---- (20/12) Úniques: regals del correu (rar: "unica", uniq: true). Serveixen a totes les sales i planetes; el subj
   // només dona el color. Els dibuixos, a js/td/art/12-uniques.js; el codi, a battle/14-uniques.js
-  granreina:   { uniq: true, subj: "cns", rar: "unica", name: "Granoteta reina", dmg: 26, rate: 0.9, range: 320, cost: 150, role: "single",
+  granreina:   { uniq: true, subj: "cns", rar: "unica", name: "Granoteta reina", dmg: 26, rate: 0.9, range: 320, cost: 150, role: "single", uqShot: "ceptre",
                  aura: { radius: 340, dmg: 0.25 }, special: { every: 12, type: "decret", dur: 4, mult: 1.6 },
                  desc: "El regal d'aniversari d'Alba (8 de desembre). Una reina granoteta asseguda al seu nenúfar: llança el ceptre, que torna a la seua mà, i les criatures que té a prop fan un 25 % més de dany. Cada 12 atacs, «Decret reial»: totes les criatures del mapa, a tope de dany uns segons." },
-  tio:         { uniq: true, subj: "mnt", rar: "unica", name: "Tió", dmg: 22, rate: 0.8, range: 300, cost: 150, role: "single", alt: true, giftBlast: { radius: 80, k: 0.6 },
+  tio:         { uniq: true, subj: "mnt", rar: "unica", name: "Tió", dmg: 22, rate: 0.8, range: 300, cost: 150, role: "single", alt: true, uqShot: "regal", giftBlast: { radius: 80, k: 0.6 },
                  special: { every: 10, type: "cagatio", n: 8, mult: 1.5, mana: 40 },
                  desc: "El regal de Nadal. El tió amb la barretina i la manta: llança els regals que té davall de la manta, que esclaten en confeti i fan mal al voltant. Cada 10 regals, «Caga tió»: una pluja de regals per tot l'abast i maná per a posar criatures." },
   // ---- ACTE 2, la Metròpoli (el parc de ferralla, Forestal): mode "mtf" (els dibuixos, de tools/esbossos/esb2.js; el codi, a battle/10-parc.js)

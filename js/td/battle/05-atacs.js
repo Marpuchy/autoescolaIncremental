@@ -101,6 +101,7 @@ function tdbFire0(t) {
     if (t.stacks >= d.stacks) { t.stacks = 0; tdbBlast(t); }
   }
   const part = (TD_ART[t.id].throw || {}).c ? "c" : t.side ? "r" : "l";
+  if (d.uqShot) { TDB_UQ_SHOT[d.uqShot](t, targets[0], part); return true; } // (22/12) les Úniques: el tir amb el seu gest
   if (d.role === "gear") { tdbGearShot(t, targets[0]); return true; }
   if (d.role === "fractal") { tdbFractalShot(t, targets[0]); return true; }
   if (d.role === "torre") { tdbTowerClockShot(t, targets[0]); return true; } // (el Rellotge de la torre: la marca de l'hora)

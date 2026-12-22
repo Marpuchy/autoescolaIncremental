@@ -397,6 +397,12 @@ la forma imbuïda (`TD_MH_METRO_DATA`, `js/td/battle/12-mh-metro.js`). Detall a 
   (340), especial «Decret reial» (`decret`, cada 12): totes les criatures, millora de dany uns segons.
 - **Tió** (`tio`, foc + natura; regal de Nadal per als dos): llança regals que esclaten en confeti (`giftBlast`, 80 ×0,6,
   `tdbUqGiftHit`), especial «Caga tió» (`cagatio`, cada 10): fa força (tremola, aixeca la manta i tanca els ulls) i caga 8 regals pel cul (`.butt`, `throw.c`) que volen en arc fins a les de l'abast, i +40 de maná.
+- **Animacions (22/12)**: el tir té gest propi (`uqShot`: `TDB_UQ_SHOT`, des de `tdbFire0`; el mal, per `tdbHit`, igual que
+  abans). La Granoteta llança el ceptre girant i li torna a la mà com un bumerang (`.away` mentre és fora), amb una corona
+  d'aigua on pega; el Tió alça el cul i el regal ix botant, i s'obri (tapa, serpentines, confeti). «Decret reial»: bota, pega un colp,
+  una ona d'or i una coroneta damunt de cada criatura mentre dura la millora (`tdb.uqCrowns`). El que vola el porta
+  `tdbUqTick` (no `<animateMotion>`: va amb la pausa i la velocitat); els gestos duren segons `--uqs` (1 / velocitat). Es giren
+  cap on llancen (`.left`). Cada 9 s, la Granoteta rauca (`.sac`).
 - Dibuix (refet el 22/12): figures amb volum (color pla + ombra + llum) i vora de neó, sense degradats ni ids. Porten
   **cara**, excepció a la regla de les criatures sense cara (ho va demanar Marc): els ulls parpellegen baixant la parpella (`.lid`).
   El Tió no pot tindre `throw.c` (deixaria de llançar els regals `.al` / `.ar` del costat): el «Caga tió» busca `.butt`.

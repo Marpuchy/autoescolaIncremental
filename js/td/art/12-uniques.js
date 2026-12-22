@@ -60,7 +60,7 @@ const crown = `<g class="crown">${E(58, 32.6, 12.5, 3.2, "#5a3408")}
   ${[[49.4, 32.8], [66.6, 32.8]].map(([x, y]) => C(x, y, 1.4, PK[1])).join("")}${C(58, 34.2, 1.6, PK[1])}
   ${[[43.4, 15.8], [72.6, 15.8]].map(([x, y]) => C(x, y, 2.1, "#fff4fa") + C(x + 0.4, y + 0.5, 1.2, "#ffc6e2")).join("")}
   <g transform="translate(58 25) scale(0.52)">${drop}</g><g class="shine">${star4(58, 9.4, 4.6, "#fffbe0")}</g></g>`;
-A.granreina = { svg: `${runeBase(WT.rim)}<g class="b">
+A.granreina = { svg: `${runeBase(WT.rim)}<g class="dir"><g class="b">
     <g class="ripple">${[0, 1].map(() => `<ellipse cx="60" cy="102" rx="49" ry="12" fill="none" stroke="${WT.rim}" stroke-width="1"/>`).join("")}</g>
     <g class="lily">${E(60, 104, 44, 10, "#0a3a26")}${S("M66 100 L84 92.6 A44 10 0 1 1 71 91.7 Z", "#1f7a45", "#7df0a0", 1.2)}
       ${P("M66 100 L20 104 A44 10 0 0 0 90 109 Z", "#17603a", 0.6)}
@@ -82,16 +82,19 @@ A.granreina = { svg: `${runeBase(WT.rim)}<g class="b">
       ${P("M85.4 54 C83 65 70 69.8 58 69.8 C52 69.8 46 68.8 41.4 66.6 C58 69 76 65 85.4 54 Z", G.bs, 0.9)}
       ${P("M33 46 C38 41 48 39.4 56 39.4 C46 41.4 38 45 34 51 Z", G.hi, 0.6)}
       ${[[52, 44, 1.5], [64.6, 44.6, 1.8], [60, 41.4, 1.1], [80, 49, 1.3], [36, 51.6, 1.2]].map(([x, y, r]) => C(x, y, r, G.d, 0.5)).join("")}
+      <g class="sac">${E(58, 71, 15, 10.5, G.rim)}${E(58, 71, 13.8, 9.3, G.be)}${E(61, 73.6, 9.6, 5.8, G.bs, 0.7)}${E(52.4, 67.4, 4, 2.2, "#fff", 0.7, -20)}</g>
       ${L("M35.4 55.6 Q44 65 58 65 Q72 65 80.6 55.6", "#0d3a20", 1.6)}${L("M33.6 56.4 Q34.6 55.6 36.4 54.2 M82.4 56.4 Q81.4 55.6 79.6 54.2", "#0d3a20", 1.3)}
       ${C(55.6, 50.4, 0.8, G.d)}${C(60.4, 50.4, 0.8, G.d)}${E(38.6, 51.6, 3.8, 2.2, "#ff9fbe", 0.85)}${E(77.4, 51.6, 3.8, 2.2, "#ff9fbe", 0.85)}
       ${frogEye(40.6, 37, 1)}${frogEye(75.4, 37, -1)}${crown}</g>
     <g transform="translate(58 73)">${C(0, 0, 4.4, AU.d)}${C(0, 0, 3.6, AU.m)}<g transform="translate(0 0.4) scale(0.36)">${drop}</g></g>
-    ${limb("M73 74 C79 80 87 79 93 72", 5.6, G.l, G.rim)}${L("M75 74.6 C80 78 86 77.4 90.4 73", G.hi, 1.2, 0.8)}
+    <g class="arm">${limb("M73 74 C79 80 87 79 93 72", 5.6, G.l, G.rim)}${L("M75 74.6 C80 78 86 77.4 90.4 73", G.hi, 1.2, 0.8)}
     <g class="al scepter"><g transform="translate(97 24) rotate(5)">${C(0, 0, 14, WT.rim, 0.06)}${C(0, 0, 11, WT.rim, 0.08)}${C(0, 0, 8.6, WT.rim, 0.12)}${rod(76)}${calyx}<g class="orb">${drop}</g>
       ${[30, 46, 62].map(y => L(`M-2.6 ${y} H2.6`, AU.rim, 1.5)).join("")}</g></g>
-    ${[[-0.6, 67.6], [-0.2, 71], [0.2, 74.2]].map(([dx, y]) => limb(`M91 ${y} L${97 + dx} ${y - 0.6}`, 2, G.l, G.rim)).join("")}
+    ${[[-0.6, 67.6], [-0.2, 71], [0.2, 74.2]].map(([dx, y]) => limb(`M91 ${y} L${97 + dx} ${y - 0.6}`, 2, G.l, G.rim)).join("")}</g>
     ${lotus(25, 106, 0.95)}
-  </g>${sparks(AU.m)}`,
+  </g></g>${sparks(AU.m)}`,
+  full: `<g transform="translate(0 -26) scale(0.86)">${rod(70)}${calyx}${drop}${[30, 46, 62].map(y => L(`M-2.6 ${y} H2.6`, AU.rim, 1.5)).join("")}</g>`, // (el ceptre sencer, que vola girant: 14-uniques.js)
+  crown: `<g transform="translate(-58 -24)">${crown}</g>`,
   throw: { l: [97, 24] },
   proj: `<g transform="rotate(30) translate(0 -6) scale(0.8)">${rod(34)}${calyx}${drop}</g>` };
 
@@ -111,8 +114,8 @@ const leaf = (x, y, a, h = 9, c = "#3fc46a") => `<g transform="translate(${x} ${
 const holly = (x, y, a, k = 1) => `<path transform="translate(${x} ${y}) rotate(${a}) scale(${k})" d="M0 0 Q-1.2 -2 -3.4 -1.8 Q-2.4 -4 -4 -5.4 Q-2 -6 -2.4 -8.4 Q-0.8 -8.2 0 -11 Q0.8 -8.2 2.4 -8.4 Q2 -6 4 -5.4 Q2.4 -4 3.4 -1.8 Q1.2 -2 0 0 Z" fill="#1f9a4c" stroke="#a8ffbe" stroke-width="0.6"/>`;
 // la manta: cau per damunt del llom (vora de davant corba, vora de baix amb serrell)
 const MANTA = "M57 45 C68 44 92 53 103 65 C109 72 109 86 106 97 C92 101 72 101 60 98 C65 82 65 62 57 45 Z";
-A.tio = { svg: `${runeBase("#ff8a5a")}<g class="b">
-    <g class="legs">${limb("M44 82 L51 106", 4.6, W.d, W.rim)}${limb("M24 82 L15 107", 5, W.m, W.rim)}${L("M22.4 84 L14.6 105", W.hi, 1.1, 0.7)}</g>
+A.tio = { svg: `${runeBase("#ff8a5a")}<g class="dir"><g class="b">
+    <g class="log"><g class="legs">${limb("M44 82 L51 106", 4.6, W.d, W.rim)}${limb("M24 82 L15 107", 5, W.m, W.rim)}${L("M22.4 84 L14.6 105", W.hi, 1.1, 0.7)}</g>
     <g class="body">
       ${S("M33 42 C52 40 84 48 100 68 C107 78 106 94 98 98 C80 101 52 98 34 90 Z", W.m, W.rim, 1.5)}
       ${P("M36 84 C54 92 82 95 101 90 C100 95 99 97.4 97 97.6 C80 100 54 97 35 89.4 Z", W.d)}
@@ -137,6 +140,7 @@ A.tio = { svg: `${runeBase("#ff8a5a")}<g class="b">
       ${[[15.6, 18], [11.8, 13.8], [7.6, 9.2]].map(([a, b]) => `<ellipse cx="33.6" cy="66.6" rx="${a}" ry="${b}" fill="none" stroke="#b97c42" stroke-width="1" opacity="0.7"/>`).join("")}
       ${L("M49.6 72 L43.6 70 M45 80.6 L41 76.6 M19 76.6 L22.4 74.6", W.d, 1.1, 0.7)}
       ${E(20.6, 73, 3.8, 2.7, "#ff6a5a", 0.65)}${E(45.4, 73, 3.8, 2.7, "#ff6a5a", 0.65)}
+      <g class="push">${E(33.4, 67, 18.6, 21, "#e8261c", 0.5)}${[[14, 58, -1], [12, 66, -1], [54, 57, 1]].map(([x, y, s]) => `<path class="sweat" d="M${x} ${y - 4} q${3 * s} 4.4 0 6 q${-3 * s} -1.6 0 -6 Z" fill="#9fe4ff"/>`).join("")}</g>
       ${logEye(25.4, 63.6)}${logEye(41, 63.6)}
       <g class="brow">${L("M20.6 55.6 Q25 52.8 29.4 55 M37.4 55 Q41.6 52.8 46 55.6", W.d, 1.9)}</g>
       ${P("M26 75 Q33 78.4 40.4 75 Q39 82.6 33 82.6 Q27.4 82.4 26 75 Z", "#5a1a14")}${P("M29.4 80.6 Q33 78.2 37 80.6 Q35.4 82.6 33 82.6 Q30.8 82.6 29.4 80.6 Z", "#ff7a72")}${L("M24.8 74.4 Q33 78.8 41.6 74.4", W.d, 1.5)}
@@ -150,10 +154,11 @@ A.tio = { svg: `${runeBase("#ff8a5a")}<g class="b">
       ${S("M12.8 51.4 C24 40 43 40 55 51.4 C56.6 54 54.6 58 51.6 56.6 C42 47.6 26 47.6 16.2 56.6 C13 58 11 54 12.8 51.4 Z", "#2a1420", "#ff9a90", 1.1)}
       ${L("M17 51.8 C27 43.8 41 43.8 50.6 51.6", "#7a4a5a", 1.1, 0.8)}
       <g transform="translate(47 46.6)">${holly(0, 0, -62)}${holly(0, 0, 58)}${C(-1.8, 0.2, 2, "#ff3a40")}${C(1.8, 0.4, 2, "#ff3a40")}${C(0, -2.6, 2, "#ff3a40")}${[[-2.4, -0.4], [1.2, -0.2], [-0.6, -3.2]].map(([x, y]) => C(x, y, 0.6, "#fff")).join("")}</g></g>
-    <g class="gifts"><g class="hop">${gift(101, 94, 10, GB2, "#fff", 4)}</g><g class="al">${gift(92, 102, 14, GR, "#ffd45a", -4)}</g><g class="ar">${gift(108, 103, 12, GG, "#fff1d0", 5)}</g></g>
-  </g><g class="snow">${[[24, 4, 2.2], [98, 26, 2.6], [74, 12, 2], [48, 2, 1.6], [112, 44, 1.8], [2, 6, 1.8], [86, 34, 1.5]].map(([x, y, r], i) => `<path d="M${x} ${y - r} V${y + r} M${f(x - r * 0.87)} ${y - r / 2} L${f(x + r * 0.87)} ${y + r / 2} M${f(x - r * 0.87)} ${y + r / 2} L${f(x + r * 0.87)} ${y - r / 2}" stroke="#e8f4ff" stroke-width="0.9" stroke-linecap="round" style="animation-delay:${(-i * 0.5).toFixed(1)}s"/>`).join("")}</g>`,
+    </g><g class="gifts"><g class="hop">${gift(101, 94, 10, GB2, "#fff", 4)}</g><g class="al">${gift(92, 102, 14, GR, "#ffd45a", -4)}</g><g class="ar">${gift(108, 103, 12, GG, "#fff1d0", 5)}</g></g>
+  </g></g><g class="snow">${[[24, 4, 2.2], [98, 26, 2.6], [74, 12, 2], [48, 2, 1.6], [112, 44, 1.8], [2, 6, 1.8], [86, 34, 1.5]].map(([x, y, r], i) => `<path d="M${x} ${y - r} V${y + r} M${f(x - r * 0.87)} ${y - r / 2} L${f(x + r * 0.87)} ${y + r / 2} M${f(x - r * 0.87)} ${y + r / 2} L${f(x + r * 0.87)} ${y - r / 2}" stroke="#e8f4ff" stroke-width="0.9" stroke-linecap="round" style="animation-delay:${(-i * 0.5).toFixed(1)}s"/>`).join("")}</g>`,
   throw: { l: [92, 102], r: [108, 103] }, // (sense c: si no, no llançaria els regals del costat; el «Caga tió» busca .butt)
-  proj: gift(0, 1, 14, GR, "#ffd45a"), projR: gift(0, 1, 12, GG, "#fff1d0") };
+  proj: gift(0, 1, 14, GR, "#ffd45a"), projR: gift(0, 1, 12, GG, "#fff1d0"), projB: gift(0, 1, 12, GB2, "#fff"),
+  lid: (c, r) => `<rect x="-7" y="-2" width="14" height="4" rx="1" fill="${c}" stroke="#fff" stroke-width="0.7"/><path d="M0 -2 C-2 -8 -8 -7 -6 -3.4 C-5 -2 -2 -2 0 -2 C2 -2 5 -2 6 -3.4 C8 -7 2 -8 0 -2 Z" fill="${r}"/>` };
 
 Object.assign(TD_ART, A);
 })();

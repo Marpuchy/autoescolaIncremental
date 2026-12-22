@@ -97,6 +97,7 @@ function tdbUpdate(dt) {
   if (tdb.zones?.length) tdbZones(dt);
   if (tdb.escales?.length) for (const E of [...tdb.escales]) if (tdb.time > E.until || !tdb.towers[E.t.slot]) tdbEscalaOff(E); // (els trams de l'Escala mecànica s'acaben)
   if ((tdb.world.base || tdb.world).metro) tdbMetroTick(dt); // (les mecàniques dels mons de la Metròpoli)
+  tdbUqTick(dt); // (22/12) el que llancen les Úniques, i les coronetes del decret
   if (tdb.later?.length) tdbLaterTick(); // (14/12) el que ha de passar d'ací a uns segons de joc (el picat del falcó, les bales de ferralla)
   if (tdb.parc?.length) tdbParcTick(dt); // (les arrels, l'heura i les fulles daurades del parc)
   if (tdb.bigues?.length) tdbBiguesTick(); // (les bigues de la Grua torre, en tocar terra)
