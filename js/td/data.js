@@ -1899,8 +1899,9 @@ TD_WORLDS.push({ ...TD_WORLDS.find(w => w.id === 206), id: 306, mode: "abf", nam
 const TD_ACT2_HP = { abyss: 2.2, metro: 1.2 }, TD_ACT2_RAMP = 30;
 for (const w of TD_WORLDS) if (w.abyss || w.metro) w.hpRamp = TD_ACT2_HP[w.abyss ? "abyss" : "metro"];
 // (16/12) la Metròpoli era un mur (al bot, ni l'equip final passava el món 1): les distraccions hi tenen menys vida
-const TD_METRO_EASE = 0.5;
-for (const w of TD_WORLDS) if (w.metro && w.hp) w.hp = +(w.hp * TD_METRO_EASE).toFixed(3);
+// (22/12) Marc: «més difícil». Era el planeta més fàcil dels tres al bot; ara es lleva menys vida, sobretot als primers mons
+const TD_METRO_EASE = { 1: 1.15, 2: 1.05, 3: 1, 4: 0.9, 5: 0.95, 6: 0.7 }; // (abans, 0,5 a tots)
+for (const w of TD_WORLDS) if (w.metro && w.hp) w.hp = +(w.hp * (TD_METRO_EASE[w.id % 100] || 0.5)).toFixed(3);
 
 // Un món s'obri quan s'ha superat el d'abans (needs)
 // Un món s'obri quan el d'abans arriba a l'onada 50 (o, de les partides d'abans de les 100 onades, si ja l'havies superat)

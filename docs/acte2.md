@@ -1315,3 +1315,8 @@ físic 0,79, elèctric 0,86, foc 1,31, natura 1, arcà 1,02, buit 1,03, aigua 1,
   Sismògraf 14→11, Horta 172→111, Accelerador 34→45, Ciutat 32→25, Parallamps 36→60, Mecha 50→87, Gratacel 46→31, Nau de ping 37→20.
 - Sense tocar: Git, Bessó i Compactadora (no es mesuren així) i Ailant (especialista de grups). Amb la vida ×5, el bot arriba a la mateixa onada
   que abans (±3) als mons 1 i 3 de les dues sales.
+
+## (22/12) La Metròpoli, més difícil
+Marc ho va demanar: amb el bot (`tdStats` a Nv. 5 ★2 i Nv. 12 ★3, sense artefactes) era el planeta més fàcil dels tres. `TD_METRO_EASE` passa de 0,5 a
+tots els mons a 1,15 / 1,05 / 1 / 0,9 / 0,95 / 0,7 (mons 1 a 6): la vida de les distraccions és més o menys el doble (món 6, +40 %).
+Onada on s'encalla el bot a Nv. 5, abans → ara: món 1, 56-80 → 30-48; món 3, 30 → 20-30; món 6, 15-17 → 10-15.
