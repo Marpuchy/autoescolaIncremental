@@ -1298,3 +1298,13 @@ Cada lloc tenia algú que hi va resistir l'Oblit. La seua firma ix esborrada fin
 - **Metròpoli:** R-07, «Set» (robot vigilant del gratacel) i Roser (jardinera del parc). S'ajudaven a recordar.
 - **La nau** parla d'ella mateixa. L'última pàgina només insinua l'Invasió creuada: «l'Oblit comença separant dos que es parlaven».
 - Un planeta nou: dues persones (una per sala), un vestíbul amb les dues veus, i 8 notes. La pintada del parc és una flor dins del cor (sense inicials: ho va demanar Marc).
+
+## (22/12) Prova de danys de la Metròpoli i les Úniques (`tools/proves/danys.py`)
+Nv. 1, distraccions neutres, i després × el multiplicador mitjà de cada element als mons del planeta (vida × quantitat a les onades):
+físic 0,79, elèctric 0,86, foc 1,31, natura 1, arcà 1,02, buit 1,03, aigua 1,34, llum i ombra 2.
+- **El bot vell enganyava:** `td-bot` i `scen.py` proven contra Notificacions, febles a l'elèctric (×2). Les elèctriques pareixien el doble de
+  fortes i es van ajustar massa avall.
+- % de la mediana de la seua raresa, elèctriques: Dron depurador 40, Mecha 50, Parallamps 52, Radar 52, Qualitat de l'aire 53, Satèl·lit 54,
+  Transformador 55. Per dalt: Àbac 233, Hotel 213, Mapa de calor 190, Nau de ping 157, Horta 156.
+- Git de la ciutat (22), Bessó (59) i Compactadora (59) no es mesuren bé amb immortals: maten per fusió, copien o necessiten ferralla.
+- Úniques (contra les mítiques de la Metròpoli): Granoteta reina 93 (més l'aura), Tió 148. Pendent que Marc decidisca els ajustos.
