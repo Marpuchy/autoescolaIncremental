@@ -1269,6 +1269,9 @@ de línia: contorn, peça i detall). Ajudes: `TD_FI` (`N` traç de neó, `B` pe�
   Gratacel: el Sierpinski i l'engranatge amb la π). El núvol del Parallamps és el que va aprovar Marc, sense tocar.
 - Formes de neó (fases 2, 3 i 4; la 0 i la 1 no canvien), a `js/td/art/15-neo-precisa.js` (`TD_NEO.posa(id, k => svg)`): fetes la Rotonda
   àuria (espiral amb creixement φ exacte), el Cranc del camió, el Plànol del metro (línies a 45°) i l'Anell d'alta tensió.
+  **Ritme de les formes (Marc, 22/12):** de la 0 a la 2, progressiu (la 2 és el dibuix de la 1 amb un parell de peces de ciutat); el canvi gros,
+  de la 2 a la 3 i, sobretot, de la 3 a la 4, que ja és una altra cosa: la Rotonda, un aparcament helicoidal amb el cavallet de rètol; el Cranc,
+  un camió del fem de cara; el Plànol, el tren que ix de l'intercanviador; l'Anell, una torre d'alta tensió amb l'anell de corona.
 - Pendents: geotermica, balenaremoli, observatori, tonyines · clinica, hidra, reservafosa, boscsubmari.
 - **El Falcó pelegrí, canviat pel Mapatxe del contenidor** (`mapatxe`; ho va decidir Marc). Lore: el lladre del parc, que ha aprés a
   viure de la Ferralla. `falco` és a `TD_MERGED`: qui el tinguera conserva còpies, nivell, estrelles, equip i favorits. Dibuix a
