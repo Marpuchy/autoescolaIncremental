@@ -1272,7 +1272,10 @@ de línia: contorn, peça i detall). Ajudes: `TD_FI` (`N` traç de neó, `B` pe�
   **Ritme de les formes (Marc, 22/12):** de la 0 a la 2, progressiu (la 2 és el dibuix de la 1 amb un parell de peces de ciutat); el canvi gros,
   de la 2 a la 3 i, sobretot, de la 3 a la 4, que ja és una altra cosa: la Rotonda, un aparcament helicoidal amb el cavallet de rètol; el Cranc,
   un camió del fem de cara; el Plànol, el tren que ix de l'intercanviador; l'Anell, una torre d'alta tensió amb l'anell de corona.
-- Pendents: geotermica, balenaremoli, observatori, tonyines · clinica, hidra, reservafosa, boscsubmari.
+- Tanda 2 (22/12): la Central (dues torres, el nucli obert i el trèvol gegant on era la turbina), el Narval (radiografia: l'esquelet de neó),
+  el Reflector (el senyal al cel és el disc de Secchi) i el Murmuri (la bandada en forma de tonyina que bota damunt de la ciutat; `bandada()` reparteix
+  els ocells per una espina de Bézier). Arreglat: a la forma 2, el Reflector no té especial i `tdbObsPulse` fallava.
+- Pendents: clinica, hidra, reservafosa, boscsubmari.
 - **El Falcó pelegrí, canviat pel Mapatxe del contenidor** (`mapatxe`; ho va decidir Marc). Lore: el lladre del parc, que ha aprés a
   viure de la Ferralla. `falco` és a `TD_MERGED`: qui el tinguera conserva còpies, nivell, estrelles, equip i favorits. Dibuix a
   `13-metropoli-precisa.js` (`rac`: ell sencer, botant; `boti`: la peça que furta); habilitat `robatori` a `10-parc.js`

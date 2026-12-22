@@ -980,9 +980,9 @@ function tdbRedBeam(sx, sy, tx, ty, big, fire = false, laser = false) {
   g.innerHTML = `<line x1="${sx.toFixed(0)}" y1="${sy.toFixed(0)}" x2="${tx.toFixed(0)}" y2="${ty.toFixed(0)}" class="rb-glow"/><line x1="${sx.toFixed(0)}" y1="${sy.toFixed(0)}" x2="${tx.toFixed(0)}" y2="${ty.toFixed(0)}" class="rb-core"/><circle cx="${tx.toFixed(0)}" cy="${ty.toFixed(0)}" r="${big ? 14 : 8}" class="rb-hit"/>`;
   setTimeout(() => g.remove(), big ? 500 : 320);
 }
-function tdbObsPulse(t) {
+function tdbObsPulse(t) { // (a la forma 2 de la Metròpoli no té especial: només els polsos menuts)
   const d = TD_DEFENDERS[t.id], P = d.obsPulse, O = t.obs; if (!O?.segs.length) return;
-  const n = d.obs.lamps, k = t.obsI = ((t.obsI ?? -1) + 1) % (n + 1), big = k === n, hit = new Set(), els = O.el.querySelectorAll(".obs-lamp");
+  const n = d.obs.lamps, k = t.obsI = ((t.obsI ?? -1) + 1) % (n + (d.special ? 1 : 0)), big = !!d.special && k === n, hit = new Set(), els = O.el.querySelectorAll(".obs-lamp");
   const dmg = t.stats.dmg * tdbAuraMult(t) * (big ? d.special.mult : P.small), max = t.stats.range * (big ? P.bigR : P.smallR);
   O.lamps.forEach(([x, y], i) => {
     if (!big && i % n !== k) return;
