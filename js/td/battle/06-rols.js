@@ -437,9 +437,10 @@ function tdbThermoGo(t, s) {
 }
 // posició (en coordenades del combat) del centre d'un element del dibuix (la boca del Tauró, etc.)
 function tdbElPos(n) {
+  const M = n.tdbPos; if (M && tdb.time - M.t < 0.12 && tdb.time >= M.t) return M.p; // (llegir-la recalcula la pàgina: es recorda un moment)
   const fx = $("tdb-fx"), r = n.getBoundingClientRect(), m = fx.getScreenCTM();
   if (!m || !r.width && !r.height) return null;
-  const q = new DOMPoint(r.x + r.width / 2, r.y + r.height / 2).matrixTransform(m.inverse()); return [q.x, q.y];
+  const q = new DOMPoint(r.x + r.width / 2, r.y + r.height / 2).matrixTransform(m.inverse()); n.tdbPos = { t: tdb.time, p: [q.x, q.y] }; return n.tdbPos.p;
 }
 // Gir complet d'un dibuix de perfil que mira a l'esquerra cap a un angle (graus, 0 = dreta): apunta el cap cap allà i, si
 // mira cap a l'esquerra, no queda de panxa amunt (la Gamba pistola i el Tauró balena)

@@ -242,7 +242,7 @@
 @media (max-width: 700px) { #td-forge-show .fs-stage { width: 150vw; max-width: none; max-height: 56vh; } }
 
 /* ---- combat en segon pla: sense animacions (es veu pel portal a poc a poc, o no es veu) */
-body.tdb-away #tdb-svg *, body.tdb-away #tdb-svg *::before { animation-play-state: paused !important; }
+body.tdb-away #tdb-svg *, body.tdb-away #tdb-bgsvg *, body.tdb-away #tdb-svg *::before { animation-play-state: paused !important; }
 body.tdb-away #tdb-svg .tdb-num { animation: none !important; }
 /* element doble (Matrícules d'Honor): les dues icones en una píndola partida en diagonal */
 .td-elem-dot.dual { width: auto; padding: 0 0.22em; border-radius: 0.75em; display: flex; gap: 0.05em; border-color: transparent;

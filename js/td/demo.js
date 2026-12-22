@@ -184,7 +184,7 @@ function tdDemoBoot() {
   tdOpenBattle(999);
   // la vista s'acosta a on passa tot (el combat sencer seria massa menut dins del llibre)
   const view = (scene.view || TD_DEMO_SCENES.default.view).join(" ");
-  const fit = () => $("tdb-svg").setAttribute("viewBox", view);
+  const fit = () => tdbSetView(view);
   fit();
   addEventListener("resize", () => setTimeout(fit, 0));
   tdb.god = true; tdb.mana = 1e9; tdb.wave = 1; tdb.waveRunning = false; tdb.demo = true;

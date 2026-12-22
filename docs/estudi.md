@@ -422,3 +422,32 @@ la forma imbuïda (`TD_MH_METRO_DATA`, `js/td/battle/12-mh-metro.js`). Detall a 
   de l'Abisme, de neó si has arribat a la Metròpoli: `TD_SB_PHASE` a `tdWoundOf`), maná infinit, el cristall no es trenca
   i les onades no s'acaben. L'iframe té una partida nova en memòria (`tdSave` no fa res, `TD_SB_DECK` a `tdDeck`) i no
   carrega el núvol: comprovat que el `localStorage` queda idèntic.
+
+## Rendiment del combat (22/12)
+Marc: «la web va bastant laggy». Mesurat amb 10-15 criatures i 40-50 distraccions (`tools/proves/rendiment.py`), sense targeta gràfica:
+
+| món | fps abans | fps ara | amb qualitat automàtica |
+|---|---|---|---|
+| 1 Biblioteca | 11 | 13 | 22 |
+| 101 bosc | 8 | 14 | 18 |
+| 204 Abisme | 5 | 13 | 15 |
+| 301 Marea Negra | 6 | 11 | 13 |
+| 404 Metròpoli | 10 | 20 | 24 |
+| 504 parc | 10 | 15 | 18 |
+
+Què pesava i què s'ha fet (**regles per a no tornar-hi**):
+- **Capes.** Chrome fa una capa per cada peça d'svg animada amb transform/opacity (més de 600). `will-change: contents` a `#tdb-svg`,
+  `#tdb-bgsvg > *` i `#td-lobby-scene svg` ho evita. No llevar-ho.
+- **El fons** va en un svg a part (`#tdb-bgsvg`, davall de `#tdb-svg`). La vista es canvia **sempre** amb `tdbSetView(v)`, que toca els dos.
+- **La penombra** dels mons foscos és un llenç menut (`#tdb-shade`, `tdbLightsDraw`), no una màscara d'svg.
+- **Llegir posicions** (`getBoundingClientRect`, `offsetWidth`) dins del combat obliga a recalcular la pàgina. `tdbThrowFrom` les mesura una
+  vegada per criatura i peça. Per a reiniciar una animació: `tdbRestart` o `tdbRegrow`, mai «remove, llegir, add».
+- **Projectils:** es copien d'un motle (`tdbTpl`). `tdbBurst` només construïx el dibuix que toca (cada clau, una funció).
+- **`drop-shadow`** en coses llargues o que es mouen: no. Les arrels màgiques porten `tdbHalo` (un traç ample i transparent davall).
+- **Classes per fotograma:** `tdbFlag` només toca el DOM si canvien.
+- **Qualitat automàtica** (`16-qualitat.js`): davall d'uns 45 fps lleva els adorns i resplendors (1) i, si no n'hi ha prou, para les criatures
+  quietes (2); torna a pujar quan va sobrat. No canvia res del joc. A la consola: `TDB_Q.lock = true; tdbQSet(0)`.
+
+Errors vells trobats pel camí: el mal de la Llei dels grans nombres i del Sumatori era NaN (compartien `ramp` amb l'Espiral àuria);
+l'especial de l'Anell de corrent a l'Abisme el tapava el del Parallamps (els dos `tempesta`; ara `tempestaurbana`).
+Les altres 128 criatures fan el mateix mal que abans (comparades amb la mateixa llavor).

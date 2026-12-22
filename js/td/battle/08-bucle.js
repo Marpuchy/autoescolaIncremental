@@ -19,7 +19,7 @@ function tdbNumber(x, y, text, color, big = false, cls = "") {
   if (!Number.isFinite(x) || !Number.isFinite(y)) return;
   if (!tdbSeen() && !tdbPortalSeen()) return; // el dany sí que es veu pel portal; si no es mira enlloc, res
   const fx = $("tdb-fx");
-  if (fx.childElementCount > 60) return;
+  if (fx.childElementCount > tdbFxMax()) return;
   const t = el("text", { x, y, class: `tdb-num${big ? " big" : ""}${cls ? " " + cls : ""}`, fill: color }, fx);
   t.textContent = text;
   setTimeout(() => t.remove(), 800);
@@ -50,6 +50,7 @@ function tdbLoop(now) {
   const B = tdb;
   if (!B || (!B.idle && $("td-battle").hidden)) return; // els mons de 100 onades continuen encara que no es miren
   if (now < (B.stopUntil || 0)) { B.last = now; tdbRaf(tdbLoop); return; } // pausa d'impacte (mort d'un cap)
+  tdbQTick(now, now - B.last);
   const dt = Math.min((now - B.last) / 1000, 0.1);
   B.last = now;
   if (!B.over && !tdbViewing() && !(document.hidden && !tdPipWin) && (B.started || B.wave > 0 || !B.idle || B.demo)) { // (amagat, l'avança el rellotge de visibilitychange)
@@ -672,12 +673,14 @@ function tdbFinish(won, quiet = false, prize = null) {
 }
 
 // ---------------------------------------------------------------- pintar
+// una classe que depén de l'estat, mirada a cada fotograma: només es toca el DOM quan canvia
+function tdbFlag(o, n, cls, on) { const F = o.flags ||= {}; on = !!on; if (F[cls] === on && F["_" + cls] === n) return; F[cls] = on; F["_" + cls] = n; n.classList.toggle(cls, on); }
 function tdbRender() {
   tdbLightsDraw();
   for (const e of tdb.enemies) {
     const [x, y] = tdbS(...tdbPos(e));
     e.el.setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)})`);
-    e.hpBar.setAttribute("width", Math.max(0, 50 * e.hp / e.maxHp).toFixed(1));
+    if (e.hp !== e.hpDrawn) { e.hpDrawn = e.hp; e.hpBar.setAttribute("width", Math.max(0, 50 * e.hp / e.maxHp).toFixed(1)); }
     // si la barra de vida (i la icona de l'Algoritme) quedaria fora per dalt, va davall dels peus
     const low = y - e.size - 16 < 0;
     if (low !== e.barLow) {
@@ -685,13 +688,13 @@ function tdbRender() {
       e.hpBar.parentNode.setAttribute("transform", `translate(0 ${low ? 14 : -e.size - 10})`);
       e.el.classList.toggle("bar-low", low);
     }
-    e.el.classList.toggle("stealth", !!e.def.stealth && e.dist < e.def.stealth * tdbP(e).total);
-    e.el.classList.toggle("stunned", e.stunT > 0);
-    e.el.classList.toggle("poisoned", !!e.poison && e.dotT > 0);
+    tdbFlag(e, e.el, "stealth", !!e.def.stealth && e.dist < e.def.stealth * tdbP(e).total);
+    tdbFlag(e, e.el, "stunned", e.stunT > 0);
+    tdbFlag(e, e.el, "poisoned", !!e.poison && e.dotT > 0);
     if (e.trapped && e.stunT <= 0) tdbUntrap(e);
-    e.el.classList.toggle("trapped", !!e.trapped);
-    e.el.classList.toggle("slowed", e.slowT > 0);
-    e.el.classList.toggle("rushed", tdb.rushT > 0);
+    tdbFlag(e, e.el, "trapped", !!e.trapped);
+    tdbFlag(e, e.el, "slowed", e.slowT > 0);
+    tdbFlag(e, e.el, "rushed", tdb.rushT > 0);
   }
   if (tdb.hooks?.length) tdbHooksDraw();
   for (const p of tdb.projs) {

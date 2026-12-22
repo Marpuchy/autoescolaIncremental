@@ -157,7 +157,7 @@ Object.assign(TD_SPECIAL_FX, {
     const [tx, ty] = tdbMtTop(t); tdbNumber(tx, ty - 60, "🦶 potada!", TD_GLOW.maq, true);
   },
   // Parallamps: tempesta. Un núvol damunt d'un tram del camí: llamps a l'atzar i pluja que alenteix
-  tempesta: (t, s, target, ab) => {
+  tempestaurbana: (t, s, target, ab) => {
     const e0 = target || tdbInRange(t)[0]; if (!e0) return;
     const [wx, wy] = tdbPos(e0), [x, y] = tdbS(wx, wy), R = tdbS(wx + s.radius, wy)[0] - x, cy = Math.max(60, y - 190), dur = s.dur * Math.min(1.5, ab);
     const cloud = [ // (16/12) capes amb opacitat diferent: darrere, clares i transparents; davant, fosques; reflexos dalt

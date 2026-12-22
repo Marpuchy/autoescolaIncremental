@@ -100,7 +100,7 @@ function tdbHolosTick(dt) {
     const k = tdb.holoPts[i].findIndex(d => d != null); if (k < 0) return;
     const real = tdb.enemies.filter(e => !e.def.fake && !e.def.boss), types = real.length ? real.map(e => e.type) : ["notificacio"];
     for (let j = 0; j < 2; j++) tdbHoloSpawn(types[Math.floor(Math.random() * types.length)], tdb.holoPts[i][k] - 30 + j * 60, tdb.paths[k]);
-    const n = $("tdb-lines").querySelectorAll(".tdb-holos .hb")[i]; n?.classList.remove("on"); void $("tdb-lines").offsetWidth; n?.classList.add("on");
+    const n = $("tdb-lines").querySelectorAll(".tdb-holos .hb")[i]; tdbRestart(n, "on");
   });
 }
 // les falses s'apaguen soles (i quan s'acaba l'onada)

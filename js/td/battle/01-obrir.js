@@ -46,6 +46,21 @@ function tdbRestart(el, add, ...remove) {
   el.classList.remove(add, ...remove);
   if (had) requestAnimationFrame(() => el.classList.add(add)); else el.classList.add(add);
 }
+// Una peça que s'ha llançat torna a créixer (cls, en dur segons). Com tdbRestart, però amagada fins al fotograma següent, perquè no es veja
+// sencera un instant (abans es llegia la posició per a obligar a reiniciar: recalculava la pàgina a cada tir)
+function tdbRegrow(g, cls, dur) {
+  g.style.animationDuration = `${dur.toFixed(2)}s`;
+  if (!g.classList.contains(cls)) { g.classList.add(cls); return; }
+  g.classList.remove(cls); g.style.opacity = "0";
+  requestAnimationFrame(() => { g.style.opacity = ""; g.classList.add(cls); });
+}
+// Molles: el dibuix de cada tir es construïx una vegada i després es copia (més barat que tornar a llegir l'HTML)
+const TDB_TPL = new Map();
+function tdbTpl(html) {
+  let n = TDB_TPL.get(html);
+  if (!n) { n = document.createElementNS(SVGNS, "g"); n.innerHTML = html; if (TDB_TPL.size > 400) TDB_TPL.clear(); TDB_TPL.set(html, n); }
+  return n.cloneNode(true);
+}
 // Impacte (game-feel): amb la Web Animations API, sense classes ni recàlculs, només si es mira el combat i mai amb
 // moviment reduït. Destell en rebre un colp, sacsejada del mapa (golpe al cristall, mort d'un cap) i pausa d'impacte.
 const tdbCalm = typeof matchMedia === "function" ? matchMedia("(prefers-reduced-motion: reduce)") : null;
@@ -283,17 +298,24 @@ function tdbRedrawStudent() {
   st.innerHTML = tdStudentSvg(td.equipped, `x="-76" y="-84" width="152" height="160"`) +
     `<title>Estudiant${td.equipped.length ? ": " + td.equipped.map(id => TD_ARTIFACTS[id].name).join(", ") : ""}</title>`;
 }
+function tdbBgSvg() {
+  let b = $("tdb-bgsvg"); if (b) return b;
+  b = el("svg", { id: "tdb-bgsvg", preserveAspectRatio: "xMidYMid meet", "aria-hidden": "true" }); $("tdb-svg").before(b); return b;
+}
+const tdbSetView = v => { if (tdb) tdb.view = v.split(" ").map(Number); $("tdb-svg").setAttribute("viewBox", v); tdbBgSvg().setAttribute("viewBox", v); }; // (els dos, sempre iguals)
 function tdbBuildView() {
   tdb.portrait = tdbWin().innerWidth < tdbWin().innerHeight * 0.9; // (la finestra on es veu: la pàgina o la flotant)
   const svg = $("tdb-svg");
   const V = tdb.world.extended ? tdb.world.ext.view : (tdb.world.base || tdb.world).view || [0, 0, 1600, 900]; // el mapa ampliat (onada 51+) es veu més lluny; (14/12) alguns mons ja són més grans (view)
-  svg.setAttribute("viewBox", (tdb.portrait ? [900 - V[1] - V[3], V[0], V[3], V[2]] : V).join(" "));
+  tdbSetView((tdb.portrait ? [900 - V[1] - V[3], V[0], V[3], V[2]] : V).join(" "));
   svg.innerHTML = "";
   const root = el("g", { id: "tdb-root" }, svg); // tot el combat (el portal de la sala el mostra amb un <use>)
-  const bg = el("g", { id: "tdb-bg", transform: tdb.portrait ? "translate(900 0) rotate(90)" : "" }, root);
+  // (22/12) el fons va en un svg a part, davall: és una capa pròpia i no es repinta cada vegada que es mou una distracció
+  tdbBgSvg().innerHTML = "";
+  const bg = el("g", { id: "tdb-bg", transform: tdb.portrait ? "translate(900 0) rotate(90)" : "" }, tdbBgSvg());
   const play = el("g", { id: "tdb-play" }, root); // tot menys el fons (el portal de la sala només mostra açò)
   bg.innerHTML = tdbBackground(tdb.world);
-  el("g", { id: "tdb-ambient" }, play); // l'Abisme fosc: la penombra de tot el mapa (per damunt del fons i del camí; el cristall i les criatures, per damunt)
+  el("g", { id: "tdb-snow" }, play);
   // cristall
   const [cx, cy] = tdbS(...tdb.world.crystal);
   const crystal = el("g", { id: "tdb-crystal", transform: `translate(${cx} ${cy})` }, play);

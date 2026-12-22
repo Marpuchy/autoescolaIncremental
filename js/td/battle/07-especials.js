@@ -478,7 +478,7 @@ function tdbBiga(t, s) {
   const P = tdbP(e), a = Math.max(0, e.dist - s.len / 2), b = Math.min(P.total - 20, e.dist + s.len / 2);
   const [x0, y0] = tdbS(...P.at(a)), [x1, y1] = tdbS(...P.at(b)), [ex] = tdbS(...tdbPos(e));
   // el braç gira cap allà (de perfil: s'inclina i, si és a l'altre costat, es gira)
-  const jib = t.svg?.querySelector(".jib"); if (jib) { jib.classList.remove("swing"); void jib.getBoundingClientRect(); jib.style.setProperty("--dir", ex < tdbS(tx, ty)[0] ? -1 : 1); jib.classList.add("swing"); }
+  const jib = t.svg?.querySelector(".jib"); if (jib) { jib.style.setProperty("--dir", ex < tdbS(tx, ty)[0] ? -1 : 1); tdbRestart(jib, "swing"); }
   const mx = (x0 + x1) / 2, my = (y0 + y1) / 2, ang = Math.atan2(y1 - y0, x1 - x0) * 180 / Math.PI, L = Math.hypot(x1 - x0, y1 - y0) + 20;
   const g = el("g", { class: "tdb-biga", transform: `translate(${mx.toFixed(1)} ${my.toFixed(1)})` }, $("tdb-fx")), R = `rotate(${ang.toFixed(1)})`; // (cau recta cap avall; el gir, a dins)
   g.innerHTML = `<g transform="${R}"><rect class="bg-shadow" x="${(-L / 2).toFixed(0)}" y="-14" width="${L.toFixed(0)}" height="28" rx="6" fill="#000" opacity="0.45"/></g>

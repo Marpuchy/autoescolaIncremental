@@ -20,7 +20,7 @@ const tdbMtFx = (html, ms = 900, cls = "") => { const g = el("g", { class: `tdb-
 function tdbMtFly([x0, y0], [x1, y1], art, dur, onHit, arc = 0.35, spin = false) {
   const mx = (x0 + x1) / 2, my = Math.min(y0, y1) - Math.hypot(x1 - x0, y1 - y0) * arc, d = `M${x0.toFixed(0)} ${y0.toFixed(0)} Q${mx.toFixed(0)} ${my.toFixed(0)} ${x1.toFixed(0)} ${y1.toFixed(0)}`;
   const g = el("g", { class: "tdb-mtproj" }, $("tdb-fx"));
-  g.innerHTML = `<g${spin ? ' class="mt-spin"' : ""}>${art}</g><animateMotion begin="${tdbMtNow()}" dur="${dur}s" path="${d}" rotate="${spin ? 0 : "auto"}" fill="freeze"/>`;
+  g.append(tdbTpl(`<g${spin ? ' class="mt-spin"' : ""}>${art}</g>`).firstChild); g.insertAdjacentHTML("beforeend", `<animateMotion begin="${tdbMtNow()}" dur="${dur}s" path="${d}" rotate="${spin ? 0 : "auto"}" fill="freeze"/>`);
   tdbLater(dur, () => { g.remove(); if (tdb && !tdb.over) onHit?.(); });
 }
 const tdbMtNear = (e, R, skip) => tdb.enemies.filter(o => o !== e && o.hp > 0 && !o.def.pile && !skip.has(o) && tdbVisible(o) && Math.hypot(...tdbPos(o).map((v, i) => v - tdbPos(e)[i])) <= R)

@@ -22,11 +22,12 @@ function tdbDarkRanges() {
 // .in-dark sense cap estil), l'Apagada, la Marea negra… Ací només queda la neu marina de fons (no és llum).
 function tdbDarkDraw() {
   const layer = $("tdb-dark"); if (!layer) return;
-  const amb = $("tdb-ambient");
-  layer.innerHTML = ""; if (amb) amb.innerHTML = "";
+  layer.innerHTML = ""; $("tdb-snow")?.replaceChildren();
   tdb.dark = tdbDarkRanges();
+  const bg = tdbBgSvg(); bg.classList.toggle("fosc", !!tdb.dark); bg[tdb.dark ? "pauseAnimations" : "unpauseAnimations"]?.(); // (davall de la penombra, el moviment del fons quasi no es veia i obligava a repintar tot el mapa)
+  { const cv = $("tdb-shade"); if (cv) cv.hidden = !tdb.dark; }
   if (!tdb.dark) return;
-  if (amb) tdbAmbientDraw(amb);
+  tdbAmbientDraw();
   tdb.reefRays = !!(tdb.world.base || tdb.world).abyss && tdBase(tdb.world.mode) === "forestal"; // (els raigs de la Cúpula fan clarianes)
   tdbNatureLights(); // (pas 4, 08/12: als mons 3, els raigs que cauen i el plàncton)
   tdb.lightsAt = 0; tdbLightsDraw(true); // (les llums ja, abans de començar l'onada)
@@ -68,7 +69,7 @@ function tdbPlanktonTick() {
   tdb.plankton.forEach((z, k) => { const on = tdbPlanktonOn(z); if (on !== z.on) { z.on = on; document.querySelector(`.tdb-plankton[data-z="${k}"]`)?.classList.toggle("on", on); } });
 }
 // (abans: penombra, vores, bandes fosques del camí, màscara amb les llums, taques de bioluminescència)
-function tdbAmbientDraw(amb) {
+function tdbAmbientDraw() {
   const vb = $("tdb-svg").viewBox.baseVal, [X, Y, W, H] = [vb.x, vb.y, vb.width, vb.height], seed0 = 97 + ((tdb.world.base || tdb.world).id || 0) * 131;
   let seed = seed0; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   const snow = Array.from({ length: 46 }, (_, i) => { const x = X + rnd() * W, y = Y + rnd() * H, r = 1 + rnd() * 2.2, d = 14 + rnd() * 16;
@@ -77,8 +78,10 @@ function tdbAmbientDraw(amb) {
   // Després, la llum hi obrirà forats: intensitat màxima dins, i on se'n solapen dues no hi ha més llum.
   // Pas 3: la penombra porta una màscara; les fonts de llum hi pinten cercles negres plens (= forat sencer). Dos cercles que
   // se solapen fan el mateix forat que un: intensitat màxima dins i cap suma entre llums.
-  amb.innerHTML = `<defs><radialGradient id="tdb-lg-c"><stop offset="0" stop-color="#000"/><stop offset="0.62" stop-color="#000"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient><mask id="tdb-lightmask" maskUnits="userSpaceOnUse" x="-4000" y="-4000" width="10000" height="10000"><rect x="-4000" y="-4000" width="10000" height="10000" fill="#fff"/><g id="tdb-lights"></g></mask></defs>
-    <rect class="tdb-amb-shade" x="-4000" y="-4000" width="10000" height="10000" mask="url(#tdb-lightmask)"/><g class="tdb-snow">${snow}</g>`;
+  // (22/12) la penombra és un llenç menut estirat damunt del fons (abans, una màscara d'svg de tot el mapa, que es refeia sencera cada
+  // vegada que es movia una llum: era el que més pesava dels mons foscos). Són degradats: a baixa resolució es veu igual
+  tdbPenombra();
+  const nv = $("tdb-snow"); if (nv) nv.innerHTML = `<g class="tdb-snow">${snow}</g>`;
 }
 const tdbSeesDark = t => !!t && !!(TD_DEFENDERS[t.id]?.seesDark || TD_DEFENDERS[t.id]?.hitsDark); // (el Catxalot amb el sonar, el Leviatan d'ombra; i les armes que fan llum en pegar —hitsDark: la Tremolosa, el Kraken, el Disc de Secchi—, que si no mai podrien encendre res)
 // (la Pell abissal, tdArtBonus("nearSight"): les criatures veuen les de fosques que tenen molt a prop)
@@ -189,20 +192,28 @@ const tdbInLight = ([lx, ly, r, B], x, y) => { const d = Math.hypot(x - lx, y - 
 // a la meitat del llarg i s'apaga una mica més enllà; pels costats, tres capes (la de dins plena) perquè no talle sec.
 // Al centre de qualsevol llum, intensitat màxima; dues llums només es sumen a les vores que s'esvaïxen.
 function tdbLightsDraw(force = false) {
-  const g = tdb?.dark && $("tdb-lights"); if (!g) return;
+  const cv = tdb?.dark && $("tdb-shade"); if (!cv) return;
   const now = performance.now(); if (!force && !tdb.lightsMove && now - (tdb.lightsAt || 0) < 100) return;
   tdb.lightsAt = now;
-  const f = v => v.toFixed(0);
-  const html = tdbLightSources().map(([x, y, r, B], i) => { const [sx, sy] = tdbS(x, y);
-    let h = "";
-    if (r > 0) { const rs = Math.abs(tdbS(x + r, y)[0] - sx) || r; h += `<circle cx="${f(sx)}" cy="${f(sy)}" r="${f(rs * 1.3)}" fill="url(#tdb-lg-c)"/>`; }
-    if (B) { const len = B.len * 1.2, ls = Math.abs(tdbS(x + len, y)[0] - sx) || len, n = 10;
-      const pt = a => tdbS(x + Math.cos(a) * len, y + Math.sin(a) * len).map(f).join(" ");
-      const sector = (hw, op) => `<path d="M${f(sx)} ${f(sy)} ${Array.from({ length: n + 1 }, (_, k) => "L" + pt(B.a - hw + 2 * hw * k / n)).join(" ")} Z" fill="url(#tdb-lb${i})" opacity="${op}"/>`;
-      h += `<radialGradient id="tdb-lb${i}" gradientUnits="userSpaceOnUse" cx="${f(sx)}" cy="${f(sy)}" r="${f(ls)}"><stop offset="0" stop-color="#000"/><stop offset="${B.fade || 0.55}" stop-color="#000"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>`
-        + sector(B.half * 1.4, 0.45) + sector(B.half, 0.55) + sector(B.half * 0.7, 1); }
-    return h; }).join("");
-  if (html !== g.dataset.html) { g.innerHTML = html; g.dataset.html = html; }
+  const c = cv.getContext("2d"), [vx, vy, vw, vh] = tdb.view, bw = cv.boxW || 1440, bh = cv.boxH || 850, k = Math.min(1, 520 / Math.max(bw, bh));
+  const w = Math.max(1, Math.round(bw * k)), h = Math.max(1, Math.round(bh * k)); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+  const m = Math.min(w / vw, h / vh); // (com el «meet» de l'svg: centrat)
+  c.setTransform(1, 0, 0, 1, 0, 0); c.globalCompositeOperation = "source-over"; c.globalAlpha = 1; c.clearRect(0, 0, w, h); c.fillStyle = "rgba(1, 4, 10, 0.72)"; c.fillRect(0, 0, w, h);
+  if (tdb.blackoutT > 0) return; // (l'Apagada: cap llum)
+  c.setTransform(m, 0, 0, m, w / 2 - (vx + vw / 2) * m, h / 2 - (vy + vh / 2) * m); c.globalCompositeOperation = "destination-out";
+  const llum = (x, y, r, ple) => { const g = c.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, "#000"); g.addColorStop(ple, "#000"); g.addColorStop(1, "rgba(0, 0, 0, 0)"); return g; };
+  for (const [x, y, r, B] of tdbLightSources()) { const [sx, sy] = tdbS(x, y); // cada llum fa un forat; dues que se solapen, el mateix que una
+    if (r > 0) { const rs = (Math.abs(tdbS(x + r, y)[0] - sx) || r) * 1.3; c.globalAlpha = 1; c.fillStyle = llum(sx, sy, rs, 0.62); c.beginPath(); c.arc(sx, sy, rs, 0, 7); c.fill(); }
+    if (B) { const len = B.len * 1.2, ls = Math.abs(tdbS(x + len, y)[0] - sx) || len, n = 10; c.fillStyle = llum(sx, sy, ls, B.fade || 0.55);
+      for (const [hw, op] of [[B.half * 1.4, 0.45], [B.half, 0.55], [B.half * 0.7, 1]]) { c.globalAlpha = op; c.beginPath(); c.moveTo(sx, sy);
+        for (let q = 0; q <= n; q++) { const a = B.a - hw + 2 * hw * q / n; c.lineTo(...tdbS(x + Math.cos(a) * len, y + Math.sin(a) * len)); } c.closePath(); c.fill(); } } }
+}
+// el llenç de la penombra, entre el fons i el joc (la seua mida la diu l'observador, sense preguntar-la a cada fotograma)
+function tdbPenombra() {
+  let cv = $("tdb-shade"); if (cv) return cv;
+  cv = document.createElement("canvas"); cv.id = "tdb-shade"; $("tdb-svg").before(cv);
+  if (typeof ResizeObserver === "function") new ResizeObserver(([r]) => { cv.boxW = r.contentRect.width; cv.boxH = r.contentRect.height; if (tdb?.dark) tdbLightsDraw(true); }).observe(cv);
+  return cv;
 }
 // un esclat de llum que dura un moment (la Tremolosa en pegar)
 const tdbFlashAt = (x, y, r, t = 1.2) => (tdb.flashes ||= []).push({ x, y, r, t });

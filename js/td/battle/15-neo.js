@@ -43,8 +43,8 @@ function tdbNeoDo(t, cls, e, fes) {
   tdbLater(hab ? A.hw : A.w, () => {
     if (!tdb || tdb.over || tdb.towers[t.slot] !== t) return;
     if (e && e.hp <= 0) e = tdbTargets(t, 1)[0] || (hab ? null : e);
-    t.boca = boca; t.bocaK = k; t.throwAt = null; // (la peça s'ha mogut: es torna a mirar on és)
-    try { fes(e); } finally { t.boca = null; }
+    t.boca = boca; t.bocaK = k; t.neoK = cls; // (la peça s'ha mogut: es recorda a part, mesurada en l'instant del colp)
+    try { fes(e); } finally { t.boca = t.neoK = null; }
   });
 }
 // un punt del dibuix, al mapa

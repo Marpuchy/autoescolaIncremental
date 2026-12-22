@@ -7,7 +7,7 @@
 // la peça k del cos (.pc.kN) ix volant i torna a créixer en `period` tirs (tdbPc torna d'on ix el tir)
 function tdbPc(t, n, k = (t.shots - 1) % n, period = n) {
   const sel = `.pc.k${k}`, g = t.svg?.querySelector(sel);
-  if (g) { g.classList.remove("pcgrow"); void g.getBoundingClientRect(); g.style.animationDuration = `${(period / t.stats.rate).toFixed(2)}s`; g.classList.add("pcgrow"); }
+  if (g) tdbRegrow(g, "pcgrow", period / t.stats.rate);
   return tdbThrowFrom(t, "c", g ? sel : null);
 }
 const tdbInRange = (t, R = t.stats.range) => { const [tx, ty] = tdbTPos(t); return tdb.enemies.filter(e => e.hp > 0 && tdbVisible(e) && tdbDistTo(e, tx, ty) <= R); };
@@ -68,14 +68,14 @@ Object.assign(TD_SPECIAL_FX, {
   // Arrel trencaasfalt: les arrels esclaten davall de les que hi ha damunt
   trenca: (t, s, target, ab) => {
     for (const e of tdbOnStructs(t)) { tdbDamage(e, t.stats.dmg * s.mult * ab, t, true); e.stunT = Math.max(e.stunT, e.def.boss ? s.stun / 3 : s.stun); }
-    for (const R of (tdb.parc || []).filter(R => R.t === t)) { R.el.classList.remove("burst"); void R.el.getBoundingClientRect(); R.el.classList.add("burst"); }
+    for (const R of (tdb.parc || []).filter(R => R.t === t)) tdbRestart(R.el, "burst");
     tdbRestart(t.svg, "erupt");
   },
   // Heura: s'enfila i atrapa les que hi ha damunt
   enfila: (t, s, target, ab) => {
     const on = tdbOnStructs(t);
     for (const e of on) { tdbDamage(e, t.stats.dmg * s.mult * ab, t, true); e.stunT = Math.max(e.stunT, e.def.boss ? s.stun / 3 : s.stun); }
-    for (const R of (tdb.parc || []).filter(R => R.t === t)) { R.el.classList.remove("grab"); void R.el.getBoundingClientRect(); R.el.classList.add("grab"); }
+    for (const R of (tdb.parc || []).filter(R => R.t === t)) tdbRestart(R.el, "grab");
     if (on[0]) tdbParcNum(on[0], "s'enfila!", TD_GLOW.mnt);
     tdbRestart(t.svg, "erupt");
   },

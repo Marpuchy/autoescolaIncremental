@@ -12,7 +12,8 @@
 .tdb-map { flex: 1; min-height: 0; position: relative; background: #0b0e14; }
 .tdb-map.shake { animation: td-shake 0.4s; }
 @keyframes td-shake { 20% { transform: translate(-6px, 3px); } 40% { transform: translate(5px, -4px); } 60% { transform: translate(-3px, 2px); } 80% { transform: translate(2px, -1px); } }
-#tdb-svg { width: 100%; height: 100%; display: block; }
+#tdb-svg { width: 100%; height: 100%; display: block; position: relative; }
+#tdb-bgsvg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; will-change: transform; } /* (el fons: una capa que no es repinta) */
 .tdb-banner { position: absolute; top: 40%; left: 0; right: 0; text-align: center; font-size: 2.6rem; font-weight: 900; color: #fff; text-shadow: 0 0 20px #9d8bff; opacity: 0; pointer-events: none; }
 .tdb-banner.show { animation: td-banner 1.6s ease; }
 @keyframes td-banner { 0% { opacity: 0; transform: scale(1.4); } 20% { opacity: 1; transform: scale(1); } 75% { opacity: 1; } 100% { opacity: 0; } }
@@ -105,3 +106,10 @@
   .tdb-banner { font-size: 1.8rem; }
 }
 
+/* (22/12) una sola capa per al combat: sense açò, Chrome en feia una per cada peça animada (més de 600 amb quinze criatures) i juntar-les
+   costava més que pintar-les. No toca cap animació: només diu com es pinten */
+#tdb-svg, #tdb-bgsvg > * { will-change: contents; }
+#tdb-bgsvg.fosc #tdb-bg * { animation: none; } #tdb-bgsvg.fosc .tdb-bubble { opacity: 0.3; }
+/* qualitat automàtica (js/td/battle/16-qualitat.js): sense les resplendors, que es tornen a calcular cada vegada que es mou la peça */
+#tdb-svg.lleu :is(.tdc, .tdc *, .tdb-auraroot, .tdb-front-in, .tdb-proj, .tdb-proj *, .tdb-fx *) { filter: none !important; }
+#td-lobby-scene svg { will-change: contents; } /* (i el dibuix de cada sala: el mateix) */

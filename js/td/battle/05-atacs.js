@@ -362,7 +362,7 @@ function tdbProjectile(t, target, dmg, opts = {}) {
   p.scale = (art.projScale || 1.25) * (p.sp === "scale" ? 2 : p.sp ? 1.35 : 1);
   if (p.sp) p.el.classList.add("sp-" + p.sp); // es veu que el tir porta l'habilitat
   if (p.sigma) p.scale = 1.7;
-  p.el.innerHTML = `<g class="tdb-proj-in">${opts.html || (opts.part === "r" && art.projR ? art.projR : art.proj)}</g>`;
+  p.el.append(tdbTpl(`<g class="tdb-proj-in">${opts.html || (opts.part === "r" && art.projR ? art.projR : art.proj)}</g>`).firstChild);
   tdb.projs.push(p);
 }
 function tdbHit(p, e) {
@@ -383,7 +383,7 @@ function tdbHit(p, e) {
     return;
   }
   let dmg = p.dmg * tdbAuraMult(p.t), color = TD_GLOW[d.subj] || "#fff", big = false;
-  if (d.ramp) { // l'Espiral àuria: cada colp a la mateixa distracció fa més mal (+per, fins a max colps)
+  if (d.ramp?.per) { // (la Llei dels grans nombres té un altre ramp, amb step: sense mirar-ho, el seu mal era NaN) l'Espiral àuria: cada colp a la mateixa distracció fa més mal (+per, fins a max colps)
     const h = (e.ramp ||= {}), n = h[p.t.uid] = (h[p.t.uid] || 0) + 1; dmg *= 1 + d.ramp.per * Math.min(n - 1, d.ramp.max);
     if (n > 1 && n % 3 === 0) tdbNumber(...tdbS(...tdbPos(e)).map((v, i) => v - (i ? e.size + 40 : 0)), `🌀 ×${(1 + d.ramp.per * Math.min(n - 1, d.ramp.max)).toFixed(1)}`, "#ffc23f"); }
   if (d.randDmg) dmg *= d.randDmg[0] + Math.random() * (d.randDmg[1] - d.randDmg[0]); // codi spaghetti: cada colp, a l'atzar (del 10 % al 100 %)
@@ -616,6 +616,9 @@ function tdbChains(dt) {
   }
   tdb.chains = tdb.chains.filter(ch => !ch.over);
 }
+// el resplandor de les arrels màgiques: davall de cada una, la mateixa línia ampla i quasi transparent (un drop-shadow en línies tan
+// llargues es tornava a calcular sencer a cada fotograma: al bosc, la mitat del temps de pintar)
+const tdbHalo = html => html.replace(/<(?:path|polyline) [^>]*class="tdb-auraroot"\/>/g, m => m.replace('"tdb-auraroot"', '"tdb-auraroot halo"') + m);
 // Punt de cada enllaç: el centre de la distracció (si ja ha caigut, on era)
 function tdbChainEnd(e, keep) {
   if (e.hp > 0) keep.splice(0, 2, ...tdbPos(e));
@@ -633,6 +636,7 @@ function tdbSonicDraw(ch) {
     return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})" opacity="${Math.min(1, k * 1.6).toFixed(2)}">${[0.5, 0.85, 1.2].map(q => `<circle r="${(r * q * (1.6 - k * 0.6)).toFixed(1)}" fill="none" stroke="${C[q < 0.6 ? 1 : 0]}" stroke-width="2" stroke-dasharray="6 4"/>`).join("")}</g>`; }).join("");
 }
 function tdbChainDraw(ch) {
+  const ara = performance.now(); if (ara - (ch.at || 0) < 30) return; ch.at = ara; // (els raigs tremolen: 30 vegades per segon en tenen prou)
   if (!tdbFxOn()) { ch.g.innerHTML = ""; return; }
   if (TD_DEFENDERS[ch.t.id]?.sonic) { tdbSonicDraw(ch); return; }
   ch.g.innerHTML = ch.links.map(l => {
@@ -744,7 +748,7 @@ function tdbBellow(t, roar = false) {
   const d = TD_DEFENDERS[t.id], [x, y] = tdb.world.slots[t.slot];
   const g = el("g", { class: `tdb-wave${roar ? " roar" : ""}` }, $("tdb-fx"));
   // el gran bramit: cinc anells més gruixuts, d'or, i un esclat al tòtem
-  g.innerHTML = (roar ? [0, 1, 2, 3, 4] : [0, 1, 2]).map(i => `<circle r="0" fill="none" stroke="${roar ? (i % 2 ? "#fff3c0" : TD_GLOW.gold) : i === 1 ? "#e8ffd8" : TD_GLOW.fau}" stroke-width="${(6 - i * 1.1) * (roar ? 2 : 1)}"/>`).join("");
+  g.innerHTML = (roar ? [0, 1, 2, 3, 4] : [0, 1, 2]).map(i => `<circle r="0" fill="none" stroke="${roar ? (i % 2 ? "#fff3c0" : TD_GLOW.gold) : i === 1 ? "#e8ffd8" : TD_GLOW.fau}" stroke-width="${(6 - i * 1.1) * (roar ? 2 : 1)}"/>`).join("") + `<circle data-h="0" r="0" fill="none" stroke="${roar ? TD_GLOW.gold : TD_GLOW.fau}" stroke-width="${roar ? 30 : 18}" stroke-opacity="0.22"/>`; // (l'última, el resplandor de la primera)
   if (roar) {
     tdbFx("blast", ...tdbS(x, y - 60), TD_GLOW.gold, 170);
     tdbNumber(...tdbS(x, y - 150), "🦌 gran bramit", TD_GLOW.gold, true);
@@ -766,7 +770,7 @@ function tdbWaves(dt) {
     // els tres anells, un darrere de l'altre, es fan transparents en allunyar-se
     const [cx, cy] = tdbS(w.x, w.y), k = tdbS(w.x + 1, w.y)[0] - cx;
     [...w.g.children].forEach((c, i) => {
-      const r = Math.max(0, w.r - i * (w.roar ? 34 : 46)) * k;
+      const r = Math.max(0, w.r - (c.dataset.h ?? i) * (w.roar ? 34 : 46)) * k;
       c.setAttribute("cx", cx.toFixed(1)); c.setAttribute("cy", cy.toFixed(1)); c.setAttribute("r", r.toFixed(1));
       c.setAttribute("opacity", Math.max(0, 1 - w.r / TD_WAVE_MAX).toFixed(2));
     });
@@ -1154,7 +1158,7 @@ function tdbAuraMarks(instant = false) {
           ${[[cx, y0], [ox, y1]].map(([x, y]) => `<rect x="${x - 6}" y="${y - 4}" width="12" height="8" rx="2" class="gv-box"/>`).join("")}`;
         continue; }
       const g = el("g", { class: `tdb-auraroots${instant ? " grown" : ""}`, "data-roots": key }, layer);
-      g.innerHTML = [-1, 1].map(s => `<path d="M${cx} ${y0} Q${mx + s * 18} ${my + s * 26} ${ox} ${y1} q${s * 14} -6 ${s * 6} -18 q${-s * 10} -8 ${-s * 18} 2" pathLength="100" class="tdb-auraroot"/>`).join("");
+      g.innerHTML = tdbHalo([-1, 1].map(s => `<path d="M${cx} ${y0} Q${mx + s * 18} ${my + s * 26} ${ox} ${y1} q${s * 14} -6 ${s * 6} -18 q${-s * 10} -8 ${-s * 18} 2" pathLength="100" class="tdb-auraroot"/>`).join(""));
     }
   }
   // Tremolosa: un cable elèctric (en zig-zag, amb el corrent que hi corre) de la seua base a la criatura que amplifica
@@ -1166,7 +1170,7 @@ function tdbAuraMarks(instant = false) {
     const [cx, cy] = tdbS(...tdb.world.slots[m.slot]), [ox, oy] = tdbS(...tdb.world.slots[o.slot]), y0 = cy + 34, y1 = oy + 34;
     const n = 9, pts = Array.from({ length: n + 1 }, (_, i) => { const t = i / n, x = cx + (ox - cx) * t, y = y0 + (y1 - y0) * t, z = i % n ? (i % 2 ? 9 : -9) : 0, L = Math.hypot(ox - cx, y1 - y0) || 1; return `${(x - (y1 - y0) / L * z).toFixed(1)},${(y + (ox - cx) / L * z).toFixed(1)}`; });
     const g = el("g", { class: `tdb-auraroots tdb-amp${instant ? " grown" : ""}`, "data-roots": key }, layer);
-    g.innerHTML = `<polyline points="${pts.join(" ")}" pathLength="100" class="tdb-auraroot"/><polyline points="${pts.join(" ")}" class="tdb-ampflow"/>`;
+    g.innerHTML = tdbHalo(`<polyline points="${pts.join(" ")}" pathLength="100" class="tdb-auraroot"/><polyline points="${pts.join(" ")}" class="tdb-ampflow"/>`);
   } }
   // Micorriza: la xarxa de fongs, de la seua base a la de cada criatura connectada (fils lila, com d'arrels)
   for (const m of Object.values(tdb.towers)) {
@@ -1179,7 +1183,7 @@ function tdbAuraMarks(instant = false) {
       const [ox, oy] = tdbS(...tdb.world.slots[o.slot]), y0 = cy + 34, y1 = oy + 34, mx = (cx + ox) / 2, my = (y0 + y1) / 2 + 22;
       const ph = TD_DEFENDERS[m.id].phase; // (a l'Abisme: blau-lila, lila i, a la 4, fils de llum cian)
       const g = el("g", { class: `tdb-auraroots tdb-myc${ph != null ? ` ph${ph}` : ""}${instant ? " grown" : ""}`, "data-roots": key }, layer);
-      g.innerHTML = `<path d="M${cx} ${y0} Q${mx} ${my} ${ox} ${y1}" pathLength="100" class="tdb-auraroot"/><path d="M${cx} ${y0} Q${mx + 14} ${my - 16} ${ox} ${y1}" pathLength="100" class="tdb-auraroot thin"/>`;
+      g.innerHTML = tdbHalo(`<path d="M${cx} ${y0} Q${mx} ${my} ${ox} ${y1}" pathLength="100" class="tdb-auraroot"/><path d="M${cx} ${y0} Q${mx + 14} ${my - 16} ${ox} ${y1}" pathLength="100" class="tdb-auraroot thin"/>`);
     }
   }
   layer.querySelectorAll(".tdb-auraroots").forEach(n => { if (!keep.has(n.dataset.roots)) n.remove(); }); // les de criatures que ja no hi són
@@ -1277,7 +1281,7 @@ function tdbGearShot(t, e) {
   const s = t.shots - 1, i = (6 - (s % 6)) % 6;
   tdbProjectile(t, e, t.stats.dmg, { part: "c" });
   const g = t.svg?.querySelector(`.gt.t${i} .gti`);
-  if (g) { g.classList.remove("grow"); void g.getBoundingClientRect(); g.style.animationDuration = `${(5 / t.stats.rate).toFixed(2)}s`; g.classList.add("grow"); }
+  if (g) tdbRegrow(g, "grow", 5 / t.stats.rate);
   tdbGearTurn(t);
 }
 function tdbGearTurn(t, snap = false) {
@@ -1292,7 +1296,7 @@ function tdbGearBurst(t, s) {
   tdbBurst("gear", sx, sy, tdbS(x + R, y)[0] - tdbS(x, y)[0], TD_GLOW.alg, (t.shots || 0) * 60);
   tdbNumber(sx, sy - 70, "2π", TD_GLOW.alg, true);
   for (const e of tdb.enemies) if (e.hp > 0 && !e.convertT && tdbDistTo(e, x, y) <= R) tdbDamage(e, t.stats.dmg * s.mult, t, true);
-  for (const g of t.svg?.querySelectorAll(".gti") || []) { g.classList.remove("grow"); void g.getBoundingClientRect(); g.style.animationDuration = `${(1 / t.stats.rate).toFixed(2)}s`; g.classList.add("grow"); }
+  for (const g of t.svg?.querySelectorAll(".gti") || []) tdbRegrow(g, "grow", 1 / t.stats.rate);
 }
 // Àbac de neó: llança la boleta de més a la dreta de la vareta que toca (de dalt a baix); quan en buida una, s'omple de colp
 function tdbAbacShot(t, e) {
@@ -1300,7 +1304,7 @@ function tdbAbacShot(t, e) {
   tdbProjectile(t, e, t.stats.dmg, { from: tdbThrowFrom(t, "c", sel) });
   t.svg?.querySelector(sel)?.classList.add("out");
   if (i === 0) setTimeout(() => { const r = t.svg?.querySelector(`.v${v}`); if (!r) return; r.querySelectorAll(".out").forEach(b => b.classList.remove("out"));
-    r.classList.remove("refill"); void r.getBoundingClientRect(); r.classList.add("refill"); }, 250);
+    tdbRestart(r, "refill"); }, 250);
 }
 // Fractal de neó: el triangle que pega es dividix en tres de més menuts que salten a les veïnes (les que encara no ha tocat
 // eixa branca); cada nivell, el 60 % del mal i un poc més menut
@@ -1319,7 +1323,7 @@ function tdbFractalShot(t, e) {
   tdbProjectile(t, e, t.stats.dmg, { from: tdbThrowFrom(t, "c", sel) });
   const q = tdb.projs[tdb.projs.length - 1]; q.frac = 0; if (k) q.scale *= 0.6; // (els menuts, més menuts)
   const g = t.svg?.querySelector(sel);
-  if (g) { g.classList.remove("grow"); void g.getBoundingClientRect(); g.style.animationDuration = `${(3.6 / t.stats.rate).toFixed(2)}s`; g.classList.add("grow"); }
+  if (g) tdbRegrow(g, "grow", 3.6 / t.stats.rate);
 }
 // Rellotge de la torre: llança la marca on apunta l'agulla llarga (desapareix i torna a créixer en una volta) i l'agulla
 // avança una hora. A la volta sencera, l'especial «rebobina» (tdbRewind)
@@ -1328,7 +1332,7 @@ function tdbTowerClockShot(t, e) {
   const k = (t.shots - 1) % 12, sel = `.tk.k${k}`;
   tdbProjectile(t, e, t.stats.dmg, { from: tdbThrowFrom(t, "c", sel) });
   const g = t.svg?.querySelector(sel);
-  if (g) { g.classList.remove("grow"); void g.getBoundingClientRect(); g.style.animationDuration = `${(11 / t.stats.rate).toFixed(2)}s`; g.classList.add("grow"); }
+  if (g) tdbRegrow(g, "grow", 11 / t.stats.rate);
   tdbTowerHands(t); tdbRestart(t.svg, "dong"); // (la campana sona)
 }
 function tdbTowerHands(t, snap = false) {
@@ -1391,7 +1395,7 @@ function tdbGitShot(t, e) {
   const k = (t.shots - 1) % 7, sel = `.cm.k${k}`;
   tdbProjectile(t, e, t.stats.dmg, { from: tdbThrowFrom(t, "c", sel) });
   const g = t.svg?.querySelector(sel);
-  if (g) { g.classList.remove("grow"); void g.getBoundingClientRect(); g.style.animationDuration = `${(6 / t.stats.rate).toFixed(2)}s`; g.classList.add("grow"); }
+  if (g) tdbRegrow(g, "grow", 6 / t.stats.rate);
 }
 // una línia de branca de git entre dos punts (es dibuixa i s'esvaïx)
 function tdbLink(x1, y1, x2, y2, color, straight = false) { // (straight: recte, sense fer arc; l'Accelerador de partícules)
@@ -1464,7 +1468,7 @@ function tdbSemaforShot(t, e) {
   tdbProjectile(t, e, t.stats.dmg, { from: tdbThrowFrom(t, "c", sel), cls: `sem${k}` });
   const q = tdb.projs[tdb.projs.length - 1]; q.sem = k; if (q.el) q.el.style.color = TDB_SEM[k];
   const g = t.svg?.querySelector(sel);
-  if (g) { g.classList.remove("grow"); void g.getBoundingClientRect(); g.style.animationDuration = `${(2.6 / t.stats.rate).toFixed(2)}s`; g.classList.add("grow"); }
+  if (g) tdbRegrow(g, "grow", 2.6 / t.stats.rate);
 }
 function tdbSemaforHit(p, e) {
   if (p.sem !== 0 || e.hp <= 0) return;
@@ -1492,7 +1496,7 @@ function tdbHeatShot(t, e) {
   tdbProjectile(t, e, t.stats.dmg * (1 + k), { from: tdbThrowFrom(t, "c", sel) });
   const S = TD_DEFENDERS[t.id].semafor; if (S?.every && t.shots % S.every === 0) { const q = tdb.projs[tdb.projs.length - 1]; q.sem = 0; if (q.el) q.el.style.color = TDB_SEM[0]; } // (la Ciutat intel·ligent: la llum roja)
   const g = t.svg?.querySelector(sel);
-  if (g) { g.classList.remove("grow"); void g.getBoundingClientRect(); g.style.animationDuration = `${(8 / t.stats.rate).toFixed(2)}s`; g.classList.add("grow"); }
+  if (g) tdbRegrow(g, "grow", 8 / t.stats.rate);
 }
 const TDB_HEAT = ["#2a6aff", "#3fd8ff", "#7fff6a", "#ffe14a", "#ff8a3a", "#ff3b4e"];
 // la capa del mapa: els trossos del camí dins de l'abast, pintats segons el trànsit (es repinta cada mig segon)

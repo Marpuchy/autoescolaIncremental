@@ -1,6 +1,6 @@
 /* ===== ESTUDI: combat · les celebracions (càmera lenta dels caps, la peça nova i el premi del món, com al PvZ2) ===== */
 /* càmera lenta: el mapa es destenyix i s'apropa un poquet */
-.tdb-map.slowmo #tdb-svg { animation: tdb-slowmo 1.5s ease-out; }
+.tdb-map.slowmo :is(#tdb-svg, #tdb-bgsvg) { animation: tdb-slowmo 1.5s ease-out; }
 @keyframes tdb-slowmo { 0% { filter: saturate(0.3) contrast(1.15); transform: scale(1.03); } 100% { filter: none; transform: none; } }
 /* la peça nova que ix del cap: una carta amb raigs que gira i vola a l'estudiant */
 .tdb-loot { position: absolute; z-index: 30; pointer-events: none; display: grid; justify-items: center; gap: 4px; transform: translate(-50%, -50%); }
