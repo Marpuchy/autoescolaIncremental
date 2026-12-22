@@ -875,7 +875,7 @@ function tdbFog(t, e) {
   // es gira cap a la distracció (de colp, sense animació) i ataca
   const [x] = tdbPos(e), [hx] = tdb.world.slots[t.slot];
   tdbFogFace(t, x - hx);
-  if (special) tdbSpecial(t, e); else tdbFogBlow(t, e);
+  if (special) tdbSpecial(t, e); else tdbNeoDo(t, "atk", e, o => tdbFogBlow(t, o)); // (15-neo.js: el Narval radioactiu agafa aire)
 }
 function tdbFogBlow(t, e) {
   const F = TD_DEFENDERS[t.id].fog, [x, y] = tdbPos(e);
@@ -970,9 +970,9 @@ function tdbHydraBeam(t, h, e, mult, width) {
 function tdbHydraShot(t, again = false) {
   const d = TD_DEFENDERS[t.id], H = d.hydra, all = tdbTargets(t, 99); if (!all.length) return;
   if (!again) { t.shots = (t.shots || 0) + 1; if (d.special && t.shots % d.special.every === 0) { tdbSpecial(t, all.find(o => o.dark) || all[0]); return; } }
-  const pick = [...all.filter(o => o.dark), ...all.filter(o => !o.dark)];
-  for (let h = 0; h < H.heads; h++) tdbHydraBeam(t, h, pick[h % pick.length], 1, H.width);
-  if (t.svg) tdbRestart(t.svg, "snap");
+  const raigs = () => { const l = again ? all : tdbTargets(t, 99), pick = [...l.filter(o => o.dark), ...l.filter(o => !o.dark)]; if (!pick.length) return;
+    for (let h = 0; h < H.heads; h++) tdbHydraBeam(t, h, pick[h % pick.length], 1, H.width); };
+  if (tdbNeo(t)) tdbNeoDo(t, "atk", null, raigs); else { raigs(); if (t.svg) tdbRestart(t.svg, "snap"); } // (la biònica carrega els làsers)
   if (!again && typeof tdbVentOn === "function" && tdbVentOn()) setTimeout(() => { if (tdb && t.svg?.isConnected) tdbHydraShot(t, true); }, 220); // (en erupció, doble)
 }
 function tdbRedBeam(sx, sy, tx, ty, big, fire = false, laser = false) {

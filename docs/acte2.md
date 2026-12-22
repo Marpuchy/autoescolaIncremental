@@ -1277,6 +1277,14 @@ de línia: contorn, peça i detall). Ajudes: `TD_FI` (`N` traç de neó, `B` pe�
   els ocells per una espina de Bézier). Arreglat: a la forma 2, el Reflector no té especial i `tdbObsPulse` fallava.
 - Tanda 3 (22/12): la Farmàcia (l'edifici és la creu, amb el 24 h), la Hidra (màquina sencera; els caps continuen als punts d'`.aim` i `.lure`), el
   Jardí (torre amb balcons d'arbres i l'arc de portal) i la Selva (tres arbres alcen l'autopista). **Les 36 formes, fetes.**
+- **Els gestos de la 5a forma (22/12, nit).** Marc les volia «més polides i personalitzades». El dibuix de la forma 4 està articulat
+  (`TD_NEO.J(classe, x, y, dins)`: una peça que gira al voltant de (x, y)) i porta la classe `neo4`. Cada una té repòs, atac (`.atk`) i
+  habilitat (`.hab`) propis a `td/15-neo.css`; `js/td/battle/15-neo.js` (`TD_NEO_ACT`) diu quant agafa d'impuls (`w`, `hw`), quant dura
+  (`d`, `hd`), quina peça ataca (`k`, a `data-k`) i d'on ix el tir (`boca`). `tdbNeoDo` posa el gest i, al cap de `w`, fa el tir o l'especial
+  de sempre. Les formes 0-3 no canvien. El segon del colp de cada `@keyframes` ha de quadrar amb `w`/`hw`. Mal, abans i després: −6 % a +3 %.
+  Prova: `tools/proves/gestos.py`.
+- Arreglats de pas: la Farmàcia de guàrdia no llançava mai les càpsules (el bucle saltava el seu torn i feia 0 de mal; ara, `mt.dmg` 12);
+  les jardineres del Jardí queien tombades; les llums de la ferralla del Cranc comptaven també els tubs d'escapament.
 - **El Falcó pelegrí, canviat pel Mapatxe del contenidor** (`mapatxe`; ho va decidir Marc). Lore: el lladre del parc, que ha aprés a
   viure de la Ferralla. `falco` és a `TD_MERGED`: qui el tinguera conserva còpies, nivell, estrelles, equip i favorits. Dibuix a
   `13-metropoli-precisa.js` (`rac`: ell sencer, botant; `boti`: la peça que furta); habilitat `robatori` a `10-parc.js`

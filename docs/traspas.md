@@ -93,6 +93,9 @@ campo de pruebas (`docs/estudi.md`, sección del 20/12). Dibujos y gestos en `js
 neón original y la intención de cada dibujo, con formas precisas y con sentido (`docs/acte2.md`, 22/12). La Granoteta reina y el Tió
 también están ya en este estilo. Cara solo en animales y robots.
 
+**Animaciones de la 5ª forma de neón:** cada una con su reposo, su ataque y su habilidad (`td/15-neo.css`, `js/td/battle/15-neo.js`;
+explicado en `docs/acte2.md`). Falta que Marc las valore; las formas 3ª y 4ª siguen con las de antes.
+
 **Pendiente:**
 1. Que Marc dé el visto bueno a la Granoteta reina y al Tió redibujados. El resto de la Metròpoli está **redibujado y aprobado
    por tandas**: legendarias y míticas (`13-metropoli-precisa.js`), Matrículas (`14-metropoli-mh.js`) y las 36 formas de neón

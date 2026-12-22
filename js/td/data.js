@@ -123,7 +123,7 @@ const TD_MH_METRO_DATA = {
     "Desperta: la cúpula es fa tendal i, darrere, s'alcen les parets de la caseta. Torna a potenciar.",
     "Sobrecarregada: ja és una farmàcia; les marietes i les abelles porten les millores a les criatures (res de gambes ni peixos). Ara també llança càpsules. Cada 10, una guàrdia nocturna més curta.",
     "De neó: la farmàcia de guàrdia, plena, amb la creu que fa pampallugues. Llum i natura: càpsules, marietes i abelles que porten les millores, corrent a l'apagada (fins a 200) i desperta les adormides; cada 8, guàrdia nocturna: la creu destella i les criatures del voltant tenen +60 % de mal, corrent i estan despertes uns segons. No cura."],
-    mt: { shot: "capsula", bugs: true }, phase4: { power: 200, wake: 200, special: { every: 8, type: "guardia", radius: 220, dur: 6, buff: 0.3 } } },
+    mt: { dmg: 12, shot: "capsula", bugs: true }, phase4: { power: 200, wake: 200, special: { every: 8, type: "guardia", radius: 220, dur: 6, buff: 0.3 } } },
   hidra: { name: "Hidra biònica", el: "ombra", el2: "electric", desc: [
     "Ha arribat a la Metròpoli freda: la lava apagada i els tres caps caiguts. Només llança una flama, com qualsevol comuna.",
     "S'hi acostuma: se li encén un nucli al pit, amb venes de circuit. Fa més mal, però encara dispara a una sola.",

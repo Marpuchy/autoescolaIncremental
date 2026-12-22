@@ -209,7 +209,7 @@ function tdbUpdate(dt) {
     if (TD_DEFENDERS[t.id].role === "song") { tdbSong(t, dt); continue; } // el Santuari: el cant de la balena
     if (TD_DEFENDERS[t.id].role === "trap") { tdbLurk(t, dt); continue; } // l'Escórpora: gitada al camí
     if (TD_DEFENDERS[t.id].role === "walker") { tdbWalker(t, dt); continue; } // l'ós i el ROV: ixen a córrer pel camí
-    if (TD_DEFENDERS[t.id].role === "cleaner") { tdbCleaner(t, dt); continue; } // l'Estació de neteja: no ataca, potencia
+    if (TD_DEFENDERS[t.id].role === "cleaner") { tdbCleaner(t, dt); if (TD_DEFENDERS[t.id].mtT) tdbMhMetroTick(t, dt); continue; } // (la Farmàcia de guàrdia sí que llança: les càpsules) // l'Estació de neteja: no ataca, potencia
     if (TD_DEFENDERS[t.id].integral) tdbIntegrate(t, dt); // (l'Hipocamp i l'Espiral àuria)
     if (TD_DEFENDERS[t.id].role === "limit") { tdbLimitField(t, dt); if (t.scRegrow > 0) t.scRegrow -= dt; }
     if (TD_DEFENDERS[t.id].role === "async") tdbPromLights(t);
