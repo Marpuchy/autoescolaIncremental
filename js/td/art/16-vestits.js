@@ -1,13 +1,23 @@
 // ===== ESTUDI: DIBUIXOS · els vestits de l'estudiant (22/12, esdeveniment de Nadal) =====
-// Un vestit és només estètic: es posa damunt del que portes (la pell i, a la granoteta, el que porta al cap no es veuen,
+// Un vestit es posa damunt del que portes (la pell i, a la granoteta, el que porta al cap no es veuen,
 // però el seu efecte es queda) i canvia també el barret. El que va a la mà es continua veient, i les branquies de l'ajolot.
+// Mentre dura Nadal, el vestit posat dona una bonificació a tots els mons (bonus: els mateixos noms que els artefactes; tdSuitBonus,
+// dins de tdArtBonus) i es veu que està activa pels efectes del dibuix (TD_SUIT_FX). Fora de dates, només estètic.
 // Es guarden a td.suits = { got: [ids], on: { informatic: id, forestal: id } }. Els ids no es canvien mai.
 const TD_SUITS = {
-  noel:       { base: "informatic", name: "Pare Noel", icon: "🎅", desc: "Barret de punta caiguda, barba de cotó i abric de vellut." },
-  trencanous: { base: "informatic", name: "Trencanous", icon: "🥁", desc: "Morrió amb plomall, casaca de gala i totes les dents." },
-  reimag:     { base: "forestal", name: "Rei Mag", icon: "👑", desc: "Corona, mantell d'ermini i el llibre de les estreles." },
-  neus:       { base: "forestal", name: "Esperit de l'hivern", icon: "❄️", desc: "Banyes de gel, pell de gebre i mantell de neu." },
+  noel:       { base: "informatic", name: "Pare Noel", icon: "🎅", desc: "Barret de punta caiguda, barba de cotó i abric de vellut.", bonus: { saber: 0.5, waveMana: 0.25 } },
+  trencanous: { base: "informatic", name: "Trencanous", icon: "🥁", desc: "Morrió amb plomall, casaca de gala i totes les dents.", bonus: { dmg: 0.2, bossDmg: 0.3 } },
+  reimag:     { base: "forestal", name: "Rei Mag", icon: "👑", desc: "Corona, mantell d'ermini i el llibre de les estreles.", bonus: { saber: 0.5, waveMana: 0.25 } },
+  neus:       { base: "forestal", name: "Esperit de l'hivern", icon: "❄️", desc: "Banyes de gel, pell de gebre i mantell de neu.", bonus: { dmg: 0.2, slowAll: 0.1 } },
 };
+// text curt de cada bonificació: [a la fitxa, al combat]
+const TD_SUIT_BONUS = { saber: ["de saber", "✨"], waveMana: ["de maná en acabar cada onada", "🔮"], dmg: ["de dany", "⚔️"], bossDmg: ["de dany als caps", "💀"], slowAll: ["enemics més lents", "❄️"] };
+const tdSuitPct = v => `${Math.round(v * 100)} %`;
+const tdSuitBonusText = id => Object.entries(TD_SUITS[id].bonus).map(([k, v]) => k === "slowAll" ? `enemics un ${tdSuitPct(v)} més lents` : `+${tdSuitPct(v)} ${TD_SUIT_BONUS[k][0]}`).join(" i ");
+// (es mira a cada fotograma i per a cada enemic: si és temporada, es torna a comprovar cada mig minut)
+let tdSuitSeasonT = -1e9, tdSuitSeasonV = false;
+const tdSuitSeason = () => { const n = performance.now(); if (n - tdSuitSeasonT > 3e4) { tdSuitSeasonT = n; tdSuitSeasonV = typeof tdInDates === "function" && typeof tdXmasOn === "function" && tdXmasOn(); } return tdSuitSeasonV; };
+const tdSuitBonus = stat => { const id = tdSuitOn(); return id && tdSuitSeason() ? TD_SUITS[id].bonus[stat] || 0 : 0; };
 const TD_SUIT_ART = (() => {
   const star = (x, y, r, c, n = 5, k = 0.45, extra = "") => `<path d="${Array.from({ length: n * 2 }, (_, i) => { const a = -Math.PI / 2 + i * Math.PI / n, q = i % 2 ? r * k : r; return `${i ? "L" : "M"}${(x + Math.cos(a) * q).toFixed(1)} ${(y + Math.sin(a) * q).toFixed(1)}`; }).join(" ")} Z" fill="${c}" ${extra}/>`;
   const flake = (x, y, r, c = "#fff", w = 1.3) => `<g transform="translate(${x} ${y})" stroke="${c}" stroke-width="${w}" stroke-linecap="round" fill="none">${[0, 60, 120].map(a => `<path transform="rotate(${a})" d="M0 ${-r} V${r} M${-r * 0.3} ${-r * 0.85} L0 ${-r * 0.55} L${r * 0.3} ${-r * 0.85} M${-r * 0.3} ${r * 0.85} L0 ${r * 0.55} L${r * 0.3} ${r * 0.85}"/>`).join("")}</g>`;
@@ -77,7 +87,7 @@ const TD_SUIT_ART = (() => {
       over: `<g class="suit-snow">${[[4, 60], [136, 52], [14, 24], [128, 88], [-4, 98], [104, -8]].map(([x, y], i) => `<circle class="sf${i % 3}" cx="${x}" cy="${y}" r="${1.8 + (i % 3) * 0.5}" fill="#fff"/>`).join("")}</g>` },
   };
 })();
-// ---- efectes de temporada: només mentre dura Nadal (tdXmasOn). El vestit es queda; l'efecte torna l'any que ve si es
+// ---- efectes de temporada: el senyal que la bonificació del vestit està activa (només mentre dura Nadal). El vestit es queda; l'efecte torna l'any que ve si es
 // canvien les dates. back: darrere de l'estudiant; front: davant. Només transform i opacity (15-nadal.css), res de filtres.
 // .sfx-burst: l'esclat de quan s'acaba una onada (tdSuitCheer)
 const TD_SUIT_FX = (() => {
@@ -119,9 +129,9 @@ const TD_SUIT_FX = (() => {
       front: `${[[-12, -20, 6], [150, -26, 7], [12, -34, 4.5], [130, -14, 5], [-22, -10, 5], [164, -12, 4.5]].map(([x, y, r], i) => at(x, y, "sfx-flake", -i * 1.1, flake(r))).join("")}${burst(70, 50, each(9, i => flake(8 + (i % 2) * 3, 2) + "|").split("|").slice(0, 9))}` },
   };
 })();
-const tdSuitFx = id => typeof tdXmasOn === "function" && typeof tdInDates === "function" && tdXmasOn() ? TD_SUIT_FX[id] : null;
+const tdSuitFx = id => tdSuitSeason() ? TD_SUIT_FX[id] : null;
 // una onada acabada: l'estudiant del combat ho celebra amb un esclat del seu vestit
-function tdSuitCheer() { const s = $("tdb-student"); if (s && s.querySelector(".sfx-burst") && tdbSeen()) tdbRestart(s, "cheer"); }
+function tdSuitCheer() { const s = $("tdb-student"); if (s && s.querySelector(".sfx-burst") && tdbSeen()) { tdbRestart(s, "cheer"); setTimeout(() => s.classList.remove("cheer"), 1400); } }
 
 // el vestit que porta posat l'estudiant de la sala (només el teu dibuix: el de la llista d'artefactes de la partida)
 const tdSuitOn = (equipped = td?.equipped) => { if (typeof td === "undefined" || !td || equipped !== td.equipped) return null;

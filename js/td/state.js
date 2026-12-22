@@ -307,7 +307,7 @@ const tdArtHome = id => tdPlanetOfWorld(TD_ARTIFACTS[id]?.world || 0);
 const tdHerePlanet = () => typeof tdRoom !== "undefined" ? tdPlanetOf(tdRoom) : "terra";
 const tdArtAway = id => tdArtHome(id) !== tdHerePlanet();
 const TD_ART_AWAY = 0.5;
-const tdArtBonus = stat => td.equipped.reduce((sum, id) => { const A = TD_ARTIFACTS[id];
+const tdArtBonus = stat => (typeof tdSuitBonus === "function" ? tdSuitBonus(stat) : 0) + td.equipped.reduce((sum, id) => { const A = TD_ARTIFACTS[id];
   return sum + ((A.stat === stat ? A.value : 0) + (A.stat2 === stat ? A.value2 : 0)) * tdArtMult(td.artifacts[id]) * (tdArtAway(id) ? TD_ART_AWAY : 1); }, 0);
 const tdHasArtifact = id => td.equipped.includes(id);
 

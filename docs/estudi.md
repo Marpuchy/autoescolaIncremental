@@ -474,7 +474,7 @@ no surten a la llista de mons). No fer servir ids 9xx acabats en 01-06: la fosco
   Trencanous (24). Pestanya «🎄 Nadal» al bestiari. Els de perfil porten `<g class="xf">` i es giren (`tdXmasFace`).
 - Balanç amb bot (6 criatures): a Nv. 5 (èpiques i llegendàries) s'arriba entre la 13 i la 24; a Nv. 12 s'acaba a totes les sales.
 
-**Vestits (`js/td/art/16-vestits.js`).** `td.suits = { got: [ids], on: { informatic, forestal } }`. Només estètics: tapen la pell i el que es
+**Vestits (`js/td/art/16-vestits.js`).** `td.suits = { got: [ids], on: { informatic, forestal } }`. Tapen la pell i el que es
 porta al cap (l'efecte es queda) i canvien el barret; la mà i les branquies es veuen. Onada 12 i 24: ajolot, `noel` i `trencanous`;
 granoteta, `reimag` i `neus`. Es posen a la fitxa de l'estudiant. No es perden en reiniciar ni en acabar Nadal.
 - Per a afegir-ne un: `TD_SUITS` + `TD_SUIT_ART` (ajolot: hat, back, front; granoteta: hat, back, body, over, i skin / look / emblem).
@@ -482,3 +482,6 @@ granoteta, `reimag` i `neus`. Es posen a la fitxa de l'estudiant. No es perden e
   una anou que es trenca; Rei Mag, l'estel d'Orient fa voltes, encens i cofre; Esperit de l'hivern, aurora, cercle de gel i volves. En acabar cada
   onada, un esclat (`tdSuitCheer`). Van en `<g class="sfx">` darrere i davant del dibuix, només amb transform i opacity; amb la qualitat baixa
   (`.lleu`) es lleven del combat, menys l'esclat. Fora de dates, el vestit es queda sense efectes.
+- **Bonificacions** (`TD_SUITS[id].bonus`, del 20/12 al 6/1, amb el vestit posat, a tots els mons): Pare Noel i Rei Mag, +50 % de saber i +25 % de maná
+  per onada; Trencanous, +20 % de dany i +30 % als caps; Esperit de l'hivern, +20 % de dany i enemics un 10 % més lents. Se sumen als artefactes
+  dins de `tdArtBonus` (`tdSuitBonus`). Els efectes del dibuix són el senyal que està activa; al combat, a més, un rètol davall de l'estudiant.

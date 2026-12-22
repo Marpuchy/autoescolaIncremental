@@ -1,6 +1,6 @@
 // ===== ESDEVENIMENT DE NADAL · el món «La nit dels joguets oblidats» (dades, dibuixos dels enemics, fons i premis) =====
 // 24 onades (com un calendari d'advent) amb enemics propis: els joguets que l'Oblit s'ha endut perquè ningú els recorda.
-// A la 12 ix el Cavallet i a la 24 el Trencanous: cada un dona un vestit (js/td/art/16-vestits.js), només estètic.
+// A la 12 ix el Cavallet i a la 24 el Trencanous: cada un dona un vestit (js/td/art/16-vestits.js), amb una bonificació mentre dura Nadal.
 // Hi ha un món per sala (981-986, el mateix mapa; no 901-906: molts efectes miren id % 100 i els heretaria): s'hi juga amb l'equip, el cristall i els artefactes d'eixa sala, i la
 // vida dels enemics depén del planeta (TD_XMAS_HP). S'hi entra per la sala de Nadal (js/td/nadal.js), només en les dates.
 
@@ -202,12 +202,13 @@ function tdSuitWear(id, on = true) {
   const base = TD_SUITS[id].base; if (on && !td.suits.got.includes(id)) return;
   if (on) td.suits.on[base] = id; else delete td.suits.on[base];
   tdSave(); tdbRedrawStudent();
+  if (tdb) for (const t of Object.values(tdb.towers)) tdbApplyBuff(t); // (el dany de les que ja estan posades)
 }
 function tdSuitShow(id) {
   $("suit-dialog")?.remove();
   const S = TD_SUITS[id], back = document.activeElement, d = document.createElement("div");
   d.id = "suit-dialog"; d.innerHTML = `<div class="td-card suit-card" role="dialog" aria-modal="true" aria-label="Vestit nou"><p class="suit-kicker">Vestit nou</p><h2>${S.icon} ${S.name}</h2><div class="suit-art">${tdSuitSvg(id, true)}</div>
-    <p>${S.desc} Només canvia el dibuix: les millores del que portes es queden igual.</p><div class="suit-btns"><button class="secondary" data-suit="later">Després</button><button data-suit="wear">Posar-me'l</button></div></div>`;
+    <p>${S.desc}</p><p class="suit-bonus"><strong>${tdSuitBonusText(id)}</strong><br>A tots els mons, mentre el portes i fins al 6 de gener.</p><div class="suit-btns"><button class="secondary" data-suit="later">Després</button><button data-suit="wear">Posar-me'l</button></div></div>`;
   document.body.append(d);
   const close = () => { d.remove(); back?.isConnected && back.focus?.({ preventScroll: true }); };
   d.addEventListener("click", ev => { const b = ev.target.closest("[data-suit]"); if (b?.dataset.suit === "wear") tdSuitWear(id); if (b || ev.target === d) close(); });
@@ -219,9 +220,9 @@ function tdSuitsHtml() {
   const base = tdBase(tdRoom), on = tdXmasOn(), ids = tdXmasSuits(base).filter(id => td.suits.got.includes(id) || on);
   if (!ids.length) return "";
   return `<section class="suits"><h3>🧥 Vestits</h3><div class="suits-row">${ids.map((id, i) => { const S = TD_SUITS[id], got = td.suits.got.includes(id), w = td.suits.on[base] === id;
-    return got ? `<button class="suit-item${w ? " on" : ""}" data-wear="${id}" aria-pressed="${w}"><span class="suit-mini">${tdSuitSvg(id)}</span><strong>${S.name}</strong><span class="muted">${w ? "✔ Posat · toca per a llevar-lo" : "Toca per a posar-te'l"}</span></button>`
-      : `<div class="suit-item lost"><span class="suit-mini">${tdSuitSvg(id)}</span><strong>${S.name}</strong><span class="muted">Onada ${Object.keys(TD_XMAS_SUIT_AT)[i]} de l'esdeveniment de Nadal</span></div>`; }).join("")}</div>
-    <p class="td-hint">Un vestit només canvia el dibuix. Tapa la pell i el barret, però les seues millores continuen.</p></section>`;
+    return got ? `<button class="suit-item${w ? " on" : ""}" data-wear="${id}" aria-pressed="${w}"><span class="suit-mini">${tdSuitSvg(id)}</span><strong>${S.name}</strong>${on ? `<span class="suit-bonus">${tdSuitBonusText(id)}</span>` : ""}<span class="muted">${w ? "✔ Posat · toca per a llevar-lo" : "Toca per a posar-te'l"}</span></button>`
+      : `<div class="suit-item lost"><span class="suit-mini">${tdSuitSvg(id)}</span><strong>${S.name}</strong><span class="suit-bonus">${tdSuitBonusText(id)}</span><span class="muted">Onada ${Object.keys(TD_XMAS_SUIT_AT)[i]} de l'esdeveniment de Nadal</span></div>`; }).join("")}</div>
+    <p class="td-hint">${on ? "La bonificació val a tots els mons mentre portes el vestit, fins al 6 de gener: si el veus amb efectes, està activa." : "Fora de Nadal, els vestits només canvien el dibuix."} Tapa la pell i el barret, però les seues millores continuen.</p></section>`;
 }
 
 // ---- l'entrada, des de la sala de Nadal: on es juga i què falta
@@ -241,7 +242,7 @@ function tdXmasMonHtml() {
     <p>L'Oblit s'ha endut els joguets que ningú recordava i els ha donat corda. ${TD_XMAS_WAVES} onades, una per cada dia fins a Nit de Nadal: a la 12 ve el Cavallet i a la 24, el Trencanous. Si una onada va mal, es torna a fer.</p>
     ${rooms.length > 1 ? `<div class="xm-rooms" role="group" aria-label="Amb quina sala jugues">${rooms.map(r => `<button class="small${r === m ? "" : " secondary"}" data-xmas-room="${r}" aria-pressed="${r === m}">${TD_ROOMS[r].title.split(" · ")[0]}</button>`).join("")}</div><p class="muted">Jugues amb l'equip i el cristall d'eixa sala. Els enemics s'ajusten al planeta.</p>` : ""}
     <ol class="xm-cal" aria-label="Millor onada: ${best} de ${TD_XMAS_WAVES}">${Array.from({ length: TD_XMAS_WAVES }, (_, i) => { const n = i + 1; return `<li class="${n <= best ? "done" : ""}${TD_XMAS_SUIT_AT[n] !== undefined ? " prize" : ""}">${n <= best ? "✓" : TD_XMAS_SUIT_AT[n] !== undefined ? "🎁" : n}</li>`; }).join("")}</ol>
-    <div class="suits-row">${tdXmasSuits(base).map((s, i) => { const got = td.suits.got.includes(s); return `<div class="suit-item${got ? " on" : ""}"><span class="suit-mini">${tdSuitSvg(s)}</span><strong>${TD_SUITS[s].name}</strong><span class="muted">${got ? "✔ Ja és teu" : `Onada ${Object.keys(TD_XMAS_SUIT_AT)[i]}`}</span></div>`; }).join("")}</div>
+    <div class="suits-row">${tdXmasSuits(base).map((s, i) => { const got = td.suits.got.includes(s); return `<div class="suit-item${got ? " on" : ""}"><span class="suit-mini">${tdSuitSvg(s)}</span><strong>${TD_SUITS[s].name}</strong><span class="suit-bonus">${tdSuitBonusText(s)}</span><span class="muted">${got ? "✔ Ja és teu" : `Onada ${Object.keys(TD_XMAS_SUIT_AT)[i]}`}</span></div>`; }).join("")}</div>
     <div class="xm-go"><span class="muted">${at ? `En marxa: onada ${at}` : p.clears ? `Acabat ${p.clears}×` : "Fins al 6 de gener"}</span>${at > 1 ? `<button class="secondary" data-xmas="mon-reset">↻ Des de l'inici</button>` : ""}<button data-xmas="mon-go">▶ ${at > 1 ? "Continuar" : "Començar"}</button></div></div>`;
 }
 function tdXmasMonOpen() { $("xmas-info").innerHTML = tdXmasMonHtml(); $("xmas-info").hidden = false; }

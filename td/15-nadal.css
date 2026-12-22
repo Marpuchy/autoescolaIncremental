@@ -133,3 +133,7 @@ body.tdb-away #tdb-snowfall { display: none; }
 @keyframes sfx-burst { 0% { transform: scale(0.3); opacity: 1; } 70% { transform: translate(var(--dx), var(--dy)) rotate(var(--r)); opacity: 1; } 100% { transform: translate(var(--dx), calc(var(--dy) + 26px)) rotate(var(--r)) scale(0.7); opacity: 0; } }
 .suit-item.lost .sfx, #tdb-svg.lleu .sfx > :not(.sfx-burst) { display: none; }
 @media (prefers-reduced-motion: reduce) { .sfx * { animation: none !important; } .sfx-orb { display: none; } }
+
+/* la bonificació del vestit */
+.suit-bonus { color: #ffe08a; font-weight: 600; font-size: 0.82rem; line-height: 1.35; } p.suit-bonus { font-size: 1rem; }
+.suit-active rect { fill: #0b1020; stroke: #ffd98a; stroke-width: 2; } .suit-active text { font-size: 19px; font-weight: 800; fill: #ffe9b0; }
