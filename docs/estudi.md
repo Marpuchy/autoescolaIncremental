@@ -403,9 +403,10 @@ la forma imbuïda (`TD_MH_METRO_DATA`, `js/td/battle/12-mh-metro.js`). Detall a 
   una ona d'or i una coroneta damunt de cada criatura mentre dura la millora (`tdb.uqCrowns`). El que vola el porta
   `tdbUqTick` (no `<animateMotion>`: va amb la pausa i la velocitat); els gestos duren segons `--uqs` (1 / velocitat). Es giren
   cap on llancen (`.left`). Cada 9 s, la Granoteta rauca (`.sac`).
-- Dibuix (22/12, estil minimalista triat per Marc): siluetes geomètriques fosques en dos plans (`F(d, fosc, línia, gruix,
-  pla, clar)`), una línia de neó i un o dos accents. Els ulls (excepció: els va demanar Marc), dues ranures de llum que
-  parpellegen (`.eye`); sense boca.
+- Dibuix (22/12, vesprada): neó amb precisió, com la resta de la Metròpoli (ajudes `TD_FI`: `12-uniques.js` es carrega
+  després de `13-metropoli-precisa.js`). La Granoteta seu en la seua fulla de nenúfar amb la capa d'aigua, la corona d'or
+  i el ceptre de la gota; el Tió és un tronc amb els anells del tall per cara, barretina, manta de quadres i grèvol. Ulls
+  que parpellegen (`.eye`: els va demanar Marc).
   El Tió no pot tindre `throw.c` (deixaria de llançar els regals `.al` / `.ar` del costat): el «Caga tió» busca `.butt`.
 - Codi: `js/td/art/12-uniques.js` (dibuixos), `js/td/battle/14-uniques.js` (efectes), `td/14-uniques.css` (animacions
   de repòs pròpies). Demostracions a `TD_DEMO_SCENES`.

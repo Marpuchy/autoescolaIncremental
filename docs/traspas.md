@@ -91,10 +91,10 @@ campo de pruebas (`docs/estudi.md`, sección del 20/12). Dibujos y gestos en `js
 
 **Estilo de dibujo de la Metròpoli:** Marc descartó el detallado («infantil») y el minimalista («han perdido calidad»). Quiere el
 neón original y la intención de cada dibujo, con formas precisas y con sentido (`docs/acte2.md`, 22/12). La Granoteta reina y el Tió
-están en minimalista (lo pidió antes de descartarlo: preguntarle). Cara solo en animales y robots.
+también están ya en este estilo. Cara solo en animales y robots.
 
 **Pendiente:**
-1. Preguntar a Marc si la Granoteta reina y el Tió pasan al estilo preciso. El resto de la Metròpoli está **redibujado y aprobado
+1. Que Marc dé el visto bueno a la Granoteta reina y al Tió redibujados. El resto de la Metròpoli está **redibujado y aprobado
    por tandas**: legendarias y míticas (`13-metropoli-precisa.js`), Matrículas (`14-metropoli-mh.js`) y las 36 formas de neón
    (`15-neo-precisa.js`). El Falcó se cambió por el Mapache del contenedor (`mapatxe`).
 2. La carta de Marc para Alba: el mensaje `aniversari-alba-2026` (`TD_MAIL`) lleva un texto provisional firmado por él.
