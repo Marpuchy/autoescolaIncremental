@@ -19,6 +19,7 @@ Object.assign(TD_SPECIAL_FX, {
   // Granoteta reina: «Decret reial». Alça el ceptre; totes les criatures del mapa reben la millora de dany uns segons
   decret: (t, s, target, ab) => {
     const [x, y] = tdbMtTop(t);
+    if (t.svg) tdbRestart(t.svg, "decret");
     tdbMtFx(`<g transform="translate(${x.toFixed(0)} ${(y - 30).toFixed(0)})"><g class="uq-decret"><path d="M-22 8 L-18 -10 L-8 0 L0 -16 L8 0 L18 -10 L22 8 Z" fill="#3a2a08" stroke="#ffc23f" stroke-width="3"/>
       <circle r="60" fill="none" stroke="#ffc23f" stroke-width="3" opacity="0.6"/></g></g>`, 1200);
     for (const o of Object.values(tdb.towers)) {
@@ -38,9 +39,11 @@ Object.assign(TD_SPECIAL_FX, {
     if (!pool.length) return;
     const art = TD_ART.tio.proj, D = TD_DEFENDERS.tio.giftBlast;
     for (let i = 0; i < s.n; i++) {
-      const e = pool[i % pool.length];
       tdbLater(0.35 + i * 0.14, () => {
-        if (!tdb || e.hp <= 0) return;
+        if (!tdb) return;
+        let e = pool[i % pool.length]; // (si ja ha caigut mentre feia força, a una altra de l'abast)
+        if (e.hp <= 0) { const live = tdbInRange(t).filter(o => o.hp > 0 && !o.def.pile); e = live[i % live.length]; }
+        if (!e) return;
         // la bufada de cada regal que ix
         tdbMtFx(`<g transform="translate(${bx.toFixed(0)} ${by.toFixed(0)})"><g class="uq-puff">${[[0, 0, 7], [6, -4, 5], [5, 5, 4.5]].map(([dx, dy, r]) => `<circle cx="${dx}" cy="${dy}" r="${r}" fill="#f0e6d6" opacity="0.8"/>`).join("")}</g></g>`, 500);
         const [ex, ey] = tdbS(...tdbPos(e)), jx = (Math.random() - 0.5) * 24;

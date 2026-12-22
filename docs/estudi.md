@@ -397,7 +397,9 @@ la forma imbuïda (`TD_MH_METRO_DATA`, `js/td/battle/12-mh-metro.js`). Detall a 
   (340), especial «Decret reial» (`decret`, cada 12): totes les criatures, millora de dany uns segons.
 - **Tió** (`tio`, foc + natura; regal de Nadal per als dos): llança regals que esclaten en confeti (`giftBlast`, 80 ×0,6,
   `tdbUqGiftHit`), especial «Caga tió» (`cagatio`, cada 10): fa força (tremola, aixeca la manta i tanca els ulls) i caga 8 regals pel cul (`.butt`, `throw.c`) que volen en arc fins a les de l'abast, i +40 de maná.
-- Les dues Úniques porten **ulls que parpellegen** (`.eye`, excepció a la regla de les criatures sense ulls: ho va demanar Marc).
+- Dibuix (refet el 22/12): figures amb volum (color pla + ombra + llum) i vora de neó, sense degradats ni ids. Porten
+  **cara**, excepció a la regla de les criatures sense cara (ho va demanar Marc): els ulls parpellegen baixant la parpella (`.lid`).
+  El Tió no pot tindre `throw.c` (deixaria de llançar els regals `.al` / `.ar` del costat): el «Caga tió» busca `.butt`.
 - Codi: `js/td/art/12-uniques.js` (dibuixos), `js/td/battle/14-uniques.js` (efectes), `td/14-uniques.css` (animacions
   de repòs pròpies). Demostracions a `TD_DEMO_SCENES`.
 - **Correu**: `gift.creature` (només en els del codi, `local`) dona una Única i n'ensenya la cerimònia (`tdReveal`).
