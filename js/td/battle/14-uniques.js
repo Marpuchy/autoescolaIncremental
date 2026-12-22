@@ -5,8 +5,15 @@
 // <animateMotion>): seguix la distracció, es para amb la pausa i va a la velocitat del combat.
 
 const tdbUqSpd = () => Math.max(1, tdb.speed || 1);
-// un gest del cos: la classe, amb la durada segons la velocitat del combat (--uqs)
-function tdbUqAct(t, cls, ...remove) { if (!t.svg) return; t.svg.style.setProperty("--uqs", (1 / tdbUqSpd()).toFixed(2)); tdbRestart(t.svg, cls, ...remove); }
+// un gest del cos: la classe, amb la durada segons la velocitat del combat (--uqs). En acabar es lleva: si es quedara posada,
+// taparia el gest següent (el decret tapava el del ceptre) i les animacions de repòs
+const TD_UQ_ACTS = { cast: 0.62, decret: 1.02, kick: 0.72, pop: 0.15, caga: 1.92 };
+function tdbUqAct(t, cls, ...remove) {
+  if (!t.svg) return;
+  t.svg.style.setProperty("--uqs", (1 / tdbUqSpd()).toFixed(2)); tdbRestart(t.svg, cls, ...remove);
+  const A = t.uqActs ||= {}, n = A[cls] = (A[cls] || 0) + 1, svg = t.svg;
+  tdbLater(TD_UQ_ACTS[cls], () => { if (A[cls] === n) svg.classList.remove(cls); });
+}
 // es gira cap on llança (el dibuix mira a la dreta; prop de la vertical es queda com estava)
 function tdbUqTurn(t, e) {
   const dx = tdbS(...tdbPos(e))[0] - tdbS(...tdbTPos(t))[0];
@@ -104,7 +111,7 @@ const TDB_UQ_SHOT = {
       tdbLater(t.uqBusy - tdb.time, () => { if (mine()) { tdbBolt(tip(35, -45), aim(), "#ffe28a"); land(); } });
       return;
     }
-    tdbUqAct(t, "cast");
+    tdbUqAct(t, "cast", "decret");
     tdbLater(Math.min(0.2, 0.3 / t.stats.rate), () => {
       if (!mine()) return;
       const from = tip(53, -31), [tx, ty] = aim(), D = Math.hypot(tx - from[0], ty - from[1]), S = TDB_UQ_CAST[k];
@@ -116,7 +123,7 @@ const TDB_UQ_SHOT = {
   // Tió: alça el cul, pega un colp i el regal del costat ix botant
   regal(t, e, part) {
     const d = TD_DEFENDERS[t.id], art = part === "r" ? TD_ART.tio.projR : TD_ART.tio.proj, wind = Math.min(0.2, 0.3 / t.stats.rate);
-    tdbUqTurn(t, e); tdbUqAct(t, "kick");
+    tdbUqTurn(t, e); tdbUqAct(t, "kick", "pop");
     tdbLater(wind, () => {
       if (!tdb || tdb.over || tdb.towers[t.slot] !== t) return;
       const at = tdbS(...tdbThrowFrom(t, part)), aim = tdbUqAim(e), D = Math.hypot(aim()[0] - at[0], aim()[1] - at[1]);
