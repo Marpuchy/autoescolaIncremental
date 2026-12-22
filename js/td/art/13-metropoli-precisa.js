@@ -91,7 +91,7 @@ const set = (id, o) => Object.assign(TD_ART[id], o);
     ${N("M44 105 C36 90 54 82 47 66 C41 52 55 44 51 24", c, 2.8)}${N("M48.4 76 C60 74 62 60 76 60 C86 60 88 52 86 44", c, 2)}${N("M43 94 C56 96 66 84 84 88", c, 2)}
     ${posa(44.6, 87, 175, 13)}${posa(61, 67, 60, 12)}${posa(49, 47, 195, 13)}</g>
     <g class="pcs">${[[51, 25, -75, 16], [47, 62, 190, 15], [50, 40, -15, 15], [86, 45, -80, 16], [78, 60, 35, 15], [83, 88, -10, 16]].map(([x, y, a, s], i) => pc(i, posa(x, y, a, s, true))).join("")}</g>${sparks(c)}`,
-    proj: `<g transform="translate(-8 0)">${fulla(17, "#a6ff70", true)}</g>` }); }
+    fulla, proj: `<g transform="translate(-8 0)">${fulla(17, "#a6ff70", true)}</g>` }); }
 
 { // Estació de qualitat de l'aire: la caseta amb la teulada i les potes, el capçal que aspira l'aire (tub, plats i caperutxa), la
   // pantalla amb la lectura (.aqiv: es mou de veritat), la reixeta, els sis nivells (.pc) i la barra amb la fletxa

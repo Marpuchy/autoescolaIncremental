@@ -1264,7 +1264,10 @@ de línia: contorn, peça i detall). Ajudes: `TD_FI` (`N` traç de neó, `B` pe�
 - Fetes també les 8 mítiques (22/12): torre amb campanar i esfera de 60 minuts; graf de commits en graella amb HEAD, la ciutat darrere i
   el bloc del conflicte; anell amb vuit imants a la mateixa distància i injectors tangents; cubs isomètrics amb projector; ailant amb
   fulles compostes; sismògraf de tambor amb la massa, el moll i la traça P/S; rat penat amb les orelles de botzina; horta amb la regadora.
-- Pendents: 8 Matrícules i 36 formes de neó (fases 2, 3 i 4).
+- Fetes les 8 Matrícules (22/12), a `js/td/art/14-metropoli-mh.js` (carrega després de 13-, a `index.html`, `tddemo.html` i
+  `tdnadal.html`). En cada una es reconeixen les dues criatures de la fusió (p. ex. la Ciutat: el semàfor i la façana de mapa de calor; el
+  Gratacel: el Sierpinski i l'engranatge amb la π). El núvol del Parallamps és el que va aprovar Marc, sense tocar.
+- Pendents: les 36 formes de neó (fases 2, 3 i 4).
 - **El Falcó pelegrí, canviat pel Mapatxe del contenidor** (`mapatxe`; ho va decidir Marc). Lore: el lladre del parc, que ha aprés a
   viure de la Ferralla. `falco` és a `TD_MERGED`: qui el tinguera conserva còpies, nivell, estrelles, equip i favorits. Dibuix a
   `13-metropoli-precisa.js` (`rac`: ell sencer, botant; `boti`: la peça que furta); habilitat `robatori` a `10-parc.js`
