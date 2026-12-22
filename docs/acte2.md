@@ -1261,7 +1261,10 @@ de línia: contorn, peça i detall). Ajudes: `TD_FI` (`N` traç de neó, `B` pe�
 `js/td/art/13-metropoli-precisa.js`, que substituïx els dibuixos antics (08-, 09- i 11-) conservant les classes que mouen el combat.
 - Fetes: les 8 llegendàries. La pantalla de l'Estació de qualitat de l'aire mostra la
   lectura de veritat (`.aqiv`).
-- Pendents: 8 mítiques, 8 Matrícules i 36 formes de neó (fases 2, 3 i 4).
+- Fetes també les 8 mítiques (22/12): torre amb campanar i esfera de 60 minuts; graf de commits en graella amb HEAD, la ciutat darrere i
+  el bloc del conflicte; anell amb vuit imants a la mateixa distància i injectors tangents; cubs isomètrics amb projector; ailant amb
+  fulles compostes; sismògraf de tambor amb la massa, el moll i la traça P/S; rat penat amb les orelles de botzina; horta amb la regadora.
+- Pendents: 8 Matrícules i 36 formes de neó (fases 2, 3 i 4).
 - **El Falcó pelegrí, canviat pel Mapatxe del contenidor** (`mapatxe`; ho va decidir Marc). Lore: el lladre del parc, que ha aprés a
   viure de la Ferralla. `falco` és a `TD_MERGED`: qui el tinguera conserva còpies, nivell, estrelles, equip i favorits. Dibuix a
   `13-metropoli-precisa.js` (`rac`: ell sencer, botant; `boti`: la peça que furta); habilitat `robatori` a `10-parc.js`
