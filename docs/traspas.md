@@ -81,3 +81,25 @@ Detalle del juego de estudio en `docs/estudi.md`, del acto 2 en `docs/acte2.md` 
   publicar y, cuando se retome la autoescola (aparcada), arreglar `node tools/bot.js` (falla con «Cannot access 'tdRoom' before
   initialization», ya antes) y el encuadre de la DGT en móvil. P3 hechos (detalle en `docs/revisio-codi.md`); `tdbFire0`, `tdbHit` y
   `tdbEnemyAbility` se dejaron enteros a propósito.
+
+## Estado a 22/12/2026 (leer primero al retomar)
+Rama `main` con commits sin subir (Marc no ha pedido push). Subir publica también la Metròpoli (`TD_METRO_LIVE = true`).
+
+**Hecho:** criaturas Únicas (Granoteta reina para Alba, Tió para los dos), correo con regalo y fechas, sala de Navidad con
+campo de pruebas (`docs/estudi.md`, sección del 20/12). Dibujos y gestos en `js/td/art/12-uniques.js`,
+`js/td/battle/14-uniques.js`, `td/14-uniques.css`.
+
+**Estilo de dibujo nuevo, elegido por Marc: minimalista** (el detallado le pareció infantil). Siluetas geométricas oscuras en
+dos planos, una línea de neón y uno o dos acentos; ojos = ranuras de luz, sin boca. Cara solo en animales y robots.
+
+**Pendiente:**
+1. Rehacer en ese estilo las legendarias, míticas y Matrículas de la Metròpoli (8 + 8 + 8) y las 3 últimas formas (2, 3 y 4) de las
+   12 Matrículas de neón: 60 dibujos, por tandas y enseñando cada una. Muestra vista por Marc (Falcó, Rat penat, Mecha, Cranc):
+   `tools/esbossos/metropoli-minimalista.js`. Falta su visto bueno para empezar por las legendarias. Conservar las clases que
+   animan el CSS y el combate (`.fist`, `.pinch`, `.hang`, `.spk`, `.pc`, `.bird`…) y los `throw` / `proj`.
+2. La carta de Marc para Alba: el mensaje `aniversari-alba-2026` (`TD_MAIL`) lleva un texto provisional firmado por él.
+   Cambiar solo el texto, nunca el id.
+3. Sin comprobar: que `save_game` de Supabase acepte partidas con las criaturas nuevas (la función no está en el repo).
+4. El evento de Navidad va del 20/12 al 6/1: a Alba no le llega hasta que se suba.
+
+Pruebas rápidas: `python tools/proves/galeria.py granreina,tio salida.png 640 2` y `python tools/proves/formes.py crancreial salida.png`.
