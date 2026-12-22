@@ -161,10 +161,7 @@ Object.assign(TD_SPECIAL_FX, {
       for (const [k, n] of Object.entries(v)) g.style.setProperty(k, `${n.toFixed(0)}px`);
       g.style.setProperty("--r1", `${(ang(tx, ty - 60, x0, y0) - 180).toFixed(0)}deg`); g.style.setProperty("--r2", `${(ang(x0, y0, x1, y1) - 180).toFixed(0)}deg`); g.style.setProperty("--r3", `${(ang(x1, y1, tx, ty - 60) - 180).toFixed(0)}deg`);
       g.style.setProperty("--dur", `${dur}s`);
-      g.innerHTML = `<polyline points="${E.pl}" class="pk-trail"/><g class="pk-bird"><g transform="scale(1.3)">
-        <path d="M-20 0 C-12 -6 6 -8 22 -4 L34 -14 L28 0 L34 14 L22 4 C6 8 -12 6 -20 0 Z" fill="#08201e" stroke="${TD_GLOW.fau}" stroke-width="2.4" stroke-linejoin="round"/>
-        <path d="M-20 0 L-27 2 L-20 3" fill="#ffd23f"/><circle cx="-14" cy="-1" r="2.4" fill="#ffd23f"/><path d="M-4 -4 C4 -2 12 -2 20 -3 M-4 3 C4 2 12 2 20 3" stroke="#e8ffd8" stroke-width="1"/>
-        <path d="M30 -8 L46 -10 M30 8 L46 10 M32 0 L50 0" stroke="${TD_GLOW.fau}" stroke-width="1.6" opacity="0.6"/></g></g>`;
+      g.innerHTML = `<polyline points="${E.pl}" class="pk-trail"/><g class="pk-bird"><g transform="scale(0.85) rotate(-90) translate(-60 -58)">${TD_ART.falco.bird}</g></g>`;
       t.svg.classList.add("away");
       tdbLater(dur * 0.55, () => { if (!tdb || tdb.over) return; // a mitjan picat: travessa el tram
         for (const o of tdb.enemies) if (o.hp > 0 && tdbP(o) === E.P && o.dist >= E.a - 10 && o.dist <= E.b + 10) { tdbDamage(o, t.stats.dmg * s.mult * ab, t, true); const [ox, oy] = tdbS(...tdbPos(o)); tdbBurst("rafega", ox, oy - o.size * 0.4, 30, TD_GLOW.fau); }

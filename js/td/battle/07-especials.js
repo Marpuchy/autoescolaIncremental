@@ -482,9 +482,9 @@ function tdbBiga(t, s) {
   const mx = (x0 + x1) / 2, my = (y0 + y1) / 2, ang = Math.atan2(y1 - y0, x1 - x0) * 180 / Math.PI, L = Math.hypot(x1 - x0, y1 - y0) + 20;
   const g = el("g", { class: "tdb-biga", transform: `translate(${mx.toFixed(1)} ${my.toFixed(1)})` }, $("tdb-fx")), R = `rotate(${ang.toFixed(1)})`; // (cau recta cap avall; el gir, a dins)
   g.innerHTML = `<g transform="${R}"><rect class="bg-shadow" x="${(-L / 2).toFixed(0)}" y="-14" width="${L.toFixed(0)}" height="28" rx="6" fill="#000" opacity="0.45"/></g>
-    <g class="bg-fall"><g transform="${R}"><rect x="${(-L / 2).toFixed(0)}" y="-16" width="${L.toFixed(0)}" height="32" rx="3" fill="#1a2a36" stroke="#5ad8ff" stroke-width="4"/>
-      <path d="M${(-L / 2 + 6).toFixed(0)} -9 H${(L / 2 - 6).toFixed(0)} M${(-L / 2 + 6).toFixed(0)} 9 H${(L / 2 - 6).toFixed(0)}" stroke="#5ad8ff" stroke-width="2" opacity="0.7"/>
-      ${Array.from({ length: Math.floor(L / 34) }, (_, i) => `<path d="M${(-L / 2 + 17 + i * 34).toFixed(0)} -9 l12 18 M${(-L / 2 + 29 + i * 34).toFixed(0)} -9 l-12 18" stroke="#5ad8ff" stroke-width="1.6" opacity="0.6"/>`).join("")}
+    <g class="bg-fall"><g transform="${R}"><rect x="${(-L / 2).toFixed(0)}" y="-16" width="${L.toFixed(0)}" height="32" rx="3" fill="#2c1a08" stroke="#ffb347" stroke-width="4"/>
+      <path d="M${(-L / 2 + 6).toFixed(0)} -9 H${(L / 2 - 6).toFixed(0)} M${(-L / 2 + 6).toFixed(0)} 9 H${(L / 2 - 6).toFixed(0)}" stroke="#ffb347" stroke-width="2" opacity="0.7"/>
+      ${Array.from({ length: Math.floor(L / 34) }, (_, i) => `<path d="M${(-L / 2 + 17 + i * 34).toFixed(0)} -9 l12 18 M${(-L / 2 + 29 + i * 34).toFixed(0)} -9 l-12 18" stroke="#ffb347" stroke-width="1.6" opacity="0.6"/>`).join("")}
       ${[-1, 1].map(k => `<circle cx="${(k * (L / 2 - 8)).toFixed(0)}" cy="0" r="3.4" fill="#cfd6e0"/>`).join("")}</g></g>
     <g transform="${R}"><g class="bg-dust">${[-0.4, -0.15, 0.15, 0.4].map((k, i) => `<circle cx="${(k * L).toFixed(0)}" cy="${i % 2 ? 10 : -10}" r="16" fill="#cfd6e0" opacity="0.5"/>`).join("")}</g></g>`;
   setTimeout(() => g.remove(), 1600);

@@ -94,8 +94,8 @@ dos planos, una línea de neón y uno o dos acentos; ojos = ranuras de luz, sin 
 
 **Pendiente:**
 1. Rehacer en ese estilo las legendarias, míticas y Matrículas de la Metròpoli (8 + 8 + 8) y las 3 últimas formas (2, 3 y 4) de las
-   12 Matrículas de neón: 60 dibujos, por tandas y enseñando cada una. Muestra vista por Marc (Falcó, Rat penat, Mecha, Cranc):
-   `tools/esbossos/metropoli-minimalista.js`. Falta su visto bueno para empezar por las legendarias. Conservar las clases que
+   12 Matrículas de neón: 60 dibujos, por tandas y enseñando cada una (**hechas las 8 legendarias**, `js/td/art/13-metropoli-minim.js`). Muestra vista por Marc (Falcó, Rat penat, Mecha, Cranc):
+   `tools/esbossos/metropoli-minimalista.js`. Conservar las clases que
    animan el CSS y el combate (`.fist`, `.pinch`, `.hang`, `.spk`, `.pc`, `.bird`…) y los `throw` / `proj`.
 2. La carta de Marc para Alba: el mensaje `aniversari-alba-2026` (`TD_MAIL`) lleva un texto provisional firmado por él.
    Cambiar solo el texto, nunca el id.
