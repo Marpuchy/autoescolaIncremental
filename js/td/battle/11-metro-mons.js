@@ -220,14 +220,14 @@ function tdbMetroEnemy(e, d, dt) {
   // l'Embús de l'hora punta: el clàxon empeny cap avant les del voltant
   if (d.honk && (e.honkT = (e.honkT || 0) + dt) >= d.honk.every) {
     e.honkT = 0; const [x, y] = tdbPos(e), [sx, sy] = tdbS(x, y);
-    tdbFx("ring", sx, sy - e.size * 0.4, "#ffb347", d.honk.radius); tdbNumber(sx, sy - e.size - 24, "📯 pii-piiii!", "#ffb347", true);
+    tdbFx("ring", sx, sy - e.size * 0.4, d.honk.color || "#ffb347", d.honk.radius); tdbNumber(sx, sy - e.size - 24, d.honk.say || "📯 pii-piiii!", d.honk.color || "#ffb347", true);
     for (const o of tdb.enemies) if (o !== e && o.hp > 0 && tdbP(o) === tdbP(e) && tdbDistTo(o, x, y) <= d.honk.radius) o.dist = Math.min(tdbP(o).total - 20, o.dist + d.honk.push);
   }
   // el Repartidor amb pressa: drecera, avança de colp
   if (d.shortcut && (e.cutT = (e.cutT || 0) + dt) >= d.shortcut.every) {
     e.cutT = 0; const [sx, sy] = tdbS(...tdbPos(e));
-    tdbBurst("rafega", sx, sy - e.size * 0.4, 80, "#4ab8ff"); e.dist = Math.min(tdbP(e).total - 60, e.dist + d.shortcut.jump);
-    const [nx, ny] = tdbS(...tdbPos(e)); tdbNumber(nx, ny - e.size - 24, "📦 drecera!", "#4ab8ff", true);
+    tdbBurst("rafega", sx, sy - e.size * 0.4, 80, d.shortcut.color || "#4ab8ff"); e.dist = Math.min(tdbP(e).total - 60, e.dist + d.shortcut.jump);
+    const [nx, ny] = tdbS(...tdbPos(e)); tdbNumber(nx, ny - e.size - 24, d.shortcut.say || "📦 drecera!", d.shortcut.color || "#4ab8ff", true);
   }
 }
 // (dins de tdbMetroEnemy) l'Algoritme de recomanacions i l'Influencer
@@ -260,7 +260,7 @@ function tdbMetroBosses(e, d, dt) {
   if (d.likes && (e.likeT = (e.likeT || 0) + dt) >= d.likes.every) { // l'Influencer: els likes el protegixen
     e.likeT = 0; const [sx, sy] = tdbS(...tdbPos(e)); e.shield = d.likes.hits;
     if (!e.el.querySelector(".tdb-shieldb")) e.el.insertAdjacentHTML("beforeend", `<g class="tdb-shieldb"><ellipse cy="${(-e.size * 0.45).toFixed(1)}" rx="${(e.size * 0.56).toFixed(1)}" ry="${(e.size * 0.56).toFixed(1)}" fill="#ff5ab0" opacity="0.12" stroke="#ff9ad8" stroke-width="3" stroke-dasharray="6 5"/></g>`);
-    tdbNumber(sx, sy - e.size - 24, `❤ ×${d.likes.hits}`, "#ff9ad8", true);
+    tdbNumber(sx, sy - e.size - 24, `${d.likes.say || "❤"} ×${d.likes.hits}`, "#ff9ad8", true);
   }
 }
 const tdbMetroSpeed = e => (e.boostDash > 0 ? e.def.dash.mult : 1);

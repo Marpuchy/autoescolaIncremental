@@ -71,6 +71,14 @@ function tdXmasScene() {
       <path d="M1114 560 H1160 V500 H1226" stroke="#4af0ff" stroke-width="5" fill="none" opacity="0.7"/>
       <path d="M1170 470 L1176 486 L1192 486 L1180 496 L1184 512 L1170 502 L1156 512 L1160 496 L1148 486 L1164 486 Z" fill="#ff3b4e" stroke="#ffd0d6" stroke-width="2"/>
       <text x="1170" y="580" text-anchor="middle" font-size="15" font-weight="800" fill="#bff8ff" font-family="system-ui">CAMP DE PROVES</text></g></g>`;
+  // la capsa de joguets (el món de l'esdeveniment): un regal gegant obert, amb un camí nevat i llum que n'ix
+  const toy = `<g class="xm-toy"><ellipse cx="880" cy="806" rx="136" ry="18" fill="#000" opacity="0.4"/><radialGradient id="xm-toyg"><stop offset="0" stop-color="#ffd98a" stop-opacity="0.7"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></radialGradient><ellipse class="xm-glow" cx="880" cy="630" rx="170" ry="140" fill="url(#xm-toyg)" opacity="0.6"/>
+    <g class="xm-lid"><path d="M770 652 L742 562 L956 520 L990 640 Z" fill="#8e2430" stroke="#38090f" stroke-width="4" stroke-linejoin="round"/><path d="M838 544 L874 648" stroke="#f2c84a" stroke-width="16"/></g>
+    <path d="M776 652 H984 L968 686 H792 Z" fill="#1b2a45" stroke="#38090f" stroke-width="4"/><path d="M792 680 Q836 658 880 672 Q924 656 968 680 L966 688 H794 Z" fill="#e8f2fb"/>
+    <path d="M768 652 L792 684 H968 L992 652 V800 H768 Z" fill="#c4303c" stroke="#38090f" stroke-width="4" stroke-linejoin="round"/><path d="M768 652 L792 684 V800 H768 Z" fill="#8e2430"/><path d="M880 684 V800 M792 738 H992" stroke="#f2c84a" stroke-width="18"/>
+    <path d="M880 738 C846 704 822 744 880 738 C938 744 914 704 880 738" fill="none" stroke="#ffe08a" stroke-width="9"/>
+    <svg x="800" y="578" width="64" height="80" viewBox="0 0 100 100" overflow="visible">${TD_ENEMY_ART.soldadet}</svg><svg x="890" y="588" width="74" height="74" viewBox="0 0 100 100" overflow="visible">${TD_ENEMY_ART.osset}</svg>
+    <path d="M770 652 L792 684 H968 L990 652 L984 668 L968 700 H792 L776 668 Z" fill="#e0505a" stroke="#38090f" stroke-width="3"/></g>`;
   // l'escala per on has baixat (la trampilla, al sostre)
   const ladder = `<g class="xm-ladder"><path d="M170 40 L330 40 L310 90 L190 90 Z" fill="#1a1e26" stroke="#5a6474" stroke-width="4"/>
     <path d="M205 90 L180 860 M295 90 L320 860" stroke="#8a94a4" stroke-width="10" stroke-linecap="round"/>
@@ -87,10 +95,10 @@ function tdXmasScene() {
     <rect x="360" y="140" width="880" height="500" fill="#2a3140"/><path d="M360 640 H1240 L1600 900 H0 Z" fill="#161b24"/>
     ${panels}${[700, 860, 1020].map(x => port(x, 320, 54)).join("")}${garland}
     <path d="M0 0 L360 140 M1600 0 L1240 140 M360 640 L0 900 M1240 640 L1600 900" stroke="#0e1218" stroke-width="4"/>
-    ${ladder}${snowFloor}${tree}${gifts}${consola}
+    ${ladder}${snowFloor}${tree}${gifts}${toy}${consola}
     <g class="xm-wreath"><circle cx="1420" cy="330" r="54" fill="none" stroke="#1f6a3a" stroke-width="22"/>${Array.from({ length: 8 }, (_, i) => `<circle cx="${(1420 + Math.cos(i * 0.785) * 54).toFixed(0)}" cy="${(330 + Math.sin(i * 0.785) * 54).toFixed(0)}" r="6" fill="#e83a3a"/>`).join("")}
       <path d="M1420 384 c-18 -4 -26 14 -10 16 Z M1420 384 c18 -4 26 14 10 16 Z" fill="#e83a3a"/></g>
-    ${[["camp", 1000, 420, 350, 390, "Consola: el camp de proves"], ["tree", 300, 250, 440, 560, "L'arbre de Nadal"], ["up", 150, 30, 200, 560, "Escala: tornar a l'habitació"]].map(([s, x, y, w, h, t]) =>
+    ${[["mon", 750, 510, 250, 300, "La capsa de joguets: l'esdeveniment de Nadal"], ["camp", 1005, 420, 340, 390, "Consola: el camp de proves"], ["tree", 300, 250, 440, 560, "L'arbre de Nadal"], ["up", 150, 30, 200, 560, "Escala: tornar a l'habitació"]].map(([s, x, y, w, h, t]) =>
       `<rect class="hub-hit" data-xmas="${s}" tabindex="0" role="button" aria-label="${t}" x="${x}" y="${y}" width="${w}" height="${h}" fill="transparent"><title>${t}</title></rect>`).join("")}
   </svg>`;
 }
@@ -152,6 +160,9 @@ function initXmas() {
   const go = id => {
     if (id === "up") tdCloseXmas();
     else if (id === "tree") toast("🎄 Bon Nadal! Baix de l'arbre, el Tió: mira el correu de la sala", "good");
+    else if (id === "mon") tdXmasMonOpen();
+    else if (id === "mon-go") tdXmasMonGo(false);
+    else if (id === "mon-reset") tdXmasMonGo(true);
     else if (id === "camp") tdXmasPicker();
     else if (id === "close") $("xmas-info").hidden = true;
     else if (id === "go") tdXmasCampOpen();
@@ -159,6 +170,7 @@ function initXmas() {
   $("xmas").addEventListener("click", ev => {
     const mh = ev.target.closest("[data-xmas-mh]");
     if (mh) { const id = mh.dataset.xmasMh; tdXmasSel = tdXmasSel.includes(id) ? tdXmasSel.filter(x => x !== id) : tdXmasSel.length < TD_XMAS.max ? [...tdXmasSel, id] : tdXmasSel; tdXmasPicker(); return; }
+    const rm = ev.target.closest("[data-xmas-room]"); if (rm) { tdXmasPick = rm.dataset.xmasRoom; tdXmasMonOpen(); return; }
     const b = ev.target.closest("[data-xmas]"); if (b) { go(b.dataset.xmas); return; }
     if (ev.target === $("xmas-info")) $("xmas-info").hidden = true;
   });

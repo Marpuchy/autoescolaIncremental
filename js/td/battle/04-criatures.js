@@ -136,6 +136,7 @@ function tdbSpawn(type, dist = 0, small = false, P = null, kind = "") {
   if (e.shield) e.el.insertAdjacentHTML("beforeend", `<g class="tdb-shieldb"><ellipse cy="${(-s * 0.45).toFixed(1)}" rx="${(s * 0.56).toFixed(1)}" ry="${(s * 0.56).toFixed(1)}" fill="#ff5ab0" opacity="0.12" stroke="#ff9ad8" stroke-width="4" stroke-dasharray="10 6"/></g>`);
   tdb.enemies.push(e);
   { const [x, y] = tdbS(...tdbPos(e)); e.el.setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)})`); } // ja al seu lloc: si mor abans del primer fotograma, no apareix a la cantonada (0, 0)
+  if (def.xmas) tdXmasFace(e, 1); // (els joguets de perfil, girats des del principi)
   if (def.rumor) (tdb.rumors ||= []).push(e);
   if (def.trio && !tdb.trioKid) { // el Tribunal (la tempesta): ix en tres, cada un feble a un element (i fort contra el següent)
     tdb.trioKid = true;

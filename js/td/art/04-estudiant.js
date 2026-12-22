@@ -119,9 +119,9 @@ TD_BOOK_EMBLEM.molsaurb = `<path d="${bkD("M14 30 L86 30 L86 70 L14 70 Z")}" fil
 TD_BOOK_EMBLEM.pellsofre = `<path d="${bkD("M50 12 L62 34 L58 84 L42 84 L38 34 Z")}" fill="#f2d23a" stroke="#ffe24a" stroke-width="1.2"/><path d="${bkD("M50 12 L50 84 M38 34 L50 46 L62 34")}" stroke="#fff6b0" stroke-width="1" fill="none"/>`;
 TD_BOOK_EMBLEM.tortuga = `<path d="${bkD("M50 14 L80 30 L80 66 L50 84 L20 66 L20 30 Z")}" fill="#a8803a" stroke="#e0b860" stroke-width="1.2"/><path d="${bkD("M50 34 L64 42 L64 58 L50 66 L36 58 L36 42 Z")}" fill="#7a5a2a" stroke="#e0b860" stroke-width="1"/>
     <path d="${bkD("M50 14 L50 34 M80 30 L64 42 M80 66 L64 58 M50 84 L50 66 M20 66 L36 58 M20 30 L36 42")}" stroke="#e0b860" stroke-width="1"/>`;
-const tdDruidBook = (front, skin = "base") => { const L = TD_DRUID_LOOK[skin] || TD_DRUID_LOOK.base;
+const tdDruidBook = (front, skin = "base", suit = null) => { const L = suit?.look || TD_DRUID_LOOK[skin] || TD_DRUID_LOOK.base;
   return front.replace(/#5e1f38/g, L.book[0]).replace(/#7a2a4a/g, L.book[1]).replace(/#3a1426/g, L.book[2]).replace(/#ffc23f/g, L.trim)
-    .replace(/<path d="M93\.3 127\.8[^>]*\/>/, TD_BOOK_EMBLEM[skin] || TD_BOOK_EMBLEM.base); };
+    .replace(/<path d="M93\.3 127\.8[^>]*\/>/, suit?.emblem || TD_BOOK_EMBLEM[skin] || TD_BOOK_EMBLEM.base); };
 // El llibre el llig la granoteta: des de davant se'n veu la coberta, oberta en V i en perspectiva (el llom, al centre,
 // és el que està més a prop; les vores de fora se'n van cap enrere i es veuen més curtes). Per dalt sobreïxen les fulles.
 const TD_STUDENT_FRONT = `<g class="td-book">
@@ -221,7 +221,7 @@ const tdAxoSvg = (() => {
     <path d="M-51 -6 A51 9 0 0 0 51 -6 L52 3 A52 9 0 0 1 -52 3 Z" fill="${H.band}"/>${deco}`; };
   let HAT = hat("leucistic");
   const cache = {};
-  return (skin = "leucistic", hatK) => cache[skin + "|" + (hatK || "")] ||= (pal => { P = pal; HAT = hat(hatK || skin); return `<defs>
+  return (skin = "leucistic", hatK) => cache[skin + "|" + (hatK || "")] ||= (pal => { P = pal; HAT = (typeof TD_SUIT_ART !== "undefined" && TD_SUIT_ART[hatK]?.hat) || hat(hatK || skin); return `<defs>
     <linearGradient id="axo-fin-${P.body.slice(1)}" x1="0" x2="1" y1="0" y2="0.3"><stop offset="0" stop-color="${P.belly}" stop-opacity="0.9"/><stop offset="1" stop-color="${P.tongue}" stop-opacity="0.72"/></linearGradient></defs>
   <ellipse cx="96" cy="152" rx="64" ry="5.5" fill="#000" opacity="0.28"/>
   <!-- aleta de la cua: transparent per dalt i per baix, acaba en punta -->
@@ -511,19 +511,23 @@ TD_AXO_WEAR.pellcircuit = TD_AXO_WEAR.router; // (14/12) la pell de circuit del 
 // Cada dibuix de l'estudiant porta els seus id (degradats, retalls) amb un sufix propi: si n'hi ha diversos a la pàgina
 // i el primer està amagat (la sala, la vitrina…), els altres perdien el degradat (la pantalla de la càmera, les branquies)
 let tdStudentUid = 0;
-function tdStudentSvg(equipped = [], attrs = "") {
-  const svg = tdStudentSvg0(equipped, attrs), ids = [...new Set([...svg.matchAll(/\sid="([^"]+)"/g)].map(m => m[1]))];
+function tdStudentSvg(equipped = [], attrs = "", force = null) {
+  const svg = tdStudentSvg0(equipped, attrs, force), ids = [...new Set([...svg.matchAll(/\sid="([^"]+)"/g)].map(m => m[1]))];
   if (!ids.length) return svg;
   const k = `-s${++tdStudentUid}`;
   return ids.reduce((out, id) => out.split(`id="${id}"`).join(`id="${id}${k}"`).split(`url(#${id})`).join(`url(#${id}${k})`).split(`href="#${id}"`).join(`href="#${id}${k}"`), svg);
 }
-function tdStudentSvg0(equipped = [], attrs = "") {
+function tdStudentSvg0(equipped = [], attrs = "", force = null) { // force: un vestit concret (per a ensenyar-lo)
   const druid = typeof tdRoom !== "undefined" && tdBase(tdRoom) === "forestal"; // al bosc, l'Alba (granoteta druida)
+  // (22/12) amb un vestit posat (16-vestits.js), la pell i el que es porta al cap no es veuen: només el vestit i la mà
+  const suit = force || (typeof tdSuitOn === "function" ? tdSuitOn(equipped) : null), S = suit && TD_SUIT_ART[suit];
+  if (S) equipped = equipped.filter(id => !["pell", "cap"].includes(TD_ARTIFACTS[id]?.slot));
   if (!druid) { // a Informàtica, en Marc (ajolot)
     // el que va a la pell (la túnica) es pinta primer: el bastó o l'orbe i la mà queden per damunt
     const w = [...equipped].sort((a, b) => (TD_ARTIFACTS[b]?.slot === "pell") - (TD_ARTIFACTS[a]?.slot === "pell")).map(id => TD_AXO_WEAR[id]).filter(Boolean), skin = equipped.map(id => TD_ARTIFACTS[id]?.skin).find(Boolean);
     const part = x => typeof x === "function" ? x() : x || "";
-    const hatK = equipped.find(id => TD_AXO_HATS.includes(id)); // (un cap que canvia el barret)
+    if (S) w.unshift(S);
+    const hatK = S ? suit : equipped.find(id => TD_AXO_HATS.includes(id)); // (un cap que canvia el barret)
     let art = tdAxoSvg(skin, hatK).replace("%BACK%", w.map(x => part(x.back)).join("")).replace("%FRONT%", w.map(x => part(x.front)).join(""));
     for (const cls of w.flatMap(x => x.hides || [])) art = art.replace(new RegExp(`<path class="${cls}"[^>]*/>`, "g"), "");
     if (w.some(x => x.noGills)) art = art.replace(/<g class="branquies">[\s\S]*?<\/g><\/g>/, ""); // (15/12) les branquies de cables o de pantalla en fan les veus
@@ -535,13 +539,13 @@ function tdStudentSvg0(equipped = [], attrs = "") {
     return `<svg viewBox="2 -32 196 196" preserveAspectRatio="xMidYMax meet" class="td-student-svg axolot${skin ? ` skin-${skin}` : ""}" aria-label="Estudiant (ajolot)" overflow="visible" ${attrs}>${art}</svg>`;
   }
   const w = equipped.map(id => TD_ARTIFACT_WEAR[id]).filter(Boolean);
-  const skin = equipped.map(id => TD_FROG_SKINS[id]).find(Boolean) || {}; // pell: canvia els colors de la granoteta
+  const skin = S?.skin || equipped.map(id => TD_FROG_SKINS[id]).find(Boolean) || {}; // pell: canvia els colors de la granoteta
   const paint = str => Object.entries(skin).reduce((t, [a, b]) => t.split(a).join(b), str);
   const skinId = equipped.find(id => TD_FROG_SKINS[id]) || "base"; // (la pell també canvia la diadema i el llibre)
-  const front = paint(tdDruidBook(TD_STUDENT_FRONT, skinId));
-  const FX = TD_FROG_SKIN_FX[skinId] || {}; // (15/12) la pell: detall i efectes (cuques de llum que volen, molsa que creix)
-  return `<svg viewBox="-4 -12 152 160" class="td-student-svg druid" aria-label="Estudiant (granoteta)" overflow="visible" ${attrs}>${tdDruidBack(skinId)}${paint(TD_STUDENT_BACK)}${FX.body || ""}
-    ${w.map(x => x.back || "").join("")}${tdDruidHat(skinId)}${w.flatMap(x => x.hides || []).reduce((f, cls) => f.replace(new RegExp(`<ellipse class="${cls}"[^>]*/>`), ""), front)}${w.map(x => paint(x.front || "")).join("")}${FX.over || ""}</svg>`;
+  const front = paint(tdDruidBook(TD_STUDENT_FRONT, skinId, S));
+  const FX = S || TD_FROG_SKIN_FX[skinId] || {}; // (15/12) la pell: detall i efectes (cuques de llum que volen, molsa que creix)
+  return `<svg viewBox="-4 -12 152 160" class="td-student-svg druid" aria-label="Estudiant (granoteta)" overflow="visible" ${attrs}>${S ? S.back : tdDruidBack(skinId)}${paint(TD_STUDENT_BACK)}${FX.body || ""}
+    ${w.map(x => x.back || "").join("")}${S ? S.hat : tdDruidHat(skinId)}${w.flatMap(x => x.hides || []).reduce((f, cls) => f.replace(new RegExp(`<ellipse class="${cls}"[^>]*/>`), ""), front)}${w.map(x => paint(x.front || "")).join("")}${FX.over || ""}</svg>`;
 }
 // ---- (15/12) la Metròpoli, peces noves de l'ajolot (en Marc va triar les idees): branquies de cables i de pantalla, l'esprai
 // de grafiti i el comandament de la tele a la pota, i la pell de rètol de neó. Les de la pota l'alcen i l'agafen de veritat:

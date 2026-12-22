@@ -99,6 +99,9 @@ explicado en `docs/acte2.md`). Falta que Marc las valore; las formas 3ª y 4ª s
 **Notas perdidas y zonas de toque (22/12):** 26 easter eggs con lore y cuaderno compartido (`js/td/notes.js`), y toque según el
 dibujo en habitación, salas y nave (`js/zones.js`). Ver `docs/estudi.md`, última sección. Falta que Marc valore los textos.
 
+**Evento de Navidad con enemigos y trajes (22/12):** mundo de 24 oleadas (`js/td/nadal-mon.js`) y 2 trajes por personaje
+(`js/td/art/16-vestits.js`). Ver `docs/estudi.md`, última sección. Hay que subirlo antes del 6/1.
+
 **Rendimiento (22/12):** ver `docs/estudi.md`, última sección, antes de tocar el dibujo del combate (reglas para no volver al lag).
 
 **Pendiente:**

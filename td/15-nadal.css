@@ -44,3 +44,57 @@
 #xmas-camp iframe { width: 100%; height: 100%; border: 0; display: block; }
 
 @media (prefers-reduced-motion: reduce) { .room-xmas *, #xmas-scene * { animation: none !important; } }
+
+/* ---- (22/12) el món dels joguets oblidats (js/td/nadal-mon.js) i els vestits (js/td/art/16-vestits.js) */
+.tde .xk, .tde .xspin, .tde .xrock, .tde .xboing, .tde .xjaw { transform-box: fill-box; }
+.tdb-enemy.xright .xf { transform: translateX(100px) scaleX(-1); } /* (de perfil miren a l'esquerra; si van cap a la dreta, es giren) */
+body.tdb-away #tdb-snowfall { display: none; }
+.tde .xk { transform-origin: 0 50%; animation: xk 1.6s steps(6) infinite; }
+@keyframes xk { 50% { transform: scaleY(0.15); } }
+.tde .xspin { transform-origin: 50% 100%; animation: xspin 0.9s ease-in-out infinite; }
+@keyframes xspin { 0%, 100% { transform: rotate(-9deg); } 50% { transform: rotate(9deg); } }
+.tde .xrock { transform-origin: 50% 100%; animation: xrock 1.4s ease-in-out infinite; }
+@keyframes xrock { 0%, 100% { transform: rotate(-7deg); } 50% { transform: rotate(7deg); } }
+.tde .xboing { transform-origin: 50% 100%; animation: xboing 0.5s ease-in-out infinite alternate; }
+@keyframes xboing { from { transform: scaleY(0.8); } to { transform: scaleY(1.08); } }
+.tde .xjaw path:last-child { animation: xjaw 0.9s steps(2) infinite; }
+@keyframes xjaw { 50% { transform: translateY(5px); } }
+.tde .xsmoke circle { animation: xsmoke 1.8s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+.tde .xsmoke circle:last-child { animation-delay: -0.9s; }
+@keyframes xsmoke { from { opacity: 0.8; transform: translate(0, 6px) scale(0.5); } to { opacity: 0; transform: translate(9px, -9px) scale(1.4); } }
+.suit-star { transform-box: fill-box; transform-origin: center; animation: suit-star 2.8s ease-in-out infinite; }
+@keyframes suit-star { 50% { transform: scale(1.18); } }
+.suit-snow circle { animation: suit-snow 3.6s linear infinite; }
+.suit-snow .sf1 { animation-delay: -1.2s; } .suit-snow .sf2 { animation-delay: -2.4s; }
+@keyframes suit-snow { 0% { transform: translateY(-14px); opacity: 0; } 25% { opacity: 1; } 100% { transform: translate(6px, 26px); opacity: 0; } }
+
+/* la neu que cau damunt del mapa: una capa composta que només es desplaça (no repinta el combat) */
+#tdb-snowfall { position: absolute; inset: 0; overflow: hidden; pointer-events: none; opacity: 0.75; }
+#tdb-snowfall i { position: absolute; inset: -240px 0 0; will-change: transform; animation: tdb-snowfall 9s linear infinite;
+  background-image: radial-gradient(circle at 30px 40px, #fff 1.6px, transparent 2.2px), radial-gradient(circle at 130px 150px, #fff 2.2px, transparent 2.8px), radial-gradient(circle at 200px 70px, #dcebfa 1.2px, transparent 1.8px), radial-gradient(circle at 80px 210px, #fff 1.4px, transparent 2px); background-size: 240px 240px; }
+@keyframes tdb-snowfall { to { transform: translateY(240px); } }
+
+.xm-toy .xm-lid { transform-box: fill-box; transform-origin: 0 100%; animation: xm-lid 4s ease-in-out infinite; }
+@keyframes xm-lid { 50% { transform: rotate(-5deg); } }
+.xm-toy .xm-glow { animation: rx-glow 2.4s ease-in-out infinite; }
+.xm-mon p { line-height: 1.5; }
+.xm-rooms { display: flex; flex-wrap: wrap; gap: 6px; }
+.xm-cal { display: grid; grid-template-columns: repeat(12, 1fr); gap: 5px; margin: 14px 0; padding: 0; list-style: none; }
+.xm-cal li { display: grid; place-items: center; min-height: 32px; border-radius: 6px; background: #1d2740; color: #c3d0e6; font-variant-numeric: tabular-nums; }
+.xm-cal .done { background: #1f6a44; color: #fff; } .xm-cal .prize { box-shadow: 0 0 0 2px #ffd23f; }
+.xm-mon .xm-go { flex-wrap: wrap; } .xm-mon .xm-go .muted { margin-right: auto; }
+.suits { margin-top: 14px; } .suits h3 { margin: 0 0 8px; color: #c9bfff; }
+.suits-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.suit-item { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px; text-align: center; font-size: 0.92rem; color: #e6e6e6; background: #161b2b; border: 2px solid #2c3350; border-radius: 10px; }
+.suit-item.on { border-color: #3fdc8a; }
+.suit-item .muted { font-weight: 400; font-size: 0.8rem; }
+.suit-item.lost .suit-mini { filter: brightness(0) invert(0.35); }
+.suit-mini { width: 96px; height: 96px; display: block; } .suit-mini svg { width: 100%; height: 100%; }
+#suit-dialog { position: fixed; inset: 0; z-index: 70; display: grid; place-items: center; padding: 12px; background: rgba(4, 6, 14, 0.75); }
+.suit-card { width: min(400px, 100%); max-height: calc(100dvh - 24px); overflow: auto; box-sizing: border-box; text-align: center; }
+.suit-card h2 { margin: 0; } .suit-kicker { margin: 0 0 2px; color: #ffd98a; }
+.suit-art { width: 210px; height: 230px; margin: 14px auto 4px; animation: suit-in 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.1); } .suit-art svg { width: 100%; height: 100%; }
+@keyframes suit-in { from { opacity: 0; transform: translateY(20px) scale(0.85); } }
+.suit-btns { display: flex; justify-content: center; gap: 10px; margin-top: 12px; }
+@media (max-width: 600px) { .xm-cal { grid-template-columns: repeat(8, 1fr); } }
+@media (prefers-reduced-motion: reduce) { #tdb-snowfall i { animation: none; } .suit-art, .suit-star, .suit-snow *, .tde [class^="x"] { animation: none !important; } }

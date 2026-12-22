@@ -340,6 +340,7 @@ function tdbSpeedMult(e) {
 }
 function tdbEnemyAbility(e, dt) {
   const d = e.def;
+  if (d.xmas) tdXmasFace(e, dt); // (els joguets miren cap on van: nadal-mon.js)
   if (d.fake) return; // (els hologrames de la Metròpoli només són la imatge: cap habilitat)
   if (d.sleep && !tdHasArtifact("auriculars")) {
     e.abilityT += dt;
@@ -432,7 +433,7 @@ function tdbEnemyAbility(e, dt) {
   }
   if (d.healPct) { // l'Illa de plàstic: les del voltant recuperen vida
     const [x, y] = tdbPos(e);
-    for (const o of tdb.enemies) if (o !== e && o.hp > 0 && !o.convertT && tdbDistTo(o, x, y) < d.healPct.radius) o.hp = Math.min(o.maxHp, o.hp + o.maxHp * d.healPct.pct * dt);
+    for (const o of tdb.enemies) if (o !== e && o.hp > 0 && !o.convertT && !(d.healPct.others && o.type === e.type) && tdbDistTo(o, x, y) < d.healPct.radius) o.hp = Math.min(o.maxHp, o.hp + o.maxHp * d.healPct.pct * dt);
   }
   if (d.blackout) { // l'Apagada: apaga les llums de les criatures uns segons
     e.boT = (e.boT || 0) + dt;
@@ -580,7 +581,7 @@ function tdbStartWave() {
   tdb.spawnT = 0.3;
   const w = tdRun(id);
   w.best = Math.max(w.best, tdb.wave - 1);
-  tdbBanner(`Onada ${tdb.wave}${tdb.idle ? ` / ${TD_IDLE.waves}` : ""}`);
+  tdbBanner(`Onada ${tdb.wave}${tdb.idle ? ` / ${tdbWaveCount()}` : ""}`);
 }
 function tdbWaveDone() {
   tdb.waveRunning = false;
@@ -592,6 +593,7 @@ function tdbWaveDone() {
     const mana = tdbWaveMana(n);
     tdb.mana += mana;
     tdbBank();
+    if ((tdb.world.base || tdb.world).event) tdXmasWaveDone(n); // (el vestit de l'esdeveniment de Nadal)
     // els caps amb nom: la primera vegada que cauen, pergamins de cada camp de la sala
     const perg = TD_IDLE.bossScrolls[n];
     if (perg && !(w.scrolls ||= []).includes(n)) {
@@ -663,7 +665,7 @@ function tdbFinish(won, quiet = false, prize = null) {
   if (tdb.idle) { delete tdRun(id).run; td.idle = { world: 0, at: 0 }; } // món acabat: la pròxima vegada, des de zero
   tdSave();
   if (quiet) return;
-  if (tdb.idle && $("td-battle").hidden) { toast(`🏆 Has acabat les ${TD_IDLE.waves} onades de «${tdb.world.name}»!`, "good"); return; }
+  if (tdb.idle && $("td-battle").hidden) { toast(`🏆 Has acabat les ${tdbWaveCount()} onades de «${tdb.world.name}»!`, "good"); return; }
   $("tdb-end-title").textContent = won ? "🏆 Món superat!" : "💥 El cristall s'ha trencat";
   $("tdb-end-body").innerHTML = `${prize ? `<div class="tdb-end-prize"><span class="tdb-end-prize-icon">${prize.icon}</span><span>${prize.name}</span></div>` : ""}<p>Has arribat a l'onada <strong>${tdb.wave} / ${tdbWaveCount()}</strong> i has eliminat <strong>${tdb.kills}</strong> distraccions.</p>
     <p class="tdb-end-saber">✨ +${fmtNum(saber)} de saber</p>
@@ -748,7 +750,7 @@ function tdbRender() {
 const tdbTxt = (id, v) => { const n = $(id); if (n && n.textContent !== String(v)) n.textContent = v; };
 function tdbHud() {
   if ($("tdb-statsbox") && !$("tdb-statsbox").hidden && tdb.time - (tdb.statsAt || 0) >= 1) { tdb.statsAt = tdb.time; tdbStats(false); }
-  tdbTxt("tdb-world", `${tdWorldNum(tdb.world)}. ${tdb.world.name}`);
+  tdbTxt("tdb-world", `${(tdb.world.base || tdb.world).event ? "🎄" : `${tdWorldNum(tdb.world)}.`} ${tdb.world.name}`);
   tdbTxt("tdb-wave", `${Math.max(1, tdb.wave)} / ${tdbWaveCount()}`);
   const bank = $("tdb-bank"), lost = $("tdb-lost");
   if (bank) { bank.hidden = !(tdb.bank > 0); if (tdb.bank > 0) bank.textContent = `⏳ ×${TD_IDLE.offlineBoost} ${Math.ceil(tdb.bank / 60)} min`; }
@@ -992,7 +994,7 @@ function initTdBattle() {
   });
   // eixir: el combat dels mons de 100 onades continua sol (es veu pel portal de la sala)
   $("tdb-exit").addEventListener("click", () => tdCloseBattle());
-  $("tdb-end-lobby").addEventListener("click", () => { if (tdb?.idle) { tdStopBattle(); tdOpenLobby(tdRoom); } else tdCloseBattle(); });
+  $("tdb-end-lobby").addEventListener("click", () => { if (tdb?.idle) { const ev = (tdb.world.base || tdb.world).event; tdStopBattle(); if (ev) tdOpenXmas(); else tdOpenLobby(tdRoom); } else tdCloseBattle(); });
   $("tdb-end-retry").addEventListener("click", () => { const w = (tdb.world.base || tdb.world).id; if (tdb.idle) tdStopBattle(); else tdCloseBattle(false); tdOpenBattle(w); });
   // amb el joc amagat (una altra pestanya o finestra) el combat continua: el navegador para els fotogrames, així que
   // un rellotge el fa avançar a trossos (el temps real que ha passat). Si el navegador el congela del tot (mòbil

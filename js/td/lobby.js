@@ -659,13 +659,13 @@ const TD_RAR_ORDER = ["comu", "rar", "epic", "llegendari", "mitic", "mh", "unica
 // ixen d'una altra —els scrolls menuts, les pestanyes— van amb la que les trau)
 const tdBeastHome = (() => { let map = null; return id => {
   if (!map) { map = {};
-    const put = (t, w) => { if (!t || map[t]) return; map[t] = { planet: tdPlanetOfWorld(w.id), mode: w.mode };
+    const put = (t, w) => { if (!t || map[t]) return; map[t] = { planet: w.event || tdPlanetOfWorld(w.id), mode: w.mode };
       const d = TD_ENEMIES[t]; for (const c of [d?.splitInto, d?.spawn?.type, d?.drops].filter(Boolean)) put(c, w); }; // (drops: la ferralla, amb el Robot de ferralla)
     for (const w of [...TD_WORLDS].sort((a, b) => a.id - b.id)) for (const wave of w.waves || []) for (const [t] of wave) put(t, w);
   }
   return map[id] || { planet: "terra", mode: "informatic" }; }; })();
 const tdBeastTabs = () => [["terra", "🌍 La Terra"], ...Object.keys(TD_A2_PLANETS).filter(pl => TD_MODE_PLANET[tdRoom] === pl || (typeof tdA2Arrived === "function" && tdA2Arrived(pl)))
-  .map(pl => [pl, `${tdPlanetIcon(pl)} ${tdPlanetName(pl)}`])];
+  .map(pl => [pl, `${tdPlanetIcon(pl)} ${tdPlanetName(pl)}`]), ...(td.seen.some(id => TD_ENEMIES[id]?.xmas) ? [["nadal", "🎄 Nadal"]] : [])]; // (els joguets de Nadal, quan n'has vist algun)
 function tdBookList(kind, tab) {
   if (kind === "bestiary") { // les de la Terra, les mateixes a les dues sales (al bosc, amb una altra pell); les de l'Abisme, les de la teua sala
     // (a la Metròpoli, les distraccions són les mateixes a les dues sales)
@@ -810,6 +810,9 @@ function tdBeastIndexPages(list, planet = "terra") {
       <span class="tdbook-idx-name">${o ? e.name : "???"}</span>${e.boss ? `<span class="tdbook-idx-rar">Cap</span>` : ""}
       <span class="tdbook-idx-dots"></span><span class="tdbook-idx-pg">${i + 2}</span></button></li>`;
   };
+  if (planet === "nadal") return [`<div class="tdbook-intro"><div class="tdbook-intro-icon">🎄</div><h3 class="tdbook-name">Bestiari · Nadal</h3>
+      <p class="tdbook-text">Els joguets que ningú recordava. L'Oblit els ha donat corda, però encara saben jugar.</p>
+      <p class="tdbook-intro-count">N'has vist <strong>${seen}</strong> de <strong>${list.length}</strong></p></div>`, `<h3 class="tdbook-name">Índex</h3><ol class="tdbook-index">${list.map(row).join("")}</ol>`];
   return [`<div class="tdbook-intro"><div class="tdbook-intro-icon">${planet === "abisme" ? "🌊" : "🔔"}</div><h3 class="tdbook-name">Bestiari${planet === "abisme" ? " · L'Abisme" : " · La Terra"}</h3>
       <p class="tdbook-text">${planet === "abisme" ? (tdBase(tdRoom) === "forestal" ? "La Marea Negra: el petroli i el plàstic que ofeguen el bosc de kelp. Són la cara de l'Oblit que embruta el que toca." : "El Silenci: el que es menja el senyal dels cables submarins. Són la cara de l'Oblit que talla el que es diu.") : tdBase(tdRoom) === "forestal" ? "Les distraccions de sempre (notificacions, son, procrastinació…), però al bosc es disfressen de bestioles i plantes. Cada una té el seu truc." : "Les distraccions que intenten arribar al cristall mentre estudies: notificacions, son, procrastinació… Cada una té el seu truc."}</p>
       <p class="tdbook-text muted">Una pàgina s'escriu sola la primera vegada que una t'ataca. Els caps apareixen a les onades 5 i 10 i deixen artefactes.</p>
@@ -968,7 +971,7 @@ function tdWorldsHtml() {
           <span class="td-portal-name">${d.name}${lent ? " 🤝" : ""}</span><span class="muted">Nv. ${s.level} ${"★".repeat(s.stars)} · 🔮 ${d.cost}</span></div>`; }).join("")}
       <button class="secondary small" data-go="grimori">📖 Canviar l'equip</button></aside>
     <div class="td-portal-main"><p class="td-hint">${TD_IDLE.waves} onades per món, i no es perd mai el que has fet: si una onada va mal, es torna a fer. El combat continua sol encara que te'n vages. A la 50, ×4, mapa més gran i el món següent.</p>
-    <div class="td-worlds">${TD_WORLDS.filter(w => w.mode === tdRoom).map(w => {
+    <div class="td-worlds">${TD_WORLDS.filter(w => w.mode === tdRoom && !w.event).map(w => {
       const p = td.worlds[w.id] || { best: 0, clears: 0 }, shut = tdWorldShut(w), prev = shut && TD_WORLDS.find(o => o.id === w.needs);
       const run = p.run, live = tdb?.idle && (tdb.world.base || tdb.world).id === w.id, now = live ? Math.max(1, tdb.wave) : run?.snap?.wave;
       const pct = Math.round(100 * Math.min(p.best, TD_IDLE.waves) / TD_IDLE.waves);
@@ -1080,10 +1083,10 @@ function tdStudentHtml() {
   const own = Object.keys(td.artifacts).filter(id => tdArtSlot(id) === slot.id);
   const cur = worn(slot.id);
   return `<div class="td-inv">
-    <div class="td-inv-stage"><div class="td-inv-student">${tdStudentSvg(td.equipped)}</div>
+    <div class="td-inv-left"><div class="td-inv-stage"><div class="td-inv-student">${tdStudentSvg(td.equipped)}</div>
       ${slots.map((x, i) => { const id = worn(x.id);
         return `<button class="td-inv-slot td-inv-slot-${i}${x.id === slot.id ? " selected" : ""}${id ? "" : " empty"}" data-eslot="${x.id}">
-          <span class="td-inv-slot-item">${id ? TD_ARTIFACTS[id].icon : x.icon}</span><span class="td-inv-slot-name">${x.name}</span></button>`; }).join("")}</div>
+          <span class="td-inv-slot-item">${id ? TD_ARTIFACTS[id].icon : x.icon}</span><span class="td-inv-slot-name">${x.name}</span></button>`; }).join("")}</div>${typeof tdSuitsHtml === "function" ? tdSuitsHtml() : ""}</div>
     <div class="td-inv-side"><h3>${slot.icon} ${slot.name}</h3>
       ${own.length ? `<div class="td-inv-items">${own.map(id => { const a = TD_ARTIFACTS[id], on = td.equipped.includes(id);
         return `<button class="td-inv-item${on ? " equipped" : ""}" data-equip="${id}" aria-pressed="${on}" title="${on ? "Llevar" : "Posar"}">
@@ -1191,6 +1194,7 @@ function initTdLobby() {
     else if (ds.play) { tdClosePanel(); tdOpenBattle(Number(ds.play)); }
     else if (ds.up) { if (tdBuyUpgrade(ds.up)) { tdRenderPanel(); tdRenderLobby(); document.querySelector(".td-card .td-crys")?.classList.add("flash"); } }
     else if (ds.equip) tdToggleEquip(ds.equip);
+    else if (ds.wear) { tdSuitWear(ds.wear, td.suits.on[tdBase(tdRoom)] !== ds.wear); tdRenderPanel(); tdRenderLobby(); } // (posar o llevar un vestit)
     else if (ds.wlvl != null && !cloudProd()) { tdA2TestLvl = Number(ds.wlvl); tdRenderPanel(); } // (proves: l'estat de la Matrícula ferida)
     else if (ds.imbue) { tdClosePanel(); tdA2Imbue(tdRoom); }
     else if (ds.wcarry && !cloudProd()) { ((td.a2.taken[TD_A2_PLANETS[TD_MODE_PLANET[tdRoom]].prev] ||= {})[tdBase(tdRoom)] = ds.wcarry); tdSave(); tdRenderPanel(); tdRenderLobby(); }

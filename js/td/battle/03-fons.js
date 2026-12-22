@@ -1,6 +1,7 @@
 // ===== ESTUDI: COMBAT · els fons de cada món (es dibuixen en obrir el combat) (un tros de js/td/battle/: l'ordre dels <script> importa) =====
 function tdbBackground(world) { return tdbBackgroundOf(world); }
 function tdbBackgroundOf(world) {
+  if ((world.base || world).xmasMap) return tdbXmasBackground(world); // esdeveniment de Nadal (nadal-mon.js)
   if ((world.base || world).metro) return (tdBase(world.mode) === "forestal" ? tdbScrapParkBackground(world) : tdbNeonCityBackground(world)) + tdbBeltsArt(world); // acte 2: la Metròpoli
   if ((world.base || world).abyss) return (tdBase(world.mode) === "forestal" ? tdbReefBackground(world) : tdbCableBackground(world)) + tdbCurrentsArt(world); // acte 2: l'Abisme
   if (tdBase(world.mode) === "forestal") return tdbForestBackground(world);

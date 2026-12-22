@@ -132,6 +132,7 @@ const tdGiantTypes = world => tdWorldTypes(world).filter(t => !TD_ENEMIES[t].noG
 // Onada n d'un món: la plantilla de les 10 onades del món (sense els caps), cada vegada amb més distraccions; cada 10, una
 // gegant; a la 30, 50, 70 i 100, els caps amb nom
 function tdWaveSpec(world, n) {
+  if ((world.base || world).event) return (world.base || world).waves[n - 1].map(([t, c, g]) => [t, c, g, ""]); // (els mons d'esdeveniment porten les onades escrites una a una)
   const I = TD_IDLE, src = world.base || world, T = src.waves[(n - 1) % src.waves.length].filter(([t]) => !TD_ENEMIES[t].boss);
   const grow = (1 + I.countGrow * (n - 1)) * (TD_DIFFICULTY.count || 1);
   const spec = (T.length ? T : src.waves[0]).map(([t, c, g]) => [t, Math.max(1, Math.round(c * grow)), +(g / Math.sqrt(grow)).toFixed(2), ""]);
@@ -142,7 +143,8 @@ function tdWaveSpec(world, n) {
 }
 // Vida de les distraccions a l'onada n: puja de pressa al principi i encara més al final (els caps, la meitat)
 const tdIdleHp = (n, boss) => 1 + (boss ? 0.5 : 1) * (TD_IDLE.waveHp * (n - 1) + TD_IDLE.waveHp2 * (n - 1) ** 2);
-const tdbWaveCount = () => tdb.idle ? TD_IDLE.waves : tdb.world.waves.length;
+const tdbWaveCount = () => tdb.idle && !(tdb.world.base || tdb.world).event ? TD_IDLE.waves : tdb.world.waves.length;
+const tdEventOver = w => !!w?.event && !(typeof tdXmasOn === "function" && tdXmasOn()); // (fora de dates, no s'hi pot jugar)
 const tdbMaxLives = () => Math.round((TD_BATTLE.lives + 3 * td.upgrades.vida) * (1 + tdArtBonus("crystal"))); // (la Closca de tortuga: +15 %)
 const tdbWaveMana = n => Math.round((TD_IDLE.waveMana[0] + TD_IDLE.waveMana[1] * n) * (1 + 0.08 * td.upgrades.mana + tdArtBonus("waveMana")));
 // El saber guanyat passa a la partida (a cada onada, en perdre-la i en eixir)
@@ -234,7 +236,7 @@ function tdbOffline(at) {
 function tdResumeActive() {
   if (tdb || tdbViewing() || !td.idle?.world) return;
   const w = TD_WORLDS.find(o => o.id === td.idle.world);
-  if (!w || w.soon || !tdRun(w.id).run?.snap) return;
+  if (!w || w.soon || tdEventOver(w) || !tdRun(w.id).run?.snap) return;
   const at = td.idle.at;
   tdOpenBattle(w.id, true);
   tdbOffline(at);
@@ -243,7 +245,7 @@ function tdResumeActive() {
 function tdOpenBattle(worldId = 1, background = false) {
   tdMhApply(); // (la forma de la Matrícula de la Terra, si és l'Abisme)
   const world = TD_WORLDS.find(w => w.id === worldId && !w.soon);
-  if (!world || tdWorldShut(world)) return;
+  if (!world || tdWorldShut(world) || tdEventOver(world)) return;
   if (tdb && (tdb.world.base || tdb.world).id === worldId && tdb.idle) { tdbPruneTeam(); if (!background) tdbShow(); return; } // ja està en marxa: només es mira
   if (!tdDeck(world.mode).length) { toast("Tria almenys una criatura per a l'equip (al grimori)", "bad"); return; }
   if (tdb) tdStopBattle(); // un món en marxa cada vegada
@@ -286,7 +288,7 @@ function tdCloseBattle(toLobby = true) {
   if (tdb && !tdb.idle) { if (!tdb.over || (tdb.shattering && !tdb.ended)) { tdb.ended = true; tdbFinish(false, true); } tdb = null; }
   else if (tdb) { tdbBank(); tdbCloseBottom(); tdSave(); }
   $("td-battle").hidden = true;
-  if (toLobby) tdOpenLobby(tdRoom);
+  if (toLobby) { if ((tdb?.world.base || tdb?.world)?.event) tdOpenXmas(); else tdOpenLobby(tdRoom); } // (de l'esdeveniment, a la sala de Nadal)
 }
 
 
@@ -315,6 +317,8 @@ function tdbBuildView() {
   const bg = el("g", { id: "tdb-bg", transform: tdb.portrait ? "translate(900 0) rotate(90)" : "" }, tdbBgSvg());
   const play = el("g", { id: "tdb-play" }, root); // tot menys el fons (el portal de la sala només mostra açò)
   bg.innerHTML = tdbBackground(tdb.world);
+  { let s = $("tdb-snowfall"); const on = !!(tdb.world.base || tdb.world).xmasMap; // (Nadal: la neu que cau, entre el fons i el combat)
+    if (on && !s) { s = document.createElement("div"); s.id = "tdb-snowfall"; s.innerHTML = "<i></i>"; $("tdb-svg").before(s); } else if (!on) s?.remove(); }
   el("g", { id: "tdb-snow" }, play);
   // cristall
   const [cx, cy] = tdbS(...tdb.world.crystal);

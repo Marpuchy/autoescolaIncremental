@@ -464,3 +464,17 @@ Es guarden a `td.notes = { id: ms }`; els ids no es canvien mai. No donen res pe
 - El quadern: botó 📔 de la barra de les sales i de la nau, i el llibre de la consola de la sala de control.
 - En mode visita no es cullen. El quadern suma les de l'altra persona (`tdShareOther.data.notes`, només lectura).
 - Per a afegir-ne: una línia a `TD_EGGS` (`at`, x, y, r, `title`, `hint`, `text`, `art(trobada)`). Cares amb ulls, només animals i robots.
+
+## Esdeveniment de Nadal: «La nit dels joguets oblidats» i els vestits (22/12)
+**El món (`js/td/nadal-mon.js`).** 24 onades escrites una a una (`TD_XMAS_WORLD.waves`), un món per sala (ids 981-986, `event: "nadal"`,
+no surten a la llista de mons). No fer servir ids 9xx acabats en 01-06: la foscor i altres efectes miren `id % 100`.
+- S'hi entra per la capsa de joguets de la sala de Nadal, del 20/12 al 6/1 (`tdEventOver` ho tanca fora de dates).
+- És idle, com els altres: es guarda per onades, no es perd res i continua en segon pla.
+- Enemics (`xmas: true`): Soldadet, Baldufa, Trenet (+Vagonet), Osset, Caixa de sorpresa (+Molla), i els caps Cavallet (onades 12 i 20) i
+  Trencanous (24). Pestanya «🎄 Nadal» al bestiari. Els de perfil porten `<g class="xf">` i es giren (`tdXmasFace`).
+- Balanç amb bot (6 criatures): a Nv. 5 (èpiques i llegendàries) s'arriba entre la 13 i la 24; a Nv. 12 s'acaba a totes les sales.
+
+**Vestits (`js/td/art/16-vestits.js`).** `td.suits = { got: [ids], on: { informatic, forestal } }`. Només estètics: tapen la pell i el que es
+porta al cap (l'efecte es queda) i canvien el barret; la mà i les branquies es veuen. Onada 12 i 24: ajolot, `noel` i `trencanous`;
+granoteta, `reimag` i `neus`. Es posen a la fitxa de l'estudiant. No es perden en reiniciar ni en acabar Nadal.
+- Per a afegir-ne un: `TD_SUITS` + `TD_SUIT_ART` (ajolot: hat, back, front; granoteta: hat, back, body, over, i skin / look / emblem).

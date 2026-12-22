@@ -48,7 +48,7 @@ const tdDev = {
     const equip = arts => Object.keys(arts).filter((id, i, a) => a.findIndex(o => tdArtSlot(o) === tdArtSlot(id)) === i);
     td.equipped = equip(td.artifacts);
     for (const b of Object.values(td.artBank)) b.equipped = equip(b.artifacts);
-    for (const w of TD_WORLDS) if (!w.soon && w.waves) td.worlds[w.id] = { best: w.waves.length, clears: Math.max(1, td.worlds[w.id]?.clears || 0) };
+    for (const w of TD_WORLDS) if (!w.soon && w.waves && !w.event) td.worlds[w.id] = { best: w.waves.length, clears: Math.max(1, td.worlds[w.id]?.clears || 0) };
     td.seen = Object.keys(TD_ENEMIES);
     for (const s of Object.keys(TD_SUBJECTS)) { td.boost[s] = true; td.pergamins[s] += 100; }
     td.saber += 1e6;
