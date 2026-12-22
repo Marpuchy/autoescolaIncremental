@@ -1290,3 +1290,11 @@ de línia: contorn, peça i detall). Ajudes: `TD_FI` (`N` traç de neó, `B` pe�
   `13-metropoli-precisa.js` (`rac`: ell sencer, botant; `boti`: la peça que furta); habilitat `robatori` a `10-parc.js`
   (`.tdb-lladre`); mentre és fora, la tapa cau damunt del contenidor (`.away`) i en tornar ix de colp (`.torna`).
   La Colònia de gats de carrer es fa ara amb el Mapatxe i el Cérvol.
+
+## (22/12) Qui hi vivia abans: les notes perdudes
+Cada lloc tenia algú que hi va resistir l'Oblit. La seua firma ix esborrada fins que es troben totes les notes del lloc.
+- **Terra:** Elna (bibliotecària) i Bernat (guarda). Ara són dos dels savis de la Terra.
+- **Abisme:** Nora (telegrafista de l'Estació) i Marina (bussejadora de la Cúpula). Un any porta amb porta sense parlar-se, per culpa del Silenci.
+- **Metròpoli:** R-07, «Set» (robot vigilant del gratacel) i Roser (jardinera del parc). S'ajudaven a recordar.
+- **La nau** parla d'ella mateixa. L'última pàgina només insinua l'Invasió creuada: «l'Oblit comença separant dos que es parlaven».
+- Un planeta nou: dues persones (una per sala), un vestíbul amb les dues veus, i 8 notes. La pintada del parc diu «M + A».

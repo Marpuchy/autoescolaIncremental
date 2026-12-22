@@ -96,6 +96,9 @@ también están ya en este estilo. Cara solo en animales y robots.
 **Animaciones de la 5ª forma de neón:** cada una con su reposo, su ataque y su habilidad (`td/15-neo.css`, `js/td/battle/15-neo.js`;
 explicado en `docs/acte2.md`). Falta que Marc las valore; las formas 3ª y 4ª siguen con las de antes.
 
+**Notas perdidas y zonas de toque (22/12):** 26 easter eggs con lore y cuaderno compartido (`js/td/notes.js`), y toque según el
+dibujo en habitación, salas y nave (`js/zones.js`). Ver `docs/estudi.md`, última sección. Falta que Marc valore los textos.
+
 **Rendimiento (22/12):** ver `docs/estudi.md`, última sección, antes de tocar el dibujo del combate (reglas para no volver al lag).
 
 **Pendiente:**

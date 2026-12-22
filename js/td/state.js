@@ -25,6 +25,7 @@ function tdNewState() {
     idle: { world: 0, at: 0 },                        // el món de 100 onades que està en marxa i quan es va guardar (per al temps fora)
     seen: [],                                         // enemics vistos (bestiari)
     seenDef: {},                                      // criatures ja mirades al grimori (per a il·luminar les noves)
+    notes: {},                                        // (22/12) notes perdudes trobades: id → quan (js/td/notes.js)
     log: [],                                          // què s'ha estudiat (els 40 últims)
     daily: { date: "", alg: 0, prg: 0 },
     missions: { date: "", list: [] },                 // missions diàries (pergamins extra si es fan abans de mitjanit)
@@ -180,6 +181,7 @@ function tdLoad(fromRaw = null) { // fromRaw: una partida que no és la d'este d
     td.loan = tdCleanLoan(td.loan);
     td.loan2 = tdCleanLoan(td.loan2);
     td.a2 = tdCleanA2(td.a2);
+    td.notes = typeof tdCleanNotes === "function" ? tdCleanNotes(td.notes) : td.notes; // (les demos no carreguen notes.js)
     // les criatures que ja has mirat al grimori (per a il·luminar les noves); la primera vegada, totes les que ja tenies
     // (camp a banda: td.seen és el bestiari d'enemics, una llista)
     const sd = data.seenDef && typeof data.seenDef === "object" && !Array.isArray(data.seenDef) ? data.seenDef

@@ -76,10 +76,11 @@ function renderRoom() {
     if (!l.spot) return l.svg;
     const [x, y, w, h] = l.hit;
     spots.push(`<rect class="hub-hit" data-room="${l.spot}" tabindex="0" role="button" aria-label="${l.title}"
-      x="${x}" y="${y}" width="${w}" height="${h}" fill="transparent"><title>${l.title}</title></rect>`);
-    return `<g class="hub-art" id="room-art-${l.spot}">${l.svg}</g>`;
+      x="${x}" y="${y}" width="${w}" height="${h}" fill="transparent"></rect>`);
+    return `<g class="hub-art" id="room-art-${l.spot}" data-spot="${l.spot}">${l.svg}</g>`;
   }).join("");
   $("room-scene").innerHTML = `<svg viewBox="${roomViewBox()}" preserveAspectRatio="xMidYMid meet" aria-label="La meua habitació"><defs>${ROOM_ART.defs}</defs>${layers}${spots.join("")}</svg>`;
+  hubFit($("room-scene"), "hab");
 }
 
 // En el mòbil vertical el dibuix quedava al ~35 % de la pantalla: s'acosta al centre de l'habitació (les parets i el
@@ -92,15 +93,6 @@ function initRoom() {
     const spot = ev.target.closest("[data-room]");
     if (spot) goRoomSpot(spot.dataset.room);
   };
-  $("room-scene").addEventListener("click", activate);
+  hubBind($("room-scene"), goRoomSpot); // (js/zones.js)
   $("room-actions").addEventListener("click", activate);
-  $("room-scene").addEventListener("keydown", ev => {
-    if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); activate(ev); }
-  });
-  const highlight = (ev, on) => {
-    const spot = ev.target.closest?.(".hub-hit");
-    if (spot) $(`room-art-${spot.dataset.room}`)?.classList.toggle("hot", on);
-  };
-  for (const [type, on] of [["pointerover", true], ["pointerout", false], ["focusin", true], ["focusout", false]])
-    $("room-scene").addEventListener(type, ev => highlight(ev, on));
 }

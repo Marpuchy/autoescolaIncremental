@@ -15,7 +15,7 @@ function tdXmasRoom() {
   document.querySelectorAll('[data-room="xmas"]').forEach(b => { b.hidden = !on; });
   if (!on) return;
   const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
-  g.setAttribute("class", "room-xmas hub-art"); g.id = "room-art-xmas";
+  g.setAttribute("class", "room-xmas hub-art"); g.id = "room-art-xmas"; g.dataset.spot = "xmas";
   // en perspectiva: la vora de davant més ampla. Taulons, la frontissa, l'anella i un llaç; per les escletxes ix llum
   g.innerHTML = `<path d="M968 708 L1070 708 L1088 770 L952 770 Z" fill="#000" opacity="0.18" transform="translate(3 3)"/>
     <path class="rx-glow" d="M968 708 L1070 708 L1088 770 L952 770 Z" fill="#ffd86a" opacity="0.35"/>

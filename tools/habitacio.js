@@ -166,6 +166,7 @@ let plate;
   const tv = { x0: W - 0.3, x1: W - 0.26, y0: 0.92, y1: 1.4, z0: 1.3, z1: 2.1 };
   s += box(tv, { side: "#141414", top: "#2a2a2a", front: "#101010" });
   s += quad(face(tv, "left"), 0.04, 0.06, 0.96, 0.9, `fill="#1a1e24"`);
+  add(s); s = ""; // (la calaixera i la tele no són la vitrina: no es toquen)
   // una vitrina de vidre: l'interior (lleixes i el que hi ha) en 3D, i al damunt els vidres i el marc
   const v = { x0: W - 0.38, x1: W, y0: 0, y1: 1.75, z0: 0.3, z1: 1.05 };
   s += box({ ...v, y0: 0, y1: 0.06 }, { side: "#2a2622", front: "#2a2622", top: "#3a3530" });

@@ -20,7 +20,7 @@ function tdShipIcon() {
 
 // ---- l'interior: cada sala és una escena en perspectiva (tools/nau.js → js/data/ship-art.js); les portes porten d'una a l'altra
 let tdShipRoom = "control";
-const TD_SHIP_BTN = { "sala:abi": "🟣 Estació del Silenci", "sala:abf": "🟢 Cúpula de kelp", "sala:mti": "🏢 El gratacel", "sala:mtf": "🌳 El parc", pc: "💻 Informàtica", bag: "🎒 Forestal", grimori: "📖 Grimori", cat: "🐈 La gata", exit: "🪐 Mapa", lock: "🔒 Tancada", plant: null, case: null, memo: null };
+const TD_SHIP_BTN = { "sala:abi": "🟣 Estació del Silenci", "sala:abf": "🟢 Cúpula de kelp", "sala:mti": "🏢 El gratacel", "sala:mtf": "🌳 El parc", pc: "💻 Informàtica", bag: "🎒 Forestal", grimori: "📖 Grimori", notes: "📔 Notes", cat: "🐈 La gata", exit: "🪐 Mapa", lock: "🔒 Tancada", plant: null, case: null, memo: null };
 function tdOpenShip(roomId = "control") {
   $("space").hidden = true; cancelAnimationFrame(tdSpaceRaf); document.body.classList.remove("space-open");
   $("ship").hidden = false; tdOnEarth = false;
@@ -44,19 +44,22 @@ function tdShipGo(roomId) {
   const item = k => { const pl = TD_PLANETS[k].id; if (!tdHeartHave(pl)) return ""; const [x, y, w] = R.slots[k];
     return `<g class="sh-exhibit"><svg x="${x}" y="${y}" width="${w}" height="${w}" viewBox="-60 -60 120 120">${tdHeartSvg(pl)}</svg></g>`; };
   const shown = l => !l.memo || tdHeartHave(l.memo); // els records de cada planeta (Informàtica i Botànica), quan en tens el Cor
-  const layers = R.layers.map((l, i) => {
+  // (el quadern de notes, damunt de la consola de la sala de control; js/td/notes.js)
+  const L = roomId === "control" ? R.layers.flatMap(l => l.also === "exit" ? [l, TD_NOTES_PROP] : [l]) : R.layers;
+  const layers = L.map((l, i) => {
     const after = R.slotAfter?.[i] != null ? item(R.slotAfter[i]) : "";
     if (!shown(l)) return after;
-    if (!l.spot) return l.svg + after;
+    if (!l.spot) return l.also ? `<g data-spot="${l.also}" data-also>${l.svg}</g>${after}` : l.svg + after; // (also: també és eixe punt)
     const [x, y, w, h] = l.hit;
-    hits.push(`<rect class="hub-hit${l.spot === "lock" ? " locked" : ""}" data-shipspot="${l.spot}" data-art="${i}" tabindex="0" role="button" aria-label="${l.title}" x="${x}" y="${y}" width="${w}" height="${h}" fill="transparent"><title>${l.title}</title></rect>`);
-    return `<g class="hub-art" id="ship-art-${i}">${l.svg}${after}</g>`;
+    hits.push(`<rect class="hub-hit${l.spot === "lock" ? " locked" : ""}" data-shipspot="${l.spot}" data-art="${i}" tabindex="0" role="button" aria-label="${l.title}" x="${x}" y="${y}" width="${w}" height="${h}" fill="transparent"></rect>`);
+    return `<g class="hub-art" id="ship-art-${i}" data-spot="${l.spot}">${l.svg}${after}</g>`;
   }).join("");
-  $("ship-scene").innerHTML = `<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet" aria-label="${R.name}"><defs>${SHIP_ART.defs}${R.defs || ""}</defs>${layers}${hits.join("")}</svg>`;
+  $("ship-scene").innerHTML = `<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet" aria-label="${R.name}"><defs>${SHIP_ART.defs}${R.defs || ""}</defs>${layers}${hits.join("")}${tdEggsSvg(roomId)}</svg>`;
+  hubFit($("ship-scene"), "nau-" + roomId); tdNotesBadge();
   $("ship-info").hidden = true;
   $("ship-scene").classList.remove("sh-in"); void $("ship-scene").offsetWidth; $("ship-scene").classList.add("sh-in"); // entrar per la porta
   // al mòbil: els mateixos punts, en botons
-  $("ship-actions").innerHTML = R.layers.filter(l => l.spot && shown(l) && TD_SHIP_BTN[l.spot.split(":")[0]] !== null).map(l => `<button data-shipspot="${l.spot}">${l.spot.startsWith("go:") ? (TD_A2_PLANETS[roomId] ? `⬆️<span>La nau</span>` : `🚪<span>${SHIP_ART.rooms[l.spot.slice(3)].name}</span>`) : TD_SHIP_BTN[l.spot].replace(" ", "<span>") + "</span>"}</button>`).join("");
+  $("ship-actions").innerHTML = L.filter(l => l.spot && shown(l) && TD_SHIP_BTN[l.spot.split(":")[0]] !== null).map(l => `<button data-shipspot="${l.spot}">${l.spot.startsWith("go:") ? (TD_A2_PLANETS[roomId] ? `⬆️<span>La nau</span>` : `🚪<span>${SHIP_ART.rooms[l.spot.slice(3)].name}</span>`) : TD_SHIP_BTN[l.spot].replace(" ", "<span>") + "</span>"}</button>`).join("");
 }
 function tdCloseShip(toMap = true) {
   $("ship").hidden = true;
@@ -73,8 +76,9 @@ function tdShipSpot(id) {
   else if (id.startsWith("sala:")) { tdFromShip = true; tdCloseShip(false); tdOpenLobby(id.slice(5)); } // les portes del vestíbul de l'Abisme
   else if (id.startsWith("plant:")) tdShipInfo(SHIP_PLANTS[id.slice(6)]);
   else if (id.startsWith("memo:")) tdShipInfo(SHIP_MEMOS[id.slice(5)]);
-  else if (id.startsWith("case:")) { const p = TD_PLANETS.find(x => x.id === id.slice(5));
+  else if (id.startsWith("case:")) { const c = id.slice(5), p = TD_PLANETS.find(x => x.id === c) || TD_PLANETS[/^p\d$/.test(c) ? c[1] - 1 : -1] || { name: "???" }; // (p3…: el número del planeta)
     tdShipInfo(tdHeartHave(p.id) ? TD_HEARTS[p.id] : { name: "Vitrina buida", sci: p.hidden ? "???" : p.name, text: ["Quan salves este planeta, ací guardaràs el seu Cor."] }); }
+  else if (id === "notes") tdNotesOpen();
   else if (id === "exit") tdCloseShip();
   else if (id === "earth") tdGoEarth();
   else if (id === "cat") { const c = document.querySelector("#ship-scene .sh-cat"); tdbRestart(c, "purr"); toast("🐈 Mrrrr… (la gata també ha vingut)", ""); }
@@ -192,9 +196,8 @@ function initTdShip() {
   $("ship-info").addEventListener("click", ev => { const t = ev.target.closest("[data-shtab]"), g = ev.target.closest("[data-shgoto]");
     if (t) tdShipBook(t.dataset.shtab, 0); else if (g && !g.disabled) tdShipBook(tdShipBk.tab, +g.dataset.shgoto); });
   $("ship-info").addEventListener("click", ev => { if (ev.target === ev.currentTarget || ev.target.closest('[data-shipinfo="close"]')) $("ship-info").hidden = true; });
-  const act = ev => { const s = ev.target.closest("[data-shipspot]"); if (s) tdShipSpot(s.dataset.shipspot); };
+  const act = ev => { const s = ev.target.closest("button[data-shipspot]"); if (s) tdShipSpot(s.dataset.shipspot); };
+  hubBind($("ship-scene"), tdShipSpot); // (js/zones.js)
   $("ship").addEventListener("click", act);
-  $("ship").addEventListener("keydown", ev => { if (ev.key === "Enter" || ev.key === " ") { if (ev.target.closest("[data-shipspot]")) { ev.preventDefault(); act(ev); } } else if (ev.key === "Escape") tdCloseShip(); });
-  const hot = (ev, on) => { const h = ev.target.closest?.(".hub-hit"); if (h) $(`ship-art-${h.dataset.art}`)?.classList.toggle("hot", on); };
-  for (const [type, on] of [["pointerover", true], ["pointerout", false], ["focusin", true], ["focusout", false]]) $("ship-scene").addEventListener(type, ev => hot(ev, on));
+  $("ship").addEventListener("keydown", ev => { if (ev.key === "Escape") tdCloseShip(); });
 }

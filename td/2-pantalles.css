@@ -177,4 +177,4 @@
 .td-rooms-pop button { text-align: left; padding: 8px 10px; border-radius: 8px; background: #1e2436; color: #e8ecff; border: 1px solid #39405a; font: 600 14px system-ui; cursor: pointer; }
 .td-rooms-pop button:hover { border-color: #9d8bff; }
 .td-rooms-pop button.on { border-color: #9d8bff; background: #2a2450; cursor: default; }
-@media (max-width: 600px) { .td-top-mini span { display: none; } }
+@media (max-width: 600px) { .td-top-mini span:not(.lplate) { display: none; } }

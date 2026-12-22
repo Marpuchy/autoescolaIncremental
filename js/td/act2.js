@@ -273,4 +273,5 @@ function initTdSpace() {
     if (ev.key === "Escape") tdCloseSpace();
   });
   initTdShip();
+  if (typeof initTdNotes === "function") initTdNotes();
 }

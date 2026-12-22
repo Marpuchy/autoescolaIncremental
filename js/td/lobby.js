@@ -107,13 +107,13 @@ function tdRenderLobby() {
     if (!l.spot) return svg;
     if (l.portal) svg = tdPortalLive(l.portal) + svg; // el combat en marxa, darrere del portal
     const [x, y, w, h] = l.hit;
-    spots.push([w * h, `<rect class="hub-hit" data-td="${l.spot}" tabindex="0" role="button" aria-label="${l.title}" x="${x}" y="${y}" width="${w}" height="${h}" fill="transparent"><title>${l.title}</title></rect>`]);
+    spots.push([w * h, `<rect class="hub-hit" data-td="${l.spot}" tabindex="0" role="button" aria-label="${l.title}" x="${x}" y="${y}" width="${w}" height="${h}" fill="transparent"></rect>`]);
     // la bústia (dibuixada en perspectiva amb la sala): la bandereta s'alça si hi ha alguna cosa nova
-    if (l.spot === "mail") return `<g class="hub-art td-art td-mailbox${tdMailNews() ? " has-news td-news" : ""}" id="td-mailbox">${svg}</g>`;
-    return `<g class="hub-art td-art${tdNewsFor(l.spot) ? " td-news" : ""}" id="td-art-${l.spot}">${svg}</g>`;
+    if (l.spot === "mail") return `<g class="hub-art td-art td-mailbox${tdMailNews() ? " has-news td-news" : ""}" id="td-mailbox" data-spot="mail">${svg}</g>`;
+    return `<g class="hub-art td-art${tdNewsFor(l.spot) ? " td-news" : ""}" id="td-art-${l.spot}" data-spot="${l.spot}">${svg}</g>`;
   }).join("");
   document.querySelectorAll("#td-lobby [data-td]").forEach(b => { if (b.tagName === "BUTTON") b.classList.toggle("td-news", tdNewsFor(b.dataset.td)); }); // (la fila de botons del mòbil)
-  $("td-lobby-scene").innerHTML = `<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet" aria-label="${TD_ROOMS[tdRoom].label}"><defs>${ART.defs}</defs>${layers}${spots.sort((x, y) => y[0] - x[0]).map(x => x[1]).join("")}</svg>`; // les zones menudes, damunt
+  $("td-lobby-scene").innerHTML = `<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet" aria-label="${TD_ROOMS[tdRoom].label}"><defs>${ART.defs}</defs>${layers}${spots.sort((x, y) => y[0] - x[0]).map(x => x[1]).join("")}${tdEggsSvg(tdRoom)}</svg>`; hubFit($("td-lobby-scene"), tdRoom); tdNotesBadge(); // les zones menudes, damunt
   tdLobbyHud();
 }
 // Dins del portal es veu el combat que continua sol: una còpia del joc (#tdb-play-snap, que es refà quan es pinta el
@@ -1106,7 +1106,7 @@ function tdToggleEquip(id) {
 
 // ---- rellotge de sorra (tornar a començar sense perdre el que has guanyat estudiant)
 function tdAskRestart() {
-  if (!confirm("Tornar a començar el joc d'estudi?\n\nEs conserven les criatures (còpies i estreles), els pergamins, els artefactes, l'equip i el que has apuntat.\nEs perden el saber, els nivells de les criatures, les millores del cristall i el progrés dels mons.")) return;
+  if (!confirm("Tornar a començar el joc d'estudi?\n\nEs conserven les criatures (còpies i estreles), els pergamins, els artefactes, l'equip, el que has apuntat i les notes del quadern.\nEs perden el saber, els nivells de les criatures, les millores del cristall i el progrés dels mons.")) return;
   tdStopBattle();
   tdRestart();
   tdRenderLobby();
@@ -1117,11 +1117,8 @@ function initTdLobby() {
   tdLoad();
   const scene = $("td-lobby-scene");
   const activate = ev => { const s = ev.target.closest("[data-td]"); if (s) tdSpot(s.dataset.td); };
-  scene.addEventListener("click", activate);
+  hubBind(scene, tdSpot); // (js/zones.js)
   $("td-lobby-actions").addEventListener("click", activate);
-  scene.addEventListener("keydown", ev => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); activate(ev); } });
-  const highlight = (ev, on) => { const s = ev.target.closest?.(".hub-hit"); if (s) $(`td-art-${s.dataset.td}`)?.classList.toggle("hot", on); };
-  for (const [type, on] of [["pointerover", true], ["pointerout", false], ["focusin", true], ["focusout", false]]) scene.addEventListener(type, ev => highlight(ev, on));
   $("btn-td-home").addEventListener("click", () => { const r = tdRoom; tdCloseLobby(); tdLeaveRoom(r); });
   // (20/12) 🧭: a qualsevol altra sala (de la Terra o dels planetes on ja s'ha arribat; en proves, a totes); L: a l'autoescola
   $("btn-td-rooms").addEventListener("click", e => { e.stopPropagation(); const p = $("td-rooms-pop"); p.hidden = !p.hidden; if (!p.hidden) p.innerHTML = tdRoomsPopHtml(); });

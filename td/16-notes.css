@@ -1,0 +1,81 @@
+/* ===== Notes perdudes (js/td/notes.js): les sorpreses de les sales, la nota i el quadern ===== */
+.td-egg { cursor: pointer; outline: none; }
+.td-egg:focus-visible > :first-child { stroke: #ffd23f; stroke-width: 3; }
+/* la pista: una espurna cada 9 segons, i prou (només opacitat i escala) */
+.egg-glint { opacity: 0; transform-box: fill-box; transform-origin: center; animation: egg-glint 9s linear infinite; }
+@keyframes egg-glint { 0%, 90%, 100% { opacity: 0; transform: scale(0.2) rotate(0deg); } 94% { opacity: 0.9; transform: scale(1) rotate(30deg); } 97% { opacity: 0.4; transform: scale(0.6) rotate(50deg); } }
+.td-egg.just { animation: egg-just 0.7s ease-out; }
+@keyframes egg-just { 0% { opacity: 0.3; } 40% { opacity: 1; filter: brightness(1.8); } 100% { filter: none; } }
+.egg-flame { transform-box: fill-box; transform-origin: 50% 100%; animation: egg-flame 1.3s ease-in-out infinite alternate; }
+@keyframes egg-flame { to { transform: scale(0.88, 1.12); } }
+.egg-tw { animation: egg-tw 3.6s ease-in-out infinite; }
+@keyframes egg-tw { 50% { opacity: 0.35; } }
+.egg-lid { animation: egg-lid 6s step-end infinite; }
+@keyframes egg-lid { 0% { opacity: 1; } 22%, 100% { opacity: 0; } 60% { opacity: 1; } 62% { opacity: 0; } }
+.td-egg.found .egg-lid { animation: egg-lid2 5s step-end infinite; }
+@keyframes egg-lid2 { 0% { opacity: 0; } 60% { opacity: 1; } 63%, 100% { opacity: 0; } }
+/* E · (punt) i U (punt punt ratlla), com diu la nota */
+.egg-morse { animation: egg-morse 6s step-end infinite; }
+@keyframes egg-morse { 0% { opacity: 1; } 5% { opacity: 0; } 22% { opacity: 1; } 27% { opacity: 0; } 32% { opacity: 1; } 37% { opacity: 0; } 42% { opacity: 1; } 57%, 100% { opacity: 0; } }
+.egg-fish { animation: egg-fish 9s ease-in-out infinite; }
+@keyframes egg-fish { 0%, 100% { transform: translate(4px, 10px); } 50% { transform: translate(-6px, -14px); } }
+.egg-turtle { animation: egg-turtle 16s ease-in-out infinite; }
+@keyframes egg-turtle { 0%, 100% { transform: translate(-16px, 5px) rotate(2deg); } 50% { transform: translate(16px, -6px) rotate(-3deg); } }
+.egg-bub { animation: egg-bub 3s ease-in infinite; }
+@keyframes egg-bub { 0% { opacity: 0; transform: translateY(14px); } 30% { opacity: 0.9; } 100% { opacity: 0; transform: translateY(-26px); } }
+.egg-glitch { animation: egg-glitch 7s step-end infinite; }
+@keyframes egg-glitch { 0% { opacity: 0; } 70% { opacity: 0.7; transform: translateX(3px); } 73% { opacity: 0; } 76% { opacity: 0.5; transform: translateX(-4px); } 79%, 100% { opacity: 0; } }
+.egg-roam { animation: egg-roam 8s ease-in-out infinite; }
+@keyframes egg-roam { 0%, 100% { transform: translateX(-10px); } 50% { transform: translateX(10px); } }
+.egg-snail { animation: egg-snail 14s linear infinite alternate; }
+@keyframes egg-snail { from { transform: translateX(8px); } to { transform: translateX(-8px); } }
+@media (prefers-reduced-motion: reduce) {
+  .td-eggs * { animation: none !important; }
+  .egg-lid { opacity: 0; } .egg-glint { opacity: 0.5; transform: scale(0.6); }
+}
+
+/* els botons de les barres */
+@media (max-width: 600px) { .sh-long { display: none; } }
+.nt-open b { font-variant-numeric: tabular-nums; }
+
+/* la nota: un paper damunt de la sala */
+#notes-dialog { outline: none; position: fixed; inset: 0; z-index: 70; display: grid; place-items: center; padding: 12px; background: rgba(4, 5, 10, 0.72); }
+#notes-dialog[hidden] { display: none; }
+.nt-note, .nt-book { color: #33291a; background: #f6ecd2; border-radius: 6px; box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55); }
+.nt-note { width: min(480px, 100%); max-height: calc(100dvh - 24px); overflow-y: auto; padding: 22px 26px 18px; border-top: 6px solid var(--nc); }
+.nt-note.new { animation: nt-in 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.1); }
+@keyframes nt-in { from { opacity: 0; transform: translateY(26px) rotate(-3deg) scale(0.94); } }
+.nt-note h3, .nt-page h3, .nt-page h4, .nt-head h3 { margin: 0; color: #2a2114; }
+.nt-kicker { margin: 0 0 4px; font-size: 0.8rem; color: #6e5d3e; }
+.nt-text { margin: 8px 0; line-height: 1.6; font-family: Georgia, "Times New Roman", serif; font-size: 1.05rem; text-wrap: pretty; }
+.nt-sign { display: block; text-align: right; font-family: Georgia, serif; font-style: italic; color: #5a4526; }
+.nt-sign.gone { letter-spacing: 1px; color: #b8a884; font-style: normal; }
+.nt-end { margin-top: 14px; padding-top: 12px; border-top: 1px dashed #b8a47a; }
+.nt-end.lost, .nt-entry.lost { color: #6e5d3e; }
+.nt-btns { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+
+/* el quadern: els llocs a l'esquerra, la pàgina a la dreta */
+.nt-book { width: min(860px, 100%); height: min(680px, calc(100dvh - 24px)); display: flex; flex-direction: column; overflow: hidden; background: #4a2a20; }
+.nt-head { display: flex; align-items: center; gap: 12px; padding: 10px 14px; }
+.nt-head h3 { color: #fff3cf; }
+.nt-count { margin-left: auto; color: #e8d4a8; font-variant-numeric: tabular-nums; }
+.nt-cols { flex: 1; min-height: 0; display: grid; grid-template-columns: 232px 1fr; }
+.nt-tabs { display: flex; flex-direction: column; gap: 4px; padding: 4px 0 12px 12px; overflow-y: auto; }
+.nt-tab { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 6px 10px; text-align: left; font: inherit; font-size: 0.92rem; color: #f0e0bc; background: #5e382b; border: 0; border-left: 4px solid var(--nc, #7a5a4a); border-radius: 6px 0 0 6px; box-shadow: none; }
+.nt-tab b { margin-left: auto; font-variant-numeric: tabular-nums; }
+.nt-tab.on { color: #2a2114; background: #f6ecd2; }
+.nt-tab.off { color: #c4a890; background: none; border-left-color: transparent; }
+button.nt-tab { cursor: pointer; }
+button.nt-tab:not(.on):hover { background: #714536; }
+.nt-tab:focus-visible { outline: 3px solid #ffd23f; outline-offset: -3px; }
+.nt-page { overflow-y: auto; padding: 18px 24px 24px; background: #f6ecd2; color: #33291a; }
+.nt-entry { margin-top: 16px; }
+.nt-entry p { margin: 4px 0 0; }
+.nt-by { font-size: 0.85rem; color: #6e5d3e; }
+@media (max-width: 700px) {
+  .nt-cols { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; }
+  .nt-tabs { flex-direction: row; overflow-x: auto; padding: 0 10px; }
+  .nt-tab { flex: none; border-left: 0; border-top: 4px solid var(--nc, #7a5a4a); border-radius: 6px 6px 0 0; }
+  .nt-page { padding: 14px 16px 20px; }
+}
+@media (prefers-reduced-motion: reduce) { .nt-note.new, .td-egg.just { animation: none; } }

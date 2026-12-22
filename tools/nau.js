@@ -161,7 +161,7 @@ room("control", "Sala de control", C.control, (add) => {
   const top = face(k, "top");
   for (let i = 0; i < 14; i++) c += quad(top, 0.04 + i * 0.068, 0.25, 0.08 + i * 0.068, 0.38, `fill="${["#3cc46a", "#f2c200", "#4aa8ff", "#e0514a"][i % 4]}" class="sh-led" style="animation-delay:${(i * 0.37) % 2}s"`);
   c += quad(face(k, "front"), 0.05, 0.25, 0.95, 0.3, `fill="#2b313b"`);
-  add(c);
+  add(c, { also: "exit" }); // (la consola: com la finestra, el mapa)
   // cadira del capità, d'esquena, davant de la consola
   const cz = 2.3, cx = 0.1;
   let ch = shadow({ x0: cx - 0.3, x1: cx + 0.3, z0: cz - 0.3, z1: cz + 0.3 }, 0.02, 0.25);
@@ -208,10 +208,10 @@ room("servidors", "Sala d'Informàtica", C.servidors, (add, extra, memo) => {
   let sc = rect(-0.9, 1.15, 0.9, 2.1, `fill="#2b313b"`) + rect(-0.85, 1.2, 0.85, 2.05, `fill="#06140e"`);
   for (let i = 0; i < 11; i++) { const w = [1.1, 0.7, 1.3, 0.5, 0.9, 1.2, 0.4, 1.0, 0.8, 1.25, 0.6][i]; sc += rect(-0.78 + (i % 3) * 0.08, 1.96 - i * 0.07, -0.78 + (i % 3) * 0.08 + w, 1.99 - i * 0.07, `fill="${i % 4 === 2 ? "#c89aff" : "#3cff8a"}" opacity="0.75" class="sh-led" style="animation-delay:-${(i * 0.3).toFixed(1)}s"`); }
   sc += rect(-0.85, 1.2, 0.85, 2.05, `fill="#3cff8a" opacity="0.05"`);
-  add(sc);
+  add(sc, { also: "pc" }); // (la pantalla gran i la taula també són l'ordinador)
   // al fons, al mig, la taula amb els dos ordinadors
   const t = { x0: -0.65, x1: 0.65, y0: 0.72, y1: 0.78, z0: BACK - 0.6, z1: BACK - 0.1 };
-  add(shadow(t, 0.03, 0.2) + box({ x0: -0.6, x1: -0.55, y0: 0, y1: 0.72, z0: BACK - 0.55, z1: BACK - 0.5 }, METAL) + box({ x0: 0.55, x1: 0.6, y0: 0, y1: 0.72, z0: BACK - 0.55, z1: BACK - 0.5 }, METAL) + box(t, { front: "#2b313b", side: "#20242c", top: "#3a4250" }));
+  add(shadow(t, 0.03, 0.2) + box({ x0: -0.6, x1: -0.55, y0: 0, y1: 0.72, z0: BACK - 0.55, z1: BACK - 0.5 }, METAL) + box({ x0: 0.55, x1: 0.6, y0: 0, y1: 0.72, z0: BACK - 0.55, z1: BACK - 0.5 }, METAL) + box(t, { front: "#2b313b", side: "#20242c", top: "#3a4250" }), { also: "pc" });
   pcs(add, -0.58, 0.78, BACK - 0.3);
   // ---- records
   // la Terra: un rack del món 3, amb les llumetes, al fons a l'esquerra (es pot tocar)

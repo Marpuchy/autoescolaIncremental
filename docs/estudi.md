@@ -451,3 +451,16 @@ Què pesava i què s'ha fet (**regles per a no tornar-hi**):
 Errors vells trobats pel camí: el mal de la Llei dels grans nombres i del Sumatori era NaN (compartien `ramp` amb l'Espiral àuria);
 l'especial de l'Anell de corrent a l'Abisme el tapava el del Parallamps (els dos `tempesta`; ara `tempestaurbana`).
 Les altres 128 criatures fan el mateix mal que abans (comparades amb la mateixa llavor).
+
+## Zones de toc i notes perdudes (22/12)
+**Zones (`js/zones.js`, habitació, sales i nau).** Mana el dibuix, no el rectangle: `hubPick` mira què hi ha pintat davall del punter, de
+dalt cap a baix (els halos, vidres i degradats que acaben transparents no compten), després el rectangle més menut que el conté.
+- Cada `<g>` d'un punt porta `data-spot`. Per a afegir un tros de decorat a un punt: `add(svg, { also: "pc" })` a `tools/nau.js`.
+- `hubFit` ajusta el rectangle (marc del teclat) al dibuix i el guarda; els `hit` dels generadors només són la reserva.
+- Prova: `python3 tools/proves/zones.py CARPETA [AMPLE ALT]` pinta de colors què respon cada píxel i fa clic a cada easter egg.
+
+**Notes (`js/td/notes.js`, `td/16-notes.css`).** 26 objectes amagats (`TD_EGGS`: 3 per sala, 2 per vestíbul, 1 per sala de la nau).
+Es guarden a `td.notes = { id: ms }`; els ids no es canvien mai. No donen res per al joc. No es perden en reiniciar.
+- El quadern: botó 📔 de la barra de les sales i de la nau, i el llibre de la consola de la sala de control.
+- En mode visita no es cullen. El quadern suma les de l'altra persona (`tdShareOther.data.notes`, només lectura).
+- Per a afegir-ne: una línia a `TD_EGGS` (`at`, x, y, r, `title`, `hint`, `text`, `art(trobada)`). Cares amb ulls, només animals i robots.
