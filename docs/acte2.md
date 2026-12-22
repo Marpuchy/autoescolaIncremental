@@ -1254,12 +1254,11 @@ Les criatures Úniques (la Granoteta reina i el Tió) serveixen a tots els plane
 (`TD_UNIQ_PLANET`). La sala de Nadal és una sala de la nau a què s'arriba per la trampilla de l'habitació; el seu camp
 de proves deixa provar les Matrícules de qualsevol planeta en la seua forma més forta. Detall a `docs/estudi.md`.
 
-## (22/12) La Metròpoli en estil minimalista
-Marc va triar un estil nou per a les legendàries, mítiques, Matrícules i les 3 últimes formes de les de neó: siluetes geomètriques
-fosques en dos plans, una línia de neó i un o dos accents; cara (ranures de llum, sense boca) només en animals i robots. Ajudes
-comunes: `TD_MIN` (`F`, `L`, `lit`, `mir`, `pc`, colors per camp `K`) a `js/td/art/13-metropoli-minim.js`, que substituïx els dibuixos
-antics (08-, 09- i 11-) conservant les classes que mouen el combat.
-- Fetes: les 8 llegendàries (fractal, satelit, grua, mapacalor, heura, qualitat, falco, compactadora). El picat del Falcó usa
-  `TD_ART.falco.bird`; la biga gegant de la Grua, taronja com la que penja.
+## (22/12) La Metròpoli, redibuixada amb precisió
+Marc va provar un estil minimalista i el va descartar («han perdut qualitat»): vol **el mateix estil de neó i la mateixa intenció de
+cada dibuix, però amb les formes exactes i amb sentit** (proporcions reals, peces que encaixen, simetries calculades, tres gruixos
+de línia: contorn, peça i detall). Ajudes: `TD_FI` (`N` traç de neó, `B` peça, `D` detall, `mir` simetria, `pc`) a
+`js/td/art/13-metropoli-precisa.js`, que substituïx els dibuixos antics (08-, 09- i 11-) conservant les classes que mouen el combat.
+- Fetes: les 8 llegendàries. El picat del Falcó usa `TD_ART.falco.bird`; la pantalla de l'Estació de qualitat de l'aire mostra la
+  lectura de veritat (`.aqiv`).
 - Pendents: 8 mítiques, 8 Matrícules i 36 formes de neó (fases 2, 3 i 4).
-
