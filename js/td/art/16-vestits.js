@@ -77,6 +77,52 @@ const TD_SUIT_ART = (() => {
       over: `<g class="suit-snow">${[[4, 60], [136, 52], [14, 24], [128, 88], [-4, 98], [104, -8]].map(([x, y], i) => `<circle class="sf${i % 3}" cx="${x}" cy="${y}" r="${1.8 + (i % 3) * 0.5}" fill="#fff"/>`).join("")}</g>` },
   };
 })();
+// ---- efectes de temporada: només mentre dura Nadal (tdXmasOn). El vestit es queda; l'efecte torna l'any que ve si es
+// canvien les dates. back: darrere de l'estudiant; front: davant. Només transform i opacity (15-nadal.css), res de filtres.
+// .sfx-burst: l'esclat de quan s'acaba una onada (tdSuitCheer)
+const TD_SUIT_FX = (() => {
+  const each = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join("");
+  const star4 = (r, c) => `<path d="M0 ${-r} L${r * 0.22} ${-r * 0.22} L${r} 0 L${r * 0.22} ${r * 0.22} L0 ${r} L${-r * 0.22} ${r * 0.22} L${-r} 0 L${-r * 0.22} ${-r * 0.22} Z" fill="${c}"/>`;
+  const flake = (r, w = 1.4) => `<g stroke="#fff" stroke-width="${w}" stroke-linecap="round" fill="none">${[0, 60, 120].map(a => `<path transform="rotate(${a})" d="M0 ${-r} V${r} M${-r * 0.3} ${-r * 0.85} L0 ${-r * 0.5} L${r * 0.3} ${-r * 0.85} M${-r * 0.3} ${r * 0.85} L0 ${r * 0.5} L${r * 0.3} ${r * 0.85}"/>`).join("")}</g>`;
+  const gift = (c, l) => `<rect x="-7" y="-7" width="14" height="14" rx="1.6" fill="${c}"/><path d="M0 -7 V7 M-7 -1 H7" stroke="${l}" stroke-width="2.8"/><path d="M0 -7 C-7 -14 -9 -5 0 -7 C7 -14 9 -5 0 -7" fill="none" stroke="${l}" stroke-width="2"/>`;
+  const note = (c, two) => two ? `<path d="M-5 6 V-7 L6 -10 V3" stroke="${c}" stroke-width="2.4" fill="none"/><path d="M-5 -4 L6 -7" stroke="${c}" stroke-width="2.4"/><ellipse cx="-7.6" cy="6" rx="3.6" ry="2.8" fill="${c}"/><ellipse cx="3.4" cy="3" rx="3.6" ry="2.8" fill="${c}"/>`
+    : `<path d="M2 6 V-9 C4 -5 9 -5 8 1" stroke="${c}" stroke-width="2.4" fill="none" stroke-linecap="round"/><ellipse cx="-1" cy="6.4" rx="3.8" ry="3" fill="${c}"/>`;
+  // caiguda (x, y del punt de dalt), amb retard; H: fins on cau
+  const at = (x, y, cls, delay, inner, style = "") => `<g transform="translate(${x} ${y})"><g class="${cls}" style="animation-delay:${delay}s;${style}">${inner}</g></g>`;
+  const burst = (cx, cy, items) => `<g class="sfx-burst" transform="translate(${cx} ${cy})">${items.map((it, i) => { const a = -Math.PI * (0.08 + 0.84 * i / (items.length - 1)), d = 78 + (i % 3) * 22; return `<g class="sb" style="--dx:${(Math.cos(a) * d).toFixed(0)}px;--dy:${(Math.sin(a) * d).toFixed(0)}px;--r:${i % 2 ? 200 : -200}deg">${it}</g>`; }).join("")}</g>`;
+  const B = ["#ff4a4a", "#ffd23f", "#4ae08a", "#4ab8ff"];
+  // la garlanda de llums en redó, a terra: mitja darrere i mitja davant
+  const lights = (cx, cy, rx, ry, front) => `<path d="M${cx - rx} ${cy} A${rx} ${ry} 0 0 ${front ? 0 : 1} ${cx + rx} ${cy}" stroke="#1f6a3a" stroke-width="2.2" fill="none"/>${each(7, i => { const a = Math.PI * (i + (front ? 0.5 : 0)) / (front ? 7 : 6) * (front ? 1 : -1), x = (cx + Math.cos(a) * rx).toFixed(1), y = (cy + Math.sin(a) * ry).toFixed(1), c = B[i % 4];
+    return `<g class="sfx-bulb k${i % 3}"><circle cx="${x}" cy="${y}" r="6.5" fill="${c}" opacity="0.28"/><circle cx="${x}" cy="${y}" r="3" fill="${c}"/></g>`; })}`;
+  // la volta de l'estel: el mateix recorregut darrere i davant, i cada còpia només es veu a la seua mitja volta
+  const comet = side => each(6, i => `<g class="sfx-orb ${side}" style="animation-delay:${(i * 0.13).toFixed(2)}s,${(i * 0.13).toFixed(2)}s">${i ? `<circle r="${(3.6 - i * 0.5).toFixed(1)}" fill="#ffe9a0" opacity="${(0.85 - i * 0.12).toFixed(2)}"/>` : `<circle r="13" fill="#ffe08a" opacity="0.28"/>${star4(11, "#fff6c8")}`}</g>`);
+  return {
+    // Pare Noel: garlanda de llums als peus, neu i regals que cauen i boten
+    noel: { back: lights(96, 150, 88, 15, false),
+      front: `${lights(96, 150, 88, 15, true)}${[[10, -26], [40, -40], [150, -36], [184, -20], [22, 10], [172, 14]].map(([x, y], i) => at(x, y, "sfx-snow", -i * 0.9, `<circle r="${2 + (i % 3) * 0.7}" fill="#fff"/>`)).join("")}
+        ${[[4, "#2f8a4a", "#ffd23f"], [188, "#2a6ac0", "#fff"], [172, "#c4202e", "#ffd23f"]].map(([x, c, l], i) => at(x, 146, "sfx-gift", -i * 2, gift(c, l))).join("")}${burst(96, 60, each(9, i => gift(B[i % 4], "#fff") + "|").split("|").slice(0, 9))}` },
+    // Trencanous: ones de tambor, notes que pugen i una anou que bota i es trenca
+    trencanous: { back: `${[0, 1].map(i => `<g transform="translate(96 151)"><ellipse class="sfx-beat" style="animation-delay:${-i * 0.8}s" rx="70" ry="13" fill="none" stroke="#f2c84a" stroke-width="3"/></g>`).join("")}`,
+      front: `${[[6, 84, "#f2c84a", 1], [190, 92, "#ff7a7a", 0], [16, 118, "#ff7a7a", 0], [180, 58, "#f2c84a", 1]].map(([x, y, c, two], i) => at(x, y, "sfx-note", -i * 0.9, note(c, two))).join("")}
+        <g transform="translate(182 146)"><g class="sfx-nut l"><path d="M0 -9 C-10 -9 -10 7 0 8 Z" fill="#a8703a"/><path d="M-3 -5 q-3 4 0 9" stroke="#6a4018" stroke-width="1.2" fill="none"/></g><g class="sfx-nut r"><path d="M0 -9 C10 -9 10 7 0 8 Z" fill="#c08a4e"/><path d="M3 -5 q3 4 0 9" stroke="#6a4018" stroke-width="1.2" fill="none"/></g><g class="sfx-crack">${[-60, -20, 20, 60].map(a => `<path transform="rotate(${a})" d="M0 -12 V-19" stroke="#ffe08a" stroke-width="2.4" stroke-linecap="round"/>`).join("")}</g></g>
+        ${burst(96, 60, each(9, i => (i % 3 ? note(B[i % 4], i % 2) : star4(9, "#ffe08a")) + "|").split("|").slice(0, 9))}` },
+    // Rei Mag: l'estel d'Orient fa voltes amb la cua darrere; pols d'or i, als costats, l'encens que fuma i el cofre
+    reimag: { back: `<g transform="translate(70 62)">${comet("b")}</g>`,
+      front: `<g transform="translate(-12 134)"><path d="M-9 4 H9 L6 12 H-6 Z" fill="#c8963a"/><path d="M-9 4 C-9 -6 9 -6 9 4 Z" fill="#f2c84a"/><circle cy="-5" r="2" fill="#a87414"/>${[0, 1, 2].map(i => `<circle class="sfx-smoke" style="animation-delay:${-i * 1.1}s" cy="-9" r="5" fill="#d8c8f0"/>`).join("")}</g>
+        <g transform="translate(152 138)"><path d="M-12 -2 H12 V9 H-12 Z" fill="#6a3a18"/><path d="M-12 -2 L-10 -12 H10 L12 -2 Z" fill="#3a1e0c"/><ellipse cy="-3" rx="10" ry="4" fill="#f2c84a"/><path d="M-12 3 H12" stroke="#f2c84a" stroke-width="2"/><g class="sfx-bulb k0" transform="translate(4 -7)">${star4(6, "#fff6c8")}</g></g>
+        ${[[14, 130], [36, 142], [104, 142], [126, 128], [2, 112]].map(([x, y], i) => at(x, y, "sfx-dust", -i * 0.8, `<circle r="${1.8 + (i % 2)}" fill="#ffd65a"/>`)).join("")}<g transform="translate(70 62)">${comet("f")}</g>${burst(70, 50, each(9, i => (i % 2 ? star4(10, "#fff0a8") : `<circle r="5" fill="#f2c84a"/><circle r="2.6" fill="#ffe99a"/>`) + "|").split("|").slice(0, 9))}` },
+    // Esperit de l'hivern: aurora darrere, un cercle de gel que creix a terra i volves que giren
+    neus: { back: `<defs><linearGradient id="sfx-au1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5affc8" stop-opacity="0"/><stop offset="0.6" stop-color="#5affc8" stop-opacity="0.5"/><stop offset="1" stop-color="#5affc8" stop-opacity="0"/></linearGradient><linearGradient id="sfx-au2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a88bff" stop-opacity="0"/><stop offset="0.6" stop-color="#8aa8ff" stop-opacity="0.5"/><stop offset="1" stop-color="#8aa8ff" stop-opacity="0"/></linearGradient></defs>
+        ${[["a1", 1, 74, -34, 0], ["a2", 2, 60, -14, 1.3]].map(([k, g, h, y0, ph]) => `<g class="sfx-aurora ${k}">${each(13, i => { const t = i / 12, x = 70 + (t - 0.5) * 210, y = y0 + Math.sin(t * 7 + ph) * 13, q = h * (0.75 + 0.25 * Math.sin(t * 11 + ph)); // (tires que s'apaguen als costats: sense vores)
+          return `<ellipse cx="${x.toFixed(0)}" cy="${(y + q / 2).toFixed(0)}" rx="13" ry="${(q * 0.72).toFixed(0)}" fill="url(#sfx-au${g})" opacity="${Math.sin(Math.PI * (0.06 + 0.88 * t)).toFixed(2)}"/>`; })}</g>`).join("")}
+        <g transform="translate(70 145)"><g class="sfx-ice"><ellipse rx="80" ry="13" fill="#bfeaff" opacity="0.4"/>${each(10, i => { const a = i * Math.PI / 5, x = Math.cos(a) * 76, y = Math.sin(a) * 11; return `<path d="M${(x - 5).toFixed(1)} ${(y + 3).toFixed(1)} L${(x + Math.cos(a) * 5).toFixed(1)} ${(y - 13 - (i % 3) * 5).toFixed(1)} L${(x + 5).toFixed(1)} ${(y + 3).toFixed(1)} Z" fill="${i % 2 ? "#d6f2ff" : "#8fd0f2"}"/>`; })}</g></g>`,
+      front: `${[[-12, -20, 6], [150, -26, 7], [12, -34, 4.5], [130, -14, 5], [-22, -10, 5], [164, -12, 4.5]].map(([x, y, r], i) => at(x, y, "sfx-flake", -i * 1.1, flake(r))).join("")}${burst(70, 50, each(9, i => flake(8 + (i % 2) * 3, 2) + "|").split("|").slice(0, 9))}` },
+  };
+})();
+const tdSuitFx = id => typeof tdXmasOn === "function" && typeof tdInDates === "function" && tdXmasOn() ? TD_SUIT_FX[id] : null;
+// una onada acabada: l'estudiant del combat ho celebra amb un esclat del seu vestit
+function tdSuitCheer() { const s = $("tdb-student"); if (s && s.querySelector(".sfx-burst") && tdbSeen()) tdbRestart(s, "cheer"); }
+
 // el vestit que porta posat l'estudiant de la sala (només el teu dibuix: el de la llista d'artefactes de la partida)
 const tdSuitOn = (equipped = td?.equipped) => { if (typeof td === "undefined" || !td || equipped !== td.equipped) return null;
   const base = tdBase(tdRoom), id = td.suits?.on?.[base]; return TD_SUITS[id]?.base === base && td.suits.got.includes(id) ? id : null; };

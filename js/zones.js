@@ -61,7 +61,7 @@ function hubFit(box, scene) {
         let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
         for (const art of svg.querySelectorAll(`[data-spot="${CSS.escape(spot)}"]:not([data-also])`))
           for (const el of art.querySelectorAll("path,rect,circle,ellipse,polygon,polyline")) {
-            if (el.closest("defs,clipPath") || hubIsHalo(el, art)) continue;
+            if (el.closest("defs,clipPath,.sfx") || hubIsHalo(el, art)) continue;
             const b = el.getBoundingClientRect();
             if (!b.width && !b.height) continue;
             x0 = Math.min(x0, b.left); y0 = Math.min(y0, b.top); x1 = Math.max(x1, b.right); y1 = Math.max(y1, b.bottom);

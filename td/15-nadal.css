@@ -98,3 +98,38 @@ body.tdb-away #tdb-snowfall { display: none; }
 .suit-btns { display: flex; justify-content: center; gap: 10px; margin-top: 12px; }
 @media (max-width: 600px) { .xm-cal { grid-template-columns: repeat(8, 1fr); } }
 @media (prefers-reduced-motion: reduce) { #tdb-snowfall i { animation: none; } .suit-art, .suit-star, .suit-snow *, .tde [class^="x"] { animation: none !important; } }
+
+/* ---- efectes dels vestits, només per Nadal (TD_SUIT_FX, 16-vestits.js): tot amb transform i opacity */
+.sfx { pointer-events: none; }
+.sfx-bulb { animation: xm-bulb 1.8s steps(2) infinite; } .sfx-bulb.k1 { animation-delay: -0.6s; } .sfx-bulb.k2 { animation-delay: -1.2s; }
+.sfx-snow { animation: sfx-snow 5.4s linear infinite; opacity: 0; }
+@keyframes sfx-snow { 0% { opacity: 0; } 12% { opacity: 1; } 50% { transform: translate(8px, 82px); } 88% { opacity: 1; } 100% { transform: translate(-3px, 170px); opacity: 0; } }
+.sfx-gift { animation: sfx-gift 6s linear infinite; opacity: 0; }
+@keyframes sfx-gift { 0% { transform: translateY(-190px) rotate(-50deg); opacity: 0; animation-timing-function: ease-in; } 5% { opacity: 1; } 22% { transform: translateY(0) rotate(0); animation-timing-function: ease-out; } 28% { transform: translateY(-26px) rotate(12deg); animation-timing-function: ease-in; } 34% { transform: translateY(0) rotate(0); animation-timing-function: ease-out; } 37% { transform: translateY(-8px); animation-timing-function: ease-in; } 40%, 80% { transform: translateY(0); opacity: 1; } 90%, 100% { transform: translateY(0) scale(0.6); opacity: 0; } }
+.sfx-beat { animation: sfx-beat 1.6s ease-out infinite; opacity: 0; }
+@keyframes sfx-beat { 0% { transform: scale(0.7); opacity: 0.9; } 100% { transform: scale(1.45); opacity: 0; } }
+.sfx-note { animation: sfx-note 3.6s ease-in-out infinite; opacity: 0; }
+@keyframes sfx-note { 0% { transform: translateY(14px) scale(0.6); opacity: 0; } 20% { opacity: 1; } 50% { transform: translate(7px, -28px) rotate(12deg); } 80% { opacity: 1; } 100% { transform: translate(-4px, -72px) rotate(-10deg); opacity: 0; } }
+.sfx-nut { animation: sfx-nutl 3.2s infinite; } .sfx-nut.r { animation-name: sfx-nutr; }
+@keyframes sfx-nutl { 0%, 28% { transform: none; opacity: 1; animation-timing-function: ease-out; } 40% { transform: translateY(-34px); animation-timing-function: ease-in; } 52% { transform: none; animation-timing-function: ease-out; } 60%, 84% { transform: translate(-9px, 2px) rotate(-48deg); opacity: 1; } 92% { transform: translate(-9px, 2px) rotate(-48deg); opacity: 0; } 93% { transform: none; opacity: 0; } 100% { opacity: 1; } }
+@keyframes sfx-nutr { 0%, 28% { transform: none; opacity: 1; animation-timing-function: ease-out; } 40% { transform: translateY(-34px); animation-timing-function: ease-in; } 52% { transform: none; animation-timing-function: ease-out; } 60%, 84% { transform: translate(9px, 2px) rotate(48deg); opacity: 1; } 92% { transform: translate(9px, 2px) rotate(48deg); opacity: 0; } 93% { transform: none; opacity: 0; } 100% { opacity: 1; } }
+.sfx-crack { animation: sfx-crack 3.2s infinite; opacity: 0; }
+@keyframes sfx-crack { 0%, 51% { opacity: 0; transform: scale(0.5); } 54% { opacity: 1; } 66%, 100% { opacity: 0; transform: scale(1.4); } }
+.sfx-orb { animation: sfx-orbit 5s linear infinite both, sfx-front 5s step-end infinite both; } .sfx-orb.b { animation-name: sfx-orbit, sfx-back; }
+@keyframes sfx-orbit { 0% { transform: translate(88px, 0px) scale(1.00); } 6.25% { transform: translate(81px, 11px) scale(1.08); } 12.5% { transform: translate(62px, 21px) scale(1.16); } 18.75% { transform: translate(34px, 28px) scale(1.20); } 25% { transform: translate(0px, 30px) scale(1.22); } 31.25% { transform: translate(-34px, 28px) scale(1.20); } 37.5% { transform: translate(-62px, 21px) scale(1.16); } 43.75% { transform: translate(-81px, 11px) scale(1.08); } 50% { transform: translate(-88px, 0px) scale(1.00); } 56.25% { transform: translate(-81px, -11px) scale(0.92); } 62.5% { transform: translate(-62px, -21px) scale(0.84); } 68.75% { transform: translate(-34px, -28px) scale(0.80); } 75% { transform: translate(-0px, -30px) scale(0.78); } 81.25% { transform: translate(34px, -28px) scale(0.80); } 87.5% { transform: translate(62px, -21px) scale(0.84); } 93.75% { transform: translate(81px, -11px) scale(0.92); } 100% { transform: translate(88px, -0px) scale(1.00); } }
+@keyframes sfx-front { 0% { opacity: 1; } 50%, 100% { opacity: 0; } } @keyframes sfx-back { 0% { opacity: 0; } 50%, 100% { opacity: 1; } }
+.sfx-smoke { animation: sfx-smoke 3.3s ease-out infinite; opacity: 0; }
+@keyframes sfx-smoke { 0% { transform: scale(0.4); opacity: 0; } 20% { opacity: 0.55; } 100% { transform: translate(-7px, -48px) scale(1.7); opacity: 0; } }
+.sfx-dust { animation: sfx-dust 4s ease-out infinite; opacity: 0; }
+@keyframes sfx-dust { 20% { opacity: 1; } 100% { transform: translate(5px, -74px); opacity: 0; } }
+.sfx-aurora { transform-box: fill-box; transform-origin: 50% 100%; animation: sfx-aurora 7s ease-in-out infinite alternate; } .sfx-aurora.a2 { animation-duration: 9s; animation-direction: alternate-reverse; }
+@keyframes sfx-aurora { from { transform: translateX(-9px) skewX(-7deg) scaleY(0.9); opacity: 0.55; } to { transform: translateX(9px) skewX(7deg) scaleY(1.1); opacity: 1; } }
+.sfx-ice { animation: sfx-ice 5s ease-in-out infinite; }
+@keyframes sfx-ice { 0%, 100% { transform: scale(0.86); opacity: 0.6; } 50% { transform: scale(1.04); opacity: 1; } }
+.sfx-flake { animation: sfx-flake 6.6s linear infinite; opacity: 0; }
+@keyframes sfx-flake { 12% { opacity: 1; } 85% { opacity: 1; } 100% { transform: translate(-8px, 154px) rotate(300deg); opacity: 0; } }
+/* l'esclat en acabar una onada */
+.sfx-burst .sb { opacity: 0; } .cheer .sfx-burst .sb { animation: sfx-burst 1.3s cubic-bezier(0.15, 0.7, 0.4, 1); }
+@keyframes sfx-burst { 0% { transform: scale(0.3); opacity: 1; } 70% { transform: translate(var(--dx), var(--dy)) rotate(var(--r)); opacity: 1; } 100% { transform: translate(var(--dx), calc(var(--dy) + 26px)) rotate(var(--r)) scale(0.7); opacity: 0; } }
+.suit-item.lost .sfx, #tdb-svg.lleu .sfx > :not(.sfx-burst) { display: none; }
+@media (prefers-reduced-motion: reduce) { .sfx * { animation: none !important; } .sfx-orb { display: none; } }

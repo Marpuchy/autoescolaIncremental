@@ -478,3 +478,7 @@ no surten a la llista de mons). No fer servir ids 9xx acabats en 01-06: la fosco
 porta al cap (l'efecte es queda) i canvien el barret; la mà i les branquies es veuen. Onada 12 i 24: ajolot, `noel` i `trencanous`;
 granoteta, `reimag` i `neus`. Es posen a la fitxa de l'estudiant. No es perden en reiniciar ni en acabar Nadal.
 - Per a afegir-ne un: `TD_SUITS` + `TD_SUIT_ART` (ajolot: hat, back, front; granoteta: hat, back, body, over, i skin / look / emblem).
+- **Efectes de temporada** (`TD_SUIT_FX`, del 20/12 al 6/1): Pare Noel, garlanda de llums, neu i regals que boten; Trencanous, ones de tambor, notes i
+  una anou que es trenca; Rei Mag, l'estel d'Orient fa voltes, encens i cofre; Esperit de l'hivern, aurora, cercle de gel i volves. En acabar cada
+  onada, un esclat (`tdSuitCheer`). Van en `<g class="sfx">` darrere i davant del dibuix, només amb transform i opacity; amb la qualitat baixa
+  (`.lleu`) es lleven del combat, menys l'esclat. Fora de dates, el vestit es queda sense efectes.

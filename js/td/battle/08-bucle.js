@@ -609,6 +609,7 @@ function tdbWaveDone() {
     if (!$("td-battle").hidden) tdbNumber(...tdbS(...tdb.world.crystal), `+${mana} 🔮`, "#b48cff", true);
   }
   tdSave();
+  if (typeof tdSuitCheer === "function") tdSuitCheer(); // (el vestit de Nadal)
   if (n >= tdbWaveCount()) { tdbLevelCelebrate(P => tdbFinish(true, false, P)); return; } // (el premi ix de l'última, com al PvZ2)
   tdb.pause = tdb.idle ? 3 : TD_BATTLE.wavePause;
 }
