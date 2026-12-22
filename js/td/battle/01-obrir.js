@@ -144,9 +144,9 @@ function tdWaveSpec(world, n) {
 // Vida de les distraccions a l'onada n: puja de pressa al principi i encara més al final (els caps, la meitat)
 const tdIdleHp = (n, boss) => 1 + (boss ? 0.5 : 1) * (TD_IDLE.waveHp * (n - 1) + TD_IDLE.waveHp2 * (n - 1) ** 2);
 const tdbWaveCount = () => tdb.idle && !(tdb.world.base || tdb.world).event ? TD_IDLE.waves : tdb.world.waves.length;
-const tdEventOver = w => !!w?.event && !(typeof tdXmasOn === "function" && tdXmasOn()); // (fora de dates, no s'hi pot jugar)
+const tdEventOver = w => !!w?.event && typeof TD_SB_EVENT === "undefined"; // (els esdeveniments només es juguen dins del seu iframe: nadal-camp.js)
 const tdbMaxLives = () => Math.round((TD_BATTLE.lives + 3 * td.upgrades.vida) * (1 + tdArtBonus("crystal"))); // (la Closca de tortuga: +15 %)
-const tdbWaveMana = n => Math.round((TD_IDLE.waveMana[0] + TD_IDLE.waveMana[1] * n) * (1 + 0.08 * td.upgrades.mana + tdArtBonus("waveMana")));
+const tdbWaveMana = n => Math.round((TD_IDLE.waveMana[0] + TD_IDLE.waveMana[1] * n + ((tdb?.world.base || tdb?.world)?.waveMana || 0)) * (1 + 0.08 * td.upgrades.mana + tdArtBonus("waveMana")));
 // El saber guanyat passa a la partida (a cada onada, en perdre-la i en eixir)
 function tdbBank() {
   if (!tdb?.idle || tdbViewing()) return;
@@ -288,7 +288,7 @@ function tdCloseBattle(toLobby = true) {
   if (tdb && !tdb.idle) { if (!tdb.over || (tdb.shattering && !tdb.ended)) { tdb.ended = true; tdbFinish(false, true); } tdb = null; }
   else if (tdb) { tdbBank(); tdbCloseBottom(); tdSave(); }
   $("td-battle").hidden = true;
-  if (toLobby) { if ((tdb?.world.base || tdb?.world)?.event) tdOpenXmas(); else tdOpenLobby(tdRoom); } // (de l'esdeveniment, a la sala de Nadal)
+  if (toLobby) tdOpenLobby(tdRoom);
 }
 
 

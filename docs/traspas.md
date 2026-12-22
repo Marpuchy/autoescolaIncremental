@@ -108,8 +108,7 @@ dibujo en habitación, salas y nave (`js/zones.js`). Ver `docs/estudi.md`, últi
 1. Que Marc dé el visto bueno a la Granoteta reina y al Tió redibujados. El resto de la Metròpoli está **redibujado y aprobado
    por tandas**: legendarias y míticas (`13-metropoli-precisa.js`), Matrículas (`14-metropoli-mh.js`) y las 36 formas de neón
    (`15-neo-precisa.js`). El Falcó se cambió por el Mapache del contenedor (`mapatxe`).
-2. La carta de Marc para Alba: el mensaje `aniversari-alba-2026` (`TD_MAIL`) lleva un texto provisional firmado por él.
-   Cambiar solo el texto, nunca el id.
+2. (Hecho) La carta de Marc para Alba dice «feliç cum, <3», palabra por palabra. No cambiar el id.
 3. Sin comprobar: que `save_game` de Supabase acepte partidas con las criaturas nuevas (la función no está en el repo).
 4. El evento de Navidad va del 20/12 al 6/1: a Alba no le llega hasta que se suba.
 

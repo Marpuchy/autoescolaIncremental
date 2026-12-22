@@ -1127,6 +1127,17 @@ function tdbAmpsOf(o) {
 // Les criatures que reben l'aura brillen de verd (es recalcula en posar o vendre)
 // Les arrels de la Carrasca ixen de terra fins a les criatures del voltant i s'hi lliguen; mentre hi estan, aquelles
 // tenen una aura verda (i fan més dany). Es tornen a dibuixar en posar, millorar o vendre.
+// Granoteta reina (22/12, ho va demanar Marc): en lloc d'arrels, un canal d'aigua que ix de la seua bassa fins a cada súbdita, amb un
+// fil d'or que hi corre, ones on passa i una coroneta damunt d'un coixí d'aigua als peus de la que millora
+function tdbReinaLink(layer, key, instant, x0, y0, x1, y1) {
+  const L = Math.hypot(x1 - x0, y1 - y0) || 1, nx = -(y1 - y0) / L, ny = (x1 - x0) / L, b = Math.min(34, L * 0.13), f = n => n.toFixed(1);
+  // una S suau: dos corbes que es compensen
+  const xm = (x0 + x1) / 2, ym = (y0 + y1) / 2, d = `M${f(x0)} ${f(y0)} Q${f((x0 + xm) / 2 + nx * b)} ${f((y0 + ym) / 2 + ny * b)} ${f(xm)} ${f(ym)} T${f(x1)} ${f(y1)}`;
+  const g = el("g", { class: `tdb-auraroots tdb-reina${instant ? " grown" : ""}`, "data-roots": key }, layer);
+  g.innerHTML = `<path d="${d}" pathLength="100" class="rl rl-vora"/><path d="${d}" pathLength="100" class="rl rl-aigua"/><path d="${d}" pathLength="100" class="rl rl-llum"/><path d="${d}" class="rl-or"/>
+    ${[0.25, 0.5, 0.75].map((t, i) => { const s = Math.sin(t * Math.PI * 2) * b * 0.5; return `<g transform="translate(${f(x0 + (x1 - x0) * t + nx * s)} ${f(y0 + (y1 - y0) * t + ny * s)})"><ellipse class="rl-ona" style="animation-delay:${i * 0.7}s" rx="17" ry="7"/></g>`; }).join("")}
+    <g transform="translate(${f(x1)} ${f(y1)})" class="rl-fi"><ellipse rx="27" ry="10" class="rl-bassa"/><g transform="translate(0 7)"><path d="M-11 4 L-13 -8 L-6 -2 L0 -11 L6 -2 L13 -8 L11 4 Z" fill="#f2c84a" stroke="#8a5e12" stroke-width="1.6" stroke-linejoin="round"/><circle cy="-11" r="2" fill="#bff4ff"/><circle cx="-13" cy="-8" r="1.6" fill="#ff9ac0"/><circle cx="13" cy="-8" r="1.6" fill="#ff9ac0"/></g></g>`;
+}
 function tdbAuraMarks(instant = false) {
   tdbCorridorDraw(); // (els corredors biològics)
   const layer = $("tdb-lines"), keep = new Set(); // les arrels que ja hi són no es tornen a fer créixer
@@ -1157,6 +1168,7 @@ function tdbAuraMarks(instant = false) {
         g.innerHTML = `<path d="${d}" class="gv-cable"/><path d="${d}" transform="translate(3 4)" class="gv-cable thin"/><path d="${d}" class="gv-current"/>
           ${[[cx, y0], [ox, y1]].map(([x, y]) => `<rect x="${x - 6}" y="${y - 4}" width="12" height="8" rx="2" class="gv-box"/>`).join("")}`;
         continue; }
+      if (c.id === "granreina") { tdbReinaLink(layer, key, instant, cx, y0, ox, y1); continue; } // (22/12: no són arrels)
       const g = el("g", { class: `tdb-auraroots${instant ? " grown" : ""}`, "data-roots": key }, layer);
       g.innerHTML = tdbHalo([-1, 1].map(s => `<path d="M${cx} ${y0} Q${mx + s * 18} ${my + s * 26} ${ox} ${y1} q${s * 14} -6 ${s * 6} -18 q${-s * 10} -8 ${-s * 18} 2" pathLength="100" class="tdb-auraroot"/>`).join(""));
     }
@@ -1186,6 +1198,9 @@ function tdbAuraMarks(instant = false) {
       g.innerHTML = tdbHalo(`<path d="M${cx} ${y0} Q${mx} ${my} ${ox} ${y1}" pathLength="100" class="tdb-auraroot"/><path d="M${cx} ${y0} Q${mx + 14} ${my - 16} ${ox} ${y1}" pathLength="100" class="tdb-auraroot thin"/>`);
     }
   }
+  // les que només milloren per la reina porten l'anell d'aigua i or, no el de fulles
+  { const qs = Object.values(tdb.towers).filter(t => t.id === "granreina"), by = (c, o) => { const A = TD_DEFENDERS[c.id].aura; return A && c !== o && (!A.el || tdbHasEl(o.id, A.el)) && Math.hypot(tdb.world.slots[o.slot][0] - tdb.world.slots[c.slot][0], tdb.world.slots[o.slot][1] - tdb.world.slots[c.slot][1]) <= A.radius; };
+    for (const t of Object.values(tdb.towers)) t.el?.classList.toggle("tdb-aura-reina", qs.some(q => by(q, t)) && !Object.values(tdb.towers).some(c => c.id !== "granreina" && by(c, t))); }
   layer.querySelectorAll(".tdb-auraroots").forEach(n => { if (!keep.has(n.dataset.roots)) n.remove(); }); // les de criatures que ja no hi són
 }
 // Contrafoc: no dispara. A cada tram de camí que té dins de l'abast (el de dalt i el de baix, si està entre dos) hi

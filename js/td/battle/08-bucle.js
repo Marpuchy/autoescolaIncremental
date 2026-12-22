@@ -593,7 +593,6 @@ function tdbWaveDone() {
     const mana = tdbWaveMana(n);
     tdb.mana += mana;
     tdbBank();
-    if ((tdb.world.base || tdb.world).event) tdXmasWaveDone(n); // (el vestit de l'esdeveniment de Nadal)
     // els caps amb nom: la primera vegada que cauen, pergamins de cada camp de la sala
     const perg = TD_IDLE.bossScrolls[n];
     if (perg && !(w.scrolls ||= []).includes(n)) {
@@ -995,7 +994,7 @@ function initTdBattle() {
   });
   // eixir: el combat dels mons de 100 onades continua sol (es veu pel portal de la sala)
   $("tdb-exit").addEventListener("click", () => tdCloseBattle());
-  $("tdb-end-lobby").addEventListener("click", () => { if (tdb?.idle) { const ev = (tdb.world.base || tdb.world).event; tdStopBattle(); if (ev) tdOpenXmas(); else tdOpenLobby(tdRoom); } else tdCloseBattle(); });
+  $("tdb-end-lobby").addEventListener("click", () => { if (tdb?.idle) { const ev = (tdb.world.base || tdb.world).event; tdStopBattle(); if (ev) tdCloseBattle(); else tdOpenLobby(tdRoom); } else tdCloseBattle(); });
   $("tdb-end-retry").addEventListener("click", () => { const w = (tdb.world.base || tdb.world).id; if (tdb.idle) tdStopBattle(); else tdCloseBattle(false); tdOpenBattle(w); });
   // amb el joc amagat (una altra pestanya o finestra) el combat continua: el navegador para els fotogrames, així que
   // un rellotge el fa avançar a trossos (el temps real que ha passat). Si el navegador el congela del tot (mòbil

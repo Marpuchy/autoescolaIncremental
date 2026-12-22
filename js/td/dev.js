@@ -56,6 +56,52 @@ const tdDev = {
     tdSave(); tdRefreshAll();
     toast("🔓 Tot el joc d'estudi desbloquejat", "good");
   },
+  // ---- novetats (22/12): planetes, Matrícules evolucionades, Úniques, notes, vestits i l'esdeveniment de Nadal
+  // l'Abisme i la Metròpoli oberts per a les dues carreres, amb la Matrícula que t'hi endus de cada planeta
+  planets() {
+    for (const w of TD_WORLDS) if (!w.soon && !w.event && w.waves) td.worlds[w.id] = { ...(td.worlds[w.id] || {}), best: 100, clears: Math.max(1, td.worlds[w.id]?.clears || 0) };
+    const mh = (pl, base) => Object.keys(TD_FORGE).find(id => TD_DEFENDERS[id]?.rar === "mh" && tdPlanetOfWorld(TD_FORGE[id].world) === pl && tdBase(tdModeOf(id)) === base);
+    for (const base of Object.keys(TD_POINTS)) {
+      for (const pl of ["terra", "abisme"]) { const id = td.a2.taken?.[pl]?.[base] || mh(pl, base); (td.a2.taken[pl] ||= {})[base] = id; td.owned[id] ||= { copies: 1, level: 1, stars: 1 }; }
+      td.a2.arrived[base] = true; ((td.a2.reached ||= {}).metropoli ||= {})[base] = true;
+    }
+    tdSave(); tdRefreshAll(); toast("🪐 L'Abisme i la Metròpoli, oberts", "good");
+  },
+  // totes les Matrícules d'Honor, i la que portes a cada planeta, ja en la forma evolucionada (abissal i de neó)
+  evolved() {
+    tdDev.planets();
+    for (const id of Object.keys(TD_FORGE)) if (TD_DEFENDERS[id]?.rar === "mh") { td.owned[id] ||= { copies: 1, level: 1, stars: 1 }; if (!td.forge.includes(id)) td.forge.push(id); }
+    td.a2.imbued = Object.fromEntries(Object.keys(TD_MODE_BASE).map(m => [m, true]));
+    tdSave(); tdMhApply(); tdRefreshAll(); toast("🎓 Matrícules evolucionades desbloquejades", "good");
+  },
+  uniques() {
+    const r = tdRoom;
+    for (const base of ["informatic", "forestal"]) { tdRoom = base; for (const id of Object.keys(TD_DEFENDERS)) if (tdUniq(id)) tdGiftCreature(id); }
+    tdRoom = r; tdSave(); tdRefreshAll(); toast("🎁 Granoteta reina i Tió, a l'equip", "good");
+  },
+  notes(on = true) {
+    td.notes = on ? Object.fromEntries(TD_EGGS.map(e => [e.id, td.notes[e.id] || Date.now()])) : {};
+    tdSave(); tdRefreshAll(); tdNotesBadge(); if (!$("ship").hidden) tdShipGo(tdShipRoom);
+    toast(on ? "📔 Totes les notes del quadern" : "📔 Quadern buit: els objectes tornen a estar amagats", "good");
+  },
+  suits(on = true) {
+    td.suits = on ? { ...td.suits, got: Object.keys(TD_SUITS) } : { got: [], on: {} };
+    tdSave(); tdRefreshAll(); if (tdb) tdbRedrawStudent(); toast(on ? "🧥 Tots els vestits (es posen a l'estudiant)" : "🧥 Sense vestits", "good");
+  },
+  xmas() { if (!$("td-lobby").hidden) tdCloseLobby(); $("space").hidden = true; $("ship").hidden = true; document.body.classList.remove("space-open"); tdOpenXmas(); },
+  // l'esdeveniment: comença l'onada n (0: des de zero, sense premis). Si està obert, es torna a obrir allà
+  event(n) {
+    const id = TD_XMAS_ID[tdXmasMode(tdXmasPick || tdXmasBases()[0])], open = !!$("xmas-camp")?.classList.contains("mon");
+    n = Math.max(0, Math.min(TD_XMAS_WAVES, Math.floor(n) || 0));
+    if (n < 1) { for (const i of Object.values(TD_XMAS_ID)) delete td.worlds[i]; tdDev.suits(false); }
+    else td.worlds[id] = { best: Math.max(n - 1, td.worlds[id]?.best || 0), clears: td.worlds[id]?.clears || 0, run: { snap: { wave: n, mana: 5000, towers: td.worlds[id]?.run?.snap?.towers || [] }, speed: 1 } };
+    tdSave();
+    if (open) tdXmasMonGo(false); else if (!$("xmas").hidden) tdXmasMonOpen();
+    toast(n < 1 ? "🎁 Esdeveniment des de zero" : `🎁 Esdeveniment a l'onada ${n}, amb 5.000 de maná`, "good");
+  },
+  eventWin() { const f = $("xmas-camp")?.querySelector("iframe"); if (f) f.contentWindow.postMessage({ tdSbDev: "win" }, "*"); else toast("Obri primer l'esdeveniment", "bad"); },
+  // tot el d'ací dalt de colp
+  news() { tdDev.unlockAll(); tdDev.evolved(); tdDev.uniques(); tdDev.notes(); tdDev.suits(); toast("✨ Totes les novetats desbloquejades", "good"); },
   // combat
   mana(n = 500) { if (tdb) tdb.mana += n; },
   god(on = true) { if (tdb) tdb.god = on; },
@@ -64,7 +110,7 @@ const tdDev = {
   // salta a l'onada n (la següent que comence serà la n)
   gotoWave(n) {
     if (!tdb) return;
-    n = Math.max(1, Math.min(Math.floor(n), tdb.world.waves.length));
+    n = Math.max(1, Math.min(Math.floor(n), tdbWaveCount()));
     tdb.spawnQueue = [];
     for (const e of tdb.enemies) e.el.remove();
     tdb.enemies = [];
@@ -94,14 +140,18 @@ function initTdDev() {
   const sec = document.createElement("div");
   sec.className = "dev-section";
   sec.dataset.ctx = "study"; // a les sales d'estudi, al combat, a l'habitació i a l'acte 2 (no a l'autoescola)
-  sec.innerHTML = `<div class="dev-row"><strong>📚 Estudi</strong>
+  sec.innerHTML = `<div class="dev-row"><strong>✨ Novetats</strong> <button class="small" data-tddev="news">🔓 Tot de colp</button><button class="small" data-tddev="planets">🪐 Abisme i Metròpoli</button><button class="small" data-tddev="evolved">🎓 Matrícules evolucionades</button><button class="small" data-tddev="uniques">🎁 Úniques</button></div>
+    <div class="dev-row"><button class="small" data-tddev="notes">📔 Totes les notes</button><button class="small secondary" data-tddev="nonotes">Buidar quadern</button><button class="small" data-tddev="suits">🧥 Tots els vestits</button><button class="small secondary" data-tddev="nosuits">Llevar vestits</button></div>
+    <div class="dev-row"><strong>🎄 Nadal</strong> <button class="small" data-tddev="xmas">Sala de Nadal</button>Onada <input type="number" id="td-dev-ev" min="1" max="24" value="12" aria-label="Onada de l'esdeveniment"><button class="small" data-tddev="ev">Anar</button>
+      <button class="small" data-tddev="evwin">Guanyar onada</button><button class="small secondary" data-tddev="ev0">Des de zero</button></div>
+    <div class="dev-row"><strong>📚 Estudi</strong>
       <button class="small" data-tddev="perg">+10 📜</button><button class="small" data-tddev="perg100">+100 📜</button>
       <button class="small" data-tddev="saber">+1.000 ✨</button></div>
     <div class="dev-row"><button class="small" data-tddev="unlock">🔓 Desbloquejar tot</button><button class="small" data-tddev="all">Totes les criatures</button><button class="small" data-tddev="stars">★5 a totes</button>
       <button class="small" data-tddev="arts">Artefactes</button><button class="small" data-tddev="act2">🪐 Acte 2</button></div>
     <div class="dev-row">Combat <button class="small" data-tddev="mana">+500 🔮</button><button class="small" data-tddev="god">Cristall invencible</button>
       <button class="small" data-tddev="win">Guanyar onada</button></div>
-    <div class="dev-row">Onada <input type="number" id="td-dev-wave" min="1" max="10" value="5"><button class="small" data-tddev="wave">Anar</button>
+    <div class="dev-row">Onada <input type="number" id="td-dev-wave" min="1" max="100" value="5"><button class="small" data-tddev="wave">Anar</button>
       Vel. ${[1, 3, 5].map(s => `<button class="small secondary" data-tdspeed="${s}">${s}×</button>`).join("")}</div>
     <div class="dev-row"><button class="small" data-tddev="export">Exportar estudi</button><button class="small danger" data-tddev="wipe">Esborrar estudi</button></div>`;
   $("dev-console").insertBefore(sec, $("dev-info"));
@@ -109,6 +159,8 @@ function initTdDev() {
     perg: () => tdDev.pergamins(10), perg100: () => tdDev.pergamins(100), saber: () => tdDev.saber(1000),
     all: () => tdDev.allCreatures(1), unlock: tdDev.unlockAll, stars: tdDev.maxStars, arts: tdDev.allArtifacts, act2: tdDev.act2,
     mana: () => tdDev.mana(500), god: () => tdDev.god(!(tdb && tdb.god)), win: tdDev.winWave,
+    news: tdDev.news, planets: tdDev.planets, evolved: tdDev.evolved, uniques: tdDev.uniques, notes: () => tdDev.notes(), nonotes: () => tdDev.notes(false),
+    suits: () => tdDev.suits(), nosuits: () => tdDev.suits(false), xmas: tdDev.xmas, ev: () => tdDev.event(Number($("td-dev-ev").value)), evwin: tdDev.eventWin, ev0: () => tdDev.event(0),
     wave: () => tdDev.gotoWave(Number($("td-dev-wave").value)), wipe: tdDev.wipe,
     export: () => { const t = tdDev.export(); $("dev-save").value = t; navigator.clipboard?.writeText(t).then(() => toast("📋 Partida d'estudi copiada"), () => {}); },
   };

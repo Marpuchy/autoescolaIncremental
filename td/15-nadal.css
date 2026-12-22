@@ -137,3 +137,7 @@ body.tdb-away #tdb-snowfall { display: none; }
 /* la bonificació del vestit */
 .suit-bonus { color: #ffe08a; font-weight: 600; font-size: 0.82rem; line-height: 1.35; } p.suit-bonus { font-size: 1rem; }
 .suit-active rect { fill: #0b1020; stroke: #ffd98a; stroke-width: 2; } .suit-active text { font-size: 19px; font-weight: 800; fill: #ffe9b0; }
+
+/* les Matrícules que es porten a l'esdeveniment */
+.xm-mon h4 { margin: 12px 0 0; } .xm-mon h4 + p { margin: 2px 0 6px; }
+.xm-allmh { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 14px; } .xm-allmh span { width: 46px; height: 46px; background: #141a24; border-radius: 8px; } .xm-allmh svg { width: 100%; height: 100%; }

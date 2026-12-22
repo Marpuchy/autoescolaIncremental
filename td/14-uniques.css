@@ -111,3 +111,18 @@
 .uq-crownlet.out { animation: uq-crout 0.35s ease-in forwards; }
 @keyframes uq-crout { to { transform: translateY(-26px); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .tdc-granreina *, .tdc-tio *, .uq-fling, .uq-crownlet { animation: none !important; } .uq-fling, .uq-lid { opacity: 0; } }
+
+/* les connexions de la Granoteta reina: canal d'aigua amb un fil d'or i una coroneta (tdbReinaLink, 05-atacs.js) */
+.tdb-reina .rl { fill: none; stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: 100; animation: rl-grow 0.7s ease-out forwards; }
+.tdb-reina.grown .rl { animation: none; stroke-dashoffset: 0; }
+@keyframes rl-grow { to { stroke-dashoffset: 0; } }
+.rl-vora { stroke: #1f7f9e; stroke-width: 13; opacity: 0.55; } .rl-aigua { stroke: #4ac4e6; stroke-width: 8; opacity: 0.75; } .rl-llum { stroke: #d6f8ff; stroke-width: 2; opacity: 0.55; transform: translateY(-2.4px); }
+.rl-or { fill: none; stroke: #ffd65a; stroke-width: 3.6; stroke-linecap: round; stroke-dasharray: 1 21; animation: rl-or 1.1s linear infinite; }
+@keyframes rl-or { to { stroke-dashoffset: -22; } }
+.rl-ona { fill: none; stroke: #d6f8ff; stroke-width: 1.8; opacity: 0; transform-box: fill-box; transform-origin: center; animation: rl-ona 2.1s ease-out infinite; }
+@keyframes rl-ona { 0% { transform: scale(0.4); opacity: 0.8; } 100% { transform: scale(1.5); opacity: 0; } }
+.rl-bassa { fill: #4ac4e6; fill-opacity: 0.4; stroke: #d6f8ff; stroke-width: 1.6; }
+.tdb-reina:not(.grown) .rl-fi { animation: rl-fi 0.4s 0.55s ease-out both; } @keyframes rl-fi { from { opacity: 0; } }
+.tdb-aura-reina .tdb-aura-ring { fill: #4ac4e6; fill-opacity: 0.12; stroke: #ffd65a; }
+.tdb-aura-reina .tdc { filter: drop-shadow(0 0 9px rgba(74, 196, 230, 0.7)); }
+@media (prefers-reduced-motion: reduce) { .tdb-reina * { animation: none !important; } .tdb-reina .rl { stroke-dashoffset: 0; } }

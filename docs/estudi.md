@@ -403,6 +403,8 @@ la forma imbuïda (`TD_MH_METRO_DATA`, `js/td/battle/12-mh-metro.js`). Detall a 
   una ona d'or i una coroneta damunt de cada criatura mentre dura la millora (`tdb.uqCrowns`). El que vola el porta
   `tdbUqTick` (no `<animateMotion>`: va amb la pausa i la velocitat); els gestos duren segons `--uqs` (1 / velocitat). Es giren
   cap on llancen (`.left`). Cada 9 s, la Granoteta rauca (`.sac`).
+- **Connexions de la Granoteta** (`tdbReinaLink`, 22/12): no són les verdes de les plantes; un canal d'aigua en S amb guspires d'or
+  que hi corren, i ones, una fulla i una coroneta a l'altra punta (`tdb-aura-reina`).
 - Dibuix (22/12, vesprada): neó amb precisió, com la resta de la Metròpoli (ajudes `TD_FI`: `12-uniques.js` es carrega
   després de `13-metropoli-precisa.js`). La Granoteta seu en la seua fulla de nenúfar amb la capa d'aigua, la corona d'or
   i el ceptre de la gota; el Tió és un tronc amb els anells del tall per cara, barretina, manta de quadres i grèvol. Ulls
@@ -416,10 +418,10 @@ la forma imbuïda (`TD_MH_METRO_DATA`, `js/td/battle/12-mh-metro.js`). Detall a 
   reina; el text es pot canviar sense canviar l'id: el regal no es torna a donar).
 - **Sala de Nadal** (`js/td/nadal.js`, `td/15-nadal.css`, `TD_XMAS`): del 20/12 al 6/1 (a la versió de proves,
   sempre) hi ha una trampilla al terra de l'habitació (`tdXmasRoom`, i el botó 🎄 al mòbil) que baixa a una sala de la nau
-  decorada. La consola obri el **camp de proves**: tries fins a 8 Matrícules d'Honor dels mons on has passat l'onada
-  100 (`TD_FORGE[id].world`) i un d'eixos mons; s'obri `tdnadal.html` (`js/td/nadal-camp.js`) en un iframe: el combat
-  de veritat amb Nv. 25, ★5, ◆◆◆◆◆, la forma més forta que coneixes (la de la Terra, abissal si has arribat a l'Abisme; la
-  de l'Abisme, de neó si has arribat a la Metròpoli: `TD_SB_PHASE` a `tdWoundOf`), maná infinit, el cristall no es trenca
+  decorada. La consola obri el **camp de proves**: tries fins a 8
+  Matrícules d'Honor **evolucionades** (`tdXmasMhs`: les abissals si has arribat a l'Abisme, les de neó si has arribat a la
+  Metròpoli; sense evolucionar no hi ixen, ho va decidir Marc) i un món passat; s'obri `tdnadal.html` (`js/td/nadal-camp.js`)
+  en un iframe: el combat de veritat amb Nv. 25, ★5, ◆◆◆◆◆, maná infinit, el cristall no es trenca
   i les onades no s'acaben. L'iframe té una partida nova en memòria (`tdSave` no fa res, `TD_SB_DECK` a `tdDeck`) i no
   carrega el núvol: comprovat que el `localStorage` queda idèntic.
 
@@ -468,11 +470,14 @@ Es guarden a `td.notes = { id: ms }`; els ids no es canvien mai. No donen res pe
 ## Esdeveniment de Nadal: «La nit dels joguets oblidats» i els vestits (22/12)
 **El món (`js/td/nadal-mon.js`).** 24 onades escrites una a una (`TD_XMAS_WORLD.waves`), un món per sala (ids 981-986, `event: "nadal"`,
 no surten a la llista de mons). No fer servir ids 9xx acabats en 01-06: la foscor i altres efectes miren `id % 100`.
-- S'hi entra per la capsa de joguets de la sala de Nadal, del 20/12 al 6/1 (`tdEventOver` ho tanca fora de dates).
-- És idle, com els altres: es guarda per onades, no es perd res i continua en segon pla.
+- S'hi entra per la capsa de joguets de la sala de Nadal, del 20/12 al 6/1.
+- **Només es juga amb Matrícules d'Honor**, i amb totes les evolucionades que tens alhora (`tdXmasMhs`), per a vore-les. Sense cap,
+  no es pot començar i ho explica. Va a l'iframe del camp de proves (`tdnadal.html?ev=ID`): cada onada envia el progrés per
+  `postMessage` i `tdXmasMonSave` guarda la millor onada, la represa, el saber i els vestits. No va en segon pla.
 - Enemics (`xmas: true`): Soldadet, Baldufa, Trenet (+Vagonet), Osset, Caixa de sorpresa (+Molla), i els caps Cavallet (onades 12 i 20) i
   Trencanous (24). Pestanya «🎄 Nadal» al bestiari. Els de perfil porten `<g class="xf">` i es giren (`tdXmasFace`).
-- Balanç amb bot (6 criatures): a Nv. 5 (èpiques i llegendàries) s'arriba entre la 13 i la 24; a Nv. 12 s'acaba a totes les sales.
+- Balanç amb bot (totes al màxim): el maná sí que compta (`mana` 240, `waveMana` 70) i la vida puja segons fins on has arribat
+  (`TD_XMAS_HP`: Abisme 14, Metròpoli 45). S'acaben les 24 amb 0-3 onades repetides, sobretot als caps.
 
 **Vestits (`js/td/art/16-vestits.js`).** `td.suits = { got: [ids], on: { informatic, forestal } }`. Tapen la pell i el que es
 porta al cap (l'efecte es queda) i canvien el barret; la mà i les branquies es veuen. Onada 12 i 24: ajolot, `noel` i `trencanous`;
@@ -485,3 +490,8 @@ granoteta, `reimag` i `neus`. Es posen a la fitxa de l'estudiant. No es perden e
 - **Bonificacions** (`TD_SUITS[id].bonus`, del 20/12 al 6/1, amb el vestit posat, a tots els mons): Pare Noel i Rei Mag, +50 % de saber i +25 % de maná
   per onada; Trencanous, +20 % de dany i +30 % als caps; Esperit de l'hivern, +20 % de dany i enemics un 10 % més lents. Se sumen als artefactes
   dins de `tdArtBonus` (`tdSuitBonus`). Els efectes del dibuix són el senyal que està activa; al combat, a més, un rètol davall de l'estudiant.
+
+## Consola de proves: novetats (22/12)
+Secció «✨ Novetats» de la consola 🛠 (tecla `º`, només en local) i `tdDev` al navegador: `news()` (tot de colp), `planets()`, `evolved()`,
+`uniques()`, `notes(true/false)`, `suits(true/false)`, `xmas()` (obri la sala), `event(n)` (l'esdeveniment a l'onada n; 0, des de zero) i
+`eventWin()`. En afegir una cosa que es desbloqueja, posar-la també ací.

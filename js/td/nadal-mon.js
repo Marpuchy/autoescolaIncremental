@@ -1,8 +1,11 @@
 // ===== ESDEVENIMENT DE NADAL · el món «La nit dels joguets oblidats» (dades, dibuixos dels enemics, fons i premis) =====
 // 24 onades (com un calendari d'advent) amb enemics propis: els joguets que l'Oblit s'ha endut perquè ningú els recorda.
 // A la 12 ix el Cavallet i a la 24 el Trencanous: cada un dona un vestit (js/td/art/16-vestits.js), amb una bonificació mentre dura Nadal.
-// Hi ha un món per sala (981-986, el mateix mapa; no 901-906: molts efectes miren id % 100 i els heretaria): s'hi juga amb l'equip, el cristall i els artefactes d'eixa sala, i la
-// vida dels enemics depén del planeta (TD_XMAS_HP). S'hi entra per la sala de Nadal (js/td/nadal.js), només en les dates.
+// Es juga només amb les Matrícules d'Honor evolucionades que tens (abissals i de neó), totes, al màxim (22/12, ho va demanar Marc: per
+// a veure-les totes). El combat va dins d'un iframe a part (tdnadal.html?ev=…, nadal-camp.js), que no toca la partida; en acabar cada
+// onada, la pàgina de fora en guarda el progrés, els vestits i el saber (tdXmasMonSave).
+// Ids 981-986 (un per sala, el mateix mapa; no 901-906: molts efectes miren id % 100 i els heretaria). La vida dels enemics
+// depén de fins a quin planeta has arribat (TD_XMAS_HP). S'hi entra per la sala de Nadal (js/td/nadal.js), només en les dates.
 
 Object.assign(TD_ENEMIES, {
   soldadet:     { name: "Soldadet de plom", hp: 30, speed: 72, lives: 1, mana: 5, saber: 3, size: 74, weak: "foc", strong: "fisic",
@@ -114,9 +117,9 @@ Object.assign(TD_ENEMY_GLOW, Object.fromEntries(Object.keys(TD_ENEMIES).filter(i
 
 // ---- el món: un per sala, tots amb el mateix mapa. hp: el planeta (com més lluny, criatures més fortes)
 const TD_XMAS_WAVES = 24, TD_XMAS_SUIT_AT = { 12: 0, 24: 1 }; // (a quina onada cau cada vestit de TD_SUITS de la carrera)
-const TD_XMAS_HP = { terra: [0.75, 1], abisme: [0.85, 1.6], metropoli: [0.9, 1.7] }; // [vida, com puja fins a l'última onada]
+const TD_XMAS_HP = { terra: [14, 4], abisme: [14, 4], metropoli: [45, 4] }; // [vida, com puja fins a l'onada 30]: a la mida de les Matrícules al màxim
 const TD_XMAS_WORLD = {
-  name: "La nit dels joguets oblidats", layout: "Nadal", mana: 120, event: "nadal", xmasMap: true,
+  name: "La nit dels joguets oblidats", layout: "Nadal", mana: 240, waveMana: 70, event: "nadal", xmasMap: true,
   path: [[-60, 200], [1180, 200], [1180, 480], [300, 480], [300, 750], [1420, 750]],
   slots: [[330, 340], [580, 340], [830, 340], [1040, 340], [1330, 330], [1330, 590], [460, 615], [710, 615], [960, 615], [150, 600], [880, 75], [520, 75]],
   crystal: [1440, 745], student: [120, 400],
@@ -188,12 +191,6 @@ function tdbXmasBackground(world) {
 
 // ---- premis: a l'onada 12 i a la 24, un vestit de la teua carrera (una vegada; es queda per a sempre)
 const tdXmasSuits = base => Object.keys(TD_SUITS).filter(id => TD_SUITS[id].base === base);
-function tdXmasWaveDone(n) {
-  const base = tdBase(tdb.world.mode), id = tdXmasSuits(base)[TD_XMAS_SUIT_AT[n]];
-  if (!id || td.suits.got.includes(id) || tdbViewing()) return;
-  td.suits.got.push(id);
-  tdSuitShow(id);
-}
 // (el dibuix de la carrera del vestit, encara que la sala siga una altra)
 const tdSuitSvg = (id, worn = false) => { const r = tdRoom, base = TD_SUITS[id].base; if (tdBase(r) !== base) tdRoom = base;
   try { return tdStudentSvg(worn && tdBase(r) === base ? td.equipped : [], "", id); } finally { tdRoom = r; } };
@@ -225,34 +222,45 @@ function tdSuitsHtml() {
     <p class="td-hint">${on ? "La bonificació val a tots els mons mentre portes el vestit, fins al 6 de gener: si el veus amb efectes, està activa." : "Fora de Nadal, els vestits només canvien el dibuix."} Tapa la pell i el barret, però les seues millores continuen.</p></section>`;
 }
 
-// ---- l'entrada, des de la sala de Nadal: on es juga i què falta
-// (les sales de la teua carrera on ja has arribat; el jugador de proves, les de les dues)
-function tdXmasRooms() {
-  const who = cloudWho(), test = !who || PLAYERS[who]?.test;
-  return Object.keys(TD_XMAS_ID).filter(m => { const pl = tdPlanetOf(m), base = tdBase(m);
-    return (test || ROOM_OWNER[base] === who) && (test || pl === "terra" || (tdA2Unlocked(pl) && tdA2Arrived(pl, base))); });
-}
+// ---- l'entrada, des de la sala de Nadal
+// les carreres que pots jugar (la teua; el jugador de proves, les dues) i el món: el del planeta més lluny on has arribat
+const tdXmasBases = () => { const who = cloudWho(); return ["informatic", "forestal"].filter(b => !who || PLAYERS[who]?.test || ROOM_OWNER[b] === who); };
+const tdXmasMode = base => ({ terra: { informatic: "informatic", forestal: "forestal" }, ...Object.fromEntries(Object.entries(TD_A2_PLANETS).map(([k, p]) => [k, p.rooms])) })[tdXmasReached("metropoli") ? "metropoli" : tdXmasReached("abisme") ? "abisme" : "terra"][base];
 let tdXmasPick = null;
 function tdXmasMonHtml() {
-  const rooms = tdXmasRooms(); if (!rooms.includes(tdXmasPick)) tdXmasPick = rooms.includes(tdRoom) ? tdRoom : rooms.at(-1);
-  const m = tdXmasPick, base = tdBase(m), id = TD_XMAS_ID[m], p = td.worlds[id] || { best: 0, clears: 0 }, at = p.run?.snap?.wave;
+  const bases = tdXmasBases(); if (!bases.includes(tdXmasPick)) tdXmasPick = bases.includes(tdBase(tdRoom)) ? tdBase(tdRoom) : bases[0];
+  const base = tdXmasPick, id = TD_XMAS_ID[tdXmasMode(base)], p = td.worlds[id] || { best: 0, clears: 0 }, at = p.run?.snap?.wave, mhs = tdXmasMhs();
   const best = Math.max(...Object.entries(TD_XMAS_ID).filter(([k]) => tdBase(k) === base).map(([, i]) => td.worlds[i]?.best || 0));
   return `<div class="td-card xm-card xm-mon" role="dialog" aria-label="${TD_XMAS_WORLD.name}"><button class="small secondary hub-card-close" data-xmas="close" aria-label="Tancar">✕</button>
     <h3>🎁 ${TD_XMAS_WORLD.name}</h3>
-    <p>L'Oblit s'ha endut els joguets que ningú recordava i els ha donat corda. ${TD_XMAS_WAVES} onades, una per cada dia fins a Nit de Nadal: a la 12 ve el Cavallet i a la 24, el Trencanous. Si una onada va mal, es torna a fer.</p>
-    ${rooms.length > 1 ? `<div class="xm-rooms" role="group" aria-label="Amb quina sala jugues">${rooms.map(r => `<button class="small${r === m ? "" : " secondary"}" data-xmas-room="${r}" aria-pressed="${r === m}">${TD_ROOMS[r].title.split(" · ")[0]}</button>`).join("")}</div><p class="muted">Jugues amb l'equip i el cristall d'eixa sala. Els enemics s'ajusten al planeta.</p>` : ""}
+    <p>L'Oblit s'ha endut els joguets que ningú recordava i els ha donat corda. Són ${TD_XMAS_WAVES} onades: a la 12 ve el Cavallet i a la 24, el Trencanous. Si una onada va mal, es torna a fer.</p>
+    ${bases.length > 1 ? `<div class="xm-rooms" role="group" aria-label="Quins vestits vols guanyar">${bases.map(b => `<button class="small${b === base ? "" : " secondary"}" data-xmas-room="${b}" aria-pressed="${b === base}">${b === "forestal" ? "🐸 Granoteta" : "🎓 Ajolot"}</button>`).join("")}</div>` : ""}
     <ol class="xm-cal" aria-label="Millor onada: ${best} de ${TD_XMAS_WAVES}">${Array.from({ length: TD_XMAS_WAVES }, (_, i) => { const n = i + 1; return `<li class="${n <= best ? "done" : ""}${TD_XMAS_SUIT_AT[n] !== undefined ? " prize" : ""}">${n <= best ? "✓" : TD_XMAS_SUIT_AT[n] !== undefined ? "🎁" : n}</li>`; }).join("")}</ol>
+    <h4>Només Matrícules d'Honor</h4>
+    ${mhs.length ? `<p class="muted">Portes totes les evolucionades que tens (${mhs.length}), al nivell màxim. El maná sí que compta.</p><div class="xm-allmh">${mhs.map(i => `<span title="${tdXmasMhName(i)}">${tdXmasMhArt(i)}</span>`).join("")}</div>` : `<p>${tdXmasNoMhs()}</p>`}
     <div class="suits-row">${tdXmasSuits(base).map((s, i) => { const got = td.suits.got.includes(s); return `<div class="suit-item${got ? " on" : ""}"><span class="suit-mini">${tdSuitSvg(s)}</span><strong>${TD_SUITS[s].name}</strong><span class="suit-bonus">${tdSuitBonusText(s)}</span><span class="muted">${got ? "✔ Ja és teu" : `Onada ${Object.keys(TD_XMAS_SUIT_AT)[i]}`}</span></div>`; }).join("")}</div>
-    <div class="xm-go"><span class="muted">${at ? `En marxa: onada ${at}` : p.clears ? `Acabat ${p.clears}×` : "Fins al 6 de gener"}</span>${at > 1 ? `<button class="secondary" data-xmas="mon-reset">↻ Des de l'inici</button>` : ""}<button data-xmas="mon-go">▶ ${at > 1 ? "Continuar" : "Començar"}</button></div></div>`;
+    <div class="xm-go"><span class="muted">${at ? `En marxa: onada ${at}` : p.clears ? `Acabat ${p.clears}×` : "Fins al 6 de gener"}</span>${at > 1 ? `<button class="secondary" data-xmas="mon-reset">↻ Des de l'inici</button>` : ""}<button data-xmas="mon-go"${mhs.length ? "" : " disabled"}>▶ ${at > 1 ? "Continuar" : "Començar"}</button></div></div>`;
 }
 function tdXmasMonOpen() { $("xmas-info").innerHTML = tdXmasMonHtml(); $("xmas-info").hidden = false; }
+let tdXmasMonNow = null; // { id, base } del combat obert
 function tdXmasMonGo(reset) {
-  const m = tdXmasPick, id = TD_XMAS_ID[m]; if (!id || !tdXmasOn()) return;
-  const go = () => {
-    $("xmas").hidden = true; document.body.classList.remove("xmas-open"); $("xmas-info").hidden = true;
-    tdOpenLobby(m); // (l'equip, el cristall i els artefactes d'eixa sala)
-    if (reset) tdResetWorld(id, false);
-    tdOpenBattle(id);
-  };
-  if (TD_MODE_PLANET[m] && !tdAct2Ready()) tdAct2Load().then(go, () => toast("⚠️ No s'ha pogut carregar: torna-ho a provar", "bad")); else go();
+  const base = tdXmasPick, mhs = tdXmasMhs(), id = TD_XMAS_ID[tdXmasMode(base)]; if (!id || !mhs.length || !tdXmasOn() || tdViewingOf) return;
+  if (reset) { delete td.worlds[id]?.run; tdSave(); }
+  let snap = td.worlds[id]?.run?.snap; if (snap && snap.towers.some(t => !mhs.includes(t[1]))) snap = null; // (una partida d'abans, amb altres criatures)
+  tdXmasCampClose(); tdXmasMonNow = { id, base };
+  const o = document.createElement("div"); o.id = "xmas-camp"; o.className = "mon";
+  o.innerHTML = `<iframe title="${TD_XMAS_WORLD.name}" src="tdnadal.html?ev=${id}&m=${encodeURIComponent(tdXmasMhQuery(mhs))}&s=${td.suits.on[base] || ""}${snap ? `&r=${encodeURIComponent(JSON.stringify(snap))}` : ""}"></iframe>`;
+  $("xmas").appendChild(o); $("xmas-info").hidden = true;
+}
+// el que diu l'iframe: { best, clears, run, saber, seen }. Només es creu el que té sentit
+function tdXmasMonSave(m) {
+  if (!tdXmasMonNow || tdViewingOf || !tdXmasOn()) return;
+  const w = tdRun(tdXmasMonNow.id), n = Math.max(0, Math.min(TD_XMAS_WAVES, m.best | 0));
+  w.best = Math.max(w.best || 0, n);
+  if (m.won) w.clears = (w.clears || 0) + 1;
+  if (m.snap && Number.isInteger(m.snap.wave) && Array.isArray(m.snap.towers)) w.run = { snap: m.snap }; else if (m.won) delete w.run;
+  td.saber += Math.max(0, Math.min(1e5, Math.round(+m.saber || 0)));
+  for (const t of Array.isArray(m.seen) ? m.seen : []) if (TD_ENEMIES[t]?.xmas && !td.seen.includes(t)) td.seen.push(t);
+  for (const at of Object.keys(TD_XMAS_SUIT_AT)) if (n >= at) { const id = tdXmasSuits(tdXmasMonNow.base)[TD_XMAS_SUIT_AT[at]]; if (!td.suits.got.includes(id)) { td.suits.got.push(id); tdSuitShow(id); } }
+  tdSave();
 }

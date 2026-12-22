@@ -155,7 +155,7 @@ function setDevOpen(open) {
 function devPlace() {
   const shown = id => $(id) && !$(id).hidden;
   if (shown("space") || shown("ship")) return "act2";
-  if (shown("td-battle") || shown("td-lobby")) return "study";
+  if (shown("td-battle") || shown("td-lobby") || shown("xmas")) return "study";
   if (shown("room")) return "room";
   return "auto";
 }
@@ -247,7 +247,7 @@ function initDevConsole() {
   document.body.appendChild(panel);
   // si canvies de lloc amb la consola oberta, s'adapta
   const mo = new MutationObserver(() => { if (!panel.hidden) devApplyPlace(); });
-  for (const id of ["room", "space", "ship", "td-lobby", "td-battle", "hub"]) if ($(id)) mo.observe($(id), { attributes: true, attributeFilter: ["hidden"] });
+  for (const id of ["room", "space", "ship", "xmas", "td-lobby", "td-battle", "hub"]) if ($(id)) mo.observe($(id), { attributes: true, attributeFilter: ["hidden"] });
 
   $("dev-autopass").checked = devSettings.autoPassExams;
   $("dev-god").checked = devSettings.godMode;

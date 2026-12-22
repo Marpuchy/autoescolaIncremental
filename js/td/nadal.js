@@ -116,17 +116,27 @@ function tdCloseXmas() {
 }
 
 // ---- el camp de proves: què es pot triar
-// les Matrícules dels mons que ja has passat (la del món: TD_FORGE[id].world) i la seua forma més forta, si ja l'has vista:
-// les de la Terra, l'abissal (fase 4) si ja has arribat a l'Abisme; les de l'Abisme, la de neó si ja has arribat a la Metròpoli
-const tdXmasReached = pl => !!(pl === "abisme" ? td.a2?.arrived && Object.values(td.a2.arrived).some(Boolean) : td.a2?.reached?.[pl] && Object.values(td.a2.reached[pl]).some(Boolean));
+// Les Matrícules dels mons que ja has passat (la del món: TD_FORGE[id].world), sempre en la forma evolucionada: les de la Terra,
+// l'abissal (fase 4) si ja has arribat a l'Abisme; les de l'Abisme, la de neó si ja has arribat a la Metròpoli; les de la Metròpoli
+// ja són de neó. Les que encara no tenen desbloquejada l'evolució no ixen (22/12, ho va demanar Marc). També per a l'esdeveniment.
+const tdXmasReached = pl => !!(pl === "abisme" ? td.a2?.arrived && Object.values(td.a2.arrived).some(Boolean) : td.a2?.reached?.[pl] && Object.values(td.a2.reached[pl]).some(Boolean))
+  || TD_WORLDS.some(w => !w.event && tdPlanetOf(w.mode) === pl && ((td.worlds?.[w.id]?.clears || 0) > 0 || (td.worlds?.[w.id]?.best || 0) > 0)); // (o ja hi has jugat)
 function tdXmasPhase(id) {
   const pl = tdPlanetOfWorld(TD_FORGE[id].world);
   if (pl === "terra" && TD_MH_ABYSS[id] && tdXmasReached("abisme")) return 4;
   if (pl === "abisme" && typeof TD_MH_METRO_DATA !== "undefined" && TD_MH_METRO_DATA[id] && tdXmasReached("metropoli")) return 4;
   return null;
 }
-const tdXmasMhs = () => Object.keys(TD_FORGE).filter(id => TD_DEFENDERS[id] && TD_MH_ORIG(id).rar === "mh" && (td.worlds?.[TD_FORGE[id].world]?.clears || 0) > 0)
+const tdXmasPassed = () => Object.keys(TD_FORGE).filter(id => TD_DEFENDERS[id] && TD_MH_ORIG(id).rar === "mh" && (td.worlds?.[TD_FORGE[id].world]?.clears || 0) > 0);
+const tdXmasMhs = () => tdXmasPassed().filter(id => tdXmasPhase(id) === 4 || tdPlanetOfWorld(TD_FORGE[id].world) === "metropoli")
   .sort((a, b) => TD_FORGE[a].world - TD_FORGE[b].world);
+const tdXmasMhName = id => tdXmasPhase(id) === 4 ? TD_MH_ABYSS[id]?.name || TD_MH_METRO_DATA?.[id]?.name || TD_DEFENDERS[id].name : TD_MH_ORIG(id).name;
+const tdXmasMhArt = id => tdXmasPhase(id) === 4 ? tdFormSvg(id, 4) : tdCreatureSvg(id); // (el dibuix de la forma, no el de la bàsica)
+const tdXmasMhTag = id => tdPlanetOfWorld(TD_FORGE[id].world) === "terra" ? "abissal" : "de neó";
+// per què no n'hi ha cap
+const tdXmasNoMhs = () => tdXmasPassed().length ? "Les Matrícules que tens encara no han evolucionat: les abissals s'obrin en arribar a l'Abisme, i les de neó, a la Metròpoli."
+  : "Encara no has passat l'onada 100 de cap món. Quan ho faces i arribes a l'Abisme, ací eixirà la seua Matrícula d'Honor abissal.";
+const tdXmasMhQuery = ids => ids.map(id => { const p = tdXmasPhase(id); return p == null ? id : `${id}:${p}`; }).join(",");
 const tdXmasWorlds = () => TD_WORLDS.filter(w => !w.soon && w.id < 900 && (td.worlds?.[w.id]?.clears || 0) > 0);
 let tdXmasSel = [], tdXmasWorld = null;
 function tdXmasPicker() {
@@ -134,19 +144,18 @@ function tdXmasPicker() {
   tdXmasSel = tdXmasSel.filter(id => mhs.includes(id));
   if (!worlds.some(w => w.id === tdXmasWorld)) tdXmasWorld = worlds[worlds.length - 1]?.id ?? null;
   const box = $("xmas-info");
-  const name = id => { const p = tdXmasPhase(id); return p === 4 ? (TD_MH_ABYSS[id]?.name || TD_MH_METRO_DATA?.[id]?.name || TD_DEFENDERS[id].name) : TD_MH_ORIG(id).name; };
   box.innerHTML = `<div class="td-card xm-card" role="dialog" aria-label="Camp de proves"><button class="small secondary hub-card-close" data-xmas="close" aria-label="Tancar">✕</button>
     <h3>🎄 Camp de proves</h3>
-    ${!mhs.length ? `<p class="muted">Encara no has passat l'onada 100 de cap món: quan ho faces, ací podràs provar la seua Matrícula d'Honor.</p>` : `
-    <p class="muted">Tria fins a ${TD_XMAS.max} Matrícules d'Honor dels mons que has passat i on jugar. Totes van al màxim (Nv. 25, ★5, ◆◆◆◆◆ i la forma més forta que coneixes), amb maná infinit i distraccions sense fi. Només és per jugar: no guarda res.</p>
+    ${!mhs.length ? `<p class="muted">${tdXmasNoMhs()}</p>` : `
+    <p class="muted">Tria fins a ${TD_XMAS.max} Matrícules d'Honor evolucionades, abissals o de neó, i on jugar. Totes van al màxim (Nv. 25, ★5 i ◆◆◆◆◆), amb maná infinit i distraccions sense fi. Només és per jugar: no guarda res.</p>
     <label class="xm-world">🗺️ Món: <select data-xmas-world>${worlds.map(w => `<option value="${w.id}"${w.id === tdXmasWorld ? " selected" : ""}>${tdPlanetIcon(tdPlanetOfWorld(w.id))} ${w.name}</option>`).join("")}</select></label>
-    <div class="xm-mhs">${mhs.map(id => `<button class="xm-mh${tdXmasSel.includes(id) ? " on" : ""}" data-xmas-mh="${id}" aria-pressed="${tdXmasSel.includes(id)}"><span class="xm-mh-art">${tdCreatureSvg(id)}</span><span>${name(id)}</span>${tdXmasPhase(id) === 4 ? `<em>${tdPlanetOfWorld(TD_FORGE[id].world) === "terra" ? "abissal" : "de neó"}</em>` : ""}</button>`).join("")}</div>
+    <div class="xm-mhs">${mhs.map(id => `<button class="xm-mh${tdXmasSel.includes(id) ? " on" : ""}" data-xmas-mh="${id}" aria-pressed="${tdXmasSel.includes(id)}"><span class="xm-mh-art">${tdXmasMhArt(id)}</span><span>${tdXmasMhName(id)}</span><em>${tdXmasMhTag(id)}</em></button>`).join("")}</div>
     <div class="xm-go"><span class="muted">${tdXmasSel.length} / ${TD_XMAS.max}</span><button data-xmas="go"${tdXmasSel.length ? "" : " disabled"}>▶ Començar</button></div>`}</div>`;
   box.hidden = false;
 }
 function tdXmasCampOpen() {
   if (!tdXmasSel.length || tdXmasWorld == null) return;
-  const m = tdXmasSel.map(id => { const p = tdXmasPhase(id); return p == null ? id : `${id}:${p}`; }).join(",");
+  const m = tdXmasMhQuery(tdXmasSel);
   tdXmasCampClose();
   const o = document.createElement("div"); o.id = "xmas-camp";
   o.innerHTML = `<iframe title="Camp de proves" src="tdnadal.html?m=${encodeURIComponent(m)}&w=${tdXmasWorld}"></iframe>`;
@@ -154,7 +163,11 @@ function tdXmasCampOpen() {
   $("xmas-info").hidden = true;
 }
 function tdXmasCampClose() { $("xmas-camp")?.remove(); }
-addEventListener("message", ev => { if (ev.data?.tdSandbox === "close" && ev.source === $("xmas-camp")?.querySelector("iframe")?.contentWindow) tdXmasCampClose(); });
+addEventListener("message", ev => {
+  if (!ev.data?.tdSandbox || ev.source !== $("xmas-camp")?.querySelector("iframe")?.contentWindow) return;
+  if (ev.data.tdSandbox === "close") { const mon = $("xmas-camp").classList.contains("mon"); tdXmasCampClose(); if (mon) tdXmasMonOpen(); }
+  else if (ev.data.tdSandbox === "mon") tdXmasMonSave(ev.data); // (l'esdeveniment: onada, premis i saber, de veritat)
+});
 
 function initXmas() {
   const go = id => {
