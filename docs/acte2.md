@@ -1307,4 +1307,11 @@ físic 0,79, elèctric 0,86, foc 1,31, natura 1, arcà 1,02, buit 1,03, aigua 1,
 - % de la mediana de la seua raresa, elèctriques: Dron depurador 40, Mecha 50, Parallamps 52, Radar 52, Qualitat de l'aire 53, Satèl·lit 54,
   Transformador 55. Per dalt: Àbac 233, Hotel 213, Mapa de calor 190, Nau de ping 157, Horta 156.
 - Git de la ciutat (22), Bessó (59) i Compactadora (59) no es mesuren bé amb immortals: maten per fusió, copien o necessiten ferralla.
-- Úniques (contra les mítiques de la Metròpoli): Granoteta reina 93 (més l'aura), Tió 148. Pendent que Marc decidisca els ajustos.
+- Úniques (contra les mítiques de la Metròpoli): Granoteta reina 93 (més l'aura), Tió 148. Es queden igual.
+- **Ajust per raresa** (Marc: «ten en cuenta la rareza»): objectiu fix, no la mediana. Comuna 12, rara 20, èpica 32, llegendària 50, mítica 80,
+  Matrícula 150 (mitjana geomètrica de molts i pocs enemics × elements); només es toquen les que se n'ixen més d'un 25 %. `dmg`:
+  Transformador 6→11, Semàfor 15→25, Trampa 15→18 (a més, marca), Àbac 29→19, Cérvol perdut 25→20, Radar 16→31, Dron depurador 50→80 (a més,
+  para), Hotel 26→12, Grua 40→30, Satèl·lit 22→40, Qualitat 22→41, Mapa de calor 35→18, Fractal 29→22, Heura 31→24, Rat penat 21→16,
+  Sismògraf 14→11, Horta 172→111, Accelerador 34→45, Ciutat 32→25, Parallamps 36→60, Mecha 50→87, Gratacel 46→31, Nau de ping 37→20.
+- Sense tocar: Git, Bessó i Compactadora (no es mesuren així) i Ailant (especialista de grups). Amb la vida ×5, el bot arriba a la mateixa onada
+  que abans (±3) als mons 1 i 3 de les dues sales.
