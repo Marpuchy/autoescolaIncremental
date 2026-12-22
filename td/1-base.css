@@ -95,6 +95,7 @@
 .rar-epic { --rc: #b48cff; }
 .rar-llegendari { --rc: #ffc23f; }
 .rar-mitic { --rc: #ff5ab0; }
+.rar-unica { --rc: #3ee8a8; }
 
 @media (prefers-reduced-motion: reduce) {
   .tdc *, .tde, .tde *, .td-student-svg * { animation: none !important; }

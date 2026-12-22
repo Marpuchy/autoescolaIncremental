@@ -180,16 +180,33 @@ function tdRenderPanel() {
   tdArenaWatch();
   tdLobbyHud();
 }
-// (14/12) la demostració del grimori de vegades no arrancava (es quedava en negre, al mòbil): ja no és «lazy» i, si en
-// 5 s no ha avisat que ha arrancat (tddemo.html fa postMessage), es torna a carregar (dues vegades com a molt)
-const tdArenaOk = new WeakSet();
+// La demostració del grimori avisa quan ha arrancat (tddemo.html fa postMessage). Si acaba de carregar i no avisa, és que té
+// fitxers vells a la memòria del navegador (22/12: després d'una actualització, les criatures noves es quedaven en negre):
+// es tornen a baixar tots i es recarrega. Si no acaba de carregar en 12 s, també (dues vegades com a molt)
+const tdArenaOk = new WeakSet(), tdArenaSeen = new WeakSet();
 addEventListener("message", ev => { if (!ev.data?.tdDemo) return; for (const f of document.querySelectorAll("iframe.tdbook-arena")) if (f.contentWindow === ev.source) { tdArenaOk.add(f); f.classList.add("ready"); } });
+async function tdArenaFresh() {
+  if (!location.protocol.startsWith("http")) return; // (obert des del disc no hi ha memòria cau)
+  try {
+    const page = await (await fetch("tddemo.html", { cache: "reload" })).text();
+    const files = [...new DOMParser().parseFromString(page, "text/html").querySelectorAll("script[src], link[rel=stylesheet]")].map(n => n.getAttribute("src") || n.getAttribute("href"));
+    await Promise.all(files.map(u => fetch(u, { cache: "reload" }).then(r => r.arrayBuffer())));
+  } catch { /* sense connexió: es recarrega igual */ }
+}
 function tdArenaWatch() {
   for (const f of document.querySelectorAll("iframe.tdbook-arena")) {
-    if (f.dataset.watch) continue; f.dataset.watch = "0";
-    const check = () => { if (!f.isConnected || tdArenaOk.has(f)) return; const n = Number(f.dataset.watch) + 1; if (n > 2) return;
-      f.dataset.watch = n; f.src = f.getAttribute("src"); setTimeout(check, 5000); };
-    setTimeout(check, 5000);
+    if (tdArenaSeen.has(f)) continue; tdArenaSeen.add(f);
+    f.classList.remove("ready"); // (un iframe acabat de posar sempre torna a començar)
+    let tries = 0, timer = 0;
+    const bad = async () => {
+      if (!f.isConnected || tdArenaOk.has(f) || tries >= 2) return;
+      tries++; clearTimeout(timer);
+      await tdArenaFresh();
+      if (!f.isConnected || tdArenaOk.has(f)) return;
+      f.src = f.getAttribute("src"); timer = setTimeout(bad, 12000);
+    };
+    f.addEventListener("load", () => { clearTimeout(timer); timer = setTimeout(bad, 1000); });
+    timer = setTimeout(bad, 12000);
   }
 }
 const tdSubjTabs = () => `<div class="td-tabs">${tdFields().map(s => [s, TD_SUBJECTS[s]]).map(([s, d]) =>
@@ -876,7 +893,7 @@ function tdTurnPage(dir, to = null) {
   // en acabar de girar, la pàgina nova al seu lloc. També per temps: si l'animació no arriba a acabar (el llibre
   // amagat, el mòbil que no anima), la fulla vella es quedava damunt (amb l'índex d'abans, encara il·luminat)
   let done = false;
-  const finish = () => { if (done) return; done = true; under.innerHTML = newUnder; leaf.remove(); delete sp.dataset.turning; sp.tdEndTurn = null; };
+  const finish = () => { if (done) return; done = true; under.innerHTML = newUnder; leaf.remove(); delete sp.dataset.turning; sp.tdEndTurn = null; tdArenaWatch(); };
   sp.tdEndTurn = finish;
   leaf.addEventListener("animationend", ev => { if (ev.target === leaf) finish(); });
   setTimeout(finish, 500);

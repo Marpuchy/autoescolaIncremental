@@ -495,3 +495,9 @@ granoteta, `reimag` i `neus`. Es posen a la fitxa de l'estudiant. No es perden e
 Secció «✨ Novetats» de la consola 🛠 (tecla `º`, només en local) i `tdDev` al navegador: `news()` (tot de colp), `planets()`, `evolved()`,
 `uniques()`, `notes(true/false)`, `suits(true/false)`, `xmas()` (obri la sala), `event(n)` (l'esdeveniment a l'onada n; 0, des de zero) i
 `eventWin()`. En afegir una cosa que es desbloqueja, posar-la també ací.
+
+## Fitxers vells després d'una actualització (22/12)
+GitHub Pages deixa els fitxers 10 minuts a la memòria del navegador i Ctrl+F5 només refresca la pàgina, no els iframes: la demostració
+del grimori arrancava amb codi vell i les Úniques es quedaven en negre. Ara `sw.js` pregunta sempre si pàgines, scripts i estils han
+canviat, i si la demostració carrega però no avisa en 1 s, `tdArenaFresh` torna a baixar els seus fitxers i la recarrega. Tot iframe
+`.tdbook-arena` nou ha de passar per `tdArenaWatch` (també en acabar de girar pàgina). Una raresa nova necessita el seu `.rar-X { --rc }`.
