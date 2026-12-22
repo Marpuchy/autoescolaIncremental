@@ -16,6 +16,7 @@ function tdbUqAct(t, cls, ...remove) {
 }
 // es gira cap on llança (el dibuix mira a la dreta; prop de la vertical es queda com estava)
 function tdbUqTurn(t, e) {
+  if (t.uqStill > tdb.time) return; // (mentre fa el «Caga tió» no es gira)
   const dx = tdbS(...tdbPos(e))[0] - tdbS(...tdbTPos(t))[0];
   if (Math.abs(dx) <= 30 || !t.svg || t.svg.classList.contains("left") === dx < 0) return;
   t.svg.style.setProperty("--uqs", (1 / tdbUqSpd()).toFixed(2)); t.svg.classList.toggle("left", dx < 0); t.throwAt = null; // (les peces han canviat de costat)
@@ -162,7 +163,7 @@ Object.assign(TD_SPECIAL_FX, {
   cagatio: (t, s, target, ab) => {
     const pool = tdbInRange(t).filter(o => !o.def.pile), [x, y] = tdbMtTop(t);
     if (target) tdbUqTurn(t, target);
-    tdbUqAct(t, "caga", "kick");
+    tdbUqAct(t, "caga", "kick"); t.uqStill = tdb.time + 1.9;
     tdbNumber(x, y - 70, "🎁 caga tió!", "#ff6a5a", true);
     tdb.mana += s.mana; tdbNumber(x, y - 40, `+${s.mana} maná`, "#e8c070");
     if (!pool.length) return;

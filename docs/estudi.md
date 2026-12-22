@@ -403,8 +403,9 @@ la forma imbuïda (`TD_MH_METRO_DATA`, `js/td/battle/12-mh-metro.js`). Detall a 
   una ona d'or i una coroneta damunt de cada criatura mentre dura la millora (`tdb.uqCrowns`). El que vola el porta
   `tdbUqTick` (no `<animateMotion>`: va amb la pausa i la velocitat); els gestos duren segons `--uqs` (1 / velocitat). Es giren
   cap on llancen (`.left`). Cada 9 s, la Granoteta rauca (`.sac`).
-- Dibuix (refet el 22/12): figures amb volum (color pla + ombra + llum) i vora de neó, sense degradats ni ids. Porten
-  **cara**, excepció a la regla de les criatures sense cara (ho va demanar Marc): els ulls parpellegen baixant la parpella (`.lid`).
+- Dibuix (22/12, estil minimalista triat per Marc): siluetes geomètriques fosques en dos plans (`F(d, fosc, línia, gruix,
+  pla, clar)`), una línia de neó i un o dos accents. Els ulls (excepció: els va demanar Marc), dues ranures de llum que
+  parpellegen (`.eye`); sense boca.
   El Tió no pot tindre `throw.c` (deixaria de llançar els regals `.al` / `.ar` del costat): el «Caga tió» busca `.butt`.
 - Codi: `js/td/art/12-uniques.js` (dibuixos), `js/td/battle/14-uniques.js` (efectes), `td/14-uniques.css` (animacions
   de repòs pròpies). Demostracions a `TD_DEMO_SCENES`.
