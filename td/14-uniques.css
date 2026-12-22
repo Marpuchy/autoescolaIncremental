@@ -23,20 +23,17 @@
 :is(.tdc-granreina, .tdc-tio) .dir { transform-box: view-box; transform-origin: 60px 60px; transition: transform calc(0.12s * var(--uqs, 1)) ease-out; }
 :is(.tdc-granreina, .tdc-tio).left .dir { transform: scaleX(-1); }
 :is(.tdc-granreina, .tdc-tio).fire .b { animation: td-float 2.6s ease-in-out infinite; } /* (el colp el fa el seu gest) */
-/* el tir: el braç va arrere i tira; la mà es queda buida (.away) fins que el ceptre torna (.catch) */
+/* el tir: carrega la gota i apunta amb el ceptre com una vareta (l'encanteri ix de la gota) */
 .tdc-granreina .al { animation: none; }
-.tdc-granreina.away .al { opacity: 0; }
 .tdc-granreina .arm { transform-box: view-box; transform-origin: 74px 75px; }
-.tdc-granreina.cast .arm { animation: uq-throw calc(0.5s * var(--uqs, 1)) ease-out; }
-@keyframes uq-throw { 30% { transform: rotate(-30deg) translateY(-2px); } 48% { transform: rotate(30deg) translate(3px, 1px); } 65% { transform: rotate(24deg); } 100% { transform: none; } }
+.tdc-granreina.cast .arm { animation: uq-point calc(0.5s * var(--uqs, 1)) ease-out; }
+@keyframes uq-point { 24% { transform: rotate(-16deg) translateY(-2px); } 40% { transform: rotate(28deg) translate(2px, 0); } 58% { transform: rotate(22deg); } 100% { transform: none; } }
+.tdc-granreina.cast .orb { animation: uq-charge calc(0.5s * var(--uqs, 1)) ease-out; }
+@keyframes uq-charge { 28% { transform: scale(1.55); filter: brightness(1.9); } 42% { transform: scale(0.45); filter: brightness(2.2); } 100% { transform: scale(1); } }
 .tdc-granreina.cast .head { animation: uq-nod calc(0.5s * var(--uqs, 1)) ease-out; }
 @keyframes uq-nod { 30% { transform: rotate(-6deg) translateX(-2px); } 48% { transform: rotate(6deg) translate(3px, 1px); } 100% { transform: rotate(-1.5deg); } }
 .tdc-granreina.cast .cape { animation: uq-flap calc(0.6s * var(--uqs, 1)) ease-out; }
 @keyframes uq-flap { 35% { transform: scaleX(0.92) skewX(4deg); } 60% { transform: scaleX(1.14) skewX(-3deg); } 100% { transform: scaleX(0.98) skewX(-1.2deg); } }
-.tdc-granreina.catch .arm { animation: uq-catch calc(0.32s * var(--uqs, 1)) ease-out; }
-@keyframes uq-catch { 0% { transform: rotate(-14deg) translateX(-3px); } 55% { transform: rotate(5deg); } 100% { transform: none; } }
-.tdc-granreina.catch .orb { animation: uq-orbflash calc(0.4s * var(--uqs, 1)) ease-out; }
-@keyframes uq-orbflash { 0% { transform: scale(1.7); filter: brightness(2); } 100% { transform: scale(1); } }
 /* «Decret reial»: s'arrupix, bota amb el ceptre en alt i la capa oberta, i cau pegant un colp (al 42 %) */
 .tdc-granreina.decret .b { transform-origin: 50% 100%; animation: uq-dhop calc(1s * var(--uqs, 1)) ease-in-out; }
 @keyframes uq-dhop { 12% { transform: scale(1.1, 0.86); } 28% { transform: translateY(-17px) scale(0.95, 1.07); } 42% { transform: scale(1.14, 0.84); } 56% { transform: translateY(-3px) scale(0.98, 1.03); } 72%, 100% { transform: none; } }
@@ -93,7 +90,7 @@
 @keyframes uq-pop { 30% { transform: translateX(-4px) rotate(-3deg) scaleX(0.95); } }
 /* ---- efectes del combat */
 .uq-fly, .uq-fx, .uq-crownlet { pointer-events: none; }
-.uq-fx :is(.uq-tr, .uq-fling, .uq-ring, .uq-flash, .uq-wcrown, .uq-lid, .uq-dust, .uq-puff, .uq-wave, .uq-beams) { transform-box: fill-box; transform-origin: center; }
+.uq-fx :is(.uq-tr, .uq-fling, .uq-ring, .uq-flash, .uq-wcrown, .uq-lid, .uq-dust, .uq-puff, .uq-wave, .uq-beams, .uq-bloom) { transform-box: fill-box; transform-origin: center; }
 .uq-tr { animation: uq-tr calc(0.45s * var(--uqs, 1)) ease-out forwards; }
 @keyframes uq-tr { to { transform: translateY(12px) scale(0.2); opacity: 0; } }
 .uq-fling { animation: uq-fling calc(0.9s * var(--uqs, 1)) linear forwards; }
@@ -104,6 +101,8 @@
 @keyframes uq-flash { 0% { transform: scale(0.5); opacity: 1; } 100% { transform: scale(1.6); opacity: 0; } }
 .uq-fx .uq-wcrown { transform-origin: 50% 100%; animation: uq-wcrown calc(0.5s * var(--uqs, 1)) ease-out forwards; }
 @keyframes uq-wcrown { 0% { transform: scale(0.4, 0.1); } 45% { transform: scale(1, 1.15); opacity: 1; } 100% { transform: scale(1.25, 0.15); opacity: 0; } }
+.uq-bloom { animation: uq-bloom calc(0.6s * var(--uqs, 1)) ease-out forwards; }
+@keyframes uq-bloom { 0% { transform: scale(0.15) rotate(-50deg); } 45% { transform: scale(1.05) rotate(8deg); opacity: 1; } 65% { opacity: 1; } 100% { transform: scale(1.2) rotate(16deg); opacity: 0; } }
 .uq-lid { animation: uq-lid calc(0.8s * var(--uqs, 1)) ease-out forwards; }
 @keyframes uq-lid { 50% { transform: translate(14px, -62px) rotate(200deg); opacity: 1; } 100% { transform: translate(24px, -20px) rotate(380deg); opacity: 0; } }
 .uq-dust { animation: uq-dust calc(0.4s * var(--uqs, 1)) ease-out forwards; }

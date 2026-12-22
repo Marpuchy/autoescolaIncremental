@@ -26,7 +26,8 @@ function tdbUqTick(dt) {
       F.k = Math.min(1, F.k + dt / F.dur);
       const k = F.ease ? F.ease(F.k) : F.k, [x0, y0] = F.a, [x1, y1] = F.to(), x = x0 + (x1 - x0) * k, y = y0 + (y1 - y0) * k - Math.sin(k * Math.PI) * F.arc;
       if (F.el) {
-        F.rot = (F.rot || F.rot0 || 0) + F.spin * 360 * dt;
+        F.rot = F.face ? Math.atan2(y - (F.py ?? y0), x - (F.px ?? x0)) * 180 / Math.PI : (F.rot || 0) + F.spin * 360 * dt; // (face: mira cap on va)
+        F.px = x; F.py = y;
         F.el.setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${F.rot.toFixed(0)}) scale(${F.scale})`);
         if (F.trail && (F.tr -= dt) <= 0) { F.tr = 0.03 * tdbUqSpd(); const n = F.n = (F.n || 0) + 1; // el rastre: gotes i espurnes d'or
           tdbUqBit(`<circle class="uq-tr" cx="${(x + (n % 3 - 1) * 5).toFixed(0)}" cy="${(y + (n % 2 ? 5 : -5)).toFixed(0)}" r="${n % 3 ? 3 : 4.2}" fill="${F.trail[n % F.trail.length]}"/>`, 480); }
@@ -55,7 +56,7 @@ function tdbUqLand(e, last, R = 110) {
 const tdbUqAim = e => { let last = tdbHead(e); return () => (e.hp > 0 ? last = tdbHead(e) : last); }; // (seguix la distracció; si cau, es queda on era)
 
 // ---- els efectes
-// la corona d'aigua: l'esquitx del ceptre, que puja en cinc puntes
+// la corona d'aigua: l'esquitx de la gota, que puja en cinc puntes
 const tdbUqSplash = (x, y) => tdbUqBit(tdbUqAt(x, y, `<ellipse class="uq-ring" rx="34" ry="13" cy="12" fill="none" stroke="#7fe3ff" stroke-width="3"/>
   <path class="uq-wcrown" d="M-24 14 L-32 -14 L-15 0 L-13 -26 L0 -4 L13 -26 L15 0 L32 -14 L24 14 Q0 22 -24 14 Z" fill="#35b8f0" fill-opacity="0.75" stroke="#d8f8ff" stroke-width="2" stroke-linejoin="round"/>
   ${tdbUqFling(8, 46, i => `<path d="M0 -5 C-3 -1 -3 3 0 4 C3 3 3 -1 0 -5 Z" fill="${i % 3 ? "#7fe3ff" : "#ffe28a"}"/>`, 1)}`), 700);
@@ -75,31 +76,41 @@ function tdbUqGiftHit(p, e, dmg) {
   for (const o of tdb.enemies) if (o !== e && o.hp > 0 && !o.def.pile && tdbDistTo(o, ex, ey) <= D.radius) tdbDamage(o, dmg * D.k, p.t);
 }
 
+// el que llança el ceptre (l'ordre, el de TD_ART.granreina.cast): colors, corba, voltes i què passa on arriba
+const TDB_UQ_CAST = [
+  { c: "#7fe3ff", trail: ["#7fe3ff", "#c8f6ff", "#35b8f0"], arc: 26, spin: 0, hit: tdbUqSplash },
+  // la flor s'obri: una corona de pètals grans i pètals que volen
+  { c: "#ffb6d9", trail: ["#ffb6d9", "#f57fb8", "#fff"], arc: 58, spin: 1.1, hit: (x, y) => tdbUqBit(tdbUqAt(x, y, `<g class="uq-bloom">${[0, 45, 90, 135, 180, 225, 270, 315].map((a, i) =>
+    `<path transform="rotate(${a})" d="M0 -4 C-11 -14 -9 -30 0 -40 C9 -30 11 -14 0 -4 Z" fill="${i % 2 ? "#f57fb8" : "#ffb6d9"}" stroke="#ffe0f0" stroke-width="1.4"/>`).join("")}<circle r="8" fill="#ffc84a"/></g>
+    ${tdbUqFling(9, 54, i => `<path d="M0 6 C-5 2 -4 -5 0 -8 C4 -5 5 2 0 6 Z" fill="${["#f57fb8", "#ffb6d9", "#ffe0f0"][i % 3]}"/>`, 1)}`), 950) },
+  // la coroneta: un esclat d'or amb estreles
+  { c: "#ffe28a", trail: ["#ffe28a", "#ffc23f", "#fffbe0"], arc: 74, spin: 1.4, hit: (x, y) => tdbUqBit(tdbUqAt(x, y, `<ellipse class="uq-ring" rx="40" ry="40" fill="#ffc23f" fill-opacity="0.18" stroke="#ffe28a" stroke-width="3"/>
+    <g class="uq-beams">${[0, 60, 120, 180, 240, 300].map(a => `<path transform="rotate(${a})" d="M-4 -12 L0 -46 L4 -12 Z" fill="#ffe28a"/>`).join("")}</g>
+    ${tdbUqFling(10, 58, i => i % 3 ? `<path d="M0 -7 Q0 0 7 0 Q0 0 0 7 Q0 0 -7 0 Q0 0 0 -7 Z" fill="${i % 2 ? "#ffe28a" : "#fffbe0"}"/>` : `<circle r="3" fill="#ff9fd0"/>`, 1)}`), 950) },
+];
+
 // ---- els tirs (des de tdbFire0: uqShot). El mal, per tdbHit, com qualsevol projectil
 const TDB_UQ_SHOT = {
-  // Granoteta reina: tira el braç arrere, llança el ceptre girant i li torna a la mà com un bumerang
+  // Granoteta reina: apunta amb el ceptre com una vareta i de la gota ixen, per torns, una gota d'aigua, una flor de lotus i
+  // una coroneta d'or (fan el mateix mal; canvia el que es veu)
   ceptre(t, e) {
-    const d = TD_DEFENDERS[t.id], [tx, ty] = tdbS(...tdbTPos(t)), [ex, ey] = tdbHead(e), fly = Math.min(0.36, 0.16 + Math.hypot(ex - tx, ey - ty) / 1600);
-    const q = Math.min(1, 0.92 / t.stats.rate / (0.18 + fly * 2)), wind = 0.18 * q, F = fly * q; // (tot cap entre tir i tir, també amb la millora)
-    const side = () => t.svg?.classList.contains("left") ? -1 : 1, aim0 = tdbUqAim(e);
-    const hand = () => { const [x, y] = tdbS(...tdbTPos(t)); return [x + side() * 35, y - 30 - (t.alt || 0)]; };
+    const d = TD_DEFENDERS[t.id], aim = tdbUqAim(e), mine = () => tdb && !tdb.over && tdb.towers[t.slot] === t;
+    // la punta del ceptre: dret (dx 35, dy −45) o apuntant (el braç girat, com a uq-point)
+    const tip = (dx, dy) => { const [x, y] = tdbS(...tdbTPos(t)); return [x + (t.svg?.classList.contains("left") ? -1 : 1) * dx, y + dy - (t.alt || 0)]; };
+    const k = t.uqCast = ((t.uqCast ?? -1) + 1) % 3;
+    const land = () => { const o = tdbUqLand(e, aim()); TDB_UQ_CAST[k].hit(...(o ? tdbHead(o) : aim())); if (o) tdbHit({ t, d, dmg: t.stats.dmg, part: "l" }, o); };
     tdbUqTurn(t, e);
-    if (t.uqBusy > tdb.time) { // (mentre fa el decret no el llança: en pegar el colp, la gota dispara un raig)
-      tdbLater(t.uqBusy - tdb.time, () => { const o = tdb && !tdb.over && tdb.towers[t.slot] === t && tdbUqLand(e, aim0()); if (!o) return;
-        tdbBolt(hand(), tdbHead(o), "#ffe28a"); tdbUqSplash(...tdbHead(o)); tdbHit({ t, d, dmg: t.stats.dmg, part: "l" }, o); });
+    if (t.uqBusy > tdb.time) { // (mentre fa el decret no apunta: en pegar el colp, de la gota ix un raig)
+      tdbLater(t.uqBusy - tdb.time, () => { if (mine()) { tdbBolt(tip(35, -45), aim(), "#ffe28a"); land(); } });
       return;
     }
-    tdbUqAct(t, "cast", "catch");
-    const mine = () => tdb && !tdb.over && tdb.towers[t.slot] === t, aim = aim0, art = TD_ART.granreina.full, trail = ["#7fe3ff", "#ffe28a", "#c8f6ff"];
-    tdbLater(wind, () => {
+    tdbUqAct(t, "cast");
+    tdbLater(Math.min(0.2, 0.3 / t.stats.rate), () => {
       if (!mine()) return;
-      t.svg?.classList.add("away");
-      tdbUqFly({ art, from: hand, to: aim, dur: F, arc: 46, spin: side() * 0.75 / F, trail, end: () => {
-        const o = tdbUqLand(e, aim()), [hx, hy] = o ? tdbHead(o) : aim();
-        tdbUqSplash(hx, hy); if (o) tdbHit({ t, d, dmg: t.stats.dmg, part: "l" }, o);
-        tdbUqFly({ art, from: () => [hx, hy], to: hand, dur: F, arc: -34, spin: side() * 1.25 / F, rot0: side() * 270, trail, end: () => {
-          t.svg?.classList.remove("away"); if (mine()) tdbUqAct(t, "catch", "cast"); } });
-      } });
+      const from = tip(53, -31), [tx, ty] = aim(), D = Math.hypot(tx - from[0], ty - from[1]), S = TDB_UQ_CAST[k];
+      tdbUqBit(tdbUqAt(...from, `<circle class="uq-flash" r="20" fill="${S.c}"/><ellipse class="uq-ring" rx="24" ry="24" fill="none" stroke="#fff" stroke-width="2.5"/>`), 480);
+      // la gota va de punta (es gira cap on vola); la flor i la corona, donant voltes
+      tdbUqFly({ art: TD_ART.granreina.cast[k], from: () => from, to: aim, dur: Math.min(0.5, 0.18 + D / 1000), arc: S.arc, spin: S.spin, face: k === 0, trail: S.trail, end: land });
     });
   },
   // Tió: alça el cul, pega un colp i el regal del costat ix botant
@@ -121,7 +132,7 @@ Object.assign(TD_SPECIAL_FX, {
   // criatura li cau una coroneta, que porta posada mentre li dura la millora de dany
   decret: (t, s, target, ab) => {
     const [x, y] = tdbS(...tdbTPos(t));
-    tdbUqAct(t, "decret", "cast", "catch"); t.uqBusy = tdb.time + 0.43;
+    tdbUqAct(t, "decret", "cast"); t.uqBusy = tdb.time + 0.43;
     tdbNumber(x, y - 150, "👑 decret reial!", "#ffc23f", true);
     tdbLater(0.42, () => {
       if (!tdb || tdb.over || tdb.towers[t.slot] !== t) return;

@@ -393,13 +393,13 @@ la forma imbuïda (`TD_MH_METRO_DATA`, `js/td/battle/12-mh-metro.js`). Detall a 
   l'equip (ocupen un buit normal de cada sala: `td.uniqTeam[sala]`, a part de `td.team`; `tdTeam` les afegix i `tdInTeam` diu si hi són a la sala on estàs; en rebre-les entren a totes les sales de la carrera on hi haja lloc), al grimori (pestanya «🎁 Úniques», `tdBookList(…, "uniq")`)
   i al combat. El dany s'ajusta al planeta del combat (`tdStats(id, up, tdbPl())`; fora del combat, el de la sala): `TD_UNIQ_PLANET` (Terra ×1, Abisme ×1,4, Metròpoli ×1,5; amb el bot, com
   les mítiques de cada planeta).
-- **Granoteta reina** (`granreina`, aigua + llum; regal d'aniversari d'Alba): llança el ceptre (`.al`), aura +25 %
+- **Granoteta reina** (`granreina`, aigua + llum; regal d'aniversari d'Alba): llança encanteris amb el ceptre, aura +25 %
   (340), especial «Decret reial» (`decret`, cada 12): totes les criatures, millora de dany uns segons.
 - **Tió** (`tio`, foc + natura; regal de Nadal per als dos): llança regals que esclaten en confeti (`giftBlast`, 80 ×0,6,
   `tdbUqGiftHit`), especial «Caga tió» (`cagatio`, cada 10): fa força (tremola, aixeca la manta i tanca els ulls) i caga 8 regals pel cul (`.butt`, `throw.c`) que volen en arc fins a les de l'abast, i +40 de maná.
 - **Animacions (22/12)**: el tir té gest propi (`uqShot`: `TDB_UQ_SHOT`, des de `tdbFire0`; el mal, per `tdbHit`, igual que
-  abans). La Granoteta llança el ceptre girant i li torna a la mà com un bumerang (`.away` mentre és fora), amb una corona
-  d'aigua on pega; el Tió alça el cul i el regal ix botant, i s'obri (tapa, serpentines, confeti). «Decret reial»: bota, pega un colp,
+  abans). La Granoteta apunta amb el ceptre (no el llança) i de la gota ixen, per torns, una gota d'aigua, un lotus i una
+  coroneta d'or (`TDB_UQ_CAST`: el mateix mal, un esclat distint cada un); el Tió alça el cul i el regal ix botant, i s'obri (tapa, serpentines, confeti). «Decret reial»: bota, pega un colp,
   una ona d'or i una coroneta damunt de cada criatura mentre dura la millora (`tdb.uqCrowns`). El que vola el porta
   `tdbUqTick` (no `<animateMotion>`: va amb la pausa i la velocitat); els gestos duren segons `--uqs` (1 / velocitat). Es giren
   cap on llancen (`.left`). Cada 9 s, la Granoteta rauca (`.sac`).

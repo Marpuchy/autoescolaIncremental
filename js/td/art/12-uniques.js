@@ -2,7 +2,7 @@
 // La Granoteta reina (el regal d'aniversari d'Alba) i el Tió (el regal de Nadal). Refetes el 22/12: figures amb volum
 // (color pla + ombra + llum, com la Balena remolí) i la vora de neó de la resta. Porten cara (ho va demanar Marc): els
 // ulls parpellegen baixant la parpella (.lid). Sense degradats ni clipPath: el dibuix es repeteix molt i els ids xocarien.
-// Peces que s'animen: Granoteta: .ripple .lily .cape .thr (la gola) .head .crown .shine .scepter (.al: el que llança) .orb
+// Peces que s'animen: Granoteta: .ripple .lily .cape .thr (la gola) .head .crown .shine .arm .scepter .orb (la gota: d'ací ixen els encanteris)
 // Tió: .body .face .cap .tip .blanket .fold .twig .ember .brow .gifts (.al i .ar: els que llança) .butt (d'on ixen) .snow
 (() => {
 const f = v => (+v).toFixed(1);
@@ -93,10 +93,13 @@ A.granreina = { svg: `${runeBase(WT.rim)}<g class="dir"><g class="b">
     ${[[-0.6, 67.6], [-0.2, 71], [0.2, 74.2]].map(([dx, y]) => limb(`M91 ${y} L${97 + dx} ${y - 0.6}`, 2, G.l, G.rim)).join("")}</g>
     ${lotus(25, 106, 0.95)}
   </g></g>${sparks(AU.m)}`,
-  full: `<g transform="translate(0 -26) scale(0.86)">${rod(70)}${calyx}${drop}${[30, 46, 62].map(y => L(`M-2.6 ${y} H2.6`, AU.rim, 1.5)).join("")}</g>`, // (el ceptre sencer, que vola girant: 14-uniques.js)
+  // el que llança el ceptre, per torns (14-uniques.js): una gota d'aigua, una flor de lotus i una coroneta d'or
+  cast: [`<g class="uq-spark">${C(0, 0, 14, WT.rim, 0.12)}${C(0, 0, 10.5, WT.rim, 0.18)}</g><g transform="rotate(90) scale(1.15)">${drop}</g>`,
+    `${C(0, 0, 15, PK[1], 0.16)}<g transform="translate(0 6)">${lotus(0, 0, 1.15)}</g>`,
+    `${C(0, 0, 15, AU.m, 0.18)}<g transform="scale(0.8) translate(-58 -24)">${crown}</g>`],
   crown: `<g transform="translate(-58 -24)">${crown}</g>`,
   throw: { l: [97, 24] },
-  proj: `<g transform="rotate(30) translate(0 -6) scale(0.8)">${rod(34)}${calyx}${drop}</g>` };
+  proj: `<g transform="rotate(90)">${drop}</g>` };
 
 // ------------------------------------------------------------------ Tió (foc + natura)
 const W = { d: "#3d2212", m: "#7a4a26", l: "#a86c3a", hi: "#d9a066", rim: "#ffc890" };
