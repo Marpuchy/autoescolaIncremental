@@ -116,3 +116,65 @@
 @keyframes gz-gebre { 0% { transform: scale(0.35); opacity: 0; } 8% { opacity: 1; } 55%, 92% { transform: scale(1); opacity: 1; } 96% { transform: scale(1.08); opacity: 0.8; } 100% { transform: scale(1.15); opacity: 0; } }
 .gorrollana .pompo { transform-box: view-box; transform-origin: 70px -8px; animation: gz-wad 2.4s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) { .gebre .gbr, .gorrollana .pompo { animation: none; } }
+
+/* ---- les llegendàries */
+.tdb-warm .tdb-aura-ring { stroke: #ffb84a; fill: rgba(255, 154, 58, 0.16); }
+.tdc-iceberg .nivell { transform-box: fill-box; transform-origin: 50% 100%; transform: scaleY(var(--fons, 0.35)); transition: transform 0.4s ease-out; }
+.tdc-iceberg .berg { transform-box: view-box; transform-origin: 60px 58px; animation: gz-berg 4s ease-in-out infinite; }
+@keyframes gz-berg { 0%, 100% { transform: rotate(-2.5deg) translateY(0); } 50% { transform: rotate(2.5deg) translateY(3px); } }
+.tdc-iceberg.bolca .berg { animation: gz-bolca 0.95s cubic-bezier(0.4, 0, 0.3, 1); }
+@keyframes gz-bolca { 0% { transform: rotate(0); } 45% { transform: rotate(190deg); } 60% { transform: rotate(174deg); } 100% { transform: rotate(360deg); } }
+.tdc-iceberg .mar { animation: gz-mar 3s ease-in-out infinite; }
+@keyframes gz-mar { 50% { transform: translateX(-6px); } }
+.gz-ona2 { transform-box: fill-box; transform-origin: center; animation: gz-ona2 0.75s ease-out both; }
+@keyframes gz-ona2 { from { transform: scale(0.1); opacity: 1; } to { transform: scale(1); opacity: 0; } }
+.tdc-commitgel .cub { transform-box: view-box; transform-origin: 60px 100px; animation: gz-resp 3s ease-in-out infinite; }
+.tdc-commitgel.checkout .cub { animation: gz-udol 0.7s ease-out; }
+.tdb-glaco { animation: gz-glaco 0.25s ease-out; }
+@keyframes gz-glaco { from { transform: scale(0.4); opacity: 0; } }
+.tdb-revert { fill: none; stroke: #3fdc8a; stroke-width: 5; stroke-linecap: round; stroke-dasharray: 1; animation: gz-revert 0.7s ease-out forwards; }
+@keyframes gz-revert { from { stroke-dashoffset: 1; opacity: 1; } 60% { stroke-dashoffset: 0; opacity: 1; } to { stroke-dashoffset: 0; opacity: 0; } }
+.gz-gira { animation: gz-gira 0.7s ease-out forwards; }
+@keyframes gz-gira { from { transform: rotate(200deg) scale(0.6); opacity: 1; } to { transform: rotate(-160deg) scale(1.1); opacity: 0; } }
+.tdb-hash { animation: gz-hash 2.6s ease-out forwards; }
+.tdb-hash text { font: 800 12px ui-monospace, Menlo, monospace; fill: #3fdc8a; paint-order: stroke; stroke: #04100c; stroke-width: 3px; }
+@keyframes gz-hash { 0% { opacity: 0; } 10%, 70% { opacity: 1; } 100% { opacity: 0; } }
+.tdc-maglev .tren { animation: gz-iman 2.4s ease-in-out infinite; transition: opacity 0.2s; }
+.tdc-maglev.fora .tren { opacity: 0; animation: none; }
+.tdc-maglev.fora .camp { animation: gz-reboot 0.25s steps(2) infinite; }
+.tdb-sled { pointer-events: none; transition: opacity 0.25s; }
+.tdb-sled.gone { opacity: 0 !important; }
+.tdb-sled .estela { animation: gz-estela 0.18s linear infinite alternate; }
+@keyframes gz-estela { to { transform: translateX(14px); opacity: 0.25; } }
+.tdb-sled.gel .estela { stroke: #7fffe0; }
+.tdc-testimoni .capa path:first-child { transition: fill 0.4s; }
+.tdc-testimoni .capa.ix { animation: gz-capa 0.4s ease-out; }
+@keyframes gz-capa { 35% { transform: translateX(-14px); } }
+.tdc-testimoni.llig .cil .capa { animation: gz-capa 0.45s ease-out; } .tdc-testimoni.llig .c1 { animation-delay: 0.09s; } .tdc-testimoni.llig .c2 { animation-delay: 0.18s; } .tdc-testimoni.llig .c3 { animation-delay: 0.27s; } .tdc-testimoni.llig .c4 { animation-delay: 0.36s; } .tdc-testimoni.llig .c5 { animation-delay: 0.45s; }
+.tdc-bedolls .copa { transform-box: view-box; transform-origin: 60px 100px; animation: gz-wad 4.2s ease-in-out infinite; }
+.tdc-bedolls.batega .arr, .tdc-bedolls.batega .copa { animation: gz-udol 0.7s ease-out; transform-box: view-box; transform-origin: 60px 104px; }
+.tdb-brots { pointer-events: none; }
+.tdb-brots .arrel { fill: none; stroke: #c8925a; stroke-width: 3.4; stroke-linecap: round; opacity: 0.75; }
+.brot { animation: gz-brot 0.8s cubic-bezier(0.2, 1.4, 0.4, 1); }
+@keyframes gz-brot { from { transform: scale(0); } }
+.brot.tira { animation: gz-shake 0.4s ease-out; }
+.gz-arrel { stroke-dasharray: 1; animation: gz-arrel 0.8s ease-out forwards; }
+@keyframes gz-arrel { from { stroke-dashoffset: 1; opacity: 1; } 55% { stroke-dashoffset: 0; opacity: 1; } to { stroke-dashoffset: 0; opacity: 0; } }
+.tdc-cabana .halo { transform-box: fill-box; transform-origin: center; animation: gz-cool 2.6s ease-in-out infinite; }
+.tdc-cabana .fum circle { animation: gl-smoke 5s ease-in-out infinite; }
+.tdc-cabana.aviva .halo { animation: gz-aviva 0.8s ease-out; }
+@keyframes gz-aviva { 30% { transform: scale(1.5); opacity: 0.6; } }
+.tdc-llops .ulls-nit { opacity: 0; transition: opacity 0.5s; }
+.tdc-llops .ulls-nit.on { opacity: 1; }
+.tdbook .tdc-llops .ulls-nit, .td-dialog .tdc-llops .ulls-nit { opacity: 1; }
+.tdc-llops.udola .pc { transform-box: view-box; transform-origin: 74px 100px; animation: gz-udol 0.8s ease-out; }
+.tdb-cercle .ce-g { animation: gz-cercle 0.9s ease-in forwards; }
+@keyframes gz-cercle { 0% { transform: scale(1.7); opacity: 0; } 30% { transform: scale(1.1); opacity: 1; } 60% { transform: scale(0.35); opacity: 1; } 100% { transform: scale(0.35); opacity: 0; } }
+.tdc-mesquers .cap { transform-box: view-box; transform-origin: 60px 102px; animation: gz-resp 2.4s ease-in-out infinite; }
+.tdc-mesquers.fire .cap { animation: gz-cab 0.4s ease-out; }
+.tdc-mesquers.envist .cap { animation: gz-cab 0.6s ease-out; }
+@keyframes gz-cab { 35% { transform: translateY(5px) scale(1.07, 0.93); } }
+.tdc-mesquers .ulls, .tdc-llops .ulls { transform-box: fill-box; transform-origin: center; animation: gz-ulls 5s linear infinite; }
+.es-b { animation: gz-estamp 0.8s ease-in forwards; }
+@keyframes gz-estamp { 0% { transform: translate(0, 0); opacity: 0; } 15% { opacity: 1; } 80% { opacity: 1; } 100% { transform: translate(var(--dx), var(--dy)); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .tdc-iceberg *, .tdc-commitgel *, .tdc-maglev *, .tdb-sled *, .tdc-testimoni *, .tdc-bedolls *, .brot, .tdc-cabana *, .tdc-llops *, .tdc-mesquers * { animation: none !important; } }

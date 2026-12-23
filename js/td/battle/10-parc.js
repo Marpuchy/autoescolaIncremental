@@ -291,6 +291,7 @@ function tdbParcWave() {
   for (const t of Object.values(tdb.towers)) {
     const D = TD_DEFENDERS[t.id];
     if (D.horta) tdbHarvest(t);
+    if (D.bed) tdbBedWave(t);
     if (D.liquen) tdbLiquenWave(t); // (la Glacera, 17-glacera.js)
     if (D.roots || D.ivy) { t.grow = Math.min(D.roots ? D.roots.max : 99, (t.grow || 0) + 1); tdbParcBuild(t); }
   }

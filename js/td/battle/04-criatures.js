@@ -221,6 +221,7 @@ function tdbDamage(e, amount, src = null, big = false, tick = 0) { // tick: sego
   if (src && typeof src === "object" && TD_DEFENDERS[src.id]) (tdb.dmg ||= {})[src.realId || src.id] = (tdb.dmg[src.realId || src.id] || 0) + Math.max(0, Math.min(amount, e.hp)); // per a l'estadística (el que de veritat lleva)
   if (src && typeof src === "object" && src.slot != null) src.dealt = (src.dealt || 0) + Math.max(0, Math.min(amount, e.hp)); // (per criatura: el Bessó digital clona la que més en fa)
   if (e.def.stuck && tdbStuck(e, amount)) return; // (la Barra al 99 %)
+  if (tdb.testiOn && !tick && src && typeof src === "object") tdbTestiNote(src, Math.min(amount, e.hp)); // (el Testimoni de gel apunta els millors colps)
   e.hp -= amount;
   if (e.onIce && !tick && amount > 0 && e.hp > 0) tdbIcePush(e);
   if (!tick && amount > 0) tdbHitFlash(e);
@@ -359,6 +360,11 @@ function tdbBurst(kind, x, y, r, color, rot = 0) { if ($("tdb-fx").childElementC
   g.innerHTML = {
     // la Glacera: el bloc de gel que es trenca (trossos en punxa) i la bola de neu
     gelcrac: () => n(8, (i, a) => `<path d="M0 -7 L5 4 L-5 5 Z" fill="${i % 2 ? "#dff8ff" : color}" class="gz-shard" style="--dx:${(Math.cos(a) * r).toFixed(0)}px;--dy:${(Math.sin(a) * r).toFixed(0)}px;--ro:${i * 70}deg"/>`),
+    // les llegendàries de la Glacera: l'ona de l'Iceberg, el checkout, l'arrel dels bedolls i el caliu de la cabana
+    onagel: () => [0.45, 0.72, 1].map((k, i) => `<ellipse class="gz-ona2" style="animation-delay:${i * 0.09}s" rx="${(r * k).toFixed(0)}" ry="${(r * k * 0.62).toFixed(0)}" fill="none" stroke="${i === 1 ? "#fff" : color}" stroke-width="${10 - i * 3}"/>`).join("") + n(12, (i, a) => `<path class="gz-shard" style="--dx:${(Math.cos(a) * r * 0.8).toFixed(0)}px;--dy:${(Math.sin(a) * r * 0.5).toFixed(0)}px;--ro:${i * 50}deg" d="M0 -14 L8 8 L-8 9 Z" fill="${i % 2 ? "#dff8ff" : "#7fd0ea"}"/>`),
+    revert: () => `<circle r="${r}" fill="none" stroke="${color}" stroke-width="4" stroke-dasharray="${(r * 1.2).toFixed(0)} ${(r * 0.4).toFixed(0)}" class="gz-gira"/><path d="M${r} -9 L${r + 7} 5 L${r - 9} 4 Z" fill="${color}" class="gz-gira"/>`,
+    arrels: () => n(9, (i, a) => { const q = (k, b) => `${(Math.cos(a + b) * r * k).toFixed(0)} ${(Math.sin(a + b) * r * k * 0.62).toFixed(0)}`; return `<path class="gz-arrel" pathLength="1" d="M0 0 Q${q(0.35, 0.22)} ${q(0.6, 0)} T${q(1, 0.05)}" fill="none" stroke="${i % 2 ? "#ffd86a" : color}" stroke-width="${6 - i % 3}" stroke-linecap="round"/>`; }),
+    caliu: () => `<ellipse class="gz-puff" rx="${r}" ry="${(r * 0.62).toFixed(0)}" fill="${color}" opacity="0.25"/>` + n(14, (i, a) => `<path class="gz-shard" style="--dx:${(Math.cos(a) * r * (0.5 + i % 3 * 0.22)).toFixed(0)}px;--dy:${(Math.sin(a) * r * 0.5 - 30).toFixed(0)}px;--ro:0deg" d="M0 -13 Q9 -2 0 8 Q-9 -2 0 -13 Z" fill="${["#ffe14a", "#ff9a3a", "#ff5a3a"][i % 3]}"/>`),
     neu: () => `<circle r="${(r * 0.7).toFixed(0)}" fill="#dff8ff" class="gz-puff"/>${n(7, (i, a) => `<circle r="${4 + i % 3}" fill="#fff" class="gz-shard" style="--dx:${(Math.cos(a) * r).toFixed(0)}px;--dy:${(Math.sin(a) * r * 0.7).toFixed(0)}px;--ro:0deg"/>`)}`,
     // el Processador abissal: remolí d'aigua fosca (espirals que giren cap a dins), venes de llum i un quadrat-qubit que s'enfonsa
     // la bioluminescència: un esclat de llum (estrela de raigs i un nucli blanc) damunt de cada distracció

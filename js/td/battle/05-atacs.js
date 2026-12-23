@@ -1144,13 +1144,14 @@ function tdbAuraMarks(instant = false) {
   for (const t of Object.values(tdb.towers)) {
     const on = tdbAuraMult(t) > 1;
     t.el?.classList.toggle("tdb-aura", on);
+    t.el?.classList.toggle("tdb-warm", on && Object.values(tdb.towers).some(o => o !== t && TD_DEFENDERS[o.id].aura?.warm && Math.hypot(...tdb.world.slots[o.slot].map((v, i) => v - tdb.world.slots[t.slot][i])) <= TD_DEFENDERS[o.id].aura.radius));
     if (on && t.el && !t.el.querySelector(".tdb-aura-ring")) t.el.insertAdjacentHTML("afterbegin", `<ellipse class="tdb-aura-ring" cy="34" rx="66" ry="23"/>`);
     if (!on) t.el?.querySelector(".tdb-aura-ring")?.remove();
   }
   if (!layer) return;
   for (const c of Object.values(tdb.towers)) {
     const a = TD_DEFENDERS[c.id].aura;
-    if (!a) continue;
+    if (!a || a.warm) continue; // (el caliu de la Cabana refugi no té arrels)
     const [cx, cy] = tdbS(...tdb.world.slots[c.slot]);
     for (const o of Object.values(tdb.towers)) {
       if (o === c || (a.el && !tdbHasEl(o.id, a.el)) || Math.hypot(...tdb.world.slots[o.slot].map((v, i) => v - tdb.world.slots[c.slot][i])) > a.radius) continue;

@@ -186,6 +186,7 @@ function tdbRestore(snap) {
   // (16/12) l'heura i les arrels creixen una vegada per onada: en tornar (F5, onada perduda), la mida que tocaria per
   // les onades ja fetes, no la del principi (la Selva urbana, l'Heura i l'Arrel trencaasfalt)
   for (const t of Object.values(tdb.towers)) { const D = TD_DEFENDERS[t.id]; if (D.roots || D.ivy) t.grow = Math.min(D.roots ? D.roots.max : Math.ceil((D.ivy.max - D.ivy.len) / D.ivy.step), Math.max(0, tdb.wave)); }
+  for (const t of Object.values(tdb.towers)) if (TD_DEFENDERS[t.id].bed) t.brots = Math.min(TD_DEFENDERS[t.id].bed.max, Math.max(0, tdb.wave));
   for (const t of Object.values(tdb.towers)) if (TD_DEFENDERS[t.id].liquen) tdbLiquen(t, Math.max(0, tdb.wave)); // (el Líquen dels rens, igual)
   tdbPruneTeam();
   tdb.started = true;

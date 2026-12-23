@@ -65,6 +65,9 @@ que s'ajunten (`paths`, `ext.pres`). El gel es dibuixa amb línies de punts del 
 - (23/12) **Part 3a:** les huit èpiques (Guineu polar, Gossos de la cua, Superconductor, Mussol nival XOR · Barrera d'allaus, Sonda de
   neu, Linx boreal, Ren migrador) i les dues peces del món 1: Branquies de gebre (Pantalla blava) i Gorro de llana (Toll que creix).
   Només dona peça el cap de l'onada 50. Queden les 16 llegendàries i mítiques.
+- (23/12) **Part 3b:** les huit llegendàries (Iceberg integral, Commit congelat, Trineu maglev, Testimoni de gel · Bosc de bedolls,
+  Cabana refugi, Manada de llops, Rogle de bous mesquers), amb atac, especial, animació i demostració al grimori.
+  Mal en grup amb `danys.py`: entre 36 i 60. Queden les huit mítiques.
 - Falta: les formes de la Matrícula que t'endus (ara, genèriques).
 
 ## Ordre
