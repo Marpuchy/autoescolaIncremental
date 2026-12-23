@@ -21,7 +21,19 @@ que s'ajunten (`paths`, `ext.pres`). El gel es dibuixa amb línies de punts del 
 
 **Fons (norma de Marc, 23/12, per a tots els planetes):** cada món ha de ser un **lloc diferent**, amb la seua estètica, i no el mateix fons amb
 altres coses. Abans de dibuixar-lo, mirar el lore: on és, si és dins o fora, i per on va cada jugador (cada u va pel seu costat). Ací, en Marc
-va **per dins** (l'arxiu, dins d'una mina de gel) i l'Alba **per fora** (la taigà). Els fons fets (1, 2 i 3) s'assemblen massa: ruta per aprovar.
+va **per dins** (l'arxiu, dins d'una mina de gel) i l'Alba **per fora** (la taigà). Ruta aprovada (codi: `js/td/battle/18-glacera-fons.js`, un tema per món):
+
+| Món | Marc, per dins (cada vegada més fondo) | Alba, per fora (del matí a la nit) |
+|---|---|---|
+| 1 (**fet**) | Entrada de la mina: puntals amb fanals, vagonetes i bobines | Bosc nevat de matí, ombres llargues, petjades i la cabana |
+| 2 (**fet**) | Sala dels ventiladors: metall gris, tubs; el torb ix d'ací | Cresta pelada, cel blanc, la serra i pins torts |
+| 3 (**fet**) | Galeria inundada: aigua negra, prestatges afonats, llums verdes | Llac al capvespre: taronja i morat, canyes i casetes de pesca |
+| 4 | Magatzem que s'afona: lleixes altíssimes i llum roja d'alarma | Vessant de fang i neu amb arbres torts |
+| 5 | Pou obert al cel: parets de cristall que reflectixen l'aurora | Tundra plana de nit, amb l'aurora sencera |
+| 6 | El fons: gel quasi negre i la llum daurada del Cor | La boca del glacer a l'alba: cova turquesa i riu de desgel |
+
+Al 6 els dos mapes ensenyen el mateix Cor, un des de dins i l'altre des de fora. Els camins de l'Alba són més foscos que el terra perquè les
+distraccions de línia clara (Notificació) s'hi vegen.
 
 ## Mons (cap mecànica repetida)
 | # | Nom | Mecànica |
