@@ -169,7 +169,7 @@ function tdShipBook(tab = tdShipBk.tab, page = tdShipBk.page) {
   let left, right;
   if (id === "index") {
     const ids = list.slice(1), have = k => ids.filter(i => tdShipPlace(i) === k), row = i => { const d = TD_DEFENDERS[i], o = tdKnown(i), rr = TD_RARITIES[d.rar];
-      return `<li><button class="tdbook-idx${o ? "" : " unknown"}" data-shgoto="${list.indexOf(i)}" style="--rc:${rr.color}"><span class="tdbook-idx-name">${o ? d.name : "???"}</span><span class="tdbook-idx-rar">${rr.name}</span>
+      return `<li><button class="tdbook-idx${o ? "" : " unknown"}" data-shgoto="${list.indexOf(i)}" style="--rc:${rr.color}"><span class="tdbook-idx-name">${o ? d.name : "???"}</span><span class="tdbook-idx-rar t-${d.rar}">${rr.name}</span>
         <span class="tdbook-idx-dots"></span><span class="tdbook-idx-pg">${list.indexOf(i) + 1}</span></button></li>`; };
     left = `<div class="tdbook-intro"><div class="tdbook-intro-icon">${f.icon}</div><h3 class="tdbook-name">${f.name}</h3>
       <p class="tdbook-text">${TD_FIELD_INTRO[tab] || ""}</p><p class="tdbook-text muted">El grimori de la nau: totes les criatures d'este camp, de tots els planetes on has estat.</p>
@@ -177,7 +177,7 @@ function tdShipBook(tab = tdShipBk.tab, page = tdShipBk.page) {
     right = `<h3 class="tdbook-name">Índex</h3>${[0, 1, 2].map(k => have(k).length ? `<h4 class="tdbook-idx-sec">${planet[k]}</h4><ol class="tdbook-index">${have(k).map(row).join("")}</ol>` : "").join("")}`;
   } else if (!tdKnown(id)) {
     const r = TD_RARITIES[TD_DEFENDERS[id].rar];
-    left = `<div class="tdbook-art locked" style="--rc:${r.color}"><span class="tdbook-q">?</span></div><h3 class="tdbook-name">???</h3><div class="tdbook-rar" style="color:${r.color}">${r.name}</div>`;
+    left = `<div class="tdbook-art locked" style="--rc:${r.color}"><span class="tdbook-q">?</span></div><h3 class="tdbook-name">???</h3><div class="tdbook-rar t-${TD_DEFENDERS[id].rar}" style="color:${r.color}">${r.name}</div>`;
     right = `<p class="tdbook-text">Encara no l'has trobada.</p><p class="tdbook-text muted">${planet[tdShipPlace(id)]}.</p>`;
   } else {
     const ab = TD_DEFENDERS[id].rar === "mh" && tdA2Carry(tdModeOf(id)) === id && td.a2?.imbued?.[tdA2Abyss()] && typeof tdFormSvg === "function";

@@ -501,3 +501,4 @@ GitHub Pages deixa els fitxers 10 minuts a la memòria del navegador i Ctrl+F5 n
 del grimori arrancava amb codi vell i les Úniques es quedaven en negre. Ara `sw.js` pregunta sempre si pàgines, scripts i estils han
 canviat, i si la demostració carrega però no avisa en 1 s, `tdArenaFresh` torna a baixar els seus fitxers i la recarrega. Tot iframe
 `.tdbook-arena` nou ha de passar per `tdArenaWatch` (també en acabar de girar pàgina). Una raresa nova necessita el seu `.rar-X { --rc }`.
+La Única és nacrada (23/12, ho va triar Marc): vora irisada (`--iris`, `14-uniques.css`) i, damunt del paper, el nom amb la irisació fosca (`.t-unica`).

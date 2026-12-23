@@ -126,3 +126,11 @@
 .tdb-aura-reina .tdb-aura-ring { fill: #4ac4e6; fill-opacity: 0.12; stroke: #ffd65a; }
 .tdb-aura-reina .tdc { filter: drop-shadow(0 0 9px rgba(74, 196, 230, 0.7)); }
 @media (prefers-reduced-motion: reduce) { .tdb-reina * { animation: none !important; } .tdb-reina .rl { stroke-dashoffset: 0; } }
+
+/* ===== la raresa Única (23/12): nacrada. La vora i el nom, irisats (no es confon amb cap altra raresa) */
+:root { --iris: linear-gradient(120deg, #7ff0ff, #c9a6ff, #ff9fd8, #ffe58a, #8dffc9); }
+:is(.td-portal-mon, .tdbook-tslot, .tdbook-mini, .td-rcard, .td-gcell, .td-mini, .tdb-card:not(.sel), .tdbook-art, .tdb-panel-art, .td-share-card).rar-unica { border-color: transparent;
+  background: radial-gradient(circle at 50% 45%, #3b3560, #0b0e16 72%) padding-box, var(--iris) border-box; }
+.td-portal-mon.rar-unica { background: radial-gradient(circle at 20% 50%, #3b3560, #0b0e16 70%) padding-box, var(--iris) border-box; }
+/* el nom de la raresa, damunt del paper: la mateixa irisació, més fosca perquè es llija */
+.t-unica { width: fit-content; color: transparent !important; filter: none; background: linear-gradient(100deg, #0b7f96, #6b45c4, #b5317f, #a8620c); -webkit-background-clip: text; background-clip: text; }

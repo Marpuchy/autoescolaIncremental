@@ -321,7 +321,7 @@ const TD_RARITIES = {
   mh:         { name: "Matrícula d'Honor", chance: 0, color: "#ff3b4e", value: 200 },
   // (20/12) Única: criatures de regal (el correu). No ixen a l'altar ni es fusionen; arriben a ★5 i serveixen a totes
   // les sales i planetes (TD_UNIQ_PLANET: el seu dany s'ajusta al planeta on estàs)
-  unica:      { name: "Única", chance: 0, color: "#3ee8a8", value: 100 },
+  unica:      { name: "Única", chance: 0, color: "#e6d9ff", value: 100 },
 };
 // Quantes criatures iguals es poden posar alhora en un mapa, segons la raresa (perquè no s'omplin tots els buits de la
 // mateixa). Pagant 10.000 de maná en el combat, el límit es dobla per a aquella partida del món (es guarda amb l'onada).

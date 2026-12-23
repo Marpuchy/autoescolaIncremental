@@ -740,7 +740,7 @@ function tdIndexPages(tab, list) {
     const d = TD_DEFENDERS[id], o = tdKnown(id);
     const rr = tdShownRar(id);
     return `<li><button class="tdbook-idx${o ? "" : " unknown"}${td.owned[id] && !tdForgedInto(id) && !td.seenDef?.[id] ? " td-news" : ""}" data-goto="${i + 1}" style="--rc:${rr.color}">
-      <span class="tdbook-idx-name">${o ? d.name : "???"}</span><span class="tdbook-idx-rar">${rr.name}</span>
+      <span class="tdbook-idx-name">${o ? d.name : "???"}</span><span class="tdbook-idx-rar t-${d.rar}">${rr.name}</span>
       <span class="tdbook-idx-dots"></span><span class="tdbook-idx-pg">${i + 2}</span></button></li>`;
   };
   return [`<div class="tdbook-intro"><div class="tdbook-intro-icon">${f.icon}</div><h3 class="tdbook-name">${f.name}</h3>
@@ -786,7 +786,7 @@ function tdCreaturePages(id) {
   return [`<div class="tdbook-creature"><div class="tdbook-head">
       <div class="tdbook-art rar-${d.rar}${r.wound != null ? ` wounded ph${r.wound}` : ""}" style="${r.wound != null ? `--rc:${r.color}` : ""}">${tdCreatureSvg(id)}</div>
       <div class="tdbook-id"><h3 class="tdbook-name">${d.name}</h3>
-        <div class="tdbook-rar" style="color:${r.color}">${r.name}</div><div class="tdbook-stars">${tdStarStr(st.stars)}</div>
+        <div class="tdbook-rar t-${d.rar}" style="color:${r.color}">${r.name}</div><div class="tdbook-stars">${tdStarStr(st.stars)}</div>
         <div class="tdbook-prog" title="Còpies per a la següent estrela"><div style="transform:scaleX(${next ? Math.min(1, next.have / next.need) : 1})"></div>
           <span>${next ? `${next.have} / ${next.need}` : "MÀX"}</span></div>
         ${tdCanBuyCopy(id) ? `<button class="secondary small tdbook-buy" data-buy="${id}" ${(td.stelles[tdBase(tdModeOf(id))] || 0) < tdCopyPrice(id) ? "disabled" : ""} title="Tens ${td.stelles[tdBase(tdModeOf(id))] || 0} ${TD_POINTS[tdBase(tdModeOf(id))].name}">+1 còpia · ${TD_POINTS[tdBase(tdModeOf(id))].icon} ${tdCopyPrice(id)}</button>` : ""}
@@ -809,7 +809,7 @@ function tdReadPages(id, { where = "", extra = "" } = {}) {
   const st = o ? tdStats(id) : null;
   return [`<div class="tdbook-creature"><div class="tdbook-head">
       <div class="tdbook-art rar-${d.rar}${r.wound != null ? ` wounded ph${r.wound}` : ""}" style="${r.wound != null ? `--rc:${r.color}` : ""}">${tdCreatureSvg(id)}</div>
-      <div class="tdbook-id"><h3 class="tdbook-name">${d.name}</h3><div class="tdbook-rar" style="color:${r.color}">${r.name}</div>
+      <div class="tdbook-id"><h3 class="tdbook-name">${d.name}</h3><div class="tdbook-rar t-${d.rar}" style="color:${r.color}">${r.name}</div>
         ${st ? `<div class="tdbook-stars">${tdStarStr(st.stars)}</div>` : ""}${where ? `<div class="tdbook-where">${where}</div>` : ""}
         ${into ? `<div class="tdbook-fused">🎓 Fusionada en ${TD_DEFENDERS[into].name}</div>` : ""}${extra}</div></div>
       <iframe class="tdbook-arena" src="tddemo.html?d=${id}${r.wound != null ? `&w=${r.wound}` : ""}" title="Demostració: ${d.name} en combat" tabindex="-1"></iframe></div>`,
@@ -824,7 +824,7 @@ function tdBeastIndexPages(list, planet = "terra") {
   const row = (id, i) => {
     const e = tdEnemy(id), o = td.seen.includes(id);
     return `<li><button class="tdbook-idx${o ? "" : " unknown"}" data-goto="${i + 1}" style="--rc:${e.boss ? "#ff5a4a" : "#aab3c0"}">
-      <span class="tdbook-idx-name">${o ? e.name : "???"}</span>${e.boss ? `<span class="tdbook-idx-rar">Cap</span>` : ""}
+      <span class="tdbook-idx-name">${o ? e.name : "???"}</span>${e.boss ? `<span class="tdbook-idx-rar t-${d.rar}">Cap</span>` : ""}
       <span class="tdbook-idx-dots"></span><span class="tdbook-idx-pg">${i + 2}</span></button></li>`;
   };
   if (planet === "nadal") return [`<div class="tdbook-intro"><div class="tdbook-intro-icon">🎄</div><h3 class="tdbook-name">Bestiari · Nadal</h3>
