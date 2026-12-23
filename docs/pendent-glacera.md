@@ -28,7 +28,7 @@ va **per dins** (l'arxiu, dins d'una mina de gel) i l'Alba **per fora** (la taig
 | 1 (**fet**) | Entrada de la mina: puntals amb fanals, vagonetes i bobines | Bosc nevat de matí, ombres llargues, petjades i la cabana |
 | 2 (**fet**) | Sala dels ventiladors: metall gris, tubs; el torb ix d'ací | Cresta pelada, cel blanc, la serra i pins torts |
 | 3 (**fet**) | Galeria inundada: aigua negra, prestatges afonats, llums verdes | Llac al capvespre: taronja i morat, canyes i casetes de pesca |
-| 4 | Magatzem que s'afona: lleixes altíssimes i llum roja d'alarma | Vessant de fang i neu amb arbres torts |
+| 4 (**fet**) | Magatzem que s'afona: lleixes altíssimes i llum roja d'alarma | Vessant de fang i neu amb arbres torts |
 | 5 | Pou obert al cel: parets de cristall que reflectixen l'aurora | Tundra plana de nit, amb l'aurora sencera |
 | 6 | El fons: gel quasi negre i la llum daurada del Cor | La boca del glacer a l'alba: cova turquesa i riu de desgel |
 
@@ -133,6 +133,12 @@ Esperit amb l'allau (M4), Generador amb el cel (M5).
   poc a poc. En trencar-se, 10 s d'aigua: mitja velocitat i un 3 % de vida per segon (caps i gegants, 0,5 %); després, 4 s de respir. `sura`: no cau.
   Criatures (camp `prim`): `cop` clavilla (Mamut 0,5, Ós 0,8, Bous 1), `refa` (Iceberg: 6 s) i `gela` (Ieti: congelades 1,2 s). Peces: `gelpes`.
   Bot (`--mon=3 --temps=7000`), gli: Nv. 5, 10 i 15, onada 49; final, 99. glf: 29, 39, 39 i 99.
+- (23/12) **Món 4, l'Allau** (604 i 704; en Marc: dos canals, soterra, sense premi als buits dels canals, cinc criatures, branquies i casc). `TD_ALLAU`:
+  cada colp carrega el canal més pròxim amb la part de vida que lleva (1 = una distracció sencera; caps i gegants, ×6). Als 14 (i 0,25 més per
+  onada) tremola 1,2 s i cau: distraccions 3 s parades i un 20 % de vida (caps i gegants, 1 s i un 4 %); criatures dels canals, 5 s soterrades.
+  Criatures (camp `allau`): `carga` (Barrera ×1,4), `troba` (Sonda: 1,5 s a 380), `doble` (Esperit), `torna` (Commit, cada 6 s) i el comboi del
+  Trineu, que fa caure un canal que vaja per la mitat. Peces: `soterra`. La bola de neu torna a ser menuda si l'agafa; se n'emporta els arbres.
+  Bot (`--mon=4 --temps=7000`), gli: Nv. 5, onada 39; Nv. 10 i 15, 49; final, 89. glf: 29, 29, 39 i 99.
 - Falta: el dibuix boreal de cada Matrícula de la Metròpoli (ara, el de sempre amb gel i aurora damunt: `tdGlacForm`).
 
 ## Ordre
@@ -140,4 +146,4 @@ Esperit amb l'allau (M4), Generador amb el cel (M5).
    **Fet (23/12):** els quatre còmics (un sol menut en una gàbia, que furten disfressats de ninots de neu), el Cor (`tdGlacHeartSvg`, `tdGlacHeart`: el món 6
    dels dos, 606 i 706) i els records de la nau. Ixen sols quan toca. Els germans Gel i Pol queden només a les notes.
    **La Matrícula triada per a un planeta no es pot canviar** (Marc, 23/12); només a la versió de proves, des del grimori.
-4. Mons 2 i 3 (**fets**); món 4, l'Allau (en marxa: dos canals; soterra els enemics 3 s i un 20 %, els caps 1 s i un 4 %; soterra 5 s les teues criatures dels canals; cinc criatures: Barrera, Sonda, Esperit, Trineu maglev i Commit; Branquies d'allau i Casc de rescat: la mitat de temps soterrades i l'allau es carrega un 25 % abans; fets el mapa i els dibuixos, per aprovar); mons 5-6. 5. Matrícules, formes boreals, Cor i còmic. Balanç al final de cada part.
+4. Mons 2, 3 i 4 (**fets**); mons 5-6. 5. Matrícules, formes boreals, Cor i còmic. Balanç al final de cada part.

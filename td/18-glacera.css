@@ -352,3 +352,20 @@ body.tdb-away #tdb-torb { display: none; }
 .tde-trencaglac .fum { animation: gz-cool 1.8s ease-in-out infinite; }
 :is(.fanalgel, .llanterna) .flm { transform-box: fill-box; transform-origin: 50% 100%; animation: gz-flama 1s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) { .tdb-bas.off .tr, .tdb-enemy.nada > svg:first-child, .tde-copiaseg .rod, .tde-discple .ple, .tde-bombmeta .flama, .tde-trencaglac .fum, :is(.fanalgel, .llanterna) .flm { animation: none; } }
+
+/* ---- món 4, l'Allau: la càrrega de dalt puja amb els colps (l0-l4), tremola i cau; el que queda soterrat */
+.tdb-carga { transition: transform 0.5s; } .tdb-carga.l0 { transform: translateY(-150px); } .tdb-carga.l1 { transform: translateY(-104px); } .tdb-carga.l2 { transform: translateY(-68px); } .tdb-carga.l3 { transform: translateY(-34px); } .tdb-carga.l4 { transform: translateY(0); }
+.tdb-carga.ara { animation: gz-ara 0.14s linear infinite; }
+@keyframes gz-ara { 0%, 100% { transform: translate(-7px, 6px); } 50% { transform: translate(7px, 14px); } }
+.allau .al { animation: gz-allau 1.6s linear both; }
+@keyframes gz-allau { from { transform: translateY(var(--a)); } to { transform: translateY(var(--b)); } }
+.tdb-munt .mu { transform-box: fill-box; transform-origin: 50% 100%; animation: gz-alca 0.25s ease-out; }
+.tdb-tower:has(> .tdb-arbre) .tdb-zz, .tdb-tower.soterrada .tdb-zz { opacity: 0 !important; animation: none !important; }
+.tdb-arbre .ab { transform-box: view-box; transform-origin: -60px 26px; animation: gz-tomba 0.45s cubic-bezier(0.5, 0, 0.9, 0.6) both; }
+@keyframes gz-tomba { from { transform: rotate(-86deg); } to { transform: rotate(0); } }
+.tdb-enemy.llisca > svg:first-child { transform-box: fill-box; transform-origin: 50% 100%; animation: gz-llisca 0.18s linear infinite; }
+@keyframes gz-llisca { 0%, 100% { transform: rotate(-8deg); } 50% { transform: rotate(-3deg) translateY(-5px); } }
+.tde-bolaneu .roda { transform-box: view-box; transform-origin: 50px 51px; animation: gz-fan 3.4s linear infinite; }
+.tde-reenviat .volta { animation: gz-cool 1.3s ease-in-out infinite; }
+.branqallau .alb { transform-origin: 0 0; animation: gz-wad 2.4s ease-in-out infinite; } .branqallau .a1 { animation-delay: -0.8s; } .branqallau .a2 { animation-delay: -1.6s; }
+@media (prefers-reduced-motion: reduce) { .tdb-carga.ara, .tdb-enemy.llisca > svg:first-child, .tde-bolaneu .roda, .tde-reenviat .volta, .branqallau .alb { animation: none; } }

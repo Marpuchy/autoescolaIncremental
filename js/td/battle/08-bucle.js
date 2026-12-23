@@ -330,6 +330,7 @@ function tdbSpeedMult(e) {
   if (e.oilT > 0) k *= tdEnemy("tacaoli").oil.mult;
   if (e.boostT > 0) k *= tdEnemy("bombona").blast.mult; // l'esclat de la Bombona
   if (tdb.bruts?.length) k *= tdbBrutK(e); // la neu bruta del Sutge
+  if (d.roda) k *= 1 + d.roda.speed * tdbRoda(e); // L'Efecte bola de neu
   if (e.nada) k *= TD_PRIM.nada; // a l'aigua gelada del Gel prim
   if (d.recta) k *= e.rectaK || 1; // la Moto de neu, a les rectes
   if (e.gripUntil > tdb.time) k *= e.gripSlow; // la pinça del ROV
@@ -408,7 +409,7 @@ function tdbEnemyAbility(e, dt) {
   if (d.stain) { // la Taca de quitrà: taca les criatures per on passa (disparen més a poc a poc, com amb el «lag»)
     for (const [t] of near(d.stain.radius)) if (tdb.time - (t.stainAt || -99) >= d.stain.cd && !(t.protectUntil > tdb.time)) {
       t.stainAt = tdb.time; t.lagT = d.stain.dur; t.lagMult = d.stain.mult; t.el?.classList.add("stained"); setTimeout(() => t.el?.classList.remove("stained"), d.stain.dur * 1000);
-      const [sx, sy] = tdbS(...tdb.world.slots[t.slot]); tdbNumber(sx, sy - 70, "🛢️ tacada", "#3a3a3a"); }
+      const [sx, sy] = tdbS(...tdb.world.slots[t.slot]); tdbNumber(sx, sy - 70, d.stain.txt || "🛢️ tacada", d.stain.col || "#3a3a3a"); }
   }
   if (d.eruptCall) { // el Silenci, la Reina de la Marea Negra: fan entrar en erupció totes les fumaroles
     const V = tdbVentsOf(); if (V && (e.ecT = (e.ecT || 0) + dt) >= d.eruptCall.every) { e.ecT = 0; tdb.ventForceT = V.on; } }
