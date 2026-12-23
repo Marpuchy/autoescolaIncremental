@@ -46,7 +46,7 @@ que s'ajunten (`paths`, `ext.pres`). El gel es dibuixa amb línies de punts del 
 | Programació | Pingüí del terminal: executa ordres en fila | Gossos de la cua (FIFO): ataquen el primer que va entrar | Commit congelat: para un enemic i el torna on estava | Ieti recursiu: es crida a si mateix, cada vegada més menut |
 | Màquina | Dissipador: refreda les del costat i van més ràpides | Superconductor: passa el dany a una altra sense perdre'n | Trineu maglev: corre pel gel i atropella | Generador d'aurora: tria el color del cel |
 | Lògica i dades | Termòmetre: mesura i marca el punt feble | Mussol nival XOR: pega doble si només un dels dos compleix | Testimoni de gel: repetix el millor atac d'abans | Oracle boreal: encerta més com més veu |
-| Monts | Avet nevat: acumula neu i la solta de colp | Barrera d'allaus: para i desvia | Bosc de bedolls: rebrots clònics de la mateixa arrel | Pícea de 9.550 anys: si cau, rebrota |
+| Monts | Avet nevat: acumula neu i la solta de colp | Barrera d'allaus: para i desvia | Bosc de bedolls: rebrots clònics de la mateixa arrel | Esperit de la muntanya: congela, i si el paren es fa ventisca (Marc, 23/12: abans, una pícea) |
 | Quadern | Raquetes de neu: seguix rastres | Sonda de neu: troba punts febles soterrats | Cabana refugi: calor per a les del voltant | Globus sonda: puja i mira tot el mapa |
 | Fauna | Llebre àrtica: bots que marquen | Linx boreal: emboscada des de la neu | Manada de llops: com més són, més peguen | Ós polar: trenca el gel davall dels enemics |
 | Conservació | Líquen dels rens: creix a poc a poc i alimenta | Ren migrador: travessa el mapa i aplana la neu | Rogle de bous mesquers: protegix les de dins | Banc de llavors del món: torna una criatura perduda, millorada |
@@ -68,8 +68,8 @@ que s'ajunten (`paths`, `ext.pres`). El gel es dibuixa amb línies de punts del 
 - (23/12) **Part 3b:** les huit llegendàries (Iceberg integral, Commit congelat, Trineu maglev, Testimoni de gel · Bosc de bedolls,
   Cabana refugi, Manada de llops, Rogle de bous mesquers), amb atac, especial, animació i demostració al grimori.
   Mal en grup amb `danys.py`: entre 36 i 60.
-- (23/12) **Part 3c:** les huit mítiques (Mamut matricial, Ieti recursiu, Generador d'aurora, Oracle boreal · Pícea de 9.550 anys, Globus
-  sonda, Ós polar, Banc de llavors del món). Mal en grup: entre 72 i 105 (el Globus, el més baix, arriba a tot el mapa; la Pícea puja un 4 %
+- (23/12) **Part 3c:** les huit mítiques (Mamut matricial, Ieti recursiu, Generador d'aurora, Oracle boreal · Esperit de la muntanya, Globus
+  sonda, Ós polar, Banc de llavors del món). Mal en grup: entre 72 i 105 (el Globus, el més baix, arriba a tot el mapa; l'Esperit puja un 4 %
   per onada). El Banc desperta la criatura parada o alentida més pròxima (420) i la millora. Amb l'equip final (Nv. 25 ★5) el bot
   acaba el món 1 a les dues sales; per a comparar, cal `--temps=6600` o més (amb menys, es para pel temps, no perquè perda).
   Dificultat reajustada: `TD_ACT2_HP.glac` d'1,3 a 3. Bot (`--temps=7000`), gli i glf: Nv. 1, onada 19 i 19; Nv. 5, 47 i 56; Nv. 10, 79 i 59;

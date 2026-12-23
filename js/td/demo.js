@@ -28,7 +28,7 @@ const TD_DEMO_SCENES = {
   ieti: { view: [340, 130, 840, 582], path: TD_DEMO_ROAD, slots: [[640, 330]], spawn: [["notificacio", "procrastinacio", "notificacio", "notificacio", "procrastinacio"], 2.4], gap: 0.35 },
   aurora: { view: [340, 130, 840, 582], path: TD_DEMO_ROAD, slots: [[640, 330]], spawn: [["notificacio", "procrastinacio", "notificacio", "notificacio", "procrastinacio"], 2.4], gap: 0.35 },
   oracle: { view: [340, 130, 840, 582], path: TD_DEMO_ROAD, slots: [[640, 330]], spawn: [["notificacio", "procrastinacio", "notificacio", "notificacio", "procrastinacio"], 2.4], gap: 0.35 },
-  picea: { view: [340, 130, 840, 582], path: TD_DEMO_ROAD, slots: [[640, 330]], spawn: [["notificacio", "procrastinacio", "notificacio", "notificacio", "procrastinacio"], 2.4], gap: 0.35 },
+  esperit: { view: [340, 130, 840, 582], path: TD_DEMO_ROAD, slots: [[640, 330]], spawn: [["notificacio", "procrastinacio", "notificacio", "notificacio", "procrastinacio"], 2.4], gap: 0.35 },
   globus: { view: [340, 130, 840, 582], path: TD_DEMO_ROAD, slots: [[640, 330]], spawn: [["notificacio", "procrastinacio", "notificacio", "notificacio", "procrastinacio"], 2.4], gap: 0.35 },
   osblanc: { view: [340, 130, 840, 582], path: TD_DEMO_ROAD, slots: [[640, 330]], spawn: [["notificacio", "procrastinacio", "notificacio", "notificacio", "procrastinacio"], 2.4], gap: 0.35 },
   llavors: { view: [340, 130, 840, 582], path: TD_DEMO_ROAD, slots: [[640, 330], [450, 330], [860, 330]], allies: ["avetnevat", "raquetes"], spawn: [["notificacio", "procrastinacio", "notificacio", "notificacio", "procrastinacio"], 2.4], gap: 0.35 },

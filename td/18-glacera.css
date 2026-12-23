@@ -223,12 +223,24 @@
 @keyframes or-m { from { transform: scale(1.7); opacity: 0; } }
 .or-r { transform-box: fill-box; transform-origin: 50% 100%; opacity: 0; animation: or-r 0.42s ease-out 0.64s; }
 @keyframes or-r { 0% { transform: scale(0.2, 1); opacity: 1; } 30% { transform: scale(1.3, 1); opacity: 1; } 100% { transform: scale(0.1, 1); opacity: 0; } }
-.tdc-picea .arbre { transform-box: view-box; transform-origin: 60px 80px; animation: gz-wad 4.6s ease-in-out infinite; }
-.tdc-picea.fire .arbre { animation: gz-shake 0.4s ease-out; }
-.tdc-picea.rebrota .arbre { animation: pi-reb 0.9s cubic-bezier(0.3, 1.3, 0.4, 1); }
-@keyframes pi-reb { 0% { transform: rotate(0); opacity: 1; } 28% { transform: rotate(78deg); opacity: 0; } 30% { transform: scale(0); opacity: 0; } 34% { opacity: 1; } 100% { transform: scale(1); } }
-.tdc-picea .anell { opacity: 0.2; transition: opacity 0.6s; } .tdc-picea .anell.on, .tdbook .tdc-picea .anell, .td-dialog .tdc-picea .anell { opacity: 1; }
-.pi-brot { animation: gz-fora 0.9s ease-in forwards; }
+.tdc-esperit .esp, .tdc-esperit .cor { animation: gz-iman 4s ease-in-out infinite; }
+.tdc-esperit .puny { animation: gz-iman 3.2s ease-in-out infinite; } .tdc-esperit .puny.d { animation-delay: -1.4s; }
+.tdc-esperit .esps { animation: gz-iman 2.6s ease-in-out infinite reverse; }
+.tdc-esperit .torb path { animation: es-torb 1.6s ease-in-out infinite alternate; } .tdc-esperit .torb path:nth-child(2) { animation-direction: alternate-reverse; }
+@keyframes es-torb { from { transform: translateX(-5px); } to { transform: translateX(5px); } }
+.tdc-esperit.fire .puny.e { animation: es-puny 0.45s ease-out; } .tdc-esperit.fire .puny.d { animation: es-puny 0.45s ease-out 0.08s; }
+@keyframes es-puny { 35% { transform: translateY(-16px); } }
+.tdc-esperit.colpeja .puny { animation: es-colp 0.8s cubic-bezier(0.4, 0, 0.6, 1); } .tdc-esperit.colpeja .esp, .tdc-esperit.colpeja .cor { animation: es-puja 0.8s ease-out; }
+@keyframes es-colp { 38% { transform: translateY(-42px); } 58% { transform: translateY(24px); } 74% { transform: translateY(24px); } }
+@keyframes es-puja { 38% { transform: translateY(-10px); } 60% { transform: translateY(5px); } }
+.tdc-esperit.ventisca .esp, .tdc-esperit.ventisca .cor, .tdc-esperit.ventisca .puny { transform-box: view-box; transform-origin: 60px 60px; animation: es-desfa 1s ease-in-out; }
+@keyframes es-desfa { 30% { transform: scale(1.35, 0.5) skewX(24deg); opacity: 0; } 55% { transform: scale(0.6, 1.3) skewX(-20deg); opacity: 0; } 100% { transform: none; opacity: 1; } }
+.tdc-esperit .neu { opacity: 0; transition: opacity 0.8s; } .tdc-esperit .neu.on, .tdbook .tdc-esperit .neu, .td-dialog .tdc-esperit .neu { opacity: 1; }
+.es-vent .ev { fill: none; stroke-linecap: round; animation: es-gira 0.9s ease-out forwards; }
+@keyframes es-gira { from { transform: rotate(0) scale(0.25); opacity: 0; } 25% { opacity: 0.9; } to { transform: rotate(300deg) scale(1.05); opacity: 0; } }
+.es-pic { animation: gz-fora 0.95s ease-in forwards; }
+.es-pic .ep { transform-origin: 0 0; animation: es-pic 0.32s cubic-bezier(0.2, 1.5, 0.4, 1); }
+@keyframes es-pic { from { transform: scale(0.7, 0); } }
 .tdc-globus .puja { transform: translateY(calc(var(--alt, 0) * -26px)); transition: transform 0.6s ease-out; }
 .tdc-globus .bal { transform-box: view-box; transform-origin: 60px 62px; animation: gl-bal 3.6s ease-in-out infinite; }
 @keyframes gl-bal { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
@@ -258,7 +270,7 @@
 .tdc-llavors .grans { animation: gz-iman 3.2s ease-in-out infinite; }
 .ll-brot { animation: gz-fora 0.62s ease-in forwards; }
 .tdb-germ { pointer-events: none; }
-@media (prefers-reduced-motion: reduce) { .tdc-mamut *, .tdc-ieti *, .tdc-aurora *, .tdc-oracle *, .tdc-picea *, .tdc-globus *, .tdc-osblanc *, .tdc-llavors *, .gzm *, .voltes * { animation: none !important; } .or-r { opacity: 0.8; } }
+@media (prefers-reduced-motion: reduce) { .tdc-mamut *, .tdc-ieti *, .tdc-aurora *, .tdc-oracle *, .tdc-esperit *, .tdc-globus *, .tdc-osblanc *, .tdc-llavors *, .gzm *, .voltes * { animation: none !important; } .or-r { opacity: 0.8; } }
 
 /* les Matrícules de la Metròpoli, a la Glacera (tdGlacForm), i la tria al mapa de l'espai */
 .glac-ph .gf-cel { transform-box: fill-box; transform-origin: center; animation: au-ona 4s ease-in-out infinite; }
