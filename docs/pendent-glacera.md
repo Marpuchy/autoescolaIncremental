@@ -140,4 +140,4 @@ Esperit amb l'allau (M4), Generador amb el cel (M5).
    **Fet (23/12):** els quatre còmics (un sol menut en una gàbia, que furten disfressats de ninots de neu), el Cor (`tdGlacHeartSvg`, `tdGlacHeart`: el món 6
    dels dos, 606 i 706) i els records de la nau. Ixen sols quan toca. Els germans Gel i Pol queden només a les notes.
    **La Matrícula triada per a un planeta no es pot canviar** (Marc, 23/12); només a la versió de proves, des del grimori.
-4. Mons 2 i 3 (**fets**); mons 4-6. 5. Matrícules, formes boreals, Cor i còmic. Balanç al final de cada part.
+4. Mons 2 i 3 (**fets**); món 4, l'Allau (en marxa: dos canals; soterra els enemics 3 s i un 20 %, els caps 1 s i un 4 %; soterra 5 s les teues criatures dels canals; cinc criatures: Barrera, Sonda, Esperit, Trineu maglev i Commit; Branquies d'allau i Casc de rescat: la mitat de temps soterrades i l'allau es carrega un 25 % abans; fets el mapa i els dibuixos, per aprovar); mons 5-6. 5. Matrícules, formes boreals, Cor i còmic. Balanç al final de cada part.

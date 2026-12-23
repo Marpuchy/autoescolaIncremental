@@ -1147,6 +1147,25 @@ const TD_ENEMIES = {
   esquerda:       { name: "L'Esquerda", hp: 2100, speed: 24, lives: 15, mana: 130, saber: 110, size: 172, boss: true, obri: { every: 9, jump: 170, dur: 7, clavilla: 3 },
                     lore: "Primer va ser un soroll, de nit. L'endemà feia un pam. Ara té el seu propi mapa.",
                     desc: "Cada 9 s obri dos clavills i bota de l'un a l'altre (170). Durant 7 s, les altres distraccions també hi passen." },
+  // Glacera, món 4: l'Allau (encara sense les habilitats: els dibuixos, per aprovar)
+  correucadena:   { name: "Correu en cadena", hp: 70, speed: 50, lives: 1, mana: 6, saber: 4, size: 84, art: "correucadena",
+                    lore: "«Reenvia-ho a deu persones o tindràs set anys de mala sort». El primer es va enviar el 1998. Encara li queden persones.",
+                    desc: "Quan cau, es reenvia: ixen dues còpies menudes." },
+  reenviat:       { name: "El Reenviat", hp: 1900, speed: 25, lives: 15, mana: 120, saber: 100, size: 166, boss: true,
+                    lore: "FW: FW: RE: FW: RE: FW:. Dins hi havia una pregunta. Ja ningú sap de qui era ni què preguntava.",
+                    desc: "Cada poc torna a enviar l'última que ha caigut: ix a l'entrada amb mitja vida." },
+  bolaneu:        { name: "L'Efecte bola de neu", hp: 2000, speed: 20, lives: 15, mana: 135, saber: 115, size: 170, boss: true,
+                    lore: "Va començar amb una errada de no res que ningú va voler dir. Mig any després ja portava enganxats tres departaments.",
+                    desc: "Com més camí roda, més gran i més de pressa. L'allau la fa tornar menuda." },
+  fangvessant:    { name: "Fang del vessant", hp: 88, speed: 42, lives: 1, mana: 6, saber: 4, size: 82, art: "fangvessant",
+                    lore: "El gel del terra feia de cola. Desfeta la cola, el vessant ix a passejar.",
+                    desc: "Esguita de fang les criatures per on passa: disparen més a poc a poc." },
+  esllavissada:   { name: "L'Esllavissada", hp: 2000, speed: 22, lives: 15, mana: 120, saber: 100, size: 172, boss: true,
+                    lore: "Un tros de muntanya amb el seu prat, el seu arbre i la seua tanca. Ningú li havia dit que es podia moure.",
+                    desc: "En quedar-li mitja vida, rellisca de colp un bon tros cap avant." },
+  bosborratxo:    { name: "El Bosc borratxo", hp: 2100, speed: 22, lives: 15, mana: 135, saber: 115, size: 178, boss: true,
+                    lore: "Se'n diu així de veres: quan el gel de les arrels es desfà, els arbres se'n van de tort cada un pel seu costat, com si tornaren de festa.",
+                    desc: "Tira arbres damunt de les criatures: la que queda tapada no dispara. L'allau li'ls lleva." },
   // món 2, els Semàfors
   patinet:        { bits: 1, name: "Patinet elèctric", hp: 34, speed: 76, lives: 1, mana: 5, saber: 3, size: 76, runRed: true, noGiant: true, dash: { every: 4, mult: 1.5, dur: 0.6 },
                     lore: "Un patinet de lloguer que algú va deixar tirat a la vorera. Va a tota pastilla, zigzagueja entre la gent i els semàfors no els mira mai.",
@@ -1323,6 +1342,12 @@ const TD_ENEMY_ELEMENTS = {
   bombmeta:       { weak: "foc", strong: "aigua", why: "És gas: una espurna i avant. L'aigua només la fa pujar." },
   trencaglac:     { weak: "electric", strong: "gel", why: "Un curtcircuit li para els motors; el gel és el que esmorza." },
   esquerda:       { weak: "natura", strong: "foc", why: "Les arrels la cusen; la calor la fa més ampla." },
+  correucadena:   { weak: "foc", strong: "arca", why: "Cremat, no el reenvia ningú; el codi, en canvi, és el que el fa córrer." },
+  reenviat:       { weak: "electric", strong: "buit", why: "Una bona descàrrega li tomba el servidor; al no-res ja hi ha estat i ha tornat." },
+  bolaneu:        { weak: "foc", strong: "gel", why: "La calor la fa menuda; més gel només l'engreixa." },
+  fangvessant:    { weak: "gel", strong: "aigua", why: "Gelat torna a ser terra ferma; amb aigua encara és més fang." },
+  esllavissada:   { weak: "natura", strong: "fisic", why: "Les arrels són el que aguanta un vessant; els colps el fan caure més." },
+  bosborratxo:    { weak: "gel", strong: "natura", why: "Si el terra es torna a gelar, els arbres s'estan drets; ell ja és natura." },
   cursorgel:      { weak: "foc", strong: "gel", why: "Amb una mica de calor es descongela; més fred no li fa res." },
   barra99:        { weak: "arca", strong: "natura", why: "Un bon encanteri (codi que acaba el que comença) la desencalla; pots eixir a passejar mentre carrega: en tornar, encara estarà al 99 %." },
   pantallablava:  { weak: "gel", strong: "electric", why: "S'havia penjat de calor: refredar-la l'arregla. Pegar-li corrent només la torna a penjar." },
@@ -2166,6 +2191,30 @@ TD_WORLDS.push({ id: 603, mode: "gli", name: "El Gel prim de l'arxiu", layout: "
 });
 TD_WORLDS.push({ ...TD_WORLDS.find(w => w.id === 603), id: 703, mode: "glf", name: "El Gel prim de la taigà", needs: 702,
   waves: TD_WORLDS.find(w => w.id === 603).waves.map(w => w.map(([t, n, g]) => [{ adjunt: "bombmeta", copiaseg: "trencaglac", discple: "esquerda", error404: "sutge", cursorgel: "gota" }[t] || t, n, g])) });
+// món 4, l'Allau: dos canals (canals: la x d'esquerra i dreta, a dalt i a baix de la vista) per on cau el que s'acumula dalt
+TD_WORLDS.push({ id: 604, mode: "gli", name: "L'Allau de l'arxiu", layout: "Dos canals", hp: 0.39, mana: 0, needs: 603, glac: true, allau: true,
+  view: [-700, -340, 3000, 1688],
+  paths: [[[-760, 140], [-360, 140], [-360, -40], [560, -40], [560, 300], [900, 300], [900, 60], [1700, 60], [1700, 480], [2120, 480]],
+    [[-760, 900], [-480, 900], [-480, 640], [480, 640], [480, 1120], [960, 1120], [960, 780], [1640, 780], [1640, 1060], [1960, 1060], [1960, 480], [2120, 480]]],
+  canals: [[-50, 270, -130, 350], [1200, 1510, 1140, 1570]],
+  slots: [[1820, 920], [700, 120], [1740, 640], [1060, 220], [1120, 920], [-600, -40], [1440, 920], [320, -180], [820, 880], [-100, -180], [-640, 700], [1340, -100], [800, 1260], [1400, 220], [-360, 500], [80, 140], [820, 440], [1000, -120], [-160, 800], [1880, 100], [1800, 1240], [620, -160], [620, 660], [2180, 300], [80, 460], [1680, -140], [500, 1260], [400, 360]],
+  crystal: [2120, 475], student: [-600, 420],
+  ext: { pres: [[[-1260, -200], [-760, -200]], [[-1260, 1200], [-760, 1200]]], slots: [[-920, 0], [-940, 420], [-920, 1000], [-1060, -380], [-1060, 1400], [-580, 1180]], view: [-1200, -480, 3560, 2002] },
+  waves: [
+    [["notificacio", 10, 0.7]],
+    [["notificacio", 8, 0.8], ["correucadena", 4, 1.5]],
+    [["correucadena", 6, 1.2], ["scroll", 5, 1.2]],
+    [["adjunt", 5, 1.2], ["procrastinacio", 3, 2]],
+    [["correucadena", 7, 1], ["reenviat", 1, 1], ["notificacio", 8, 0.7]],
+    [["scroll", 8, 0.9], ["correucadena", 8, 0.9]],
+    [["error404", 9, 0.8], ["notificacio", 12, 0.5]],
+    [["correucadena", 10, 0.7], ["adjunt", 5, 1], ["procrastinacio", 4, 1.7]],
+    [["notificacio", 14, 0.4], ["correucadena", 11, 0.6], ["error404", 6, 1]],
+    [["correucadena", 12, 0.6], ["bolaneu", 1, 1], ["scroll", 7, 1], ["procrastinacio", 5, 1.5]],
+  ],
+});
+TD_WORLDS.push({ ...TD_WORLDS.find(w => w.id === 604), id: 704, mode: "glf", name: "L'Allau de la taigà", needs: 703,
+  waves: TD_WORLDS.find(w => w.id === 604).waves.map(w => w.map(([t, n, g]) => [{ correucadena: "fangvessant", reenviat: "esllavissada", bolaneu: "bosborratxo", adjunt: "bombmeta", error404: "sutge" }[t] || t, n, g])) });
 const TD_ACT2_HP = { abyss: 2.2, metro: 1.2, glac: 3 }, TD_ACT2_RAMP = 30;
 for (const w of TD_WORLDS) if (w.abyss || w.metro || w.glac) w.hpRamp = TD_ACT2_HP[w.abyss ? "abyss" : w.metro ? "metro" : "glac"];
 // (16/12) la Metròpoli era un mur (al bot, ni l'equip final passava el món 1): les distraccions hi tenen menys vida
