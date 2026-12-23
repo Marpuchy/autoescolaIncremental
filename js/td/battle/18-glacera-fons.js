@@ -4,14 +4,14 @@
 // cresta amb el cel blanc, f3 el llac al capvespre. Cada tema diu el terra, el camí, els objectes i la llum; tdbGlacBackground ho ajunta.
 // Al mòbil el mapa va girat: el que està dret es torna a posar dret amb dr() i es comprova el lloc que ocupa de veritat amb fr().
 function tdbGlacKit(world, seed) {
-  const K = tdbSeaKit(world, seed), { rnd, f } = K, B = world.base || world, V = !!tdb?.portrait, [vx, vy, vw, vh] = (world.extended && world.ext?.view) || world.view, basses = B.basses || [];
+  const K = tdbSeaKit(world, seed), { rnd, f } = K, B = world.base || world, V = !!tdb?.portrait, [vx, vy, vw, vh] = (world.extended && world.ext?.view) || world.view || [0, 0, 1600, 900], basses = B.basses || [];
   const free = (x, y, m) => K.free(x, y, m) && basses.every(([a, b, p, q]) => ((x - a) / (p + m)) ** 2 + ((y - b) / (q + m)) ** 2 > 1);
   const fr = (x, y, dx, dy, m) => free(x + (V ? dy : dx), y + (V ? -dx : dy), m), dr = (x, y, k = 0) => V ? `translate(${f(x + k)} ${f(y)}) rotate(-90)` : `translate(${f(x)} ${f(y + k)})`;
   const pick = a => a[Math.floor(rnd() * a.length)], used = [];
   const spot = (n, m, test = () => true, sep = 2.2) => { const out = []; for (let i = 0; i < 1600 && out.length < n; i++) { const x = vx - 40 + rnd() * (vw + 80), y = vy - 20 + rnd() * (vh + 60); if (test(x, y) && free(x, y, m) && used.every(([a, b]) => Math.hypot(a - x, (b - y) * 1.5) > m * sep)) { out.push([x, y]); used.push([x, y]); } } return out.sort((a, b) => V ? a[0] - b[0] : a[1] - b[1]); };
   const alt = (x, y) => fr(x, y, 8, -70, 14) && fr(x, y, 14, -25, 24) && fr(x, y, 0, 34, 24); // (el lloc que ocupa una cosa dreta d'uns 110)
   const dins = (x, y) => x > vx + 175 && x < vx + vw - 175 && y > vy + 175 && y < vy + vh - 150; // (en els de dins, lluny de les parets)
-  const drets = (n, art, m = 50, test = alt) => spot(n, m, test).map(([x, y], i) => `<g transform="${dr(x, y, 32)}">${art(i, x, y)}</g>`).join("");
+  const drets = (n, art, m = 50, test = alt) => spot(Math.ceil(n * Math.min(1, vw * vh / 4.4e6)), m, test).map(([x, y], i) => `<g transform="${dr(x, y, 32)}">${art(i, x, y)}</g>`).join("");
   const blob = (x, y, a, b, c, at = "") => { const n = 9, p = Array.from({ length: n }, (_, i) => { const t = i / n * Math.PI * 2, k = 0.75 + rnd() * 0.35; return `${f(x + Math.cos(t) * a * k)} ${f(y + Math.sin(t) * b * k)}`; }); return `<path d="M${p.join(" L")} Z" fill="${c}" ${at}/>`; };
   const plaques = (n, cols, a = [120, 200], b = [50, 90], at = "") => Array.from({ length: n }, () => blob(vx - 200 + rnd() * (vw + 400), vy - 100 + rnd() * (vh + 200), a[0] + rnd() * a[1], b[0] + rnd() * b[1], pick(cols), at)).join("");
   const seu = (w, c, h = w * 0.2, o = 0.45) => `<ellipse cx="${f(w * 0.2)}" cy="5" rx="${f(w)}" ry="${f(h)}" fill="${c}" opacity="${o}"/>`;
