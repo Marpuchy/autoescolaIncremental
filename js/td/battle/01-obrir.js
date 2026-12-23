@@ -280,7 +280,7 @@ function tdbShow() {
   tdbCloseBottom();
   tdbHud();
   tdbSpeedBtn();
-  $("tdb-end").hidden = !(tdb.over && tdb.won);
+  $("tdb-end").hidden = !(tdb.over && tdb.won && !tdb.end?.busy) && !(tdb.over && tdb.won && tdb.end && !tdb.end.wait);
   if ($("tdb-bestiary")) $("tdb-bestiary").hidden = true;
   if ($("tdb-statsbox")) $("tdb-statsbox").hidden = true;
 }

@@ -615,7 +615,7 @@ function tdbWaveDone() {
   }
   tdSave();
   if (typeof tdSuitCheer === "function") tdSuitCheer(); // (el vestit de Nadal)
-  if (n >= tdbWaveCount()) { tdbLevelCelebrate(P => tdbFinish(true, false, P)); return; } // (el premi ix de l'última, com al PvZ2)
+  if (n >= tdbWaveCount()) { tdbLevelCelebrate(P => tdbFinish(true, false, P)); return; } // (el premi, amb la seua animació, l'obri el jugador: tdbEndPrize)
   tdb.pause = tdb.idle ? 3 : TD_BATTLE.wavePause;
 }
 function tdbBanner(text) {
@@ -646,22 +646,23 @@ function tdbShatter(e) {
 function tdbFinish(won, quiet = false, prize = null) {
   tdb.over = true; tdb.won = won;
   const id = (tdb.world.base || tdb.world).id;
+  const news = []; // (el que es desbloqueja: s'ensenya al final amb el premi, i no en un avís que se'n va sol)
   if (won) {
     tdb.saber += TD_BATTLE.worldBonusSaber;
     tdRun(id).clears++;
     if (tdb.idle && (id === 6 || id === 106) && tdRun(id).clears === 1) {
-      toast("👥 Desbloquejat: un 7é buit a l'equip d'aquesta sala (al grimori)", "good");
-      if (tdLoan2Open()) toast("🤝 Desbloquejat: el segon buit de préstec (al correu de la sala)", "good");
+      news.push("👥 Desbloquejat: un 7é buit a l'equip d'aquesta sala (al grimori)");
+      if (tdLoan2Open()) news.push("🤝 Desbloquejat: el segon buit de préstec (al correu de la sala)");
     }
     if (tdb.idle && (id === 406 || id === 506) && tdRun(id).clears === 1 && tdCrysUnlock(tdb.world.mode)) // (16/12) el món 6 de la Metròpoli
-      toast(`💎 Desbloquejat: el cristall és el mateix a tots els planetes (el millor de cada millora), cada millora pot pujar 30 nivells més i a l'equip hi caben ${tdTeamMax(tdb.world.mode)} criatures a tots els planetes · +${fmtNum(TD_CRYS_SABER)} de saber`, "good");
-    if (tdb.idle && (id === 5 || id === 105) && tdRun(id).clears === 1) toast(`∞ Desbloquejat: als combats d'aquesta sala, després del ×2, pots pagar ${fmtNum(TD_NOLIMIT_COST)} de maná per a posar totes les criatures iguals que vulgues`, "good");
+      news.push(`💎 Desbloquejat: el cristall és el mateix a tots els planetes (el millor de cada millora), cada millora pot pujar 30 nivells més i a l'equip hi caben ${tdTeamMax(tdb.world.mode)} criatures a tots els planetes · +${fmtNum(TD_CRYS_SABER)} de saber`);
+    if (tdb.idle && (id === 5 || id === 105) && tdRun(id).clears === 1) news.push(`∞ Desbloquejat: als combats d'aquesta sala, després del ×2, pots pagar ${fmtNum(TD_NOLIMIT_COST)} de maná per a posar totes les criatures iguals que vulgues`);
     // onada 100: la recepta (o la pedra) de Matrícula d'Honor del món
     if (tdb.idle) for (const [k, F] of Object.entries(TD_FORGE)) if (F.world === id) {
-      if (!td.forge.includes(k)) { td.forge.push(k); toast(`${F.key}! Ves a l'altar → Fusió`, "good"); }
+      if (!td.forge.includes(k)) { td.forge.push(k); news.push("Ves a l'altar → Fusió"); }
       else if (td.owned[k]) { // ja la tens: una còpia més (una còpia per estrela)
         const r = tdGrant(k);
-        toast(r.saber ? `🎓 ${TD_DEFENDERS[k].name} ja té ★5: +${fmtNum(r.saber)} de saber` : `🎓 Còpia de ${TD_DEFENDERS[k].name}${tdCanAscend(k) ? ": ja pots pujar-la d'estrela al grimori" : ""}`, "good");
+        news.push(r.saber ? `🎓 ${TD_DEFENDERS[k].name} ja té ★5: +${fmtNum(r.saber)} de saber` : `🎓 Còpia de ${TD_DEFENDERS[k].name}${tdCanAscend(k) ? ": ja pots pujar-la d'estrela al grimori" : ""}`);
       }
     }
   }
@@ -670,14 +671,32 @@ function tdbFinish(won, quiet = false, prize = null) {
   tdb.saber = 0;
   if (tdb.idle) { delete tdRun(id).run; td.idle = { world: 0, at: 0 }; } // món acabat: la pròxima vegada, des de zero
   tdSave();
-  if (quiet) return;
+  if (quiet) { news.forEach(t => toast(t, "good")); return; }
+  tdb.end = { saber, prize, news, wait: !!(won && prize && tdb.lastKill && !matchMedia("(prefers-reduced-motion: reduce)").matches) };
+  tdbEndCard();
   if (tdb.idle && $("td-battle").hidden) { toast(`🏆 Has acabat les ${tdbWaveCount()} onades de «${tdb.world.name}»!`, "good"); return; }
-  $("tdb-end-title").textContent = won ? "🏆 Món superat!" : "💥 El cristall s'ha trencat";
-  $("tdb-end-body").innerHTML = `${prize ? `<div class="tdb-end-prize"><span class="tdb-end-prize-icon">${prize.icon}</span><span>${prize.name}</span></div>` : ""}<p>Has arribat a l'onada <strong>${tdb.wave} / ${tdbWaveCount()}</strong> i has eliminat <strong>${tdb.kills}</strong> distraccions.</p>
+  const B = tdb; if (!won) $("tdb-end").hidden = false; else tdbDespres(() => { if (tdb === B && !$("td-battle").hidden) $("tdb-end").hidden = false; }, 700); // (que es veja caure l'última)
+}
+// La targeta del final. Amb un premi per arreplegar (end.wait), primer només el botó del premi; després de l'animació, tota
+let tdbEndBack = "";
+function tdbEndCard() {
+  const { saber, prize, news, wait } = tdb.end, back = $("tdb-end-lobby");
+  tdbEndBack ||= back.textContent;
+  $("tdb-end-title").textContent = tdb.won ? "🏆 Món superat!" : "💥 El cristall s'ha trencat";
+  back.textContent = wait ? "🎁 Arreplegar el premi" : tdbEndBack; $("tdb-end-retry").hidden = wait;
+  const res = `<p>Has arribat a l'onada <strong>${tdb.wave} / ${tdbWaveCount()}</strong> i has eliminat <strong>${tdb.kills}</strong> distraccions.</p>`;
+  $("tdb-end-body").innerHTML = wait ? `${res}<p>El premi t'espera: obri'l quan vulgues.</p>` : `${prize ? `<div class="tdb-end-prize"><span class="tdb-end-prize-icon">${prize.icon}</span><span>${prize.name}</span></div>` : ""}${news.map(t => `<p>${t}</p>`).join("")}${res}
     <p class="tdb-end-saber">✨ +${fmtNum(saber)} de saber</p>
     ${tdb.artifactsWon.map(id => `<p>${TD_ARTIFACTS[id].icon} ${TD_ARTIFACTS[id].name} (nivell ${td.artifacts[id]})</p>`).join("")}
     <p class="muted">Amb el saber pots pujar de nivell les criatures al grimori.</p>`;
-  $("tdb-end").hidden = false;
+}
+// el botó del premi: s'amaga la targeta, ix l'animació i torna la targeta amb el premi. Torna true si n'hi havia un
+function tdbEndPrize() {
+  if (!tdb?.end?.wait) return false;
+  if (tdb.end.busy) return true;
+  const B = tdb; B.end.busy = true; $("tdb-end").hidden = true;
+  tdbPrizeShow(B.end.prize, () => { B.end.wait = false; tdbEndCard(); $("tdb-end").hidden = false; $("tdb-end-lobby").focus({ preventScroll: true }); });
+  return true;
 }
 
 // ---------------------------------------------------------------- pintar
@@ -1000,7 +1019,7 @@ function initTdBattle() {
   });
   // eixir: el combat dels mons de 100 onades continua sol (es veu pel portal de la sala)
   $("tdb-exit").addEventListener("click", () => tdCloseBattle());
-  $("tdb-end-lobby").addEventListener("click", () => { if (tdb?.idle) { const ev = (tdb.world.base || tdb.world).event; tdStopBattle(); if (ev) tdCloseBattle(); else tdOpenLobby(tdRoom); } else tdCloseBattle(); });
+  $("tdb-end-lobby").addEventListener("click", () => { if (tdbEndPrize()) return; if (tdb?.idle) { const ev = (tdb.world.base || tdb.world).event; tdStopBattle(); if (ev) tdCloseBattle(); else tdOpenLobby(tdRoom); } else tdCloseBattle(); });
   $("tdb-end-retry").addEventListener("click", () => { const w = (tdb.world.base || tdb.world).id; if (tdb.idle) tdStopBattle(); else tdCloseBattle(false); tdOpenBattle(w); });
   // amb el joc amagat (una altra pestanya o finestra) el combat continua: el navegador para els fotogrames, així que
   // un rellotge el fa avançar a trossos (el temps real que ha passat). Si el navegador el congela del tot (mòbil

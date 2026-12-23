@@ -64,7 +64,7 @@ function tdSbEvent() {
   tdSave = () => { const w = td.worlds[id]; if (!w || parent === window) return; const won = (w.clears || 0) > tdSbWins; tdSbWins = w.clears || 0;
     parent.postMessage({ tdSandbox: "mon", best: w.best, won, snap: w.run?.snap || null, saber: td.saber, seen: td.seen }, "*"); td.saber = 0; };
   tdOpenBattle(id);
-  $("tdb-end-lobby").textContent = "🎄 Tornar a la sala de Nadal";
+  $("tdb-end-lobby").textContent = tdbEndBack = "🎄 Tornar a la sala de Nadal";
 }
 // la consola dev de la pàgina de fora (només en proves): guanyar l'onada
 addEventListener("message", ev => { if (ev.source !== parent || ev.data?.tdSbDev !== "win" || !tdb) return;

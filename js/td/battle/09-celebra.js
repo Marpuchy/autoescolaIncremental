@@ -2,8 +2,8 @@
 // · Quan cau un cap: càmera lenta un moment i, si dona una peça que encara no tenies, la peça ix del cap, brilla i vola
 //   cap a l'estudiant.
 // · Quan acabes un món (l'última distracció de l'última onada): com al Plants vs. Zombies 2, l'última deixa caure el premi
-//   del món, que bota i brilla; el toques (o espera un moment) i vola al centre, creix amb raigs darrere, la pantalla es
-//   torna blanca i ix el final amb el premi.
+//   del món, que bota i brilla, vola al centre, creix amb raigs darrere, la pantalla es torna blanca i ix el final amb el premi.
+//   Només quan toques «Arreplegar el premi» al final del món, no abans.
 
 // d'un punt del mapa (unitats de tdbS) a un punt de la capa del mapa (px dins de #tdb-map)
 function tdbMapPx(x, y) {
@@ -45,30 +45,29 @@ function tdbLevelPrize(id) {
   if (F) { const icon = [...F.key][0] === "🎓" || /\p{Extended_Pictographic}/u.test([...F.key][0]) ? [...F.key][0] : "🎓"; return { icon, name: F.key.replace(/^\S+\s*/, "") }; }
   return { icon: "🏆", name: `${tdb.world.name}, superat` };
 }
-// l'última distracció ha caigut: el premi ix d'on era, bota i espera que el toquen (o 2,5 s); després, al centre i blanc
-function tdbLevelCelebrate(done) {
+// (24/12) Món acabat: es guarda tot de seguida i ix el final, però el premi s'espera: l'animació no comença fins que el jugador
+// toca el botó (així no se la perd qui havia deixat el joc sol)
+function tdbLevelCelebrate(done) { done(tdbLevelPrize((tdb.world.base || tdb.world).id)); }
+// el premi ix d'on era l'última distracció, bota un moment, vola al centre, creix i tot es torna blanc
+function tdbPrizeShow(P, done) {
   if (!tdbJuiceOn() || !tdb.lastKill) { done(); return; }
-  const B = tdb, id = (B.world.base || B.world).id, P = tdbLevelPrize(id), [px, py] = tdbMapPx(...B.lastKill), map = $("tdb-map");
-  tdbSlowmo(900, 0.2);
-  const prize = document.createElement("button");
-  prize.className = "tdb-prize"; prize.type = "button"; prize.setAttribute("aria-label", `Arreplegar el premi: ${P.name}`);
+  const B = tdb, [px, py] = tdbMapPx(...B.lastKill), map = $("tdb-map");
+  const prize = document.createElement("div");
+  prize.className = "tdb-prize"; prize.setAttribute("aria-hidden", "true");
   prize.innerHTML = `<span class="tdb-prize-rays"></span><span class="tdb-prize-icon">${P.icon}</span>`;
   prize.style.left = `${px}px`; prize.style.top = `${py}px`;
   map.appendChild(prize);
-  let taken = false;
-  const take = () => {
-    if (taken) return; taken = true; clearTimeout(auto);
+  tdbDespres(() => {
+    if (tdb !== B) { prize.remove(); return; }
     const r = map.getBoundingClientRect(), cx = r.width / 2, cy = r.height / 2;
     prize.classList.add("taken");
     prize.animate([{ transform: "translate(-50%, -50%) scale(1)" }, { transform: `translate(calc(-50% + ${cx - px}px), calc(-50% + ${cy - py}px)) scale(3.2)` }],
       { duration: 1100, easing: "cubic-bezier(.5,0,.3,1)", fill: "forwards" });
     const white = document.createElement("div"); white.className = "tdb-whiteout"; map.appendChild(white);
-    setTimeout(() => {
+    tdbDespres(() => {
       if (tdb !== B) { prize.remove(); white.remove(); return; }
-      done(P);
+      done();
       setTimeout(() => { prize.remove(); white.classList.add("out"); setTimeout(() => white.remove(), 700); }, 250);
     }, 1700);
-  };
-  prize.addEventListener("click", take);
-  const auto = setTimeout(take, 2500);
+  }, 1000);
 }
