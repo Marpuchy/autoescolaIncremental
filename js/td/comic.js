@@ -16,12 +16,9 @@ let cmUid = 0;
 const cmIds = svg => { const k = `-c${++cmUid}`; return svg.replace(/\bid="([^"]+)"/g, `id="$1${k}"`).replace(/url\(#([^)]+)\)/g, `url(#$1${k})`); };
 const cmRect = (W, H, fill, extra = "") => `<rect x="${-W / 2 - 4}" y="${-H / 2 - 4}" width="${W + 8}" height="${H + 8}" fill="${fill}" ${extra}/>`;
 // l'ajolot («informatic») o la granoteta («forestal»), amb els peus a y; el de qui juga, amb la roba que porta
-// boca: la granoteta obri la boca (per a la llengua); el centre és a cmMouth
-const cmMouth = (x, y, size, rot) => { const k = size / 160, a = rot * Math.PI / 180, dx = -2 * k, dy = -40 * k; return [x + dx * Math.cos(a) - dy * Math.sin(a), y + dx * Math.sin(a) + dy * Math.cos(a)]; };
-function cmWho(base, x, y, size, { rot = 0, flip = false, cls = "", boca = false } = {}) {
+function cmWho(base, x, y, size, { rot = 0, flip = false, cls = "" } = {}) {
   const r = tdRoom, mine = tdBase(r) === base; let svg;
   try { if (!mine) tdRoom = base; svg = tdStudentSvg(mine ? td.equipped : [], `x="${-size / 2}" y="${cmF(-size * 0.95)}" width="${size}" height="${size}"`); } finally { tdRoom = r; }
-  if (boca) svg = svg.replace(/<path d="M54 92 Q70 104 86 92"[^>]*\/>/, `<path d="M50 90Q70 84 90 90Q92 113 70 114Q48 113 50 90Z" fill="#6a1a2c" stroke="#2c5e2c" stroke-width="3.5" stroke-linejoin="round"/>`);
   return `<g transform="translate(${cmF(x)} ${cmF(y)}) rotate(${rot})${flip ? " scale(-1 1)" : ""}"><g class="${cls}">${svg}</g></g>`;
 }
 const cmHeart = (pl, x, y, s, cls = "") => `<g transform="translate(${cmF(x)} ${cmF(y)}) scale(${s})"><g class="${cls}">${cmIds(tdHeartSvg(pl))}</g></g>`;
@@ -46,7 +43,7 @@ function cmBlob(x, y, rx, ry, n, amp, seed) {
   const mid = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], m0 = mid(P[P.length - 1], P[0]);
   return `M${cmF(m0[0])} ${cmF(m0[1])}` + P.map((p, i) => { const m = mid(p, P[(i + 1) % P.length]); return `Q${cmF(p[0])} ${cmF(p[1])} ${cmF(m[0])} ${cmF(m[1])}`; }).join("") + "Z";
 }
-// una cosa llarga i flexible (tentacle, liana, llengua) que passa pels punts P: la grossària la diu w(t) (t de 0 a 1), sense
+// una cosa llarga i flexible (tentacle, liana) que passa pels punts P: la grossària la diu w(t) (t de 0 a 1), sense
 // talls ni colzes. from/to: només un tros, per a poder-la passar per darrere i per davant d'una cosa (primer el tros de
 // darrere, després la cosa i després el de davant). Les vores són dues línies obertes: on es parteix no es veu cap ratlla
 function cmLong(P, w, { fill, line = CM_INK, lw = 3.5, shine = null, cups = null, from = 0, to = 1 }) {
@@ -166,17 +163,20 @@ const TD_COMICS = {
         ${cmFoe("silenci", -b, -26, 330, 7)}${cmFoe("reina", b, -20, 330, -7)}${cmDots(W, H, "#04101e", 0.5, { from: 0.5 })}
         <path d="M${-W / 2 - 4} ${g}Q${-W / 4} ${g - 24} -60 ${g - 6}L-34 ${g - 40}H34L60 ${g - 6}Q${W / 4} ${g - 22} ${W / 2 + 4} ${g}V${H / 2 + 6}H${-W / 2 - 4}Z" fill="#040c18" stroke="${CM_INK}" stroke-width="3"/>
         ${cmHeart("abisme", 0, g - 98, 1.02, "cm-float")}<path d="M${-W * 0.36} ${g + 8}L0 ${g - 150}L44 ${g - 48}Z" fill="#fff3b0" opacity="0.22" class="cm-beat"/>${cmBell(-W * 0.38, g + 6, 0.27)}`; } },
-    { big: true, draw: (W, H) => { const f = H / 2 - 16, sx = W * 0.33, hx = -4, hy = -22, FS = 190, FR = -7, [mx, my] = cmMouth(sx, f - 4, FS, FR);
-      // la llengua: ix de dins de la boca, s'aprima pel camí i dona la volta al Cor (la punta passa per darrere)
-      const L = [[mx + 2, my - 2], [mx - 14, my + 5], [mx - 48, my + 3], [(mx + hx) / 2 + 26, (my + hy) / 2 + 26], [hx + 62, hy + 26], [hx + 30, hy + 12], [hx - 8, hy + 14], [hx - 36, hy + 4], [hx - 42, hy - 14], [hx - 14, hy - 24], [hx + 20, hy - 22]];
-      const lick = o => cmLong(L, t => 7 + 6.5 * Math.max(0, 1 - t / 0.22) + 4.5 * Math.min(1, Math.max(0, (t - 0.4) / 0.2)), { fill: "#ff7a9a", lw: 3.5, shine: "#ffc4d2", ...o });
+    { big: true, draw: (W, H) => { const f = H / 2 - 16, sx = W * 0.33, hx = -4, hy = -22, bx = sx - 6, by = f - 40;
+      // la màgia de la granoteta: del llibre ixen fulles i estreles soltes que volen en arc fins al Cor (cap cinta: pareixia un
+      // braç), i el Cor sura dins d'un cercle màgic, amb mitja anella per darrere i mitja per davant
+      const q = cmRnd(21), C = [[bx - 30, by - 4], [bx - 120, by + 26], [hx + 120, hy + 120], [hx + 44, hy + 62]], arc = t => [0, 1].map(m => (1 - t) ** 3 * C[0][m] + 3 * (1 - t) ** 2 * t * C[1][m] + 3 * (1 - t) * t * t * C[2][m] + t ** 3 * C[3][m]);
+      const fulles = Array.from({ length: 26 }, (_, i) => { const t = i / 25, [x, y] = arc(t), e = 7 + 20 * Math.sin(Math.PI * t), px = x + (q() - 0.5) * e * 2, py = y + (q() - 0.5) * e * 1.5, n = 5 + q() * 7; return `<g class="cm-beat" style="animation-delay:${cmF(-t * 1.5)}s">${i % 3 === 0 ? cmStar(px, py, n + 2, "#f4ffb0") : i % 3 === 1 ? cmLeaf(px, py, n + 2, 200 + q() * 90, "#8fe06a") : `<circle cx="${cmF(px)}" cy="${cmF(py)}" r="${cmF(n * 0.4)}" fill="#d6ffb0"/>`}</g>`; }).join("");
+      const volta = Array.from({ length: 10 }, (_, i) => { const a = i / 10 * Math.PI * 2 + 0.2; return cmLeaf(hx + Math.cos(a) * 92, hy + Math.sin(a) * 88, 11, a * 180 / Math.PI + 90, i % 2 ? "#8fe06a" : "#c8f59a"); }).join("");
+      const anella = front => [[82, 24, 14, 5], [68, 18, -26, 3.5]].map(([a, b, y, w]) => `<path d="M${hx - a} ${hy + y}A${a} ${b} 0 0 ${front ? 0 : 1} ${hx + a} ${hy + y}" fill="none" stroke="#a6f57a" stroke-width="${w * 2.6}" opacity="0.35"/><path d="M${hx - a} ${hy + y}A${a} ${b} 0 0 ${front ? 0 : 1} ${hx + a} ${hy + y}" fill="none" stroke="#eaffd0" stroke-width="${w}"/>`).join("");
       return `${cmRect(W, H, "#06314a")}${cmLines(W, H, hx, hy, 100, "#7fffd0", 0.4, 54, 11)}
         <path d="M${-sx + 10} ${f - 130}L${W * 0.06} ${-H / 2 - 10}H${-W / 2 - 10}V${-H * 0.1}Z" fill="#fff6c8" opacity="0.5"/>
         ${cmFoe("silenci", -W * 0.17, -H * 0.31, 138, -28, "cm-away")}${cmFoe("reina", W * 0.27, -H * 0.31, 140, 24, "cm-away r")}
-        <path d="${cmBlob(hx, hy, 74, 72, 14, 0.4, 9)}" fill="#d8fff2" stroke="${CM_INK}" stroke-width="3"/>${lick({ from: 0.7 })}${cmHeart("abisme", hx, hy, 1.05)}${cmBubbles(W, H, 14, 8)}
+        <circle cx="${hx}" cy="${hy}" r="116" fill="#8fff6a" opacity="0.18" class="cm-beat"/><circle cx="${hx}" cy="${hy}" r="78" fill="#1f7a5a" stroke="#d6ffb0" stroke-width="5"/><circle cx="${hx}" cy="${hy}" r="68" fill="none" stroke="#d6ffb0" stroke-width="2" stroke-dasharray="3 9" stroke-linecap="round"/><circle cx="${hx}" cy="${hy}" r="58" fill="#a6f57a" opacity="0.3"/>${volta}${anella(false)}<g class="cm-float">${cmHeart("abisme", hx, hy, 1.02)}</g>${anella(true)}${cmBubbles(W, H, 14, 8)}
         ${cmWho("informatic", -sx, f + 2, 176, { rot: 8, cls: "cm-push" })}<path d="${cmBlob(-sx + 62, f - 158, 20, 20, 8, 0.8, 6)}" fill="#fff" stroke="${CM_INK}" stroke-width="2.6"/>
-        ${cmWho("forestal", sx, f - 4, FS, { rot: FR, boca: true })}${lick({ to: 0.735 })}
-        ${cmSfx("XLAP!", 0, H / 2 - 24, 62, "#ff9ab8", -6)}`; } },
+        ${cmWho("forestal", sx, f - 4, 186, { rot: -7, cls: "cm-push r" })}<ellipse cx="${bx - 2}" cy="${by + 3}" rx="36" ry="9" fill="#eaffc0" opacity="0.6" class="cm-beat"/>${fulles}
+        ${cmSfx("FIUUUM!", -34, H / 2 - 16, 44, "#b8ff8a", -6)}`; } },
     { draw: (W, H) => { const y = k => -H / 2 + H * k, tall = H > W, q = cmRnd(6), by = tall ? y(0.42) : 6, bs = tall ? 1.12 : 0.92;
       return `${cmRect(W, H, "#0b4a70")}${[[0.62, "#0a3658"], [0.82, "#06223e"]].map(([k, c]) => `<path d="M${-W / 2 - 4} ${cmF(y(k))}Q0 ${cmF(y(k) + 22)} ${W / 2 + 4} ${cmF(y(k))}V${H / 2 + 6}H${-W / 2 - 4}Z" fill="${c}"/>`).join("")}<path d="M${-W / 2 - 4} ${y(0) - 6}H${W / 2 + 4}V${cmF(y(0.14))}Q${W / 4} ${cmF(y(0.18))} 0 ${cmF(y(0.14))}T${-W / 2 - 4} ${cmF(y(0.14))}Z" fill="#9aeaf8"/>
         ${[-0.42, -0.14, 0.16].map((k, i) => `<path class="cm-beat" style="animation-delay:${-i * 0.7}s" d="M${cmF(W * k)} ${y(0)}h${cmF(W * 0.14)}L${cmF(W * (k + 0.24))} ${cmF(y(0.8))}H${cmF(W * (k - 0.02))}Z" fill="#fff" opacity="0.2"/>`).join("")}${cmDots(W, H, "#04182c", 0.55, { from: 0.55 })}

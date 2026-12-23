@@ -510,11 +510,11 @@ primera versió era la mateixa història amb un altre fons):
 - Terra: l'Oblit parteix el Cor en dos; l'ajolot en recupera mig entre els servidors, la granoteta l'altre mig del buit d'un arbre,
   corren l'un cap a l'altre i les meitats s'ajunten.
 - Abisme: baixen els dos en una campana de bussejar, se'ls apaga la llum, troben el Silenci i la Marea Negra guardant el Cor;
-  l'ajolot els enlluerna i la granoteta l'agafa amb la llengua; pugen amb el Cor dins.
+  l'ajolot els enlluerna i la granoteta el trau amb màgia (fulles i estreles que ixen del llibre i un cercle màgic); pugen amb el Cor dins.
 - Les vinyetes ixen d'una en una; en pantalles menudes la càmera va de l'una a l'altra i al final es veu la pàgina sencera.
 - `tdComicCheck` mira si n'hi ha algun per llegir en entrar a la sala o a la nau (i quan arriba la partida de l'altre), mai amb una
   finestra o un combat oberts. Llegits: `td.comics` (planeta → quan). Es rellig des de la vitrina del Cor.
 - Un planeta nou: una entrada a `TD_COMICS` amb `pages` (cantonades de cada vinyeta, apaïsada i vertical) i `panels` amb `draw(W, H)`
   (centre a 0,0; mínim 400×300 a la vista). Consola: «💬 Còmics», `tdDev.comic("terra")`, `tdDev.nocomics()`.
 - La Metròpoli encara no té Cor.
-- Tentacles, lianes i llengua: `cmLong` (grossària que s'aprima, passa per darrere i per davant amb `from`/`to`). Res de braços que isquen dels personatges: la liana ix de terra i la llengua, de dins de la boca oberta (`boca: true`, `cmMouth`).
+- Tentacles i liana: `cmLong` (grossària que s'aprima, passa per darrere i per davant amb `from`/`to`). Res de braços que isquen dels personatges: la liana ix de terra i la màgia són fulles soltes que ixen del llibre (ni llengua ni cinta: ho va demanar Marc).
