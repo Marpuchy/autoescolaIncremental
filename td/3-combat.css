@@ -112,4 +112,5 @@
 #tdb-bgsvg.fosc #tdb-bg * { animation: none; } #tdb-bgsvg.fosc .tdb-bubble { opacity: 0.3; }
 /* qualitat automàtica (js/td/battle/16-qualitat.js): sense les resplendors, que es tornen a calcular cada vegada que es mou la peça */
 #tdb-svg.lleu :is(.tdc, .tdc *, .tdb-auraroot, .tdb-front-in, .tdb-proj, .tdb-proj *, .tdb-fx *) { filter: none !important; }
+#td-battle.lleu3 * { filter: none !important; } /* (l'últim nivell de la qualitat automàtica) */
 #td-lobby-scene svg { will-change: contents; } /* (i el dibuix de cada sala: el mateix) */

@@ -516,6 +516,7 @@ primera versió era la mateixa història amb un altre fons):
   (l'Oblit respon) i el del Cor. Entrades `terra1`, `terra2`, `terra3` amb `pl` i `part` (`js/td/comic-terra.js`); `tdComicReady` diu quan toquen.
   Amb el Cor ja aconseguit no ixen sols: són al cine de la nau. Fets: la Terra, l'Abisme (`comic-abisme.js`), la Metròpoli (`comic-metro.js`) i la Glacera (`comic-glacera.js`). **L'última vinyeta del capítol 3 ha
   d'acabar on comença el del Cor** (Marc).
+- Qualitat automàtica (`16-qualitat.js`): quatre nivells; al 3 les distraccions avancen sense balancejar-se i sense resplendors. Només és dibuix.
 - Finestra flotant (`finestra.js`): el combat va sempre amb `performance.now()` de la pàgina, mai amb l'hora que dona el fotograma (cada finestra
   compta el temps des que s'obri: es paralitzava en caure un cap). El bucle s'engega amb `tdbRun()`; esperes que fan avançar el joc, `tdbDespres`. Les vinyetes, les que calguen perquè s'entenga (5 o més).
 - `tdComicCheck` mira si n'hi ha algun per llegir en entrar a la sala o a la nau (i quan arriba la partida de l'altre), mai amb una

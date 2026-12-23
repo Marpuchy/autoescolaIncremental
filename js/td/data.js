@@ -6,9 +6,9 @@ const TD_SUBJECTS = {
   // Camps d'estudi: cada camp ajunta diverses assignatures (pergamins, garantia i criatures compartits),
   // perquè no cal estudiar tant per a omplir cada gacha. Les claus (alg, prg) són de la partida: no canviar-les.
   // Informàtica (1r del grau a l'UJI, pla EI26xx), per zones: Matemàtiques, Programació, Màquina i Lògica i dades.
-  alg: { name: "Matemàtiques", short: "Matemàtiques", icon: "➕", mode: "informatic",
+  alg: { name: "Matemàtiques", short: "Matemàtiques", mini: "Mates", icon: "➕", mode: "informatic",
          classes: ["Àlgebra Lineal", "Càlcul"] },
-  prg: { name: "Programació", short: "Programació", icon: "⌨️", mode: "informatic",
+  prg: { name: "Programació", short: "Programació", mini: "Progra", icon: "⌨️", mode: "informatic",
          classes: ["Programació I", "Programació II", "Eines de Programació", "Dret de les TIC"] },
   maq: { name: "Màquina", short: "Màquina", icon: "⚡", mode: "informatic",
          classes: ["Electrònica", "Fonaments de Computadors"] },
@@ -24,7 +24,7 @@ const TD_SUBJECTS = {
                    "Digitalització aplicada al sistema productiu", "Sostenibilitat aplicada al sistema productiu", "Mòdul optatiu"] },
   fau: { name: "Fauna", short: "Fauna", icon: "🦌", mode: "forestal",
          classes: ["Gestió cinegètica", "Gestió de la pesca continental"] },
-  cns: { name: "Conservació", short: "Conservació", icon: "🦋", mode: "forestal",
+  cns: { name: "Conservació", short: "Conservació", mini: "Cons.", icon: "🦋", mode: "forestal",
          classes: ["Gestió de la conservació del medi natural"] },
 };
 // Sales de l'acte 2 (docs/acte2.md): l'Abisme d'Informàtica (abi) i el de Forestal (abf). Fan servir els mateixos camps

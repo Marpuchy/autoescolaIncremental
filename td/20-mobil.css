@@ -1,0 +1,13 @@
+/* ===== MÒBIL I RENDIMENT (23/12): fons en pausa amb una finestra davant, i botons de la mida del dit ===== */
+body.fons-quiet :is(#td-lobby-scene, #td-lobby-actions, #ship-scene, #ship-actions, #hub-scene, #room-scene, #xmas-scene) :is(*, *::before, *::after) { animation-play-state: paused !important; }
+.td-tab .curt { display: none; }
+@media (max-width: 700px) {
+  .td-tab .llarg { display: none; } .td-tab .curt { display: inline; }
+  .td-tabs .td-tab { text-overflow: clip; }
+}
+/* 44 px és el que demanen les guies per al dit; només en pantalles tàctils */
+@media (pointer: coarse) {
+  .sh-top-btns button, .td-tabs .td-tab, .td-top-mini, #btn-td-home, .tdsp-card button, .tdsp-top button, .td-worlds button, #td-card-body :is([data-up], [data-go]) { min-height: 44px; }
+  .sh-top-btns button, .td-top-mini { min-width: 44px; }
+  .tdbook-tab { position: relative; } .tdbook-tab::after { content: ""; position: absolute; inset: -14px -2px -4px; }
+}

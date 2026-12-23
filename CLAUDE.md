@@ -32,6 +32,8 @@ HTML + CSS + JavaScript sin dependencias ni compilación. Scripts clásicos que 
   `combat.js`, `upgrades.js`, `inventory.js`, `evolutions.js` (ramas de evolución de objetos, datos en
   `data/evolutions.js`), `hub.js` (DGT: espacio común), `room.js` (habitación de inicio), `progress.js`, `exam.js`, `tests.js`, `shop.js`, `bestiary.js`.
 - Pintado: `render.js` (cada fotograma), `fx.js` (animaciones y números), `style.css`. `dev.js`: consola de desarrollo.
+- `js/navega.js` — botón atrás del móvil y fondos en pausa: **toda ventana o lugar nuevo se añade a `NAV`** (de arriba abajo) y, si ya está en el HTML, a la
+  lista `ids`. Los botones táctiles, de 44 px (`td/20-mobil.css`).
 - `js/td/` — **juego de estudio** (tower defense gacha), aparte de la autoescuela: `data.js` (todo su balance: criaturas,
   enemigos, mundos, probabilidades, tiradas por estudiar), `art/` (criaturas SVG, en 7 trozos por temas), `state.js` (guardado propio
   `TD_SAVE_KEY`, gacha, estrellas, niveles), `battle/` (combate, en 8 trozos por temas), `lobby.js` (sala y ventanas), `dev.js` (sección 📚 de

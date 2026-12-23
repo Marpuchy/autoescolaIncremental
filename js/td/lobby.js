@@ -216,7 +216,7 @@ function tdArenaWatch() {
   }
 }
 const tdSubjTabs = () => `<div class="td-tabs">${tdFields().map(s => [s, TD_SUBJECTS[s]]).map(([s, d]) =>
-  `<button class="td-tab s-${s}${tdSubj === s ? " on" : ""}" data-subj="${s}">${d.icon} ${d.short}</button>`).join("")}</div>`;
+  `<button class="td-tab s-${s}${tdSubj === s ? " on" : ""}" data-subj="${s}" title="${d.name}">${d.icon} ${d.mini ? `<span class="llarg">${d.short}</span><span class="curt">${d.mini}</span>` : `<span>${d.short}</span>`}</button>`).join("")}</div>`;
 const tdStarStr = n => `<span class="td-stars">${"★".repeat(n)}<span class="off">${"★".repeat(5 - n)}</span></span>`;
 
 // Llista de quines assignatures va a cada camp (a la dreta de la prestatgeria), perquè se sàpia on apuntar cada cosa
