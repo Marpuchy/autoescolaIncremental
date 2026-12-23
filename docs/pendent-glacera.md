@@ -116,7 +116,7 @@ Esperit amb l'allau (M4), Generador amb el cel (M5).
   **Les 32 criatures del planeta, fetes.** Següent: el món 2, el Torb.
 - (23/12) La tria de la Matrícula, a tots els planetes, amb la vista prèvia de la penúltima fase (dibuix i combat). En proves es poden triar
   totes, i cada planeta té «🧪 Proves: entrar-hi ja».
-- (23/12) **Tipus.** Neó (`neo`, icona «Ne»), el de la Metròpoli: Accelerador, Bessó i Rat penat; Mecha (neó + físic), Gratacel i Ciutat
+- (23/12) **Tipus.** Neó (`neo`, icona 🌆), el de la Metròpoli: Accelerador, Bessó i Rat penat; Mecha (neó + físic), Gratacel i Ciutat
   intel·ligent (llum + neó); i en forma de neó, Rotonda, Plànol del metro, Reflector i Hidra. Febles: Nit fosca, Guàrdia, Influencer;
   forts: finestres emergents i Recomanador. Gel: ara també l'Iceberg, l'Oracle i la Sonda; les Matrícules de la Metròpoli el tenen de segon
   a la fase 3 de la Glacera; la Barra al 99 % ja no hi és forta. Mitjana per món: neó 1,02; gel 1,03 (gli) i 1,4 (glf).

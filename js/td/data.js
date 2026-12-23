@@ -1239,7 +1239,7 @@ const TD_ELEMENTS = {
   aigua:    { name: "Aigua",    icon: "💧", color: "#4ab8ff" }, // acte 2: el de les criatures de la mar
   llum:     { name: "Llum",     icon: "☀️", color: "#fff4b0", always: true },
   gel:      { name: "Gel",      icon: "❄️", color: "#a8ecff", later: true }, // el de la Glacera (later: l'Algoritme i companyia, d'abans, no el poden traure)
-  neo:      { name: "Neó",      icon: "Ne", color: "#ff5ce0", later: true }, // (23/12) el de la Metròpoli: algunes mítiques i Matrícules. La icona, el símbol químic
+  neo:      { name: "Neó",      icon: "🌆", color: "#ff5ce0", later: true }, // (23/12) el de la Metròpoli: algunes mítiques i Matrícules. La icona, la ciutat de nit (Marc: «Ne» no era un emoticono)
   ombra:    { name: "Ombra",    icon: "🌑", color: "#8e7dff", always: true }, // la foscor abissal: el Leviatan del límit (com que sempre fa el doble, té la meitat de mal a la fitxa)
 };
 const TD_ELEM_WEAK = 2, TD_ELEM_STRONG = 0.3; // feble: el doble de dany; forta: menys d'un terç
