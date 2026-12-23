@@ -6,7 +6,30 @@
 // (manifest.webmanifest i sw.js): finestra pròpia, sense barra del navegador, amb icona a l'escriptori.
 let tdPipWin = null, tdPipDoc = null, tdPipClosing = false;
 const tdPipOk = () => "documentPictureInPicture" in window; // (també amb file://: Chrome la deixa obrir si la pàgina és segura)
-const tdbRaf = f => (tdPipWin || window).requestAnimationFrame(f); // (el bucle del combat: el rellotge de la finestra on es veu)
+// El bucle del combat: els fotogrames, els de la finestra on es veu; però l'hora, SEMPRE la de la pàgina (performance.now()).
+// (23/12) Cada finestra compta el temps des que s'obri: amb l'hora de la flotant, la pausa en caure un cap (stopUntil, posada
+// amb la de la pàgina) durava minuts o hores i el combat es quedava paralitzat. Només n'hi ha un en marxa (tdbLoopN), i un
+// error en un fotograma no el para.
+let tdbLoopN = 0, tdbLoopErr = "";
+function tdbRun() {
+  const n = ++tdbLoopN, next = () => (tdPipWin || window).requestAnimationFrame(frame);
+  const frame = () => {
+    if (n !== tdbLoopN) return;
+    let go = true;
+    try { go = tdbLoop(performance.now()); } catch (e) { if (tdb) tdb.last = performance.now(); if (tdbLoopErr !== String(e)) { tdbLoopErr = String(e); console.error(e); } }
+    if (go !== false && n === tdbLoopN) next();
+  };
+  next();
+}
+// amb la finestra flotant: si deixa de rebre fotogrames (tapada, minimitzada, pantalla apagada), el combat avança igual
+function tdPipWatch() {
+  const B = tdb, now = performance.now(); if (!tdPipWin || !B || now - B.last < 1500) return;
+  let left = B.over || tdbViewing() || !(B.started || B.wave > 0) ? 0 : Math.min(120, (now - B.last) / 1000) * B.speed * tdDevSpeed;
+  B.last = now;
+  try { while (left > 0 && tdb === B && !B.over) { const step = Math.min(left, 0.05); tdbUpdate(step); left -= step; } } finally { tdbRun(); }
+}
+// una cosa del combat d'ací a «ms»: el navegador frena els rellotges d'una pestanya amagada, però no els de la flotant
+function tdbDespres(f, ms) { let fet = false; const go = () => { if (!fet) { fet = true; f(); } }; setTimeout(go, ms); tdPipWin?.setTimeout(go, ms); }
 const tdbWin = () => tdPipWin || window; // (la mida de la finestra on es veu el combat)
 
 async function tdPipOpen() {
@@ -37,6 +60,7 @@ async function tdPipOpen() {
   // (20/12) tot escala amb la finestra (barres, menús i mapa): com si fora una pantalla de 1300×820 encongida
   const fit = () => { tdPipDoc.documentElement.style.zoom = Math.max(0.4, Math.min(1, w.innerWidth / 1300, w.innerHeight / 820)).toFixed(3); };
   fit();
+  w.setInterval(tdPipWatch, 1000); const watch = setInterval(tdPipWatch, 1000);
   let rz = 0; w.addEventListener("resize", () => { fit(); clearTimeout(rz); rz = setTimeout(() => tdb && tdbBuildView(), 200); });
   w.addEventListener("pagehide", () => {
     mo.disconnect(); shut.disconnect(); Object.assign(D, { getElementById: orig.id, querySelector: orig.q, querySelectorAll: orig.qa });
@@ -45,11 +69,11 @@ async function tdPipOpen() {
     if (tdPipClosing) tdPipClosing = false; // (🚪: tdCloseBattle ja l'amaga i obri la sala)
     else if (tdb && !$("td-lobby").hidden) tdbShow(); // (a la pàgina s'estava a la sala: es torna a veure el combat)
     else B.hidden = true; // (s'estava a l'autoescola o a l'habitació: el combat continua sol, com sempre)
-    if (tdb) { tdbBuildView(); tdb.last = performance.now(); tdbRaf(tdbLoop); }
+    clearInterval(watch); if (tdb) { tdbBuildView(); tdb.last = performance.now(); tdbRun(); }
   });
   tdPipBtn();
   if (typeof tdOpenLobby === "function") tdOpenLobby(tdRoom); // (a la pàgina, la sala: d'allí es pot anar a tot arreu)
-  if (tdb) { tdbBuildView(); tdb.last = performance.now(); tdbRaf(tdbLoop); } // (el bucle passa al rellotge de la finestra)
+  if (tdb) { tdbBuildView(); tdb.last = performance.now(); tdbRun(); } // (el bucle passa al rellotge de la finestra)
 }
 function tdPipBtn() { const b = $("tdb-pip"); if (!b) return; b.hidden = false; b.textContent = tdPipWin ? "📌 Tornar" : "📌"; b.title = tdPipWin ? "Tornar el combat a la pàgina" : "Finestra flotant: el combat en una finestra a part, sempre davant"; }
 function tdPipToggle() { if (tdPipWin) tdPipWin.close(); else tdPipOpen(); }

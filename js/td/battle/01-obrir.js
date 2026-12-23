@@ -211,7 +211,7 @@ function tdbWaveLost() {
   tdb.over = true; tdb.lost = true;
   tdbBanner(`Onada ${tdb.wave} perduda · es torna a fer`);
   const B = tdb, snap = tdRun(tdb.world.id).run?.snap;
-  setTimeout(() => { if (tdb === B && B.lost && snap) tdbRestore(snap); }, 1800);
+  tdbDespres(() => { if (tdb === B && B.lost && snap) tdbRestore(snap); }, 1800);
 }
 // Para del tot el combat (en obrir-ne un altre, reiniciar o tornar a començar la sala)
 function tdStopBattle() {
@@ -264,7 +264,7 @@ function tdOpenBattle(worldId = 1, background = false) {
   if (run?.snap) { tdb.speed = tdbSpeeds().includes(run.speed) ? run.speed : 1; tdbRestore(run.snap); }
   else tdbBuildView();
   tdb.last = performance.now();
-  tdbRaf(tdbLoop);
+  tdbRun();
   if (tdb.idle) { td.idle = { world: world.id, at: Date.now() }; tdSave(); }
   if (!background) tdbShow();
 }

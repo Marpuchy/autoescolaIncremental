@@ -92,6 +92,7 @@ const TD_HEARTS = {
   terra: { name: "El Cor de la Terra", sci: "Te'l van confiar els savis de la Terra", text: ["Un cristall facetat que sura, amb tota la Terra dins: els mars, els boscos i les arrels que la sostenen.", "Guarda el Saber que vau salvar als sis mons. Mentre el tingueu a la nau, la Terra no oblidarà.", "Els savis van dir que cada planeta en té un, i que l'Oblit els busca tots."] },
   abisme: { name: "El Cor de l'Abisme", sci: "Te'l van confiar els savis de l'Abisme, quan tots dos vau arribar al fons", text: ["Una perla negra facetada que sura. Dins, el fons del mar gira com un remolí, ple de llumetes que són els peixos que hi viuen.", "Guarda tot el que vau salvar a l'Abisme: els corrents, la marea, les fumaroles i la foscor on encara hi ha vida.", "Només es pot guanyar entre dos: la Cúpula i l'Estació, alhora."] },
   metropoli: { name: "El Cor de la Metròpoli", sci: "El feien servir de pila, dalt de la Torre central", text: ["Un cristall de neó que sura. Dins hi ha tota la ciutat de nit, amb les finestres enceses.", "El Nucli l'havia endollat per a alimentar els anuncis. Quan el vau traure, la ciutat es va apagar i, per primera vegada en vint anys, s'hi van vore les estrelles.", "Descansa damunt d'una llanda florida: alguna cosa del parc havia de quedar-s'hi."] },
+  glacera: { name: "El Cor de la Glacera", sci: "Era al fons del llac, davall de tot el gel", text: ["Un cristall de gel de sis puntes que sura. Dins sempre és la mateixa nit: pins, neu i una aurora que no para de moure's.", "L'Oblit volia desfer-lo amb un sol engabiat. Vau furtar-li'l disfressats de ninots de neu.", "Descansa damunt d'un monticle de neu que no es fon. La flor va eixir sola."] },
 };
 // el Cor de l'Abisme: una perla negra facetada que sura, amb el fons del mar girant dins (remolí i llumetes de
 // bioluminescència), damunt d'una base de corall i cristalls de sofre
@@ -105,7 +106,7 @@ function tdAbyssHeartSvg() {
     <path d="M-32 -24 L0 -50 L-12 -30 Z" fill="#fff" opacity="0.2"/></g>
     <path d="M-16 56 l2 -8 l3 8 Z M-6 56 l2 -12 l3 12 Z M10 56 l2 -9 l3 9 Z" fill="#f2d23a" stroke="#8a7010" stroke-width="0.8"/><path d="M4 56 q-2 -6 2 -10 M6 52 q4 -2 6 -6" stroke="#ff8ab0" stroke-width="2.4" fill="none" stroke-linecap="round"/>`;
 }
-const tdHeartHave = pl => pl === "terra" ? typeof tdPlanetDone === "function" && tdPlanetDone(tdA2Room()) : pl === "abisme" ? tdAbyssHeart() : pl === "metropoli" ? tdMetroHeart() : false;
+const tdHeartHave = pl => pl === "terra" ? typeof tdPlanetDone === "function" && tdPlanetDone(tdA2Room()) : pl === "abisme" ? tdAbyssHeart() : pl === "metropoli" ? tdMetroHeart() : pl === "glacera" ? tdGlacHeart() : false;
 // (08/12) el Cor de l'Abisme: només quan TOTS DOS heu superat el món 6 de l'Abisme (el de la teua sala i el de l'altre; ho
 // mirem a la partida de l'altre que hi ha al núvol: tdShareOther). El perfil comú de proves té les dues sales a la seua.
 const tdAbyssMine = () => tdClearedIn(tdA2Room() === "forestal" ? "abf" : "abi", 6);
@@ -125,6 +126,24 @@ function tdMetroOther() {
   return !!D && (!!D.metro6 || (+(D.worlds?.[who === "marc" ? 506 : 406]?.clears) || 0) > 0);
 }
 const tdMetroHeart = () => tdMetroMine() && tdMetroOther();
+// (23/12) el de la Glacera: igual, el món 6 dels dos (606 i 706)
+function tdGlacHeart() {
+  if (!tdGlacOn() || !tdClearedIn(tdA2Room() === "forestal" ? "glf" : "gli", 6)) return false;
+  const who = typeof tdShareWho === "function" ? tdShareWho() : null;
+  if (!["marc", "parella"].includes(who)) return tdClearedIn(tdA2Room() === "forestal" ? "gli" : "glf", 6);
+  const D = typeof tdShareOther !== "undefined" && tdShareOther?.data;
+  return !!D && (!!D.glac6 || (+(D.worlds?.[who === "marc" ? 706 : 606]?.clears) || 0) > 0);
+}
+// un cristall de gel de sis puntes amb una nit d'aurora i pins a dins, damunt d'un monticle de neu on ha eixit una flor
+function tdGlacHeartSvg() {
+  const pi = (x, h, c) => `<path d="M${x} ${22 - h}l${h * 0.32} ${h * 0.55}h-${h * 0.14}l${h * 0.24} ${h * 0.45}h-${h * 0.84}l${h * 0.24} -${h * 0.45}h-${h * 0.14}Z" fill="${c}"/><path d="M${x} ${22 - h}l${h * 0.17} ${h * 0.3}l-${h * 0.17} -${h * 0.06}l-${h * 0.17} ${h * 0.06}Z" fill="#f2fbff"/>`;
+  return `<circle r="58" fill="#7ff6e0" opacity="0.09"/><circle r="46" fill="#bff4ff" opacity="0.13" class="sh-heart-glow"/>
+    <g class="sh-heart-float"><path d="M0 -52L13 -34L34 -26L30 -4L34 18L12 26L0 46L-12 26L-34 18L-30 -4L-34 -26L-13 -34Z" fill="#c8f0ff" stroke="#4ab4e0" stroke-width="3.2" stroke-linejoin="round"/>
+    <clipPath id="sh-heart-clip4"><path d="M0 -42L10 -28L27 -21L24 -4L27 13L9 20L0 35L-9 20L-27 13L-24 -4L-27 -21L-10 -28Z"/></clipPath><g clip-path="url(#sh-heart-clip4)"><path d="M-40 -50H40V50H-40Z" fill="#0f1c44"/>${[[-16, -20], [15, -23], [3, -33], [21, -8], [-22, -8]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.1" fill="#fff"/>`).join("")}
+      <g class="sh-heart-glow"><path d="M-34 -12Q-20 -28 -6 -15T20 -17T38 -20V-4Q24 2 10 -5T-14 -2T-34 2Z" fill="#4af0b8" opacity="0.75"/><path d="M-34 -18Q-18 -32 -4 -21T22 -24T38 -26V-19Q24 -14 10 -19T-14 -14T-34 -9Z" fill="#a87aff" opacity="0.7"/></g>${pi(-15, 23, "#1f5a5a")}${pi(14, 27, "#1f5a5a")}${pi(-1, 19, "#2a7a6a")}<path d="M-40 20Q-18 11 0 18T40 16V50H-40Z" fill="#eaf8ff"/></g>
+    <path d="M0 -52V-42M13 -34L10 -28M34 -26L27 -21M34 18L27 13M12 26L9 20M0 46V35M-12 26L-9 20M-34 18L-27 13M-34 -26L-27 -21M-13 -34L-10 -28" stroke="#4ab4e0" stroke-width="1.4"/><path d="M0 -52L-13 -34L-34 -26L-31 -12L-21 -22L-7 -28Z" fill="#fff" opacity="0.5"/></g>
+    <path d="M-25 61Q-18 47 0 50Q18 46 25 61Z" fill="#f2fbff" stroke="#9accE4" stroke-width="1.6"/><path d="M15 53q-1 -5 1 -9" stroke="#4fa64d" stroke-width="2" fill="none"/>${[0, 72, 144, 216, 288].map(a => `<circle cx="${(16 + Math.cos(a * Math.PI / 180) * 3).toFixed(1)}" cy="${(42 + Math.sin(a * Math.PI / 180) * 3).toFixed(1)}" r="2.5" fill="#ff8ab0"/>`).join("")}<circle cx="16" cy="42" r="1.7" fill="#ffe27a"/>`;
+}
 // un cristall de neó amb la ciutat de nit dins (la lluna i les finestres), damunt d'una llanda florida
 function tdMetroHeartSvg() {
   const B = [[-26, 13, 24], [-14, 10, 34], [-5, 12, 26], [6, 9, 38], [14, 12, 22]]; // edificis: x, amplària, alçària
@@ -139,6 +158,7 @@ function tdMetroHeartSvg() {
 function tdHeartSvg(pl) {
   if (pl === "abisme") return tdAbyssHeartSvg();
   if (pl === "metropoli") return tdMetroHeartSvg();
+  if (pl === "glacera") return tdGlacHeartSvg();
   if (pl !== "terra") return "";
   // un cristall facetat que sura (no cal que siga un cor): dins, la Terra, que gira a poc a poc; davall, les arrels que la sostenen
   return `<circle r="56" fill="#7fffd0" opacity="0.1"/><circle r="44" fill="#7fffd0" opacity="0.12" class="sh-heart-glow"/>

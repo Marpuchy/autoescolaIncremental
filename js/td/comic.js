@@ -323,7 +323,7 @@ const tdComicPl = k => TD_COMICS[k].pl || k;
 const tdComicKeys = () => { const P = Object.keys(TD_COMICS).filter(k => !TD_COMICS[k].part); return Object.keys(TD_COMICS).sort((a, b) => P.indexOf(tdComicPl(a)) - P.indexOf(tdComicPl(b)) || (TD_COMICS[a].part || 9) - (TD_COMICS[b].part || 9)); };
 const tdComicOver = k => tdHeartHave(tdComicPl(k)) || !!td.comics[tdComicPl(k)]; // (amb el Cor aconseguit, els capítols d'abans no ixen sols: són al cine)
 function tdComicReady(k) {
-  const { part } = TD_COMICS[k], pl = tdComicPl(k), base = tdA2Room(); if (!part || tdComicOver(k)) return tdHeartHave(pl);
+  const { part } = TD_COMICS[k], pl = tdComicPl(k), base = tdA2Room(); if (pl === "glacera" && !tdGlacOn()) return false; if (!part || tdComicOver(k)) return tdHeartHave(pl);
   if (part === 1) return pl === "terra" || tdA2Arrived(pl);
   return tdClearedIn(TD_A2_PLANETS[pl]?.rooms[base] || base, part === 2 ? 3 : 5);
 }

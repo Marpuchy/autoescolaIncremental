@@ -30,8 +30,8 @@ function tdShareLocal(who) { try { const d = JSON.parse(localStorage.getItem(tdS
 function tdShareStore() {
   if (!tdShareTest() || !tdShareOn()) return;
   const owned = Object.fromEntries(Object.entries(td.owned).filter(([id]) => !tdUniq(id) && tdBase(tdModeOf(id)) === tdLoanRoom()));
-  const abyss6 = tdClearedIn(tdLoanRoom() === "forestal" ? "abf" : "abi", 6), metro6 = tdClearedIn(tdLoanRoom() === "forestal" ? "mtf" : "mti", 6); // (per als Cors de l'Abisme i de la Metròpoli)
-  try { localStorage.setItem(tdShareKey(tdShareWho()), JSON.stringify({ share: td.share, loan: td.loan, loan2: td.loan2, owned, abyss6, metro6 })); } catch {}
+  const abyss6 = tdClearedIn(tdLoanRoom() === "forestal" ? "abf" : "abi", 6), metro6 = tdClearedIn(tdLoanRoom() === "forestal" ? "mtf" : "mti", 6), glac6 = tdClearedIn(tdLoanRoom() === "forestal" ? "glf" : "gli", 6); // (per als Cors dels planetes)
+  try { localStorage.setItem(tdShareKey(tdShareWho()), JSON.stringify({ share: td.share, loan: td.loan, loan2: td.loan2, owned, abyss6, metro6, glac6 })); } catch {}
 }
 function tdShareRestore() {
   if (!tdShareTest() || !tdShareOn()) return;
@@ -47,7 +47,7 @@ async function tdShareFetch(force = false) {
     tdShareOther = { data: row?.data && typeof row.data === "object" ? row.data : {}, at: Date.now(), ok: true };
   } catch { tdShareOther = { data: tdShareOther?.data || {}, at: Date.now(), ok: tdShareTest() }; }
   const local = tdShareTest() && tdShareLocal(cloudOther()); // proves: el que ha fet l'altre perfil en este navegador
-  if (local) tdShareOther.data = { ...tdShareOther.data, share: local.share, owned: { ...(tdShareOther.data.owned || {}), ...(local.owned || {}) }, abyss6: !!local.abyss6 || tdShareOther.data.abyss6, metro6: !!local.metro6 || tdShareOther.data.metro6 };
+  if (local) tdShareOther.data = { ...tdShareOther.data, share: local.share, owned: { ...(tdShareOther.data.owned || {}), ...(local.owned || {}) }, abyss6: !!local.abyss6 || tdShareOther.data.abyss6, metro6: !!local.metro6 || tdShareOther.data.metro6, glac6: !!local.glac6 || tdShareOther.data.glac6 };
   if (tdShareSync()) tdSave();
   if (typeof tdComicCheck === "function") tdComicCheck(); // (si l'altre ha acabat el món 6 de l'Abisme, ja teniu el Cor)
   return tdShareOther.data;

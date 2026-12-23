@@ -46,10 +46,11 @@ function tdbFx(kind, x, y, color, r = 60) {
 }
 
 // ---------------------------------------------------------------- bucle
+// un fotograma (el crida tdbRun, finestra.js); torna false quan el combat ja no ha de continuar
 function tdbLoop(now) {
   const B = tdb;
-  if (!B || (!B.idle && $("td-battle").hidden)) return; // els mons de 100 onades continuen encara que no es miren
-  if (now < (B.stopUntil || 0)) { B.last = now; tdbRaf(tdbLoop); return; } // pausa d'impacte (mort d'un cap)
+  if (!B || (!B.idle && $("td-battle").hidden)) return false; // els mons de 100 onades continuen encara que no es miren
+  if (now < (B.stopUntil || 0)) { B.last = now; return; } // pausa d'impacte (mort d'un cap)
   tdbQTick(now, now - B.last);
   const dt = Math.min((now - B.last) / 1000, 0.1);
   B.last = now;
@@ -59,12 +60,11 @@ function tdbLoop(now) {
     let left = dt * speed;
     while (left > 0 && tdb === B && !B.over) { const step = Math.min(left, 0.05); tdbUpdate(step); left -= step; }
   }
-  if (tdb !== B) return;
+  if (tdb !== B) return !!tdb;
   // pintar: cada fotograma si es mira el combat; pel portal, 6 vegades per segon; si no es veu, gens
   const seen = tdbSeen();
   document.body.classList.toggle("tdb-away", !seen);
   if (seen || (tdbPortalSeen() && now - (B.drawn || 0) > 160)) { B.drawn = now; tdbRender(); if (!seen) tdbPortalSnap(); }
-  tdbRaf(tdbLoop);
 }
 function tdbUpdate(dt) {
   tdb.time += dt;
@@ -637,7 +637,7 @@ function tdbShatter(e) {
       <path d="M0 ${-r} L${r * 0.7} ${r * 0.2} L${-r * 0.4} ${r}" fill="${C[0]}" stroke="${C[1]}" stroke-width="2.5" stroke-linejoin="round"/></g>`; }).join("");
   const B = tdb;
   if (B.idle) { setTimeout(() => { if (tdb === B && !B.ended) { $("tdb-crystal")?.classList.remove("shatter"); tdbWaveLost(); } }, 1500); return; }
-  setTimeout(() => { if (tdb === B && !B.ended) { B.ended = true; tdbFinish(false); } }, 1500);
+  tdbDespres(() => { if (tdb === B && !B.ended) { B.ended = true; tdbFinish(false); } }, 1500);
 }
 function tdbFinish(won, quiet = false, prize = null) {
   tdb.over = true; tdb.won = won;

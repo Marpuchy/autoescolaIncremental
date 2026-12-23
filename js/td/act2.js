@@ -207,13 +207,13 @@ function tdRenderSpace() {
 function tdA2PickHtml(from, to) {
   const room = tdA2Room(), mine = tdA2Mine(TD_A2_PLANETS[from].rooms[room]), prep = `Així serà ${tdPlanetA(to)}, abans de la forma final`, got = tdA2Arrived(to) && td.a2.taken[from]?.[room];
   const there = tdPlanetName(to).replace(/^La /, "la ").replace(/^L'/, "l'");
-  const pick = `<h4>Abans d'eixir ${tdPlanetDe(from)}, què t'endus?</h4><p class="muted tdsp-why${tdSpacePick ? " short" : ""}">Només una Matrícula d'Honor aguanta el salt. Arribarà ferida per l'Oblit: més fluixa i sense la seua habilitat especial, i sempre a l'equip. A ${there} anirà recordant qui era.</p>
+  const pick = `<h4>Abans d'eixir ${tdPlanetDe(from)}, què t'endus?</h4><p class="muted tdsp-why${tdSpacePick ? " short" : ""}">Només una Matrícula d'Honor aguanta el salt. Arribarà ferida per l'Oblit: més fluixa i sense la seua habilitat especial, i sempre a l'equip. A ${there} anirà recordant qui era. <strong>Quan isques, ja no la podràs canviar.</strong></p>
     ${mine.length ? `<div class="tdsp-mh">${mine.map(id => `<button class="tdsp-mh-pick${tdSpacePick === id ? " sel" : ""}" data-space="pick" data-id="${id}" aria-pressed="${tdSpacePick === id}" title="${prep}">${tdFormSvg(id, 3)}<span>${TD_DEFENDERS[id].name}</span></button>`).join("")}</div>
       ${tdSpacePick ? `<div class="tdsp-demo"><iframe src="tddemo.html?d=${tdSpacePick}&w=3" title="Demostració: ${TD_DEFENDERS[tdSpacePick].name} en combat ${tdPlanetA(to)}" tabindex="-1"></iframe><small>${prep}</small></div>` : `<p class="muted tdsp-demo-hint">Tria'n una per a veure-la en acció.</p>`}
       <button data-space="go2" data-from="${from}" data-to="${to}" ${tdSpacePick ? "" : "disabled"}>🚀 Eixir ${tdPlanetDe(from)}${tdSpacePick ? ` amb ${TD_DEFENDERS[tdSpacePick].name}` : ""}</button>`
       : `<p class="muted">Encara no tens cap Matrícula d'Honor ${tdPlanetDe(from)} d'aquesta sala.</p>`}`;
-  // ja hi has anat: el botó d'entrar, i canviar-la només si es vol (abans tornava a eixir la tria i pareixia que calia triar)
-  return got ? `<p>🚀 A ${there} t'has endut <strong>${TD_DEFENDERS[got].name}</strong>.</p><button data-planet="${to}">Anar a ${there}</button><details class="tdsp-canvi"${tdSpacePick ? " open" : ""}><summary>Endur-me'n una altra</summary>${pick}</details>` : pick;
+  // ja hi has anat: només el botó d'entrar. Una vegada triada, no es pot canviar (ho va demanar Marc, 23/12)
+  return got ? `<p>🚀 A ${there} t'has endut <strong>${TD_DEFENDERS[got].name}</strong>.</p><button data-planet="${to}">Anar a ${there}</button>` : pick;
 }
 // les que es poden triar: les teues de la sala. En proves, totes (amb els mons desbloquejats i cap Matrícula, no es podia eixir)
 const tdA2Mine = mode => Object.keys(TD_DEFENDERS).filter(id => TD_DEFENDERS[id].rar === "mh" && (td.owned[id] || tdA2Test()) && tdModeOf(id) === mode);
@@ -225,7 +225,7 @@ function tdSpaceCard() {
   if (p.id === "terra") {
     if (!carry) { // en eixir de la Terra es tria què t'endus
       const mine = tdA2Mine(room);
-      act = `<h4>Abans d'eixir, què t'endus?</h4><p class="muted tdsp-why${tdSpacePick ? " short" : ""}">Només una Matrícula d'Honor aguanta el salt. Arribarà ferida per l'Oblit: amb una altra forma, més fluixa i sense la seua habilitat especial, i sempre a l'equip. Planeta a planeta recordarà qui era. Ací la veus com serà quan s'haja adaptat a l'Abisme.</p>
+      act = `<h4>Abans d'eixir, què t'endus?</h4><p class="muted tdsp-why${tdSpacePick ? " short" : ""}">Només una Matrícula d'Honor aguanta el salt. Arribarà ferida per l'Oblit: amb una altra forma, més fluixa i sense la seua habilitat especial, i sempre a l'equip. Planeta a planeta recordarà qui era. Ací la veus com serà quan s'haja adaptat a l'Abisme. <strong>Quan isques, ja no la podràs canviar.</strong></p>
         ${mine.length ? `<div class="tdsp-mh">${mine.map(id => `<button class="tdsp-mh-pick${tdSpacePick === id ? " sel" : ""}" data-space="pick" data-id="${id}" aria-pressed="${tdSpacePick === id}" title="Així serà quan s'haja adaptat a l'Abisme">${tdFormSvg(id, 3)}<span>${TD_DEFENDERS[id].name}</span></button>`).join("")}</div>
           ${tdSpacePick ? `<div class="tdsp-demo"><iframe src="tddemo.html?d=${tdSpacePick}&w=3" title="Demostració: ${TD_DEFENDERS[tdSpacePick].name} en combat a l'Abisme" tabindex="-1"></iframe><small>Així lluitarà quan s'haja adaptat a l'Abisme</small></div>` : `<p class="muted tdsp-demo-hint">Tria'n una per a veure-la en acció.</p>`}
           <button data-space="go" ${tdSpacePick ? "" : "disabled"}>🚀 Eixir de la Terra${tdSpacePick ? ` amb ${TD_DEFENDERS[tdSpacePick].name}` : ""}</button>`
@@ -288,6 +288,7 @@ function initTdSpace() {
     else if (act === "pick") { tdSpacePick = b.dataset.id; $("space").querySelector(".tdsp-card").innerHTML = tdSpaceCard(); }
     else if (act === "go2" && tdSpacePick) { // eixir d'un planeta cap al següent (de l'Abisme a la Metròpoli, d'ací a la Glacera)
       const room = tdA2Room(), { from, to } = b.dataset;
+      if (tdA2Arrived(to) && td.a2.taken[from]?.[room]) return; // (ja triada: no es canvia)
       (td.a2.taken[from] ||= {})[room] = tdSpacePick; ((td.a2.reached ||= {})[to] ||= {})[room] = true;
       tdSave();
       toast(`🚀 Eixim ${tdPlanetDe(from)} amb ${TD_DEFENDERS[tdSpacePick].name}. Mira el correu: el diari de bord.`, "good");
@@ -295,6 +296,7 @@ function initTdSpace() {
     }
     else if (act === "go" && tdSpacePick) {
       const room = tdA2Room();
+      if (td.a2.arrived[room] && td.a2.taken.terra?.[room]) return;
       (td.a2.taken.terra ||= {})[room] = tdSpacePick; td.a2.arrived[room] = true;
       tdSave();
       toast(`🚀 Eixim de la Terra amb ${TD_DEFENDERS[tdSpacePick].name}. Mira el correu: el diari de bord.`, "good");

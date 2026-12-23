@@ -108,7 +108,7 @@ Esperit amb l'allau (M4), Generador amb el cel (M5).
 
 ## Ordre
 1. Planeta al mapa, arribada i les dues sales (**fet**). 2. Món 1 a les dues sales, amb les huit criatures bàsiques (**fet**). 3. La resta de criatures (**fet**).
-   **Records:** ja dibuixats a la nau (bobina i fanal d'aurora); falta que `tdHeartHave("glacera")` els òbriga.
-   **Història dels còmics (Marc, 23/12):** el Cor de la Glacera està congelat i cal alguna cosa per a derretir-lo; l'Oblit construïx una arma
-   per a fer-ho i li la furtem. (Els germans Gel i Pol queden només a les notes.) Quatre capítols, com a la Terra.
+   **Fet (23/12):** els quatre còmics (un sol menut en una gàbia, que furten disfressats de ninots de neu), el Cor (`tdGlacHeartSvg`, `tdGlacHeart`: el món 6
+   dels dos, 606 i 706) i els records de la nau. Ixen sols quan toca. Els germans Gel i Pol queden només a les notes.
+   **La Matrícula triada per a un planeta no es pot canviar** (Marc, 23/12); només a la versió de proves, des del grimori.
 4. Mons 2-6. 5. Matrícules, formes boreals, Cor i còmic. Balanç al final de cada part.
