@@ -62,12 +62,12 @@ const TD_MH_PHASES = [
 // (15/12) Les Matrícules de l'Abisme a la Metròpoli: el nom, els elements de la forma imbuïda (un dels dos, de ciutat),
 // la descripció de cada fase (0-4) i què canvia a la 4 (la Gemma de neó, en passar el món 5). Dibuixos: TD_MH_METRO (art/)
 const TD_MH_METRO_DATA = {
-  espiral: { name: "Rotonda àuria", el: "buit", el2: "llum", desc: [
+  espiral: { name: "Rotonda àuria", el: "neo", el2: "llum", desc: [
     "Ha arribat a la Metròpoli apagada: la closca, grisa i esquerdada, i el cavallet de mar ajupit. Només llança una cambra, com qualsevol comuna.",
     "S'hi acostuma: algú li ha pintat la línia del carril per damunt de la closca i, al costat, hi ha un con. Fa més mal, però encara dispara a una sola.",
     "Desperta: la closca es fa asfalt i l'espiral, una rampa per on pugen els primers cotxes. Torna a sumar Fibonacci a cada colp. Encara no recorda l'espiral gran.",
     "Sobrecarregada: les cambres de la closca ja són illes de cases i el cap del cavallet brilla de neó. Ara llança cotxets de neó que van fent la corba fins a la distracció, amb el mal de Fibonacci (1, 1, 2, 3, 5, 8). Cada 10, una hora punta més curta.",
-    "De neó (imbuïda amb la Gemma de neó): un aparcament en espiral amb fanals, el senyal de rotonda i cotxes que hi donen voltes. Buit i llum: els cotxets de Fibonacci i, cada 8, l'hora punta: una rotonda al camí on les línies del carril giren en cercle; les que hi entren hi donen voltes (molt lentes) i reben mal Fibonacci, cada segon més (1, 1, 2, 3, 5, 8…)."],
+    "De neó (imbuïda amb la Gemma de neó): un aparcament en espiral amb fanals, el senyal de rotonda i cotxes que hi donen voltes. Neó i llum: els cotxets de Fibonacci i, cada 8, l'hora punta: una rotonda al camí on les línies del carril giren en cercle; les que hi entren hi donen voltes (molt lentes) i reben mal Fibonacci, cada segon més (1, 1, 2, 3, 5, 8…)."],
     mt: { dmg: 24, role: "single", shot: "cotxe" }, phase4: { special: { every: 8, type: "rotonda", radius: 100, dur: 5, slow: 0.7, base: 0.25 } } },
   crancreial: { name: "Cranc del camió del fem", el: "electric", el2: "fisic", desc: [
     "Ha arribat a la Metròpoli tombat: el contenidor buit i les pinces { } sense força. Només llança una clau, com qualsevol comuna.",
@@ -76,12 +76,12 @@ const TD_MH_METRO_DATA = {
     "Sobrecarregada: la } també és urpa i s'encenen les llums de la ferralla. Ara la urpa llança cubs de ferralla premsada i la caixa s'omple amb la ferralla de les que moren a l'abast; amb la caixa plena, un cub gegant (més fluix).",
     "De neó: el camió del fem sencer, amb el tub d'escapament i el llum que gira. Elèctric i físic: llança cubs de ferralla premsada i aprofita les que moren a l'abast (cada una, una peça a la caixa); amb 8, el cub gegant: el llança on n'hi ha més juntes, les aixafa (com més ferralla, més mal) i les deixa parades un moment."],
     mt: { dmg: 45, role: "single", shot: "cub", compacta: { k: 0.1, max: 20 } }, phase4: { special: { every: 5, manual: true, type: "cubgegant", need: 8, radius: 90, mult: 2.4 } } },
-  dijkstra: { name: "Plànol del metro", el: "electric", el2: "llum", desc: [
+  dijkstra: { name: "Plànol del metro", el: "neo", el2: "llum", desc: [
     "Ha arribat a la Metròpoli apagada: l'estrella grisa i el graf trencat. Només llança un node, com qualsevol comuna.",
     "S'hi acostuma: un braç s'encén com una línia de metro roja, amb estacions. Fa més mal, però encara dispara a una sola.",
     "Desperta: tres braços ja són línies i l'estrella es doblega a 45°, com un plànol. Torna a buscar el camí més curt.",
     "Sobrecarregada: les cinc línies i l'intercanviador al mig. Ara llança vagons: cada un va per una línia de color fins a la distracció i salta d'estació en estació (cada salt, una altra línia). Cada 10, una hora punta amb dos trens.",
-    "De neó: el plànol del metro, amb el tren que hi corre. Elèctric i llum: els vagons d'estació en estació i, cada 8, l'hora punta: tres trens recorren el camí sencer, cada un per la seua línia, i pegen a totes les que hi troben."],
+    "De neó: el plànol del metro, amb el tren que hi corre. Neó i llum: els vagons d'estació en estació i, cada 8, l'hora punta: tres trens recorren el camí sencer, cada un per la seua línia, i pegen a totes les que hi troben."],
     mt: { dmg: 20, role: "single", shot: "vago", jumps: 3 }, phase4: { special: { every: 8, type: "horapunta", trains: 3, mult: 1.4 } } },
   anell: { name: "Anell d'alta tensió", el: "electric", el2: "fisic", desc: [
     "Ha arribat a la Metròpoli apagat: l'anguila quieta i l'anell sense corrent. Només llança una espurna, com qualsevol comuna.",
@@ -104,12 +104,12 @@ const TD_MH_METRO_DATA = {
     "Sobrecarregada: tot el cos contaminat i l'ullal a mig encendre. Ara bufa un núvol radioactiu (verd, amb trèvols i partícules) que les irradia i les frena poc. Cada 8, una pluja radioactiva més fluixa.",
     "De neó: el narval radioactiu, negre i verd, amb la màscara de gas, el trèvol al filtre i l'ullal de neó. Ombra i arcà: el núvol radioactiu irradia (com més estona hi estan, més dosi i més mal), les fa oblidar les habilitats, no deixa saltar-se els semàfors i hi desfà els hologrames. Cada 6 bufades, invoca un cercle màgic verd damunt de les distraccions i en plou radiació: molt de mal (×1,6) i febles (+30 %) uns segons."],
     mt: { fog: { radius: 120, slow: 0.35, dur: 3.5, dps: 0.4, vuln: 0.25, forget: 2.5, dose: 0.08, rad: true } }, phase4: { fog: { radius: 135, slow: 0.35, dur: 4, dps: 0.5, vuln: 0.3, forget: 2.5, dose: 0.12, rad: true }, special: { every: 6, type: "pluja", mult: 1.6, vuln: 0.3, dur: 4 } } },
-  observatori: { name: "Reflector del terrat", el: "llum", el2: "electric", desc: [
+  observatori: { name: "Reflector del terrat", el: "llum", el2: "neo", desc: [
     "Ha arribat a la Metròpoli encallada: la boia, grisa i torta. Només llança un disc, com qualsevol comuna.",
     "S'hi acostuma: l'heura li puja per la boia. Fa més mal, però encara dispara a una sola.",
     "Desperta: la boia s'enfonsa i al seu lloc s'alça un terrat amb el dipòsit d'aigua. Torna a fer els polsos.",
     "Sobrecarregada: el llum ja és un reflector. Ara apunta un feix de llum a la distracció i l'enlluerna un moment (la destapa si s'amagava). Cada 10, un senyal al cel més fluix.",
-    "De neó: un terrat amb el reflector. Llum i elèctric: el feix que enlluerna; il·lumina (a l'apagada, les criatures fins a 260 continuen veient) i, cada 8, el senyal al cel: projecta un símbol gegant als núvols; totes les de sota queden enlluernades (parades) i marcades (+30 % de mal), i els hologrames es desfan."],
+    "De neó: un terrat amb el reflector. Llum i neó: el feix que enlluerna; il·lumina (a l'apagada, les criatures fins a 260 continuen veient) i, cada 8, el senyal al cel: projecta un símbol gegant als núvols; totes les de sota queden enlluernades (parades) i marcades (+30 % de mal), i els hologrames es desfan."],
     mt: { dmg: 22, role: "single", shot: "feix", dazzle: 0.3, light: { r: 200 }, obs: null } /* (sense el far que gira ni la cinta: un reflector quiet que fa llum) */, phase4: { power: 260, special: { every: 8, type: "senyal", vuln: 0.3, stun: 1, dur: 4 } } },
   tonyines: { name: "Murmuri d'estornells", el: "ombra", el2: "fisic", desc: [
     "Ha arribat a la Metròpoli sense aigua: el banc, gris i quiet. Només llança una tonyina, com qualsevol comuna.",
@@ -125,12 +125,12 @@ const TD_MH_METRO_DATA = {
     "Sobrecarregada: ja és una farmàcia; les marietes i les abelles porten les millores a les criatures (res de gambes ni peixos). Ara també llança càpsules. Cada 10, una guàrdia nocturna més curta.",
     "De neó: la farmàcia de guàrdia, plena, amb la creu que fa pampallugues. Llum i natura: càpsules, marietes i abelles que porten les millores, corrent a l'apagada (fins a 200) i desperta les adormides; cada 8, guàrdia nocturna: la creu destella i les criatures del voltant tenen +60 % de mal, corrent i estan despertes uns segons. No cura."],
     mt: { dmg: 12, shot: "capsula", bugs: true }, phase4: { power: 200, wake: 200, special: { every: 8, type: "guardia", radius: 220, dur: 6, buff: 0.3 } } },
-  hidra: { name: "Hidra biònica", el: "ombra", el2: "electric", desc: [
+  hidra: { name: "Hidra biònica", el: "ombra", el2: "neo", desc: [
     "Ha arribat a la Metròpoli freda: la lava apagada i els tres caps caiguts. Només llança una flama, com qualsevol comuna.",
     "S'hi acostuma: se li encén un nucli al pit, amb venes de circuit. Fa més mal, però encara dispara a una sola.",
     "Desperta: des del nucli, el cos i els colls es cobrixen de metall i la lava es fa corrent. Tornen els tres caps.",
     "Sobrecarregada: les potes i la cua són pistons i dos caps ja són màquina. Ara els tres caps disparen làsers roigs. Cada 10, un raig combinat més fluix.",
-    "De neó: un drac de tres caps fet màquina, amb aletes de radiador. Ombra i elèctric: tres làsers roigs, veu a fosques (l'apagada no l'adorm) i, cada 8, el raig combinat: els tres caps junten un làser enorme que travessa un tram sencer del camí (×3,2)."],
+    "De neó: un drac de tres caps fet màquina, amb aletes de radiador. Ombra i neó: tres làsers roigs, veu a fosques (l'apagada no l'adorm) i, cada 8, el raig combinat: els tres caps junten un làser enorme que travessa un tram sencer del camí (×3,2)."],
     mt: { laser: true }, phase4: { darkSight: true, special: { every: 8, type: "raigcombinat", len: 380, mult: 3.2 } } },
   reservafosa: { name: "Jardí vertical", el: "natura", el2: "fisic", desc: [
     "Ha arribat a la Metròpoli trencada: l'arc de biorock, gris i esquerdat. Només llança un tros de calç, com qualsevol comuna.",
@@ -754,7 +754,7 @@ const TD_DEFENDERS = {
   mapatxe:     { mode: "mtf", subj: "fau", rar: "llegendari", name: "Mapatxe del contenidor", dmg: 40, rate: 1, range: 300, cost: 120, role: "pcs", pcs: 3,
                  special: { every: 5, type: "robatori", mult: 2.5, vuln: 0.35, dur: 5, mana: 8 },
                  desc: "El lladre del parc: viu en un contenidor i porta la tapa de casc. Llança el que troba al fem: una llanda, una raspa, una poma mossegada. Cada 5 tirs, el robatori: ix d'un bot, li furta una peça a la més forta (×2,5) i torna al contenidor. La robada queda desmuntada: rep un 35 % més de mal de totes durant 5 s. La primera vegada que en roba una, a més, et dona 8 de maná." },
-  ratpenat:    { mode: "mtf", subj: "fau", rar: "mitic", name: "Rat penat del pont", dmg: 16, rate: 0.9, range: 300, cost: 150, role: "chain", projSpeed: 1.4,
+  ratpenat:    { mode: "mtf", subj: "fau", rar: "mitic", name: "Rat penat del pont", dmg: 14, rate: 0.9, range: 300, cost: 150, role: "chain", projSpeed: 1.4,
                  chain: { jumps: 5, falloff: 1.15, radius: 220 }, chainC: ["#3fe0d0", "#e8fffb", "#a8fff4"], sonic: true,
                  special: { every: 6, type: "ecoloc", vuln: 0.4, dur: 4, mult: 1.5 },
                  desc: "Un rat penat robot penjat cap per avall d'una biga del pont, amb dues orelles grans que són altaveus. Llança ones de so: l'eco rebota d'una distracció a la més pròxima fins a 5 vegades, i cada rebot fa un 15 % més de mal. Cada 6 tirs, ecolocalització: les del seu abast queden localitzades 4 s (reben un 40 % més de mal de tothom)." },
@@ -791,7 +791,7 @@ const TD_DEFENDERS = {
   barrerallaus:{ mode: "glf", subj: "mnt", rar: "epic", name: "Barrera d'allaus", dmg: 28, rate: 0.85, range: 250, cost: 80, role: "pcs", pcs: 3, tanca: { n: 2, hold: 0.9, boss: 0.3, k: 1.2 },
                  special: { every: 6, type: "allaueta", mult: 1.1, back: 60, boss: 15, radius: 130 },
                  desc: "Els tancats de fusta que es posen al vessant perquè la neu no baixe. Llança blocs de neu i planta fins a dues tanques al camí: cada distracció que n'hi creua una s'hi para 0,9 s i rep mal (una vegada per tanca; damunt del gel patinen i no es paren). Cada 6 tirs, la neu acumulada cau de les tanques: ×1,1 i torna arrere 60 les del voltant." },
-  sondaneu:    { mode: "glf", subj: "pin", rar: "epic", name: "Sonda de neu", dmg: 33, rate: 0.9, range: 270, cost: 80, role: "sonda", sonda: { per: 0.1, max: 0.4, dur: 4 },
+  sondaneu:    { mode: "glf", subj: "pin", rar: "epic", name: "Sonda de neu", dmg: 24, rate: 0.9, range: 270, cost: 80, role: "sonda", sonda: { per: 0.1, max: 0.4, dur: 4 },
                  special: { every: 5, type: "puntfeble", mult: 2.5 },
                  desc: "La sonda amb què es busca davall d'una allau. La clava a una distracció i, a cada punxada, li troba millor el punt feble: rep un 10 % més de mal de totes durant 4 s (fins a un 40 %). Cada 5 tirs l'encerta de ple: ×2,5 a la més forta de l'abast." },
   linx:        { mode: "glf", subj: "fau", rar: "epic", name: "Linx boreal", dmg: 26, rate: 0.95, range: 270, cost: 80, role: "linx", linx: { first: 2.2 },
@@ -801,7 +801,7 @@ const TD_DEFENDERS = {
                  special: { every: 6, type: "migracio", n: 4, len: 620, mult: 0.4, slow: 0.35, dur: 4 },
                  desc: "Els rens fan la migració per terra més llarga del món. Este espenta grapats de neu amb les peülles. Cada 6 tirs passa la rabera: quatre rens baixen corrent pel camí, cap a l'entrada; cada un pega a totes les que troba (un 40 %) i, amb la neu xafada, caminen un 35 % més a poc a poc 4 s." },
   // les llegendàries (23/12)
-  iceberg:     { mode: "gli", subj: "alg", rar: "llegendari", name: "Iceberg integral", dmg: 52, rate: 0.9, range: 285, cost: 120, role: "iceberg", berg: { tip: 0.4, side: 0.35 },
+  iceberg:     { mode: "gli", subj: "alg", rar: "llegendari", name: "Iceberg integral", dmg: 56, rate: 0.9, range: 285, cost: 120, role: "iceberg", berg: { tip: 0.4, side: 0.35 },
                  special: { every: 6, type: "bolca" },
                  desc: "D'un iceberg només se'n veu la punta. De cada colp, el 40 % ix ara i la resta es queda sumant davall de l'aigua (∫). Cada 6 tirs es bolca: solta de colp tot el que ha acumulat a la més forta i un 35 % a totes les altres del seu abast." },
   commitgel:   { mode: "gli", subj: "prg", rar: "llegendari", name: "Commit congelat", dmg: 52, rate: 0.95, range: 280, cost: 120, role: "commit",
@@ -835,7 +835,7 @@ const TD_DEFENDERS = {
   aurora:      { mode: "gli", subj: "maq", rar: "mitic", name: "Generador d'aurora", dmg: 62, rate: 0.9, range: 310, cost: 150, role: "aurora", cel: { radius: 85, many: 6, slow: 0.35, vuln: 0.2, dps: 0.2, dur: 3 },
                  special: { every: 7, type: "tempestasolar", mult: 1.4 },
                  desc: "Una bola imantada dins d'una campana de vidre, com la que va fer Birkeland per a explicar les aurores. Fa caure una cortina de llum i tria ell el color: verda, les alentix; violeta, si hi ha un cap, i rep un 20 % més de mal; roja, si n'hi ha moltes, i es queden cremant. Cada 7 tirs, tempesta solar: els tres colors alhora a tot el seu abast (×1,4)." },
-  oracle:      { mode: "gli", subj: "dad", rar: "mitic", name: "Oracle boreal", dmg: 18, rate: 0.95, range: 310, cost: 150, role: "oracle", pcs: 3, ora: { n: 3, base: 0.35, per: 0.025, wave: 0.01, hit: 1.6, miss: 0.6 },
+  oracle:      { mode: "gli", subj: "dad", rar: "mitic", name: "Oracle boreal", dmg: 38, rate: 0.95, range: 310, cost: 150, role: "oracle", pcs: 3, ora: { n: 3, base: 0.35, per: 0.025, wave: 0.01, hit: 1.6, miss: 0.6 },
                  special: { every: 6, type: "profecia", n: 5, wait: 0.7, radius: 62, mult: 2 },
                  desc: "Un prisma de gel que aprén. Llança tres runes, cada una amb una probabilitat d'encertar (es veu dins del prisma): comença en un 35 % i puja cada vegada que torna a vore una distracció de la mateixa classe, i amb les onades. Si encerta, ×1,6; si no, ×0,6. Cada 6 tirs, profecia: un raig cau on seran les cinc més fortes d'ací a un moment (×2)." },
   picea:       { mode: "glf", subj: "mnt", rar: "mitic", name: "Pícea de 9.550 anys", dmg: 31, rate: 0.95, range: 300, cost: 150, role: "anells", pcs: 3, anells: { n: 3, per: 0.04, max: 15, safe: 6, mult: 1.2 },
@@ -1182,10 +1182,11 @@ const TD_ELEMENTS = {
   aigua:    { name: "Aigua",    icon: "💧", color: "#4ab8ff" }, // acte 2: el de les criatures de la mar
   llum:     { name: "Llum",     icon: "☀️", color: "#fff4b0", always: true },
   gel:      { name: "Gel",      icon: "❄️", color: "#a8ecff", later: true }, // el de la Glacera (later: l'Algoritme i companyia, d'abans, no el poden traure)
+  neo:      { name: "Neó",      icon: "Ne", color: "#ff5ce0", later: true }, // (23/12) el de la Metròpoli: algunes mítiques i Matrícules. La icona, el símbol químic
   ombra:    { name: "Ombra",    icon: "🌑", color: "#8e7dff", always: true }, // la foscor abissal: el Leviatan del límit (com que sempre fa el doble, té la meitat de mal a la fitxa)
 };
 const TD_ELEM_WEAK = 2, TD_ELEM_STRONG = 0.3; // feble: el doble de dany; forta: menys d'un terç
-const TD_DEFENDER_ELEMENT = { mamut: "buit", ieti: "gel", aurora: "electric", oracle: "llum", picea: "natura", globus: "fisic", osblanc: "gel", llavors: "natura", flockoch: "gel", pingui: "arca", dissipador: "gel", termometre: "foc", avetnevat: "gel", raquetes: "fisic", llebreartica: "fisic", liquen: "natura", guineu: "buit", gossos: "arca", superconductor: "electric", mussol: "gel", barrerallaus: "gel", sondaneu: "fisic", linx: "fisic", ren: "natura", iceberg: "buit", commitgel: "gel", maglev: "electric", testimoni: "gel", bedolls: "natura", cabana: "foc", llops: "fisic", mesquers: "fisic",
+const TD_DEFENDER_ELEMENT = { mamut: "buit", ieti: "gel", aurora: "electric", oracle: "gel", picea: "natura", globus: "fisic", osblanc: "gel", llavors: "natura", flockoch: "gel", pingui: "arca", dissipador: "gel", termometre: "foc", avetnevat: "gel", raquetes: "fisic", llebreartica: "fisic", liquen: "natura", guineu: "buit", gossos: "arca", superconductor: "electric", mussol: "gel", barrerallaus: "gel", sondaneu: "gel", linx: "fisic", ren: "natura", iceberg: "gel", commitgel: "gel", maglev: "electric", testimoni: "gel", bedolls: "natura", cabana: "foc", llops: "fisic", mesquers: "fisic",
   granreina: "aigua", tio: "foc", estrellareis: "llum", tioreis: "llum",
   sumador: "buit", vector: "buit", determinant: "buit", lambda: "buit",
   puntcoma: "arca", ifelse: "arca", compilador: "buit", stack: "arca",
@@ -1197,7 +1198,7 @@ const TD_DEFENDER_ELEMENT = { mamut: "buit", ieti: "gel", aurora: "electric", or
   vm: "buit", aguila: "fisic", sumatori: "buit", brigada: "foc",
   veritat: "electric", grans: "buit", quantif: "arca", montecarlo: "arca",
   gla: "fisic", micorriza: "natura", ecoducte: "fisic", microreserva: "natura",
-  hipocamp: "buit", coralgit: "arca", tremolosa: "electric", estrellagraf: "aigua", engranatge: "fisic", abac: "arca", fractal: "buit", rellotgetorre: "arca", bracrobot: "fisic", drondebug: "electric", satelit: "electric", gitciutat: "buit", transformador: "electric", escala: "fisic", grua: "fisic", accelerador: "electric", semaforlogic: "electric", radarvel: "electric", mapacalor: "foc", besso: "buit", dentlleo: "natura", arrel: "natura", heura: "natura", ailant: "arca", trampa: "electric", anemometre: "fisic", qualitat: "electric", sismograf: "fisic", colom: "fisic", cervolciutat: "natura", mapatxe: "fisic", ratpenat: "arca", puntverd: "fisic", hotel: "natura", compactadora: "fisic", horta: "natura",
+  hipocamp: "buit", coralgit: "arca", tremolosa: "electric", estrellagraf: "aigua", engranatge: "fisic", abac: "arca", fractal: "buit", rellotgetorre: "arca", bracrobot: "fisic", drondebug: "electric", satelit: "electric", gitciutat: "buit", transformador: "electric", escala: "fisic", grua: "fisic", accelerador: "neo", semaforlogic: "electric", radarvel: "electric", mapacalor: "foc", besso: "neo", dentlleo: "natura", arrel: "natura", heura: "natura", ailant: "arca", trampa: "electric", anemometre: "fisic", qualitat: "electric", sismograf: "fisic", colom: "fisic", cervolciutat: "natura", mapatxe: "fisic", ratpenat: "neo", puntverd: "fisic", hotel: "natura", compactadora: "fisic", horta: "natura",
   escullera: "fisic", talakelp: "natura", barrera: "natura",
   secchi: "llum", ctd: "electric", rov: "llum",
   biorock: "electric", corredor: "natura", santuari: "aigua",
@@ -1209,8 +1210,8 @@ const TD_DEFENDER_ELEMENT = { mamut: "buit", ieti: "gel", aurora: "electric", or
 // Les Matrícules d'Honor tenen dos elements: cada colp fa la meitat del dany amb cadascun
 const TD_DEFENDER_ELEMENT2 = { granreina: "llum", tio: "natura", estrellareis: "arca", tioreis: "foc", dron: "electric", pimare: "arca", quantic: "buit", spaghetti: "foc", turing: "arca", os: "natura", matriu: "arca", xarxa: "arca", vm: "arca", aguila: "natura", sumatori: "arca", brigada: "natura" };
 // Matrícules de l'Abisme: l'element de les seues ingredients, i el segon, el de l'altra (o el de l'Abisme)
-Object.assign(TD_DEFENDER_ELEMENT, { nauping: "llum", gatscarrer: "ombra", gratacel: "llum", mecha: "electric", parallamps: "electric", riurenat: "aigua", ciutatintel: "llum", selvaurbana: "natura", espiral: "buit", crancreial: "arca", dijkstra: "aigua", observatori: "llum", tonyines: "aigua", boscsubmari: "natura", anell: "electric", geotermica: "aigua", hidra: "ombra", balenaremoli: "aigua", reservafosa: "natura", clinica: "aigua" });
-Object.assign(TD_DEFENDER_ELEMENT2, { nauping: "ombra", gatscarrer: "fisic", gratacel: "buit", mecha: "fisic", parallamps: "aigua", riurenat: "natura", ciutatintel: "electric", selvaurbana: "fisic", espiral: "aigua", crancreial: "fisic", dijkstra: "llum", observatori: "fisic", tonyines: "fisic", boscsubmari: "aigua", anell: "aigua", geotermica: "foc", hidra: "foc", balenaremoli: "arca", reservafosa: "llum", clinica: "natura" });
+Object.assign(TD_DEFENDER_ELEMENT, { nauping: "llum", gatscarrer: "ombra", gratacel: "llum", mecha: "neo", parallamps: "electric", riurenat: "aigua", ciutatintel: "llum", selvaurbana: "natura", espiral: "buit", crancreial: "arca", dijkstra: "aigua", observatori: "llum", tonyines: "aigua", boscsubmari: "natura", anell: "electric", geotermica: "aigua", hidra: "ombra", balenaremoli: "aigua", reservafosa: "natura", clinica: "aigua" });
+Object.assign(TD_DEFENDER_ELEMENT2, { nauping: "ombra", gatscarrer: "fisic", gratacel: "neo", mecha: "fisic", parallamps: "aigua", riurenat: "natura", ciutatintel: "neo", selvaurbana: "fisic", espiral: "aigua", crancreial: "fisic", dijkstra: "llum", observatori: "fisic", tonyines: "fisic", boscsubmari: "aigua", anell: "aigua", geotermica: "foc", hidra: "foc", balenaremoli: "arca", reservafosa: "llum", clinica: "natura" });
 for (const [id, d] of Object.entries(TD_DEFENDERS)) { d.el = TD_DEFENDER_ELEMENT[id] || "fisic"; if (TD_DEFENDER_ELEMENT2[id]) d.el2 = TD_DEFENDER_ELEMENT2[id]; }
 // weak: feble a; strong: forta contra; why: per què (al bestiari)
 const TD_ENEMY_ELEMENTS = {
@@ -1273,27 +1274,27 @@ const TD_ENEMY_ELEMENTS = {
   tamagotchi:     { weak: "arca", strong: "fisic", why: "Un encanteri d'atenció el calma (ja li fas cas); els colps, la carcassa de plàstic els aguanta." },
   televisor:      { weak: "electric", strong: "fisic", why: "Una descàrrega li fon el tub; els colps, el vidre gruixut els aguanta." },
   cursorgel:      { weak: "foc", strong: "gel", why: "Amb una mica de calor es descongela; més fred no li fa res." },
-  barra99:        { weak: "arca", strong: "gel", why: "Un bon encanteri (codi que acaba el que comença) la desencalla; el fred la deixa igual d'encallada." },
+  barra99:        { weak: "arca", strong: "natura", why: "Un bon encanteri (codi que acaba el que comença) la desencalla; pots eixir a passejar mentre carrega: en tornar, encara estarà al 99 %." },
   pantallablava:  { weak: "gel", strong: "electric", why: "S'havia penjat de calor: refredar-la l'arregla. Pegar-li corrent només la torna a penjar." },
   gota:           { weak: "gel", strong: "aigua", why: "El fred la torna a fer gel; més aigua només la fa més grossa." },
   escarabatpi:    { weak: "gel", strong: "natura", why: "De veres: el que els mata és un hivern ben fred. Els arbres, en canvi, són el seu menjar." },
   tollcreix:      { weak: "natura", strong: "aigua", why: "La molsa i les arrels se'l beuen; l'aigua el fa créixer." },
   patinet:        { weak: "fisic", strong: "electric", why: "Un colp i cau de costat; el corrent li carrega la bateria." },
   embus:          { weak: "natura", strong: "fisic", why: "Un carril bici i arbres al carrer el desfan; els colps, la xapa els aguanta." },
-  popup:          { weak: "foc", strong: "arca", why: "El foc crema la pantalla; un encanteri només la fa més brillant." },
-  popupx:         { weak: "foc", strong: "arca", why: "Com la finestra d'on ix." },
-  recomanador:    { weak: "buit", strong: "arca", why: "El conjunt buit no li dona res per a recomanar; els encanteris, en canvi, li encanten." },
+  popup:          { weak: "foc", strong: "neo", why: "El foc crema la pantalla; els colors de neó són els que ella ja porta." },
+  popupx:         { weak: "foc", strong: "neo", why: "Com la finestra d'on ix." },
+  recomanador:    { weak: "buit", strong: "neo", why: "El conjunt buit no li dona res per a recomanar; un anunci de neó, en canvi, li encanta." },
   ferralla:       { weak: "foc", strong: "fisic", why: "El foc la fon; els colps només l'escampen." },
   robotferralla:  { weak: "aigua", strong: "fisic", why: "L'aigua el rovella; els colps, la xapa els aguanta." },
   gruaimant:      { weak: "foc", strong: "electric", why: "La calor desimanta l'imant; el corrent el fa més fort." },
   lladre:         { weak: "llum", strong: "ombra", why: "Amb llum, el veus i fuig; a l'ombra, és a casa." },
   subestacio:     { weak: "aigua", strong: "electric", why: "L'aigua la curtcircuita del tot; el corrent és el que ja li sobra." },
-  guardia:        { weak: "arca", strong: "fisic", why: "Un encanteri de son el fa badar; els colps, l'armilla els para." },
+  guardia:        { weak: "neo", strong: "fisic", why: "El rètol del bar del costat l'enlluerna i bada; els colps, l'armilla els para." },
   ascensor:       { weak: "electric", strong: "fisic", why: "Una descàrrega li reinicia el quadre; la cabina de ferro aguanta els colps." },
   nucli:          { weak: "aigua", strong: "electric", why: "Un got d'aigua damunt del servidor i adéu; el corrent el fa anar encara més." },
-  nitfosca:       { weak: "foc", strong: "ombra", why: "Un foc l'aclarix; a l'ombra, encara és més negra." },
+  nitfosca:       { weak: "neo", strong: "ombra", why: "Un rètol de neó l'ompli de colors i s'esvaïx; a l'ombra, encara és més negra." },
   golem:          { weak: "electric", strong: "fisic", why: "Una descàrrega li fon les soldadures; els colps, el ferro els aguanta." },
-  influencer:     { weak: "aigua", strong: "electric", why: "L'aigua li espatlla el mòbil; el corrent li carrega l'anell de llum." },
+  influencer:     { weak: "neo", strong: "electric", why: "Un rètol que brilla més li pren tot el públic; el corrent, en canvi, li carrega l'anell de llum." },
   repartidor:     { weak: "aigua", strong: "electric", why: "Amb pluja, les comandes es retarden; el corrent li carrega el mòbil i encara corre més." },
 };
 for (const [id, e] of Object.entries(TD_ENEMIES)) Object.assign(e, TD_ENEMY_ELEMENTS[id] || {});

@@ -346,7 +346,7 @@ function tdMhPhaseDef(id, p) {
   const desc = ab.desc?.[p] || o.desc;
   if (p <= 1) return { subj: o.subj, rar: o.rar, mode: o.mode, name: o.name, dmg: o.dmg, rate: o.rate, range: o.range, cost: o.cost, role: "single", el: o.el, phase: p, desc, ...(TD_MH_METRO_DATA?.[id] ? { metroMH: true } : {}) }; // com una comuna
   if (p === 2) { const d = { ...o, phase: p, desc, ...(TD_MH_METRO_DATA?.[id] ? { metroMH: true } : {}) }; delete d.special; delete d.sigma; return d; } // (el Sumatori: la Σ és el seu especial)
-  if (p === 3 && !TD_MH_METRO_DATA?.[id]) return { ...o, phase: p, desc };
+  if (p === 3 && !TD_MH_METRO_DATA?.[id]) return { ...o, phase: p, desc, ...(tdPlanetOf(o.mode) === "metropoli" ? { el2: "gel" } : {}) }; // (les de la Metròpoli, a la Glacera: ja mig de gel)
   if (typeof TD_MH_METRO_DATA !== "undefined" && TD_MH_METRO_DATA[id]) { // (15/12) les de l'Abisme a la Metròpoli
     // des de la 3 («Sobrecarregada»), el seu atac propi (mt: tdbMtShot) i l'especial nou, més fluix; a la 4 («De neó»), sencer,
     // amb els passius i un element de ciutat. El pas per fotograma: tdbMhMetroTick
