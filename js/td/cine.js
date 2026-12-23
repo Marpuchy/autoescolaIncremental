@@ -30,11 +30,12 @@ const tdCineSeen = () => tdCineWith(() => tdCineList(tdCineTab)).filter(m => m.s
 function tdCinePlay(i) { tdCineSeen()[i]?.play(); }
 // l'escenari: s'apaguen els llums, s'obrin les cortines i, en acabar, es tanquen
 function tdCineStage(run) {
-  if (document.getElementById("td-cine")) return;
+  const old = document.getElementById("td-cine"); if (old && !old.classList.contains("eixida")) return; old?.remove(); // (si encara s'obrien les cortines d'eixida, comença la nova)
   const el = document.createElement("div"), keep = tdRoom, calm = matchMedia("(prefers-reduced-motion: reduce)").matches; el.id = "td-cine"; el.setAttribute("role", "dialog"); el.setAttribute("aria-label", "Sessió de cine");
   el.innerHTML = `<div class="cine-host"></div><div class="cine-cort l"></div><div class="cine-cort r"></div>`; document.body.append(el);
   tdRoom = tdA2Room(); tdMhApply();
-  const done = () => { el.classList.remove("obert"); setTimeout(() => { el.remove(); tdRoom = keep; tdMhApply(); tdCineOpen(); }, calm ? 0 : 700); };
+  // en acabar: les cortines es tanquen damunt de la pantalla en negre; ja tancades, darrere es posa la cartellera, i es tornen a obrir
+  const done = () => { el.classList.remove("obert"); el.classList.add("fi"); setTimeout(() => { el.classList.add("eixida"); tdRoom = keep; tdMhApply(); tdCineOpen(); void el.offsetWidth; setTimeout(() => el.classList.add("obert"), calm ? 0 : 180); setTimeout(() => el.remove(), calm ? 0 : 1000); }, calm ? 0 : 800); };
   setTimeout(() => { el.classList.add("obert"); run(el.querySelector(".cine-host"), done); }, calm ? 0 : 750);
 }
 document.addEventListener("click", ev => { const t = ev.target.closest?.("#ship-info [data-cinetab], #ship-info [data-cine]"); if (!t) return; if (t.dataset.cinetab) tdCineOpen(t.dataset.cinetab); else tdCinePlay(+t.dataset.cine); });

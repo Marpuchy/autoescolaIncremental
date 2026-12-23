@@ -10,8 +10,8 @@ Abans de fer res de disseny (criatures, animacions, sales), **proposar opcions i
 
 ## Muntatges i cine (23/12)
 - `js/td/cerimonia.js`: com es munta una mítica en eixir i una Matrícula en fusionar-la. `tdMunta` ho fa per peces (`tdPeces` les calcula de
-  qualsevol dibuix); `TD_MUNTES` té les que es munten a la seua manera: Mamut (es desgela), Ieti (ix d'un altre) i Banc de llavors (creix).
-  Falten les altres mítiques: primer, proposar-li la idea de cada una.
+  qualsevol dibuix); `TD_MUNTES` té les que es munten a la seua manera: les huit de la Glacera, triades per Marc.
+  Falten les mítiques dels altres planetes: primer, proposar-li la idea de cada una.
 - El cine de la nau: `js/td/cine.js` i la sala `cine` de `tools/nau.js` (porta a la sala de control). Còmics, mítiques, fusions i gemmes; només
   ix el que ja s'ha vist, i es dedueix de la partida (no guarda res).
 

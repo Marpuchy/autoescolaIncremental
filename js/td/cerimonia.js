@@ -105,7 +105,79 @@ const TD_MUNTES = {
     l.animate([{ transform: "translate(60px, -20px) rotate(-40deg)", opacity: 0 }, { transform: "translate(60px, 0) rotate(-20deg)", opacity: 1, offset: 0.15, easing: "ease-in" }, { transform: "translate(60px, 98px) rotate(8deg)", opacity: 1, offset: 0.7, easing: "ease-out" }, { transform: "translate(60px, 93px) rotate(0)", opacity: 1, offset: 0.8 }, { transform: "translate(60px, 104px) scale(0.7, 0.3)", opacity: 0 }], { duration: 1300, fill: "both" });
     return 2100 + (P.length - 1) * 330 + 900;
   },
+  // el Generador d'aurora: la bola es posa a girar, es tanca la campana i, dalt, s'encén l'aurora
+  aurora(svg, g) {
+    const q = c => [...g.querySelectorAll(c)];
+    tdMuA(g.querySelector(".peu"), 60, 106, [{ transform: "translateY(26px) scale(0.6)", opacity: 0 }, { transform: "translateY(-2px)", opacity: 1, offset: 0.75 }, { transform: "none", opacity: 1 }], 200, 700);
+    tdMuA(g.querySelector(".esf"), 60, 64, [{ transform: "translateY(-90px)", opacity: 0 }, { transform: "translateY(-60px)", opacity: 1, offset: 0.15, easing: "ease-in" }, { transform: "translateY(3px)", offset: 0.5 }, { transform: "translateY(-2px)", offset: 0.6 }, { transform: "none" }], 900, 900);
+    tdMuA(g.querySelector(".esf"), 60, 64, [{ transform: "rotate(0)" }, { transform: "rotate(1440deg)" }], 1900, 3400, "cubic-bezier(0.5, 0, 0.3, 1)", "none");
+    q(".vid").forEach(n => tdMuA(n, 60, 60, [{ transform: "translateY(-120px)", opacity: 0 }, { transform: "translateY(-96px)", opacity: 1, offset: 0.2, easing: "ease-in-out" }, { transform: "translateY(2px)", opacity: 1, offset: 0.86 }, { transform: "none", opacity: 1 }], 2300, 1200));
+    tdMuA(g.querySelector(".camp"), 60, 64, [{ transform: "scale(0.4, 1)", opacity: 0 }, { transform: "none", opacity: 1 }], 3500, 600);
+    q(".cort").forEach((n, i) => { n.style.transformBox = "fill-box"; n.style.transformOrigin = "50% 100%"; n.animate([{ transform: "scaleY(0)", opacity: 0 }, { transform: "scaleY(1.12)", opacity: 1, offset: 0.7 }, { transform: "none", opacity: 1 }], { duration: 750, delay: 3950 + [1, 3, 0, 2][i] * 260, easing: "ease-out", fill: "both" }); });
+    return 5600;
+  },
+  // l'Oracle: les tres runes dibuixen el prisma en l'aire, cada una un tros; després s'ompli i ix el tant per cent
+  oracle(svg, g) {
+    const pr = g.querySelector(".prisma"), R = g.querySelector(".runes"), J = TD_ART.oracle.projs, home = [[17, 40], [103, 36], [102, 72]];
+    const via = [[[60, 4], [34, 24], [34, 62]], [[34, 62], [60, 86], [86, 62]], [[86, 62], [86, 24], [60, 4]]], via2 = [[[34, 24], [60, 34]], [[60, 34], [60, 86]], [[86, 24], [60, 34]]];
+    [...g.children].forEach(n => { if (n !== pr && n !== R) tdMuA(n, 60, 106, [{ transform: "translateY(22px) scale(0.7)", opacity: 0 }, { transform: "none", opacity: 1 }], 200, 600); });
+    tdMuA(R, 60, 60, [{ opacity: 0 }, { opacity: 0, offset: 0.99 }, { opacity: 1 }], 0, 5000);
+    const L = tdMuG(svg, [...via, ...via2].map(v => `<path pathLength="1" d="M${v.map(p => p.join(" ")).join(" L")}" fill="none" stroke="#dff8ff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1"/>`).join(""));
+    [...L.children].forEach((n, i) => { const at = i < 3 ? 1300 : 2700; n.animate([{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], { duration: i < 3 ? 1100 : 700, delay: at, fill: "both" }); n.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 1, delay: at, fill: "both" }); });
+    L.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 500, delay: 3900, fill: "forwards" });
+    const P = tdMuG(svg, J.map(h => `<g><g transform="scale(0.8)">${h}</g></g>`).join("")), to = ([x, y], r = 0) => `translate(${x}px, ${y}px) rotate(${r}deg)`, T = 5000;
+    [...P.children].forEach((n, i) => { const [a, b, c] = via[i], [d, e] = via2[i], l1 = Math.hypot(b[0] - a[0], b[1] - a[1]), l2 = Math.hypot(c[0] - b[0], c[1] - b[1]), m = 1300 + 1100 * l1 / (l1 + l2), H = home[i];
+      n.animate([{ transform: to([H[0] + (H[0] > 60 ? 40 : -40), H[1] - 20], -90), opacity: 0, offset: 0 }, { transform: to(H), opacity: 1, offset: 600 / T }, { transform: to(H), offset: 800 / T, easing: "ease-in-out" }, { transform: to(a), offset: 1300 / T }, { transform: to(b), offset: m / T }, { transform: to(c), offset: 2400 / T, easing: "ease-in-out" }, { transform: to(d), offset: 2700 / T }, { transform: to(e), offset: 3400 / T }, { transform: to(e), offset: 3650 / T, easing: "ease-in-out" }, { transform: to(H), opacity: 1, offset: 4300 / T }, { transform: to(H), opacity: 1, offset: 0.995 }, { transform: to(H), opacity: 0 }], { duration: T, fill: "both" }); });
+    tdMuA(pr, 60, 45, [{ opacity: 0 }, { opacity: 1 }], 3500, 800);
+    const pc = g.querySelector(".pct"); tdMuA(pc, 60, 55, [{ transform: "scale(0.2)", opacity: 0 }, { transform: "scale(1.25)", opacity: 1, offset: 0.7 }, { transform: "none", opacity: 1 }], 4300, 500);
+    return 5100;
+  },
+  // l'Esperit: la ventisca s'arremolina, cada vegada més apretada, i va prenent forma: el cos, els punys i, al final, el cristall
+  esperit(svg, g) {
+    const V = tdMuG(svg, Array.from({ length: 4 }, (_, k) => `<g>${Array.from({ length: 11 }, (_, i) => { const a = i * 0.571 + k * 0.4, r = 30 + (i * 7 + k * 13) % 34, x = Math.cos(a) * r, y = Math.sin(a) * r; return i % 4 === 0 ? `<path d="M${x.toFixed(1)} ${y.toFixed(1)} A${r} ${r} 0 0 1 ${(Math.cos(a + 1.3) * r).toFixed(1)} ${(Math.sin(a + 1.3) * r).toFixed(1)}" fill="none" stroke="${k % 2 ? "#fff" : "#a8ecff"}" stroke-width="${2.6 - k * 0.3}" stroke-linecap="round" opacity="0.8"/>` : `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${1.2 + (i + k) % 3 * 0.8}" fill="#fff"/>`; }).join("")}</g>`).join(""));
+    [...V.children].forEach((n, k) => { const y = 24 + k * 23; n.animate([{ transform: `translate(60px, ${y}px) scale(2.1, 0.9) rotate(0)`, opacity: 0 }, { transform: `translate(60px, ${y}px) scale(1.7, 0.7) rotate(${300 + k * 60}deg)`, opacity: 1, offset: 0.25 }, { transform: `translate(60px, ${y}px) scale(0.95, 0.42) rotate(${1000 + k * 80}deg)`, opacity: 1, offset: 0.68 }, { transform: `translate(60px, ${y}px) scale(0.35, 0.18) rotate(${1500 + k * 90}deg)`, opacity: 0 }], { duration: 3900, delay: k * 90, easing: "linear", fill: "both" }); });
+    const q = c => g.querySelector(c), J = [...g.children].filter(n => !n.matches(".esp, .cor, .puny, .esps, .torb")); J.forEach(n => tdMuA(n, 60, 106, [{ opacity: 0 }, { opacity: 1 }], 1200, 700));
+    tdMuA(q(".torb"), 60, 98, [{ transform: "scale(1.9, 0.6)", opacity: 0 }, { transform: "none", opacity: 1 }], 1500, 900);
+    tdMuA(q(".esp"), 60, 92, [{ transform: "scale(0.35, 0.2) skewX(24deg)", opacity: 0 }, { transform: "scale(0.7, 0.62) skewX(-16deg)", opacity: 0.45, offset: 0.4 }, { transform: "scale(0.98, 1.05) skewX(5deg)", opacity: 0.95, offset: 0.8 }, { transform: "none", opacity: 1 }], 1700, 1900);
+    g.querySelectorAll(".puny").forEach((n, i) => tdMuA(n, i ? 108 : 12, 72, [{ transform: `translateX(${i ? -48 : 48}px) scale(0.2) rotate(${i ? -160 : 160}deg)`, opacity: 0 }, { transform: `translateX(${i ? 7 : -7}px) scale(1.06)`, opacity: 1, offset: 0.75 }, { transform: "none", opacity: 1 }], 3300 + i * 250, 700));
+    tdMuA(q(".esps"), 60, 40, [{ transform: "scale(0.3) rotate(-90deg)", opacity: 0 }, { transform: "none", opacity: 1 }], 3900, 650);
+    tdMuA(q(".cor"), 60, 34, [{ transform: "scale(0)", opacity: 0 }, { transform: "scale(1.35)", opacity: 1, offset: 0.6 }, { transform: "none", opacity: 1 }], 4500, 650);
+    g.querySelectorAll(".neu").forEach((n, i) => tdMuA(n, 60, 20, [{ transform: "translateY(-26px)", opacity: 0 }, { transform: "none", opacity: 1 }], 4750 + i * 170, 420));
+    return 5650;
+  },
+  // el Globus sonda: arriba desinflat a terra, s'unfla a colps d'aire i s'eleva
+  globus(svg, g) {
+    const pu = g.querySelector(".puja"), bal = g.querySelector(".bal"), fora = [...pu.children].filter(n => n !== bal && !n.matches(".pc")), cx = g.querySelector(".pc");
+    [...g.children].forEach(n => { if (n !== pu) tdMuA(n, 60, 107, [{ opacity: 0 }, { opacity: 1 }], 100, 500); });
+    tdMuA(cx, 60, 96, [{ transform: "translate(46px, 0) rotate(40deg)", opacity: 0 }, { transform: "translate(0, 0) rotate(0)", opacity: 1 }], 250, 600);
+    const Z = [[0.42, 0.1], [0.5, 0.2], [0.58, 0.36], [0.68, 0.54], [0.8, 0.72], [0.92, 0.88], [1, 1]], y0 = 34, F = [{ transform: `translateY(${y0}px) scale(0.2, 0.05)`, opacity: 0, offset: 0 }], N = Z.length, D = 4300, a0 = 750;
+    Z.forEach(([sx, sy], i) => { const t = (a0 + i * 400) / D, y = i < N - 1 ? y0 * (1 - i / (N - 1)) : 0, sq = i < N - 1; F.push({ transform: `translateY(${y.toFixed(1)}px) scale(${(sx * 1.07).toFixed(3)}, ${(sy * 1.07).toFixed(3)}) rotate(${sq ? (i % 2 ? 5 : -5) : 0}deg)`, opacity: 1, offset: t + 0.035, easing: "ease-out" }, { transform: `translateY(${y.toFixed(1)}px) scale(${sx}, ${sy}) rotate(${sq ? (i % 2 ? 3 : -3) : 0}deg)`, opacity: 1, offset: Math.min(0.99, t + 0.07) }); }); F.push({ transform: "none", opacity: 1, offset: 1 });
+    tdMuA(bal, 60, 62, F, 0, D, "linear");
+    fora.forEach(n => tdMuA(n, 60, 88, [{ transform: "scaleY(0)", opacity: 0 }, { transform: "none", opacity: 1 }], 2700, 700));
+    tdMuA(pu, 60, 60, [{ transform: "translateY(9px)" }, { transform: "translateY(12px)", offset: 0.25, easing: "ease-in-out" }, { transform: "translateY(-16px)", offset: 0.8, easing: "ease-in-out" }, { transform: "none" }], 3500, 1700);
+    return 5300;
+  },
+  // l'Ós: hi ha un munt de neu; el munt tremola, trau el cap i s'espolsa: era ell
+  osblanc(svg, g) {
+    const B = [[60, 90, 26], [34, 92, 22], [88, 92, 23], [48, 72, 23], [76, 70, 24], [60, 54, 20], [20, 98, 15], [104, 98, 15], [40, 56, 15], [82, 52, 14], [62, 104, 20], [30, 74, 17], [100, 76, 18], [88, 44, 18], [40, 44, 17], [62, 38, 18], [106, 92, 14], [12, 88, 13]];
+    const M = tdMuG(svg, `<g>${B.map(([x, y, r], i) => `<g><circle cx="${x}" cy="${y}" r="${r}" fill="${i % 3 === 1 ? "#d8ebf4" : "#f2fafd"}"/><path d="M${x - r * 0.6} ${y - r * 0.45} A${r * 0.75} ${r * 0.75} 0 0 1 ${x + r * 0.1} ${y - r * 0.74}" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g>`).join("")}</g>`), W = M.firstChild, cap = g.querySelector(".cap");
+    tdMuA(M, 60, 110, [{ transform: "translateY(-70px) scale(0.9, 1.1)", opacity: 0 }, { transform: "scale(1.08, 0.9)", opacity: 1, offset: 0.7 }, { transform: "none", opacity: 1 }], 0, 650);
+    const tremola = (at, k) => tdMuA(W, 60, 110, [0, -1, 1, -0.8, 0.8, 0].map(v => ({ transform: `rotate(${v * k}deg) translateX(${v * k * 0.4}px)` })), at, 480, "linear", "none"); tremola(1000, 2.5); tremola(1800, 4.5);
+    tdMuA(g, 60, 110, [{ opacity: 0 }, { opacity: 0, offset: 0.99 }, { opacity: 1 }], 0, 3420);
+    // el cap ix per dalt, mira i torna a baixar
+    const C2 = tdMuG(svg, `<g>${cap.outerHTML}</g>`, M), c = C2.firstChild; tdMuA(cap, 46, 44, [{ opacity: 0 }, { opacity: 0, offset: 0.99 }, { opacity: 1 }], 0, 3700);
+    c.animate([{ transform: "translate(18px, 34px)", opacity: 0 }, { transform: "translate(18px, 30px)", opacity: 1, offset: 0.05, easing: "ease-out" }, { transform: "translate(12px, -12px)", offset: 0.4 }, { transform: "translate(12px, -12px) rotate(-5deg)", offset: 0.62, easing: "ease-in-out" }, { transform: "none", opacity: 1, offset: 0.98 }, { transform: "none", opacity: 0 }], { duration: 1500, delay: 2250, fill: "both" });
+    [...W.children].forEach((n, i) => { const [x, y] = B[i], s = x < 60 ? -1 : 1, o = 3500 + (110 - y) * 2 + i * 22; tdMuA(n, x, y, [{ transform: "none", opacity: 1 }, { transform: `translate(${s * (26 + i * 5 % 22)}px, ${-22 - i * 7 % 16}px) scale(0.72)`, opacity: 1, offset: 0.4, easing: "ease-in" }, { transform: `translate(${s * (52 + i * 9 % 34)}px, ${112 - y}px) scale(0.35, 0.2)`, opacity: 0 }], o, 850); });
+    tdMuA(g, 66, 106, [0, -5, 5, -4, 4, -2.5, 2, 0].map(v => ({ transform: `rotate(${v}deg)` })), 3550, 950, "linear", "none");
+    return 5200;
+  },
 };
+// una animació amb el centre de gir en coordenades del dibuix (0-120)
+// (si la peça ja porta un transform al dibuix, es mou un grup de fora: l'animació el substituiria)
+function tdMuA(n, x, y, frames, delay, duration, easing = "ease-out", fill = "both") {
+  if (n.hasAttribute("transform")) { if (!n.parentNode.matches(".mu-g")) { const g = document.createElementNS("http://www.w3.org/2000/svg", "g"); g.setAttribute("class", "mu-g"); n.replaceWith(g); g.append(n); } n = n.parentNode; }
+  n.style.transformBox = "view-box"; n.style.transformOrigin = `${x}px ${y}px`; return n.animate(frames, { duration, delay, easing, fill });
+}
 
 // ---- la mítica (tdsNext i tdsShow, lobby.js). Torna quant tarda a muntar-se
 function tdMiticStart(box, id) {

@@ -45,7 +45,7 @@ button.cine-film { cursor: pointer; } button.cine-film:hover, button.cine-film:f
 .cine-film b { font-size: 0.85rem; line-height: 1.2; } .cine-film small { color: #d8b8a8; font-size: 0.72rem; }
 .cine-art { width: 84px; height: 84px; display: grid; place-items: center; font-size: 2.4rem; font-weight: 900; } .cine-art svg { width: 84px; height: 84px; }
 #td-cine { position: fixed; inset: 0; z-index: 8000; overflow: hidden; background: transparent; }
-.cine-host { position: absolute; inset: 0; background: #05030a; opacity: 0; } #td-cine.obert .cine-host { opacity: 1; }
+.cine-host { position: absolute; inset: 0; background: #05030a; opacity: 0; } #td-cine:is(.obert, .fi) .cine-host { opacity: 1; } #td-cine.eixida .cine-host { display: none; } #td-cine.eixida { pointer-events: none; }
 .cine-cort { position: absolute; top: 0; bottom: 0; width: 51%; z-index: 9; pointer-events: none; background: repeating-linear-gradient(90deg, #7e1226 0 26px, #a81c34 26px 52px, #c42a44 52px 66px, #a81c34 66px 88px); transition: transform 0.75s cubic-bezier(0.6, 0, 0.3, 1); border-bottom: 14px solid #e8b84a; }
 .cine-cort.l { left: 0; transform: none; animation: cine-l 0.6s ease-out; } .cine-cort.r { right: 0; animation: cine-r 0.6s ease-out; }
 @keyframes cine-l { from { transform: translateX(-100%); } } @keyframes cine-r { from { transform: translateX(100%); } }
