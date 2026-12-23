@@ -282,6 +282,8 @@ const TD_MAIL = [
   { id: "nadal-2026", date: "20/12/2026", show: ["20/12/2026", "06/01/2027"], local: true, from: "L'equip de l'estudi", title: "🎄 Bon Nadal!",
     text: "Fins al 6 de gener, Nadal a l'estudi:\n• Un regal per a tu: el Tió, una criatura Única. Llança els regals que té davall de la manta, que esclaten en confeti, i de tant en tant «caga» una pluja de regals i maná. Serveix a totes les sales i a tots els planetes, ja arriba a ★5 i puja de nivell amb saber (al grimori, a la pestanya 🎁 Úniques).\n• A l'habitació ha aparegut una trampilla: baixa a la sala de Nadal de la nau. Allà pots provar les Matrícules d'Honor evolucionades (les abissals i les de neó), totes al màxim, amb maná infinit i distraccions sense fi. És només per jugar: no guarda res.\n• Al costat de l'arbre hi ha una capsa de joguets oberta. L'Oblit els ha donat corda: 24 onades que es juguen només amb eixes Matrícules, dos caps i dos vestits per a tu, un a l'onada 12 i l'altre a la 24. Els vestits es queden per a sempre i, fins al 6 de gener, el que portes posat dona una bonificació a tots els mons.\n\nBones festes!",
     gift: { creature: "tio" } },
+  { id: "reis-2026", date: "23/12/2026", show: ["20/12/2026", "06/01/2027"], local: true, from: "L'equip de l'estudi", title: "🌟 Dos nivells més a la capsa de joguets",
+    text: "Si has acabat les 24 onades dels joguets, ara en vénen dos de 50:\n• 🌟 El camí dels Reis: en acabar-lo, l'Estrella dels Reis, una criatura Única.\n• 🧪 El taller dels Reis: dona la fórmula per a fusionar l'Estrella amb el Tió.\nFins al 6 de gener." },
   { id: "aniversari-alba-2026", date: "20/12/2026", who: "parella", local: true, from: "Marc", title: "🎂 Per molts anys, Alba!",
     text: "feliç cum, <3", // (la carta és de Marc, paraula per paraula)
     gift: { creature: "granreina" } },
@@ -714,6 +716,12 @@ const TD_DEFENDERS = {
   tio:         { uniq: true, subj: "mnt", rar: "unica", name: "Tió", dmg: 22, rate: 0.8, range: 300, cost: 150, role: "single", alt: true, uqShot: "regal", giftBlast: { radius: 80, k: 0.6 },
                  special: { every: 10, type: "cagatio", n: 8, mult: 1.5, mana: 40 },
                  desc: "El regal de Nadal. El tió amb la barretina i la manta: llança els regals que té davall de la manta, que esclaten en confeti i fan mal al voltant. Cada 10 regals, «Caga tió»: una pluja de regals per tot l'abast i maná per a posar criatures." },
+  estrellareis:{ uniq: true, subj: "alg", rar: "unica", name: "Estrella dels Reis", dmg: 36, rate: 0.6, range: 420, cost: 150, role: "single", uqShot: "estel", star: { radius: 70, k: 0.35 },
+                 special: { every: 9, type: "nitestels", n: 6, mult: 1.4 },
+                 desc: "El premi del Camí dels Reis. L'estel que va guiar tres camells: cada tir és un raig de llum que cau del cel damunt de la distracció més forta de l'abast i enlluerna les del costat. Cada 9 tirs, «Nit d'estels»: sis raigs per tot el mapa, primer a les més fortes." },
+  tioreis:     { uniq: true, subj: "mnt", rar: "unica", name: "Tió dels Reis", dmg: 22, rate: 0.8, range: 340, cost: 170, role: "single", alt: true, uqShot: "regal", giftBlast: { radius: 90, k: 0.6 }, star: { radius: 0, k: 0 }, giftStar: 0.5,
+                 special: { every: 10, type: "nitreis", n: 10, mult: 1.3, mana: 60, rays: 5 },
+                 desc: "L'Estrella dels Reis i el Tió, fets u: porta corona, mantell i un estel de cua dalt de la branqueta. Cada regal que s'obri crida un raig de llum damunt de la distracció més forta de l'abast. Cada 10 regals, «Nit de Reis»: deu regals, cinc raigs per tot el mapa i maná." },
   // ---- ACTE 2, la Metròpoli (el parc de ferralla, Forestal): mode "mtf" (els dibuixos, de tools/esbossos/esb2.js; el codi, a battle/10-parc.js)
   dentlleo:    { mode: "mtf", subj: "mnt", rar: "comu", name: "Dent de lleó", dmg: 16, rate: 1.4, range: 240, cost: 30, role: "pcs", pcs: 12, projSpeed: 0.5,
                  desc: "Un dent de lleó que ha crescut entre dues lloses. Bufa les llavors de la bola d'una en una, que planegen amb el seu paracaigudes fins a la distracció; la bola es torna a omplir a poc a poc." },
@@ -1064,7 +1072,7 @@ const TD_ELEMENTS = {
   ombra:    { name: "Ombra",    icon: "🌑", color: "#8e7dff", always: true }, // la foscor abissal: el Leviatan del límit (com que sempre fa el doble, té la meitat de mal a la fitxa)
 };
 const TD_ELEM_WEAK = 2, TD_ELEM_STRONG = 0.3; // feble: el doble de dany; forta: menys d'un terç
-const TD_DEFENDER_ELEMENT = { granreina: "aigua", tio: "foc",
+const TD_DEFENDER_ELEMENT = { granreina: "aigua", tio: "foc", estrellareis: "llum", tioreis: "llum",
   sumador: "buit", vector: "buit", determinant: "buit", lambda: "buit",
   puntcoma: "arca", ifelse: "arca", compilador: "buit", stack: "arca",
   rellotge: "electric", tesla: "electric", resistencia: "electric", condensador: "electric",
@@ -1085,7 +1093,7 @@ const TD_DEFENDER_ELEMENT = { granreina: "aigua", tio: "foc",
   anguilaac: "electric", turbina: "aigua", catxalot: "aigua", pallasso: "arca", balena: "aigua", kraken: "arca",
 };
 // Les Matrícules d'Honor tenen dos elements: cada colp fa la meitat del dany amb cadascun
-const TD_DEFENDER_ELEMENT2 = { granreina: "llum", tio: "natura", dron: "electric", pimare: "arca", quantic: "buit", spaghetti: "foc", turing: "arca", os: "natura", matriu: "arca", xarxa: "arca", vm: "arca", aguila: "natura", sumatori: "arca", brigada: "natura" };
+const TD_DEFENDER_ELEMENT2 = { granreina: "llum", tio: "natura", estrellareis: "arca", tioreis: "foc", dron: "electric", pimare: "arca", quantic: "buit", spaghetti: "foc", turing: "arca", os: "natura", matriu: "arca", xarxa: "arca", vm: "arca", aguila: "natura", sumatori: "arca", brigada: "natura" };
 // Matrícules de l'Abisme: l'element de les seues ingredients, i el segon, el de l'altra (o el de l'Abisme)
 Object.assign(TD_DEFENDER_ELEMENT, { nauping: "llum", gatscarrer: "ombra", gratacel: "llum", mecha: "electric", parallamps: "electric", riurenat: "aigua", ciutatintel: "llum", selvaurbana: "natura", espiral: "buit", crancreial: "arca", dijkstra: "aigua", observatori: "llum", tonyines: "aigua", boscsubmari: "natura", anell: "electric", geotermica: "aigua", hidra: "ombra", balenaremoli: "aigua", reservafosa: "natura", clinica: "aigua" });
 Object.assign(TD_DEFENDER_ELEMENT2, { nauping: "ombra", gatscarrer: "fisic", gratacel: "buit", mecha: "fisic", parallamps: "aigua", riurenat: "natura", ciutatintel: "electric", selvaurbana: "fisic", espiral: "aigua", crancreial: "fisic", dijkstra: "llum", observatori: "fisic", tonyines: "fisic", boscsubmari: "aigua", anell: "aigua", geotermica: "foc", hidra: "foc", balenaremoli: "arca", reservafosa: "llum", clinica: "natura" });

@@ -138,7 +138,15 @@ const tdXmasNoMhs = () => tdXmasPassed().length ? "Les Matrícules que tens enca
   : "Encara no has passat l'onada 100 de cap món. Quan ho faces i arribes a l'Abisme, ací eixirà la seua Matrícula d'Honor abissal.";
 const tdXmasMhQuery = ids => ids.map(id => { const p = tdXmasPhase(id); return p == null ? id : `${id}:${p}`; }).join(",");
 const tdXmasWorlds = () => TD_WORLDS.filter(w => !w.soon && w.id < 900 && (td.worlds?.[w.id]?.clears || 0) > 0);
-let tdXmasSel = [], tdXmasWorld = null;
+let tdXmasSel = [], tdXmasWorld = null, tdXmasWorldsOpen = false;
+// el desplegable dels mons: propi (el del navegador ix blanc), agrupat per planeta i sala
+function tdXmasWorldHtml(worlds) {
+  const w0 = worlds.find(w => w.id === tdXmasWorld), G = {}; for (const w of worlds) (G[w.mode] ||= []).push(w);
+  const sala = m => tdPlanetOf(m) === "terra" ? TD_ROOMS_NAME[m] : { abi: "L'Estació", abf: "La Cúpula", mti: "El gratacel", mtf: "El parc" }[m];
+  return `<div class="xm-world${tdXmasWorldsOpen ? " open" : ""}"><button class="secondary xm-world-btn" data-xmas="worlds" aria-expanded="${tdXmasWorldsOpen}" aria-controls="xm-world-list"><span class="muted">On jugues</span><strong>${w0 ? `${tdPlanetIcon(tdPlanetOfWorld(w0.id))} ${w0.name}` : "Tria un món"}</strong><i aria-hidden="true">▾</i></button>
+    ${tdXmasWorldsOpen ? `<div class="xm-world-list" id="xm-world-list">${Object.entries(G).map(([m, L]) => `<h4>${tdPlanetIcon(tdPlanetOf(m))} ${tdPlanetName(tdPlanetOf(m))} · ${sala(m)}</h4><div>${L.map((w, i) => `<button class="${w.id === tdXmasWorld ? "on" : ""}" data-xmas-w="${w.id}" aria-pressed="${w.id === tdXmasWorld}"><em>${w.id % 100}</em>${w.name}</button>`).join("")}</div>`).join("")}</div>` : ""}</div>`;
+}
+const TD_ROOMS_NAME = { informatic: "Informàtica", forestal: "Forestal" };
 function tdXmasPicker() {
   const mhs = tdXmasMhs(), worlds = tdXmasWorlds();
   tdXmasSel = tdXmasSel.filter(id => mhs.includes(id));
@@ -148,7 +156,7 @@ function tdXmasPicker() {
     <h3>🎄 Camp de proves</h3>
     ${!mhs.length ? `<p class="muted">${tdXmasNoMhs()}</p>` : `
     <p class="muted">Tria fins a ${TD_XMAS.max} Matrícules d'Honor evolucionades, abissals o de neó, i on jugar. Totes van al màxim (Nv. 25, ★5 i ◆◆◆◆◆), amb maná infinit i distraccions sense fi. Només és per jugar: no guarda res.</p>
-    <label class="xm-world">🗺️ Món: <select data-xmas-world>${worlds.map(w => `<option value="${w.id}"${w.id === tdXmasWorld ? " selected" : ""}>${tdPlanetIcon(tdPlanetOfWorld(w.id))} ${w.name}</option>`).join("")}</select></label>
+    ${tdXmasWorldHtml(worlds)}
     <div class="xm-mhs">${mhs.map(id => `<button class="xm-mh${tdXmasSel.includes(id) ? " on" : ""}" data-xmas-mh="${id}" aria-pressed="${tdXmasSel.includes(id)}"><span class="xm-mh-art">${tdXmasMhArt(id)}</span><span>${tdXmasMhName(id)}</span><em>${tdXmasMhTag(id)}</em></button>`).join("")}</div>
     <div class="xm-go"><span class="muted">${tdXmasSel.length} / ${TD_XMAS.max}</span><button data-xmas="go"${tdXmasSel.length ? "" : " disabled"}>▶ Començar</button></div>`}</div>`;
   box.hidden = false;
@@ -176,18 +184,21 @@ function initXmas() {
     else if (id === "mon") tdXmasMonOpen();
     else if (id === "mon-go") tdXmasMonGo(false);
     else if (id === "mon-reset") tdXmasMonGo(true);
-    else if (id === "camp") tdXmasPicker();
+    else if (id === "camp") { tdXmasWorldsOpen = false; tdXmasPicker(); }
+    else if (id === "worlds") { tdXmasWorldsOpen = !tdXmasWorldsOpen; tdXmasPicker(); $("xmas-info").querySelector(tdXmasWorldsOpen ? ".xm-world-list .on" : ".xm-world-btn")?.focus(); if (tdXmasWorldsOpen) $("xmas-info").querySelector(".xm-world-list .on")?.scrollIntoView({ block: "nearest" }); }
     else if (id === "close") $("xmas-info").hidden = true;
     else if (id === "go") tdXmasCampOpen();
   };
   $("xmas").addEventListener("click", ev => {
     const mh = ev.target.closest("[data-xmas-mh]");
     if (mh) { const id = mh.dataset.xmasMh; tdXmasSel = tdXmasSel.includes(id) ? tdXmasSel.filter(x => x !== id) : tdXmasSel.length < TD_XMAS.max ? [...tdXmasSel, id] : tdXmasSel; tdXmasPicker(); return; }
+    const wb = ev.target.closest("[data-xmas-w]"); if (wb) { tdXmasWorld = Number(wb.dataset.xmasW); tdXmasWorldsOpen = false; tdXmasPicker(); $("xmas-info").querySelector(".xm-world-btn")?.focus(); return; }
+    const lv = ev.target.closest("[data-xmas-lv]"); if (lv) { tdXmasLv = Number(lv.dataset.xmasLv); tdXmasMonOpen(); return; }
     const rm = ev.target.closest("[data-xmas-room]"); if (rm) { tdXmasPick = rm.dataset.xmasRoom; tdXmasMonOpen(); return; }
     const b = ev.target.closest("[data-xmas]"); if (b) { go(b.dataset.xmas); return; }
     if (ev.target === $("xmas-info")) $("xmas-info").hidden = true;
   });
-  $("xmas").addEventListener("change", ev => { if (ev.target.matches("[data-xmas-world]")) tdXmasWorld = Number(ev.target.value); });
+  $("xmas-info").addEventListener("keydown", ev => { if (ev.key === "Escape" && tdXmasWorldsOpen) { ev.stopPropagation(); tdXmasWorldsOpen = false; tdXmasPicker(); $("xmas-info").querySelector(".xm-world-btn")?.focus(); } });
   $("xmas-scene").addEventListener("keydown", ev => { const b = ev.target.closest?.("[data-xmas]"); if (b && (ev.key === "Enter" || ev.key === " ")) { ev.preventDefault(); go(b.dataset.xmas); } });
 }
 initXmas();

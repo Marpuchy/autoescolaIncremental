@@ -793,7 +793,7 @@ function tdCreaturePages(id) {
         ${tdCanBuyCopy(id) ? `<button class="secondary small tdbook-buy" data-buy="${id}" ${(td.stelles[tdBase(tdModeOf(id))] || 0) < tdCopyPrice(id) ? "disabled" : ""} title="Tens ${td.stelles[tdBase(tdModeOf(id))] || 0} ${TD_POINTS[tdBase(tdModeOf(id))].name}">+1 còpia · ${TD_POINTS[tdBase(tdModeOf(id))].icon} ${tdCopyPrice(id)}</button>` : ""}
         ${next && next.have >= next.need ? `<button class="tdbook-ascend" data-ascend="${id}" ${td.saber < tdAscendCost(id) ? "disabled" : ""}>⭐ Pujar a ★${st.stars + 1} · ✨ ${fmtNum(tdAscendCost(id))}</button>` : ""}</div></div>
       <iframe class="tdbook-arena" src="tddemo.html?d=${id}${r.wound != null ? `&w=${r.wound}` : ""}" title="Demostració: ${d.name} en combat" tabindex="-1"></iframe></div>`,
-    `<p class="tdbook-text">${d.desc}</p>${d.rar === "mh" ? `<p class="tdbook-text muted">Matrícula d'Honor: ${tdForgeHow(id)}.</p>` : ""}${tdWoundHtml(id, r)}
+    `<p class="tdbook-text">${d.desc}</p>${["tio", "estrellareis"].includes(id) && typeof tdFusioHtml === "function" ? tdFusioHtml() : ""}${d.rar === "mh" ? `<p class="tdbook-text muted">Matrícula d'Honor: ${tdForgeHow(id)}.</p>` : ""}${tdWoundHtml(id, r)}
      <table class="tdbook-stats"><tr><th>Nivell</th><td>${o.level} / ${cap}${cap < TD_LEVEL_MAX ? ` <span class="muted">(més amb ★${st.stars + 1})</span>` : ""}</td></tr><tr><th>Dany</th><td>${tdDmgText(id, st.dmg)}</td></tr>
        <tr><th>Velocitat</th><td>${st.rate.toFixed(2)} / s</td></tr><tr><th>Abast</th><td>${Math.round(st.range)}</td></tr><tr><th>Cost</th><td>🔮 ${d.cost}</td></tr>
        <tr><th>Element</th><td>${tdElemTag(d.el, d.el2)}</td></tr>

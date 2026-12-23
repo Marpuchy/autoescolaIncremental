@@ -521,3 +521,20 @@ primera versió era la mateixa història amb un altre fons):
 - El Cor de la Metròpoli es guanya quan els dos heu superat el món 6 (406 i 506): `tdMetroHeart` (`js/td/ship.js`), com el de l'Abisme.
   A `tdHeartHave`, `TD_HEARTS`, la vitrina i el diari de bord (`a2-cor-metropoli`).
 - Tentacles i liana: `cmLong` (grossària que s'aprima, passa per darrere i per davant amb `from`/`to`). Res de braços que isquen dels personatges: la liana ix de terra i la màgia són fulles soltes que ixen del llibre (ni llengua ni cinta: ho va demanar Marc).
+
+## Els dos nivells dels Reis i la fusió (23/12, `js/td/nadal-reis.js`)
+Ho va demanar Marc («2 de 50, un per a l'estrella i un altre per a la fórmula de fusió», només fins al 6 de gener). A la capsa de
+joguets, tres nivells en ordre (`TD_XMAS_LV`; cada un s'obri en acabar l'anterior):
+1. 🎁 Joguets, 24 onades (`nadal-mon.js`): els vestits.
+2. 🌟 El camí dels Reis, 50 (ids 971-976): l'**Estrella dels Reis** (`estrellareis`, Única). Caps: Camell de corda (25), Muntanya de carbó (50).
+3. 🧪 El taller dels Reis, 50 (ids 961-966): la **fórmula**, que fusiona l'Estrella i el Tió en el **Tió dels Reis** (`tioreis`; es
+   conserven les dues). Caps: Trencanous (25), Màquina de joguets (50).
+- Tenir la fórmula = haver acabat el nivell 3 (`tdFusioKnown`); no hi ha camp nou a la partida. Si no es fusiona al moment, el botó ix a
+  la fitxa del grimori del Tió i de l'Estrella (`tdFusioHtml`), també després del 6 de gener.
+- Estrella: raig del cel a la més forta de l'abast (`tdbUqRay`) i «Nit d'estels» cada 9. Tió dels Reis: el Tió més un raig per regal i
+  «Nit de Reis». Dany neutre (danys.py, mti): Estrella ≈ 120, Tió dels Reis ≈ 190 (Tió 105, mítiques ≈ 100).
+- Dibuixos: `js/td/art/17-reis.js` (el Tió dels Reis ix del Tió, canviant-li la manta, el barret i la branqueta).
+- Balanç amb bot: vida 8,5 / 9 (abissals) i 45 / 50 (neó), maná 260 i 75 per onada: s'acaben amb 0-5 onades repetides, 30-60 min a ×1.
+- Consola: «🌟 Camí dels Reis» i «🧪 El taller» obrin el nivell; «Anar» i «Guanyar onada» van sobre el nivell triat.
+- El desplegable de mons del camp de proves és propi (`tdXmasWorldHtml`): el del navegador eixia blanc.
+

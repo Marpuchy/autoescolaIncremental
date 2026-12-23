@@ -7,7 +7,7 @@
 const tdbUqSpd = () => Math.max(1, tdb.speed || 1);
 // un gest del cos: la classe, amb la durada segons la velocitat del combat (--uqs). En acabar es lleva: si es quedara posada,
 // taparia el gest següent (el decret tapava el del ceptre) i les animacions de repòs
-const TD_UQ_ACTS = { cast: 0.62, decret: 1.02, kick: 0.72, pop: 0.15, caga: 1.92 };
+const TD_UQ_ACTS = { nit: 1.5, cast: 0.62, decret: 1.02, kick: 0.72, pop: 0.15, caga: 1.92 };
 function tdbUqAct(t, cls, ...remove) {
   if (!t.svg) return;
   t.svg.style.setProperty("--uqs", (1 / tdbUqSpd()).toFixed(2)); tdbRestart(t.svg, cls, ...remove);
@@ -121,21 +121,48 @@ const TDB_UQ_SHOT = {
       tdbUqFly({ art: TD_ART.granreina.cast[k], from: () => from, to: aim, dur: Math.min(0.5, 0.18 + D / 1000), arc: S.arc, spin: S.spin, face: k === 0, trail: S.trail, end: land });
     });
   },
+  // Estrella dels Reis: carrega la llum i un raig cau del cel damunt de la més forta de l'abast (i un poc a les del costat)
+  estel(t, e) {
+    tdbUqAct(t, "cast");
+    tdbLater(Math.min(0.2, 0.3 / t.stats.rate), () => { if (!tdb || tdb.over || tdb.towers[t.slot] !== t) return;
+      const o = tdbUqStrongest(tdbInRange(t)) || (e.hp > 0 ? e : null); if (o) tdbUqRay(t, o, t.stats.dmg); });
+  },
   // Tió: alça el cul, pega un colp i el regal del costat ix botant
   regal(t, e, part) {
-    const d = TD_DEFENDERS[t.id], art = part === "r" ? TD_ART.tio.projR : TD_ART.tio.proj, wind = Math.min(0.2, 0.3 / t.stats.rate);
+    const d = TD_DEFENDERS[t.id], art = part === "r" ? TD_ART[t.id].projR : TD_ART[t.id].proj, wind = Math.min(0.2, 0.3 / t.stats.rate);
     tdbUqTurn(t, e); tdbUqAct(t, "kick", "pop");
     tdbLater(wind, () => {
       if (!tdb || tdb.over || tdb.towers[t.slot] !== t) return;
       const at = tdbS(...tdbThrowFrom(t, part)), aim = tdbUqAim(e), D = Math.hypot(aim()[0] - at[0], aim()[1] - at[1]);
       tdbPartOut(t, part);
       tdbUqBit(tdbUqAt(at[0], at[1] + 6, `<g class="uq-dust">${[[-12, 5], [0, 6.5], [12, 5]].map(([x, r]) => `<ellipse cx="${x}" cy="0" rx="${r * 1.3}" ry="${r * 0.7}" fill="#e8f0ff" opacity="0.55"/>`).join("")}</g>`), 420);
-      tdbUqFly({ art, from: () => at, to: aim, dur: Math.min(0.55, 0.26 + D / 1100), arc: 60 + D * 0.12, spin: 1.8, scale: 1.05, end: () => { const o = tdbUqLand(e, aim()); if (o) tdbHit({ t, d, dmg: t.stats.dmg, part }, o); else tdbUqGiftBurst(...aim(), 40, part === "r" ? 1 : 0, true); } });
+      tdbUqFly({ art, from: () => at, to: aim, dur: Math.min(0.55, 0.26 + D / 1100), arc: 60 + D * 0.12, spin: 1.8, scale: 1.05, end: () => { const o = tdbUqLand(e, aim()); if (o) tdbHit({ t, d, dmg: t.stats.dmg, part }, o); else tdbUqGiftBurst(...aim(), 40, part === "r" ? 1 : 0, true);
+        if (d.giftStar && tdb.towers[t.slot] === t) { const q = tdbUqStrongest(tdbInRange(t)); if (q) tdbUqRay(t, q, t.stats.dmg * d.giftStar); } } }); // (Tió dels Reis: el regal porta un estel)
     });
   },
 };
 
+// la distracció amb més vida d'una llista (la que tria l'estel)
+const tdbUqStrongest = L => L.filter(o => o.hp > 0 && !o.def.pile && tdbVisible(o)).sort((a, b) => b.hp - a.hp)[0] || null;
+// el raig de llum: baixa del cel i, a terra, un estel que s'obri
+function tdbUqRay(t, e, dmg, big = false) {
+  const S = TD_DEFENDERS[t.id].star, [wx, wy] = tdbPos(e), [x, y] = tdbS(wx, wy), w = big ? 17 : 12;
+  tdbUqBit(tdbUqAt(x, y, `<g class="uq-ray"><path d="M${-w * 0.5} -760H${w * 0.5}L${w * 1.5} 0H${-w * 1.5}Z" fill="#ffe27a" opacity="0.4"/><path d="M${-w * 0.2} -760H${w * 0.2}L${w * 0.6} 0H${-w * 0.6}Z" fill="#fffbe6"/></g>
+    <ellipse class="uq-ring" rx="${w * 3.6}" ry="${w * 1.7}" fill="#ffe27a" fill-opacity="0.2" stroke="#fff3b8" stroke-width="3"/><g transform="translate(0 ${(-e.size * 0.4).toFixed(0)})"><g class="uq-beams">${[0, 45, 90, 135, 180, 225, 270, 315].map((a, i) => `<path transform="rotate(${a})" d="M-4 -6L0 ${i % 2 ? -26 : -44}L4 -6Z" fill="${i % 2 ? "#ffd65a" : "#fff3b8"}"/>`).join("")}</g></g>
+    ${tdbUqFling(big ? 7 : 5, 50, i => `<path d="M0 -6Q0 0 6 0Q0 0 0 6Q0 0 -6 0Q0 0 0 -6Z" fill="${["#ffe27a", "#fff", "#c9a6ff"][i % 3]}"/>`, 1)}`), 760);
+  if (S.radius) for (const o of tdb.enemies) if (o !== e && o.hp > 0 && !o.def.pile && tdbDistTo(o, wx, wy) <= S.radius) tdbDamage(o, dmg * S.k, t);
+  tdbDamage(e, dmg, t, big);
+}
+// n raigs per tot el mapa, un darrere de l'altre, començant per les més fortes
+function tdbUqNight(t, n, dmg, wait = 0.35) {
+  for (let i = 0; i < n; i++) tdbLater(wait + i * 0.13, () => { if (!tdb || tdb.over || tdb.towers[t.slot] !== t) return;
+    const L = tdb.enemies.filter(o => o.hp > 0 && !o.def.pile && tdbVisible(o)).sort((a, b) => b.hp - a.hp); if (L.length) tdbUqRay(t, L[i % Math.min(L.length, n)], dmg, true); });
+}
 Object.assign(TD_SPECIAL_FX, {
+  // Estrella dels Reis: «Nit d'estels»
+  nitestels: (t, s, target, ab) => { const [x, y] = tdbMtTop(t); tdbUqAct(t, "nit", "cast"); tdbNumber(x, y - 60, "🌟 nit d'estels!", "#ffe27a", true); tdbUqNight(t, s.n, t.stats.dmg * s.mult * ab); },
+  // Tió dels Reis: «Nit de Reis»: caga regals, i del cel cauen raigs
+  nitreis: (t, s, target, ab) => { TD_SPECIAL_FX.cagatio(t, { ...s, say: "👑 nit de Reis!" }, target, ab); tdbUqNight(t, s.rays, t.stats.dmg * s.mult * ab, 0.7); },
   // Granoteta reina: «Decret reial». S'arrupix, alça el ceptre i pega un colp a terra: una ona d'or recorre el mapa i a cada
   // criatura li cau una coroneta, que porta posada mentre li dura la millora de dany
   decret: (t, s, target, ab) => {
@@ -164,7 +191,7 @@ Object.assign(TD_SPECIAL_FX, {
     const pool = tdbInRange(t).filter(o => !o.def.pile), [x, y] = tdbMtTop(t);
     if (target) tdbUqTurn(t, target);
     tdbUqAct(t, "caga", "kick"); t.uqStill = tdb.time + 1.9;
-    tdbNumber(x, y - 70, "🎁 caga tió!", "#ff6a5a", true);
+    tdbNumber(x, y - 70, s.say || "🎁 caga tió!", "#ff6a5a", true);
     tdb.mana += s.mana; tdbNumber(x, y - 40, `+${s.mana} maná`, "#e8c070");
     if (!pool.length) return;
     const A = TD_ART.tio, arts = [A.proj, A.projR, A.projB], D = TD_DEFENDERS.tio.giftBlast;

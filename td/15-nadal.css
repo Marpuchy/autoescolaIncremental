@@ -35,8 +35,6 @@
 .xm-mh em { font-style: normal; font-size: 0.7rem; color: #9ff0ff; }
 .xm-mh-art { width: 64px; height: 64px; display: block; }
 .xm-mh-art svg { width: 100%; height: 100%; }
-.xm-world { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 6px 0; }
-.xm-world select { max-width: 100%; min-width: 0; flex: 1; }
 .xm-go { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 8px; position: sticky; bottom: -16px; padding: 10px 0; background: #10131d; border-top: 1px solid #2a3140; }
 
 /* l'iframe del camp de proves, a pantalla sencera */
@@ -140,3 +138,19 @@ body.tdb-away #tdb-snowfall { display: none; }
 /* les Matrícules que es porten a l'esdeveniment */
 .xm-mon h4 { margin: 12px 0 0; } .xm-mon h4 + p { margin: 2px 0 6px; }
 .xm-allmh { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 14px; } .xm-allmh span { width: 46px; height: 46px; background: #141a24; border-radius: 8px; } .xm-allmh svg { width: 100%; height: 100%; }
+/* el desplegable dels mons del camp de proves (propi: el del navegador ix blanc) */
+.xm-world { margin: 8px 0 12px; }
+.xm-world-btn { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 46px; padding: 8px 14px; text-align: left; background: #161b2b; border: 2px solid #3a4468; border-radius: 10px; color: #eef2fb; }
+.xm-world-btn strong { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .xm-world-btn .muted { font-weight: 400; font-size: 0.85rem; } .xm-world-btn i { font-style: normal; color: #ffd98a; transition: transform 0.2s; }
+.xm-world.open .xm-world-btn { border-color: #ffd98a; border-radius: 10px 10px 0 0; } .xm-world.open .xm-world-btn i { transform: rotate(180deg); }
+.xm-world-list { max-height: min(320px, 44vh); overflow-y: auto; padding: 4px 10px 12px; background: #0f1422; border: 2px solid #ffd98a; border-top: 0; border-radius: 0 0 10px 10px; scrollbar-color: #4a5680 #0f1422; scrollbar-width: thin; }
+.xm-world-list h4 { margin: 12px 2px 6px; font-size: 0.85rem; color: #c9bfff; }
+.xm-world-list div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.xm-world-list button { display: flex; align-items: center; gap: 8px; min-height: 42px; padding: 6px 10px; text-align: left; font-weight: 600; font-size: 0.9rem; line-height: 1.2; color: #dfe6f5; background: #1a2136; border: 2px solid transparent; border-radius: 8px; }
+.xm-world-list button:hover { background: #26304e; } .xm-world-list button.on { border-color: #ffd98a; background: #2c2a4a; color: #fff; }
+.xm-world-list em { display: grid; place-items: center; flex: none; width: 24px; height: 24px; font-style: normal; font-size: 0.8rem; border-radius: 50%; background: #0b0f1c; color: #ffd98a; }
+/* els tres nivells de l'esdeveniment */
+.xm-lvs { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; } .xm-lvs button { flex: 1 1 150px; min-height: 44px; } .xm-lvs span { opacity: 0.75; font-weight: 600; } .xm-lvs button:disabled { opacity: 0.55; }
+.xm-cal.long { grid-template-columns: repeat(auto-fill, minmax(34px, 1fr)); gap: 4px; } .xm-cal.long li { min-height: 28px; font-size: 0.85rem; }
+.xm-prize { display: flex; align-items: center; gap: 14px; padding: 10px; border: 2px solid transparent; border-radius: 12px; background: linear-gradient(#161b2b, #161b2b) padding-box, var(--iris) border-box; } .xm-prize .suit-mini { flex: none; } .xm-prize strong, .xm-prize .muted { display: block; }
+@media (max-width: 480px) { .xm-world-list div { grid-template-columns: 1fr; } }

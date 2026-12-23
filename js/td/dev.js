@@ -91,13 +91,19 @@ const tdDev = {
   xmas() { if (!$("td-lobby").hidden) tdCloseLobby(); $("space").hidden = true; $("ship").hidden = true; document.body.classList.remove("space-open"); tdOpenXmas(); },
   // l'esdeveniment: comença l'onada n (0: des de zero, sense premis). Si està obert, es torna a obrir allà
   event(n) {
-    const id = TD_XMAS_ID[tdXmasMode(tdXmasPick || tdXmasBases()[0])], open = !!$("xmas-camp")?.classList.contains("mon");
-    n = Math.max(0, Math.min(TD_XMAS_WAVES, Math.floor(n) || 0));
-    if (n < 1) { for (const i of Object.values(TD_XMAS_ID)) delete td.worlds[i]; tdDev.suits(false); }
+    const L = TD_XMAS_LV[tdXmasLv], id = L.ids[tdXmasMode(tdXmasPick || tdXmasBases()[0])], open = !!$("xmas-camp")?.classList.contains("mon");
+    n = Math.max(0, Math.min(L.waves, Math.floor(n) || 0));
+    if (n < 1) { for (const q of TD_XMAS_LV) for (const i of Object.values(q.ids)) delete td.worlds[i]; for (const k of ["estrellareis", "tioreis"]) delete td.owned[k]; tdDev.suits(false); }
     else td.worlds[id] = { best: Math.max(n - 1, td.worlds[id]?.best || 0), clears: td.worlds[id]?.clears || 0, run: { snap: { wave: n, mana: 5000, towers: td.worlds[id]?.run?.snap?.towers || [] }, speed: 1 } };
     tdSave();
     if (open) tdXmasMonGo(false); else if (!$("xmas").hidden) tdXmasMonOpen();
     toast(n < 1 ? "🎁 Esdeveniment des de zero" : `🎁 Esdeveniment a l'onada ${n}, amb 5.000 de maná`, "good");
+  },
+  // obri el nivell lv de l'esdeveniment (1: el camí dels Reis, 2: el taller): dona per passats els d'abans
+  eventLv(lv) {
+    for (const q of TD_XMAS_LV.slice(0, lv)) for (const i of Object.values(q.ids)) td.worlds[i] = { best: q.waves, clears: 1 };
+    if (lv > 1) tdXmasPrize(1, tdXmasPick || tdXmasBases()[0]);
+    tdXmasLv = lv; tdSave(); if ($("xmas").hidden) tdDev.xmas(); tdXmasMonOpen();
   },
   eventWin() { const f = $("xmas-camp")?.querySelector("iframe"); if (f) f.contentWindow.postMessage({ tdSbDev: "win" }, "*"); else toast("Obri primer l'esdeveniment", "bad"); },
   // els còmics dels Cors: obrir-ne un (sense guardar res de més) o fer com si no se n'haguera llegit cap
@@ -146,8 +152,8 @@ function initTdDev() {
   sec.innerHTML = `<div class="dev-row"><strong>✨ Novetats</strong> <button class="small" data-tddev="news">🔓 Tot de colp</button><button class="small" data-tddev="planets">🪐 Abisme i Metròpoli</button><button class="small" data-tddev="evolved">🎓 Matrícules evolucionades</button><button class="small" data-tddev="uniques">🎁 Úniques</button></div>
     <div class="dev-row"><button class="small" data-tddev="notes">📔 Totes les notes</button><button class="small secondary" data-tddev="nonotes">Buidar quadern</button><button class="small" data-tddev="suits">🧥 Tots els vestits</button><button class="small secondary" data-tddev="nosuits">Llevar vestits</button></div>
     <div class="dev-row"><strong>💬 Còmics</strong> <button class="small" data-tddev="comicT">Cor de la Terra</button><button class="small" data-tddev="comicA">Cor de l'Abisme</button><button class="small" data-tddev="comicM">Cor de la Metròpoli</button><button class="small secondary" data-tddev="nocomics">Sense llegir</button></div>
-    <div class="dev-row"><strong>🎄 Nadal</strong> <button class="small" data-tddev="xmas">Sala de Nadal</button>Onada <input type="number" id="td-dev-ev" min="1" max="24" value="12" aria-label="Onada de l'esdeveniment"><button class="small" data-tddev="ev">Anar</button>
-      <button class="small" data-tddev="evwin">Guanyar onada</button><button class="small secondary" data-tddev="ev0">Des de zero</button></div>
+    <div class="dev-row"><strong>🎄 Nadal</strong> <button class="small" data-tddev="xmas">Sala de Nadal</button>Onada <input type="number" id="td-dev-ev" min="1" max="50" value="12" aria-label="Onada de l'esdeveniment"><button class="small" data-tddev="ev">Anar</button>
+      <button class="small" data-tddev="evwin">Guanyar onada</button><button class="small" data-tddev="ev1">🌟 Camí dels Reis</button><button class="small" data-tddev="ev2">🧪 El taller</button><button class="small secondary" data-tddev="ev0">Des de zero</button></div>
     <div class="dev-row"><strong>📚 Estudi</strong>
       <button class="small" data-tddev="perg">+10 📜</button><button class="small" data-tddev="perg100">+100 📜</button>
       <button class="small" data-tddev="saber">+1.000 ✨</button></div>
@@ -164,7 +170,7 @@ function initTdDev() {
     all: () => tdDev.allCreatures(1), unlock: tdDev.unlockAll, stars: tdDev.maxStars, arts: tdDev.allArtifacts, act2: tdDev.act2,
     mana: () => tdDev.mana(500), god: () => tdDev.god(!(tdb && tdb.god)), win: tdDev.winWave,
     comicT: () => tdDev.comic("terra"), comicA: () => tdDev.comic("abisme"), comicM: () => tdDev.comic("metropoli"), nocomics: tdDev.nocomics, news: tdDev.news, planets: tdDev.planets, evolved: tdDev.evolved, uniques: tdDev.uniques, notes: () => tdDev.notes(), nonotes: () => tdDev.notes(false),
-    suits: () => tdDev.suits(), nosuits: () => tdDev.suits(false), xmas: tdDev.xmas, ev: () => tdDev.event(Number($("td-dev-ev").value)), evwin: tdDev.eventWin, ev0: () => tdDev.event(0),
+    suits: () => tdDev.suits(), nosuits: () => tdDev.suits(false), xmas: tdDev.xmas, ev: () => tdDev.event(Number($("td-dev-ev").value)), evwin: tdDev.eventWin, ev1: () => tdDev.eventLv(1), ev2: () => tdDev.eventLv(2), ev0: () => tdDev.event(0),
     wave: () => tdDev.gotoWave(Number($("td-dev-wave").value)), wipe: tdDev.wipe,
     export: () => { const t = tdDev.export(); $("dev-save").value = t; navigator.clipboard?.writeText(t).then(() => toast("📋 Partida d'estudi copiada"), () => {}); },
   };
