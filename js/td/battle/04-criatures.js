@@ -122,6 +122,7 @@ function tdbSpawn(type, dist = 0, small = false, P = null, kind = "") {
   // gegant (cada 10 onades): la mateixa distracció, més gran, amb molta més vida i el seu truc; a la 100, els caps encara més grans
   if (kind === "giant") { const G = TD_IDLE.giant; def = { ...def, size: def.size * G.size, hp: def.hp * G.hp, lives: G.lives, saber: def.saber * G.saber, giant: true, name: `${def.name} gegant` }; }
   if (kind === "big") { const G = TD_IDLE.bigBoss; def = { ...def, size: def.size * G.size, hp: def.hp * G.hp }; }
+  if (kind === "copia") { const C = def.copies; def = { ...def, boss: false, copies: null, size: def.size * C.size, hp: C.hp, lives: 1, mana: 2, saber: 1, name: "Còpia" }; } // (el que deixa la Còpia de seguretat)
   // camí: el que se li diu (les que naixen d'una altra van pel mateix) o, si n'hi ha diversos, un per torns
   P ||= tdb.paths[(tdb.pathTurn = ((tdb.pathTurn ?? -1) + 1) % tdb.paths.length)];
   const ramp = (tdb.world.base || tdb.world).hpRamp && tdb.idle ? 1 + ((tdb.world.base || tdb.world).hpRamp - 1) * Math.min(1, (tdb.wave - 1) / TD_ACT2_RAMP) : 1; // (l'acte 2, cada vegada més dur)
@@ -226,6 +227,7 @@ function tdbDamage(e, amount, src = null, big = false, tick = 0) { // tick: sego
   if (tdb.testiOn && !tick && src && typeof src === "object") tdbTestiNote(src, Math.min(amount, e.hp)); // (el Testimoni de gel apunta els millors colps)
   e.hp -= amount;
   if (e.onIce && !tick && amount > 0) { if (tdb.bergOn && src && typeof src === "object") tdbBergIce(src, amount); if (e.hp > 0) tdbIcePush(e); }
+  if (e.bas && !tick && amount > 0 && src && typeof src === "object") tdbPrimHit(e, src); // (el Gel prim)
   if (!tick && amount > 0) tdbHitFlash(e);
   const [x, y] = tdbS(...tdbPos(e)), cls = k > 1 ? "weak" : k < 1 ? "strong" : "";
   if (tick) { // dany continu (verí, foc): el número es mostra junt cada mig segon, no a cada fotograma

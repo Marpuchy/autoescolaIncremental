@@ -128,6 +128,11 @@ Esperit amb l'allau (M4), Generador amb el cel (M5).
   Al mòbil el mapa va girat: el que està dret al fons es dibuixa amb `dr()` i es comprova amb `fr()` (també els arbres del 701).
   Bot (`--mon=2 --temps=7000`), gli: Nv. 5, onada 37; Nv. 10, 49; Nv. 15, 65; final, 96. glf: 39, 39, 39 i 100 (l'equip que tria el bot és
   mal equip per a la sala; amb Avet, Líquen, Ren, Cabana, Mesquers i Bedolls, 29, 39 i 79). La Metròpoli, món 2: 37-49.
+- (23/12) **Món 3, el Gel prim** (603 i 703; en Marc: tres basses, aigua gelada, els sis enemics, cinc criatures, fanal i llanterna). `TD_PRIM`:
+  cada bassa aguanta 7 de pes (i 0,09 més per onada); normals 1, gegants 4, caps 5, `pes` de l'enemic. Els clavills (`clav`) s'hi sumen i es curen a
+  poc a poc. En trencar-se, 10 s d'aigua: mitja velocitat i un 3 % de vida per segon (caps i gegants, 0,5 %); després, 4 s de respir. `sura`: no cau.
+  Criatures (camp `prim`): `cop` clavilla (Mamut 0,5, Ós 0,8, Bous 1), `refa` (Iceberg: 6 s) i `gela` (Ieti: congelades 1,2 s). Peces: `gelpes`.
+  Bot (`--mon=3 --temps=7000`), gli: Nv. 5, 10 i 15, onada 49; final, 99. glf: 29, 39, 39 i 99.
 - Falta: el dibuix boreal de cada Matrícula de la Metròpoli (ara, el de sempre amb gel i aurora damunt: `tdGlacForm`).
 
 ## Ordre
@@ -135,4 +140,4 @@ Esperit amb l'allau (M4), Generador amb el cel (M5).
    **Fet (23/12):** els quatre còmics (un sol menut en una gàbia, que furten disfressats de ninots de neu), el Cor (`tdGlacHeartSvg`, `tdGlacHeart`: el món 6
    dels dos, 606 i 706) i els records de la nau. Ixen sols quan toca. Els germans Gel i Pol queden només a les notes.
    **La Matrícula triada per a un planeta no es pot canviar** (Marc, 23/12); només a la versió de proves, des del grimori.
-4. Món 2 (**fet**); món 3, el Gel prim (en marxa: 1B tres basses, 2B aigua gelada, enemics, 4B cinc criatures, 5B fanal i llanterna; fets el mapa i els dibuixos, per aprovar); mons 4-6. 5. Matrícules, formes boreals, Cor i còmic. Balanç al final de cada part.
+4. Mons 2 i 3 (**fets**); mons 4-6. 5. Matrícules, formes boreals, Cor i còmic. Balanç al final de cada part.

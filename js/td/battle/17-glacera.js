@@ -25,6 +25,8 @@ function tdbOnIce(e) {
 }
 function tdbGlacTick(dt) {
   if (tdbGlacW().torb) tdbTorbTick(dt);
+  if (tdbGlacW().prim) tdbPrimTick(dt);
+  if (tdb.obrits?.length) tdbObritsTick();
   if (tdb.bruts?.length) tdbBrutsTick();
   if (tdb.iceTmp?.length) for (const T of [...tdb.iceTmp]) if (tdb.time > T.until || !T.el.isConnected) { T.el.classList.add("gone"); setTimeout(() => T.el.remove(), 400); tdb.iceTmp = tdb.iceTmp.filter(o => o !== T); }
   if (tdb.desfets?.length) tdbDesfetsTick();
@@ -69,6 +71,7 @@ const tdbTellE = (e, txt, c) => { const [sx, sy] = tdbS(...tdbPos(e)); tdbNumber
 const tdbNearT = (e, R) => { const [x, y] = tdbPos(e); return Object.values(tdb.towers).filter(tdbFree).map(t => [t, Math.hypot(tdb.world.slots[t.slot][0] - x, tdb.world.slots[t.slot][1] - y)]).filter(([, d]) => d < R).sort((a, b) => a[1] - b[1]).map(o => o[0]); };
 function tdbGlacEnemy(e, d, dt) {
   tdbTorbEnemy(e, d, dt); // (els del món 2)
+  tdbPrimEnemy(e, d, dt); // (els del món 3)
   if (d.reboot && (e.rbT = (e.rbT || 0) + dt) >= d.reboot.every) { // la Pantalla blava: les criatures de prop es reinicien
     e.rbT = 0; const [sx, sy] = tdbS(...tdbPos(e)); tdbFx("ring", sx, sy - e.size * 0.4, "#4a9aff", d.reboot.radius); tdbTellE(e, ":( reinici", "#9fc8ff");
     for (const t of tdbNearT(e, d.reboot.radius)) { t.sleepT = Math.max(t.sleepT, d.reboot.dur); t.shots -= t.shots % (TD_DEFENDERS[t.id].special?.every || 1); t.el?.classList.add("rebooting"); setTimeout(() => t.el?.classList.remove("rebooting"), d.reboot.dur * 1000); }
@@ -83,6 +86,7 @@ function tdbGlacEnemy(e, d, dt) {
   }
 }
 function tdbGlacKill(e) { // quan en cau una
+  if (e.def.clavilla && e.bas && !(e.forgetT > 0)) e.bas.clav += e.def.clavilla;
   if (e.def.bruta && !(e.forgetT > 0)) tdbBruta(tdbP(e), e.dist, e.def.bruta);
   if (e.def.thaw && !(e.forgetT > 0)) tdbIceTmp(tdbP(e), e.dist, e.def.thaw.len, e.def.thaw.dur);
   if (!tdb.enemies.some(o => o.def.absorb)) return;
@@ -641,4 +645,51 @@ function tdbTorbEnemy(e, d, dt) {
     const [x, y] = tdbPos(e), L = tdb.enemies.filter(o => o !== e && o.hp > 0 && !(o.stunT > 0) && tdbDistTo(o, x, y) <= d.bufa.radius); if (L.length) { e.buT = 0; tdbRestart(e.el, "bufant"); const [sx, sy] = tdbS(x, y);
       tdbGz("buf", sx, sy - e.size * 0.4, [0, 1, 2].map(i => `<circle class="bu" r="${60 + i * 70}" fill="none" stroke="${["#ffe0b8", "#ffb06a", "#ff8a4a"][i]}" stroke-width="${9 - i * 2}" stroke-dasharray="46 30" style="animation-delay:${i * 0.09}s"/>`).join(""), 800);
       for (const o of L) { o.dist = Math.min(tdbP(o).total - 60, o.dist + d.bufa.push * (o.def.boss || o.def.giant ? 0.3 : 1)); tdbRestart(o.el, "warped"); } } }
+}
+
+// ---- món 3, el Gel prim: cada bassa aguanta un pes. Es va clavillant i, si se'n passa, es trenca: les que hi són nedaran a mitja velocitat i
+// perdran vida mentre no es torne a fer. Tot passiu. El dibuix (la bassa sana i la trencada), a 18-glacera-fons.js
+// pes: el que aguanta (i un poc més cada onada) · refa: el que tarda a refer-se · respir: el que tarda a poder-se trencar una altra vegada
+const TD_PRIM = { pes: 7, onada: 0.09, refa: 10, respir: 4, nada: 0.5, dps: 0.03, boss: 0.005, cicatriu: 0.45 };
+const tdbPes = e => e.def.pes !== undefined ? e.def.pes * (e.def.giant ? 2.5 : 1) : (e.def.boss ? 5 : e.def.giant ? 4 : 1) + (e.pesK || 0);
+function tdbPrimInit() { // els trams de cada camí que passen per cada bassa
+  const N = (x, y, [a, b, p, q]) => ((x - a) / p) ** 2 + ((y - b) / q) ** 2 <= 1.02;
+  return tdb.basses = tdbGlacW().basses.map((B, i) => ({ i, B, clav: 0, off: 0, ok: 0, iv: new Map(tdb.paths.map(P => { let a = null, b = null; for (let d = 0; d <= P.total; d += 8) if (N(...P.at(d), B)) { a ??= d; b = d; } return [P, a == null ? null : [a, b]]; })) }));
+}
+function tdbPrimTick(dt) {
+  const L = tdb.basses && tdb.basses[0].iv.has(tdb.paths[0]) ? tdb.basses : tdbPrimInit(), T = Object.values(tdb.towers).map(t => TD_DEFENDERS[t.id].prim).filter(Boolean);
+  const max = (TD_PRIM.pes + TD_PRIM.onada * (tdb.wave || 0)) * (1 - Math.min(0.6, tdArtBonus("gelpes")));
+  for (const S of L) S.pes = 0;
+  for (const e of tdb.enemies) { const S = e.hp > 0 && !e.def.fake && !e.hooked && !e.suck ? L.find(S => { const v = S.iv.get(tdbP(e)); return v && e.dist >= v[0] && e.dist <= v[1]; }) : null;
+    if (S && S !== e.bas && e.def.proa && S.off <= tdb.time) { e.bas = S; tdbPrimTrenca(S, T); e.shield = e.def.proa.hits; e.el?.querySelector(".tdb-shieldb")?.remove(); e.el?.insertAdjacentHTML("beforeend", tdbIceShell(e.size)); tdbTellE(e, "crec!", "#dff8ff"); }
+    e.bas = S; if (S) S.pes += tdbPes(e);
+    const nada = !!S && S.off > tdb.time && !e.def.sura; if (nada !== !!e.nada) { e.nada = nada; e.el?.classList.toggle("nada", nada); if (nada) { const [x, y] = tdbS(...tdbPos(e)); tdbBurst("neu", x, y, 36, "#7fd0ea"); } }
+    if (nada) tdbDamage(e, e.maxHp * (e.def.boss || e.def.giant ? TD_PRIM.boss : TD_PRIM.dps) * dt, null, false, dt); }
+  for (const S of L) {
+    if (S.off && S.off <= tdb.time) { S.off = 0; S.ok = tdb.time + TD_PRIM.respir; S.clav = 0; }
+    if (!S.off) { S.clav = Math.max(0, S.clav - TD_PRIM.cicatriu * dt); if (tdb.time > S.ok && S.pes + S.clav >= max) tdbPrimTrenca(S, T); }
+    tdbPrimDraw(S, S.off ? "off" : `c${Math.min(4, Math.floor((S.pes + S.clav) / max * 5))}`);
+  }
+}
+function tdbPrimTrenca(S, T) {
+  S.off = tdb.time + TD_PRIM.refa * Math.min(1, ...T.map(p => p.refa || 1)); const [x, y] = tdbS(S.B[0], S.B[1]); tdbNumber(x, y - 60, "CRAC!", "#e8fbff", true); tdbBurst("gelcrac", x, y, 130, "#dff8ff"); tdbShakeMap?.(6, 350);
+  const g = Math.max(0, ...T.map(p => p.gela || 0)); if (g) for (const e of tdb.enemies) if (e.bas === S && e.hp > 0 && !e.def.sura) tdbCongela(e, g);
+}
+function tdbPrimDraw(S, k) { // (el fons es torna a fer en canviar la mida: es busca el dibuix una altra vegada)
+  if (!tdbSeen()) return; if (!S.el?.isConnected) { S.el = document.querySelector(`#tdb-bg .tdb-bas[data-b="${S.i}"]`); S.k = null; }
+  if (S.el && S.k !== k) { S.k = k; S.el.setAttribute("class", `tdb-bas ${k}`); }
+}
+function tdbPrimHit(e, t) { const c = TD_DEFENDERS[t.id]?.prim?.cop; if (c && !e.bas.off) e.bas.clav += c; }
+function tdbPrimEnemy(e, d, dt) {
+  if (d.copies && (e.coT = (e.coT || 0) + dt) >= d.copies.every && tdb.enemies.filter(o => o.kind === "copia" && o.hp > 0).length < d.copies.max) { e.coT = 0; const k = tdbSpawn(e.type, Math.max(0, e.dist - 70), false, tdbP(e), "copia"); k.el?.classList.add("copia"); tdbTellE(e, "Ctrl+C", "#7fe8ff"); }
+  if (d.engolix && (e.enT = (e.enT || 0) + dt) >= d.engolix.every) { const G = d.engolix, [x, y] = tdbPos(e), o = tdb.enemies.find(o => o !== e && o.hp > 0 && !o.def.boss && !o.def.giant && !o.convertT && !o.hooked && !o.suck && tdbDistTo(o, x, y) <= G.radius);
+    if (o) { e.enT = 0; const [a, b] = tdbS(...tdbPos(o)), [sx, sy] = tdbS(x, y); tdbGz("glop", sx, sy - e.size * 0.3, `<circle class="gp" r="17" fill="#ffd27a" style="--gx:${(a - sx).toFixed(0)}px;--gy:${(b - sy).toFixed(0)}px"/>`, 450); o.hp = 0; o.el?.remove(); tdbRestart(e.el, "bufant");
+      const k0 = e.growK || 1, k = Math.min(G.max, k0 + G.hp), add = e.maxHp / k0 * (k - k0); e.growK = k; e.maxHp += add; e.hp += add; e.pesK = Math.min(8, (e.pesK || 0) + G.pes); if (add) tdbGrowArt(e, 1 + (k - 1) * 0.6); tdbTellE(e, "nyam!", "#ffd27a"); } }
+  if (d.obri && !(e.stunT > 0) && (e.obT = (e.obT || 0) + dt) >= d.obri.every) { const P = tdbP(e), a = e.dist, b = Math.min(P.total - 60, a + d.obri.jump); if (b > a) { e.obT = 0;
+    const g = el("g", { class: "tdb-obrit" }, $("tdb-lines")); g.innerHTML = [a, b].map(s => { const [x, y] = tdbS(...P.at(s)); return `<g transform="translate(${x.toFixed(0)} ${y.toFixed(0)})"><path d="M-46 4 L-30 -14 L-12 -8 L2 -20 L20 -9 L46 -12 L34 6 L44 16 L16 13 L2 22 L-16 12 L-36 18 Z" fill="#04182a" stroke="#dff8ff" stroke-width="4" stroke-linejoin="round"/><path d="M-26 0 L-8 2 L4 -4 L26 0" stroke="#5fe0ff" stroke-width="3" fill="none" stroke-linecap="round"/></g>`; }).join("");
+    (tdb.obrits ||= []).push({ P, a, b, until: tdb.time + d.obri.dur, el: g, src: e }); e.dist = b; tdbRestart(e.el, "torna404"); tdbTellE(e, "crrrac", "#5fe0ff"); if (e.bas) e.bas.clav += d.obri.clavilla; } }
+}
+function tdbObritsTick() { // els clavills de l'Esquerda: la que hi passa ix per l'altre (una vegada cada una)
+  for (const O of [...tdb.obrits]) { if (tdb.time > O.until || !O.el.isConnected) { O.el.classList.add("gone"); setTimeout(() => O.el.remove(), 400); tdb.obrits = tdb.obrits.filter(o => o !== O); continue; }
+    for (const e of tdb.enemies) if (e.hp > 0 && e !== O.src && !e.def.boss && !e.def.giant && tdbP(e) === O.P && Math.abs(e.dist - O.a) < 10 && e.botat !== O) { e.botat = O; e.dist = O.b; tdbRestart(e.el, "torna404"); } }
 }
