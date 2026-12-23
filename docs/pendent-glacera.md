@@ -67,9 +67,14 @@ que s'ajunten (`paths`, `ext.pres`). El gel es dibuixa amb línies de punts del 
   Només dona peça el cap de l'onada 50. Queden les 16 llegendàries i mítiques.
 - (23/12) **Part 3b:** les huit llegendàries (Iceberg integral, Commit congelat, Trineu maglev, Testimoni de gel · Bosc de bedolls,
   Cabana refugi, Manada de llops, Rogle de bous mesquers), amb atac, especial, animació i demostració al grimori.
-  Mal en grup amb `danys.py`: entre 36 i 60. Queden les huit mítiques.
+  Mal en grup amb `danys.py`: entre 36 i 60.
+- (23/12) **Part 3c:** les huit mítiques (Mamut matricial, Ieti recursiu, Generador d'aurora, Oracle boreal · Pícea de 9.550 anys, Globus
+  sonda, Ós polar, Banc de llavors del món). Mal en grup: entre 72 i 105 (el Globus, el més baix, arriba a tot el mapa; la Pícea puja un 4 %
+  per onada). El Banc desperta la criatura parada o alentida més pròxima (420) i la millora. Amb l'equip final (Nv. 25 ★5) el bot
+  acaba el món 1 a les dues sales; per a comparar, cal `--temps=6600` o més (amb menys, es para pel temps, no perquè perda).
+  **Les 32 criatures del planeta, fetes.** Següent: el món 2, el Torb.
 - Falta: les formes de la Matrícula que t'endus (ara, genèriques).
 
 ## Ordre
-1. Planeta al mapa, arribada i les dues sales (**fet**). 2. Món 1 a les dues sales, amb les huit criatures bàsiques (**fet**). 3. La resta de criatures, per camps.
+1. Planeta al mapa, arribada i les dues sales (**fet**). 2. Món 1 a les dues sales, amb les huit criatures bàsiques (**fet**). 3. La resta de criatures (**fet**).
 4. Mons 2-6. 5. Matrícules, formes boreals, Cor i còmic. Balanç al final de cada part.

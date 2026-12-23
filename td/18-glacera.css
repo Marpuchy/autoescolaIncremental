@@ -178,3 +178,84 @@
 .es-b { animation: gz-estamp 0.8s ease-in forwards; }
 @keyframes gz-estamp { 0% { transform: translate(0, 0); opacity: 0; } 15% { opacity: 1; } 80% { opacity: 1; } 100% { transform: translate(var(--dx), var(--dy)); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .tdc-iceberg *, .tdc-commitgel *, .tdc-maglev *, .tdb-sled *, .tdc-testimoni *, .tdc-bedolls *, .brot, .tdc-cabana *, .tdc-llops *, .tdc-mesquers * { animation: none !important; } }
+
+/* ---- les mítiques */
+.gzm { pointer-events: none; }
+.gzm .brot { animation-duration: 0.45s; }
+.tdc-mamut .cap { transform-box: view-box; transform-origin: 52px 52px; animation: gz-wad 4s ease-in-out infinite; }
+.tdc-mamut .trompa { transform-box: view-box; transform-origin: 24px 56px; animation: gz-wad 3s ease-in-out infinite reverse; }
+.tdc-mamut.fire .trompa { animation: mt-trompa 0.5s ease-out; }
+@keyframes mt-trompa { 35% { transform: rotate(48deg); } 60% { transform: rotate(40deg); } }
+.tdc-mamut.alca .cos, .tdc-mamut.alca .cap { transform-box: view-box; transform-origin: 98px 104px; animation: mt-alca 0.75s cubic-bezier(0.3, 0, 0.4, 1); }
+@keyframes mt-alca { 40% { transform: rotate(13deg); } 60% { transform: rotate(13deg); } 78% { transform: rotate(-2deg); } }
+.tdc-mamut .cel-la rect { opacity: 0.18; transition: opacity 0.25s; }
+.tdc-mamut .cel-la.on rect { opacity: 0.95; }
+.mt-banda { animation: gz-fora 0.52s ease-in forwards; }
+@keyframes gz-fora { 0%, 55% { opacity: 1; } 100% { opacity: 0; } }
+.mt-c { transform-box: fill-box; transform-origin: center; opacity: 0; animation: mt-c 0.34s ease-out both; }
+@keyframes mt-c { 0% { transform: scale(0.3, 1.5); opacity: 0; } 40% { transform: scale(1.06, 0.94); opacity: 0.85; } 100% { transform: scale(1); opacity: 0.25; } }
+.mt-graella { animation: gz-fora 1.1s ease-in forwards; }
+.mt-peu { transform-box: fill-box; transform-origin: center; animation: mt-peu 0.4s cubic-bezier(0.5, 0, 0.7, 1) both; }
+@keyframes mt-peu { 0% { transform: translateY(-190px) scale(1.4); opacity: 0; } 45% { transform: none; opacity: 1; } 60% { transform: scale(1.12, 0.88); } 100% { transform: none; opacity: 1; } }
+.tdc-ieti .iet { transform-box: view-box; transform-origin: 60px 104px; animation: gz-resp 2.2s ease-in-out infinite; }
+.tdc-ieti.fire .iet { animation: gz-cab 0.4s ease-out; }
+.tdc-ieti.crida .iet { animation: gz-udol 0.8s ease-out; }
+.voltes .tdb-proj-in > * { animation: gz-volta 0.55s linear infinite; }
+@keyframes gz-volta { to { rotate: 360deg; } }
+.tdc-aurora .cort { transform-box: fill-box; transform-origin: 50% 100%; animation: au-ona 3.4s ease-in-out infinite; }
+.tdc-aurora .t1 { animation-delay: -1.1s; } .tdc-aurora .t2 { animation-delay: -2.2s; }
+@keyframes au-ona { 0%, 100% { transform: skewX(-7deg) scaleY(0.92); opacity: 0.75; } 50% { transform: skewX(8deg) scaleY(1.05); opacity: 1; } }
+.tdc-aurora.fire .cels, .tdc-aurora.tempesta .cels { transform-box: view-box; transform-origin: 60px 44px; animation: au-puja 0.5s ease-out; }
+.tdc-aurora.tempesta .cels { animation-duration: 1s; }
+@keyframes au-puja { 35% { transform: scale(1.18, 1.35); } }
+.tdc-aurora .esf { animation: gz-iman 4s ease-in-out infinite; }
+.au { animation: gz-fora 0.76s ease-in forwards; } .au.gran { animation-duration: 1.3s; }
+.au-c { transform-box: fill-box; transform-origin: 50% 0; animation: au-cau 0.6s ease-out both; }
+@keyframes au-cau { 0% { transform: scaleY(0) skewX(12deg); } 45% { transform: scaleY(1.04) skewX(-6deg); } 100% { transform: scaleY(1) skewX(5deg); } }
+.tdc-oracle .prisma { animation: gz-iman 3.6s ease-in-out infinite; }
+.tdc-oracle.veu .prisma { transform-box: view-box; transform-origin: 60px 48px; animation: or-veu 0.8s ease-out; }
+@keyframes or-veu { 30% { transform: translateY(-9px) scale(1.14); } }
+.tdc-oracle .vel { transform-box: fill-box; transform-origin: center; animation: au-ona 4s ease-in-out infinite; } .tdc-oracle .v2 { animation-delay: -2s; }
+.tdc-oracle .runes { animation: gz-iman 2.8s ease-in-out infinite reverse; }
+.or-ok path { animation: or-ok 0.36s ease-out forwards; }
+@keyframes or-ok { from { transform: scale(0.2) rotate(-30deg); opacity: 1; } to { transform: scale(1.25) rotate(20deg); opacity: 0; } }
+.or-m { transform-box: fill-box; transform-origin: center; animation: or-m 0.65s ease-in both; }
+@keyframes or-m { from { transform: scale(1.7); opacity: 0; } }
+.or-r { transform-box: fill-box; transform-origin: 50% 100%; opacity: 0; animation: or-r 0.42s ease-out 0.64s; }
+@keyframes or-r { 0% { transform: scale(0.2, 1); opacity: 1; } 30% { transform: scale(1.3, 1); opacity: 1; } 100% { transform: scale(0.1, 1); opacity: 0; } }
+.tdc-picea .arbre { transform-box: view-box; transform-origin: 60px 80px; animation: gz-wad 4.6s ease-in-out infinite; }
+.tdc-picea.fire .arbre { animation: gz-shake 0.4s ease-out; }
+.tdc-picea.rebrota .arbre { animation: pi-reb 0.9s cubic-bezier(0.3, 1.3, 0.4, 1); }
+@keyframes pi-reb { 0% { transform: rotate(0); opacity: 1; } 28% { transform: rotate(78deg); opacity: 0; } 30% { transform: scale(0); opacity: 0; } 34% { opacity: 1; } 100% { transform: scale(1); } }
+.tdc-picea .anell { opacity: 0.2; transition: opacity 0.6s; } .tdc-picea .anell.on, .tdbook .tdc-picea .anell, .td-dialog .tdc-picea .anell { opacity: 1; }
+.pi-brot { animation: gz-fora 0.9s ease-in forwards; }
+.tdc-globus .puja { transform: translateY(calc(var(--alt, 0) * -26px)); transition: transform 0.6s ease-out; }
+.tdc-globus .bal { transform-box: view-box; transform-origin: 60px 62px; animation: gl-bal 3.6s ease-in-out infinite; }
+@keyframes gl-bal { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+.tdc-globus.peta .bal { animation: gl-peta 1.2s ease-out; }
+@keyframes gl-peta { 0% { transform: scale(1); opacity: 1; } 12% { transform: scale(1.35); opacity: 1; } 20% { transform: scale(1.6); opacity: 0; } 45% { transform: scale(0.1); opacity: 0; } 55% { opacity: 1; } 100% { transform: scale(1); opacity: 1; } }
+.tdc-globus .led { animation: gz-cool 1s steps(2) infinite; }
+.gl-s { animation: gl-s 0.62s cubic-bezier(0.4, 0, 0.8, 0.8) both, gz-fora 0.4s 0.6s ease-in forwards; }
+@keyframes gl-s { from { transform: translateY(-560px) rotate(-14deg); } to { transform: none; } }
+.tdc-osblanc .os { transform-box: view-box; transform-origin: 70px 102px; animation: gz-resp 2.8s ease-in-out infinite; }
+.tdc-osblanc .cap { transform-box: view-box; transform-origin: 46px 44px; animation: gz-wad 4s ease-in-out infinite; }
+.tdc-osblanc .urpa { transform-box: view-box; transform-origin: 42px 62px; animation: gz-wad 2.6s ease-in-out infinite; }
+.tdc-osblanc.fire .urpa { animation: os-urpa 0.45s cubic-bezier(0.4, 0, 0.3, 1); }
+@keyframes os-urpa { 35% { transform: rotate(58deg); } 62% { transform: rotate(-22deg); } }
+.tdc-osblanc.alca .os, .tdc-osblanc.alca .cap, .tdc-osblanc.alca .urpa { transform-origin: 98px 102px; animation: os-alca 0.8s cubic-bezier(0.4, 0, 0.4, 1); }
+@keyframes os-alca { 35%, 48% { transform: rotate(32deg); } 64% { transform: rotate(-4deg); } }
+.tdc-mamut .ulls, .tdc-ieti .ulls, .tdc-osblanc .ulls { transform-box: fill-box; transform-origin: center; animation: gz-ulls 4.6s linear infinite; }
+.ur { stroke-dasharray: 1; animation: gz-arrel 0.4s ease-out forwards; }
+.tdb-forat { transition: opacity 0.4s; pointer-events: none; } .tdb-forat.gone { opacity: 0; }
+.os-clav { animation: gz-fora 0.9s ease-in forwards; }
+.os-clav .cl { fill: none; stroke-linejoin: round; stroke-linecap: round; stroke-dasharray: 1; animation: os-cl 0.3s ease-out both; }
+@keyframes os-cl { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.tdc-llavors .porta { transform-box: fill-box; } .tdc-llavors .porta.e { transform-origin: 0 50%; } .tdc-llavors .porta.d { transform-origin: 100% 50%; }
+.tdc-llavors.obri .porta { animation: ll-porta 1.3s ease-in-out; }
+@keyframes ll-porta { 25%, 70% { transform: scaleX(0.12); } }
+.tdc-llavors.obri .mos { animation: gz-cool 0.4s ease-in-out 3; }
+.tdc-llavors .mi { animation: gz-cool 3s ease-in-out infinite; } .tdc-llavors .m1 { animation-delay: -1s; } .tdc-llavors .m2 { animation-delay: -2s; }
+.tdc-llavors .grans { animation: gz-iman 3.2s ease-in-out infinite; }
+.ll-brot { animation: gz-fora 0.62s ease-in forwards; }
+.tdb-germ { pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .tdc-mamut *, .tdc-ieti *, .tdc-aurora *, .tdc-oracle *, .tdc-picea *, .tdc-globus *, .tdc-osblanc *, .tdc-llavors *, .gzm *, .voltes * { animation: none !important; } .or-r { opacity: 0.8; } }
