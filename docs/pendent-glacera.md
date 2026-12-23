@@ -75,7 +75,9 @@ que s'ajunten (`paths`, `ext.pres`). El gel es dibuixa amb línies de punts del 
   Dificultat reajustada: `TD_ACT2_HP.glac` d'1,3 a 3. Bot (`--temps=7000`), gli i glf: Nv. 1, onada 19 i 19; Nv. 5, 47 i 56; Nv. 10, 79 i 59;
   final, 100 i 100. La Metròpoli (mti i mtf), igual de llarg: Nv. 5, 45 i 69; Nv. 10, 95 i 100.
   **Les 32 criatures del planeta, fetes.** Següent: el món 2, el Torb.
-- Falta: les formes de la Matrícula que t'endus (ara, genèriques).
+- (23/12) La tria de la Matrícula, a tots els planetes, amb la vista prèvia de la penúltima fase (dibuix i combat). En proves es poden triar
+  totes, i cada planeta té «🧪 Proves: entrar-hi ja».
+- Falta: el dibuix boreal de cada Matrícula de la Metròpoli (ara, el de sempre amb gel i aurora damunt: `tdGlacForm`).
 
 ## Ordre
 1. Planeta al mapa, arribada i les dues sales (**fet**). 2. Món 1 a les dues sales, amb les huit criatures bàsiques (**fet**). 3. La resta de criatures (**fet**).

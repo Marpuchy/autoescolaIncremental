@@ -337,7 +337,7 @@ function tdMhApply() {
     TD_DEFENDERS[id] = p == null ? o : tdMhPhaseDef(id, p);
     if (typeof TD_ART !== "undefined") {
       const forms = typeof TD_MH_FORMS !== "undefined" && TD_MH_FORMS[id], mt = typeof TD_MH_METRO !== "undefined" && TD_MH_METRO[id]; // (15/12) les de l'Abisme, a la Metròpoli
-      TD_ART[id] = p == null ? TD_ART_ORIG[id] : forms ? forms[p] : mt ? { ...TD_ART_ORIG[id], svg: p >= 4 ? mt.svg : mt.phases[p], cls: mt.cls + (p >= 4 ? " neo4" : "") } : { ...TD_ART_ORIG[id], cls: `ph${p} ph-generic` };
+      TD_ART[id] = p == null ? TD_ART_ORIG[id] : forms ? forms[p] : mt ? { ...TD_ART_ORIG[id], svg: p >= 4 ? mt.svg : mt.phases[p], cls: mt.cls + (p >= 4 ? " neo4" : "") } : tdPlanetOf(tdModeOf(id)) === "metropoli" && typeof tdGlacForm === "function" ? { ...TD_ART_ORIG[id], svg: tdGlacForm(TD_ART_ORIG[id].svg, p), cls: `${TD_ART_ORIG[id].cls || ""} glac-ph` } : { ...TD_ART_ORIG[id], cls: `ph${p} ph-generic` };
     }
   }
 }

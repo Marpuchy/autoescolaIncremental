@@ -194,7 +194,8 @@ function tdDemoBoot() {
   tdMhApply();
   const d = TD_DEFENDERS[TD_DEMO_ID];
   const mtMH = typeof TD_DEMO_PHASE === "number" && typeof TD_MH_METRO_DATA !== "undefined" && !!TD_MH_METRO_DATA[TD_DEMO_ID]; // (15/12) les de l'Abisme amb fase: a la Metròpoli
-  tdRoom = mtMH ? (tdModeOf(TD_DEMO_ID) === "abi" ? "mti" : "mtf") : tdModeOf(TD_DEMO_ID);
+  const glMH = typeof TD_DEMO_PHASE === "number" && !mtMH && tdPlanetOf(tdModeOf(TD_DEMO_ID)) === "metropoli"; // (les de la Metròpoli amb fase: a la Glacera)
+  tdRoom = mtMH ? (tdModeOf(TD_DEMO_ID) === "abi" ? "mti" : "mtf") : glMH ? (tdModeOf(TD_DEMO_ID) === "mti" ? "gli" : "glf") : tdModeOf(TD_DEMO_ID);
   const scene0 = (TD_DEMO_PHASE >= 3 && TD_DEMO_SCENES[TD_DEMO_ID + "Metro"]) || TD_DEMO_SCENES[TD_DEMO_ID] || // (15/12) les fases 3-4 a la Metròpoli poden tenir la seua
     TD_DEMO_SCENES[d.special?.type === "align" ? "lambda" : d.role] || TD_DEMO_SCENES.default;
   // (a la Metròpoli no hi ha corrents ni fumaroles de l'Abisme)
@@ -203,11 +204,11 @@ function tdDemoBoot() {
   td = tdNewState();
   td.owned = Object.fromEntries(ids.map(id => [id, { copies: 1, level: 1, stars: 1 }]));
   td.team = ids.slice(); td.uniqTeam = { [tdRoom]: ids.filter(tdUniq) }; // (les Úniques van a part)
-  if (mtMH && typeof tdA2Carry === "undefined") window.tdA2Carry = () => TD_DEMO_ID; // (la que t'has endut de l'Abisme: va al deck de la Metròpoli; la demostració no carrega act2.js)
+  if ((mtMH || glMH) && typeof tdA2Carry === "undefined") window.tdA2Carry = () => TD_DEMO_ID; // (la que t'has endut de l'Abisme: va al deck de la Metròpoli; la demostració no carrega act2.js)
   // el món de la demostració: el cristall i l'estudiant queden fora de la vista
   // (14/12) el fons del planeta de la criatura (l'Abisme, la Metròpoli), no sempre el de la Terra
   const PL = TD_MODE_PLANET[tdRoom], planet = PL === "glacera" ? { glac: true } : PL === "metropoli" ? { metro: true } : PL === "abisme" ? { abyss: true } : {};
-  const world = { id: 999, mode: tdRoom, name: "Demostració", ...planet, path: scene.path, slots: scene.slots, crystal: [-300, 470], student: [-420, 900], waves: [[]], ...(scene.currents ? { currents: scene.currents } : {}), ...(scene.vents ? { vents: scene.vents } : {}), ...(!mtMH && (scene.currents || d.mode === "abi" || d.mode === "abf" || typeof TD_DEMO_PHASE === "number") ? { abyss: true } : {}) }; // les de l'Abisme, al fons del mar
+  const world = { id: 999, mode: tdRoom, name: "Demostració", ...planet, path: scene.path, slots: scene.slots, crystal: [-300, 470], student: [-420, 900], waves: [[]], ...(scene.currents ? { currents: scene.currents } : {}), ...(scene.vents ? { vents: scene.vents } : {}), ...(!mtMH && !glMH && (scene.currents || d.mode === "abi" || d.mode === "abf" || typeof TD_DEMO_PHASE === "number") ? { abyss: true } : {}) }; // les de l'Abisme, al fons del mar
   // les que tenen a veure amb la llum (fan llum, veuen a fosques o hi pegen): la demostració és a fosques. Les d'ombra que
   // no hi veuen, no (08/12: a fosques no podien pegar a res i la demostració no ensenyava l'arma)
   // (una llum que només fa un flaix en disparar —l'Anell de corrent— no destapa res abans: a fosques no dispararia)
