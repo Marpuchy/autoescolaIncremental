@@ -72,6 +72,8 @@ que s'ajunten (`paths`, `ext.pres`). El gel es dibuixa amb línies de punts del 
   sonda, Ós polar, Banc de llavors del món). Mal en grup: entre 72 i 105 (el Globus, el més baix, arriba a tot el mapa; la Pícea puja un 4 %
   per onada). El Banc desperta la criatura parada o alentida més pròxima (420) i la millora. Amb l'equip final (Nv. 25 ★5) el bot
   acaba el món 1 a les dues sales; per a comparar, cal `--temps=6600` o més (amb menys, es para pel temps, no perquè perda).
+  Dificultat reajustada: `TD_ACT2_HP.glac` d'1,3 a 3. Bot (`--temps=7000`), gli i glf: Nv. 1, onada 19 i 19; Nv. 5, 47 i 56; Nv. 10, 79 i 59;
+  final, 100 i 100. La Metròpoli (mti i mtf), igual de llarg: Nv. 5, 45 i 69; Nv. 10, 95 i 100.
   **Les 32 criatures del planeta, fetes.** Següent: el món 2, el Torb.
 - Falta: les formes de la Matrícula que t'endus (ara, genèriques).
 

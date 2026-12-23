@@ -2058,7 +2058,7 @@ TD_WORLDS.push(
 );
 TD_WORLDS.push({ ...TD_WORLDS.find(w => w.id === 601), id: 701, mode: "glf", name: "La Pista de la taigà",
   waves: TD_WORLDS.find(w => w.id === 601).waves.map(w => w.map(([t, n, g]) => [{ cursorgel: "gota", barra99: "escarabatpi", pantallablava: "tollcreix" }[t] || t, n, g])) });
-const TD_ACT2_HP = { abyss: 2.2, metro: 1.2, glac: 1.3 }, TD_ACT2_RAMP = 30;
+const TD_ACT2_HP = { abyss: 2.2, metro: 1.2, glac: 3 }, TD_ACT2_RAMP = 30;
 for (const w of TD_WORLDS) if (w.abyss || w.metro || w.glac) w.hpRamp = TD_ACT2_HP[w.abyss ? "abyss" : w.metro ? "metro" : "glac"];
 // (16/12) la Metròpoli era un mur (al bot, ni l'equip final passava el món 1): les distraccions hi tenen menys vida
 // (22/12) Marc: «més difícil». Era el planeta més fàcil dels tres al bot; ara es lleva menys vida, sobretot als primers mons
