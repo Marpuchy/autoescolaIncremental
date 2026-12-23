@@ -514,7 +514,7 @@ primera versió era la mateixa història amb un altre fons):
 - Les vinyetes ixen d'una en una; en pantalles menudes la càmera va de l'una a l'altra i al final es veu la pàgina sencera.
 - **Quatre capítols per planeta** (ho va triar Marc, 23/12): 1 l'arribada, 2 en passar el món 3 (com aconseguir el Cor), 3 en passar el món 5
   (l'Oblit respon) i el del Cor. Entrades `terra1`, `terra2`, `terra3` amb `pl` i `part` (`js/td/comic-terra.js`); `tdComicReady` diu quan toquen.
-  Amb el Cor ja aconseguit no ixen sols: són al cine de la nau. Fets: la Terra. Les vinyetes, les que calguen perquè s'entenga (5 o més).
+  Amb el Cor ja aconseguit no ixen sols: són al cine de la nau. Fets: la Terra, l'Abisme (`comic-abisme.js`) i la Metròpoli (`comic-metro.js`). Les vinyetes, les que calguen perquè s'entenga (5 o més).
 - `tdComicCheck` mira si n'hi ha algun per llegir en entrar a la sala o a la nau (i quan arriba la partida de l'altre), mai amb una
   finestra o un combat oberts. Llegits: `td.comics` (planeta → quan). Es rellig des de la vitrina del Cor.
 - Un planeta nou: una entrada a `TD_COMICS` amb `pages` (cantonades de cada vinyeta, apaïsada i vertical) i `panels` amb `draw(W, H)`

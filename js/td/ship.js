@@ -44,7 +44,7 @@ function tdShipGo(roomId) {
   // sala de trofeus: a cada vitrina, el Cor d'aquell planeta, si ja l'has salvat (entre el pedestal i el vidre)
   const item = k => { const pl = TD_PLANETS[k].id; if (!tdHeartHave(pl)) return ""; const [x, y, w] = R.slots[k];
     return `<g class="sh-exhibit"><svg x="${x}" y="${y}" width="${w}" height="${w}" viewBox="-60 -60 120 120">${tdHeartSvg(pl)}</svg></g>`; };
-  const shown = l => !l.memo || tdHeartHave(l.memo); // els records de cada planeta (Informàtica i Botànica), quan en tens el Cor
+  const shown = l => !l.memo || tdHeartHave(l.memo) || (tdMemoAll && tdGlacOn()); // els records de cada planeta (Informàtica i Botànica), quan en tens el Cor
   // (el quadern de notes, damunt de la consola de la sala de control; js/td/notes.js)
   const L = roomId === "control" ? R.layers.flatMap(l => l.also === "exit" ? [l, TD_NOTES_PROP] : [l]) : R.layers;
   const layers = L.map((l, i) => {
@@ -160,9 +160,14 @@ const SHIP_PLANTS = {
   kelp: { name: "Kelp gegant", sci: "Macrocystis pyrifera", text: ["Una alga bruna que pot créixer fins a mig metre en un dia i passar dels 40 metres.", "Unes boies plenes de gas la mantenen dreta dins de l'aigua.", "Forma boscos submarins plens de vida, com els de l'Abisme."] },
 };
 // els records de la sala d'Informàtica (un per planeta, quan en tens el Cor)
+let tdMemoAll = false; // (proves: tots els records, també els de la Glacera, que encara no té Cor)
 const SHIP_MEMOS = {
   rack: { name: "Rack del món 3", sci: "Record de la Terra · la sala de servidors", text: ["Un dels armaris de servidors on vau aturar els Glitchs, encara amb les llumetes enceses.", "Cada llumeta és un disc o una connexió: verd vol dir que tot va bé.", "El vau desconnectar amb compte i el vau pujar a la nau."] },
   cable: { name: "Cable submarí", sci: "Record de l'Abisme · el Silenci", text: ["Un tros dels cables que porten internet pel fons del mar, d'un continent a l'altre.", "Per fora, acer i plàstic; per dins, coure per a l'energia dels repetidors i, al mig, uns fils de vidre més prims que un cabell: la fibra òptica.", "La llum que corre per la fibra és el senyal que el Silenci es volia menjar."] },
+  neo: { name: "Rètol de neó", sci: "Record de la Metròpoli · l'última botiga oberta", text: ["El rètol de l'última botiga del barri. Quan vau apagar la ciutat, este va ser l'únic que algú va tornar a encendre a mà.", "Dins del vidre hi ha gas: amb electricitat, el neó de veritat fa llum roja ataronjada; els altres colors són altres gasos o pintures.", "La B fa pampallugues. Ningú ha volgut arreglar-la: diuen que saluda."] },
+  hort: { name: "L'hort de la caixa", sci: "Record de la Metròpoli · el parc", text: ["Una caixa que un dron repartidor va deixar caure. Dins anava un aparell que ja estava passat de moda; ara hi van una tomaquera, un enciam i una flor.", "Un hort cap en qualsevol lloc: vol un pam de terra, llum i que l'aigua puga eixir per baix.", "La flor no l'ha plantada ningú. Roser diu que això és el millor senyal."] },
+  bobina: { name: "Bobina de l'arxiu", sci: "Record de la Glacera · l'arxiu polar", text: ["Una bobina de cinta magnètica amb una cançó a mitges. Encara fa olor de fred.", "La cinta guarda el so en granets de metall imantats. Amb fred i sense humitat pot durar moltes dècades.", "Dona voltes a poc a poc, encara que no estiga endollada. Millor no preguntar."] },
+  fanal: { name: "Fanal d'aurora", sci: "Record de la Glacera · la taigà", text: ["Un tros d'aurora que es va quedar dins d'un fanal una nit molt freda.", "Les aurores naixen quan el vent del Sol xoca amb l'aire de dalt de tot: l'oxigen fa el verd i el nitrogen, els liles.", "No crema ni gasta. Si apagues tots els llums, balla."] },
 };
 function tdShipInfo(info) {
   if (!info) return;

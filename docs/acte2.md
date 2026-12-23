@@ -383,6 +383,9 @@ Per ordre, una part acabada abans de començar la següent, carregant la skill q
   planeta, `tdHeartHave`):
   - Terra: a Botànica, les plantes de la serra (carrasca, margalló, llentiscle, romer i farigola), a terra damunt de
     monticles de molsa; a Informàtica, un rack del món 3 (`memo:rack`).
+  - Metròpoli (Marc, 23/12): a Informàtica, un rètol de neó «OBERT» (`memo:neo`); a Botànica, un hort en una caixa de repartiment (`memo:hort`).
+  - Glacera: a Informàtica, una bobina de l'arxiu (`memo:bobina`); a Botànica, un fanal amb aurora (`memo:fanal`). Eixiran quan
+    `tdHeartHave("glacera")` siga cert (encara no hi ha Cor); per a vore'ls, consola: «🎒 Records».
   - Abisme: a Botànica, el tanc del kelp; a Informàtica, un tros de cable submarí tallat amb la fibra que brilla
     (`memo:cable`). Les fitxes dels records són a `SHIP_MEMOS`.
 - **Trofeus**: les vitrines dels Cors.

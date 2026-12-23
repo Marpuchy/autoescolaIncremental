@@ -253,7 +253,7 @@ function cmPageHtml(pl) {
     const k = Math.max(400 / w, 300 / h), W = w * k, H = h * k, poly = pts.map(p => [(p[0] - x) * k - W / 2, (p[1] - y) * k - H / 2]);
     return `<figure class="cm-panel cm-${P.at || "tl"}${P.big ? " big" : ""}${w > 300 ? " ample" : ""}" data-i="${i}" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px">
       <svg viewBox="${cmF(-W / 2)} ${cmF(-H / 2)} ${cmF(W)} ${cmF(H)}" aria-hidden="true" style="clip-path:polygon(${pts.map(p => `${cmF((p[0] - x) / w * 100)}% ${cmF((p[1] - y) / h * 100)}%`).join(",")})">${P.draw(W, H)}<polygon points="${poly.map(p => p.map(cmF).join(",")).join(" ")}" fill="none" stroke="${CM_INK}" stroke-width="${cmF(8 * k)}"/></svg>
-      ${P.cap ? `<figcaption>${P.cap}</figcaption>` : ""}</figure>`;
+      ${P.cap ? `<figcaption style="margin:0 ${cmF(Math.max(0, x + w - pts[P.at?.[0] === "b" ? 2 : 1][0]))}px 0 ${cmF(Math.max(0, pts[P.at?.[0] === "b" ? 3 : 0][0] - x))}px">${P.cap}</figcaption>` : ""}</figure>`;
   }).join("");
 }
 function tdComicOpen(pl, after) {

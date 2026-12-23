@@ -245,9 +245,26 @@ room("servidors", "Sala d'Informàtica", C.servidors, (add, extra, memo) => {
     s += quad(face({ x0: x1 - 0.26, x1: x1 - 0.14, y0: 0, y1: y - R + 0.03, z0: z - 0.16, z1: z + 0.16 }, "front"), 0.1, 0.5, 0.9, 0.75, `fill="#4ad8ff" opacity="0.9"`); // placa blava: de l'Abisme
     add(s, { spot: "memo:cable", title: "Record de l'Abisme: un tros de cable submarí", hit: bbox([[x0 - 0.1, 0, z], [x1, y + R, z]]) });
   });
+  // la Metròpoli: un rètol de neó rescatat, penjat a la paret del fons damunt del cable (la B fa pampallugues, com allà)
+  memo("metropoli", () => {
+    const [cx, cy] = P(1.41, 1.7, BACK), k = (cam.scale(BACK) / 158).toFixed(4), T = [["O", -48], ["B", -25], ["E", -3], ["R", 20], ["T", 43]];
+    const cel = `<path d="M-52 28 C-34 14 -20 40 0 26 S36 14 52 28" fill="none"`;
+    add(`<g transform="translate(${r(cx)} ${r(cy)}) scale(${k})"><path d="M-40 -34 V-58 M40 -34 V-58 M66 8 q14 30 4 86" stroke="#0a0c12" stroke-width="3" fill="none"/><rect x="-70" y="-34" width="140" height="74" rx="10" fill="#0c0e18" stroke="#3a4250" stroke-width="3"/><rect class="sh-glow" x="-76" y="-40" width="152" height="86" rx="16" fill="#ff4ad8" opacity="0.18"/><rect x="-63" y="-27" width="126" height="60" rx="7" fill="none" stroke="#5ff0ff" stroke-width="2.6"/>
+      ${T.map(([l, x], i) => `<g${i === 1 ? ' class="sh-led"' : ""}><text x="${x}" y="9" text-anchor="middle" font-size="31" font-weight="900" font-family="system-ui" fill="none" stroke="#ff4ad8" stroke-width="5" opacity="0.45">${l}</text><text x="${x}" y="9" text-anchor="middle" font-size="31" font-weight="900" font-family="system-ui" fill="#ffd8f6" stroke="#ff4ad8" stroke-width="1.4">${l}</text></g>`).join("")}
+      ${cel} stroke="#ffd23f" stroke-width="6" opacity="0.35"/>${cel} stroke="#fff0b0" stroke-width="2.4"/></g>`,
+      { spot: "memo:neo", title: "Record de la Metròpoli: un rètol de neó", hit: bbox([[0.94, 1.42, BACK], [1.88, 1.96, BACK]]) });
+  });
   lectern(add, -1.0, 1.3, 1, "info"); // el grimori, al passadís (davant dels records)
   doorTo(add, "l", 0.9, 1.9, "control", "sala de control", C.control);
   doorTo(add, "r", 0.9, 1.9, "trofeus", "sala de trofeus", C.trofeus);
+  // la Glacera: una bobina de l'arxiu polar, gebrada, damunt de la seua caixa (davant a l'esquerra, per damunt de tot)
+  memo("glacera", () => {
+    const x = -1.1, z = 0.3, c = { x0: x - 0.2, x1: x + 0.2, y0: 0, y1: 0.17, z0: z - 0.13, z1: z + 0.13 }, f = face(c, "front");
+    add(shadow(c, 0.03, 0.35) + box(c, { front: "#3d5f7c", side: "#2c4860", top: "#dff4ff" }) + quad(f, 0.08, 0.16, 0.92, 0.84, `fill="none" stroke="#7fb8d8" stroke-width="3"`) + quad(f, 0.3, 0.36, 0.7, 0.66, `fill="#7fe8ff"`)
+      + figure(`<g transform="scale(0.62)"><g transform="translate(0 -31)"><circle r="32" fill="#c84a3a" stroke="#4a1a14" stroke-width="2.4"/><circle r="26" fill="none" stroke="#e8786a" stroke-width="2"/><g><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="14s" repeatCount="indefinite"/>${[0, 120, 240].map(a => `<circle transform="rotate(${a}) translate(0 -16)" r="7.6" fill="#141c2a" stroke="#4a1a14" stroke-width="1.6"/>`).join("")}</g><circle r="5" fill="#dfe8f2" stroke="#4a1a14" stroke-width="1.6"/>
+        <path d="M28 14 q14 10 10 18 q-6 8 -18 0" stroke="#2a1c14" stroke-width="3" fill="none"/><path d="M-31 -9 A32 32 0 0 1 25 -20 L20 -13 L15 -19 L9 -12 L2 -20 L-5 -13 L-12 -18 L-18 -9 L-24 -13 Z" fill="#f2fbff" stroke="#a8d8ee" stroke-width="1.4" stroke-linejoin="round"/></g><path d="M-24 1 l5 -8 l4 8 Z M14 1 l4 -10 l6 10 Z" fill="#c8f0ff" stroke="#7fb8d8" stroke-width="1"/></g>`, x, 0.17, z),
+      { spot: "memo:bobina", title: "Record de la Glacera: una bobina de l'arxiu polar", hit: bbox([[x - 0.22, 0, z], [x + 0.24, 0.58, z]]) });
+  });
 });
 
 // ---------------------------------------------------------------- hivernacle
@@ -332,6 +349,23 @@ room("hivernacle", "Hivernacle de Botànica", C.hivernacle, (add, extra, memo) =
       { spot: "plant:kelp", title: SHIP_PLANT_NAMES.kelp, hit: bbox([[0.95, 0.25, BACK - 0.4], [1.6, 1.85, BACK - 0.4]]) });
   });
   memo("terra", () => plant("margallo", 1.55, 2.2, 1.2)); // el margalló, davant del tanc i de la porta
+  // la Metròpoli: un hort dins d'una caixa de repartiment; la Glacera: un fanal amb un tros d'aurora, penjat del sostre
+  memo("metropoli", () => {
+    const x = 1.2, z = 0.55, c = { x0: x - 0.32, x1: x + 0.32, y0: 0, y1: 0.24, z0: z - 0.2, z1: z + 0.2 }, f = face(c, "front");
+    const mata = (dx, g) => `<g transform="translate(${dx} 2)"><g class="sh-leaf">${g}</g></g>`, tija = (h, fu) => `<path d="M0 0 V-${h}" stroke="#3f7a34" stroke-width="2.6"/>${fu}`;
+    add(shadow(c, 0.04, 0.35) + box(c, { front: "#c98f56", side: "#a87340", top: "#4a3320" }) + quad(f, 0, 0.42, 1, 0.54, `fill="#e8cfa0" opacity="0.85"`) + quad(f, 0.68, 0.1, 0.94, 0.36, `fill="#fff6dc"`) + quad(f, 0.72, 0.16, 0.86, 0.2, `fill="#6a4a2a"`) + quad(f, 0.72, 0.25, 0.9, 0.29, `fill="#6a4a2a"`) + quad(f, 0.08, 0.66, 0.4, 0.9, `fill="#ff4ad8" opacity="0.85"`) + quad(f, 0.13, 0.75, 0.35, 0.81, `fill="#fff"`)
+      + figure(`${mata(-22, tija(40, `<path d="M0 -12 q-14 -3 -15 -13 q12 -1 15 9 M0 -20 q13 -4 14 -14 q-12 0 -14 10 M0 -31 q-11 -3 -12 -12 q10 0 12 9" fill="#5fae4a" stroke="#2f6a2a" stroke-width="1.2"/><circle cx="-9" cy="-11" r="5.4" fill="#e8402a"/><circle cx="9" cy="-19" r="5.4" fill="#e8402a"/><circle cx="-6" cy="-34" r="4.4" fill="#ffb03a"/>`))}
+        ${mata(1, `<path d="M0 0 C-19 -4 -20 -19 -10 -22 C-9 -31 9 -31 10 -22 C20 -19 19 -4 0 0 Z" fill="#8fd06a" stroke="#3f7a34" stroke-width="1.6"/><path d="M0 -2 V-22 M-1 -10 l-8 -6 M1 -12 l8 -6" stroke="#d6f5b0" stroke-width="1.8" fill="none"/>`)}
+        ${mata(23, tija(34, `<path d="M0 -8 q-12 -2 -13 -11 q11 0 13 8 M0 -13 q11 -2 12 -11 q-10 0 -12 8" fill="#4f9a48" stroke="#2f6a2a" stroke-width="1.2"/>${[0, 60, 120, 180, 240, 300].map(a => `<ellipse transform="translate(0 -38) rotate(${a}) translate(0 -6)" rx="3.6" ry="5.6" fill="#ff8ae8" stroke="#a83a8a" stroke-width="0.8"/>`).join("")}<circle cy="-38" r="3.6" fill="#ffd23f"/>`))}`, x, 0.23, z),
+      { spot: "memo:hort", title: "Record de la Metròpoli: un hort en una caixa de repartiment", hit: bbox([[x - 0.36, 0, z], [x + 0.36, 0.8, z]]) });
+  });
+  memo("glacera", () => {
+    const x = -1.12, z = 1.75, id = "sh-aur";
+    add(line([x, H, z], [x, 2.02, z], `stroke="#2a221a" stroke-width="3"`) + figure(`<defs><linearGradient id="${id}" x2="0" y2="1"><stop stop-color="#7a5cff" stop-opacity="0.9"/><stop offset="0.5" stop-color="#4af0b8"/><stop offset="1" stop-color="#4af0b8" stop-opacity="0.1"/></linearGradient></defs>
+      <radialGradient id="sh-aur2"><stop stop-color="#5affc8" stop-opacity="0.5"/><stop offset="1" stop-color="#5affc8" stop-opacity="0"/></radialGradient><circle cy="-24" r="62" fill="url(#sh-aur2)"/><path d="M0 -62 a6 6 0 1 1 0.1 0" fill="none" stroke="#c98a2a" stroke-width="3"/><path d="M-20 -48 L-9 -60 H9 L20 -48 Z" fill="#c98a2a" stroke="#4a3010" stroke-width="2" stroke-linejoin="round"/><path d="M-18 -48 H18 L21 -6 H-21 Z" fill="#0c1c3a" stroke="#4a3010" stroke-width="2"/>
+      <path d="M-16 -36 Q-9 -46 -3 -37 T9 -38 T16 -36 L17 -14 Q10 -22 4 -13 T-8 -14 T-17 -13 Z" fill="url(#${id})"/>${[[-10, -42], [8, -43], [13, -28], [-12, -20]].map(([a, b]) => `<circle cx="${a}" cy="${b}" r="1.2" fill="#fff"/>`).join("")}<path d="M-6 -48 L-7 -6 M6 -48 L7 -6" stroke="#c98a2a" stroke-width="2"/><path d="M-23 -6 H23 L19 3 H-19 Z" fill="#c98a2a" stroke="#4a3010" stroke-width="2" stroke-linejoin="round"/><path d="M-20 -48 L-9 -60 H9 L20 -48 q-6 5 -10 1 q-5 6 -10 0 q-5 6 -10 0 q-5 4 -10 -1 Z" fill="#f2fbff" stroke="#a8d8ee" stroke-width="1"/>`, x, 1.4, z),
+      { spot: "memo:fanal", title: "Record de la Glacera: un fanal amb un tros d'aurora", hit: bbox([[x - 0.25, 1.36, z], [x + 0.25, 2.1, z]]) });
+  });
   // la motxilla (→ la sala de Forestal de l'últim planeta), a terra, amb molsa que se la menja per baix
   const MOSS = `<g transform="scale(1.15)">${[[-12, -1, 7, 4], [-4, -2, 8, 5], [6, -1, 8, 4.5], [13, 0, 5, 3], [-8, -6, 5, 3.4], [4, -7, 6, 3.6], [10, -5, 4, 3]].map(([x, y, rx, ry], i) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${["#3a7a3a", "#4a8a3e", "#2f6a34"][i % 3]}"/>`).join("")}
     ${[[-10, -8], [-2, -12], [8, -10], [12, -6], [-6, -16]].map(([x, y]) => `<path d="M${x} ${y + 6} q-2 -4 0 -${6 + (x % 3)}" stroke="#5aa04a" stroke-width="1.6" fill="none"/><circle cx="${x}" cy="${y - 1}" r="1.4" fill="#8ad06a"/>`).join("")}</g>`;
