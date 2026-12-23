@@ -27,6 +27,13 @@
 @keyframes egg-glitch { 0% { opacity: 0; } 70% { opacity: 0.7; transform: translateX(3px); } 73% { opacity: 0; } 76% { opacity: 0.5; transform: translateX(-4px); } 79%, 100% { opacity: 0; } }
 .egg-roam { animation: egg-roam 8s ease-in-out infinite; }
 @keyframes egg-roam { 0%, 100% { transform: translateX(-10px); } 50% { transform: translateX(10px); } }
+.egg-reel { animation: egg-reel 5s linear infinite; }
+@keyframes egg-reel { to { transform: rotate(360deg); } }
+.egg-cursor { animation: egg-tw 1.1s step-end infinite; }
+.egg-brot { animation: egg-brot 3.4s ease-in-out infinite; transform-origin: 0 14px; }
+@keyframes egg-brot { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(5deg); } }
+.egg-fum { animation: egg-fum 2.6s ease-in-out infinite; }
+@keyframes egg-fum { 0%, 100% { transform: translateY(2px); opacity: 0.25; } 50% { transform: translateY(-3px); opacity: 0.8; } }
 .egg-snail { animation: egg-snail 14s linear infinite alternate; }
 @keyframes egg-snail { from { transform: translateX(8px); } to { transform: translateX(-8px); } }
 @media (prefers-reduced-motion: reduce) {

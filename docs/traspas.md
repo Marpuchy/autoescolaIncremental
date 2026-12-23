@@ -12,6 +12,8 @@ Abans de fer res de disseny (criatures, animacions, sales), **proposar opcions i
 - `js/td/cerimonia.js`: com es munta una mítica en eixir i una Matrícula en fusionar-la. `tdMunta` ho fa per peces (`tdPeces` les calcula de
   qualsevol dibuix); `TD_MUNTES` té les que es munten a la seua manera: les huit de la Glacera, triades per Marc.
   Falten les mítiques dels altres planetes: primer, proposar-li la idea de cada una.
+- Secrets de la Glacera (`js/td/notes.js`, triats per Marc): els escriuen dos germans barallats, Gel (arxiu) i Pol (taigà); i una entrada vella al cine.
+  Mentre `tdGlacOn()` és fals, ni es compten (`tdEggsOn`).
 - El cine de la nau: `js/td/cine.js` i la sala `cine` de `tools/nau.js` (porta a la sala de control). Còmics, mítiques, fusions i gemmes; només
   ix el que ja s'ha vist, i es dedueix de la partida (no guarda res).
 

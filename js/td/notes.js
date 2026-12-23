@@ -25,11 +25,19 @@ const TD_NOTE_PLACES = {
     end: "Em dic Roser. Quan van apagar el parc vaig quedar-me amb una butxaca plena de llavors i cap lloc on plantar-les. Les vaig deixar en llandes, en clavills, en finestres d'altres. Un jardí que no saben que és un jardí no el poden tancar." },
   metropoli: { pl: "metropoli", name: "Plaça de la Metròpoli", icon: "🚏", col: "#ffd23f", who: "Roser i Set",
     end: "Un robot i una jardinera en un banc. Ell guardava els noms de les plantes quan ella no se'n recordava; ella li contava cada matí qui era. Així és com es resistix a l'Oblit: no cal recordar-ho tot. Cal que algú recorde la part que a tu et falta." },
+  gli: { pl: "glacera", name: "L'arxiu polar", icon: "🧊", col: "#7fd8ff", who: "Gel, l'arxivera",
+    end: "Em dic Gel. Em pensava que estimar una cosa era que no canviara mai, i per això ho vaig congelar tot, fins i tot la baralla. El meu germà deia que les coses que no solta ningú també es moren, però més a poc a poc. Dilluns apagaré el fred d'una sala. Només d'una. Per a vore què passa." },
+  glf: { pl: "glacera", name: "La taigà", icon: "🌲", col: "#8fe0a0", who: "Pol, el guarda de la taigà",
+    end: "Em dic Pol. Ho deixava anar tot, i d'això en deia ser lliure: les fulles, el gel, la gent. Però soltar una cosa no és el mateix que no cridar-la. Tinc la cara B de la cançó. Me la sé de memòria i fa anys que no la cante, perquè comença on acaba la d'ella." },
+  glacera: { pl: "glacera", name: "Vestíbul de la Glacera", icon: "❄️", col: "#a8ecff", who: "Gel i Pol",
+    end: "Ens vam barallar per una cançó: ella la volia guardar i ell la volia cantar. L'Oblit només va haver de tancar les portes. Mig planeta es va congelar d'orgull i l'altre mig es va fondre de pena. Hui hem ajuntat les dues cares de la cinta. Dura tres minuts i onze segons. Després hem callat una estona, però junts." },
   nau: { pl: "nau", name: "La nau", icon: "🚀", col: "#f2c200", who: "La nau",
     end: "Soc jo. La nau. Escolte des que em vau encendre. He comparat les notes de tots els planetes i hi ha una cosa que es repetix: l'Oblit no comença mai apagant un llum. Comença separant dos que es parlaven. No sé on s'amaga, però sé què busca. No li ho poseu fàcil." },
 };
-const TD_NOTE_SHIP = { control: "nau", servidors: "nau", hivernacle: "nau", trofeus: "nau", cine: "nau", abisme: "abisme", metropoli: "metropoli" };
+const TD_NOTE_SHIP = { control: "nau", servidors: "nau", hivernacle: "nau", trofeus: "nau", cine: "nau", abisme: "abisme", metropoli: "metropoli", glacera: "glacera" };
 
+// una manyopla roja (sd: 1, l'esquerra; -1, la dreta). N'hi ha una a l'arxiu i l'altra al vestíbul
+const TD_MITTEN = sd => `<g transform="scale(${sd} 1)"><path d="M-9 14 L-11 -6 C-11 -20 9 -20 9 -6 L9 -2 C13 -8 20 -4 17 2 C15 6 11 8 9 9 L9 14 Z" fill="#d8402f" stroke="#6a140c" stroke-width="1.8" stroke-linejoin="round"/><rect x="-12" y="12" width="23" height="8" rx="3" fill="#fff0e0" stroke="#6a140c" stroke-width="1.6"/><path d="M-5 -6 L-1 -10 L3 -6 L-1 -2 Z" fill="#fff0e0"/></g>`;
 const TD_EGGS = [
   // ---- la Terra · sala d'estudi
   { id: "inf-flama", at: "informatic", x: 683, y: 88, r: 26, title: "La flama blava", hint: "Una de les espelmes crema d'un altre color.",
@@ -106,6 +114,31 @@ const TD_EGGS = [
   { id: "vme-cartell", at: "metropoli", x: 100, y: 430, r: 42, title: "El cartell de l'aparador", hint: "A l'aparador de l'esquerra encara hi ha un paper apegat.",
     text: "ES BUSCA el parc. Verd, gran, amb un arc de pedra. Vist per última vegada fa dotze anys darrere d'una tanca. Si el trobeu, no aviseu a ningú: entreu-hi. (Davall, amb una altra lletra: «Trobat.»)",
     art: t => `<g transform="skewY(6)"><rect x="-30" y="-40" width="58" height="78" fill="#e8dcc0" opacity="0.94"/><path d="M-22 -28 H20" stroke="#7a2a3a" stroke-width="5"/><circle cx="-1" cy="-6" r="13" fill="#4a9a5a"/><rect x="-3" y="4" width="4" height="12" fill="#6a4a2a"/><path d="M-22 24 H20 M-22 30 H8" stroke="#8a7a60" stroke-width="2"/>${t ? `<path d="M-18 14 L22 -20" stroke="#2a8a4a" stroke-width="0"/><text x="-1" y="22" font-size="15" font-weight="800" text-anchor="middle" fill="#c02a4a" transform="rotate(-14)">TROBAT</text>` : ""}</g>` },
+  // ---- la Glacera · l'arxiu polar (Gel) · la taigà (Pol) · el vestíbul (tots dos)
+  { id: "gli-cinta", at: "gli", x: 84, y: 300, r: 26, title: "Una cinta a mitges", hint: "Una de les bobines dels prestatges encara dona voltes.",
+    text: "Cinta 4.112. Cançó de la mare, cara A. S'acaba a la mitat: la cara B la té el meu germà. Li he escrit per a demanar-li-la. Catorze esborranys, tots ben arxivats.",
+    art: t => `<ellipse rx="10" ry="25" fill="#c84a3a" stroke="#5a1a12" stroke-width="1.6"/><g transform="scale(0.4 1)"><g class="egg-reel">${[0, 120, 240].map(a => `<circle transform="rotate(${a}) translate(0 -13)" r="4.6" fill="#0c1c2c"/>`).join("")}</g><circle r="4" fill="#0c1c2c"/></g><path d="M7 18 L14 29" stroke="#fff3cf" stroke-width="1.4"/><g transform="translate(19 36) rotate(${t ? -6 : 10})"><rect x="-11" y="-8" width="22" height="16" rx="2" fill="#fff3cf" stroke="#b8a878"/><path d="M-3 4 V-4 L5 -6 V2" stroke="#3a4a7a" stroke-width="1.8" fill="none"/><circle cx="-5" cy="4" r="2.2" fill="#3a4a7a"/><circle cx="3" cy="2" r="2.2" fill="#3a4a7a"/></g>` },
+  { id: "gli-manyopla", at: "gli", x: 1376, y: 622, r: 27, title: "Dins del gel", hint: "Al bloc de gel gran de la dreta hi ha una cosa que no és cap distracció.",
+    text: "Peça 1. Manyopla roja, menuda, mà esquerra. No la vaig congelar perquè es conservara. La vaig congelar perquè, cada vegada que l'agafava, encara estava calenta.",
+    art: t => `<g opacity="${t ? 0.95 : 0.6}">${TD_MITTEN(1)}</g><path d="M-20 -20 L-6 -26 M12 22 L22 12" stroke="#e8fbff" stroke-width="2.4" stroke-linecap="round" opacity="0.8"/>` },
+  { id: "gli-missatge", at: "gli", x: 345, y: 566, r: 20, title: "Esborrany sense enviar", hint: "A l'ordinador gebrat hi ha alguna cosa a mig escriure.",
+    text: "«Pol: ací tot està ben guardat. No es perd res. Tampoc passa res.» Desat fa 2.190 dies. El botó d'enviar funciona. L'he provat amb tots els altres missatges.",
+    art: t => `<path d="M-15 -11 H15 V7 H2 L-5 14 V7 H-15 Z" fill="${t ? "#dff8ff" : "#1a4a62"}" stroke="#7fe8ff" stroke-width="1.8" stroke-linejoin="round"/><path d="M-10 -5 H6 M-10 1 H-2" stroke="${t ? "#1a4a62" : "#7fe8ff"}" stroke-width="2"/><path class="egg-cursor" d="M2 -2 V4" stroke="${t ? "#1a4a62" : "#fff"}" stroke-width="2"/>` },
+  { id: "glf-osques", at: "glf", x: 1053, y: 312, r: 30, title: "Osques a la finestra", hint: "Algú ha fet marques al marc de la finestra.",
+    text: "Una osca per cada hivern que no ha nevat. Les primeres les vaig fer amb pena. A la setena vaig entendre que no comptava hiverns: comptava les vegades que no he baixat a l'arxiu a dir-li que tenia raó en una cosa.",
+    art: t => `${[-34, -25, -16, -7, 2, 11, 20].map((y, i) => `<path d="M-5 ${y} L5 ${y - 2}" stroke="${t ? "#fff0c8" : "#5a3414"}" stroke-width="${i === 6 ? 3.4 : 2.6}" stroke-linecap="round"/>`).join("")}` },
+  { id: "glf-poal", at: "glf", x: 1268, y: 622, r: 25, title: "Davall del poal", hint: "El poal de la gotera no està del tot pla.",
+    text: "La teulada té una gotera i no l'arregle. M'agrada saber que el gel es fa aigua i que l'aigua se'n va. Ma germana hi hauria posat un tap i una etiqueta. A vegades, de nit, trobe a faltar l'etiqueta.",
+    art: t => `<g transform="rotate(${t ? -14 : -6}) translate(${t ? -8 : 0} 2)"><path d="M-24 -4 L8 -9 L16 4 L-15 10 Z" fill="#fff3cf" stroke="#b8a070" stroke-width="1.4" stroke-linejoin="round"/><path d="M-15 0 L0 -2.4 M-12 4.4 L2 2" stroke="#8a7448" stroke-width="1.6"/></g>` },
+  { id: "glf-pot", at: "glf", x: 1508, y: 214, r: 28, title: "El pot sense etiqueta", hint: "En un dels pots del banc de llavors creix una cosa que no hauria de créixer.",
+    text: "Totes les llavors tenen nom menys estes. Me les va donar la mare sense dir què eren: «planteu-les el dia que feu les paus». Cada any mire el pot. Enguany n'ha brotat una, sense terra ni permís.",
+    art: t => `<g class="egg-brot"><path d="M0 14 C-2 6 3 -2 0 ${t ? -20 : -10}" stroke="#7fdc6a" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M0 -2 Q-13 -3 -14 -13 Q-2 -14 0 -2 Z" fill="#8fe07a" stroke="#3a8a3a" stroke-width="1.4"/>${t ? `<path d="M0 -8 Q12 -8 14 -19 Q2 -20 0 -8 Z" fill="#8fe07a" stroke="#3a8a3a" stroke-width="1.4"/><circle cy="-22" r="5" fill="#ff8a7a" stroke="#fff" stroke-width="1.4"/>` : ""}</g>` },
+  { id: "vgl-petjades", at: "glacera", x: 772, y: 812, r: 32, title: "On s'acaben les petjades", hint: "Les petjades de les dues portes quasi es troben. Què hi ha al mig?",
+    text: "—Vaig eixir fins a la meitat. —Jo també. —No et vaig vore. —Jo a tu tampoc. Hi havia boira. —Hi ha una manyopla a la neu. —És la dreta. —Ja ho sé. Tinc l'altra.",
+    art: t => `<ellipse cy="15" rx="34" ry="8" fill="#5f98bc" opacity="0.35"/><g transform="rotate(${t ? 12 : 58}) scale(1.1)">${TD_MITTEN(-1)}</g>${t ? `<g transform="translate(-36 2) rotate(-12) scale(1.1)">${TD_MITTEN(1)}</g>` : `<path d="M-26 14 Q-12 2 4 8 Q18 4 28 15 Q0 22 -26 14 Z" fill="#dcedf6"/>`}` },
+  { id: "vgl-tassa", at: "glacera", x: 1214, y: 458, r: 28, title: "La segona tassa", hint: "A la finestra de la cabana, algú sempre en posa una de més.",
+    text: "—Sempre poses dues tasses? —Sempre. —I la segona, per a qui és? —Es gela cada nit. —Això no és una resposta. —Ja ho sé. Entra, que es gela.",
+    art: t => [[-19, "#c8483a", 1], [15, "#4a86c8", t]].map(([x, c, calda]) => `<g transform="translate(${x} 0)"><path d="M10 -6 q9 0 7 8 q-2 6 -9 4" stroke="${c}" stroke-width="3" fill="none"/><path d="M-10 -10 H10 V7 Q10 12 4 12 H-4 Q-10 12 -10 7 Z" fill="${c}" stroke="#3a1a10" stroke-width="1.4"/><ellipse cy="-10" rx="10" ry="2.6" fill="${calda ? "#5a3218" : "#dff4ff"}"/>${calda ? `<path class="egg-fum" d="M-4 -15 q-4 -5 0 -9 t0 -8 M4 -15 q-4 -5 0 -9 t0 -7" stroke="#fff" stroke-width="1.8" fill="none" opacity="0.7" stroke-linecap="round"/>` : ""}</g>`).join("") },
   // ---- la nau
   { id: "nau-tapa", at: "control", x: 1052, y: 626, r: 28, title: "Una tapa mal tancada", hint: "Sala de control: a la consola hi ha un tauler que no encaixa.",
     text: "Registre 1. M'han encés dos persones a la vegada. Una ha preguntat si funcionava tot. L'altra ha preguntat si estava còmoda. He guardat les dues preguntes al mateix lloc.",
@@ -119,6 +152,9 @@ const TD_EGGS = [
   { id: "nau-placa", at: "trofeus", x: 800, y: 372, r: 32, title: "La placa entre les portes", hint: "Sala de trofeus: hi ha lletres molt fines a la paret, entre les dues portes.",
     text: "Registre 4. He gravat una placa on no mira ningú. Hi posa: «Ací no es guarden trofeus. Es guarden raons per a tornar». Queden vitrines buides. M'agraden: vol dir que encara anem a algun lloc.",
     art: t => `<rect x="-24" y="-17" width="48" height="34" rx="3" fill="${t ? "#f2d27a" : "#b4bccb"}" stroke="${t ? "#a8842a" : "#8a93a6"}" stroke-width="1.6"/><path d="M-16 -7 H16 M-16 0 H16 M-16 7 H6" stroke="${t ? "#7a5a14" : "#8a93a6"}" stroke-width="2"/>` },
+  { id: "nau-entrada", at: "cine", x: 468, y: 838, r: 27, title: "Una entrada vella", hint: "Cine: davant de les butaques de l'esquerra ha caigut un paperet.",
+    text: "Registre 5. He trobat una entrada d'un cine que no és este. Fila 7, seients 11 i 12. Darrere hi posa, a mà: «no t'adormes a la meitat». Consulta al registre: algú es va adormir. Ningú el va despertar. He deixat eixes dues butaques juntes.",
+    art: t => `<ellipse cy="13" rx="26" ry="4" fill="#000" opacity="0.4"/><g transform="rotate(${t ? -5 : -17})"><path d="M-26 -12 H26 V-4 A4 4 0 0 0 26 4 V12 H-26 V4 A4 4 0 0 0 -26 -4 Z" fill="${t ? "#ffe6a0" : "#d8b878"}" stroke="#7a5420" stroke-width="1.6"/><path d="M12 -11 V11" stroke="#7a5420" stroke-width="1.4" stroke-dasharray="2.6 2.6"/><path d="M-20 -6 H4 M-20 0 H-2" stroke="#a03a2a" stroke-width="2.2"/><text x="19" y="4" text-anchor="middle" font-size="9" font-weight="900" fill="#a03a2a" font-family="system-ui">7</text></g>` },
 ];
 const TD_EGG = Object.fromEntries(TD_EGGS.map(e => [e.id, e]));
 const tdEggPlace = e => TD_NOTE_SHIP[e.at] || e.at;
@@ -137,7 +173,10 @@ function tdNotesMine() {
 const tdNotesOther = () => { const who = cloudWho(); if (!who || PLAYERS[who]?.test) return {};
   return tdCleanNotes(tdViewingOf ? td.notes : tdShareOther?.data?.notes); };
 const tdNotesHave = id => !!(tdNotesMine()[id] || tdNotesOther()[id]);
-const tdNotesCount = () => TD_EGGS.filter(e => tdNotesHave(e.id)).length;
+const tdNotesCount = () => tdEggsOn().filter(e => tdNotesHave(e.id)).length;
+// (mentre la Glacera no estiga oberta, ni es compten ni es veu que hi haurà un altre lloc)
+const tdPlaceOn = place => TD_NOTE_PLACES[place]?.pl !== "glacera" || (typeof tdGlacOn === "function" && tdGlacOn());
+const tdEggsOn = () => TD_EGGS.filter(e => tdPlaceOn(tdEggPlace(e)));
 const tdPlaceDone = place => tdNotesOf(place).every(e => tdNotesHave(e.id));
 // de qui és un lloc, si és només d'una persona (les sales; el vestíbul i la nau són dels dos)
 function tdNoteOwner(place) {
@@ -226,7 +265,7 @@ function tdNotesRender() {
   const d = tdNotesBox(), P = TD_NOTE_PLACES[tdNotesTab], mine = tdNotesMine(), other = tdNotesOther(), owner = tdNoteOwner(tdNotesTab);
   const oname = cloudWho() && PLAYERS[cloudOther()]?.name;
   const top = d.querySelector(".nt-tabs")?.scrollLeft || 0;
-  const tabs = Object.entries(TD_NOTE_PLACES).map(([id, p]) => { const all = tdNotesOf(id), n = all.filter(e => tdNotesHave(e.id)).length;
+  const tabs = Object.entries(TD_NOTE_PLACES).filter(([id]) => tdPlaceOn(id)).map(([id, p]) => { const all = tdNotesOf(id), n = all.filter(e => tdNotesHave(e.id)).length;
     return tdNoteKnown(id) ? `<button class="nt-tab${id === tdNotesTab ? " on" : ""}${n === all.length ? " done" : ""}" data-notes="tab" data-place="${id}" aria-pressed="${id === tdNotesTab}" style="--nc:${p.col}"><span>${p.icon}</span> ${p.name}<b>${n === all.length ? "✓" : `${n}/${all.length}`}</b></button>`
       : `<span class="nt-tab off"><span>🔒</span> Encara no hi has arribat</span>`; });
   // (els llocs tancats, només una vegada)
@@ -235,7 +274,7 @@ function tdNotesRender() {
     ? `<article class="nt-entry"><h4>${e.title}</h4><p class="nt-text">${e.text}</p>${!mine[e.id] && other[e.id] && oname ? `<p class="nt-by">La va trobar ${oname}</p>` : ""}</article>`
     : `<article class="nt-entry lost"><h4>Nota ${i + 1}</h4><p>${owner ? `Està a la sala de ${owner}: l'ha de trobar qui hi estudia.` : e.hint}</p></article>`).join("");
   d.innerHTML = `<div class="nt-book" role="dialog" aria-modal="true" aria-label="Quadern de notes" style="--nc:${P.col}">
-    <div class="nt-head"><h3>📔 Quadern de notes</h3><span class="nt-count">${tdNotesCount()} de ${TD_EGGS.length}</span><button class="small secondary nt-close" data-notes="close" aria-label="Tancar">✕</button></div>
+    <div class="nt-head"><h3>📔 Quadern de notes</h3><span class="nt-count">${tdNotesCount()} de ${tdEggsOn().length}</span><button class="small secondary nt-close" data-notes="close" aria-label="Tancar">✕</button></div>
     <div class="nt-cols"><nav class="nt-tabs" aria-label="Llocs">${known.join("")}${off || ""}</nav>
     <div class="nt-page"><h3>${P.icon} ${P.name}</h3>${notes}
       <div class="nt-end${tdPlaceDone(tdNotesTab) ? "" : " lost"}">${tdPlaceDone(tdNotesTab) ? `<p class="nt-text">${P.end}</p>` : `<p>L'última pàgina està en blanc. Quan tingues totes les notes d'este lloc, sabràs qui les escrivia.</p>`}${tdNoteSign(tdNotesTab)}</div></div></div></div>`;
@@ -245,7 +284,7 @@ function tdNotesRender() {
   if (nav.scrollWidth > nav.clientWidth && on) nav.scrollLeft = on.offsetLeft - nav.offsetLeft - 12;
 }
 // el comptador dels botons 📔 de les barres de dalt
-function tdNotesBadge() { document.querySelectorAll(".nt-open b").forEach(b => { b.textContent = `${tdNotesCount()}/${TD_EGGS.length}`; }); }
+function tdNotesBadge() { document.querySelectorAll(".nt-open b").forEach(b => { b.textContent = `${tdNotesCount()}/${tdEggsOn().length}`; }); }
 function initTdNotes() {
   document.querySelectorAll(".nt-open").forEach(b => b.addEventListener("click", ev => { ev.stopPropagation(); tdNotesOpen(); }));
   tdNotesBadge();
