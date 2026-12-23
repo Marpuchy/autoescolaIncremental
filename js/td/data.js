@@ -1166,6 +1166,25 @@ const TD_ENEMIES = {
   bosborratxo:    { name: "El Bosc borratxo", hp: 2100, speed: 22, lives: 15, mana: 135, saber: 115, size: 178, boss: true, tomba: { every: 7, radius: 340, dur: 4.5 },
                     lore: "Se'n diu així de veres: quan el gel de les arrels es desfà, els arbres se'n van de tort cada un pel seu costat, com si tornaren de festa.",
                     desc: "Cada 7 s tomba un arbre damunt de la criatura més pròxima (340): no dispara durant 4,5 s. Quan cau una allau, s'emporta tots els arbres tombats." },
+  // Glacera, món 5: l'Aurora (encara sense les habilitats: els dibuixos, per aprovar)
+  pixelmort:      { name: "Píxel mort", hp: 74, speed: 48, lives: 1, mana: 6, saber: 4, size: 74, art: "pixelmort",
+                    lore: "Un de cada dos milions. Quan l'has vist, ja no pots mirar res més.",
+                    desc: "La llum no li fa res: els colors de l'aurora no canvien el mal que rep." },
+  salvapantalles: { name: "El Salvapantalles", hp: 1900, speed: 27, lives: 15, mana: 125, saber: 105, size: 164, boss: true,
+                    lore: "Va botant de vora a vora des de fa anys. Tot l'arxiu espera, encara que ho negue, que un dia toque el cantó just.",
+                    desc: "Cada poc bota d'un camí a l'altre." },
+  contrasenya:    { name: "La Contrasenya oblidada", hp: 2100, speed: 23, lives: 15, mana: 140, saber: 120, size: 174, boss: true,
+                    lore: "Ha de tindre una majúscula, un número, un símbol i el nom del teu primer gos. No pot ser cap de les vint anteriors.",
+                    desc: "Demana un color: només els tipus d'eixe color li fan el mal de sempre. I el va canviant." },
+  mosquitartic:   { name: "Mosquit àrtic", hp: 52, speed: 62, lives: 1, mana: 5, saber: 3, size: 70, art: "mosquitartic",
+                    lore: "Naixen tots alhora, quan es desfà el gel. Cada any, uns dies abans.",
+                    desc: "Va en núvol: esquiva un de cada quatre colps." },
+  virusantic:     { name: "El Virus antic", hp: 1900, speed: 24, lives: 15, mana: 125, saber: 105, size: 166, boss: true,
+                    lore: "Feia quaranta-huit mil anys que dormia dins del gel. L'han despertat i el primer que ha preguntat és si encara hi ha mamuts.",
+                    desc: "Contagia les distraccions que té a prop: es van curant a poc a poc." },
+  foczombi:       { name: "El Foc zombi", hp: 1900, speed: 24, lives: 15, mana: 140, saber: 120, size: 176, boss: true,
+                    lore: "Un incendi que a la tardor pareixia apagat. Ha passat tot l'hivern cremant davall de la neu, dins de la torba, i ara torna a eixir.",
+                    desc: "Quan cau, torna a eixir de terra una vegada, amb un 40 % de vida." },
   // món 2, els Semàfors
   patinet:        { bits: 1, name: "Patinet elèctric", hp: 34, speed: 76, lives: 1, mana: 5, saber: 3, size: 76, runRed: true, noGiant: true, dash: { every: 4, mult: 1.5, dur: 0.6 },
                     lore: "Un patinet de lloguer que algú va deixar tirat a la vorera. Va a tota pastilla, zigzagueja entre la gent i els semàfors no els mira mai.",
@@ -1348,6 +1367,12 @@ const TD_ENEMY_ELEMENTS = {
   fangvessant:    { weak: "gel", strong: "aigua", why: "Gelat torna a ser terra ferma; amb aigua encara és més fang." },
   esllavissada:   { weak: "natura", strong: "fisic", why: "Les arrels són el que aguanta un vessant; els colps el fan caure més." },
   bosborratxo:    { weak: "gel", strong: "natura", why: "Si el terra es torna a gelar, els arbres s'estan drets; ell ja és natura." },
+  pixelmort:      { weak: "electric", strong: "arca", why: "Una descàrrega curta de vegades el ressuscita; per programa no hi ha res a fer." },
+  salvapantalles: { weak: "fisic", strong: "electric", why: "Mou una mica el ratolí i desapareix; de corrent, en viu." },
+  contrasenya:    { weak: "buit", strong: "fisic", why: "El conjunt buit és l'única clau que no ha provat ningú; a colps no s'obri." },
+  mosquitartic:   { weak: "gel", strong: "natura", why: "Una gelada els lleva a tots de colp; de la natura, en són els amos." },
+  virusantic:     { weak: "foc", strong: "gel", why: "La calor el mata; el gel és on ha dormit tota la vida." },
+  foczombi:       { weak: "gel", strong: "natura", why: "Neu i gel fins a baix de tot; la torba i les arrels són el que crema." },
   cursorgel:      { weak: "foc", strong: "gel", why: "Amb una mica de calor es descongela; més fred no li fa res." },
   barra99:        { weak: "arca", strong: "natura", why: "Un bon encanteri (codi que acaba el que comença) la desencalla; pots eixir a passejar mentre carrega: en tornar, encara estarà al 99 %." },
   pantallablava:  { weak: "gel", strong: "electric", why: "S'havia penjat de calor: refredar-la l'arregla. Pegar-li corrent només la torna a penjar." },
@@ -2220,6 +2245,29 @@ TD_WORLDS.push({ id: 604, mode: "gli", name: "L'Allau de l'arxiu", layout: "Dos 
 });
 TD_WORLDS.push({ ...TD_WORLDS.find(w => w.id === 604), id: 704, mode: "glf", name: "L'Allau de la taigà", needs: 703,
   waves: TD_WORLDS.find(w => w.id === 604).waves.map(w => w.map(([t, n, g]) => [{ correucadena: "fangvessant", reenviat: "esllavissada", bolaneu: "bosborratxo", adjunt: "bombmeta", error404: "sutge" }[t] || t, n, g])) });
+// món 5, l'Aurora: una cortina de llum que passeja pel mapa i canvia de color a cada volta
+TD_WORLDS.push({ id: 605, mode: "gli", name: "L'Aurora de l'arxiu", layout: "La cortina", hp: 0.42, mana: 0, needs: 604, glac: true, aurora: true,
+  view: [-700, -340, 3000, 1688],
+  paths: [[[-760, 60], [-200, 60], [-200, -140], [420, -140], [420, 260], [1000, 260], [1000, -60], [1560, -60], [1560, 500], [2120, 500]],
+    [[-760, 1000], [-420, 1000], [-420, 700], [160, 700], [160, 1120], [760, 1120], [760, 700], [1300, 700], [1300, 1120], [1860, 1120], [1860, 500], [2120, 500]]],
+  slots: [[1720, 640], [1720, 340], [2040, 660], [840, 120], [-280, 840], [1400, 120], [20, 860], [260, 0], [1060, 860], [-340, -80], [-620, 860], [560, 0], [1160, 560], [2060, 320], [-80, 560], [1180, -200], [420, 1260], [-20, 120], [1600, 1260], [1420, 420], [460, 960], [1720, 40], [860, 540], [-440, 240], [1500, 840], [560, 440], [1300, 1260], [1140, 260]],
+  crystal: [2120, 495], student: [-600, 440],
+  ext: { pres: [[[-1260, -240], [-760, -240]], [[-1260, 1240], [-760, 1240]]], slots: [[-920, -60], [-940, 440], [-900, 1060], [-1060, -400], [-1060, 1420], [-580, 1200]], view: [-1200, -480, 3560, 2002] },
+  waves: [
+    [["notificacio", 10, 0.7]],
+    [["notificacio", 8, 0.8], ["pixelmort", 4, 1.5]],
+    [["pixelmort", 6, 1.2], ["scroll", 5, 1.2]],
+    [["adjunt", 4, 1.2], ["procrastinacio", 3, 2]],
+    [["pixelmort", 6, 1.1], ["salvapantalles", 1, 1], ["notificacio", 8, 0.7]],
+    [["scroll", 8, 0.9], ["pixelmort", 7, 1]],
+    [["error404", 6, 1.1], ["notificacio", 12, 0.6]],
+    [["pixelmort", 8, 0.9], ["adjunt", 4, 1.1], ["procrastinacio", 4, 1.7]],
+    [["notificacio", 14, 0.4], ["pixelmort", 9, 0.8], ["error404", 5, 1]],
+    [["pixelmort", 10, 0.8], ["contrasenya", 1, 1], ["scroll", 7, 1], ["procrastinacio", 5, 1.5]],
+  ],
+});
+TD_WORLDS.push({ ...TD_WORLDS.find(w => w.id === 605), id: 705, mode: "glf", name: "L'Aurora de la taigà", needs: 704,
+  waves: TD_WORLDS.find(w => w.id === 605).waves.map(w => w.map(([t, n, g]) => [{ pixelmort: "mosquitartic", salvapantalles: "virusantic", contrasenya: "foczombi", adjunt: "fangvessant", error404: "sutge" }[t] || t, n, g])) });
 const TD_ACT2_HP = { abyss: 2.2, metro: 1.2, glac: 3 }, TD_ACT2_RAMP = 30;
 for (const w of TD_WORLDS) if (w.abyss || w.metro || w.glac) w.hpRamp = TD_ACT2_HP[w.abyss ? "abyss" : w.metro ? "metro" : "glac"];
 // (16/12) la Metròpoli era un mur (al bot, ni l'equip final passava el món 1): les distraccions hi tenen menys vida

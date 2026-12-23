@@ -146,4 +146,4 @@ Esperit amb l'allau (M4), Generador amb el cel (M5).
    **Fet (23/12):** els quatre còmics (un sol menut en una gàbia, que furten disfressats de ninots de neu), el Cor (`tdGlacHeartSvg`, `tdGlacHeart`: el món 6
    dels dos, 606 i 706) i els records de la nau. Ixen sols quan toca. Els germans Gel i Pol queden només a les notes.
    **La Matrícula triada per a un planeta no es pot canviar** (Marc, 23/12); només a la versió de proves, des del grimori.
-4. Mons 2, 3 i 4 (**fets**); mons 5-6. 5. Matrícules, formes boreals, Cor i còmic. Balanç al final de cada part.
+4. Mons 2, 3 i 4 (**fets**); món 5, l'Aurora (en marxa: una cortina que passeja i canvia de color a cada volta; blau: gel i aigua; verd: natura i elèctric; roig: foc, físic, arcà i buit. A dins, el color bo +40 % i els altres −15 %. La pell: +60 % i, els altres, +20 % en lloc de perdre. Cinc criatures: Generador, Globus, Oracle, Superconductor i Bedolls; fets el mapa i els dibuixos, per aprovar); món 6. 5. Matrícules, formes boreals, Cor i còmic. Balanç al final de cada part.
