@@ -39,6 +39,29 @@ que s'ajunten (`paths`, `ext.pres`). El gel es dibuixa amb línies de punts del 
 | 5 | Píxel mort · El Salvapantalles · La Contrasenya oblidada | Mosquit àrtic · El Trencagel · El Foc zombi |
 | 6 | Versió sense guardar · L'Arxiu corrupte · **El Zero Absolut** | Bloc a la deriva · La Gran esquerda · **El Desgel** |
 
+## Norma per a crear criatures, a qualsevol planeta (Marc, 23/12)
+Abans d'inventar-ne cap, mirar què passarà als sis mapes. Cada una té una **funció clara i diferent** (zona, cadena, acumulatiu, massiu, control,
+interferir amb el mapa, llarga distància, suport…) i unes quantes **interactuen amb el que passa al mapa**, molt o poc. Tot passiu.
+
+### Proposta de revisió de les 32 (pendent del vist-i-plau de Marc)
+| Criatura | Funció | Amb el mapa |
+|---|---|---|
+| Dissipador | Interferir | Gela el tros de camí de davant: pista pròpia (M1) |
+| Superconductor | Cadena | Damunt del gel, la cadena no té límit de salts (M1) |
+| Gossos de la cua | Llarga distància | Corren per tot el mapa |
+| Oracle boreal | Llarga distància | La profecia cau a qualsevol lloc del mapa |
+| Mamut matricial | Zona | Les xafades trenquen el gel prim (M3) i carreguen l'allau (M4) |
+| Iceberg integral | Massiu | Suma també el mal que fan les altres damunt del gel; en bolcar-se, el camí de davant es gela |
+| Generador d'aurora | Suport | Al M5 tria el color del cel que més convé a l'equip |
+| Cabana refugi | Mal continu | El caliu desgela les criatures (M2) i fon el gel del camí on crema |
+| Globus sonda | Llarga distància | Veu vindre el torb: les de prop no es congelen (M2) |
+| Barrera d'allaus | Control | Desvia l'allau cap a les distraccions (M4) |
+| Sonda de neu | Debilitar | Desenterra les soterrades (M4) |
+| Bosc de bedolls | Control | Les arrels es beuen els tolls del camí i aguanten el terra (M1, M6) |
+| Esperit de la muntanya | Massiu | Els pics tapen el camí un moment; al M4 fa caure l'allau abans |
+Les altres es queden: Floc, Raquetes i Líquen (acumulatiu), Ieti (cadena), Guineu, Avet i Ós (zona; l'Ós ja trenca el gel), Commit (control), Maglev i
+Ren (línia), Pingüí, Linx i Llops (un sol objectiu), Termòmetre, Mussol, Testimoni, Bous mesquers, Llebre i Banc de llavors (suport i marques).
+
 ## Criatures (4 per camp; raresa: c/r, è, ll, m)
 | Camp | Comuna / rara | Èpica | Llegendària | Mítica |
 |---|---|---|---|---|
