@@ -539,7 +539,7 @@ function tdStudentSvg0(equipped = [], attrs = "", force = null) { // force: un v
     art = art.replace(/(id="|url\(#)axo-/g, `$1${uid}-axo-`);
     return `<svg viewBox="2 -32 196 196" preserveAspectRatio="xMidYMax meet" class="td-student-svg axolot${skin ? ` skin-${skin}` : ""}" aria-label="Estudiant (ajolot)" overflow="visible" ${attrs}>${SX ? `<g class="sfx">${SX.back}</g>${art}<g class="sfx">${SX.front}</g>` : art}</svg>`;
   }
-  const w = equipped.map(id => TD_ARTIFACT_WEAR[id]).filter(Boolean);
+  const w = [...equipped].sort((a, b) => (TD_ARTIFACTS[a]?.slot === "ma") - (TD_ARTIFACTS[b]?.slot === "ma")).map(id => TD_ARTIFACT_WEAR[id]).filter(Boolean); // (el de la mà, damunt de tot)
   const skin = S?.skin || equipped.map(id => TD_FROG_SKINS[id]).find(Boolean) || {}; // pell: canvia els colors de la granoteta
   const paint = str => Object.entries(skin).reduce((t, [a, b]) => t.split(a).join(b), str);
   const skinId = equipped.find(id => TD_FROG_SKINS[id]) || "base", K = TD_SKIN_KIT[skinId]; // (la pell també canvia la diadema i el llibre)

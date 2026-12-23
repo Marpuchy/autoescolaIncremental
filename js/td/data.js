@@ -1128,6 +1128,25 @@ const TD_ENEMIES = {
   bufada:         { name: "La Bufada càlida", hp: 2000, speed: 25, lives: 15, mana: 125, saber: 105, size: 170, boss: true, bufa: { every: 6, radius: 270, push: 90 },
                     lore: "Un vent del sud que no tocava. A Sibèria ja han passat estius de trenta-huit graus. Al principi pareix agradable.",
                     desc: "Cada 6 s espenta cap avant les distraccions que té a prop (270). Mentre bufa el torb, es queda parada." },
+  // Glacera, món 3: el Gel prim (encara sense les habilitats: els dibuixos, per aprovar)
+  adjunt:         { name: "Fitxer adjunt", hp: 95, speed: 40, lives: 1, mana: 7, saber: 4, size: 88, art: "adjunt",
+                    lore: "«T'ho torne a enviar per si de cas». Es diu informe_final_BO_v7_definitiu, ocupa quaranta megues i ningú l'ha obert mai.",
+                    desc: "Va tan carregat que pesa el triple damunt del gel." },
+  copiaseg:       { name: "La Còpia de seguretat", hp: 1900, speed: 25, lives: 15, mana: 120, saber: 100, size: 164, boss: true,
+                    lore: "La còpia de la còpia de la còpia. Totes diuen que són l'original, i cap recorda què guardava.",
+                    desc: "Cada poc deixa pel camí una còpia feble d'ella mateixa." },
+  discple:        { name: "El Disc ple", hp: 2100, speed: 23, lives: 15, mana: 130, saber: 110, size: 176, boss: true,
+                    lore: "Quasi tot el que guarda són fotos repetides i vídeos que ningú tornarà a mirar. Li queden 0 bytes lliures i encara té gana.",
+                    desc: "Es menja les distraccions que té a prop: engorda, i cada vegada pesa més." },
+  bombmeta:       { name: "Bombolla de metà", hp: 46, speed: 58, lives: 1, mana: 6, saber: 3, size: 74, art: "bombmeta",
+                    lore: "Quan el terra gelat es desfà, solta el gas que portava mil·lennis guardat. A l'hivern es queda atrapat davall del gel dels llacs, en bombolles blanques.",
+                    desc: "Sura: no pesa gens. Quan esclata damunt del gel, el clavilla." },
+  trencaglac:     { name: "El Trencaglaç", hp: 1900, speed: 25, lives: 15, mana: 120, saber: 100, size: 172, boss: true, mira: true,
+                    lore: "Abans calia per a obrir-se pas tot l'any. Ara hi ha estius que creua el pol sense trencar res, i no sap què fer.",
+                    desc: "Trenca el gel per on passa, i ell no cau mai a l'aigua." },
+  esquerda:       { name: "L'Esquerda", hp: 2100, speed: 24, lives: 15, mana: 130, saber: 110, size: 172, boss: true,
+                    lore: "Primer va ser un soroll, de nit. L'endemà feia un pam. Ara té el seu propi mapa.",
+                    desc: "Obri clavills al camí i bota d'un a l'altre." },
   // món 2, els Semàfors
   patinet:        { bits: 1, name: "Patinet elèctric", hp: 34, speed: 76, lives: 1, mana: 5, saber: 3, size: 76, runRed: true, noGiant: true, dash: { every: 4, mult: 1.5, dur: 0.6 },
                     lore: "Un patinet de lloguer que algú va deixar tirat a la vorera. Va a tota pastilla, zigzagueja entre la gent i els semàfors no els mira mai.",
@@ -1298,6 +1317,12 @@ const TD_ENEMY_ELEMENTS = {
   sutge:          { weak: "aigua", strong: "foc", why: "Amb aigua es neteja; del foc és d'on ve." },
   motoneu:        { weak: "gel", strong: "fisic", why: "Sobre gel de veritat no agafa; els colps els para la carrosseria." },
   bufada:         { weak: "gel", strong: "foc", why: "L'aire fred la para; el calent li dona força." },
+  adjunt:         { weak: "arca", strong: "fisic", why: "Un bon encanteri el comprimix; als colps, tant de pes ni es mou." },
+  copiaseg:       { weak: "buit", strong: "electric", why: "El buit s'emporta les còpies i l'original alhora; el corrent només en fa una altra." },
+  discple:        { weak: "foc", strong: "arca", why: "Tan ple, es calfa de seguida; per a més codi ja no li queda lloc." },
+  bombmeta:       { weak: "foc", strong: "aigua", why: "És gas: una espurna i avant. L'aigua només la fa pujar." },
+  trencaglac:     { weak: "electric", strong: "gel", why: "Un curtcircuit li para els motors; el gel és el que esmorza." },
+  esquerda:       { weak: "natura", strong: "foc", why: "Les arrels la cusen; la calor la fa més ampla." },
   cursorgel:      { weak: "foc", strong: "gel", why: "Amb una mica de calor es descongela; més fred no li fa res." },
   barra99:        { weak: "arca", strong: "natura", why: "Un bon encanteri (codi que acaba el que comença) la desencalla; pots eixir a passejar mentre carrega: en tornar, encara estarà al 99 %." },
   pantallablava:  { weak: "gel", strong: "electric", why: "S'havia penjat de calor: refredar-la l'arregla. Pegar-li corrent només la torna a penjar." },
@@ -2112,6 +2137,30 @@ TD_WORLDS.push({ id: 602, mode: "gli", name: "El Torb de l'arxiu", layout: "Les 
 });
 TD_WORLDS.push({ ...TD_WORLDS.find(w => w.id === 602), id: 702, mode: "glf", name: "El Torb de la taigà", needs: 701, hp: 0.29,
   waves: TD_WORLDS.find(w => w.id === 602).waves.map(w => w.map(([t, n, g]) => [{ error404: "sutge", captcha: "motoneu", murgel: "bufada", cursorgel: "gota" }[t] || t, n, g])) });
+// món 3, el Gel prim: una bassa a cada entrada i una altra on s'ajunten els camins (basses: x, y, rx, ry)
+TD_WORLDS.push({ id: 603, mode: "gli", name: "El Gel prim de l'arxiu", layout: "Tres basses", hp: 0.36, mana: 0, needs: 602, glac: true, prim: true,
+  view: [-700, -340, 3000, 1688],
+  paths: [[[-760, 60], [-300, 60], [-300, -160], [300, -160], [300, 200], [620, 200], [620, 500], [1240, 500], [1240, 60], [1720, 60], [1720, 500], [2120, 500]],
+    [[-760, 980], [-480, 980], [-480, 700], [60, 700], [60, 1120], [620, 1120], [620, 500], [1240, 500], [1240, 900], [1480, 900], [1480, 1160], [1900, 1160], [1900, 500], [2120, 500]]],
+  basses: [[0, -160, 225, 150], [340, 1120, 215, 150], [930, 500, 235, 170]],
+  slots: [[1080, 700], [850, 260], [1660, 1000], [1920, 320], [760, 760], [500, 20], [1380, 720], [140, 20], [-80, 840], [1380, 200], [1720, 700], [-460, -80], [460, 880], [1340, -100], [2080, 760], [1560, 440], [-640, 840], [-600, 220], [540, 1280], [380, -260], [-400, 540], [220, 320], [-80, 520], [1060, 60], [60, 1260], [-160, 140], [1960, 1280], [1840, -60]],
+  crystal: [2120, 495], student: [-600, 420],
+  ext: { pres: [[[-1260, -200], [-760, -200]], [[-1260, 1240], [-760, 1240]]], slots: [[-900, 0], [-940, 420], [-900, 1040], [-1060, -380], [-1060, 1420], [-640, 1160]], view: [-1200, -480, 3560, 2002] },
+  waves: [
+    [["notificacio", 10, 0.7]],
+    [["notificacio", 8, 0.8], ["adjunt", 3, 1.8]],
+    [["adjunt", 5, 1.4], ["scroll", 5, 1.2]],
+    [["error404", 6, 1], ["procrastinacio", 3, 2]],
+    [["adjunt", 6, 1.1], ["copiaseg", 1, 1], ["notificacio", 8, 0.7]],
+    [["scroll", 8, 0.9], ["adjunt", 7, 1]],
+    [["cursorgel", 9, 0.8], ["notificacio", 12, 0.5]],
+    [["adjunt", 9, 0.8], ["error404", 6, 0.9], ["procrastinacio", 4, 1.7]],
+    [["notificacio", 14, 0.4], ["adjunt", 10, 0.7], ["cursorgel", 6, 1]],
+    [["adjunt", 11, 0.7], ["discple", 1, 1], ["scroll", 7, 1], ["procrastinacio", 5, 1.5]],
+  ],
+});
+TD_WORLDS.push({ ...TD_WORLDS.find(w => w.id === 603), id: 703, mode: "glf", name: "El Gel prim de la taigà", needs: 702,
+  waves: TD_WORLDS.find(w => w.id === 603).waves.map(w => w.map(([t, n, g]) => [{ adjunt: "bombmeta", copiaseg: "trencaglac", discple: "esquerda", error404: "sutge", cursorgel: "gota" }[t] || t, n, g])) });
 const TD_ACT2_HP = { abyss: 2.2, metro: 1.2, glac: 3 }, TD_ACT2_RAMP = 30;
 for (const w of TD_WORLDS) if (w.abyss || w.metro || w.glac) w.hpRamp = TD_ACT2_HP[w.abyss ? "abyss" : w.metro ? "metro" : "glac"];
 // (16/12) la Metròpoli era un mur (al bot, ni l'equip final passava el món 1): les distraccions hi tenen menys vida

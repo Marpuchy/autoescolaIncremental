@@ -573,7 +573,7 @@ function tdbIceArt(world) {
   return s;
 }
 function tdbGlacBackground(world) {
-  if ((world.base || world).torb) return tdbTorbBackground(world);
+  if ((world.base || world).torb || (world.base || world).prim) return tdbTorbBackground(world);
   const forest = tdBase(world.mode) === "forestal", { lines, rnd, free, f } = tdbSeaKit(world, forest ? 701 : 601), [cx, cy] = world.crystal;
   const [vx, vy, vw, vh] = (world.extended && world.ext?.view) || world.view || [0, 0, 1600, 900];
   const spots = (n, m) => { const out = []; for (let i = 0; i < 1400 && out.length < n * vw * vh / 1.9e6; i++) { const x = vx - 60 + rnd() * (vw + 120), y = vy - 30 + rnd() * (vh + 90); if (free(x, y, m) && out.every(([a, b]) => Math.hypot(a - x, b - y) > m * 2.3)) out.push([x, y]); } return out; };
@@ -611,9 +611,22 @@ function tdbGlacBackground(world) {
 
 // ---- món 2, el Torb: dues valls blanques i, al mig, la serra que les separa. Tot està mig colgat i inclinat cap on bufa el vent.
 // Informàtica: les antenes de l'arxiu, tortes, i armaris fins a la meitat de neu. Forestal: pins doblegats pel vent, tanques i troncs
+// una bassa del Gel prim: la vora de neu, l'aigua fosca que es veu per davall, bombolles i clavills al gel, i el camí, que ací és de gel clar
+function tdbBassa([x, y, rx, ry], i, { rnd, f, lines, forest, V }) {
+  const n = 14, R = Array.from({ length: n }, () => 0.92 + rnd() * 0.16), ring = (k, dx = 0, dy = 0) => { const P = R.map((r, j) => { const a = j / n * Math.PI * 2; return [x + dx + Math.cos(a) * rx * r * k, y + dy + Math.sin(a) * ry * r * k]; });
+    let d = ""; P.forEach((p, j) => { const q = P[(j + 1) % n], m = [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2]; d += j ? ` Q${f(p[0])} ${f(p[1])} ${f(m[0])} ${f(m[1])}` : `M${f(m[0])} ${f(m[1])}`; }); const p = P[0], q = P[1]; return `${d} Q${f(p[0])} ${f(p[1])} ${f((p[0] + q[0]) / 2)} ${f((p[1] + q[1]) / 2)} Z`; };
+  const cl = (a, k, w) => { let px = x + Math.cos(a) * rx * 0.12, py = y + Math.sin(a) * ry * 0.12, d = `M${f(px)} ${f(py)}`; for (let j = 0; j < k; j++) { const b = a + (rnd() - 0.5) * 1.1; px += Math.cos(b) * rx * 0.2; py += Math.sin(b) * ry * 0.2; d += ` L${f(px)} ${f(py)}`; if (j === 1) d += ` l${f(Math.cos(b + 0.9) * 34)} ${f(Math.sin(b + 0.9) * 26)} M${f(px)} ${f(py)}`; } return `<path d="${d}" stroke="#e8fbff" stroke-width="${w}" fill="none" stroke-linejoin="round" stroke-linecap="round"/>`; };
+  const aigua = forest ? ["#1e5a6c", "#2f7f92", "#14424f"] : ["#14507c", "#2a78ac", "#0c3a5e"];
+  return `<path d="${ring(1.13)}" fill="${forest ? "#dbeaf2" : "#c4e2f2"}"/><path d="${ring(1.03)}" fill="${aigua[2]}"/><path d="${ring(1)}" fill="${aigua[0]}"/><path d="${ring(0.72, V ? 14 : -10, -14)}" fill="${aigua[1]}" opacity="0.55"/>
+    <clipPath id="tdb-bas${i}"><path d="${ring(1)}"/></clipPath><g clip-path="url(#tdb-bas${i})">${Array.from({ length: 5 }, (_, j) => { const a = -0.9 + j * 0.42; return `<path d="M${f(x - rx + j * rx * 0.46)} ${f(y + ry)} L${f(x - rx * 0.6 + j * rx * 0.46)} ${f(y - ry)}" stroke="#fff" stroke-width="${j % 2 ? 26 : 10}" opacity="0.07"/>`; }).join("")}
+      ${lines(94, `stroke="${aigua[2]}" opacity="0.55"`)}${lines(80, 'stroke="#a8e0f4" opacity="0.5"')}${lines(66, 'stroke="#d6f4ff" opacity="0.34"')}</g>
+    <g class="tdb-clav" data-b="${i}">${[0.4, 1.7, 2.7, 3.8, 5.2].map((a, j) => cl(a + rnd() * 0.4, 3 + j % 2, j % 2 ? 2.6 : 3.8)).join("")}</g>
+    ${Array.from({ length: 9 }, () => { const a = rnd() * 6.28, r = 0.5 + rnd() * 0.36, s = 5 + rnd() * 9; return `<ellipse cx="${f(x + Math.cos(a) * rx * r)}" cy="${f(y + Math.sin(a) * ry * r)}" rx="${f(s)}" ry="${f(s * 0.62)}" fill="#e8fbff" opacity="0.5"/>`; }).join("")}`;
+}
 function tdbTorbBackground(world) {
-  const forest = tdBase(world.mode) === "forestal", { lines, rnd, free, f } = tdbSeaKit(world, forest ? 702 : 602), [cx, cy] = world.crystal;
-  const [vx, vy, vw, vh] = (world.extended && world.ext?.view) || world.view, my = 500;
+  const forest = tdBase(world.mode) === "forestal", K = tdbSeaKit(world, (forest ? 700 : 600) + ((world.base || world).prim ? 3 : 2)), { lines, rnd, f } = K, [cx, cy] = world.crystal;
+  const [vx, vy, vw, vh] = (world.extended && world.ext?.view) || world.view, my = 500, basses = (world.base || world).basses || []; // (basses: el Gel prim)
+  const free = (x, y, m) => K.free(x, y, m) && basses.every(([a, b, p, q]) => ((x - a) / (p + m)) ** 2 + ((y - b) / (q + m)) ** 2 > 1);
   // al mòbil el mapa va girat: el que està dret es torna a posar dret (dr) i es comprova el lloc que ocupa de veritat (fr, desplaçament en pantalla)
   const V = tdb?.portrait, fr = (x, y, dx, dy, m) => free(x + (V ? dy : dx), y + (V ? -dx : dy), m), dr = (x, y, k) => V ? `translate(${f(x + k)} ${f(y)}) rotate(-90)` : `translate(${f(x)} ${f(y + k)})`;
   const pick = a => a[Math.floor(rnd() * a.length)], used = [];
@@ -625,7 +638,7 @@ function tdbTorbBackground(world) {
   // la terra més clara de cada vall i la franja fosca de la serra
   const serra = `<path d="M${vx - 200} ${my - 70} Q${vx + vw * 0.25} ${my - 120} ${vx + vw * 0.45} ${my - 60} T${cx - 260} ${my} Q${vx + vw * 0.5} ${my + 130} ${vx + vw * 0.25} ${my + 80} T${vx - 200} ${my + 90} Z" fill="${col.sh}" opacity="0.28"/>`;
   const pic = (h, w) => `<ellipse cx="10" cy="4" rx="${f(w * 1.1)}" ry="${f(h * 0.13)}" fill="${col.sh}" opacity="0.5"/><path d="M${f(-w)} 0 L${f(-w * 0.42)} ${f(-h * 0.62)} L${f(-w * 0.24)} ${f(-h * 0.55)} L${f(w * 0.06)} ${f(-h)} L${f(w * 0.4)} ${f(-h * 0.52)} L${f(w * 0.6)} ${f(-h * 0.58)} L${f(w)} 0 Q0 ${f(h * 0.1)} ${f(-w)} 0 Z" fill="${col.roca[0]}"/><path d="M${f(w * 0.06)} ${f(-h)} L${f(w * 0.4)} ${f(-h * 0.52)} L${f(w * 0.6)} ${f(-h * 0.58)} L${f(w)} 0 L${f(w * 0.3)} ${f(h * 0.04)} L${f(w * 0.12)} ${f(-h * 0.5)} Z" fill="${col.roca[1]}"/><path d="M${f(w * 0.06)} ${f(-h)} L${f(w * 0.3)} ${f(-h * 0.66)} L${f(w * 0.17)} ${f(-h * 0.6)} L${f(w * 0.08)} ${f(-h * 0.46)} L${f(-w * 0.08)} ${f(-h * 0.6)} L${f(-w * 0.22)} ${f(-h * 0.44)} L${f(-w * 0.2)} ${f(-h * 0.6)} Z M${f(-w * 0.42)} ${f(-h * 0.62)} L${f(-w * 0.3)} ${f(-h * 0.58)} L${f(-w * 0.44)} ${f(-h * 0.38)} L${f(-w * 0.62)} ${f(-h * 0.36)} Z" fill="${col.neu}"/>`;
-  const pics = spot(15, 62, (x, y) => Math.abs(y - my) < 120 && x > -340 && x < cx - 220 && fr(x, y, 0, -62, 6) && fr(x, y, 0, -112, 14) && fr(x, y, 0, 30, 20) && fr(x, y, -70, 20, 6) && fr(x, y, 70, 20, 6), 1.7).map(([x, y]) => { const h = 118 + rnd() * 58; return `<g transform="${dr(x, y, 48)}">${pic(h, h * 0.72)}</g>`; }).join("");
+  const pics = basses.length ? "" : spot(15, 62, (x, y) => Math.abs(y - my) < 120 && x > -340 && x < cx - 220 && fr(x, y, 0, -62, 6) && fr(x, y, 0, -112, 14) && fr(x, y, 0, 30, 20) && fr(x, y, -70, 20, 6) && fr(x, y, 70, 20, 6), 1.7).map(([x, y]) => { const h = 118 + rnd() * 58; return `<g transform="${dr(x, y, 48)}">${pic(h, h * 0.72)}</g>`; }).join("");
   // montonets de neu amb la cresta que s'emporta el vent (tot cap a la dreta)
   const duna = () => { const w = 60 + rnd() * 50; return `<path d="M${f(-w)} 10 Q${f(-w * 0.3)} ${f(-w * 0.42)} ${f(w * 0.4)} ${f(-w * 0.3)} Q${f(w * 0.2)} ${f(-w * 0.1)} ${f(w)} 12 Q0 22 ${f(-w)} 10 Z" fill="${col.neu}" opacity="0.8"/><path d="M${f(w * 0.4)} ${f(-w * 0.3)} Q${f(w * 0.2)} ${f(-w * 0.1)} ${f(w)} 12 Q${f(w * 0.3)} 18 0 17 Q${f(w * 0.1)} ${f(-w * 0.08)} ${f(w * 0.4)} ${f(-w * 0.3)} Z" fill="${col.edge}" opacity="0.6"/><path d="M${f(w * 0.5)} ${f(-w * 0.34)} h${f(w * 0.5)} M${f(w * 0.46)} ${f(-w * 0.2)} h${f(w * 0.34)}" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity="0.55"/>`; };
   const peu = (w, h = 20) => `<path d="M${-w} 8 Q${f(-w * 0.4)} ${-h} ${f(w * 0.2)} ${f(-h * 0.7)} Q${f(w * 0.7)} ${f(-h * 0.5)} ${w} 8 Q0 18 ${-w} 8 Z" fill="${col.neu}"/>`;
@@ -634,16 +647,16 @@ function tdbTorbBackground(world) {
   const pi = () => { const h = 116 + rnd() * 40, k = h * (0.2 + rnd() * 0.12); let s = `<ellipse cx="${f(k * 0.7)}" cy="6" rx="${f(h * 0.36)}" ry="${f(h * 0.09)}" fill="${col.sh}" opacity="0.45"/><path d="M-5 2 Q0 ${f(-h * 0.3)} ${f(k * 0.3)} ${f(-h * 0.5)}" stroke="#4a342a" stroke-width="10" fill="none"/>`;
     for (let i = 0; i < 4; i++) { const t = i / 3, y = -h * (0.16 + t * 0.56), x = k * t * t * 1.05, w = h * (0.27 - t * 0.14), top = y - h * 0.29, tx = x + k * 0.34; s += `<path d="M${f(tx)} ${f(top)} L${f(x + w * 1.2)} ${f(y + 5)} Q${f(x)} ${f(y + 13)} ${f(x - w * 0.8)} ${f(y - 3)} Z" fill="${i % 2 ? "#2a5a54" : "#214c4a"}"/><path d="M${f(tx)} ${f(top)} L${f(x - w * 0.8)} ${f(y - 3)} Q${f(x - w * 0.3)} ${f(y - 2)} ${f(x - w * 0.12)} ${f(y - h * 0.1)} Z" fill="${col.neu}"/>`; } return s + peu(h * 0.24, 12); };
   const tanca = () => `<ellipse cx="6" cy="6" rx="66" ry="8" fill="${col.sh}" opacity="0.4"/><g transform="rotate(5)" stroke-linecap="round"><path d="M-54 -34 L58 -26 M-54 -16 L58 -10" stroke="#8a6448" stroke-width="7"/>${[-44, -8, 28].map(x => `<path d="M${x} 4 L${x + 5} -46" stroke="#6a4a34" stroke-width="9"/>`).join("")}<path d="M-56 -39 L10 -34" stroke="${col.neu}" stroke-width="7"/></g>${peu(62, 16)}`;
-  const dalt = (x, y) => (Math.abs(y - my) > 150 || x < -340) && fr(x, y, 10, -70, 14) && fr(x, y, 20, -25, 24) && fr(x, y, 0, 34, 24);
+  const dalt = (x, y) => (basses.length || Math.abs(y - my) > 150 || x < -340) && fr(x, y, 10, -70, 14) && fr(x, y, 20, -25, 24) && fr(x, y, 0, 34, 24);
   const grans = spot(forest ? 20 : 13, 50, dalt).map(([x, y], i) => `<g transform="${dr(x, y, 32)}">${forest ? i % 5 === 3 ? tanca() : pi() : i % 3 === 0 ? antena() : armari(i)}</g>`).join("");
   const dunes = spot(22, 34, (x, y) => fr(x, y, 50, 0, 16) && fr(x, y, -50, 0, 16)).map(([x, y]) => `<g transform="${dr(x, y, 8)}">${duna()}</g>`).join("");
   const vent = Array.from({ length: 46 }, () => { const x = vx + rnd() * vw, y = vy + rnd() * vh, w = 90 + rnd() * 220; return `<path d="M${f(x)} ${f(y)} q${f(w * 0.5)} ${f(-10 - rnd() * 10)} ${f(w)} 4" stroke="#fff" stroke-width="${f(2 + rnd() * 3)}" fill="none" stroke-linecap="round" opacity="${(0.1 + rnd() * 0.16).toFixed(2)}"/>`; }).join("");
   return `<rect x="-3000" y="-1800" width="7600" height="4800" fill="${col.base}"/>
     <radialGradient id="tdb-vig" gradientUnits="userSpaceOnUse" cx="${vx + vw / 2}" cy="${vy + vh / 2}" r="${f(vw * 0.72)}"><stop offset="0.45" stop-color="#04101e" stop-opacity="0"/><stop offset="0.9" stop-color="#04101e" stop-opacity="0.5"/></radialGradient>
     <radialGradient id="tdb-pearl" gradientUnits="userSpaceOnUse" cx="${cx}" cy="${cy}" r="320"><stop offset="0" stop-color="${col.glow}" stop-opacity="0.3"/><stop offset="1" stop-color="${col.glow}" stop-opacity="0"/></radialGradient>
-    ${plates}${serra}<circle cx="${cx}" cy="${cy}" r="320" fill="url(#tdb-pearl)"/>
+    ${plates}${basses.length ? "" : serra}<circle cx="${cx}" cy="${cy}" r="320" fill="url(#tdb-pearl)"/>
     ${lines(110, `stroke="${col.sh}" opacity="0.4" transform="translate(6 14)"`)}${lines(104, `stroke="${col.neu}" opacity="0.75"`)}${lines(90, `stroke="${col.edge}"`)}${lines(80, `stroke="${col.mid}"`)}${lines(42, `stroke="${col.snow}" stroke-dasharray="70 26 34 18" opacity="0.8"`)}
-    ${dunes}${pics}${grans}${vent}<rect x="-3000" y="-1800" width="7600" height="4800" fill="url(#tdb-vig)" pointer-events="none"/>`;
+    ${basses.map((b, i) => tdbBassa(b, i, { rnd, f, lines, forest, V })).join("")}${dunes}${pics}${grans}${basses.length ? "" : vent}<rect x="-3000" y="-1800" width="7600" height="4800" fill="url(#tdb-vig)" pointer-events="none"/>`;
 }
 
 // ---- món 2, el Torb: cada 18 s una ràfega escombra el mapa i congela 3 criatures a l'atzar durant 4 s. Les de foc, mai. Tot passiu.
