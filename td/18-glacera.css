@@ -277,3 +277,9 @@
 .tdsp-canvi { margin-top: 10px; } .tdsp-canvi summary { cursor: pointer; padding: 8px 0; color: #aab3c0; }
 .tdsp-card [data-space="go2"] { position: sticky; bottom: 0; box-shadow: 0 -8px 12px #2b313b; }
 @media (prefers-reduced-motion: reduce) { .glac-ph .gf-cel { animation: none; } }
+
+/* les que interactuen amb el mapa */
+.es-pic.mur { animation-duration: 2.1s; } .tdb-desfet { animation: gz-entra 0.4s ease-out; transition: opacity 0.5s; } .tdb-desfet.gone { opacity: 0; }
+@keyframes gz-entra { from { opacity: 0; } }
+.bd-beu path { fill: none; stroke: #c8925a; stroke-width: 7; stroke-linecap: round; stroke-dasharray: 1; animation: os-cl 0.6s ease-out both; } .bd-beu { animation: gz-fora 0.9s ease-in forwards; }
+.au.cel { animation-duration: 1.5s; opacity: 0.75; }

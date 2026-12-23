@@ -231,8 +231,7 @@
 @keyframes fs-charge { 0% { opacity: 0; transform: scale(0.6); } 60% { opacity: 1; transform: scale(1.05); filter: drop-shadow(0 0 0 #ff3b4e); } 100% { transform: scale(1); filter: drop-shadow(0 0 12px #ff3b4e); } }
 #td-forge-show .fs-new .fs-root { filter: drop-shadow(0 0 0 #ff3b4e); transition: filter 0.6s; }
 #td-forge-show.lit .fs-new .fs-root, #td-forge-show.done .fs-new .fs-root { filter: drop-shadow(0 0 14px #ff3b4e); }
-#td-forge-show.done .fs-src { display: none; }
-#td-forge-show.done .fs-new .fs-p { opacity: 1 !important; transform: none !important; }
+#td-forge-show:is(.munta, .done) .fs-src { display: none; }
 #td-forge-show .fs-title { position: relative; text-align: center; opacity: 0; transform: translateY(14px); transition: opacity 0.5s, transform 0.5s; }
 #td-forge-show.lit .fs-title, #td-forge-show.done .fs-title { opacity: 1; transform: none; }
 #td-forge-show .fs-kicker { color: #ff3b4e; font-weight: 900; letter-spacing: 0.3em; text-transform: uppercase; font-size: 0.85rem; text-shadow: 0 0 12px #ff3b4e; }
@@ -293,7 +292,8 @@ body.tdb-away #tdb-svg .tdb-num { animation: none !important; }
 .tdc-ecoducte .deer { animation: tdc-deer 6s ease-in-out infinite; }
 @keyframes tdc-deer { 0%, 100% { transform: translateX(-26px); } 50% { transform: translateX(26px) ; } }
 /* Microreserva: les flors es gronxen */
-.tdc-microreserva .grow > g { transform-box: fill-box; transform-origin: 50% 100%; animation: tde-ant 2.6s ease-in-out infinite; }
+.tdc-microreserva .grow > g { transform-box: fill-box; transform-origin: 50% 100%; animation: mr-flor 2.6s ease-in-out infinite; } /* (rotate i no transform: el transform del dibuix diu on va cada flor) */
+@keyframes mr-flor { 0%, 100% { rotate: -5deg; } 50% { rotate: 5deg; } }
 .tdc-microreserva .grow > g:nth-child(2) { animation-delay: -0.9s; }
 .tdc-microreserva .grow > g:nth-child(3) { animation-delay: -1.7s; }
 /* millora del Montecarlo damunt de la criatura */

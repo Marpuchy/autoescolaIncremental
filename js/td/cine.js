@@ -1,0 +1,40 @@
+// ===== ESTUDI: EL CINE DE LA NAU (23/12, ho va demanar Marc) =====
+// Una sala de la nau (tools/nau.js) per a tornar a vore les animacions que ja has vist: els còmics dels Cors, les invocacions
+// mítiques, les fusions i les gemmes. No guarda res: el que s'ha vist es dedueix de la partida. L'escenari (#td-cine) té les
+// cortines i, a dins, la mateixa animació de sempre (lobby.js, act2.js, cerimonia.js). Estils: td/19-cerimonia.css
+const TD_CINE = { comics: ["📖", "Còmics"], mitics: ["🌟", "Mítiques"], fusions: ["🎓", "Fusions"], gemmes: ["💎", "Gemmes"] };
+let tdCineTab = "comics";
+// les pel·lícules de cada secció: { id, name, art, seen, play }. A la cartellera només ixen les vistes. Només les de la carrera de qui juga
+function tdCineList(tab) {
+  const room = tdA2Room(), mine = id => tdBase(tdModeOf(id)) === room && TD_ART[id] && (tdGlacOn() || tdPlanetOf(tdModeOf(id)) !== "glacera");
+  const byPlace = (a, b) => tdShipPlace(a) - tdShipPlace(b);
+  if (tab === "comics") return Object.keys(TD_COMICS).filter(pl => TD_A2_PLANETS[pl] ? tdA2Unlocked(pl) || tdHeartHave(pl) : true).map(pl => ({ id: pl, name: TD_COMICS[pl].title, where: pl, art: `<svg viewBox="-60 -60 120 120" aria-hidden="true">${cmIds(tdHeartSvg(pl))}</svg>`, seen: !!td.comics[pl], play: () => tdComicOpen(pl) }));
+  if (tab === "mitics") return Object.keys(TD_DEFENDERS).filter(id => TD_DEFENDERS[id].rar === "mitic" && mine(id)).sort(byPlace).map(id => ({ id, name: TD_DEFENDERS[id].name, where: tdPlanetOf(tdModeOf(id)), art: tdCreatureSvg(id), seen: tdKnown(id) || !!TD_MERGED[id], play: () => tdCineStage((host, done) => {
+    const box = $("td-summon"), home = box.parentNode, next = box.nextSibling; host.append(box); tdReveal([{ id, stars: 1, after: () => { home.insertBefore(box, next); done(); } }]); }) }));
+  if (tab === "fusions") return Object.keys(TD_FORGE).filter(id => TD_DEFENDERS[id]?.rar === "mh" && mine(id)).sort(byPlace).map(id => ({ id, name: TD_DEFENDERS[id].name, where: tdPlanetOf(tdModeOf(id)), art: tdCreatureSvg(id), seen: tdKnown(id), play: () => tdCineStage((host, done) => tdForgeAnim(id, { host, done })) }));
+  return Object.keys(TD_A2_GEM).filter(tdA2Unlocked).map(pl => { const mode = TD_A2_PLANETS[pl].rooms[room], id = tdA2Carry(room, pl), form = id && (TD_MH_METRO_DATA[id]?.name || TD_MH_ABYSS[id]?.name || TD_DEFENDERS[id].name);
+    return { id: pl, name: form || TD_A2_GEM[pl].name, where: pl, art: id ? tdFormSvg(id, 4) : "", seen: !!(id && td.a2?.imbued?.[mode]), play: () => tdCineStage((host, done) => tdImbueShow(id, mode, done, form)) }; });
+}
+// (les Matrícules, amb la forma de la Terra mentre s'és al cine, com al grimori de la nau)
+const tdCineWith = fn => { const keep = tdRoom; tdRoom = tdA2Room(); tdMhApply(); try { return fn(); } finally { tdRoom = keep; tdMhApply(); } };
+function tdCineOpen(tab = tdCineTab) {
+  tdCineTab = TD_CINE[tab] ? tab : "comics";
+  const L = tdCineSeen(), box = $("ship-info");
+  box.innerHTML = `<div class="td-card cine-card" role="dialog" aria-label="La cartellera del cine"><button class="small secondary hub-card-close" data-shipinfo="close" aria-label="Tancar">✕</button>
+    <h3>🎬 La cartellera</h3><div class="td-tabs cine-tabs">${Object.entries(TD_CINE).map(([k, [ic, n]]) => `<button class="td-tab${k === tdCineTab ? " on" : ""}" data-cinetab="${k}" aria-pressed="${k === tdCineTab}">${ic} ${n}</button>`).join("")}</div>
+    <p class="muted cine-n">${L.length ? "Tria'n una i s'apaguen els llums." : "Encara no n'has vist cap. Quan en veges una, la podràs repetir ací."}</p>
+    <div class="cine-grid">${L.map((m, i) => `<button class="cine-film" data-cine="${i}"><span class="cine-art">${m.art}</span><b>${m.name}</b><small>${tdPlanetIcon(m.where)} ${tdPlanetName(m.where)}</small></button>`).join("")}</div></div>`;
+  box.hidden = false;
+}
+const tdCineSeen = () => tdCineWith(() => tdCineList(tdCineTab)).filter(m => m.seen);
+function tdCinePlay(i) { tdCineSeen()[i]?.play(); }
+// l'escenari: s'apaguen els llums, s'obrin les cortines i, en acabar, es tanquen
+function tdCineStage(run) {
+  if (document.getElementById("td-cine")) return;
+  const el = document.createElement("div"), keep = tdRoom, calm = matchMedia("(prefers-reduced-motion: reduce)").matches; el.id = "td-cine"; el.setAttribute("role", "dialog"); el.setAttribute("aria-label", "Sessió de cine");
+  el.innerHTML = `<div class="cine-host"></div><div class="cine-cort l"></div><div class="cine-cort r"></div>`; document.body.append(el);
+  tdRoom = tdA2Room(); tdMhApply();
+  const done = () => { el.classList.remove("obert"); setTimeout(() => { el.remove(); tdRoom = keep; tdMhApply(); tdCineOpen(); }, calm ? 0 : 700); };
+  setTimeout(() => { el.classList.add("obert"); run(el.querySelector(".cine-host"), done); }, calm ? 0 : 750);
+}
+document.addEventListener("click", ev => { const t = ev.target.closest?.("#ship-info [data-cinetab], #ship-info [data-cine]"); if (!t) return; if (t.dataset.cinetab) tdCineOpen(t.dataset.cinetab); else tdCinePlay(+t.dataset.cine); });

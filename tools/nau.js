@@ -80,7 +80,7 @@ function room(id, name, tint, build) {
 const doorTo = (add, side, a0, a1, to, label, color) => { const d = door(side, a0, a1, color, false); add(d.svg, { spot: `go:${to}`, title: `Porta: ${label}`, hit: d.hit }); };
 const doorLocked = (add, side, a0, a1) => { const d = door(side, a0, a1, "#e0514a", true); add(d.svg, { spot: "lock", title: "Porta tancada", hit: d.hit }); };
 const SHIP_PLANT_NAMES = { carrasca: "Carrasca", pi: "Pi blanc", margallo: "Margalló", romer: "Romer", farigola: "Farigola", llentiscle: "Llentiscle", kelp: "Kelp gegant" };
-const C = { control: "#4aa8ff", servidors: "#c89aff", hivernacle: "#3cc46a", trofeus: "#f2c200" };
+const C = { control: "#4aa8ff", servidors: "#c89aff", hivernacle: "#3cc46a", trofeus: "#f2c200", cine: "#e0364a" };
 
 // ---------------------------------------------------------------- sala de control
 // el faristol amb el grimori de totes les criatures (→ ship.js obri el grimori de la nau). theme: el color de la sala
@@ -175,7 +175,8 @@ room("control", "Sala de control", C.control, (add) => {
   // les dues portes: a l'esquerra, Botànica; a la dreta, Informàtica (i de totes dues, a la sala de trofeus). A cada sala,
   // la porta per on entres queda a l'altre costat: si hi vas per la dreta, en entrar la tens a l'esquerra
   doorTo(add, "l", 0.9, 1.9, "hivernacle", "hivernacle de Botànica", C.hivernacle);
-  doorTo(add, "r", 0.9, 1.9, "servidors", "sala d'Informàtica", C.servidors);
+  doorTo(add, "r", 1.72, 2.6, "cine", "el cine", C.cine); // (al fons; la d'Informàtica, un poc més avant)
+  doorTo(add, "r", 0.5, 1.42, "servidors", "sala d'Informàtica", C.servidors);
 });
 
 // ---------------------------------------------------------------- sala d'Informàtica: un laboratori de hacker
@@ -371,6 +372,54 @@ room("trofeus", "Sala de trofeus", C.trofeus, (add, extra) => {
     g += quad(face(gl, "front"), 0.1, 0.1, 0.22, 0.7, `fill="#fff" opacity="0.18"`);
     add(g);
   }
+});
+// ---------------------------------------------------------------- el cine (23/12, ho va demanar Marc): per a tornar a vore les
+// animacions que ja has vist (js/td/cine.js). La pantalla gran i els quatre cartells de les parets porten a la cartellera
+room("cine", "Cine", C.cine, (add) => {
+  const side = (x, y0, z0, y1, z1, attrs) => poly([[x, y1, z0], [x, y1, z1], [x, y0, z1], [x, y0, z0]], attrs);
+  // parets de vellut, terra de moqueta amb el passadís i el sostre fosc amb estels
+  let s = poly([[-W, 0, Z], [W, 0, Z], [W, 0, BACK], [-W, 0, BACK]], `fill="#2a0e16"`) + poly([[-W, 0, Z], [-W, 0, BACK], [-W, H, BACK], [-W, H, Z]], `fill="#3d1220"`) + poly([[W, 0, Z], [W, 0, BACK], [W, H, BACK], [W, H, Z]], `fill="#3d1220"`);
+  s += poly([[-W, 0, BACK], [W, 0, BACK], [W, H, BACK], [-W, H, BACK]], `fill="#1c0a10"`) + poly([[-W, H, Z], [W, H, Z], [W, H, BACK], [-W, H, BACK]], `fill="#12070c"`);
+  for (const x of [-W, W]) { for (let z = -0.6; z < BACK; z += 0.4) s += line([x, 0.42, z], [x, H - 0.12, z], `stroke="#5a1c2e" stroke-width="3"`); s += side(x, 0, Z, 0.4, BACK, `fill="#241018"`) + side(x, 0.4, Z, 0.45, BACK, `fill="#d8a848"`) + side(x, H - 0.14, Z, H - 0.09, BACK, `fill="#d8a848"`); }
+  s += poly([[-0.3, 0.003, Z], [0.3, 0.003, Z], [0.3, 0.003, BACK - 0.3], [-0.3, 0.003, BACK - 0.3]], `fill="#8a1c30"`);
+  for (const x of [-0.3, 0.3]) { s += poly([[x - 0.02, 0.004, Z], [x + 0.02, 0.004, Z], [x + 0.02, 0.004, BACK - 0.3], [x - 0.02, 0.004, BACK - 0.3]], `fill="#d8a848"`); for (let z = -0.4; z < BACK - 0.4; z += 0.45) { const [px, py] = P(x * 1.12, 0.01, z); s += `<circle cx="${r(px)}" cy="${r(py)}" r="${r(cam.scale(z) * 0.014 + 1)}" fill="#ffe9a0" class="sh-led" style="animation-delay:-${(z + 1).toFixed(1)}s"/>`; } }
+  for (let i = 0; i < 34; i++) { const [px, py] = P(-1.8 + rnd(i, 21) * 3.6, H - 0.002, 0 + rnd(i, 22) * 3.3); s += `<circle cx="${r(px)}" cy="${r(py)}" r="${(1 + rnd(i, 23) * 1.6).toFixed(1)}" fill="#fff" opacity="${(0.35 + rnd(i, 24) * 0.5).toFixed(2)}"/>`; }
+  add(s);
+  // la pantalla, amb el compte arrere de les pel·lícules velles
+  let sc = rect(-1.42, 0.62, 1.42, 2.22, `fill="#0a0508"`) + rect(-1.34, 0.7, 1.34, 2.14, `fill="#e9e4d4"`);
+  const [cx, cy] = P(0, 1.42, BACK), k = cam.scale(BACK);
+  sc += `<g stroke="#6a6458" fill="none"><path d="M${r(cx - 1.34 * k)} ${r(cy)} H${r(cx + 1.34 * k)} M${r(cx)} ${r(cy - 0.72 * k)} V${r(cy + 0.72 * k)}" stroke-width="2"/><circle cx="${r(cx)}" cy="${r(cy)}" r="${r(0.6 * k)}" stroke-width="4"/><circle cx="${r(cx)}" cy="${r(cy)}" r="${r(0.5 * k)}" stroke-width="3"/></g><g class="cine-agulla" style="transform-origin:${r(cx)}px ${r(cy)}px"><path d="M${r(cx)} ${r(cy)} V${r(cy - 0.72 * k)}" stroke="#4a4438" stroke-width="4"/></g><text x="${r(cx)}" y="${r(cy + 0.2 * k)}" text-anchor="middle" font-size="${r(0.58 * k)}" font-weight="900" font-family="Georgia, serif" fill="#2a2620">3</text>`;
+  add(sc, { spot: "cine", title: "La pantalla: la cartellera", hit: bbox([[-1.42, 0.62, BACK], [1.42, 2.22, BACK]]) });
+  // cortines i bambolina
+  const fold = (x0, x1, y0, y1, n, z) => Array.from({ length: n }, (_, i) => poly([[x0 + (x1 - x0) * i / n, y1, z], [x0 + (x1 - x0) * (i + 1) / n, y1, z], [x0 + (x1 - x0) * (i + 1) / n, y0, z], [x0 + (x1 - x0) * i / n, y0, z]], `fill="${["#a81c34", "#7e1226", "#c42a44"][i % 3]}"`)).join("");
+  let co = fold(-1.98, -1.34, 0.02, 2.36, 7, BACK - 0.08) + fold(1.34, 1.98, 0.02, 2.36, 7, BACK - 0.08);
+  for (const s0 of [-1, 1]) { const [a, b] = P(s0 * 1.98, 1.02, BACK - 0.09), [c, d] = P(s0 * 1.34, 0.94, BACK - 0.09); co += `<path d="M${r(a)} ${r(b)} Q${r((a + c) / 2)} ${r(d + 18)} ${r(c)} ${r(d)}" stroke="#e8b84a" stroke-width="7" fill="none"/>`; }
+  for (let i = 0; i < 9; i++) { const x0 = -1.98 + i * 0.44, [a, b] = P(x0, 2.44, BACK - 0.1), [c] = P(x0 + 0.44, 2.44, BACK - 0.1), [, d] = P(x0, 2.18, BACK - 0.1); co += `<path d="M${r(a)} ${r(b)} H${r(c)} V${r((b + d) / 2)} Q${r((a + c) / 2)} ${r(d + 14)} ${r(a)} ${r((b + d) / 2)} Z" fill="${i % 2 ? "#a81c34" : "#8e162c"}" stroke="#e8b84a" stroke-width="2.5"/>`; }
+  add(co);
+  // el raig del projector, que ix de darrere nostre
+  add(`<g class="cine-raig" pointer-events="none">${poly([[-0.05, 2.42, -0.4], [0.05, 2.42, -0.4], [1.34, 2.14, BACK], [1.34, 0.7, BACK], [-1.34, 0.7, BACK], [-1.34, 2.14, BACK]], `fill="#fff6d8" opacity="0.07"`)}</g>` + box({ x0: -0.17, x1: 0.17, y0: 2.3, y1: 2.5, z0: 0.35, z1: 0.8 }, { front: "#2b2f38", bottom: "#1c2028" }));
+  // els quatre cartells, dos a cada paret: cada un, una secció de la cartellera
+  const ART = { comics: ["#ffd23f", "Còmics", `<path d="M-26 -34 H-3 V-6 H-26 Z M3 -34 H26 V-18 H3 Z M3 -12 H26 V22 H3 Z M-26 0 H-3 V22 H-26 Z" fill="#fff" stroke="#1a1016" stroke-width="3"/><path d="M8 -4 L14 6 L10 6 L15 16" stroke="#e0364a" stroke-width="3" fill="none"/>`],
+    mitics: ["#ff5ab0", "Mítiques", `<path d="M0 -38 L8 -12 L34 -12 L13 4 L21 30 L0 14 L-21 30 L-13 4 L-34 -12 L-8 -12 Z" fill="#fff0f8" stroke="#6a0a3a" stroke-width="3"/>`],
+    fusions: ["#ff3b4e", "Fusions", `<circle cx="-11" cy="-8" r="19" fill="#ffd23f" stroke="#4a0a12" stroke-width="3"/><circle cx="11" cy="-8" r="19" fill="#4ad8ff" fill-opacity="0.85" stroke="#4a0a12" stroke-width="3"/><path d="M-14 24 L0 14 L14 24 L0 32 Z" fill="#fff"/>`],
+    gemmes: ["#5ff0ff", "Gemmes", `<path d="M0 -36 L24 -10 L0 30 L-24 -10 Z" fill="#a98bff" stroke="#10203a" stroke-width="3"/><path d="M-24 -10 H24 M0 -36 L-8 -10 L0 30 L8 -10 Z" stroke="#fff" stroke-width="2" fill="none"/>`] };
+  const cart = (id, sd, z0, z1) => { const [col, name, art] = ART[id], x = sd * (W - 0.004), n0 = sd < 0 ? z0 : z1, n1 = sd < 0 ? z1 : z0;
+    let g = side(x, 0.78, z0 - 0.05, 1.98, z1 + 0.05, `fill="#d8a848"`) + side(x, 0.83, z0, 1.93, z1, `fill="${col}"`) + side(x, 0.83, z0, 1.08, z1, `fill="#1a0c12"`);
+    const at = (u, y) => P(x, y, n0 + (n1 - n0) * u), [ax, ay] = at(0, 1.93), [bx, by] = at(1, 1.93), [dx, dy] = at(0, 0.83);
+    g += `<g transform="matrix(${[(bx - ax) / 80, (by - ay) / 80, (dx - ax) / 110, (dy - ay) / 110, ax, ay].map(v => v.toFixed(4)).join(" ")})"><g transform="translate(40 44)">${art}</g><text x="40" y="103" text-anchor="middle" font-size="14" font-weight="900" font-family="system-ui" fill="#fff">${name}</text></g>`;
+    const [lx, ly] = P(x - sd * 0.05, 2.1, (z0 + z1) / 2); g += `<ellipse cx="${r(lx)}" cy="${r(ly)}" rx="9" ry="6" fill="#ffe9a0"/><ellipse cx="${r(lx)}" cy="${r(ly + 14)}" rx="34" ry="26" fill="#ffe9a0" opacity="0.13"/>`;
+    add(g, { spot: `cine:${id}`, title: `Cartell: ${name}`, hit: bbox([[x, 0.78, z0], [x, 1.98, z1]]) }); };
+  cart("comics", -1, 2.25, 3.0); cart("mitics", 1, 2.25, 3.0); cart("fusions", 1, 1.15, 1.85); cart("gemmes", 1, 0.2, 0.8);
+  doorTo(add, "l", 0.9, 1.9, "control", "sala de control", C.control);
+  // les butaques, d'esquena, en files (les de davant tapen les de darrere) i un cubell de crispetes
+  const seat = (x, z) => { const w = 0.23; let g = shadow({ x0: x - w, x1: x + w, z0: z - 0.2, z1: z + 0.25 }, 0.02, 0.35);
+    g += box({ x0: x - w - 0.05, x1: x - w, y0: 0, y1: 0.56, z0: z - 0.1, z1: z + 0.3 }, { front: "#1a0a10", side: "#12070c", top: "#5a3a20" }) + box({ x0: x + w, x1: x + w + 0.05, y0: 0, y1: 0.56, z0: z - 0.1, z1: z + 0.3 }, { front: "#1a0a10", side: "#12070c", top: "#5a3a20" });
+    const [a, b] = P(x - w, 0.9, z - 0.12), [c, d] = P(x + w, 0.12, z - 0.12), R = (c - a) * 0.28;
+    g += `<path d="M${r(a)} ${r(d)} V${r(b + R)} Q${r(a)} ${r(b)} ${r(a + R)} ${r(b)} H${r(c - R)} Q${r(c)} ${r(b)} ${r(c)} ${r(b + R)} V${r(d)} Z" fill="#a01a30" stroke="#5a0c1a" stroke-width="3"/><path d="M${r(a + (c - a) * 0.16)} ${r(d - 6)} V${r(b + R * 1.1)} M${r(c - (c - a) * 0.16)} ${r(d - 6)} V${r(b + R * 1.1)}" stroke="#c43a50" stroke-width="3" stroke-linecap="round" opacity="0.8"/>`; return g; };
+  let st = ""; for (const z of [2.15, 1.35, 0.55]) for (const x of [-1.3, -0.74, 0.74, 1.3]) st += seat(x, z);
+  const [qx, qy] = P(0.46, 0.0, 0.62), q = cam.scale(0.62) / 100;
+  st += `<g transform="translate(${r(qx)} ${r(qy)}) scale(${q.toFixed(3)})"><ellipse cy="1" rx="12" ry="3" fill="#000" opacity="0.4"/><path d="M-11 -24 H11 L8 0 H-8 Z" fill="#fff"/><path d="M-6.5 -24 H-2 L-1.5 0 H-4.6 Z M2 -24 H6.5 L4.6 0 H1.5 Z" fill="#e0364a"/>${[[-8, -26], [-3, -29], [2, -27], [7, -26], [-5, -24], [4, -31], [0, -24]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3.8" fill="#fff3c4" stroke="#e8c868" stroke-width="0.8"/>`).join("")}</g>`;
+  add(st);
 });
 // marca quina capa porta darrere la criatura d'una vitrina (k = índex del planeta)
 function layersSlot(extra, n, k) { (extra.slotAfter ||= {})[n - 1] = k; }

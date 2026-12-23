@@ -64,16 +64,20 @@ function tdA2Imbue(mode) {
   const id = tdA2Carry(tdBase(mode));
   (td.a2.imbued ||= {})[mode] = true; if (!cloudProd()) tdA2TestLvl = null;
   tdSave(); tdMhApply();
+  tdImbueShow(id, mode, () => { tdRenderLobby?.(); tdSpot("grimori"); tdBook = { tab: TD_DEFENDERS[id].subj, page: tdBookList("grimori", TD_DEFENDERS[id].subj).indexOf(id) + 1 }; tdRenderPanel(); });
+}
+// l'animació (també al cine de la nau). name: el de la forma, si no és la que hi ha posada ara
+function tdImbueShow(id, mode, done, name = TD_DEFENDERS[id].name) {
   const ov = document.createElement("div");
   const G = tdA2GemOf(mode);
   ov.className = `td-imbue${TD_MODE_PLANET[mode] === "metropoli" ? " neo" : ""}`; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-label", `La ${G.name}`);
   ov.innerHTML = `<div class="tdim-stage"><div class="tdim-old">${tdFormSvg(id, 3)}</div><svg class="tdim-fx ifx-${id}${TD_IMBUE_FX[id] ? "" : " ifx-neo"}" viewBox="-6 -10 132 132" aria-hidden="true">${TD_IMBUE_FX[id] || TD_IMBUE_NEO}</svg><div class="tdim-new">${tdFormSvg(id, 4)}</div>
     <svg class="tdim-gem" viewBox="-20 -26 40 52" aria-hidden="true"><path d="M0 -24 L16 -6 L0 24 L-16 -6 Z" fill="${G.fill}" stroke="${G.line}" stroke-width="2.4"/><path d="M-16 -6 H16 M0 -24 L-6 -6 L0 24 L6 -6 Z" fill="none" stroke="${G.in}" stroke-width="1.4"/><circle cx="-5" cy="-12" r="2.4" fill="#fff"/></svg>
     <div class="tdim-flash"></div></div>
-    <h3 class="tdim-name">${TD_DEFENDERS[id].name}</h3><p class="tdim-text">${G.text}</p>
+    <h3 class="tdim-name">${name}</h3><p class="tdim-text">${G.text}</p>
     <button class="tdim-ok">Continuar</button>`;
   document.body.append(ov);
-  const close = () => { ov.remove(); tdRenderLobby?.(); tdSpot("grimori"); tdBook = { tab: TD_DEFENDERS[id].subj, page: tdBookList("grimori", TD_DEFENDERS[id].subj).indexOf(id) + 1 }; tdRenderPanel(); };
+  const close = () => { ov.remove(); done?.(); };
   ov.querySelector(".tdim-ok").addEventListener("click", close);
   setTimeout(() => ov.querySelector(".tdim-ok")?.focus(), 2600);
 }

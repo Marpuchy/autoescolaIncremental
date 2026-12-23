@@ -1,0 +1,54 @@
+/* ===== ESTUDI: CERIMÒNIES (js/td/cerimonia.js): com es munten les mítiques i les Matrícules, i el cine de la nau ===== */
+.ce { position: absolute; inset: 0; pointer-events: none; overflow: hidden; opacity: 0.5; animation: ce-entra 1.2s ease-out both; }
+.ce > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+@keyframes ce-entra { from { opacity: 0; } }
+#td-summon.mite { background: radial-gradient(circle at 50% 42%, #1c0a24 0%, #04030a 70%); }
+#td-summon.mite > .tds-stage, #td-summon.mite > .tds-info { position: relative; }
+/* el muntatge: res es mou sol mentre arriben les peces, i la silueta diu on va cada una */
+.mu-peces, .mu-peces * { animation: none !important; transition: none !important; }
+.mu-ombra { filter: brightness(0) invert(0.75); opacity: 0.17; }
+#td-summon.mite .tds-stage { width: min(430px, 88vw); }
+#td-summon.mite .tds-creature { opacity: 1; width: 78%; height: 78%; animation: none; }
+#td-summon.mite .tds-creature svg { overflow: visible; }
+#td-summon.mite.charging .tds-scroll { animation: tds-burn 0.6s ease-in forwards; }
+#td-summon.mite .tds-circle, #td-summon.mite.charging .tds-circle { animation: td-spin 40s linear infinite; opacity: 0.45; }
+#td-summon.mite.charging, #td-summon.mite.charging .tds-stage, #td-summon.mite .tds-flash, #td-summon.mite.shown .tds-beam { animation: none; }
+#td-summon.mite .tds-rays { opacity: 0; } #td-summon.mite.shown .tds-rays { animation: td-spin 40s linear infinite, ce-raigs 1s forwards; }
+@keyframes ce-raigs { to { opacity: 0.45; } }
+/* el cel de cada planeta */
+.ce-raig { transform-origin: 800px 0; animation: ce-raig 5s calc(var(--i) * -0.9s) ease-in-out infinite alternate; }
+@keyframes ce-raig { from { transform: skewX(-5deg); opacity: 0.07; } to { transform: skewX(6deg); opacity: 0.24; } }
+.ce-torre { animation: ce-torre 0.9s calc(0.3s + var(--i) * 0.13s) cubic-bezier(0.2, 1.2, 0.4, 1) both; }
+@keyframes ce-torre { from { transform: translateY(520px); } }
+.ce-aurora { transform-origin: 800px 0; animation: ce-aurora 4.5s calc(var(--i) * -0.7s) ease-in-out infinite alternate; }
+@keyframes ce-aurora { from { transform: skewX(-9deg) scaleY(0.8); } to { transform: skewX(9deg) scaleY(1.15); } }
+.ce-roda { transform-origin: 800px 400px; animation: ce-roda 60s linear infinite; }
+@keyframes ce-roda { to { transform: rotate(360deg); } }
+/* el que hi sura: runes, bombolles, llums o neu */
+.ce-bits i { position: absolute; bottom: -8%; width: 14px; height: 14px; font: 800 22px system-ui; color: var(--k); opacity: 0; animation: ce-puja var(--t) var(--d) linear infinite; }
+@keyframes ce-puja { 0% { transform: translate(0, 0) scale(var(--s)); opacity: 0; } 12% { opacity: 0.85; } 85% { opacity: 0.7; } 100% { transform: translate(var(--w), -112vh) scale(var(--s)); opacity: 0; } }
+.ce-abisme .ce-bits i { border: 2.5px solid var(--k); border-radius: 50%; width: 18px; height: 18px; }
+.ce-metropoli .ce-bits i { width: 4px; height: 70px; border-radius: 3px; background: var(--k); animation-duration: calc(var(--t) * 0.45); }
+.ce-glacera .ce-bits i { bottom: auto; top: -8%; border-radius: 50%; background: #fff; width: 7px; height: 7px; animation-name: ce-neva; }
+.ce-glacera .ce-bits i:not(:empty) { background: none; }
+@keyframes ce-neva { 0% { transform: translate(0, 0) scale(var(--s)) rotate(0); opacity: 0; } 10% { opacity: 0.9; } 90% { opacity: 0.8; } 100% { transform: translate(calc(var(--w) * 3), 112vh) scale(var(--s)) rotate(240deg); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .ce * { animation: none !important; } .ce-bits { display: none; } }
+/* ---- el cine de la nau (js/td/cine.js) */
+.cine-agulla { animation: ce-roda 4s linear infinite; }
+.cine-raig { animation: cine-raig 0.9s steps(3) infinite alternate; }
+@keyframes cine-raig { from { opacity: 0.75; } to { opacity: 1; } }
+.cine-card { width: min(780px, 94vw); max-height: 88vh; overflow-y: auto; background: #1c0a12; border: 2px solid #d8a848; }
+.cine-card h3 { color: #ffd86a; } .cine-tabs { flex-wrap: wrap; } .cine-n { margin: 8px 0; }
+.cine-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 10px; }
+.cine-film { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 10px 6px; min-width: 0; background: #2c1019; border: 2px solid #6a2436; border-radius: 8px; color: #fff; text-align: center; font: inherit; }
+button.cine-film { cursor: pointer; } button.cine-film:hover, button.cine-film:focus-visible { border-color: #ffd86a; background: #3d1626; }
+.cine-film b { font-size: 0.85rem; line-height: 1.2; } .cine-film small { color: #d8b8a8; font-size: 0.72rem; }
+.cine-art { width: 84px; height: 84px; display: grid; place-items: center; font-size: 2.4rem; font-weight: 900; } .cine-art svg { width: 84px; height: 84px; }
+#td-cine { position: fixed; inset: 0; z-index: 8000; overflow: hidden; background: transparent; }
+.cine-host { position: absolute; inset: 0; background: #05030a; opacity: 0; } #td-cine.obert .cine-host { opacity: 1; }
+.cine-cort { position: absolute; top: 0; bottom: 0; width: 51%; z-index: 9; pointer-events: none; background: repeating-linear-gradient(90deg, #7e1226 0 26px, #a81c34 26px 52px, #c42a44 52px 66px, #a81c34 66px 88px); transition: transform 0.75s cubic-bezier(0.6, 0, 0.3, 1); border-bottom: 14px solid #e8b84a; }
+.cine-cort.l { left: 0; transform: none; animation: cine-l 0.6s ease-out; } .cine-cort.r { right: 0; animation: cine-r 0.6s ease-out; }
+@keyframes cine-l { from { transform: translateX(-100%); } } @keyframes cine-r { from { transform: translateX(100%); } }
+#td-cine.obert .cine-cort.l { transform: translateX(-101%); } #td-cine.obert .cine-cort.r { transform: translateX(101%); }
+@media (prefers-reduced-motion: reduce) { .cine-cort, .cine-agulla, .cine-raig { animation: none; transition: none; } }
+.cine-tabs .td-tab { background: #2c1019; color: #e8c8b8; border: 2px solid #6a2436; } .cine-tabs .td-tab.on { background: #d8a848; color: #1c0a12; border-color: #ffd86a; }

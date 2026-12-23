@@ -8,7 +8,7 @@
 // que se'l pot espentar per segon (la part del que avança) i de colp, perquè moltes criatures ràpides no el deixen clavat
 const TD_ICE = { fast: 1.35, push: 13, bossPush: 4, regen: 0.55, cap: 42 };
 const tdbGlacW = () => tdb.world.base || tdb.world;
-const tdbGlacOn = () => !!tdbGlacW().glac || !!tdb.iceTmp?.length || !!tdb.tanques?.length || !!tdb.renos?.length || Object.values(tdb.towers).some(t => tdPlanetOf(TD_DEFENDERS[t.id].mode) === "glacera");
+const tdbGlacOn = () => !!tdbGlacW().glac || !!tdb.iceTmp?.length || !!tdb.murs?.length || !!tdb.desfets?.length || !!tdb.tanques?.length || !!tdb.renos?.length || Object.values(tdb.towers).some(t => tdPlanetOf(TD_DEFENDERS[t.id].mode) === "glacera");
 // els trams de cada camí que passen per damunt d'una línia de gel (es calcula una vegada per camí)
 function tdbIceIv(P) {
   if (P.iceIv) return P.iceIv;
@@ -20,10 +20,13 @@ function tdbIceIv(P) {
 }
 function tdbOnIce(e) {
   const P = tdbP(e);
+  if (tdb.desfets?.some(T => T.P === P && e.dist >= T.a && e.dist <= T.b)) return false; // (la Cabana refugi l'ha desfet)
   return tdbIceIv(P).some(([a, b]) => e.dist >= a && e.dist <= b) || !!tdb.iceTmp?.some(T => T.P === P && e.dist >= T.a && e.dist <= T.b);
 }
 function tdbGlacTick(dt) {
   if (tdb.iceTmp?.length) for (const T of [...tdb.iceTmp]) if (tdb.time > T.until || !T.el.isConnected) { T.el.classList.add("gone"); setTimeout(() => T.el.remove(), 400); tdb.iceTmp = tdb.iceTmp.filter(o => o !== T); }
+  if (tdb.desfets?.length) tdbDesfetsTick();
+  if (tdb.murs?.length) tdbMursTick();
   for (const e of tdb.enemies) {
     const on = e.hp > 0 && !e.def.fake && tdbOnIce(e);
     if (on !== !!e.onIce) { e.onIce = on; e.el?.classList.toggle("skate", on); }
@@ -40,11 +43,11 @@ function tdbIcePush(e) {
   e.iceB -= k; e.dist = Math.max(0, e.dist - k);
 }
 // un tros de camí que es gela uns segons (la Gota de desgel)
-function tdbIceTmp(P, d, len, dur) {
+function tdbIceTmp(P, d, len, dur, own = false) { // own: el gela una criatura (els bedolls no se'l beuen)
   const a = Math.max(0, d - len / 2), b = Math.min(P.total, d + len / 2), pts = []; for (let s = a; s <= b; s += 10) pts.push(tdbS(...P.at(s)).map(v => v.toFixed(0)).join(","));
   const g = el("g", { class: "tdb-icetmp" }, $("tdb-lines")), L = (w, at) => `<polyline points="${pts.join(" ")}" fill="none" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${at}/>`;
   g.innerHTML = L(66, 'stroke="#e8f9ff" opacity="0.75"') + L(56, 'stroke="#7fd0ea"') + L(5, 'stroke="#fff" stroke-dasharray="22 40" opacity="0.8" transform="translate(-6 -12)"');
-  (tdb.iceTmp ||= []).push({ P, a, b, until: tdb.time + dur, el: g });
+  (tdb.iceTmp ||= []).push({ P, a, b, until: tdb.time + dur, el: g, own });
   if (tdb.iceTmp.length > 8) tdb.iceTmp[0].until = 0;
 }
 
@@ -159,7 +162,7 @@ function tdbPolarFx(t, a, half, big) {
 const tdbAngTo = (t, o) => { const [x, y] = tdbS(...tdbTPos(t)), [a, b] = tdbS(...tdbPos(o)); return Math.atan2(b - y, a - x); };
 // el Superconductor: la descàrrega que passa d'una a l'altra sense perdre mal
 function tdbSuper(t, e, jumps, k = 1) {
-  const S = TD_DEFENDERS.superconductor.sup, hit = new Set([e]); let from = tdbThrowFrom(t, "c"), cur = e;
+  const S = TD_DEFENDERS.superconductor.sup, hit = new Set([e]); let from = tdbThrowFrom(t, "c"), cur = e; if (e.onIce) jumps++; // (damunt del gel, un salt més)
   for (let i = 0; cur && i <= jumps; i++) {
     const [x, y] = tdbPos(cur), to = [x, y - cur.size * 0.45]; if (tdbFxOn()) { tdbBolt(tdbS(...from), tdbS(...to), i ? "#e8fbff" : TD_GLOW.maq); tdbFx("pop", ...tdbS(...to), TD_GLOW.maq); }
     hit.add(cur); const dead = cur; from = to; cur = tdb.enemies.filter(o => !hit.has(o) && tdbVisible(o) && !o.def.pile && tdbDistTo(o, x, y) <= S.radius).sort((a, b) => tdbDistTo(a, x, y) - tdbDistTo(b, x, y))[0];
@@ -265,6 +268,7 @@ TD_STRUCTS.tanca = { match: D => !!D.tanca, html: (slot, st, D) => tdbTancaSpots
 
 // ---- les llegendàries (23/12): tot amb la seua animació, res dels efectes genèrics
 // l'Iceberg: el que hi ha davall de l'aigua (t.fons) es veu pujar dins del dibuix (--fons)
+function tdbBergIce(src, v) { for (const t of Object.values(tdb.towers)) { const B = TD_DEFENDERS[t.id].berg; if (B && t !== src) { t.fons = Math.min(Math.max(t.fons || 0, t.stats.dmg * B.max), (t.fons || 0) + v * B.gel); t.bergNew = true; } } } // (el que peguen les altres damunt del gel també s'afona ací)
 const tdbBergShow = t => t.svg?.style.setProperty("--fons", Math.min(1, (t.fons || 0) / (t.stats.dmg * 3.6)).toFixed(3));
 // el Commit congelat: el glaçó damunt de la distracció i, quan es trenca, on estava apuntada
 function tdbCheckout(t, e, s, ab) {
@@ -298,6 +302,13 @@ function tdbBedDraw(t) {
   t.el?.querySelectorAll(".tdb-brots").forEach(n => n.remove()); t.brotEls = null; const n = t.brots || 0; t.brotsN = n; if (!t.el || !n) return;
   t.el.insertAdjacentHTML("beforeend", `<g class="tdb-brots">${TD_BROTS.slice(0, n).map(([x, y], i) => `<path class="arrel" d="M0 32 Q${x / 2} ${y + 34} ${x} ${y + 22}"/><g transform="translate(${x} ${y + 22}) scale(0.62)"><g class="brot b${i}">${TD_ART.bedolls.brot}</g></g>`).join("")}</g>`);
 }
+// les arrels es beuen els tolls de gel que deixen les gotes i ho tornen en fulles
+function tdbBeu(t) {
+  const [x, y] = tdb.world.slots[t.slot], q = tdb.iceTmp.find(T => !T.own && !T.beu && Math.hypot(T.P.at((T.a + T.b) / 2)[0] - x, T.P.at((T.a + T.b) / 2)[1] - y) <= t.stats.range); if (!q) return;
+  q.beu = true; q.until = Math.min(q.until, tdb.time + 0.7); const [sx, sy] = tdbS(x, y), [a, b] = tdbS(...q.P.at((q.a + q.b) / 2));
+  tdbGz("bd-beu", sx, sy + 30, `<path pathLength="1" d="M${(a - sx).toFixed(0)} ${(b - sy - 30).toFixed(0)} Q${((a - sx) / 2 + 24).toFixed(0)} ${((b - sy) / 2 + 26).toFixed(0)} 0 0"/>`, 900, "tdb-lines");
+  tdbLater(0.7, () => { if (!tdbLive() || tdb.towers[t.slot] !== t) return; tdbRestart(t.svg, "batega"); const L = tdbReal(t).sort((u, v) => v.dist - u.dist); for (let i = 0; i < TD_DEFENDERS.bedolls.bed.beu && L.length; i++) tdbProjectile(t, L[i % L.length], t.stats.dmg * 0.6, { from: tdbThrowFrom(t, "c") }); });
+}
 function tdbBedWave(t) { t.brots = Math.min(TD_DEFENDERS.bedolls.bed.max, (t.brots ?? -1) + 1); }
 // la Manada: quants llops hi ha ara
 function tdbPack(t) { const M = TD_DEFENDERS.llops.manada, [x, y] = tdb.world.slots[t.slot]; return Math.min(M.max, M.base + Object.values(tdb.towers).filter(o => o !== t && Math.hypot(tdb.world.slots[o.slot][0] - x, tdb.world.slots[o.slot][1] - y) <= M.radius).length); }
@@ -307,8 +318,10 @@ function tdbWolves(t, e, n, k, extra) {
     tdbProjectile(t, o, t.stats.dmg * k, { from: [from[0] + (i % 3 - 1) * 16, from[1] + (i % 2 ? 14 : -8)], html: `<g transform="scale(${m} 1)">${TD_ART.llops.proj}</g>` }); if (extra) tdbLast().onHit = extra; });
 }
 function tdbLlegTick(dt) {
-  const T = Object.values(tdb.towers); tdb.testiOn = T.some(t => TD_DEFENDERS[t.id].testi); tdbMiticTick(dt, T);
+  const T = Object.values(tdb.towers); tdb.testiOn = T.some(t => TD_DEFENDERS[t.id].testi); tdb.bergOn = T.some(t => TD_DEFENDERS[t.id].berg); tdbMiticTick(dt, T);
   for (const t of T) { const D = TD_DEFENDERS[t.id];
+    if (t.bergNew && (t.bergT = (t.bergT || 0) - dt) <= 0) { t.bergT = 0.4; t.bergNew = false; tdbBergShow(t); }
+    if (D.bed && tdb.iceTmp?.length) tdbBeu(t);
     if (D.testi && t.capes) { const n = t.capes.length; t.capes = t.capes.filter(c => tdb.time - c[2] < D.testi.dur); if (n !== t.capes.length || t.capesNew) tdbTestiShow(t); }
     if (D.bed) { if (tdb.demo && (t.growT = (t.growT ?? 2.5) - dt) <= 0) { t.growT = 2.5; t.brots = ((t.brots || 0) + 1) % 5; } t.brots ??= 0; if (t.brotsN !== t.brots || (t.brots && !t.el?.querySelector(".tdb-brots"))) tdbBedDraw(t); }
     if (D.manada && (t.packT = (t.packT || 0) - dt) <= 0) { t.packT = 0.5; const n = tdbPack(t); if (n !== t.packN) { t.packN = n; t.svg?.querySelectorAll(".ulls-nit").forEach((g, i) => g.classList.toggle("on", i < n - 2)); } }
@@ -361,6 +374,7 @@ const tdbSay = (t, txt, c) => { const [x, y] = tdbS(...tdbTPos(t)); tdbNumber(x,
 Object.assign(TD_SPECIAL_FX, {
   bolca: (t, s, target, ab) => { t.skip = true; const L = tdbInRange(t).filter(o => !o.def.pile).sort((a, b) => b.hp - a.hp), v = ((t.fons || 0) + tdbDm(t)) * ab; t.fons = 0; tdbRestart(t.svg, "bolca"); tdbSay(t, `∫ = ${Math.round(v)}`, TD_GLOW.alg);
     const [x, y] = tdbS(...tdbTPos(t)); tdbBurst("onagel", x, y + 20, t.stats.range, "#a8ecff"); tdbShakeMap?.(4, 260);
+    if (L[0]) tdbIceTmp(tdbP(L[0]), L[0].dist, s.gela, s.dur, true);
     tdbLater(0.35, () => { if (!tdb || tdb.over) return; tdbBergShow(t); L.forEach((o, i) => { if (o.hp > 0) tdbDamage(o, v * (i ? TD_DEFENDERS.iceberg.berg.side : 1), t, !i); }); }); },
   checkout: (t, s, target, ab) => { t.skip = true; const o = tdbInRange(t).filter(q => !q.def.pile && !(q.frozenT > tdb.time)).sort((a, b) => b.dist - a.dist)[0] || target; tdbRestart(t.svg, "checkout"); tdbCheckout(t, o, s, ab); },
   comboi: (t, s, target) => { t.skip = true; tdbSled(t, target, s.n); tdbSay(t, "comboi!", TD_GLOW.maq); },
@@ -368,7 +382,7 @@ Object.assign(TD_SPECIAL_FX, {
     C.forEach((c, i) => tdbLater(i * 0.09 + 0.001, () => { if (!tdb || tdb.over) return; const o = L.slice(0, 3)[i % Math.min(3, L.length)]; const q = o.hp > 0 ? o : tdbTargets(t)[0]; if (q) tdbProjectile(t, q, tdbTestiDmg(t, c) * s.mult * ab, { from: [from[0], from[1] + (i - 2) * 9], html: `<g style="--cc:${c?.[1] || "#9adcf0"}">${TD_ART.testimoni.proj}</g>` }); })); },
   rebrot: (t, s, target, ab) => { t.skip = true; const [x, y] = tdbS(...tdbTPos(t)); tdbBurst("arrels", x, y + 30, t.stats.range, TD_GLOW.mnt); tdbRestart(t.svg, "batega"); tdbSay(t, "una sola arrel", TD_GLOW.mnt);
     for (const o of tdbInRange(t)) { tdbDamage(o, tdbDm(t) * s.mult * ab * (1 + (t.brots || 0) * 0.1), t, true); o.stunT = Math.max(o.stunT, o.def.boss || o.def.giant ? s.stun / 3 : s.stun); } },
-  foguera: (t, s, target, ab) => { t.skip = true; const [x, y] = tdbS(...tdbTPos(t)); tdbBurst("caliu", x, y - 20, t.stats.range, "#ff9a3a"); tdbRestart(t.svg, "aviva"); tdbSay(t, "més llenya!", "#ff9a3a");
+  foguera: (t, s, target, ab) => { t.skip = true; const [x, y] = tdbS(...tdbTPos(t)); tdbBurst("caliu", x, y - 20, t.stats.range, "#ff9a3a"); tdbRestart(t.svg, "aviva"); tdbSay(t, "més llenya!", "#ff9a3a"); tdbDesfa(t, s.fon);
     for (const o of tdbInRange(t)) { tdbDamage(o, tdbDm(t) * s.mult * ab, t, true); if (o.hp > 0) tdbCrema(t, o, s.dps, s.dur); } },
   cercle: (t, s, target, ab) => { t.skip = true; const o = tdbInRange(t).filter(q => !q.def.pile).sort((a, b) => b.hp - a.hp)[0] || target, n = tdbPack(t); tdbRestart(t.svg, "udola"); tdbSay(t, "auuuuu!", TD_GLOW.fau);
     const [sx, sy] = tdbS(...tdbPos(o)); if (tdbFxOn()) { const g = el("g", { class: "tdb-cercle", transform: `translate(${sx.toFixed(0)} ${sy.toFixed(0)})` }, $("tdb-fx")); g.innerHTML = `<g class="ce-g">${Array.from({ length: n }, (_, i) => { const a = i / n * Math.PI * 2, X = Math.cos(a) * 78, Y = Math.sin(a) * 40; return `<g transform="translate(${X.toFixed(0)} ${Y.toFixed(0)}) scale(${X > 0 ? 1 : -1} 1)">${TD_ART.llops.proj}</g>`; }).join("")}</g>`; setTimeout(() => g.remove(), 900); }
@@ -407,6 +421,30 @@ function tdbCelFx(t, o, k) { const C = TD_DEFENDERS.aurora.cel; if (o.hp <= 0) r
 const tdbCortina = (w, h, c, n) => Array.from({ length: n }, (_, i) => { const x = -w + (i + 0.5) * 2 * w / n, a = w / n * 1.25, y = Math.sin(i * 1.7) * h * 0.07; return `<path class="au-c" style="animation-delay:${(i * 0.045).toFixed(2)}s" d="M${(x - a).toFixed(0)} ${y.toFixed(0)} C${(x - a - 10).toFixed(0)} ${(-h * 0.4).toFixed(0)} ${(x - a + 12).toFixed(0)} ${(-h * 0.7).toFixed(0)} ${(x - a).toFixed(0)} ${(-h).toFixed(0)} L${(x + a).toFixed(0)} ${(-h * 0.93).toFixed(0)} C${(x + a + 12).toFixed(0)} ${(-h * 0.6).toFixed(0)} ${(x + a - 10).toFixed(0)} ${(-h * 0.35).toFixed(0)} ${(x + a).toFixed(0)} ${(y + 5).toFixed(0)} Z" fill="${c[i % c.length]}" opacity="${0.3 + i % 2 * 0.16}"/>`; }).join("") + `<ellipse rx="${w}" ry="${(w * 0.36).toFixed(0)}" fill="none" stroke="${c[0]}" stroke-width="5" opacity="0.9"/>`;
 // l'Oracle: la probabilitat d'encertar cada classe de distracció (el que n'ha vist, i les onades)
 function tdbOdds(t, o) { const O = TD_DEFENDERS.oracle.ora; return Math.min(1, O.base + ((t.vist?.[o.type ?? o.def.name] || 0) * O.per + (tdb.wave || 0) * O.wave) * Math.min(1.5, t.stats.ability)); }
+// els murs de l'Esperit: mentre el pic tapa el camí, les que hi arriben s'hi paren (els caps, només un instant)
+function tdbMursTick() {
+  tdb.murs = tdb.murs.filter(M => tdb.time < M.until);
+  for (const M of tdb.murs) for (const e of tdb.enemies) if (e.hp > 0 && !e.def.pile && tdbP(e) === M.P && e.dist <= M.d + 6 && e.dist > M.d - 40) {
+    const n = M.hold.get(e.uid) || 0, max = e.def.boss || e.def.giant ? 0.5 : 9; if (n < max) { M.hold.set(e.uid, n + 0.05); e.stunT = Math.max(e.stunT, 0.1); } }
+}
+// la Cabana desfà el gel dels trams que té prop: durant uns segons és neu bruta, que frena
+function tdbDesfa(t, F) {
+  const [x, y] = tdb.world.slots[t.slot]; let n = 0;
+  for (const T of tdb.iceTmp || []) if (!T.own && Math.hypot(T.P.at((T.a + T.b) / 2)[0] - x, T.P.at((T.a + T.b) / 2)[1] - y) <= t.stats.range) T.until = 0;
+  for (const P of tdb.paths) for (const [a, b] of tdbIceIv(P)) { let from = null;
+    for (let d = a; d <= b + 12; d += 12) { const [u, v] = P.at(Math.min(d, b)), on = d <= b && Math.hypot(u - x, v - y) <= t.stats.range;
+      if (on && from == null) from = d; if (!on && from != null) { if (d - from > 30 && !(tdb.desfets || []).some(q => q.P === P && q.a <= from + 20 && q.b >= from + 20 && (q.until = tdb.time + F.dur))) tdbDesfet(P, from, d - 12, F, n++); from = null; } } }
+}
+function tdbDesfet(P, a, b, F, n) {
+  const pts = []; for (let s = a; s <= b; s += 12) pts.push(tdbS(...P.at(s)).map(v => v.toFixed(0)).join(","));
+  const g = el("g", { class: "tdb-desfet" }, $("tdb-lines")), L = (w, at) => `<polyline points="${pts.join(" ")}" fill="none" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${at}/>`;
+  g.innerHTML = L(80, 'stroke="#6f94ab"') + L(56, 'stroke="#5a7f98"') + L(30, 'stroke="#8fb8cc" stroke-dasharray="10 34" opacity="0.7"') + L(8, 'stroke="#ffb86a" stroke-dasharray="4 40" opacity="0.6"');
+  (tdb.desfets ||= []).push({ P, a, b, F, until: tdb.time + F.dur, el: g });
+}
+function tdbDesfetsTick() {
+  for (const T of [...tdb.desfets]) { if (tdb.time > T.until || !T.el.isConnected) { T.el.classList.add("gone"); setTimeout(() => T.el.remove(), 500); tdb.desfets = tdb.desfets.filter(o => o !== T); continue; }
+    for (const e of tdb.enemies) if (e.hp > 0 && tdbP(e) === T.P && e.dist >= T.a && e.dist <= T.b) tdbSlow(e, T.F.slow, 0.3); }
+}
 // l'Esperit de la muntanya: la neu (una nevada per onada)
 const tdbNevades = t => Math.min(TD_DEFENDERS.esperit.cim.max, tdb.demo ? t.shots : Math.max(0, tdb.wave || 0));
 function tdbVentisca(t) { // res no l'agafa: es desfà en ventisca i es torna a fer
@@ -420,16 +458,16 @@ function tdbCongela(o, dur) {
   tdbLater(o.def.boss || o.def.giant ? dur / 3 : dur, () => { const g = o.el?.querySelector(".tdb-glaco"); if (!g) return; g.remove(); if (tdbLive() && o.hp > 0) { const [x, y] = tdbS(...tdbPos(o)); tdbBurst("gelcrac", x, y - o.size * 0.45, 40, "#a8ecff"); } });
 }
 // l'Ós: el forat que deixa a la placa; la que hi passa, cau a l'aigua
-function tdbForat(t, x, y) {
-  const F = TD_DEFENDERS.osblanc.forat, L = tdb.forats ||= [], mine = L.filter(q => q.t === t); if (mine.length >= F.n) mine[0].until = 0;
+function tdbForat(t, x, y, F = TD_DEFENDERS.osblanc.forat) {
+  const L = tdb.forats ||= [], mine = L.filter(q => q.t === t); if (mine.length >= F.n) mine[0].until = 0;
   const [sx, sy] = tdbS(x, y), g = el("g", { class: "tdb-forat", transform: `translate(${sx.toFixed(0)} ${sy.toFixed(0)})` }, $("tdb-lines")), p = k => Array.from({ length: 9 }, (_, i) => { const a = i / 9 * 6.283, q = (0.84 + (i * 7 % 5) * 0.06) * k; return `${(Math.cos(a) * 44 * q).toFixed(0)} ${(Math.sin(a) * 26 * q).toFixed(0)}`; }).join(" L");
   g.innerHTML = `<path d="M${p(1.16)} Z" fill="#e8f9ff"/><path d="M${p(0.96)} Z" fill="#0c3a5c"/><path d="M-20 -4 q8 -6 16 0 t16 0 M-10 8 q7 -5 14 0" stroke="#7fd0ea" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M48 6 L74 14 L88 8 M-50 4 L-72 -6 L-86 0 M12 -30 L20 -46 M-16 30 L-24 44" stroke="#e8f9ff" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
-  L.push({ t, x, y, g, until: tdb.time + F.dur, hit: new Set(tdb.enemies.filter(o => tdbDistTo(o, x, y) < F.r)) });
+  L.push({ t, x, y, g, F, until: tdb.time + F.dur, hit: new Set(tdb.enemies.filter(o => tdbDistTo(o, x, y) < F.r)) });
 }
 function tdbForatsTick() {
   for (const q of [...tdb.forats]) {
     if (tdb.time > q.until || tdb.towers[q.t.slot] !== q.t || !q.g.isConnected) { q.g.classList.add("gone"); setTimeout(() => q.g.remove(), 400); tdb.forats = tdb.forats.filter(o => o !== q); continue; }
-    const F = TD_DEFENDERS.osblanc.forat; for (const o of tdb.enemies) if (o.hp > 0 && !o.def.pile && !q.hit.has(o) && tdbDistTo(o, q.x, q.y) < F.r) { q.hit.add(o); tdbHold(o, F.hold); tdbBurst("neu", ...tdbS(q.x, q.y), 40, "#7fd0ea"); tdbDamage(o, tdbDm(q.t) * F.k, q.t); }
+    const F = q.F; for (const o of tdb.enemies) if (o.hp > 0 && !o.def.pile && !q.hit.has(o) && tdbDistTo(o, q.x, q.y) < F.r) { q.hit.add(o); tdbHold(o, F.hold); tdbBurst("neu", ...tdbS(q.x, q.y), 40, "#7fd0ea"); tdbDamage(o, tdbDm(q.t) * F.k, q.t); }
   }
 }
 function tdbUrpa(x, y, big = 1) { const [sx, sy] = tdbS(x, y); tdbGz("os-urpa", sx, sy, `<g transform="scale(${big})">${[-22, 0, 22].map((a, i) => `<path class="ur" style="animation-delay:${i * 0.03}s" pathLength="1" d="M${a + 20} -52 Q${a + 6} -14 ${a - 16} 26" stroke="#fff" stroke-width="9" fill="none" stroke-linecap="round"/>`).join("")}${Array.from({ length: 6 }, (_, i) => { const a = i * 1.05; return `<path class="gz-shard" style="--dx:${(Math.cos(a) * 70).toFixed(0)}px;--dy:${(Math.sin(a) * 44).toFixed(0)}px;--ro:${i * 60}deg" d="M0 -12 L9 6 L-8 8 Z" fill="${i % 2 ? "#e8f9ff" : "#7fd0ea"}"/>`; }).join("")}</g>`, 560); }
@@ -488,21 +526,25 @@ Object.assign(TDB_PARC, {
   },
 });
 Object.assign(TD_SPECIAL_FX, {
-  producte: (t, s, target, ab) => { t.skip = true; const c = tdbCrowdest(tdbReal(t), 110) || target, [x, y] = tdbS(...tdbPos(c)), w = 38; tdbRestart(t.svg, "alca"); tdbSay(t, "det ≠ 0", TD_GLOW.alg);
+  producte: (t, s, target, ab) => { t.skip = true; const c = tdbCrowdest(tdbReal(t), 110) || target, [x, y] = tdbS(...tdbPos(c)), w = 38; tdbRestart(t.svg, "alca"); tdbSay(t, "det ≠ 0", TD_GLOW.alg); const gel = [];
     tdbGz("mt-graella", x, y, `<path d="M-108 -118 H-124 V118 H-108 M108 -118 H124 V118 H108" stroke="#fff" stroke-width="6" fill="none"/>${[0, 1, 2].map(j => [0, 1, 2].map(i => `<g transform="translate(${(i - 1) * 76} ${(j - 1) * 76})"><g class="mt-peu" style="animation-delay:${((i + j * 3) * 0.05).toFixed(2)}s"><rect x="-35" y="-35" width="70" height="70" rx="9" fill="${i === j ? "#fff" : TD_GLOW.alg}" opacity="${i === j ? 0.85 : 0.6}"/><path d="M-17 14 C-21 -8 -13 -20 0 -20 C13 -20 21 -8 17 14 Z" fill="#2a1a40"/>${[-11, 0, 11].map(q => `<ellipse cx="${q}" cy="17" rx="4.6" ry="5.6" fill="#2a1a40"/>`).join("")}</g></g>`).join("")).join("")}`, 1100);
-    for (let j = 0; j < 3; j++) for (let i = 0; i < 3; i++) tdbLater(0.12 + (i + j * 3) * 0.05, () => { if (!tdbLive()) return; if (i === j) tdbShakeMap?.(4, 160); for (const o of tdb.enemies) { if (o.hp <= 0) continue; const [a, b] = tdbS(...tdbPos(o)); if (Math.abs(a - x - (i - 1) * 76) <= w && Math.abs(b - y - (j - 1) * 76) <= w) { tdbDamage(o, tdbDm(t) * s.mult * (i === j ? 2 : 1) * ab, t, true); tdbHold(o, s.stun); } } }); },
+    for (let j = 0; j < 3; j++) for (let i = 0; i < 3; i++) tdbLater(0.12 + (i + j * 3) * 0.05, () => { if (!tdbLive()) return; if (i === j) tdbShakeMap?.(4, 160); for (const o of [...tdb.enemies]) { if (o.hp <= 0) continue; const [a, b] = tdbS(...tdbPos(o)); if (Math.abs(a - x - (i - 1) * 76) <= w && Math.abs(b - y - (j - 1) * 76) <= w) { if (o.onIce && gel.length < s.forat.n && gel.every(q => tdbDistTo(o, ...q) > 90)) { const q = tdbPos(o); gel.push(q); tdbForat(t, ...q, s.forat); } tdbDamage(o, tdbDm(t) * s.mult * (i === j ? 2 : 1) * (o.onIce ? s.ice : 1) * ab, t, true); tdbHold(o, s.stun); } } }); },
   pila: (t, s, target, ab) => { t.skip = true; const o = tdbReal(t).sort((a, b) => b.hp - a.hp)[0] || target; tdbRestart(t.svg, "crida"); tdbSay(t, "ieti(ieti(ieti…))", TD_GLOW.prg);
     s.steps.forEach((k, i) => tdbLater(0.02 + i * 0.13, () => { if (!tdbLive()) return; const z = o.hp > 0 ? o : tdbReal(t)[0]; if (!z) return; tdbProjectile(t, z, t.stats.dmg * k * ab, { from: tdbThrowFrom(t, "c"), html: TD_ART.ieti.proj, cls: "voltes" }); tdbLast().scale *= 0.5 + i * 0.35;
       if (i === s.steps.length - 1) tdbLast().onHit = (p, q) => { tdbTellE(q, "return", TD_GLOW.prg); tdbShakeMap?.(4, 200); const [a, b] = tdbPos(q); tdbBurst("neu", ...tdbS(a, b), 90, "#dff8ff"); for (const r of tdb.enemies) if (r !== q && r.hp > 0 && tdbDistTo(r, a, b) <= s.radius) tdbDamage(r, p.dmg * tdbAuraMult(t) * 0.5, t, true); }; })); },
   tempestasolar: (t, s, target, ab) => { t.skip = true; const [x, y] = tdbS(...tdbTPos(t)), R = t.stats.range; tdbRestart(t.svg, "tempesta"); tdbSay(t, "tempesta solar", "#4dffb0");
     tdbGz("au gran", x, y + 30, tdbCortina(R, R * 0.95, ["#4dffb0", "#c58bff", "#ff6a8a"], 12), 1300);
-    tdbLater(0.3, () => { if (tdbLive()) for (const o of tdbInRange(t)) { tdbDamage(o, tdbDm(t) * s.mult * ab, t, true); for (const k in TD_CELS) tdbCelFx(t, o, k); } }); },
-  profecia: (t, s, target, ab) => { t.skip = true; const L = tdbReal(t).sort((a, b) => b.hp - a.hp).slice(0, s.n); if (!L.length) L.push(target); tdbRestart(t.svg, "veu"); tdbSay(t, "ja ho havia vist", TD_GLOW.dad);
+    tdbLater(0.3, () => { if (tdbLive()) for (const o of tdbInRange(t)) tdbDamage(o, tdbDm(t) * s.mult * ab, t, true); });
+    tdbLater(0.55, () => { if (!tdbLive()) return; for (const o of [...tdb.enemies]) if (o.hp > 0) for (const k in TD_CELS) tdbCelFx(t, o, k); });
+    const V = (tdb.world.extended && tdb.world.ext?.view) || tdb.world.view || [0, 0, 1600, 900], [a, b] = tdbS(V[0], V[1]), [c, d] = tdbS(V[0] + V[2], V[1] + V[3]), w = Math.abs(c - a) / 2, h = Math.abs(d - b);
+    if (!tdb.demo) tdbGz("au gran cel", (a + c) / 2, Math.min(b, d) + h * 0.5, tdbCortina(w, h * 0.55, ["#4dffb0", "#c58bff", "#ff6a8a"], 10).replace(/<ellipse.*$/, ""), 1500, "tdb-lines"); },
+  profecia: (t, s, target, ab) => { t.skip = true; const L = tdb.enemies.filter(o => o.hp > 0 && !o.def.pile && tdbVisible(o)).sort((a, b) => b.hp - a.hp).slice(0, s.n); if (!L.length) L.push(target); tdbRestart(t.svg, "veu"); tdbSay(t, "ja ho havia vist", TD_GLOW.dad);
     for (const o of L) { const P = tdbP(o), [x, y] = P.at(Math.min(P.total, o.dist + o.def.speed * (o.stunT > 0 ? 0 : o.slowT > 0 ? o.slowMult : 1) * (o.onIce ? TD_ICE.fast : 1) * s.wait)), [sx, sy] = tdbS(x, y);
       tdbGz("or-cau", sx, sy, `<ellipse class="or-m" rx="58" ry="30" fill="none" stroke="${TD_GLOW.dad}" stroke-width="5" stroke-dasharray="16 10"/><path class="or-r" d="M-15 0 L-7 -420 H7 L15 0 Q0 10 -15 0 Z" fill="#ffe98a" fill-opacity="0.75"/><path class="or-r" d="M-5 0 L-2.5 -420 H2.5 L5 0 Z" fill="#fff"/>`, s.wait * 1000 + 420);
       tdbLater(s.wait, () => { if (tdbLive()) for (const z of tdb.enemies) if (z.hp > 0 && tdbDistTo(z, x, y) <= s.radius) tdbDamage(z, tdbDm(t) * s.mult * ab, t, true); }); } },
   cims: (t, s, target, ab) => { t.skip = true; const L = tdbReal(t).sort((a, b) => b.hp - a.hp).slice(0, s.n); if (!L.length) L.push(target); tdbRestart(t.svg, "colpeja"); tdbSay(t, "la muntanya s'alça", "#a8ecff"); tdbShakeMap?.(5, 300); const k = 1 + tdbNevades(t) * TD_DEFENDERS.esperit.cim.per;
-    L.forEach((o, i) => tdbLater(0.1 + i * 0.08, () => { if (!tdbLive()) return; const [x, y] = tdbPos(o); tdbGz("es-pic", ...tdbS(x, y), `<g class="ep"><g transform="translate(-24 6) scale(0.6)">${TD_ART.esperit.pic}</g><g transform="translate(25 8) scale(0.5)">${TD_ART.esperit.pic}</g><g transform="scale(1.35)">${TD_ART.esperit.pic}</g></g>`, 950); for (const z of tdb.enemies) if (z.hp > 0 && tdbDistTo(z, x, y) <= s.radius) { tdbDamage(z, tdbDm(t) * k * s.mult * (z === o ? 1 : 0.4) * ab, t, true); tdbHold(z, s.stun); } })); },
+    L.forEach((o, i) => tdbLater(0.1 + i * 0.08, () => { if (!tdbLive()) return; const [x, y] = tdbPos(o), mur = i < s.murs; if (mur) { (tdb.murs ||= []).push({ P: tdbP(o), d: o.dist, until: tdb.time + s.tapa, hold: new Map() }); tdbIceTmp(tdbP(o), o.dist - 70, s.gela, s.dur, true); }
+      tdbGz(`es-pic${mur ? " mur" : ""}`, ...tdbS(x, y), `<g class="ep"><g transform="translate(-24 6) scale(0.6)">${TD_ART.esperit.pic}</g><g transform="translate(25 8) scale(0.5)">${TD_ART.esperit.pic}</g><g transform="scale(1.35)">${TD_ART.esperit.pic}</g></g>`, mur ? s.tapa * 1000 + 300 : 950); for (const z of tdb.enemies) if (z.hp > 0 && tdbDistTo(z, x, y) <= s.radius) { tdbDamage(z, tdbDm(t) * k * s.mult * (z === o ? 1 : 0.4) * ab, t, true); tdbHold(z, s.stun); } })); },
   esclata: (t, s, target, ab) => { t.skip = true; const c = tdbCrowdest(tdbReal(t), s.radius) || target, [x, y] = tdbPos(c), [sx, sy] = tdbS(x, y); t.alt = 0; tdbRestart(t.svg, "peta"); t.svg?.style.setProperty("--alt", "0"); tdbSay(t, "30 km: pop!", TD_GLOW.pin);
     tdbGz("gl-cau", sx, sy, `<ellipse class="or-m" rx="${s.radius}" ry="${s.radius * 0.6}" fill="none" stroke="#ff7a3a" stroke-width="5" stroke-dasharray="20 12"/><g class="gl-s"><g transform="scale(3)">${TD_ART.globus.proj}</g></g>`, 1000);
     tdbLater(0.62, () => { if (!tdbLive()) return; tdbBurst("neu", sx, sy, s.radius * 0.7, "#ffd0a0"); tdbShakeMap?.(5, 220); for (const o of tdb.enemies) if (o.hp > 0 && tdbDistTo(o, x, y) <= s.radius) { tdbDamage(o, tdbDm(t) * s.mult * ab, t, true); o.vuln = Math.max(o.vuln, s.vuln); o.vulnT = Math.max(o.vulnT, s.dur); } }); },

@@ -223,7 +223,7 @@ function tdbDamage(e, amount, src = null, big = false, tick = 0) { // tick: sego
   if (e.def.stuck && tdbStuck(e, amount)) return; // (la Barra al 99 %)
   if (tdb.testiOn && !tick && src && typeof src === "object") tdbTestiNote(src, Math.min(amount, e.hp)); // (el Testimoni de gel apunta els millors colps)
   e.hp -= amount;
-  if (e.onIce && !tick && amount > 0 && e.hp > 0) tdbIcePush(e);
+  if (e.onIce && !tick && amount > 0) { if (tdb.bergOn && src && typeof src === "object") tdbBergIce(src, amount); if (e.hp > 0) tdbIcePush(e); }
   if (!tick && amount > 0) tdbHitFlash(e);
   const [x, y] = tdbS(...tdbPos(e)), cls = k > 1 ? "weak" : k < 1 ? "strong" : "";
   if (tick) { // dany continu (verí, foc): el número es mostra junt cada mig segon, no a cada fotograma

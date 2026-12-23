@@ -28,7 +28,7 @@ const TD_NOTE_PLACES = {
   nau: { pl: "nau", name: "La nau", icon: "🚀", col: "#f2c200", who: "La nau",
     end: "Soc jo. La nau. Escolte des que em vau encendre. He comparat les notes de tots els planetes i hi ha una cosa que es repetix: l'Oblit no comença mai apagant un llum. Comença separant dos que es parlaven. No sé on s'amaga, però sé què busca. No li ho poseu fàcil." },
 };
-const TD_NOTE_SHIP = { control: "nau", servidors: "nau", hivernacle: "nau", trofeus: "nau", abisme: "abisme", metropoli: "metropoli" };
+const TD_NOTE_SHIP = { control: "nau", servidors: "nau", hivernacle: "nau", trofeus: "nau", cine: "nau", abisme: "abisme", metropoli: "metropoli" };
 
 const TD_EGGS = [
   // ---- la Terra · sala d'estudi

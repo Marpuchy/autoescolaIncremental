@@ -347,14 +347,12 @@ function tdForgeHtml() {
     <p class="td-fg-hint muted">Les ingredients desapareixen i queda la nova amb ★1; les seues còpies es tornen ${TD_POINTS[tdBase(tdRoom)].name}. Cada vegada que tornes a passar l'onada ${TD_IDLE.waves} del seu món, una còpia més.</p>
     ${listHtml}</div>`;
 }
-// Cerimònia de la fusió (més gran que la de les mítiques): les ingredients es desmunten peça a peça (cada traç d'energia
-// salta i va a fer voltes al nucli del mig) i, amb eixes peces, la nova es munta com un robot, de baix a dalt: cada peça
-// arriba volant, encaixa amb un colp (espurna i tremolor) i, al final, s'encén el nucli, gira el cercle de runes i ix el nom.
-function tdForgeAnim(k) {
+// La fusió (Marc, 23/12): les dues criatures es desmunten, peça a peça, cap al nucli del mig; d'allà ix la silueta de la nova i les peces
+// hi van encaixant, de baix a dalt. Les peces i el muntatge: tdPeces i tdMunta (cerimonia.js)
+function tdForgeAnim(k, replay = null) { // replay: { host, done }, el cine de la nau (no fusiona res)
   const F = TD_FORGE[k], parts = tdForgeParts(k);
-  if (!tdForge(k)) return;
-  tdClosePanel();
-  if (tdForgePoints) setTimeout(() => toast(`${TD_POINTS[tdBase(tdModeOf(k))].icon} Les còpies que sobraven: +${tdForgePoints} ${TD_POINTS[tdBase(tdModeOf(k))].name}`, "good"), 600);
+  if (!replay) { if (!tdForge(k)) return; tdClosePanel(); }
+  if (!replay && tdForgePoints) setTimeout(() => toast(`${TD_POINTS[tdBase(tdModeOf(k))].icon} Les còpies que sobraven: +${tdForgePoints} ${TD_POINTS[tdBase(tdModeOf(k))].name}`, "good"), 600);
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const box = document.createElement("div");
   box.id = "td-forge-show";
@@ -367,75 +365,31 @@ function tdForgeAnim(k) {
       <g class="fs-rays" transform="translate(690 300)">${Array.from({ length: 18 }, (_, i) => `<path d="M0 0 L${Math.cos(i / 18 * 6.283 - 0.06) * 900} ${Math.sin(i / 18 * 6.283 - 0.06) * 900} L${Math.cos(i / 18 * 6.283 + 0.06) * 900} ${Math.sin(i / 18 * 6.283 + 0.06) * 900} Z" fill="#ff3b4e" opacity="0.08"/>`).join("")}</g>
       <circle class="fs-core" cx="690" cy="300" r="70" fill="url(#fs-core-g)"/>
       ${art(parts[0], 240)}${right}
-      <g class="fs-new" transform="translate(${690 - 1.45 * S / 2} ${300 - 1.45 * S / 2 - 20}) scale(${1.45 * S / 132}) translate(6 10)"><g class="fs-root tdc tdc-${k}">${TD_ART[k].svg}</g></g>
-      <g class="fs-fx"></g></svg>
+      <g class="fs-new" transform="translate(${690 - 1.45 * S / 2} ${300 - 1.45 * S / 2 - 20}) scale(${1.45 * S / 132}) translate(6 10)"><g class="fs-root tdc tdc-${k}">${TD_ART[k].svg}</g></g></svg>
     <div class="fs-title"><div class="fs-kicker">Matrícula d'Honor</div><div class="fs-name">${TD_DEFENDERS[k].name}</div>
       <div class="fs-sub">${F.from ? parts.map(id => TD_DEFENDERS[id].name).join(" + ") : `${TD_DEFENDERS[F.evolve].name} + pedra`}</div></div>
     <div class="fs-btns"><button class="secondary small" data-fs="skip">Saltar ⏭</button><button data-fs="ok" hidden>✨ Continuar</button></div>`;
-  $("td-lobby").appendChild(box);
-  const svg = box.querySelector(".fs-stage"), fx = box.querySelector(".fs-fx");
-  const finish = () => { box.querySelectorAll("*").forEach(n => n.getAnimations?.().forEach(a => { try { a.finish(); } catch {} })); box.classList.add("done"); box.querySelector('[data-fs="ok"]').hidden = false; box.querySelector('[data-fs="skip"]').hidden = true; };
-  const close = () => { clearTimeout(box.timer); box.remove(); tdRenderLobby(); tdSpot("grimori"); tdBook = { tab: TD_DEFENDERS[k].subj, page: tdBookList("grimori", TD_DEFENDERS[k].subj).indexOf(k) + 1 }; tdRenderPanel(); };
+  (replay?.host || $("td-lobby")).appendChild(box);
+  const svg = box.querySelector(".fs-stage"), nova = box.querySelector(".fs-new .fs-root");
+  const finish = () => { box.querySelectorAll("*").forEach(n => n.getAnimations?.().forEach(a => { try { a.finish(); } catch {} })); nova.closest("svg").tdMuntaEnd?.(); nova.style.visibility = ""; box.classList.add("done"); box.querySelector('[data-fs="ok"]').hidden = false; box.querySelector('[data-fs="skip"]').hidden = true; };
+  const close = () => { clearTimeout(box.timer); box.remove(); if (replay) { replay.done?.(); return; } tdRenderLobby(); tdSpot("grimori"); tdBook = { tab: TD_DEFENDERS[k].subj, page: tdBookList("grimori", TD_DEFENDERS[k].subj).indexOf(k) + 1 }; tdRenderPanel(); };
   box.addEventListener("click", ev => { const b = ev.target.closest("[data-fs]"); if (!b) return; if (b.dataset.fs === "skip") finish(); else close(); });
   if (reduce) { finish(); return; }
-  // les peces d'un dibuix: els traços de neó (cada tube és un <g>), els cercles i els grups de dalt (cercle de runes, nucli, peces)
-  const pieces = root => { const out = []; const walk = n => { for (const c of n.children) {
-    if (c.tagName === "defs" || c.tagName === "title") continue;
-    if (c.tagName === "g" && c.children.length > 3 && !c.matches(".core, .al, .ar")) walk(c); else out.push(c); } };
-    walk(root);
-    // cada peça dins d'un <g> nou: l'animació va en el grup, i la peça es queda amb el seu transform
-    return out.map(n => { const w = document.createElementNS("http://www.w3.org/2000/svg", "g"); w.setAttribute("class", "fs-p"); n.replaceWith(w); w.appendChild(n); return w; }); };
-  const centerOf = n => { const b = n.getBBox(), m = n.getCTM(), sm = svg.getCTM().inverse(); const p = new DOMPoint(b.x + b.width / 2, b.y + b.height / 2).matrixTransform(m).matrixTransform(sm); return [p.x, p.y]; };
-  const olds = [...box.querySelectorAll(".fs-src .fs-root")].flatMap(pieces), news = pieces(box.querySelector(".fs-new .fs-root"));
-  // la nova es munta de baix a dalt: el cercle de runes, el cos, i al final el nucli i les peces que llança
-  const rank = w => { const n = w.firstChild; return n.matches(".rune") ? 0 : n.matches(".sparks") ? 4 : n.matches(".core") ? 3 : n.matches(".al, .ar") ? 3.5 : 1; };
-  news.forEach(n => { n._c = centerOf(n); });
-  news.sort((a, b) => rank(a) - rank(b) || b._c[1] - a._c[1]);
-  const kNew = 1.45 * S / 132; // escala de la nova (per a passar distàncies de l'escenari al dibuix)
-  news.forEach(n => { n.style.opacity = "0"; n.style.transformBox = "fill-box"; n.style.transformOrigin = "center"; });
-  box.querySelector(".fs-new .fs-root").style.animation = "none";
-  // (08/12: amb dibuixos de moltes peces —el Peix drac negre, la Hidra— el pas es fa més curt, perquè la cerimònia
-  // no s'allargue: abans, amb un mínim de 50 ms per peça, podia passar molta estona sense que es veiera res)
-  const T0 = 700, step = Math.max(6, Math.min(110, 1700 / olds.length));
-  // 1. desmuntar: cada peça salta, gira i se'n va a fer voltes al nucli
-  olds.forEach((n, i) => {
-    const [x, y] = centerOf(n), a = Math.random() * 6.283, r = 70 + Math.random() * 60, tx = 690 + Math.cos(a) * r, ty = 300 + Math.sin(a) * r * 0.6;
-    const m = n.getCTM(), sm = svg.getCTM(), k2 = (m.a / sm.a) || 1; // l'escala del dibuix
-    n.style.transformBox = "fill-box"; n.style.transformOrigin = "center";
-    n.animate([{ transform: "translate(0,0) rotate(0) scale(1)", opacity: 1 },
-      { transform: `translate(${(Math.random() - 0.5) * 30 / k2}px, ${-40 / k2}px) rotate(${(Math.random() - 0.5) * 60}deg) scale(1.1)`, opacity: 1, offset: 0.25 },
-      { transform: `translate(${(tx - x) / k2}px, ${(ty - y) / k2}px) rotate(${(Math.random() - 0.5) * 720}deg) scale(0.45)`, opacity: 0.9, offset: 0.8 },
-      { transform: `translate(${(tx - x) / k2}px, ${(ty - y) / k2}px) rotate(${(Math.random() - 0.5) * 900}deg) scale(0.2)`, opacity: 0 }],
-      { duration: 1300, delay: T0 + i * step, easing: "cubic-bezier(.4,0,.6,1)", fill: "both" });
-  });
-  box.querySelector(".fs-core").animate([{ r: 0, opacity: 0 }, { r: 70, opacity: 0.9 }], { duration: 900, delay: T0 + 400, fill: "both" });
-  // 2. muntar: cada peça de la nova ix del núvol del nucli, vola al seu lloc i encaixa amb un colp
-  const T1 = T0 + olds.length * step + 450, step2 = Math.max(20, Math.min(170, 3200 / news.length));
-  news.forEach((n, i) => {
-    const [x, y] = n._c, a = Math.random() * 6.283, sx = 690 + Math.cos(a) * 110, sy = 300 + Math.sin(a) * 70;
-    const at = T1 + i * step2;
-    n.animate([{ transform: `translate(${(sx - x) / kNew}px, ${(sy - y) / kNew}px) rotate(${(Math.random() - 0.5) * 540}deg) scale(0.3)`, opacity: 0 },
-      { transform: `translate(${(sx - x) / kNew}px, ${(sy - y) / kNew - 30}px) rotate(${(Math.random() - 0.5) * 180}deg) scale(0.6)`, opacity: 1, offset: 0.25 },
-      { transform: "translate(0, -4px) rotate(0) scale(1.18)", opacity: 1, offset: 0.82 },
-      { transform: "translate(0,0) rotate(0) scale(1)", opacity: 1 }],
-      { duration: 620, delay: at, easing: "cubic-bezier(.3,.1,.3,1)", fill: "both" });
-    // l'encaix: espurna on cau la peça i un tremolor menut
-    setTimeout(() => {
-      if (!box.isConnected || box.classList.contains("done")) return;
-      const sp = document.createElementNS("http://www.w3.org/2000/svg", "g");
-      sp.setAttribute("transform", `translate(${x} ${y})`);
-      sp.innerHTML = `<circle r="18" fill="none" stroke="#ff8a96" stroke-width="3"/>${[0, 1, 2, 3, 4, 5].map(j => `<path d="M0 0 L${Math.cos(j * 1.047 + i) * 22} ${Math.sin(j * 1.047 + i) * 22}" stroke="#fff" stroke-width="2"/>`).join("")}`;
-      fx.appendChild(sp);
-      sp.animate([{ opacity: 1, transform: `translate(${x}px, ${y}px) scale(0.4)` }, { opacity: 0, transform: `translate(${x}px, ${y}px) scale(1.6)` }], { duration: 380, easing: "ease-out" }).onfinish = () => sp.remove();
-      svg.animate([{ transform: "translate(0,0)" }, { transform: `translate(${(i % 2 ? 3 : -3)}px, 2px)` }, { transform: "translate(0,0)" }], { duration: 120 });
-    }, at + 510);
-  });
-  // 3. s'encén: el nucli esclata, els raigs giren i ix el nom
-  const T2 = T1 + news.length * step2 + 650;
-  box.querySelector(".fs-core").animate([{ r: 70, opacity: 0.9 }, { r: 420, opacity: 0.85, offset: 0.35 }, { r: 120, opacity: 0.25 }], { duration: 1100, delay: T2, fill: "both" });
-  box.timer = setTimeout(() => { if (!box.isConnected) return; box.classList.add("lit"); box.querySelector(".fs-new .fs-root").style.animation = ""; }, T2 + 300);
-  setTimeout(() => { if (box.isConnected && !box.classList.contains("done")) finish(); }, T2 + 1500);
-  toast(`✨ ${TD_DEFENDERS[k].name}: Matrícula d'Honor!`, "good");
+  // 1. els dos ingredients es desmunten: cada peça se n'ix del seu lloc i va al nucli del mig, d'una en una (primer un, després l'altre)
+  nova.style.visibility = "hidden";
+  const core = box.querySelector(".fs-core"), T0 = 900, sm = svg.getScreenCTM(), C = [690 * sm.a + sm.e, 300 * sm.d + sm.f];
+  const olds = [...box.querySelectorAll(".fs-src .fs-root")].map(n => { n.classList.add("mu-peces"); return tdPeces(n, 7, 4).sort((a, b) => a.y1 - b.y1); }), step = 190;
+  olds.forEach((L, s) => L.forEach((p, i) => { const m = p.g.parentNode.getScreenCTM().inverse(), X = C[0] - p.x, Y = C[1] - p.y, to = (k, up = 0) => `translate(${(m.a * X * k + m.c * (Y * k - up)).toFixed(1)}px, ${(m.b * X * k + m.d * (Y * k - up)).toFixed(1)}px)`;
+    p.g.style.transformBox = "fill-box"; p.g.style.transformOrigin = "center";
+    p.g.animate([{ transform: "none", opacity: 1 }, { transform: `${to(-0.06, 22)} rotate(${s ? 8 : -8}deg)`, opacity: 1, offset: 0.35, easing: "ease-in" }, { transform: `${to(1)} rotate(${s ? 60 : -60}deg) scale(0.25)`, opacity: 0.9, offset: 0.95 }, { transform: `${to(1)} scale(0.1)`, opacity: 0 }], { duration: 850, delay: T0 + i * step * 2 + s * step, fill: "both" }); }));
+  const n = Math.max(olds[0].length * 2, olds[1].length * 2 + 1), T1 = T0 + n * step + 700;
+  core.animate([{ r: 0, opacity: 0 }, { r: 70, opacity: 0.9 }], { duration: T1 - T0, delay: T0 + 300, fill: "both" });
+  core.animate([{ r: 70, opacity: 0.9 }, { r: 150, opacity: 0.22 }], { duration: 600, delay: T1 + 300, fill: "forwards" });
+  // 2. del nucli ix la silueta de la nova, i les seues peces hi van encaixant d'una en una, de baix a dalt
+  setTimeout(() => { if (!box.isConnected || box.classList.contains("done")) return; nova.style.visibility = ""; box.classList.add("munta");
+    const T = tdMunta(svg, nova, { wait: 700, step: 330, fly: 700 });
+    box.timer = setTimeout(() => { if (!box.isConnected || box.classList.contains("done")) return; box.classList.add("lit"); tdCereGest(nova, k); setTimeout(() => box.isConnected && !box.classList.contains("done") && finish(), 1100); }, T + 100); }, T1);
+  if (!replay) toast(`✨ ${TD_DEFENDERS[k].name}: Matrícula d'Honor!`, "good");
 }
 function tdGachaHtml() {
   const tabs = `<div class="td-tabs td-altar-tabs"><button class="td-tab${tdAltarTab === "summon" ? " on" : ""}" data-atab="summon">🔮 Invocar</button>
@@ -484,7 +438,7 @@ function tdDoSummon(n) {
 // Cada criatura té la seua cerimònia: el cercle de runes es carrega (més llarg i fosc com més rara és), el pergamí
 // es crema en un esclat, ix un raig del color de la raresa i la criatura es materialitza. Tocar: avança (o accelera la
 // càrrega, menys en llegendàries i mítiques). «Saltar» passa les normals però s'atura en cada llegendària o mítica.
-// La mítica té la seua pròpia cerimònia: es munta peça a peça (cercle, traços, nucli i la peça que llança).
+// La mítica té la seua pròpia cerimònia (cerimonia.js).
 let tdsRun = null;
 const TDS_CHARGE = { comu: 900, rar: 1000, epic: 1500, llegendari: 2400, mitic: 3600 };
 const TDS_BIG = ["llegendari", "mitic"]; // aquestes no es poden saltar: es veu tota la cerimònia
@@ -542,22 +496,23 @@ function tdsSkip() {
 const TD_BIG_SHOWN = r => !r.points && TDS_BIG.includes(TD_DEFENDERS[r.id].rar);
 function tdsNext() {
   const run = tdsRun;
-  run.i++;
+  run.i++; tdCereEnd($("td-summon"));
   if (run.skipping) while (run.i < run.res.length && !TD_BIG_SHOWN(run.res[run.i])) run.i++;
   if (run.i >= run.res.length) { run.res.length > 1 ? tdsSummary() : tdsClose(); return; }
   const r = run.res[run.i], d = tdsInfo(r), box = $("td-summon");
-  box.className = `rar-${d.rar}${d.rar === "mitic" ? " assemble" : ""}${r.points ? " points" : ""}`;
+  box.className = `rar-${d.rar}${d.rar === "mitic" && !r.points ? " mite" : ""}${r.points ? " points" : ""}`;
   box.style.setProperty("--rc", TD_RARITIES[d.rar].color);
   box.querySelector(".tds-creature").innerHTML = d.art;
   box.querySelector(".tds-rar").textContent = TD_RARITIES[d.rar].name;
   box.querySelector(".tds-name").textContent = d.name;
-  box.querySelector(".tds-tag").innerHTML = r.points ? `Total: ${TD_POINTS[r.mode].icon} ${td.stelles[r.mode] || 0}` : r.isNew ? "NOVA!" : r.ready ? `Còpia · ja pot pujar a ★${r.stars + 1} (grimori)` : r.saber ? `Repetida al màxim: +${r.saber} ✨` : `Còpia · ${tdStarStr(r.stars)}`;
+  box.querySelector(".tds-tag").innerHTML = r.after ? "🎬 Sessió de cine" : r.points ? `Total: ${TD_POINTS[r.mode].icon} ${td.stelles[r.mode] || 0}` : r.isNew ? "NOVA!" : r.ready ? `Còpia · ja pot pujar a ★${r.stars + 1} (grimori)` : r.saber ? `Repetida al màxim: +${r.saber} ✨` : `Còpia · ${tdStarStr(r.stars)}`;
   box.querySelector(".tds-desc").textContent = d.desc;
   box.querySelector(".tds-count").textContent = run.res.length > 1 ? `${run.i + 1} / ${run.res.length}` : "";
   void box.offsetWidth; // reinicia les animacions
   box.classList.add("charging");
+  const munta = box.classList.contains("mite") ? tdMiticStart(box, r.id) : 0;
   run.phase = "charging";
-  run.timer = setTimeout(tdsShow, TDS_CHARGE[d.rar]);
+  run.timer = setTimeout(tdsShow, munta || TDS_CHARGE[d.rar]);
 }
 function tdsShow() {
   const box = $("td-summon");
@@ -565,6 +520,7 @@ function tdsShow() {
   box.classList.remove("charging");
   void box.offsetWidth;
   box.classList.add("shown");
+  if (box.classList.contains("mite")) tdMiticShow(box, tdsRun.res[tdsRun.i].id);
   tdsRun.phase = "shown";
 }
 function tdsSummary() {
@@ -580,9 +536,9 @@ function tdsSummary() {
 }
 function tdsClose() {
   clearTimeout(tdsRun?.timer);
-  tdsRun = null;
+  const after = tdsRun?.res[0]?.after; tdsRun = null; tdCereEnd($("td-summon"));
   $("td-summon").hidden = true;
-  if (!$("td-dialog").hidden) tdRenderPanel();
+  if (after) after(); else if (!$("td-dialog").hidden) tdRenderPanel();
 }
 function tdsTap(ev) {
   if (!tdsRun || ev.target.closest("#tds-skip, #tds-done")) return;
