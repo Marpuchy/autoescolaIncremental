@@ -1,7 +1,7 @@
-# Planeta 4: la Glacera (pla del 23/12/2026, pendent que Marc l'aprove)
+# Planeta 4: la Glacera (pla aprovat per Marc el 23/12/2026)
 
-Decisions de Marc (23/12): tema **gel i aurora**; enemics **distints en cada sala**; primer el pla i després per parts. Mentre no estiga
-llest, a la web es continua veient «???».
+Decisions de Marc (23/12): tema **gel i aurora**; enemics **distints en cada sala**; primer el pla i després per parts. **Res actiu**: cap mecànica
+demana tocar ni prémer res durant l'onada (Marc, 23/12). Mentre no estiga llest, a la web es continua veient «???».
 
 ## L'Oblit, amb dues cares contràries
 - **Informàtica · el Zero Absolut:** ho para tot. Un arxiu polar on es guarden totes les dades del món s'està congelant.
@@ -18,9 +18,9 @@ llest, a la web es continua veient «???».
 | # | Nom | Mecànica |
 |---|---|---|
 | 1 | La Pista | Trams de gel: allà els enemics patinen. Frenar-los no val, però cada colp els espenta arrere. |
-| 2 | El Torb | La neu s'acumula damunt de les criatures i les alentix fins que les toques per a netejar-les; les de foc i les de calor la fonen soles. |
+| 2 | El Torb | De tant en tant el torb congela unes quantes criatures a l'atzar i no ataquen uns segons. Les de foc no es congelen mai. |
 | 3 | El Gel prim | El llac aguanta un pes: si s'hi ajunten massa enemics, es trenca i cauen a l'aigua. |
-| 4 | L'Allau | La neu del vessant creix amb cada colp fort; quan és plena, tu decidixes quan soltar l'allau. Soterra el que troba, també criatures. |
+| 4 | L'Allau | La neu del vessant creix amb cada colp fort; quan és plena, l'allau cau sola pel camí. Soterra el que troba, també criatures. |
 | 5 | L'Aurora | El cel canvia de color cada onada i l'element d'eixe color pega més. |
 | 6 | El Cor del glaciar | Cicles de gelada i desgel: gelat, el camí fa drecera pel llac; desfet, fa la volta. Tot junt i el cap gran. |
 
@@ -49,6 +49,12 @@ llest, a la web es continua veient «???».
 - Matrícules natives: una al món 6 de cada sala i, després, una per camp. La que t'endus de la Metròpoli arriba ferida i
   evoluciona amb la **Gemma d'aurora** (forma boreal).
 
+## Fet
+- (23/12) **Part 1:** el planeta al mapa, el viatge des de la Metròpoli, el correu d'arribada, el vestíbul i les dues sales
+  (`tools/sala-glacera.js` → `js/data/td-glacera-art.js`, `td/18-glacera.css`). Amagat a la web publicada amb `TD_GLAC_LIVE = false`
+  (`js/td/act2.js`): ni tan sols es descarrega el dibuix. Cada sala té la distribució de les del seu jugador.
+- Encara buits: el portal (sense mons), l'altar (sense criatures) i les formes de la Matrícula que t'endus (ara, genèriques).
+
 ## Ordre
-1. Planeta al mapa, arribada i les dues sales. 2. Món 1 a les dues sales, amb les huit criatures bàsiques. 3. La resta de criatures, per camps.
+1. Planeta al mapa, arribada i les dues sales (**fet**). 2. Món 1 a les dues sales, amb les huit criatures bàsiques. 3. La resta de criatures, per camps.
 4. Mons 2-6. 5. Matrícules, formes boreals, Cor i còmic. Balanç al final de cada part.

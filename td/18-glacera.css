@@ -1,0 +1,11 @@
+/* ===== LA GLACERA (acte 2, planeta 4): les sales i el vestíbul (tools/sala-glacera.js) ===== */
+.gl-aur { animation: gl-aur 9s ease-in-out infinite; }
+@keyframes gl-aur { 50% { opacity: 0.45; } }
+.gl-drip { animation: gl-drip 2.2s ease-in infinite; }
+@keyframes gl-drip { 0% { transform: translateY(0); opacity: 1; } 90% { opacity: 1; } 100% { transform: translateY(545px); opacity: 0; } }
+.gl-smoke circle { animation: gl-smoke 6s ease-in-out infinite; }
+.gl-smoke circle:nth-child(even) { animation-delay: -3s; }
+@keyframes gl-smoke { 50% { transform: translate(8px, -7px); } }
+.gl-flake { animation: gl-flake 14s linear infinite; }
+@keyframes gl-flake { to { transform: translate(-90px, 1000px); } }
+@media (prefers-reduced-motion: reduce) { .gl-aur, .gl-drip, .gl-smoke circle, .gl-flake { animation: none; } }

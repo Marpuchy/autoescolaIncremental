@@ -20,7 +20,7 @@ function tdShipIcon() {
 
 // ---- l'interior: cada sala és una escena en perspectiva (tools/nau.js → js/data/ship-art.js); les portes porten d'una a l'altra
 let tdShipRoom = "control";
-const TD_SHIP_BTN = { "sala:abi": "🟣 Estació del Silenci", "sala:abf": "🟢 Cúpula de kelp", "sala:mti": "🏢 El gratacel", "sala:mtf": "🌳 El parc", pc: "💻 Informàtica", bag: "🎒 Forestal", grimori: "📖 Grimori", notes: "📔 Notes", cat: "🐈 La gata", exit: "🪐 Mapa", lock: "🔒 Tancada", plant: null, case: null, memo: null };
+const TD_SHIP_BTN = { "sala:abi": "🟣 Estació del Silenci", "sala:abf": "🟢 Cúpula de kelp", "sala:mti": "🏢 El gratacel", "sala:mtf": "🌳 El parc", "sala:gli": "🧊 L'arxiu", "sala:glf": "🌲 La taigà", pc: "💻 Informàtica", bag: "🎒 Forestal", grimori: "📖 Grimori", notes: "📔 Notes", cat: "🐈 La gata", exit: "🪐 Mapa", lock: "🔒 Tancada", plant: null, case: null, memo: null };
 function tdOpenShip(roomId = "control") {
   $("space").hidden = true; cancelAnimationFrame(tdSpaceRaf); document.body.classList.remove("space-open");
   $("ship").hidden = false; tdOnEarth = false;
@@ -30,6 +30,7 @@ function tdOpenShip(roomId = "control") {
 // «abisme» i «metropoli» són els vestíbuls dels planetes (tools/sala-abisme.js, tools/sala-metropoli.js): es pinten
 // igual que una sala de la nau
 const tdShipArt = id => id === "abisme" ? TD_ABYSS_HALL_ART : id === "metropoli" ? (typeof TD_METRO_HALL_ART !== "undefined" ? TD_METRO_HALL_ART : null)
+  : id === "glacera" ? (typeof TD_GLAC_HALL_ART !== "undefined" ? TD_GLAC_HALL_ART : null)
   : SHIP_ART.rooms[id === "estar" ? "servidors" : id]; // (la sala d'estar ara és la de servidors)
 function tdShipGo(roomId) {
   if (!tdAct2Ready()) { tdAct2Load().then(() => tdShipGo(roomId), () => toast("⚠️ No s'ha pogut carregar la nau: torna-ho a provar", "bad")); return; } // (lobby.js)
@@ -175,7 +176,7 @@ function tdShipInfo(info) {
 let tdShipBk = { tab: null, page: 0 };
 const tdShipFields = () => { const room = tdA2Room();
   return Object.keys(TD_SUBJECTS).filter(s => Object.keys(TD_DEFENDERS).some(id => TD_DEFENDERS[id].subj === s && tdBase(tdModeOf(id)) === room)); };
-const TD_SHIP_PLACES = ["terra", "abisme", "metropoli"];
+const TD_SHIP_PLACES = ["terra", "abisme", "metropoli", "glacera"];
 const tdShipPlace = id => TD_SHIP_PLACES.indexOf(tdPlanetOf(tdModeOf(id))); // 0 la Terra, 1 l'Abisme, 2 la Metròpoli
 function tdShipBookList(tab) {
   const room = tdA2Room();
@@ -188,7 +189,8 @@ function tdShipBook(tab = tdShipBk.tab, page = tdShipBk.page) {
   const list = ["index", ...tdShipBookList(tab)];
   page = Math.max(0, Math.min(page, list.length - 1)); tdShipBk = { tab, page };
   const id = list[page], f = TD_SUBJECTS[tab], planet = ["🌍 La Terra", tdA2Abyss() === "abf" ? "🌊 L'Abisme · Cúpula de kelp" : "🌊 L'Abisme · Estació del Silenci",
-    tdA2Room() === "forestal" ? "🏙️ La Metròpoli · El parc" : "🏙️ La Metròpoli · El gratacel"];
+    tdA2Room() === "forestal" ? "🏙️ La Metròpoli · El parc" : "🏙️ La Metròpoli · El gratacel",
+    tdA2Room() === "forestal" ? "❄️ La Glacera · La taigà" : "❄️ La Glacera · L'arxiu polar"];
   let left, right;
   if (id === "index") {
     const ids = list.slice(1), have = k => ids.filter(i => tdShipPlace(i) === k), row = i => { const d = TD_DEFENDERS[i], o = tdKnown(i), rr = TD_RARITIES[d.rar];
@@ -196,8 +198,8 @@ function tdShipBook(tab = tdShipBk.tab, page = tdShipBk.page) {
         <span class="tdbook-idx-dots"></span><span class="tdbook-idx-pg">${list.indexOf(i) + 1}</span></button></li>`; };
     left = `<div class="tdbook-intro"><div class="tdbook-intro-icon">${f.icon}</div><h3 class="tdbook-name">${f.name}</h3>
       <p class="tdbook-text">${TD_FIELD_INTRO[tab] || ""}</p><p class="tdbook-text muted">El grimori de la nau: totes les criatures d'este camp, de tots els planetes on has estat.</p>
-      ${[0, 1, 2].map(k => have(k).length ? `<p class="tdbook-intro-count">${planet[k]}: <strong>${have(k).filter(tdKnown).length}</strong> de <strong>${have(k).length}</strong></p>` : "").join("")}</div>`;
-    right = `<h3 class="tdbook-name">Índex</h3>${[0, 1, 2].map(k => have(k).length ? `<h4 class="tdbook-idx-sec">${planet[k]}</h4><ol class="tdbook-index">${have(k).map(row).join("")}</ol>` : "").join("")}`;
+      ${TD_SHIP_PLACES.map((_, k) => k).map(k => have(k).length ? `<p class="tdbook-intro-count">${planet[k]}: <strong>${have(k).filter(tdKnown).length}</strong> de <strong>${have(k).length}</strong></p>` : "").join("")}</div>`;
+    right = `<h3 class="tdbook-name">Índex</h3>${TD_SHIP_PLACES.map((_, k) => k).map(k => have(k).length ? `<h4 class="tdbook-idx-sec">${planet[k]}</h4><ol class="tdbook-index">${have(k).map(row).join("")}</ol>` : "").join("")}`;
   } else if (!tdKnown(id)) {
     const r = TD_RARITIES[TD_DEFENDERS[id].rar];
     left = `<div class="tdbook-art locked" style="--rc:${r.color}"><span class="tdbook-q">?</span></div><h3 class="tdbook-name">???</h3><div class="tdbook-rar t-${TD_DEFENDERS[id].rar}" style="color:${r.color}">${r.name}</div>`;

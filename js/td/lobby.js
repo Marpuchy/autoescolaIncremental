@@ -21,13 +21,17 @@ const TD_ROOMS = {
   // planeta 3: la Metròpoli (tools/sala-metropoli.js)
   mti:        { art: () => TD_METRO_I_ART, title: "🏙️ El gratacel · Informàtica", label: "La sala de control del gratacel" },
   mtf:        { art: () => TD_METRO_F_ART, title: "🏙️ El parc · Forestal", label: "El parc abandonat de la Metròpoli" },
+  // planeta 4: la Glacera (tools/sala-glacera.js)
+  gli:        { art: () => TD_GLAC_I_ART, title: "❄️ L'arxiu polar · Informàtica", label: "L'arxiu polar, dins del gel de la Glacera" },
+  glf:        { art: () => TD_GLAC_F_ART, title: "❄️ La taigà · Forestal", label: "La cabana de la taigà de la Glacera" },
 };
 // L'art de l'acte 2 (sales de l'Abisme i la nau, ~345 KB) ja no es carrega amb la pàgina: es demana en segon pla poc
 // després d'obrir-la i, si s'hi entra abans, s'espera a tindre'l (tdOpenLobby, tdShipGo)
 let tdAct2Promise = null;
-const tdAct2Ready = () => typeof TD_ABYSS_I_ART !== "undefined" && typeof SHIP_ART !== "undefined" && typeof TD_METRO_I_ART !== "undefined";
+const tdAct2Ready = () => typeof TD_ABYSS_I_ART !== "undefined" && typeof SHIP_ART !== "undefined" && typeof TD_METRO_I_ART !== "undefined"
+  && (!tdGlacOn() || typeof TD_GLAC_I_ART !== "undefined"); // (la Glacera, mentre no estiga oberta, ni es descarrega)
 function tdAct2Load() {
-  return tdAct2Promise ||= Promise.all(["js/data/td-abyss-art.js", "js/data/ship-art.js", "js/data/td-metro-art.js"].map(src => new Promise((ok, ko) => {
+  return tdAct2Promise ||= Promise.all(["js/data/td-abyss-art.js", "js/data/ship-art.js", "js/data/td-metro-art.js", ...(tdGlacOn() ? ["js/data/td-glacera-art.js"] : [])].map(src => new Promise((ok, ko) => {
     const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = () => { tdAct2Promise = null; ko(); }; document.head.appendChild(s); })));
 }
 addEventListener("load", () => setTimeout(() => tdAct2Load().catch(() => {}), 1500));
@@ -56,6 +60,7 @@ function tdOpenLobby(room = tdRoom) {
   $("td-lobby").hidden = false;
   $("td-lobby").classList.toggle("forest", tdBase(tdRoom) === "forestal");
   $("td-lobby").classList.toggle("abyss", TD_MODE_PLANET[tdRoom] === "abisme");
+  $("td-lobby").classList.toggle("glac", TD_MODE_PLANET[tdRoom] === "glacera");
   $("td-lobby").classList.toggle("metro", TD_MODE_PLANET[tdRoom] === "metropoli");
   $("td-lobby-top").querySelector("h2").textContent = TD_ROOMS[tdRoom].title;
   document.body.classList.add("td-open");
@@ -286,11 +291,11 @@ let tdForgeSel = null;
 function tdImbueHtml() {
   const id = tdA2Carry(tdBase(tdRoom)), done = !!td.a2?.imbued?.[tdRoom], gem = tdA2Gem(tdRoom);
   const G = tdA2GemOf(tdRoom); // (15/12) la de l'Abisme o la de neó
-  if (!id) return `<div class="td-forge2 empty"><p class="muted">No t'has endut cap Matrícula ${TD_MODE_PLANET[tdRoom] === "metropoli" ? "de l'Abisme" : "de la Terra"}.</p></div>`;
+  if (!id) return `<div class="td-forge2 empty"><p class="muted">No t'has endut cap Matrícula ${tdPlanetDe(TD_A2_PLANETS[TD_MODE_PLANET[tdRoom]].prev)}.</p></div>`;
   const ped = (inner, cls, label, sub = "") => `<div class="td-fg-ped ${cls}"><div class="td-fg-art">${inner}</div><div class="td-fg-stone"></div><strong>${label}</strong>${sub ? `<small>${sub}</small>` : ""}</div>`;
   const gemSvg = `<svg viewBox="0 0 100 100" class="td-fg-gem abyss"><path d="M50 6 L86 40 L50 96 L14 40 Z" fill="${G.fill}" stroke="${G.line}" stroke-width="4" stroke-linejoin="round"/><path d="M14 40 H86 M50 6 L36 40 L50 96 L64 40 Z" stroke="${G.in}" stroke-width="2" fill="none"/><circle cx="38" cy="26" r="4" fill="#fff"/></svg>`;
   if (done) return `<div class="td-forge2 imbue"><div class="td-fg-altar done"><div class="td-fg-runes" aria-hidden="true"></div><div class="td-fg-row">${ped(tdFormSvg(id, 4), "out abyss", TD_DEFENDERS[id].name, `Imbuïda amb la ${G.name}`)}</div></div></div>`;
-  const act = gem ? `<button class="td-fg-go imbue" data-imbue="1">💎 Imbuir</button>` : `<span class="td-fg-note">🔒 La ${G.name}, en superar el <strong>món 5</strong> ${TD_MODE_PLANET[tdRoom] === "metropoli" ? "de la Metròpoli" : "de l'Abisme"}</span>`;
+  const act = gem ? `<button class="td-fg-go imbue" data-imbue="1">💎 Imbuir</button>` : `<span class="td-fg-note">🔒 La ${G.name}, en superar el <strong>món 5</strong> ${tdPlanetDe(TD_MODE_PLANET[tdRoom])}</span>`;
   return `<div class="td-forge2 imbue"><div class="td-fg-altar ${gem ? "ready" : "locked"}"><div class="td-fg-runes" aria-hidden="true"></div>
       <div class="td-fg-row">${ped(tdFormSvg(id, 3), `in rar-mh`, TD_DEFENDERS[id].name, G.from)}<b class="td-fg-sign">✦</b>${ped(`<span class="td-fg-q">?</span>`, "out unknown", "???", G.out)}<b class="td-fg-sign">✦</b>${ped(gemSvg, `in gem abyss${gem ? "" : " missing"}`, G.name, gem ? "La tens" : "Món 5")}</div>
       <div class="td-fg-act">${act}</div></div>
@@ -687,8 +692,8 @@ const tdBeastTabs = () => [["terra", "🌍 La Terra"], ...Object.keys(TD_A2_PLAN
 function tdBookList(kind, tab) {
   if (kind === "bestiary") { // les de la Terra, les mateixes a les dues sales (al bosc, amb una altra pell); les de l'Abisme, les de la teua sala
     // (a la Metròpoli, les distraccions són les mateixes a les dues sales)
-    const abyss = { informatic: "abi", forestal: "abf" }[tdBase(tdRoom)];
-    return Object.keys(TD_ENEMIES).filter(id => { const h = tdBeastHome(id); return h.planet === tab && (tab !== "abisme" || h.mode === abyss); });
+    const own = TD_A2_PLANETS[tab]?.rooms[tdBase(tdRoom)]; // (a l'Abisme i a la Glacera, cada sala té les seues)
+    return Object.keys(TD_ENEMIES).filter(id => { const h = tdBeastHome(id); return h.planet === tab && (!["abisme", "glacera"].includes(tab) || h.mode === own); });
   }
   // (les que s'han fusionat ja no hi són)
   // (només les de la sala on s'està: a l'Abisme, les seues i la Matrícula que t'has endut, ferida)
@@ -831,8 +836,10 @@ function tdBeastIndexPages(list, planet = "terra") {
   if (planet === "nadal") return [`<div class="tdbook-intro"><div class="tdbook-intro-icon">🎄</div><h3 class="tdbook-name">Bestiari · Nadal</h3>
       <p class="tdbook-text">Els joguets que ningú recordava. L'Oblit els ha donat corda, però encara saben jugar.</p>
       <p class="tdbook-intro-count">N'has vist <strong>${seen}</strong> de <strong>${list.length}</strong></p></div>`, `<h3 class="tdbook-name">Índex</h3><ol class="tdbook-index">${list.map(row).join("")}</ol>`];
-  return [`<div class="tdbook-intro"><div class="tdbook-intro-icon">${planet === "abisme" ? "🌊" : "🔔"}</div><h3 class="tdbook-name">Bestiari${planet === "abisme" ? " · L'Abisme" : " · La Terra"}</h3>
-      <p class="tdbook-text">${planet === "abisme" ? (tdBase(tdRoom) === "forestal" ? "La Marea Negra: el petroli i el plàstic que ofeguen el bosc de kelp. Són la cara de l'Oblit que embruta el que toca." : "El Silenci: el que es menja el senyal dels cables submarins. Són la cara de l'Oblit que talla el que es diu.") : tdBase(tdRoom) === "forestal" ? "Les distraccions de sempre (notificacions, son, procrastinació…), però al bosc es disfressen de bestioles i plantes. Cada una té el seu truc." : "Les distraccions que intenten arribar al cristall mentre estudies: notificacions, son, procrastinació… Cada una té el seu truc."}</p>
+  const forest = tdBase(tdRoom) === "forestal", intro = { metropoli: "L'Obsolescència i la Ferralla: màquines fetes per a trencar-se i tot el que la ciutat llança. Ataquen les dues sales.",
+    glacera: forest ? "El Desgel: el que ho fon tot. Quasi tot és de veres: passa ara mateix a la taigà, quan el gel del terra es desfà." : "El Zero Absolut: el que ho congela tot. Dades, pantalles i programes que es van quedar parats i no han tornat." }[planet];
+  return [`<div class="tdbook-intro"><div class="tdbook-intro-icon">${planet === "terra" ? "🔔" : tdPlanetIcon(planet)}</div><h3 class="tdbook-name">Bestiari · ${tdPlanetName(planet)}</h3>
+      <p class="tdbook-text">${intro || (planet === "abisme" ? (tdBase(tdRoom) === "forestal" ? "La Marea Negra: el petroli i el plàstic que ofeguen el bosc de kelp. Són la cara de l'Oblit que embruta el que toca." : "El Silenci: el que es menja el senyal dels cables submarins. Són la cara de l'Oblit que talla el que es diu.") : tdBase(tdRoom) === "forestal" ? "Les distraccions de sempre (notificacions, son, procrastinació…), però al bosc es disfressen de bestioles i plantes. Cada una té el seu truc." : "Les distraccions que intenten arribar al cristall mentre estudies: notificacions, son, procrastinació… Cada una té el seu truc.")}</p>
       <p class="tdbook-text muted">Una pàgina s'escriu sola la primera vegada que una t'ataca. Els caps apareixen a les onades 5 i 10 i deixen artefactes.</p>
       <p class="tdbook-intro-count">N'has vist <strong>${seen}</strong> de <strong>${list.length}</strong></p></div>`,
     `<h3 class="tdbook-name">Índex</h3><ol class="tdbook-index">${list.map(row).join("")}</ol>`];

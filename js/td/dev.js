@@ -62,10 +62,11 @@ const tdDev = {
     for (const w of TD_WORLDS) if (!w.soon && !w.event && w.waves) td.worlds[w.id] = { ...(td.worlds[w.id] || {}), best: 100, clears: Math.max(1, td.worlds[w.id]?.clears || 0) };
     const mh = (pl, base) => Object.keys(TD_FORGE).find(id => TD_DEFENDERS[id]?.rar === "mh" && tdPlanetOfWorld(TD_FORGE[id].world) === pl && tdBase(tdModeOf(id)) === base);
     for (const base of Object.keys(TD_POINTS)) {
-      for (const pl of ["terra", "abisme"]) { const id = td.a2.taken?.[pl]?.[base] || mh(pl, base); (td.a2.taken[pl] ||= {})[base] = id; td.owned[id] ||= { copies: 1, level: 1, stars: 1 }; }
+      for (const pl of ["terra", "abisme", ...(tdGlacOn() ? ["metropoli"] : [])]) { const id = td.a2.taken?.[pl]?.[base] || mh(pl, base); (td.a2.taken[pl] ||= {})[base] = id; td.owned[id] ||= { copies: 1, level: 1, stars: 1 }; }
       td.a2.arrived[base] = true; ((td.a2.reached ||= {}).metropoli ||= {})[base] = true;
+      if (tdGlacOn()) (td.a2.reached.glacera ||= {})[base] = true;
     }
-    tdSave(); tdRefreshAll(); toast("🪐 L'Abisme i la Metròpoli, oberts", "good");
+    tdSave(); tdRefreshAll(); toast("🪐 L'Abisme, la Metròpoli i la Glacera, oberts", "good");
   },
   // totes les Matrícules d'Honor, i la que portes a cada planeta, ja en la forma evolucionada (abissal i de neó)
   evolved() {

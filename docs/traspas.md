@@ -4,6 +4,10 @@ Documento para empezar un chat nuevo sin perder contexto. Leer junto a `CLAUDE.m
 Detalle del juego de estudio en `docs/estudi.md`, del acto 2 en `docs/acte2.md` y de la revisión de diseño en
 `docs/revisio-disseny.md`: **buscar la sección que toque, no leerlos enteros**.
 
+
+## Planeta 4, la Glacera (23/12)
+Pla aprovat i estat a `docs/pendent-glacera.md`. Part 1 feta (planeta, vestíbul i sales, només en proves). Següent: el món 1 i les huit primeres criatures. Norma de Marc: res actiu en els mons (ni tocar ni prémer).
+
 ## Qué es
 - Web estática (HTML + CSS + JS sin dependencias, scripts clásicos en orden, `main.js` el último). Publicada desde
   `main` de GitHub (Marpuchy/autoescolaIncremental) con GitHub Pages.

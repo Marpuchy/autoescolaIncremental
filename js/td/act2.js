@@ -10,16 +10,20 @@ const tdA2Open = () => (TD_ACT2_LIVE || (typeof cloudProd === "function" && !clo
 // buit). S'hi passa igual que de la Terra a l'Abisme: amb els 6 mons de l'Abisme de la teua sala superats
 const TD_METRO_LIVE = true; // (20/12) oberta: ja té els mons, les criatures, les Matrícules i la dificultat ajustada
 const tdA2Test = () => typeof cloudProd === "function" && !cloudProd();
+// (23/12) La Glacera, el planeta 4: en construcció, només a la versió de proves. S'hi va quan TOTS DOS teniu el Cor de la Metròpoli
+const TD_GLAC_LIVE = false;
+const tdGlacOn = () => TD_GLAC_LIVE || tdA2Test();
 const tdA2Unlocked = pl => pl === "terra" || (pl === "abisme" ? tdA2Open()
   : pl === "metropoli" ? (TD_METRO_LIVE || tdA2Test()) && tdA2Open() && tdPlanetDone(TD_A2_PLANETS.abisme.rooms[tdA2Room()])
-    && (typeof tdAbyssHeart !== "function" || tdAbyssHeart()) : false); // (10/12) la Metròpoli, quan TOTS DOS heu passat el món 6 de l'Abisme
+    && (typeof tdAbyssHeart !== "function" || tdAbyssHeart())
+  : pl === "glacera" ? tdGlacOn() && tdA2Open() && typeof tdMetroHeart === "function" && tdMetroHeart() : false); // (10/12) la Metròpoli, quan TOTS DOS heu passat el món 6 de l'Abisme
 // ja hi has arribat (a l'Abisme, td.a2.arrived; als següents, td.a2.reached[planeta])
 const tdA2Arrived = (pl, room = tdA2Room()) => pl === "terra" || (pl === "abisme" ? !!td.a2?.arrived?.[room] : !!td.a2?.reached?.[pl]?.[room]);
 
 // td.a2 = { taken: { planeta: { sala: Matrícula } }, arrived: { sala: true } }. El que t'endus d'un planeta es tria en
 // eixir-ne i s'exposa a la seua vitrina de la nau; el de la Terra és la Matrícula ferida que t'acompanya a l'Abisme
 function tdCleanA2(a) {
-  const out = { taken: {}, arrived: {}, imbued: {}, reached: {}, last: ["abisme", "metropoli"].includes(a?.last) ? a.last : "terra" };
+  const out = { taken: {}, arrived: {}, imbued: {}, reached: {}, last: TD_A2_PLANETS[a?.last] ? a.last : "terra" };
   if (!a || typeof a !== "object") return out;
   for (const m of Object.keys(TD_MODE_BASE)) if (a.imbued?.[m] === true) out.imbued[m] = true; // (la Gemma de l'Abisme ja usada, per sala)
   const taken = a.taken && typeof a.taken === "object" ? a.taken : { terra: a.carry || {} }; // (la primera versió guardava carry)
@@ -114,7 +118,9 @@ const TD_PLANETS = [
   { id: "metropoli", name: "La Metròpoli", orbit: 345, speed: 0.06, tilt: 0.75, rot: 65, look: "metropoli",
     lore: "Una ciutat-màquina que ho cobrix tot. L'Oblit hi té dues cares: l'Obsolescència, màquines fetes per a trencar-se que ho obliden tot en reiniciar, i la Ferralla, el que llancen, que s'amuntega i ofega els parcs.",
     hint: "Encara no se'n sap res. Els sensors de la nau només hi veuen boira." },
-  { id: "p4", name: "???", orbit: 410, speed: 0.045, tilt: 0.42, rot: -48, look: "unknown", lore: "Encara no se'n sap res. Arriben senyals estranys d'aquella òrbita." },
+  { id: "glacera", name: "La Glacera", orbit: 410, speed: 0.045, tilt: 0.42, rot: -48, look: "glacera",
+    lore: "Un planeta de gel i aurora. L'Oblit hi té dues cares contràries: el Zero Absolut, que ho congela tot perquè res no canvie, i el Desgel, que ho fon tot perquè res no quede.",
+    hint: "Encara no se'n sap res. Arriben senyals estranys d'aquella òrbita." },
   { id: "p5", name: "???", orbit: 480, speed: 0.035, tilt: 0.62, rot: 8, look: "unknown", lore: "Encara no se'n sap res. Està massa lluny per a veure'l bé." },
   { id: "invasio", name: "La Invasió creuada", orbit: 560, speed: 0.025, tilt: 0.24, rot: -30, look: "invasio", hidden: true,
     lore: "L'origen de l'Oblit. Hi enfronta la natura i la màquina perquè les dues oblidin per què existixen. Només s'hi arriba havent salvat tots els altres planetes." },
@@ -136,18 +142,24 @@ function tdPlanetSvg(look, r) {
       `<rect x="${r * x}" y="${r * y}" width="${r * w}" height="${r * h}" fill="#3a3a56"/>`).join("")}
     ${Array.from({ length: 18 }, (_, i) => `<rect x="${r * (-0.8 + (i * 37 % 160) / 100)}" y="${r * (-0.3 + (i * 53 % 90) / 100)}" width="${r * 0.05}" height="${r * 0.06}" fill="${i % 4 ? "#ffd27a" : "#5ff0ff"}"/>`).join("")}</g>
     <ellipse rx="${r * 1.45}" ry="${r * 0.3}" fill="none" stroke="#4ad8ff" stroke-width="2" opacity="0.6" transform="rotate(-14)"/><circle cx="${r * 0.35}" cy="${-r * 0.45}" r="${r * 0.08}" fill="#ff4fa8"/>`;
+  // la Glacera: una bola de gel amb els casquets blancs, clivells i una corona d'aurora
+  if (look === "glacera") return `${ring("#7ff0d0", 0.8)}<circle r="${r}" fill="#3f8fb8"/><clipPath id="tdsp-gclip"><circle r="${r}"/></clipPath>
+    <g clip-path="url(#tdsp-gclip)"><path d="M${-r} ${-r * 0.35} L${-r * 0.55} ${-r * 0.5} L${-r * 0.2} ${-r * 0.28} L${r * 0.2} ${-r * 0.5} L${r * 0.55} ${-r * 0.3} L${r} ${-r * 0.45} V${-r} H${-r} Z M${-r} ${r * 0.6} L${-r * 0.4} ${r * 0.48} L${r * 0.05} ${r * 0.66} L${r * 0.5} ${r * 0.5} L${r} ${r * 0.62} V${r} H${-r} Z" fill="#e8f6fc"/>
+    <path d="M${-r * 0.75} ${-r * 0.1} L${-r * 0.3} ${r * 0.08} L${-r * 0.1} ${-r * 0.06} L${r * 0.35} ${r * 0.16} L${r * 0.85} ${r * 0.02} M${-r * 0.3} ${r * 0.08} L${-r * 0.4} ${r * 0.36} M${r * 0.35} ${r * 0.16} L${r * 0.3} ${r * 0.4}" stroke="#bfeefa" stroke-width="${r * 0.06}" fill="none" stroke-linejoin="round"/>
+    <path d="M${r * 0.35} ${-r} A${r * 1.15} ${r * 1.15} 0 0 1 ${r * 0.35} ${r} H${r} V${-r} Z" fill="#0c2a4a" opacity="0.35"/></g>
+    <path d="M${-r * 0.8} ${-r * 0.95} Q${-r * 0.3} ${-r * 1.4} ${r * 0.1} ${-r * 1.12} T${r * 0.9} ${-r * 0.95}" fill="none" stroke="#5cf0a8" stroke-width="${r * 0.13}" stroke-linecap="round" opacity="0.8"/><path d="M${-r * 0.5} ${-r * 1.18} Q0 ${-r * 1.55} ${r * 0.6} ${-r * 1.2}" fill="none" stroke="#a78bff" stroke-width="${r * 0.08}" stroke-linecap="round" opacity="0.8"/>`;
   if (look === "invasio") return `${ring("#ff4a5a")}<circle r="${r}" fill="#3a4a3a"/><path d="M0 ${-r} A${r} ${r} 0 0 1 0 ${r} Z" fill="#5a5f6a"/><path d="M${-r * 0.5} ${-r * 0.4} q${r * 0.2} ${r * 0.3} 0 ${r * 0.6} M${r * 0.3} ${-r * 0.6} l${r * 0.2} ${r * 0.4} l${-r * 0.3} ${r * 0.3} l${r * 0.2} ${r * 0.4}" stroke="#ff4a5a" stroke-width="2" fill="none"/>`;
   return `<circle r="${r}" fill="#2b313b" stroke="#6b7480" stroke-width="2" stroke-dasharray="5 5"/><text y="${r * 0.3}" text-anchor="middle" font-size="${r * 0.9}" fill="#aab3c0" font-weight="800">?</text>`;
 }
 
 let tdSpaceSel = "abisme", tdSpacePick = null, tdSpaceRaf = 0;
 // com es veu un planeta al mapa: la Metròpoli, desconeguda fins que s'hi pot anar (a la web publicada, fins que estiga oberta)
-const tdPlanetView = p => p.id === "metropoli" && !(TD_METRO_LIVE || tdA2Test()) ? { ...p, name: "???", look: "unknown", lore: p.hint } : p;
+const tdPlanetView = p => (p.id === "metropoli" && !(TD_METRO_LIVE || tdA2Test())) || (p.id === "glacera" && !tdGlacOn()) ? { ...p, name: "???", look: "unknown", lore: p.hint } : p;
 // (10/12, ho demana l'usuari) al mapa només hi ha els planetes ja desbloquejats: els altres no es veuen (ni com a «???»)
 const tdPlanetsShown = () => TD_PLANETS.filter(p => !p.hidden && tdA2Unlocked(p.id)).map(tdPlanetView);
 function tdOpenSpace() {
   if (!tdA2Open()) return;
-  tdSpaceSel = tdA2Arrived("metropoli") ? "metropoli" : tdA2Carry() ? "abisme" : "terra"; tdSpacePick = null;
+  tdSpaceSel = tdA2Unlocked("glacera") && tdA2Arrived("glacera") ? "glacera" : tdA2Arrived("metropoli") ? "metropoli" : tdA2Carry() ? "abisme" : "terra"; tdSpacePick = null;
   if (typeof closeRoom === "function") closeRoom();
   $("space").hidden = false;
   document.body.classList.add("space-open");
@@ -178,7 +190,7 @@ function tdRenderSpace() {
     return `<circle class="tdsp-star${i % 4 ? "" : " tw"}" cx="${x}" cy="${y}" r="${r}" fill="#fff" opacity="${0.25 + (i % 7) * 0.08}"/>`; }).join("");
   const orbits = tdPlanetsShown().map(p => `<ellipse cx="800" cy="450" rx="${p.orbit}" ry="${(p.orbit * p.tilt).toFixed(1)}" transform="rotate(${p.rot} 800 450)" fill="none" stroke="${p.id === tdSpaceSel ? "#f2c200" : "#6b7480"}" stroke-width="${p.id === tdSpaceSel ? 2 : 1}" stroke-dasharray="${p.look === "unknown" ? "4 8" : "none"}" opacity="0.5"/>`).join("");
   const planets = tdPlanetsShown().map(p => `<g id="tdsp-${p.id}" class="tdsp-planet${p.id === tdSpaceSel ? " sel" : ""}" data-planet="${p.id}" tabindex="0" role="button" aria-label="${p.name}">
-      ${tdPlanetSvg(p.look, { terra: 30, abisme: 38, metropoli: 34 }[p.look] || 26)}<circle r="48" fill="transparent"/></g>`).join("");
+      ${tdPlanetSvg(p.look, { terra: 30, abisme: 38, metropoli: 34, glacera: 32 }[p.look] || 26)}<circle r="48" fill="transparent"/></g>`).join("");
   $("space").innerHTML = `<div class="hub-top tdsp-top"><h2>🪐 El sistema solar</h2><button class="small secondary" data-space="close">↩ Tornar ${tdA2Home() && !tdOnEarth ? "a la nau" : "a l'habitació"}</button></div>
     <div class="tdsp-body"><svg class="tdsp-map" viewBox="150 110 1300 680" preserveAspectRatio="xMidYMid meet" aria-label="Mapa del sistema solar">
       <defs><radialGradient id="tdsp-sun"><stop offset="0" stop-color="#fff6c8"/><stop offset="0.4" stop-color="#ffd23f"/><stop offset="1" stop-color="#ff8a1f" stop-opacity="0"/></radialGradient></defs>
@@ -193,7 +205,7 @@ function tdA2PickHtml(from, to) {
   const there = tdPlanetName(to).replace(/^La /, "la ").replace(/^L'/, "l'");
   return `<h4>Abans d'eixir ${tdPlanetDe(from)}, què t'endus?</h4><p class="muted tdsp-why${tdSpacePick ? " short" : ""}">Només una Matrícula d'Honor aguanta el salt. Arribarà ferida per l'Oblit: més fluixa i sense la seua habilitat especial, i sempre a l'equip. A ${there} anirà recordant qui era.</p>
     ${mine.length ? `<div class="tdsp-mh">${mine.map(id => `<button class="tdsp-mh-pick${tdSpacePick === id ? " sel" : ""}" data-space="pick" data-id="${id}" aria-pressed="${tdSpacePick === id}">${tdCreatureSvg(id)}<span>${TD_DEFENDERS[id].name}</span></button>`).join("")}</div>
-      <button data-space="go2" ${tdSpacePick ? "" : "disabled"}>🚀 Eixir ${tdPlanetDe(from)}${tdSpacePick ? ` amb ${TD_DEFENDERS[tdSpacePick].name}` : ""}</button>`
+      <button data-space="go2" data-from="${from}" data-to="${to}" ${tdSpacePick ? "" : "disabled"}>🚀 Eixir ${tdPlanetDe(from)}${tdSpacePick ? ` amb ${TD_DEFENDERS[tdSpacePick].name}` : ""}</button>`
       : `<p class="muted">Encara no tens cap Matrícula d'Honor ${tdPlanetDe(from)} d'aquesta sala.</p>`}`;
 }
 
@@ -223,9 +235,15 @@ function tdSpaceCard() {
     act = c2 ? `<p>🎓 T'acompanya <strong>${TD_DEFENDERS[c2].name}</strong>, de l'Abisme, ferida per l'Oblit.</p><button data-space="enter" data-to="metropoli">🏙️ Baixar a la Metròpoli</button>`
       : tdA2Unlocked("metropoli") ? `<p class="muted">Primer has d'eixir de l'Abisme: tria a la seua fitxa quina Matrícula t'endus.</p><button class="secondary" data-planet="abisme">🌊 Anar a l'Abisme</button>`
       : `<p class="muted">🔒 S'hi arriba quan superes els sis mons de l'Abisme de la teua sala.</p>`;
+    // en eixir de la Metròpoli, amb el seu Cor: quina Matrícula de la ciutat t'endus a la Glacera
+    if (c2 && tdA2Unlocked("glacera")) act += tdA2PickHtml("metropoli", "glacera");
+  } else if (p.id === "glacera" && p.look === "glacera") {
+    const c3 = tdA2Carry(room, "glacera");
+    act = c3 ? `<p>🎓 T'acompanya <strong>${TD_DEFENDERS[c3].name}</strong>, de la Metròpoli, ferida per l'Oblit.</p><button data-space="enter" data-to="glacera">❄️ Baixar a la Glacera</button>`
+      : `<p class="muted">Primer has d'eixir de la Metròpoli: tria a la seua fitxa quina Matrícula t'endus.</p><button class="secondary" data-planet="metropoli">🏙️ Anar a la Metròpoli</button>`;
   } else act = `<p class="muted">🔒 Encara no s'hi pot anar.</p>`;
   // els planetes també en una fila de botons (al mòbil, al mapa queden menuts)
-  const chips = `<div class="tdsp-chips">${tdPlanetsShown().map(q => `<button class="tdsp-chip${q.id === p.id ? " sel" : ""}" data-planet="${q.id}" aria-pressed="${q.id === p.id}" title="${q.name}">${{ terra: "🌍", abisme: "🌊", metropoli: "🏙️" }[q.look] || "❔"}</button>`).join("")}</div>`;
+  const chips = `<div class="tdsp-chips">${tdPlanetsShown().map(q => `<button class="tdsp-chip${q.id === p.id ? " sel" : ""}" data-planet="${q.id}" aria-pressed="${q.id === p.id}" title="${q.name}">${{ terra: "🌍", abisme: "🌊", metropoli: "🏙️", glacera: "❄️" }[q.look] || "❔"}</button>`).join("")}</div>`;
   return `${chips}<h3>${p.name}</h3><p class="tdsp-lore">${p.lore}</p>${act}`;
 }
 
@@ -238,6 +256,8 @@ const tdA2Mail = () => [...(typeof td !== "undefined" && tdA2Open() ? [{ id: "a2
     text: "Has arribat al fons del Remolí i l'Oblit ha recular de la teua sala. Però el Cor de l'Abisme només el donem quan les dues sales, la Cúpula i l'Estació, han arribat al fons.\nQuan l'altra persona també acabe el món 6 de l'Abisme, us el confiarem.", local: true }] : []),
   ...(typeof td !== "undefined" && typeof tdMetroHeart === "function" && tdMetroHeart() ? [{ id: "a2-cor-metropoli", date: "", from: "Diari de bord de la nau", title: "El Cor de la Metròpoli",
     text: "El feien servir de pila. Quan heu apagat la Torre, la ciutat s'ha quedat a les fosques i s'han vist les estrelles.\nJa el tenim a la vitrina.", local: true }] : []),
+  ...(typeof td !== "undefined" && tdGlacOn() && tdA2Arrived("glacera") ? [{ id: "a2-glacera-diari", date: "", from: "Diari de bord de la nau", title: "Arribada a la Glacera",
+    text: "La ciutat s'ha quedat enrere. Ací no hi ha ni un llum: només neu, i l'aurora.\nL'Oblit hi té dues cares que no s'avenen. El Zero Absolut ho congela tot, i ha entrat a l'arxiu on es guarden les dades del món. El Desgel ho fon tot, i la taigà s'enfonsa.\nL'una fa massa fred; l'altra, massa calor. Qui els va separar?", local: true }] : []),
   ...(typeof td !== "undefined" && typeof tdA2Arrived === "function" && tdA2Arrived("metropoli") ? [{ id: "a2-metro-diari", date: "", from: "Diari de bord de la nau", title: "Arribada a la Metròpoli",
     text: "Hem eixit de l'Abisme. Allà baix l'Oblit era silenci i petroli; ací dalt és tot el contrari: una ciutat que no s'apaga mai, plena de màquines.\nPerò les màquines estan fetes per a trencar-se. És l'Obsolescència: quan es reinicien ho obliden tot, i el que llancen, la Ferralla, s'amuntega i ofega els parcs. Ací les dues cares de l'Oblit van juntes: les mateixes distraccions ataquen el gratacel i el parc.\nLa nau ha baixat a la plaça. La porta del gratacel és la teua si fas Informàtica; la reixa del parc, si fas Forestal. La Matrícula que t'has endut de l'Abisme ve ferida: anirà recordant qui era.", local: true }] : []),
   ...(typeof td !== "undefined" && td.a2?.arrived?.[tdA2Room()] ? [{ id: "a2-abisme-diari", date: "", from: "Diari de bord de la nau", title: "Arribada a l'Abisme",
@@ -254,12 +274,12 @@ function initTdSpace() {
     if (act === "close") tdCloseSpace();
     else if (act === "earth") tdGoEarth();
     else if (act === "pick") { tdSpacePick = b.dataset.id; $("space").querySelector(".tdsp-card").innerHTML = tdSpaceCard(); }
-    else if (act === "go2" && tdSpacePick) { // eixir de l'Abisme cap a la Metròpoli
-      const room = tdA2Room();
-      (td.a2.taken.abisme ||= {})[room] = tdSpacePick; ((td.a2.reached ||= {}).metropoli ||= {})[room] = true;
+    else if (act === "go2" && tdSpacePick) { // eixir d'un planeta cap al següent (de l'Abisme a la Metròpoli, d'ací a la Glacera)
+      const room = tdA2Room(), { from, to } = b.dataset;
+      (td.a2.taken[from] ||= {})[room] = tdSpacePick; ((td.a2.reached ||= {})[to] ||= {})[room] = true;
       tdSave();
-      toast(`🚀 Eixim de l'Abisme amb ${TD_DEFENDERS[tdSpacePick].name}. Mira el correu: el diari de bord.`, "good");
-      tdSpaceSel = "metropoli"; tdSpacePick = null; tdRenderSpace();
+      toast(`🚀 Eixim ${tdPlanetDe(from)} amb ${TD_DEFENDERS[tdSpacePick].name}. Mira el correu: el diari de bord.`, "good");
+      tdSpaceSel = to; tdSpacePick = null; tdRenderSpace();
     }
     else if (act === "go" && tdSpacePick) {
       const room = tdA2Room();

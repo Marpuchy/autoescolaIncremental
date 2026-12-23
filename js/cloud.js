@@ -172,7 +172,8 @@ function tdMergeRooms(a, b) {
   const upsOf = (x, room) => (x.upRoom || x.artRoom || "informatic") === room ? x.upgrades : x.upBank?.[room];
   r.upgrades = upsOf(a, "informatic") || { vida: 0, mana: 0, saber: 0 }; r.upRoom = "informatic";
   r.upBank = { forestal: upsOf(b, "forestal") || { vida: 0, mana: 0, saber: 0 }, abi: upsOf(a, "abi") || { vida: 0, mana: 0, saber: 0 }, abf: upsOf(b, "abf") || { vida: 0, mana: 0, saber: 0 },
-    mti: upsOf(a, "mti") || { vida: 0, mana: 0, saber: 0 }, mtf: upsOf(b, "mtf") || { vida: 0, mana: 0, saber: 0 } };
+    mti: upsOf(a, "mti") || { vida: 0, mana: 0, saber: 0 }, mtf: upsOf(b, "mtf") || { vida: 0, mana: 0, saber: 0 },
+    gli: upsOf(a, "gli") || { vida: 0, mana: 0, saber: 0 }, glf: upsOf(b, "glf") || { vida: 0, mana: 0, saber: 0 } };
   r.saber = (Number(r.saber) || 0) + (Number(b.saber) || 0);
   r.pulls = (Number(r.pulls) || 0) + (Number(b.pulls) || 0);
   return r;
