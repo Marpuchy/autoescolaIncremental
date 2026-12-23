@@ -104,6 +104,14 @@ Esperit amb l'allau (M4), Generador amb el cel (M5).
   intel·ligent (llum + neó); i en forma de neó, Rotonda, Plànol del metro, Reflector i Hidra. Febles: Nit fosca, Guàrdia, Influencer;
   forts: finestres emergents i Recomanador. Gel: ara també l'Iceberg, l'Oracle i la Sonda; les Matrícules de la Metròpoli el tenen de segon
   a la fase 3 de la Glacera; la Barra al 99 % ja no hi és forta. Mitjana per món: neó 1,02; gel 1,03 (gli) i 1,4 (glf).
+- (23/12) **Món 2, el Torb** (602 i 702; en Marc va triar: les dues valls, la ràfega, els sis enemics, cinc criatures i les peces). `TD_TORB`:
+  cada 18 s (el rellotge només corre amb distraccions) una ràfega de 4 s congela 3 criatures a l'atzar durant 4 s; avisa 3 s abans. Les de foc,
+  mai. La Cabana en guarda les de prop (235), el Globus avisa 6 s abans i en congela una menys, l'Esperit pega el doble mentre bufa, i l'Ós i el
+  Mamut ixen en la mitat de temps (camp `torb` de cada criatura). Peces de l'onada 50: Ulleres de ventisca i Bufanda de llana
+  (`desglac`: la mitat de temps congelades), a la mà, per a poder-les dur amb les del món 1.
+  Al mòbil el mapa va girat: el que està dret al fons es dibuixa amb `dr()` i es comprova amb `fr()` (també els arbres del 701).
+  Bot (`--mon=2 --temps=7000`), gli: Nv. 5, onada 37; Nv. 10, 49; Nv. 15, 65; final, 96. glf: 39, 39, 39 i 100 (l'equip que tria el bot és
+  mal equip per a la sala; amb Avet, Líquen, Ren, Cabana, Mesquers i Bedolls, 29, 39 i 79). La Metròpoli, món 2: 37-49.
 - Falta: el dibuix boreal de cada Matrícula de la Metròpoli (ara, el de sempre amb gel i aurora damunt: `tdGlacForm`).
 
 ## Ordre
@@ -111,4 +119,4 @@ Esperit amb l'allau (M4), Generador amb el cel (M5).
    **Fet (23/12):** els quatre còmics (un sol menut en una gàbia, que furten disfressats de ninots de neu), el Cor (`tdGlacHeartSvg`, `tdGlacHeart`: el món 6
    dels dos, 606 i 706) i els records de la nau. Ixen sols quan toca. Els germans Gel i Pol queden només a les notes.
    **La Matrícula triada per a un planeta no es pot canviar** (Marc, 23/12); només a la versió de proves, des del grimori.
-4. Mons 2-6. 5. Matrícules, formes boreals, Cor i còmic. Balanç al final de cada part.
+4. Món 2 (**fet**); mons 3-6. 5. Matrícules, formes boreals, Cor i còmic. Balanç al final de cada part.

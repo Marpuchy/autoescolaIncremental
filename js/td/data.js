@@ -1110,22 +1110,22 @@ const TD_ENEMIES = {
                     lore: "La taigà està plena de llacs que l'any passat no hi eren. El gel del terra es fon, el terra s'enfonsa i l'aigua es queda.",
                     desc: "Cada distracció que cau a prop (260) se la beu: creix i guanya un 4 % de vida (fins a un 60 % més)." },
   // Glacera, món 2: el Torb
-  error404:       { name: "Error 404", hp: 58, speed: 54, lives: 1, mana: 6, saber: 3, size: 82, art: "error404", perdut: { every: 6, dur: 0.9, jump: 130 },
+  error404:       { name: "Error 404", hp: 52, speed: 54, lives: 1, mana: 6, saber: 3, size: 82, art: "error404", perdut: { every: 6, dur: 0.9, jump: 130 },
                     lore: "La pàgina que busques va existir. Algú la va canviar de lloc fa anys i no va deixar cap nota. Encara la busca, ella també.",
                     desc: "De tant en tant desapareix un moment (no se li pot pegar) i torna a eixir un tros més avant." },
-  captcha:        { name: "El Captcha infinit", hp: 2300, speed: 25, lives: 15, mana: 115, saber: 95, size: 160, boss: true, captcha: { every: 8, radius: 330, dur: 2.6 },
+  captcha:        { name: "El Captcha infinit", hp: 1900, speed: 25, lives: 15, mana: 115, saber: 95, size: 160, boss: true, captcha: { every: 8, radius: 330, dur: 2.6 },
                     lore: "«Marca tots els quadres amb semàfors». Els marques. Ixen uns altres. Porta així des del 2014, i encara no està segur de tu.",
                     desc: "Cada 8 s fa demostrar a la criatura més pròxima (330) que no és un robot: mentre ho resol (2,6 s), no dispara." },
-  murgel:         { name: "El Mur de gel", hp: 2300, speed: 24, lives: 15, mana: 125, saber: 105, size: 172, boss: true, muralla: { hp: 0.16 },
+  murgel:         { name: "El Mur de gel", hp: 1900, speed: 24, lives: 15, mana: 125, saber: 105, size: 172, boss: true, muralla: { hp: 0.1 },
                     lore: "Era un tallafocs: el que protegia l'arxiu de tot el que venia de fora. El Zero Absolut el va congelar amb la flama a dins. Ara no deixa entrar ningú, ni els de casa.",
-                    desc: "Va darrere d'una muralla (un 16 % de la seua vida) que s'ha de trencar abans de fer-li mal. Cada torb la torna a alçar." },
+                    desc: "Va darrere d'una muralla (un 10 % de la seua vida) que s'ha de trencar abans de fer-li mal. Cada torb la torna a alçar." },
   sutge:          { name: "Sutge", hp: 44, speed: 64, lives: 1, mana: 6, saber: 3, size: 72, art: "sutge", bruta: { len: 150, dur: 6, mult: 1.35 },
                     lore: "Pols negra de xemeneies que estan a mil quilòmetres. La neu blanca torna la calor al cel; la bruta se la queda, i es fon abans.",
                     desc: "Quan cau, deixa la neu bruta: durant 6 s, per eixe tros les altres passen un 35 % més de pressa." },
-  motoneu:        { name: "La Moto de neu", hp: 2200, speed: 27, lives: 15, mana: 115, saber: 95, size: 165, boss: true, mira: true, recta: { min: 0.7, max: 2, per: 0.0026 },
+  motoneu:        { name: "La Moto de neu", hp: 1500, speed: 26, lives: 15, mana: 115, saber: 95, size: 165, boss: true, mira: true, recta: { min: 0.7, max: 1.5, per: 0.002 },
                     lore: "El motor no s'ha parat des de l'hivern passat i ningú recorda qui la va engegar. Fa olor de gasolina a tres valls de distància.",
                     desc: "A les rectes va agafant velocitat; a cada corba ha de frenar i torna a començar." },
-  bufada:         { name: "La Bufada càlida", hp: 2600, speed: 25, lives: 15, mana: 125, saber: 105, size: 170, boss: true, bufa: { every: 6, radius: 270, push: 90 },
+  bufada:         { name: "La Bufada càlida", hp: 2000, speed: 25, lives: 15, mana: 125, saber: 105, size: 170, boss: true, bufa: { every: 6, radius: 270, push: 90 },
                     lore: "Un vent del sud que no tocava. A Sibèria ja han passat estius de trenta-huit graus. Al principi pareix agradable.",
                     desc: "Cada 6 s espenta cap avant les distraccions que té a prop (270). Mentre bufa el torb, es queda parada." },
   // món 2, els Semàfors
@@ -2090,11 +2090,11 @@ TD_WORLDS.push(
 TD_WORLDS.push({ ...TD_WORLDS.find(w => w.id === 601), id: 701, mode: "glf", name: "La Pista de la taigà",
   waves: TD_WORLDS.find(w => w.id === 601).waves.map(w => w.map(([t, n, g]) => [{ cursorgel: "gota", barra99: "escarabatpi", pantallablava: "tollcreix" }[t] || t, n, g])) });
 // Glacera, món 2: el Torb. Dues valls separades per una serra, que s'ajunten al final (Marc, 23/12)
-TD_WORLDS.push({ id: 602, mode: "gli", name: "El Torb de l'arxiu", layout: "Les dues valls", hp: 0.36, mana: 0, needs: 601, glac: true, torb: true,
+TD_WORLDS.push({ id: 602, mode: "gli", name: "El Torb de l'arxiu", layout: "Les dues valls", hp: 0.33, mana: 0, needs: 601, glac: true, torb: true,
   view: [-700, -340, 3000, 1688],
   paths: [[[-760, 0], [-100, 0], [-100, 330], [420, 330], [420, -120], [940, -120], [940, 330], [1460, 330], [1460, -20], [1960, -20], [1960, 500], [2120, 500]],
     [[-760, 960], [-300, 960], [-300, 680], [180, 680], [180, 1140], [720, 1140], [720, 690], [1200, 690], [1200, 1130], [1700, 1130], [1700, 800], [1960, 800], [1960, 500], [2120, 500]]],
-  slots: [[960, 860], [1440, 960], [-60, 840], [1700, 140], [160, 160], [680, 20], [1200, 160], [1820, 540], [440, 1000], [20, 460], [1040, 500], [2100, 240], [-500, 820], [-360, 140], [2100, 700], [1840, 940], [280, 580], [1320, 560], [-300, -140], [-260, 520], [1360, 1260], [1660, -160], [-440, 1100], [760, 560], [1660, 1260], [560, 280]],
+  slots: [[960, 860], [1700, 140], [1440, 960], [160, 160], [-60, 840], [680, 20], [1820, 540], [1200, 160], [440, 1000], [20, 460], [1040, 500], [2100, 240], [-500, 820], [-360, 140], [2100, 700], [-300, -140], [1840, 940], [1660, -160], [280, 580], [560, 280], [1320, 560], [-260, 520], [1360, 1260], [-440, 1100], [760, 560], [1660, 1260]],
   crystal: [2120, 495], student: [-480, 560],
   ext: { pres: [[[-1260, -260], [-760, -260]], [[-1260, 1220], [-760, 1220]]], slots: [[-660, -400], [-660, 140], [-660, 1300], [-740, 780], [-860, 1420], [-880, 40], [-900, -400]], view: [-1200, -480, 3560, 2002] },
   waves: [
@@ -2110,7 +2110,7 @@ TD_WORLDS.push({ id: 602, mode: "gli", name: "El Torb de l'arxiu", layout: "Les 
     [["error404", 12, 0.5], ["murgel", 1, 1], ["scroll", 7, 1], ["procrastinacio", 5, 1.5]],
   ],
 });
-TD_WORLDS.push({ ...TD_WORLDS.find(w => w.id === 602), id: 702, mode: "glf", name: "El Torb de la taigà", needs: 701,
+TD_WORLDS.push({ ...TD_WORLDS.find(w => w.id === 602), id: 702, mode: "glf", name: "El Torb de la taigà", needs: 701, hp: 0.29,
   waves: TD_WORLDS.find(w => w.id === 602).waves.map(w => w.map(([t, n, g]) => [{ error404: "sutge", captcha: "motoneu", murgel: "bufada", cursorgel: "gota" }[t] || t, n, g])) });
 const TD_ACT2_HP = { abyss: 2.2, metro: 1.2, glac: 3 }, TD_ACT2_RAMP = 30;
 for (const w of TD_WORLDS) if (w.abyss || w.metro || w.glac) w.hpRamp = TD_ACT2_HP[w.abyss ? "abyss" : w.metro ? "metro" : "glac"];

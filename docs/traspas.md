@@ -18,7 +18,7 @@ Abans de fer res de disseny (criatures, animacions, sales), **proposar opcions i
   ix el que ja s'ha vist, i es dedueix de la partida (no guarda res).
 
 ## Planeta 4, la Glacera (23/12)
-Pla aprovat i estat a `docs/pendent-glacera.md`. Fet: planeta, sales, món 1, les 32 criatures, i les peces del món 1 (només en proves). Següent: el món 2, el Torb. Normes de Marc: res actiu en els mons (ni tocar ni prémer); mapes grans, amb els buits ben separats (225 o més) i sempre dues entrades.
+Pla aprovat i estat a `docs/pendent-glacera.md`. Fet: planeta, sales, món 1, les 32 criatures, i les peces del món 1 (només en proves). El món 2 (el Torb), també fet. Següent: el món 3, el Gel prim (abans, proposar opcions). Normes de Marc: res actiu en els mons (ni tocar ni prémer); mapes grans, amb els buits ben separats (225 o més) i sempre dues entrades.
 
 ## Qué es
 - Web estática (HTML + CSS + JS sin dependencias, scripts clásicos en orden, `main.js` el último). Publicada desde
