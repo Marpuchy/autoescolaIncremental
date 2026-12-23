@@ -108,7 +108,7 @@ Esperit amb l'allau (M4), Generador amb el cel (M5).
   cada 18 s (el rellotge només corre amb distraccions) una ràfega de 4 s congela 3 criatures a l'atzar durant 4 s; avisa 3 s abans. Les de foc,
   mai. La Cabana en guarda les de prop (235), el Globus avisa 6 s abans i en congela una menys, l'Esperit pega el doble mentre bufa, i l'Ós i el
   Mamut ixen en la mitat de temps (camp `torb` de cada criatura). Peces de l'onada 50: Ulleres de ventisca i Bufanda de llana
-  (`desglac`: la mitat de temps congelades), a la mà, per a poder-les dur amb les del món 1.
+  (`desglac`: la mitat de temps congelades). Són de pell i canvien l'estudiant sencer (`TD_SKIN_KIT`, 18-glacera.js): explorador amb anorak i granoteta de llana.
   Al mòbil el mapa va girat: el que està dret al fons es dibuixa amb `dr()` i es comprova amb `fr()` (també els arbres del 701).
   Bot (`--mon=2 --temps=7000`), gli: Nv. 5, onada 37; Nv. 10, 49; Nv. 15, 65; final, 96. glf: 39, 39, 39 i 100 (l'equip que tria el bot és
   mal equip per a la sala; amb Avet, Líquen, Ren, Cabana, Mesquers i Bedolls, 29, 39 i 79). La Metròpoli, món 2: 37-49.

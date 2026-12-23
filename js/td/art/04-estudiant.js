@@ -136,6 +136,7 @@ const TD_STUDENT_FRONT = `<g class="td-book">
 // A Informàtica l'estudiant és en Marc: un ajolot de cara, sense vores (silueta de colors plans), sobre quatre potes,
 // amb el cap gran i rodó, les branquies en ventall, la boca oberta i un barret de mag tou (sempre posat). Els seus
 // espais són branquies, mà i pell (TD_EQUIP_SLOTS_AXO). P = paleta de la pell (TD_AXO_SKINS); %BACK% i %FRONT%, artefactes.
+const TD_SKIN_KIT = {}; // pells dels planetes nous amb el seu barret (ajolot) o la seua capa, diadema i llibre (granoteta): 18-glacera.js
 const TD_AXO_SKINS = {
   leucistic: { body: "#fde6ee", body2: "#f6cddb", shade: "#f2c3d3", belly: "#fff6f9", line: "#2e1d26", gill: "#f59ab0", gillL: "#cf5a7c", mouth: "#e96a8e", tongue: "#f7a6c0" },
   // Pell bioluminescent (món 2): verd neó, com els ajolots que brillen amb llum ultraviolada; a més, una aura verda (CSS)
@@ -221,7 +222,7 @@ const tdAxoSvg = (() => {
     <path d="M-51 -6 A51 9 0 0 0 51 -6 L52 3 A52 9 0 0 1 -52 3 Z" fill="${H.band}"/>${deco}`; };
   let HAT = hat("leucistic");
   const cache = {};
-  return (skin = "leucistic", hatK) => cache[skin + "|" + (hatK || "")] ||= (pal => { P = pal; HAT = (typeof TD_SUIT_ART !== "undefined" && TD_SUIT_ART[hatK]?.hat) || hat(hatK || skin); return `<defs>
+  return (skin = "leucistic", hatK) => cache[skin + "|" + (hatK || "")] ||= (pal => { P = pal; HAT = (typeof TD_SUIT_ART !== "undefined" && TD_SUIT_ART[hatK]?.hat) || TD_SKIN_KIT[hatK || skin]?.hat || hat(hatK || skin); return `<defs>
     <linearGradient id="axo-fin-${P.body.slice(1)}" x1="0" x2="1" y1="0" y2="0.3"><stop offset="0" stop-color="${P.belly}" stop-opacity="0.9"/><stop offset="1" stop-color="${P.tongue}" stop-opacity="0.72"/></linearGradient></defs>
   <ellipse cx="96" cy="152" rx="64" ry="5.5" fill="#000" opacity="0.28"/>
   <!-- aleta de la cua: transparent per dalt i per baix, acaba en punta -->
@@ -541,11 +542,11 @@ function tdStudentSvg0(equipped = [], attrs = "", force = null) { // force: un v
   const w = equipped.map(id => TD_ARTIFACT_WEAR[id]).filter(Boolean);
   const skin = S?.skin || equipped.map(id => TD_FROG_SKINS[id]).find(Boolean) || {}; // pell: canvia els colors de la granoteta
   const paint = str => Object.entries(skin).reduce((t, [a, b]) => t.split(a).join(b), str);
-  const skinId = equipped.find(id => TD_FROG_SKINS[id]) || "base"; // (la pell també canvia la diadema i el llibre)
-  const front = paint(tdDruidBook(TD_STUDENT_FRONT, skinId, S));
+  const skinId = equipped.find(id => TD_FROG_SKINS[id]) || "base", K = TD_SKIN_KIT[skinId]; // (la pell també canvia la diadema i el llibre)
+  const front = paint(tdDruidBook(TD_STUDENT_FRONT, skinId, S || K));
   const FX = S || TD_FROG_SKIN_FX[skinId] || {}; // (15/12) la pell: detall i efectes (cuques de llum que volen, molsa que creix)
-  return `<svg viewBox="-4 -12 152 160" class="td-student-svg druid" aria-label="Estudiant (granoteta)" overflow="visible" ${attrs}>${SX ? `<g class="sfx">${SX.back}</g>` : ""}${S ? S.back : tdDruidBack(skinId)}${paint(TD_STUDENT_BACK)}${FX.body || ""}
-    ${w.map(x => x.back || "").join("")}${S ? S.hat : w.some(x => x.noHat) ? "" : tdDruidHat(skinId)}${w.flatMap(x => x.hides || []).reduce((f, cls) => f.replace(new RegExp(`<ellipse class="${cls}"[^>]*/>`), ""), front)}${w.map(x => paint(x.front || "")).join("")}${FX.over || ""}${SX ? `<g class="sfx">${SX.front}</g>` : ""}</svg>`;
+  return `<svg viewBox="-4 -12 152 160" class="td-student-svg druid" aria-label="Estudiant (granoteta)" overflow="visible" ${attrs}>${SX ? `<g class="sfx">${SX.back}</g>` : ""}${S ? S.back : K?.back || tdDruidBack(skinId)}${paint(TD_STUDENT_BACK)}${FX.body || ""}
+    ${w.map(x => x.back || "").join("")}${S ? S.hat : w.some(x => x.noHat) ? "" : K?.hat || tdDruidHat(skinId)}${w.flatMap(x => x.hides || []).reduce((f, cls) => f.replace(new RegExp(`<ellipse class="${cls}"[^>]*/>`), ""), front)}${w.map(x => paint(x.front || "")).join("")}${FX.over || ""}${SX ? `<g class="sfx">${SX.front}</g>` : ""}</svg>`;
 }
 // ---- (15/12) la Metròpoli, peces noves de l'ajolot (en Marc va triar les idees): branquies de cables i de pantalla, l'esprai
 // de grafiti i el comandament de la tele a la pota, i la pell de rètol de neó. Les de la pota l'alcen i l'agafen de veritat:
