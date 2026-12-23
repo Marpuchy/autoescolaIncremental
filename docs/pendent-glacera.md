@@ -108,4 +108,6 @@ Esperit amb l'allau (M4), Generador amb el cel (M5).
 
 ## Ordre
 1. Planeta al mapa, arribada i les dues sales (**fet**). 2. Món 1 a les dues sales, amb les huit criatures bàsiques (**fet**). 3. La resta de criatures (**fet**).
+   **Història dels còmics (Marc, 23/12):** el Cor de la Glacera està congelat i cal alguna cosa per a derretir-lo; l'Oblit construïx una arma
+   per a fer-ho i li la furtem. (Els germans Gel i Pol queden només a les notes.) Quatre capítols, com a la Terra.
 4. Mons 2-6. 5. Matrícules, formes boreals, Cor i còmic. Balanç al final de cada part.

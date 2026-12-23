@@ -318,13 +318,22 @@ function tdComicClose() {
 // N'hi ha algun per a llegir? (es mira en entrar a la sala o a la nau i quan arriba la partida de l'altre). Amb una altra
 // finestra oberta o un combat a la vista, no: ja eixirà en tornar a la sala
 let tdComicT = 0;
+// Els capítols d'un planeta: part 1 (en arribar), 2 (món 3) i 3 (món 5); sense part, el del Cor. En l'ordre de la història
+const tdComicPl = k => TD_COMICS[k].pl || k;
+const tdComicKeys = () => { const P = Object.keys(TD_COMICS).filter(k => !TD_COMICS[k].part); return Object.keys(TD_COMICS).sort((a, b) => P.indexOf(tdComicPl(a)) - P.indexOf(tdComicPl(b)) || (TD_COMICS[a].part || 9) - (TD_COMICS[b].part || 9)); };
+const tdComicOver = k => tdHeartHave(tdComicPl(k)) || !!td.comics[tdComicPl(k)]; // (amb el Cor aconseguit, els capítols d'abans no ixen sols: són al cine)
+function tdComicReady(k) {
+  const { part } = TD_COMICS[k], pl = tdComicPl(k), base = tdA2Room(); if (!part || tdComicOver(k)) return tdHeartHave(pl);
+  if (part === 1) return pl === "terra" || tdA2Arrived(pl);
+  return tdClearedIn(TD_A2_PLANETS[pl]?.rooms[base] || base, part === 2 ? 3 : 5);
+}
 function tdComicCheck() {
   clearTimeout(tdComicT);
   tdComicT = setTimeout(() => {
     if (tdComic || tdViewingOf || typeof TD_SB_EVENT !== "undefined") return;
     if ($("td-lobby").hidden && $("ship").hidden) return;
     if (!$("td-dialog").hidden || !$("td-battle").hidden || !$("td-summon").hidden || !$("ship-info").hidden || document.querySelector(".td-imbue, #xmas:not([hidden])")) return;
-    const pl = Object.keys(TD_COMICS).find(p => !td.comics[p] && tdHeartHave(p));
+    const pl = tdComicKeys().find(k => !td.comics[k] && tdComicReady(k) && !(TD_COMICS[k].part && tdComicOver(k)));
     if (pl) tdComicOpen(pl);
   }, 700);
 }

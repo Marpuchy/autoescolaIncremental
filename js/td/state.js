@@ -184,7 +184,7 @@ function tdLoad(fromRaw = null) { // fromRaw: una partida que no és la d'este d
     td.loan2 = tdCleanLoan(td.loan2);
     td.a2 = tdCleanA2(td.a2);
     if (typeof tdCleanSuits === "function") td.suits = tdCleanSuits(td.suits);
-    td.comics = Object.fromEntries(["terra", "abisme", "metropoli"].filter(p => data.comics?.[p]).map(p => [p, Number(data.comics[p]) || 1]));
+    td.comics = Object.fromEntries(Object.keys(data.comics || {}).filter(p => /^(terra|abisme|metropoli|glacera)[123]?$/.test(p) && data.comics[p]).map(p => [p, Number(data.comics[p]) || 1]));
     td.notes = typeof tdCleanNotes === "function" ? tdCleanNotes(td.notes) : td.notes; // (les demos no carreguen notes.js)
     // les criatures que ja has mirat al grimori (per a il·luminar les noves); la primera vegada, totes les que ja tenies
     // (camp a banda: td.seen és el bestiari d'enemics, una llista)
