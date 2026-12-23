@@ -144,7 +144,7 @@ Esperit amb l'allau (M4), Generador amb el cel (M5).
   físic, arcà, buit, neó, ombra. És una capa a banda (`#tdb-aur`) que només es mou amb transform; la flama i la fletxa de cada criatura, `.tdb-auro`.
   Criatures (camp `aurora`): `sempre` (Generador), `guarda` (Globus: 4 s més), `encerta` (Oracle), `encomana` (Superconductor) i `rebrot`
   (Bedolls). Peces: `aurora` (el bo, +60 %; els altres, +20 %). Bot (`--mon=5 --temps=7000`), gli: Nv. 5 i 10, onada 39; Nv. 15, 59; final, 99.
-  glf: 29, 39, 39 i 99.
+  glf: 29, 39, 39 i 100. (Compte: al bot, els errors de la pàgina ixen per stderr; no amagar-los.)
 - Falta: el dibuix boreal de cada Matrícula de la Metròpoli (ara, el de sempre amb gel i aurora damunt: `tdGlacForm`).
 
 ## Ordre

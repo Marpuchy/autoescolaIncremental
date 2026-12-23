@@ -637,7 +637,7 @@ function tdbMurHit(e, n, tick) {
 }
 function tdbTorbEnemy(e, d, dt) {
   if (d.muralla && e.murMax === undefined) tdbMurall(e);
-  if (e.goneT > 0 && (e.goneT -= dt) <= 0) { e.goneT = 0; e.dist = Math.min(tdbP(e).total - 60, e.dist + d.perdut.jump * (d.giant ? 0.4 : 1)); e.el?.classList.remove("gone404"); tdbRestart(e.el, "torna404"); }
+  if (d.perdut && e.goneT > 0 && (e.goneT -= dt) <= 0) { e.goneT = 0; e.dist = Math.min(tdbP(e).total - 60, e.dist + d.perdut.jump * (d.giant ? 0.4 : 1)); e.el?.classList.remove("gone404"); tdbRestart(e.el, "torna404"); }
   else if (d.perdut && !(e.goneT > 0) && !(e.stunT > 0) && (e.goT = (e.goT ?? Math.random() * 3) + dt) >= d.perdut.every) { e.goT = 0; e.goneT = d.perdut.dur; e.el?.classList.add("gone404"); tdbTellE(e, "404", "#8fb8ff"); }
   if (d.captcha && (e.capT = (e.capT || 0) + dt) >= d.captcha.every) {
     const t = tdbNearT(e, d.captcha.radius)[0]; if (t) { e.capT = 0; t.sleepT = Math.max(t.sleepT, d.captcha.dur); tdbTellE(e, "ets un robot?", "#9ac4ff");
