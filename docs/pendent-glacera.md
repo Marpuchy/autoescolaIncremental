@@ -1,0 +1,54 @@
+# Planeta 4: la Glacera (pla del 23/12/2026, pendent que Marc l'aprove)
+
+Decisions de Marc (23/12): tema **gel i aurora**; enemics **distints en cada sala**; primer el pla i després per parts. Mentre no estiga
+llest, a la web es continua veient «???».
+
+## L'Oblit, amb dues cares contràries
+- **Informàtica · el Zero Absolut:** ho para tot. Un arxiu polar on es guarden totes les dades del món s'està congelant.
+- **Forestal · el Desgel:** ho fon tot. La taigà s'enfonsa perquè el permafrost es desfà.
+- A una sala fa massa fred i a l'altra, massa calor: el Cor de la Glacera és l'equilibri, i només es recupera entre els dos.
+
+## Sales
+- `gli` Marc: l'**arxiu polar**, dins d'una mina de gel (prestatges de bobines, consoles gebrades, l'aurora per la boca de la mina).
+- `glf` Alba: l'**estació de la taigà**, una cabana amb un banc de llavors (estufa, raquetes, finestral a la neu).
+- Mons 601-606 (gli) i 701-706 (glf). Compte: `tdPlanetOfWorld` dona «metropoli» per a tot id >= 400. Element nou: **gel**.
+- S'obri quan els dos heu passat el món 6 de la Metròpoli (com el Cor).
+
+## Mons (cap mecànica repetida)
+| # | Nom | Mecànica |
+|---|---|---|
+| 1 | La Pista | Trams de gel: allà els enemics patinen. Frenar-los no val, però cada colp els espenta arrere. |
+| 2 | El Torb | La neu s'acumula damunt de les criatures i les alentix fins que les toques per a netejar-les; les de foc i les de calor la fonen soles. |
+| 3 | El Gel prim | El llac aguanta un pes: si s'hi ajunten massa enemics, es trenca i cauen a l'aigua. |
+| 4 | L'Allau | La neu del vessant creix amb cada colp fort; quan és plena, tu decidixes quan soltar l'allau. Soterra el que troba, també criatures. |
+| 5 | L'Aurora | El cel canvia de color cada onada i l'element d'eixe color pega més. |
+| 6 | El Cor del glaciar | Cicles de gelada i desgel: gelat, el camí fa drecera pel llac; desfet, fa la volta. Tot junt i el cap gran. |
+
+## Enemics (un de nou i dos caps per món i sala)
+| # | Informàtica (Zero Absolut) | Forestal (Desgel; quasi tots són fenòmens reals) |
+|---|---|---|
+| 1 | Cursor congelat · La Barra al 99 % · La Pantalla blava | Gota de desgel · L'Escarabat perforador · El Toll que creix |
+| 2 | Error 404 · El Captcha infinit · El Mur de gel | Sutge · La Moto de neu · La Bufada càlida |
+| 3 | Disc ratllat · La Caiguda del sistema · El Disc esquerdat | Bombolla de metà · El Cràter de metà · El Virus antic |
+| 4 | Correu en cadena · El Reenviat · L'Efecte bola de neu | Fang del vessant · L'Esllavissada · El Bosc borratxo |
+| 5 | Píxel mort · El Salvapantalles · La Contrasenya oblidada | Mosquit àrtic · El Trencagel · El Foc zombi |
+| 6 | Versió sense guardar · L'Arxiu corrupte · **El Zero Absolut** | Bloc a la deriva · La Gran esquerda · **El Desgel** |
+
+## Criatures (4 per camp; raresa: c/r, è, ll, m)
+| Camp | Comuna / rara | Èpica | Llegendària | Mítica |
+|---|---|---|---|---|
+| Matemàtiques | Floc de Koch: cada tir li creixen costats i pega més | Guineu polar (r, θ): atacs en cercle al seu voltant | Iceberg integral: guarda el 90 % del dany davall de l'aigua i el solta | Mamut matricial: files i columnes que esclafen |
+| Programació | Pingüí del terminal: executa ordres en fila | Gossos de la cua (FIFO): ataquen el primer que va entrar | Commit congelat: para un enemic i el torna on estava | Ieti recursiu: es crida a si mateix, cada vegada més menut |
+| Màquina | Dissipador: refreda les del costat i van més ràpides | Superconductor: passa el dany a una altra sense perdre'n | Trineu maglev: corre pel gel i atropella | Generador d'aurora: tria el color del cel |
+| Lògica i dades | Termòmetre: mesura i marca el punt feble | Mussol nival XOR: pega doble si només un dels dos compleix | Testimoni de gel: repetix el millor atac d'abans | Oracle boreal: encerta més com més veu |
+| Monts | Avet nevat: acumula neu i la solta de colp | Barrera d'allaus: para i desvia | Bosc de bedolls: rebrots clònics de la mateixa arrel | Pícea de 9.550 anys: si cau, rebrota |
+| Quadern | Raquetes de neu: seguix rastres | Sonda de neu: troba punts febles soterrats | Cabana refugi: calor per a les del voltant | Globus sonda: puja i mira tot el mapa |
+| Fauna | Llebre àrtica: bots que marquen | Linx boreal: emboscada des de la neu | Manada de llops: com més són, més peguen | Ós polar: trenca el gel davall dels enemics |
+| Conservació | Líquen dels rens: creix a poc a poc i alimenta | Ren migrador: travessa el mapa i aplana la neu | Rogle de bous mesquers: protegix les de dins | Banc de llavors del món: torna una criatura perduda, millorada |
+
+- Matrícules natives: una al món 6 de cada sala i, després, una per camp. La que t'endus de la Metròpoli arriba ferida i
+  evoluciona amb la **Gemma d'aurora** (forma boreal).
+
+## Ordre
+1. Planeta al mapa, arribada i les dues sales. 2. Món 1 a les dues sales, amb les huit criatures bàsiques. 3. La resta de criatures, per camps.
+4. Mons 2-6. 5. Matrícules, formes boreals, Cor i còmic. Balanç al final de cada part.
