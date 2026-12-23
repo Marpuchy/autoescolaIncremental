@@ -19,6 +19,10 @@ Més grans i **sempre amb dues entrades**. En ser més gran hi caben més buits,
 corregir Marc: el primer intent els amuntonava). El món 1: vista de 2800 × 1575 (3420 des de l'onada 50), 23 buits (28) i dos camins
 que s'ajunten (`paths`, `ext.pres`). El gel es dibuixa amb línies de punts del mapa (`ice`), i val per a tots els camins que hi passen.
 
+**Fons (norma de Marc, 23/12, per a tots els planetes):** cada món ha de ser un **lloc diferent**, amb la seua estètica, i no el mateix fons amb
+altres coses. Abans de dibuixar-lo, mirar el lore: on és, si és dins o fora, i per on va cada jugador (cada u va pel seu costat). Ací, en Marc
+va **per dins** (l'arxiu, dins d'una mina de gel) i l'Alba **per fora** (la taigà). Els fons fets (1, 2 i 3) s'assemblen massa: ruta per aprovar.
+
 ## Mons (cap mecànica repetida)
 | # | Nom | Mecànica |
 |---|---|---|
