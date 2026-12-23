@@ -49,7 +49,7 @@ const fulla = (x, y, a, s = 1, k = "#ffd04a") => `<path transform="translate(${x
     ${[52, 68].map(x => `<path d="M${x - 4} 88 L${x - 5} 97 L${x - 2} 93 L${x} 99 L${x + 2} 93 L${x + 5} 97 L${x + 4} 88 Z" fill="${dk}" stroke="#ffc21a" stroke-width="1.2" stroke-linejoin="round"/>`).join("")}`,
     projs: K.map(fitxa), throw: { c: [60, 66] } }; TD_ART.granarxivera.proj = TD_ART.granarxivera.projs[0]; }
 
-{ // Drac de gel (Bosc de bedolls + Barrera d'allaus), un drac arbre d'hivern: pell d'escorça amb neu, panxa i banyes de bedoll amb les últimes fulles,
+{ // Drac de l'hivern (Bosc de bedolls + Barrera d'allaus), un drac arbre d'hivern: pell d'escorça amb neu, panxa i banyes de bedoll amb les últimes fulles,
   // avets a l'esquena, peus que són arrels i la cua que acaba en branca. Els dits de les ales són branques de bedoll, i les
   // membranes, gel. Assegut damunt de la neu que reté la barrera, amb la cua enrotllada davant
   const c = G.mnt, L = ICE, b1 = "#4a382c", b2 = "#6b5140", b3 = "#bfeeff", tr = "#f4f0e6", ne = "#2a2620";
@@ -58,7 +58,7 @@ const fulla = (x, y, a, s = 1, k = "#ffd04a") => `<path transform="translate(${x
   const pua = (x, y, a, s = 1) => `<g transform="translate(${x} ${y}) rotate(${a}) scale(${s})"><path d="M0 -17 L5 -9 L3 -9.4 L7 -2 L4 -2.6 L6 3 H-6 L-4 -2.6 L-7 -2 L-3 -9.4 L-5 -9 Z" fill="#1f6b52" stroke="#5fd8a0" stroke-width="1" stroke-linejoin="round"/><path d="M0 -17 L5 -9 L1 -11 L-2 -9 L-5 -9 Z M-3 -7 L-7 -2 L-2 -4.4 L1 -2.6 L3 -5 Z" fill="#fff"/></g>`;
   const brot = (x, y, a, s = 1) => `<g transform="translate(${x} ${y}) rotate(${a}) scale(${s})"><path d="M0 0 V-10 M0 -4 L-4 -8 M0 -4 L4 -8" stroke="${tr}" stroke-width="1.7" stroke-linecap="round" fill="none"/></g>`;
   const caramell = (x, y, h) => `<path d="M${x - 1.7} ${y} L${x} ${y + h} L${x + 1.7} ${y} Z" fill="#dff8ff"/>`;
-  TD_ART.dracgel = { svg: `${runeBase(c)}
+  TD_ART.drachivern = { svg: `${runeBase(c)}
     <g class="ala far"><g transform="rotate(-15 74 60) translate(-3 -1)">${P("M74 60 L80 30 L76 3 Q86 13 97 6 Q98 19 113 19 Q108 32 118 43 Q104 46 100 58 Q90 58 84 68 Z", "#2c6f98")}${D("M76 3 Q86 13 97 6 Q98 19 113 19", L, 2, 0.8)}${["M74 62 L80 30 L76 3", "M80 30 L97 6", "M80 30 L113 19"].map(d => `<path d="${d}" stroke="#4a3018" stroke-width="3.6" stroke-linecap="round" fill="none"/>`).join("")}</g></g>
     <g class="ala prop">${P("M74 60 L80 30 L76 3 Q86 13 97 6 Q98 19 113 19 Q108 32 118 43 Q104 46 100 58 Q90 58 84 68 Z", "#5fc4ea", 0.82)}${P("M80 30 L76 3 Q86 13 97 6 Z M80 30 L113 19 Q108 32 118 43 Z", "#c4f2ff", 0.7)}${N("M76 3 Q86 13 97 6 Q98 19 113 19 Q108 32 118 43 Q104 46 100 58 Q90 58 84 68", L, 2)}${dit("M74 62 L80 30 L76 3")}${dit("M80 30 L97 6")}${dit("M80 30 L113 19")}${dit("M80 30 L118 43")}${dit("M80 30 L100 58")}${caramell(97, 9, 9)}${caramell(112, 21, 8)}${caramell(106, 40, 9)}${caramell(114, 43, 7)}${brot(78, 16, -30, 0.8)}${brot(98, 24, 30, 0.8)}${brot(100, 37, 60, 0.8)}${fulla(76, 3, -20, 0.85)}${fulla(97, 6, 25, 0.85, "#ffe07a")}${fulla(113, 19, 60, 0.85)}</g>
     ${P("M10 104 Q24 92 44 98 Q64 91 88 97 Q104 93 114 104 Q62 114 10 104 Z", SNOW)}

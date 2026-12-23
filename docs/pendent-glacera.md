@@ -146,9 +146,11 @@ Esperit amb l'allau (M4), Generador amb el cel (M5).
   (Bedolls). Peces: `aurora` (el bo, +60 %; els altres, +20 %). Bot (`--mon=5 --temps=7000`), gli: Nv. 5 i 10, onada 39; Nv. 15, 59; final, 99.
   glf: 29, 39, 39 i 100. (Compte: al bot, els errors de la pàgina ixen per stderr; no amagar-los.)
 - (24/12) **Matrícules natives, en marxa** (abans del món 6, Marc): quatre per sala, llegendària + èpica de la mateixa assignatura, als mons 1-4.
-  Dibuixos quiets a `js/td/art/19-glacera-mh.js`, per aprovar: Guineu de l'aurora (Iceberg + Guineu), Trineu de branques (Commit + Gossos), Canó de
-  raïls (Trineu maglev + Superconductor, aprovat), La Gran Arxivera (Testimoni + Mussol) i el Drac de gel (Bedolls + Barrera; Marc va demanar un drac a
-  Forestal; triat per a Monts: és un drac arbre d'hivern). Aprovats: l'òliba nova i el drac d'escorça. La guineu, cos de nit amb constel·lació i set cues; el trineu passa a ser el **Llop de branques** (`llopbranques`), un llop de gel facetat amb el commit dins. Les tres d'Alba, dibuixades i per aprovar: Eruga d'expedició (Cabana + Sonda), Cacera salvatge (Llops + Linx) i Parc del permagel (Bous + Ren).
+  Els huit dibuixos, aprovats el 24/12 (`js/td/art/19-glacera-mh.js`). Falten el nom del llop (Marc no vol «Llop de branques»), les habilitats (primer, proposar), les
+  receptes (`TD_FORGE`), les animacions, el grimori i el balanç.
+  gli: `guineuaurora` (Iceberg + Guineu; cos de nit i set cues) · `llopbranques` (Commit + Gossos; de gel, amb el commit dins) · `canorails` (Trineu maglev +
+  Superconductor) · `granarxivera` (Testimoni + Mussol). glf: `drachivern`, Drac de l'hivern (Bedolls + Barrera; Marc va demanar un drac a Forestal) · `erugaexp`
+  (Cabana + Sonda) · `cacera` (Llops + Linx) · `parcgel` (Bous + Ren).
 - Falta: el dibuix boreal de cada Matrícula de la Metròpoli (ara, el de sempre amb gel i aurora damunt: `tdGlacForm`).
 
 ## Ordre
