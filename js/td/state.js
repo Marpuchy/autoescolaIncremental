@@ -26,6 +26,7 @@ function tdNewState() {
     seen: [],                                         // enemics vistos (bestiari)
     seenDef: {},                                      // criatures ja mirades al grimori (per a il·luminar les noves)
     suits: { got: [], on: {} },                       // (22/12) vestits de l'estudiant: els que té i el posat a cada carrera (js/td/art/16-vestits.js)
+    comics: {},                                       // (23/12) els còmics dels Cors ja llegits: planeta → quan (js/td/comic.js)
     notes: {},                                        // (22/12) notes perdudes trobades: id → quan (js/td/notes.js)
     log: [],                                          // què s'ha estudiat (els 40 últims)
     daily: { date: "", alg: 0, prg: 0 },
@@ -183,6 +184,7 @@ function tdLoad(fromRaw = null) { // fromRaw: una partida que no és la d'este d
     td.loan2 = tdCleanLoan(td.loan2);
     td.a2 = tdCleanA2(td.a2);
     if (typeof tdCleanSuits === "function") td.suits = tdCleanSuits(td.suits);
+    td.comics = Object.fromEntries(["terra", "abisme", "metropoli"].filter(p => data.comics?.[p]).map(p => [p, Number(data.comics[p]) || 1]));
     td.notes = typeof tdCleanNotes === "function" ? tdCleanNotes(td.notes) : td.notes; // (les demos no carreguen notes.js)
     // les criatures que ja has mirat al grimori (per a il·luminar les noves); la primera vegada, totes les que ja tenies
     // (camp a banda: td.seen és el bestiari d'enemics, una llista)

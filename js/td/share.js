@@ -49,6 +49,7 @@ async function tdShareFetch(force = false) {
   const local = tdShareTest() && tdShareLocal(cloudOther()); // proves: el que ha fet l'altre perfil en este navegador
   if (local) tdShareOther.data = { ...tdShareOther.data, share: local.share, owned: { ...(tdShareOther.data.owned || {}), ...(local.owned || {}) }, abyss6: !!local.abyss6 || tdShareOther.data.abyss6 };
   if (tdShareSync()) tdSave();
+  if (typeof tdComicCheck === "function") tdComicCheck(); // (si l'altre ha acabat el món 6 de l'Abisme, ja teniu el Cor)
   return tdShareOther.data;
 }
 // Missatges de l'altre (només els ben formats) i les seues criatures de la seua sala

@@ -1,0 +1,48 @@
+/* ===== ESTUDI: els còmics dels Cors (js/td/comic.js, 23/12). Paper, tinta i trama; només es mou la vinyeta que s'està llegint ===== */
+#td-comic { position: fixed; inset: 0; z-index: 9000; display: flex; flex-direction: column; background: radial-gradient(circle at 50% 40%, color-mix(in srgb, var(--cb) 70%, #4a5a80), var(--cb) 75%); padding: 10px 0 max(12px, env(safe-area-inset-bottom)); cursor: pointer; animation: cm-in 0.35s ease-out; user-select: none; }
+@keyframes cm-in { from { opacity: 0; } }
+.cm-title { margin: 0 0 6px; text-align: center; font-size: 1.15rem; font-weight: 900; letter-spacing: 0.5px; color: #f4efe2; }
+.cm-view { flex: 1; min-height: 0; position: relative; overflow: hidden; }
+.cm-page { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+.cm-page.cam { transition: transform 0.55s cubic-bezier(.3, .8, .3, 1); }
+.cm-panel { position: absolute; margin: 0; opacity: 0; }
+.cm-panel > svg { display: block; width: 100%; height: 100%; }
+.cm-panel.on { opacity: 1; }
+.cm-panel.now { animation: cm-pop 0.45s cubic-bezier(.2, 1.3, .4, 1) backwards; }
+.cm-panel.now.big { animation: cm-slam 0.55s cubic-bezier(.2, 1.2, .3, 1) backwards; }
+@keyframes cm-pop { from { opacity: 0; transform: translateY(26px) scale(0.94); } }
+@keyframes cm-slam { from { opacity: 0; transform: scale(1.35) rotate(1.5deg); } }
+/* els cartellets de la narració */
+.cm-panel figcaption { position: absolute; box-sizing: border-box; max-width: min(330px, 74%); padding: 7px 12px; background: #fbf6e6; color: #14161f; border: 3px solid #0b0d16; font-size: 17px; font-weight: 700; line-height: 1.25; text-wrap: balance; }
+.cm-tl figcaption { left: 12px; top: 12px; } .cm-tr figcaption { right: 12px; top: 12px; } .cm-bl figcaption { left: 12px; bottom: 12px; } .cm-br figcaption { right: 12px; bottom: 12px; }
+.cm-page.tall .cm-panel figcaption { font-size: 9.6px; padding: 3px 6px; border-width: 1.6px; max-width: 86%; line-height: 1.2; }
+/* (les vinyetes amples no s'amplien: lletra més gran) */
+.cm-page.tall .cm-panel:is([data-i="0"], [data-i="3"]) figcaption { font-size: 13px; padding: 4px 8px; }
+.cm-page.tall .cm-tl figcaption { left: 5px; top: 5px; } .cm-page.tall .cm-tr figcaption { right: 5px; top: 5px; } .cm-page.tall .cm-bl figcaption { left: 5px; bottom: 5px; } .cm-page.tall .cm-br figcaption { right: 5px; bottom: 5px; }
+.cm-sfx { font-family: Impact, "Arial Black", system-ui, sans-serif; font-weight: 900; font-style: italic; paint-order: stroke; stroke-linejoin: round; letter-spacing: 1px; }
+.cm-bar { display: flex; align-items: center; justify-content: center; gap: 14px; min-height: 44px; padding: 8px 12px 0; }
+.cm-bar button { min-height: 44px; min-width: 110px; }
+.cm-end { display: none; color: #f4efe2; font-weight: 700; font-style: italic; }
+#td-comic.end .cm-end { display: inline; animation: cm-in 0.8s; }
+.cm-live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); margin: 0; }
+/* el moviment de dins: només a la vinyeta d'ara */
+.cm-panel:not(.now) svg *, .cm-panel:not(.now) svg { animation-play-state: paused !important; }
+.now .cm-float { animation: cm-float 3.4s ease-in-out infinite alternate; }
+.now .cm-beat { animation: cm-beat 1.5s ease-in-out infinite alternate; }
+.now .cm-spin { animation: cm-spin 26s linear infinite; }
+.now .cm-sway { animation: cm-sway 4s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 50% 100%; }
+.now .cm-drift { animation: cm-sway 5s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 50% 50%; }
+.now .cm-push { animation: cm-push 0.5s ease-in-out infinite alternate; } .now :is(.cm-push.r, .cm-push.l) { animation-name: cm-pushr; }
+.now .cm-shard { animation: cm-shard 0.7s calc(var(--i) * 0.05s) cubic-bezier(.1, .8, .3, 1) backwards; }
+.now .cm-away { animation: cm-away 0.8s 0.15s cubic-bezier(.1, .8, .3, 1) backwards; }
+.now .cm-blink { animation: cm-blink 3.2s infinite; transform-box: fill-box; transform-origin: 50% 40%; } .now .cm-blink.b { animation-delay: -1.3s; }
+@keyframes cm-float { from { transform: translateY(5px); } to { transform: translateY(-6px); } }
+@keyframes cm-beat { from { opacity: 0.35; } }
+@keyframes cm-spin { to { transform: rotate(360deg); } }
+@keyframes cm-sway { from { transform: rotate(-3deg); } to { transform: rotate(3deg); } }
+@keyframes cm-push { to { transform: translateX(5px); } }
+@keyframes cm-pushr { to { transform: translateX(-5px); } }
+@keyframes cm-shard { from { transform: scale(0.2); opacity: 0; } }
+@keyframes cm-away { from { transform: scale(0.4); } }
+@keyframes cm-blink { 0%, 92%, 100% { transform: none; } 95.5% { transform: scaleY(0.08); } }
+@media (prefers-reduced-motion: reduce) { #td-comic, #td-comic *, .cm-page.cam { animation: none !important; transition: none !important; } }

@@ -96,6 +96,7 @@ function tdNewsFor(spot) {
   return false;
 }
 function tdRenderLobby() {
+  tdComicCheck(); // (un Cor nou: el còmic de com l'heu recuperat; js/td/comic.js)
   const student = tdStudentSvg(td.equipped, `x="0" y="0" width="100" height="105"`);
   // el cristall de la sala és el mateix que el de la finestra de millores: s'encén igual
   const ups = Object.keys(TD_UPGRADES), frac = ups.reduce((a, id) => a + td.upgrades[id], 0) / ups.reduce((a, id) => a + tdUpMax(id), 0);

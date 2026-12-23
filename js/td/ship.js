@@ -57,6 +57,7 @@ function tdShipGo(roomId) {
   $("ship-scene").innerHTML = `<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet" aria-label="${R.name}"><defs>${SHIP_ART.defs}${R.defs || ""}</defs>${layers}${hits.join("")}${tdEggsSvg(roomId)}</svg>`;
   hubFit($("ship-scene"), "nau-" + roomId); tdNotesBadge();
   $("ship-info").hidden = true;
+  tdComicCheck(); // (un Cor nou: el còmic)
   $("ship-scene").classList.remove("sh-in"); void $("ship-scene").offsetWidth; $("ship-scene").classList.add("sh-in"); // entrar per la porta
   // al mòbil: els mateixos punts, en botons
   $("ship-actions").innerHTML = L.filter(l => l.spot && shown(l) && TD_SHIP_BTN[l.spot.split(":")[0]] !== null).map(l => `<button data-shipspot="${l.spot}">${l.spot.startsWith("go:") ? (TD_A2_PLANETS[roomId] ? `⬆️<span>La nau</span>` : `🚪<span>${SHIP_ART.rooms[l.spot.slice(3)].name}</span>`) : TD_SHIP_BTN[l.spot].replace(" ", "<span>") + "</span>"}</button>`).join("");
@@ -77,7 +78,7 @@ function tdShipSpot(id) {
   else if (id.startsWith("plant:")) tdShipInfo(SHIP_PLANTS[id.slice(6)]);
   else if (id.startsWith("memo:")) tdShipInfo(SHIP_MEMOS[id.slice(5)]);
   else if (id.startsWith("case:")) { const c = id.slice(5), p = TD_PLANETS.find(x => x.id === c) || TD_PLANETS[/^p\d$/.test(c) ? c[1] - 1 : -1] || { name: "???" }; // (p3…: el número del planeta)
-    tdShipInfo(tdHeartHave(p.id) ? TD_HEARTS[p.id] : { name: "Vitrina buida", sci: p.hidden ? "???" : p.name, text: ["Quan salves este planeta, ací guardaràs el seu Cor."] }); }
+    tdShipInfo(tdHeartHave(p.id) ? { ...TD_HEARTS[p.id], comic: TD_COMICS[p.id] ? p.id : null } : { name: "Vitrina buida", sci: p.hidden ? "???" : p.name, text: ["Quan salves este planeta, ací guardaràs el seu Cor."] }); }
   else if (id === "notes") tdNotesOpen();
   else if (id === "exit") tdCloseShip();
   else if (id === "earth") tdGoEarth();
@@ -143,7 +144,7 @@ function tdShipInfo(info) {
   if (!info) return;
   const box = $("ship-info");
   box.innerHTML = `<div class="td-card sh-info-card" role="dialog" aria-label="${info.name}"><button class="small secondary hub-card-close" data-shipinfo="close" aria-label="Tancar">✕</button>
-    <h3>${info.name}</h3><p class="sh-info-sci">${info.sci}</p><ul>${info.text.map(t => `<li>${t}</li>`).join("")}</ul></div>`;
+    <h3>${info.name}</h3><p class="sh-info-sci">${info.sci}</p><ul>${info.text.map(t => `<li>${t}</li>`).join("")}</ul>${info.comic ? `<button data-shipinfo="comic:${info.comic}">📖 Tornar a llegir el còmic</button>` : ""}</div>`;
   box.hidden = false;
 }
 // El grimori de la nau: el mateix llibre que el de cada sala, però amb totes les criatures de qui juga (les de la Terra i
@@ -195,6 +196,7 @@ function tdShipBook(tab = tdShipBk.tab, page = tdShipBk.page) {
 function initTdShip() {
   $("ship-info").addEventListener("click", ev => { const t = ev.target.closest("[data-shtab]"), g = ev.target.closest("[data-shgoto]");
     if (t) tdShipBook(t.dataset.shtab, 0); else if (g && !g.disabled) tdShipBook(tdShipBk.tab, +g.dataset.shgoto); });
+  $("ship-info").addEventListener("click", ev => { const c = ev.target.closest('[data-shipinfo^="comic:"]'); if (c) tdComicOpen(c.dataset.shipinfo.slice(6)); });
   $("ship-info").addEventListener("click", ev => { if (ev.target === ev.currentTarget || ev.target.closest('[data-shipinfo="close"]')) $("ship-info").hidden = true; });
   const act = ev => { const s = ev.target.closest("button[data-shipspot]"); if (s) tdShipSpot(s.dataset.shipspot); };
   hubBind($("ship-scene"), tdShipSpot); // (js/zones.js)
