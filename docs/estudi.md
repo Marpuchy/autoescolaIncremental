@@ -517,3 +517,4 @@ primera versió era la mateixa història amb un altre fons):
 - Un planeta nou: una entrada a `TD_COMICS` amb `pages` (cantonades de cada vinyeta, apaïsada i vertical) i `panels` amb `draw(W, H)`
   (centre a 0,0; mínim 400×300 a la vista). Consola: «💬 Còmics», `tdDev.comic("terra")`, `tdDev.nocomics()`.
 - La Metròpoli encara no té Cor.
+- Tentacles, lianes i llengua: `cmLong` (grossària que s'aprima, passa per darrere i per davant amb `from`/`to`). Res de braços que isquen dels personatges: la liana ix de terra i la llengua, de dins de la boca oberta (`boca: true`, `cmMouth`).
