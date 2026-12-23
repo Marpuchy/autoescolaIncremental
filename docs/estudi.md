@@ -504,12 +504,16 @@ canviat, i si la demostració carrega però no avisa en 1 s, `tdArenaFresh` torn
 La Única és nacrada (23/12, ho va triar Marc): vora irisada (`--iris`, `14-uniques.css`) i, damunt del paper, el nom amb la irisació fosca (`.t-unica`).
 
 ## Còmics dels Cors (23/12)
-Quan aconseguiu el Cor d'un planeta ix una pàgina de còmic (`js/td/comic.js`, `td/17-comic.css`) que conta com el van recuperar
-l'ajolot i la granoteta, junts: l'Oblit el té atrapat, l'alliberen entre els dos i els savis els el confien (ho va triar Marc: pàgina de
-còmic, frases curtes, Terra i Abisme). Sis vinyetes que ixen d'una en una; en pantalles menudes la càmera va de l'una a l'altra i al
-final es veu la pàgina sencera.
+Quan aconseguiu el Cor d'un planeta ix una pàgina de còmic (`js/td/comic.js`, `td/17-comic.css`) que conta com el recuperen junts
+l'ajolot i la granoteta. **Quasi sense text i cada planeta amb les seues escenes i la seua composició** (ho va demanar Marc: la
+primera versió era la mateixa història amb un altre fons):
+- Terra: l'Oblit parteix el Cor en dos; l'ajolot en recupera mig entre els servidors, la granoteta l'altre mig del buit d'un arbre,
+  corren l'un cap a l'altre i les meitats s'ajunten.
+- Abisme: baixen els dos en una campana de bussejar, se'ls apaga la llum, troben el Silenci i la Marea Negra guardant el Cor;
+  l'ajolot els enlluerna i la granoteta l'agafa amb la llengua; pugen amb el Cor dins.
+- Les vinyetes ixen d'una en una; en pantalles menudes la càmera va de l'una a l'altra i al final es veu la pàgina sencera.
 - `tdComicCheck` mira si n'hi ha algun per llegir en entrar a la sala o a la nau (i quan arriba la partida de l'altre), mai amb una
   finestra o un combat oberts. Llegits: `td.comics` (planeta → quan). Es rellig des de la vitrina del Cor.
-- Per a un planeta nou: una entrada a `TD_COMICS` amb sis vinyetes `draw(W, H)` (centre a 0,0; mínim 400×300 a la vista). Les pàgines
-  (`CM_PAGES`) són dues: apaïsada i vertical. Consola: «💬 Còmics», `tdDev.comic("terra")`, `tdDev.nocomics()`.
+- Un planeta nou: una entrada a `TD_COMICS` amb `pages` (cantonades de cada vinyeta, apaïsada i vertical) i `panels` amb `draw(W, H)`
+  (centre a 0,0; mínim 400×300 a la vista). Consola: «💬 Còmics», `tdDev.comic("terra")`, `tdDev.nocomics()`.
 - La Metròpoli encara no té Cor.

@@ -17,13 +17,11 @@
 .cm-tl figcaption { left: 12px; top: 12px; } .cm-tr figcaption { right: 12px; top: 12px; } .cm-bl figcaption { left: 12px; bottom: 12px; } .cm-br figcaption { right: 12px; bottom: 12px; }
 .cm-page.tall .cm-panel figcaption { font-size: 9.6px; padding: 3px 6px; border-width: 1.6px; max-width: 86%; line-height: 1.2; }
 /* (les vinyetes amples no s'amplien: lletra més gran) */
-.cm-page.tall .cm-panel:is([data-i="0"], [data-i="3"]) figcaption { font-size: 13px; padding: 4px 8px; }
+.cm-page.tall .cm-panel.ample figcaption { font-size: 13px; padding: 4px 8px; }
 .cm-page.tall .cm-tl figcaption { left: 5px; top: 5px; } .cm-page.tall .cm-tr figcaption { right: 5px; top: 5px; } .cm-page.tall .cm-bl figcaption { left: 5px; bottom: 5px; } .cm-page.tall .cm-br figcaption { right: 5px; bottom: 5px; }
 .cm-sfx { font-family: Impact, "Arial Black", system-ui, sans-serif; font-weight: 900; font-style: italic; paint-order: stroke; stroke-linejoin: round; letter-spacing: 1px; }
 .cm-bar { display: flex; align-items: center; justify-content: center; gap: 14px; min-height: 44px; padding: 8px 12px 0; }
 .cm-bar button { min-height: 44px; min-width: 110px; }
-.cm-end { display: none; color: #f4efe2; font-weight: 700; font-style: italic; }
-#td-comic.end .cm-end { display: inline; animation: cm-in 0.8s; }
 .cm-live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); margin: 0; }
 /* el moviment de dins: només a la vinyeta d'ara */
 .cm-panel:not(.now) svg *, .cm-panel:not(.now) svg { animation-play-state: paused !important; }
@@ -33,6 +31,9 @@
 .now .cm-sway { animation: cm-sway 4s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 50% 100%; }
 .now .cm-drift { animation: cm-sway 5s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 50% 50%; }
 .now .cm-push { animation: cm-push 0.5s ease-in-out infinite alternate; } .now :is(.cm-push.r, .cm-push.l) { animation-name: cm-pushr; }
+.now .cm-joinl { animation: cm-joinl 0.6s 0.15s cubic-bezier(.6, 0, .3, 1.4) backwards; } .now .cm-joinr { animation: cm-joinr 0.6s 0.15s cubic-bezier(.6, 0, .3, 1.4) backwards; }
+@keyframes cm-joinl { from { transform: translate(-90px, 20px); } }
+@keyframes cm-joinr { from { transform: translate(90px, 20px); } }
 .now .cm-shard { animation: cm-shard 0.7s calc(var(--i) * 0.05s) cubic-bezier(.1, .8, .3, 1) backwards; }
 .now .cm-away { animation: cm-away 0.8s 0.15s cubic-bezier(.1, .8, .3, 1) backwards; }
 .now .cm-blink { animation: cm-blink 3.2s infinite; transform-box: fill-box; transform-origin: 50% 40%; } .now .cm-blink.b { animation-delay: -1.3s; }
