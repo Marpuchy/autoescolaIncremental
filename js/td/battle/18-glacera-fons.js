@@ -196,5 +196,5 @@ function tdbGlacBackground(world) {
     <radialGradient id="tdb-pearl" gradientUnits="userSpaceOnUse" cx="${cx}" cy="${cy}" r="320"><stop offset="0" stop-color="${T.glow}" stop-opacity="0.3"/><stop offset="1" stop-color="${T.glow}" stop-opacity="0"/></radialGradient>
     ${terra}${G.canals.map((c, i) => tdbCanal(c, i, G, T.canal)).join("")}<circle cx="${cx}" cy="${cy}" r="320" fill="url(#tdb-pearl)"/>
     ${lines(110, `stroke="${C.sh}" opacity="0.45" transform="translate(6 14)"`)}${lines(104, `stroke="${C.vora}"`)}${lines(88, `stroke="${C.cos}"`)}${lines(C.ample || 48, `stroke="${C.mig}" stroke-dasharray="${C.ratlla}"${C.ample ? ' style="stroke-linecap:butt"' : ""}`)}
-    ${tdbIceArt(world)}${basses}${deco}${G.B.aurora ? `<g class="tdb-aurora" style="--ac:${TD_AURORA_COL.verd[0]};--ad:${TD_AURORA_COL.verd[1]}" transform="translate(${f(vx + vw * 0.42)} 0)">${tdbCortinaFons(G)}</g>` : ""}${G.canals.map((c, i) => tdbCanalDalt(c, i, G, T.canal)).join("")}<rect ${tot} fill="url(#tdb-vig)" pointer-events="none"/>`;
+    ${tdbIceArt(world)}${basses}${deco}${G.canals.map((c, i) => tdbCanalDalt(c, i, G, T.canal)).join("")}<rect ${tot} fill="url(#tdb-vig)" pointer-events="none"/>`;
 }

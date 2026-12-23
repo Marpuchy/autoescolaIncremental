@@ -29,7 +29,7 @@ va **per dins** (l'arxiu, dins d'una mina de gel) i l'Alba **per fora** (la taig
 | 2 (**fet**) | Sala dels ventiladors: metall gris, tubs; el torb ix d'ací | Cresta pelada, cel blanc, la serra i pins torts |
 | 3 (**fet**) | Galeria inundada: aigua negra, prestatges afonats, llums verdes | Llac al capvespre: taronja i morat, canyes i casetes de pesca |
 | 4 (**fet**) | Magatzem que s'afona: lleixes altíssimes i llum roja d'alarma | Vessant de fang i neu amb arbres torts |
-| 5 | Pou obert al cel: parets de cristall que reflectixen l'aurora | Tundra plana de nit, amb l'aurora sencera |
+| 5 (**fet**) | Pou obert al cel: parets de cristall que reflectixen l'aurora | Tundra plana de nit, amb l'aurora sencera |
 | 6 | El fons: gel quasi negre i la llum daurada del Cor | La boca del glacer a l'alba: cova turquesa i riu de desgel |
 
 Al 6 els dos mapes ensenyen el mateix Cor, un des de dins i l'altre des de fora. Els camins de l'Alba són més foscos que el terra perquè les
@@ -139,6 +139,12 @@ Esperit amb l'allau (M4), Generador amb el cel (M5).
   Criatures (camp `allau`): `carga` (Barrera ×1,4), `troba` (Sonda: 1,5 s a 380), `doble` (Esperit), `torna` (Commit, cada 6 s) i el comboi del
   Trineu, que fa caure un canal que vaja per la mitat. Peces: `soterra`. La bola de neu torna a ser menuda si l'agafa; se n'emporta els arbres.
   Bot (`--mon=4 --temps=7000`), gli: Nv. 5, onada 39; Nv. 10 i 15, 49; final, 89. glf: 29, 29, 39 i 99.
+- (23/12) **Món 5, l'Aurora** (605 i 705; en Marc: una cortina que passeja, el color bo +40 % i els altres −15 %, cinc criatures, i la pell amb les
+  dues opcions juntes). `TD_AURORA`: 660 d'ampla, 125 per segon, canvia de color en girar. Blau: gel, aigua · verd: natura, elèctric, llum · roig: foc,
+  físic, arcà, buit, neó, ombra. És una capa a banda (`#tdb-aur`) que només es mou amb transform; la flama i la fletxa de cada criatura, `.tdb-auro`.
+  Criatures (camp `aurora`): `sempre` (Generador), `guarda` (Globus: 4 s més), `encerta` (Oracle), `encomana` (Superconductor) i `rebrot`
+  (Bedolls). Peces: `aurora` (el bo, +60 %; els altres, +20 %). Bot (`--mon=5 --temps=7000`), gli: Nv. 5 i 10, onada 39; Nv. 15, 59; final, 99.
+  glf: 29, 39, 39 i 99.
 - Falta: el dibuix boreal de cada Matrícula de la Metròpoli (ara, el de sempre amb gel i aurora damunt: `tdGlacForm`).
 
 ## Ordre
@@ -146,4 +152,4 @@ Esperit amb l'allau (M4), Generador amb el cel (M5).
    **Fet (23/12):** els quatre còmics (un sol menut en una gàbia, que furten disfressats de ninots de neu), el Cor (`tdGlacHeartSvg`, `tdGlacHeart`: el món 6
    dels dos, 606 i 706) i els records de la nau. Ixen sols quan toca. Els germans Gel i Pol queden només a les notes.
    **La Matrícula triada per a un planeta no es pot canviar** (Marc, 23/12); només a la versió de proves, des del grimori.
-4. Mons 2, 3 i 4 (**fets**); món 5, l'Aurora (en marxa: una cortina que passeja i canvia de color a cada volta; blau: gel i aigua; verd: natura i elèctric; roig: foc, físic, arcà i buit. A dins, el color bo +40 % i els altres −15 %. La pell: +60 % i, els altres, +20 % en lloc de perdre. Cinc criatures: Generador, Globus, Oracle, Superconductor i Bedolls; fets el mapa i els dibuixos, per aprovar); món 6. 5. Matrícules, formes boreals, Cor i còmic. Balanç al final de cada part.
+4. Mons 2, 3, 4 i 5 (**fets**); món 6. 5. Matrícules, formes boreals, Cor i còmic. Balanç al final de cada part.

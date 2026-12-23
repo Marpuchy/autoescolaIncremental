@@ -369,3 +369,27 @@ body.tdb-away #tdb-torb { display: none; }
 .tde-reenviat .volta { animation: gz-cool 1.3s ease-in-out infinite; }
 .branqallau .alb { transform-origin: 0 0; animation: gz-wad 2.4s ease-in-out infinite; } .branqallau .a1 { animation-delay: -0.8s; } .branqallau .a2 { animation-delay: -1.6s; }
 @media (prefers-reduced-motion: reduce) { .tdb-carga.ara, .tdb-enemy.llisca > svg:first-child, .tde-bolaneu .roda, .tde-reenviat .volta, .branqallau .alb { animation: none; } }
+
+/* ---- món 5, l'Aurora: la cortina (una capa a banda, entre el fons i el combat), el color de cada criatura i els seus enemics */
+#tdb-aur { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+#tdb-aur .m { position: absolute; inset: 0; will-change: transform; } #tdb-aur svg { width: 100%; height: 100%; display: block; overflow: visible; }
+#tdb-aurt { pointer-events: none; position: absolute; left: 50%; top: 10px; transform: translateX(-50%); padding: 4px 14px; border-radius: 999px; background: #0a1030d9; border: 1px solid var(--ac); color: #f2faff; font-size: 0.85rem; white-space: nowrap; }
+body.tdb-away :is(#tdb-aur, #tdb-aurt) { display: none; }
+.tdb-auro .ao { fill: var(--ac); fill-opacity: 0.2; stroke: var(--ac); stroke-width: 4; } .tdb-auro path { fill: none; stroke: var(--ac); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+.tdb-auro.bo path { animation: gz-puja 1.1s ease-in-out infinite; } .tdb-auro.mal { opacity: 0.6; } .tdb-auro.mal .ao { fill-opacity: 0; stroke-dasharray: 5 9; }
+@keyframes gz-puja { 0%, 100% { transform: translateY(3px); } 50% { transform: translateY(-5px); } }
+.tdb-enemy.malalt .tdb-hp-bar { fill: #a8f05a; }
+.tdb-enemy.esquiva > svg:first-child { animation: gz-esquiva 0.3s ease-out; }
+@keyframes gz-esquiva { 40% { transform: translate(14px, -12px); } }
+.tdb-enemy.revifa > svg:first-child { transform-box: fill-box; transform-origin: 50% 100%; animation: gz-revifa 1.5s ease-in-out; }
+@keyframes gz-revifa { 0% { transform: scale(1); } 22%, 62% { transform: scale(0.9, 0.06); } 82% { transform: scale(0.92, 1.18); } 100% { transform: scale(1); } }
+.rastre path { stroke-dasharray: 1; animation: gz-rastre 0.6s ease-out both; }
+@keyframes gz-rastre { 0% { stroke-dashoffset: 1; opacity: 1; } 55% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: -1; opacity: 0; } }
+.tde-contrasenya .cursor { animation: gz-reboot 1s steps(2) infinite; } .tde-salvapantalles .fuig { animation: gz-cool 0.9s ease-in-out infinite; }
+.tde-mosquitartic .ales { transform-box: view-box; transform-origin: 50px 42px; animation: gz-ales 0.16s linear infinite; }
+@keyframes gz-ales { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(0.72) rotate(-5deg); } }
+.tde-foczombi .flama { transform-box: fill-box; transform-origin: 50% 100%; animation: gz-flama 1s ease-in-out infinite; }
+.skin-aurora .corre { animation: gz-corre 5s ease-in-out infinite; } :is(.skin-aurora, .capa) .pil { transform-box: fill-box; transform-origin: 50% 100%; animation: gz-pil 3.2s ease-in-out infinite; } :is(.skin-aurora, .capa) .p1 { animation-delay: -1.1s; } :is(.skin-aurora, .capa) .p2 { animation-delay: -2.1s; }
+@keyframes gz-corre { 0%, 100% { transform: translateX(-9px); } 50% { transform: translateX(9px); } }
+@keyframes gz-pil { 0%, 100% { transform: scaleY(1); opacity: 1; } 50% { transform: scaleY(0.84); opacity: 0.75; } }
+@media (prefers-reduced-motion: reduce) { .tdb-auro.bo path, .tde-mosquitartic .ales, .tde-foczombi .flama, .tde-contrasenya .cursor, .tde-salvapantalles .fuig, .skin-aurora .corre, :is(.skin-aurora, .capa) .pil { animation: none; } }

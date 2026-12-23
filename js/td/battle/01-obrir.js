@@ -319,6 +319,7 @@ function tdbBuildView() {
   const bg = el("g", { id: "tdb-bg", transform: tdb.portrait ? "translate(900 0) rotate(90)" : "" }, tdbBgSvg());
   const play = el("g", { id: "tdb-play" }, root); // tot menys el fons (el portal de la sala només mostra açò)
   bg.innerHTML = tdbBackground(tdb.world);
+  $("tdb-aur")?.remove(); $("tdb-aurt")?.remove(); // (la cortina de l'Aurora: es torna a fer sola)
   if (!(tdb.world.base || tdb.world).torb) $("tdb-torb")?.remove(); // (la ràfega del Torb no se'n va a un altre món)
   { let s = $("tdb-snowfall"); const on = (tdb.world.base || tdb.world).xmasMap === true; // (Nadal: la neu que cau, entre el fons i el combat)
     if (on && !s) { s = document.createElement("div"); s.id = "tdb-snowfall"; s.innerHTML = "<i></i>"; $("tdb-svg").before(s); } else if (!on) s?.remove(); }

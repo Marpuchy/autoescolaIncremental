@@ -183,6 +183,7 @@ function tdbDamage(e, amount, src = null, big = false, tick = 0) { // tick: sego
   // (08/12) a fosques no se les pot apuntar (tdbTargets/tdbCanHit), però el mal de zona, el que roda o travessa i el continu
   // sí que els arriba (abans no: tornava ací si l'arma no veia a fosques)
   if (e.goneT > 0) return; // (l'Error 404, mentre no hi és)
+  if (e.def.esquiva && !tick && amount > 0 && Math.random() < e.def.esquiva) { const [hx, hy] = tdbS(...tdbPos(e)); tdbNumber(hx, hy - e.size - 8, "bzz", "#8fe8d8"); tdbRestart(e.el, "esquiva"); return; } // (el Mosquit àrtic)
   if (e.hideT > 0) { if (!tick && Math.random() < 0.3) { const [hx, hy] = tdbS(...tdbPos(e)); tdbNumber(hx, hy - e.size - 10, "🐚", "#cfe4ff"); } return; } // (el Cranc ermità, dins de la closca: no rep mal)
   if (e.def.flicker && !tick) { // la Interferència: després d'un colp, mig segon que no se li pot pegar (parpelleja)
     if (e.flickT > 0) return;
@@ -228,6 +229,7 @@ function tdbDamage(e, amount, src = null, big = false, tick = 0) { // tick: sego
   if (tdb.testiOn && !tick && src && typeof src === "object") tdbTestiNote(src, Math.min(amount, e.hp)); // (el Testimoni de gel apunta els millors colps)
   e.hp -= amount;
   if (e.onIce && !tick && amount > 0) { if (tdb.bergOn && src && typeof src === "object") tdbBergIce(src, amount); if (e.hp > 0) tdbIcePush(e); }
+  if (tdb.aur && src && typeof src === "object") amount *= tdbAurDany(e, src); // (l'Aurora: el Píxel mort i la Contrasenya)
   if (tdb.canals && !tick && amount > 0 && src && typeof src === "object") tdbAllauCarga(e, amount); // (l'Allau)
   if (e.bas && !tick && amount > 0 && src && typeof src === "object") tdbPrimHit(e, src); // (el Gel prim)
   if (!tick && amount > 0) tdbHitFlash(e);
@@ -236,6 +238,7 @@ function tdbDamage(e, amount, src = null, big = false, tick = 0) { // tick: sego
     e.tickAcc = (e.tickAcc || 0) + amount;
     if ((e.tickT = (e.tickT || 0) + tick) >= 0.5 || e.hp <= 0) { tdbNumber(x, y - e.size, Math.round(e.tickAcc), color, false, cls); e.tickAcc = 0; e.tickT = 0; }
   } else tdbNumber(x, y - e.size, Math.round(amount), color, big || k > 1, cls);
+  if (e.hp <= 0 && e.def.revifa && !e.revifat && !(e.forgetT > 0)) { tdbRevifa(e); return; } // (el Foc zombi)
   if (e.hp <= 0) { tdbOnKill(e, src); tdbKill(e); }
   else if (e.def.fork && !(e.forgetT > 0) && (e.gen || 0) < e.def.fork.gens && e.hp <= e.maxHp / 2) tdbFork(e);
 }

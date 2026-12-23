@@ -27,6 +27,7 @@ function tdbGlacTick(dt) {
   if (tdbGlacW().torb) tdbTorbTick(dt);
   if (tdbGlacW().prim) tdbPrimTick(dt);
   if (tdbGlacW().allau) tdbAllauTick(dt);
+  if (tdbGlacW().aurora) tdbAurTick(dt);
   if (tdb.obrits?.length) tdbObritsTick();
   if (tdb.bruts?.length) tdbBrutsTick();
   if (tdb.iceTmp?.length) for (const T of [...tdb.iceTmp]) if (tdb.time > T.until || !T.el.isConnected) { T.el.classList.add("gone"); setTimeout(() => T.el.remove(), 400); tdb.iceTmp = tdb.iceTmp.filter(o => o !== T); }
@@ -74,6 +75,7 @@ function tdbGlacEnemy(e, d, dt) {
   tdbTorbEnemy(e, d, dt); // (els del món 2)
   tdbPrimEnemy(e, d, dt); // (els del món 3)
   tdbAllauEnemy(e, d, dt); // (els del món 4)
+  tdbAurEnemy(e, d, dt); // (els del món 5)
   if (d.reboot && (e.rbT = (e.rbT || 0) + dt) >= d.reboot.every) { // la Pantalla blava: les criatures de prop es reinicien
     e.rbT = 0; const [sx, sy] = tdbS(...tdbPos(e)); tdbFx("ring", sx, sy - e.size * 0.4, "#4a9aff", d.reboot.radius); tdbTellE(e, ":( reinici", "#9fc8ff");
     for (const t of tdbNearT(e, d.reboot.radius)) { t.sleepT = Math.max(t.sleepT, d.reboot.dur); t.shots -= t.shots % (TD_DEFENDERS[t.id].special?.every || 1); t.el?.classList.add("rebooting"); setTimeout(() => t.el?.classList.remove("rebooting"), d.reboot.dur * 1000); }
@@ -365,7 +367,7 @@ Object.assign(TDB_PARC, {
     const B = TD_DEFENDERS.bedolls.bed, [x, y] = tdbTPos(t);
     tdbProjectile(t, e, t.stats.dmg, { from: tdbPc(t, 4) });
     const L = tdbInRange(t).filter(o => !o.def.pile);
-    for (let i = 0; i < (t.brots || 0); i++) { const [a, b] = TD_BROTS[i], [sx, sy] = tdbS(x, y), from = tdbM(sx + a, sy + b - 34), o = L[(i + 1) % L.length] || e;
+    for (let i = 0; i < Math.min(TD_BROTS.length, (t.brots || 0) + (t.aurG > 0 ? 1 : 0)); i++) { const [a, b] = TD_BROTS[i], [sx, sy] = tdbS(x, y), from = tdbM(sx + a, sy + b - 34), o = L[(i + 1) % L.length] || e;
       tdbProjectile(t, o, t.stats.dmg * B.k, { from }); tdbLast().scale *= 0.7; const g = t.el?.querySelector(`.brot.b${i}`); if (g) tdbRestart(g, "tira"); }
   },
   caliu(t, e) {
@@ -508,7 +510,7 @@ Object.assign(TDB_PARC, {
   oracle(t, e) {
     if (t.skip) { t.skip = false; return; }
     const O = TD_DEFENDERS.oracle.ora, L = tdbReal(t).sort((a, b) => b.dist - a.dist).slice(0, O.n); if (!L.length) L.push(e);
-    L.forEach((o, i) => { const p = tdbOdds(t, o), hit = Math.random() < p; if (!i) { const n = t.svg?.querySelector(".pct"); if (n) n.textContent = `${Math.round(p * 100)}%`; }
+    L.forEach((o, i) => { const p = tdbOdds(t, o), hit = t.aurG > 0 || Math.random() < p; if (!i) { const n = t.svg?.querySelector(".pct"); if (n) n.textContent = `${Math.round(p * 100)}%`; }
       tdbProjectile(t, o, t.stats.dmg * (hit ? O.hit : O.miss), { from: tdbPc(t, 3, i), html: TD_ART.oracle.projs[i % 3] });
       tdbLast().onHit = (q, z) => { const id = z.type ?? z.def.name; (t.vist ||= {})[id] = (t.vist[id] || 0) + 1; if (hit) tdbGz("or-ok", ...tdbS(...tdbPos(z)).map((v, j) => v - (j ? z.size * 0.45 : 0)), `<path d="M0 -44 L10 -10 L44 0 L10 10 L0 44 L-10 10 L-44 0 L-10 -10 Z" fill="#fff0a0"/>`, 360); }; });
   },
@@ -758,4 +760,49 @@ function tdbAllauEnemy(e, d, dt) {
   if (d.tomba && !(e.stunT > 0) && (e.toT = (e.toT || 0) + dt) >= d.tomba.every) { const t = tdbNearT(e, d.tomba.radius).find(t => !t.munt && !t.arbre); if (t) { e.toT = 0; t.arbre = true; t.sleepT = Math.max(t.sleepT, d.tomba.dur); tdbTellE(e, "hic!", "#8fd48a");
     t.el?.insertAdjacentHTML("beforeend", `<g class="tdb-arbre"><g class="ab"><path d="M-62 26 H-34" stroke="#6a4630" stroke-width="14" stroke-linecap="round"/><path d="M66 22 L30 -2 V8 L2 -12 V2 L-38 -14 V56 L2 44 V56 L30 38 V48 Z" fill="#3a8052" stroke="#c4f4b4" stroke-width="3" stroke-linejoin="round"/><path d="M66 22 L46 9 Q42 22 46 35 Z M2 -12 L18 0 L4 8 Z" fill="#fff"/></g></g>`);
     const g = t.el?.querySelector(".tdb-arbre"); tdbLater(d.tomba.dur, () => { if (g?.isConnected) { g.remove(); t.arbre = false; } }); } }
+}
+
+// ---- món 5, l'Aurora: una cortina de llum passeja d'un costat a l'altre i canvia de color a cada volta. A les criatures que té davall, si són
+// d'un tipus del seu color, les fa pegar més; a les altres, menys. Tot passiu
+// w: mitja amplària · v: el que avança per segon · bo i mal: el que guanyen i el que perden
+const TD_AURORA = { w: 330, v: 125, bo: 0.4, mal: 0.15, ordre: ["blau", "verd", "roig"], nom: { blau: "llum blava", verd: "llum verda", roig: "llum roja" }, tipus: { gel: "blau", aigua: "blau", natura: "verd", electric: "verd", llum: "verd", foc: "roig", fisic: "roig", arca: "roig", buit: "roig", neo: "roig", ombra: "roig" } };
+const tdbAurEs = (id, c) => { const D = TD_DEFENDERS[id]; return !!D && (TD_AURORA.tipus[D.el] === c || (!!D.el2 && TD_AURORA.tipus[D.el2] === c)); };
+function tdbAurTick(dt) {
+  const [vx, , vw] = tdbGlacW().view, a = vx + 330, b = vx + vw - 330; // (sempre damunt del mapa del principi, encara que haja crescut)
+  const A = tdb.aur ||= { x: a, s: 1, i: 0, c: TD_AURORA.ordre[0], t: 0, a0: 1 };
+  A.x += A.s * TD_AURORA.v * dt; if (A.x > b || A.x < a) { A.x = Math.max(a, Math.min(b, A.x)); A.s = -A.s; A.i = (A.i + 1) % 3; A.c = TD_AURORA.ordre[A.i]; A.nou = tdb.time; }
+  if ((A.t -= dt) <= 0) { A.t = 0.12; tdbAurTorres(A); }
+  tdbAurDraw(A);
+}
+function tdbAurTorres(A) {
+  const T = Object.values(tdb.towers), k = tdArtBonus("aurora"), bo = 1 + TD_AURORA.bo * (1 + k), mal = k > 0 ? 1 + TD_AURORA.bo * Math.min(0.9, k) : 1 - TD_AURORA.mal, S = t => tdb.world.slots[t.slot], lluny = (t, o) => Math.hypot(S(t)[0] - S(o)[0], S(t)[1] - S(o)[1]);
+  const G = T.map(t => { const D = TD_DEFENDERS[t.id].aurora; return Math.abs(S(t)[0] - A.x) > TD_AURORA.w ? 0 : D?.sempre || tdbAurEs(t.id, A.c) ? 1 : -1; });
+  T.forEach((t, i) => { const D = TD_DEFENDERS[t.id].aurora; if (D?.encomana && G[i] > 0) { let m = -1; T.forEach((o, j) => { if (o !== t && G[j] <= 0 && lluny(t, o) <= D.encomana && (m < 0 || lluny(t, o) < lluny(t, T[m]))) m = j; }); if (m >= 0) G[m] = 1; } }); // (el Superconductor)
+  const guarda = T.filter(t => TD_DEFENDERS[t.id].aurora?.guarda);
+  T.forEach((t, i) => {
+    if (G[i] > 0) { const g = guarda.find(o => lluny(o, t) <= TD_DEFENDERS[o.id].aurora.guarda); t.aurFins = tdb.time + (g ? TD_DEFENDERS[g.id].aurora.dur : 0); t.aurC = A.c; }
+    const g = G[i] > 0 || t.aurFins > tdb.time ? 1 : G[i], c = g > 0 ? t.aurC : A.c; if (g === (t.aurG || 0) && (!g || c === t.aurV) && (!g || t.el?.querySelector(".tdb-auro"))) { t.aurK = g > 0 ? bo : g < 0 ? mal : 0; return; }
+    t.aurG = g; t.aurV = c; t.aurK = g > 0 ? bo : g < 0 ? mal : 0; t.el?.querySelector(".tdb-auro")?.remove(); if (!g) return;
+    t.el?.insertAdjacentHTML("afterbegin", `<g class="tdb-auro ${g > 0 ? "bo" : "mal"}" style="--ac:${TD_AURORA_COL[c][0]}"><ellipse class="ao" cy="26" rx="62" ry="25"/>${g > 0 ? `<path d="M47 -34 l11 -14 l11 14 M47 -21 l11 -14 l11 14"/>` : mal < 1 ? `<path d="M48 -40 l10 12 l10 -12"/>` : `<path d="M47 -28 l11 -14 l11 14"/>`}</g>`);
+  });
+}
+// el que canvia segons la distracció: al Píxel mort la llum no li fa res i la Contrasenya només vol un color
+function tdbAurDany(e, t) { return (e.def.apagat && t.aurK ? 1 / t.aurK : 1) * (e.demana && !tdbAurEs(t.id, e.demana) ? e.def.demana.k : 1); }
+function tdbAurDraw(A) { // una capa a banda (entre el fons i el combat) que només es mou amb transform: el fons no es torna a pintar
+  if (!tdbSeen()) return; let L = $("tdb-aur"); const V = tdb.view, clau = V.join() + tdb.portrait;
+  if (!L || L.dataset.k !== clau) { L?.remove(); const [, vy, , vh] = (tdb.world.extended && tdb.world.ext?.view) || tdbGlacW().view; let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    L = document.createElement("div"); L.id = "tdb-aur"; L.dataset.k = clau; L.innerHTML = `<div class="m"><svg viewBox="${V.join(" ")}" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><g transform="${tdb.portrait ? "translate(900 0) rotate(90)" : ""}">${tdbCortinaFons({ f: v => v.toFixed(0), rnd, vy, vh }, TD_AURORA.w)}</g></svg></div>`; $("tdb-svg").before(L); $("tdb-aurt")?.remove(); const b = document.createElement("b"); b.id = "tdb-aurt"; $("tdb-svg").after(b); A.mida = 0; A.cv = null; }
+  if (!((A.mida = (A.mida || 0) - 1) > 0)) { A.mida = 30; A.px = Math.min(L.clientWidth / V[2], L.clientHeight / V[3]) || 0; } // (la mida, dues vegades per segon)
+  if (A.cv !== A.c) { A.cv = A.c; L.style.setProperty("--ac", TD_AURORA_COL[A.c][0]); L.style.setProperty("--ad", TD_AURORA_COL[A.c][1]); const b = $("tdb-aurt"); b.style.setProperty("--ac", TD_AURORA_COL[A.c][0]); b.textContent = `🌌 ${TD_AURORA.nom[A.c][0].toUpperCase()}${TD_AURORA.nom[A.c].slice(1)}: ${Object.entries(TD_AURORA.tipus).filter(([k, c]) => c === A.c && !TD_ELEMENTS[k].always && !["neo", "aigua"].includes(k)).map(([k]) => TD_ELEMENTS[k].icon).join(" ")}`; }
+  const p = (A.x * A.px).toFixed(1); L.firstElementChild.style.transform = tdb.portrait ? `translate3d(0, ${p}px, 0)` : `translate3d(${p}px, 0, 0)`; L.firstElementChild.style.opacity = Math.min(1, (tdb.time - (A.nou || 0)) / 0.8).toFixed(2);
+}
+function tdbAurEnemy(e, d, dt) {
+  if (d.bota && !(e.stunT > 0) && (e.boT = (e.boT || 0) + dt) >= d.bota.every && tdb.paths.length > 1) { e.boT = 0; const P = tdbP(e), Q = tdb.paths[(tdb.paths.indexOf(P) + 1) % tdb.paths.length], [x0, y0] = tdbS(...tdbPos(e)); e.P = Q; e.dist = Math.min(Q.total - 80, Q.total * e.dist / P.total); const [x1, y1] = tdbS(...tdbPos(e)), h = e.size * 0.45;
+    tdbGz("rastre", 0, 0, ["#ff5a8a", "#ffd23f", "#4dffb0"].map((c, i) => `<path pathLength="1" style="animation-delay:${i * 0.05}s" d="M${x0.toFixed(0)} ${(y0 - h + i * 9 - 9).toFixed(0)} L${x1.toFixed(0)} ${(y1 - h + i * 9 - 9).toFixed(0)}" stroke="${c}" stroke-width="7" stroke-linecap="round" fill="none"/>`).join(""), 700); tdbRestart(e.el, "torna404"); tdbTellE(e, "boing!", "#c58bff"); }
+  if (d.demana && (e.demana === undefined || (e.deT = (e.deT || 0) + dt) >= d.demana.every)) { e.deT = 0; const O = TD_AURORA.ordre; e.demana = O[(O.indexOf(e.demana) + 1 + (Math.random() < 0.5 ? 0 : 1)) % 3]; e.el?.style.setProperty("--demana", TD_AURORA_COL[e.demana][0]); tdbTellE(e, TD_AURORA.nom[e.demana] + "?", TD_AURORA_COL[e.demana][0]); }
+  if (d.contagi && (e.cnT = (e.cnT || 0) + dt) >= 0.5) { const [x, y] = tdbPos(e); for (const o of tdb.enemies) if (o !== e && o.hp > 0 && !o.def.boss) { const on = tdbDistTo(o, x, y) <= d.contagi.radius; if (on) { o.hp = Math.min(o.maxHp, o.hp + o.maxHp * d.contagi.hp * e.cnT * (o.def.giant ? 0.3 : 1)); o.hpBar?.setAttribute("width", (50 * o.hp / o.maxHp).toFixed(1)); } if (on !== !!o.malalt) { o.malalt = on; o.el?.classList.toggle("malalt", on); } } e.cnT = 0; }
+}
+function tdbRevifa(e) { // s'apaga, queda la cendra i torna a eixir de terra
+  e.revifat = true; e.hp = e.maxHp * e.def.revifa.hp; e.hpBar?.setAttribute("width", (50 * e.def.revifa.hp).toFixed(1)); e.goneT = e.def.revifa.wait; e.stunT = Math.max(e.stunT, e.def.revifa.wait); e.dot = 0; e.dotT = 0;
+  tdbRestart(e.el, "revifa"); tdbLater(e.def.revifa.wait, () => { if (!tdbLive() || e.hp <= 0) return; e.goneT = 0; tdbTellE(e, "grrr…", "#ff7a3f"); const [x, y] = tdbS(...tdbPos(e)); tdbBurst("neu", x, y, 70, "#ffd0a0"); });
 }
