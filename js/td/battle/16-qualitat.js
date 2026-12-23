@@ -9,7 +9,7 @@ let tdbQ = (() => { try { return Math.max(0, Math.min(3, Number(localStorage.get
 const tdbFxMax = () => [60, 40, 24, 16][tdbQ];
 const TDB_Q = { ms: 16, bad: 0, good: 0, wait: 12, next: 0, lock: false };
 // adorns: animacions que no diuen res del combat
-const TDB_ADORN = new Set(["td-spark", "td-twinkle", "tdb-snow", "plk", "tdb-bubble", "tdb-led", "tdb-neon", "tdb-pulse", "tdb-sonar", "mn-blink", "ci-win", "ci-light", "td-rune", "td-nrn", "heat-px", "acc-mag", "an-flick", "bw-neg", "vt-smoke", "mm2-blink"]);
+const TDB_ADORN = new Set(["td-spark", "td-twinkle", "tdb-snow", "plk", "tdb-bubble", "tdb-led", "tdb-neon", "tdb-pulse", "tdb-sonar", "mn-blink", "ci-win", "ci-light", "td-rune", "td-nrn", "heat-px", "acc-mag", "an-flick", "bw-neg", "vt-smoke", "mm2-blink", "gz-px", "gz-flama", "gz-vent", "gz-cool"]);
 const TDB_CAMINA = new Set(["td-walk", "td-fly", "td-slug"]); // (les distraccions, que continuen caminant)
 function tdbQSet(q) {
   if (q === tdbQ) return; tdbQ = q; try { localStorage.setItem(TDB_Q_KEY, String(q)); } catch { /* (sense memòria: comença de nou) */ }

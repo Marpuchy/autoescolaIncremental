@@ -1104,6 +1104,7 @@ function tdbAuraMult(t) {
     if (a && o !== t && (!a.el || tdbHasEl(t.id, a.el)) && Math.hypot(tdb.world.slots[o.slot][0] - x, tdb.world.slots[o.slot][1] - y) <= a.radius) m += a.dmg * Math.min(1.5, o.stats.ability);
     if (TD_DEFENDERS[o.id].amp && tdbAmpsOf(o).includes(t)) m += TD_DEFENDERS[o.id].amp.mult * Math.min(1.5, o.stats.ability); // la Tremolosa
   }
+  if (TD_DEFENDERS[t.id].torb?.k && tdb.torbOn > tdb.time) m *= TD_DEFENDERS[t.id].torb.k; // (l'Esperit de la muntanya, mentre bufa el torb)
   if (t.germ > tdb.time) m += t.germK; // (el Banc de llavors del món)
   m += tdbCleanBonus(t, "dmg"); // (l'Estació de neteja i la Clínica: les netejades s'acumulen)
   return m;

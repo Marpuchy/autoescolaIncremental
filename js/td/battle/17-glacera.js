@@ -24,6 +24,8 @@ function tdbOnIce(e) {
   return tdbIceIv(P).some(([a, b]) => e.dist >= a && e.dist <= b) || !!tdb.iceTmp?.some(T => T.P === P && e.dist >= T.a && e.dist <= T.b);
 }
 function tdbGlacTick(dt) {
+  if (tdbGlacW().torb) tdbTorbTick(dt);
+  if (tdb.bruts?.length) tdbBrutsTick();
   if (tdb.iceTmp?.length) for (const T of [...tdb.iceTmp]) if (tdb.time > T.until || !T.el.isConnected) { T.el.classList.add("gone"); setTimeout(() => T.el.remove(), 400); tdb.iceTmp = tdb.iceTmp.filter(o => o !== T); }
   if (tdb.desfets?.length) tdbDesfetsTick();
   if (tdb.murs?.length) tdbMursTick();
@@ -66,6 +68,7 @@ function tdbStuck(e, amount) {
 const tdbTellE = (e, txt, c) => { const [sx, sy] = tdbS(...tdbPos(e)); tdbNumber(sx, sy - e.size - 24, txt, c, true); };
 const tdbNearT = (e, R) => { const [x, y] = tdbPos(e); return Object.values(tdb.towers).filter(tdbFree).map(t => [t, Math.hypot(tdb.world.slots[t.slot][0] - x, tdb.world.slots[t.slot][1] - y)]).filter(([, d]) => d < R).sort((a, b) => a[1] - b[1]).map(o => o[0]); };
 function tdbGlacEnemy(e, d, dt) {
+  tdbTorbEnemy(e, d, dt); // (els del món 2)
   if (d.reboot && (e.rbT = (e.rbT || 0) + dt) >= d.reboot.every) { // la Pantalla blava: les criatures de prop es reinicien
     e.rbT = 0; const [sx, sy] = tdbS(...tdbPos(e)); tdbFx("ring", sx, sy - e.size * 0.4, "#4a9aff", d.reboot.radius); tdbTellE(e, ":( reinici", "#9fc8ff");
     for (const t of tdbNearT(e, d.reboot.radius)) { t.sleepT = Math.max(t.sleepT, d.reboot.dur); t.shots -= t.shots % (TD_DEFENDERS[t.id].special?.every || 1); t.el?.classList.add("rebooting"); setTimeout(() => t.el?.classList.remove("rebooting"), d.reboot.dur * 1000); }
@@ -80,6 +83,7 @@ function tdbGlacEnemy(e, d, dt) {
   }
 }
 function tdbGlacKill(e) { // quan en cau una
+  if (e.def.bruta && !(e.forgetT > 0)) tdbBruta(tdbP(e), e.dist, e.def.bruta);
   if (e.def.thaw && !(e.forgetT > 0)) tdbIceTmp(tdbP(e), e.dist, e.def.thaw.len, e.def.thaw.dur);
   if (!tdb.enemies.some(o => o.def.absorb)) return;
   const [x, y] = tdbPos(e);
@@ -584,7 +588,7 @@ function tdbGlacBackground(world) {
       for (let i = 0; i < 4; i++) { const y = -h * (0.1 + i * 0.2), w = h * (0.29 - i * 0.055), t = y - h * 0.32; s += `<path d="M0 ${f(t)} L${f(w)} ${f(y)} Q0 ${f(y + 12)} ${f(-w)} ${f(y)} Z" fill="${i % 2 ? "#1d4a48" : "#173e40"}"/><path d="M0 ${f(t)} L${f(w * 0.6)} ${f(y - h * 0.12)} Q${f(w * 0.2)} ${f(y - h * 0.06)} 0 ${f(y - h * 0.11)} Q${f(-w * 0.3)} ${f(y - h * 0.05)} ${f(-w * 0.62)} ${f(y - h * 0.12)} Z" fill="#cfe6f2"/>`; } return s; };
     const pools = spots(6, 60).map(([x, y]) => { const a = 46 + rnd() * 26; return `<g transform="translate(${f(x)} ${f(y)})"><ellipse rx="${f(a)}" ry="${f(a * 0.52)}" fill="#6a5a48"/><ellipse rx="${f(a * 0.9)}" ry="${f(a * 0.44)}" fill="#1c4a68"/><path d="M${f(-a * 0.5)} -4 q${f(a * 0.3)} -9 ${f(a * 0.7)} -4" stroke="#7fd0ea" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.7"/></g>`; }).join("");
     // els arbres, de dalt a baix (els de davant tapen); prop de les basses tomben: el terra es desfà
-    deco = pools + spots(15, 48).sort((a, b) => a[1] - b[1]).map(([x, y], i) => `<g transform="translate(${f(x)} ${f(y + 34)}) rotate(${i % 3 === 1 ? f((rnd() - 0.5) * 34) : 0})">${tree(104 + rnd() * 44)}</g>`).join("");
+    deco = pools + spots(15, 48).sort((a, b) => tdb?.portrait ? a[0] - b[0] : a[1] - b[1]).map(([x, y], i) => `<g transform="${tdb?.portrait ? `translate(${f(x + 34)} ${f(y)}) rotate(-90)` : `translate(${f(x)} ${f(y + 34)})`} rotate(${i % 3 === 1 ? f((rnd() - 0.5) * 34) : 0})">${tree(104 + rnd() * 44)}</g>`).join("");
   } else {
     const crack = (x, y) => { let d = `M${f(x)} ${f(y)}`, a = rnd() * 6; for (let k = 0; k < 5; k++) { a += (rnd() - 0.5) * 1.3; x += Math.cos(a) * 60; y += Math.sin(a) * 34; d += ` L${f(x)} ${f(y)}`; } return `<path d="${d}" stroke="#0a2440" stroke-width="7" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="${d}" stroke="#5fb0d0" stroke-width="1.8" fill="none" transform="translate(-2 -4)" opacity="0.7" stroke-linejoin="round"/>`; };
     const cracks = Array.from({ length: 18 }, () => crack(vx + rnd() * vw, vy + rnd() * vh)).join("");
@@ -610,8 +614,10 @@ function tdbGlacBackground(world) {
 function tdbTorbBackground(world) {
   const forest = tdBase(world.mode) === "forestal", { lines, rnd, free, f } = tdbSeaKit(world, forest ? 702 : 602), [cx, cy] = world.crystal;
   const [vx, vy, vw, vh] = (world.extended && world.ext?.view) || world.view, my = 500;
+  // al mòbil el mapa va girat: el que està dret es torna a posar dret (dr) i es comprova el lloc que ocupa de veritat (fr, desplaçament en pantalla)
+  const V = tdb?.portrait, fr = (x, y, dx, dy, m) => free(x + (V ? dy : dx), y + (V ? -dx : dy), m), dr = (x, y, k) => V ? `translate(${f(x + k)} ${f(y)}) rotate(-90)` : `translate(${f(x)} ${f(y + k)})`;
   const pick = a => a[Math.floor(rnd() * a.length)], used = [];
-  const spot = (n, m, test, sep = 2.2) => { const out = []; for (let i = 0; i < 1600 && out.length < n; i++) { const x = vx - 40 + rnd() * (vw + 80), y = vy - 20 + rnd() * (vh + 60); if (test(x, y) && free(x, y, m) && used.every(([a, b]) => Math.hypot(a - x, (b - y) * 1.5) > m * sep)) { out.push([x, y]); used.push([x, y]); } } return out.sort((a, b) => a[1] - b[1]); };
+  const spot = (n, m, test, sep = 2.2) => { const out = []; for (let i = 0; i < 1600 && out.length < n; i++) { const x = vx - 40 + rnd() * (vw + 80), y = vy - 20 + rnd() * (vh + 60); if (test(x, y) && free(x, y, m) && used.every(([a, b]) => Math.hypot(a - x, (b - y) * 1.5) > m * sep)) { out.push([x, y]); used.push([x, y]); } } return out.sort((a, b) => V ? a[0] - b[0] : a[1] - b[1]); };
   const col = forest ? { base: "#3a5a72", pl: ["#42657e", "#4a6e88", "#355369"], glow: "#ffc86a", edge: "#8fb4c8", snow: "#c4dcea", mid: "#aecbdc", sh: "#14283a", roca: ["#41596b", "#2c4152"], neu: "#eaf6fd" }
     : { base: "#24496a", pl: ["#2c5478", "#345f86", "#1f4060"], glow: "#7fe8ff", edge: "#6fa8c8", snow: "#b4d8ea", mid: "#9cc6dc", sh: "#081a2e", roca: ["#2f5070", "#1c3650"], neu: "#e4f6ff" };
   const blob = (x, y, a, b, c) => { const n = 9, p = Array.from({ length: n }, (_, i) => { const t = i / n * Math.PI * 2, k = 0.75 + rnd() * 0.35; return `${f(x + Math.cos(t) * a * k)} ${f(y + Math.sin(t) * b * k)}`; }); return `<path d="M${p.join(" L")} Z" fill="${c}"/>`; };
@@ -619,7 +625,7 @@ function tdbTorbBackground(world) {
   // la terra més clara de cada vall i la franja fosca de la serra
   const serra = `<path d="M${vx - 200} ${my - 70} Q${vx + vw * 0.25} ${my - 120} ${vx + vw * 0.45} ${my - 60} T${cx - 260} ${my} Q${vx + vw * 0.5} ${my + 130} ${vx + vw * 0.25} ${my + 80} T${vx - 200} ${my + 90} Z" fill="${col.sh}" opacity="0.28"/>`;
   const pic = (h, w) => `<ellipse cx="10" cy="4" rx="${f(w * 1.1)}" ry="${f(h * 0.13)}" fill="${col.sh}" opacity="0.5"/><path d="M${f(-w)} 0 L${f(-w * 0.42)} ${f(-h * 0.62)} L${f(-w * 0.24)} ${f(-h * 0.55)} L${f(w * 0.06)} ${f(-h)} L${f(w * 0.4)} ${f(-h * 0.52)} L${f(w * 0.6)} ${f(-h * 0.58)} L${f(w)} 0 Q0 ${f(h * 0.1)} ${f(-w)} 0 Z" fill="${col.roca[0]}"/><path d="M${f(w * 0.06)} ${f(-h)} L${f(w * 0.4)} ${f(-h * 0.52)} L${f(w * 0.6)} ${f(-h * 0.58)} L${f(w)} 0 L${f(w * 0.3)} ${f(h * 0.04)} L${f(w * 0.12)} ${f(-h * 0.5)} Z" fill="${col.roca[1]}"/><path d="M${f(w * 0.06)} ${f(-h)} L${f(w * 0.3)} ${f(-h * 0.66)} L${f(w * 0.17)} ${f(-h * 0.6)} L${f(w * 0.08)} ${f(-h * 0.46)} L${f(-w * 0.08)} ${f(-h * 0.6)} L${f(-w * 0.22)} ${f(-h * 0.44)} L${f(-w * 0.2)} ${f(-h * 0.6)} Z M${f(-w * 0.42)} ${f(-h * 0.62)} L${f(-w * 0.3)} ${f(-h * 0.58)} L${f(-w * 0.44)} ${f(-h * 0.38)} L${f(-w * 0.62)} ${f(-h * 0.36)} Z" fill="${col.neu}"/>`;
-  const pics = spot(15, 62, (x, y) => Math.abs(y - my) < 120 && x > -340 && x < cx - 220 && free(x, y - 62, 6) && free(x, y - 112, 14) && free(x, y + 30, 20) && free(x - 70, y + 20, 6) && free(x + 70, y + 20, 6), 1.7).map(([x, y]) => { const h = 118 + rnd() * 58; return `<g transform="translate(${f(x)} ${f(y + 48)})">${pic(h, h * 0.72)}</g>`; }).join("");
+  const pics = spot(15, 62, (x, y) => Math.abs(y - my) < 120 && x > -340 && x < cx - 220 && fr(x, y, 0, -62, 6) && fr(x, y, 0, -112, 14) && fr(x, y, 0, 30, 20) && fr(x, y, -70, 20, 6) && fr(x, y, 70, 20, 6), 1.7).map(([x, y]) => { const h = 118 + rnd() * 58; return `<g transform="${dr(x, y, 48)}">${pic(h, h * 0.72)}</g>`; }).join("");
   // montonets de neu amb la cresta que s'emporta el vent (tot cap a la dreta)
   const duna = () => { const w = 60 + rnd() * 50; return `<path d="M${f(-w)} 10 Q${f(-w * 0.3)} ${f(-w * 0.42)} ${f(w * 0.4)} ${f(-w * 0.3)} Q${f(w * 0.2)} ${f(-w * 0.1)} ${f(w)} 12 Q0 22 ${f(-w)} 10 Z" fill="${col.neu}" opacity="0.8"/><path d="M${f(w * 0.4)} ${f(-w * 0.3)} Q${f(w * 0.2)} ${f(-w * 0.1)} ${f(w)} 12 Q${f(w * 0.3)} 18 0 17 Q${f(w * 0.1)} ${f(-w * 0.08)} ${f(w * 0.4)} ${f(-w * 0.3)} Z" fill="${col.edge}" opacity="0.6"/><path d="M${f(w * 0.5)} ${f(-w * 0.34)} h${f(w * 0.5)} M${f(w * 0.46)} ${f(-w * 0.2)} h${f(w * 0.34)}" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity="0.55"/>`; };
   const peu = (w, h = 20) => `<path d="M${-w} 8 Q${f(-w * 0.4)} ${-h} ${f(w * 0.2)} ${f(-h * 0.7)} Q${f(w * 0.7)} ${f(-h * 0.5)} ${w} 8 Q0 18 ${-w} 8 Z" fill="${col.neu}"/>`;
@@ -628,9 +634,9 @@ function tdbTorbBackground(world) {
   const pi = () => { const h = 116 + rnd() * 40, k = h * (0.2 + rnd() * 0.12); let s = `<ellipse cx="${f(k * 0.7)}" cy="6" rx="${f(h * 0.36)}" ry="${f(h * 0.09)}" fill="${col.sh}" opacity="0.45"/><path d="M-5 2 Q0 ${f(-h * 0.3)} ${f(k * 0.3)} ${f(-h * 0.5)}" stroke="#4a342a" stroke-width="10" fill="none"/>`;
     for (let i = 0; i < 4; i++) { const t = i / 3, y = -h * (0.16 + t * 0.56), x = k * t * t * 1.05, w = h * (0.27 - t * 0.14), top = y - h * 0.29, tx = x + k * 0.34; s += `<path d="M${f(tx)} ${f(top)} L${f(x + w * 1.2)} ${f(y + 5)} Q${f(x)} ${f(y + 13)} ${f(x - w * 0.8)} ${f(y - 3)} Z" fill="${i % 2 ? "#2a5a54" : "#214c4a"}"/><path d="M${f(tx)} ${f(top)} L${f(x - w * 0.8)} ${f(y - 3)} Q${f(x - w * 0.3)} ${f(y - 2)} ${f(x - w * 0.12)} ${f(y - h * 0.1)} Z" fill="${col.neu}"/>`; } return s + peu(h * 0.24, 12); };
   const tanca = () => `<ellipse cx="6" cy="6" rx="66" ry="8" fill="${col.sh}" opacity="0.4"/><g transform="rotate(5)" stroke-linecap="round"><path d="M-54 -34 L58 -26 M-54 -16 L58 -10" stroke="#8a6448" stroke-width="7"/>${[-44, -8, 28].map(x => `<path d="M${x} 4 L${x + 5} -46" stroke="#6a4a34" stroke-width="9"/>`).join("")}<path d="M-56 -39 L10 -34" stroke="${col.neu}" stroke-width="7"/></g>${peu(62, 16)}`;
-  const dalt = (x, y) => (Math.abs(y - my) > 150 || x < -340) && free(x + 10, y - 70, 14) && free(x + 20, y - 25, 24) && free(x, y + 34, 24);
-  const grans = spot(forest ? 20 : 13, 50, dalt).map(([x, y], i) => `<g transform="translate(${f(x)} ${f(y + 32)})">${forest ? i % 5 === 3 ? tanca() : pi() : i % 3 === 0 ? antena() : armari(i)}</g>`).join("");
-  const dunes = spot(22, 34, (x, y) => free(x + 50, y, 16) && free(x - 50, y, 16)).map(([x, y]) => `<g transform="translate(${f(x)} ${f(y + 8)})">${duna()}</g>`).join("");
+  const dalt = (x, y) => (Math.abs(y - my) > 150 || x < -340) && fr(x, y, 10, -70, 14) && fr(x, y, 20, -25, 24) && fr(x, y, 0, 34, 24);
+  const grans = spot(forest ? 20 : 13, 50, dalt).map(([x, y], i) => `<g transform="${dr(x, y, 32)}">${forest ? i % 5 === 3 ? tanca() : pi() : i % 3 === 0 ? antena() : armari(i)}</g>`).join("");
+  const dunes = spot(22, 34, (x, y) => fr(x, y, 50, 0, 16) && fr(x, y, -50, 0, 16)).map(([x, y]) => `<g transform="${dr(x, y, 8)}">${duna()}</g>`).join("");
   const vent = Array.from({ length: 46 }, () => { const x = vx + rnd() * vw, y = vy + rnd() * vh, w = 90 + rnd() * 220; return `<path d="M${f(x)} ${f(y)} q${f(w * 0.5)} ${f(-10 - rnd() * 10)} ${f(w)} 4" stroke="#fff" stroke-width="${f(2 + rnd() * 3)}" fill="none" stroke-linecap="round" opacity="${(0.1 + rnd() * 0.16).toFixed(2)}"/>`; }).join("");
   return `<rect x="-3000" y="-1800" width="7600" height="4800" fill="${col.base}"/>
     <radialGradient id="tdb-vig" gradientUnits="userSpaceOnUse" cx="${vx + vw / 2}" cy="${vy + vh / 2}" r="${f(vw * 0.72)}"><stop offset="0.45" stop-color="#04101e" stop-opacity="0"/><stop offset="0.9" stop-color="#04101e" stop-opacity="0.5"/></radialGradient>
@@ -638,4 +644,73 @@ function tdbTorbBackground(world) {
     ${plates}${serra}<circle cx="${cx}" cy="${cy}" r="320" fill="url(#tdb-pearl)"/>
     ${lines(110, `stroke="${col.sh}" opacity="0.4" transform="translate(6 14)"`)}${lines(104, `stroke="${col.neu}" opacity="0.75"`)}${lines(90, `stroke="${col.edge}"`)}${lines(80, `stroke="${col.mid}"`)}${lines(42, `stroke="${col.snow}" stroke-dasharray="70 26 34 18" opacity="0.8"`)}
     ${dunes}${pics}${grans}${vent}<rect x="-3000" y="-1800" width="7600" height="4800" fill="url(#tdb-vig)" pointer-events="none"/>`;
+}
+
+// ---- món 2, el Torb: cada 18 s una ràfega escombra el mapa i congela 3 criatures a l'atzar durant 4 s. Les de foc, mai. Tot passiu.
+// warn: quant abans s'enfosquix el cel · blow: el que dura el vent. El rellotge només corre amb distraccions al mapa
+const TD_TORB = { every: 18, warn: 3, dur: 4, n: 3, blow: 4 };
+const tdbTorbHas = k => Object.values(tdb.towers).map(t => TD_DEFENDERS[t.id].torb?.[k]).find(Boolean);
+function tdbTorbLayer(cls) { // la neu que passa: una capa damunt del mapa, que només es mou amb transform (18-glacera.css)
+  const map = $("tdb-map"); if (!map || !tdbSeen()) return; let L = $("tdb-torb");
+  if (!L) { if (!cls) return; L = document.createElement("div"); L.id = "tdb-torb"; L.innerHTML = '<i class="cel"></i><i class="neu a"></i><i class="neu b"></i><b></b>'; $("tdb-svg").after(L); void L.offsetWidth; }
+  if (L.dataset.k !== cls) { L.dataset.k = cls; L.className = cls; L.querySelector("b").textContent = cls === "ve" ? "🌨️ Ve el torb…" : cls === "bufa" ? "❄️ El torb!" : ""; if (!cls) setTimeout(() => { if (!L.dataset.k) L.remove(); }, 900); }
+}
+function tdbTorbTick(dt) {
+  for (const t of Object.values(tdb.towers)) if (t.torbat && (!(t.sleepT > 0) || !t.el?.isConnected)) tdbTorbThaw(t);
+  if (tdb.torbOn > tdb.time) { tdbTorbLayer("bufa"); return; }
+  if (!tdb.enemies.length && !tdb.spawnQueue.length) { tdbTorbLayer(""); return; }
+  tdb.torbT = (tdb.torbT || 0) + dt;
+  const left = TD_TORB.every - tdb.torbT; tdbTorbLayer(left <= (tdbTorbHas("warn") || TD_TORB.warn) ? "ve" : "");
+  if (left > 0) return;
+  tdb.torbT = 0; tdb.torbOn = tdb.time + TD_TORB.blow; tdbTorbLayer("bufa");
+  const T = Object.values(tdb.towers), W = T.filter(t => TD_DEFENDERS[t.id].torb?.warm).map(t => [tdb.world.slots[t.slot], TD_DEFENDERS[t.id].torb.warm]);
+  const L = T.filter(t => { const [x, y] = tdb.world.slots[t.slot]; return tdbFree(t) && !tdbHasEl(t.id, "foc") && !W.some(([[a, b], r]) => Math.hypot(a - x, b - y) <= r); });
+  const k = 1 - Math.min(0.8, tdArtBonus("desglac"));
+  for (let n = TD_TORB.n - (tdbTorbHas("less") || 0); n > 0 && L.length; n--) { const t = L.splice(Math.floor(Math.random() * L.length), 1)[0]; tdbTorbFreeze(t, TD_TORB.dur * k * (TD_DEFENDERS[t.id].torb?.thaw || 1)); }
+  for (const e of tdb.enemies) if (e.hp > 0) { if (e.def.muralla) tdbMurall(e, true); if (e.def.bufa) { e.stunT = Math.max(e.stunT, TD_TORB.blow); tdbTellE(e, "brrr…", "#a8ecff"); } }
+}
+function tdbTorbFreeze(t, dur) {
+  t.sleepT = Math.max(t.sleepT, dur); t.torbat = true; t.el?.classList.add("torbat"); t.el?.querySelector(".tdb-torbg")?.remove();
+  t.el?.insertAdjacentHTML("beforeend", `<g class="tdb-torbg"><g transform="translate(0 40)">${tdbIceShell(112).replace("tdb-shieldb ice", "gel")}<path d="M-54 6 Q-30 -12 0 -4 Q32 -14 54 6 Q0 18 -54 6 Z" fill="#f2fbff" stroke="#a8d8ee" stroke-width="2"/></g></g>`);
+}
+function tdbTorbThaw(t) {
+  t.torbat = false; t.el?.classList.remove("torbat"); const g = t.el?.querySelector(".tdb-torbg"); if (!g) return; g.remove();
+  const [x, y] = tdbS(...tdbTPos(t)); tdbBurst("gelcrac", x, y - 14, 54, "#a8ecff");
+}
+// la neu bruta que deixa el Sutge: un tros de camí on les altres van més de pressa
+function tdbBruta(P, d, B) {
+  const a = Math.max(0, d - B.len / 2), b = Math.min(P.total, d + B.len / 2), pts = []; for (let s = a; s <= b; s += 10) pts.push(tdbS(...P.at(s)).map(v => v.toFixed(0)).join(","));
+  const g = el("g", { class: "tdb-icetmp" }, $("tdb-lines")), L = (w, at) => `<polyline points="${pts.join(" ")}" fill="none" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${at}/>`;
+  g.innerHTML = L(64, 'stroke="#5a6068" opacity="0.55"') + L(44, 'stroke="#3a3c44" opacity="0.6"') + L(26, 'stroke="#1e1c20" stroke-dasharray="3 27" opacity="0.8"') + L(8, 'stroke="#ff9a5a" stroke-dasharray="1 46" opacity="0.8"');
+  (tdb.bruts ||= []).push({ P, a, b, k: B.mult, until: tdb.time + B.dur, el: g }); if (tdb.bruts.length > 8) tdb.bruts[0].until = 0;
+}
+const tdbBrutK = e => { const P = tdbP(e); let k = 1; for (const T of tdb.bruts) if (T.P === P && e.dist >= T.a && e.dist <= T.b) k = Math.max(k, T.k); return k; };
+function tdbBrutsTick() { for (const T of [...tdb.bruts]) if (tdb.time > T.until || !T.el.isConnected) { T.el.classList.add("gone"); setTimeout(() => T.el.remove(), 400); tdb.bruts = tdb.bruts.filter(o => o !== T); } }
+// la muralla del Mur de gel: es trenca en tres passos; el torb la torna a alçar
+function tdbMurall(e, again = false) {
+  e.murHp = e.murMax = e.maxHp * e.def.muralla.hp; e.el?.querySelector(".tdb-muralla")?.remove(); const s = e.size, w = s * 0.62;
+  e.el?.insertAdjacentHTML("beforeend", `<g class="tdb-muralla${again ? " alca" : ""}"><g class="mm">${[0, 1, 2].map(r => [0, 1, 2].map(c => { const bw = w * 2 / 3, x = -w + c * bw + (r % 2 ? bw * 0.22 : -bw * 0.1), y = -s * 0.115 * (r + 1) + s * 0.02; return `<rect class="p${(r * 2 + c) % 3}" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${(bw * 0.95).toFixed(1)}" height="${(s * 0.105).toFixed(1)}" rx="4" fill="${["#5fb0d4", "#8fd4ee", "#3f8cb4"][(r + c) % 3]}" stroke="#e8fbff" stroke-width="2.4"/>`; }).join("")).join("")}</g></g>`);
+  if (again) tdbTellE(e, "s'alça!", "#a8ecff");
+}
+function tdbMurHit(e, n, tick) {
+  e.murHp -= n; const [x, y] = tdbS(...tdbPos(e)), g = e.el?.querySelector(".tdb-muralla"), k = Math.max(0, e.murHp) / e.murMax;
+  g?.classList.toggle("c1", k < 0.67); g?.classList.toggle("c2", k < 0.34); if (!tick) tdbNumber(x, y - e.size, Math.round(n), "#a8ecff");
+  if (e.murHp > 0) return; e.murHp = 0; g?.remove(); tdbNumber(x, y - e.size - 20, "crac!", "#dff8ff", true); tdbBurst("gelcrac", x, y - e.size * 0.4, 80, "#a8ecff");
+}
+function tdbTorbEnemy(e, d, dt) {
+  if (d.muralla && e.murMax === undefined) tdbMurall(e);
+  if (e.goneT > 0 && (e.goneT -= dt) <= 0) { e.goneT = 0; e.dist = Math.min(tdbP(e).total - 60, e.dist + d.perdut.jump); e.el?.classList.remove("gone404"); tdbRestart(e.el, "torna404"); }
+  else if (d.perdut && !(e.goneT > 0) && !(e.stunT > 0) && (e.goT = (e.goT ?? Math.random() * 3) + dt) >= d.perdut.every) { e.goT = 0; e.goneT = d.perdut.dur; e.el?.classList.add("gone404"); tdbTellE(e, "404", "#8fb8ff"); }
+  if (d.captcha && (e.capT = (e.capT || 0) + dt) >= d.captcha.every) {
+    const t = tdbNearT(e, d.captcha.radius)[0]; if (t) { e.capT = 0; t.sleepT = Math.max(t.sleepT, d.captcha.dur); tdbTellE(e, "ets un robot?", "#9ac4ff");
+      t.el?.querySelector(".tdb-captcha")?.remove(); t.el?.classList.add("encaptcha");
+      t.el?.insertAdjacentHTML("beforeend", `<g class="tdb-captcha"><rect x="-46" y="-78" width="92" height="66" rx="6" fill="#f2f6fc" stroke="#2f6fe0" stroke-width="3"/><path d="M-46 -72 q0 -6 6 -6 h80 q6 0 6 6 v10 h-92 Z" fill="#2f6fe0"/>${[0, 1, 2, 3].map(i => `<g transform="translate(${-39 + i * 20} -56)"><rect width="18" height="22" rx="2" fill="${i % 2 ? "#a8c0d8" : "#8fb0a8"}"/><rect x="6" y="3" width="6" height="16" rx="2" fill="#1c2430"/><circle cx="9" cy="7" r="1.8" fill="#ff4a4a"/><circle cx="9" cy="15" r="1.8" fill="#3fdc6a"/><path class="tic t${i}" d="M3 11 l5 5 l9 -11" stroke="#2f6fe0" stroke-width="4" fill="none" stroke-linecap="round"/></g>`).join("")}<path d="M-38 -23 H20" stroke="#9aa8bc" stroke-width="5" stroke-linecap="round"/></g>`);
+      const g = t.el?.querySelector(".tdb-captcha"); tdbLater(d.captcha.dur, () => { g?.remove(); if (t.el && !t.el.querySelector(".tdb-captcha")) t.el.classList.remove("encaptcha"); }); } }
+  if (d.mira && (e.miT = (e.miT || 0) - dt) <= 0) { e.miT = 0.15; const P = tdbP(e), a = tdbS(...P.at(e.dist))[0], b = tdbS(...P.at(e.dist + 8))[0]; if (Math.abs(a - b) > 3 && e.miR !== b > a) { e.miR = b > a; e.el?.classList.toggle("adreta", e.miR); } }
+  if (d.recta) { const P = tdbP(e), [x, y] = P.at(e.dist), [a, b] = P.at(Math.min(P.total, e.dist + 6)), dir = Math.abs(a - x) > Math.abs(b - y) ? (a > x ? 0 : 2) : b > y ? 1 : 3;
+    if (dir !== e.recDir) { if (e.recDir != null) { tdbTellE(e, "nyiiic", "#ffd23f"); tdbRestart(e.el, "frena"); } e.recDir = dir; e.recD = e.dist; } e.rectaK = Math.min(d.recta.max, d.recta.min + Math.max(0, e.dist - e.recD) * d.recta.per); }
+  if (d.bufa && !(e.stunT > 0) && (e.buT = (e.buT || 0) + dt) >= d.bufa.every) {
+    const [x, y] = tdbPos(e), L = tdb.enemies.filter(o => o !== e && o.hp > 0 && !(o.stunT > 0) && tdbDistTo(o, x, y) <= d.bufa.radius); if (L.length) { e.buT = 0; tdbRestart(e.el, "bufant"); const [sx, sy] = tdbS(x, y);
+      tdbGz("buf", sx, sy - e.size * 0.4, [0, 1, 2].map(i => `<circle class="bu" r="${60 + i * 70}" fill="none" stroke="${["#ffe0b8", "#ffb06a", "#ff8a4a"][i]}" stroke-width="${9 - i * 2}" stroke-dasharray="46 30" style="animation-delay:${i * 0.09}s"/>`).join(""), 800);
+      for (const o of L) { o.dist = Math.min(tdbP(o).total - 60, o.dist + d.bufa.push * (o.def.boss || o.def.giant ? 0.3 : 1)); tdbRestart(o.el, "warped"); } } }
 }

@@ -329,6 +329,8 @@ function tdbSpeedMult(e) {
   if (cur && d.currentRush) k *= d.currentRush; // el Vòrtex de dades: a les corrents, encara més
   if (e.oilT > 0) k *= tdEnemy("tacaoli").oil.mult;
   if (e.boostT > 0) k *= tdEnemy("bombona").blast.mult; // l'esclat de la Bombona
+  if (tdb.bruts?.length) k *= tdbBrutK(e); // la neu bruta del Sutge
+  if (d.recta) k *= e.rectaK || 1; // la Moto de neu, a les rectes
   if (e.gripUntil > tdb.time) k *= e.gripSlow; // la pinça del ROV
   if (d.darkRush && e.dark) k *= d.darkRush; // el Senyal fantasma, a les fosques
   if (e.hideT > 0) k *= d.hermit.slow; // el Cranc ermità, dins de la closca

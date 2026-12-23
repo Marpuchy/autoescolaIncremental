@@ -161,7 +161,7 @@ const tdbPos = e => {
   const h = e.hooked, k = 1 - Math.max(0, h.left) / h.total, q = k * k * (3 - 2 * k); // suau al principi i al final
   return [h.from[0] + (h.to[0] - h.from[0]) * q, h.from[1] + (h.to[1] - h.from[1]) * q];
 };
-const tdbSeeable = e => !(e.def.stealth && e.dist < e.def.stealth * tdbP(e).total && !(e.revealT > 0)) && !e.convertT && e.hp > 0; // l'escaneig del dron les fa visibles
+const tdbSeeable = e => !(e.def.stealth && e.dist < e.def.stealth * tdbP(e).total && !(e.revealT > 0)) && !e.convertT && !(e.goneT > 0) && e.hp > 0; // l'escaneig del dron les fa visibles
 const tdbVisible = e => !e.dark && !e.shadow && tdbSeeable(e); // (shadow: el Lladre de coure, a l'apagada de la Metròpoli) // (a l'Abisme, les que són a fosques tampoc: tdbDarkUpdate)
 
 // src: la criatura que pega (o directament l'element). L'element decidix el multiplicador (feble ×2, forta ×0,3) i
@@ -180,6 +180,7 @@ function tdbDamage(e, amount, src = null, big = false, tick = 0) { // tick: sego
   if (e.hp <= 0) return;
   // (08/12) a fosques no se les pot apuntar (tdbTargets/tdbCanHit), però el mal de zona, el que roda o travessa i el continu
   // sí que els arriba (abans no: tornava ací si l'arma no veia a fosques)
+  if (e.goneT > 0) return; // (l'Error 404, mentre no hi és)
   if (e.hideT > 0) { if (!tick && Math.random() < 0.3) { const [hx, hy] = tdbS(...tdbPos(e)); tdbNumber(hx, hy - e.size - 10, "🐚", "#cfe4ff"); } return; } // (el Cranc ermità, dins de la closca: no rep mal)
   if (e.def.flicker && !tick) { // la Interferència: després d'un colp, mig segon que no se li pot pegar (parpelleja)
     if (e.flickT > 0) return;
@@ -220,6 +221,7 @@ function tdbDamage(e, amount, src = null, big = false, tick = 0) { // tick: sego
   if (src && typeof src === "object" && !tick && TD_DEFENDERS[src.id]) for (const b of Object.values(tdb.towers)) if (TD_DEFENDERS[b.id].bigdata) tdbData(b);
   if (src && typeof src === "object" && TD_DEFENDERS[src.id]) (tdb.dmg ||= {})[src.realId || src.id] = (tdb.dmg[src.realId || src.id] || 0) + Math.max(0, Math.min(amount, e.hp)); // per a l'estadística (el que de veritat lleva)
   if (src && typeof src === "object" && src.slot != null) src.dealt = (src.dealt || 0) + Math.max(0, Math.min(amount, e.hp)); // (per criatura: el Bessó digital clona la que més en fa)
+  if (e.murHp > 0 && amount > 0) { tdbMurHit(e, amount, tick); return; } // (la muralla del Mur de gel)
   if (e.def.stuck && tdbStuck(e, amount)) return; // (la Barra al 99 %)
   if (tdb.testiOn && !tick && src && typeof src === "object") tdbTestiNote(src, Math.min(amount, e.hp)); // (el Testimoni de gel apunta els millors colps)
   e.hp -= amount;
