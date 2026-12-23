@@ -3,6 +3,7 @@ function tdbBackground(world) { return tdbBackgroundOf(world); }
 function tdbBackgroundOf(world) {
   if (typeof (world.base || world).xmasMap === "string") return tdbReisBackground(world); // els dos nivells dels Reis (nadal-reis.js)
   if ((world.base || world).xmasMap) return tdbXmasBackground(world); // esdeveniment de Nadal (nadal-mon.js)
+  if ((world.base || world).glac) return tdbGlacBackground(world); // acte 2: la Glacera (17-glacera.js)
   if ((world.base || world).metro) return (tdBase(world.mode) === "forestal" ? tdbScrapParkBackground(world) : tdbNeonCityBackground(world)) + tdbBeltsArt(world); // acte 2: la Metròpoli
   if ((world.base || world).abyss) return (tdBase(world.mode) === "forestal" ? tdbReefBackground(world) : tdbCableBackground(world)) + tdbCurrentsArt(world); // acte 2: l'Abisme
   if (tdBase(world.mode) === "forestal") return tdbForestBackground(world);

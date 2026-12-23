@@ -6,7 +6,7 @@ Detalle del juego de estudio en `docs/estudi.md`, del acto 2 en `docs/acte2.md` 
 
 
 ## Planeta 4, la Glacera (23/12)
-Pla aprovat i estat a `docs/pendent-glacera.md`. Part 1 feta (planeta, vestíbul i sales, només en proves). Següent: el món 1 i les huit primeres criatures. Norma de Marc: res actiu en els mons (ni tocar ni prémer).
+Pla aprovat i estat a `docs/pendent-glacera.md`. Parts 1 i 2 fetes (planeta, sales, món 1 i huit criatures; només en proves). Següent: la resta de criatures, per camps. Normes de Marc: res actiu en els mons (ni tocar ni prémer); mapes grans, amb molts buits i sempre dues entrades.
 
 ## Qué es
 - Web estática (HTML + CSS + JS sin dependencias, scripts clásicos en orden, `main.js` el último). Publicada desde

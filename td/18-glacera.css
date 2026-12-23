@@ -9,3 +9,66 @@
 .gl-flake { animation: gl-flake 14s linear infinite; }
 @keyframes gl-flake { to { transform: translate(-90px, 1000px); } }
 @media (prefers-reduced-motion: reduce) { .gl-aur, .gl-drip, .gl-smoke circle, .gl-flake { animation: none; } }
+
+/* ---- en combat: el gel, els enemics i les criatures (js/td/battle/17-glacera.js, js/td/art/18-glacera.js) */
+.tdb-enemy.skate > svg:first-child { transform-box: fill-box; transform-origin: 50% 100%; animation: gz-skate 0.7s ease-in-out infinite; }
+@keyframes gz-skate { 0%, 100% { transform: rotate(-9deg); } 50% { transform: rotate(9deg); } }
+.tdb-icetmp { animation: gz-in 0.35s ease-out; transition: opacity 0.4s; }
+.tdb-icetmp.gone { opacity: 0; }
+@keyframes gz-in { from { opacity: 0; } }
+.tdb-shieldb.ice.crac .cr { opacity: 1; }
+.gz-shard { transform-box: fill-box; transform-origin: center; animation: gz-shard 0.55s ease-out forwards; }
+@keyframes gz-shard { to { transform: translate(var(--dx), var(--dy)) rotate(var(--ro)) scale(0.5); opacity: 0; } }
+.gz-puff { transform-box: fill-box; transform-origin: center; animation: gz-puff 0.4s ease-out forwards; }
+@keyframes gz-puff { from { transform: scale(0.3); opacity: 0.9; } to { transform: scale(1.2); opacity: 0; } }
+.tdb-bore { animation: gz-in 0.2s ease-out; }
+.bo-d { animation: gz-dust 0.8s linear infinite; }
+@keyframes gz-dust { from { transform: translateY(0); opacity: 1; } to { transform: translateY(26px); opacity: 0; } }
+.rebooting > svg { filter: hue-rotate(60deg) saturate(0.4) brightness(0.8); animation: gz-reboot 0.36s steps(2) infinite; }
+@keyframes gz-reboot { 50% { opacity: 0.35; } }
+.tde-barra99 .bshine { animation: gz-load 1.4s linear infinite; }
+@keyframes gz-load { from { transform: translateX(0); } to { transform: translateX(55px); } }
+.stuck99 .tde-barra99 .bshine { animation: none; }
+.stuck99 .tde-barra99 .bfill { fill: #ffd23f; }
+.tde-pantallablava .bshine { animation: gz-reboot 1s steps(2) infinite; }
+.tdb-cool { animation: gz-cool 2s ease-in-out infinite; }
+@keyframes gz-cool { 50% { opacity: 0.45; } }
+
+.tdc-flockoch .kl { opacity: 0; transform-box: view-box; transform-origin: 60px 52px; }
+.tdc-flockoch.kc0 .l0, .tdc-flockoch.kc1 .l1, .tdc-flockoch.kc2 .l2, .tdc-flockoch.kc3 .l3, .tdc-flockoch:not(.kc0):not(.kc1):not(.kc2):not(.kc3) .l3 { opacity: 1; }
+.tdc-flockoch .sura { transform-box: view-box; transform-origin: 60px 52px; animation: gz-sura 9s linear infinite; }
+@keyframes gz-sura { to { transform: rotate(60deg); } }
+.tdc-flockoch.neix .kl { animation: gz-neix 0.45s cubic-bezier(0.2, 1.5, 0.4, 1); }
+@keyframes gz-neix { from { transform: scale(0.72); } }
+.tdc-flockoch.desfa .l3 { animation: gz-desfa 0.5s ease-in; }
+@keyframes gz-desfa { from { opacity: 1; transform: scale(1); } to { opacity: 0; transform: scale(1.5); } }
+.tdc-pingui .wad { transform-box: view-box; transform-origin: 60px 104px; animation: gz-wad 2.2s ease-in-out infinite; }
+@keyframes gz-wad { 0%, 100% { transform: rotate(-2.4deg); } 50% { transform: rotate(2.4deg); } }
+.tdc-pingui.fire .wad { animation: gz-tret 0.35s ease-out; }
+@keyframes gz-tret { 35% { transform: translateY(-5px) scale(1.03, 0.98); } }
+.tdc-pingui .cur { animation: gz-reboot 1s steps(2) infinite; }
+.tdc-pingui .ulls, .tdc-llebreartica .ulls { transform-box: fill-box; transform-origin: center; animation: gz-ulls 4.2s linear infinite; }
+@keyframes gz-ulls { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(0.08); } }
+.tdc-dissipador .fan { transform-box: view-box; transform-origin: 60px 50px; animation: gz-fan 1.1s linear infinite; }
+@keyframes gz-fan { to { transform: rotate(360deg); } }
+.tdc-termometre .merc { transform-box: fill-box; transform-origin: 50% 100%; animation: gz-merc 3s ease-in-out infinite; }
+@keyframes gz-merc { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(0.88); } }
+.tdc-termometre.fire .merc { animation: gz-merc2 0.7s ease-out; }
+@keyframes gz-merc2 { 0% { transform: scaleY(1); } 20% { transform: scaleY(0.25); } 100% { transform: scaleY(1); } }
+.tdc-avetnevat .copa { transform-box: view-box; transform-origin: 60px 100px; animation: gz-wad 3.6s ease-in-out infinite; }
+.tdc-avetnevat.fire .copa { animation: gz-shake 0.4s ease-out; }
+@keyframes gz-shake { 20% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } 75% { transform: rotate(-2deg); } }
+.tdc-raquetes .petja { opacity: 0; }
+.tdc-raquetes.rastre .petja { animation: gz-desfa 0.9s ease-out; }
+.tdc-llebreartica .llebre { transform-box: view-box; transform-origin: 66px 96px; animation: gz-resp 1.8s ease-in-out infinite; }
+@keyframes gz-resp { 50% { transform: scale(1.012, 0.985); } }
+.tdc-liquen .mates { transform-box: view-box; transform-origin: 60px 84px; animation: gz-wad 4.4s ease-in-out infinite; }
+.tdc-liquen .lq { transform-box: fill-box; transform-origin: 50% 100%; transition: transform 0.9s ease-out, opacity 0.6s; }
+.tdc-liquen.lq0 .m0, .tdc-liquen.lq1 .m1, .tdc-liquen.lq1 .m2, .tdc-liquen.lq2 .m3 { transform: scale(0.7); }
+.tdc-liquen.lq0 .m1, .tdc-liquen.lq0 .m2, .tdc-liquen.lq0 .m3, .tdc-liquen.lq1 .m3 { transform: scale(0.2); opacity: 0; }
+.tdc-liquen .pot { transition: transform 0.9s ease-out; }
+.tdc-liquen.lq0 .pot { transform: translateY(24px); } .tdc-liquen.lq1 .pot { transform: translateY(9px); } .tdc-liquen.lq2 .pot { transform: translateY(3px); }
+.tdc-liquen.creix .mates { animation: gz-neix 0.8s ease-out; }
+@media (prefers-reduced-motion: reduce) { .tdb-enemy.skate > svg:first-child, .tdb-icetmp, .bo-d, .rebooting > svg, .tde-barra99 .bshine, .tde-pantallablava .bshine, .tdb-cool, .tdc-flockoch *, .tdc-pingui *, .tdc-dissipador .fan, .tdc-termometre .merc, .tdc-avetnevat .copa, .tdc-llebreartica *, .tdc-liquen .mates { animation: none !important; } }
+.tdb-slot.gl:not(.picking) .tdb-slot-ring { stroke: #8fc8e4; fill: rgba(168, 236, 255, 0.1); }
+.tdb-slot.gl .tdb-slot-ring2 { stroke: #5a94b8; }

@@ -830,7 +830,7 @@ function tdBeastIndexPages(list, planet = "terra") {
   const row = (id, i) => {
     const e = tdEnemy(id), o = td.seen.includes(id);
     return `<li><button class="tdbook-idx${o ? "" : " unknown"}" data-goto="${i + 1}" style="--rc:${e.boss ? "#ff5a4a" : "#aab3c0"}">
-      <span class="tdbook-idx-name">${o ? e.name : "???"}</span>${e.boss ? `<span class="tdbook-idx-rar t-${d.rar}">Cap</span>` : ""}
+      <span class="tdbook-idx-name">${o ? e.name : "???"}</span>${e.boss ? `<span class="tdbook-idx-rar">Cap</span>` : ""}
       <span class="tdbook-idx-dots"></span><span class="tdbook-idx-pg">${i + 2}</span></button></li>`;
   };
   if (planet === "nadal") return [`<div class="tdbook-intro"><div class="tdbook-intro-icon">🎄</div><h3 class="tdbook-name">Bestiari · Nadal</h3>

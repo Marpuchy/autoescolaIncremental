@@ -97,6 +97,7 @@ function tdbUpdate(dt) {
   if (tdb.waves?.length) tdbWaves(dt);
   if (tdb.zones?.length) tdbZones(dt);
   if (tdb.escales?.length) for (const E of [...tdb.escales]) if (tdb.time > E.until || !tdb.towers[E.t.slot]) tdbEscalaOff(E); // (els trams de l'Escala mecànica s'acaben)
+  if (tdbGlacOn()) tdbGlacTick(dt); // (les mecàniques dels mons de la Glacera i les seues criatures: 17-glacera.js)
   if ((tdb.world.base || tdb.world).metro) tdbMetroTick(dt); // (les mecàniques dels mons de la Metròpoli)
   tdbUqTick(dt); // (22/12) el que llancen les Úniques, i les coronetes del decret
   if (tdb.later?.length) tdbLaterTick(); // (14/12) el que ha de passar d'ací a uns segons de joc (el robatori del Mapatxe, les bales de ferralla)
@@ -139,9 +140,9 @@ function tdbUpdate(dt) {
       if ((e.hooked.left -= dt) <= 0) tdbCatch(e);
       continue;
     }
-    if (e.stunT > 0) continue;
+    if (e.stunT > 0 && !e.onIce) continue; // (damunt del gel, ni parades: patinen)
     if (e.revT > 0) e.revT -= dt; // A⁻¹: camina cap enrere
-    e.dist += (e.revT > 0 ? -0.8 : 1) * e.def.speed * tdbSpeedMult(e) * e.slowMult * (e.skyT > 0 ? 1 - e.skySlow : 1) * (tdb.rushT > 0 ? 1.35 : 1) * (1 - tdArtBonus("slowAll")) * dt;
+    e.dist += (e.revT > 0 ? -0.8 : 1) * e.def.speed * tdbSpeedMult(e) * (e.onIce ? TD_ICE.fast : e.slowMult * (e.skyT > 0 ? 1 - e.skySlow : 1)) * (tdb.rushT > 0 ? 1.35 : 1) * (1 - tdArtBonus("slowAll")) * dt;
     if (e.fineT > 0) e.fineT -= dt; // (la multa del Radar s'acaba)
     { const c = Math.floor(e.dist / 40); if (c !== e.heatC) { e.heatC = c; const k = `${tdb.paths.indexOf(tdbP(e))}:${c}`; (tdb.heat ||= new Map()).set(k, (tdb.heat.get(k) || 0) + 1); } } // (el Mapa de calor: el trànsit de cada tros)
     if (tdb.rewind && tdb.time - (e.histT ?? -9) >= 0.5) { e.histT = tdb.time; (e.hist ||= []).push([tdb.time, e.dist]); if (e.hist.length > 30) e.hist.shift(); } // (el Rellotge de la torre: on era cada mig segon)
@@ -218,7 +219,7 @@ function tdbUpdate(dt) {
     if (TD_DEFENDERS[t.id].role === "observatory") tdbObserve(t);
     if (TD_DEFENDERS[t.id].role === "crowd") t.svg?.style.setProperty("--crowd", Math.min(1, tdb.enemies.length / 25).toFixed(2));
     if (TD_DEFENDERS[t.id].parcT) tdbParcTower(t, dt); // (les del parc: el cérvol nerviós, l'índex de l'aire, l'horta…)
-    t.cd -= dt * tdbTideMult(t) * (t.lagT > 0 ? t.lagMult : 1) * (1 + tdbCleanBonus(t, "rate")); if (t.lagT > 0) t.lagT -= dt; // (el «lag» del Router caigut; la neteja, més de pressa)
+    t.cd -= dt * tdbTideMult(t) * (t.lagT > 0 ? t.lagMult : 1) * (1 + tdbCleanBonus(t, "rate")) * (1 + (t.coolK || 0)); if (t.lagT > 0) t.lagT -= dt; // (el «lag» del Router caigut; la neteja, més de pressa)
     if (t.cd <= 0 && tdbFire(t)) t.cd = 1 / t.stats.rate;
     else if (t.cd < 0) t.cd = 0;
   }
@@ -365,6 +366,7 @@ function tdbEnemyAbility(e, dt) {
     if (e.sparkT >= d.spark.every) { e.sparkT = 0; const [sx, sy] = tdbS(...tdbPos(e)); tdbFx("ring", sx, sy - e.size * 0.3, "#ffe27a", d.spark.radius);
       for (const [t] of near(d.spark.radius)) { t.sleepT = Math.max(t.sleepT, d.spark.dur); tdbFx("pop", ...tdbS(...tdb.world.slots[t.slot]), "#ffe27a"); } }
   }
+  tdbGlacEnemy(e, d, dt); // (17-glacera.js)
   tdbMetroEnemy(e, d, dt); // (els enemics i caps dels mons 2-6 de la Metròpoli, 11-metro-mons.js)
   if (d.static) { // el Televisor de tub: fa neu i les criatures de prop es queden enceguides (no disparen)
     e.staticT = (e.staticT || 0) + dt;
@@ -524,7 +526,7 @@ function tdbTrioTag(e) {
 // Tria una debilitat i una fortalesa noves (diferents de les d'ara) entre els elements de les criatures; la icona de
 // damunt del cap mostra la debilitat, i el cos agafa el seu color
 function tdbShift(e) {
-  const els = Object.keys(TD_ELEMENTS).filter(k => !TD_ELEMENTS[k].always);
+  const els = Object.keys(TD_ELEMENTS).filter(k => !TD_ELEMENTS[k].always && !TD_ELEMENTS[k].later);
   const pick = not => { const o = els.filter(k => !not.includes(k)); return o[Math.floor(Math.random() * o.length)]; };
   const weak = pick([e.def.weak]), strong = pick([weak, e.def.strong]);
   e.def = { ...e.def, weak, strong };

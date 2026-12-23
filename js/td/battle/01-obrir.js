@@ -186,6 +186,7 @@ function tdbRestore(snap) {
   // (16/12) l'heura i les arrels creixen una vegada per onada: en tornar (F5, onada perduda), la mida que tocaria per
   // les onades ja fetes, no la del principi (la Selva urbana, l'Heura i l'Arrel trencaasfalt)
   for (const t of Object.values(tdb.towers)) { const D = TD_DEFENDERS[t.id]; if (D.roots || D.ivy) t.grow = Math.min(D.roots ? D.roots.max : Math.ceil((D.ivy.max - D.ivy.len) / D.ivy.step), Math.max(0, tdb.wave)); }
+  for (const t of Object.values(tdb.towers)) if (TD_DEFENDERS[t.id].liquen) tdbLiquen(t, Math.max(0, tdb.wave)); // (el Líquen dels rens, igual)
   tdbPruneTeam();
   tdb.started = true;
   tdb.pause = 3;
@@ -335,7 +336,7 @@ function tdbBuildView() {
   const slots = el("g", { id: "tdb-slots" }, play);
   tdb.world.slots.forEach(([x, y], i) => {
     const [sx, sy] = tdbS(x, y);
-    const g = el("g", { class: "tdb-slot", "data-slot": i, transform: `translate(${sx} ${sy})` }, slots);
+    const g = el("g", { class: (tdb.world.base || tdb.world).glac ? "tdb-slot gl" : "tdb-slot", "data-slot": i, transform: `translate(${sx} ${sy})` }, slots);
     g.innerHTML = `<ellipse rx="62" ry="22" cy="34" class="tdb-slot-ring"/><ellipse rx="44" ry="15" cy="34" class="tdb-slot-ring2"/>
       <circle r="70" fill="transparent" class="tdb-slot-hit"/>`;
   });

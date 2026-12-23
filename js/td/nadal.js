@@ -142,7 +142,7 @@ let tdXmasSel = [], tdXmasWorld = null, tdXmasWorldsOpen = false;
 // el desplegable dels mons: propi (el del navegador ix blanc), agrupat per planeta i sala
 function tdXmasWorldHtml(worlds) {
   const w0 = worlds.find(w => w.id === tdXmasWorld), G = {}; for (const w of worlds) (G[w.mode] ||= []).push(w);
-  const sala = m => tdPlanetOf(m) === "terra" ? TD_ROOMS_NAME[m] : { abi: "L'Estació", abf: "La Cúpula", mti: "El gratacel", mtf: "El parc" }[m];
+  const sala = m => tdPlanetOf(m) === "terra" ? TD_ROOMS_NAME[m] : { abi: "L'Estació", abf: "La Cúpula", mti: "El gratacel", mtf: "El parc", gli: "L'arxiu", glf: "La taigà" }[m];
   return `<div class="xm-world${tdXmasWorldsOpen ? " open" : ""}"><button class="secondary xm-world-btn" data-xmas="worlds" aria-expanded="${tdXmasWorldsOpen}" aria-controls="xm-world-list"><span class="muted">On jugues</span><strong>${w0 ? `${tdPlanetIcon(tdPlanetOfWorld(w0.id))} ${w0.name}` : "Tria un món"}</strong><i aria-hidden="true">▾</i></button>
     ${tdXmasWorldsOpen ? `<div class="xm-world-list" id="xm-world-list">${Object.entries(G).map(([m, L]) => `<h4>${tdPlanetIcon(tdPlanetOf(m))} ${tdPlanetName(tdPlanetOf(m))} · ${sala(m)}</h4><div>${L.map((w, i) => `<button class="${w.id === tdXmasWorld ? "on" : ""}" data-xmas-w="${w.id}" aria-pressed="${w.id === tdXmasWorld}"><em>${w.id % 100}</em>${w.name}</button>`).join("")}</div>`).join("")}</div>` : ""}</div>`;
 }

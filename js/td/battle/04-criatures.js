@@ -133,7 +133,7 @@ function tdbSpawn(type, dist = 0, small = false, P = null, kind = "") {
   e.el.innerHTML = tdEnemySvg(def.art || type).replace("<svg ", `<svg x="${-s / 2}" y="${-s * 0.96}" width="${s}" height="${s}" `) +
     `<g class="tdb-hp" transform="translate(0 ${-s - 10})"><rect x="-26" y="-4" width="52" height="7" rx="3" fill="#000" opacity="0.6"/><rect class="tdb-hp-bar" x="-25" y="-3" width="50" height="5" rx="2.5" fill="#ff5a4a"/></g>`;
   e.hpBar = e.el.querySelector(".tdb-hp-bar");
-  if (e.shield) e.el.insertAdjacentHTML("beforeend", `<g class="tdb-shieldb"><ellipse cy="${(-s * 0.45).toFixed(1)}" rx="${(s * 0.56).toFixed(1)}" ry="${(s * 0.56).toFixed(1)}" fill="#ff5ab0" opacity="0.12" stroke="#ff9ad8" stroke-width="4" stroke-dasharray="10 6"/></g>`);
+  if (e.shield) e.el.insertAdjacentHTML("beforeend", def.iceShell ? tdbIceShell(s) : `<g class="tdb-shieldb"><ellipse cy="${(-s * 0.45).toFixed(1)}" rx="${(s * 0.56).toFixed(1)}" ry="${(s * 0.56).toFixed(1)}" fill="#ff5ab0" opacity="0.12" stroke="#ff9ad8" stroke-width="4" stroke-dasharray="10 6"/></g>`);
   tdb.enemies.push(e);
   { const [x, y] = tdbS(...tdbPos(e)); e.el.setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)})`); } // ja al seu lloc: si mor abans del primer fotograma, no apareix a la cantonada (0, 0)
   if (def.xmas) tdXmasFace(e, 1); // (els joguets de perfil, girats des del principi)
@@ -200,7 +200,8 @@ function tdbDamage(e, amount, src = null, big = false, tick = 0) { // tick: sego
   if (e.guarded) amount *= 1 - e.guarded; // (el Guàrdia de seguretat de la Torre protegix les del voltant)
   if (e.shield > 0 && !tick) { // l'escut dels Reels (la closca del cranc) para el colp; el dany continu el travessa
     const [x, y] = tdbS(...tdbPos(e));
-    if (--e.shield <= 0) { e.el?.querySelector(".tdb-shieldb")?.remove(); tdbNumber(x, y - e.size, "💔", "#ff9ad8", true); tdbFx("ring", x, y - e.size * 0.45, "#ff9ad8", 50); }
+    if (--e.shield <= 0) { e.el?.querySelector(".tdb-shieldb")?.remove(); if (e.def.iceShell) { tdbNumber(x, y - e.size, "crac!", "#dff8ff", true); tdbBurst("gelcrac", x, y - e.size * 0.45, 46, "#a8ecff"); } else { tdbNumber(x, y - e.size, "💔", "#ff9ad8", true); tdbFx("ring", x, y - e.size * 0.45, "#ff9ad8", 50); } }
+    else if (e.def.iceShell) { tdbNumber(x, y - e.size, "🧊", "#dff8ff"); e.el?.querySelector(".tdb-shieldb")?.classList.add("crac"); }
     else tdbNumber(x, y - e.size, "🛡", "#ff9ad8");
     return;
   }
@@ -219,7 +220,9 @@ function tdbDamage(e, amount, src = null, big = false, tick = 0) { // tick: sego
   if (src && typeof src === "object" && !tick && TD_DEFENDERS[src.id]) for (const b of Object.values(tdb.towers)) if (TD_DEFENDERS[b.id].bigdata) tdbData(b);
   if (src && typeof src === "object" && TD_DEFENDERS[src.id]) (tdb.dmg ||= {})[src.realId || src.id] = (tdb.dmg[src.realId || src.id] || 0) + Math.max(0, Math.min(amount, e.hp)); // per a l'estadística (el que de veritat lleva)
   if (src && typeof src === "object" && src.slot != null) src.dealt = (src.dealt || 0) + Math.max(0, Math.min(amount, e.hp)); // (per criatura: el Bessó digital clona la que més en fa)
+  if (e.def.stuck && tdbStuck(e, amount)) return; // (la Barra al 99 %)
   e.hp -= amount;
+  if (e.onIce && !tick && amount > 0 && e.hp > 0) tdbIcePush(e);
   if (!tick && amount > 0) tdbHitFlash(e);
   const [x, y] = tdbS(...tdbPos(e)), cls = k > 1 ? "weak" : k < 1 ? "strong" : "";
   if (tick) { // dany continu (verí, foc): el número es mostra junt cada mig segon, no a cada fotograma
@@ -354,6 +357,9 @@ function tdbBurst(kind, x, y, r, color, rot = 0) { if ($("tdb-fx").childElementC
   const n = (k, f) => Array.from({ length: k }, (_, i) => f(i, i / k * Math.PI * 2)).join("");
   g.style.setProperty("--r", r);
   g.innerHTML = {
+    // la Glacera: el bloc de gel que es trenca (trossos en punxa) i la bola de neu
+    gelcrac: () => n(8, (i, a) => `<path d="M0 -7 L5 4 L-5 5 Z" fill="${i % 2 ? "#dff8ff" : color}" class="gz-shard" style="--dx:${(Math.cos(a) * r).toFixed(0)}px;--dy:${(Math.sin(a) * r).toFixed(0)}px;--ro:${i * 70}deg"/>`),
+    neu: () => `<circle r="${(r * 0.7).toFixed(0)}" fill="#dff8ff" class="gz-puff"/>${n(7, (i, a) => `<circle r="${4 + i % 3}" fill="#fff" class="gz-shard" style="--dx:${(Math.cos(a) * r).toFixed(0)}px;--dy:${(Math.sin(a) * r * 0.7).toFixed(0)}px;--ro:0deg"/>`)}`,
     // el Processador abissal: remolí d'aigua fosca (espirals que giren cap a dins), venes de llum i un quadrat-qubit que s'enfonsa
     // la bioluminescència: un esclat de llum (estrela de raigs i un nucli blanc) damunt de cada distracció
     // l'Accelerador de partícules: la col·lisió, un flaix blanc, tres ones de xoc i raigs de partícules
@@ -557,6 +563,7 @@ function tdbKill(e, byTower) {
   if (e.def.blast && !(e.forgetT > 0)) { const B = e.def.blast, [x, y] = tdbPos(e), [sx, sy] = tdbS(x, y); tdbBurst("cavit", sx, sy - 40, B.radius * 0.6, "#ffe27a"); tdbNumber(sx, sy - 120, "💥", "#ffe27a", true);
     for (const o of tdb.enemies) if (o !== e && o.hp > 0 && tdbDistTo(o, x, y) <= B.radius) o.boostT = B.dur; }
   if (e.mark) tdbMarkJump(e);
+  tdbGlacKill(e); // (la bassa de la Gota de desgel, el Toll que creix)
   { const [kx, ky] = tdbS(...tdbPos(e)); tdb.lastKill = [kx, ky - e.size * 0.4]; } // (d'on ixirà el premi del món, 09-celebra.js)
   if (e.def.boss) tdbBossCelebrate(e, tdbBossDown(e.type)); // càmera lenta i, si és nova, la peça que dona
 }

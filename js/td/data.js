@@ -758,6 +758,23 @@ const TD_DEFENDERS = {
                  chain: { jumps: 5, falloff: 1.15, radius: 220 }, chainC: ["#3fe0d0", "#e8fffb", "#a8fff4"], sonic: true,
                  special: { every: 6, type: "ecoloc", vuln: 0.4, dur: 4, mult: 1.5 },
                  desc: "Un rat penat robot penjat cap per avall d'una biga del pont, amb dues orelles grans que són altaveus. Llança ones de so: l'eco rebota d'una distracció a la més pròxima fins a 5 vegades, i cada rebot fa un 15 % més de mal. Cada 6 tirs, ecolocalització: les del seu abast queden localitzades 4 s (reben un 40 % més de mal de tothom)." },
+  // ---- ACTE 2, la Glacera (l'arxiu polar, "gli", i la taigà, "glf"): el codi, a battle/17-glacera.js; els dibuixos, a art/18-glacera.js
+  flockoch:    { mode: "gli", subj: "alg", rar: "rar", name: "Floc de Koch", dmg: 14, rate: 1.4, range: 250, cost: 55, role: "koch", koch: { max: 3, k: 4 / 3 },
+                 desc: "Un floc de neu fet amb la corba de Koch. A cada tir li ixen costats nous i pega un terç més fort (com el seu perímetre: ×4/3). Després del quart, es desfà i torna a començar per un triangle." },
+  pingui:      { mode: "gli", subj: "prg", rar: "comu", name: "Pingüí del terminal", dmg: 14, rate: 1.4, range: 235, cost: 30, role: "terminal", term: { mult: 1.8 },
+                 desc: "Un pingüí amb un terminal a la panxa. Executa les ordres en fila i sempre les mateixes: ls, cd i rm. La tercera, rm, esborra: fa un 80 % més de mal." },
+  dissipador:  { mode: "gli", subj: "maq", rar: "rar", name: "Dissipador", dmg: 17, rate: 1.4, range: 235, cost: 55, role: "fred", cool: { radius: 190, k: 0.15 },
+                 desc: "Un ventilador amb les seues aletes d'alumini. Bufa flocs a les distraccions i, de pas, refreda les criatures que té a prop (190): disparen un 15 % més de pressa. Dos dissipadors no se sumen." },
+  termometre:  { mode: "gli", subj: "dad", rar: "comu", name: "Termòmetre", dmg: 14, rate: 1.3, range: 245, cost: 30, role: "mark", mark: 0.12,
+                 desc: "Un termòmetre de mercuri. Llança una gota a la distracció més forta i li pren la temperatura: queda marcada i rep un 12 % més de mal de totes." },
+  avetnevat:   { mode: "glf", subj: "mnt", rar: "comu", name: "Avet nevat", dmg: 10, rate: 1.3, range: 240, cost: 30, role: "neu", neu: { n: 3, radius: 60, k: 0.4 },
+                 desc: "Un avet carregat de neu. Solta la de les branques, un grapat cada vegada: esclata i esguita les del voltant (un 40 % del mal). La neu s'hi torna a acumular a poc a poc." },
+  raquetes:    { mode: "glf", subj: "pin", rar: "comu", name: "Raquetes de neu", dmg: 15, rate: 1.4, range: 240, cost: 30, role: "rastre", rastre: { per: 0.12, max: 5 },
+                 desc: "Un parell de raquetes clavades a la neu. Van una darrere de l'altra i seguixen el rastre: cada colp a la mateixa distracció fa un 12 % més de mal (fins a un 60 %)." },
+  llebreartica:{ mode: "glf", subj: "fau", rar: "rar", name: "Llebre àrtica", dmg: 17, rate: 1, range: 250, cost: 55, role: "bot", bot: { jumps: 1, k: 0.7, radius: 200, mark: 0.15 },
+                 desc: "Una llebre blanca que viu en un cau a la neu. Ix d'un bot damunt d'una distracció, rebota a la de més a prop (un 70 % del mal) i torna al cau. Les que xafa queden marcades: reben un 15 % més de mal de totes." },
+  liquen:      { mode: "glf", subj: "cns", rar: "rar", name: "Líquen dels rens", dmg: 16, rate: 1.2, range: 240, cost: 55, role: "liquen", liquen: { per: 0.08, max: 8, mana: 6 },
+                 desc: "El que mengen els rens quan tot és neu. Creix molt a poc a poc: cada onada que passa pega un 8 % més (fins a un 64 %) i dona 6 de maná. Si el vens, torna a començar." },
   puntverd:    { mode: "mtf", subj: "cns", rar: "comu", name: "Punt verd", dmg: 15, rate: 1.6, range: 230, cost: 30, role: "pcs", pcs: 3,
                  desc: "Un contenidor de reciclatge. Llança els envasos (llandes, botelles i brics) que algú hi ha tirat ben separats." },
   hotel:       { mode: "mtf", subj: "cns", rar: "epic", name: "Hotel d'insectes", dmg: 12, rate: 0.9, range: 260, cost: 80, role: "pcs", pcs: 3, splash: { radius: 60, k: 0.6 },
@@ -998,6 +1015,25 @@ const TD_ENEMIES = {
   televisor:      { bits: 2, name: "El Televisor de tub", hp: 2200, speed: 26, lives: 15, mana: 120, saber: 100, size: 160, boss: true, static: { every: 6, radius: 230, dur: 2 },
                     lore: "Un televisor de tub que ningú no va voler baixar a la deixalleria. Ja no té canals: només neu i un xiuxiueig que t'atonta.",
                     desc: "Cada 6 s fa neu: les criatures de prop (230) es queden enceguides 2 s, sense disparar." },
+  // ---- Acte 2, la Glacera (mons 601-606 i 701-706): distintes en cada sala. El que fan, a battle/17-glacera.js
+  cursorgel:      { name: "Cursor congelat", hp: 50, speed: 58, lives: 1, mana: 6, saber: 3, size: 82, shield: { hits: 2, rush: 1.3 }, iceShell: true,
+                    lore: "Es va quedar parat el 2009, esperant que carregara una pàgina. Encara hi és, dins d'un bloc de gel, movent-se un píxel cada any.",
+                    desc: "Va dins d'un bloc de gel que para els dos primers colps. Quan es trenca, corre un 30 % més." },
+  barra99:        { name: "La Barra al 99 %", hp: 1900, speed: 25, lives: 15, mana: 110, saber: 90, size: 160, boss: true, stuck: { at: 0.01, dur: 5 },
+                    lore: "Fa anys que li queda un segon. Tothom que l'ha esperada encara diu que «ara, ara acaba».",
+                    desc: "Quan li queda un 1 % de vida, s'encalla: durant 5 s res no la pot acabar, i continua caminant." },
+  pantallablava:  { name: "La Pantalla blava", hp: 2300, speed: 26, lives: 15, mana: 120, saber: 100, size: 165, boss: true, reboot: { every: 7, radius: 240, dur: 1.8 },
+                    lore: "L'últim que va veure molta gent abans d'escriure «no l'havia guardat». El Zero Absolut la va traure de l'arxiu perquè no calia ni congelar-la: ja estava penjada.",
+                    desc: "Cada 7 s fa reiniciar les criatures de prop (240): estan 1,8 s sense disparar i perden el compte de tirs de la seua habilitat." },
+  gota:           { name: "Gota de desgel", hp: 46, speed: 62, lives: 1, mana: 6, saber: 3, size: 74, thaw: { len: 120, dur: 5 },
+                    lore: "El primer dia de calor en va caure una. Ningú no en va fer cas.",
+                    desc: "Quan cau, deixa una bassa que es gela: durant 5 s, eixe tros de camí rellisca." },
+  escarabatpi:    { name: "L'Escarabat perforador", hp: 1900, speed: 26, lives: 15, mana: 110, saber: 90, size: 155, boss: true, bore: { every: 6, radius: 270, n: 2, dur: 3, mult: 0.4 },
+                    lore: "És de veres: fa cinc mil·límetres i es menja boscos sencers. Abans el fred de l'hivern el matava. Ara els hiverns ja no fan prou fred.",
+                    desc: "Cada 6 s perfora les dues criatures més pròximes (270): durant 3 s disparen molt més a poc a poc (un 60 % menys)." },
+  tollcreix:      { name: "El Toll que creix", hp: 2200, speed: 25, lives: 15, mana: 120, saber: 100, size: 165, boss: true, absorb: { radius: 260, hp: 0.04, max: 1.6 },
+                    lore: "La taigà està plena de llacs que l'any passat no hi eren. El gel del terra es fon, el terra s'enfonsa i l'aigua es queda.",
+                    desc: "Cada distracció que cau a prop (260) se la beu: creix i guanya un 4 % de vida (fins a un 60 % més)." },
   // món 2, els Semàfors
   patinet:        { bits: 1, name: "Patinet elèctric", hp: 34, speed: 76, lives: 1, mana: 5, saber: 3, size: 76, runRed: true, noGiant: true, dash: { every: 4, mult: 1.5, dur: 0.6 },
                     lore: "Un patinet de lloguer que algú va deixar tirat a la vorera. Va a tota pastilla, zigzagueja entre la gent i els semàfors no els mira mai.",
@@ -1070,10 +1106,12 @@ const TD_ELEMENTS = {
   buit:     { name: "Buit",     icon: "∅",  color: "#b9c2e0" }, // el conjunt buit: el de les criatures matemàtiques
   aigua:    { name: "Aigua",    icon: "💧", color: "#4ab8ff" }, // acte 2: el de les criatures de la mar
   llum:     { name: "Llum",     icon: "☀️", color: "#fff4b0", always: true },
+  gel:      { name: "Gel",      icon: "❄️", color: "#a8ecff", later: true }, // el de la Glacera (later: l'Algoritme i companyia, d'abans, no el poden traure)
   ombra:    { name: "Ombra",    icon: "🌑", color: "#8e7dff", always: true }, // la foscor abissal: el Leviatan del límit (com que sempre fa el doble, té la meitat de mal a la fitxa)
 };
 const TD_ELEM_WEAK = 2, TD_ELEM_STRONG = 0.3; // feble: el doble de dany; forta: menys d'un terç
-const TD_DEFENDER_ELEMENT = { granreina: "aigua", tio: "foc", estrellareis: "llum", tioreis: "llum",
+const TD_DEFENDER_ELEMENT = { flockoch: "gel", pingui: "arca", dissipador: "gel", termometre: "foc", avetnevat: "gel", raquetes: "fisic", llebreartica: "fisic", liquen: "natura",
+  granreina: "aigua", tio: "foc", estrellareis: "llum", tioreis: "llum",
   sumador: "buit", vector: "buit", determinant: "buit", lambda: "buit",
   puntcoma: "arca", ifelse: "arca", compilador: "buit", stack: "arca",
   rellotge: "electric", tesla: "electric", resistencia: "electric", condensador: "electric",
@@ -1159,6 +1197,12 @@ const TD_ENEMY_ELEMENTS = {
   bateria:        { weak: "aigua", strong: "electric", why: "L'aigua la fa curtcircuitar abans de temps; el corrent elèctric, en canvi, la carrega." },
   tamagotchi:     { weak: "arca", strong: "fisic", why: "Un encanteri d'atenció el calma (ja li fas cas); els colps, la carcassa de plàstic els aguanta." },
   televisor:      { weak: "electric", strong: "fisic", why: "Una descàrrega li fon el tub; els colps, el vidre gruixut els aguanta." },
+  cursorgel:      { weak: "foc", strong: "gel", why: "Amb una mica de calor es descongela; més fred no li fa res." },
+  barra99:        { weak: "arca", strong: "gel", why: "Un bon encanteri (codi que acaba el que comença) la desencalla; el fred la deixa igual d'encallada." },
+  pantallablava:  { weak: "gel", strong: "electric", why: "S'havia penjat de calor: refredar-la l'arregla. Pegar-li corrent només la torna a penjar." },
+  gota:           { weak: "gel", strong: "aigua", why: "El fred la torna a fer gel; més aigua només la fa més grossa." },
+  escarabatpi:    { weak: "gel", strong: "natura", why: "De veres: el que els mata és un hivern ben fred. Els arbres, en canvi, són el seu menjar." },
+  tollcreix:      { weak: "natura", strong: "aigua", why: "La molsa i les arrels se'l beuen; l'aigua el fa créixer." },
   patinet:        { weak: "fisic", strong: "electric", why: "Un colp i cau de costat; el corrent li carrega la bateria." },
   embus:          { weak: "natura", strong: "fisic", why: "Un carril bici i arbres al carrer el desfan; els colps, la xapa els aguanta." },
   popup:          { weak: "foc", strong: "arca", why: "El foc crema la pantalla; un encanteri només la fa més brillant." },
@@ -1905,8 +1949,37 @@ TD_WORLDS.push({ ...TD_WORLDS.find(w => w.id === 206), id: 306, mode: "abf", nam
 // Metròpoli). La vida de les distraccions (també dels caps) va pujant fins a ×hpRamp a l'onada 30 i des d'ahí es queda
 // (les primeres onades, igual que abans: amb tot multiplicat des de l'onada 1, el bot no passava de la 9). Per a tornar-ho
 // a ajustar, només cal canviar-ho ací. Es fa a tdbSpawn (04-criatures.js).
-const TD_ACT2_HP = { abyss: 2.2, metro: 1.2 }, TD_ACT2_RAMP = 30;
-for (const w of TD_WORLDS) if (w.abyss || w.metro) w.hpRamp = TD_ACT2_HP[w.abyss ? "abyss" : "metro"];
+// ---- Acte 2 · la Glacera, món 1: la Pista (601 l'arxiu, 701 la taigà; 23/12). ice: els trams gelats, com a línies de punts del
+// mapa (valen per a tots els camins que hi passen). Allà no se les pot frenar ni parar, van més de pressa i cada colp les espenta arrere (17-glacera.js)
+TD_WORLDS.push(
+  { id: 601, mode: "gli", name: "La Pista de l'arxiu", layout: "Pista", hp: 0.3, mana: 0, glac: true,
+    // (norma de Marc, 23/12) mapes grans, amb molts buits i sempre dues entrades: una per l'esquerra i una per baix, que s'ajunten
+    view: [-420, -180, 2400, 1350],
+    paths: [[[-480, 120], [140, 120], [140, 560], [560, 560], [560, 180], [980, 180], [980, 620], [1400, 620], [1400, 200], [1840, 200], [1840, 760]],
+      [[180, 1230], [180, 860], [980, 860], [980, 620], [1400, 620], [1400, 200], [1840, 200], [1840, 760]]],
+    ice: [[[140, 260], [140, 560], [430, 560]], [[560, 420], [560, 180], [820, 180]], [[340, 860], [850, 860]], [[1130, 620], [1400, 620], [1400, 380]], [[1840, 340], [1840, 590]]],
+    slots: [[280, 420], [840, 730], [420, 300], [1120, 480], [700, 330], [1260, 490], [420, 700], [1120, 760], [840, 480], [1540, 340], [280, 250], [560, 1000], [1260, 330], [1700, 500], [700, 480],
+      [10, 420], [1700, 340], [320, 1000], [1540, 490], [800, 1000], [-110, 250], [1540, 60], [700, 700], [1700, 650]],
+    crystal: [1840, 755], student: [-270, 640],
+    ext: { pres: [[[-860, -180], [-480, -180]], [[-860, 1230]]], slots: [[-620, -50], [-350, -40], [-340, 260], [-420, 1100], [-160, 1100], [50, 1000]], view: [-800, -380, 3040, 1710] },
+    waves: [
+      [["notificacio", 8, 0.9]],
+      [["notificacio", 8, 0.8], ["cursorgel", 3, 1.6]],
+      [["cursorgel", 6, 1.1], ["scroll", 3, 1.4]],
+      [["notificacio", 10, 0.6], ["procrastinacio", 3, 2]],
+      [["cursorgel", 6, 0.9], ["barra99", 1, 1], ["notificacio", 6, 0.8]],
+      [["scroll", 6, 1], ["cursorgel", 8, 0.8]],
+      [["procrastinacio", 5, 1.6], ["notificacio", 12, 0.5]],
+      [["cursorgel", 10, 0.6], ["scroll", 6, 0.9], ["procrastinacio", 3, 1.8]],
+      [["notificacio", 14, 0.4], ["cursorgel", 10, 0.6], ["procrastinacio", 5, 1.4]],
+      [["cursorgel", 12, 0.5], ["pantallablava", 1, 1], ["scroll", 6, 1], ["procrastinacio", 5, 1.5]],
+    ],
+  },
+);
+TD_WORLDS.push({ ...TD_WORLDS.find(w => w.id === 601), id: 701, mode: "glf", name: "La Pista de la taigà",
+  waves: TD_WORLDS.find(w => w.id === 601).waves.map(w => w.map(([t, n, g]) => [{ cursorgel: "gota", barra99: "escarabatpi", pantallablava: "tollcreix" }[t] || t, n, g])) });
+const TD_ACT2_HP = { abyss: 2.2, metro: 1.2, glac: 1.3 }, TD_ACT2_RAMP = 30;
+for (const w of TD_WORLDS) if (w.abyss || w.metro || w.glac) w.hpRamp = TD_ACT2_HP[w.abyss ? "abyss" : w.metro ? "metro" : "glac"];
 // (16/12) la Metròpoli era un mur (al bot, ni l'equip final passava el món 1): les distraccions hi tenen menys vida
 // (22/12) Marc: «més difícil». Era el planeta més fàcil dels tres al bot; ara es lleva menys vida, sobretot als primers mons
 const TD_METRO_EASE = { 1: 1.15, 2: 1.05, 3: 1, 4: 0.9, 5: 0.95, 6: 0.7 }; // (abans, 0,5 a tots)
