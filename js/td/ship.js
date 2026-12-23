@@ -89,6 +89,7 @@ function tdShipSpot(id) {
 const TD_HEARTS = {
   terra: { name: "El Cor de la Terra", sci: "Te'l van confiar els savis de la Terra", text: ["Un cristall facetat que sura, amb tota la Terra dins: els mars, els boscos i les arrels que la sostenen.", "Guarda el Saber que vau salvar als sis mons. Mentre el tingueu a la nau, la Terra no oblidarà.", "Els savis van dir que cada planeta en té un, i que l'Oblit els busca tots."] },
   abisme: { name: "El Cor de l'Abisme", sci: "Te'l van confiar els savis de l'Abisme, quan tots dos vau arribar al fons", text: ["Una perla negra facetada que sura. Dins, el fons del mar gira com un remolí, ple de llumetes que són els peixos que hi viuen.", "Guarda tot el que vau salvar a l'Abisme: els corrents, la marea, les fumaroles i la foscor on encara hi ha vida.", "Només es pot guanyar entre dos: la Cúpula i l'Estació, alhora."] },
+  metropoli: { name: "El Cor de la Metròpoli", sci: "El feien servir de pila, dalt de la Torre central", text: ["Un cristall de neó que sura. Dins hi ha tota la ciutat de nit, amb les finestres enceses.", "El Nucli l'havia endollat per a alimentar els anuncis. Quan el vau traure, la ciutat es va apagar i, per primera vegada en vint anys, s'hi van vore les estrelles.", "Descansa damunt d'una llanda florida: alguna cosa del parc havia de quedar-s'hi."] },
 };
 // el Cor de l'Abisme: una perla negra facetada que sura, amb el fons del mar girant dins (remolí i llumetes de
 // bioluminescència), damunt d'una base de corall i cristalls de sofre
@@ -102,7 +103,7 @@ function tdAbyssHeartSvg() {
     <path d="M-32 -24 L0 -50 L-12 -30 Z" fill="#fff" opacity="0.2"/></g>
     <path d="M-16 56 l2 -8 l3 8 Z M-6 56 l2 -12 l3 12 Z M10 56 l2 -9 l3 9 Z" fill="#f2d23a" stroke="#8a7010" stroke-width="0.8"/><path d="M4 56 q-2 -6 2 -10 M6 52 q4 -2 6 -6" stroke="#ff8ab0" stroke-width="2.4" fill="none" stroke-linecap="round"/>`;
 }
-const tdHeartHave = pl => pl === "terra" ? typeof tdPlanetDone === "function" && tdPlanetDone(tdA2Room()) : pl === "abisme" ? tdAbyssHeart() : false;
+const tdHeartHave = pl => pl === "terra" ? typeof tdPlanetDone === "function" && tdPlanetDone(tdA2Room()) : pl === "abisme" ? tdAbyssHeart() : pl === "metropoli" ? tdMetroHeart() : false;
 // (08/12) el Cor de l'Abisme: només quan TOTS DOS heu superat el món 6 de l'Abisme (el de la teua sala i el de l'altre; ho
 // mirem a la partida de l'altre que hi ha al núvol: tdShareOther). El perfil comú de proves té les dues sales a la seua.
 const tdAbyssMine = () => tdClearedIn(tdA2Room() === "forestal" ? "abf" : "abi", 6);
@@ -113,8 +114,29 @@ function tdAbyssOther() {
   return !!D.abyss6 || (+(D.worlds?.[who === "marc" ? 306 : 206]?.clears) || 0) > 0;
 }
 const tdAbyssHeart = () => tdAbyssMine() && tdAbyssOther();
+// (23/12) el Cor de la Metròpoli: el mateix, quan tots dos heu superat el món 6 de la Metròpoli (406 i 506)
+const tdMetroMine = () => tdClearedIn(tdA2Room() === "forestal" ? "mtf" : "mti", 6);
+function tdMetroOther() {
+  const who = typeof tdShareWho === "function" ? tdShareWho() : null;
+  if (!["marc", "parella"].includes(who)) return tdClearedIn(tdA2Room() === "forestal" ? "mti" : "mtf", 6);
+  const D = typeof tdShareOther !== "undefined" && tdShareOther?.data;
+  return !!D && (!!D.metro6 || (+(D.worlds?.[who === "marc" ? 506 : 406]?.clears) || 0) > 0);
+}
+const tdMetroHeart = () => tdMetroMine() && tdMetroOther();
+// un cristall de neó amb la ciutat de nit dins (la lluna i les finestres), damunt d'una llanda florida
+function tdMetroHeartSvg() {
+  const B = [[-26, 13, 24], [-14, 10, 34], [-5, 12, 26], [6, 9, 38], [14, 12, 22]]; // edificis: x, amplària, alçària
+  return `<circle r="58" fill="#ff4ad8" opacity="0.09"/><circle r="46" fill="#4af0ff" opacity="0.1" class="sh-heart-glow"/>
+    <g class="sh-heart-float"><path d="M0 -50L22 -40L34 -14L28 20L0 46L-28 20L-34 -14L-22 -40Z" fill="#1c1030" stroke="#ff4ad8" stroke-width="3.4" stroke-linejoin="round"/>
+    <clipPath id="sh-heart-clip3"><path d="M0 -44L19 -35L29 -13L24 17L0 39L-24 17L-29 -13L-19 -35Z"/></clipPath><g clip-path="url(#sh-heart-clip3)"><path d="M-40 -50H40V50H-40Z" fill="#2a1a4e"/><circle cx="12" cy="-24" r="7" fill="#fff3b0"/>
+      ${B.map(([x, w, h], i) => `<path d="M${x} 40V${20 - h}h${w}V40Z" fill="${i % 2 ? "#120a22" : "#0c0718"}" stroke="${i % 2 ? "#4af0ff" : "#ff4ad8"}" stroke-width="1.1"/>`).join("")}
+      <g class="sh-heart-land">${B.flatMap(([x, w, h], i) => [0, 1, 2, 3].flatMap(r => [0, 1].map(c => (i * 5 + r * 3 + c * 7) % 4 ? `<rect x="${x + 2.4 + c * (w / 2 - 0.6)}" y="${25 - h + r * 7}" width="2.6" height="3.4" fill="${(i + r + c) % 3 ? "#ffe27a" : "#7ff6ff"}"/>` : ""))).join("")}</g></g>
+    <path d="M0 -50L0 -38M-22 -40L-12 -34M22 -40L12 -34M34 -14L26 -12M-34 -14L-26 -12M28 20L20 14M-28 20L-20 14" stroke="#4af0ff" stroke-width="1.4" opacity="0.8"/><path d="M-34 -14L-22 -40L0 -50L-14 -32L-24 -12Z" fill="#fff" opacity="0.2"/></g>
+    <path d="M-11 49H11L9 61H-9Z" fill="#b8c0cc" stroke="#5a6270" stroke-width="1.4"/><path d="M-10 53H10" stroke="#ff5a5a" stroke-width="3"/><path d="M-7 49q-4 -4 -9 -3M7 49q3 -6 9 -5" stroke="#4fa64d" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="17" cy="43" r="3" fill="#ff8ab0"/><circle cx="17" cy="43" r="1.2" fill="#ffe27a"/>`;
+}
 function tdHeartSvg(pl) {
   if (pl === "abisme") return tdAbyssHeartSvg();
+  if (pl === "metropoli") return tdMetroHeartSvg();
   if (pl !== "terra") return "";
   // un cristall facetat que sura (no cal que siga un cor): dins, la Terra, que gira a poc a poc; davall, les arrels que la sostenen
   return `<circle r="56" fill="#7fffd0" opacity="0.1"/><circle r="44" fill="#7fffd0" opacity="0.12" class="sh-heart-glow"/>

@@ -299,8 +299,6 @@ function tdbRedrawStudent() {
   if (!st) return;
   st.innerHTML = tdStudentSvg(td.equipped, `x="-76" y="-84" width="152" height="160"`) +
     `<title>Estudiant${td.equipped.length ? ": " + td.equipped.map(id => TD_ARTIFACTS[id].name).join(", ") : ""}</title>`;
-  const suit = typeof tdSuitOn === "function" && tdSuitSeason() && tdSuitOn(); // (Nadal: la bonificació activa del vestit, davall de l'estudiant)
-  if (suit) st.insertAdjacentHTML("beforeend", `<g class="suit-active" transform="translate(0 98)"><title>${TD_SUITS[suit].name}: ${tdSuitBonusText(suit)}</title><rect x="-100" y="-16" width="200" height="32" rx="8"/>${Object.entries(TD_SUITS[suit].bonus).map(([k, v], i) => `<text x="${i ? 49 : -49}" y="7" text-anchor="middle">${TD_SUIT_BONUS[k][1]} ${k === "slowAll" ? "−" : "+"}${Math.round(v * 100)}%</text>`).join("")}</g>`);
 }
 function tdbBgSvg() {
   let b = $("tdb-bgsvg"); if (b) return b;

@@ -89,6 +89,12 @@ function cmBell(x, y, s, { heart = false, chain = 0 } = {}) {
 }
 const cmFish = (x, y, s, c, flip = 1) => `<path transform="translate(${cmF(x)} ${cmF(y)}) scale(${s * flip} ${s})" d="M-14 0Q0 -11 14 0Q0 11 -14 0ZM-12 0L-23 -8V8Z" fill="${c}"/>`;
 
+// un edifici de nit amb les finestres (lit: quina part n'hi ha enceses) i la vora de neó
+const cmTower = (x, y, w, h, seed, { lit = 0.5, fill = "#150c2a", neon = null, win = ["#ffe27a", "#7ff6ff"] } = {}) => { const q = cmRnd(seed); let o = `<path d="M${cmF(x)} ${cmF(y)}V${cmF(y - h)}H${cmF(x + w)}V${cmF(y)}Z" fill="${fill}" stroke="${neon || CM_INK}" stroke-width="${neon ? 3.5 : 2.5}"/>`;
+  for (let r = y - h + 11; r < y - 12; r += 18) for (let c = x + 8; c < x + w - 10; c += 14) if (q() < lit) o += `<rect x="${cmF(c)}" y="${cmF(r)}" width="7" height="9" fill="${win[Math.floor(q() * win.length)]}" opacity="${cmF(0.55 + q() * 0.45)}"/>`;
+  return o; };
+const cmStars = (W, H, n, seed) => { const q = cmRnd(seed); return Array.from({ length: n }, (_, i) => { const x = (q() - 0.5) * W, y = (q() - 0.5) * H; return i % 9 === 0 ? cmStar(x, y, 5 + q() * 5, "#fff") : `<circle cx="${cmF(x)}" cy="${cmF(y)}" r="${cmF(0.8 + q() * 1.7)}" fill="#fff" opacity="${cmF(0.4 + q() * 0.6)}"/>`; }).join(""); };
+
 // Cada còmic té la seua composició (cantonades de cada vinyeta, en píxels de pàgina: apaïsada i vertical) i les seues
 // escenes: que no siguen el mateix amb un altre fons (Marc, 23/12). I quasi sense text: que ho conte el dibuix
 const TD_COMICS = {
@@ -184,6 +190,56 @@ const TD_COMICS = {
         ${[[-0.38, 0.6, 1.3, 1], [0.36, 0.68, 1.6, -1], [-0.3, 0.86, 1.1, 1], [0.3, 0.3, 1.2, -1]].map(([a, k, s, d]) => cmFish(W * a, y(k), s, "#ffe27a", d)).join("")}
         ${Array.from({ length: tall ? 15 : 8 }, (_, i) => { const r = 5 + q() * 14, x = (q() - 0.5) * 110; return `<circle cx="${cmF(x)}" cy="${cmF(by + 130 * bs + i * (tall ? H * 0.028 : 9))}" r="${cmF(r)}" fill="#eafcff" fill-opacity="0.3" stroke="#eafcff" stroke-width="2.4"/>`; }).join("")}
         <g class="cm-float">${cmBell(0, by, bs, { heart: true })}</g><path d="M${-150 * bs} ${by + 60}v64M${150 * bs} ${by + 60}v64M${-172 * bs} ${by + 20}v44M${172 * bs} ${by + 20}v44" stroke="#eafcff" stroke-width="5" stroke-linecap="round" opacity="0.8"/>`; } },
+  ] },
+
+  // la Metròpoli: el Cor fa de pila dalt de la Torre; pugen els dos (l'ascensor no va), salten damunt del botó i la ciutat
+  // s'apaga: per fi es veuen les estrelles
+  metropoli: { title: "El Cor de la Metròpoli", bg: "#160a24",
+    pages: {
+      wide: { w: 1200, h: 764, p: [[[0, 0], [372, 0], [404, 356], [0, 384]], [[386, 0], [690, 0], [672, 333.5], [418, 355]], [[704, 0], [1200, 0], [1200, 290], [686.6, 332.5]],
+        [[0, 398], [566, 351], [610, 764], [0, 764]], [[580, 350], [1200, 304], [1200, 764], [624, 764]]] },
+      tall: { w: 400, h: 716, p: [[[0, 0], [196, 0], [184, 214], [0, 226]], [[204, 0], [400, 0], [400, 202], [192, 213.5]], [[0, 234], [400, 210], [400, 338], [0, 350]],
+        [[0, 358], [400, 346], [400, 520], [0, 532]], [[0, 540], [400, 528], [400, 716], [0, 716]]] } },
+    panels: [
+    { cap: "Amunt.", at: "tl", draw: (W, H) => { const b = H / 2 - 26, t = -H / 2 + 92;
+      return `${cmRect(W, H, "#5a1f7a")}<path d="M${-W / 2 - 4} ${-H * 0.1}H${W / 2 + 4}V${H / 2 + 6}H${-W / 2 - 4}Z" fill="#8a2a8a"/><path d="M${-W / 2 - 4} ${H * 0.14}H${W / 2 + 4}V${H / 2 + 6}H${-W / 2 - 4}Z" fill="#c43a8a"/>${cmDots(W, H, "#2a0f4a", 0.5, { up: true, from: 0.2 })}${cmLines(W, H, 0, t - 26, 84, "#ff8ae8", 0.35, 30, 5)}
+        ${[[-0.5, 74, 0.5], [-0.34, 58, 0.36], [0.2, 60, 0.4], [0.34, 78, 0.54]].map(([k, w, h], i) => cmTower(W * k, H / 2 + 6, w, H * h, 3 + i, { neon: i % 2 ? "#4af0ff" : "#ff4ad8", lit: 0.7 })).join("")}
+        <path d="M-88 ${H / 2 + 6}L-38 ${t + 34}H38L88 ${H / 2 + 6}Z" fill="#150c2a" stroke="${CM_INK}" stroke-width="12"/><path d="M-88 ${H / 2 + 6}L-38 ${t + 34}H38L88 ${H / 2 + 6}Z" fill="#150c2a" stroke="#ffd23f" stroke-width="4.5"/>
+        ${Array.from({ length: 9 }, (_, i) => { const k = i / 9, y = t + 48 + (b - t - 90) * k, w = 30 + 42 * k; return `<path class="${i % 3 ? "" : "cm-beat"}" d="M${cmF(-w)} ${cmF(y)}H${cmF(w)}" stroke="${["#7ff6ff", "#ffe27a", "#ff8ae8"][i % 3]}" stroke-width="${cmF(5 + 4 * k)}" stroke-dasharray="${cmF(8 + 6 * k)} ${cmF(5 + 4 * k)}"/>`; }).join("")}
+        <path d="M-30 ${t + 34}L-24 ${t + 14}H24L30 ${t + 34}Z" fill="#3a2a5a" stroke="${CM_INK}" stroke-width="4"/><circle cy="${t - 32}" r="62" fill="#ff8ae8" opacity="0.25" class="cm-beat"/>${cmHeart("metropoli", 0, t - 34, 0.88)}
+        <path d="M-22 ${t + 16}C-52 ${t + 6} -56 ${t - 30} -30 ${t - 40}M22 ${t + 16}C52 ${t + 6} 56 ${t - 30} 30 ${t - 40}" stroke="${CM_INK}" stroke-width="10" fill="none"/><path d="M-22 ${t + 16}C-52 ${t + 6} -56 ${t - 30} -30 ${t - 40}M22 ${t + 16}C52 ${t + 6} 56 ${t - 30} 30 ${t - 40}" stroke="#ffd23f" stroke-width="4.5" fill="none"/>
+        <path d="M${-W / 2 - 4} ${b + 6}H${W / 2 + 4}V${H / 2 + 6}H${-W / 2 - 4}Z" fill="#1a0f2e" stroke="${CM_INK}" stroke-width="3"/>${cmWho("informatic", -58, H / 2 - 6, 92, { rot: -4 })}${cmWho("forestal", 58, H / 2 - 8, 88, { rot: 4 })}`; } },
+    { draw: (W, H) => { const f = H / 2 - 34, y = -H / 2;
+      return `${cmRect(W, H, "#3a4258")}<path d="M${-W * 0.38} ${y + 92}H${W * 0.38}V${f}H${-W * 0.38}Z" fill="#59637e" stroke="${CM_INK}" stroke-width="5"/><path d="M0 ${y + 92}V${f}" stroke="${CM_INK}" stroke-width="5"/><path d="M${-W * 0.34} ${y + 112}V${f - 14}M${W * 0.34} ${y + 112}V${f - 14}" stroke="#8a95b4" stroke-width="5" opacity="0.6"/>${cmDots(W, H, "#1a2036", 0.5)}
+        <rect x="-122" y="${y + 24}" width="244" height="50" rx="9" fill="#150c2a" stroke="${CM_INK}" stroke-width="5"/><rect x="-115" y="${y + 31}" width="230" height="36" rx="6" fill="none" stroke="#ff5a5a" stroke-width="2.5"/><text class="cm-beat" y="${y + 57}" text-anchor="middle" font-size="24" font-weight="800" fill="#ff8a7a" letter-spacing="1">FORA DE SERVEI</text>
+        <path d="M${-W / 2 - 4} ${f}H${W / 2 + 4}V${H / 2 + 6}H${-W / 2 - 4}Z" fill="#1c2236" stroke="${CM_INK}" stroke-width="3"/>
+        <g transform="translate(${W * 0.43} 0)"><rect x="-13" y="-26" width="26" height="50" rx="5" fill="#1c2236" stroke="${CM_INK}" stroke-width="3"/><path class="cm-beat" d="M0 -18L8 -5H-8Z" fill="#ffd23f"/><path d="M0 16L8 3H-8Z" fill="#59637e"/></g>
+        ${cmWho("informatic", -78, f + 14, 156)}${cmWho("forestal", 80, f + 12, 150)}${cmSfx("...", 0, -34, 60, "#fff", 0)}`; } },
+    { draw: (W, H) => { const F = [H / 2 - 20, 24, -72], L = -W / 2 - 6, R = W / 2 + 6, q = Math.min(W * 0.36, 260);
+      const stair = (x0, y0, x1, y1) => { const n = 7; let d = `M${cmF(x0)} ${cmF(y0)}`; for (let i = 1; i <= n; i++) d += `V${cmF(y0 + (y1 - y0) * i / n)}H${cmF(x0 + (x1 - x0) * i / n)}`; return `<path d="${d}" fill="none" stroke="${CM_INK}" stroke-width="15" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="#ffd23f" stroke-width="7" stroke-linejoin="round"/>`; };
+      return `${cmRect(W, H, "#2a1650")}${[["#3a1f6a", -H / 2 - 6, F[2]], ["#1f3a6a", F[2], F[1]], ["#5a1f5a", F[1], F[0]]].map(([c, a, b]) => `<path d="M${L} ${a}H${R}V${b}H${L}Z" fill="${c}"/>`).join("")}${cmDots(W, H, "#120828", 0.5)}
+        ${F.map(y => `<path d="M${L} ${y}H${R}" stroke="${CM_INK}" stroke-width="16"/><path class="cm-beat" d="M${L} ${y - 3}H${R}" stroke="#ff4ad8" stroke-width="3.5"/>`).join("")}
+        ${stair(-q * 0.62, F[0] - 6, q * 0.42, F[1] - 6)}${stair(q * 0.7, F[1] - 6, -q * 0.34, F[2] - 6)}
+        ${cmFoe("televisor", -q * 1.02, F[0] - 50, 104, -8)}${cmFoe("golem", q * 1.08, F[1] - 46, 96, 8)}${cmFoe("repartidor", -q * 0.98, F[2] - 36, 84, 0)}
+        ${cmWho("forestal", -q * 0.1, F[0] - 52, 82, { rot: 12, cls: "cm-push" })}${cmWho("informatic", q * 0.2, F[1] - 48, 84, { rot: -12, cls: "cm-push r" })}
+        <path d="M${-q * 0.1 - 62} ${F[0] - 74}h-26M${-q * 0.1 - 58} ${F[0] - 92}h-20M${q * 0.2 + 56} ${F[1] - 66}h26M${q * 0.2 + 54} ${F[1] - 84}h20" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/>${cmSfx("TAP TAP TAP", q * 0.72, F[0] - 26, 32, "#ffd23f", -5)}`; } },
+    { big: true, draw: (W, H) => { const f = H / 2 - 12;
+      return `${cmRect(W, H, "#e8402a")}${cmLines(W, H, 0, f - 40, 120, "#ffb03a", 0.75, 48, 4)}${cmDots(W, H, "#7a1414", 0.4, { up: true, from: 0.3 })}
+        ${cmFoe("nucli", 0, -H / 2 + 100, 244, -3)}<circle cy="${-H / 2 + 150}" r="37" fill="#150c2a" stroke="#ffd23f" stroke-width="5"/>${cmHeart("metropoli", 0, -H / 2 + 150, 0.58)}
+        <path d="M${-W / 2 - 4} ${f - 4}H${W / 2 + 4}V${H / 2 + 6}H${-W / 2 - 4}Z" fill="#2a1a3a" stroke="${CM_INK}" stroke-width="3"/>
+        <path d="M-150 ${f + 8}L-138 ${f - 20}H138L150 ${f + 8}Z" fill="#ffd23f" stroke="${CM_INK}" stroke-width="5" stroke-linejoin="round"/><path d="M-120 ${f - 6}l14 -13h14l-14 13ZM-72 ${f - 6}l14 -13h14l-14 13ZM-24 ${f - 6}l14 -13h14l-14 13ZM24 ${f - 6}l14 -13h14l-14 13ZM72 ${f - 6}l14 -13h14l-14 13Z" fill="${CM_INK}"/>
+        <path d="M-108 ${f - 20}Q-104 ${f - 44} 0 ${f - 46}Q104 ${f - 44} 108 ${f - 20}Z" fill="#ff2a3a" stroke="${CM_INK}" stroke-width="5"/><path d="M-84 ${f - 32}Q-50 ${f - 40} 0 ${f - 40}" stroke="#ff9a9a" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <path d="M-128 ${f - 40}l-34 -16M-122 ${f - 54}l-22 -26M128 ${f - 40}l34 -16M122 ${f - 54}l22 -26" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
+        <g class="cm-jump">${cmWho("informatic", -58, f - 34, 132, { rot: -9 })}${cmWho("forestal", 58, f - 34, 128, { rot: 9 })}</g>${cmSfx("PAM!", W < 480 ? W / 2 - 108 : 200, -H / 2 + (W < 480 ? 62 : 74), W < 480 ? 46 : 66, "#fff", 9)}`; } },
+    { draw: (W, H) => { const f = H / 2 - 34, q = cmRnd(31), mx = -W * 0.3, hx = W * 0.31, hw = 98, hy = f + 8;
+      const cor = ["0110110", "1111111", "1111111", "0111110", "0011100", "0001000"]; // les finestres en forma de cor de l'edifici 12 (la nota de R-07)
+      return `${cmRect(W, H, "#0b1238")}<path d="M${-W / 2 - 4} ${H * 0.02}H${W / 2 + 4}V${H / 2 + 6}H${-W / 2 - 4}Z" fill="#14205a"/>${cmDots(W, H, "#070b26", 0.6, { up: true, from: 0.35 })}<g transform="translate(0 ${-H * 0.14})">${cmStars(W, H * 0.72, 96, 17)}</g>
+        <path d="M${W * 0.02} ${-H * 0.42}l-54 24" stroke="#fff" stroke-width="3.5" stroke-linecap="round" class="cm-beat"/>${cmStar(W * 0.02 + 5, -H * 0.42 - 2, 11, "#fff")}
+        <circle cx="${mx}" cy="${-H * 0.25}" r="56" fill="#fff3d0" opacity="0.18" class="cm-beat"/><circle cx="${mx}" cy="${-H * 0.25}" r="40" fill="#fff3d0"/><circle cx="${mx - 13}" cy="${-H * 0.25 - 10}" r="8" fill="#e6d6a8"/><circle cx="${mx + 14}" cy="${-H * 0.25 + 9}" r="11" fill="#e6d6a8"/><circle cx="${mx + 10}" cy="${-H * 0.25 - 20}" r="5" fill="#e6d6a8"/>
+        ${Array.from({ length: Math.ceil(W / 58) + 1 }, (_, i) => cmTower(-W / 2 - 10 + i * 58, H / 2 + 6, 52, 70 + q() * 62, 40 + i, { fill: "#0a0c22", lit: 0.05, win: ["#ffc46a"] })).join("")}
+        <path d="M${hx - hw / 2} ${H / 2 + 6}V${hy - 172}H${hx + hw / 2}V${H / 2 + 6}Z" fill="#0d1030" stroke="${CM_INK}" stroke-width="3"/>${cor.map((r, j) => [...r].map((c, i) => `<rect x="${cmF(hx - hw / 2 + 8 + i * 12.2)}" y="${cmF(hy - 160 + j * 14)}" width="8.4" height="10" fill="${c === "1" ? "#ffc46a" : "#1a2050"}"${c === "1" ? ' class="cm-beat"' : ""}/>`).join("")).join("")}
+        <path d="M${-W / 2 - 4} ${f}H${W / 2 + 4}V${H / 2 + 6}H${-W / 2 - 4}Z" fill="#1c1838" stroke="${CM_INK}" stroke-width="4"/><path d="M${-W / 2 - 4} ${f + 11}H${W / 2 + 4}" stroke="#2e2858" stroke-width="5"/>
+        <circle cx="${-W * 0.06}" cy="${f - 48}" r="92" fill="#ff8ae8" opacity="0.18" class="cm-beat"/>${cmHeart("metropoli", -W * 0.06, f - 62, 0.92, "cm-float")}${cmWho("informatic", -W * 0.06 - 92, f + 8, 122, { rot: 4 })}${cmWho("forestal", -W * 0.06 + 92, f + 6, 118, { rot: -4 })}`; } },
   ] },
 };
 

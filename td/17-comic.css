@@ -34,6 +34,8 @@
 .now .cm-joinl { animation: cm-joinl 0.6s 0.15s cubic-bezier(.6, 0, .3, 1.4) backwards; } .now .cm-joinr { animation: cm-joinr 0.6s 0.15s cubic-bezier(.6, 0, .3, 1.4) backwards; }
 @keyframes cm-joinl { from { transform: translate(-90px, 20px); } }
 @keyframes cm-joinr { from { transform: translate(90px, 20px); } }
+.now .cm-jump { animation: cm-jump 0.5s 0.2s cubic-bezier(.5, 0, .8, .5) backwards; }
+@keyframes cm-jump { from { transform: translateY(-150px); } }
 .now .cm-shard { animation: cm-shard 0.7s calc(var(--i) * 0.05s) cubic-bezier(.1, .8, .3, 1) backwards; }
 .now .cm-away { animation: cm-away 0.8s 0.15s cubic-bezier(.1, .8, .3, 1) backwards; }
 .now .cm-blink { animation: cm-blink 3.2s infinite; transform-box: fill-box; transform-origin: 50% 40%; } .now .cm-blink.b { animation-delay: -1.3s; }

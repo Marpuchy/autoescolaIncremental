@@ -489,7 +489,7 @@ granoteta, `reimag` i `neus`. Es posen a la fitxa de l'estudiant. No es perden e
   (`.lleu`) es lleven del combat, menys l'esclat. Fora de dates, el vestit es queda sense efectes.
 - **Bonificacions** (`TD_SUITS[id].bonus`, del 20/12 al 6/1, amb el vestit posat, a tots els mons): Pare Noel i Rei Mag, +50 % de saber i +25 % de maná
   per onada; Trencanous, +20 % de dany i +30 % als caps; Esperit de l'hivern, +20 % de dany i enemics un 10 % més lents. Se sumen als artefactes
-  dins de `tdArtBonus` (`tdSuitBonus`). Els efectes del dibuix són el senyal que està activa; al combat, a més, un rètol davall de l'estudiant.
+  dins de `tdArtBonus` (`tdSuitBonus`). Els efectes del dibuix són el senyal que està activa (el rètol de davall de l'estudiant es va llevar el 23/12: Marc no el volia; el text de la bonificació és a la sala de Nadal).
 
 ## Consola de proves: novetats (22/12)
 Secció «✨ Novetats» de la consola 🛠 (tecla `º`, només en local) i `tdDev` al navegador: `news()` (tot de colp), `planets()`, `evolved()`,
@@ -516,5 +516,8 @@ primera versió era la mateixa història amb un altre fons):
   finestra o un combat oberts. Llegits: `td.comics` (planeta → quan). Es rellig des de la vitrina del Cor.
 - Un planeta nou: una entrada a `TD_COMICS` amb `pages` (cantonades de cada vinyeta, apaïsada i vertical) i `panels` amb `draw(W, H)`
   (centre a 0,0; mínim 400×300 a la vista). Consola: «💬 Còmics», `tdDev.comic("terra")`, `tdDev.nocomics()`.
-- La Metròpoli encara no té Cor.
+- Metròpoli (23/12): el Cor fa de pila dalt de la Torre; l'ascensor no va, pugen corrent, salten els dos damunt del botó i la ciutat
+  s'apaga: es veuen les estrelles (i les finestres en forma de cor de l'edifici 12, la nota de R-07).
+- El Cor de la Metròpoli es guanya quan els dos heu superat el món 6 (406 i 506): `tdMetroHeart` (`js/td/ship.js`), com el de l'Abisme.
+  A `tdHeartHave`, `TD_HEARTS`, la vitrina i el diari de bord (`a2-cor-metropoli`).
 - Tentacles i liana: `cmLong` (grossària que s'aprima, passa per darrere i per davant amb `from`/`to`). Res de braços que isquen dels personatges: la liana ix de terra i la màgia són fulles soltes que ixen del llibre (ni llengua ni cinta: ho va demanar Marc).

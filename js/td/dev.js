@@ -145,7 +145,7 @@ function initTdDev() {
   sec.dataset.ctx = "study"; // a les sales d'estudi, al combat, a l'habitació i a l'acte 2 (no a l'autoescola)
   sec.innerHTML = `<div class="dev-row"><strong>✨ Novetats</strong> <button class="small" data-tddev="news">🔓 Tot de colp</button><button class="small" data-tddev="planets">🪐 Abisme i Metròpoli</button><button class="small" data-tddev="evolved">🎓 Matrícules evolucionades</button><button class="small" data-tddev="uniques">🎁 Úniques</button></div>
     <div class="dev-row"><button class="small" data-tddev="notes">📔 Totes les notes</button><button class="small secondary" data-tddev="nonotes">Buidar quadern</button><button class="small" data-tddev="suits">🧥 Tots els vestits</button><button class="small secondary" data-tddev="nosuits">Llevar vestits</button></div>
-    <div class="dev-row"><strong>💬 Còmics</strong> <button class="small" data-tddev="comicT">Cor de la Terra</button><button class="small" data-tddev="comicA">Cor de l'Abisme</button><button class="small secondary" data-tddev="nocomics">Sense llegir</button></div>
+    <div class="dev-row"><strong>💬 Còmics</strong> <button class="small" data-tddev="comicT">Cor de la Terra</button><button class="small" data-tddev="comicA">Cor de l'Abisme</button><button class="small" data-tddev="comicM">Cor de la Metròpoli</button><button class="small secondary" data-tddev="nocomics">Sense llegir</button></div>
     <div class="dev-row"><strong>🎄 Nadal</strong> <button class="small" data-tddev="xmas">Sala de Nadal</button>Onada <input type="number" id="td-dev-ev" min="1" max="24" value="12" aria-label="Onada de l'esdeveniment"><button class="small" data-tddev="ev">Anar</button>
       <button class="small" data-tddev="evwin">Guanyar onada</button><button class="small secondary" data-tddev="ev0">Des de zero</button></div>
     <div class="dev-row"><strong>📚 Estudi</strong>
@@ -163,7 +163,7 @@ function initTdDev() {
     perg: () => tdDev.pergamins(10), perg100: () => tdDev.pergamins(100), saber: () => tdDev.saber(1000),
     all: () => tdDev.allCreatures(1), unlock: tdDev.unlockAll, stars: tdDev.maxStars, arts: tdDev.allArtifacts, act2: tdDev.act2,
     mana: () => tdDev.mana(500), god: () => tdDev.god(!(tdb && tdb.god)), win: tdDev.winWave,
-    comicT: () => tdDev.comic("terra"), comicA: () => tdDev.comic("abisme"), nocomics: tdDev.nocomics, news: tdDev.news, planets: tdDev.planets, evolved: tdDev.evolved, uniques: tdDev.uniques, notes: () => tdDev.notes(), nonotes: () => tdDev.notes(false),
+    comicT: () => tdDev.comic("terra"), comicA: () => tdDev.comic("abisme"), comicM: () => tdDev.comic("metropoli"), nocomics: tdDev.nocomics, news: tdDev.news, planets: tdDev.planets, evolved: tdDev.evolved, uniques: tdDev.uniques, notes: () => tdDev.notes(), nonotes: () => tdDev.notes(false),
     suits: () => tdDev.suits(), nosuits: () => tdDev.suits(false), xmas: tdDev.xmas, ev: () => tdDev.event(Number($("td-dev-ev").value)), evwin: tdDev.eventWin, ev0: () => tdDev.event(0),
     wave: () => tdDev.gotoWave(Number($("td-dev-wave").value)), wipe: tdDev.wipe,
     export: () => { const t = tdDev.export(); $("dev-save").value = t; navigator.clipboard?.writeText(t).then(() => toast("📋 Partida d'estudi copiada"), () => {}); },
