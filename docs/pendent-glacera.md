@@ -148,7 +148,7 @@ Esperit amb l'allau (M4), Generador amb el cel (M5).
 - (24/12) **Matrícules natives, en marxa** (abans del món 6, Marc): quatre per sala, llegendària + èpica de la mateixa assignatura, als mons 1-4.
   Dibuixos quiets a `js/td/art/19-glacera-mh.js`, per aprovar: Guineu de l'aurora (Iceberg + Guineu), Trineu de branques (Commit + Gossos), Canó de
   raïls (Trineu maglev + Superconductor, aprovat), La Gran Arxivera (Testimoni + Mussol) i el Drac de gel (Bedolls + Barrera; Marc va demanar un drac a
-  Forestal; triat per a Monts: és un drac arbre d'hivern). Aprovats: l'òliba nova i el drac d'escorça. La guineu i el trineu, per triar entre propostes noves (els primers dibuixos no convencen). Triades i sense dibuixar: Eruga d'expedició (Cabana + Sonda), Cacera salvatge (Llops + Linx) i Parc del permagel (Bous + Ren).
+  Forestal; triat per a Monts: és un drac arbre d'hivern). Aprovats: l'òliba nova i el drac d'escorça. La guineu, cos de nit amb constel·lació i set cues; el trineu passa a ser el **Llop de branques** (`llopbranques`), un llop de gel facetat amb el commit dins. Les tres d'Alba, dibuixades i per aprovar: Eruga d'expedició (Cabana + Sonda), Cacera salvatge (Llops + Linx) i Parc del permagel (Bous + Ren).
 - Falta: el dibuix boreal de cada Matrícula de la Metròpoli (ara, el de sempre amb gel i aurora damunt: `tdGlacForm`).
 
 ## Ordre
