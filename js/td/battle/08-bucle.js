@@ -706,7 +706,7 @@ function tdbRender() {
     const ang = p.dir ? Math.atan2(p.dir[1], p.dir[0]) : p.ang || 0;
     const rot = (ang * 180 / Math.PI + (tdb.portrait ? 90 : 0)) || 0;
     // les peces simètriques (+, punts, ×) no giren; les fletxes i llances, sí
-    const turn = ["bracrobot", "vector", "ifelse", "determinant", "compilador", "bruixola", "aguila", "bancpeixos", "catxalot", "poptaylor"].includes(p.t.id) ? rot : 0;
+    const turn = ["bracrobot", "vector", "ifelse", "determinant", "compilador", "bruixola", "aguila", "bancpeixos", "catxalot", "poptaylor", "sondaneu"].includes(p.t.id) ? rot : 0;
     p.el.setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${turn.toFixed(0)}) scale(${p.scale})`);
     if (p.d.cable && p.from0) { // el Braç robòtic: la pinza ix lligada al canell per un cable
       if (!p.cable) { p.cable = el("path", { class: "tdb-cable", fill: "none", pathLength: "1" }); $("tdb-proj").prepend(p.cable); }

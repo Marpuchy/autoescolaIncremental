@@ -15,7 +15,8 @@ demana tocar ni prémer res durant l'onada (Marc, 23/12). Mentre no estiga llest
 - S'obri quan els dos heu passat el món 6 de la Metròpoli (com el Cor).
 
 ## Mapes (norma de Marc, 23/12, per a tots els mapes nous)
-Més grans, amb més buits i **sempre dues entrades**. El món 1: vista de 2400 × 1350 (3040 des de l'onada 50), 24 buits (30) i dos camins
+Més grans i **sempre amb dues entrades**. En ser més gran hi caben més buits, però **ben separats: 225 o més entre un i el següent** (ho va
+corregir Marc: el primer intent els amuntonava). El món 1: vista de 2800 × 1575 (3420 des de l'onada 50), 23 buits (28) i dos camins
 que s'ajunten (`paths`, `ext.pres`). El gel es dibuixa amb línies de punts del mapa (`ice`), i val per a tots els camins que hi passen.
 
 ## Mons (cap mecànica repetida)
@@ -61,7 +62,10 @@ que s'ajunten (`paths`, `ext.pres`). El gel es dibuixa amb línies de punts del 
   Pingüí del terminal, Dissipador, Termòmetre · Avet nevat, Raquetes de neu, Llebre àrtica, Líquen dels rens. Codi a
   `js/td/battle/17-glacera.js`, dibuixos a `js/td/art/18-glacera.js`. Bot: Nv. 1, onada 29 (gli) i 39 (glf); Nv. 5, 37 i 49
   (la Metròpoli: 19-25 i 45-69). Tornar-ho a mirar quan hi haja èpiques, llegendàries i mítiques.
-- Falta: les peces d'equip dels quatre caps del món 1 (Marc tria la idea) i les formes de la Matrícula que t'endus (ara, genèriques).
+- (23/12) **Part 3a:** les huit èpiques (Guineu polar, Gossos de la cua, Superconductor, Mussol nival XOR · Barrera d'allaus, Sonda de
+  neu, Linx boreal, Ren migrador) i les dues peces del món 1: Branquies de gebre (Pantalla blava) i Gorro de llana (Toll que creix).
+  Només dona peça el cap de l'onada 50. Queden les 16 llegendàries i mítiques.
+- Falta: les formes de la Matrícula que t'endus (ara, genèriques).
 
 ## Ordre
 1. Planeta al mapa, arribada i les dues sales (**fet**). 2. Món 1 a les dues sales, amb les huit criatures bàsiques (**fet**). 3. La resta de criatures, per camps.

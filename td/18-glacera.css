@@ -72,3 +72,47 @@
 @media (prefers-reduced-motion: reduce) { .tdb-enemy.skate > svg:first-child, .tdb-icetmp, .bo-d, .rebooting > svg, .tde-barra99 .bshine, .tde-pantallablava .bshine, .tdb-cool, .tdc-flockoch *, .tdc-pingui *, .tdc-dissipador .fan, .tdc-termometre .merc, .tdc-avetnevat .copa, .tdc-llebreartica *, .tdc-liquen .mates { animation: none !important; } }
 .tdb-slot.gl:not(.picking) .tdb-slot-ring { stroke: #8fc8e4; fill: rgba(168, 236, 255, 0.1); }
 .tdb-slot.gl .tdb-slot-ring2 { stroke: #5a94b8; }
+
+/* ---- les èpiques */
+.tdb-polar { pointer-events: none; animation: gz-polar 0.42s ease-out forwards; }
+@keyframes gz-polar { from { opacity: 0; } 20% { opacity: 1; } to { opacity: 0; } }
+.tdb-polar.volta { animation-duration: 0.8s; }
+.tdc-guineu .cuap { transform-box: view-box; transform-origin: 70px 94px; animation: gz-cuap 2.6s ease-in-out infinite; }
+@keyframes gz-cuap { 50% { transform: rotate(7deg); } }
+.tdc-guineu.fire .cuap { animation: gz-cuap2 0.42s ease-out; }
+@keyframes gz-cuap2 { 30% { transform: rotate(-26deg); } 65% { transform: rotate(18deg); } }
+.tdc-guineu.volta .graella { animation: gz-volta 0.8s ease-in-out; transform-box: view-box; transform-origin: 60px 58px; }
+@keyframes gz-volta { to { transform: rotate(360deg); opacity: 1; } }
+.tdc-guineu .ulls, .tdc-mussol .ulls, .tdc-linx .ulls, .tdc-ren .ulls { transform-box: fill-box; transform-origin: center; animation: gz-ulls 4.8s linear infinite; }
+.tdc-superconductor .iman { animation: gz-iman 3s ease-in-out infinite; }
+@keyframes gz-iman { 50% { transform: translateY(-5px); } }
+.tdc-superconductor.zero .iman { animation: gz-iman2 0.7s ease-out; }
+@keyframes gz-iman2 { 30% { transform: translateY(-14px); } }
+.tdc-superconductor .boira { animation: gz-boira 4s ease-in-out infinite; }
+@keyframes gz-boira { 50% { transform: translateX(4px); opacity: 0.6; } }
+.tdc-mussol .au { transform-box: view-box; transform-origin: 60px 88px; animation: gz-resp 2.6s ease-in-out infinite; }
+.tdc-mussol.fire .au { animation: gz-tret 0.35s ease-out; }
+.tdc-mussol.udol .au { animation: gz-udol 0.7s ease-out; }
+@keyframes gz-udol { 30% { transform: scale(1.1, 0.94); } 60% { transform: scale(0.96, 1.05); } }
+.tdc-sondaneu .ona { transform-box: view-box; transform-origin: 58px 91px; animation: gz-ona 1.8s ease-out infinite; }
+@keyframes gz-ona { from { transform: scale(0.4); opacity: 1; } to { transform: scale(1.7); opacity: 0; } }
+.tdc-linx .fel { transform-box: view-box; transform-origin: 66px 104px; animation: gz-fel 2.8s ease-in-out infinite; }
+@keyframes gz-fel { 0%, 100% { transform: translateY(3px); } 50% { transform: translateY(0); } }
+.tdc-ren .cr { transform-box: view-box; transform-origin: 40px 48px; animation: gz-wad 3.4s ease-in-out infinite; }
+.tdc-ren.crida .cr { animation: gz-crida 0.8s ease-out; }
+@keyframes gz-crida { 35% { transform: rotate(16deg); } }
+.tdc-ren.fire .t0 { transform-box: view-box; transform-origin: 45px 78px; animation: gz-peulla 0.4s ease-out; }
+@keyframes gz-peulla { 40% { transform: rotate(28deg); } }
+.tdb-reno { pointer-events: none; transition: opacity 0.3s; }
+.tdb-reno.gone { opacity: 0 !important; }
+.tdb-reno .rn-in { animation: gz-galop 0.34s ease-in-out infinite; }
+@keyframes gz-galop { 0%, 100% { transform: translateY(0) rotate(-4deg); } 50% { transform: translateY(-11px) rotate(5deg); } }
+.tdb-tanca { pointer-events: none; animation: gz-in 0.4s ease-out; }
+.tdb-tanca.xoc > g, .tdb-tanca.cau > g { animation: gz-xoc 0.35s ease-out; }
+@keyframes gz-xoc { 30% { opacity: 0.55; } }
+@media (prefers-reduced-motion: reduce) { .tdc-guineu *, .tdc-superconductor *, .tdc-mussol *, .tdc-sondaneu .ona, .tdc-linx *, .tdc-ren *, .tdb-reno .rn-in { animation: none !important; } }
+.gebre .gbr { transform-origin: 0 0; animation: gz-gebre 6.6s ease-in-out infinite; }
+.gebre .g1 { animation-delay: -2.2s; } .gebre .g2 { animation-delay: -4.4s; }
+@keyframes gz-gebre { 0% { transform: scale(0.35); opacity: 0; } 8% { opacity: 1; } 55%, 92% { transform: scale(1); opacity: 1; } 96% { transform: scale(1.08); opacity: 0.8; } 100% { transform: scale(1.15); opacity: 0; } }
+.gorrollana .pompo { transform-box: view-box; transform-origin: 70px -8px; animation: gz-wad 2.4s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .gebre .gbr, .gorrollana .pompo { animation: none; } }

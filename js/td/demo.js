@@ -24,6 +24,14 @@ const TD_DEMO_SCENES = {
   dissipador:{ view: [420, 150, 720, 500], path: TD_DEMO_ROAD, slots: [[720, 330], [560, 330], [880, 330]], allies: ["pingui", "flockoch"], spawn: [["notificacio", "procrastinacio", "notificacio"], 2.2], gap: 0.5 }, // (les dues del costat, refredades)
   termometre:{ view: [420, 150, 720, 500], path: TD_DEMO_ROAD, slots: [[840, 330], [600, 330]], allies: ["pingui"], spawn: [["procrastinacio", "notificacio", "notificacio"], 2.6], gap: 0.6 },
   avetnevat: { view: [420, 150, 720, 500], path: TD_DEMO_ROAD, slots: [[720, 330]], spawn: [["notificacio", "notificacio", "notificacio", "notificacio"], 1.8], gap: 0.3 },
+  guineu:    { view: [380, 150, 780, 540], path: TD_DEMO_ROAD, slots: [[640, 330]], spawn: [["notificacio", "procrastinacio", "notificacio", "notificacio", "procrastinacio"], 2.4], gap: 0.4 },
+  gossos:    { view: [380, 150, 780, 540], path: TD_DEMO_ROAD, slots: [[640, 330]], spawn: [["notificacio", "procrastinacio", "notificacio", "notificacio", "procrastinacio"], 2.6], gap: 0.6 },
+  superconductor: { view: [380, 150, 780, 540], path: TD_DEMO_ROAD, slots: [[640, 330]], spawn: [["notificacio", "procrastinacio", "notificacio", "notificacio", "procrastinacio"], 2.4], gap: 0.4 },
+  mussol:    { view: [380, 150, 780, 540], path: TD_DEMO_ROAD, slots: [[640, 330], [860, 330]], allies: ["termometre"], spawn: [["procrastinacio", "notificacio", "procrastinacio", "notificacio"], 2.6], gap: 0.6 }, // (el Termòmetre marca: es veu quan la XOR es complix i quan no)
+  barrerallaus: { view: [380, 150, 780, 540], path: TD_DEMO_ROAD, slots: [[640, 330]], spawn: [["notificacio", "procrastinacio", "notificacio", "notificacio", "procrastinacio"], 2.6], gap: 0.4 },
+  sondaneu:  { view: [380, 150, 780, 540], path: TD_DEMO_ROAD, slots: [[720, 330], [540, 330]], allies: ["raquetes"], spawn: [["procrastinacio", "procrastinacio", "notificacio"], 3], gap: 0.7 },
+  linx:      { view: [380, 150, 780, 540], path: TD_DEMO_ROAD, slots: [[640, 330]], spawn: [["notificacio", "procrastinacio", "notificacio", "notificacio", "procrastinacio"], 2.6], gap: 0.5 },
+  ren:       { view: [380, 150, 780, 540], path: TD_DEMO_ROAD, slots: [[640, 330]], spawn: [["notificacio", "procrastinacio", "notificacio", "notificacio", "procrastinacio"], 2.4], gap: 0.4 },
   raquetes:  { view: [420, 150, 720, 500], path: TD_DEMO_ROAD, slots: [[720, 330]], spawn: [["procrastinacio"], 3.4] },
   llebreartica: { view: [420, 150, 720, 500], path: TD_DEMO_ROAD, slots: [[720, 330]], spawn: [["notificacio", "procrastinacio", "notificacio", "notificacio"], 2.2], gap: 0.6 },
   // (20/12) les Úniques: la Granoteta reina amb dues amigues (l'aura i el decret), el Tió amb un grup atapeït (el confeti)

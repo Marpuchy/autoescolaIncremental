@@ -775,6 +775,31 @@ const TD_DEFENDERS = {
                  desc: "Una llebre blanca que viu en un cau a la neu. Ix d'un bot damunt d'una distracció, rebota a la de més a prop (un 70 % del mal) i torna al cau. Les que xafa queden marcades: reben un 15 % més de mal de totes." },
   liquen:      { mode: "glf", subj: "cns", rar: "rar", name: "Líquen dels rens", dmg: 16, rate: 1.2, range: 240, cost: 55, role: "liquen", liquen: { per: 0.08, max: 8, mana: 6 },
                  desc: "El que mengen els rens quan tot és neu. Creix molt a poc a poc: cada onada que passa pega un 8 % més (fins a un 64 %) i dona 6 de maná. Si el vens, torna a començar." },
+  // les èpiques (23/12)
+  guineu:      { mode: "gli", subj: "alg", rar: "epic", name: "Guineu polar (r, θ)", dmg: 21, rate: 0.9, range: 250, cost: 80, role: "polar", polar: { half: 30 },
+                 special: { every: 6, type: "volta", mult: 1.5 },
+                 desc: "Una guineu blanca que només entén les coordenades polars: r, com de lluny; θ, cap a on. Marca un angle i escombra amb la cua un sector sencer del seu abast: pega a totes les que hi ha dins. Cada 6 tirs, volta completa: θ fa 360° i les agafa totes (×1,5)." },
+  gossos:      { mode: "gli", subj: "prg", rar: "epic", name: "Gossos de la cua", dmg: 36, rate: 1.05, range: 270, cost: 80, role: "cua", pcs: 3,
+                 special: { every: 5, type: "buidacua", n: 3, mult: 1.3 },
+                 desc: "Tres huskys lligats en fila, com una cua FIFO: el primer que entra és el primer que ix. Ataquen sempre la distracció que fa més temps que va entrar al mapa, i no la deixen fins que cau. Cada 5 tirs buiden la cua: els tres alhora contra les tres més antigues (×1,3)." },
+  superconductor: { mode: "gli", subj: "maq", rar: "epic", name: "Superconductor", dmg: 26, rate: 0.95, range: 265, cost: 80, role: "super", sup: { jumps: 1, radius: 210 },
+                 special: { every: 6, type: "zeroohm", jumps: 5 },
+                 desc: "Una ceràmica tan freda que no té resistència, amb un imant que hi sura damunt. La seua descàrrega passa a la distracció de més a prop sense perdre gens de mal. Cada 6 tirs, 0 Ω: passa per cinc més, totes amb el mal sencer." },
+  mussol:      { mode: "gli", subj: "dad", rar: "epic", name: "Mussol nival XOR", dmg: 22, rate: 0.95, range: 280, cost: 80, role: "xor", pcs: 2, xor: { k: 2 },
+                 special: { every: 5, type: "udol", radius: 120, mult: 1.2 },
+                 desc: "Mira dues coses de cada distracció: A, si té més de mitja vida; B, si està marcada. Si se'n complix una i només una (A ⊕ B), pega el doble. Si es complixen totes dues o cap, pega normal. Cada 5 tirs, un udol: ho mira en totes les del voltant de l'objectiu i els pega a totes (×1,2)." },
+  barrerallaus:{ mode: "glf", subj: "mnt", rar: "epic", name: "Barrera d'allaus", dmg: 28, rate: 0.85, range: 250, cost: 80, role: "pcs", pcs: 3, tanca: { n: 2, hold: 0.9, boss: 0.3, k: 1.2 },
+                 special: { every: 6, type: "allaueta", mult: 1.1, back: 60, boss: 15, radius: 130 },
+                 desc: "Els tancats de fusta que es posen al vessant perquè la neu no baixe. Llança blocs de neu i planta fins a dues tanques al camí: cada distracció que n'hi creua una s'hi para 0,9 s i rep mal (una vegada per tanca; damunt del gel patinen i no es paren). Cada 6 tirs, la neu acumulada cau de les tanques: ×1,1 i torna arrere 60 les del voltant." },
+  sondaneu:    { mode: "glf", subj: "pin", rar: "epic", name: "Sonda de neu", dmg: 33, rate: 0.9, range: 270, cost: 80, role: "sonda", sonda: { per: 0.1, max: 0.4, dur: 4 },
+                 special: { every: 5, type: "puntfeble", mult: 2.5 },
+                 desc: "La sonda amb què es busca davall d'una allau. La clava a una distracció i, a cada punxada, li troba millor el punt feble: rep un 10 % més de mal de totes durant 4 s (fins a un 40 %). Cada 5 tirs l'encerta de ple: ×2,5 a la més forta de l'abast." },
+  linx:        { mode: "glf", subj: "fau", rar: "epic", name: "Linx boreal", dmg: 26, rate: 0.95, range: 270, cost: 80, role: "linx", linx: { first: 2.2 },
+                 special: { every: 5, type: "emboscada", n: 3 },
+                 desc: "S'amaga a la neu fins que només se li veuen les orelles. El primer salt damunt de cada distracció és per sorpresa: ×2,2. Prefereix sempre les que encara no l'han vist. Cada 5 tirs, emboscada: salta damunt de tres alhora, i totes compten com a sorpresa." },
+  ren:         { mode: "glf", subj: "cns", rar: "epic", name: "Ren migrador", dmg: 29, rate: 0.95, range: 255, cost: 80, role: "pcs", pcs: 2,
+                 special: { every: 6, type: "migracio", n: 4, len: 620, mult: 0.4, slow: 0.35, dur: 4 },
+                 desc: "Els rens fan la migració per terra més llarga del món. Este espenta grapats de neu amb les peülles. Cada 6 tirs passa la rabera: quatre rens baixen corrent pel camí, cap a l'entrada; cada un pega a totes les que troba (un 40 %) i, amb la neu xafada, caminen un 35 % més a poc a poc 4 s." },
   puntverd:    { mode: "mtf", subj: "cns", rar: "comu", name: "Punt verd", dmg: 15, rate: 1.6, range: 230, cost: 30, role: "pcs", pcs: 3,
                  desc: "Un contenidor de reciclatge. Llança els envasos (llandes, botelles i brics) que algú hi ha tirat ben separats." },
   hotel:       { mode: "mtf", subj: "cns", rar: "epic", name: "Hotel d'insectes", dmg: 12, rate: 0.9, range: 260, cost: 80, role: "pcs", pcs: 3, splash: { radius: 60, k: 0.6 },
@@ -1110,7 +1135,7 @@ const TD_ELEMENTS = {
   ombra:    { name: "Ombra",    icon: "🌑", color: "#8e7dff", always: true }, // la foscor abissal: el Leviatan del límit (com que sempre fa el doble, té la meitat de mal a la fitxa)
 };
 const TD_ELEM_WEAK = 2, TD_ELEM_STRONG = 0.3; // feble: el doble de dany; forta: menys d'un terç
-const TD_DEFENDER_ELEMENT = { flockoch: "gel", pingui: "arca", dissipador: "gel", termometre: "foc", avetnevat: "gel", raquetes: "fisic", llebreartica: "fisic", liquen: "natura",
+const TD_DEFENDER_ELEMENT = { flockoch: "gel", pingui: "arca", dissipador: "gel", termometre: "foc", avetnevat: "gel", raquetes: "fisic", llebreartica: "fisic", liquen: "natura", guineu: "buit", gossos: "arca", superconductor: "electric", mussol: "gel", barrerallaus: "gel", sondaneu: "fisic", linx: "fisic", ren: "natura",
   granreina: "aigua", tio: "foc", estrellareis: "llum", tioreis: "llum",
   sumador: "buit", vector: "buit", determinant: "buit", lambda: "buit",
   puntcoma: "arca", ifelse: "arca", compilador: "buit", stack: "arca",
@@ -1319,6 +1344,11 @@ const tdArtSlot = id => TD_ARTIFACTS[id]?.slot;
 // La Metròpoli (món 1): el Televisor de tub (onada 50) dona a cada sala la seua peça
 Object.assign(TD_ARTIFACTS, {
   // (15/12) cada peça dona el seu stat i un efecte de la mecànica del seu món (les d'en Marc i l'Alba del mateix cap, el mateix)
+  // la Glacera, món 1 (23/12; en Marc va triar les idees). icePush: els colps damunt del gel espenten més
+  gebre:      { name: "Branquies de gebre", icon: "❄️", slot: "branquies", boss: "pantallablava", world: 601, stat: "range", value: 0.12, stat2: "icePush", value2: 0.25,
+               desc: lvl => `Les branquies de l'ajolot, fetes de cristalls de gebre que creixen a poc a poc, es trenquen i tornen a créixer. +${Math.round(0.12 * tdArtMult(lvl) * 100)} % d'abast, i els colps damunt del gel espenten un ${Math.round(0.25 * tdArtMult(lvl) * 100)} % més.` },
+  gorrollana: { name: "Gorro de llana", icon: "🧶", slot: "cap", boss: "tollcreix", world: 701, stat: "range", value: 0.12, stat2: "icePush", value2: 0.25,
+               desc: lvl => `Un gorro de punt amb orelleres i un pompó nevat. +${Math.round(0.12 * tdArtMult(lvl) * 100)} % d'abast, i els colps damunt del gel espenten un ${Math.round(0.25 * tdArtMult(lvl) * 100)} % més.` },
   antenaconill: { name: "Branquies de cables", icon: "🔌", slot: "branquies", boss: "televisor", world: 401, stat: "range", value: 0.12, stat2: "bossMetro", value2: 0.2,
                desc: lvl => `Les branquies fetes de cables de colors, amb una clavilla, un endoll o un jack a cada punta, que espurnegen. +${Math.round(0.12 * tdArtMult(lvl) * 100)} % d'abast i +${Math.round(0.2 * tdArtMult(lvl) * 100)} % de mal als caps de la Metròpoli.` },
   timbre:     { name: "Esprai de grafiti neó", icon: "🎨", slot: "ma", boss: "repartidor", world: 402, stat: "rate", value: 0.1, stat2: "redLong", value2: 0.5,
@@ -1953,15 +1983,15 @@ TD_WORLDS.push({ ...TD_WORLDS.find(w => w.id === 206), id: 306, mode: "abf", nam
 // mapa (valen per a tots els camins que hi passen). Allà no se les pot frenar ni parar, van més de pressa i cada colp les espenta arrere (17-glacera.js)
 TD_WORLDS.push(
   { id: 601, mode: "gli", name: "La Pista de l'arxiu", layout: "Pista", hp: 0.3, mana: 0, glac: true,
-    // (norma de Marc, 23/12) mapes grans, amb molts buits i sempre dues entrades: una per l'esquerra i una per baix, que s'ajunten
-    view: [-420, -180, 2400, 1350],
-    paths: [[[-480, 120], [140, 120], [140, 560], [560, 560], [560, 180], [980, 180], [980, 620], [1400, 620], [1400, 200], [1840, 200], [1840, 760]],
-      [[180, 1230], [180, 860], [980, 860], [980, 620], [1400, 620], [1400, 200], [1840, 200], [1840, 760]]],
-    ice: [[[140, 260], [140, 560], [430, 560]], [[560, 420], [560, 180], [820, 180]], [[340, 860], [850, 860]], [[1130, 620], [1400, 620], [1400, 380]], [[1840, 340], [1840, 590]]],
-    slots: [[280, 420], [840, 730], [420, 300], [1120, 480], [700, 330], [1260, 490], [420, 700], [1120, 760], [840, 480], [1540, 340], [280, 250], [560, 1000], [1260, 330], [1700, 500], [700, 480],
-      [10, 420], [1700, 340], [320, 1000], [1540, 490], [800, 1000], [-110, 250], [1540, 60], [700, 700], [1700, 650]],
-    crystal: [1840, 755], student: [-270, 640],
-    ext: { pres: [[[-860, -180], [-480, -180]], [[-860, 1230]]], slots: [[-620, -50], [-350, -40], [-340, 260], [-420, 1100], [-160, 1100], [50, 1000]], view: [-800, -380, 3040, 1710] },
+    // (norma de Marc, 23/12) mapes grans i sempre amb dues entrades. Més mapa = més buits, però ben separats (225 o més entre ells)
+    view: [-600, -300, 2800, 1575],
+    paths: [[[-660, 60], [60, 60], [60, 560], [560, 560], [560, 60], [1060, 60], [1060, 640], [1560, 640], [1560, 60], [2040, 60], [2040, 710]],
+      [[60, 1335], [60, 980], [1060, 980], [1060, 640], [1560, 640], [1560, 60], [2040, 60], [2040, 710]]],
+    ice: [[[60, 220], [60, 560], [400, 560]], [[560, 440], [560, 60], [860, 60]], [[260, 980], [880, 980]], [[1200, 640], [1560, 640], [1560, 360]], [[2040, 220], [2040, 500]]],
+    slots: [[420, 310], [920, 570], [1200, 500], [700, 440], [760, 840], [1420, 370], [200, 430], [1250, 780], [920, 310], [1700, 440], [480, 770], [200, 180], [700, 180], [1200, 240], [1900, 310],
+      [200, 770], [1700, 180], [1480, 780], [330, 1120], [-100, 200], [640, 1120], [1890, 560], [-400, 200]],
+    crystal: [2040, 705], student: [-380, 660],
+    ext: { pres: [[[-1060, -300], [-660, -300]], [[-1060, 1335]]], slots: [[-460, -130], [-830, -140], [-160, 1130], [-480, 1130], [-800, 1130]], view: [-1100, -440, 3420, 1924] },
     waves: [
       [["notificacio", 8, 0.9]],
       [["notificacio", 8, 0.8], ["cursorgel", 3, 1.6]],

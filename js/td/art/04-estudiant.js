@@ -545,7 +545,7 @@ function tdStudentSvg0(equipped = [], attrs = "", force = null) { // force: un v
   const front = paint(tdDruidBook(TD_STUDENT_FRONT, skinId, S));
   const FX = S || TD_FROG_SKIN_FX[skinId] || {}; // (15/12) la pell: detall i efectes (cuques de llum que volen, molsa que creix)
   return `<svg viewBox="-4 -12 152 160" class="td-student-svg druid" aria-label="Estudiant (granoteta)" overflow="visible" ${attrs}>${SX ? `<g class="sfx">${SX.back}</g>` : ""}${S ? S.back : tdDruidBack(skinId)}${paint(TD_STUDENT_BACK)}${FX.body || ""}
-    ${w.map(x => x.back || "").join("")}${S ? S.hat : tdDruidHat(skinId)}${w.flatMap(x => x.hides || []).reduce((f, cls) => f.replace(new RegExp(`<ellipse class="${cls}"[^>]*/>`), ""), front)}${w.map(x => paint(x.front || "")).join("")}${FX.over || ""}${SX ? `<g class="sfx">${SX.front}</g>` : ""}</svg>`;
+    ${w.map(x => x.back || "").join("")}${S ? S.hat : w.some(x => x.noHat) ? "" : tdDruidHat(skinId)}${w.flatMap(x => x.hides || []).reduce((f, cls) => f.replace(new RegExp(`<ellipse class="${cls}"[^>]*/>`), ""), front)}${w.map(x => paint(x.front || "")).join("")}${FX.over || ""}${SX ? `<g class="sfx">${SX.front}</g>` : ""}</svg>`;
 }
 // ---- (15/12) la Metròpoli, peces noves de l'ajolot (en Marc va triar les idees): branquies de cables i de pantalla, l'esprai
 // de grafiti i el comandament de la tele a la pota, i la pell de rètol de neó. Les de la pota l'alcen i l'agafen de veritat:

@@ -91,6 +91,90 @@ const { f, N, P, B, D, C, mir, pc } = TD_FI, G = TD_GLOW, SNOW = "#e8f8ff", ICE 
       ${pots.map(([x, y], i) => `<g class="pot">` + pc(i, `<path d="M${x} ${y + 9} V${y + 2}" stroke="${li}" stroke-width="2.4" stroke-linecap="round"/><path d="M${x - 5} ${y - 2} Q${x} ${y - 7} ${x + 5} ${y - 2} Q${x + 3} ${y + 3} ${x} ${y + 3} Q${x - 3} ${y + 3} ${x - 5} ${y - 2} Z" fill="${cap}" stroke="#ffd0c8" stroke-width="1.2"/>`) + `</g>`).join("")}`,
     proj: `<path d="M-7 -1 Q0 -9 7 -1 Q4 5 0 5 Q-4 5 -7 -1 Z" fill="${cap}" stroke="#ffd0c8" stroke-width="1.6"/><path d="M0 5 V10" stroke="${li}" stroke-width="2.6" stroke-linecap="round"/><circle cx="10" cy="-6" r="1.6" fill="${li}"/><circle cx="12" cy="2" r="1.2" fill="${li}"/>`, throw: { c: [60, 34] } } }); }
 
+// ================================================================ les èpiques
+{ // Guineu polar: asseguda de perfil (mira a l'esquerra) damunt d'un paper de coordenades polars
+  const c = G.alg, g = [16, 30, 44].map(r => `<circle cx="60" cy="58" r="${r}"/>`).join("") + Array.from({ length: 12 }, (_, i) => { const a = i * Math.PI / 6; return `<path d="M${f(60 + Math.cos(a) * 16)} ${f(58 + Math.sin(a) * 16)} L${f(60 + Math.cos(a) * 46)} ${f(58 + Math.sin(a) * 46)}"/>`; }).join("");
+  Object.assign(TD_ART, { guineu: { svg: `${runeBase(c)}<g class="graella" fill="none" stroke="${c}" stroke-width="1" opacity="0.5">${g}</g>
+      <g class="cuap">${B("M72 97 C92 104 112 92 110 72 C109 58 99 48 88 52 C94 60 93 74 84 80 C78 84 70 84 66 88 Z", SNOW, c, 2.4)}${D("M78 93 C92 94 102 84 101 70", "#b8c8e8", 2, 0.9)}${P("M88 52 C96 50 103 55 107 62 C101 60 96 60 93 62 C92 58 90.4 55 88 52 Z", "#8fa4d8")}</g>
+      ${B("M49 62 C58 57 72 61 78 74 C84 87 81 99 75 103 H45 C40 103 41 98 46 97 C42 86 42 71 49 62 Z", SNOW, c, 2.4)}${D("M72 101 C64 96 64 83 74 79 M54 76 C54 86 52 93 47 100", c, 1.7, 0.75)}
+      ${B("M23 55 C27 50 34 48 38 45 L39 30 C44 32 48 35 50 38 C54 37 58 37 61 38 L69 29 C71 34 72 41 71 47 C73 57 66 67 56 68 C47 69 42 64 36 61 C31 60 26 60 23.6 58.4 C22 57.4 22 56 23 55 Z", SNOW, c, 2.4)}
+      ${P("M41 34 C44 36 46 38 47.6 40.4 L42 43 Z M67.6 33 C68.6 36.6 69 40 68.6 43 L63 40 Z", "#c8b8f0")}<g class="ulls">${C(47, 50.5, 3, "#1a1438")}${C(46, 49.4, 1.1, "#fff")}</g>${C(24.4, 55.6, 2.6, "#1a1438")}${D("M27 59.6 Q32 61 36 60", "#1a1438", 1.4, 0.8)}
+      <text x="88" y="34" font-size="13" font-style="italic" font-weight="800" font-family="Georgia, serif" fill="${c}">θ</text>`,
+    proj: `<path d="M0 0 L20 -8 A22 22 0 0 1 20 8 Z" fill="${c}" opacity="0.5" stroke="#fff" stroke-width="1.4"/>`, throw: { c: [60, 60] } } }); }
+
+{ // Gossos de la cua: tres huskys en fila, lligats, amb el número de torn a l'arnés. El de davant és el 0 (.pc.k0-k2)
+  const c = G.prg, fosc = "#33465a";
+  const gos = n => `${B("M13 -13 C26 -14 29 -31 18 -37 C22 -29 18 -22 9 -21 Z", SNOW, c, 1.8)}${B("M-12 -34 C-2 -38 12 -32 17 -20 C21 -9 19 0 15 0 H-14 C-17 0 -16 -4 -12 -5 C-15 -14 -16 -26 -12 -34 Z", fosc, c, 2)}${P("M-12 -32 C-6 -30 -5 -18 -8 -5 L-13 -1.4 C-15 -2 -14 -4 -12 -5 C-15 -14 -15.6 -24 -12 -32 Z", SNOW)}
+    ${B("M-33 -40 C-29 -44 -24 -45 -20 -46 L-19 -60 L-12 -51.4 H-5 L2 -60 L4 -45 C5 -36 -2 -29 -10 -29 C-17 -29 -21 -33 -26 -34 L-31 -34.6 C-34 -35.4 -34.6 -38.4 -33 -40 Z", fosc, c, 2)}${P("M-32.6 -39 C-27 -42 -22 -43 -18 -42 C-11 -41 -10 -34 -13 -30.4 C-18 -30.6 -22 -33.6 -27 -34.8 L-31 -35.4 C-33 -36 -33.4 -38 -32.6 -39 Z M-17 -47 C-15 -50 -10 -50 -9 -47 C-11 -45.6 -15 -45.6 -17 -47 Z", SNOW)}
+    ${C(-14.4, -43.4, 2.2, "#7fe8ff")}${C(-14.8, -43.4, 1, "#0a1a2a")}${C(-32.4, -38.4, 1.9, "#0a1a2a")}<path d="M-13 -29 C-6 -25 2 -26 7 -30" stroke="#ff6a5a" stroke-width="3.4" fill="none" stroke-linecap="round"/><circle cx="3" cy="-15" r="6.4" fill="#04100c" stroke="${c}" stroke-width="1.4"/><text x="3" y="-11.8" text-anchor="middle" font-size="9" font-weight="800" font-family="ui-monospace, Menlo, monospace" fill="${c}">${n}</text>`;
+  const corre = `<g transform="translate(2 12) scale(0.62)">${P("M20 -22 C30 -26 36 -36 32 -42 C32 -34 24 -30 16 -28 Z", SNOW)}<path d="M-14 -30 C0 -34 16 -30 22 -22 L34 -8 L30 -5 L16 -13 L2 -13 L-14 -8 L-28 -2 L-31 -6 L-18 -15 Z" fill="${fosc}" stroke="${c}" stroke-width="2.4" stroke-linejoin="round"/><path d="M-44 -34 C-40 -39 -34 -40 -30 -40 L-24 -50 L-20 -42 L-12 -46 L-12 -34 C-12 -26 -20 -22 -26 -24 L-41 -28 C-45 -29 -46 -32 -44 -34 Z" fill="${fosc}" stroke="${c}" stroke-width="2.4" stroke-linejoin="round"/><path d="M-43 -33 L-30 -36 L-24 -28 L-40 -29 Z" fill="${SNOW}"/><circle cx="-27" cy="-36" r="2.4" fill="#7fe8ff"/></g>`;
+  Object.assign(TD_ART, { gossos: { svg: `${runeBase(c)}<path d="M40 72 Q52 80 64 70 Q78 78 90 66 L108 74" stroke="#ff9a7a" stroke-width="2" fill="none" stroke-linecap="round"/>${B("M104 104 V70 M104 70 H110", "none", "#c8925a", 3)}
+      ${[[92, 94, 0.84, 2], [68, 100, 0.94, 1], [40, 106, 1.04, 0]].map(([x, y, s, n]) => pc(n, `<g transform="translate(${x} ${y}) scale(${s})">${gos(n)}</g>`)).join("")}`,
+    proj: corre, throw: { c: [44, 78] } } }); }
+
+{ // Superconductor: el disc de ceràmica fred, la boira de nitrogen i l'imant que hi sura damunt, amb les línies de camp que l'esquiven
+  const c = G.maq, N1 = "#ff6a6a", S1 = "#5a9aff", ell = (cx, cy, rx, ry) => `M${cx - rx} ${cy} A${rx} ${ry} 0 0 0 ${cx + rx} ${cy} A${rx} ${ry} 0 0 0 ${cx - rx} ${cy} Z`;
+  const camp = [[24, 40], [34, 30], [44, 19]].map(([w, h]) => mir(x => `M60 ${52 - h * 0.62} C${x(w * 0.9)} ${52 - h} ${x(w)} ${52 + h * 0.2} ${x(w * 0.72)} ${78 - w * 0.14} `)).join("");
+  Object.assign(TD_ART, { superconductor: { svg: `${runeBase(c)}${D(camp, c, 1.4, 0.6)}${B("M22 88 L28 104 H92 L98 88 Z", "#1a2a38", "#9fb4c6", 2.4)}${P(ell(60, 88, 38, 9), "#bfeefc", 0.35)}
+      ${B(`M34 80 V89 A26 7.6 0 0 0 86 89 V80`, "#0a0e14", c, 2.4)}${B(ell(60, 80, 26, 7.6), "#161c26", c, 2.2)}${D("M42 80 A18 5 0 0 1 60 75", "#fff", 1.4, 0.5)}
+      <g class="iman">${B("M42 44 L49 38 H85 L78 44 V60 H42 Z", "#3a4654", "#dfe8f0", 2.2)}<rect x="42" y="44" width="18" height="16" fill="${N1}"/><rect x="60" y="44" width="18" height="16" fill="${S1}"/><path d="M78 44 L85 38 V54 L78 60 Z" fill="#2f62b0"/><path d="M42 44 L49 38 H67 L60 44 Z" fill="#ff9a94"/><path d="M60 44 L67 38 H85 L78 44 Z" fill="#8fbcff"/>
+        <text x="51" y="56.4" text-anchor="middle" font-size="11" font-weight="800" fill="#fff" font-family="system-ui">N</text><text x="69" y="56.4" text-anchor="middle" font-size="11" font-weight="800" fill="#fff" font-family="system-ui">S</text></g>
+      <g class="boira">${[[26, 92, 8], [42, 97, 9], [60, 99, 10], [79, 97, 9], [95, 92, 8]].map(([x, y, r]) => C(x, y, r, "#e8f8ff", 0.34)).join("")}</g>${pc(0, C(60, 70, 2.6, "#fff") + `<circle cx="60" cy="70" r="5" fill="${c}" opacity="0.4"/>`)}`,
+    proj: `<circle cx="-6" r="4" fill="#fff" stroke="${c}" stroke-width="1.6"/><circle cx="6" r="4" fill="#fff" stroke="${c}" stroke-width="1.6"/><path d="M-2 0 H2" stroke="${c}" stroke-width="2"/>`, throw: { c: [60, 66] } } }); }
+
+{ // Mussol nival XOR: de cara, blanc amb les barres fosques, posat damunt de la porta lògica XOR. Llança una ploma blanca (1) i una de fosca (0)
+  const c = G.dad, dk = "#2a3040";
+  const cos = mir((x, s) => s < 0 ? `M60 10 C${x(15)} 10 ${x(25)} 20 ${x(25)} 34 C${x(33)} 46 ${x(34)} 68 ${x(22)} 86 Q${x(12)} 90 60 90 ` : `Q${x(12)} 90 ${x(22)} 86 C${x(34)} 68 ${x(33)} 46 ${x(25)} 34 C${x(25)} 20 ${x(15)} 10 60 10 Z`);
+  const ala = x => `M${x(25)} 40 C${x(34)} 50 ${x(35)} 68 ${x(24)} 84 C${x(20)} 72 ${x(19)} 52 ${x(25)} 40 Z `, disc = x => `M60 24 C${x(6)} 18 ${x(21)} 20 ${x(21)} 33 C${x(21)} 44 ${x(8)} 49 60 46 `;
+  const barres = [[54, 7], [54, 0], [61, 11], [61, 4], [68, 8], [68, 0], [75, 11], [75, 4], [81, 7], [81, 0]].map(([y, d]) => d ? mir(x => `M${x(d - 2.2)} ${y} Q${x(d)} ${y + 2.6} ${x(d + 2.2)} ${y} `) : `M57.8 ${y} Q60 ${y + 2.6} 62.2 ${y} `).join("") + [[16, 6], [16, 12], [20, 17]].map(([y, d]) => mir(x => `M${x(d - 1.4)} ${y} L${x(d + 1.4)} ${y + 1} `)).join("");
+  const ploma = (fill, line) => `<path d="M-12 0 C-6 -6 6 -6 13 0 C6 6 -6 6 -12 0 Z" fill="${fill}" stroke="${line}" stroke-width="1.6"/><path d="M-16 0 H9 M-4 0 L0 -3.6 M2 0 L6 -3 M-4 0 L0 3.6 M2 0 L6 3" stroke="${line}" stroke-width="1.2" fill="none"/>`;
+  Object.assign(TD_ART, { mussol: { svg: `${runeBase(c)}${D("M10 93 H34 M10 101 H34 M92 97 H110", c, 2, 0.9)}${B("M34 88 H60 Q82 88 94 97 Q82 106 60 106 H34 Q43 97 34 88 Z", "#1c1a10", c, 2.6)}${N("M28 88 Q37 97 28 106", c, 2.6)}
+      <g class="au">${B(cos, SNOW, c, 2.6)}${D(barres, dk, 2, 0.85)}${B(mir(ala), "#dce8f2", c, 1.8)}${D(mir(x => `M${x(28)} 54 L${x(24)} 57 M${x(30)} 63 L${x(24)} 66 M${x(28)} 73 L${x(23.6)} 75 `), dk, 1.8, 0.8)}${P(mir(disc), "#fff")}${D(mir(disc), "#b8c8d8", 1.2, 0.9)}
+        <g class="ulls">${[49.6, 70.4].map(x => C(x, 34, 6.6, "#ffc82a") + `<circle cx="${x}" cy="34" r="6.6" fill="none" stroke="${dk}" stroke-width="1.6"/>` + C(x, 34, 3.3, "#0c0e14") + C(x - 1.4, 32.4, 1.2, "#fff")).join("")}</g>${P("M57 38 Q60 36 63 38 L60 46 Z", dk)}${P("M50 86 q2 6 4 0 q2 6 4 0 Z M62 86 q2 6 4 0 q2 6 4 0 Z", "#2a3040")}</g>
+      ${pc(0, `<g transform="translate(29 66) rotate(96) scale(0.72)">${ploma("#fff", "#8fa4b8")}</g>`)}${pc(1, `<g transform="translate(91 66) rotate(84) scale(0.72)">${ploma(dk, c)}</g>`)}`,
+    projs: [ploma("#fff", "#8fa4b8"), ploma(dk, c)], throw: { c: [60, 60] } } }); TD_ART.mussol.proj = TD_ART.mussol.projs[0]; }
+
+{ // Barrera d'allaus: els panells de taulons amb els puntals, la neu retinguda darrere i tres blocs damunt (.pc)
+  const c = G.mnt, w = "#c8925a", w2 = "#8a5a34";
+  const bloc = (x, y) => `<path d="M${x - 9} ${y - 6} L${x - 5} ${y - 11} H${x + 12} L${x + 9} ${y - 6} Z" fill="#fff"/><rect x="${x - 9}" y="${y - 6}" width="18" height="13" rx="2" fill="#dff4fd" stroke="#8fc0dc" stroke-width="1.5"/><path d="M${x + 9} ${y - 6} L${x + 12} ${y - 11} V${y + 2} L${x + 9} ${y + 7} Z" fill="#a4cce2"/>`;
+  Object.assign(TD_ART, { barrerallaus: { svg: `${runeBase(c)}${P("M14 104 C14 70 24 44 42 40 C54 30 72 32 80 41 C98 44 107 70 107 104 Z", SNOW)}${D("M26 74 Q34 56 46 54 M78 52 Q92 58 97 76", "#a4cce2", 2.2, 0.9)}
+      ${pc(0, bloc(37, 41))}${pc(1, bloc(60, 34))}${pc(2, bloc(84, 42))}${N("M34 58 L18 105 M86 58 L102 105", w2, 3.4)}
+      ${[56, 67, 78, 89].map((y, i) => `<path d="M${20 - (i % 2)} ${y} H${100 + (i % 2)} V${y + 7} H${20 - (i % 2)} Z" fill="${i % 2 ? "#4a2e18" : "#573720"}" stroke="${w}" stroke-width="2" stroke-linejoin="round"/>`).join("")}${D("M30 59.6 H52 M66 59.6 H90 M26 70.6 H40 M58 81.6 H86 M34 92.6 H60", w, 1, 0.6)}
+      ${[30, 60, 90].map(x => B(`M${x - 3.4} 49 L${x} 45 L${x + 3.4} 49 V106 H${x - 3.4} Z`, "#3a2414", c, 2)).join("")}${P("M22 56 Q30 49 40 54 Q50 49 58 54 Q70 48 80 54 Q90 49 99 56 Z", "#fff")}${P("M12 106 Q26 97 42 102 Q60 96 78 102 Q94 97 109 106 Q60 113 12 106 Z", SNOW)}`,
+    proj: `<g transform="scale(0.9)">${bloc(0, 0)}</g>`, throw: { c: [60, 36] } } }); }
+
+{ // Sonda de neu: un tall del mantell amb les seues capes (la feble, roja) i la sonda clavada, per trams, amb el banderí
+  const c = G.pin, tram = (x0, y0, n, L) => Array.from({ length: n }, (_, i) => `<rect x="${x0 - 2.2}" y="${f(y0 + i * L)}" width="4.4" height="${f(L - 0.8)}" rx="1" fill="${i % 2 ? "#e8eef4" : "#ff5a4a"}" stroke="#2a1c10" stroke-width="0.8"/>`).join("");
+  Object.assign(TD_ART, { sondaneu: { svg: `${runeBase(c)}${B("M20 72 L30 64 H102 L96 72 V104 H20 Z", "#3f7a9c", ICE, 2.2)}${P("M20 72 L30 64 H102 L96 72 Z", "#fff")}${P("M20 72 H96 V80 Q78 83 58 79.6 Q38 77 20 81 Z", SNOW)}${P("M20 81 Q38 77 58 79.6 Q78 83 96 80 V90 H20 Z", "#a8d4ea")}${P("M20 91 Q46 94 70 90.6 L96 92 V104 H20 Z", "#5f9cbe")}
+      <path class="feble" d="M20 90.4 Q46 93.4 70 90 L96 91.4" fill="none" stroke="#ff5a4a" stroke-width="2.8" stroke-dasharray="5 4"/>${P("M96 72 L102 64 V95 L96 104 Z", "#2f6a8c")}
+      <g class="pal">${pc(0, tram(58, 10, 8, 10) + `<path d="M55.4 90 H60.6 L58 97 Z" fill="#e8eef4" stroke="#2a1c10" stroke-width="0.8"/>` + `<circle cx="58" cy="7" r="3.6" fill="none" stroke="${c}" stroke-width="2.4"/>`)}${B("M61 16 L84 22 L61 30 Z", "#3a2410", c, 2.2)}<text x="67.6" y="25.8" font-size="7.6" font-weight="800" fill="${c}" font-family="system-ui">2 m</text></g><ellipse cx="58" cy="68.4" rx="7" ry="2.4" fill="#5f9cbe"/>
+      <g class="ona" fill="none" stroke="#ff8a7a" stroke-width="1.8"><circle cx="58" cy="91" r="5"/><circle cx="58" cy="91" r="9.6" opacity="0.6"/></g>`,
+    proj: `<g transform="rotate(-90) scale(0.62)"><g transform="translate(0 -46)">${tram(0, 0, 8, 10)}<path d="M-4 80 H4 L0 92 Z" fill="#fff" stroke="#2a1c10" stroke-width="1"/></g></g>`, throw: { c: [58, 50] } } }); }
+
+{ // Linx boreal: ajupit darrere d'un caramull de neu, la cara de front amb els pinzells de les orelles i les patilles
+  const c = G.fau, pel = "#b89a7c", pel2 = "#e8dcc8", dk = "#2a2220";
+  const cap = `${B("M-15 -8 L-16 -25 L-6 -17 Q0 -18.6 6 -17 L16 -25 L15 -8 C18 -2 19 4 24 10 L15 11.6 L17 18 L8 16 Q0 21 -8 16 L-17 18 L-15 11.6 L-24 10 C-19 4 -18 -2 -15 -8 Z", pel, c, 2.2)}${P("M-13 -12 L-13.6 -20 L-8 -15.4 Z M13 -12 L13.6 -20 L8 -15.4 Z", dk)}<path d="M-16 -25 L-18.6 -36 M16 -25 L18.6 -36" stroke="${dk}" stroke-width="3" stroke-linecap="round"/><path d="M-16.6 -27 L-18.6 -36 M16.6 -27 L18.6 -36" stroke="${c}" stroke-width="0.9" stroke-linecap="round"/>
+    ${P("M0 0 C8 0 13 6 11 11 C8 17 -8 17 -11 11 C-13 6 -8 0 0 0 Z M-24 10 L-15 5 L-13 11 L-17 18 L-15 11.6 Z M24 10 L15 5 L13 11 L17 18 L15 11.6 Z", pel2)}${D("M-4 -14 V-9 M0 -15 V-9 M4 -14 V-9 M-13 1 L-19 3 M13 1 L19 3", dk, 1.6, 0.85)}
+    <g class="ulls">${[-7, 7].map(x => `<ellipse cx="${x}" cy="-3" rx="4" ry="3.4" fill="#ffc23f" stroke="${dk}" stroke-width="1.2"/><ellipse cx="${x}" cy="-3" rx="1.3" ry="2.9" fill="${dk}"/>`).join("")}</g>${P("M-3 3 H3 L0 6.6 Z", "#e08a84")}${D("M0 6.6 V9 M0 9 Q-3 12 -6 10 M0 9 Q3 12 6 10", dk, 1.3, 0.9)}`;
+  const taca = p => p.map(([x, y, r]) => `<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${f(r * 0.7)}" fill="${dk}" opacity="0.75"/>`).join("");
+  const salt = `<g transform="translate(4 4) scale(0.66)"><path d="M-8 -14 C6 -20 26 -18 34 -8 L48 4 L44 9 L28 2 L8 2 L-14 8 L-34 14 L-36 9 L-18 -2 Z" fill="${pel}" stroke="${c}" stroke-width="2.4" stroke-linejoin="round"/><path d="M34 -9 L42 -16 L45 -12 L38 -5 Z" fill="${dk}"/>${taca([[4, -10, 2.6], [14, -12, 2.6], [24, -9, 2.6], [10, -4, 2.2], [20, -3, 2.2]])}<g transform="translate(-24 -14) scale(0.86)">${cap}</g></g>`;
+  Object.assign(TD_ART, { linx: { svg: `${runeBase(c)}${P("M12 106 C12 78 34 66 62 66 C92 66 109 82 109 106 Z", "#8fc0dc")}
+      ${pc(0, `<g class="fel">${B("M98 74 L107 66 L111 71 L103 81 Z", dk, c, 1.8)}${B("M44 74 C56 58 86 56 98 72 C106 84 104 100 98 104 H48 C40 98 38 84 44 74 Z", pel, c, 2.4)}${taca([[66, 68, 3], [76, 66, 3], [87, 70, 3], [72, 76, 2.7], [83, 79, 2.7], [94, 82, 2.7], [68, 86, 2.5], [80, 90, 2.5]])}${D("M78 102 C74 92 80 82 92 84", c, 1.8, 0.7)}<g transform="translate(42 66) scale(1.12)">${cap}</g></g>`)}
+      ${P("M8 106 C12 92 28 88 40 93 C52 86 68 88 76 95 C90 88 108 94 112 106 Q60 114 8 106 Z", SNOW)}${D("M22 102 Q34 96 46 101 M70 102 Q84 96 98 102", "#8fc0dc", 1.8, 0.9)}`,
+    proj: salt, throw: { c: [52, 64] } } }); }
+
+{ // Ren migrador: dret de perfil (mira a l'esquerra), amb les banyes grans, el collar blanc i l'esquella
+  const c = G.cns, pel = "#5a4a52", pel2 = "#e8dce4", ba = "#e8c8a0";
+  const banyes = N("M35 33 C29 25 33 14 25 4 M31.6 20 L21 17 M30 12 L20 9 M34 29 L23 28 M40 32 C46 25 60 22 63 6 M50 23.6 L58 27 M57.6 17.6 L66 19 M61 12 L55 5", ba, 2.8);
+  const cosR = `${B("M34 42 C40 48 46 53 57 54 C70 51 85 52 93 60 C98 68 96 78 89 80 C76 84 58 84 48 80 C38 76 33 62 29 51 Z", pel, c, 2.4)}${P("M34 43 C40 50 45 55 52 57 C50 66 47 74 44 77 C37 71 32.6 60 30 51.4 Z", pel2)}${P("M93 60 C97 58 100 60 99 65 C98 68 96 69 95 67 Z", pel2)}`;
+  const capR = `${B("M39 34 L51 30 L42 40 Z", pel, c, 1.6)}${B("M14 46 C14 40 23 35 31 32 C38 30 42 35 41 41 C39 48 30 51 24 53 C18 54.6 14 51 14 46 Z", pel, c, 2.2)}${P("M14.4 46 C14.8 42.6 18 40 21.6 38.4 C24 42 24 48 22 52.8 C17.6 53.6 14 50.6 14.4 46 Z", pel2)}${C(17, 44, 1.9, "#1a1218")}<g class="ulls">${C(31, 39, 2.7, "#1a1218")}${C(30.2, 38, 0.9, "#fff")}</g>`;
+  const pota = (d, k) => `<g class="pt t${k}"><path d="${d}" fill="none" stroke="${c}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${pel}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>`;
+  const dretes = pota("M56 78 L57 91 L56 104", 1) + pota("M80 78 L83 90 L81 104", 2) + pota("M45 76 L44 90 L43 104", 0) + pota("M90 74 L94 88 L92 104", 3);
+  const corrent = pota("M56 78 L48 90 L34 94", 1) + pota("M80 78 L90 90 L104 92", 2) + pota("M45 76 L34 86 L22 86", 0) + pota("M90 74 L102 84 L112 80", 3);
+  const terros = (x, y, r = 6) => `<path d="M${x - r} ${y + 2} Q${x - r} ${y - r} ${x} ${y - r} Q${x + r} ${y - r * 0.8} ${x + r} ${y + 2} Q${x} ${y + r * 0.8} ${x - r} ${y + 2} Z" fill="${SNOW}" stroke="#8fc0dc" stroke-width="1.4"/>`;
+  Object.assign(TD_ART, { ren: { svg: `${runeBase(c)}${P("M16 106 Q28 97 46 102 Q66 96 84 102 Q98 97 108 106 Q60 113 16 106 Z", SNOW)}${dretes}${cosR}<g class="cr">${banyes}${capR}</g><path d="M36 45 C40 52 38 58 33 60" stroke="#ff6a5a" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="33" cy="63" r="3.8" fill="#ffd23f" stroke="#fff" stroke-width="1"/>${pc(0, terros(34, 104))}${pc(1, terros(68, 105))}`,
+    corre: `${corrent}${cosR}${banyes}${capR}`, proj: terros(0, 0, 8), throw: { c: [36, 98] } } }); }
+
 // ---------------------------------------------------------------- les distraccions (viewBox 0-100, els peus a y ≈ 96)
 const ull = (x, y, r, s = 1) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#fff"/><circle cx="${f(x - r * 0.3)}" cy="${f(y + r * 0.15)}" r="${f(r * 0.5)}" fill="#0a1a2a"/><path d="M${f(x - r * 1.2)} ${f(y - r * (s > 0 ? 1.2 : 0.4))} L${f(x + r * 1.2)} ${f(y - r * (s > 0 ? 0.4 : 1.2))}" stroke="#ff5a4a" stroke-width="2.8" stroke-linecap="round"/>`;
 const ombra = (w, c = "#a8ecff") => `<ellipse cx="50" cy="96" rx="${w}" ry="4" fill="${c}" opacity="0.25"/>`, punxa = (x, y, w, h) => `<path d="M${x - w} ${y} H${x + w} L${x} ${y + h} Z" fill="#dff8ff"/>`;
@@ -117,3 +201,21 @@ Object.assign(TD_ENEMY_ART, {
     ${ull(42, 64, 7, 1)}${ull(64, 64, 7, -1)}${D("M42 82 Q54 74 66 82", "#dff8ff", 3.2, 1)}${B("M8 62 L16 48 L28 52 L26 66 Z", "#a8dcee", "#eafaff", 2)}${D("M10 88 Q20 83 30 88 M62 89 Q74 84 88 88", "#bff4fa", 2.2, 0.8)}`,
 });
 })();
+
+// ================================================================ les peces d'equip del món 1 (les idees, triades per Marc el 23/12)
+// Branquies de gebre (ajolot): tres branques de cristall a cada costat, amb les barbes a 60° com les del gebre de veritat. Creixen de la
+// base a la punta, es trenquen i tornen a créixer, cada una al seu ritme
+TD_AXO_WEAR.gebre = { noGills: true, back: (() => {
+  const br = (L, k) => { let barb = ""; for (let i = 1; i < 6; i++) { const x = L * (0.14 + i * 0.145), b = L * (0.34 - Math.abs(i - 2.2) * 0.052), c = b * 0.5, s = b * 0.866; barb += `M${x.toFixed(1)} 0 l${c.toFixed(1)} ${(-s).toFixed(1)} M${x.toFixed(1)} 0 l${c.toFixed(1)} ${s.toFixed(1)} `; }
+    return `<g class="gbr g${k}"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M-6 0 H${L} ${barb}" stroke="#4aa8d8" stroke-width="5.4"/><path d="M-6 0 H${L} ${barb}" stroke="#c4f0ff" stroke-width="3"/><path d="M-6 0 H${L}" stroke="#fff" stroke-width="1.6"/></g><path d="M${L} -4 L${L + 7} 0 L${L} 4 L${L - 3} 0 Z" fill="#fff" stroke="#7fd0f0" stroke-width="1"/></g>`; };
+  const side = f => [[-32, 42, -14], [0, 46, 0], [30, 42, 14]].map(([a, L, y], k) => `<g transform="translate(0 ${y}) rotate(${a})">${br(L, (k + f) % 3)}</g>`).join("");
+  return `<g class="gebre"><g transform="translate(47 64) scale(-1 1)">${side(0)}</g><g transform="translate(145 64)">${side(1)}</g></g>`; })() };
+// Gorro de llana (granoteta): de punt, amb la vora girada, les sanefes de flocs, les orelleres amb trena i el pompó amb neu
+// (noHat: en lloc de la corona de fulles, 04-estudiant.js)
+TD_ARTIFACT_WEAR.gorrollana = { noHat: true, back: [-1, 1].map(k => `<g transform="translate(${70 + k * 9} 0) scale(${k} 1)"><path d="M34 34 C46 32 56 42 55 56 C54 66 48 70 43 68 C36 60 34 48 34 34 Z" fill="#c8453a" stroke="#8e2c26" stroke-width="2"/><path d="M42 40 C49 43 51 52 49 60" stroke="#fdf3e4" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M47 68 C49 76 46 84 49 91" stroke="#fdf3e4" stroke-width="4.4" fill="none" stroke-linecap="round"/><path d="M45.4 73 l4.4 2 M45.4 78 l4 2 M45.6 83 l4 2" stroke="#c8453a" stroke-width="1.5"/><path d="M45.6 95 L49 90 L53 95 M49 90 V97" stroke="#fdf3e4" stroke-width="2.2" stroke-linecap="round" fill="none"/></g>`).join(""), front: (() => {
+  const f1 = v => v.toFixed(1), R = "#c8453a", D = "#8e2c26", W = "#fdf3e4", knit = (y, x0, x1) => { let d = ""; for (let x = x0; x < x1 - 1; x += 5) d += `M${x} ${y} l2.5 2.6 l2.5 -2.6 `; return d; };
+  return `<g class="gorrollana" transform="translate(70 22) scale(1.1 1.06) translate(-70 0)"><path d="M36 20 C38 -4 54 -12 70 -12 C86 -12 102 -4 104 20 Z" fill="${R}" stroke="${D}" stroke-width="2"/><path d="M39 8 Q70 1 101 8 L103 16 Q70 9 37 16 Z" fill="${W}"/>
+    <path d="${[46, 58, 70, 82, 94].map(x => { const y = 12.6 - Math.cos((x - 70) / 32 * 1.2) * 4; return `M${x - 3.4} ${y} h6.8 M${x - 1.8} ${y - 3} l3.6 6 M${x + 1.8} ${y - 3} l-3.6 6 `; }).join("")}" stroke="${R}" stroke-width="1.5" stroke-linecap="round"/>
+    <path d="${knit(-6, 54, 86)}${knit(0, 44, 96)}" stroke="${D}" stroke-width="1.3" fill="none" opacity="0.6"/>
+    <rect x="33" y="15" width="74" height="12" rx="6" fill="${W}" stroke="#d4bfa0" stroke-width="1.6"/><path d="${Array.from({ length: 11 }, (_, i) => `M${f1(39.6 + i * 6.1)} 17.6 v7 `).join("")}" stroke="#d4bfa0" stroke-width="1.6" stroke-linecap="round"/>
+    <g class="pompo"><circle cx="70" cy="-17" r="9.5" fill="${W}" stroke="#d4bfa0" stroke-width="1.6"/><path d="M63 -20 l4 3 M70 -25 v5 M77 -20 l-4 3 M65 -11 l3 -3 M75 -11 l-3 -3" stroke="#d4bfa0" stroke-width="1.4" stroke-linecap="round"/><path d="M61.4 -20 Q64 -28 71 -27.4 Q78 -27 79 -19 Q74 -22 70 -20 Q65 -17.6 61.4 -20 Z" fill="#e8f8ff"/></g></g>`; })() };
