@@ -197,6 +197,15 @@ const TD_DEMO_SCENES = {
   microreserva: { path: TD_DEMO_ROAD, slots: [[640, 320]], spawn: [["notificacio", "notificacio", "notificacio"], 3], gap: 0.6 },
 };
 
+// (24/12, Marc) les distraccions de la demostració són les del planeta de la criatura: cada grup, les d'un món. Només canvia el dibuix (i la
+// grandària): les escenes estan ajustades a la vida i la velocitat de la Notificació i la Procrastinació, i els trucs de cada món taparien l'habilitat
+function tdDemoSkins() {
+  const seen = new Set(tdPlanetOf(tdRoom) === "terra" ? ["scroll"] : ["notificacio", "procrastinacio", "scroll"]), own = [];
+  for (const w of TD_WORLDS) if (w.mode === tdRoom && !w.event && w.waves) for (const [k] of w.waves.flat()) { const e = TD_ENEMIES[k]; if (seen.has(k) || !e || e.boss || e.xmas) continue; seen.add(k); own.push(k); }
+  own.sort((a, b) => TD_ENEMIES[a].hp - TD_ENEMIES[b].hp); const m = Math.ceil(own.length / 2);
+  return own.length ? { notificacio: own.slice(0, m), procrastinacio: own.slice(m).length ? own.slice(m) : own } : null;
+}
+
 function tdDemoBoot() {
   if (!TD_DEFENDERS[TD_DEMO_ID]) return;
   tdMhApply();
@@ -243,11 +252,13 @@ function tdDemoBoot() {
   if (d.sigma) { main.sig = Math.floor(d.sigma.every / 2); main.svg?.style.setProperty("--ramp", main.sig); }
   // les distraccions passen en grups, una vegada i una altra (com a la primera onada)
   const [group, every] = scene.spawn, gap = scene.gap || 0.4;
-  let next = 0;
+  let next = 0, lot = -1; const skins = tdDemoSkins(), spawn0 = tdbSpawn;
+  if (skins) tdbSpawn = (type, ...a) => { const base = TD_ENEMIES[type], L = skins[type] || (glMH ? skins[base.hp > 50 ? "procrastinacio" : "notificacio"] : null); if (!L) return spawn0(type, ...a);
+    const art = L[lot % L.length], look = tdEnemy(art); TD_ENEMIES[type] = { ...base, art: TD_ENEMIES[art].art || art, size: look.size, name: look.name }; try { return spawn0(type, ...a); } finally { TD_ENEMIES[type] = base; } };
   const spawn = () => {
     if (!tdb) return;
     if (tdb.time >= next) {
-      next = tdb.time + every;
+      next = tdb.time + every; lot++;
       group.forEach((type, i) => tdb.spawnQueue.push([type, i ? gap : 0.01]));
     }
     if (scene.holo && typeof tdbHoloSpawn === "function" && tdb.time >= (tdb.demoHoloT ?? 1.5)) { tdb.demoHoloT = tdb.time + scene.holo; // (els hologrames, com al món 3)

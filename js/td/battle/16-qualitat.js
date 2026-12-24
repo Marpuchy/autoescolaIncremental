@@ -5,7 +5,8 @@
 //   3 (23/12): a més, les distraccions avancen sense balancejar-se i cap resplendor (en un mòbil lent, amb 55 distraccions: de 28 a 57 per segon)
 // El nivell es recorda en este dispositiu (TDB_Q_KEY; no és a la partida).
 const TDB_Q_KEY = "estudi-qualitat";
-let tdbQ = (() => { try { return Math.max(0, Math.min(3, Number(localStorage.getItem(TDB_Q_KEY)) | 0)); } catch { return 0; } })();
+const TDB_Q_DEMO = /tddemo\.html/.test(location.pathname); // (la demostració del grimori sempre es veu sencera: són quatre distraccions, i ni hereta el nivell del combat ni el canvia)
+let tdbQ = TDB_Q_DEMO ? 0 : (() => { try { return Math.max(0, Math.min(3, Number(localStorage.getItem(TDB_Q_KEY)) | 0)); } catch { return 0; } })();
 const tdbFxMax = () => [60, 40, 24, 16][tdbQ];
 const TDB_Q = { ms: 16, bad: 0, good: 0, wait: 12, next: 0, lock: false };
 // adorns: animacions que no diuen res del combat
@@ -27,7 +28,7 @@ function tdbQSweep(all = false) {
   }
 }
 function tdbQTick(now, ms) { // (cada fotograma: la mitjana del que tarda, i una decisió per segon)
-  if (!tdbSeen() || document.hidden || ms > 400 || ms <= 0) return;
+  if (TDB_Q_DEMO || !tdbSeen() || document.hidden || ms > 400 || ms <= 0) return;
   TDB_Q.ms += (ms - TDB_Q.ms) * 0.05;
   if (now < TDB_Q.next) return; TDB_Q.next = now + 1000;
   if (!TDB_Q.lock) {

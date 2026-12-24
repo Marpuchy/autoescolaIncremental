@@ -30,6 +30,10 @@
     .tdb-top, .tdb-bottom, #tdb-end, .tdb-banner { display: none !important; }
     .tdb-map { flex: 1; }
     #tdb-svg { pointer-events: none; }
+    /* (24/12) de prop i en un requadre menut, el pas de les distraccions s'ha de notar: més bot que al combat (mateixos noms que td/1-base.css) */
+    @keyframes td-walk { 0%, 50%, 100% { transform: translateY(0) scaleY(0.97); } 25% { transform: translateY(-8px) rotate(-3deg) scaleY(1.02); } 75% { transform: translateY(-8px) rotate(3deg) scaleY(1.02); } }
+    @keyframes td-fly { 0%, 100% { transform: translateY(0) scaleY(0.96); } 45% { transform: translateY(-11px) scaleY(1.03); } }
+    @keyframes td-slug { 0%, 100% { transform: translateY(0) scaleX(1); } 50% { transform: translateY(-5px) scaleX(1.04) scaleY(0.98); } }
   </style>
 </head>
 <body>

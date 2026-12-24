@@ -8,6 +8,10 @@ Detalle del juego de estudio en `docs/estudi.md`, del acto 2 en `docs/acte2.md` 
 ## Norma de treball (Marc, 23/12)
 Abans de fer res de disseny (criatures, animacions, sales), **proposar opcions i esperar que trie**. «Millorar una animació» no vol dir més efectes.
 
+## Les demostracions del grimori (24/12)
+- Les distraccions són les del planeta de la criatura (`tdDemoSkins`, demo.js): cada grup, les d'un món. Només canvien el dibuix i la grandària; la vida i la
+  velocitat són les de l'escena. La demostració no hereta ni guarda el nivel de qualitat del combat (`TDB_Q_DEMO`), i el pas bota més (tddemo.html).
+
 ## Muntatges i cine (23/12)
 - `js/td/cerimonia.js`: com es munta una mítica en eixir i una Matrícula en fusionar-la. `tdMunta` ho fa per peces (`tdPeces` les calcula de
   qualsevol dibuix); `TD_MUNTES` té les que es munten a la seua manera: les huit de la Glacera, triades per Marc.
