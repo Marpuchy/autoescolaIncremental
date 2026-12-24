@@ -27,7 +27,7 @@
 @keyframes b4-fum { 0%, 100% { transform: skewX(-8deg) scaleY(0.8); opacity: 0.75; } 50% { transform: skewX(12deg) scaleY(1.25); opacity: 1; } }
 .tdc-nauping.bor4 .esquitx { transform-box: view-box; transform-origin: 104px 92px; }
 .tdc-nauping.bor4.atk .hover { animation: b4-proa calc(0.9s * var(--ns, 1)) ease-in-out; } .tdc-nauping.bor4.atk .esquitx { animation: b4-esq calc(0.7s * var(--ns, 1)) calc(0.2s * var(--ns, 1)) ease-out; } .tdc-nauping.bor4.atk .ping { transform-box: fill-box; transform-origin: 50% 100%; animation: b4-pingg calc(0.7s * var(--ns, 1)) ease-out; }
-@keyframes b4-proa { 22% { transform: translateY(-8px) rotate(-13deg); } 42% { transform: translateY(5px) rotate(9deg); } 66% { transform: rotate(-4deg); } }
+@keyframes b4-proa { 0%, 100% { transform: translateY(2px); } 26% { transform: translateY(-3px) rotate(-3.5deg); } 55% { transform: translateY(3px) rotate(1.5deg); } } /* (va per tot el mapa i dispara cada segon: més, i pareix que tremola) */
 @keyframes b4-esq { 0% { transform: scale(0.3); opacity: 0; } 30% { opacity: 1; } 100% { transform: scale(1.35) translateY(-8px); opacity: 0; } }
 @keyframes b4-pingg { 30% { transform: scale(2.4); opacity: 1; } 100% { transform: scale(3); opacity: 0; } }
 .tdc-nauping.bor4.hab .hover { animation: b4-trenca calc(1.4s * var(--ns, 1)) ease-in-out; } .tdc-nauping.bor4.hab .esquitx { animation: b4-esq calc(0.6s * var(--ns, 1)) calc(0.35s * var(--ns, 1)) ease-out 2; }

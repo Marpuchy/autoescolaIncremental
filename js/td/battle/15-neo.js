@@ -21,8 +21,9 @@ const TD_NEO_ACT = {
   boscsubmari: { w: 0.24, d: 0.95, hw: 0.5, hd: 1.6, k: tdbNeoCostat, boca: k => `.tr${k}`, hboca: ".copes" },
 };
 const TD_BOR_ACT = {}; // (les formes boreals: 21-boreals-gestos.js)
+const TD_NAT_ACT = {}; // (les natives de la Glacera: 23-natives-gestos.js)
 const tdbBor = t => !!t.svg?.classList.contains("bor4");
-const tdbNeo = t => t.svg?.classList.contains("neo4") ? TD_NEO_ACT[t.id] : tdbBor(t) ? TD_BOR_ACT[t.id] : null;
+const tdbNeo = t => t.svg?.classList.contains("neo4") ? TD_NEO_ACT[t.id] : tdbBor(t) ? TD_BOR_ACT[t.id] : TD_NAT_ACT[t.id] || null;
 // posa el gest (es lleva sol en acabar; el de l'habilitat no el tapa un atac)
 function tdbNeoGest(t, cls, dur, k) {
   const svg = t.svg; svg.style.setProperty("--ns", (1 / Math.max(1, tdb.speed || 1)).toFixed(2));

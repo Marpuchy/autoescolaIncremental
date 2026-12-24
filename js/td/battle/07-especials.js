@@ -325,7 +325,7 @@ function tdbDrone(t, dt) {
   }
   const dx = gx - t.fx, dy = gy - t.fy, dd = Math.hypot(dx, dy), step = d.fly * dt;
   if (dd > 1) { const k = Math.min(1, step / dd); t.fx += dx * k; t.fy += dy * k; }
-  t.tilt = dd > 4 ? Math.max(-14, Math.min(14, dx / Math.max(dd, 1) * 14)) : 0; // s'inclina cap on va
+  t.tilt = (t.tilt || 0) + ((dd > 0.001 ? dx / dd * 14 : 0) - (t.tilt || 0)) * Math.min(1, dt * 5); // s'inclina cap on va, a poc a poc
   if (Math.abs(dx) > 3) t.face = dx < 0 ? 1 : -1; // l'àguila (de perfil, mira a l'esquerra) es gira cap on va
   // alçada: s'enlaira quan ix a caçar i aterra a la plataforma quan torna; dispara des de dalt cap avall
   const want = e || Math.hypot(t.fx - home[0], t.fy - home[1]) > 30 ? d.height : 0;
@@ -359,8 +359,9 @@ function tdbRoam(t, dt) {
     gx = x - (y2 - y) / n * R.off; gy = y + (x2 - x) / n * R.off; // per un costat del camí, no damunt
   }
   const dx = gx - t.fx, dy = gy - t.fy, dd = Math.hypot(dx, dy), step = d.fly * dt;
-  if (dd > 1) { const k = Math.min(1, step / dd); t.fx += dx * k; t.fy += dy * k; }
-  t.tilt = dd > 2 ? Math.max(-10, Math.min(10, dx / Math.max(dd, 1) * 10)) : 0;
+  if (dd > 0.001) { const k = Math.min(1, step / dd); t.fx += dx * k; t.fy += dy * k; }
+  // (24/12) la inclinació depenia del que avança en un fotograma i anava encenent-se i apagant-se: tremolava. Les que orbiten van dretes; les altres, a poc a poc
+  t.tilt = R.orbit ? 0 : (t.tilt || 0) + ((dd > 0.001 ? dx / dd * 10 : 0) - (t.tilt || 0)) * Math.min(1, dt * 4);
   const H = box ? Math.min(R.height, 40) : R.height; // (a la demostració, més baix: que no isca per dalt)
   t.alt = (t.alt || 0) + Math.sign(H - (t.alt || 0)) * Math.min(Math.abs(H - (t.alt || 0)), 200 * dt);
 }

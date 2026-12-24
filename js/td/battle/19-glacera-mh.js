@@ -42,7 +42,7 @@ function tdbGmMerge(t, sum, big) { // el merge: tot el que han fet les dues, de 
 
 // ---- el Canó de raïls: la línia recta des de la boca fins a la vora del mapa
 function tdbGmRaig(t, e, k, big) {
-  const D = TD_DEFENDERS.canorails.rail, [sx, sy] = tdbS(...tdbTPos(t)), y0 = sy - 26, [ex, ey] = tdbHead(e), a = Math.atan2(ey - y0, ex - sx), W = D.w * (big ? 1.5 : 1), len = 2600, c = Math.cos(a), s = Math.sin(a);
+  const D = TD_DEFENDERS.canorails.rail, [sx, sy] = tdbS(...tdbTPos(t)), y0 = sy - 38, [ex, ey] = tdbHead(e), a = Math.atan2(ey - y0, ex - sx), W = D.w * (big ? 1.5 : 1), len = 2600, c = Math.cos(a), s = Math.sin(a);
   tdbGz(`gm-raig${big ? " big" : ""}`, sx, y0, `<g transform="rotate(${(a * 57.2958).toFixed(1)})"><g class="ra"><path d="M52 0 H${len}" stroke="${TD_GLOW.maq}" stroke-width="${W * 1.5}" opacity="0.28"/><path d="M52 0 H${len}" stroke="${TD_GLOW.maq}" stroke-width="${W * 0.7}" opacity="0.75"/><path d="M52 0 H${len}" stroke="#fff" stroke-width="${W * 0.26}"/></g><circle class="bo" cx="52" r="${W * 0.55}" fill="#e8fbff"/></g>`, 600);
   const off = (x, y) => { const u = (x - sx) * c + (y - y0) * s; return u < 0 ? 1e9 : Math.abs((x - sx) * s - (y - y0) * c); };
   for (const o of tdb.enemies) if (o.hp > 0 && !o.def.pile && off(...tdbHead(o)) <= W + o.size * 0.25) tdbDamage(o, tdbDm(t) * k, t, big);
