@@ -169,8 +169,11 @@ Esperit amb l'allau (M4), Generador amb el cel (M5).
    **Fet (23/12):** els quatre còmics (un sol menut en una gàbia, que furten disfressats de ninots de neu), el Cor (`tdGlacHeartSvg`, `tdGlacHeart`: el món 6
    dels dos, 606 i 706) i els records de la nau. Ixen sols quan toca. Els germans Gel i Pol queden només a les notes.
    **La Matrícula triada per a un planeta no es pot canviar** (Marc, 23/12); només a la versió de proves, des del grimori.
+**Món 6: fet (24/12, només en proves).** `js/td/battle/22-glacera-cor.js` (llac, enemics i fons), dibuixos a `js/td/art/21-glacera-cor.js`, ids 606 i 706. Les dreceres són camins de més a
+  `tdb.paths` (`tdbCamins`, amb `llarg`/`curt`), no entrades. Bot (`--mon=6 --temps=7000`), gli: Nv. 5, onada 45; Nv. 15, 49; final, 69. glf: 9, 39 i 89. Corregit de pas: al món 5, el dany del Píxel mort i la
+  Contrasenya no comptava (es multiplicava després de restar la vida). Falta que Marc trie: les dues peces de l'onada 100 i quines criatures interactuen amb el llac.
 **Món 6, triat per Marc (24/12):** 1B el llac el canvia l'equip (els colps de foc el desfan, els de gel el gelen; gelat, drecera; desfet, volta) · 2A Versió sense guardar:
    en morir torna una vegada on era fa 4 s · 3A Bloc a la deriva: amb el llac desfet, les altres hi pugen i creuen · 4B L'Arxiu corrupte: les criatures de prop fallen un de
    cada tres tirs · 5B L'Iceberg capgirat: amb mitja vida es gira i canvia el punt feble · 6A El Zero Absolut: com més a prop del final, més lentes van les criatures (les de
    foc aguanten) · 7B El Desgel: tres fases (gota, riuada que espenta avant, onada que es partix). Dibuixos i fons per aprovar a `tools/proves/mon6/`.
-4. Mons 2, 3, 4 i 5 (**fets**); món 6. 5. Matrícules, formes boreals, Cor i còmic. Balanç al final de cada part.
+4. Mons 2, 3, 4 i 5 i 6 (**fets**). 5. Matrícules, formes boreals, Cor i còmic. Balanç al final de cada part.

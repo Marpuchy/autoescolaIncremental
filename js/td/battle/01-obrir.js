@@ -173,7 +173,7 @@ function tdbRestore(snap) {
   const base = tdb.world.base || tdb.world;
   tdb.world = snap.wave > TD_IDLE.extAt ? tdWorldExtended(base) : base;
   tdb.world = tdWorldForWave(tdb.world, snap.wave, snap.layout | 0); // món 6: el traçat d'aquella onada
-  tdb.paths = tdbWorldPaths(tdb.world).map(tdbPath);
+  tdb.paths = tdbCamins(tdb.world);
   tdb.wave = snap.wave - 1;
   tdb.mana = snap.mana;
   tdb.dmg = { ...(snap.dmg || {}) };
@@ -254,7 +254,7 @@ function tdOpenBattle(worldId = 1, background = false) {
   tdb = {
 
     // camins: un, o diversos que es bifurquen i tornen a ajuntar-se (world.paths). Les distraccions es reparteixen.
-    world, paths: (world.paths || [world.path]).map(tdbPath), wave: 0, waveRunning: false, pause: 0, spawnQueue: [], spawnT: 0,
+    world, paths: tdbCamins(world), wave: 0, waveRunning: false, pause: 0, spawnQueue: [], spawnT: 0,
     lives: TD_BATTLE.lives + 3 * td.upgrades.vida, mana: TD_BATTLE.startMana + (world.mana || 0) + 20 * td.upgrades.mana,
     saber: 0, kills: 0, enemies: [], towers: {}, projs: [], selected: null, selectedTower: null,
     speed: 1, over: false, time: 0, rushT: 0, uid: 0, artifactsWon: [], bossesSeen: new Set(),
@@ -320,6 +320,7 @@ function tdbBuildView() {
   const play = el("g", { id: "tdb-play" }, root); // tot menys el fons (el portal de la sala només mostra açò)
   bg.innerHTML = tdbBackground(tdb.world);
   $("tdb-aur")?.remove(); $("tdb-aurt")?.remove(); // (la cortina de l'Aurora: es torna a fer sola)
+  if (typeof tdbLlacNet === "function") tdbLlacNet();
   if (!(tdb.world.base || tdb.world).torb) $("tdb-torb")?.remove(); // (la ràfega del Torb no se'n va a un altre món)
   { let s = $("tdb-snowfall"); const on = (tdb.world.base || tdb.world).xmasMap === true; // (Nadal: la neu que cau, entre el fons i el combat)
     if (on && !s) { s = document.createElement("div"); s.id = "tdb-snowfall"; s.innerHTML = "<i></i>"; $("tdb-svg").before(s); } else if (!on) s?.remove(); }

@@ -1275,6 +1275,26 @@ const TD_ENEMIES = {
   foczombi:       { name: "El Foc zombi", hp: 1900, speed: 24, lives: 15, mana: 140, saber: 120, size: 176, boss: true, revifa: { hp: 0.4, wait: 1.4 },
                     lore: "Un incendi que a la tardor pareixia apagat. Ha passat tot l'hivern cremant davall de la neu, dins de la torba, i ara torna a eixir.",
                     desc: "Quan cau, torna a eixir de terra una vegada, amb un 40 % de vida." },
+  // Glacera, món 6: el Cor del glaciar (22-glacera-cor.js)
+  versiosg:       { name: "Versió sense guardar", hp: 50, speed: 54, lives: 1, mana: 6, saber: 4, size: 78, art: "versiosg", desfes: { s: 4, hp: 0.5 },
+                    lore: "Tres hores de faena i un asterisc al títol. Si es tanca ara, no haurà existit mai; per això no es deixa tancar.",
+                    desc: "Quan cau, fa Ctrl+Z una vegada: torna on era fa 4 segons, amb mitja vida." },
+  arxiucorr:      { name: "L'Arxiu corrupte", hp: 2000, speed: 24, lives: 15, mana: 130, saber: 110, size: 166, boss: true, corromp: { radius: 270, falla: 3 },
+                    lore: "Era l'arxiu més ordenat de tots. Un bit es va girar, i ningú se'n va adonar; després, un altre.",
+                    desc: "A les criatures que té a prop (270) els falla un de cada tres trets." },
+  zeroabs:        { name: "El Zero Absolut", hp: 2500, speed: 21, lives: 15, mana: 150, saber: 140, size: 188, boss: true, gelor: { max: 0.45 },
+                    lore: "No és dolent: és que vol que tot es quede com està. Per sempre. Que no es perda res, encara que siga a canvi que no passe res.",
+                    desc: "Com més a prop del final està, més lentes van les criatures (fins a un 45 %). A les de foc, el fred no els fa res." },
+  blocderiva:     { name: "Bloc a la deriva", hp: 92, speed: 42, lives: 1, mana: 6, saber: 4, size: 90, art: "blocderiva", balsa: true, sura: true,
+                    lore: "S'ha soltat del glaciar i se'n va a veure món. Porta damunt tot el que s'ha trobat dormint.",
+                    desc: "Sura: creua el llac encara que estiga desfet, i les que venen darrere hi pugen (fins a 5). Si el trenques, cauen a l'aigua." },
+  icecapgirat:    { name: "L'Iceberg capgirat", hp: 2000, speed: 23, lives: 15, mana: 130, saber: 110, size: 172, boss: true, capgira: { at: 0.5, weak: "electric", strong: "foc" },
+                    lore: "De tant en tant un iceberg es desfà massa per baix, perd l'equilibri i, de colp, tot el que amagava queda a la vista.",
+                    desc: "Quan li queda mitja vida, fa la volta: ara és feble a l'elèctric i forta contra el foc." },
+  desgel:         { name: "El Desgel", hp: 2200, speed: 22, lives: 15, mana: 150, saber: 140, size: 188, boss: true, fases: [0.66, 0.33], riuada: { every: 5, radius: 330, push: 80 }, partix: { type: "onadeta", n: 3 },
+                    lore: "Comença amb una gota que ningú sent. Quan ja se sent, és tard per a parar-la.",
+                    desc: "Tres fases: la gota; la riuada, que cada 5 s espenta avant les del voltant (330); i l'última onada, que en caure es partix en tres." },
+  onadeta:        { name: "Onada menuda", hp: 160, speed: 60, lives: 2, mana: 3, saber: 2, size: 96, art: "onadeta", hidden: true, sura: true },
   // món 2, els Semàfors
   patinet:        { bits: 1, name: "Patinet elèctric", hp: 34, speed: 76, lives: 1, mana: 5, saber: 3, size: 76, runRed: true, noGiant: true, dash: { every: 4, mult: 1.5, dur: 0.6 },
                     lore: "Un patinet de lloguer que algú va deixar tirat a la vorera. Va a tota pastilla, zigzagueja entre la gent i els semàfors no els mira mai.",
@@ -1463,6 +1483,13 @@ const TD_ENEMY_ELEMENTS = {
   mosquitartic:   { weak: "gel", strong: "natura", why: "Una gelada els lleva a tots de colp; de la natura, en són els amos." },
   virusantic:     { weak: "foc", strong: "gel", why: "La calor el mata; el gel és on ha dormit tota la vida." },
   foczombi:       { weak: "gel", strong: "natura", why: "Neu i gel fins a baix de tot; la torba i les arrels són el que crema." },
+  versiosg:       { weak: "electric", strong: "buit", why: "Una bona descàrrega fa saltar els ploms abans que puga guardar; del no-res, ja en torna sola." },
+  arxiucorr:      { weak: "arca", strong: "ombra", why: "El bon codi arregla els bits girats; ell ja viu en el que no es veu." },
+  zeroabs:        { weak: "foc", strong: "gel", why: "Un sol grau més i ja no és zero; de fred, no en pot fer més." },
+  blocderiva:     { weak: "foc", strong: "aigua", why: "La calor el fa cada vegada més menut; l'aigua és el que el porta." },
+  icecapgirat:    { weak: "foc", strong: "gel", why: "Dret, la calor li desfà la punta; més gel només el fa més gros. En girar-se, canvia." },
+  desgel:         { weak: "gel", strong: "foc", why: "El fred el torna a parar; la calor és el que l'ha fet." },
+  onadeta:        { weak: "gel", strong: "foc", why: "Com el Desgel d'on ve." },
   cursorgel:      { weak: "foc", strong: "gel", why: "Amb una mica de calor es descongela; més fred no li fa res." },
   barra99:        { weak: "arca", strong: "natura", why: "Un bon encanteri (codi que acaba el que comença) la desencalla; pots eixir a passejar mentre carrega: en tornar, encara estarà al 99 %." },
   pantallablava:  { weak: "gel", strong: "electric", why: "S'havia penjat de calor: refredar-la l'arregla. Pegar-li corrent només la torna a penjar." },
@@ -2363,6 +2390,30 @@ TD_WORLDS.push({ id: 605, mode: "gli", name: "L'Aurora de l'arxiu", layout: "La 
 });
 TD_WORLDS.push({ ...TD_WORLDS.find(w => w.id === 605), id: 705, mode: "glf", name: "L'Aurora de la taigà", needs: 704,
   waves: TD_WORLDS.find(w => w.id === 605).waves.map(w => w.map(([t, n, g]) => [{ pixelmort: "mosquitartic", salvapantalles: "virusantic", contrasenya: "foczombi", adjunt: "fangvessant", error404: "sutge" }[t] || t, n, g])) });
+// món 6, el Cor del glaciar: un llac al mig amb el Cor. dreceres: per on el creuen quan és gelat, una per camí (22-glacera-cor.js)
+TD_WORLDS.push({ id: 606, mode: "gli", name: "El Cor del glaciar", layout: "El llac", hp: 0.34, mana: 0, needs: 605, glac: true,
+  llac: [800, 500, 560, 300], dreceres: [[[170, 330], [1430, 330]], [[170, 670], [1430, 670]]],
+  view: [-700, -340, 3000, 1688],
+  paths: [[[-760, 60], [-60, 60], [-60, 330], [170, 330], [170, -80], [1430, -80], [1430, 330], [1740, 330], [1740, 500], [2130, 500]],
+    [[-760, 960], [-60, 960], [-60, 670], [170, 670], [170, 1080], [1430, 1080], [1430, 670], [1740, 670], [1740, 500], [2130, 500]]],
+  slots: [[800, 105], [800, 895], [1580, 500], [40, 500], [400, 110], [1200, 890], [1200, 110], [400, 890], [1570, 180], [1570, 820], [40, -90], [40, 1190], [-190, 330], [-190, 670], [1890, 340], [1890, 670], [-400, 210], [-400, 810], [1580, -110], [1580, 1130], [-330, -110], [-330, 1130], [-430, 500], [2115, 250], [2115, 760], [1830, 90], [1830, 930]],
+  crystal: [2130, 495], student: [-620, 500],
+  ext: { pres: [[[-1260, -240], [-760, -240]], [[-1260, 1240], [-760, 1240]]], slots: [[-920, -60], [-940, 500], [-920, 1060], [-1060, -400], [-1060, 1420], [-580, 1240]], view: [-1200, -480, 3560, 2002] },
+  waves: [
+    [["notificacio", 10, 0.7]],
+    [["notificacio", 8, 0.8], ["versiosg", 4, 1.4]],
+    [["versiosg", 6, 1.1], ["scroll", 5, 1.2]],
+    [["pixelmort", 5, 1.1], ["procrastinacio", 3, 2]],
+    [["versiosg", 6, 1.1], ["arxiucorr", 1, 1], ["notificacio", 8, 0.7]],
+    [["correucadena", 6, 1.1], ["versiosg", 6, 1]],
+    [["error404", 7, 1], ["notificacio", 12, 0.6]],
+    [["versiosg", 8, 0.9], ["adjunt", 5, 1.1], ["procrastinacio", 4, 1.7]],
+    [["notificacio", 14, 0.4], ["versiosg", 8, 0.9], ["pixelmort", 5, 1.1]],
+    [["versiosg", 9, 0.8], ["zeroabs", 1, 1], ["scroll", 7, 1], ["procrastinacio", 5, 1.5]],
+  ],
+});
+TD_WORLDS.push({ ...TD_WORLDS.find(w => w.id === 606), id: 706, mode: "glf", name: "La Boca del glaciar", needs: 705,
+  waves: TD_WORLDS.find(w => w.id === 606).waves.map(w => w.map(([t, n, g]) => [{ versiosg: "blocderiva", arxiucorr: "icecapgirat", zeroabs: "desgel", pixelmort: "mosquitartic", correucadena: "bombmeta", error404: "sutge", adjunt: "fangvessant" }[t] || t, n, g])) });
 const TD_ACT2_HP = { abyss: 2.2, metro: 1.2, glac: 3 }, TD_ACT2_RAMP = 30;
 for (const w of TD_WORLDS) if (w.abyss || w.metro || w.glac) w.hpRamp = TD_ACT2_HP[w.abyss ? "abyss" : w.metro ? "metro" : "glac"];
 // (16/12) la Metròpoli era un mur (al bot, ni l'equip final passava el món 1): les distraccions hi tenen menys vida

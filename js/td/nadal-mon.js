@@ -1,8 +1,7 @@
 // ===== ESDEVENIMENT DE NADAL · el món «La nit dels joguets oblidats» (dades, dibuixos dels enemics, fons i premis) =====
 // 24 onades (com un calendari d'advent) amb enemics propis: els joguets que l'Oblit s'ha endut perquè ningú els recorda.
 // A la 12 ix el Cavallet i a la 24 el Trencanous: cada un dona un vestit (js/td/art/16-vestits.js), amb una bonificació mentre dura Nadal.
-// Es juga només amb les Matrícules d'Honor evolucionades que tens (abissals i de neó), totes, al màxim (22/12, ho va demanar Marc: per
-// a veure-les totes). El combat va dins d'un iframe a part (tdnadal.html?ev=…, nadal-camp.js), que no toca la partida; en acabar cada
+// Es juga només amb Matrícules d'Honor evolucionades, al màxim: en tries fins a 10 abans d'entrar (24/12, ho va demanar Marc). El combat va dins d'un iframe a part (tdnadal.html?ev=…, nadal-camp.js), que no toca la partida; en acabar cada
 // onada, la pàgina de fora en guarda el progrés, els vestits i el saber (tdXmasMonSave).
 // Ids 981-986 (un per sala, el mateix mapa; no 901-906: molts efectes miren id % 100 i els heretaria). La vida dels enemics
 // depén de fins a quin planeta has arribat (TD_XMAS_HP). S'hi entra per la sala de Nadal (js/td/nadal.js), només en les dates.
@@ -235,7 +234,7 @@ const TD_XMAS_TEXT = {
 function tdXmasMonHtml() {
   const bases = tdXmasBases(); if (!bases.includes(tdXmasPick)) tdXmasPick = bases.includes(tdBase(tdRoom)) ? tdBase(tdRoom) : bases[0];
   const base = tdXmasPick; if (!tdXmasLvOpen(tdXmasLv, base)) tdXmasLv = 0;
-  const L = TD_XMAS_LV[tdXmasLv], id = L.ids[tdXmasMode(base)], p = td.worlds[id] || { best: 0, clears: 0 }, at = p.run?.snap?.wave, mhs = tdXmasMhs();
+  const L = TD_XMAS_LV[tdXmasLv], id = L.ids[tdXmasMode(base)], p = td.worlds[id] || { best: 0, clears: 0 }, at = p.run?.snap?.wave, mhs = tdXmasMhs(), equip = tdXmasEquip(base);
   const best = Math.max(...Object.entries(L.ids).filter(([k]) => tdBase(k) === base).map(([, i]) => td.worlds[i]?.best || 0)), prize = n => L.k === "joguets" ? TD_XMAS_SUIT_AT[n] !== undefined : n === L.waves;
   const suits = L.k === "joguets" ? `<div class="suits-row">${tdXmasSuits(base).map((s, i) => { const got = td.suits.got.includes(s); return `<div class="suit-item${got ? " on" : ""}"><span class="suit-mini">${tdSuitSvg(s)}</span><strong>${TD_SUITS[s].name}</strong><span class="suit-bonus">${tdSuitBonusText(s)}</span><span class="muted">${got ? "✔ Ja és teu" : `Onada ${Object.keys(TD_XMAS_SUIT_AT)[i]}`}</span></div>`; }).join("")}</div>`
     : `<div class="xm-prize${td.owned[L.prize] ? " on" : ""}"><span class="suit-mini">${tdCreatureSvg(L.prize)}</span><div><strong>${L.k === "reis" ? "🌟 Estrella dels Reis" : "🧪 Fórmula: Estrella dels Reis + Tió"}</strong><span class="muted">${td.owned[L.prize] ? "✔ Ja és teu" : L.k === "reis" ? "Criatura Única, en acabar l'onada 50" : "Fusiona-les en el Tió dels Reis. Te les quedes totes tres."}</span>${L.k === "taller" ? tdFusioHtml() : ""}</div></div>`;
@@ -246,16 +245,31 @@ function tdXmasMonHtml() {
     ${bases.length > 1 ? `<div class="xm-rooms" role="group" aria-label="Amb qui jugues">${bases.map(b => `<button class="small${b === base ? "" : " secondary"}" data-xmas-room="${b}" aria-pressed="${b === base}">${b === "forestal" ? "🐸 Granoteta" : "🎓 Ajolot"}</button>`).join("")}</div>` : ""}
     <ol class="xm-cal${L.waves > 24 ? " long" : ""}" aria-label="Millor onada: ${best} de ${L.waves}">${Array.from({ length: L.waves }, (_, i) => { const n = i + 1; return `<li class="${n <= best ? "done" : ""}${prize(n) ? " prize" : ""}">${n <= best ? "✓" : prize(n) ? "🎁" : n}</li>`; }).join("")}</ol>
     ${suits}
-    <h4>Només Matrícules d'Honor</h4>
-    ${mhs.length ? `<p class="muted">Portes totes les evolucionades que tens (${mhs.length}), al nivell màxim. El maná sí que compta.</p><div class="xm-allmh">${mhs.map(i => `<span title="${tdXmasMhName(i)}">${tdXmasMhArt(i)}</span>`).join("")}</div>` : `<p>${tdXmasNoMhs()}</p>`}
-    <div class="xm-go"><span class="muted">${at ? `En marxa: onada ${at}` : p.clears ? `Acabat ${p.clears}×` : "Fins al 6 de gener"}</span>${at > 1 ? `<button class="secondary" data-xmas="mon-reset">↻ Des de l'inici</button>` : ""}<button data-xmas="mon-go"${mhs.length ? "" : " disabled"}>▶ ${at > 1 ? "Continuar" : "Començar"}</button></div></div>`;
+    <h4>El teu equip <span class="xm-n">${equip.length} / ${TD_XMAS.equip}</span></h4>
+    ${mhs.length ? `<p class="muted">Tria fins a ${TD_XMAS.equip} Matrícules evolucionades. Van al nivell màxim; el maná sí que compta.${at > 1 ? " Si en lleves una que ja està posada, torna el maná que t'havia costat." : ""}</p><div class="xm-mhs eq">${mhs.slice().reverse().map(i => { const on = equip.includes(i); return `<button class="xm-mh${on ? " on" : ""}" data-xmas-eq="${i}" aria-pressed="${on}"${!on && equip.length >= TD_XMAS.equip ? " disabled" : ""}><span class="xm-mh-art">${tdXmasMhArt(i)}</span><span>${tdXmasMhName(i)}</span><em>${tdXmasMhTag(i)}</em></button>`; }).join("")}</div>` : `<p>${tdXmasNoMhs()}</p>`}
+    <div class="xm-go"><span class="muted">${at ? `En marxa: onada ${at}` : p.clears ? `Acabat ${p.clears}×` : "Fins al 6 de gener"}</span>${at > 1 ? `<button class="secondary" data-xmas="mon-reset">↻ Des de l'inici</button>` : ""}<button data-xmas="mon-go"${equip.length ? "" : " disabled"}>▶ ${at > 1 ? "Continuar" : "Començar"}</button></div></div>`;
 }
 function tdXmasMonOpen() { $("xmas-info").innerHTML = tdXmasMonHtml(); $("xmas-info").hidden = false; }
+// l'equip de l'esdeveniment (24/12, Marc: fer-se'l abans, i de 10). Es recorda en este dispositiu. Si no n'has triat cap: les que ja hi tens
+// posades i, després, les més avançades
+const TD_XMAS_EQ = base => `estudi-nadal-equip-${base}`;
+function tdXmasEquip(base) {
+  const mhs = tdXmasMhs(); let L = null; try { L = JSON.parse(localStorage.getItem(TD_XMAS_EQ(base))); } catch { /* (sense memòria) */ }
+  if (Array.isArray(L)) return L.filter((id, i, a) => mhs.includes(id) && a.indexOf(id) === i).slice(0, TD_XMAS.equip);
+  const posades = Object.values(TD_XMAS_LV[tdXmasLv].ids).filter(id => tdBase(TD_WORLDS.find(w => w.id === id)?.mode) === base).flatMap(id => td.worlds[id]?.run?.snap?.towers || []).map(t => t[1]);
+  return [...new Set([...posades, ...mhs.slice().reverse()])].filter(id => mhs.includes(id)).slice(0, TD_XMAS.equip);
+}
+function tdXmasEquipTria(id) {
+  const base = tdXmasPick, L = tdXmasEquip(base), box = $("xmas-info"), y = box.querySelector(".xm-card")?.scrollTop || 0, y0 = box.scrollTop;
+  const N = L.includes(id) ? L.filter(x => x !== id) : L.length < TD_XMAS.equip ? [...L, id] : L; try { localStorage.setItem(TD_XMAS_EQ(base), JSON.stringify(N)); } catch { /* */ }
+  tdXmasMonOpen(); const c = box.querySelector(".xm-card"); if (c) c.scrollTop = y; box.scrollTop = y0; box.querySelector(`[data-xmas-eq="${id}"]`)?.focus({ preventScroll: true });
+}
 let tdXmasMonNow = null; // { id, base, lv } del combat obert
 function tdXmasMonGo(reset) {
-  const base = tdXmasPick, mhs = tdXmasMhs(), lv = tdXmasLv, id = TD_XMAS_LV[lv].ids[tdXmasMode(base)]; if (!id || !tdXmasLvOpen(lv, base) || !mhs.length || !tdXmasOn() || tdViewingOf) return;
+  const base = tdXmasPick, mhs = tdXmasEquip(base), lv = tdXmasLv, id = TD_XMAS_LV[lv].ids[tdXmasMode(base)]; if (!id || !tdXmasLvOpen(lv, base) || !mhs.length || !tdXmasOn() || tdViewingOf) return;
   if (reset) { delete td.worlds[id]?.run; tdSave(); }
-  let snap = td.worlds[id]?.run?.snap; if (snap && snap.towers.some(t => !mhs.includes(t[1]))) snap = null; // (una partida d'abans, amb altres criatures)
+  let snap = td.worlds[id]?.run?.snap; // (les que ja no són a l'equip se'n van i tornen el maná: el seguix guardant l'onada)
+  if (snap) snap = { ...snap, mana: snap.mana + snap.towers.filter(t => !mhs.includes(t[1])).reduce((q, t) => q + (+t[3] || TD_MH_ORIG(t[1])?.cost || 0), 0), towers: snap.towers.filter(t => mhs.includes(t[1])) };
   tdXmasCampClose(); tdXmasMonNow = { id, base, lv };
   const o = document.createElement("div"); o.id = "xmas-camp"; o.className = "mon";
   o.innerHTML = `<iframe title="${TD_XMAS_LV[lv].world.name}" src="tdnadal.html?ev=${id}&m=${encodeURIComponent(tdXmasMhQuery(mhs))}&s=${td.suits.on[base] || ""}${snap ? `&r=${encodeURIComponent(JSON.stringify(snap))}` : ""}"></iframe>`;

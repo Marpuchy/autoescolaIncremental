@@ -4,7 +4,7 @@
 // i el combat de veritat s'obri en un iframe (tdnadal.html + js/td/nadal-camp.js): Nv. 25, ★5, la forma més forta,
 // maná infinit i onades sense fi. No dona res ni guarda res (l'iframe té una partida nova en memòria).
 // Fora de les dates no es veu (a la versió de proves, sempre).
-const TD_XMAS = { show: ["20/12/2026", "06/01/2027"], max: 8 };
+const TD_XMAS = { show: ["20/12/2026", "06/01/2027"], max: 8, equip: 10 }; // (equip: les que portes a l'esdeveniment)
 const tdXmasOn = () => tdInDates(TD_XMAS.show) || (typeof cloudProd === "function" && !cloudProd());
 
 // ---- la trampilla de l'habitació (al terra de fusta, entre la motxilla i la calaixera)
@@ -121,21 +121,23 @@ function tdCloseXmas() {
 // ja són de neó. Les que encara no tenen desbloquejada l'evolució no ixen (22/12, ho va demanar Marc). També per a l'esdeveniment.
 const tdXmasReached = pl => !!(pl === "abisme" ? td.a2?.arrived && Object.values(td.a2.arrived).some(Boolean) : td.a2?.reached?.[pl] && Object.values(td.a2.reached[pl]).some(Boolean))
   || TD_WORLDS.some(w => !w.event && tdPlanetOf(w.mode) === pl && ((td.worlds?.[w.id]?.clears || 0) > 0 || (td.worlds?.[w.id]?.best || 0) > 0)); // (o ja hi has jugat)
+// (24/12, Marc) Les d'un planeta no ixen fins que no has gastat la seua Gemma i la teua Matrícula hi ha evolucionat: amb la de l'Abisme, les
+// abissals; amb la de neó, les de neó (les de l'Abisme evolucionades i les de la Metròpoli); amb la d'aurora, les boreals i les de la Glacera
+const tdXmasGemma = pl => Object.values(TD_A2_PLANETS[pl]?.rooms || {}).some(m => td.a2?.imbued?.[m]) && (pl !== "glacera" || tdGlacOn());
+const TD_XMAS_SEG = { terra: "abisme", abisme: "metropoli", metropoli: "glacera" };
 function tdXmasPhase(id) {
-  const pl = tdPlanetOfWorld(TD_FORGE[id].world);
-  if (pl === "terra" && TD_MH_ABYSS[id] && tdXmasReached("abisme")) return 4;
-  if (pl === "abisme" && typeof TD_MH_METRO_DATA !== "undefined" && TD_MH_METRO_DATA[id] && tdXmasReached("metropoli")) return 4;
-  return null;
+  const pl = tdPlanetOfWorld(TD_FORGE[id].world), D = { terra: TD_MH_ABYSS, abisme: TD_MH_METRO_DATA, metropoli: TD_MH_GLAC_DATA }[pl];
+  return D?.[id] && tdXmasGemma(TD_XMAS_SEG[pl]) ? 4 : null;
 }
 const tdXmasPassed = () => Object.keys(TD_FORGE).filter(id => TD_DEFENDERS[id] && TD_MH_ORIG(id).rar === "mh" && (td.worlds?.[TD_FORGE[id].world]?.clears || 0) > 0);
-const tdXmasMhs = () => tdXmasPassed().filter(id => tdXmasPhase(id) === 4 || tdPlanetOfWorld(TD_FORGE[id].world) === "metropoli")
+const tdXmasMhs = () => tdXmasPassed().filter(id => tdXmasPhase(id) === 4 || (["metropoli", "glacera"].includes(tdPlanetOfWorld(TD_FORGE[id].world)) && tdXmasGemma(tdPlanetOfWorld(TD_FORGE[id].world))))
   .sort((a, b) => TD_FORGE[a].world - TD_FORGE[b].world);
-const tdXmasMhName = id => tdXmasPhase(id) === 4 ? TD_MH_ABYSS[id]?.name || TD_MH_METRO_DATA?.[id]?.name || TD_DEFENDERS[id].name : TD_MH_ORIG(id).name;
+const tdXmasMhName = id => tdXmasPhase(id) === 4 ? (TD_MH_ABYSS[id] || TD_MH_METRO_DATA[id] || TD_MH_GLAC_DATA[id])?.name || TD_DEFENDERS[id].name : TD_MH_ORIG(id).name;
 const tdXmasMhArt = id => tdXmasPhase(id) === 4 ? tdFormSvg(id, 4) : tdCreatureSvg(id); // (el dibuix de la forma, no el de la bàsica)
-const tdXmasMhTag = id => tdPlanetOfWorld(TD_FORGE[id].world) === "terra" ? "abissal" : "de neó";
+const tdXmasMhTag = id => { const pl = tdPlanetOfWorld(TD_FORGE[id].world); return pl === "terra" ? "abissal" : pl === "glacera" ? "de la Glacera" : pl === "metropoli" && tdXmasPhase(id) === 4 ? "boreal" : "de neó"; };
 // per què no n'hi ha cap
-const tdXmasNoMhs = () => tdXmasPassed().length ? "Les Matrícules que tens encara no han evolucionat: les abissals s'obrin en arribar a l'Abisme, i les de neó, a la Metròpoli."
-  : "Encara no has passat l'onada 100 de cap món. Quan ho faces i arribes a l'Abisme, ací eixirà la seua Matrícula d'Honor abissal.";
+const tdXmasNoMhs = () => tdXmasPassed().length ? "Les Matrícules que tens encara no han evolucionat: gasta la Gemma de l'Abisme (la dona el món 5) a la Fusió i ací eixiran les abissals; amb la Gemma de neó, les de neó."
+  : "Encara no has passat l'onada 100 de cap món. Quan ho faces i la teua Matrícula evolucione amb la Gemma de l'Abisme, ací eixiran les abissals.";
 const tdXmasMhQuery = ids => ids.map(id => { const p = tdXmasPhase(id); return p == null ? id : `${id}:${p}`; }).join(",");
 const tdXmasWorlds = () => TD_WORLDS.filter(w => !w.soon && w.id < 900 && (td.worlds?.[w.id]?.clears || 0) > 0);
 let tdXmasSel = [], tdXmasWorld = null, tdXmasWorldsOpen = false;
@@ -192,6 +194,7 @@ function initXmas() {
   $("xmas").addEventListener("click", ev => {
     const mh = ev.target.closest("[data-xmas-mh]");
     if (mh) { const id = mh.dataset.xmasMh; tdXmasSel = tdXmasSel.includes(id) ? tdXmasSel.filter(x => x !== id) : tdXmasSel.length < TD_XMAS.max ? [...tdXmasSel, id] : tdXmasSel; tdXmasPicker(); return; }
+    const eq = ev.target.closest("[data-xmas-eq]"); if (eq) { tdXmasEquipTria(eq.dataset.xmasEq); return; } // (l'equip de l'esdeveniment: nadal-mon.js)
     const wb = ev.target.closest("[data-xmas-w]"); if (wb) { tdXmasWorld = Number(wb.dataset.xmasW); tdXmasWorldsOpen = false; tdXmasPicker(); $("xmas-info").querySelector(".xm-world-btn")?.focus(); return; }
     const lv = ev.target.closest("[data-xmas-lv]"); if (lv) { tdXmasLv = Number(lv.dataset.xmasLv); tdXmasMonOpen(); return; }
     const rm = ev.target.closest("[data-xmas-room]"); if (rm) { tdXmasPick = rm.dataset.xmasRoom; tdXmasMonOpen(); return; }

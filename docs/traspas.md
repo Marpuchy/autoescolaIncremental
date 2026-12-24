@@ -26,7 +26,7 @@ Abans de fer res de disseny (criatures, animacions, sales), **proposar opcions i
   ix el que ja s'ha vist, i es dedueix de la partida (no guarda res).
 
 ## Planeta 4, la Glacera (23/12)
-Pla aprovat i estat a `docs/pendent-glacera.md`. Fet: planeta, sales, món 1, les 32 criatures, i les peces del món 1 (només en proves). Els mons 2 (el Torb), 3 (el Gel prim), 4 (l'Allau) i 5 (l'Aurora), també fets. Cada món és un lloc diferent (`18-glacera-fons.js`). Següent: el món 6, el Cor del glaciar (abans, proposar opcions). Normes de Marc: res actiu en els mons (ni tocar ni prémer); mapes grans, amb els buits ben separats (225 o més) i sempre dues entrades.
+Pla aprovat i estat a `docs/pendent-glacera.md`. Fet: planeta, sales, món 1, les 32 criatures, i les peces del món 1 (només en proves). Els mons 2 (el Torb), 3 (el Gel prim), 4 (l'Allau) 5 (l'Aurora) i 6 (el Cor), també fets. Cada món és un lloc diferent (`18-glacera-fons.js`). Següent: el món 6, el Cor del glaciar (abans, proposar opcions). Normes de Marc: res actiu en els mons (ni tocar ni prémer); mapes grans, amb els buits ben separats (225 o més) i sempre dues entrades.
 
 ## Qué es
 - Web estática (HTML + CSS + JS sin dependencias, scripts clásicos en orden, `main.js` el último). Publicada desde
@@ -137,3 +137,5 @@ dibujo en habitación, salas y nave (`js/zones.js`). Ver `docs/estudi.md`, últi
 4. (Hecho, 22/12) Subido a la web: Navidad (hasta el 6/1) y la Metròpoli.
 
 Pruebas rápidas: `python tools/proves/galeria.py granreina,tio salida.png 640 2` y `python tools/proves/formes.py crancreial salida.png`.
+
+**24/12 · Esdeveniment de Nadal:** l'equip es tria abans d'entrar, de 10 com a molt (`tdXmasEquip`, localStorage `estudi-nadal-equip-<carrera>`). Les Matrícules evolucionades d'un planeta només ixen si ja has gastat la seua Gemma (`tdXmasGemma`); també al camp de proves.

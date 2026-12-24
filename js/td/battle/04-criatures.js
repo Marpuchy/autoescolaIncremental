@@ -125,7 +125,7 @@ function tdbSpawn(type, dist = 0, small = false, P = null, kind = "") {
   if (kind === "copia") { const C = def.copies; def = { ...def, boss: false, copies: null, size: def.size * C.size, hp: C.hp, lives: 1, mana: 2, saber: 1, name: "Còpia" }; } // (el que deixa la Còpia de seguretat)
   if (kind === "mini") { const C = def.cadena; def = { ...def, cadena: null, size: def.size * C.size, hp: def.hp * C.hp, mana: 2, saber: 1 }; } // (el que ix del Correu en cadena)
   // camí: el que se li diu (les que naixen d'una altra van pel mateix) o, si n'hi ha diversos, un per torns
-  P ||= tdb.paths[(tdb.pathTurn = ((tdb.pathTurn ?? -1) + 1) % tdb.paths.length)];
+  { const n = tdb.paths.filter(p => !p.llarg).length; P ||= tdb.paths[(tdb.pathTurn = ((tdb.pathTurn ?? -1) + 1) % n)]; } // (les dreceres del llac no són entrades)
   const ramp = (tdb.world.base || tdb.world).hpRamp && tdb.idle ? 1 + ((tdb.world.base || tdb.world).hpRamp - 1) * Math.min(1, (tdb.wave - 1) / TD_ACT2_RAMP) : 1; // (l'acte 2, cada vegada més dur)
   const hp = ramp * def.hp * TD_DIFFICULTY.hp * (tdb.world.hp || 1) * (tdb.idle ? tdIdleHp(tdb.wave, def.boss) : 1 + TD_WAVE_HP * (def.boss ? 0.5 : 1) * (tdb.wave - 1)); // els caps ja són durs: pugen la meitat per onada
   const e = { uid: ++tdb.uid, type, def, P, hp, maxHp: hp, dist, slowT: 0, slowMult: 1, stunT: 0, vuln: 0, vulnT: 0,
@@ -227,9 +227,10 @@ function tdbDamage(e, amount, src = null, big = false, tick = 0) { // tick: sego
   if (e.murHp > 0 && amount > 0) { tdbMurHit(e, amount, tick); return; } // (la muralla del Mur de gel)
   if (e.def.stuck && tdbStuck(e, amount)) return; // (la Barra al 99 %)
   if (tdb.testiOn && !tick && src && typeof src === "object") tdbTestiNote(src, Math.min(amount, e.hp)); // (el Testimoni de gel apunta els millors colps)
+  if (tdb.aur && src && typeof src === "object") amount *= tdbAurDany(e, src); // (l'Aurora: el Píxel mort i la Contrasenya)
   e.hp -= amount;
   if (e.onIce && !tick && amount > 0) { if (tdb.bergOn && src && typeof src === "object") tdbBergIce(src, amount); if (e.hp > 0) tdbIcePush(e); }
-  if (tdb.aur && src && typeof src === "object") amount *= tdbAurDany(e, src); // (l'Aurora: el Píxel mort i la Contrasenya)
+  if (tdb.llac && !tick && amount > 0 && src && typeof src === "object" && TD_DEFENDERS[src.id]) tdbLlacHit(src); // (el Cor del glaciar)
   if (tdb.canals && !tick && amount > 0 && src && typeof src === "object") tdbAllauCarga(e, amount); // (l'Allau)
   if (e.bas && !tick && amount > 0 && src && typeof src === "object") tdbPrimHit(e, src); // (el Gel prim)
   if (!tick && amount > 0) tdbHitFlash(e);
@@ -239,6 +240,7 @@ function tdbDamage(e, amount, src = null, big = false, tick = 0) { // tick: sego
     if ((e.tickT = (e.tickT || 0) + tick) >= 0.5 || e.hp <= 0) { tdbNumber(x, y - e.size, Math.round(e.tickAcc), color, false, cls); e.tickAcc = 0; e.tickT = 0; }
   } else tdbNumber(x, y - e.size, Math.round(amount), color, big || k > 1, cls);
   if (e.hp <= 0 && e.def.revifa && !e.revifat && !(e.forgetT > 0) && !(e.arxT > tdb.time)) { tdbRevifa(e); return; } // (el Foc zombi)
+  if (e.hp <= 0 && e.def.desfes && !e.refet && !(e.forgetT > 0) && !(e.arxT > tdb.time)) { tdbDesfes(e); return; } // (la Versió sense guardar)
   if (e.hp <= 0) { tdbOnKill(e, src); tdbKill(e); }
   else if (e.def.fork && !(e.forgetT > 0) && !(e.arxT > tdb.time) && (e.gen || 0) < e.def.fork.gens && e.hp <= e.maxHp / 2) tdbFork(e);
 }

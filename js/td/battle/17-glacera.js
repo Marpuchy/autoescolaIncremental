@@ -20,6 +20,7 @@ function tdbIceIv(P) {
 }
 function tdbOnIce(e) {
   const P = tdbP(e);
+  if (P.llarg && tdb.llac?.desfet) return !!tdb.iceTmp?.some(T => T.P === P && e.dist >= T.a && e.dist <= T.b); // (el llac desfet)
   if (tdb.desfets?.some(T => T.P === P && e.dist >= T.a && e.dist <= T.b)) return false; // (la Cabana refugi l'ha desfet)
   return tdbIceIv(P).some(([a, b]) => e.dist >= a && e.dist <= b) || !!tdb.iceTmp?.some(T => T.P === P && e.dist >= T.a && e.dist <= T.b);
 }
@@ -28,6 +29,7 @@ function tdbGlacTick(dt) {
   if (tdbGlacW().prim) tdbPrimTick(dt);
   if (tdbGlacW().allau) tdbAllauTick(dt);
   if (tdbGlacW().aurora) tdbAurTick(dt);
+  if (tdbGlacW().llac) tdbLlacTick(dt);
   if (tdb.obrits?.length) tdbObritsTick();
   if (tdb.bruts?.length) tdbBrutsTick();
   if (tdb.iceTmp?.length) for (const T of [...tdb.iceTmp]) if (tdb.time > T.until || !T.el.isConnected) { T.el.classList.add("gone"); setTimeout(() => T.el.remove(), 400); tdb.iceTmp = tdb.iceTmp.filter(o => o !== T); }
@@ -76,6 +78,7 @@ function tdbGlacEnemy(e, d, dt) {
   tdbPrimEnemy(e, d, dt); // (els del món 3)
   tdbAllauEnemy(e, d, dt); // (els del món 4)
   tdbAurEnemy(e, d, dt); // (els del món 5)
+  tdbCorEnemy(e, d, dt); // (els del món 6)
   if (d.reboot && (e.rbT = (e.rbT || 0) + dt) >= d.reboot.every) { // la Pantalla blava: les criatures de prop es reinicien
     e.rbT = 0; const [sx, sy] = tdbS(...tdbPos(e)); tdbFx("ring", sx, sy - e.size * 0.4, "#4a9aff", d.reboot.radius); tdbTellE(e, ":( reinici", "#9fc8ff");
     for (const t of tdbNearT(e, d.reboot.radius)) { t.sleepT = Math.max(t.sleepT, d.reboot.dur); t.shots -= t.shots % (TD_DEFENDERS[t.id].special?.every || 1); t.el?.classList.add("rebooting"); setTimeout(() => t.el?.classList.remove("rebooting"), d.reboot.dur * 1000); }
@@ -91,6 +94,7 @@ function tdbGlacEnemy(e, d, dt) {
 }
 function tdbGlacKill(e) { // quan en cau una
   tdbGmArxiva(e); // (la Gran Arxivera)
+  tdbCorKill(e); // (el Desgel es partix)
   if (e.def.cadena && !(e.arxT > tdb.time) && !(e.forgetT > 0)) for (let i = 0; i < e.def.cadena.n; i++) tdbSpawn(e.type, Math.max(0, e.dist - 26 - i * 26), false, tdbP(e), "mini");
   if (!e.def.boss && !e.def.giant && !e.kind) tdb.ultima = e.type; // (la que torna a enviar el Reenviat)
   if (e.def.clavilla && e.bas && !(e.forgetT > 0)) e.bas.clav += e.def.clavilla;

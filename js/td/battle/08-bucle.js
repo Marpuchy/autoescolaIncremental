@@ -219,7 +219,7 @@ function tdbUpdate(dt) {
     if (TD_DEFENDERS[t.id].role === "observatory") tdbObserve(t);
     if (TD_DEFENDERS[t.id].role === "crowd") t.svg?.style.setProperty("--crowd", Math.min(1, tdb.enemies.length / 25).toFixed(2));
     if (TD_DEFENDERS[t.id].parcT) tdbParcTower(t, dt); // (les del parc: el cérvol nerviós, l'índex de l'aire, l'horta…)
-    t.cd -= dt * tdbTideMult(t) * (t.lagT > 0 ? t.lagMult : 1) * (1 + tdbCleanBonus(t, "rate")) * (1 + (t.coolK || 0)); if (t.lagT > 0) t.lagT -= dt; // (el «lag» del Router caigut; la neteja, més de pressa)
+    t.cd -= dt * tdbTideMult(t) * (t.lagT > 0 ? t.lagMult : 1) * (1 + tdbCleanBonus(t, "rate")) * (1 + (t.coolK || 0)) * (1 - (t.zeroK || 0)); if (t.lagT > 0) t.lagT -= dt; // (el «lag» del Router caigut; la neteja, més de pressa)
     if (t.cd <= 0 && tdbFire(t)) t.cd = 1 / t.stats.rate;
     else if (t.cd < 0) t.cd = 0;
   }
@@ -550,7 +550,7 @@ function tdbStartWave() {
   // passada l'onada 50, el mapa s'amplia: un tros de camí nou i 4 buits més (les criatures es queden on eren)
   if (tdb.idle && tdb.wave >= TD_IDLE.extAt && tdb.world.ext && !tdb.world.extended && !(tdb.world.base || tdb.world).layouts) {
     tdb.world = tdWorldExtended(tdb.world);
-    tdb.paths = tdbWorldPaths(tdb.world).map(tdbPath);
+    tdb.paths = tdbCamins(tdb.world);
     tdbBuildView();
     tdbRelines();
     if (!$("td-battle").hidden) toast("🗺️ El mapa s'amplia: camí més llarg i 4 buits nous", "good");
@@ -561,11 +561,11 @@ function tdbStartWave() {
   const turn = L0 && tdb.idle && tdb.wave > 0 && tdb.wave % 10 === 0 && !((tdb.world.base || tdb.world).floors && (tdb.world.layoutI || 0) >= L0.length - 1);
   const nw = L0 && tdb.idle ? tdWorldForWave(tdb.world, tdb.wave + 1, turn ? tdLayoutPick(tdb.world, tdb.world.layoutI || 0) : tdb.world.layoutI || 0) : tdb.world;
   if (L0 && nw.extended && !tdb.world.extended && !turn) { // a la 51 sense canvi de traçat: només s'amplia
-    tdb.world = nw; tdb.paths = tdbWorldPaths(tdb.world).map(tdbPath); tdbBuildView(); tdbRelines();
+    tdb.world = nw; tdb.paths = tdbCamins(tdb.world); tdbBuildView(); tdbRelines();
     if (!$("td-battle").hidden) toast("🗺️ El mapa s'amplia: camí més llarg i 4 buits nous", "good");
   } else if (L0 && turn) {
     tdb.world = nw;
-    tdb.paths = tdbWorldPaths(tdb.world).map(tdbPath);
+    tdb.paths = tdbCamins(tdb.world);
     tdbRelines();
     if ($("td-battle").hidden) tdbBuildView();
     else if ((tdb.world.base || tdb.world).floors) tdbFloorUp(); // (la Torre: es puja a la planta següent)

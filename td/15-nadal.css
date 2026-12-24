@@ -154,3 +154,4 @@ body.tdb-away #tdb-snowfall { display: none; }
 .xm-cal.long { grid-template-columns: repeat(auto-fill, minmax(34px, 1fr)); gap: 4px; } .xm-cal.long li { min-height: 28px; font-size: 0.85rem; }
 .xm-prize { display: flex; align-items: center; gap: 14px; padding: 10px; border: 2px solid transparent; border-radius: 12px; background: linear-gradient(#161b2b, #161b2b) padding-box, var(--iris) border-box; } .xm-prize .suit-mini { flex: none; } .xm-prize strong, .xm-prize .muted { display: block; }
 @media (max-width: 480px) { .xm-world-list div { grid-template-columns: 1fr; } }
+.xm-n { color: #ffd86a; font-weight: 800; margin-left: 6px; } .xm-mhs.eq { max-height: 330px; overflow-y: auto; overscroll-behavior: contain; padding: 2px; } .xm-mh:disabled { opacity: 0.4; cursor: default; }
