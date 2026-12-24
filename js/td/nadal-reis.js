@@ -1,7 +1,7 @@
 // ===== ESDEVENIMENT DE NADAL · els dos nivells de 50 onades (23/12), després dels 24 dels joguets (nadal-mon.js) =====
 // 🌟 «El camí dels Reis»: s'obri en passar els joguets; en acabar-lo, l'Estrella dels Reis (criatura Única).
-// 🧪 «El taller dels Reis»: s'obri en passar el camí; en acabar-lo, la fórmula de fusió: l'Estrella + el Tió = el Tió dels Reis (es
-// conserven les dues). Com els joguets: només Matrícules evolucionades, dins de l'iframe, i fins al 6 de gener. La fusió no
+// 🧪 «El taller dels Reis»: s'obri en passar el camí; en acabar-lo, la fórmula de fusió: l'Estrella + el Tió = el Tió dels Reis (24/12,
+// Marc: les dues es gasten, i la nova hereta el nivell més alt). Com els joguets: només Matrícules evolucionades, dins de l'iframe, i fins al 6 de gener. La fusió no
 // caduca: si tens la fórmula (clears del nivell > 0), també es pot fer des del grimori (tdFusioHtml).
 // Ids 971-976 (camí) i 961-966 (taller), un per sala. No canviar-los.
 
@@ -135,16 +135,34 @@ function tdUniqDialog(kicker, title, art, text, btn = "D'acord") {
   d.querySelector('[data-suit="ok"]').focus({ preventScroll: true }); return d;
 }
 const tdUniqGive = (id, base) => { const r = tdRoom; tdRoom = tdBase(r || "") === base ? r : base; try { tdGiftCreature(id); } finally { tdRoom = r; } };
+// la cerimònia d'una Única (la mateixa pantalla de la invocació), damunt de qualsevol pantalla: el regal, el premi o la fusió
+function tdUniqShow(id, tag, after) {
+  if (tdsRun) { after?.(); return; }
+  const box = $("td-summon"), home = box.parentNode, next = box.nextSibling, host = document.createElement("div"); host.id = "uniq-host"; host.setAttribute("role", "dialog"); host.setAttribute("aria-label", TD_DEFENDERS[id].name);
+  document.body.append(host); host.append(box); tdReveal([{ id, stars: 5, tag, after: () => { home.insertBefore(box, next); host.remove(); after?.(); } }]);
+}
+// les distraccions guardades: on hi havia el Tió o l'Estrella, el Tió dels Reis (un); de l'altra, es torna el maná
+function tdFusioSnap(s) {
+  if (!Array.isArray(s?.towers)) return; let fet = s.towers.some(t => t[1] === "tioreis");
+  s.towers = s.towers.filter(t => { if (t[1] !== "tio" && t[1] !== "estrellareis") return true; if (fet) { s.mana = (s.mana || 0) + (t[3] || 0); return false; } fet = true; t[1] = "tioreis"; return true; });
+}
+function tdFusioFes() { // les dues es gasten
+  if (!tdFusioReady() || tdViewingOf) return false; const V = ["tio", "estrellareis"], nivell = Math.max(...V.map(id => td.owned[id].level || 1)), sales = Object.keys(td.uniqTeam).filter(m => td.uniqTeam[m].some(id => V.includes(id)));
+  if (tdb && Object.values(tdb.towers || {}).some(t => V.includes(t.realId || t.id))) tdStopBattle(); // (un combat en marxa amb elles: es repren des de l'inici de l'onada, ja amb la nova)
+  for (const id of V) delete td.owned[id]; for (const m of Object.keys(td.uniqTeam)) td.uniqTeam[m] = td.uniqTeam[m].filter(id => !V.includes(id)); td.favs = td.favs.filter(id => !V.includes(id));
+  tdUniqGive("tioreis", tdBase(tdRoom || tdXmasPick || "informatic")); td.owned.tioreis.level = nivell; for (const m of sales) if (!td.uniqTeam[m].includes("tioreis") && tdTeam(m).length < tdTeamMax(m)) td.uniqTeam[m].push("tioreis");
+  for (const w of Object.values(td.worlds)) { tdFusioSnap(w?.run?.snap); if (w?.run?.tens !== w?.run?.snap) tdFusioSnap(w?.run?.tens); }
+  tdSave(); return true;
+}
 function tdXmasPrize(i, base) {
-  if (i === 1 && !td.owned.estrellareis) { tdUniqGive("estrellareis", base); tdUniqDialog("Criatura Única", "🌟 Estrella dels Reis", `<div class="uniq-art rar-unica">${tdCreatureSvg("estrellareis")}</div>`, "Ja és teua, a ★5. La trobaràs al grimori, a la pestanya 🎁 Úniques, i val a totes les sales i planetes."); }
+  if (i === 1 && !td.owned.estrellareis && !td.owned.tioreis) { tdUniqGive("estrellareis", base); tdSave(); tdUniqShow("estrellareis", "NOVA!", () => tdUniqDialog("Criatura Única", "🌟 Estrella dels Reis", `<div class="uniq-art rar-unica">${tdCreatureSvg("estrellareis")}</div>`, "Ja és teua, a ★5. La trobaràs al grimori, a la pestanya 🎁 Úniques, i val a totes les sales i planetes.")); }
   if (i === 2 && !td.owned.tioreis) { if (tdFusioReady()) tdFusioShow(); else tdUniqDialog("Fórmula nova", "🧪 Fórmula de fusió", `<div class="fusio-row"><span>${tdCreatureSvg("estrellareis")}</span><b>+</b><span>${tdCreatureSvg("tio")}</span></div>`, "Et falta el Tió: recull-lo al correu de la sala i fusiona'ls des del grimori."); }
 }
 function tdFusioShow() {
-  const d = tdUniqDialog("Fórmula de fusió", "🧪 Estrella dels Reis + Tió", `<div class="fusio-row"><span class="fa">${tdCreatureSvg("estrellareis")}</span><b>+</b><span class="fb">${tdCreatureSvg("tio")}</span></div>`, "En naix una criatura Única nova. Les dues d'ara te les quedes.", "Més tard");
+  const d = tdUniqDialog("Fórmula de fusió", "🧪 Estrella dels Reis + Tió", `<div class="fusio-row"><span class="fa">${tdCreatureSvg("estrellareis")}</span><b>+</b><span class="fb">${tdCreatureSvg("tio")}</span></div>`, `En naix una criatura Única nova, que comença al nivell ${Math.max(td.owned.tio?.level || 1, td.owned.estrellareis?.level || 1)} (el més alt de les dues). <strong>L'Estrella i el Tió es gasten: no els tornaràs a tindre.</strong>`, "Més tard");
   const b = document.createElement("button"); b.textContent = "✨ Fusionar"; b.dataset.fusioGo = ""; d.querySelector(".suit-btns").append(b); b.focus({ preventScroll: true });
   b.addEventListener("click", () => { if (!tdFusioReady() || tdViewingOf) return;
-    b.disabled = true; d.querySelector(".fusio-row").classList.add("go");
-    setTimeout(() => { if (!tdFusioReady()) return; tdUniqGive("tioreis", tdBase(tdRoom || tdXmasPick || "informatic")); tdSave();
-      tdUniqDialog("Criatura Única", "👑 Tió dels Reis", `<div class="uniq-art rar-unica big">${tdCreatureSvg("tioreis")}</div>`, "Els seus regals porten un estel dins. Ja és al grimori, a ★5."); if (!$("td-lobby").hidden) tdRefreshAll?.(); }, matchMedia("(prefers-reduced-motion: reduce)").matches ? 50 : 1150); });
+    if (!tdFusioFes()) return; d.remove(); const fi = () => { if (!$("td-lobby").hidden) { tdRefreshAll?.(); if (!$("td-dialog").hidden && tdBook.tab === "uniq") { tdBook.page = tdBookList("grimori", "uniq").indexOf("tioreis") + 1; tdRenderPanel(); } } };
+    tdUniqShow("tioreis", "🧪 Fusió feta", fi); });
 }
 if (typeof document !== "undefined") document.addEventListener("click", ev => { if (ev.target.closest?.("[data-fusio]") && tdFusioReady() && !tdViewingOf) tdFusioShow(); });

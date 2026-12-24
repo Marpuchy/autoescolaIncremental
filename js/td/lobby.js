@@ -441,7 +441,7 @@ function tdDoSummon(n) {
 // La mítica té la seua pròpia cerimònia (cerimonia.js).
 let tdsRun = null;
 const TDS_CHARGE = { comu: 900, rar: 1000, epic: 1500, llegendari: 2400, mitic: 3600 };
-const TDS_BIG = ["llegendari", "mitic"]; // aquestes no es poden saltar: es veu tota la cerimònia
+const TDS_BIG = ["llegendari", "mitic", "unica"]; // aquestes no es poden saltar: es veu tota la cerimònia
 // Símbols del cercle segons l'assignatura (repartits pel cercle, fins i rectes)
 const TDS_GLYPHS = { alg: ["+", "×", "λ", "Σ", "det", "[ ]", "Aᵀ", "v⃗", "−", "∑"], prg: [";", "{ }", "if", "for", "//", "</>", "( )", "==", "[i]", "++"],
   maq: ["Ω", "V", "A", "∿", "⏚", "Hz", "1", "0", "+", "−"],
@@ -500,12 +500,12 @@ function tdsNext() {
   if (run.skipping) while (run.i < run.res.length && !TD_BIG_SHOWN(run.res[run.i])) run.i++;
   if (run.i >= run.res.length) { run.res.length > 1 ? tdsSummary() : tdsClose(); return; }
   const r = run.res[run.i], d = tdsInfo(r), box = $("td-summon");
-  box.className = `rar-${d.rar}${d.rar === "mitic" && !r.points ? " mite" : ""}${r.points ? " points" : ""}`;
+  box.className = `rar-${d.rar}${(d.rar === "mitic" || (d.rar === "unica" && TD_MUNTES[r.id])) && !r.points ? " mite" : ""}${r.points ? " points" : ""}`;
   box.style.setProperty("--rc", TD_RARITIES[d.rar].color);
   box.querySelector(".tds-creature").innerHTML = d.art;
   box.querySelector(".tds-rar").textContent = TD_RARITIES[d.rar].name;
   box.querySelector(".tds-name").textContent = d.name;
-  box.querySelector(".tds-tag").innerHTML = r.after ? "🎬 Sessió de cine" : r.points ? `Total: ${TD_POINTS[r.mode].icon} ${td.stelles[r.mode] || 0}` : r.isNew ? "NOVA!" : r.ready ? `Còpia · ja pot pujar a ★${r.stars + 1} (grimori)` : r.saber ? `Repetida al màxim: +${r.saber} ✨` : `Còpia · ${tdStarStr(r.stars)}`;
+  box.querySelector(".tds-tag").innerHTML = r.tag || (r.after ? "🎬 Sessió de cine" : r.points ? `Total: ${TD_POINTS[r.mode].icon} ${td.stelles[r.mode] || 0}` : r.isNew ? "NOVA!" : r.ready ? `Còpia · ja pot pujar a ★${r.stars + 1} (grimori)` : r.saber ? `Repetida al màxim: +${r.saber} ✨` : `Còpia · ${tdStarStr(r.stars)}`);
   box.querySelector(".tds-desc").textContent = d.desc;
   box.querySelector(".tds-count").textContent = run.res.length > 1 ? `${run.i + 1} / ${run.res.length}` : "";
   void box.offsetWidth; // reinicia les animacions

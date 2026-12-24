@@ -101,7 +101,7 @@ const tdDev = {
   event(n) {
     const L = TD_XMAS_LV[tdXmasLv], id = L.ids[tdXmasMode(tdXmasPick || tdXmasBases()[0])], open = !!$("xmas-camp")?.classList.contains("mon");
     n = Math.max(0, Math.min(L.waves, Math.floor(n) || 0));
-    if (n < 1) { for (const q of TD_XMAS_LV) for (const i of Object.values(q.ids)) delete td.worlds[i]; for (const k of ["estrellareis", "tioreis"]) delete td.owned[k]; tdDev.suits(false); }
+    if (n < 1) { for (const q of TD_XMAS_LV) for (const i of Object.values(q.ids)) delete td.worlds[i]; if (td.owned.tioreis) tdGiftCreature("tio"); for (const k of ["estrellareis", "tioreis"]) delete td.owned[k]; tdDev.suits(false); }
     else td.worlds[id] = { best: Math.max(n - 1, td.worlds[id]?.best || 0), clears: td.worlds[id]?.clears || 0, run: { snap: { wave: n, mana: 5000, towers: td.worlds[id]?.run?.snap?.towers || [] }, speed: 1 } };
     tdSave();
     if (open) tdXmasMonGo(false); else if (!$("xmas").hidden) tdXmasMonOpen();
