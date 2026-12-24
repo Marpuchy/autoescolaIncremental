@@ -27,17 +27,19 @@ const tdCereEnd = host => host.querySelectorAll(":scope > .ce").forEach(n => n.r
 // ---- les peces d'un dibuix: entre min i max trossos que s'entenen (una pota, el cap, un braç), no cada ratlla per separat.
 // Es partixen els grups més grans i s'ajunten els veïns que ocupen el mateix lloc (el contorn amb el farciment, els detalls amb el cos)
 function tdPeces(root, max = 12, min = 7) {
-  const skip = n => ["defs", "title", "clipPath", "style"].includes(n.tagName), kids = n => [...n.children].filter(c => !skip(c));
+  const skip = n => ["defs", "title", "clipPath", "style"].includes(n.tagName) || n.matches?.(".mu-u"), // (.mu-u: les que cerimonia-totes.js mou a banda)
+    kids = n => [...n.children].filter(c => !skip(c));
   const box = L => { let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; for (const n of L) { const b = n.getBoundingClientRect(); if (!b.width && !b.height) continue; x0 = Math.min(x0, b.left); y0 = Math.min(y0, b.top); x1 = Math.max(x1, b.right); y1 = Math.max(y1, b.bottom); } return { x0, y0, x1, y1, a: Math.max(0, x1 - x0) * Math.max(0, y1 - y0) }; };
   const see = n => { const b = n.getBoundingClientRect(); return (b.width > 0.5 || b.height > 0.5) && getComputedStyle(n).opacity !== "0"; };
   const hold = n => n.hasAttribute("clip-path") || n.hasAttribute("mask") || n.matches(".core, .ulls");
   let P = kids(root).filter(see).map(n => ({ L: [n], ...box([n]) }));
   // partir: mentre n'hi haja poques, el grup més gran que es puga obrir
-  const open = p => p.L.length === 1 && p.L[0].tagName === "g" && !hold(p.L[0]) && kids(p.L[0]).filter(see).length > 1 && !(kids(p.L[0]).length === 3 && kids(p.L[0]).every(c => c.tagName === "path" && c.getAttribute("d") === p.L[0].firstElementChild.getAttribute("d")));
-  for (let guard = 0; guard < 60; guard++) { const c = P.filter(open).sort((a, b) => b.a - a.a)[0]; if (!c || (P.length >= min && c.a < 0.3 * box([root]).a)) break; if (P.length > 80) break; P.splice(P.indexOf(c), 1, ...kids(c.L[0]).filter(see).map(n => ({ L: [n], ...box([n]) }))); }
+  const dins = n => n.tagName === "g" && kids(n).filter(see).length === 1 && kids(n).filter(see)[0].tagName === "g", uns = n => !!n.querySelector?.(".mu-u");
+  const open = p => p.L.length === 1 && p.L[0].tagName === "g" && !hold(p.L[0]) && (kids(p.L[0]).filter(see).length > 1 || dins(p.L[0]) || (uns(p.L[0]) && kids(p.L[0]).some(see))) && !(kids(p.L[0]).length === 3 && kids(p.L[0]).every(c => c.tagName === "path" && c.getAttribute("d") === p.L[0].firstElementChild.getAttribute("d")));
+  for (let guard = 0; guard < 60; guard++) { const O = P.filter(open).sort((a, b) => b.a - a.a), c = O.find(p => uns(p.L[0])) || O[0]; if (!c || (!uns(c.L[0]) && P.length >= min && c.a < 0.3 * box([root]).a)) break; if (P.length > 80) break; P.splice(P.indexOf(c), 1, ...kids(c.L[0]).filter(see).map(n => ({ L: [n], ...box([n]) }))); }
   // ajuntar: sempre veïns del mateix grup (l'orde de pintar no canvia), els que menys lloc nou ocupen
   const waste = (a, b) => { const u = box([...a.L, ...b.L]); return (u.a - Math.max(a.a, b.a)) / (u.a + 1); };
-  for (;;) { let best = null, bw = P.length > max ? 1e9 : 0.04; for (let i = 0; i < P.length - 1; i++) { if (P[i].L[0].parentNode !== P[i + 1].L[0].parentNode) continue; const w = waste(P[i], P[i + 1]) * (P.length > max ? Math.sqrt(P[i].a + P[i + 1].a) + 1 : 1); if (w < bw) { bw = w; best = i; } }
+  for (;;) { let best = null, bw = P.length > max ? 1e9 : 0.04; for (let i = 0; i < P.length - 1; i++) { if (P[i].L[0].parentNode !== P[i + 1].L[0].parentNode) continue; { let n = P[i].L.at(-1).nextElementSibling, tall = false; while (n && n !== P[i + 1].L[0]) { if (n.matches(".mu-u")) tall = true; n = n.nextElementSibling; } if (tall) continue; } const w = waste(P[i], P[i + 1]) * (P.length > max ? Math.sqrt(P[i].a + P[i + 1].a) + 1 : 1); if (w < bw) { bw = w; best = i; } }
     if (best == null || P.length <= 3 || (P.length <= min && P.length <= max)) break; const L = [...P[best].L, ...P[best + 1].L]; P.splice(best, 2, { L, ...box(L) }); }
   return P.map(p => { const g = document.createElementNS("http://www.w3.org/2000/svg", "g"); p.L[0].parentNode.insertBefore(g, p.L[0]); let n = p.L[0]; const last = p.L[p.L.length - 1]; while (n) { const nx = n === last ? null : n.nextSibling; g.append(n); n = nx; }
     return { g, x: (p.x0 + p.x1) / 2, y: (p.y0 + p.y1) / 2, y1: p.y1, a: p.a, late: p.L.some(m => m.matches?.(".core, .ulls, .pct")), rune: p.L[0].matches?.(".rune") }; });

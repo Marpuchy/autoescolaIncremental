@@ -80,7 +80,7 @@ function tdImbueShow(id, mode, done, name = TD_DEFENDERS[id].name) {
   document.body.append(ov);
   const close = () => { ov.remove(); done?.(); };
   ov.querySelector(".tdim-ok").addEventListener("click", close);
-  if (TD_MODE_PLANET[mode] === "glacera" && tdImbueMunta(ov, id)) return; // (24/12: cada forma boreal es munta a la seua manera)
+  if (tdImbueMunta(ov, id)) return; // (24/12: cada forma evoluciona a la seua manera: cerimonia-mh.js i cerimonia-totes.js)
   setTimeout(() => ov.querySelector(".tdim-ok")?.focus(), 2600);
 }
 // l'últim planeta on has estat (on porten l'ordinador i la motxilla de la nau)
