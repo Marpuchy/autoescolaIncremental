@@ -573,6 +573,7 @@ function tdSortRoomArtifacts() {
 // sales amb cristall propi: les dues de la Terra i les dues de l'Abisme (el cristall de l'Abisme no és el de la Terra)
 const TD_UP_ROOMS = ["informatic", "forestal", ...Object.keys(TD_MODE_BASE)];
 function tdUseRoomUpgrades(room) {
+  if (TD_WORLDS.some(w => /^mt[if]$/.test(w.mode) && w.id % 100 === 6 && tdBase(w.mode) === tdBase(room) && td.worlds[w.id]?.clears > 0)) tdCrysUnlock(room); // (24/12) si el món 6 de la Metròpoli està acabat i encara no s'havien unit (el mode proves), s'unixen
   if (td.upRoom === room) return;
   td.upBank[td.upRoom] = td.upgrades;
   td.upgrades = td.upBank[room] || { vida: 0, mana: 0, saber: 0 };
