@@ -156,7 +156,10 @@ Esperit amb l'allau (M4), Generador amb el cel (M5).
   tipus passa a gel). Triades per Marc: `gratacel` → Palau de glaç (disseny propi: res del palau de Frozen, que és de Disney), `nauping` → Trencaglaç, `mecha` →
   Gòlem de gel. Esbossos per aprovar: `tools/esbossos/boreal.js`. Per triar (A / B): `ciutatintel` (Base polar / Ciutat en una bola de neu), `parallamps` (Antena
   d'aurores / Estació del torb), `gatscarrer` (L'iglú dels gats / Els gats de Freyja), `riurenat` (Riu del desgel / Riu termal), `selvaurbana` (Taigà urbana / Yggdrasil).
-- Falta: el dibuix boreal de cada Matrícula de la Metròpoli (ara, el de sempre amb gel i aurora damunt: `tdGlacForm`).
+- (24/12) **Formes boreals de les Matrícules de la Metròpoli, en marxa** (Marc: 1A 2A 3A 4B 5A 6B 7A 8B). Dibuixos finals, per aprovar, a
+  `js/td/art/20-glacera-boreals.js` (`TD_MH_GLAC`, encara sense carregar als html): Palau de glaç (gratacel; propi, no el d'Elsa), Trencaglaç (nauping), Gòlem de gel
+  (mecha), Ciutat en una bola de neu (ciutatintel) · Antena d'aurores (parallamps), Els gats de Freyja (gatscarrer), Riu del desgel (riurenat) i Yggdrasil
+  (selvaurbana). Després: les fases 0-3 (de congelada a la final, sense bots bruscos), noms i textos, un element a gel, habilitats, i llevar `tdGlacForm`.
 
 ## Ordre
 1. Planeta al mapa, arribada i les dues sales (**fet**). 2. Món 1 a les dues sales, amb les huit criatures bàsiques (**fet**). 3. La resta de criatures (**fet**).
