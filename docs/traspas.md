@@ -149,6 +149,8 @@ Pruebas rápidas: `python tools/proves/galeria.py granreina,tio salida.png 640 2
 
 **24/12 · Cerimònies de totes:** `js/td/cerimonia-totes.js` (motor `TD_K` i 80 escenes): les 24 mítiques i 32 Matrícules de la Terra, l'Abisme i la Metròpoli, i les 24 evolucions (12 abissals i 12 de neó, `tdEvo`: parteixen de la fase 3). Les de la Glacera ja en tenien. Pendent que Marc les revise des del mòbil i diga «publica». Propostes per a la mà de l'onada 100 a `tools/proves/ma100/ma.js` (sense triar).
 
+**24/12 · Tipus de la Glacera (triats per Marc):** Generador d'aurora i Dissipador, foc; Floc de Koch, buit; Ieti, físic; Mussol i Linx, ombra; Oracle, llum; Globus i Sonda, elèctric. L'Esperit de la muntanya es queda de gel. Els d'ombra i llum, la mitat de mal a la fitxa.
+
 **24/12 · Velocitat de les animacions:** al combat, tota durada d'animació als CSS va dividida per `--tv` (`calc(0.5s / var(--tv, 1))`), que posa `tdbVSet()` a `#tdb-svg` segons ×1/×2/×4. En una animació nova del combat cal escriure-la així; al codi, `tdbT(fn, ms)` en lloc de setTimeout i `/ tdbV()` a `.animate`. Prova: rev/vel.py.
 **24/12 · Món 606:** hp 0,27 (el 706, 0,34), Zero Absolut 1.500 de vida, fred 25 %, fort a l'ombra (abans al gel). Mesurat amb tools/td-real.py.
 

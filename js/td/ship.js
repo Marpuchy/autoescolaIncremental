@@ -208,7 +208,7 @@ const tdShipAltre = () => tdShipBase() !== tdA2Room() && ["marc", "parella"].inc
 const tdShipEvo = () => Object.entries(TD_A2_PLANETS).flatMap(([pl, P]) => { const R = tdShipBase(), id = td.a2?.taken?.[P.prev]?.[R]; return id && TD_DEFENDERS[id] && td.a2.imbued?.[P.rooms[R]] && (pl !== "glacera" || tdGlacOn()) ? [[`${id}*`, pl]] : []; });
 const tdShipEvoName = id => (TD_MH_ABYSS[id] || TD_MH_METRO_DATA[id] || TD_MH_GLAC_DATA[id])?.name || TD_DEFENDERS[id].name;
 const tdShipFields = () => { const room = tdShipBase();
-  return Object.keys(TD_SUBJECTS).filter(s => Object.keys(TD_DEFENDERS).some(id => TD_DEFENDERS[id].subj === s && tdBase(tdModeOf(id)) === room)); };
+  return Object.keys(TD_SUBJECTS).filter(s => Object.keys(TD_DEFENDERS).some(id => TD_DEFENDERS[id].subj === s && !tdUniq(id) && tdBase(tdModeOf(id)) === room)); }; // (24/12: les Úniques no compten: són de totes les sales, i a la de l'Alba eixia «Matemàtiques», buida)
 const TD_SHIP_PLACES = ["terra", "abisme", "metropoli", "glacera"];
 const tdShipPlace = id => TD_SHIP_PLACES.indexOf(tdPlanetOf(tdModeOf(id))); // 0 la Terra, 1 l'Abisme, 2 la Metròpoli
 function tdShipBookList(tab) {
