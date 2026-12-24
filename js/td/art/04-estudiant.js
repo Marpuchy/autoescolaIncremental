@@ -521,7 +521,8 @@ function tdStudentSvg(equipped = [], attrs = "", force = null) {
 function tdStudentSvg0(equipped = [], attrs = "", force = null) { // force: un vestit concret (per a ensenyar-lo)
   const druid = typeof tdRoom !== "undefined" && tdBase(tdRoom) === "forestal"; // al bosc, l'Alba (granoteta druida)
   // (22/12) amb un vestit posat (16-vestits.js), la pell i el que es porta al cap no es veuen: només el vestit i la mà
-  const suit = force || (typeof tdSuitOn === "function" ? tdSuitOn(equipped) : null), S = suit && TD_SUIT_ART[suit], SX = suit && tdSuitFx(suit); // (SX: els efectes, només per Nadal)
+  let suit = force; if (typeof tdSuitOn === "function" && typeof td !== "undefined" && td && equipped === td.equipped) { const [L, v] = tdLook(); equipped = L; suit = force || v; } // (el que es veu: l'armari d'aparença, state.js)
+  const S = suit && TD_SUIT_ART[suit], SX = suit && tdSuitFx(suit); // (SX: els efectes, només per Nadal)
   if (S) equipped = equipped.filter(id => !["pell", "cap"].includes(TD_ARTIFACTS[id]?.slot));
   if (!druid) { // a Informàtica, en Marc (ajolot)
     // el que va a la pell (la túnica) es pinta primer: el bastó o l'orbe i la mà queden per damunt

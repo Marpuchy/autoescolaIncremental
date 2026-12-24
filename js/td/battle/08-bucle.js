@@ -657,6 +657,7 @@ function tdbFinish(won, quiet = false, prize = null) {
     if (tdb.idle && (id === 406 || id === 506) && tdRun(id).clears === 1 && tdCrysUnlock(tdb.world.mode)) // (16/12) el món 6 de la Metròpoli
       news.push(`💎 Desbloquejat: el cristall és el mateix a tots els planetes (el millor de cada millora), cada millora pot pujar 30 nivells més i a l'equip hi caben ${tdTeamMax(tdb.world.mode)} criatures a tots els planetes · +${fmtNum(TD_CRYS_SABER)} de saber`);
     if (tdb.idle && (id === 5 || id === 105) && tdRun(id).clears === 1) news.push(`∞ Desbloquejat: als combats d'aquesta sala, després del ×2, pots pagar ${fmtNum(TD_NOLIMIT_COST)} de maná per a posar totes les criatures iguals que vulgues`);
+    if (tdb.idle && (id === 606 || id === 706) && tdRun(id).clears === 1) news.push("👕 Desbloquejat: l'armari d'aparença. A l'estudiant, tria què es veu; el que portes a l'equip dona l'efecte encara que no es veja"); // (24/12)
     // onada 100: la recepta (o la pedra) de Matrícula d'Honor del món
     if (tdb.idle) for (const [k, F] of Object.entries(TD_FORGE)) if (F.world === id) {
       if (!td.forge.includes(k)) { td.forge.push(k); news.push("Ves a l'altar → Fusió"); }

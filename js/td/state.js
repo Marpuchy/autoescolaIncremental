@@ -26,6 +26,7 @@ function tdNewState() {
     seen: [],                                         // enemics vistos (bestiari)
     seenDef: {},                                      // criatures ja mirades al grimori (per a il·luminar les noves)
     suits: { got: [], on: {} },                       // (22/12) vestits de l'estudiant: els que té i el posat a cada carrera (js/td/art/16-vestits.js)
+    look: {},                                         // (24/12) armari d'aparença: carrera → { espai: el que es veu } (tdLook); el posa el món 6 de la Glacera
     comics: {},                                       // (23/12) els còmics dels Cors ja llegits: planeta → quan (js/td/comic.js)
     notes: {},                                        // (22/12) notes perdudes trobades: id → quan (js/td/notes.js)
     log: [],                                          // què s'ha estudiat (els 40 últims)
@@ -185,6 +186,7 @@ function tdLoad(fromRaw = null) { // fromRaw: una partida que no és la d'este d
     td.loan2 = tdCleanLoan(td.loan2);
     td.a2 = tdCleanA2(td.a2);
     if (typeof tdCleanSuits === "function") td.suits = tdCleanSuits(td.suits);
+    td.look = tdCleanLook(td.look);
     td.comics = Object.fromEntries(Object.keys(data.comics || {}).filter(p => /^(terra|abisme|metropoli|glacera)[123]?$/.test(p) && data.comics[p]).map(p => [p, Number(data.comics[p]) || 1]));
     td.notes = typeof tdCleanNotes === "function" ? tdCleanNotes(td.notes) : td.notes; // (les demos no carreguen notes.js)
     // les criatures que ja has mirat al grimori (per a il·luminar les noves); la primera vegada, totes les que ja tenies
@@ -312,6 +314,20 @@ const tdArtAway = id => tdArtHome(id) !== tdHerePlanet();
 const TD_ART_AWAY = 0.5;
 const tdArtBonus = stat => (typeof tdSuitBonus === "function" ? tdSuitBonus(stat) : 0) + td.equipped.reduce((sum, id) => { const A = TD_ARTIFACTS[id];
   return sum + ((A.stat === stat ? A.value : 0) + (A.stat2 === stat ? A.value2 : 0)) * tdArtMult(td.artifacts[id]) * (tdArtAway(id) ? TD_ART_AWAY : 1); }, 0);
+// (24/12, idea de Marc) L'armari d'aparença, el premi del món 6 de la Glacera de cada carrera: a cada espai es tria què es VEU, i el
+// que es porta a l'equip dona l'efecte encara que no es veja. td.look[carrera][espai]: un artefacte, «v:id» (un vestit, a la pell) o
+// «res» (res a la vista); si no hi ha res triat, es veu el de l'equip, com sempre
+const tdLookOpen = (base = tdBase(tdRoom)) => (td.worlds[base === "forestal" ? 706 : 606]?.clears || 0) > 0;
+const tdLookOf = sid => (tdLookOpen() && td.look?.[tdBase(tdRoom)]?.[sid]) || null;
+function tdLook() { // el que es veu: [els artefactes, el vestit]
+  const S = tdEquipSlots(), L = S.map(s => { const v = tdLookOf(s.id); return !v ? td.equipped.find(id => tdArtSlot(id) === s.id) : td.artifacts[v] ? v : null; }).filter(Boolean), p = tdLookOf("pell");
+  return [L, !p ? tdSuitOn() : p.startsWith("v:") && td.suits.got.includes(p.slice(2)) ? p.slice(2) : null];
+}
+function tdSetLook(sid, v) { // (tornar a tocar el que ja hi ha: com l'equip)
+  if (!tdLookOpen()) return; const b = tdBase(tdRoom), L = td.look[b] ||= {}; if (!v || L[sid] === v) delete L[sid]; else L[sid] = v;
+  tdSave(); tdRenderPanel(); if (!$("td-lobby").hidden) tdRenderLobby(); if (typeof tdbRedrawStudent === "function") tdbRedrawStudent();
+}
+const tdCleanLook = k => Object.fromEntries(["informatic", "forestal"].map(b => [b, Object.fromEntries(Object.entries(k?.[b] && typeof k[b] === "object" ? k[b] : {}).filter(([s, v]) => /^(cap|branquies|ma|pell)$/.test(s) && (v === "res" || TD_ARTIFACTS[v]?.slot === s || (s === "pell" && /^v:[a-z]{2,20}$/.test(v)))))]).filter(([, o]) => Object.keys(o).length));
 const tdHasArtifact = id => td.equipped.includes(id);
 
 // Estadístiques d'una criatura fora del combat (nivell, estrelles i artefactes). up: nivell de millora dins del combat (0-2).

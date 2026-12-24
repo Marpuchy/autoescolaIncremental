@@ -923,6 +923,8 @@ const TD_WORLD_PRIZES = {
   206: ["🫀", "El Cor de l'Abisme", "S'obri la Metròpoli"], 306: "206",
   405: ["💎", "Gemma de neó", "A l'altar: imbuir la teua Matrícula"], 505: "405",
   406: ["💎", "Cristall unit", "Per a tots els planetes · +1 buit · +100.000 ✨"], 506: "406",
+  605: ["💎", "Gemma d'aurora", "A l'altar: imbuir la teua Matrícula"], 705: "605",
+  606: ["👕", "Armari d'aparença", "A l'estudiant: tria què es veu, sense perdre els efectes"], 706: "606",
 };
 function tdWorldPrizeHtml(w) {
   let P = TD_WORLD_PRIZES[w.id]; if (typeof P === "string") P = TD_WORLD_PRIZES[P]; if (!P) return "";
@@ -1058,24 +1060,33 @@ function tdTeamMailHtml() {
 
 // ---- estudiant (artefactes)
 let tdEquipSlot = ""; // espai triat a la finestra de l'estudiant (buit: el primer de la sala)
+let tdLookTab = false; // la finestra de l'estudiant: l'equip (els efectes) o l'aparença (el que es veu)
+function tdLookSideHtml(slot, own) { // el costat dret, a l'aparença
+  const v = tdLookOf(slot.id), eq = td.equipped.find(id => tdArtSlot(id) === slot.id), suits = slot.id === "pell" ? td.suits.got.filter(id => TD_SUITS[id]?.base === tdBase(tdRoom)) : [];
+  const it = (val, svg, name, sub, on) => `<button class="td-look${on ? " on" : ""}" data-look="${slot.id}|${val}" aria-pressed="${on}"><span class="td-look-mini">${svg}</span><strong>${name}</strong><small>${on ? "✔ Es veu" : sub}</small></button>`;
+  return `<div class="td-looks">${it("", tdStudentSvg(eq ? [eq] : []), "Com l'equip", eq ? TD_ARTIFACTS[eq].name : "Ara, res", !v)}${it("res", tdStudentSvg([]), slot.id === "pell" ? "La pell de sempre" : "Res a la vista", "", v === "res")}
+    ${own.map(id => it(id, tdStudentSvg([id]), TD_ARTIFACTS[id].name, "", v === id)).join("")}${suits.map(id => it(`v:${id}`, tdSuitSvg(id), TD_SUITS[id].name, "Vestit", v === `v:${id}`)).join("")}</div>
+    <p class="td-hint">Ací només tries què es veu. Els efectes ixen del que portes a «Equip», encara que quede amagat.</p>`;
+}
 function tdStudentHtml() {
   const slots = tdEquipSlots(), slot = slots.find(x => x.id === tdEquipSlot) || slots[0];
   const worn = sid => td.equipped.find(id => tdArtSlot(id) === sid);
   const own = Object.keys(td.artifacts).filter(id => tdArtSlot(id) === slot.id);
-  const cur = worn(slot.id);
+  const cur = worn(slot.id), open = tdLookOpen(), look = open && tdLookTab;
+  const seen = sid => { const v = tdLookOf(sid); return !v ? worn(sid) && TD_ARTIFACTS[worn(sid)].icon : v === "res" ? "🚫" : v.startsWith("v:") ? TD_SUITS[v.slice(2)]?.icon : TD_ARTIFACTS[v]?.icon; };
   return `<div class="td-inv">
-    <div class="td-inv-left"><div class="td-inv-stage"><div class="td-inv-student">${tdStudentSvg(td.equipped)}</div>
+    <div class="td-inv-left">${open ? `<div class="td-inv-tabs" role="group" aria-label="Què vols canviar">${[["", "⚔️ Equip", "els efectes"], ["1", "👕 Aparença", "el que es veu"]].map(([k, n, s]) => `<button data-looktab="${k}" aria-pressed="${!!k === look}">${n}<small>${s}</small></button>`).join("")}</div>` : ""}<div class="td-inv-stage${look ? " look" : ""}"><div class="td-inv-student">${tdStudentSvg(td.equipped)}</div>
       ${slots.map((x, i) => { const id = worn(x.id);
-        return `<button class="td-inv-slot td-inv-slot-${i}${x.id === slot.id ? " selected" : ""}${id ? "" : " empty"}" data-eslot="${x.id}">
-          <span class="td-inv-slot-item">${id ? TD_ARTIFACTS[id].icon : x.icon}</span><span class="td-inv-slot-name">${x.name}</span></button>`; }).join("")}</div>${typeof tdSuitsHtml === "function" ? tdSuitsHtml() : ""}</div>
+        return `<button class="td-inv-slot td-inv-slot-${i}${x.id === slot.id ? " selected" : ""}${(look ? seen(x.id) : id) ? "" : " empty"}" data-eslot="${x.id}">
+          <span class="td-inv-slot-item">${(look ? seen(x.id) : id && TD_ARTIFACTS[id].icon) || x.icon}</span><span class="td-inv-slot-name">${x.name}</span></button>`; }).join("")}</div>${!look && typeof tdSuitsHtml === "function" ? tdSuitsHtml() : ""}</div>
     <div class="td-inv-side"><h3>${slot.icon} ${slot.name}</h3>
-      ${own.length ? `<div class="td-inv-items">${own.map(id => { const a = TD_ARTIFACTS[id], on = td.equipped.includes(id);
+      ${look ? tdLookSideHtml(slot, own) + "</div></div>" : `${own.length ? `<div class="td-inv-items">${own.map(id => { const a = TD_ARTIFACTS[id], on = td.equipped.includes(id);
         return `<button class="td-inv-item${on ? " equipped" : ""}" data-equip="${id}" aria-pressed="${on}" title="${on ? "Llevar" : "Posar"}">
           <span class="td-inv-icon">${a.icon}</span><span><strong>${a.name}</strong> <span class="muted">Nv. ${td.artifacts[id]}</span>
           <span class="td-inv-desc">${a.desc(td.artifacts[id])}</span>${tdArtAway(id) ? `<span class="td-inv-away">${tdArtHome(id) === "terra" ? "🌍" : "🌊"} Fora del seu planeta: fa la meitat d'efecte</span>` : ""}</span>${on ? `<span class="td-inv-check">✔ Posat</span>` : ""}</button>`; }).join("")}</div>`
         : `<p class="muted">Encara no tens res per a aquest espai.</p>`}
-      ${cur ? "" : own.length ? `<p class="muted">Toca un artefacte per a posar-lo.</p>` : ""}
-      <p class="td-hint">Els caps dels mons deixen artefactes; si en tornes a derrotar un, el seu puja de nivell (fins al 5). Milloren totes les criatures.</p></div></div>`;
+      ${cur ? "" : own.length ? `<p class="muted">Toca un artefacte per a posar-lo.</p>` : ""}${tdLookOf(slot.id) ? `<p class="muted">👕 En aquest espai, el que es veu el tries a «Aparença».</p>` : ""}
+      <p class="td-hint">Els caps dels mons deixen artefactes; si en tornes a derrotar un, el seu puja de nivell (fins al 5). Milloren totes les criatures.</p></div></div>`}`;
 }
 function tdToggleEquip(id) {
   if (!td.artifacts[id]) return;
@@ -1175,6 +1186,8 @@ function initTdLobby() {
     else if (ds.play) { tdClosePanel(); tdOpenBattle(Number(ds.play)); }
     else if (ds.up) { if (tdBuyUpgrade(ds.up)) { tdRenderPanel(); tdRenderLobby(); document.querySelector(".td-card .td-crys")?.classList.add("flash"); } }
     else if (ds.equip) tdToggleEquip(ds.equip);
+    else if (ds.looktab != null) { tdLookTab = !!ds.looktab; tdRenderPanel(); document.querySelector(`.td-card [data-looktab="${ds.looktab}"]`)?.focus({ preventScroll: true }); }
+    else if (ds.look != null) { tdSetLook(...ds.look.split("|")); document.querySelector(`.td-card [data-look="${ds.look}"]`)?.focus({ preventScroll: true }); }
     else if (ds.wear) { tdSuitWear(ds.wear, td.suits.on[tdBase(tdRoom)] !== ds.wear); tdRenderPanel(); tdRenderLobby(); } // (posar o llevar un vestit)
     else if (ds.wlvl != null && !cloudProd()) { tdA2TestLvl = Number(ds.wlvl); tdRenderPanel(); } // (proves: l'estat de la Matrícula ferida)
     else if (ds.imbue) { tdClosePanel(); tdA2Imbue(tdRoom); }
