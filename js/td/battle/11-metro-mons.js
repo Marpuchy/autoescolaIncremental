@@ -214,7 +214,6 @@ function tdbMetroK(e) {
 function tdbMetroEnemy(e, d, dt) {
   if (e.greenT > 0) e.greenT -= dt;
   if (d.mirror || d.likes || d.magnet || d.shed || d.surge || d.night || d.lift) tdbMetroBosses(e, d, dt);
-  if (e.liftT > 0) e.liftT -= dt;
   // el Patinet elèctric: cada poc, una acceleració
   if (d.dash) { if ((e.dashT = (e.dashT ?? d.dash.every) - dt) <= 0) { e.dashT = d.dash.every; e.boostDash = d.dash.dur; } if (e.boostDash > 0) e.boostDash -= dt; }
   // l'Embús de l'hora punta: el clàxon empeny cap avant les del voltant
@@ -233,7 +232,7 @@ function tdbMetroEnemy(e, d, dt) {
 // (dins de tdbMetroEnemy) l'Algoritme de recomanacions i l'Influencer
 function tdbMetroBosses(e, d, dt) {
   if (d.lift && (e.liftCd = (e.liftCd || 0) + dt) >= d.lift.every) { // l'Ascensor espatllat: puja (avança) i, mentre puja, no se li pot fer res
-    e.liftCd = 0; e.liftT = d.lift.dur; e.dist = Math.min(tdbP(e).total - 80, e.dist + d.lift.up); e.el?.classList.add("lifting"); setTimeout(() => e.el?.classList.remove("lifting"), d.lift.dur * 1000);
+    e.liftCd = 0; e.liftT = tdb.time + d.lift.dur; /* (24/12: l'hora en què acaba, no un compte arrere: atordit no baixava i es quedava immortal) */ e.dist = Math.min(tdbP(e).total - 80, e.dist + d.lift.up); e.el?.classList.add("lifting"); setTimeout(() => e.el?.classList.remove("lifting"), d.lift.dur * 1000);
     const [sx, sy] = tdbS(...tdbPos(e)); tdbNumber(sx, sy - e.size - 24, "🛗 ding!", "#ffd23f", true);
   }
   if (d.surge && (e.surgeT = (e.surgeT || 0) + dt) >= d.surge.every) { // la Subestació avariada: una apagada de més

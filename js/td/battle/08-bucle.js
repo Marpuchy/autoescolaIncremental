@@ -942,7 +942,7 @@ function tdbStats(toggle = true) {
   if (toggle && !box.hidden) { box.hidden = true; return; }
   const rows = Object.entries(tdb.dmg || {}).filter(([id, v]) => TD_DEFENDERS[id] && v > 0).sort((a, b) => b[1] - a[1]);
   const total = rows.reduce((a, [, v]) => a + v, 0) || 1, top = rows[0]?.[1] || 1;
-  const placed = id => Object.values(tdb.towers).filter(t => t.id === id).length;
+  const placed = tdbPlaced;
   box.innerHTML = `<div class="td-card tdb-best-card tdb-stats-card" role="dialog" aria-label="Dany per criatura"><button class="small secondary hub-card-close" data-best="close" aria-label="Tancar">✕</button>
     <h2>📊 Dany en ${(tdb.world.base || tdb.world).name}</h2><p class="muted">Tot el dany que ha fet cada criatura des que vas començar el món (onada ${Math.max(1, tdb.wave)}).</p>
     ${rows.length ? `<ol class="tdb-stats-list">${rows.map(([id, v], i) => { const d = TD_DEFENDERS[id];

@@ -49,7 +49,8 @@ function tdbThrowFrom(t, side, sel = null) { // (sel: una peça concreta, com el
 }
 // Límit de criatures iguals al mapa (TD_PLACE_LIMIT, el doble si s'ha pagat); la demostració del grimori no en té
 const tdbLimit = id => tdb.nolim ? Infinity : (TD_PLACE_LIMIT[TD_DEFENDERS[id].rar] || 1) * (tdb.dbl ? 2 : 1);
-const tdbPlaced = id => Object.values(tdb.towers).filter(t => t.id === id).length;
+// (24/12) el Bessó digital que imita compta com a Bessó (realId), no com la que imita: si no, se'n podien posar tants com es volguera
+const tdbPlaced = id => Object.values(tdb.towers).filter(t => (t.realId || t.id) === id).length;
 const tdbFull = id => !tdb.demo && tdbPlaced(id) >= tdbLimit(id);
 function tdbPlace(slot, id) {
   const cost = TD_DEFENDERS[id].cost;
@@ -200,7 +201,7 @@ function tdbDamage(e, amount, src = null, big = false, tick = 0) { // tick: sego
     for (const o of tdb.enemies) if (o !== e && o.hp > 0 && tdbDistTo(o, x, y) <= 80) tdbDamage(o, amount * 0.4, src, false, 0.0001);
     amount *= 1.3;
   }
-  if (e.liftT > 0 && amount > 0) return; // (l'Ascensor espatllat, mentre puja: no se li pot fer res)
+  if (e.liftT > tdb.time && amount > 0) return; // (l'Ascensor espatllat, mentre puja: no se li pot fer res)
   if (e.guarded) amount *= 1 - e.guarded; // (el Guàrdia de seguretat de la Torre protegix les del voltant)
   if (e.shield > 0 && !tick) { // l'escut dels Reels (la closca del cranc) para el colp; el dany continu el travessa
     const [x, y] = tdbS(...tdbPos(e));

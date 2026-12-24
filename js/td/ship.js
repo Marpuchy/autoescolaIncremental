@@ -197,46 +197,62 @@ function tdShipInfo(info) {
   box.hidden = false;
 }
 // El grimori de la nau: el mateix llibre que el de cada sala, però amb totes les criatures de qui juga (les de la Terra i
-// les de l'Abisme), per camps. Només de lectura. Les Matrícules, amb la forma de la Terra (i, si ja s'ha imbuït, també
-// l'abissal). Les fusionades, com a desbloquejades
+// les de l'Abisme), per camps. Només de lectura. Les Matrícules, amb la forma de la Terra. Les fusionades, com a desbloquejades.
+// (24/12, Marc) Cada sala de la nau té el seu: el d'Informàtica, les criatures de Marc; el de Botànica, les d'Alba (amb la seua partida, del núvol).
+// I les formes evolucionades (abissal, de neó i boreal) hi tenen pàgina pròpia, però només les de les Matrícules triades (les que t'emportes).
 let tdShipBk = { tab: null, page: 0 };
-const tdShipFields = () => { const room = tdA2Room();
+const TD_SHIP_BOOK = { servidors: "informatic", hivernacle: "forestal" };
+const tdShipBase = () => TD_SHIP_BOOK[tdShipRoom] || tdA2Room();
+const tdShipAltre = () => tdShipBase() !== tdA2Room() && ["marc", "parella"].includes(tdShareWho()); // el grimori de l'altra persona (el jugador de proves ho té tot)
+// les triades que ja han evolucionat: "id*", al planeta on ho han fet
+const tdShipEvo = () => Object.entries(TD_A2_PLANETS).flatMap(([pl, P]) => { const R = tdShipBase(), id = td.a2?.taken?.[P.prev]?.[R]; return id && TD_DEFENDERS[id] && td.a2.imbued?.[P.rooms[R]] && (pl !== "glacera" || tdGlacOn()) ? [[`${id}*`, pl]] : []; });
+const tdShipEvoName = id => (TD_MH_ABYSS[id] || TD_MH_METRO_DATA[id] || TD_MH_GLAC_DATA[id])?.name || TD_DEFENDERS[id].name;
+const tdShipFields = () => { const room = tdShipBase();
   return Object.keys(TD_SUBJECTS).filter(s => Object.keys(TD_DEFENDERS).some(id => TD_DEFENDERS[id].subj === s && tdBase(tdModeOf(id)) === room)); };
 const TD_SHIP_PLACES = ["terra", "abisme", "metropoli", "glacera"];
 const tdShipPlace = id => TD_SHIP_PLACES.indexOf(tdPlanetOf(tdModeOf(id))); // 0 la Terra, 1 l'Abisme, 2 la Metròpoli
 function tdShipBookList(tab) {
-  const room = tdA2Room();
-  return Object.keys(TD_DEFENDERS).filter(id => TD_DEFENDERS[id].subj === tab && !tdUniq(id) && tdBase(tdModeOf(id)) === room && TD_ART[id] && !TD_MERGED[id] && (tdGlacOn() || tdPlanetOf(tdModeOf(id)) !== "glacera"))
-    .sort((a, b) => tdShipPlace(a) - tdShipPlace(b) || TD_RAR_ORDER.indexOf(TD_DEFENDERS[a].rar) - TD_RAR_ORDER.indexOf(TD_DEFENDERS[b].rar));
+  const room = tdShipBase(), E = Object.fromEntries(tdShipEvo()), lloc = k => k in E ? TD_SHIP_PLACES.indexOf(E[k]) : tdShipPlace(k), rar = k => TD_RAR_ORDER.indexOf(TD_DEFENDERS[k.replace("*", "")].rar);
+  return [...Object.keys(TD_DEFENDERS).filter(id => TD_DEFENDERS[id].subj === tab && !tdUniq(id) && tdBase(tdModeOf(id)) === room && TD_ART[id] && !TD_MERGED[id] && (tdGlacOn() || tdPlanetOf(tdModeOf(id)) !== "glacera")),
+    ...Object.keys(E).filter(k => TD_DEFENDERS[k.slice(0, -1)].subj === tab)].sort((a, b) => lloc(a) - lloc(b) || rar(a) - rar(b));
 }
 function tdShipBook(tab = tdShipBk.tab, page = tdShipBk.page) {
-  const keep = tdRoom; tdRoom = tdA2Room(); tdMhApply(); // (les Matrícules, amb la forma de la Terra)
+  const altre = tdShipAltre(); if (altre && !tdShareOther) { toast("📖 Obrint el seu grimori…", ""); const room = tdShipRoom; tdShareFetch(true).then(() => { if (tdShareOther && !$("ship").hidden && tdShipRoom === room) tdShipBook(tab, page); }); return; }
+  const meua = td; // (el de l'altra persona es mira amb la seua partida, en memòria; no es guarda res)
+  if (altre) { const o = tdShareOther.data || {}, net = {}; for (const [k, v] of Object.entries(o.owned && typeof o.owned === "object" ? o.owned : {})) if (TD_DEFENDERS[k] && v && typeof v === "object") net[k] = { copies: +v.copies || 1, level: +v.level || 1, stars: +v.stars || 1 };
+    td = Object.assign(tdNewState(), { owned: net, a2: tdCleanA2(o.a2), worlds: o.worlds && typeof o.worlds === "object" ? o.worlds : {} }); }
+  try { tdShipBookDraw(tab, page); } finally { if (altre) { td = meua; tdMhApply(); } }
+}
+function tdShipBookDraw(tab, page) {
+  const base = tdShipBase(), evo = Object.fromEntries(tdShipEvo()), lloc = k => k in evo ? TD_SHIP_PLACES.indexOf(evo[k]) : tdShipPlace(k), qui = tdShipAltre() ? PLAYERS[cloudOther()]?.name : "";
+  const keep = tdRoom; tdRoom = base; tdMhApply(); // (les Matrícules, amb la forma de la Terra)
   const tabs = tdShipFields(); tab = tabs.includes(tab) ? tab : tabs[0];
   const list = ["index", ...tdShipBookList(tab)];
   page = Math.max(0, Math.min(page, list.length - 1)); tdShipBk = { tab, page };
-  const id = list[page], f = TD_SUBJECTS[tab], planet = ["🌍 La Terra", tdA2Abyss() === "abf" ? "🌊 L'Abisme · Cúpula de kelp" : "🌊 L'Abisme · Estació del Silenci",
-    tdA2Room() === "forestal" ? "🏙️ La Metròpoli · El parc" : "🏙️ La Metròpoli · El gratacel",
-    tdA2Room() === "forestal" ? "❄️ La Glacera · La taigà" : "❄️ La Glacera · L'arxiu polar"];
+  const id = list[page], f = TD_SUBJECTS[tab], planet = ["🌍 La Terra", base === "forestal" ? "🌊 L'Abisme · Cúpula de kelp" : "🌊 L'Abisme · Estació del Silenci",
+    base === "forestal" ? "🏙️ La Metròpoli · El parc" : "🏙️ La Metròpoli · El gratacel",
+    base === "forestal" ? "❄️ La Glacera · La taigà" : "❄️ La Glacera · L'arxiu polar"];
   let left, right;
   if (id === "index") {
-    const ids = list.slice(1), have = k => ids.filter(i => tdShipPlace(i) === k), row = i => { const d = TD_DEFENDERS[i], o = tdKnown(i), rr = TD_RARITIES[d.rar];
+    const ids = list.slice(1), have = k => ids.filter(i => lloc(i) === k), sap = i => i in evo || tdKnown(i), row = i => { const d = i in evo ? { rar: "mh", name: `✨ ${tdShipEvoName(i.slice(0, -1))}` } : TD_DEFENDERS[i], o = sap(i), rr = TD_RARITIES[d.rar];
       return `<li><button class="tdbook-idx${o ? "" : " unknown"}" data-shgoto="${list.indexOf(i)}" style="--rc:${rr.color}"><span class="tdbook-idx-name">${o ? d.name : "???"}</span><span class="tdbook-idx-rar t-${d.rar}">${rr.name}</span>
         <span class="tdbook-idx-dots"></span><span class="tdbook-idx-pg">${list.indexOf(i) + 1}</span></button></li>`; };
     left = `<div class="tdbook-intro"><div class="tdbook-intro-icon">${f.icon}</div><h3 class="tdbook-name">${f.name}</h3>
-      <p class="tdbook-text">${TD_FIELD_INTRO[tab] || ""}</p><p class="tdbook-text muted">El grimori de la nau: totes les criatures d'este camp, de tots els planetes on has estat.</p>
-      ${TD_SHIP_PLACES.map((_, k) => k).map(k => have(k).length ? `<p class="tdbook-intro-count">${planet[k]}: <strong>${have(k).filter(tdKnown).length}</strong> de <strong>${have(k).length}</strong></p>` : "").join("")}</div>`;
+      <p class="tdbook-text">${TD_FIELD_INTRO[tab] || ""}</p><p class="tdbook-text muted">${qui ? `El grimori ${/^[AEIOU]/i.test(qui) ? "d'" : "de "}${qui}` : "El grimori de la nau"}: totes les criatures d'este camp, de tots els planetes. Amb ✨, les Matrícules triades, evolucionades.</p>
+      ${TD_SHIP_PLACES.map((_, k) => k).map(k => have(k).length ? `<p class="tdbook-intro-count">${planet[k]}: <strong>${have(k).filter(sap).length}</strong> de <strong>${have(k).length}</strong></p>` : "").join("")}</div>`;
     right = `<h3 class="tdbook-name">Índex</h3>${TD_SHIP_PLACES.map((_, k) => k).map(k => have(k).length ? `<h4 class="tdbook-idx-sec">${planet[k]}</h4><ol class="tdbook-index">${have(k).map(row).join("")}</ol>` : "").join("")}`;
+  } else if (id in evo) { // (la forma evolucionada: com al grimori de la sala d'aquell planeta)
+    tdRoom = TD_A2_PLANETS[evo[id]].rooms[base]; tdMhApply(); [left, right] = tdReadPages(id.slice(0, -1), { where: planet[lloc(id)] });
   } else if (!tdKnown(id)) {
     const r = TD_RARITIES[TD_DEFENDERS[id].rar];
     left = `<div class="tdbook-art locked" style="--rc:${r.color}"><span class="tdbook-q">?</span></div><h3 class="tdbook-name">???</h3><div class="tdbook-rar t-${TD_DEFENDERS[id].rar}" style="color:${r.color}">${r.name}</div>`;
     right = `<p class="tdbook-text">Encara no l'has trobada.</p><p class="tdbook-text muted">${planet[tdShipPlace(id)]}.</p>`;
   } else {
-    const ab = TD_DEFENDERS[id].rar === "mh" && tdA2Carry(tdModeOf(id)) === id && td.a2?.imbued?.[tdA2Abyss()] && typeof tdFormSvg === "function";
-    [left, right] = tdReadPages(id, { where: planet[tdShipPlace(id)], extra: ab ? `<div class="tdbook-abform" title="${TD_MH_ABYSS[id]?.name || ""}: la forma abissal">${tdFormSvg(id, 4)}<span>Forma abissal</span></div>` : "" });
+    [left, right] = tdReadPages(id, { where: planet[tdShipPlace(id)] });
   }
   tdRoom = keep; tdMhApply();
   const box = $("ship-info");
-  box.innerHTML = `<div class="sh-book" role="dialog" aria-label="Grimori de la nau"><button class="small secondary hub-card-close" data-shipinfo="close" aria-label="Tancar">✕</button>
+  box.innerHTML = `<div class="sh-book" role="dialog" aria-label="${qui ? `Grimori ${/^[AEIOU]/i.test(qui) ? "d'" : "de "}${qui}` : "Grimori de la nau"}"><button class="small secondary hub-card-close" data-shipinfo="close" aria-label="Tancar">✕</button>
     <div class="tdbook theme-${tab}"><div class="tdbook-tabs">${tabs.map(t => `<button class="tdbook-tab tab-${t}${t === tab ? " on" : ""}" data-shtab="${t}">${TD_SUBJECTS[t].icon} ${TD_SUBJECTS[t].short}</button>`).join("")}</div>
     <div class="tdbook-spread"><div class="tdbook-page left">${left}</div><div class="tdbook-spine"></div><div class="tdbook-page right">${right}</div></div>
     <div class="tdbook-nav">${page > 0 ? `<button class="secondary small tdbook-toindex" data-shgoto="0">☰ Índex</button>` : ""}<button class="tdbook-turn prev" data-shgoto="${page - 1}" ${page === 0 ? "disabled" : ""} aria-label="Pàgina anterior">◀</button>

@@ -139,3 +139,10 @@ dibujo en habitación, salas y nave (`js/zones.js`). Ver `docs/estudi.md`, últi
 Pruebas rápidas: `python tools/proves/galeria.py granreina,tio salida.png 640 2` y `python tools/proves/formes.py crancreial salida.png`.
 
 **24/12 · Esdeveniment de Nadal:** l'equip es tria abans d'entrar, de 10 com a molt (`tdXmasEquip`, localStorage `estudi-nadal-equip-<carrera>`). Les Matrícules evolucionades d'un planeta només ixen si ja has gastat la seua Gemma (`tdXmasGemma`); també al camp de proves.
+
+**24/12 · Dificultat i arreglos (Marc: «són molt fàcils els nivells de la Metròpoli»)**
+- `tools/td-real.py` és ara la prova bona: equip com el de la partida de veres (Matrícules Nv. 5 ★1, la que t'emportes a ★3, Tió) i compra ◆5 i ×2. `td-progres.py` no compra ni porta Matrícules: enganya cap avall.
+- La vida es toca a `TD_MONS_RAMP` (data.js), per sala i món: puja fins a l'onada 30 i les primeres no canvien. Metròpoli: abans el bot passava els mons 1-5 d'una tirada; ara s'encalla entre la 49 i la 99.
+- Danys (`danys.py`): Generador d'aurora 62→46, Trineu 28→21, Cabana 32→25, Manada 14→18, Parallamps 60→75. Terra i Abisme, sense tocar.
+- Bessó digital: comptava com la que imitava i se'n podien posar de més; i podia congelar el combat si imitava el Dron depurador. Ascensor espatllat: atordit mentre pujava, es quedava immortal.
+- Grimori de la nau: el d'Informàtica és el de Marc i el de Botànica, el d'Alba (amb la partida de cada u), amb pàgina per a les formes evolucionades de les Matrícules triades.

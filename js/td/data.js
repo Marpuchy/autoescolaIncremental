@@ -752,7 +752,7 @@ const TD_DEFENDERS = {
   mecha:       { mode: "mti", subj: "maq", rar: "mh", name: "Mecha de neó", dmg: 87, rate: 0.7, range: 270, cost: 170, role: "single",
                  metro: true, mtT: true, parcT: true, mtShot: "puny", fistR: 70, grapple: { every: 3, pull: 90 }, special: { every: 6, type: "potada", radius: 120, mult: 2.4, stun: 1 },
                  desc: "La Grua torre i l'Escala mecànica, fetes u: un robot gegant de fàbrica. Llança el puny coet, que pega fort amb esquitx i torna al braç. Cada 3 s, el ganxo de grua agafa una distracció de metall i l'arrossega cap arrere. Cada 6 tirs, potada: salta damunt del grup més atapeït, ×2,4, l'atordix 1 s i fa una ona." },
-  parallamps:  { mode: "mtf", subj: "pin", rar: "mh", name: "Parallamps de la tempesta", dmg: 60, rate: 1.1, range: 300, cost: 170, role: "single",
+  parallamps:  { mode: "mtf", subj: "pin", rar: "mh", name: "Parallamps de la tempesta", dmg: 75, rate: 1.1, range: 300, cost: 170, role: "single",
                  metro: true, mtT: true, parcT: true, mtShot: "llamp", arc2: { k: 0.7, jump: 150 }, gust: { every: 4, push: 50, boss: 15 }, special: { every: 7, type: "tempestaurbana", dur: 5, radius: 150, every2: 0.45, mult: 0.9, slow: 0.3 },
                  desc: "L'Estació de qualitat de l'aire i l'Anemòmetre de terrat, fets u: un parallamps que crida la tempesta. Un llamp cau del núvol sobre la distracció i salta a una altra. Cada 4 s, una ràfega de vent empeny un poc arrere les del seu abast. Cada 7 tirs, tempesta: un núvol damunt d'un tram del camí 5 s, amb llamps i pluja que alenteix." },
   gatscarrer:  { mode: "mtf", subj: "fau", rar: "mh", name: "Colònia de gats de carrer", dmg: 30, rate: 1, range: 290, cost: 170, role: "single", darkSight: true,
@@ -863,7 +863,7 @@ const TD_DEFENDERS = {
   commitgel:   { mode: "gli", subj: "prg", rar: "llegendari", name: "Commit congelat", dmg: 52, rate: 0.95, range: 280, cost: 120, role: "commit", allau: { torna: 6 },
                  special: { every: 5, type: "checkout", freeze: 0.8, back: 420, boss: 90, mult: 2 },
                  desc: "Un commit guardat dins d'un glaçó. Al primer colp a cada distracció apunta on és en eixe moment. Cada 5 tirs fa «checkout» a la més avançada: la congela 0,8 s i la torna al lloc on la va apuntar (com a molt 420 arrere; els caps, 90), amb el doble de mal. A l'Allau, cada 6 s torna a deixar com estava una criatura soterrada." },
-  maglev:      { mode: "gli", subj: "maq", rar: "llegendari", name: "Trineu maglev", dmg: 28, rate: 0.62, range: 300, cost: 120, role: "maglev", mag: { len: 460, speed: 420, knock: 18, boss: 4, ice: 1.5, fall: 0.78 },
+  maglev:      { mode: "gli", subj: "maq", rar: "llegendari", name: "Trineu maglev", dmg: 21, rate: 0.62, range: 300, cost: 120, role: "maglev", mag: { len: 460, speed: 420, knock: 18, boss: 4, ice: 1.5, fall: 0.78 },
                  special: { every: 5, type: "comboi", n: 3 },
                  desc: "Un trineu que levita damunt d'un carril d'imants. Ix disparat pel camí cap a l'entrada i atropella el que troba (cada una, un poc més fluix que l'anterior); en acabant, torna al carril. Per damunt del gel no hi ha qui el pare: pega un 50 % més. Cada 5 eixides fa un comboi de tres trineus. A l'Allau, el comboi fa caure ja el canal més carregat, si va per la mitat." },
   testimoni:   { mode: "gli", subj: "dad", rar: "llegendari", name: "Testimoni de gel", dmg: 46, rate: 0.9, range: 290, cost: 120, role: "testimoni", testi: { n: 6, k: 0.2, max: 2, dur: 12 },
@@ -872,10 +872,10 @@ const TD_DEFENDERS = {
   bedolls:     { mode: "glf", subj: "mnt", rar: "llegendari", name: "Bosc de bedolls", dmg: 34, rate: 0.95, range: 280, cost: 120, role: "bedoll", bed: { max: 4, k: 0.22, beu: 3 }, aurora: { rebrot: true },
                  special: { every: 7, type: "rebrot", mult: 1.2, stun: 0.5 },
                  desc: "Pareixen molts arbres i són un de sol: tots ixen de la mateixa arrel. Cada onada li naix un rebrot al costat (fins a quatre), que tira fulles a la vegada que ell, amb un 22 % del seu mal. Les arrels es beuen els tolls de gel que deixen les gotes, i els tornen en fulles. Cada 7 tirs, l'arrel batega: ×1,2 a totes les del seu abast i parades mig segon. Al món de l'Aurora, amb la llum verda li ix un rebrot més." },
-  cabana:      { mode: "glf", subj: "pin", rar: "llegendari", name: "Cabana refugi", dmg: 32, rate: 0.95, range: 270, cost: 120, role: "caliu", aura: { radius: 235, dmg: 0.2, warm: true }, caliu: { dps: 0.22, dur: 3 }, torb: { warm: 235 },
+  cabana:      { mode: "glf", subj: "pin", rar: "llegendari", name: "Cabana refugi", dmg: 25, rate: 0.95, range: 270, cost: 120, role: "caliu", aura: { radius: 235, dmg: 0.2, warm: true }, caliu: { dps: 0.22, dur: 3 }, torb: { warm: 235 },
                  special: { every: 6, type: "foguera", mult: 1, dps: 0.3, dur: 4, fon: { dur: 4, slow: 0.35 } },
                  desc: "Un refugi de muntanya amb l'estufa encesa. El caliu arriba a les criatures de prop (235): fan un 20 % més de mal. Llança brases, que continuen cremant 3 s. Cada 6 tirs aviva el foc: mal a totes les del seu abast, i es queden cremant. A més, desfà el gel del camí: durant 4 s és neu bruta, que les alentix un 35 %. Al Torb, ni ella ni les que té a prop es congelen." },
-  llops:       { mode: "glf", subj: "fau", rar: "llegendari", name: "Manada de llops", dmg: 14, rate: 0.95, range: 290, cost: 120, role: "llops", manada: { base: 3, max: 6, radius: 340 },
+  llops:       { mode: "glf", subj: "fau", rar: "llegendari", name: "Manada de llops", dmg: 18, rate: 0.95, range: 290, cost: 120, role: "llops", manada: { base: 3, max: 6, radius: 340 },
                  special: { every: 6, type: "cercle", stun: 0.8, mult: 1.4, vuln: 0.25, dur: 4 },
                  desc: "Un llop sol no és res; la manada, tot. Són tres i se'ls n'unix un més per cada criatura teua que tinguen a prop (340), fins a sis: a cada atac ixen tots contra la mateixa presa. Cada 6 atacs l'encerclen: ×1,4, parada 0,8 s i rep un 25 % més de mal de totes durant 4 s." },
   mesquers:    { mode: "glf", subj: "cns", rar: "llegendari", name: "Rogle de bous mesquers", dmg: 58, rate: 0.75, range: 260, cost: 120, role: "bou", pcs: 2, rogle: { radius: 230 }, bou: { knock: 26, boss: 6 }, prim: { cop: 1 },
@@ -888,7 +888,7 @@ const TD_DEFENDERS = {
   ieti:        { mode: "gli", subj: "prg", rar: "mitic", name: "Ieti recursiu", dmg: 46, rate: 0.9, range: 300, cost: 150, role: "recursiu", rec: { n: 2, k: 0.6, radius: 190 }, prim: { gela: 1.2 },
                  special: { every: 6, type: "pila", steps: [0.4, 0.6, 0.9, 1.3, 2], radius: 110 },
                  desc: "Un ieti que a la panxa té un ieti que a la panxa té un ieti. Es llança a si mateix i, en pegar, es torna a cridar: dos de més menuts boten a les del costat, i cada un en crida dos més (un 60 % cada vegada). Cada 6 tirs fa la pila de crides contra la més forta: cinc ietis, cada un més gros que l'anterior. Al Gel prim, quan el gel es trenca, les que cauen es queden congelades 1,2 s." },
-  aurora:      { mode: "gli", subj: "maq", rar: "mitic", name: "Generador d'aurora", dmg: 62, rate: 0.9, range: 310, cost: 150, role: "aurora", aurora: { sempre: true }, cel: { radius: 85, many: 6, slow: 0.35, vuln: 0.2, dps: 0.2, dur: 3 },
+  aurora:      { mode: "gli", subj: "maq", rar: "mitic", name: "Generador d'aurora", dmg: 46, rate: 0.9, range: 310, cost: 150, role: "aurora", aurora: { sempre: true }, cel: { radius: 85, many: 6, slow: 0.35, vuln: 0.2, dps: 0.2, dur: 3 },
                  special: { every: 7, type: "tempestasolar", mult: 1.4 },
                  desc: "Una bola imantada dins d'una campana de vidre, com la que va fer Birkeland per a explicar les aurores. Fa caure una cortina de llum i tria ell el color: verda, les alentix; violeta, si hi ha un cap, i rep un 20 % més de mal; roja, si n'hi ha moltes, i es queden cremant. Cada 7 tirs, tempesta solar: els tres colors alhora a tot el seu abast (×1,4), i el cel sencer del mapa s'encén: totes les distraccions, allà on siguen, queden alentides, febles i cremant. Al món de l'Aurora, dins de la cortina el seu color sempre és el bo." },
   oracle:      { mode: "gli", subj: "dad", rar: "mitic", name: "Oracle boreal", dmg: 38, rate: 0.95, range: 310, cost: 150, role: "oracle", aurora: { encerta: true }, pcs: 3, ora: { n: 3, base: 0.35, per: 0.025, wave: 0.01, hit: 1.6, miss: 0.6 },
@@ -2420,6 +2420,12 @@ for (const w of TD_WORLDS) if (w.abyss || w.metro || w.glac) w.hpRamp = TD_ACT2_
 // (22/12) Marc: «més difícil». Era el planeta més fàcil dels tres al bot; ara es lleva menys vida, sobretot als primers mons
 const TD_METRO_EASE = { 1: 1.15, 2: 1.05, 3: 1, 4: 0.9, 5: 0.95, 6: 0.7 }; // (abans, 0,5 a tots)
 for (const w of TD_WORLDS) if (w.metro && w.hp) w.hp = +(w.hp * (TD_METRO_EASE[w.id % 100] || 0.5)).toFixed(3);
+
+// (24/12) Marc: «són molt fàcils els nivells de la Metròpoli». El bot no comprava ni el ◆5 ni el ×2 i jugava sense Matrícules: amb un equip com el de
+// veres (tools/td-real.py) passava els cinc primers mons d'una tirada. Puja la vida des de l'onada 30 cap avant (hpRamp); les primeres onades, igual
+const TD_MONS_RAMP = { // onada 30 cap avant, per sala i món (abans, 1,2 a la Metròpoli i 3 a la Glacera)
+  mti: [3.4, 3.8, 5.4, 5, 4.4, 2.4], mtf: [7, 3, 3.1, 2.8, 3.1, 1.5], gli: [9, 9, 11, 8, 4.8, 5.3], glf: [12, 12, 10, 7.5, 6.8, 8] };
+for (const w of TD_WORLDS) if ((w.metro || w.glac) && !w.event && TD_MONS_RAMP[w.mode]) w.hpRamp = TD_MONS_RAMP[w.mode][w.id % 100 - 1] || w.hpRamp;
 
 // Un món s'obri quan s'ha superat el d'abans (needs)
 // Un món s'obri quan el d'abans arriba a l'onada 50 (o, de les partides d'abans de les 100 onades, si ja l'havies superat)

@@ -1380,7 +1380,7 @@ function tdbBreakpoint(t, e) {
   const mine = (tdb.bps ||= []).filter(b => b.t === t); if (mine.length >= D.max) tdbBreakpointOff(mine[0]);
   const g = el("g", { class: "tdb-bp", transform: `translate(${x.toFixed(1)} ${y.toFixed(1)})` }, $("tdb-lines"));
   g.innerHTML = `<circle r="18" fill="#ff3b4e" opacity="0.18" class="bp-glow"/><circle r="8" fill="#ff3b4e" stroke="#fff" stroke-width="2"/><path d="M-26 0 H-12 M12 0 H26" stroke="#ff3b4e" stroke-width="2" stroke-dasharray="3 3" opacity="0.7"/>`;
-  tdb.bps.push({ t, P, d, el: g, until: tdb.time + D.life });
+  tdb.bps.push({ t, P, d, D, el: g, until: tdb.time + D.life }); // (D: el Bessó pot haver canviat de forma quan algú el xafe)
 }
 function tdbBreakpointOff(b) { b.el?.classList.add("gone"); setTimeout(() => b.el?.remove(), 300); tdb.bps = tdb.bps.filter(o => o !== b); }
 function tdbBreakpointsTick() {
@@ -1388,7 +1388,7 @@ function tdbBreakpointsTick() {
     if (tdb.time > b.until || !tdb.towers[b.t.slot]) { tdbBreakpointOff(b); continue; }
     const e = tdb.enemies.find(o => o.hp > 0 && tdbP(o) === b.P && o.dist >= b.d - 6 && o.dist <= b.d + 14 && !(o.forgetT > 0));
     if (!e) continue;
-    const D = TD_DEFENDERS[b.t.id].debug; e.stunT = Math.max(e.stunT, e.def.boss ? D.bossStun : D.stun);
+    const D = b.D; e.stunT = Math.max(e.stunT, e.def.boss ? D.bossStun : D.stun);
     const [sx, sy] = tdbS(...tdbPos(e)); tdbNumber(sx, sy - e.size - 18, "⏸ breakpoint", "#ff3b4e"); tdbRestart(e.el, "paused");
     tdbBreakpointOff(b);
   }
