@@ -614,7 +614,7 @@ const TD_DEFENDERS = {
                  coral: { radius: 65, dur: 45, max: 5, slow: 0.2, dps: 0.18, grow: 0.5, growMax: 4 }, special: { every: 10, type: "fresa", mult: 2.4, radius: 1.7 },
                  desc: "Un tros de la Gran Barrera: corall cervell, corall banyes de cérvol i ventalls. Llança branques de corall al camí i, on cauen, hi arrela un corall que fa mal a tot el que el creua; si tira on ja n'hi ha, el fa créixer i pega més (fins a 5 coralls). Cada 10 tirs, la fresa: tots els coralls deixen anar els ous alhora, un esclat que fa molt de mal al seu voltant, i creixen." },
   // ---- Cúpula: Fauna (èpica, llegendària i mítica)
-  escorpora:   { seesDark: true, mode: "abf", subj: "fau", rar: "epic", name: "Escórpora", dmg: 11, rate: 0.9, range: 260, cost: 75, role: "trap",
+  escorpora:   { seesDark: true, mode: "abf", subj: "fau", rar: "epic", name: "Escórpora", dmg: 5, rate: 0.9, range: 260, cost: 75, role: "trap",
                  trap: { radius: 40, first: 2, dark: 1.5, speed: 110, poison: { dps: 0.35, dur: 3 } }, o: [60, 88],
                  desc: "El peix escorpí: igual de color que les roques, no el veus fins que el trepitges. Ix del seu forat i es gita damunt del camí, al punt més pròxim. Les que li passen per damunt es punxen amb les espines de l'aleta: la primera punxada fa el doble (no l'esperaven), totes enverinen i, a fosques, fan un 50 % més. Mentre una el trepitja, la torna a punxar cada poc." },
   // (07/12) el Peix drac negre ocupa el lloc del Tauró balena (mateix id, per a no perdre la partida)
