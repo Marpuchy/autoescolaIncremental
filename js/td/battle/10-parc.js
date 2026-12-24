@@ -88,7 +88,7 @@ Object.assign(TD_SPECIAL_FX, {
     for (let i = 0; i < s.n; i++) {
       const P = tdb.paths[Math.floor(Math.random() * tdb.paths.length)], d = 60 + Math.random() * Math.max(1, P.total - 160), [x, y] = tdbS(...P.at(d));
       const g = el("g", { class: "tdb-fulla", transform: `translate(${x.toFixed(0)} ${y.toFixed(0)})` }, $("tdb-lines"));
-      g.style.setProperty("--fx", `${(tx - x).toFixed(0)}px`); g.style.setProperty("--fy", `${(ty - 80 - y).toFixed(0)}px`); g.style.animationDelay = `${(i * 0.08).toFixed(2)}s`;
+      g.style.setProperty("--fx", `${(tx - x).toFixed(0)}px`); g.style.setProperty("--fy", `${(ty - 80 - y).toFixed(0)}px`); g.style.animationDelay = `${(i * 0.08 / tdbV()).toFixed(3)}s`;
       g.innerHTML = `<circle r="${s.radius}" class="fl-glow"/>${Array.from({ length: 5 }, (_, k) => { const a = k * 72 + i * 20;
         return `<path d="M0 0 C4 -4 8 -2.5 10 0 C8 2.5 4 4 0 0 Z" transform="rotate(${a}) translate(${(s.radius * 0.35).toFixed(0)} 0) scale(1.4)" class="fl-leaf"/>`; }).join("")}<path d="M0 6 V-8 M0 -2 L-5 -8 M0 -4 L5 -9" class="fl-sprout"/>`;
       tdb.parc.push({ t, kind: "fulla", P, a: d - s.radius, b: d + s.radius, el: g, dps: s.dps * ab, until: tdb.time + s.dur, wave: tdb.wave });
@@ -108,7 +108,7 @@ Object.assign(TD_SPECIAL_FX, {
         <path d="M-18 -26 L0 -30 L18 -22 M-18 -12 L-2 -16 L18 -8 M-6 -36 L-10 -2 M8 -36 L12 -2" stroke="#6a6e76" stroke-width="1.6" fill="none"/><circle cx="-8" cy="-20" r="3" fill="#b8b03a"/></g>`;
       tdbLater(delay + 0.45, () => { if (!tdb || tdb.over) return; tdbBurst("rafega", x, y - 10, 40, "#e8c070"); tdbShakeMap?.(3, 120);
         for (const o of tdb.enemies) if (o.hp > 0 && !o.def.pile && tdbP(o) === E.P && Math.abs(o.dist - d) <= (E.b - E.a) / n * 0.7 + 10) { tdbDamage(o, t.stats.dmg * s.mult * bonus * ab, t, true); o.stunT = Math.max(o.stunT, o.def.boss ? 0.2 : s.stun); }
-        setTimeout(() => g.remove(), 900); });
+        tdbT(() => g.remove(), 900); });
     }
     tdbNumber(...tdbS(...E.P.at(E.d)).map((v, i) => v - (i ? 70 : 0)), "🔩 ferralla del cel!", "#e8c070", true);
     tdbRestart(t.svg, "press");
@@ -119,7 +119,7 @@ Object.assign(TD_SPECIAL_FX, {
     if (!all.length) return;
     const [tx, ty] = tdbS(...tdbTPos(t)), g = el("g", { class: "tdb-xarxa" }, $("tdb-fx")), P = all.map(o => { const [x, y] = tdbS(...tdbPos(o)); return [x, y - o.size * 0.45]; });
     g.innerHTML = P.map(([x, y], i) => `<path d="M${tx.toFixed(0)} ${(ty - 100).toFixed(0)} L${x.toFixed(0)} ${y.toFixed(0)}" class="xx-l"/>${i ? `<path d="M${P[i - 1][0].toFixed(0)} ${P[i - 1][1].toFixed(0)} L${x.toFixed(0)} ${y.toFixed(0)}" class="xx-m"/>` : ""}<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="9" class="xx-n"/>`).join("");
-    setTimeout(() => g.remove(), 900);
+    tdbT(() => g.remove(), 900);
     for (const o of all) tdbDamage(o, t.stats.dmg * k * ab, t, true);
     tdbNumber(tx, ty - 130, `xarxa ×${k.toFixed(1)} · ${all.length} nodes`, "#7fd1ff", true); tdbRestart(t.svg, "erupt");
   },
@@ -159,7 +159,7 @@ Object.assign(TD_SPECIAL_FX, {
       g.style.setProperty("--dur", `${dur}s`); g.style.setProperty("--m", x < tx ? -1 : 1);
       g.innerHTML = `<g class="ll-x"><g class="ll-y"><g class="ll-r"><g transform="scale(0.62) translate(-60 -60)">${TD_ART.mapatxe.rac}</g><g class="ll-b"><g transform="translate(0 20) scale(1.5)">${TD_ART.mapatxe.boti}</g></g></g></g></g>`;
       t.svg?.classList.add("away");
-      setTimeout(() => { g.remove(); if (t.svg) { t.svg.classList.remove("away"); tdbRestart(t.svg, "torna"); } }, dur * 1000);
+      tdbT(() => { g.remove(); if (t.svg) { t.svg.classList.remove("away"); tdbRestart(t.svg, "torna"); } }, dur * 1000);
     }
     tdbLater(dur * hit, () => {
       if (!tdb || tdb.over) return;
@@ -223,7 +223,7 @@ function tdbParcKill(e) {
       g.style.setProperty("--dx", `${(tx + 30 - sx).toFixed(0)}px`); g.style.setProperty("--dy", `${(ty - 95 - sy).toFixed(0)}px`);
       g.setAttribute("transform", `translate(${sx.toFixed(0)} ${(sy - s * 0.4).toFixed(0)})`);
       g.innerHTML = `<g class="sf">${tdEnemySvg(e.def.art || e.type).replace("<svg ", `<svg x="${-s / 2}" y="${-s / 2}" width="${s}" height="${s}" `)}</g>`;
-      setTimeout(() => g.remove(), 900); setTimeout(() => { if (t.svg) tdbRestart(t.svg, "gulp"); }, 800); }
+      tdbT(() => g.remove(), 900); tdbT(() => { if (t.svg) tdbRestart(t.svg, "gulp"); }, 800); }
   }
 }
 
@@ -268,9 +268,9 @@ function tdbBitsGrab(t, dt) {
     g.style.setProperty("--dx", `${(qx + 30 - sx).toFixed(0)}px`); g.style.setProperty("--dy", `${(qy - 95 - sy).toFixed(0)}px`);
     g.setAttribute("transform", `translate(${sx.toFixed(0)} ${sy.toFixed(0)})`);
     g.innerHTML = `<path class="claw" d="M0 0 L-6 -10 M0 0 L6 -10 M0 0 V-14" stroke="#c9a0ff" stroke-width="2.4" stroke-linecap="round"/><g class="sf" transform="scale(1.6)">${TDB_BIT_ART[Math.floor(Math.random() * TDB_BIT_ART.length)]}</g>`;
-    setTimeout(() => g.remove(), 900);
+    tdbT(() => g.remove(), 900);
   }
-  setTimeout(() => { if (t.svg) tdbBitsShow(t); }, 750);
+  tdbT(() => { if (t.svg) tdbBitsShow(t); }, 750);
 }
 
 // ---- l'horta: la collita (maná i una millora a les del voltant)
@@ -328,7 +328,7 @@ function tdbRootsHtml(E, lv) {
 // (les del tros que ha crescut) ixen una darrere l'altra
 function tdbIvyHtml(E, was = 0) {
   let stem = [], leaves = "", k = 0;
-  const leaf = (x, y, a, s, i, nw) => `<path class="hv-lf${nw ? " new" : ""}" style="animation-delay:${nw ? (i * 0.05).toFixed(2) : 0}s" transform="translate(${x.toFixed(0)} ${y.toFixed(0)}) rotate(${a.toFixed(0)}) scale(${s.toFixed(2)})" d="M0 0 L2 -5 L6 -8 L6 -4 L11 -5 L9 0 L11 5 L6 4 L6 8 L2 5 Z"/>`;
+  const leaf = (x, y, a, s, i, nw) => `<path class="hv-lf${nw ? " new" : ""}" style="animation-delay:calc(${nw ? (i * 0.05).toFixed(2) : 0}s / var(--tv, 1))" transform="translate(${x.toFixed(0)} ${y.toFixed(0)}) rotate(${a.toFixed(0)}) scale(${s.toFixed(2)})" d="M0 0 L2 -5 L6 -8 L6 -4 L11 -5 L9 0 L11 5 L6 4 L6 8 L2 5 Z"/>`;
   const len = E.b - E.a, old = Math.max(0, len - Math.max(0, len - was));
   for (let d = E.a; d <= E.b; d += 6) { const [x, y] = E.P.at(d), [x2, y2] = E.P.at(Math.min(E.P.total, d + 2)), L = Math.hypot(x2 - x, y2 - y) || 1, nx = -(y2 - y) / L, ny = (x2 - x) / L;
     const o = Math.sin(d / 18) * 14, [sx, sy] = tdbS(x + nx * o, y + ny * o); stem.push(`${sx.toFixed(0)},${sy.toFixed(0)}`);
@@ -357,9 +357,9 @@ function tdbCracks(sx, sy, R, n, life = 2.4, big = false) {
     h += `<path d="${d}" class="ck-glow" style="--len:${L.toFixed(0)}"/><path d="${d}" class="ck-l" style="--len:${L.toFixed(0)}"/>`;
   }
   g.innerHTML = h;
-  setTimeout(() => g.remove(), life * 1000 + 100);
+  tdbT(() => g.remove(), life * 1000 + 100);
 }
-function tdbParcOff(R) { R.el?.classList.add("gone"); setTimeout(() => R.el?.remove(), 350); tdb.parc = tdb.parc.filter(o => o !== R); }
+function tdbParcOff(R) { R.el?.classList.add("gone"); tdbT(() => R.el?.remove(), 350); tdb.parc = tdb.parc.filter(o => o !== R); }
 const tdbOnStructs = t => tdb.enemies.filter(e => e.hp > 0 && (tdb.parc || []).some(R => R.t === t && R.kind !== "fulla" && R.kind !== "tomata" && tdbP(e) === R.P && e.dist >= R.a && e.dist <= R.b));
 function tdbParcTick(dt) {
   for (const R of [...tdb.parc]) {
@@ -418,7 +418,7 @@ const TDB_BURST_EXTRA = {
   sismo: (r, n) => `<path class="bz-sis" d="${Array.from({ length: 33 }, (_, i) => { const a = i / 32 * 6.283, q = r * (0.88 + (i % 2) * 0.12); return `${i ? "L" : "M"}${(Math.cos(a) * q).toFixed(0)} ${(Math.sin(a) * q * 0.55).toFixed(0)}`; }).join(" ")}Z" fill="none" stroke="#ff8a6a" stroke-width="3"/>
     <path class="bz-sis s2" d="M${-r * 0.8} 0 L${-r * 0.5} 0 L${-r * 0.4} -14 L${-r * 0.3} 12 L${-r * 0.2} -22 L${-r * 0.08} 20 L0 -8 L${r * 0.1} 16 L${r * 0.22} -12 L${r * 0.34} 6 L${r * 0.5} 0 L${r * 0.8} 0" fill="none" stroke="#fff" stroke-width="2.2"/>`,
   rafega: (r, n) => n(7, (i, a) => `<path class="bz-gust" style="--a:${(a * 57.3).toFixed(0)}deg" d="M${(r * 0.2).toFixed(0)} ${-8 + (i % 3) * 8} q${(r * 0.25).toFixed(0)} -12 ${(r * 0.5).toFixed(0)} 0 t${(r * 0.3).toFixed(0)} 0" fill="none" stroke="#ffd29a" stroke-width="2.6" stroke-linecap="round"/>`),
-  eco: r => [0.35, 0.65, 1].map((k, i) => `<circle class="bz-eco" style="animation-delay:${i * 0.12}s" r="${(r * k).toFixed(0)}" fill="none" stroke="#3fe0d0" stroke-width="3" stroke-dasharray="14 10"/>`).join(""),
+  eco: r => [0.35, 0.65, 1].map((k, i) => `<circle class="bz-eco" style="animation-delay:calc(${i * 0.12}s / var(--tv, 1))" r="${(r * k).toFixed(0)}" fill="none" stroke="#3fe0d0" stroke-width="3" stroke-dasharray="14 10"/>`).join(""),
   bees: (r, n) => n(8, (i, a) => `<g class="bz-bee" style="--dx:${(Math.cos(a) * r).toFixed(0)}px;--dy:${(Math.sin(a) * r * 0.6).toFixed(0)}px"><ellipse rx="5" ry="3.4" fill="#ffd23f"/><path d="M-1.5 -3.4 V3.4 M1.5 -3.4 V3.4" stroke="#14100a" stroke-width="1.3"/></g>`),
   smog: (r, n) => n(9, (i, a) => `<circle class="bz-smog" style="--dx:${(Math.cos(a) * r * 0.7).toFixed(0)}px;--dy:${(Math.sin(a) * r * 0.4).toFixed(0)}px" r="${(14 + (i % 3) * 6)}" fill="${["#a03aff", "#ff3b4e", "#6a5a7a"][i % 3]}" opacity="0.5"/>`),
   horta: (r, n) => n(7, (i, a) => `<g class="bz-leafup" style="--dx:${(Math.cos(a) * r).toFixed(0)}px"><path d="M0 0 C4 -4 8 -2 10 0 C8 2 4 4 0 0 Z" fill="#7fff9a" transform="rotate(${(a * 57.3).toFixed(0)})"/></g>`),

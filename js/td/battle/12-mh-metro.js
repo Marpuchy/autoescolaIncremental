@@ -16,7 +16,7 @@ function tdMtGardenHtml(rs) {
     ${[-0.45, 0, 0.45].map(k => `<g class="sv-leaf"><path d="M${(k * rs).toFixed(0)} 2 q-3 -9 0 -16" stroke="#3fdc6a" stroke-width="2" fill="none"/><circle cx="${(k * rs).toFixed(0)}" cy="-16" r="3" fill="#ff4ad8"/></g>`).join("")}`;
 }
 const tdbHead = e => { const [x, y] = tdbS(...tdbPos(e)); return [x, y - e.size * 0.45]; };
-const tdbMtFx = (html, ms = 900, cls = "") => { const g = el("g", { class: `tdb-mtfx ${cls}` }, $("tdb-fx")); g.innerHTML = html; setTimeout(() => g.remove(), ms); return g; };
+const tdbMtFx = (html, ms = 900, cls = "") => { const g = el("g", { class: `tdb-mtfx ${cls}` }, $("tdb-fx")); g.innerHTML = html; tdbT(() => g.remove(), ms); return g; };
 function tdbMtFly([x0, y0], [x1, y1], art, dur, onHit, arc = 0.35, spin = false) {
   const mx = (x0 + x1) / 2, my = Math.min(y0, y1) - Math.hypot(x1 - x0, y1 - y0) * arc, d = `M${x0.toFixed(0)} ${y0.toFixed(0)} Q${mx.toFixed(0)} ${my.toFixed(0)} ${x1.toFixed(0)} ${y1.toFixed(0)}`;
   const g = el("g", { class: "tdb-mtproj" }, $("tdb-fx"));
@@ -165,7 +165,7 @@ Object.assign(TD_SPECIAL_FX, {
     for (let k = 0; k < s.trains; k++) tdbLater(k * 0.35, () => { if (!tdb || tdb.over) return; const P = tdb.paths[k % tdb.paths.length] || tdbP(target), c = MT_LINE[k % 5];
       const pts = Array.from({ length: 24 }, (_, i) => tdbS(...P.at(P.total * (1 - i / 23)))), d = "M" + pts.map(([x, y]) => `${x.toFixed(0)} ${y.toFixed(0)}`).join(" L");
       const g = el("g", { class: "tdb-mtproj" }, $("tdb-fx")); g.innerHTML = `<path d="${d}" stroke="${c}" stroke-width="5" fill="none" opacity="0.5" stroke-linecap="round"/><g>${MT_ART.vago(c)}<g transform="translate(-19 0)">${MT_ART.vago(c)}</g><g transform="translate(-38 0)">${MT_ART.vago(c)}</g><animateMotion begin="${tdbMtNow()}" dur="1.4s" path="${d}" rotate="auto" fill="freeze"/></g>`;
-      setTimeout(() => g.remove(), 1500);
+      tdbT(() => g.remove(), 1500);
       for (const o of tdb.enemies) if (o.hp > 0 && !o.def.pile && tdbP(o) === P) tdbLater(1.4 * (1 - o.dist / P.total), () => { if (o.hp > 0) tdbDamage(o, t.stats.dmg * s.mult * ab, t, true); }); });
     const [tx, ty] = tdbMtTop(t); tdbNumber(tx, ty - 60, "🚇 hora punta!", "#4af0ff", true);
   },
@@ -191,7 +191,7 @@ Object.assign(TD_SPECIAL_FX, {
     const xs = all.map(o => tdbHead(o)), cx = xs.reduce((a, p) => a + p[0], 0) / xs.length, cy = Math.max(70, Math.min(...xs.map(p => p[1])) - 150), R = Math.max(110, (Math.max(...xs.map(p => p[0])) - Math.min(...xs.map(p => p[0]))) / 2 + 60);
     // (16/12) el cercle màgic és el del Narval blanc (tdbPsyCircle), però verd i amb el ☢ al mig
     const circle = `<g class="tdb-psy green" transform="translate(${cx.toFixed(0)} ${cy.toFixed(0)})">${tdbPsyCircle(R / 70, { a: "#9aff6a", b: "#3fdc4a", c: "#eaffd8", d: "#d8ff4a", sym: "☢", runes: "☢⚠∀∃¬∧∨→" })}</g>`;
-    const rain = Array.from({ length: Math.round(R / 6) }, (_, i) => { const x = cx - R * 0.8 + (i / Math.max(1, Math.round(R / 6) - 1)) * R * 1.6; return `<path class="mt-drop" style="animation-delay:-${(i * 0.13 % 0.6).toFixed(2)}s" d="M${x.toFixed(0)} ${(cy + 8).toFixed(0)} l-4 20" stroke="#9aff6a" stroke-width="4" stroke-linecap="round"/>`; }).join("");
+    const rain = Array.from({ length: Math.round(R / 6) }, (_, i) => { const x = cx - R * 0.8 + (i / Math.max(1, Math.round(R / 6) - 1)) * R * 1.6; return `<path class="mt-drop" style="animation-delay:calc(-${(i * 0.13 % 0.6).toFixed(2)}s / var(--tv, 1))" d="M${x.toFixed(0)} ${(cy + 8).toFixed(0)} l-4 20" stroke="#9aff6a" stroke-width="4" stroke-linecap="round"/>`; }).join("");
     tdbMtFx(circle + `<g class="mt-rainbox" style="--fall:${(Math.max(...xs.map(p => p[1])) - cy).toFixed(0)}px">${rain}</g>`, 2000, "rain");
     // (fa mal a tot el que hi ha davall del cercle mentre plou: 3 ruixats, no sols a les que hi havia en llançar-la)
     for (let k = 0; k < 3; k++) tdbLater(0.45 + k * 0.45, () => { if (!tdb || tdb.over) return;
@@ -214,7 +214,7 @@ Object.assign(TD_SPECIAL_FX, {
     const all = tdb.enemies.filter(o => o.hp > 0 && !o.def.pile && tdbVisible(o)); if (!all.length) return;
     const P = all.map(tdbHead), cx = P.reduce((a, p) => a + p[0], 0) / P.length, cy = Math.min(...P.map(p => p[1])) - 110;
     const ix = t.boca ? tdbMtTop(t) : null; // (la bandada de neó: ixen d'ella)
-    const birds = Array.from({ length: 60 }, (_, i) => { const a = i / 60 * Math.PI * 2, r = 70 + Math.sin(a * 3) * 22, x = cx + Math.cos(a) * r * 1.5, y = cy + Math.sin(a) * r * 0.55; const oc = `<path d="M${(x - 3).toFixed(0)} ${(y - 2).toFixed(0)} l3 2 l3 -2" stroke="${TD_GLOW.fau}" stroke-width="1.6" fill="none"/>`; return ix ? `<g class="n4-ocell" style="--x:${(ix[0] - x).toFixed(0)}px;--y:${(ix[1] - y).toFixed(0)}px;animation-delay:${(i % 9 * 0.03).toFixed(2)}s">${oc}</g>` : oc; }).join("");
+    const birds = Array.from({ length: 60 }, (_, i) => { const a = i / 60 * Math.PI * 2, r = 70 + Math.sin(a * 3) * 22, x = cx + Math.cos(a) * r * 1.5, y = cy + Math.sin(a) * r * 0.55; const oc = `<path d="M${(x - 3).toFixed(0)} ${(y - 2).toFixed(0)} l3 2 l3 -2" stroke="${TD_GLOW.fau}" stroke-width="1.6" fill="none"/>`; return ix ? `<g class="n4-ocell" style="--x:${(ix[0] - x).toFixed(0)}px;--y:${(ix[1] - y).toFixed(0)}px;animation-delay:calc(${(i % 9 * 0.03).toFixed(2)}s / var(--tv, 1))">${oc}</g>` : oc; }).join("");
     tdbMtFx(`<g class="${ix ? "" : "mt-shape"}">${birds}</g>`, 900);
     tdbLater(0.55, () => all.forEach((o, i) => { if (o.hp <= 0) return; tdbMtFly([cx + (i % 7 - 3) * 30, cy], tdbHead(o), MT_ART.bandada, 0.3, () => { if (o.hp > 0) tdbDamage(o, t.stats.dmg * s.mult * ab, t, true); }, 0); }));
     tdbNumber(cx, cy - 50, `🐦 murmuri · ${all.length}`, TD_GLOW.fau, true);

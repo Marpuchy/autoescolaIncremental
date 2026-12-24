@@ -67,7 +67,7 @@ Object.assign(TD_ART, {
     svg: `${runeBase(GMH)}<g class="fly"><ellipse class="fly-shadow" cx="60" cy="108" rx="22" ry="5" fill="#000" opacity="0.35"/><g class="b">
     ${tube("M40 46 L20 34 M80 46 L100 34 M42 56 L24 66 M78 56 L96 66", "#d8dde6", 3.4)}
     ${[[20, 32], [100, 32], [24, 64], [96, 64]].map(([x, y], i) => `<ellipse cx="${x}" cy="${y}" rx="17" ry="4.5" fill="${GF}" opacity="0.14"/>
-      <g class="rotor" style="animation-delay:-${i * 0.05}s">${tube(`M${x - 16} ${y} H${x + 16}`, GF, 2, 'opacity="0.9"')}</g>${tube(`M${x} ${y} V${y + 4}`, "#d8dde6", 3)}`).join("")}
+      <g class="rotor" style="animation-delay:calc(-${i * 0.05}s / var(--tv, 1))">${tube(`M${x - 16} ${y} H${x + 16}`, GF, 2, 'opacity="0.9"')}</g>${tube(`M${x} ${y} V${y + 4}`, "#d8dde6", 3)}`).join("")}
     <path d="M40 44 Q60 36 80 44 L84 56 Q60 64 36 56 Z" fill="#1a2028"/>${tube("M40 44 Q60 36 80 44 L84 56 Q60 64 36 56 Z", "#e9eef5", 2.6)}
     <ellipse cx="60" cy="47" rx="10" ry="3.6" fill="#2a1a0e"/>${tube("M50 47 A10 3.6 0 1 0 70 47 A10 3.6 0 1 0 50 47", GN, 1.8)}
     <g class="dneedle"><path d="M60 47 L68 46.2 L68 47.8 Z" fill="#ff5a4a"/><path d="M60 47 L52 46.2 L52 47.8 Z" fill="#e9eef5"/></g>
@@ -127,12 +127,12 @@ Object.assign(TD_ART, {
 // 0 apagada (com una comuna: grisa, sense òrbita, animació bàsica) · 1 amb percebes i algues · 2 desperta (torna l'òrbita)
 // 3 potenciada (corona de corall i plàncton) · 4 abissal (fusionada amb l'Abisme: pedra fosca, venes de llum, tentacles, esquer)
 const AB_GREY = "#8fa89a", AB_TEAL = "#4fe3d6", AB_VIO = "#a98bff", AB_CYAN = "#5ff0ff";
-const abKelp = (x, h, c = "#4fa07a", dl = 0) => `<g class="ph-kelp" style="animation-delay:-${dl}s">${tube(`M${x} 110 C${x - 6} ${110 - h * 0.35} ${x + 6} ${110 - h * 0.65} ${x} ${110 - h}`, c, 2.4)}
+const abKelp = (x, h, c = "#4fa07a", dl = 0) => `<g class="ph-kelp" style="animation-delay:calc(-${dl}s / var(--tv, 1))">${tube(`M${x} 110 C${x - 6} ${110 - h * 0.35} ${x + 6} ${110 - h * 0.65} ${x} ${110 - h}`, c, 2.4)}
   <path d="M${x} ${110 - h * 0.45} q-7 -3 -9 -9 q6 1 9 6 Z M${x} ${110 - h * 0.75} q7 -3 9 -9 q-6 1 -9 6 Z" fill="${c}" opacity="0.8"/></g>`;
 const abBarnacle = (x, y, r = 3.4) => `<g class="ph-barn"><path d="M${x - r} ${y + r * 0.6} L${x - r * 0.45} ${y - r} L${x + r * 0.45} ${y - r} L${x + r} ${y + r * 0.6} Z" fill="#c9cfc4" stroke="#6f7f78" stroke-width="0.8"/>
   <ellipse cx="${x}" cy="${y - r * 0.9}" rx="${r * 0.42}" ry="${r * 0.22}" fill="#2b3633"/></g>`;
 const abBubbles = (c = "#bff4ff") => `<g class="ph-bub">${[[28, 90, 2.2], [94, 84, 1.8], [80, 100, 1.5], [40, 70, 1.4]].map(([x, y, r], i) =>
-  `<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="${c}" stroke-width="0.9" style="animation-delay:-${i * 0.8}s"/>`).join("")}</g>`;
+  `<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="${c}" stroke-width="0.9" style="animation-delay:calc(-${i * 0.8}s / var(--tv, 1))"/>`).join("")}</g>`;
 const abCoral = (x, y, c = "#ff7a8a", k = 1) => `<g class="ph-coral">${tube(`M${x} ${y} V${y - 12 * k} M${x} ${y - 6 * k} L${x - 7 * k} ${y - 13 * k} M${x} ${y - 9 * k} L${x + 6 * k} ${y - 16 * k} M${x - 7 * k} ${y - 13 * k} L${x - 9 * k} ${y - 18 * k}`, c, 2.2)}
   ${[[x, y - 12 * k], [x - 9 * k, y - 18 * k], [x + 6 * k, y - 16 * k]].map(([a, b]) => `<circle cx="${a}" cy="${b}" r="1.8" fill="#ffe0e4"/>`).join("")}</g>`;
 const abPins = (c, w, broken = []) => [0, 1, 2, 3, 4].map(i => {
@@ -150,7 +150,7 @@ const abBall2 = (x, y) => `<g transform="translate(${x} ${y})"><circle r="13" fi
 const abBall3 = (x, y) => `<g transform="translate(${x} ${y})"><circle r="14" fill="${AB_VIO}" opacity="0.2" class="ph-lureglow"/><circle r="6.8" fill="#f0f0ff" stroke="${AB_VIO}" stroke-width="2.4"/>
   ${tube("M7 -2 L11 -6 L10 -1 L15 -4 M-7 2 L-11 5 L-10 0 L-15 3", AB_CYAN, 1.4)}</g>`;
 // tentacles que naixen de les potes (s: cap a on s'enrotllen; k: com de llargs)
-const abTents = (list, k = 1) => list.map(([x, y, s], i) => `<g class="ph-tent" style="animation-delay:-${i * 0.35}s">${tube(`M${x} ${y} C${x + s * 4 * k} ${y + 8 * k} ${x + s * 10 * k} ${y + 8 * k} ${x + s * 8 * k} ${y + 14 * k} C${x + s * 6 * k} ${y + 18 * k} ${x + s * 2 * k} ${y + 16 * k} ${x + s * 4 * k} ${y + 12 * k}`, "#6a4bd8", 2.2)}<circle cx="${x + s * 4 * k}" cy="${y + 12 * k}" r="1.6" fill="${AB_CYAN}"/></g>`).join("");
+const abTents = (list, k = 1) => list.map(([x, y, s], i) => `<g class="ph-tent" style="animation-delay:calc(-${i * 0.35}s / var(--tv, 1))">${tube(`M${x} ${y} C${x + s * 4 * k} ${y + 8 * k} ${x + s * 10 * k} ${y + 8 * k} ${x + s * 8 * k} ${y + 14 * k} C${x + s * 6 * k} ${y + 18 * k} ${x + s * 2 * k} ${y + 16 * k} ${x + s * 4 * k} ${y + 12 * k}`, "#6a4bd8", 2.2)}<circle cx="${x + s * 4 * k}" cy="${y + 12 * k}" r="1.6" fill="${AB_CYAN}"/></g>`).join("");
 const abChip = (fill, edge, w) => `<rect x="34" y="48" width="52" height="48" rx="6" fill="${fill}"/>${tube("M40 48 H80 A6 6 0 0 1 86 54 V90 A6 6 0 0 1 80 96 H40 A6 6 0 0 1 34 90 V54 A6 6 0 0 1 40 48 Z", edge, w)}`;
 const abBloch = (c, w = 1.4) => `<circle cx="60" cy="72" r="14" fill="none" stroke="${c}" stroke-width="${w}"/><ellipse cx="60" cy="72" rx="14" ry="5" fill="none" stroke="${c}" stroke-width="${w * 0.8}" stroke-dasharray="3 2"/>`;
 const abOrbit = (c, id, quartz) => `<defs><clipPath id="${id}"><rect x="0" y="74" width="120" height="40"/></clipPath></defs>
@@ -202,7 +202,7 @@ const TD_MH_FORMS = {
       ${abBloch("#c8d8ff", 1.6)}<g class="qubit">${tube("M60 72 L69 62", AB_VIO, 2.6)}<circle cx="69" cy="62" r="2.6" fill="#fff"/></g>
       ${core(60, 72, "#c58cff", 2.4)}${abCoral(42, 50, "#c58cff", 0.8)}${abCoral(78, 50, AB_CYAN, 0.65)}</g>
       ${abOrbitFront("#9a8cff", "tdq3-front", abQuartz("#9a8cff", 2.6))}${tube("M60 42 C60 36 64 34 62 28", "#6a4bd8", 2.2)}</g>
-      <g class="ph-plank">${[[22, 50], [100, 44], [92, 98], [28, 98], [60, 112]].map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="1.7" fill="${i % 2 ? AB_VIO : AB_CYAN}" style="animation-delay:-${i * 0.5}s"/>`).join("")}</g>
+      <g class="ph-plank">${[[22, 50], [100, 44], [92, 98], [28, 98], [60, 112]].map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="1.7" fill="${i % 2 ? AB_VIO : AB_CYAN}" style="animation-delay:calc(-${i * 0.5}s / var(--tv, 1))"/>`).join("")}</g>
       <g class="al">${abBall3(62, 20)}</g>`, proj: abBall3(0, 0), throw: { l: [62, 20] } },
     // 4 · Abissal: el xip fet de pedra fosca, girat com un rombe, amb venes de llum lila i cian; huit tentacles-pota que
     // s'enrotllen, aletes translúcides als costats, dues òrbites creuades de perles de plàncton i, dalt, l'esquer
@@ -213,8 +213,8 @@ const TD_MH_FORMS = {
       <g class="b">
       <g class="ph-fin"><path d="M30 72 C14 60 8 76 4 70 C10 84 20 88 32 82 Z" fill="${AB_VIO}" opacity="0.35" stroke="${AB_VIO}" stroke-width="1.2"/>
         <path d="M90 72 C106 60 112 76 116 70 C110 84 100 88 88 82 Z" fill="${AB_VIO}" opacity="0.35" stroke="${AB_VIO}" stroke-width="1.2"/></g>
-      ${[[44, 94, -1], [52, 98, -1], [68, 98, 1], [76, 94, 1]].map(([x, y, s], i) => `<g class="ph-tent" style="animation-delay:-${i * 0.35}s">${tube(`M${x} ${y} C${x + s * 4} ${y + 8} ${x + s * 10} ${y + 8} ${x + s * 8} ${y + 14} C${x + s * 6} ${y + 18} ${x + s * 2} ${y + 16} ${x + s * 4} ${y + 12}`, "#6a4bd8", 2.2)}<circle cx="${x + s * 4}" cy="${y + 12}" r="1.6" fill="${AB_CYAN}"/></g>`).join("")}
-      ${[[36, 58, -1], [34, 74, -1], [84, 58, 1], [86, 74, 1]].map(([x, y, s], i) => `<g class="ph-tent" style="animation-delay:-${i * 0.5 + 0.2}s">${tube(`M${x} ${y} C${x + s * 8} ${y - 2} ${x + s * 12} ${y + 6} ${x + s * 9} ${y + 10}`, "#6a4bd8", 2)}<circle cx="${x + s * 9}" cy="${y + 10}" r="1.4" fill="${AB_VIO}"/></g>`).join("")}
+      ${[[44, 94, -1], [52, 98, -1], [68, 98, 1], [76, 94, 1]].map(([x, y, s], i) => `<g class="ph-tent" style="animation-delay:calc(-${i * 0.35}s / var(--tv, 1))">${tube(`M${x} ${y} C${x + s * 4} ${y + 8} ${x + s * 10} ${y + 8} ${x + s * 8} ${y + 14} C${x + s * 6} ${y + 18} ${x + s * 2} ${y + 16} ${x + s * 4} ${y + 12}`, "#6a4bd8", 2.2)}<circle cx="${x + s * 4}" cy="${y + 12}" r="1.6" fill="${AB_CYAN}"/></g>`).join("")}
+      ${[[36, 58, -1], [34, 74, -1], [84, 58, 1], [86, 74, 1]].map(([x, y, s], i) => `<g class="ph-tent" style="animation-delay:calc(-${i * 0.5 + 0.2}s / var(--tv, 1))">${tube(`M${x} ${y} C${x + s * 8} ${y - 2} ${x + s * 12} ${y + 6} ${x + s * 9} ${y + 10}`, "#6a4bd8", 2)}<circle cx="${x + s * 9}" cy="${y + 10}" r="1.4" fill="${AB_VIO}"/></g>`).join("")}
       ${abOrbit(AB_VIO, "tdq4-front", abPearls())}
       <path d="M60 40 L92 72 L60 104 L28 72 Z" fill="#0a0718" stroke="#2a1a5a" stroke-width="2"/>${tube("M60 44 L88 72 L60 100 L32 72 Z", AB_VIO, 3)}
       <g class="ph-veins">${tube("M60 44 V56 M60 100 V88 M32 72 H44 M88 72 H76 M46 58 L52 64 M74 58 L68 64 M46 86 L52 80 M74 86 L68 80", AB_CYAN, 1.6)}</g>
@@ -222,7 +222,7 @@ const TD_MH_FORMS = {
       <g class="qubit">${tube("M60 72 L69 62", AB_VIO, 2.6)}<circle cx="69" cy="62" r="2.6" fill="#fff"/></g>${core(60, 72, AB_CYAN, 2.6)}
       ${abOrbitFront(AB_CYAN, "tdq4-front", abPearls())}
       ${tube("M60 40 C60 30 70 28 66 16", "#6a4bd8", 2.4)}</g>
-      <g class="ph-motes">${[[24, 96], [98, 92], [90, 40], [30, 44], [60, 112]].map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="1.8" fill="${i % 2 ? AB_VIO : AB_CYAN}" style="animation-delay:-${i * 0.6}s"/>`).join("")}</g>
+      <g class="ph-motes">${[[24, 96], [98, 92], [90, 40], [30, 44], [60, 112]].map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="1.8" fill="${i % 2 ? AB_VIO : AB_CYAN}" style="animation-delay:calc(-${i * 0.6}s / var(--tv, 1))"/>`).join("")}</g>
       <g class="al">${abLure(66, 12)}</g>`, proj: abLure(0, 0), throw: { l: [66, 12] } },
   ],
 };

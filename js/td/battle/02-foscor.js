@@ -61,7 +61,7 @@ function tdbNatureLights() {
   const layer = $("tdb-dark"); if (!layer || !tdb.plankton.length) return;
   let seed = 31 + w.id; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   layer.insertAdjacentHTML("beforeend", tdb.plankton.map((z, k) => `<g class="tdb-plankton" data-z="${k}">${Array.from({ length: 26 }, () => { const [x, y] = z.P.at(z.d0 + rnd() * (z.d1 - z.d0)), [sx, sy] = tdbS(x + (rnd() - 0.5) * 60, y + (rnd() - 0.5) * 60);
-    return `<circle cx="${sx.toFixed(0)}" cy="${sy.toFixed(0)}" r="${(1 + rnd() * 1.6).toFixed(1)}" style="animation-delay:-${(rnd() * 3).toFixed(1)}s"/>`; }).join("")}</g>`).join(""));
+    return `<circle cx="${sx.toFixed(0)}" cy="${sy.toFixed(0)}" r="${(1 + rnd() * 1.6).toFixed(1)}" style="animation-delay:calc(-${(rnd() * 3).toFixed(1)}s / var(--tv, 1))"/>`; }).join("")}</g>`).join(""));
 }
 const tdbPlanktonOn = z => ((tdb.time || 0) + z.ph) % PLK.every < PLK.on;
 function tdbPlanktonTick() {
@@ -73,7 +73,7 @@ function tdbAmbientDraw() {
   const vb = $("tdb-svg").viewBox.baseVal, [X, Y, W, H] = [vb.x, vb.y, vb.width, vb.height], seed0 = 97 + ((tdb.world.base || tdb.world).id || 0) * 131;
   let seed = seed0; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   const snow = Array.from({ length: 46 }, (_, i) => { const x = X + rnd() * W, y = Y + rnd() * H, r = 1 + rnd() * 2.2, d = 14 + rnd() * 16;
-    return `<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${r.toFixed(1)}" style="animation-duration:${d.toFixed(1)}s;animation-delay:-${(rnd() * d).toFixed(1)}s"/>`; }).join("");
+    return `<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${r.toFixed(1)}" style="animation-duration:calc(${d.toFixed(1)}s / var(--tv, 1));animation-delay:calc(-${(rnd() * d).toFixed(1)}s / var(--tv, 1))"/>`; }).join("");
   // Pas 2 (07/12): de moment, tot el mapa igual de fosc (fons i camí; les criatures i les distraccions per damunt).
   // Després, la llum hi obrirà forats: intensitat màxima dins, i on se'n solapen dues no hi ha més llum.
   // Pas 3: la penombra porta una màscara; les fonts de llum hi pinten cercles negres plens (= forat sencer). Dos cercles que
@@ -99,7 +99,7 @@ function tdbBubblesDraw() {
     const g = el("g", { class: "tdb-vent" }, layer);
     g.innerHTML = `<path d="M${(vx - 26).toFixed(0)} ${(vy + 14).toFixed(0)} L${(vx - 10).toFixed(0)} ${(vy - 16).toFixed(0)} L${(vx + 10).toFixed(0)} ${(vy - 16).toFixed(0)} L${(vx + 26).toFixed(0)} ${(vy + 14).toFixed(0)} Z" fill="#2a2a30" stroke="#4a4a54" stroke-width="2"/>
       <ellipse cx="${vx.toFixed(0)}" cy="${(vy - 16).toFixed(0)}" rx="10" ry="4" fill="#ff7a3a" opacity="0.7" class="vent-mouth"/>
-      <g class="vent-col" transform="translate(${sx.toFixed(0)} ${sy.toFixed(0)})"><ellipse rx="56" ry="32" fill="#bff4ff" opacity="0.3" stroke="#e6fbff" stroke-width="2" stroke-dasharray="4 6"/>${Array.from({ length: 16 }, (_, j) => `<circle cx="${((j * 37) % 90 - 45).toFixed(0)}" cy="${(-((j * 23) % 90)).toFixed(0)}" r="${5 + j % 5}" fill="#e6fbff" fill-opacity="0.15" stroke="#e6fbff" stroke-width="2" style="animation-delay:-${(j * 0.17).toFixed(2)}s"/>`).join("")}</g>`;
+      <g class="vent-col" transform="translate(${sx.toFixed(0)} ${sy.toFixed(0)})"><ellipse rx="56" ry="32" fill="#bff4ff" opacity="0.3" stroke="#e6fbff" stroke-width="2" stroke-dasharray="4 6"/>${Array.from({ length: 16 }, (_, j) => `<circle cx="${((j * 37) % 90 - 45).toFixed(0)}" cy="${(-((j * 23) % 90)).toFixed(0)}" r="${5 + j % 5}" fill="#e6fbff" fill-opacity="0.15" stroke="#e6fbff" stroke-width="2" style="animation-delay:calc(-${(j * 0.17).toFixed(2)}s / var(--tv, 1))"/>`).join("")}</g>`;
     return { d, per, on, off: k * 1.7, el: g, x, y };
   });
 }
@@ -288,8 +288,8 @@ function tdbVentBurst(V) {
       <circle cy="${h}" r="20" fill="none" stroke="#ff8a3a" stroke-width="5" opacity="0.7"><animate attributeName="r" from="20" to="150" dur="0.8s" begin="${at(0)}" fill="freeze"/><animate attributeName="opacity" from="0.7" to="0" dur="0.8s" begin="${at(0)}" fill="freeze"/></circle>
       <g class="vb-smoke">${[0, 1, 2, 3].map(i => `<circle cx="${(i - 1.5) * 7}" cy="-24" r="${14 + i * 3}" fill="#2a1e18"/>`).join("")}</g>
       ${drops}`;
-    g.animate([{ opacity: 0 }, { opacity: 1, offset: 0.06 }, { opacity: 1, offset: 0.9 }, { opacity: 0 }], { duration: dur * 1000, fill: "forwards" }); // (l'aparició i l'apagada, sense SMIL)
-    setTimeout(() => g.remove(), dur * 1000 + 100);
+    g.animate([{ opacity: 0 }, { opacity: 1, offset: 0.06 }, { opacity: 1, offset: 0.9 }, { opacity: 0 }], { duration: dur * 1000 / tdbV(), fill: "forwards" }); // (l'aparició i l'apagada, sense SMIL)
+    tdbT(() => g.remove(), dur * 1000 + 100);
   });
 }
 // la crosta de l'Escòria, la Gran escòria i les que cobrix el Fumador negre: un escut de hits colps, de lava refredada
@@ -319,7 +319,7 @@ function tdbRockyDraw() {
     ${spots(80).map(rock).join("")}${pit}</g>`);
   // els cristalls de sofre: grups de 3-5 prismes grocs que brillen fluix
   if (dk) dk.insertAdjacentHTML("beforeend", `<g class="tdb-sulfur">${spots(70).slice(0, 12).map(([x, y], k) => { const [sx, sy] = tdbS(x, y), n = 3 + (k % 3);
-    return `<g transform="translate(${f(sx)} ${f(sy)})" style="animation-delay:-${(k * 0.4).toFixed(1)}s"><ellipse rx="16" ry="5" fill="#ffe24a" opacity="0.12"/>${Array.from({ length: n }, (_, i) => { const x = (i - (n - 1) / 2) * 7, h = 12 + ((i * 7 + k) % 4) * 5, a = (i - (n - 1) / 2) * 14;
+    return `<g transform="translate(${f(sx)} ${f(sy)})" style="animation-delay:calc(-${(k * 0.4).toFixed(1)}s / var(--tv, 1))"><ellipse rx="16" ry="5" fill="#ffe24a" opacity="0.12"/>${Array.from({ length: n }, (_, i) => { const x = (i - (n - 1) / 2) * 7, h = 12 + ((i * 7 + k) % 4) * 5, a = (i - (n - 1) / 2) * 14;
       return `<path transform="rotate(${a} ${x} 0)" d="M${x - 3} 0 L${x - 2.4} ${-h * 0.7} L${x} ${-h} L${x + 2.4} ${-h * 0.7} L${x + 3} 0 Z" fill="#d8b820" stroke="#8a7010" stroke-width="0.8"/><path transform="rotate(${a} ${x} 0)" d="M${x} ${-h + 1} V-1" stroke="#fff6b0" stroke-width="0.7" opacity="0.7"/>`; }).join("")}</g>`; }).join("")}</g>`);
 }
 function tdbVentDraw() {
@@ -330,10 +330,10 @@ function tdbVentDraw() {
   const chim = V.at.map(([x, y], k) => { const [sx, sy] = tdbS(x, y), h = 70 + (k % 3) * 18, w = 34 + (k % 2) * 8;
     return `<g transform="translate(${f(sx)} ${f(sy)})"><path d="M${-w} 18 L${-w * 0.7} ${-h * 0.4} L${-w * 0.5} ${-h * 0.7} L${-w * 0.36} ${-h} L${w * 0.36} ${-h} L${w * 0.5} ${-h * 0.64} L${w * 0.72} ${-h * 0.3} L${w} 18 Z" fill="#14100e" stroke="#3a2a22" stroke-width="2"/>
       <path d="M${-w * 0.5} ${-h * 0.35} l10 4 M${w * 0.3} ${-h * 0.55} l-8 5 M${-w * 0.2} 2 l12 -6" stroke="#5a3a26" stroke-width="2" opacity="0.7"/>
-      <ellipse cx="0" cy="${-h}" rx="${f(w * 0.36)}" ry="6" fill="#ff6a2a" class="mouth"/><g class="smoke" style="--h:${-h}px">${[0, 1, 2].map(i => `<circle cx="${(i - 1) * 8}" cy="${-h - 14 - i * 16}" r="${10 + i * 5}" fill="#1a1412" opacity="0.6" style="animation-delay:-${i * 0.7}s"/>`).join("")}</g></g>`; }).join("");
+      <ellipse cx="0" cy="${-h}" rx="${f(w * 0.36)}" ry="6" fill="#ff6a2a" class="mouth"/><g class="smoke" style="--h:${-h}px">${[0, 1, 2].map(i => `<circle cx="${(i - 1) * 8}" cy="${-h - 14 - i * 16}" r="${10 + i * 5}" fill="#1a1412" opacity="0.6" style="animation-delay:calc(-${i * 0.7}s / var(--tv, 1))"/>`).join("")}</g></g>`; }).join("");
   lines.insertAdjacentHTML("afterbegin", `<g class="tdb-vents">${chim}</g>`);
   if (dk) dk.insertAdjacentHTML("beforeend", `<g class="tdb-vent-glow">${V.at.map(([x, y], k) => { const [sx, sy] = tdbS(x, y), h = 70 + (k % 3) * 18;
-    return `<g transform="translate(${f(sx)} ${f(sy - h)})"><ellipse rx="14" ry="5" fill="#ff8a3a" class="ember"/>${[0, 1, 2, 3].map(i => `<circle class="vb" cx="${(i - 1.5) * 6}" cy="0" r="${2 + (i % 2)}" style="animation-delay:-${(i * 0.45).toFixed(2)}s"/>`).join("")}</g>`; }).join("")}</g>`);
+    return `<g transform="translate(${f(sx)} ${f(sy - h)})"><ellipse rx="14" ry="5" fill="#ff8a3a" class="ember"/>${[0, 1, 2, 3].map(i => `<circle class="vb" cx="${(i - 1.5) * 6}" cy="0" r="${2 + (i % 2)}" style="animation-delay:calc(-${(i * 0.45).toFixed(2)}s / var(--tv, 1))"/>`).join("")}</g>`; }).join("")}</g>`);
   tdb.ventWas = null; tdbVentTick();
 }
 // un buit queda davall de l'aigua amb marea alta si està a la llista o (els de l'ampliació de l'onada 50 i qualsevol altre)

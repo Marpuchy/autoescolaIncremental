@@ -22,13 +22,13 @@ function tdbBorClavill(t, P, d, F) {
   g.innerHTML = L(1, 'stroke="#e8f9ff" stroke-width="72"') + L(1, 'stroke="#0f4a70" stroke-width="54"') + L(2, 'stroke="#5fb8dc" stroke-width="4" stroke-dasharray="18 26" class="on"');
   (tdb.desfets ||= []).push({ P, a, b, F, until: tdb.time + F.dur, el: g, gm: t, aigua: { t, at: tdb.time } });
 }
-const tdbBorFlocs = (n, w, h) => Array.from({ length: n }, (_, i) => `<circle class="fn" style="animation-delay:-${(i * 0.37 % 2.6).toFixed(2)}s" cx="${(i * 197 % w).toFixed(0)}" cy="${(i * 331 % h).toFixed(0)}" r="${4 + i % 4 * 1.6}" fill="#fff"/>`).join("");
+const tdbBorFlocs = (n, w, h) => Array.from({ length: n }, (_, i) => `<circle class="fn" style="animation-delay:calc(-${(i * 0.37 % 2.6).toFixed(2)}s / var(--tv, 1))" cx="${(i * 197 % w).toFixed(0)}" cy="${(i * 331 % h).toFixed(0)}" r="${4 + i % 4 * 1.6}" fill="#fff"/>`).join("");
 Object.assign(TD_SPECIAL_FX, {
   // Palau de glaç: les rèpliques naixen a la vora del camí i congelen les que passen
   palauglac: (t, s, target, ab) => {
     const L = tdbFireSpots(t.slot, t.stats.range).slice(0, s.n), dur = s.dur * Math.min(1.5, ab); if (!L.length) L.push({ x: tdbPos(target)[0], y: tdbPos(target)[1] });
     for (const q of L) { const [, P, d] = tdbBorPath(q.x, q.y), [x, y] = P.at(d), [x2, y2] = P.at(Math.min(P.total, d + 8)), a = Math.atan2(y2 - y, x2 - x) + Math.PI / 2, tx = x + Math.cos(a) * 52, ty = y + Math.sin(a) * 52, [sx, sy] = tdbS(tx, ty), set = new Set();
-      const g = el("g", { class: "gzm gm-torre", transform: `translate(${sx.toFixed(0)} ${(sy + 10).toFixed(0)})` }, $("tdb-fx")); g.innerHTML = gmTorreGel; tdbLater(dur, () => { g.classList.add("fora"); setTimeout(() => g.remove(), 400); });
+      const g = el("g", { class: "gzm gm-torre", transform: `translate(${sx.toFixed(0)} ${(sy + 10).toFixed(0)})` }, $("tdb-fx")); g.innerHTML = gmTorreGel; tdbLater(dur, () => { g.classList.add("fora"); tdbT(() => g.remove(), 400); });
       for (let k = 0.4; k < dur; k += s.every2) tdbLater(k, () => { if (!tdbLive()) return; for (const o of tdb.enemies) if (o.hp > 0 && !o.def.pile && tdbDistTo(o, tx, ty) <= s.radius) { tdbDamage(o, tdbDm(t) * s.mult * ab, t); if (!set.has(o.uid)) { set.add(o.uid); tdbCongela(o, s.gela); } } }); }
     tdbSay(t, "palau de glaç", TD_GLOW.alg); },
   // Trencaglaç: l'abducció de sempre i, on era, el gel partit
@@ -37,7 +37,7 @@ Object.assign(TD_SPECIAL_FX, {
   potadagel: (t, s, target, ab) => { const pool = tdbReal(t); if (!pool.length) return; const e = tdbCrowdest(pool, s.radius), [x, y] = tdbPos(e); TD_SPECIAL_FX.potada(t, s, target, ab); tdbLater(0.4, () => { if (tdbLive()) for (const o of tdb.enemies) if (o.hp > 0 && !o.def.pile && tdbDistTo(o, x, y) <= s.radius) tdbCongela(o, s.gela); }); },
   // Ciutat en una bola de neu: la bola s'agita i neva a tot el mapa
   bolaneu: (t, s, target, ab) => { TD_SPECIAL_FX.xarxa(t, s, target, ab); tdbRestart(t.svg, "agita"); const V = tdb.view || [0, 0, 1600, 900], dur = s.dur * Math.min(1.5, ab);
-    if (tdbFxOn()) { const g = el("g", { class: "gzm gm-neva", transform: `translate(${V[0]} ${V[1]})` }, $("tdb-fx")); g.innerHTML = tdbBorFlocs(46, V[2], V[3]); tdbLater(dur, () => { g.classList.add("fora"); setTimeout(() => g.remove(), 500); }); }
+    if (tdbFxOn()) { const g = el("g", { class: "gzm gm-neva", transform: `translate(${V[0]} ${V[1]})` }, $("tdb-fx")); g.innerHTML = tdbBorFlocs(46, V[2], V[3]); tdbLater(dur, () => { g.classList.add("fora"); tdbT(() => g.remove(), 500); }); }
     for (const o of tdb.enemies) if (o.hp > 0 && !o.def.pile) { tdbSlow(o, s.slow, dur); if (tdbDistTo(o, ...tdbTPos(t)) <= t.stats.range) tdbHold(o, s.roig); } tdbSay(t, "neva!", "#dff8ff"); },
   // Antena d'aurores: una cortina que recorre el camí cap a l'entrada, soltant raigs
   tempestasolar2: (t, s, target, ab) => { const P = tdbP(target), d0 = Math.min(P.total - 10, target.dist + 160), g = el("g", { class: "tdb-reno gm-cortina" }, $("tdb-fx"));

@@ -7,238 +7,238 @@
 
 /* ---- animacions pròpies (des de llegendària) i els tocs de les altres */
 /* Dent de lleó: la bola es gronxa */
-.tdc-dentlleo .b { transform-box: view-box; transform-origin: 60px 104px; animation: pk-sway 4s ease-in-out infinite; }
+.tdc-dentlleo .b { transform-box: view-box; transform-origin: 60px 104px; animation: pk-sway calc(4s / var(--tv, 1)) ease-in-out infinite; }
 @keyframes pk-sway { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(2deg); } }
 /* Arrel: les arrels bateguen; en esclatar, l'asfalt bota */
-.tdc-arrel .roots-glow { animation: pk-pulse 2.4s ease-in-out infinite; }
-.tdc-arrel.erupt .pcs { animation: pk-hop 0.5s ease-out; }
+.tdc-arrel .roots-glow { animation: pk-pulse calc(2.4s / var(--tv, 1)) ease-in-out infinite; }
+.tdc-arrel.erupt .pcs { animation: pk-hop calc(0.5s / var(--tv, 1)) ease-out; }
 @keyframes pk-pulse { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
 @keyframes pk-hop { 30% { transform: translateY(-6px); } }
 /* Heura: les fulles es mouen amb l'aire, i en enfilar-se s'estiren */
-.tdc-heura .pc { animation: pk-leaf 3s ease-in-out infinite; }
+.tdc-heura .pc { animation: pk-leaf calc(3s / var(--tv, 1)) ease-in-out infinite; }
 .tdc-heura .pc.pcgrow { animation: frac-grow linear forwards; }
-.tdc-heura .pc.k1, .tdc-heura .pc.k3, .tdc-heura .pc.k5 { animation-delay: -1.5s; }
-.tdc-heura.erupt .b { animation: pk-reach 0.7s ease-out; transform-box: view-box; transform-origin: 60px 104px; }
+.tdc-heura .pc.k1, .tdc-heura .pc.k3, .tdc-heura .pc.k5 { animation-delay: calc(-1.5s / var(--tv, 1)); }
+.tdc-heura.erupt .b { animation: pk-reach calc(0.7s / var(--tv, 1)) ease-out; transform-box: view-box; transform-origin: 60px 104px; }
 @keyframes pk-leaf { 0%, 100% { transform: rotate(-8deg); } 50% { transform: rotate(8deg); } }
 @keyframes pk-reach { 40% { transform: scale(1.05, 1.1); } }
 /* Ailant: l'illa sura, les fulles daurades cauen i brillen; en el núvol, l'arbre esclata de llum */
-.tdc-ailant .b, .tdc-ailant .pcs, .tdc-ailant .fall { animation: pk-float 5s ease-in-out infinite; }
-.tdc-ailant .lf { transform-box: fill-box; transform-origin: center; animation: pk-fall 4s linear infinite; }
-.tdc-ailant .lf.f1 { animation-delay: -1s; } .tdc-ailant .lf.f2 { animation-delay: -2s; } .tdc-ailant .lf.f3 { animation-delay: -3s; }
-.tdc-ailant.erupt .pcs { filter: drop-shadow(0 0 8px #ffd27a); animation: pk-float 5s ease-in-out infinite, pk-glow 0.8s ease-out; }
+.tdc-ailant .b, .tdc-ailant .pcs, .tdc-ailant .fall { animation: pk-float calc(5s / var(--tv, 1)) ease-in-out infinite; }
+.tdc-ailant .lf { transform-box: fill-box; transform-origin: center; animation: pk-fall calc(4s / var(--tv, 1)) linear infinite; }
+.tdc-ailant .lf.f1 { animation-delay: calc(-1s / var(--tv, 1)); } .tdc-ailant .lf.f2 { animation-delay: calc(-2s / var(--tv, 1)); } .tdc-ailant .lf.f3 { animation-delay: calc(-3s / var(--tv, 1)); }
+.tdc-ailant.erupt .pcs { filter: drop-shadow(0 0 8px #ffd27a); animation: pk-float calc(5s / var(--tv, 1)) ease-in-out infinite, pk-glow calc(0.8s / var(--tv, 1)) ease-out; }
 @keyframes pk-float { 0%, 100% { transform: translateY(-2px); } 50% { transform: translateY(3px); } }
 @keyframes pk-fall { 0% { transform: translate(0, -6px) rotate(0); opacity: 0; } 15% { opacity: 1; } 100% { transform: translate(6px, 34px) rotate(260deg); opacity: 0; } }
 @keyframes pk-glow { 30% { filter: drop-shadow(0 0 16px #fff1b8); } }
 /* Trampa: el flaix */
-.tdc-trampa.fire .pc { animation: pk-flash 0.35s ease-out; }
+.tdc-trampa.fire .pc { animation: pk-flash calc(0.35s / var(--tv, 1)) ease-out; }
 @keyframes pk-flash { 0% { opacity: 1; filter: drop-shadow(0 0 14px #fff); } 100% { opacity: 0.6; } }
 /* Anemòmetre: les cassoletes giren sempre, i molt en la ràfega */
-.tdc-anemometre .spin { animation: an-spin 1.4s linear infinite; }
-.tdc-anemometre.gust .spin { animation-duration: 0.22s; }
+.tdc-anemometre .spin { animation: an-spin calc(1.4s / var(--tv, 1)) linear infinite; }
+.tdc-anemometre.gust .spin { animation-duration: calc(0.22s / var(--tv, 1)); }
 @keyframes an-spin { from { transform: scaleY(0.3) rotate(0deg); } to { transform: scaleY(0.3) rotate(360deg); } }
 @keyframes pk-spin { to { transform: rotate(360deg); } }
 /* Estació de qualitat: l'índex i la llum d'alerta */
-.tdc-qualitat .aqi-fill { transition: width 0.3s, fill 0.3s; }
-.tdc-qualitat .aqi-mark { transition: transform 0.3s; }
-.tdc-qualitat.alarm .alarm { animation: pk-alarm 0.25s steps(2) 8; }
-.tdc-qualitat.alarm .b { animation: pk-shake 0.1s linear 10; }
+.tdc-qualitat .aqi-fill { transition: width calc(0.3s / var(--tv, 1)), fill calc(0.3s / var(--tv, 1)); }
+.tdc-qualitat .aqi-mark { transition: transform calc(0.3s / var(--tv, 1)); }
+.tdc-qualitat.alarm .alarm { animation: pk-alarm calc(0.25s / var(--tv, 1)) steps(2) 8; }
+.tdc-qualitat.alarm .b { animation: pk-shake calc(0.1s / var(--tv, 1)) linear 10; }
 @keyframes pk-alarm { 0% { opacity: 1; } 100% { opacity: 0; } }
 @keyframes pk-shake { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(1.5px); } }
 /* Sismògraf: el tambor gira, l'agulla tremola més com més amplitud; en el terratrèmol, tot balla */
-.tdc-sismograf .drum { animation: pk-spin 6s linear infinite; }
-.tdc-sismograf .b { animation: pk-shake calc(0.4s - var(--amp, 0) * 0.3s) linear infinite; }
-.tdc-sismograf.quake .b { animation: pk-quake 0.07s linear 12; }
+.tdc-sismograf .drum { animation: pk-spin calc(6s / var(--tv, 1)) linear infinite; }
+.tdc-sismograf .b { animation: pk-shake calc((0.4s - var(--amp, 0) * 0.3s) / var(--tv, 1)) linear infinite; }
+.tdc-sismograf.quake .b { animation: pk-quake calc(0.07s / var(--tv, 1)) linear 12; }
 @keyframes pk-quake { 0%, 100% { transform: translate(0, 0); } 25% { transform: translate(-3px, 1px); } 75% { transform: translate(3px, -1px); } }
 /* Colom: cap amunt i avall */
-.tdc-colom .b { transform-box: view-box; transform-origin: 60px 100px; animation: pk-peck 1.8s ease-in-out infinite; }
+.tdc-colom .b { transform-box: view-box; transform-origin: 60px 100px; animation: pk-peck calc(1.8s / var(--tv, 1)) ease-in-out infinite; }
 @keyframes pk-peck { 0%, 70%, 100% { transform: rotate(0); } 80% { transform: rotate(-6deg); } }
 /* Cérvol: tremola com més nerviós; el bot d'esglai */
-.tdc-cervolciutat .b { animation: pk-shake calc(0.6s - var(--nerv, 0) * 0.4s) linear infinite; }
-.tdc-cervolciutat.jump .b { animation: pk-jump 0.5s cubic-bezier(.2, .8, .4, 1); }
+.tdc-cervolciutat .b { animation: pk-shake calc((0.6s - var(--nerv, 0) * 0.4s) / var(--tv, 1)) linear infinite; }
+.tdc-cervolciutat.jump .b { animation: pk-jump calc(0.5s / var(--tv, 1)) cubic-bezier(.2, .8, .4, 1); }
 @keyframes pk-jump { 40% { transform: translateY(-16px); } }
 /* Mapatxe (22/12): parpelleja, mou la cua i trau el cap; en llançar, la tapa bota; amb el robatori (.away) la tapa cau
    damunt del contenidor i, quan torna (.torna), ix de colp amb la tapa al cap */
 .tdc-mapatxe .ull, .tdc-mapatxe .pc { transform-box: fill-box; transform-origin: 50% 50%; }
-.tdc-mapatxe .ull { animation: mx-ull 4.6s linear infinite; }
+.tdc-mapatxe .ull { animation: mx-ull calc(4.6s / var(--tv, 1)) linear infinite; }
 @keyframes mx-ull { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(0.08); } }
-.tdc-mapatxe .cua { transform-box: view-box; transform-origin: 88px 72px; animation: mx-cua 2.8s ease-in-out infinite; }
+.tdc-mapatxe .cua { transform-box: view-box; transform-origin: 88px 72px; animation: mx-cua calc(2.8s / var(--tv, 1)) ease-in-out infinite; }
 @keyframes mx-cua { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(8deg); } }
-.tdc-mapatxe .cap, .tdc-mapatxe .tapa { animation: mx-guaita 4.6s ease-in-out infinite; }
+.tdc-mapatxe .cap, .tdc-mapatxe .tapa { animation: mx-guaita calc(4.6s / var(--tv, 1)) ease-in-out infinite; }
 @keyframes mx-guaita { 0%, 55%, 100% { transform: none; } 65%, 85% { transform: translateY(5px); } }
 .tdc-mapatxe .mans { transform-box: view-box; transform-origin: 60px 74px; }
-.tdc-mapatxe.fire .tapa { animation: mx-tapa 0.34s ease-out; }
+.tdc-mapatxe.fire .tapa { animation: mx-tapa calc(0.34s / var(--tv, 1)) ease-out; }
 @keyframes mx-tapa { 40% { transform: translateY(-9px) rotate(-3deg); } }
-.tdc-mapatxe.fire .mans { animation: mx-mans 0.34s ease-out; }
+.tdc-mapatxe.fire .mans { animation: mx-mans calc(0.34s / var(--tv, 1)) ease-out; }
 @keyframes mx-mans { 35% { transform: translateY(-9px); } }
 .tdc-mapatxe.away .cap, .tdc-mapatxe.away .mans, .tdc-mapatxe.away .cua { visibility: hidden; animation: none; }
-.tdc-mapatxe.away .tapa { transform-box: view-box; transform-origin: 60px 17px; animation: mx-cau 0.32s cubic-bezier(.5, 0, .9, .6) forwards; }
+.tdc-mapatxe.away .tapa { transform-box: view-box; transform-origin: 60px 17px; animation: mx-cau calc(0.32s / var(--tv, 1)) cubic-bezier(.5, 0, .9, .6) forwards; }
 @keyframes mx-cau { 30% { transform: translateY(-14px) rotate(20deg); } to { transform: translateY(48px) rotate(11deg); } }
-.tdc-mapatxe.torna .cap, .tdc-mapatxe.torna .tapa { animation: mx-ix 0.45s cubic-bezier(.2, 1.7, .5, 1); }
+.tdc-mapatxe.torna .cap, .tdc-mapatxe.torna .tapa { animation: mx-ix calc(0.45s / var(--tv, 1)) cubic-bezier(.2, 1.7, .5, 1); }
 @keyframes mx-ix { from { transform: translateY(40px); } }
 /* Rat penat: les ones del sonar ixen del cap */
-.tdc-ratpenat .hang { animation: rp-swing 4s ease-in-out infinite; }
+.tdc-ratpenat .hang { animation: rp-swing calc(4s / var(--tv, 1)) ease-in-out infinite; }
 @keyframes rp-swing { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
-.tdc-ratpenat .spk { animation: rp-spk 0.5s ease-in-out infinite; }
+.tdc-ratpenat .spk { animation: rp-spk calc(0.5s / var(--tv, 1)) ease-in-out infinite; }
 @keyframes rp-spk { 50% { transform: scale(1.5); } }
-.tdc-ratpenat.fire .spk { animation: rp-spk 0.15s ease-in-out 3; }
-.tdc-ratpenat .sn { animation: pk-sonar 1.8s ease-out infinite; opacity: 0; transform-box: fill-box; transform-origin: 50% 0; }
-.tdc-ratpenat .sn.s1 { animation-delay: 0.3s; } .tdc-ratpenat .sn.s2 { animation-delay: 0.6s; }
-.tdc-ratpenat.sonar .sn { animation-duration: 0.5s; }
+.tdc-ratpenat.fire .spk { animation: rp-spk calc(0.15s / var(--tv, 1)) ease-in-out 3; }
+.tdc-ratpenat .sn { animation: pk-sonar calc(1.8s / var(--tv, 1)) ease-out infinite; opacity: 0; transform-box: fill-box; transform-origin: 50% 0; }
+.tdc-ratpenat .sn.s1 { animation-delay: calc(0.3s / var(--tv, 1)); } .tdc-ratpenat .sn.s2 { animation-delay: calc(0.6s / var(--tv, 1)); }
+.tdc-ratpenat.sonar .sn { animation-duration: calc(0.5s / var(--tv, 1)); }
 @keyframes pk-sonar { 0% { opacity: 0; transform: scale(0.6); } 30% { opacity: 1; } 100% { opacity: 0; transform: scale(1.4) translateY(6px); } }
-.tdc-ratpenat.sonar .hang { animation: rp-shout 0.6s ease-out; }
+.tdc-ratpenat.sonar .hang { animation: rp-shout calc(0.6s / var(--tv, 1)) ease-out; }
 @keyframes rp-shout { 30% { transform: scale(1.06, 1.1); } }
 /* Hotel: les abelles volen al voltant */
-.tdc-hotel .pc { animation: pk-buzz 1.2s ease-in-out infinite; }
+.tdc-hotel .pc { animation: pk-buzz calc(1.2s / var(--tv, 1)) ease-in-out infinite; }
 .tdc-hotel .pc.pcgrow { animation: frac-grow linear forwards; }
-.tdc-hotel .pc.k1 { animation-delay: -0.4s; } .tdc-hotel .pc.k2 { animation-delay: -0.8s; }
+.tdc-hotel .pc.k1 { animation-delay: calc(-0.4s / var(--tv, 1)); } .tdc-hotel .pc.k2 { animation-delay: calc(-0.8s / var(--tv, 1)); }
 @keyframes pk-buzz { 0%, 100% { transform: translate(0, 0); } 33% { transform: translate(3px, -3px); } 66% { transform: translate(-2px, 2px); } }
 /* Compactadora: el pistó baixa i premsa; el cub creix amb la ferralla */
-.tdc-compactadora .bale { transform-box: fill-box; transform-origin: 50% 100%; transform: scale(calc(0.6 + var(--scrap, 0) * 0.4)); transition: transform 0.3s; }
+.tdc-compactadora .bale { transform-box: fill-box; transform-origin: 50% 100%; transform: scale(calc(0.6 + var(--scrap, 0) * 0.4)); transition: transform calc(0.3s / var(--tv, 1)); }
 .tdc-compactadora .piston { transform-box: view-box; transform-origin: 60px 36px; }
-.tdc-compactadora.press .piston { animation: pk-piston 0.55s ease-in-out; }
-.tdc-compactadora.press .bale { animation: pk-squash 0.55s ease-in-out; }
-.tdc-compactadora.gulp .b { animation: pk-hop 0.3s ease-out; }
+.tdc-compactadora.press .piston { animation: pk-piston calc(0.55s / var(--tv, 1)) ease-in-out; }
+.tdc-compactadora.press .bale { animation: pk-squash calc(0.55s / var(--tv, 1)) ease-in-out; }
+.tdc-compactadora.gulp .b { animation: pk-hop calc(0.3s / var(--tv, 1)) ease-out; }
 @keyframes pk-piston { 45% { transform: translateY(12px); } }
 @keyframes pk-squash { 45% { transform: scale(1.12, 0.7); } }
 /* Horta: les tomates maduren; la collita */
-.tdc-horta .pcs { animation: pk-pulse 3s ease-in-out infinite; }
-.tdc-horta.harvest .b { animation: pk-jump 0.6s ease-out; }
+.tdc-horta .pcs { animation: pk-pulse calc(3s / var(--tv, 1)) ease-in-out infinite; }
+.tdc-horta.harvest .b { animation: pk-jump calc(0.6s / var(--tv, 1)) ease-out; }
 .tdc-horta.harvest .pcs { filter: drop-shadow(0 0 10px #7fff9a); }
 
 /* ---- al camí: les arrels, l'heura i les fulles daurades */
 .tdb-arrel .ar-root { fill: none; stroke: #8a6a3a; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 3px #7ddc5a); }
 .tdb-arrel .ar-br { fill: none; stroke: #7a5a2a; stroke-width: 1.8; stroke-linecap: round; }
-.tdb-arrel .ar-root, .tdb-arrel .ar-br { animation: pk-rootgrow 1s ease-out; }
-.tdb-arrel.burst .ar-root { animation: pk-rootburst 0.6s ease-out; }
+.tdb-arrel .ar-root, .tdb-arrel .ar-br { animation: pk-rootgrow calc(1s / var(--tv, 1)) ease-out; }
+.tdb-arrel.burst .ar-root { animation: pk-rootburst calc(0.6s / var(--tv, 1)) ease-out; }
 @keyframes pk-rootgrow { from { opacity: 0; } }
 @keyframes pk-rootburst { 30% { stroke: #c8ff8a; filter: drop-shadow(0 0 8px #9fff6a); } }
 .tdb-heura .hv-band { fill: none; stroke: #3a7a2a; stroke-width: 46; stroke-linejoin: round; opacity: 0.12; }
 .tdb-heura .hv-stem { fill: none; stroke: #4a7a2a; stroke-width: 2.6; stroke-linejoin: round; }
 .tdb-heura .hv-lf { fill: #3f8a34; stroke: #9fff6a; stroke-width: 0.9; stroke-linejoin: round; filter: drop-shadow(0 0 2px #7ddc5a); }
-.tdb-heura .hv-lf.new { animation: pk-leafin 0.5s ease-out backwards; transform-box: fill-box; transform-origin: 0 0; }
-.tdb-heura.grab .hv-lf { animation: pk-grab 0.7s ease-out; }
+.tdb-heura .hv-lf.new { animation: pk-leafin calc(0.5s / var(--tv, 1)) ease-out backwards; transform-box: fill-box; transform-origin: 0 0; }
+.tdb-heura.grab .hv-lf { animation: pk-grab calc(0.7s / var(--tv, 1)) ease-out; }
 @keyframes pk-leafin { from { opacity: 0; } }
 @keyframes pk-grab { 40% { fill: #9fff6a; } }
-.tdb-arrel.gone, .tdb-heura.gone, .tdb-fulla.gone { transition: opacity 0.35s; opacity: 0; }
-.tdb-fulla { animation: pk-flyin 0.7s cubic-bezier(.3, .6, .5, 1) backwards; }
+.tdb-arrel.gone, .tdb-heura.gone, .tdb-fulla.gone { transition: opacity calc(0.35s / var(--tv, 1)); opacity: 0; }
+.tdb-fulla { animation: pk-flyin calc(0.7s / var(--tv, 1)) cubic-bezier(.3, .6, .5, 1) backwards; }
 .tdb-fulla .fl-glow { fill: #ffd27a; opacity: 0.12; stroke: #ffd27a; stroke-width: 1.5; stroke-dasharray: 4 6; }
 .tdb-fulla .fl-leaf { fill: #ffe9a8; stroke: #ffd27a; stroke-width: 1; }
-.tdb-fulla .fl-sprout { fill: none; stroke: #ffd27a; stroke-width: 2; stroke-linecap: round; transform-box: fill-box; transform-origin: 50% 100%; animation: pk-sprout 2s ease-in-out infinite; }
+.tdb-fulla .fl-sprout { fill: none; stroke: #ffd27a; stroke-width: 2; stroke-linecap: round; transform-box: fill-box; transform-origin: 50% 100%; animation: pk-sprout calc(2s / var(--tv, 1)) ease-in-out infinite; }
 @keyframes pk-flyin { from { translate: var(--fx) var(--fy); opacity: 0.4; } }
 @keyframes pk-sprout { 0%, 100% { transform: scaleY(0.8); } 50% { transform: scaleY(1.1); } }
 .parc-prev.ar { stroke: #7ddc5a; opacity: 0.25; stroke-dasharray: 10 6; }
 .parc-prev.hv { stroke: #9fff6a; opacity: 0.25; }
 
 /* ---- el robatori del mapatxe (bot d'anada, grapada, bot de tornada amb el botí) i la ferralla que vola cap a la compactadora */
-.tdb-lladre .ll-x { animation: ll-x var(--dur) linear forwards; }
+.tdb-lladre .ll-x { animation: ll-x calc(var(--dur) / var(--tv, 1)) linear forwards; }
 @keyframes ll-x { 0% { transform: translate(var(--x0), var(--y0)); } 42%, 54% { transform: translate(var(--x1), var(--y1)); } 100% { transform: translate(var(--x0), var(--y0)); } }
-.tdb-lladre .ll-y { animation: ll-y var(--dur) forwards; }
+.tdb-lladre .ll-y { animation: ll-y calc(var(--dur) / var(--tv, 1)) forwards; }
 @keyframes ll-y { 0% { transform: none; animation-timing-function: cubic-bezier(.2, .7, .6, 1); } 20% { transform: translateY(-70px); animation-timing-function: cubic-bezier(.5, 0, .9, .5); }
   42%, 54% { transform: none; animation-timing-function: cubic-bezier(.2, .7, .6, 1); } 77% { transform: translateY(-60px); animation-timing-function: cubic-bezier(.5, 0, .9, .5); } 100% { transform: none; } }
-.tdb-lladre .ll-r { animation: ll-r var(--dur) ease-in-out forwards; filter: drop-shadow(0 0 5px #3fe0d088); }
+.tdb-lladre .ll-r { animation: ll-r calc(var(--dur) / var(--tv, 1)) ease-in-out forwards; filter: drop-shadow(0 0 5px #3fe0d088); }
 @keyframes ll-r { 0% { transform: scale(0.8); } 20% { transform: rotate(calc(var(--m) * 16deg)); } 42% { transform: scale(1.12, 0.88); } 48% { transform: scale(0.94, 1.08); } 77% { transform: rotate(calc(var(--m) * -14deg)); } 100% { transform: scale(0.8); } }
-.tdb-lladre .ll-b { animation: ll-b var(--dur) step-end forwards; opacity: 0; }
+.tdb-lladre .ll-b { animation: ll-b calc(var(--dur) / var(--tv, 1)) step-end forwards; opacity: 0; }
 @keyframes ll-b { 0% { opacity: 0; } 46% { opacity: 1; } 100% { opacity: 1; } }
-.tdb-picat .pk-trail { fill: none; stroke: #3fe0d0; stroke-width: 26; opacity: 0.25; stroke-linejoin: round; animation: pk-fade 0.9s ease-out forwards; }
-.tdb-picat .pk-core { fill: none; stroke: #e8fffb; stroke-width: 3; stroke-linejoin: round; animation: pk-fade 0.9s ease-out forwards; }
-.tdb-picat .pk-bird { animation: pk-flyby 0.45s ease-in forwards; }
+.tdb-picat .pk-trail { fill: none; stroke: #3fe0d0; stroke-width: 26; opacity: 0.25; stroke-linejoin: round; animation: pk-fade calc(0.9s / var(--tv, 1)) ease-out forwards; }
+.tdb-picat .pk-core { fill: none; stroke: #e8fffb; stroke-width: 3; stroke-linejoin: round; animation: pk-fade calc(0.9s / var(--tv, 1)) ease-out forwards; }
+.tdb-picat .pk-bird { animation: pk-flyby calc(0.45s / var(--tv, 1)) ease-in forwards; }
 @keyframes pk-flyby { from { transform: translate(var(--x0), var(--y0)); } to { transform: translate(var(--x1), var(--y1)); } }
 @keyframes pk-fade { from { opacity: 1; } to { opacity: 0; } }
-.tdb-scrapfly .sf { animation: pk-scrap 0.85s cubic-bezier(.4, 0, .8, .6) forwards; filter: sepia(0.8) saturate(0.6) brightness(0.8); }
+.tdb-scrapfly .sf { animation: pk-scrap calc(0.85s / var(--tv, 1)) cubic-bezier(.4, 0, .8, .6) forwards; filter: sepia(0.8) saturate(0.6) brightness(0.8); }
 @keyframes pk-scrap { 0% { transform: none; } 30% { transform: translate(calc(var(--dx) * 0.2), calc(var(--dy) * 0.2 - 30px)) rotate(120deg) scale(0.6); } 100% { transform: translate(var(--dx), var(--dy)) rotate(400deg) scale(0.2); opacity: 0.7; } }
 /* (14/12) les bales de ferralla que cauen del cel (la Compactadora) i les tomates de l'Horta al terra */
-.tdb-bloc .bl-box { animation: pk-fallbox 0.5s cubic-bezier(.5, 0, 1, .6) var(--dl) backwards; }
-.tdb-bloc .bl-sh { transform-box: fill-box; transform-origin: center; animation: pk-fallsh 0.5s ease-in var(--dl) backwards; }
+.tdb-bloc .bl-box { animation: pk-fallbox calc(0.5s / var(--tv, 1)) cubic-bezier(.5, 0, 1, .6) calc(var(--dl) / var(--tv, 1)) backwards; }
+.tdb-bloc .bl-sh { transform-box: fill-box; transform-origin: center; animation: pk-fallsh calc(0.5s / var(--tv, 1)) ease-in calc(var(--dl) / var(--tv, 1)) backwards; }
 @keyframes pk-fallbox { from { transform: translateY(-420px) rotate(-30deg); } }
 @keyframes pk-fallsh { from { transform: scale(0.2); opacity: 0; } }
 .tdb-tomata .tm-splat { fill: #c0281c; opacity: 0.45; }
 .tdb-tomata .tm-drop { fill: #ff4a3a; opacity: 0.85; }
-.tdb-tomata { animation: pk-splat 0.35s ease-out; }
+.tdb-tomata { animation: pk-splat calc(0.35s / var(--tv, 1)) ease-out; }
 @keyframes pk-splat { from { transform: scale(0.2); } }
-.tdb-tomata.gone { transition: opacity 0.35s; opacity: 0; }
+.tdb-tomata.gone { transition: opacity calc(0.35s / var(--tv, 1)); opacity: 0; }
 
 /* ---- els esclats */
-.tdb-burst .bz-sis { animation: pk-sis 0.8s ease-out forwards; transform-box: fill-box; transform-origin: center; }
-.tdb-burst .bz-sis.s2 { animation-duration: 0.5s; }
+.tdb-burst .bz-sis { animation: pk-sis calc(0.8s / var(--tv, 1)) ease-out forwards; transform-box: fill-box; transform-origin: center; }
+.tdb-burst .bz-sis.s2 { animation-duration: calc(0.5s / var(--tv, 1)); }
 @keyframes pk-sis { 0% { transform: scale(0.3); opacity: 1; } 100% { transform: scale(1); opacity: 0; } }
-.tdb-burst .bz-gust { transform: rotate(var(--a)); animation: pk-gust 0.7s ease-out forwards; }
+.tdb-burst .bz-gust { transform: rotate(var(--a)); animation: pk-gust calc(0.7s / var(--tv, 1)) ease-out forwards; }
 @keyframes pk-gust { 0% { opacity: 1; } 100% { opacity: 0; transform: rotate(var(--a)) translateX(30px); } }
-.tdb-burst .bz-eco { animation: pk-sis 0.7s ease-out backwards; transform-box: fill-box; transform-origin: center; }
-.tdb-burst .bz-bee, .tdb-burst .bz-smog { animation: pk-out 0.9s ease-out forwards; }
+.tdb-burst .bz-eco { animation: pk-sis calc(0.7s / var(--tv, 1)) ease-out backwards; transform-box: fill-box; transform-origin: center; }
+.tdb-burst .bz-bee, .tdb-burst .bz-smog { animation: pk-out calc(0.9s / var(--tv, 1)) ease-out forwards; }
 @keyframes pk-out { to { transform: translate(var(--dx), var(--dy)); opacity: 0; } }
-.tdb-burst .bz-leafup { animation: pk-up 0.9s ease-out forwards; }
+.tdb-burst .bz-leafup { animation: pk-up calc(0.9s / var(--tv, 1)) ease-out forwards; }
 @keyframes pk-up { to { transform: translate(var(--dx), -50px); opacity: 0; } }
 
 /* ---- les Matrícules d'Honor de la Metròpoli (14/12: dibuixos i animacions pròpies) */
 /* Ciutat intel·ligent: finestres que s'encenen i s'apaguen, el semàfor de la torre que canvia, l'antena que emet i la
    xarxa de dades que flueix; en la xarxa, tot s'il·lumina */
-.tdc-ciutatintel .win { animation: ci-win 3s steps(1) infinite; }
-.tdc-ciutatintel .win.w1 { animation-delay: -1s; } .tdc-ciutatintel .win.w2 { animation-delay: -2s; }
+.tdc-ciutatintel .win { animation: ci-win calc(3s / var(--tv, 1)) steps(1) infinite; }
+.tdc-ciutatintel .win.w1 { animation-delay: calc(-1s / var(--tv, 1)); } .tdc-ciutatintel .win.w2 { animation-delay: calc(-2s / var(--tv, 1)); }
 @keyframes ci-win { 0% { opacity: 0.9; } 40% { opacity: 0.25; } 70% { opacity: 0.7; } }
-.tdc-ciutatintel .lt { opacity: 0.2; animation: ci-light 4.5s steps(1) infinite; }
-.tdc-ciutatintel .lt.l1 { animation-delay: -3s; } .tdc-ciutatintel .lt.l2 { animation-delay: -1.5s; }
+.tdc-ciutatintel .lt { opacity: 0.2; animation: ci-light calc(4.5s / var(--tv, 1)) steps(1) infinite; }
+.tdc-ciutatintel .lt.l1 { animation-delay: calc(-3s / var(--tv, 1)); } .tdc-ciutatintel .lt.l2 { animation-delay: calc(-1.5s / var(--tv, 1)); }
 @keyframes ci-light { 0% { opacity: 1; filter: drop-shadow(0 0 4px currentColor); } 33% { opacity: 0.2; filter: none; } }
-.tdc-ciutatintel .ant path { animation: mm-ping 1.2s ease-in-out infinite; }
-.tdc-ciutatintel .net path { animation: git-flow 1.6s linear infinite; }
-.tdc-ciutatintel.fire .ant { animation: pk-glow 0.4s ease-out; }
-.tdc-ciutatintel.erupt .b { animation: ci-burst 0.7s ease-out; }
+.tdc-ciutatintel .ant path { animation: mm-ping calc(1.2s / var(--tv, 1)) ease-in-out infinite; }
+.tdc-ciutatintel .net path { animation: git-flow calc(1.6s / var(--tv, 1)) linear infinite; }
+.tdc-ciutatintel.fire .ant { animation: pk-glow calc(0.4s / var(--tv, 1)) ease-out; }
+.tdc-ciutatintel.erupt .b { animation: ci-burst calc(0.7s / var(--tv, 1)) ease-out; }
 @keyframes ci-burst { 30% { filter: drop-shadow(0 0 14px #7fd1ff) brightness(1.4); } }
-.tdc-ciutatintel { animation: mh-city 4s ease-in-out infinite; }
+.tdc-ciutatintel { animation: mh-city calc(4s / var(--tv, 1)) ease-in-out infinite; }
 @keyframes mh-city { 0%, 100% { filter: drop-shadow(0 0 4px #ffe14a); } 50% { filter: drop-shadow(0 0 10px #7fd1ff); } }
 .tdb-smart .sm-r { fill: #ffe14a; opacity: 0.06; stroke: #ffe14a; stroke-width: 2; stroke-dasharray: 6 8; }
 .tdb-smart .sm-red { fill: #3a1018; } .tdb-smart .sm-grn { fill: #3fdc8a; filter: drop-shadow(0 0 4px #3fdc8a); }
 .tdb-smart.red .sm-red { fill: #ff3b4e; filter: drop-shadow(0 0 6px #ff3b4e); } .tdb-smart.red .sm-grn { fill: #10301c; filter: none; }
 .tdb-smart.red .sm-r { fill: #ff3b4e; opacity: 0.14; stroke: #ff3b4e; }
-.tdb-xarxa .xx-l { stroke: #7fd1ff; stroke-width: 2; stroke-dasharray: 6 6; opacity: 0.8; animation: git-flow 0.5s linear infinite, pk-fade 0.9s ease-out forwards; }
-.tdb-xarxa .xx-m { stroke: #ffe14a; stroke-width: 3; animation: pk-fade 0.9s ease-out forwards; }
-.tdb-xarxa .xx-n { fill: none; stroke: #7fd1ff; stroke-width: 3; animation: pk-fade 0.9s ease-out forwards; }
+.tdb-xarxa .xx-l { stroke: #7fd1ff; stroke-width: 2; stroke-dasharray: 6 6; opacity: 0.8; animation: git-flow calc(0.5s / var(--tv, 1)) linear infinite, pk-fade calc(0.9s / var(--tv, 1)) ease-out forwards; }
+.tdb-xarxa .xx-m { stroke: #ffe14a; stroke-width: 3; animation: pk-fade calc(0.9s / var(--tv, 1)) ease-out forwards; }
+.tdb-xarxa .xx-n { fill: none; stroke: #7fd1ff; stroke-width: 3; animation: pk-fade calc(0.9s / var(--tv, 1)) ease-out forwards; }
 .parc-prev.sm { stroke: #ffe14a; opacity: 0.35; stroke-dasharray: 8 8; }
 /* Selva urbana: les arrels bateguen, la capçada es gronxa, les fulles de l'heura es mouen; en esclatar, tot bota */
-.tdc-selvaurbana .roots { animation: pk-pulse 2.6s ease-in-out infinite; }
-.tdc-selvaurbana .crown { transform-box: fill-box; transform-origin: 50% 100%; animation: pk-sway 3.4s ease-in-out infinite; }
-.tdc-selvaurbana .pc { animation: pk-leaf 3s ease-in-out infinite; }
+.tdc-selvaurbana .roots { animation: pk-pulse calc(2.6s / var(--tv, 1)) ease-in-out infinite; }
+.tdc-selvaurbana .crown { transform-box: fill-box; transform-origin: 50% 100%; animation: pk-sway calc(3.4s / var(--tv, 1)) ease-in-out infinite; }
+.tdc-selvaurbana .pc { animation: pk-leaf calc(3s / var(--tv, 1)) ease-in-out infinite; }
 .tdc-selvaurbana .pc.pcgrow { animation: frac-grow linear forwards; }
-.tdc-selvaurbana .pc.k1, .tdc-selvaurbana .pc.k3, .tdc-selvaurbana .pc.k5 { animation-delay: -1.5s; }
-.tdc-selvaurbana.erupt .b { animation: sv-erupt 0.7s ease-out; transform-box: view-box; transform-origin: 60px 104px; }
+.tdc-selvaurbana .pc.k1, .tdc-selvaurbana .pc.k3, .tdc-selvaurbana .pc.k5 { animation-delay: calc(-1.5s / var(--tv, 1)); }
+.tdc-selvaurbana.erupt .b { animation: sv-erupt calc(0.7s / var(--tv, 1)) ease-out; transform-box: view-box; transform-origin: 60px 104px; }
 @keyframes sv-erupt { 25% { transform: translateY(-6px) scale(1.03); filter: drop-shadow(0 0 12px #9fff6a); } }
-.tdc-selvaurbana { animation: mh-selva 5s ease-in-out infinite; }
+.tdc-selvaurbana { animation: mh-selva calc(5s / var(--tv, 1)) ease-in-out infinite; }
 @keyframes mh-selva { 0%, 100% { filter: drop-shadow(0 0 4px #7ddc5a); } 50% { filter: drop-shadow(0 0 12px #c8ff8a); } }
 
 /* (14/12) el Sismògraf trenca el mapa: les esquerdes creixen (stroke-dashoffset), brillen per dins i es tornen a tancar */
-.tdb-crack .ck-l { fill: none; stroke: #120a08; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: var(--len) var(--len); animation: ck-open var(--life) ease-out forwards; }
-.tdb-crack .ck-glow { fill: none; stroke: #ff8a3a; stroke-width: 11; stroke-linecap: round; stroke-linejoin: round; opacity: 0.5; filter: blur(2px); stroke-dasharray: var(--len) var(--len); animation: ck-open var(--life) ease-out forwards; }
+.tdb-crack .ck-l { fill: none; stroke: #120a08; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: var(--len) var(--len); animation: ck-open calc(var(--life) / var(--tv, 1)) ease-out forwards; }
+.tdb-crack .ck-glow { fill: none; stroke: #ff8a3a; stroke-width: 11; stroke-linecap: round; stroke-linejoin: round; opacity: 0.5; filter: blur(2px); stroke-dasharray: var(--len) var(--len); animation: ck-open calc(var(--life) / var(--tv, 1)) ease-out forwards; }
 .tdb-crack.big .ck-l { stroke-width: 8; }
-.tdb-crack .ck-pit { fill: #120a08; opacity: 0; animation: ck-pit var(--life) ease-out forwards; }
+.tdb-crack .ck-pit { fill: #120a08; opacity: 0; animation: ck-pit calc(var(--life) / var(--tv, 1)) ease-out forwards; }
 @keyframes ck-open { 0% { stroke-dashoffset: var(--len); opacity: 1; } 18% { stroke-dashoffset: 0; } 75% { opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
 @keyframes ck-pit { 10% { opacity: 0.7; } 75% { opacity: 0.6; } 100% { opacity: 0; } }
 
 /* (14/12) més animació a les llegendàries i mítiques del parc */
 /* Estació de qualitat: el fum que ix de dalt creix amb l'índex; en l'alerta, la pantalla parpelleja en roig */
-.tdc-qualitat .sm { transform-box: fill-box; transform-origin: center; opacity: calc(var(--aqi, 0) * 0.8); animation: aq-smog 2.4s ease-out infinite; }
-.tdc-qualitat .sm.m1 { animation-delay: -0.8s; } .tdc-qualitat .sm.m2 { animation-delay: -1.6s; }
+.tdc-qualitat .sm { transform-box: fill-box; transform-origin: center; opacity: calc(var(--aqi, 0) * 0.8); animation: aq-smog calc(2.4s / var(--tv, 1)) ease-out infinite; }
+.tdc-qualitat .sm.m1 { animation-delay: calc(-0.8s / var(--tv, 1)); } .tdc-qualitat .sm.m2 { animation-delay: calc(-1.6s / var(--tv, 1)); }
 @keyframes aq-smog { 0% { transform: translateY(0) scale(0.6); } 100% { transform: translateY(-14px) scale(calc(1 + var(--aqi, 0))); opacity: 0; } }
 .tdc-qualitat.alarm .b { filter: drop-shadow(0 0 8px #ff3b4e); }
 /* Horta: la regadora goteja; a la collita, les tomates boten i brillen */
-.tdc-horta .dp { animation: ht-drop 1.2s ease-in infinite; }
-.tdc-horta .dp.d1 { animation-delay: -0.4s; } .tdc-horta .dp.d2 { animation-delay: -0.8s; }
+.tdc-horta .dp { animation: ht-drop calc(1.2s / var(--tv, 1)) ease-in infinite; }
+.tdc-horta .dp.d1 { animation-delay: calc(-0.4s / var(--tv, 1)); } .tdc-horta .dp.d2 { animation-delay: calc(-0.8s / var(--tv, 1)); }
 @keyframes ht-drop { 0% { transform: translateY(0); opacity: 1; } 100% { transform: translateY(14px); opacity: 0; } }
-.tdc-horta.harvest .pcs { animation: ht-pop 0.7s ease-out; }
+.tdc-horta.harvest .pcs { animation: ht-pop calc(0.7s / var(--tv, 1)) ease-out; }
 @keyframes ht-pop { 30% { transform: translateY(-8px); filter: drop-shadow(0 0 10px #ff8a6a); } }
 /* Ailant: quan llança el núvol de fulles, l'arbre es sacseja */
-.tdc-ailant.erupt .b { animation: ai-shake 0.6s ease-out; transform-box: view-box; transform-origin: 60px 90px; }
+.tdc-ailant.erupt .b { animation: ai-shake calc(0.6s / var(--tv, 1)) ease-out; transform-box: view-box; transform-origin: 60px 90px; }
 @keyframes ai-shake { 20% { transform: rotate(-4deg); } 50% { transform: rotate(3deg); } 75% { transform: rotate(-1deg); } }
 /* Heura: s'enfila (la paret es mou cap amunt) */
-.tdc-heura .pcs { animation: pk-float 4s ease-in-out infinite; }
+.tdc-heura .pcs { animation: pk-float calc(4s / var(--tv, 1)) ease-in-out infinite; }
 
 /* (15/12) Compactadora: el braç que arreplega la ferralla de terra i les 5 llums de la ulti */
-.tdc-compactadora .bitl { fill: #1a0f24; stroke: #e8c070; stroke-width: 1.2; transition: fill 0.2s; }
+.tdc-compactadora .bitl { fill: #1a0f24; stroke: #e8c070; stroke-width: 1.2; transition: fill calc(0.2s / var(--tv, 1)); }
 .tdc-compactadora .bitl.on { fill: #e8c070; filter: drop-shadow(0 0 3px #e8c070); }
-.tdc-compactadora.full .bitl.on { animation: cp-full 0.4s ease-in-out infinite alternate; }
+.tdc-compactadora.full .bitl.on { animation: cp-full calc(0.4s / var(--tv, 1)) ease-in-out infinite alternate; }
 @keyframes cp-full { to { fill: #fff2c0; } }
 .tdc-compactadora .arm { transform-box: view-box; transform-origin: 108px 40px; }
-.tdc-compactadora.grab .arm { animation: cp-grab 0.6s ease-in-out; }
+.tdc-compactadora.grab .arm { animation: cp-grab calc(0.6s / var(--tv, 1)) ease-in-out; }
 @keyframes cp-grab { 40% { transform: rotate(-35deg) translateY(6px); } }
-.tdb-bit .bt { transform: rotate(var(--r)); animation: bt-drop 0.4s cubic-bezier(.3, 1.6, .6, 1); filter: drop-shadow(0 0 3px #e8c07088); }
+.tdb-bit .bt { transform: rotate(var(--r)); animation: bt-drop calc(0.4s / var(--tv, 1)) cubic-bezier(.3, 1.6, .6, 1); filter: drop-shadow(0 0 3px #e8c07088); }
 @keyframes bt-drop { from { transform: translateY(-24px) rotate(var(--r)); opacity: 0; } }
 .tdb-scrapfly.bitfly .sf { filter: none; }
-.tdb-scrapfly.bitfly .claw { animation: pk-scrap 0.85s cubic-bezier(.4, 0, .8, .6) forwards; }
+.tdb-scrapfly.bitfly .claw { animation: pk-scrap calc(0.85s / var(--tv, 1)) cubic-bezier(.4, 0, .8, .6) forwards; }

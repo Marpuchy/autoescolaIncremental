@@ -185,7 +185,7 @@ Object.assign(TD_ART, {
     let n = 0;
     return {
       svg: `${runeBase(C)}<g class="b">${tube("M60 104 V90 M46 104 H74", C, 3)}<path d="M20 28 H100 V90 H20 Z" fill="${D}"/>${tube("M20 28 H100 V90 H20 Z", C, 3)}
-        ${v.map((row, j) => row.map((k, i) => `<rect class="px p${n++}" x="${26 + i * 12}" y="${34 + j * 13}" width="11" height="12" rx="1.5" fill="${cols[k]}" opacity="0.85" style="animation-delay:${(-((i * 7 + j * 3) % 10) * 0.31).toFixed(2)}s"/>`).join("")).join("")}
+        ${v.map((row, j) => row.map((k, i) => `<rect class="px p${n++}" x="${26 + i * 12}" y="${34 + j * 13}" width="11" height="12" rx="1.5" fill="${cols[k]}" opacity="0.85" style="animation-delay:calc(${(-((i * 7 + j * 3) % 10) * 0.31).toFixed(2)}s / var(--tv, 1))"/>`).join("")).join("")}
         ${cols.map((c, i) => `<rect x="88" y="${78 - i * 8}" width="6" height="7" fill="${c}"/>`).join("")}<path class="scan" d="M22 34 H86" stroke="#fff" stroke-width="1.2" opacity="0.5"/></g>${sparks(C)}`,
       proj: `<rect x="-6" y="-6" width="12" height="12" rx="2" fill="#ff8a3a" stroke="#fff" stroke-width="1.4"/><rect x="-9" y="-9" width="18" height="18" rx="4" fill="#ff3b4e" opacity="0.25"/>`, throw: { c: [56, 50] },
     }; })(),

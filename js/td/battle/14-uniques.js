@@ -44,7 +44,7 @@ function tdbUqTick(dt) {
     }
     if (done.length) { tdb.uqFly = tdb.uqFly.filter(F => F.k < 1); for (const F of done) { F.el?.remove(); F.end?.(); } }
   }
-  if (tdb.uqCrowns?.length) tdb.uqCrowns = tdb.uqCrowns.filter(([o, g]) => { if (o.buff && tdb.towers[o.slot] === o) return true; g.classList.add("out"); setTimeout(() => g.remove(), 350); return false; });
+  if (tdb.uqCrowns?.length) tdb.uqCrowns = tdb.uqCrowns.filter(([o, g]) => { if (o.buff && tdb.towers[o.slot] === o) return true; g.classList.add("out"); tdbT(() => g.remove(), 350); return false; });
 }
 // un tros d'efecte curt (sense res si no es mira el combat)
 function tdbUqBit(html, ms, layer = "tdb-fx") {

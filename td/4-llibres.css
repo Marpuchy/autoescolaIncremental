@@ -14,7 +14,7 @@
 .tdbook.theme-team { --cover: #4a3322; --paper: #efe3c8; --ink: #3a2818; --accent: #a8742a; --muted-ink: #7a6448; }
 .tdbook.theme-best { --cover: #3a1414; --paper: #d8c49a; --ink: #3a1610; --accent: #a8321e; --muted-ink: #6e4a3a; }
 .tdbook-tabs { position: absolute; top: -22px; right: 64px; display: flex; gap: 6px; }
-.tdbook-tab { border-radius: 8px 8px 0 0; padding: 4px 12px 10px; font-size: 0.8rem; font-weight: 800; border: 0; color: #fff; opacity: 0.75; translate: 0 6px; transition: translate 0.15s, opacity 0.15s; }
+.tdbook-tab { border-radius: 8px 8px 0 0; padding: 4px 12px 10px; font-size: 0.8rem; font-weight: 800; border: 0; color: #fff; opacity: 0.75; translate: 0 6px; transition: translate calc(0.15s / var(--tv, 1)), opacity calc(0.15s / var(--tv, 1)); }
 .tdbook-tab.tab-alg { background: #5a43d6; } .tdbook-tab.tab-prg { background: #1f9e5c; } .tdbook-tab.tab-maq { background: #1f7a9e; } .tdbook-tab.tab-mnt { background: #4f8a2a; } .tdbook-tab.tab-pin { background: #b8742a; } .tdbook-tab.tab-team { background: #a8742a; }
 .tdbook-tab.on { opacity: 1; translate: 0 0; }
 .tdbook-spread { display: grid; grid-template-columns: 1fr 18px 1fr; perspective: 1600px; min-height: 380px; }
@@ -60,15 +60,15 @@
 /* passar pàgina: una fulla de dues cares gira sobre el llom */
 .tdbook-spread { position: relative; }
 .tdbook-leaf { position: absolute; top: 0; bottom: 0; width: calc(50% - 9px); transform-style: preserve-3d; pointer-events: none; z-index: 2; }
-.tdbook-leaf.next { left: calc(50% + 9px); transform-origin: -9px 50%; animation: tdb-leaf-next 0.35s var(--ease-in-out) forwards; }
-.tdbook-leaf.prev { left: 0; transform-origin: calc(100% + 9px) 50%; animation: tdb-leaf-prev 0.35s var(--ease-in-out) forwards; }
+.tdbook-leaf.next { left: calc(50% + 9px); transform-origin: -9px 50%; animation: tdb-leaf-next calc(0.35s / var(--tv, 1)) var(--ease-in-out) forwards; }
+.tdbook-leaf.prev { left: 0; transform-origin: calc(100% + 9px) 50%; animation: tdb-leaf-prev calc(0.35s / var(--tv, 1)) var(--ease-in-out) forwards; }
 .tdbook-leaf .face { position: absolute; inset: 0; backface-visibility: hidden; overflow: hidden; }
 .tdbook-leaf .face.back { transform: rotateY(180deg); }
 @keyframes tdb-leaf-next { from { transform: rotateY(0); } to { transform: rotateY(-180deg); } }
 @keyframes tdb-leaf-prev { from { transform: rotateY(0); } to { transform: rotateY(180deg); } }
-.tdbook-leaf .face::after { content: ""; position: absolute; inset: 0; pointer-events: none; animation: tdb-leaf-shade 0.35s var(--ease-in-out) forwards; }
+.tdbook-leaf .face::after { content: ""; position: absolute; inset: 0; pointer-events: none; animation: tdb-leaf-shade calc(0.35s / var(--tv, 1)) var(--ease-in-out) forwards; }
 @keyframes tdb-leaf-shade { 0%, 100% { background: rgba(0, 0, 0, 0); } 50% { background: rgba(0, 0, 0, 0.25); } }
-.tdbook-spread.fade-in .tdbook-page { animation: tdb-fade 0.3s ease-out; }
+.tdbook-spread.fade-in .tdbook-page { animation: tdb-fade calc(0.3s / var(--tv, 1)) ease-out; }
 @keyframes tdb-fade { from { opacity: 0.2; } to { opacity: 1; } }
 @media (max-width: 700px) {
   .tdbook { padding: 10px 10px 6px; }
@@ -102,19 +102,19 @@
 /* fitxa abans d'invocar, criatura en transparència al buit */
 .tdb-pick-info { display: flex; gap: 12px; align-items: center; margin-top: 8px; padding-top: 8px; border-top: 1px solid #2c3350; }
 .tdb-pick-info > button { flex-shrink: 0; }
-.tdb-ghost { opacity: 0.45; pointer-events: none; animation: tdb-ghost 1.4s ease-in-out infinite; }
+.tdb-ghost { opacity: 0.45; pointer-events: none; animation: tdb-ghost calc(1.4s / var(--tv, 1)) ease-in-out infinite; }
 @keyframes tdb-ghost { 50% { opacity: 0.25; } }
 /* invocació: l'estudiant alça el llibre, la criatura vola amb una estela */
-#tdb-student.cast svg { animation: tdb-cast 0.45s ease-out; transform-box: fill-box; transform-origin: 50% 100%; }
+#tdb-student.cast svg { animation: tdb-cast calc(0.45s / var(--tv, 1)) ease-out; transform-box: fill-box; transform-origin: 50% 100%; }
 @keyframes tdb-cast { 35% { transform: translateY(-10px) scale(1.04); } }
 .tdb-trail { fill: none; stroke-width: 5; stroke-linecap: round; opacity: 0.7; stroke-dasharray: 0.25 1; stroke-dashoffset: 0.25; pointer-events: none;
-  filter: drop-shadow(0 0 6px currentColor); animation: tdb-trail 0.82s ease-in-out forwards; }
+  filter: drop-shadow(0 0 6px currentColor); animation: tdb-trail calc(0.82s / var(--tv, 1)) ease-in-out forwards; }
 @keyframes tdb-trail { 63% { stroke-dashoffset: -0.75; opacity: 0.7; } 100% { stroke-dashoffset: -0.75; opacity: 0; } }
 /* ànimes cap al cristall */
 .tdb-soul { pointer-events: none; filter: drop-shadow(0 0 6px #fff); }
 .tdb-crystal-glow { fill: var(--soul, #7fe8ff); opacity: 0; pointer-events: none; }
-#tdb-crystal.feed .tdb-crystal-glow { animation: tdb-feed 0.5s ease-out; }
-#tdb-crystal.feed .tdb-crystal-gem path:first-child { animation: tdb-feed-gem 0.5s ease-out; }
+#tdb-crystal.feed .tdb-crystal-glow { animation: tdb-feed calc(0.5s / var(--tv, 1)) ease-out; }
+#tdb-crystal.feed .tdb-crystal-gem path:first-child { animation: tdb-feed-gem calc(0.5s / var(--tv, 1)) ease-out; }
 @keyframes tdb-feed { 0% { opacity: 0.55; } 100% { opacity: 0; } }
 @keyframes tdb-feed-gem { 0% { fill: #bff4ff; } 100% { fill: #0b2a3a; } }
 @media (max-width: 700px) {
@@ -152,7 +152,7 @@
 /* còpies per a la següent estrela */
 .tdbook-prog { position: relative; width: min(220px, 80%); height: 18px; margin: 6px auto 0; border-radius: 9px; overflow: hidden;
   background: color-mix(in srgb, var(--ink) 15%, transparent); border: 1px solid color-mix(in srgb, var(--ink) 30%, transparent); }
-.tdbook-prog > div { height: 100%; background: linear-gradient(90deg, #ffc23f, #ffdf7a); transform-origin: left; transition: transform 0.4s var(--ease-out); }
+.tdbook-prog > div { height: 100%; background: linear-gradient(90deg, #ffc23f, #ffdf7a); transform-origin: left; transition: transform calc(0.4s / var(--tv, 1)) var(--ease-out); }
 .tdbook-prog > span { position: absolute; inset: 0; display: grid; place-items: center; font-size: 0.75rem; font-weight: 900; color: var(--ink); font-variant-numeric: tabular-nums; }
 /* habilitat i botons en una fila */
 .tdbook-steps { display: inline-flex; gap: 4px; margin-left: 6px; }
@@ -163,8 +163,8 @@
 @media (max-width: 700px) { .tdbook-lane { height: 80px; } .tdbook-btns button { font-size: 0.75rem; } }
 /* vector: en disparar, la fletxa es posa dins de la V (més menuda, separada de la punta), la V gira cap a
    l'objectiu i la fletxa ix; després la V torna a estar dreta i la fletxa es torna a formar damunt */
-.tdc-vector .aim { transform-box: view-box; transform-origin: 60px 76px; transition: transform 0.22s ease-in-out; }
-.tdc-vector .al { transition: transform 0.22s ease-in-out; }
+.tdc-vector .aim { transform-box: view-box; transform-origin: 60px 76px; transition: transform calc(0.22s / var(--tv, 1)) ease-in-out; }
+.tdc-vector .al { transition: transform calc(0.22s / var(--tv, 1)) ease-in-out; }
 .tdc-vector.load .al { transform: translate(2px, 38px) rotate(-90deg) scale(0.58); }
 
 /* estudiant dalt d'una torre arcana, al racó del mapa */
@@ -184,7 +184,7 @@
   box-shadow: inset 0 6px 0 -3px rgba(255, 226, 150, 0.6), inset 0 -8px 0 -5px rgba(255, 226, 150, 0.6); transition: transform 0.2s ease-out, filter 0.2s; }
 .td-spine:focus-visible { transform: translateY(-6px); filter: brightness(1.12); }
 .td-spine:disabled { opacity: 0.45; cursor: not-allowed; }
-.td-spine.taken { animation: td-take 0.25s var(--ease-out) forwards; }
+.td-spine.taken { animation: td-take calc(0.25s / var(--tv, 1)) var(--ease-out) forwards; }
 @keyframes td-take { 40% { transform: translateY(-22px) rotate(-4deg); } 100% { transform: translateY(-40px) rotate(-8deg); opacity: 0; } }
 .td-spine-i { font-size: 1rem; line-height: 1; }
 .td-spine-t { writing-mode: vertical-rl; transform: rotate(180deg); font-size: 0.75rem; font-weight: 800; letter-spacing: 0.5px; white-space: nowrap; text-shadow: 0 1px 2px #000; }
@@ -232,9 +232,9 @@
 /* demostració de λ: anell i enemics vulnerables */
 @keyframes tdbook-ring { 0% { transform: scale(0.3); opacity: 1; } 100% { transform: scale(9); opacity: 0; } }
 /* sala: el que es pot tocar brilla suau i poc sovint (abans cansava la vista) */
-.td-art { animation: td-hint 9s ease-in-out infinite; }
-.td-art:nth-of-type(2n) { animation-delay: 3s; }
-.td-art:nth-of-type(3n) { animation-delay: 6s; }
+.td-art { animation: td-hint calc(9s / var(--tv, 1)) ease-in-out infinite; }
+.td-art:nth-of-type(2n) { animation-delay: calc(3s / var(--tv, 1)); }
+.td-art:nth-of-type(3n) { animation-delay: calc(6s / var(--tv, 1)); }
 @keyframes td-hint { 0%, 86%, 100% { filter: none; } 93% { filter: drop-shadow(0 0 4px rgba(201, 191, 255, 0.45)); } }
 .td-art.hot { animation: none; filter: drop-shadow(0 0 5px rgba(201, 191, 255, 0.7)); }
 
@@ -243,13 +243,13 @@
 .td-crystal-core { grid-area: c; position: relative; text-align: center; }
 .td-crystal-pct { font-weight: 900; color: #bff4ff; text-shadow: 0 0 8px #7fe8ff; }
 .td-crys { width: 100%; height: auto; overflow: visible; }
-.td-crys .td-crys-glow { opacity: var(--g); animation: td-crys-breathe 4s ease-in-out infinite; }
+.td-crys .td-crys-glow { opacity: var(--g); animation: td-crys-breathe calc(4s / var(--tv, 1)) ease-in-out infinite; }
 @keyframes td-crys-breathe { 50% { opacity: calc(var(--g) * 0.75); } }
 .td-facet { fill: #0b2a3a; stroke: #2a6a80; stroke-width: 1; transition: fill 0.5s; }
 .td-facet.on { fill: #6fd6f0; stroke: #bff4ff; }
 .td-facet.on:nth-child(3n) { fill: #9fe8fa; }
 .td-facet.on:nth-child(4n) { fill: #4fbad8; }
-.td-crys.flash { animation: td-crys-flash 0.6s ease-out; }
+.td-crys.flash { animation: td-crys-flash calc(0.6s / var(--tv, 1)) ease-out; }
 @keyframes td-crys-flash { 30% { filter: brightness(1.8) drop-shadow(0 0 14px #7fe8ff); transform: scale(1.04); } }
 .td-cnode { display: grid; gap: 6px; background: #0b0e16; border: 1px solid #2c3350; border-radius: 12px; padding: 10px 12px; }
 .td-cnode-0 { grid-area: a; } .td-cnode-1 { grid-area: b; } .td-cnode-2 { grid-area: e; }
@@ -290,7 +290,7 @@
 .td-tome:focus-visible { transform: translateY(-5px) rotate(-1deg); }
 .td-exambook-bg { position: fixed; inset: 0; z-index: 60; background: rgba(5, 6, 12, 0.7); }
 .td-exambook { position: fixed; z-index: 61; left: 50%; top: 50%; width: min(680px, 94vw); transform: translate(-50%, -50%); display: grid; grid-template-columns: 1fr 1fr;
-  background: #7a1f2e; padding: 12px; border-radius: 10px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), inset 0 0 0 3px #c9a678; animation: td-exam-open 0.35s cubic-bezier(.3, 1.3, .5, 1); }
+  background: #7a1f2e; padding: 12px; border-radius: 10px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), inset 0 0 0 3px #c9a678; animation: td-exam-open calc(0.35s / var(--tv, 1)) cubic-bezier(.3, 1.3, .5, 1); }
 @keyframes td-exam-open { 0% { transform: translate(-50%, -30%) scale(0.3) rotateY(70deg); opacity: 0; } 100% { transform: translate(-50%, -50%); opacity: 1; } }
 .td-exambook-page { background: #efe6d0; color: #2a1a0c; padding: 16px; display: grid; gap: 10px; align-content: start; min-height: 230px; }
 .td-exambook-page:first-of-type { border-radius: 6px 0 0 6px; box-shadow: inset -12px 0 14px -10px rgba(0, 0, 0, 0.35); }
@@ -311,24 +311,24 @@
   .td-tome b { writing-mode: vertical-rl; transform: rotate(180deg); }
 }
 /* animacions de la sala (els dibuixos tenen la seua posició al transform; s'anima el grup de dins) */
-.sl-bob { animation: sl-bob 3.4s ease-in-out infinite; }
+.sl-bob { animation: sl-bob calc(3.4s / var(--tv, 1)) ease-in-out infinite; }
 @keyframes sl-bob { 50% { transform: translateY(-6px); } }
-.sl-candle-in { animation: sl-candle 4.2s ease-in-out infinite; }
+.sl-candle-in { animation: sl-candle calc(4.2s / var(--tv, 1)) ease-in-out infinite; }
 @keyframes sl-candle { 0%, 100% { transform: translateY(0) rotate(-1.5deg); } 50% { transform: translateY(-9px) rotate(1.5deg); } }
-.sl-flame { transform-box: fill-box; transform-origin: 50% 100%; animation: sl-flicker 0.9s ease-in-out infinite alternate; }
+.sl-flame { transform-box: fill-box; transform-origin: 50% 100%; animation: sl-flicker calc(0.9s / var(--tv, 1)) ease-in-out infinite alternate; }
 @keyframes sl-flicker { 0% { transform: scale(1, 1); opacity: 1; } 100% { transform: scale(0.85, 1.12); opacity: 0.85; } }
-.sl-glyph { animation: sl-glyph 3s ease-in-out infinite; }
-.sl-glyph:nth-child(2) { animation-delay: -1s; } .sl-glyph:nth-child(3) { animation-delay: -2s; }
+.sl-glyph { animation: sl-glyph calc(3s / var(--tv, 1)) ease-in-out infinite; }
+.sl-glyph:nth-child(2) { animation-delay: calc(-1s / var(--tv, 1)); } .sl-glyph:nth-child(3) { animation-delay: calc(-2s / var(--tv, 1)); }
 @keyframes sl-glyph { 0%, 100% { transform: translate(0, 0) rotate(0); } 33% { transform: translate(3px, -7px) rotate(6deg); } 66% { transform: translate(-3px, -3px) rotate(-5deg); } }
-.sl-paper { transform-box: fill-box; transform-origin: 50% 50%; animation: sl-paper 8s ease-in-out infinite; }
-.sl-roll-t { animation: sl-roll-t 8s ease-in-out infinite; }
-.sl-roll-b { animation: sl-roll-b 8s ease-in-out infinite; }
+.sl-paper { transform-box: fill-box; transform-origin: 50% 50%; animation: sl-paper calc(8s / var(--tv, 1)) ease-in-out infinite; }
+.sl-roll-t { animation: sl-roll-t calc(8s / var(--tv, 1)) ease-in-out infinite; }
+.sl-roll-b { animation: sl-roll-b calc(8s / var(--tv, 1)) ease-in-out infinite; }
 @keyframes sl-paper { 0%, 12%, 92%, 100% { transform: scaleY(0.08); } 28%, 76% { transform: scaleY(1); } }
 @keyframes sl-roll-t { 0%, 12%, 92%, 100% { transform: translateY(23px); } 28%, 76% { transform: translateY(0); } }
 @keyframes sl-roll-b { 0%, 12%, 92%, 100% { transform: translateY(-21px); } 28%, 76% { transform: translateY(0); } }
 @media (prefers-reduced-motion: reduce) { .sl-bob, .sl-candle-in, .sl-flame, .sl-glyph, .sl-paper, .sl-roll-t, .sl-roll-b { animation: none; } }
 
-.tdbook-ascend { margin: 6px auto 0; display: block; background: linear-gradient(90deg, #ffc23f, #ffdf7a); color: #2a1a0c; font-weight: 900; animation: tdbook-ready 1.6s ease-in-out infinite; }
+.tdbook-ascend { margin: 6px auto 0; display: block; background: linear-gradient(90deg, #ffc23f, #ffdf7a); color: #2a1a0c; font-weight: 900; animation: tdbook-ready calc(1.6s / var(--tv, 1)) ease-in-out infinite; }
 .tdbook-ascend:disabled { animation: none; }
 /* (08/12) els botons de millorar, fixos baix de la pàgina (encara que la descripció siga llarga, sempre a la vista) */
 .tdbook-btns.tdbook-fix { position: sticky; bottom: 0; z-index: 2; background: linear-gradient(transparent, var(--paper) 14px); padding-top: 16px; padding-bottom: 6px; width: 100%; }
@@ -336,23 +336,23 @@
 
 /* recursió: rajolí entre els enemics; compilador: la roda vola; determinant: el braç tarda a tornar a formar-se */
 .tdb-bolt, .tdb-gearfly { pointer-events: none; }
-.tdb-bolt { animation: tdb-bolt 0.32s ease-out forwards; }
+.tdb-bolt { animation: tdb-bolt calc(0.32s / var(--tv, 1)) ease-out forwards; }
 @keyframes tdb-bolt { 0% { opacity: 1; } 100% { opacity: 0; } }
 .tdc-compilador .gear.gone { opacity: 0; animation: none; }
-.tdc-compilador .gear.regrow { animation: td-regrow 0.5s cubic-bezier(.3, 1.6, .5, 1); }
-.tdc-determinant.regrow-l .al, .tdc-determinant.regrow-r .ar { animation: td-regrow-slow var(--regrow, 2.2s) ease-out; }
+.tdc-compilador .gear.regrow { animation: td-regrow calc(0.5s / var(--tv, 1)) cubic-bezier(.3, 1.6, .5, 1); }
+.tdc-determinant.regrow-l .al, .tdc-determinant.regrow-r .ar { animation: td-regrow-slow calc(var(--regrow, 2.2s) / var(--tv, 1)) ease-out; }
 @keyframes td-regrow-slow { 0%, 50% { transform: scale(0); opacity: 0; } 60% { opacity: 1; } 100% { transform: scale(1); opacity: 1; } }
 
 /* sala del bosc (Forestal): animacions suaus i barra verda */
 #td-lobby.forest .td-top { border-bottom-color: #7cc04a; }
 #td-lobby.forest .td-top h2 { color: #b8ff7a; }
-.fo-vine { animation: fo-sway 6s ease-in-out infinite; }
+.fo-vine { animation: fo-sway calc(6s / var(--tv, 1)) ease-in-out infinite; }
 @keyframes fo-sway { 0%, 100% { transform: rotate(-1.2deg); } 50% { transform: rotate(1.2deg); } }
-.fo-glow { animation: fo-glow 5s ease-in-out infinite; }
+.fo-glow { animation: fo-glow calc(5s / var(--tv, 1)) ease-in-out infinite; }
 @keyframes fo-glow { 0%, 100% { opacity: 0.85; } 50% { opacity: 1; } }
-.fo-fly { animation: fo-fly 7s ease-in-out infinite; }
+.fo-fly { animation: fo-fly calc(7s / var(--tv, 1)) ease-in-out infinite; }
 @keyframes fo-fly { 0%, 100% { transform: translate(0, 0); opacity: 0.4; } 30% { transform: translate(14px, -10px); opacity: 1; } 65% { transform: translate(-8px, -18px); opacity: 0.7; } }
-.fo-rays { animation: fo-rays 9s ease-in-out infinite; }
+.fo-rays { animation: fo-rays calc(9s / var(--tv, 1)) ease-in-out infinite; }
 @keyframes fo-rays { 0%, 100% { opacity: 0.75; } 50% { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .fo-vine, .fo-glow, .fo-fly, .fo-rays { animation: none; } }
 
@@ -362,7 +362,7 @@
 .td-jcell.on:nth-child(3n) { fill: #b8ff9a; }
 
 /* lianes de la prestatgeria del bosc: creixen i s'encongixen fent l'essa, fixades dalt */
-.fo-grow { stroke-dasharray: 1; animation: fo-grow 7s ease-in-out infinite; }
+.fo-grow { stroke-dasharray: 1; animation: fo-grow calc(7s / var(--tv, 1)) ease-in-out infinite; }
 @keyframes fo-grow { 0%, 100% { stroke-dashoffset: 0.55; } 50% { stroke-dashoffset: 0; } }
 @media (prefers-reduced-motion: reduce) { .fo-grow { animation: none; stroke-dashoffset: 0; } }
 
@@ -372,58 +372,58 @@
 .tdbook.theme-best.forest { --cover: #23361c; }
 .tdbook-rar.look { color: var(--muted-ink, #889); font-style: italic; font-weight: 700; }
 .tdbook-buy { margin-top: 6px; }
-#td-summon.points .tds-creature svg { animation: tds-float 2.4s ease-in-out infinite; }
+#td-summon.points .tds-creature svg { animation: tds-float calc(2.4s / var(--tv, 1)) ease-in-out infinite; }
 @keyframes tds-float { 50% { transform: translateY(-6px) rotate(8deg); } }
 
 /* criatures del bosc */
-.tdc .sway { transform-origin: 50% 100%; animation: td-sway 3.2s ease-in-out infinite; }
+.tdc .sway { transform-origin: 50% 100%; animation: td-sway calc(3.2s / var(--tv, 1)) ease-in-out infinite; }
 @keyframes td-sway { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(2deg); } }
-.tdc-anells .rings { animation: td-rings 2.2s ease-in-out infinite; }
+.tdc-anells .rings { animation: td-rings calc(2.2s / var(--tv, 1)) ease-in-out infinite; }
 @keyframes td-rings { 50% { transform: scale(1.06); opacity: 0.75; } }
-.tdc .flicker { animation: td-flicker 0.5s ease-in-out infinite alternate; }
+.tdc .flicker { animation: td-flicker calc(0.5s / var(--tv, 1)) ease-in-out infinite alternate; }
 @keyframes td-flicker { from { transform: scale(0.94, 1.05); } to { transform: scale(1.05, 0.95) translateY(1px); } }
-.tdc-samara .flutter { transform-origin: 50% 100%; animation: td-flutter 1.6s ease-in-out infinite; }
-.tdc-samara .al .flutter { animation-delay: -0.8s; }
+.tdc-samara .flutter { transform-origin: 50% 100%; animation: td-flutter calc(1.6s / var(--tv, 1)) ease-in-out infinite; }
+.tdc-samara .al .flutter { animation-delay: calc(-0.8s / var(--tv, 1)); }
 @keyframes td-flutter { 50% { transform: rotate(-6deg); } }
 /* l'agulla gira sobre el centre de la caixa; les meitats no suren (formen una sola agulla) */
-.tdc-bruixola .aim { transform-box: view-box; transform-origin: 60px 64px; transition: transform 0.15s ease-out; }
+.tdc-bruixola .aim { transform-box: view-box; transform-origin: 60px 64px; transition: transform calc(0.15s / var(--tv, 1)) ease-out; }
 .tdc-bruixola .al, .tdc-bruixola .ar { animation: none; }
-.tdc-bruixola.regrow-l .al, .tdc-bruixola.regrow-r .ar { transform-box: view-box; transform-origin: 60px 64px; animation: td-regrow var(--regrow, 0.7s) cubic-bezier(.25, 1.25, .5, 1); }
-.tdc-bruixola:not(.load) .aim { animation: td-needle 2.6s ease-in-out infinite; }
+.tdc-bruixola.regrow-l .al, .tdc-bruixola.regrow-r .ar { transform-box: view-box; transform-origin: 60px 64px; animation: td-regrow calc(var(--regrow, 0.7s) / var(--tv, 1)) cubic-bezier(.25, 1.25, .5, 1); }
+.tdc-bruixola:not(.load) .aim { animation: td-needle calc(2.6s / var(--tv, 1)) ease-in-out infinite; }
 @keyframes td-needle { 0%, 100% { rotate: -6deg; } 50% { rotate: 6deg; } }
-.tdc-projecte .orbit { transform-box: view-box; transform-origin: 60px 52px; animation: td-spin 7s linear infinite; }
+.tdc-projecte .orbit { transform-box: view-box; transform-origin: 60px 52px; animation: td-spin calc(7s / var(--tv, 1)) linear infinite; }
 .tdc-carrasca .al { transform-origin: 50% 0%; }
 
 /* combat al bosc */
-.tdb-fflies .tdb-ffly { animation: tdb-ffly 7s ease-in-out infinite; }
+.tdb-fflies .tdb-ffly { animation: tdb-ffly calc(7s / var(--tv, 1)) ease-in-out infinite; }
 .tdb-fflies .tdb-ffly circle { filter: drop-shadow(0 0 4px #d8ff6a); }
 @keyframes tdb-ffly { 0%, 100% { transform: translate(0, 0); opacity: 0.3; } 30% { opacity: 1; } 50% { transform: translate(40px, -30px); opacity: 0.6; } 75% { transform: translate(-20px, 20px); opacity: 1; } }
-.tdb-burn-f { transform-box: fill-box; transform-origin: 50% 100%; animation: td-flicker 0.4s ease-in-out infinite alternate; }
-.tdb-burn { animation: tdb-burn-in 0.3s ease-out; }
+.tdb-burn-f { transform-box: fill-box; transform-origin: 50% 100%; animation: td-flicker calc(0.4s / var(--tv, 1)) ease-in-out infinite alternate; }
+.tdb-burn { animation: tdb-burn-in calc(0.3s / var(--tv, 1)) ease-out; }
 @keyframes tdb-burn-in { from { opacity: 0; transform-box: fill-box; } }
-.tdb-mark { animation: tdb-mark-on 0.35s cubic-bezier(.3, 1.6, .5, 1); }
+.tdb-mark { animation: tdb-mark-on calc(0.35s / var(--tv, 1)) cubic-bezier(.3, 1.6, .5, 1); }
 @keyframes tdb-mark-on { from { transform: scale(2.4); opacity: 0; } }
 .tdb-aura .tdc { filter: drop-shadow(0 0 10px rgba(143, 212, 90, 0.75)); }
 
 /* atrapats al bosc: arrels que creixen i s'enrosquen, resina que cobrix; la distracció forceja */
 .tdb-trap .tdb-root { fill: none; stroke: #8a5a2a; stroke-width: 5; stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: 100;
-  filter: drop-shadow(0 0 3px rgba(143, 212, 90, 0.6)); animation: tdb-root-grow 0.35s ease-out forwards; }
+  filter: drop-shadow(0 0 3px rgba(143, 212, 90, 0.6)); animation: tdb-root-grow calc(0.35s / var(--tv, 1)) ease-out forwards; }
 @keyframes tdb-root-grow { to { stroke-dashoffset: 0; } }
-.tdb-trap.resin { transform-box: fill-box; transform-origin: 50% 100%; animation: tdb-resin-up 0.3s ease-out; }
+.tdb-trap.resin { transform-box: fill-box; transform-origin: 50% 100%; animation: tdb-resin-up calc(0.3s / var(--tv, 1)) ease-out; }
 @keyframes tdb-resin-up { from { transform: scaleY(0); } }
-.tdb-trap .tdb-drip { animation: tdb-drip 1.2s ease-in infinite; }
+.tdb-trap .tdb-drip { animation: tdb-drip calc(1.2s / var(--tv, 1)) ease-in infinite; }
 @keyframes tdb-drip { 0%, 30% { stroke-dasharray: 2 20; } 100% { stroke-dasharray: 12 20; } }
-.tdb-trap.off { transition: opacity 0.3s; opacity: 0; }
-.tdb-trap.root.off .tdb-root { animation: tdb-root-back 0.25s var(--ease-out) forwards; }
+.tdb-trap.off { transition: opacity calc(0.3s / var(--tv, 1)); opacity: 0; }
+.tdb-trap.root.off .tdb-root { animation: tdb-root-back calc(0.25s / var(--tv, 1)) var(--ease-out) forwards; }
 @keyframes tdb-root-back { from { stroke-dashoffset: 0; } to { stroke-dashoffset: 100; } }
-.tdb-enemy.trapped .tde { filter: none; animation: tdb-struggle 0.9s ease-in-out infinite; animation-play-state: running; transform-origin: 50% 96%; transform-box: view-box; }
+.tdb-enemy.trapped .tde { filter: none; animation: tdb-struggle calc(0.9s / var(--tv, 1)) ease-in-out infinite; animation-play-state: running; transform-origin: 50% 96%; transform-box: view-box; }
 @keyframes tdb-struggle { 0%, 100% { transform: rotate(0deg); } 25% { transform: rotate(-1deg); } 75% { transform: rotate(1deg); } }
 
 /* Anells del tronc: en atacar, l'anell del mig ix cap a fora i se'n torna a formar un altre al centre */
 .tdc-anells .al { animation: none; transform-box: view-box; transform-origin: 60px 64px; }
-.tdc-anells.fire .al { animation: td-ring-out 0.55s ease-out; }
+.tdc-anells.fire .al { animation: td-ring-out calc(0.55s / var(--tv, 1)) ease-out; }
 @keyframes td-ring-out { 0% { transform: scale(1); opacity: 1; } 60% { transform: scale(2.6); opacity: 0; } 61% { transform: scale(0.2); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
-.tdc-anells.fire .rings { animation: td-rings-kick 0.4s ease-out; }
+.tdc-anells.fire .rings { animation: td-rings-kick calc(0.4s / var(--tv, 1)) ease-out; }
 @keyframes td-rings-kick { 30% { transform: scale(1.12); } }
 
 /* aparador del grimori: anell que s'eixampla, franja de foc, amic dins de l'aura, atrapats */
@@ -432,26 +432,26 @@
 @keyframes tdbook-copied { 30% { filter: drop-shadow(0 0 12px #ff5ab0) brightness(1.4); transform: scale(1.15); } }
 
 /* sàmara en l'aire: gira ràpid al voltant de la llavor, com quan cau de l'arbre */
-.samara-spin { transform-box: view-box; transform-origin: 0 0; animation: td-heli 0.42s linear infinite; }
+.samara-spin { transform-box: view-box; transform-origin: 0 0; animation: td-heli calc(0.42s / var(--tv, 1)) linear infinite; }
 .samara-spin.rev { animation-direction: reverse; }
 @keyframes td-heli { 0% { transform: scaleX(1); } 25% { transform: scaleX(0.15); } 50% { transform: scaleX(-1); } 75% { transform: scaleX(-0.15); } 100% { transform: scaleX(1); } }
 /* contrafoc: quan aboca foc, el bidó s'inclina cap endavant; les distraccions que cremen fan una flamarada */
-.tdc-contrafoc.fire .b, .tdc-contrafoc.fire .al { transform-box: view-box; transform-origin: 57px 100px; animation: td-pour 0.7s ease-in-out; }
+.tdc-contrafoc.fire .b, .tdc-contrafoc.fire .al { transform-box: view-box; transform-origin: 57px 100px; animation: td-pour calc(0.7s / var(--tv, 1)) ease-in-out; }
 @keyframes td-pour { 40%, 60% { transform: rotate(14deg); } }
-.tdb-enemy.burning { animation: tdb-burning 0.4s ease-out; } /* al grup: el pas de caminar del dibuix continua */
+.tdb-enemy.burning { animation: tdb-burning calc(0.4s / var(--tv, 1)) ease-out; } /* al grup: el pas de caminar del dibuix continua */
 @keyframes tdb-burning { 30% { filter: drop-shadow(0 0 8px #ff8a3a) brightness(1.3) sepia(0.6); } }
-.tdb-fireline .tdb-embers { stroke-dasharray: 6 10; animation: tdb-embers 0.6s linear infinite; }
+.tdb-fireline .tdb-embers { stroke-dasharray: 6 10; animation: tdb-embers calc(0.6s / var(--tv, 1)) linear infinite; }
 @keyframes tdb-embers { to { stroke-dashoffset: -16; } }
 
 /* Carrasca: arrels que van fins a les criatures del voltant i s'hi lliguen; aura verda mentre hi estan */
 .tdb-auraroot { fill: none; stroke: #6a4422; stroke-width: 7; stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: 100;
-  animation: tdb-root-grow 0.9s ease-out forwards; }
-.tdb-aura-ring { fill: rgba(143, 212, 90, 0.16); stroke: #8fd45a; stroke-width: 2.5; animation: tdb-aura-pulse 1.8s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+  animation: tdb-root-grow calc(0.9s / var(--tv, 1)) ease-out forwards; }
+.tdb-aura-ring { fill: rgba(143, 212, 90, 0.16); stroke: #8fd45a; stroke-width: 2.5; animation: tdb-aura-pulse calc(1.8s / var(--tv, 1)) ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
 @keyframes tdb-aura-pulse { 50% { transform: scale(1.08); opacity: 0.6; } }
 .tdb-line-preview { fill: none; stroke: #ff8a3a; stroke-width: 10; stroke-dasharray: 18 14; stroke-linecap: round; opacity: 0.7; }
 
 /* projectils que planegen: en acabar cauen a terra girant i s'apaguen */
-.tdb-proj-in.tdb-falling { animation: tdb-fall 0.9s ease-in forwards; }
+.tdb-proj-in.tdb-falling { animation: tdb-fall calc(0.9s / var(--tv, 1)) ease-in forwards; }
 @keyframes tdb-fall { to { transform: translateY(30px); opacity: 0; } }
 @media (max-width: 700px) { .tdbook-demo iframe.tdbook-lane { height: 104px; } }
 
@@ -489,23 +489,23 @@ iframe.tdbook-arena:not(.ready) { background: #07090f url("data:image/svg+xml,%3
 
 /* Màquina */
 .theme-maq .tdbook-page { background-image: linear-gradient(90deg, rgba(90, 216, 255, 0.06) 1px, transparent 1px), linear-gradient(rgba(90, 216, 255, 0.06) 1px, transparent 1px); background-size: 24px 24px; }
-.tdc-condensador .aim { transform-box: view-box; transform-origin: 60px 72px; transition: transform 0.25s ease-in-out; }
+.tdc-condensador .aim { transform-box: view-box; transform-origin: 60px 72px; transition: transform calc(0.25s / var(--tv, 1)) ease-in-out; }
 .tdc-condensador .charge { transform-box: fill-box; transform-origin: 50% 100%; transform: scaleY(var(--q, 1)); }
 /* l'electró creix amb la càrrega, entre les plaques (la .al ja fa el vol; l'escala va a dins) */
 .tdc-condensador .al { transform: translate(60px, 68px); animation: none; }
 .tdc-condensador .q { transform: scale(calc(0.35 + 1.25 * var(--q, 1))); }
 .tdc-condensador .arc { opacity: 0; }
-.tdc-condensador.full .arc { animation: td-arc 0.18s steps(2) infinite; }
-.tdc-condensador.full .q { animation: td-hum 0.5s ease-in-out infinite; }
+.tdc-condensador.full .arc { animation: td-arc calc(0.18s / var(--tv, 1)) steps(2) infinite; }
+.tdc-condensador.full .q { animation: td-hum calc(0.5s / var(--tv, 1)) ease-in-out infinite; }
 .tdc-condensador.full .charge { filter: brightness(1.6); }
 @keyframes td-arc { 0% { opacity: 1; transform: none; } 50% { opacity: 0.35; transform: scaleX(-1); } }
 @keyframes td-hum { 50% { filter: brightness(1.5) drop-shadow(0 0 6px #5ad8ff); } }
 .tdc-condensador .arc { transform-box: view-box; transform-origin: 60px 70px; }
 /* tret: el cos recula com un canó i s'encén */
-.tdc-condensador.discharge .b { animation: td-discharge 0.55s ease-out; }
+.tdc-condensador.discharge .b { animation: td-discharge calc(0.55s / var(--tv, 1)) ease-out; }
 @keyframes td-discharge { 0% { transform: translateY(5px) scale(1.04, 0.94); filter: brightness(2.2) drop-shadow(0 0 14px #5ad8ff); } 40% { transform: translateY(-1px); } 100% { transform: none; filter: none; } }
 .tdb-chain { pointer-events: none; }
-.tdc-tesla .torus { animation: td-torus 1.6s ease-in-out infinite; }
+.tdc-tesla .torus { animation: td-torus calc(1.6s / var(--tv, 1)) ease-in-out infinite; }
 @keyframes td-torus { 50% { filter: drop-shadow(0 0 6px #5ad8ff); } }
 .theme-prg .tdbook-prog > span, .theme-maq .tdbook-prog > span { color: #fff; text-shadow: 0 0 3px #000, 0 0 2px #000; }
 
@@ -539,36 +539,36 @@ iframe.tdbook-arena:not(.ready) { background: #07090f url("data:image/svg+xml,%3
 
 /* Resistència: la banda arriba gran, s'estreny fins a abraçar la distracció i el corrent (traços blancs) li dona la volta a poc a poc */
 .tdb-band { pointer-events: none; }
-.tdb-band-in { transform-box: fill-box; transform-origin: center; animation: tdb-band-on 0.35s cubic-bezier(.3, 1.4, .5, 1); }
+.tdb-band-in { transform-box: fill-box; transform-origin: center; animation: tdb-band-on calc(0.35s / var(--tv, 1)) cubic-bezier(.3, 1.4, .5, 1); }
 @keyframes tdb-band-on { from { transform: scale(1.9); opacity: 0; } }
-.tdb-band-run { transform-box: fill-box; transform-origin: center; animation: tdb-band-run 3s linear infinite; }
+.tdb-band-run { transform-box: fill-box; transform-origin: center; animation: tdb-band-run calc(3s / var(--tv, 1)) linear infinite; }
 @keyframes tdb-band-run { to { transform: rotate(360deg); } }
 .tdc-resistencia :is(.al, .ar) { animation: none; } /* les bandes van pintades al cos: no suren */
 .tdc-rellotge .al { animation: none; } /* l'ona va dibuixada a la cara del cristall */
 /* Rellotge de CPU: el cristall fa tic (s'encongix i torna), més fort en el tic doble; l'ona es dibuixa pel camí des del
    punt més pròxim (pathLength 1) i s'apaga */
-.tdc-rellotge.fire .b { transform-box: view-box; transform-origin: 60px 104px; animation: td-tick 0.28s ease-out; }
-.tdc-rellotge.tick2 .b { animation: td-tick2 0.4s ease-out; }
+.tdc-rellotge.fire .b { transform-box: view-box; transform-origin: 60px 104px; animation: td-tick calc(0.28s / var(--tv, 1)) ease-out; }
+.tdc-rellotge.tick2 .b { animation: td-tick2 calc(0.4s / var(--tv, 1)) ease-out; }
 @keyframes td-tick { 30% { transform: scale(1.06, 0.93); } }
 @keyframes td-tick2 { 30% { transform: scale(1.1, 0.88); filter: brightness(1.8) drop-shadow(0 0 10px #ffd84a); } }
-.tdb-clockwave { pointer-events: none; animation: tdb-clockfade 0.6s var(--ease-out) forwards; }
-.tdb-clockwave polyline { stroke-dasharray: 1; stroke-dashoffset: 1; animation: tdb-clockrun 0.22s linear forwards; }
+.tdb-clockwave { pointer-events: none; animation: tdb-clockfade calc(0.6s / var(--tv, 1)) var(--ease-out) forwards; }
+.tdb-clockwave polyline { stroke-dasharray: 1; stroke-dashoffset: 1; animation: tdb-clockrun calc(0.22s / var(--tv, 1)) linear forwards; }
 @keyframes tdb-clockrun { to { stroke-dashoffset: 0; } }
 @keyframes tdb-clockfade { 0%, 45% { opacity: 1; } 100% { opacity: 0; } }
 
 /* Ajolot (en Marc, a Informàtica): pestanyeja (cada ull per separat no: tots dos alhora, com la granoteta), la cua es
    mou a poc a poc des de la base, les branquies s'obrin i es tanquen suau i el cafè sura */
-.td-student-svg.axolot .eyes { animation: td-blink 3.6s infinite; }
-.td-student-svg.axolot .tail { transform-box: view-box; transform-origin: 126px 130px; animation: td-tail 3.4s ease-in-out infinite; }
-.td-student-svg.axolot .branquies { transform-box: view-box; transform-origin: 96px 66px; animation: td-gills 2.8s ease-in-out infinite; }
-.td-student-svg.axolot .cristall { transform-box: fill-box; transform-origin: center; animation: td-twinkle 2.4s ease-in-out infinite; }
+.td-student-svg.axolot .eyes { animation: td-blink calc(3.6s / var(--tv, 1)) infinite; }
+.td-student-svg.axolot .tail { transform-box: view-box; transform-origin: 126px 130px; animation: td-tail calc(3.4s / var(--tv, 1)) ease-in-out infinite; }
+.td-student-svg.axolot .branquies { transform-box: view-box; transform-origin: 96px 66px; animation: td-gills calc(2.8s / var(--tv, 1)) ease-in-out infinite; }
+.td-student-svg.axolot .cristall { transform-box: fill-box; transform-origin: center; animation: td-twinkle calc(2.4s / var(--tv, 1)) ease-in-out infinite; }
 @keyframes td-gills { 50% { transform: scaleX(1.03); } }
 @keyframes td-float { 50% { transform: translateY(-3px); } }
-.td-student-svg.axolot .tw { transform-box: fill-box; transform-origin: center; animation: td-twinkle 1.8s ease-in-out infinite; }
-.td-student-svg.axolot .tw1 { animation-delay: -0.6s; } .td-student-svg.axolot .tw2 { animation-delay: -1.2s; }
+.td-student-svg.axolot .tw { transform-box: fill-box; transform-origin: center; animation: td-twinkle calc(1.8s / var(--tv, 1)) ease-in-out infinite; }
+.td-student-svg.axolot .tw1 { animation-delay: calc(-0.6s / var(--tv, 1)); } .td-student-svg.axolot .tw2 { animation-delay: calc(-1.2s / var(--tv, 1)); }
 @keyframes td-twinkle { 50% { transform: scale(0.45); opacity: 0.5; } }
 @keyframes td-tail { 50% { transform: rotate(-6deg); } }
-.td-student-svg.druid .llavor { transform-box: fill-box; transform-origin: center; animation: td-twinkle 2.4s ease-in-out infinite; }
+.td-student-svg.druid .llavor { transform-box: fill-box; transform-origin: center; animation: td-twinkle calc(2.4s / var(--tv, 1)) ease-in-out infinite; }
 
 /* ---- Fauna (turquesa de riu) */
 .td-tab.on.s-fau { background: #0c2c2a; color: #fff; border-color: #4fd1c5; }
@@ -579,21 +579,21 @@ iframe.tdbook-arena:not(.ready) { background: #07090f url("data:image/svg+xml,%3
 .theme-fau .tdbook-prog > span { color: #fff; text-shadow: 0 0 3px #000, 0 0 2px #000; }
 /* el tòtem del cérvol brama: el cap s'alça un poc i els gravats i la cornamenta s'encenen */
 .tdc-cervol .cap { transform-box: view-box; transform-origin: 60px 58px; }
-.tdc-cervol.fire .cap { animation: td-brama 0.9s ease-out; }
-.tdc-cervol.fire .antlers { animation: td-cornamenta 0.9s ease-out; }
-.tdc-cervol.fire .gravats { animation: td-cornamenta 0.9s ease-out; }
+.tdc-cervol.fire .cap { animation: td-brama calc(0.9s / var(--tv, 1)) ease-out; }
+.tdc-cervol.fire .antlers { animation: td-cornamenta calc(0.9s / var(--tv, 1)) ease-out; }
+.tdc-cervol.fire .gravats { animation: td-cornamenta calc(0.9s / var(--tv, 1)) ease-out; }
 @keyframes td-brama { 25%, 55% { transform: translateY(-3px) scale(1.04); } }
 @keyframes td-cornamenta { 25%, 60% { filter: brightness(1.8) drop-shadow(0 0 8px #e8ffd8); } }
 /* les abelles bategen les ales; la canya s'inclina en llançar */
-.tdc-canya.fire .b { transform-box: view-box; transform-origin: 30px 100px; animation: td-llanca 0.5s ease-out; }
+.tdc-canya.fire .b { transform-box: view-box; transform-origin: 30px 100px; animation: td-llanca calc(0.5s / var(--tv, 1)) ease-out; }
 @keyframes td-llanca { 30% { transform: rotate(-8deg); } }
-.tdc-prismatics.fire .b { animation: td-tick 0.3s ease-out; transform-box: view-box; transform-origin: 60px 104px; }
+.tdc-prismatics.fire .b { animation: td-tick calc(0.3s / var(--tv, 1)) ease-out; transform-box: view-box; transform-origin: 60px 104px; }
 .tdb-enemy.poisoned { filter: drop-shadow(0 0 4px #ffd84a) saturate(1.3); }
 .tdb-fil { pointer-events: none; }
 /* pescat: ix volant cap a la punta de la canya i s'encongix */
-.tdb-pescat { pointer-events: none; animation: tdb-pescat 0.65s cubic-bezier(.4, -0.3, .7, 1) forwards; }
+.tdb-pescat { pointer-events: none; animation: tdb-pescat calc(0.65s / var(--tv, 1)) cubic-bezier(.4, -0.3, .7, 1) forwards; }
 @keyframes tdb-pescat { to { translate: var(--dx) var(--dy); scale: 0.2; opacity: 0; } }
-.tdb-enemy.hooked > svg { transform-box: fill-box; transform-origin: 50% 100%; animation: tdb-forceja 0.9s ease-in-out infinite; }
+.tdb-enemy.hooked > svg { transform-box: fill-box; transform-origin: 50% 100%; animation: tdb-forceja calc(0.9s / var(--tv, 1)) ease-in-out infinite; }
 @keyframes tdb-forceja { 50% { transform: rotate(-1.5deg); } }
 .tdb-wave { pointer-events: none; }
 
@@ -647,21 +647,21 @@ iframe.tdbook-arena:not(.ready) { background: #07090f url("data:image/svg+xml,%3
 .tdb-proj.sp-sprout .tdb-proj-in { filter: drop-shadow(0 0 8px #8fd45a); }
 .tdb-proj.sp-overload .tdb-proj-in { filter: drop-shadow(0 0 10px #5ad8ff) drop-shadow(0 0 3px #fff); }
 .tdb-proj.sp-honey .tdb-proj-in { filter: drop-shadow(0 0 8px #ffb020); }
-.tdb-zone { transition: opacity 0.2s; }
-.tdb-zone.honey { animation: tdb-zone-in 0.35s ease-out; transform-box: fill-box; }
-.tdb-sprout { transform-box: fill-box; transform-origin: 50% 100%; animation: tdb-sprout 0.6s cubic-bezier(.3, 1.6, .5, 1); }
+.tdb-zone { transition: opacity calc(0.2s / var(--tv, 1)); }
+.tdb-zone.honey { animation: tdb-zone-in calc(0.35s / var(--tv, 1)) ease-out; transform-box: fill-box; }
+.tdb-sprout { transform-box: fill-box; transform-origin: 50% 100%; animation: tdb-sprout calc(0.6s / var(--tv, 1)) cubic-bezier(.3, 1.6, .5, 1); }
 @keyframes tdb-sprout { from { transform: scale(0.1, 0); } }
 @keyframes tdb-zone-in { from { opacity: 0; } }
 /* gran bramit del cérvol: el tòtem s'estira cap amunt i les banyes brillen d'or */
-.tdc-cervol.roar { animation: tdb-roar 1s ease-out; }
-.tdc-cervol.roar .antlers { animation: tdb-roar-ant 1s ease-out; transform-box: view-box; transform-origin: 60px 30px; }
+.tdc-cervol.roar { animation: tdb-roar calc(1s / var(--tv, 1)) ease-out; }
+.tdc-cervol.roar .antlers { animation: tdb-roar-ant calc(1s / var(--tv, 1)) ease-out; transform-box: view-box; transform-origin: 60px 30px; }
 @keyframes tdb-roar { 25% { filter: drop-shadow(0 0 16px #ffc23f) brightness(1.4); } }
 @keyframes tdb-roar-ant { 25% { transform: translateY(-5px) scale(1.08); } }
 /* condensador apuntant: el raig avança i, ple, la mira fa pampallugues */
 .tdb-capaim { pointer-events: none; filter: drop-shadow(0 0 4px #5ad8ff); }
-.tdb-capaim-ray { animation: tdb-capaim-run 0.6s linear infinite; }
+.tdb-capaim-ray { animation: tdb-capaim-run calc(0.6s / var(--tv, 1)) linear infinite; }
 @keyframes tdb-capaim-run { to { stroke-dashoffset: -13; } }
-.tdb-capaim.full g { animation: tdb-capaim-blink 0.3s steps(2) infinite; }
+.tdb-capaim.full g { animation: tdb-capaim-blink calc(0.3s / var(--tv, 1)) steps(2) infinite; }
 @keyframes tdb-capaim-blink { 50% { opacity: 0.35; } }
 .tdb-proj.sp-overload .tdb-proj-in { filter: drop-shadow(0 0 10px #a64dff) drop-shadow(0 0 3px #fff); }
 /* ---- elements: etiqueta al grimori i al bestiari, i números de dany segons si és feble o forta */

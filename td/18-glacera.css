@@ -1,274 +1,274 @@
 /* ===== LA GLACERA (acte 2, planeta 4): les sales i el vestíbul (tools/sala-glacera.js) ===== */
-.gl-aur { animation: gl-aur 9s ease-in-out infinite; }
+.gl-aur { animation: gl-aur calc(9s / var(--tv, 1)) ease-in-out infinite; }
 @keyframes gl-aur { 50% { opacity: 0.45; } }
-.gl-drip { animation: gl-drip 2.2s ease-in infinite; }
+.gl-drip { animation: gl-drip calc(2.2s / var(--tv, 1)) ease-in infinite; }
 @keyframes gl-drip { 0% { transform: translateY(0); opacity: 1; } 90% { opacity: 1; } 100% { transform: translateY(545px); opacity: 0; } }
-.gl-smoke circle { animation: gl-smoke 6s ease-in-out infinite; }
-.gl-smoke circle:nth-child(even) { animation-delay: -3s; }
+.gl-smoke circle { animation: gl-smoke calc(6s / var(--tv, 1)) ease-in-out infinite; }
+.gl-smoke circle:nth-child(even) { animation-delay: calc(-3s / var(--tv, 1)); }
 @keyframes gl-smoke { 50% { transform: translate(8px, -7px); } }
-.gl-flake { animation: gl-flake 14s linear infinite; }
+.gl-flake { animation: gl-flake calc(14s / var(--tv, 1)) linear infinite; }
 @keyframes gl-flake { to { transform: translate(-90px, 1000px); } }
 @media (prefers-reduced-motion: reduce) { .gl-aur, .gl-drip, .gl-smoke circle, .gl-flake { animation: none; } }
 
 /* ---- en combat: el gel, els enemics i les criatures (js/td/battle/17-glacera.js, js/td/art/18-glacera.js) */
-.tdb-enemy.skate > svg:first-child { transform-box: fill-box; transform-origin: 50% 100%; animation: gz-skate 0.7s ease-in-out infinite; }
+.tdb-enemy.skate > svg:first-child { transform-box: fill-box; transform-origin: 50% 100%; animation: gz-skate calc(0.7s / var(--tv, 1)) ease-in-out infinite; }
 @keyframes gz-skate { 0%, 100% { transform: rotate(-9deg); } 50% { transform: rotate(9deg); } }
-.tdb-icetmp { animation: gz-in 0.35s ease-out; transition: opacity 0.4s; }
+.tdb-icetmp { animation: gz-in calc(0.35s / var(--tv, 1)) ease-out; transition: opacity calc(0.4s / var(--tv, 1)); }
 .tdb-icetmp.gone { opacity: 0; }
 @keyframes gz-in { from { opacity: 0; } }
 .tdb-shieldb.ice.crac .cr { opacity: 1; }
-.gz-shard { transform-box: fill-box; transform-origin: center; animation: gz-shard 0.55s ease-out forwards; }
+.gz-shard { transform-box: fill-box; transform-origin: center; animation: gz-shard calc(0.55s / var(--tv, 1)) ease-out forwards; }
 @keyframes gz-shard { to { transform: translate(var(--dx), var(--dy)) rotate(var(--ro)) scale(0.5); opacity: 0; } }
-.gz-puff { transform-box: fill-box; transform-origin: center; animation: gz-puff 0.4s ease-out forwards; }
+.gz-puff { transform-box: fill-box; transform-origin: center; animation: gz-puff calc(0.4s / var(--tv, 1)) ease-out forwards; }
 @keyframes gz-puff { from { transform: scale(0.3); opacity: 0.9; } to { transform: scale(1.2); opacity: 0; } }
-.tdb-bore { animation: gz-in 0.2s ease-out; }
-.bo-d { animation: gz-dust 0.8s linear infinite; }
+.tdb-bore { animation: gz-in calc(0.2s / var(--tv, 1)) ease-out; }
+.bo-d { animation: gz-dust calc(0.8s / var(--tv, 1)) linear infinite; }
 @keyframes gz-dust { from { transform: translateY(0); opacity: 1; } to { transform: translateY(26px); opacity: 0; } }
-.rebooting > svg { filter: hue-rotate(60deg) saturate(0.4) brightness(0.8); animation: gz-reboot 0.36s steps(2) infinite; }
+.rebooting > svg { filter: hue-rotate(60deg) saturate(0.4) brightness(0.8); animation: gz-reboot calc(0.36s / var(--tv, 1)) steps(2) infinite; }
 @keyframes gz-reboot { 50% { opacity: 0.35; } }
-.tde-barra99 .bshine { animation: gz-load 1.4s linear infinite; }
+.tde-barra99 .bshine { animation: gz-load calc(1.4s / var(--tv, 1)) linear infinite; }
 @keyframes gz-load { from { transform: translateX(0); } to { transform: translateX(55px); } }
 .stuck99 .tde-barra99 .bshine { animation: none; }
 .stuck99 .tde-barra99 .bfill { fill: #ffd23f; }
-.tde-pantallablava .bshine { animation: gz-reboot 1s steps(2) infinite; }
-.tdb-cool { animation: gz-cool 2s ease-in-out infinite; }
+.tde-pantallablava .bshine { animation: gz-reboot calc(1s / var(--tv, 1)) steps(2) infinite; }
+.tdb-cool { animation: gz-cool calc(2s / var(--tv, 1)) ease-in-out infinite; }
 @keyframes gz-cool { 50% { opacity: 0.45; } }
 
 .tdc-flockoch .kl { opacity: 0; transform-box: view-box; transform-origin: 60px 52px; }
 .tdc-flockoch.kc0 .l0, .tdc-flockoch.kc1 .l1, .tdc-flockoch.kc2 .l2, .tdc-flockoch.kc3 .l3, .tdc-flockoch:not(.kc0):not(.kc1):not(.kc2):not(.kc3) .l3 { opacity: 1; }
-.tdc-flockoch .sura { transform-box: view-box; transform-origin: 60px 52px; animation: gz-sura 9s linear infinite; }
+.tdc-flockoch .sura { transform-box: view-box; transform-origin: 60px 52px; animation: gz-sura calc(9s / var(--tv, 1)) linear infinite; }
 @keyframes gz-sura { to { transform: rotate(60deg); } }
-.tdc-flockoch.neix .kl { animation: gz-neix 0.45s cubic-bezier(0.2, 1.5, 0.4, 1); }
+.tdc-flockoch.neix .kl { animation: gz-neix calc(0.45s / var(--tv, 1)) cubic-bezier(0.2, 1.5, 0.4, 1); }
 @keyframes gz-neix { from { transform: scale(0.72); } }
-.tdc-flockoch.desfa .l3 { animation: gz-desfa 0.5s ease-in; }
+.tdc-flockoch.desfa .l3 { animation: gz-desfa calc(0.5s / var(--tv, 1)) ease-in; }
 @keyframes gz-desfa { from { opacity: 1; transform: scale(1); } to { opacity: 0; transform: scale(1.5); } }
-.tdc-pingui .wad { transform-box: view-box; transform-origin: 60px 104px; animation: gz-wad 2.2s ease-in-out infinite; }
+.tdc-pingui .wad { transform-box: view-box; transform-origin: 60px 104px; animation: gz-wad calc(2.2s / var(--tv, 1)) ease-in-out infinite; }
 @keyframes gz-wad { 0%, 100% { transform: rotate(-2.4deg); } 50% { transform: rotate(2.4deg); } }
-.tdc-pingui.fire .wad { animation: gz-tret 0.35s ease-out; }
+.tdc-pingui.fire .wad { animation: gz-tret calc(0.35s / var(--tv, 1)) ease-out; }
 @keyframes gz-tret { 35% { transform: translateY(-5px) scale(1.03, 0.98); } }
-.tdc-pingui .cur { animation: gz-reboot 1s steps(2) infinite; }
-.tdc-pingui .ulls, .tdc-llebreartica .ulls { transform-box: fill-box; transform-origin: center; animation: gz-ulls 4.2s linear infinite; }
+.tdc-pingui .cur { animation: gz-reboot calc(1s / var(--tv, 1)) steps(2) infinite; }
+.tdc-pingui .ulls, .tdc-llebreartica .ulls { transform-box: fill-box; transform-origin: center; animation: gz-ulls calc(4.2s / var(--tv, 1)) linear infinite; }
 @keyframes gz-ulls { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(0.08); } }
-.tdc-dissipador .fan { transform-box: view-box; transform-origin: 60px 50px; animation: gz-fan 1.1s linear infinite; }
+.tdc-dissipador .fan { transform-box: view-box; transform-origin: 60px 50px; animation: gz-fan calc(1.1s / var(--tv, 1)) linear infinite; }
 @keyframes gz-fan { to { transform: rotate(360deg); } }
-.tdc-termometre .merc { transform-box: fill-box; transform-origin: 50% 100%; animation: gz-merc 3s ease-in-out infinite; }
+.tdc-termometre .merc { transform-box: fill-box; transform-origin: 50% 100%; animation: gz-merc calc(3s / var(--tv, 1)) ease-in-out infinite; }
 @keyframes gz-merc { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(0.88); } }
-.tdc-termometre.fire .merc { animation: gz-merc2 0.7s ease-out; }
+.tdc-termometre.fire .merc { animation: gz-merc2 calc(0.7s / var(--tv, 1)) ease-out; }
 @keyframes gz-merc2 { 0% { transform: scaleY(1); } 20% { transform: scaleY(0.25); } 100% { transform: scaleY(1); } }
-.tdc-avetnevat .copa { transform-box: view-box; transform-origin: 60px 100px; animation: gz-wad 3.6s ease-in-out infinite; }
-.tdc-avetnevat.fire .copa { animation: gz-shake 0.4s ease-out; }
+.tdc-avetnevat .copa { transform-box: view-box; transform-origin: 60px 100px; animation: gz-wad calc(3.6s / var(--tv, 1)) ease-in-out infinite; }
+.tdc-avetnevat.fire .copa { animation: gz-shake calc(0.4s / var(--tv, 1)) ease-out; }
 @keyframes gz-shake { 20% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } 75% { transform: rotate(-2deg); } }
 .tdc-raquetes .petja { opacity: 0; }
-.tdc-raquetes.rastre .petja { animation: gz-desfa 0.9s ease-out; }
-.tdc-llebreartica .llebre { transform-box: view-box; transform-origin: 66px 96px; animation: gz-resp 1.8s ease-in-out infinite; }
+.tdc-raquetes.rastre .petja { animation: gz-desfa calc(0.9s / var(--tv, 1)) ease-out; }
+.tdc-llebreartica .llebre { transform-box: view-box; transform-origin: 66px 96px; animation: gz-resp calc(1.8s / var(--tv, 1)) ease-in-out infinite; }
 @keyframes gz-resp { 50% { transform: scale(1.012, 0.985); } }
-.tdc-liquen .mates { transform-box: view-box; transform-origin: 60px 84px; animation: gz-wad 4.4s ease-in-out infinite; }
-.tdc-liquen .lq { transform-box: fill-box; transform-origin: 50% 100%; transition: transform 0.9s ease-out, opacity 0.6s; }
+.tdc-liquen .mates { transform-box: view-box; transform-origin: 60px 84px; animation: gz-wad calc(4.4s / var(--tv, 1)) ease-in-out infinite; }
+.tdc-liquen .lq { transform-box: fill-box; transform-origin: 50% 100%; transition: transform calc(0.9s / var(--tv, 1)) ease-out, opacity calc(0.6s / var(--tv, 1)); }
 .tdc-liquen.lq0 .m0, .tdc-liquen.lq1 .m1, .tdc-liquen.lq1 .m2, .tdc-liquen.lq2 .m3 { transform: scale(0.7); }
 .tdc-liquen.lq0 .m1, .tdc-liquen.lq0 .m2, .tdc-liquen.lq0 .m3, .tdc-liquen.lq1 .m3 { transform: scale(0.2); opacity: 0; }
-.tdc-liquen .pot { transition: transform 0.9s ease-out; }
+.tdc-liquen .pot { transition: transform calc(0.9s / var(--tv, 1)) ease-out; }
 .tdc-liquen.lq0 .pot { transform: translateY(24px); } .tdc-liquen.lq1 .pot { transform: translateY(9px); } .tdc-liquen.lq2 .pot { transform: translateY(3px); }
-.tdc-liquen.creix .mates { animation: gz-neix 0.8s ease-out; }
+.tdc-liquen.creix .mates { animation: gz-neix calc(0.8s / var(--tv, 1)) ease-out; }
 @media (prefers-reduced-motion: reduce) { .tdb-enemy.skate > svg:first-child, .tdb-icetmp, .bo-d, .rebooting > svg, .tde-barra99 .bshine, .tde-pantallablava .bshine, .tdb-cool, .tdc-flockoch *, .tdc-pingui *, .tdc-dissipador .fan, .tdc-termometre .merc, .tdc-avetnevat .copa, .tdc-llebreartica *, .tdc-liquen .mates { animation: none !important; } }
 .tdb-slot.gl:not(.picking) .tdb-slot-ring { stroke: #8fc8e4; fill: rgba(168, 236, 255, 0.1); }
 .tdb-slot.gl .tdb-slot-ring2 { stroke: #5a94b8; }
 
 /* ---- les èpiques */
-.tdb-polar { pointer-events: none; animation: gz-polar 0.42s ease-out forwards; }
+.tdb-polar { pointer-events: none; animation: gz-polar calc(0.42s / var(--tv, 1)) ease-out forwards; }
 @keyframes gz-polar { from { opacity: 0; } 20% { opacity: 1; } to { opacity: 0; } }
-.tdb-polar.volta { animation-duration: 0.8s; }
-.tdc-guineu .cuap { transform-box: view-box; transform-origin: 70px 94px; animation: gz-cuap 2.6s ease-in-out infinite; }
+.tdb-polar.volta { animation-duration: calc(0.8s / var(--tv, 1)); }
+.tdc-guineu .cuap { transform-box: view-box; transform-origin: 70px 94px; animation: gz-cuap calc(2.6s / var(--tv, 1)) ease-in-out infinite; }
 @keyframes gz-cuap { 50% { transform: rotate(7deg); } }
-.tdc-guineu.fire .cuap { animation: gz-cuap2 0.42s ease-out; }
+.tdc-guineu.fire .cuap { animation: gz-cuap2 calc(0.42s / var(--tv, 1)) ease-out; }
 @keyframes gz-cuap2 { 30% { transform: rotate(-26deg); } 65% { transform: rotate(18deg); } }
-.tdc-guineu.volta .graella { animation: gz-volta 0.8s ease-in-out; transform-box: view-box; transform-origin: 60px 58px; }
+.tdc-guineu.volta .graella { animation: gz-volta calc(0.8s / var(--tv, 1)) ease-in-out; transform-box: view-box; transform-origin: 60px 58px; }
 @keyframes gz-volta { to { transform: rotate(360deg); opacity: 1; } }
-.tdc-guineu .ulls, .tdc-mussol .ulls, .tdc-linx .ulls, .tdc-ren .ulls { transform-box: fill-box; transform-origin: center; animation: gz-ulls 4.8s linear infinite; }
-.tdc-superconductor .iman { animation: gz-iman 3s ease-in-out infinite; }
+.tdc-guineu .ulls, .tdc-mussol .ulls, .tdc-linx .ulls, .tdc-ren .ulls { transform-box: fill-box; transform-origin: center; animation: gz-ulls calc(4.8s / var(--tv, 1)) linear infinite; }
+.tdc-superconductor .iman { animation: gz-iman calc(3s / var(--tv, 1)) ease-in-out infinite; }
 @keyframes gz-iman { 50% { transform: translateY(-5px); } }
-.tdc-superconductor.zero .iman { animation: gz-iman2 0.7s ease-out; }
+.tdc-superconductor.zero .iman { animation: gz-iman2 calc(0.7s / var(--tv, 1)) ease-out; }
 @keyframes gz-iman2 { 30% { transform: translateY(-14px); } }
-.tdc-superconductor .boira { animation: gz-boira 4s ease-in-out infinite; }
+.tdc-superconductor .boira { animation: gz-boira calc(4s / var(--tv, 1)) ease-in-out infinite; }
 @keyframes gz-boira { 50% { transform: translateX(4px); opacity: 0.6; } }
-.tdc-mussol .au { transform-box: view-box; transform-origin: 60px 88px; animation: gz-resp 2.6s ease-in-out infinite; }
-.tdc-mussol.fire .au { animation: gz-tret 0.35s ease-out; }
-.tdc-mussol.udol .au { animation: gz-udol 0.7s ease-out; }
+.tdc-mussol .au { transform-box: view-box; transform-origin: 60px 88px; animation: gz-resp calc(2.6s / var(--tv, 1)) ease-in-out infinite; }
+.tdc-mussol.fire .au { animation: gz-tret calc(0.35s / var(--tv, 1)) ease-out; }
+.tdc-mussol.udol .au { animation: gz-udol calc(0.7s / var(--tv, 1)) ease-out; }
 @keyframes gz-udol { 30% { transform: scale(1.1, 0.94); } 60% { transform: scale(0.96, 1.05); } }
-.tdc-sondaneu .ona { transform-box: view-box; transform-origin: 58px 91px; animation: gz-ona 1.8s ease-out infinite; }
+.tdc-sondaneu .ona { transform-box: view-box; transform-origin: 58px 91px; animation: gz-ona calc(1.8s / var(--tv, 1)) ease-out infinite; }
 @keyframes gz-ona { from { transform: scale(0.4); opacity: 1; } to { transform: scale(1.7); opacity: 0; } }
-.tdc-linx .fel { transform-box: view-box; transform-origin: 66px 104px; animation: gz-fel 2.8s ease-in-out infinite; }
+.tdc-linx .fel { transform-box: view-box; transform-origin: 66px 104px; animation: gz-fel calc(2.8s / var(--tv, 1)) ease-in-out infinite; }
 @keyframes gz-fel { 0%, 100% { transform: translateY(3px); } 50% { transform: translateY(0); } }
-.tdc-ren .cr { transform-box: view-box; transform-origin: 40px 48px; animation: gz-wad 3.4s ease-in-out infinite; }
-.tdc-ren.crida .cr { animation: gz-crida 0.8s ease-out; }
+.tdc-ren .cr { transform-box: view-box; transform-origin: 40px 48px; animation: gz-wad calc(3.4s / var(--tv, 1)) ease-in-out infinite; }
+.tdc-ren.crida .cr { animation: gz-crida calc(0.8s / var(--tv, 1)) ease-out; }
 @keyframes gz-crida { 35% { transform: rotate(16deg); } }
-.tdc-ren.fire .t0 { transform-box: view-box; transform-origin: 45px 78px; animation: gz-peulla 0.4s ease-out; }
+.tdc-ren.fire .t0 { transform-box: view-box; transform-origin: 45px 78px; animation: gz-peulla calc(0.4s / var(--tv, 1)) ease-out; }
 @keyframes gz-peulla { 40% { transform: rotate(28deg); } }
-.tdb-reno { pointer-events: none; transition: opacity 0.3s; }
+.tdb-reno { pointer-events: none; transition: opacity calc(0.3s / var(--tv, 1)); }
 .tdb-reno.gone { opacity: 0 !important; }
-.tdb-reno .rn-in { animation: gz-galop 0.34s ease-in-out infinite; }
+.tdb-reno .rn-in { animation: gz-galop calc(0.34s / var(--tv, 1)) ease-in-out infinite; }
 @keyframes gz-galop { 0%, 100% { transform: translateY(0) rotate(-4deg); } 50% { transform: translateY(-11px) rotate(5deg); } }
-.tdb-tanca { pointer-events: none; animation: gz-in 0.4s ease-out; }
-.tdb-tanca.xoc > g, .tdb-tanca.cau > g { animation: gz-xoc 0.35s ease-out; }
+.tdb-tanca { pointer-events: none; animation: gz-in calc(0.4s / var(--tv, 1)) ease-out; }
+.tdb-tanca.xoc > g, .tdb-tanca.cau > g { animation: gz-xoc calc(0.35s / var(--tv, 1)) ease-out; }
 @keyframes gz-xoc { 30% { opacity: 0.55; } }
 @media (prefers-reduced-motion: reduce) { .tdc-guineu *, .tdc-superconductor *, .tdc-mussol *, .tdc-sondaneu .ona, .tdc-linx *, .tdc-ren *, .tdb-reno .rn-in { animation: none !important; } }
-.gebre .gbr { transform-origin: 0 0; animation: gz-gebre 6.6s ease-in-out infinite; }
-.gebre .g1 { animation-delay: -2.2s; } .gebre .g2 { animation-delay: -4.4s; }
+.gebre .gbr { transform-origin: 0 0; animation: gz-gebre calc(6.6s / var(--tv, 1)) ease-in-out infinite; }
+.gebre .g1 { animation-delay: calc(-2.2s / var(--tv, 1)); } .gebre .g2 { animation-delay: calc(-4.4s / var(--tv, 1)); }
 @keyframes gz-gebre { 0% { transform: scale(0.35); opacity: 0; } 8% { opacity: 1; } 55%, 92% { transform: scale(1); opacity: 1; } 96% { transform: scale(1.08); opacity: 0.8; } 100% { transform: scale(1.15); opacity: 0; } }
-.gorrollana .pompo { transform-box: view-box; transform-origin: 70px -8px; animation: gz-wad 2.4s ease-in-out infinite; }
+.gorrollana .pompo { transform-box: view-box; transform-origin: 70px -8px; animation: gz-wad calc(2.4s / var(--tv, 1)) ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) { .gebre .gbr, .gorrollana .pompo { animation: none; } }
 
 /* ---- les llegendàries */
 .tdb-warm .tdb-aura-ring { stroke: #ffb84a; fill: rgba(255, 154, 58, 0.16); }
-.tdc-iceberg .nivell { transform-box: fill-box; transform-origin: 50% 100%; transform: scaleY(var(--fons, 0.35)); transition: transform 0.4s ease-out; }
-.tdc-iceberg .berg { transform-box: view-box; transform-origin: 60px 58px; animation: gz-berg 4s ease-in-out infinite; }
+.tdc-iceberg .nivell { transform-box: fill-box; transform-origin: 50% 100%; transform: scaleY(var(--fons, 0.35)); transition: transform calc(0.4s / var(--tv, 1)) ease-out; }
+.tdc-iceberg .berg { transform-box: view-box; transform-origin: 60px 58px; animation: gz-berg calc(4s / var(--tv, 1)) ease-in-out infinite; }
 @keyframes gz-berg { 0%, 100% { transform: rotate(-2.5deg) translateY(0); } 50% { transform: rotate(2.5deg) translateY(3px); } }
-.tdc-iceberg.bolca .berg { animation: gz-bolca 0.95s cubic-bezier(0.4, 0, 0.3, 1); }
+.tdc-iceberg.bolca .berg { animation: gz-bolca calc(0.95s / var(--tv, 1)) cubic-bezier(0.4, 0, 0.3, 1); }
 @keyframes gz-bolca { 0% { transform: rotate(0); } 45% { transform: rotate(190deg); } 60% { transform: rotate(174deg); } 100% { transform: rotate(360deg); } }
-.tdc-iceberg .mar { animation: gz-mar 3s ease-in-out infinite; }
+.tdc-iceberg .mar { animation: gz-mar calc(3s / var(--tv, 1)) ease-in-out infinite; }
 @keyframes gz-mar { 50% { transform: translateX(-6px); } }
-.gz-ona2 { transform-box: fill-box; transform-origin: center; animation: gz-ona2 0.75s ease-out both; }
+.gz-ona2 { transform-box: fill-box; transform-origin: center; animation: gz-ona2 calc(0.75s / var(--tv, 1)) ease-out both; }
 @keyframes gz-ona2 { from { transform: scale(0.1); opacity: 1; } to { transform: scale(1); opacity: 0; } }
-.tdc-commitgel .cub { transform-box: view-box; transform-origin: 60px 100px; animation: gz-resp 3s ease-in-out infinite; }
-.tdc-commitgel.checkout .cub { animation: gz-udol 0.7s ease-out; }
-.tdb-glaco { animation: gz-glaco 0.25s ease-out; }
+.tdc-commitgel .cub { transform-box: view-box; transform-origin: 60px 100px; animation: gz-resp calc(3s / var(--tv, 1)) ease-in-out infinite; }
+.tdc-commitgel.checkout .cub { animation: gz-udol calc(0.7s / var(--tv, 1)) ease-out; }
+.tdb-glaco { animation: gz-glaco calc(0.25s / var(--tv, 1)) ease-out; }
 @keyframes gz-glaco { from { transform: scale(0.4); opacity: 0; } }
-.tdb-revert { fill: none; stroke: #3fdc8a; stroke-width: 5; stroke-linecap: round; stroke-dasharray: 1; animation: gz-revert 0.7s ease-out forwards; }
+.tdb-revert { fill: none; stroke: #3fdc8a; stroke-width: 5; stroke-linecap: round; stroke-dasharray: 1; animation: gz-revert calc(0.7s / var(--tv, 1)) ease-out forwards; }
 @keyframes gz-revert { from { stroke-dashoffset: 1; opacity: 1; } 60% { stroke-dashoffset: 0; opacity: 1; } to { stroke-dashoffset: 0; opacity: 0; } }
-.gz-gira { animation: gz-gira 0.7s ease-out forwards; }
+.gz-gira { animation: gz-gira calc(0.7s / var(--tv, 1)) ease-out forwards; }
 @keyframes gz-gira { from { transform: rotate(200deg) scale(0.6); opacity: 1; } to { transform: rotate(-160deg) scale(1.1); opacity: 0; } }
-.tdb-hash { animation: gz-hash 2.6s ease-out forwards; }
+.tdb-hash { animation: gz-hash calc(2.6s / var(--tv, 1)) ease-out forwards; }
 .tdb-hash text { font: 800 12px ui-monospace, Menlo, monospace; fill: #3fdc8a; paint-order: stroke; stroke: #04100c; stroke-width: 3px; }
 @keyframes gz-hash { 0% { opacity: 0; } 10%, 70% { opacity: 1; } 100% { opacity: 0; } }
-.tdc-maglev .tren { animation: gz-iman 2.4s ease-in-out infinite; transition: opacity 0.2s; }
+.tdc-maglev .tren { animation: gz-iman calc(2.4s / var(--tv, 1)) ease-in-out infinite; transition: opacity calc(0.2s / var(--tv, 1)); }
 .tdc-maglev.fora .tren { opacity: 0; animation: none; }
-.tdc-maglev.fora .camp { animation: gz-reboot 0.25s steps(2) infinite; }
-.tdb-sled { pointer-events: none; transition: opacity 0.25s; }
+.tdc-maglev.fora .camp { animation: gz-reboot calc(0.25s / var(--tv, 1)) steps(2) infinite; }
+.tdb-sled { pointer-events: none; transition: opacity calc(0.25s / var(--tv, 1)); }
 .tdb-sled.gone { opacity: 0 !important; }
-.tdb-sled .estela { animation: gz-estela 0.18s linear infinite alternate; }
+.tdb-sled .estela { animation: gz-estela calc(0.18s / var(--tv, 1)) linear infinite alternate; }
 @keyframes gz-estela { to { transform: translateX(14px); opacity: 0.25; } }
 .tdb-sled.gel .estela { stroke: #7fffe0; }
-.tdc-testimoni .capa path:first-child { transition: fill 0.4s; }
-.tdc-testimoni .capa.ix { animation: gz-capa 0.4s ease-out; }
+.tdc-testimoni .capa path:first-child { transition: fill calc(0.4s / var(--tv, 1)); }
+.tdc-testimoni .capa.ix { animation: gz-capa calc(0.4s / var(--tv, 1)) ease-out; }
 @keyframes gz-capa { 35% { transform: translateX(-14px); } }
-.tdc-testimoni.llig .cil .capa { animation: gz-capa 0.45s ease-out; } .tdc-testimoni.llig .c1 { animation-delay: 0.09s; } .tdc-testimoni.llig .c2 { animation-delay: 0.18s; } .tdc-testimoni.llig .c3 { animation-delay: 0.27s; } .tdc-testimoni.llig .c4 { animation-delay: 0.36s; } .tdc-testimoni.llig .c5 { animation-delay: 0.45s; }
-.tdc-bedolls .copa { transform-box: view-box; transform-origin: 60px 100px; animation: gz-wad 4.2s ease-in-out infinite; }
-.tdc-bedolls.batega .arr, .tdc-bedolls.batega .copa { animation: gz-udol 0.7s ease-out; transform-box: view-box; transform-origin: 60px 104px; }
+.tdc-testimoni.llig .cil .capa { animation: gz-capa calc(0.45s / var(--tv, 1)) ease-out; } .tdc-testimoni.llig .c1 { animation-delay: calc(0.09s / var(--tv, 1)); } .tdc-testimoni.llig .c2 { animation-delay: calc(0.18s / var(--tv, 1)); } .tdc-testimoni.llig .c3 { animation-delay: calc(0.27s / var(--tv, 1)); } .tdc-testimoni.llig .c4 { animation-delay: calc(0.36s / var(--tv, 1)); } .tdc-testimoni.llig .c5 { animation-delay: calc(0.45s / var(--tv, 1)); }
+.tdc-bedolls .copa { transform-box: view-box; transform-origin: 60px 100px; animation: gz-wad calc(4.2s / var(--tv, 1)) ease-in-out infinite; }
+.tdc-bedolls.batega .arr, .tdc-bedolls.batega .copa { animation: gz-udol calc(0.7s / var(--tv, 1)) ease-out; transform-box: view-box; transform-origin: 60px 104px; }
 .tdb-brots { pointer-events: none; }
 .tdb-brots .arrel { fill: none; stroke: #c8925a; stroke-width: 3.4; stroke-linecap: round; opacity: 0.75; }
-.brot { animation: gz-brot 0.8s cubic-bezier(0.2, 1.4, 0.4, 1); }
+.brot { animation: gz-brot calc(0.8s / var(--tv, 1)) cubic-bezier(0.2, 1.4, 0.4, 1); }
 @keyframes gz-brot { from { transform: scale(0); } }
-.brot.tira { animation: gz-shake 0.4s ease-out; }
-.gz-arrel { stroke-dasharray: 1; animation: gz-arrel 0.8s ease-out forwards; }
+.brot.tira { animation: gz-shake calc(0.4s / var(--tv, 1)) ease-out; }
+.gz-arrel { stroke-dasharray: 1; animation: gz-arrel calc(0.8s / var(--tv, 1)) ease-out forwards; }
 @keyframes gz-arrel { from { stroke-dashoffset: 1; opacity: 1; } 55% { stroke-dashoffset: 0; opacity: 1; } to { stroke-dashoffset: 0; opacity: 0; } }
-.tdc-cabana .halo { transform-box: fill-box; transform-origin: center; animation: gz-cool 2.6s ease-in-out infinite; }
-.tdc-cabana .fum circle { animation: gl-smoke 5s ease-in-out infinite; }
-.tdc-cabana.aviva .halo { animation: gz-aviva 0.8s ease-out; }
+.tdc-cabana .halo { transform-box: fill-box; transform-origin: center; animation: gz-cool calc(2.6s / var(--tv, 1)) ease-in-out infinite; }
+.tdc-cabana .fum circle { animation: gl-smoke calc(5s / var(--tv, 1)) ease-in-out infinite; }
+.tdc-cabana.aviva .halo { animation: gz-aviva calc(0.8s / var(--tv, 1)) ease-out; }
 @keyframes gz-aviva { 30% { transform: scale(1.5); opacity: 0.6; } }
-.tdc-llops .ulls-nit { opacity: 0; transition: opacity 0.5s; }
+.tdc-llops .ulls-nit { opacity: 0; transition: opacity calc(0.5s / var(--tv, 1)); }
 .tdc-llops .ulls-nit.on { opacity: 1; }
 .tdbook .tdc-llops .ulls-nit, .td-dialog .tdc-llops .ulls-nit { opacity: 1; }
-.tdc-llops.udola .pc { transform-box: view-box; transform-origin: 74px 100px; animation: gz-udol 0.8s ease-out; }
-.tdb-cercle .ce-g { animation: gz-cercle 0.9s ease-in forwards; }
+.tdc-llops.udola .pc { transform-box: view-box; transform-origin: 74px 100px; animation: gz-udol calc(0.8s / var(--tv, 1)) ease-out; }
+.tdb-cercle .ce-g { animation: gz-cercle calc(0.9s / var(--tv, 1)) ease-in forwards; }
 @keyframes gz-cercle { 0% { transform: scale(1.7); opacity: 0; } 30% { transform: scale(1.1); opacity: 1; } 60% { transform: scale(0.35); opacity: 1; } 100% { transform: scale(0.35); opacity: 0; } }
-.tdc-mesquers .cap { transform-box: view-box; transform-origin: 60px 102px; animation: gz-resp 2.4s ease-in-out infinite; }
-.tdc-mesquers.fire .cap { animation: gz-cab 0.4s ease-out; }
-.tdc-mesquers.envist .cap { animation: gz-cab 0.6s ease-out; }
+.tdc-mesquers .cap { transform-box: view-box; transform-origin: 60px 102px; animation: gz-resp calc(2.4s / var(--tv, 1)) ease-in-out infinite; }
+.tdc-mesquers.fire .cap { animation: gz-cab calc(0.4s / var(--tv, 1)) ease-out; }
+.tdc-mesquers.envist .cap { animation: gz-cab calc(0.6s / var(--tv, 1)) ease-out; }
 @keyframes gz-cab { 35% { transform: translateY(5px) scale(1.07, 0.93); } }
-.tdc-mesquers .ulls, .tdc-llops .ulls { transform-box: fill-box; transform-origin: center; animation: gz-ulls 5s linear infinite; }
-.es-b { animation: gz-estamp 0.8s ease-in forwards; }
+.tdc-mesquers .ulls, .tdc-llops .ulls { transform-box: fill-box; transform-origin: center; animation: gz-ulls calc(5s / var(--tv, 1)) linear infinite; }
+.es-b { animation: gz-estamp calc(0.8s / var(--tv, 1)) ease-in forwards; }
 @keyframes gz-estamp { 0% { transform: translate(0, 0); opacity: 0; } 15% { opacity: 1; } 80% { opacity: 1; } 100% { transform: translate(var(--dx), var(--dy)); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .tdc-iceberg *, .tdc-commitgel *, .tdc-maglev *, .tdb-sled *, .tdc-testimoni *, .tdc-bedolls *, .brot, .tdc-cabana *, .tdc-llops *, .tdc-mesquers * { animation: none !important; } }
 
 /* ---- les mítiques */
 .gzm { pointer-events: none; }
-.gzm .brot { animation-duration: 0.45s; }
-.tdc-mamut .cap { transform-box: view-box; transform-origin: 52px 52px; animation: gz-wad 4s ease-in-out infinite; }
-.tdc-mamut .trompa { transform-box: view-box; transform-origin: 24px 56px; animation: gz-wad 3s ease-in-out infinite reverse; }
-.tdc-mamut.fire .trompa { animation: mt-trompa 0.5s ease-out; }
+.gzm .brot { animation-duration: calc(0.45s / var(--tv, 1)); }
+.tdc-mamut .cap { transform-box: view-box; transform-origin: 52px 52px; animation: gz-wad calc(4s / var(--tv, 1)) ease-in-out infinite; }
+.tdc-mamut .trompa { transform-box: view-box; transform-origin: 24px 56px; animation: gz-wad calc(3s / var(--tv, 1)) ease-in-out infinite reverse; }
+.tdc-mamut.fire .trompa { animation: mt-trompa calc(0.5s / var(--tv, 1)) ease-out; }
 @keyframes mt-trompa { 35% { transform: rotate(48deg); } 60% { transform: rotate(40deg); } }
-.tdc-mamut.alca .cos, .tdc-mamut.alca .cap { transform-box: view-box; transform-origin: 98px 104px; animation: mt-alca 0.75s cubic-bezier(0.3, 0, 0.4, 1); }
+.tdc-mamut.alca .cos, .tdc-mamut.alca .cap { transform-box: view-box; transform-origin: 98px 104px; animation: mt-alca calc(0.75s / var(--tv, 1)) cubic-bezier(0.3, 0, 0.4, 1); }
 @keyframes mt-alca { 40% { transform: rotate(13deg); } 60% { transform: rotate(13deg); } 78% { transform: rotate(-2deg); } }
-.tdc-mamut .cel-la rect { opacity: 0.18; transition: opacity 0.25s; }
+.tdc-mamut .cel-la rect { opacity: 0.18; transition: opacity calc(0.25s / var(--tv, 1)); }
 .tdc-mamut .cel-la.on rect { opacity: 0.95; }
-.mt-banda { animation: gz-fora 0.52s ease-in forwards; }
+.mt-banda { animation: gz-fora calc(0.52s / var(--tv, 1)) ease-in forwards; }
 @keyframes gz-fora { 0%, 55% { opacity: 1; } 100% { opacity: 0; } }
-.mt-c { transform-box: fill-box; transform-origin: center; opacity: 0; animation: mt-c 0.34s ease-out both; }
+.mt-c { transform-box: fill-box; transform-origin: center; opacity: 0; animation: mt-c calc(0.34s / var(--tv, 1)) ease-out both; }
 @keyframes mt-c { 0% { transform: scale(0.3, 1.5); opacity: 0; } 40% { transform: scale(1.06, 0.94); opacity: 0.85; } 100% { transform: scale(1); opacity: 0.25; } }
-.mt-graella { animation: gz-fora 1.1s ease-in forwards; }
-.mt-peu { transform-box: fill-box; transform-origin: center; animation: mt-peu 0.4s cubic-bezier(0.5, 0, 0.7, 1) both; }
+.mt-graella { animation: gz-fora calc(1.1s / var(--tv, 1)) ease-in forwards; }
+.mt-peu { transform-box: fill-box; transform-origin: center; animation: mt-peu calc(0.4s / var(--tv, 1)) cubic-bezier(0.5, 0, 0.7, 1) both; }
 @keyframes mt-peu { 0% { transform: translateY(-190px) scale(1.4); opacity: 0; } 45% { transform: none; opacity: 1; } 60% { transform: scale(1.12, 0.88); } 100% { transform: none; opacity: 1; } }
-.tdc-ieti .iet { transform-box: view-box; transform-origin: 60px 104px; animation: gz-resp 2.2s ease-in-out infinite; }
-.tdc-ieti.fire .iet { animation: gz-cab 0.4s ease-out; }
-.tdc-ieti.crida .iet { animation: gz-udol 0.8s ease-out; }
-.voltes .tdb-proj-in > * { animation: gz-volta 0.55s linear infinite; }
+.tdc-ieti .iet { transform-box: view-box; transform-origin: 60px 104px; animation: gz-resp calc(2.2s / var(--tv, 1)) ease-in-out infinite; }
+.tdc-ieti.fire .iet { animation: gz-cab calc(0.4s / var(--tv, 1)) ease-out; }
+.tdc-ieti.crida .iet { animation: gz-udol calc(0.8s / var(--tv, 1)) ease-out; }
+.voltes .tdb-proj-in > * { animation: gz-volta calc(0.55s / var(--tv, 1)) linear infinite; }
 @keyframes gz-volta { to { rotate: 360deg; } }
-.tdc-aurora .cort { transform-box: fill-box; transform-origin: 50% 100%; animation: au-ona 3.4s ease-in-out infinite; }
-.tdc-aurora .t1 { animation-delay: -1.1s; } .tdc-aurora .t2 { animation-delay: -2.2s; }
+.tdc-aurora .cort { transform-box: fill-box; transform-origin: 50% 100%; animation: au-ona calc(3.4s / var(--tv, 1)) ease-in-out infinite; }
+.tdc-aurora .t1 { animation-delay: calc(-1.1s / var(--tv, 1)); } .tdc-aurora .t2 { animation-delay: calc(-2.2s / var(--tv, 1)); }
 @keyframes au-ona { 0%, 100% { transform: skewX(-7deg) scaleY(0.92); opacity: 0.75; } 50% { transform: skewX(8deg) scaleY(1.05); opacity: 1; } }
-.tdc-aurora.fire .cels, .tdc-aurora.tempesta .cels { transform-box: view-box; transform-origin: 60px 44px; animation: au-puja 0.5s ease-out; }
-.tdc-aurora.tempesta .cels { animation-duration: 1s; }
+.tdc-aurora.fire .cels, .tdc-aurora.tempesta .cels { transform-box: view-box; transform-origin: 60px 44px; animation: au-puja calc(0.5s / var(--tv, 1)) ease-out; }
+.tdc-aurora.tempesta .cels { animation-duration: calc(1s / var(--tv, 1)); }
 @keyframes au-puja { 35% { transform: scale(1.18, 1.35); } }
-.tdc-aurora .esf { animation: gz-iman 4s ease-in-out infinite; }
-.au { animation: gz-fora 0.76s ease-in forwards; } .au.gran { animation-duration: 1.3s; }
-.au-c { transform-box: fill-box; transform-origin: 50% 0; animation: au-cau 0.6s ease-out both; }
+.tdc-aurora .esf { animation: gz-iman calc(4s / var(--tv, 1)) ease-in-out infinite; }
+.au { animation: gz-fora calc(0.76s / var(--tv, 1)) ease-in forwards; } .au.gran { animation-duration: calc(1.3s / var(--tv, 1)); }
+.au-c { transform-box: fill-box; transform-origin: 50% 0; animation: au-cau calc(0.6s / var(--tv, 1)) ease-out both; }
 @keyframes au-cau { 0% { transform: scaleY(0) skewX(12deg); } 45% { transform: scaleY(1.04) skewX(-6deg); } 100% { transform: scaleY(1) skewX(5deg); } }
-.tdc-oracle .prisma { animation: gz-iman 3.6s ease-in-out infinite; }
-.tdc-oracle.veu .prisma { transform-box: view-box; transform-origin: 60px 48px; animation: or-veu 0.8s ease-out; }
+.tdc-oracle .prisma { animation: gz-iman calc(3.6s / var(--tv, 1)) ease-in-out infinite; }
+.tdc-oracle.veu .prisma { transform-box: view-box; transform-origin: 60px 48px; animation: or-veu calc(0.8s / var(--tv, 1)) ease-out; }
 @keyframes or-veu { 30% { transform: translateY(-9px) scale(1.14); } }
-.tdc-oracle .vel { transform-box: fill-box; transform-origin: center; animation: au-ona 4s ease-in-out infinite; } .tdc-oracle .v2 { animation-delay: -2s; }
-.tdc-oracle .runes { animation: gz-iman 2.8s ease-in-out infinite reverse; }
-.or-ok path { animation: or-ok 0.36s ease-out forwards; }
+.tdc-oracle .vel { transform-box: fill-box; transform-origin: center; animation: au-ona calc(4s / var(--tv, 1)) ease-in-out infinite; } .tdc-oracle .v2 { animation-delay: calc(-2s / var(--tv, 1)); }
+.tdc-oracle .runes { animation: gz-iman calc(2.8s / var(--tv, 1)) ease-in-out infinite reverse; }
+.or-ok path { animation: or-ok calc(0.36s / var(--tv, 1)) ease-out forwards; }
 @keyframes or-ok { from { transform: scale(0.2) rotate(-30deg); opacity: 1; } to { transform: scale(1.25) rotate(20deg); opacity: 0; } }
-.or-m { transform-box: fill-box; transform-origin: center; animation: or-m 0.65s ease-in both; }
+.or-m { transform-box: fill-box; transform-origin: center; animation: or-m calc(0.65s / var(--tv, 1)) ease-in both; }
 @keyframes or-m { from { transform: scale(1.7); opacity: 0; } }
-.or-r { transform-box: fill-box; transform-origin: 50% 100%; opacity: 0; animation: or-r 0.42s ease-out 0.64s; }
+.or-r { transform-box: fill-box; transform-origin: 50% 100%; opacity: 0; animation: or-r calc(0.42s / var(--tv, 1)) ease-out calc(0.64s / var(--tv, 1)); }
 @keyframes or-r { 0% { transform: scale(0.2, 1); opacity: 1; } 30% { transform: scale(1.3, 1); opacity: 1; } 100% { transform: scale(0.1, 1); opacity: 0; } }
-.tdc-esperit .esp, .tdc-esperit .cor { animation: gz-iman 4s ease-in-out infinite; }
-.tdc-esperit .puny { animation: gz-iman 3.2s ease-in-out infinite; } .tdc-esperit .puny.d { animation-delay: -1.4s; }
-.tdc-esperit .esps { animation: gz-iman 2.6s ease-in-out infinite reverse; }
-.tdc-esperit .torb path { animation: es-torb 1.6s ease-in-out infinite alternate; } .tdc-esperit .torb path:nth-child(2) { animation-direction: alternate-reverse; }
+.tdc-esperit .esp, .tdc-esperit .cor { animation: gz-iman calc(4s / var(--tv, 1)) ease-in-out infinite; }
+.tdc-esperit .puny { animation: gz-iman calc(3.2s / var(--tv, 1)) ease-in-out infinite; } .tdc-esperit .puny.d { animation-delay: calc(-1.4s / var(--tv, 1)); }
+.tdc-esperit .esps { animation: gz-iman calc(2.6s / var(--tv, 1)) ease-in-out infinite reverse; }
+.tdc-esperit .torb path { animation: es-torb calc(1.6s / var(--tv, 1)) ease-in-out infinite alternate; } .tdc-esperit .torb path:nth-child(2) { animation-direction: alternate-reverse; }
 @keyframes es-torb { from { transform: translateX(-5px); } to { transform: translateX(5px); } }
-.tdc-esperit.fire .puny.e { animation: es-puny 0.45s ease-out; } .tdc-esperit.fire .puny.d { animation: es-puny 0.45s ease-out 0.08s; }
+.tdc-esperit.fire .puny.e { animation: es-puny calc(0.45s / var(--tv, 1)) ease-out; } .tdc-esperit.fire .puny.d { animation: es-puny calc(0.45s / var(--tv, 1)) ease-out calc(0.08s / var(--tv, 1)); }
 @keyframes es-puny { 35% { transform: translateY(-16px); } }
-.tdc-esperit.colpeja .puny { animation: es-colp 0.8s cubic-bezier(0.4, 0, 0.6, 1); } .tdc-esperit.colpeja .esp, .tdc-esperit.colpeja .cor { animation: es-puja 0.8s ease-out; }
+.tdc-esperit.colpeja .puny { animation: es-colp calc(0.8s / var(--tv, 1)) cubic-bezier(0.4, 0, 0.6, 1); } .tdc-esperit.colpeja .esp, .tdc-esperit.colpeja .cor { animation: es-puja calc(0.8s / var(--tv, 1)) ease-out; }
 @keyframes es-colp { 38% { transform: translateY(-42px); } 58% { transform: translateY(24px); } 74% { transform: translateY(24px); } }
 @keyframes es-puja { 38% { transform: translateY(-10px); } 60% { transform: translateY(5px); } }
-.tdc-esperit.ventisca .esp, .tdc-esperit.ventisca .cor, .tdc-esperit.ventisca .puny { transform-box: view-box; transform-origin: 60px 60px; animation: es-desfa 1s ease-in-out; }
+.tdc-esperit.ventisca .esp, .tdc-esperit.ventisca .cor, .tdc-esperit.ventisca .puny { transform-box: view-box; transform-origin: 60px 60px; animation: es-desfa calc(1s / var(--tv, 1)) ease-in-out; }
 @keyframes es-desfa { 30% { transform: scale(1.35, 0.5) skewX(24deg); opacity: 0; } 55% { transform: scale(0.6, 1.3) skewX(-20deg); opacity: 0; } 100% { transform: none; opacity: 1; } }
-.tdc-esperit .neu { opacity: 0; transition: opacity 0.8s; } .tdc-esperit .neu.on, .tdbook .tdc-esperit .neu, .td-dialog .tdc-esperit .neu, #td-summon .tdc-esperit .neu, .cine-art .tdc-esperit .neu { opacity: 1; }
-.es-vent .ev { fill: none; stroke-linecap: round; animation: es-gira 0.9s ease-out forwards; }
+.tdc-esperit .neu { opacity: 0; transition: opacity calc(0.8s / var(--tv, 1)); } .tdc-esperit .neu.on, .tdbook .tdc-esperit .neu, .td-dialog .tdc-esperit .neu, #td-summon .tdc-esperit .neu, .cine-art .tdc-esperit .neu { opacity: 1; }
+.es-vent .ev { fill: none; stroke-linecap: round; animation: es-gira calc(0.9s / var(--tv, 1)) ease-out forwards; }
 @keyframes es-gira { from { transform: rotate(0) scale(0.25); opacity: 0; } 25% { opacity: 0.9; } to { transform: rotate(300deg) scale(1.05); opacity: 0; } }
-.es-pic { animation: gz-fora 0.95s ease-in forwards; }
-.es-pic .ep { transform-origin: 0 0; animation: es-pic 0.32s cubic-bezier(0.2, 1.5, 0.4, 1); }
+.es-pic { animation: gz-fora calc(0.95s / var(--tv, 1)) ease-in forwards; }
+.es-pic .ep { transform-origin: 0 0; animation: es-pic calc(0.32s / var(--tv, 1)) cubic-bezier(0.2, 1.5, 0.4, 1); }
 @keyframes es-pic { from { transform: scale(0.7, 0); } }
-.tdc-globus .puja { transform: translateY(calc(var(--alt, 0) * -26px)); transition: transform 0.6s ease-out; }
-.tdc-globus .bal { transform-box: view-box; transform-origin: 60px 62px; animation: gl-bal 3.6s ease-in-out infinite; }
+.tdc-globus .puja { transform: translateY(calc(var(--alt, 0) * -26px)); transition: transform calc(0.6s / var(--tv, 1)) ease-out; }
+.tdc-globus .bal { transform-box: view-box; transform-origin: 60px 62px; animation: gl-bal calc(3.6s / var(--tv, 1)) ease-in-out infinite; }
 @keyframes gl-bal { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
-.tdc-globus.peta .bal { animation: gl-peta 1.2s ease-out; }
+.tdc-globus.peta .bal { animation: gl-peta calc(1.2s / var(--tv, 1)) ease-out; }
 @keyframes gl-peta { 0% { transform: scale(1); opacity: 1; } 12% { transform: scale(1.35); opacity: 1; } 20% { transform: scale(1.6); opacity: 0; } 45% { transform: scale(0.1); opacity: 0; } 55% { opacity: 1; } 100% { transform: scale(1); opacity: 1; } }
-.tdc-globus .led { animation: gz-cool 1s steps(2) infinite; }
-.gl-s { animation: gl-s 0.62s cubic-bezier(0.4, 0, 0.8, 0.8) both, gz-fora 0.4s 0.6s ease-in forwards; }
+.tdc-globus .led { animation: gz-cool calc(1s / var(--tv, 1)) steps(2) infinite; }
+.gl-s { animation: gl-s calc(0.62s / var(--tv, 1)) cubic-bezier(0.4, 0, 0.8, 0.8) both, gz-fora calc(0.4s / var(--tv, 1)) calc(0.6s / var(--tv, 1)) ease-in forwards; }
 @keyframes gl-s { from { transform: translateY(-560px) rotate(-14deg); } to { transform: none; } }
-.tdc-osblanc .os { transform-box: view-box; transform-origin: 70px 102px; animation: gz-resp 2.8s ease-in-out infinite; }
-.tdc-osblanc .cap { transform-box: view-box; transform-origin: 46px 44px; animation: gz-wad 4s ease-in-out infinite; }
-.tdc-osblanc .urpa { transform-box: view-box; transform-origin: 42px 62px; animation: gz-wad 2.6s ease-in-out infinite; }
-.tdc-osblanc.fire .urpa { animation: os-urpa 0.45s cubic-bezier(0.4, 0, 0.3, 1); }
+.tdc-osblanc .os { transform-box: view-box; transform-origin: 70px 102px; animation: gz-resp calc(2.8s / var(--tv, 1)) ease-in-out infinite; }
+.tdc-osblanc .cap { transform-box: view-box; transform-origin: 46px 44px; animation: gz-wad calc(4s / var(--tv, 1)) ease-in-out infinite; }
+.tdc-osblanc .urpa { transform-box: view-box; transform-origin: 42px 62px; animation: gz-wad calc(2.6s / var(--tv, 1)) ease-in-out infinite; }
+.tdc-osblanc.fire .urpa { animation: os-urpa calc(0.45s / var(--tv, 1)) cubic-bezier(0.4, 0, 0.3, 1); }
 @keyframes os-urpa { 35% { transform: rotate(58deg); } 62% { transform: rotate(-22deg); } }
-.tdc-osblanc.alca .os, .tdc-osblanc.alca .cap, .tdc-osblanc.alca .urpa { transform-origin: 98px 102px; animation: os-alca 0.8s cubic-bezier(0.4, 0, 0.4, 1); }
+.tdc-osblanc.alca .os, .tdc-osblanc.alca .cap, .tdc-osblanc.alca .urpa { transform-origin: 98px 102px; animation: os-alca calc(0.8s / var(--tv, 1)) cubic-bezier(0.4, 0, 0.4, 1); }
 @keyframes os-alca { 35%, 48% { transform: rotate(32deg); } 64% { transform: rotate(-4deg); } }
-.tdc-mamut .ulls, .tdc-ieti .ulls, .tdc-osblanc .ulls { transform-box: fill-box; transform-origin: center; animation: gz-ulls 4.6s linear infinite; }
-.ur { stroke-dasharray: 1; animation: gz-arrel 0.4s ease-out forwards; }
-.tdb-forat { transition: opacity 0.4s; pointer-events: none; } .tdb-forat.gone { opacity: 0; }
-.os-clav { animation: gz-fora 0.9s ease-in forwards; }
-.os-clav .cl { fill: none; stroke-linejoin: round; stroke-linecap: round; stroke-dasharray: 1; animation: os-cl 0.3s ease-out both; }
+.tdc-mamut .ulls, .tdc-ieti .ulls, .tdc-osblanc .ulls { transform-box: fill-box; transform-origin: center; animation: gz-ulls calc(4.6s / var(--tv, 1)) linear infinite; }
+.ur { stroke-dasharray: 1; animation: gz-arrel calc(0.4s / var(--tv, 1)) ease-out forwards; }
+.tdb-forat { transition: opacity calc(0.4s / var(--tv, 1)); pointer-events: none; } .tdb-forat.gone { opacity: 0; }
+.os-clav { animation: gz-fora calc(0.9s / var(--tv, 1)) ease-in forwards; }
+.os-clav .cl { fill: none; stroke-linejoin: round; stroke-linecap: round; stroke-dasharray: 1; animation: os-cl calc(0.3s / var(--tv, 1)) ease-out both; }
 @keyframes os-cl { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 .tdc-llavors .porta { transform-box: fill-box; } .tdc-llavors .porta.e { transform-origin: 0 50%; } .tdc-llavors .porta.d { transform-origin: 100% 50%; }
-.tdc-llavors.obri .porta { animation: ll-porta 1.3s ease-in-out; }
+.tdc-llavors.obri .porta { animation: ll-porta calc(1.3s / var(--tv, 1)) ease-in-out; }
 @keyframes ll-porta { 25%, 70% { transform: scaleX(0.12); } }
-.tdc-llavors.obri .mos { animation: gz-cool 0.4s ease-in-out 3; }
-.tdc-llavors .mi { animation: gz-cool 3s ease-in-out infinite; } .tdc-llavors .m1 { animation-delay: -1s; } .tdc-llavors .m2 { animation-delay: -2s; }
-.tdc-llavors .grans { animation: gz-iman 3.2s ease-in-out infinite; }
-.ll-brot { animation: gz-fora 0.62s ease-in forwards; }
+.tdc-llavors.obri .mos { animation: gz-cool calc(0.4s / var(--tv, 1)) ease-in-out 3; }
+.tdc-llavors .mi { animation: gz-cool calc(3s / var(--tv, 1)) ease-in-out infinite; } .tdc-llavors .m1 { animation-delay: calc(-1s / var(--tv, 1)); } .tdc-llavors .m2 { animation-delay: calc(-2s / var(--tv, 1)); }
+.tdc-llavors .grans { animation: gz-iman calc(3.2s / var(--tv, 1)) ease-in-out infinite; }
+.ll-brot { animation: gz-fora calc(0.62s / var(--tv, 1)) ease-in forwards; }
 .tdb-germ { pointer-events: none; }
 @media (prefers-reduced-motion: reduce) { .tdc-mamut *, .tdc-ieti *, .tdc-aurora *, .tdc-oracle *, .tdc-esperit *, .tdc-globus *, .tdc-osblanc *, .tdc-llavors *, .gzm *, .voltes * { animation: none !important; } .or-r { opacity: 0.8; } }
 
@@ -277,17 +277,17 @@
 
 
 /* les que interactuen amb el mapa */
-.es-pic.mur { animation-duration: 2.1s; } .tdb-desfet { animation: gz-entra 0.4s ease-out; transition: opacity 0.5s; } .tdb-desfet.gone { opacity: 0; }
+.es-pic.mur { animation-duration: calc(2.1s / var(--tv, 1)); } .tdb-desfet { animation: gz-entra calc(0.4s / var(--tv, 1)) ease-out; transition: opacity calc(0.5s / var(--tv, 1)); } .tdb-desfet.gone { opacity: 0; }
 @keyframes gz-entra { from { opacity: 0; } }
-.bd-beu path { fill: none; stroke: #c8925a; stroke-width: 7; stroke-linecap: round; stroke-dasharray: 1; animation: os-cl 0.6s ease-out both; } .bd-beu { animation: gz-fora 0.9s ease-in forwards; }
-.au.cel { animation-duration: 1.5s; opacity: 0.75; }
+.bd-beu path { fill: none; stroke: #c8925a; stroke-width: 7; stroke-linecap: round; stroke-dasharray: 1; animation: os-cl calc(0.6s / var(--tv, 1)) ease-out both; } .bd-beu { animation: gz-fora calc(0.9s / var(--tv, 1)) ease-in forwards; }
+.au.cel { animation-duration: calc(1.5s / var(--tv, 1)); opacity: 0.75; }
 
 /* ---- món 2, el Torb: la ràfega (una capa damunt del mapa; només es mou amb transform), les congelades i els seus enemics */
 #tdb-torb { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
 #tdb-torb i { position: absolute; opacity: 0; transition: opacity 0.8s; }
 #tdb-torb .cel { inset: 0; background: linear-gradient(#0a1c34d0, #1c3a5a40 24%, #1c3a5a18); }
-#tdb-torb .neu { inset: -30% -60%; animation: gz-torb 0.9s linear infinite; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300'%3E%3Cg stroke='%23fff' stroke-linecap='round'%3E%3Cpath d='M20 30l70 14M210 12l46 9M330 70l60 12M90 110l40 8M250 140l84 17M30 190l56 11M170 215l38 8M310 235l66 13M120 270l60 12' stroke-width='4' opacity='.75'/%3E%3Cpath d='M150 60l26 5M290 20l20 4M50 80l22 4M200 175l24 5M360 180l22 4M90 240l20 4M240 280l26 5' stroke-width='2.4' opacity='.6'/%3E%3C/g%3E%3C/svg%3E"); }
-#tdb-torb .neu.b { animation-duration: 1.5s; background-size: 640px 480px; }
+#tdb-torb .neu { inset: -30% -60%; animation: gz-torb calc(0.9s / var(--tv, 1)) linear infinite; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300'%3E%3Cg stroke='%23fff' stroke-linecap='round'%3E%3Cpath d='M20 30l70 14M210 12l46 9M330 70l60 12M90 110l40 8M250 140l84 17M30 190l56 11M170 215l38 8M310 235l66 13M120 270l60 12' stroke-width='4' opacity='.75'/%3E%3Cpath d='M150 60l26 5M290 20l20 4M50 80l22 4M200 175l24 5M360 180l22 4M90 240l20 4M240 280l26 5' stroke-width='2.4' opacity='.6'/%3E%3C/g%3E%3C/svg%3E"); }
+#tdb-torb .neu.b { animation-duration: calc(1.5s / var(--tv, 1)); background-size: 640px 480px; }
 @keyframes gz-torb { from { transform: translate(0, 0); } to { transform: translate(400px, 0); } }
 #tdb-torb .neu.b { animation-name: gz-torb2; }
 @keyframes gz-torb2 { from { transform: translate(0, 0); } to { transform: translate(640px, 0); } }
@@ -300,73 +300,73 @@ body.tdb-away #tdb-torb { display: none; }
 .tdb-tower.torbat .tdc { opacity: 0.85; filter: none; } .tdb-tower:is(.torbat, .encaptcha) .tdb-zz { opacity: 0 !important; animation: none !important; }
 .tdb-tower.torbat .tdc, .tdb-tower.torbat .tdc * { animation-play-state: paused !important; }
 .tdb-tower.encaptcha .tdc { opacity: 0.7; }
-.tdb-torbg { animation: gz-glaco 0.3s ease-out; }
-.tdb-captcha { animation: gz-in 0.2s ease-out; }
-.tdb-captcha .tic { stroke-dasharray: 24; stroke-dashoffset: 24; animation: gz-tic 0.25s ease-out forwards; }
-.tdb-captcha .t0 { animation-delay: 0.4s; } .tdb-captcha .t1 { animation-delay: 0.95s; } .tdb-captcha .t2 { animation-delay: 1.5s; } .tdb-captcha .t3 { animation-delay: 2.05s; }
+.tdb-torbg { animation: gz-glaco calc(0.3s / var(--tv, 1)) ease-out; }
+.tdb-captcha { animation: gz-in calc(0.2s / var(--tv, 1)) ease-out; }
+.tdb-captcha .tic { stroke-dasharray: 24; stroke-dashoffset: 24; animation: gz-tic calc(0.25s / var(--tv, 1)) ease-out forwards; }
+.tdb-captcha .t0 { animation-delay: calc(0.4s / var(--tv, 1)); } .tdb-captcha .t1 { animation-delay: calc(0.95s / var(--tv, 1)); } .tdb-captcha .t2 { animation-delay: calc(1.5s / var(--tv, 1)); } .tdb-captcha .t3 { animation-delay: calc(2.05s / var(--tv, 1)); }
 @keyframes gz-tic { to { stroke-dashoffset: 0; } }
 .tdb-enemy.gone404 { opacity: 0.12; } .tdb-enemy.gone404 .tdb-hp { opacity: 0; }
-.tdb-enemy.torna404 > svg:first-child { animation: gz-404 0.4s steps(5); }
+.tdb-enemy.torna404 > svg:first-child { animation: gz-404 calc(0.4s / var(--tv, 1)) steps(5); }
 @keyframes gz-404 { from { opacity: 0; clip-path: inset(0 100% 0 0); } to { opacity: 1; clip-path: inset(0 0 0 0); } }
-.tde-error404 .px { animation: gz-px 1.6s steps(3) infinite; } .tde-error404 .px:nth-of-type(2n) { animation-delay: -0.6s; } .tde-error404 .px:nth-of-type(3n) { animation-delay: -1.1s; }
+.tde-error404 .px { animation: gz-px calc(1.6s / var(--tv, 1)) steps(3) infinite; } .tde-error404 .px:nth-of-type(2n) { animation-delay: calc(-0.6s / var(--tv, 1)); } .tde-error404 .px:nth-of-type(3n) { animation-delay: calc(-1.1s / var(--tv, 1)); }
 @keyframes gz-px { from { transform: translate(-5px, 0); opacity: 1; } to { transform: translate(9px, -4px); opacity: 0; } }
-.tde-captcha .gir { transform-box: fill-box; transform-origin: center; animation: gz-fan 1.2s linear infinite; }
-.tde-murgel .flama { transform-box: fill-box; transform-origin: 50% 100%; animation: gz-flama 0.9s ease-in-out infinite; }
+.tde-captcha .gir { transform-box: fill-box; transform-origin: center; animation: gz-fan calc(1.2s / var(--tv, 1)) linear infinite; }
+.tde-murgel .flama { transform-box: fill-box; transform-origin: 50% 100%; animation: gz-flama calc(0.9s / var(--tv, 1)) ease-in-out infinite; }
 @keyframes gz-flama { 0%, 100% { transform: scale(1, 1); } 35% { transform: scale(0.93, 1.09); } 70% { transform: scale(1.05, 0.94); } }
-.tde-sutge .brasa { animation: gz-cool 1.4s ease-in-out infinite; } .tde-sutge .b1 { animation-delay: -0.5s; } .tde-sutge .b2 { animation-delay: -0.9s; }
-.tde-motoneu .far { animation: gz-cool 0.8s ease-in-out infinite; }
+.tde-sutge .brasa { animation: gz-cool calc(1.4s / var(--tv, 1)) ease-in-out infinite; } .tde-sutge .b1 { animation-delay: calc(-0.5s / var(--tv, 1)); } .tde-sutge .b2 { animation-delay: calc(-0.9s / var(--tv, 1)); }
+.tde-motoneu .far { animation: gz-cool calc(0.8s / var(--tv, 1)) ease-in-out infinite; }
 .tdb-enemy.adreta > svg:first-child { transform-box: fill-box; transform-origin: center; transform: scaleX(-1); }
-.tde-bufada .vent { stroke-dasharray: 14 9; animation: gz-vent 0.7s linear infinite; }
+.tde-bufada .vent { stroke-dasharray: 14 9; animation: gz-vent calc(0.7s / var(--tv, 1)) linear infinite; }
 @keyframes gz-vent { to { stroke-dashoffset: -23; } }
-.tdb-enemy.bufant > svg:first-child { transform-box: fill-box; transform-origin: 50% 90%; animation: gz-bufant 0.6s ease-out; }
+.tdb-enemy.bufant > svg:first-child { transform-box: fill-box; transform-origin: 50% 90%; animation: gz-bufant calc(0.6s / var(--tv, 1)) ease-out; }
 @keyframes gz-bufant { 30% { transform: scale(1.14, 1.08); } 60% { transform: scale(0.94, 0.97); } }
-.buf .bu { transform-box: fill-box; transform-origin: center; animation: gz-bu 0.75s ease-out both; }
+.buf .bu { transform-box: fill-box; transform-origin: center; animation: gz-bu calc(0.75s / var(--tv, 1)) ease-out both; }
 @keyframes gz-bu { from { transform: scale(0.25) rotate(-40deg); opacity: 0.9; } to { transform: scale(1.1) rotate(30deg); opacity: 0; } }
-.tdb-muralla.alca .mm { transform-box: fill-box; transform-origin: 50% 100%; animation: gz-alca 0.5s cubic-bezier(0.2, 1.4, 0.4, 1); }
+.tdb-muralla.alca .mm { transform-box: fill-box; transform-origin: 50% 100%; animation: gz-alca calc(0.5s / var(--tv, 1)) cubic-bezier(0.2, 1.4, 0.4, 1); }
 @keyframes gz-alca { from { transform: scaleY(0); } }
 .tdb-muralla.c1 .p0, .tdb-muralla.c2 .p1 { display: none; }
-.ulleres .passa { animation: gz-passa 1.6s linear infinite; }
+.ulleres .passa { animation: gz-passa calc(1.6s / var(--tv, 1)) linear infinite; }
 @keyframes gz-passa { from { transform: translateX(0); } to { transform: translateX(-24px); } }
-.bufandallana .vola { transform-box: view-box; transform-origin: 102px 100px; animation: gz-vola 2.6s ease-in-out infinite; }
+.bufandallana .vola { transform-box: view-box; transform-origin: 102px 100px; animation: gz-vola calc(2.6s / var(--tv, 1)) ease-in-out infinite; }
 @keyframes gz-vola { 0%, 100% { transform: rotate(5deg) scaleY(1); } 50% { transform: rotate(-7deg) scaleY(0.92); } }
 @media (prefers-reduced-motion: reduce) { #tdb-torb .neu, .tde-error404 .px, .tde-captcha .gir, .tde-murgel .flama, .tde-sutge .brasa, .tde-motoneu .far, .tde-bufada .vent, .ulleres .passa, .bufandallana .vola { animation: none; } }
 
 /* ---- món 3, el Gel prim: els clavills ixen segons el pes (c0-c4); trencada, l'aigua amb els trossos que suren */
-.tdb-bas .cv { opacity: 0; transition: opacity 0.35s; } .tdb-bas .v0 { opacity: 0.5; }
+.tdb-bas .cv { opacity: 0; transition: opacity calc(0.35s / var(--tv, 1)); } .tdb-bas .v0 { opacity: 0.5; }
 .tdb-bas:is(.c1, .c2, .c3, .c4) .v0, .tdb-bas:is(.c1, .c2, .c3, .c4) .v1, .tdb-bas:is(.c2, .c3, .c4) .v2, .tdb-bas:is(.c3, .c4) .v3, .tdb-bas.c4 .v4 { opacity: 1; }
-.tdb-bas .bg { transition: opacity 0.9s; } .tdb-bas .ba { opacity: 0; transition: opacity 0.9s; }
-.tdb-bas.off .bg { opacity: 0; transition-duration: 0.12s; } .tdb-bas.off .ba { opacity: 1; transition-duration: 0.12s; }
-.tdb-bas.off .tr { animation: gz-suren 2.6s ease-in-out infinite; } .tdb-bas.off .t2 { animation-delay: -1.3s; }
+.tdb-bas .bg { transition: opacity calc(0.9s / var(--tv, 1)); } .tdb-bas .ba { opacity: 0; transition: opacity calc(0.9s / var(--tv, 1)); }
+.tdb-bas.off .bg { opacity: 0; transition-duration: calc(0.12s / var(--tv, 1)); } .tdb-bas.off .ba { opacity: 1; transition-duration: calc(0.12s / var(--tv, 1)); }
+.tdb-bas.off .tr { animation: gz-suren calc(2.6s / var(--tv, 1)) ease-in-out infinite; } .tdb-bas.off .t2 { animation-delay: calc(-1.3s / var(--tv, 1)); }
 @keyframes gz-suren { 0%, 100% { transform: translate(-3px, -4px); } 50% { transform: translate(4px, 5px); } }
 .tdb-enemy.nada > svg:first-child, .tdb-enemy.nada > .tdb-grow > svg { clip-path: inset(-40% -40% 30% -40%); }
-.tdb-enemy.nada > svg:first-child { animation: gz-neda 1.1s ease-in-out infinite; }
+.tdb-enemy.nada > svg:first-child { animation: gz-neda calc(1.1s / var(--tv, 1)) ease-in-out infinite; }
 @keyframes gz-neda { 0%, 100% { transform: translateY(16px); } 50% { transform: translateY(24px); } }
 .tdb-enemy.copia > svg:first-child { opacity: 0.72; }
-.tdb-obrit { animation: gz-in 0.25s ease-out; transition: opacity 0.4s; } .tdb-obrit.gone { opacity: 0; }
-.glop .gp { animation: gz-glop 0.4s ease-in both; }
+.tdb-obrit { animation: gz-in calc(0.25s / var(--tv, 1)) ease-out; transition: opacity calc(0.4s / var(--tv, 1)); } .tdb-obrit.gone { opacity: 0; }
+.glop .gp { animation: gz-glop calc(0.4s / var(--tv, 1)) ease-in both; }
 @keyframes gz-glop { from { transform: translate(var(--gx), var(--gy)) scale(1.3); } to { transform: translate(0, 0) scale(0.2); } }
-.tde-copiaseg .rod { transform-box: fill-box; transform-origin: center; animation: gz-fan 2.4s linear infinite; }
-.tde-discple .ple { animation: gz-cool 0.9s ease-in-out infinite; }
-.tde-bombmeta .flama { transform-box: fill-box; transform-origin: 50% 100%; animation: gz-flama 0.9s ease-in-out infinite; }
-.tde-trencaglac .fum { animation: gz-cool 1.8s ease-in-out infinite; }
-:is(.fanalgel, .llanterna) .flm { transform-box: fill-box; transform-origin: 50% 100%; animation: gz-flama 1s ease-in-out infinite; }
+.tde-copiaseg .rod { transform-box: fill-box; transform-origin: center; animation: gz-fan calc(2.4s / var(--tv, 1)) linear infinite; }
+.tde-discple .ple { animation: gz-cool calc(0.9s / var(--tv, 1)) ease-in-out infinite; }
+.tde-bombmeta .flama { transform-box: fill-box; transform-origin: 50% 100%; animation: gz-flama calc(0.9s / var(--tv, 1)) ease-in-out infinite; }
+.tde-trencaglac .fum { animation: gz-cool calc(1.8s / var(--tv, 1)) ease-in-out infinite; }
+:is(.fanalgel, .llanterna) .flm { transform-box: fill-box; transform-origin: 50% 100%; animation: gz-flama calc(1s / var(--tv, 1)) ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) { .tdb-bas.off .tr, .tdb-enemy.nada > svg:first-child, .tde-copiaseg .rod, .tde-discple .ple, .tde-bombmeta .flama, .tde-trencaglac .fum, :is(.fanalgel, .llanterna) .flm { animation: none; } }
 
 /* ---- món 4, l'Allau: la càrrega de dalt puja amb els colps (l0-l4), tremola i cau; el que queda soterrat */
-.tdb-carga { transition: transform 0.5s; } .tdb-carga.l0 { transform: translateY(-150px); } .tdb-carga.l1 { transform: translateY(-104px); } .tdb-carga.l2 { transform: translateY(-68px); } .tdb-carga.l3 { transform: translateY(-34px); } .tdb-carga.l4 { transform: translateY(0); }
-.tdb-carga.ara { animation: gz-ara 0.14s linear infinite; }
+.tdb-carga { transition: transform calc(0.5s / var(--tv, 1)); } .tdb-carga.l0 { transform: translateY(-150px); } .tdb-carga.l1 { transform: translateY(-104px); } .tdb-carga.l2 { transform: translateY(-68px); } .tdb-carga.l3 { transform: translateY(-34px); } .tdb-carga.l4 { transform: translateY(0); }
+.tdb-carga.ara { animation: gz-ara calc(0.14s / var(--tv, 1)) linear infinite; }
 @keyframes gz-ara { 0%, 100% { transform: translate(-7px, 6px); } 50% { transform: translate(7px, 14px); } }
-.allau .al { animation: gz-allau 1.6s linear both; }
+.allau .al { animation: gz-allau calc(1.6s / var(--tv, 1)) linear both; }
 @keyframes gz-allau { from { transform: translateY(var(--a)); } to { transform: translateY(var(--b)); } }
-.tdb-munt .mu { transform-box: fill-box; transform-origin: 50% 100%; animation: gz-alca 0.25s ease-out; }
+.tdb-munt .mu { transform-box: fill-box; transform-origin: 50% 100%; animation: gz-alca calc(0.25s / var(--tv, 1)) ease-out; }
 .tdb-tower:has(> .tdb-arbre) .tdb-zz, .tdb-tower.soterrada .tdb-zz { opacity: 0 !important; animation: none !important; }
-.tdb-arbre .ab { transform-box: view-box; transform-origin: -60px 26px; animation: gz-tomba 0.45s cubic-bezier(0.5, 0, 0.9, 0.6) both; }
+.tdb-arbre .ab { transform-box: view-box; transform-origin: -60px 26px; animation: gz-tomba calc(0.45s / var(--tv, 1)) cubic-bezier(0.5, 0, 0.9, 0.6) both; }
 @keyframes gz-tomba { from { transform: rotate(-86deg); } to { transform: rotate(0); } }
-.tdb-enemy.llisca > svg:first-child { transform-box: fill-box; transform-origin: 50% 100%; animation: gz-llisca 0.18s linear infinite; }
+.tdb-enemy.llisca > svg:first-child { transform-box: fill-box; transform-origin: 50% 100%; animation: gz-llisca calc(0.18s / var(--tv, 1)) linear infinite; }
 @keyframes gz-llisca { 0%, 100% { transform: rotate(-8deg); } 50% { transform: rotate(-3deg) translateY(-5px); } }
-.tde-bolaneu .roda { transform-box: view-box; transform-origin: 50px 51px; animation: gz-fan 3.4s linear infinite; }
-.tde-reenviat .volta { animation: gz-cool 1.3s ease-in-out infinite; }
-.branqallau .alb { transform-origin: 0 0; animation: gz-wad 2.4s ease-in-out infinite; } .branqallau .a1 { animation-delay: -0.8s; } .branqallau .a2 { animation-delay: -1.6s; }
+.tde-bolaneu .roda { transform-box: view-box; transform-origin: 50px 51px; animation: gz-fan calc(3.4s / var(--tv, 1)) linear infinite; }
+.tde-reenviat .volta { animation: gz-cool calc(1.3s / var(--tv, 1)) ease-in-out infinite; }
+.branqallau .alb { transform-origin: 0 0; animation: gz-wad calc(2.4s / var(--tv, 1)) ease-in-out infinite; } .branqallau .a1 { animation-delay: calc(-0.8s / var(--tv, 1)); } .branqallau .a2 { animation-delay: calc(-1.6s / var(--tv, 1)); }
 @media (prefers-reduced-motion: reduce) { .tdb-carga.ara, .tdb-enemy.llisca > svg:first-child, .tde-bolaneu .roda, .tde-reenviat .volta, .branqallau .alb { animation: none; } }
 
 /* ---- món 5, l'Aurora: la cortina (una capa a banda, entre el fons i el combat), el color de cada criatura i els seus enemics */
@@ -375,38 +375,38 @@ body.tdb-away #tdb-torb { display: none; }
 #tdb-aurt { pointer-events: none; position: absolute; left: 50%; top: 10px; transform: translateX(-50%); padding: 4px 14px; border-radius: 999px; background: #0a1030d9; border: 1px solid var(--ac); color: #f2faff; font-size: 0.85rem; white-space: nowrap; }
 body.tdb-away :is(#tdb-aur, #tdb-aurt) { display: none; }
 .tdb-auro .ao { fill: var(--ac); fill-opacity: 0.2; stroke: var(--ac); stroke-width: 4; } .tdb-auro path { fill: none; stroke: var(--ac); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
-.tdb-auro.bo path { animation: gz-puja 1.1s ease-in-out infinite; } .tdb-auro.mal { opacity: 0.6; } .tdb-auro.mal .ao { fill-opacity: 0; stroke-dasharray: 5 9; }
+.tdb-auro.bo path { animation: gz-puja calc(1.1s / var(--tv, 1)) ease-in-out infinite; } .tdb-auro.mal { opacity: 0.6; } .tdb-auro.mal .ao { fill-opacity: 0; stroke-dasharray: 5 9; }
 @keyframes gz-puja { 0%, 100% { transform: translateY(3px); } 50% { transform: translateY(-5px); } }
 .tdb-enemy.malalt .tdb-hp-bar { fill: #a8f05a; }
-.tdb-enemy.esquiva > svg:first-child { animation: gz-esquiva 0.3s ease-out; }
+.tdb-enemy.esquiva > svg:first-child { animation: gz-esquiva calc(0.3s / var(--tv, 1)) ease-out; }
 @keyframes gz-esquiva { 40% { transform: translate(14px, -12px); } }
-.tdb-enemy.revifa > svg:first-child { transform-box: fill-box; transform-origin: 50% 100%; animation: gz-revifa 1.5s ease-in-out; }
+.tdb-enemy.revifa > svg:first-child { transform-box: fill-box; transform-origin: 50% 100%; animation: gz-revifa calc(1.5s / var(--tv, 1)) ease-in-out; }
 @keyframes gz-revifa { 0% { transform: scale(1); } 22%, 62% { transform: scale(0.9, 0.06); } 82% { transform: scale(0.92, 1.18); } 100% { transform: scale(1); } }
-.rastre path { stroke-dasharray: 1; animation: gz-rastre 0.6s ease-out both; }
+.rastre path { stroke-dasharray: 1; animation: gz-rastre calc(0.6s / var(--tv, 1)) ease-out both; }
 @keyframes gz-rastre { 0% { stroke-dashoffset: 1; opacity: 1; } 55% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: -1; opacity: 0; } }
-.tde-contrasenya .cursor { animation: gz-reboot 1s steps(2) infinite; } .tde-salvapantalles .fuig { animation: gz-cool 0.9s ease-in-out infinite; }
-.tde-mosquitartic .ales { transform-box: view-box; transform-origin: 50px 42px; animation: gz-ales 0.16s linear infinite; }
+.tde-contrasenya .cursor { animation: gz-reboot calc(1s / var(--tv, 1)) steps(2) infinite; } .tde-salvapantalles .fuig { animation: gz-cool calc(0.9s / var(--tv, 1)) ease-in-out infinite; }
+.tde-mosquitartic .ales { transform-box: view-box; transform-origin: 50px 42px; animation: gz-ales calc(0.16s / var(--tv, 1)) linear infinite; }
 @keyframes gz-ales { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(0.72) rotate(-5deg); } }
-.tde-foczombi .flama { transform-box: fill-box; transform-origin: 50% 100%; animation: gz-flama 1s ease-in-out infinite; }
-.skin-aurora .corre { animation: gz-corre 5s ease-in-out infinite; } :is(.skin-aurora, .capa) .pil { transform-box: fill-box; transform-origin: 50% 100%; animation: gz-pil 3.2s ease-in-out infinite; } :is(.skin-aurora, .capa) .p1 { animation-delay: -1.1s; } :is(.skin-aurora, .capa) .p2 { animation-delay: -2.1s; }
+.tde-foczombi .flama { transform-box: fill-box; transform-origin: 50% 100%; animation: gz-flama calc(1s / var(--tv, 1)) ease-in-out infinite; }
+.skin-aurora .corre { animation: gz-corre calc(5s / var(--tv, 1)) ease-in-out infinite; } :is(.skin-aurora, .capa) .pil { transform-box: fill-box; transform-origin: 50% 100%; animation: gz-pil calc(3.2s / var(--tv, 1)) ease-in-out infinite; } :is(.skin-aurora, .capa) .p1 { animation-delay: calc(-1.1s / var(--tv, 1)); } :is(.skin-aurora, .capa) .p2 { animation-delay: calc(-2.1s / var(--tv, 1)); }
 @keyframes gz-corre { 0%, 100% { transform: translateX(-9px); } 50% { transform: translateX(9px); } }
 @keyframes gz-pil { 0%, 100% { transform: scaleY(1); opacity: 1; } 50% { transform: scaleY(0.84); opacity: 0.75; } }
 @media (prefers-reduced-motion: reduce) { .tdb-auro.bo path, .tde-mosquitartic .ales, .tde-foczombi .flama, .tde-contrasenya .cursor, .tde-salvapantalles .fuig, .skin-aurora .corre, :is(.skin-aurora, .capa) .pil { animation: none; } }
 
 /* ---- món 6, el Cor del glaciar (js/td/battle/22-glacera-cor.js): el llac gelat o desfet, el rètol, el fred del Zero i els enemics */
-.tdb-llac .cv { opacity: 0.25; transition: opacity 0.4s; } .tdb-llac:is(.c1, .c2, .c3, .c4) .v0, .tdb-llac:is(.c2, .c3, .c4) .v1, .tdb-llac:is(.c3, .c4) .v2, .tdb-llac.c4 :is(.v3, .v4) { opacity: 1; }
-.tdb-llac .lg { transition: opacity 1.1s; } .tdb-llac.off .lg { opacity: 0; transition-duration: 0.25s; } .tdb-llac.off .tr { animation: gz-suren 3.4s ease-in-out infinite; }
+.tdb-llac .cv { opacity: 0.25; transition: opacity calc(0.4s / var(--tv, 1)); } .tdb-llac:is(.c1, .c2, .c3, .c4) .v0, .tdb-llac:is(.c2, .c3, .c4) .v1, .tdb-llac:is(.c3, .c4) .v2, .tdb-llac.c4 :is(.v3, .v4) { opacity: 1; }
+.tdb-llac .lg { transition: opacity calc(1.1s / var(--tv, 1)); } .tdb-llac.off .lg { opacity: 0; transition-duration: calc(0.25s / var(--tv, 1)); } .tdb-llac.off .tr { animation: gz-suren calc(3.4s / var(--tv, 1)) ease-in-out infinite; }
 #tdb-llact { position: absolute; left: 50%; top: 10px; transform: translateX(-50%); overflow: hidden; pointer-events: none; padding: 4px 14px; border-radius: 999px; background: #0a1a30e0; border: 1px solid #a8ecff; color: #f2faff; font-size: 0.85rem; white-space: nowrap; }
 #tdb-llact i { position: absolute; inset: 0; background: linear-gradient(90deg, #ff9a3a66, #ffd27a99); transform-origin: 0 50%; transform: scaleX(0); } #tdb-llact span { position: relative; } #tdb-llact.off { border-color: #ffd27a; }
 #tdb-gelor { position: absolute; inset: 0; pointer-events: none; opacity: 0; background: radial-gradient(ellipse at center, transparent 45%, #a8dcff66 80%, #eafaffcc 100%); }
 body.tdb-away :is(#tdb-llact, #tdb-gelor) { display: none; }
-.tdb-enemy.capgira > svg:first-child { transform-box: fill-box; transform-origin: 50% 60%; animation: gz-capgira 0.8s ease-out; } @keyframes gz-capgira { 0% { transform: rotate(-180deg) scale(0.8); } 70% { transform: rotate(14deg) scale(1.08); } 100% { transform: none; } }
-.tdb-corr { pointer-events: none; animation: gz-corr 0.7s steps(3) infinite; } @keyframes gz-corr { 0% { transform: translate(-4px, 0); opacity: 0.9; } 50% { transform: translate(5px, 6px); opacity: 0.4; } 100% { transform: translate(-2px, -7px); opacity: 0.85; } }
-.riuada .ri { animation: gz-riuada 0.75s ease-out both; } @keyframes gz-riuada { 0% { transform: scale(0.3); opacity: 1; } 100% { transform: scale(1.9) translateY(6px); opacity: 0; } }
-.tde-versiosg .abans { animation: gz-cool 1.6s ease-in-out infinite; } .tde-versiosg .avis { transform-box: fill-box; transform-origin: center; animation: gz-avis 1.1s ease-in-out infinite; } @keyframes gz-avis { 50% { transform: scale(1.18); } }
-.tde-arxiucorr .soroll { animation: gz-corr 0.9s steps(3) infinite; }
+.tdb-enemy.capgira > svg:first-child { transform-box: fill-box; transform-origin: 50% 60%; animation: gz-capgira calc(0.8s / var(--tv, 1)) ease-out; } @keyframes gz-capgira { 0% { transform: rotate(-180deg) scale(0.8); } 70% { transform: rotate(14deg) scale(1.08); } 100% { transform: none; } }
+.tdb-corr { pointer-events: none; animation: gz-corr calc(0.7s / var(--tv, 1)) steps(3) infinite; } @keyframes gz-corr { 0% { transform: translate(-4px, 0); opacity: 0.9; } 50% { transform: translate(5px, 6px); opacity: 0.4; } 100% { transform: translate(-2px, -7px); opacity: 0.85; } }
+.riuada .ri { animation: gz-riuada calc(0.75s / var(--tv, 1)) ease-out both; } @keyframes gz-riuada { 0% { transform: scale(0.3); opacity: 1; } 100% { transform: scale(1.9) translateY(6px); opacity: 0; } }
+.tde-versiosg .abans { animation: gz-cool calc(1.6s / var(--tv, 1)) ease-in-out infinite; } .tde-versiosg .avis { transform-box: fill-box; transform-origin: center; animation: gz-avis calc(1.1s / var(--tv, 1)) ease-in-out infinite; } @keyframes gz-avis { 50% { transform: scale(1.18); } }
+.tde-arxiucorr .soroll { animation: gz-corr calc(0.9s / var(--tv, 1)) steps(3) infinite; }
 @media (prefers-reduced-motion: reduce) { .tdb-llac.off .tr, .tdb-enemy.capgira > svg:first-child, .tdb-corr, .riuada .ri, .tde-versiosg :is(.abans, .avis), .tde-arxiucorr .soroll { animation: none; } }
 /* les criatures que juguen amb el llac: l'Iceberg que tapa la volta i la que l'Ós trau de l'aigua */
-.tdb-tap .in { transition: opacity 0.45s, transform 0.45s; animation: gz-tap 0.7s cubic-bezier(0.3, 1.5, 0.6, 1) both; } .tdb-tap.gone .in { opacity: 0; } @keyframes gz-tap { 0% { transform: translateY(40px) scale(0.3); opacity: 0; } 100% { transform: none; opacity: 1; } }
-.tdb-enemy.pescada > svg:first-child { animation: gz-pescada 0.7s ease-out; } @keyframes gz-pescada { 0% { transform: translateY(14px); } 45% { transform: translateY(-46px); } 100% { transform: none; } }
+.tdb-tap .in { transition: opacity calc(0.45s / var(--tv, 1)), transform calc(0.45s / var(--tv, 1)); animation: gz-tap calc(0.7s / var(--tv, 1)) cubic-bezier(0.3, 1.5, 0.6, 1) both; } .tdb-tap.gone .in { opacity: 0; } @keyframes gz-tap { 0% { transform: translateY(40px) scale(0.3); opacity: 0; } 100% { transform: none; opacity: 1; } }
+.tdb-enemy.pescada > svg:first-child { animation: gz-pescada calc(0.7s / var(--tv, 1)) ease-out; } @keyframes gz-pescada { 0% { transform: translateY(14px); } 45% { transform: translateY(-46px); } 100% { transform: none; } }
 @media (prefers-reduced-motion: reduce) { .tdb-tap .in, .tdb-enemy.pescada > svg:first-child { animation: none; } }

@@ -10,17 +10,17 @@
 #tdb-speed span.sel { background: #3b4766; color: #fff; }
 #tdb-speed.on span.sel { background: linear-gradient(135deg, #ffcf3f, #ff8a1f); color: #1e2229; box-shadow: 0 0 10px #ffb02f88; }
 .tdb-map { flex: 1; min-height: 0; position: relative; background: #0b0e14; }
-.tdb-map.shake { animation: td-shake 0.4s; }
+.tdb-map.shake { animation: td-shake calc(0.4s / var(--tv, 1)); }
 @keyframes td-shake { 20% { transform: translate(-6px, 3px); } 40% { transform: translate(5px, -4px); } 60% { transform: translate(-3px, 2px); } 80% { transform: translate(2px, -1px); } }
 #tdb-svg { width: 100%; height: 100%; display: block; position: relative; }
 #tdb-bgsvg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; will-change: transform; } /* (el fons: una capa que no es repinta) */
 .tdb-banner { position: absolute; top: 40%; left: 0; right: 0; text-align: center; font-size: 2.6rem; font-weight: 900; color: #fff; text-shadow: 0 0 20px #9d8bff; opacity: 0; pointer-events: none; }
-.tdb-banner.show { animation: td-banner 1.6s ease; }
+.tdb-banner.show { animation: td-banner calc(1.6s / var(--tv, 1)) ease; }
 @keyframes td-banner { 0% { opacity: 0; transform: scale(1.4); } 20% { opacity: 1; transform: scale(1); } 75% { opacity: 1; } 100% { opacity: 0; } }
-.tdb-flow { animation: td-flow 1.2s linear infinite; }
+.tdb-flow { animation: td-flow calc(1.2s / var(--tv, 1)) linear infinite; }
 @keyframes td-flow { to { stroke-dashoffset: -64; } }
-.tdb-glyphs text { animation: td-hover 6s ease-in-out infinite; }
-.tdb-crystal-gem { animation: td-pulse 2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.tdb-glyphs text { animation: td-hover calc(6s / var(--tv, 1)) ease-in-out infinite; }
+.tdb-crystal-gem { animation: td-pulse calc(2.4s / var(--tv, 1)) ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
 .tdb-slot { cursor: pointer; }
 .tdb-slot-ring { fill: rgba(157, 139, 255, 0.06); stroke: #3a4a6b; stroke-width: 2.5; stroke-dasharray: 6 8; }
 .tdb-slot-ring2 { fill: none; stroke: #2a3550; stroke-width: 1.5; }
@@ -28,34 +28,34 @@
 .tdb-tower-lvl { font-size: 18px; fill: #ffe27a; letter-spacing: 2px; }
 .tdb-tower.asleep .tdc { opacity: 0.35; filter: grayscale(1); }
 .tdb-zz { font-size: 28px; font-weight: 900; fill: #7fb8ff; }
-.tdb-tower.asleep .tdb-zz { opacity: 1; animation: td-zz 1.2s ease-in-out infinite; }
+.tdb-tower.asleep .tdb-zz { opacity: 1; animation: td-zz calc(1.2s / var(--tv, 1)) ease-in-out infinite; }
 .tdb-range-circle { fill: rgba(157, 139, 255, 0.08); stroke: #9d8bff; stroke-width: 2; stroke-dasharray: 8 8; pointer-events: none; }
-.tdb-range-circle.preview { fill: rgba(255, 226, 122, 0.07); stroke: #ffe27a; animation: td-rune 1.2s linear infinite; }
-.tdb-slot.picking .tdb-slot-ring { stroke: #ffe27a; fill: rgba(255, 226, 122, 0.14); animation: td-rune 1s linear infinite; }
-.tdb-enemy .tde { transition: opacity 0.3s; }
+.tdb-range-circle.preview { fill: rgba(255, 226, 122, 0.07); stroke: #ffe27a; animation: td-rune calc(1.2s / var(--tv, 1)) linear infinite; }
+.tdb-slot.picking .tdb-slot-ring { stroke: #ffe27a; fill: rgba(255, 226, 122, 0.14); animation: td-rune calc(1s / var(--tv, 1)) linear infinite; }
+.tdb-enemy .tde { transition: opacity calc(0.3s / var(--tv, 1)); }
 .tdb-enemy.stealth .tde { opacity: 0.18; }
 .tdb-enemy.stealth .tdb-hp { display: none; }
 .tdb-enemy.stunned .tde { filter: drop-shadow(0 0 6px #9fe0ff) saturate(0.4); animation-play-state: paused; }
 .tdb-enemy.slowed .tde { filter: drop-shadow(0 0 5px #3fdc8a); }
-.tdb-enemy.rushed .tde { animation-duration: 1s; }
+.tdb-enemy.rushed .tde { animation-duration: calc(1s / var(--tv, 1)); }
 .tdb-enemy.converted .tde { filter: drop-shadow(0 0 8px #ffc23f) hue-rotate(120deg); }
 .tdb-enemy { pointer-events: none; }
 /* morir: el dibuix s'apaga i es dissol en partícules del seu color */
-.tdb-enemy.dying .tde { animation: td-die 0.25s var(--ease-out) forwards; }
+.tdb-enemy.dying .tde { animation: td-die calc(0.25s / var(--tv, 1)) var(--ease-out) forwards; }
 .tdb-enemy.dying .tdb-hp { display: none; }
 @keyframes td-die { 0% { opacity: 1; filter: brightness(2); } 100% { opacity: 0; scale: 0.6; filter: brightness(3) blur(2px); } }
 .tdb-fx-dissolve { pointer-events: none; }
-.tdb-fx-dissolve rect { animation: td-dis 0.8s ease-out forwards; }
+.tdb-fx-dissolve rect { animation: td-dis calc(0.8s / var(--tv, 1)) ease-out forwards; }
 @keyframes td-dis { 0% { opacity: 1; } 100% { opacity: 0; translate: var(--dx) var(--dy); scale: 0.3; } }
 .tdb-proj { pointer-events: none; }
-.tdb-num { font-size: 18px; font-weight: 900; text-anchor: middle; paint-order: stroke; stroke: #000; stroke-width: 4px; pointer-events: none; animation: td-num 0.8s ease-out forwards; }
+.tdb-num { font-size: 18px; font-weight: 900; text-anchor: middle; paint-order: stroke; stroke: #000; stroke-width: 4px; pointer-events: none; animation: td-num calc(0.8s / var(--tv, 1)) ease-out forwards; }
 .tdb-num.big { font-size: 24px; }
 @keyframes td-num { 0% { transform: translateY(0); opacity: 1; } 100% { transform: translateY(-40px); opacity: 0; } }
-:is(.tdb-fx-ring, .tdb-fx-freeze, .tdb-fx-blast, .tdb-fx-summon, .tdb-fx-pop) { pointer-events: none; animation: td-fx 0.5s ease-out forwards; transform-box: fill-box; transform-origin: center; }
-.tdb-fx-blast { animation-duration: 0.7s; }
+:is(.tdb-fx-ring, .tdb-fx-freeze, .tdb-fx-blast, .tdb-fx-summon, .tdb-fx-pop) { pointer-events: none; animation: td-fx calc(0.5s / var(--tv, 1)) ease-out forwards; transform-box: fill-box; transform-origin: center; }
+.tdb-fx-blast { animation-duration: calc(0.7s / var(--tv, 1)); }
 @keyframes td-fx { 0% { opacity: 1; scale: 0.4; } 100% { opacity: 0; scale: 1.1; } }
-#tdb-student.cheer svg { animation: td-hop 0.4s 3; }
-#tdb-student.hurt svg { animation: td-shake 0.4s; }
+#tdb-student.cheer svg { animation: td-hop calc(0.4s / var(--tv, 1)) 3; }
+#tdb-student.hurt svg { animation: td-shake calc(0.4s / var(--tv, 1)); }
 /* baix: equip o criatura seleccionada */
 /* selector i panell: suren damunt del mapa (el mapa no canvia de mida en obrir-los) */
 .tdb-bottom { position: absolute; left: 0; right: 0; bottom: 0; z-index: 3; background: rgba(16, 19, 29, 0.94); border-top: 1px solid #2c3350; padding: 8px 10px; backdrop-filter: blur(4px); }

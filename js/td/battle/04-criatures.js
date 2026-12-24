@@ -255,7 +255,7 @@ function tdbAbyssCollapse(t, s, ab, x, y, sx, sy, lite = false) {
   tdbBurst(lite ? "abyssLite" : "abyss", sx, sy - 40, Rs, "#a98bff");
   tdbRestart(t.svg, "collapse");
   for (const e of tdb.enemies) if (tdbSeeable(e) && tdbDistTo(e, x, y) <= R) {
-    e.stunT = Math.max(e.stunT, s.stun * ab); e.el?.classList.add("collapsed"); setTimeout(() => e.el?.classList.remove("collapsed"), 900);
+    e.stunT = Math.max(e.stunT, s.stun * ab); e.el?.classList.add("collapsed"); tdbT(() => e.el?.classList.remove("collapsed"), 900);
     if (lite) tdbDamage(e, t.stats.dmg * 0.6, t); // (un poc de mal)
     else e.dist = Math.max(0, e.dist - 40); // (el remolí l'arrossega cap enrere)
     tdbBolt([sx, sy - 74], tdbS(...tdbPos(e)).map((v, i) => v - (i ? e.size * 0.45 : 0)), "#a98bff");
@@ -298,9 +298,9 @@ function tdbKelpTrap(t, s, ab, x, y, r, lite) {
     at.innerHTML = `<ellipse rx="${rs}" ry="${rs * 0.4}" fill="${lite ? "#a98bff" : "#5ff0ff"}" class="bz-lz"/><ellipse rx="${rs}" ry="${rs * 0.4}" fill="none" stroke="${lite ? "#a98bff" : "#5ff0ff"}" stroke-width="3" class="kt-edge"/>`
       + Array.from({ length: n }, (_, i) => { const a = i / n * Math.PI * 2 + (i % 2) * 0.3, k = lite ? 0.9 : 0.35 + (i % 4) * 0.2, ex = Math.cos(a) * rs * k, ey = Math.sin(a) * rs * 0.4 * k, h = lite ? 0 : 50 + (i % 3) * 18;
         return lite ? `<path d="M0 0 Q${(ex * 0.5).toFixed(0)} ${(ey * 0.5 - 26).toFixed(0)} ${ex.toFixed(0)} ${ey.toFixed(0)}" stroke="#a98bff" stroke-width="6" fill="none" stroke-linecap="round" class="kt-root"/>`
-          : `<g transform="translate(${ex.toFixed(0)} ${ey.toFixed(0)})"><g class="kt-stalk" style="animation-delay:${(i * 0.03).toFixed(2)}s"><path d="M0 0 C-8 ${-h * 0.35} 8 ${-h * 0.65} 0 ${-h}" stroke="${i % 2 ? "#8a5cff" : "#a98bff"}" stroke-width="4" fill="none" stroke-linecap="round"/>
+          : `<g transform="translate(${ex.toFixed(0)} ${ey.toFixed(0)})"><g class="kt-stalk" style="animation-delay:calc(${(i * 0.03).toFixed(2)}s / var(--tv, 1))"><path d="M0 0 C-8 ${-h * 0.35} 8 ${-h * 0.65} 0 ${-h}" stroke="${i % 2 ? "#8a5cff" : "#a98bff"}" stroke-width="4" fill="none" stroke-linecap="round"/>
             <path d="M0 ${-h * 0.5} c10 -6 16 -2 18 6 c-8 0 -12 -2 -18 -6 Z M0 ${-h * 0.8} c-10 -6 -16 -2 -18 6 c8 0 12 -2 18 -6 Z" fill="#8a5cff" opacity="0.7"/><circle cy="${-h}" r="4" fill="#5ff0ff"/></g></g>`; }).join("");
-    setTimeout(() => at.remove(), lite ? 900 : 1600);
+    tdbT(() => at.remove(), lite ? 900 : 1600);
   }
   for (const e of tdb.enemies) if (e.hp > 0 && tdbDistTo(e, x, y) <= r) {
     e.stunT = Math.max(e.stunT, s.dur * ab); tdbTrap(e, "root");
@@ -340,8 +340,8 @@ function tdbAbyssScan(t, s, ab, x, y, r, lite) {
         <g class="as-sweep"><path d="M0 0 L${rs} 0 A${rs} ${rs} 0 0 0 ${(rs * Math.cos(-0.6)).toFixed(1)} ${(rs * Math.sin(-0.6)).toFixed(1)} Z" fill="url(#tdb-asg)"/>
         <line x1="0" y1="0" x2="${rs}" y2="0" stroke="#eafdff" stroke-width="3"/></g>
         <defs><radialGradient id="tdb-asg"><stop offset="0" stop-color="#eafdff" stop-opacity="0.7"/><stop offset="1" stop-color="#a98bff" stop-opacity="0.15"/></radialGradient></defs>
-        ${[0.35, 0.65, 1].map((k, i) => `<circle r="${(rs * k).toFixed(0)}" fill="none" stroke="#a98bff" stroke-width="2" class="as-ring" style="animation-delay:${i * 0.15}s"/>`).join("")}`;
-    setTimeout(() => at.remove(), lite ? 700 : 1300);
+        ${[0.35, 0.65, 1].map((k, i) => `<circle r="${(rs * k).toFixed(0)}" fill="none" stroke="#a98bff" stroke-width="2" class="as-ring" style="animation-delay:calc(${i * 0.15}s / var(--tv, 1))"/>`).join("")}`;
+    tdbT(() => at.remove(), lite ? 700 : 1300);
   }
   for (const e of tdb.enemies) if (e.hp > 0 && tdbDistTo(e, x, y) <= r) {
     e.vuln = Math.max(e.vuln, s.vuln); e.vulnT = Math.max(e.vulnT, s.dur * ab); e.revealT = s.dur * ab;
@@ -356,15 +356,15 @@ function tdbInk(x, y) {
   if (!tdbFxOn()) return;
   const [sx, sy] = tdbS(x, y - 50), g = el("g", { class: "tdb-ink", transform: `translate(${sx} ${sy})` }, $("tdb-fx"));
   g.innerHTML = `<circle r="1400" fill="#0a0418" class="ink-veil"/>` + Array.from({ length: 14 }, (_, i) => { const a = i / 14 * Math.PI * 2;
-    return `<circle class="ink-blob" r="${60 + (i % 3) * 30}" fill="${i % 4 ? "#140830" : "#2a1060"}" style="--dx:${(Math.cos(a) * 620).toFixed(0)}px;--dy:${(Math.sin(a) * 380).toFixed(0)}px;animation-delay:${(i % 3) * 0.05}s"/>`; }).join("")
+    return `<circle class="ink-blob" r="${60 + (i % 3) * 30}" fill="${i % 4 ? "#140830" : "#2a1060"}" style="--dx:${(Math.cos(a) * 620).toFixed(0)}px;--dy:${(Math.sin(a) * 380).toFixed(0)}px;animation-delay:calc(${(i % 3) * 0.05}s / var(--tv, 1))"/>`; }).join("")
     + `<g class="ink-core"><circle r="40" fill="#08040e"/><text y="10" font-size="30" font-weight="900" text-anchor="middle" fill="#5ff0ff" font-family="ui-monospace, monospace">HALT</text></g>`;
-  setTimeout(() => g.remove(), 1800);
+  tdbT(() => g.remove(), 1800);
 }
 // la Bioluminescència (Tapís de les fosses): tot el mapa s'encén un moment, de cian a lila
 function tdbLumFlash() {
   if (!tdbFxOn()) return;
   const g = el("rect", { class: "tdb-lumflash", x: -2000, y: -2000, width: 6000, height: 6000 }, $("tdb-fx"));
-  setTimeout(() => g.remove(), 1000);
+  tdbT(() => g.remove(), 1000);
 }
 function tdbBurst(kind, x, y, r, color, rot = 0) { if ($("tdb-fx").childElementCount > tdbFxMax()) return; // rot: graus (els que tenen direcció, com el ping del Catxalot)
   const g = el("g", { class: `tdb-burst ${kind}`, transform: `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${rot.toFixed(1)})` }, $("tdb-fx"));
@@ -374,7 +374,7 @@ function tdbBurst(kind, x, y, r, color, rot = 0) { if ($("tdb-fx").childElementC
     // la Glacera: el bloc de gel que es trenca (trossos en punxa) i la bola de neu
     gelcrac: () => n(8, (i, a) => `<path d="M0 -7 L5 4 L-5 5 Z" fill="${i % 2 ? "#dff8ff" : color}" class="gz-shard" style="--dx:${(Math.cos(a) * r).toFixed(0)}px;--dy:${(Math.sin(a) * r).toFixed(0)}px;--ro:${i * 70}deg"/>`),
     // les llegendàries de la Glacera: l'ona de l'Iceberg, el checkout, l'arrel dels bedolls i el caliu de la cabana
-    onagel: () => [0.45, 0.72, 1].map((k, i) => `<ellipse class="gz-ona2" style="animation-delay:${i * 0.09}s" rx="${(r * k).toFixed(0)}" ry="${(r * k * 0.62).toFixed(0)}" fill="none" stroke="${i === 1 ? "#fff" : color}" stroke-width="${10 - i * 3}"/>`).join("") + n(12, (i, a) => `<path class="gz-shard" style="--dx:${(Math.cos(a) * r * 0.8).toFixed(0)}px;--dy:${(Math.sin(a) * r * 0.5).toFixed(0)}px;--ro:${i * 50}deg" d="M0 -14 L8 8 L-8 9 Z" fill="${i % 2 ? "#dff8ff" : "#7fd0ea"}"/>`),
+    onagel: () => [0.45, 0.72, 1].map((k, i) => `<ellipse class="gz-ona2" style="animation-delay:calc(${i * 0.09}s / var(--tv, 1))" rx="${(r * k).toFixed(0)}" ry="${(r * k * 0.62).toFixed(0)}" fill="none" stroke="${i === 1 ? "#fff" : color}" stroke-width="${10 - i * 3}"/>`).join("") + n(12, (i, a) => `<path class="gz-shard" style="--dx:${(Math.cos(a) * r * 0.8).toFixed(0)}px;--dy:${(Math.sin(a) * r * 0.5).toFixed(0)}px;--ro:${i * 50}deg" d="M0 -14 L8 8 L-8 9 Z" fill="${i % 2 ? "#dff8ff" : "#7fd0ea"}"/>`),
     revert: () => `<circle r="${r}" fill="none" stroke="${color}" stroke-width="4" stroke-dasharray="${(r * 1.2).toFixed(0)} ${(r * 0.4).toFixed(0)}" class="gz-gira"/><path d="M${r} -9 L${r + 7} 5 L${r - 9} 4 Z" fill="${color}" class="gz-gira"/>`,
     arrels: () => n(9, (i, a) => { const q = (k, b) => `${(Math.cos(a + b) * r * k).toFixed(0)} ${(Math.sin(a + b) * r * k * 0.62).toFixed(0)}`; return `<path class="gz-arrel" pathLength="1" d="M0 0 Q${q(0.35, 0.22)} ${q(0.6, 0)} T${q(1, 0.05)}" fill="none" stroke="${i % 2 ? "#ffd86a" : color}" stroke-width="${6 - i % 3}" stroke-linecap="round"/>`; }),
     caliu: () => `<ellipse class="gz-puff" rx="${r}" ry="${(r * 0.62).toFixed(0)}" fill="${color}" opacity="0.25"/>` + n(14, (i, a) => `<path class="gz-shard" style="--dx:${(Math.cos(a) * r * (0.5 + i % 3 * 0.22)).toFixed(0)}px;--dy:${(Math.sin(a) * r * 0.5 - 30).toFixed(0)}px;--ro:0deg" d="M0 -13 Q9 -2 0 8 Q-9 -2 0 -13 Z" fill="${["#ffe14a", "#ff9a3a", "#ff5a3a"][i % 3]}"/>`),
@@ -382,7 +382,7 @@ function tdbBurst(kind, x, y, r, color, rot = 0) { if ($("tdb-fx").childElementC
     // el Processador abissal: remolí d'aigua fosca (espirals que giren cap a dins), venes de llum i un quadrat-qubit que s'enfonsa
     // la bioluminescència: un esclat de llum (estrela de raigs i un nucli blanc) damunt de cada distracció
     // l'Accelerador de partícules: la col·lisió, un flaix blanc, tres ones de xoc i raigs de partícules
-    collide: () => `<circle r="${(r * 0.35).toFixed(0)}" fill="#fff" class="bz-flash"/>${[0.5, 0.8, 1].map((k, i) => `<circle r="${(r * k).toFixed(0)}" fill="none" stroke="${i ? color : "#fff"}" stroke-width="${6 - i * 1.5}" class="bz-gring" style="animation-delay:${i * 0.08}s"/>`).join("")}
+    collide: () => `<circle r="${(r * 0.35).toFixed(0)}" fill="#fff" class="bz-flash"/>${[0.5, 0.8, 1].map((k, i) => `<circle r="${(r * k).toFixed(0)}" fill="none" stroke="${i ? color : "#fff"}" stroke-width="${6 - i * 1.5}" class="bz-gring" style="animation-delay:calc(${i * 0.08}s / var(--tv, 1))"/>`).join("")}
       ${n(16, (i, a) => `<path d="M${(Math.cos(a) * r * 0.2).toFixed(0)} ${(Math.sin(a) * r * 0.2).toFixed(0)} L${(Math.cos(a) * r * 0.95).toFixed(0)} ${(Math.sin(a) * r * 0.95).toFixed(0)}" stroke="${i % 2 ? "#ff5ab0" : color}" stroke-width="2.4" stroke-linecap="round" class="bz-mg"/>`)}`,
     // el Radar de velocitat: el flaix de la multa (un rectangle blanc com una foto) i el marc de la càmera
     multa: () => `<rect x="${-r}" y="${-r * 0.7}" width="${2 * r}" height="${1.4 * r}" rx="6" fill="#fff" class="bz-flash"/><path d="M${-r} ${-r * 0.4} V${-r * 0.7} H${-r * 0.6} M${r * 0.6} ${-r * 0.7} H${r} V${-r * 0.4} M${r} ${r * 0.4} V${r * 0.7} H${r * 0.6} M${-r * 0.6} ${r * 0.7} H${-r} V${r * 0.4}" stroke="#ff3b4e" stroke-width="3" fill="none" class="bz-gring"/>`,
@@ -397,7 +397,7 @@ function tdbBurst(kind, x, y, r, color, rot = 0) { if ($("tdb-fx").childElementC
     // escombrat de llum que gira cap enrere; les agulles fan tres voltes cap enrere a tota velocitat, l'anell de fora gira
     // al revés amb fletxes de rebobinar, sonen tres ones de campana i al final l'esfera es plega cap a dins
     rewind: () => (() => { const R = r * 1.25, f = v => v.toFixed(1), rom = ["XII", "I", "II", "III", "IIII", "V", "VI", "VII", "VIII", "IX", "X", "XI"];
-      return `<g class="bz-rwall">${[0, 1, 2].map(k => `<circle r="${f(R * 0.9)}" fill="none" stroke="#ffd27a" stroke-width="3" class="bz-chime" style="animation-delay:${0.15 + k * 0.28}s"/>`).join("")}
+      return `<g class="bz-rwall">${[0, 1, 2].map(k => `<circle r="${f(R * 0.9)}" fill="none" stroke="#ffd27a" stroke-width="3" class="bz-chime" style="animation-delay:calc(${0.15 + k * 0.28}s / var(--tv, 1))"/>`).join("")}
       <circle r="${f(R)}" fill="#160f2a" fill-opacity="0.7" stroke="${color}" stroke-width="4"/><circle r="${f(R * 0.93)}" fill="none" stroke="#ffd27a" stroke-width="1.4" opacity="0.7"/>
       ${n(60, (i, a) => `<path d="M${f(Math.cos(a) * R * (i % 5 ? 0.86 : 0.8))} ${f(Math.sin(a) * R * (i % 5 ? 0.86 : 0.8))} L${f(Math.cos(a) * R * 0.91)} ${f(Math.sin(a) * R * 0.91)}" stroke="#fff" stroke-width="${i % 5 ? 1.2 : 2.6}" stroke-linecap="round"/>`)}
       ${rom.map((t, i) => { const a = i * Math.PI / 6 - Math.PI / 2; return `<text x="${f(Math.cos(a) * R * 0.66)}" y="${f(Math.sin(a) * R * 0.66 + 5)}" text-anchor="middle" font-size="${f(R * 0.13)}" font-family="Georgia, serif" font-weight="700" fill="#ffd27a">${t}</text>`; }).join("")}
@@ -415,14 +415,14 @@ function tdbBurst(kind, x, y, r, color, rot = 0) { if ($("tdb-fx").childElementC
     lumring: () => `<circle r="${r}" fill="${color}" class="bz-lz"/><circle r="${r}" fill="none" stroke="${color}" stroke-width="5" class="bz-edge"/><circle r="${r * 0.7}" fill="none" stroke="#a98bff" stroke-width="3" class="bz-edge"/>`,
     lum: () => `<circle r="${r}" fill="${color}" opacity="0.35" class="bz-flash"/><g class="bz-qsq">${n(8, (i, a) => `<path d="M0 0 L${(Math.cos(a) * r).toFixed(0)} ${(Math.sin(a) * r).toFixed(0)}" stroke="${i % 2 ? "#a98bff" : "#eafdff"}" stroke-width="3" stroke-linecap="round"/>`)}</g><circle r="9" fill="#fff" class="bz-core"/>`,
     // la marea inversa: tres onades que s'obrin (arcs de cresta) i una ona de fons
-    tide: () => `<circle r="${r}" fill="${color}" class="bz-lz"/>` + [0, 1, 2].map(i => `<g class="bz-tw" style="animation-delay:${i * 0.18}s">${n(10, (j, a) => `<path d="M${(Math.cos(a) * r).toFixed(0)} ${(Math.sin(a) * r).toFixed(0)} q${(Math.cos(a + 1.57) * 18).toFixed(0)} ${(Math.sin(a + 1.57) * 18 - 10).toFixed(0)} ${(Math.cos(a + 1.57) * 36).toFixed(0)} ${(Math.sin(a + 1.57) * 36).toFixed(0)}" stroke="${j % 2 ? "#a98bff" : color}" stroke-width="5" fill="none" stroke-linecap="round"/>`)}</g>`).join(""),
+    tide: () => `<circle r="${r}" fill="${color}" class="bz-lz"/>` + [0, 1, 2].map(i => `<g class="bz-tw" style="animation-delay:calc(${i * 0.18}s / var(--tv, 1))">${n(10, (j, a) => `<path d="M${(Math.cos(a) * r).toFixed(0)} ${(Math.sin(a) * r).toFixed(0)} q${(Math.cos(a + 1.57) * 18).toFixed(0)} ${(Math.sin(a + 1.57) * 18 - 10).toFixed(0)} ${(Math.cos(a + 1.57) * 36).toFixed(0)} ${(Math.sin(a + 1.57) * 36).toFixed(0)}" stroke="${j % 2 ? "#a98bff" : color}" stroke-width="5" fill="none" stroke-linecap="round"/>`)}</g>`).join(""),
     // l'Eriçó Σ: corona de punxes que ixen disparades i una Σ de llum
     urchin: () => `<circle r="${r}" fill="${color}" class="bz-lz"/><circle r="${r}" fill="none" stroke="#a98bff" stroke-width="4" class="bz-edge"/>` + n(24, (i, a) => `<g style="--dx:${(Math.cos(a) * r).toFixed(0)}px;--dy:${(Math.sin(a) * r).toFixed(0)}px" class="bz-shard"><path transform="rotate(${(a * 180 / Math.PI).toFixed(0)})" d="M-10 0 L14 0" stroke="${i % 2 ? "#a98bff" : color}" stroke-width="4" stroke-linecap="round"/></g>`)
       + `<text class="bz-sig" font-size="${(r * 0.6).toFixed(0)}" font-weight="900" fill="${color}" text-anchor="middle" dy="0.35em">Σ</text>`,
     // la tala: fulles de kelp que cauen giravoltant
     leaves: () => n(7, (i, a) => `<g style="--dx:${(Math.cos(a) * r).toFixed(0)}px;--dy:${(Math.sin(a) * r * 0.6 + 20).toFixed(0)}px" class="bz-shard"><path transform="rotate(${(a * 57).toFixed(0)})" d="M0 0 C6 -10 4 -22 0 -28 C-4 -22 -6 -10 0 0 Z" fill="${i % 2 ? color : "#5aa04a"}"/></g>`),
     // la fresa del corall: ous roses i blancs que pugen i una ona rosa
-    spawn: () => `<circle r="${r}" fill="${color}" class="bz-lz"/><circle r="${r}" fill="none" stroke="${color}" stroke-width="4" class="bz-edge"/>` + n(18, (i, a) => `<circle class="bz-egg" r="${(3 + (i % 3)).toFixed(0)}" fill="${i % 2 ? "#fff0f4" : color}" style="--dx:${(Math.cos(a) * r * 0.7).toFixed(0)}px;--dy:${(Math.sin(a) * r * 0.4 - 60 - (i % 4) * 14).toFixed(0)}px;animation-delay:${(i % 5) * 0.05}s"/>`),
+    spawn: () => `<circle r="${r}" fill="${color}" class="bz-lz"/><circle r="${r}" fill="none" stroke="${color}" stroke-width="4" class="bz-edge"/>` + n(18, (i, a) => `<circle class="bz-egg" r="${(3 + (i % 3)).toFixed(0)}" fill="${i % 2 ? "#fff0f4" : color}" style="--dx:${(Math.cos(a) * r * 0.7).toFixed(0)}px;--dy:${(Math.sin(a) * r * 0.4 - 60 - (i % 4) * 14).toFixed(0)}px;animation-delay:calc(${(i % 5) * 0.05}s / var(--tv, 1))"/>`),
     abyssLite: () => `<circle r="${r}" fill="#0a0620" opacity="0.45" class="bz-zone"/><circle r="${r}" fill="none" stroke="${color}" stroke-width="7" class="bz-edge"/>`,
     abyss: () => `<circle r="${r}" fill="#0a0620" opacity="0.55" class="bz-zone"/><circle r="${r}" fill="none" stroke="${color}" stroke-width="8" class="bz-edge"/>
       <g class="bz-swirl">${n(6, (i, a) => `<path d="M0 0 Q${(Math.cos(a) * r * 0.5).toFixed(0)} ${(Math.sin(a) * r * 0.5).toFixed(0)} ${(Math.cos(a + 1.2) * r).toFixed(0)} ${(Math.sin(a + 1.2) * r).toFixed(0)}" fill="none" stroke="${i % 2 ? "#5ff0ff" : color}" stroke-width="5" stroke-linecap="round" opacity="0.85"/>`)}</g>
@@ -433,22 +433,22 @@ function tdbBurst(kind, x, y, r, color, rot = 0) { if ($("tdb-fx").childElementC
       <circle r="${r}" fill="#2a1a5a" opacity="0.35" class="bz-flash"/><path class="bz-inf" d="M0 0 C-${r * 0.3} -${r * 0.4} -${r * 0.8} -${r * 0.4} -${r * 0.8} 0 C-${r * 0.8} ${r * 0.4} -${r * 0.3} ${r * 0.4} 0 0 C${r * 0.3} -${r * 0.4} ${r * 0.8} -${r * 0.4} ${r * 0.8} 0 C${r * 0.8} ${r * 0.4} ${r * 0.3} ${r * 0.4} 0 0" fill="none" stroke="${color}" stroke-width="8"/>` +
       n(8, (i, a) => `<g style="--dx:${(Math.cos(a) * r).toFixed(0)}px;--dy:${(Math.sin(a) * r).toFixed(0)}px" class="bz-shard"><path transform="rotate(${(a * 180 / Math.PI).toFixed(0)}) scale(2)" d="M-7 -9 L9 0 L-7 9 Z" fill="#c58cff" stroke="#fff" stroke-width="1.2"/></g>`),
     // la Balena: un brollador de bits que puja i cau, i una ona de dades
-    data: () => `<circle r="${r}" fill="none" stroke="${color}" stroke-width="5" class="bz-wave"/>` + n(14, (i, a) => `<text class="bz-bit" style="--dx:${(Math.cos(a) * r * 0.8).toFixed(0)}px;--dy:${(Math.sin(a) * r * 0.5 - 40).toFixed(0)}px;animation-delay:${(i * 0.03).toFixed(2)}s" font-size="22" font-weight="800" fill="${color}" text-anchor="middle">${i % 2}</text>`),
+    data: () => `<circle r="${r}" fill="none" stroke="${color}" stroke-width="5" class="bz-wave"/>` + n(14, (i, a) => `<text class="bz-bit" style="--dx:${(Math.cos(a) * r * 0.8).toFixed(0)}px;--dy:${(Math.sin(a) * r * 0.5 - 40).toFixed(0)}px;animation-delay:calc(${(i * 0.03).toFixed(2)}s / var(--tv, 1))" font-size="22" font-weight="800" fill="${color}" text-anchor="middle">${i % 2}</text>`),
     // el Bernat: la brossa ix volant de la paperera (boles de paper) amb el símbol de reciclar que gira
     gc: () => `<circle r="${r}" fill="${color}" opacity="0.18" class="bz-flash"/><g class="bz-rec"><path d="M-22 12 L0 -24 L22 12 Z" fill="none" stroke="${color}" stroke-width="6" stroke-linejoin="round"/><path d="M-8 -6 l8 -8 l4 8" stroke="${color}" stroke-width="4" fill="none"/></g>` +
       n(12, (i, a) => `<g class="bz-shard" style="--dx:${(Math.cos(a) * r).toFixed(0)}px;--dy:${(Math.sin(a) * r).toFixed(0)}px">${i % 3 === 0 ? `<rect x="-6" y="-10" width="12" height="20" rx="3" fill="#9aa8b8" stroke="#e8eef6" stroke-width="1.6"/>` : i % 3 === 1 ? `<path d="M-5 -12 H5 V-6 L8 0 V12 H-8 V0 L-5 -6 Z" fill="#3fdc8a" opacity="0.8" stroke="#bff7d8" stroke-width="1.4"/>` : `<circle r="10" fill="#e8eef6" stroke="#9aa8b8" stroke-width="2"/><path d="M-5 -3 l9 4 M-2 6 l6 -8" stroke="#9aa8b8" stroke-width="1.4"/>`}</g>`),
     // l'Anguila de corrent altern: un anell de llamps en zig-zag i espurnes
     zap: () => `<path class="bz-zap" d="${n(16, (i, a) => `${i ? "L" : "M"}${(Math.cos(a) * r * (i % 2 ? 0.75 : 1)).toFixed(1)} ${(Math.sin(a) * r * (i % 2 ? 0.75 : 1)).toFixed(1)} `)}Z" fill="none" stroke="#ffe27a" stroke-width="4" stroke-linejoin="round"/>` + n(8, (i, a) => `<g class="bz-shard" style="--dx:${(Math.cos(a) * r * 1.2).toFixed(0)}px;--dy:${(Math.sin(a) * r * 1.2).toFixed(0)}px"><path d="M-3 -6 L2 -1 L-2 0 L3 6" stroke="#fff" stroke-width="2" fill="none"/></g>`),
     // el Pop de Taylor: l'ona de so, tres arcs de cercle que s'obrin
-    sound: () => [0, 1, 2].map(i => `<circle r="${(r * (0.45 + i * 0.28)).toFixed(0)}" fill="none" stroke="${color}" stroke-width="${4 - i}" stroke-dasharray="${(r * 0.5).toFixed(0)} ${(r * 0.25).toFixed(0)}" class="bz-wave bz-spin" style="animation-delay:${i * 0.07}s"/>`).join(""),
+    sound: () => [0, 1, 2].map(i => `<circle r="${(r * (0.45 + i * 0.28)).toFixed(0)}" fill="none" stroke="${color}" stroke-width="${4 - i}" stroke-dasharray="${(r * 0.5).toFixed(0)} ${(r * 0.25).toFixed(0)}" class="bz-wave bz-spin" style="animation-delay:calc(${i * 0.07}s / var(--tv, 1))"/>`).join(""),
     // la Tortuga: la promesa (un hexàgon) es tanca de colp i el ⟳ gira: await
     await: () => `<path class="bz-hex" d="${n(6, (i, a) => `${i ? "L" : "M"}${(Math.cos(a) * r * 0.5).toFixed(1)} ${(Math.sin(a) * r * 0.5).toFixed(1)} `)}Z" fill="${color}" fill-opacity="0.25" stroke="${color}" stroke-width="4" stroke-linejoin="round"/><text class="bz-rec" font-size="30" font-weight="900" fill="#fff" text-anchor="middle" dy="0.35em">⟳</text>`,
     // el Catxalot: el ping del sonar, arcs cap a on mira, un darrere de l'altre
-    sonar: () => [0, 1, 2].map(i => `<path class="bz-ping" style="animation-delay:${i * 0.12}s" d="M${(-r * 0.2).toFixed(0)} ${(-r * 0.6).toFixed(0)} Q${(-r * 0.75).toFixed(0)} 0 ${(-r * 0.2).toFixed(0)} ${(r * 0.6).toFixed(0)}" fill="none" stroke="${color}" stroke-width="5" stroke-linecap="round"/>`).join(""),
+    sonar: () => [0, 1, 2].map(i => `<path class="bz-ping" style="animation-delay:calc(${i * 0.12}s / var(--tv, 1))" d="M${(-r * 0.2).toFixed(0)} ${(-r * 0.6).toFixed(0)} Q${(-r * 0.75).toFixed(0)} 0 ${(-r * 0.2).toFixed(0)} ${(r * 0.6).toFixed(0)}" fill="none" stroke="${color}" stroke-width="5" stroke-linecap="round"/>`).join(""),
     // el Pop de Taylor (crítica): la Σ gegant que es forma i esclata en anells
-    sigma: () => `<text class="bz-sig" font-size="${(r * 0.9).toFixed(0)}" font-weight="900" fill="${color}" text-anchor="middle" dy="0.35em">Σ</text>` + [0.5, 0.8, 1].map((k, i) => `<circle r="${(r * k).toFixed(0)}" fill="none" stroke="${color}" stroke-width="3" class="bz-wave" style="animation-delay:${i * 0.08}s"/>`).join(""),
+    sigma: () => `<text class="bz-sig" font-size="${(r * 0.9).toFixed(0)}" font-weight="900" fill="${color}" text-anchor="middle" dy="0.35em">Σ</text>` + [0.5, 0.8, 1].map((k, i) => `<circle r="${(r * k).toFixed(0)}" fill="none" stroke="${color}" stroke-width="3" class="bz-wave" style="animation-delay:calc(${i * 0.08}s / var(--tv, 1))"/>`).join(""),
   }[kind]?.() || TDB_BURST_EXTRA[kind]?.(r, n, color) || ""; // (els del parc, 10-parc.js)
-  setTimeout(() => g.remove(), kind === "rewind" ? 1700 : kind === "inf" || kind === "abyss" || kind === "abyssLite" || kind === "tide" ? 1400 : 1000);
+  tdbT(() => g.remove(), kind === "rewind" ? 1700 : kind === "inf" || kind === "abyss" || kind === "abyssLite" || kind === "tide" ? 1400 : 1000);
 }
 // Balena big data: amb prou dades, un bolcat que colpeja totes les distraccions del mapa
 function tdbData(b) {
@@ -482,8 +482,8 @@ function tdbWind(t, mult) {
   const T = TD_DEFENDERS[t.id].tidal, best = tdbWindSpot(t);
   if (!best) return;
   const heat = TD_DEFENDERS[t.id].heat, g = el("g", { class: `tdb-front wind${heat ? " heat" : ""}` }, $("tdb-lines"));
-  if (heat) g.innerHTML = `<g class="tdb-front-in"><ellipse rx="24" ry="46" fill="#ff7a2a" opacity="0.16"/><ellipse rx="12" ry="36" fill="#ffd27a" opacity="0.12"/>${[-30, -10, 10, 30].map((y, i) => `<path class="tdb-gust" style="animation-delay:${-i * 0.15}s" d="M10 ${y - 12} C2 ${y - 6} 14 ${y} 6 ${y + 6} C-2 ${y + 12} 10 ${y + 16} 4 ${y + 20}" fill="none" stroke="${i % 2 ? "#ffb347" : "#ff7a2a"}" stroke-width="3.6" stroke-linecap="round"/>`).join("")}</g>`;
-  else g.innerHTML = `<g class="tdb-front-in"><ellipse rx="22" ry="44" fill="#bff4ff" opacity="0.14"/>${[-30, -10, 10, 30].map((y, i) => `<path class="tdb-gust" style="animation-delay:${-i * 0.15}s" d="M14 ${y} C2 ${y - 10} -10 ${y - 4} -12 ${y + 4} C-13 ${y + 10} -4 ${y + 12} 0 ${y + 6}" fill="none" stroke="#dff6ff" stroke-width="4" stroke-linecap="round"/>`).join("")}</g>`;
+  if (heat) g.innerHTML = `<g class="tdb-front-in"><ellipse rx="24" ry="46" fill="#ff7a2a" opacity="0.16"/><ellipse rx="12" ry="36" fill="#ffd27a" opacity="0.12"/>${[-30, -10, 10, 30].map((y, i) => `<path class="tdb-gust" style="animation-delay:calc(${-i * 0.15}s / var(--tv, 1))" d="M10 ${y - 12} C2 ${y - 6} 14 ${y} 6 ${y + 6} C-2 ${y + 12} 10 ${y + 16} 4 ${y + 20}" fill="none" stroke="${i % 2 ? "#ffb347" : "#ff7a2a"}" stroke-width="3.6" stroke-linecap="round"/>`).join("")}</g>`;
+  else g.innerHTML = `<g class="tdb-front-in"><ellipse rx="22" ry="44" fill="#bff4ff" opacity="0.14"/>${[-30, -10, 10, 30].map((y, i) => `<path class="tdb-gust" style="animation-delay:calc(${-i * 0.15}s / var(--tv, 1))" d="M14 ${y} C2 ${y - 10} -10 ${y - 4} -12 ${y + 4} C-13 ${y + 10} -4 ${y + 12} 0 ${y + 6}" fill="none" stroke="#dff6ff" stroke-width="4" stroke-linecap="round"/>`).join("")}</g>`;
   (tdb.fronts ||= []).push({ t, P: best.P, d: best.d, end: Math.max(0, best.d - T.len), speed: T.speed, dps: t.stats.dmg * T.dps * mult, el: g, wind: true });
 }
 // Turbina mareomotriu: hi ha cap tram amb corrent dins de l'abast?
@@ -520,18 +520,18 @@ function tdbSummonFromStudent(t) {
   const mx = (bx + x1) / 2, my = Math.min(by, y1) - 160;
   const st = $("tdb-student");
   tdbRestart(st, "cast");
-  setTimeout(() => st.classList.remove("cast"), 500);
+  tdbT(() => st.classList.remove("cast"), 500);
   tdbFx("summon", bx, by - 30, color);
   t.cd += TDB_FLY / 1000;
   t.el.animate([
     { transform: `translate(${bx}px, ${by}px) scale(0.15)`, opacity: 0.4 },
     { transform: `translate(${mx}px, ${my}px) scale(0.55)`, opacity: 1, offset: 0.5 },
     { transform: `translate(${x1}px, ${y1}px) scale(1)`, opacity: 1 },
-  ], { duration: TDB_FLY, easing: "ease-in-out" });
+  ], { duration: TDB_FLY / tdbV(), easing: "ease-in-out" });
   // estela de llum darrere
   const trail = el("path", { d: `M${bx} ${by} Q${2 * mx - (bx + x1) / 2} ${2 * my - (by + y1) / 2} ${x1} ${y1}`, class: "tdb-trail", stroke: color, style: `color:${color}`, pathLength: 1 }, $("tdb-fx"));
-  setTimeout(() => trail.remove(), TDB_FLY + 300);
-  setTimeout(() => tdb && tdbFx("summon", x1, y1, color), TDB_FLY);
+  tdbT(() => trail.remove(), TDB_FLY + 300);
+  tdbT(() => tdb && tdbFx("summon", x1, y1, color), TDB_FLY);
 }
 // L'ànima de l'enemic vola fins al cristall, que s'il·lumina en rebre-la
 function tdbSoul(e) {
@@ -549,7 +549,7 @@ function tdbSoul(e) {
     { transform: `translate(${x0}px, ${sy - 30}px) scale(1)`, offset: 0.15 },
     { transform: `translate(${mx}px, ${my}px) scale(1)`, offset: 0.55 },
     { transform: `translate(${x1}px, ${y1 - 10}px) scale(0.6)` },
-  ], { duration: dur, easing: "ease-in", delay: 250, fill: "backwards" });
+  ], { duration: dur / tdbV(), easing: "ease-in", delay: 250 / tdbV(), fill: "backwards" });
   a.onfinish = () => {
     g.remove();
     const cr = $("tdb-crystal");

@@ -40,7 +40,7 @@ Object.assign(TD_SPECIAL_FX, {
     const pool = tdbInRange(t).filter(o => !o.def.pile && !o.def.fake), e = pool.filter(o => !o.def.boss).sort((a, b) => b.hp - a.hp)[0] || pool[0]; if (!e) return;
     const [tx, ty] = tdbMtTop(t), [x, y] = tdbHead(e), boss = !!e.def.boss;
     tdbMtFx(`<path d="M${(tx - 8).toFixed(0)} ${ty.toFixed(0)} L${(x - 26).toFixed(0)} ${(y + 22).toFixed(0)} L${(x + 26).toFixed(0)} ${(y + 22).toFixed(0)} L${(tx + 8).toFixed(0)} ${ty.toFixed(0)} Z" fill="${TD_GLOW.prg}" opacity="0.28"/>
-      ${[0, 1, 2].map(i => `<ellipse class="mn-tractor" style="animation-delay:${(i * 0.18).toFixed(2)}s" cx="${x.toFixed(0)}" cy="${(y + 14).toFixed(0)}" rx="22" ry="6" fill="none" stroke="#e8fff2" stroke-width="2"/>`).join("")}`, 900, "flash");
+      ${[0, 1, 2].map(i => `<ellipse class="mn-tractor" style="animation-delay:calc(${(i * 0.18).toFixed(2)}s / var(--tv, 1))" cx="${x.toFixed(0)}" cy="${(y + 14).toFixed(0)}" rx="22" ry="6" fill="none" stroke="#e8fff2" stroke-width="2"/>`).join("")}`, 900, "flash");
     e.stunT = Math.max(e.stunT, boss ? s.stun : 0.8); e.el?.classList.add("mn-abduct");
     tdbNumber(tx, ty - 50, boss ? "🛸 abducció! (el cap, atordit)" : "🛸 abducció!", TD_GLOW.prg, true);
     tdbLater(0.8, () => { if (!tdb || tdb.over) return; e.el?.classList.remove("mn-abduct"); if (e.hp <= 0) return;
@@ -165,7 +165,7 @@ Object.assign(TD_SPECIAL_FX, {
       [-0.55, 2, 0.34, "#3e4560", 0.65], [-0.15, -8, 0.42, "#3e4560", 0.7], [0.3, -6, 0.4, "#3e4560", 0.68], [0.65, 4, 0.3, "#3e4560", 0.6],
       [-0.35, 12, 0.34, "#262a3a", 0.92], [0.05, 10, 0.4, "#262a3a", 0.95], [0.45, 12, 0.34, "#262a3a", 0.92], [-0.2, -24, 0.16, "#8a92b0", 0.22], [0.25, -28, 0.18, "#8a92b0", 0.2]]
       .map(([k, dy, r, c, o]) => `<circle cx="${(x + k * R).toFixed(0)}" cy="${(cy + dy).toFixed(0)}" r="${(r * R).toFixed(0)}" fill="${c}" opacity="${o}"/>`).join("");
-    const rain = Array.from({ length: Math.round(R / 7) }, (_, i) => { const xx = x - R * 0.8 + i / Math.max(1, Math.round(R / 7) - 1) * R * 1.6; return `<path class="mt-drop" style="animation-delay:-${(i * 0.11 % 0.5).toFixed(2)}s" d="M${xx.toFixed(0)} ${(cy + R * 0.3).toFixed(0)} l-3 14" stroke="#4af0ff" stroke-width="2.4" stroke-linecap="round"/>`; }).join("");
+    const rain = Array.from({ length: Math.round(R / 7) }, (_, i) => { const xx = x - R * 0.8 + i / Math.max(1, Math.round(R / 7) - 1) * R * 1.6; return `<path class="mt-drop" style="animation-delay:calc(-${(i * 0.11 % 0.5).toFixed(2)}s / var(--tv, 1))" d="M${xx.toFixed(0)} ${(cy + R * 0.3).toFixed(0)} l-3 14" stroke="#4af0ff" stroke-width="2.4" stroke-linecap="round"/>`; }).join("");
     const ms = dur * 1000 / Math.max(1, tdb.speed || 1); tdbMtFx(`<g class="mn-storm">${cloud}</g><g class="mt-rainbox" style="--fall:${(y - cy - R * 0.3).toFixed(0)}px">${rain}</g>`, ms, "mn-long").style.animationDuration = `${ms}ms`;
     for (let k = 0; k * s.every2 < dur; k++) tdbLater(0.2 + k * s.every2, () => { if (!tdb || tdb.over) return;
       const pool = tdb.enemies.filter(o => o.hp > 0 && !o.def.pile && tdbDistTo(o, wx, wy) <= s.radius); for (const o of pool) tdbSlow(o, s.slow, 0.6);
@@ -199,7 +199,7 @@ function tdbMhNouTick2(t, dt) {
     t.guT = D.gust.every; const pool = tdbInRange(t).filter(o => !o.def.pile); if (pool.length) {
       for (const o of pool) o.dist = Math.max(0, o.dist - (o.def.boss ? D.gust.boss : D.gust.push));
       const [wx, wy] = tdbTPos(t), [sx, sy] = tdbS(wx, wy), R = tdbS(wx + t.stats.range, wy)[0] - sx;
-      tdbMtFx(`<g class="mn-wind">${[-0.3, 0, 0.3].map((k, i) => `<path style="animation-delay:${(i * 0.1).toFixed(1)}s" d="M${(sx - R * 0.6).toFixed(0)} ${(sy + 40 + k * 80).toFixed(0)} q${(R * 0.3).toFixed(0)} -18 ${(R * 0.6).toFixed(0)} 0 t${(R * 0.6).toFixed(0)} 0" stroke="#e8f4ff" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.7"/>`).join("")}</g>`, 700);
+      tdbMtFx(`<g class="mn-wind">${[-0.3, 0, 0.3].map((k, i) => `<path style="animation-delay:calc(${(i * 0.1).toFixed(1)}s / var(--tv, 1))" d="M${(sx - R * 0.6).toFixed(0)} ${(sy + 40 + k * 80).toFixed(0)} q${(R * 0.3).toFixed(0)} -18 ${(R * 0.6).toFixed(0)} 0 t${(R * 0.6).toFixed(0)} 0" stroke="#e8f4ff" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.7"/>`).join("")}</g>`, 700);
       tdbNumber(sx, sy - 90, "💨", "#e8f4ff"); }
   }
   if (D.river) { // (16/12) el riu: quan hi ha distraccions dins, hi passen les ones; les que el creuen, mullades

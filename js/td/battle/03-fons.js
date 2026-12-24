@@ -24,7 +24,7 @@ function tdbBackgroundOf(world) {
     <radialGradient id="tdb-vig" gradientUnits="userSpaceOnUse" cx="800" cy="450" r="1150"><stop offset="0.5" stop-color="#000" stop-opacity="0"/><stop offset="0.85" stop-color="#000" stop-opacity="0.55"/></radialGradient>
     <g stroke="#1a2233" stroke-width="1">${grid}</g>
     <g class="tdb-glyphs" fill="#9d8bff" opacity="0.08" font-family="ui-monospace, Consolas, monospace" font-weight="800">${glyphs.map(([t, x, y], i) =>
-      `<text x="${x}" y="${y}" font-size="${i % 3 ? 44 : 64}" style="animation-delay:${-i * 1.3}s">${t}</text>`).join("")}</g>
+      `<text x="${x}" y="${y}" font-size="${i % 3 ? 44 : 64}" style="animation-delay:calc(${-i * 1.3}s / var(--tv, 1))">${t}</text>`).join("")}</g>
     <polyline points="${pts}" fill="none" stroke="#141a27" stroke-width="86" stroke-linejoin="round" stroke-linecap="round"/>
     <polyline points="${pts}" fill="none" stroke="#2b3a5c" stroke-width="86" stroke-linejoin="round" stroke-linecap="round" opacity="0.35" stroke-dasharray="2 10"/>
     <polyline points="${pts}" fill="none" stroke="#4a5f8f" stroke-width="3" stroke-linejoin="round" stroke-dasharray="14 18" class="tdb-flow"/>
@@ -56,7 +56,7 @@ function tdbLabBackground(world) {
     <text y="6" text-anchor="middle" font-size="13" font-family="ui-monospace, Consolas, monospace" fill="#5a6270">${["μC", "ALU", "RAM", "CPU", "IO"][Math.floor(rnd() * 5)]}</text></g>`;
   const res = (x, y, a) => `<g transform="translate(${x} ${y}) rotate(${a})"><path d="M-34 0 H34" stroke="#b8b8b8" stroke-width="3"/><rect x="-20" y="-8" width="40" height="16" rx="7" fill="#d8b98a"/>
     ${[-10, -3, 4, 12].map((xx, i) => `<rect x="${xx}" y="-8" width="3.5" height="16" fill="${["#8a4a1a", "#000", "#d43a2a", "#d8a83a"][i]}"/>`).join("")}</g>`;
-  const led = (x, y, c, i) => `<g transform="translate(${x} ${y})"><circle r="14" fill="${c}" opacity="0.18" class="tdb-led" style="animation-delay:${(-i * 0.7).toFixed(1)}s"/><circle r="7" fill="${c}"/><circle cx="-2" cy="-2" r="2.4" fill="#fff" opacity="0.8"/></g>`;
+  const led = (x, y, c, i) => `<g transform="translate(${x} ${y})"><circle r="14" fill="${c}" opacity="0.18" class="tdb-led" style="animation-delay:calc(${(-i * 0.7).toFixed(1)}s / var(--tv, 1))"/><circle r="7" fill="${c}"/><circle cx="-2" cy="-2" r="2.4" fill="#fff" opacity="0.8"/></g>`;
   let comps = "";
   for (let i = 0, n = 0; i < 500 && n < 16; i++) {
     const x = Math.round(rnd() * 1600), y = Math.round(40 + rnd() * 820), kind = n % 4;
@@ -94,7 +94,7 @@ function tdbCloudBackground(world) {
   const stars = Array.from({ length: 90 }, () => `<circle cx="${(-600 + rnd() * 2800).toFixed(0)}" cy="${(-400 + rnd() * 1700).toFixed(0)}" r="${(0.8 + rnd() * 1.8).toFixed(1)}" fill="#fff" opacity="${(0.2 + rnd() * 0.5).toFixed(2)}"/>`).join("");
   const cables = Array.from({ length: 10 }, (_, i) => { const x = -200 + i * 220 + rnd() * 80;
     return `<path d="M${x.toFixed(0)} -400 C${(x + 40).toFixed(0)} 0 ${(x - 40).toFixed(0)} 400 ${(x + 20).toFixed(0)} 1300" stroke="#4ad8ff" stroke-width="2" fill="none" opacity="0.18"/>
-      <circle r="4" fill="#bff4ff" class="tdb-packet" style="offset-path: path('M${x.toFixed(0)} -400 C${(x + 40).toFixed(0)} 0 ${(x - 40).toFixed(0)} 400 ${(x + 20).toFixed(0)} 1300'); animation-delay:${(-rnd() * 6).toFixed(1)}s"/>`; }).join("");
+      <circle r="4" fill="#bff4ff" class="tdb-packet" style="offset-path: path('M${x.toFixed(0)} -400 C${(x + 40).toFixed(0)} 0 ${(x - 40).toFixed(0)} 400 ${(x + 20).toFixed(0)} 1300'); animation-delay:calc(${(-rnd() * 6).toFixed(1)}s / var(--tv, 1))"/>`; }).join("");
   return `<rect x="-1600" y="-900" width="4800" height="2700" fill="#0b1430"/>
     <radialGradient id="tdb-vig" gradientUnits="userSpaceOnUse" cx="800" cy="450" r="1150"><stop offset="0.5" stop-color="#000" stop-opacity="0"/><stop offset="0.85" stop-color="#000" stop-opacity="0.5"/></radialGradient>
     ${stars}${far}${cables}${near}
@@ -133,23 +133,23 @@ function tdbCableBackground(world) {
     const dd = `M${x0} ${y0} C${a} ${b} ${c} ${d2} ${x1} ${y1}`;
     return `<path d="${dd}" stroke="#000" stroke-width="34" opacity="0.35" fill="none" transform="translate(6 12)"/><path d="${dd}" stroke="#20242c" stroke-width="30" fill="none"/>
       <path d="${dd}" stroke="#3a4250" stroke-width="30" stroke-dasharray="6 22" fill="none"/><path d="${dd}" stroke="#2a3038" stroke-width="12" fill="none"/>
-      <path class="tdb-pulse" style="animation-delay:${-i * 1.3}s" d="${dd}" stroke="${["#4ad8ff", "#c58cff", "#3fdc8a"][i]}" stroke-width="5" stroke-dasharray="40 900" fill="none" stroke-linecap="round"/>`; }).join("");
+      <path class="tdb-pulse" style="animation-delay:calc(${-i * 1.3}s / var(--tv, 1))" d="${dd}" stroke="${["#4ad8ff", "#c58cff", "#3fdc8a"][i]}" stroke-width="5" stroke-dasharray="40 900" fill="none" stroke-linecap="round"/>`; }).join("");
   // repetidors (càpsules amb llums) i caixes d'empalme
   const pods = spots(8, 60).map(([x, y], n) => n % 2 ? `<g transform="translate(${f(x)} ${f(y)}) rotate(${f((rnd() - 0.5) * 60)})"><rect x="-46" y="-20" width="92" height="40" rx="20" fill="#000" opacity="0.35" transform="translate(6 10)"/>
       <rect x="-46" y="-20" width="92" height="40" rx="20" fill="#2a3442" stroke="#4a5a6e" stroke-width="2"/><path d="M-20 -20 V20 M20 -20 V20" stroke="#1a2230" stroke-width="4"/>
-      ${[-32, 0, 32].map((xx, j) => `<circle class="tdb-led" cx="${xx}" cy="0" r="4" fill="${["#4ad8ff", "#3fdc8a", "#ffe27a"][(j + n) % 3]}" style="animation-delay:${(-rnd() * 2).toFixed(1)}s"/>`).join("")}</g>`
+      ${[-32, 0, 32].map((xx, j) => `<circle class="tdb-led" cx="${xx}" cy="0" r="4" fill="${["#4ad8ff", "#3fdc8a", "#ffe27a"][(j + n) % 3]}" style="animation-delay:calc(${(-rnd() * 2).toFixed(1)}s / var(--tv, 1))"/>`).join("")}</g>`
     : `<g transform="translate(${f(x)} ${f(y)}) rotate(${f((rnd() - 0.5) * 40)})"><rect x="-30" y="-30" width="60" height="60" rx="6" fill="#000" opacity="0.35" transform="translate(6 10)"/>
       <rect x="-30" y="-30" width="60" height="60" rx="6" fill="#1c2a36" stroke="#3a5468" stroke-width="2"/><rect x="-18" y="-18" width="36" height="36" rx="3" fill="#0e1822"/>
       <path d="M-30 -10 H-44 M-30 10 H-44 M30 -10 H44 M30 10 H44 M-10 -30 V-44 M10 30 V44" stroke="#3a5468" stroke-width="4"/>
-      <circle class="tdb-led" cx="0" cy="0" r="6" fill="#c58cff" style="animation-delay:${(-rnd() * 2).toFixed(1)}s"/></g>`).join("");
-  const bubbles = Array.from({ length: 26 }, () => `<circle class="tdb-bubble" style="animation-delay:${(-rnd() * 9).toFixed(1)}s; animation-duration:${(7 + rnd() * 6).toFixed(1)}s" cx="${f(-300 + rnd() * 2200)}" cy="${f(700 + rnd() * 500)}" r="${(2 + rnd() * 4).toFixed(1)}" fill="none" stroke="#bff4ff" stroke-width="1.4" opacity="0.5"/>`).join("");
+      <circle class="tdb-led" cx="0" cy="0" r="6" fill="#c58cff" style="animation-delay:calc(${(-rnd() * 2).toFixed(1)}s / var(--tv, 1))"/></g>`).join("");
+  const bubbles = Array.from({ length: 26 }, () => `<circle class="tdb-bubble" style="animation-delay:calc(${(-rnd() * 9).toFixed(1)}s / var(--tv, 1)); animation-duration:calc(${(7 + rnd() * 6).toFixed(1)}s / var(--tv, 1))" cx="${f(-300 + rnd() * 2200)}" cy="${f(700 + rnd() * 500)}" r="${(2 + rnd() * 4).toFixed(1)}" fill="none" stroke="#bff4ff" stroke-width="1.4" opacity="0.5"/>`).join("");
   const [cx, cy] = world.crystal;
   return `<rect x="-1600" y="-900" width="4800" height="2700" fill="#060c1c"/>
     <radialGradient id="tdb-vig" gradientUnits="userSpaceOnUse" cx="800" cy="450" r="1150"><stop offset="0.4" stop-color="#000" stop-opacity="0"/><stop offset="0.85" stop-color="#000" stop-opacity="0.7"/></radialGradient>
     <radialGradient id="tdb-pearl" gradientUnits="userSpaceOnUse" cx="${cx}" cy="${cy}" r="340"><stop offset="0" stop-color="#4ad8ff" stop-opacity="0.22"/><stop offset="1" stop-color="#4ad8ff" stop-opacity="0"/></radialGradient>
     <g opacity="0.8">${pcb}</g>${cables}${pods}
     <circle cx="${cx}" cy="${cy}" r="340" fill="url(#tdb-pearl)"/>
-    ${[0, 1, 2].map(i => `<circle class="tdb-sonar" style="animation-delay:${-i * 1.3}s; transform-origin:${cx}px ${cy}px" cx="${cx}" cy="${cy}" r="260" fill="none" stroke="#4ad8ff" stroke-width="3"/>`).join("")}
+    ${[0, 1, 2].map(i => `<circle class="tdb-sonar" style="animation-delay:calc(${-i * 1.3}s / var(--tv, 1)); transform-origin:${cx}px ${cy}px" cx="${cx}" cy="${cy}" r="260" fill="none" stroke="#4ad8ff" stroke-width="3"/>`).join("")}
     ${lines(104, 'stroke="#000" opacity="0.45" transform="translate(8 18)"')}${lines(94, 'stroke="#2a6a8a"')}${lines(84, 'stroke="#081424"')}
     ${lines(60, 'stroke="#0c1e34"')}${lines(3, 'stroke="#4ad8ff" stroke-dasharray="2 16" opacity="0.6" class="tdb-flow"')}
     ${bubbles}<rect x="-1600" y="-900" width="4800" height="2700" fill="url(#tdb-vig)" pointer-events="none"/>`;
@@ -169,7 +169,7 @@ const tdbInRay = (sx, sy) => TD_REEF_RAYS.some(x => { const k = (sy + 200) / 130
 function tdbReefBackground(world) {
   const { lines, rnd, spots, f } = tdbSeaKit(world, 301);
   const sand = Array.from({ length: 36 }, () => `<ellipse cx="${f(-600 + rnd() * 2800)}" cy="${f(-400 + rnd() * 1700)}" rx="${f(70 + rnd() * 150)}" ry="${f(24 + rnd() * 50)}" fill="${rnd() < 0.5 ? "#0a2022" : "#0e282a"}" opacity="0.8"/>`).join("");
-  const blade = (x, y, h, c, j) => `<path class="tdb-kelp" style="animation-delay:${(-rnd() * 6).toFixed(1)}s; transform-origin:${f(x)}px ${f(y)}px" d="M${f(x)} ${f(y)} q${f(-8 + j * 5)} ${f(-h / 2)} ${f(-4 + j * 4)} ${f(-h)}" stroke="${c}" stroke-width="7" stroke-linecap="round" fill="none"/>`;
+  const blade = (x, y, h, c, j) => `<path class="tdb-kelp" style="animation-delay:calc(${(-rnd() * 6).toFixed(1)}s / var(--tv, 1)); transform-origin:${f(x)}px ${f(y)}px" d="M${f(x)} ${f(y)} q${f(-8 + j * 5)} ${f(-h / 2)} ${f(-4 + j * 4)} ${f(-h)}" stroke="${c}" stroke-width="7" stroke-linecap="round" fill="none"/>`;
   // praderies de posidònia (mates de fulles llargues)
   const meadows = spots(14, 45).map(([x, y]) => `<ellipse cx="${f(x)}" cy="${f(y + 6)}" rx="58" ry="20" fill="#030c0c" opacity="0.6"/>` + Array.from({ length: 7 }, (_, j) => blade(x - 36 + j * 12, y + 8, 46 + rnd() * 40, ["#2a6a48", "#34805a", "#20563c"][j % 3], (j % 3) - 1)).join("")).join("");
   // corals ramificats i roques amb estrelles de mar
@@ -187,7 +187,7 @@ function tdbReefBackground(world) {
   const fish = `<g class="tdb-school">${Array.from({ length: 14 }, (_, i) => { const x = (i % 5) * 34 + rnd() * 14, y = Math.floor(i / 5) * 26 + rnd() * 10;
     return `<path transform="translate(${f(x)} ${f(y)})" d="M8 0 Q20 -8 32 0 Q20 8 8 0 Z M8 0 l-8 -6 v12 Z" fill="#9ff0e0" opacity="0.45"/>`; }).join("")}</g>`;
   const rays = ""; // (07/12: els raigs de llum, trets de moment: es tornaran a fer amb la llum nova)
-  const bubbles = Array.from({ length: 22 }, () => `<circle class="tdb-bubble" style="animation-delay:${(-rnd() * 9).toFixed(1)}s; animation-duration:${(7 + rnd() * 6).toFixed(1)}s" cx="${f(-300 + rnd() * 2200)}" cy="${f(700 + rnd() * 500)}" r="${(2 + rnd() * 4).toFixed(1)}" fill="none" stroke="#e6fff4" stroke-width="1.4" opacity="0.5"/>`).join("");
+  const bubbles = Array.from({ length: 22 }, () => `<circle class="tdb-bubble" style="animation-delay:calc(${(-rnd() * 9).toFixed(1)}s / var(--tv, 1)); animation-duration:calc(${(7 + rnd() * 6).toFixed(1)}s / var(--tv, 1))" cx="${f(-300 + rnd() * 2200)}" cy="${f(700 + rnd() * 500)}" r="${(2 + rnd() * 4).toFixed(1)}" fill="none" stroke="#e6fff4" stroke-width="1.4" opacity="0.5"/>`).join("");
   const [cx, cy] = world.crystal;
   return `<rect x="-1600" y="-900" width="4800" height="2700" fill="#05181a"/>
     <radialGradient id="tdb-vig" gradientUnits="userSpaceOnUse" cx="800" cy="450" r="1150"><stop offset="0.45" stop-color="#000" stop-opacity="0"/><stop offset="0.9" stop-color="#021010" stop-opacity="0.6"/></radialGradient>
@@ -232,15 +232,15 @@ function tdbAbyssBackground(world) {
     const r = (rnd() - 0.5) * 40;
     racks += `<g transform="translate(${x.toFixed(0)} ${y.toFixed(0)}) rotate(${r.toFixed(0)})"><rect x="-34" y="-58" width="68" height="116" rx="5" fill="#000" opacity="0.4" transform="translate(10 14)"/>
       <rect x="-34" y="-58" width="68" height="116" rx="5" fill="#0f2236" stroke="#1e4a66" stroke-width="2"/>
-      ${[-44, -26, -8, 10, 28, 46].map((yy, j) => `<rect x="-26" y="${yy - 6}" width="52" height="11" rx="2" fill="#0a1828"/><circle class="tdb-led" cx="18" cy="${yy}" r="2.6" fill="${["#4ad8ff", "#3fdc8a", "#c58cff"][(j + n) % 3]}" style="animation-delay:${(-rnd() * 2).toFixed(1)}s"/>`).join("")}
+      ${[-44, -26, -8, 10, 28, 46].map((yy, j) => `<rect x="-26" y="${yy - 6}" width="52" height="11" rx="2" fill="#0a1828"/><circle class="tdb-led" cx="18" cy="${yy}" r="2.6" fill="${["#4ad8ff", "#3fdc8a", "#c58cff"][(j + n) % 3]}" style="animation-delay:calc(${(-rnd() * 2).toFixed(1)}s / var(--tv, 1))"/>`).join("")}
       <path d="M-34 -20 Q-10 -30 34 -10" stroke="#2a6a5a" stroke-width="3" fill="none" opacity="0.6"/></g>`; }
   // cables de fibra que suren com algues (es mouen a poc a poc)
   const kelp = Array.from({ length: 14 }, (_, i) => { const x = -200 + i * 150 + rnd() * 60, y0 = 960 + rnd() * 60, h = 260 + rnd() * 260;
-    return `<path class="tdb-kelp" style="animation-delay:${(-rnd() * 6).toFixed(1)}s; transform-origin:${x.toFixed(0)}px ${y0.toFixed(0)}px" d="M${x.toFixed(0)} ${y0.toFixed(0)} C${(x - 30).toFixed(0)} ${(y0 - h * 0.35).toFixed(0)} ${(x + 30).toFixed(0)} ${(y0 - h * 0.65).toFixed(0)} ${(x - 10).toFixed(0)} ${(y0 - h).toFixed(0)}" stroke="${i % 2 ? "#4ad8ff" : "#3fdc8a"}" stroke-width="3" fill="none" opacity="0.22"/>`; }).join("");
+    return `<path class="tdb-kelp" style="animation-delay:calc(${(-rnd() * 6).toFixed(1)}s / var(--tv, 1)); transform-origin:${x.toFixed(0)}px ${y0.toFixed(0)}px" d="M${x.toFixed(0)} ${y0.toFixed(0)} C${(x - 30).toFixed(0)} ${(y0 - h * 0.35).toFixed(0)} ${(x + 30).toFixed(0)} ${(y0 - h * 0.65).toFixed(0)} ${(x - 10).toFixed(0)} ${(y0 - h).toFixed(0)}" stroke="${i % 2 ? "#4ad8ff" : "#3fdc8a"}" stroke-width="3" fill="none" opacity="0.22"/>`; }).join("");
   // medusos de llum que suren pels racons
-  const jelly = [[1560, 220], [60, 140], [1540, 880], [900, 40]].map(([x, y], i) => `<g class="tdb-jelly" style="animation-delay:${-i * 1.6}s" transform="translate(${x} ${y})"><path d="M-22 0 Q-22 -26 0 -26 Q22 -26 22 0 Q11 -5 0 0 Q-11 -5 -22 0 Z" fill="#c58cff" opacity="0.35" stroke="#e0c8ff" stroke-width="2"/>
+  const jelly = [[1560, 220], [60, 140], [1540, 880], [900, 40]].map(([x, y], i) => `<g class="tdb-jelly" style="animation-delay:calc(${-i * 1.6}s / var(--tv, 1))" transform="translate(${x} ${y})"><path d="M-22 0 Q-22 -26 0 -26 Q22 -26 22 0 Q11 -5 0 0 Q-11 -5 -22 0 Z" fill="#c58cff" opacity="0.35" stroke="#e0c8ff" stroke-width="2"/>
     ${[-14, -5, 5, 14].map(dx => `<path d="M${dx} -2 q4 14 -2 28 q-4 10 2 20" stroke="#e0c8ff" stroke-width="1.6" fill="none" opacity="0.5"/>`).join("")}</g>`).join("");
-  const bubbles = Array.from({ length: 34 }, () => `<circle class="tdb-bubble" style="animation-delay:${(-rnd() * 9).toFixed(1)}s; animation-duration:${(7 + rnd() * 6).toFixed(1)}s" cx="${(-300 + rnd() * 2200).toFixed(0)}" cy="${(700 + rnd() * 500).toFixed(0)}" r="${(2 + rnd() * 5).toFixed(1)}" fill="none" stroke="#bff4ff" stroke-width="1.4" opacity="0.4"/>`).join("");
+  const bubbles = Array.from({ length: 34 }, () => `<circle class="tdb-bubble" style="animation-delay:calc(${(-rnd() * 9).toFixed(1)}s / var(--tv, 1)); animation-duration:calc(${(7 + rnd() * 6).toFixed(1)}s / var(--tv, 1))" cx="${(-300 + rnd() * 2200).toFixed(0)}" cy="${(700 + rnd() * 500).toFixed(0)}" r="${(2 + rnd() * 5).toFixed(1)}" fill="none" stroke="#bff4ff" stroke-width="1.4" opacity="0.4"/>`).join("");
   const [cx, cy] = world.crystal;
   return `<rect x="-1600" y="-900" width="4800" height="2700" fill="#03101a"/>
     <radialGradient id="tdb-vig" gradientUnits="userSpaceOnUse" cx="800" cy="450" r="1150"><stop offset="0.4" stop-color="#000" stop-opacity="0"/><stop offset="0.85" stop-color="#000" stop-opacity="0.65"/></radialGradient>
@@ -312,7 +312,7 @@ function tdbServerBackground(world) {
     for (let yy = y + 14; yy < y + h - 10; yy += 16) { slots.push(`<rect x="${x + 8}" y="${yy}" width="${w - 16}" height="9" rx="2" fill="#141c2a"/>`);
       [0, 1, 2].forEach(i => { const ph = Math.floor(rnd() * 3); leds[ph].push(`<circle cx="${x + 16 + i * 9}" cy="${yy + 4.5}" r="2.6" fill="${["#3fdc8a", "#4ad8ff", "#3fdc8a", "#ff4a5a"][Math.floor(rnd() * (rnd() < 0.1 ? 4 : 3))]}"/>`); }); }
     const off = (x % 7) * 0.4;
-    return `<g><rect x="${x + 10}" y="${y + 12}" width="${w}" height="${h}" rx="5" fill="#000" opacity="0.45"/><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="5" fill="#1c2434" stroke="#2e3a52" stroke-width="3"/>${slots.join("")}${leds.map((l, k) => l.length ? `<g class="tdb-led" style="animation-delay:${(-(off + k * 0.93) % 2.8).toFixed(2)}s">${l.join("")}</g>` : "").join("")}</g>`; };
+    return `<g><rect x="${x + 10}" y="${y + 12}" width="${w}" height="${h}" rx="5" fill="#000" opacity="0.45"/><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="5" fill="#1c2434" stroke="#2e3a52" stroke-width="3"/>${slots.join("")}${leds.map((l, k) => l.length ? `<g class="tdb-led" style="animation-delay:calc(${(-(off + k * 0.93) % 2.8).toFixed(2)}s / var(--tv, 1))">${l.join("")}</g>` : "").join("")}</g>`; };
   let racks = "";
   for (let i = 0, n = 0; i < 600 && n < 14; i++) {
     const w = 70, h = 120 + Math.round(rnd() * 3) * 30, x = Math.round(-300 + rnd() * 2100), y = Math.round(-200 + rnd() * 1300);
@@ -369,7 +369,7 @@ function tdbForestBackground(world) {
   if (world.id === 101) deco = [shroom(560, 300), fern(870, 310, 0.9), shroom(1220, 300, 0.8), fern(300, 300), fern(380, 590), shroom(760, 585, 0.9), fern(1060, 590, 0.8), shroom(1380, 570), fern(560, 850), shroom(940, 860, 0.8), fern(1300, 850)].join("");
   else for (let i = 0, n = 0; i < 400 && n < 18; i++) { const x = rnd() * 1600, y = 40 + rnd() * 820; if (!free(x, y)) continue; n++;
     deco += pine ? (n % 3 ? cone(Math.round(x), Math.round(y), 0.8 + rnd() * 0.5) : fern(Math.round(x), Math.round(y), 0.8)) : (n % 2 ? shroom(Math.round(x), Math.round(y), 0.9) : fern(Math.round(x), Math.round(y), 0.9)); }
-  const flies = Array.from({ length: 16 }, (_, i) => `<g class="tdb-ffly" style="animation-delay:${(-i * 1.7).toFixed(1)}s"><circle cx="${(rnd() * 1600).toFixed(0)}" cy="${(rnd() * 900).toFixed(0)}" r="9" fill="#d8ff6a" opacity="0.18"/><circle cx="0" cy="0" r="0"/></g>`)
+  const flies = Array.from({ length: 16 }, (_, i) => `<g class="tdb-ffly" style="animation-delay:calc(${(-i * 1.7).toFixed(1)}s / var(--tv, 1))"><circle cx="${(rnd() * 1600).toFixed(0)}" cy="${(rnd() * 900).toFixed(0)}" r="9" fill="#d8ff6a" opacity="0.18"/><circle cx="0" cy="0" r="0"/></g>`)
     .join("").replace(/<circle cx="0" cy="0" r="0"\/>/g, "");
   return `<rect x="-1600" y="-900" width="4800" height="2700" fill="#0c140c"/>
     <radialGradient id="tdb-vig" gradientUnits="userSpaceOnUse" cx="800" cy="450" r="1150"><stop offset="0.45" stop-color="#000" stop-opacity="0"/><stop offset="0.85" stop-color="#000" stop-opacity="0.6"/></radialGradient>
@@ -396,7 +396,7 @@ function tdbHeartRoots(world) {
     return `<path d="${d}" stroke="#000" stroke-width="${(w + 14).toFixed(0)}" fill="none" stroke-linecap="round" opacity="0.35" transform="translate(10 16)"/>
       <path d="${d}" stroke="#3a2614" stroke-width="${w.toFixed(0)}" fill="none" stroke-linecap="round"/>
       <path d="${d}" stroke="#5a3e22" stroke-width="${(w * 0.35).toFixed(0)}" fill="none" stroke-linecap="round" opacity="0.7"/>
-      <path class="tdb-sap" style="animation-delay:${(-i * 0.37).toFixed(2)}s" d="${d}" stroke="#d8ff8a" stroke-width="2" fill="none" stroke-linecap="round" stroke-dasharray="3 55" opacity="0.7"/>`; }).join("");
+      <path class="tdb-sap" style="animation-delay:calc(${(-i * 0.37).toFixed(2)}s / var(--tv, 1))" d="${d}" stroke="#d8ff8a" stroke-width="2" fill="none" stroke-linecap="round" stroke-dasharray="3 55" opacity="0.7"/>`; }).join("");
   return `<radialGradient id="tdb-heart" gradientUnits="userSpaceOnUse" cx="${cx}" cy="${cy}" r="420"><stop offset="0" stop-color="#ffd27a" stop-opacity="0.35"/><stop offset="0.5" stop-color="#8aff6a" stop-opacity="0.1"/><stop offset="1" stop-color="#8aff6a" stop-opacity="0"/></radialGradient>
     ${roots}<circle class="tdb-heartbeat" cx="${cx}" cy="${cy}" r="420" fill="url(#tdb-heart)" style="transform-origin:${cx}px ${cy}px"/>`;
 }
@@ -407,7 +407,7 @@ function tdbSand() {
   const ridges = Array.from({ length: 22 }, () => { const x = -600 + rnd() * 2800, y = -300 + rnd() * 1500, w = 160 + rnd() * 260;
     return `<path d="M${(x - w).toFixed(0)} ${y.toFixed(0)} Q${x.toFixed(0)} ${(y - 40 - rnd() * 40).toFixed(0)} ${(x + w).toFixed(0)} ${y.toFixed(0)}" stroke="#c8a878" stroke-width="5" fill="none" opacity="0.7"/>
       <path d="M${(x - w).toFixed(0)} ${y.toFixed(0)} Q${x.toFixed(0)} ${(y - 30).toFixed(0)} ${(x + w).toFixed(0)} ${y.toFixed(0)} Q${x.toFixed(0)} ${(y + 30).toFixed(0)} ${(x - w).toFixed(0)} ${y.toFixed(0)} Z" fill="#9a7a4c" opacity="0.35"/>`; }).join("");
-  const wind = Array.from({ length: 16 }, (_, i) => `<path class="tdb-wind" style="animation-delay:${(-rnd() * 5).toFixed(1)}s" d="M${(-300 + rnd() * 2000).toFixed(0)} ${(rnd() * 900).toFixed(0)} q60 -10 120 0 t120 0" stroke="#fff4e0" stroke-width="2" fill="none" opacity="0.35"/>`).join("");
+  const wind = Array.from({ length: 16 }, (_, i) => `<path class="tdb-wind" style="animation-delay:calc(${(-rnd() * 5).toFixed(1)}s / var(--tv, 1))" d="M${(-300 + rnd() * 2000).toFixed(0)} ${(rnd() * 900).toFixed(0)} q60 -10 120 0 t120 0" stroke="#fff4e0" stroke-width="2" fill="none" opacity="0.35"/>`).join("");
   return `<rect x="-1600" y="-900" width="4800" height="2700" fill="#b8956a"/>
     ${Array.from({ length: 40 }, () => `<ellipse cx="${(-600 + rnd() * 2800).toFixed(0)}" cy="${(-400 + rnd() * 1700).toFixed(0)}" rx="${(80 + rnd() * 160).toFixed(0)}" ry="${(30 + rnd() * 60).toFixed(0)}" fill="${rnd() < 0.5 ? "#a8845a" : "#c8a678"}" opacity="0.6"/>`).join("")}
     ${ridges}<g class="tdb-winds">${wind}</g>`;
@@ -421,7 +421,7 @@ function tdbDuneDeco(free) {
     if (!free(x, y, 50)) continue; n++;
     if (n % 4 === 0) out += `<g transform="translate(${x} ${y})"><path d="M0 0 V-18" stroke="#4a7a3a" stroke-width="2.4"/>${[0, 60, 120, 180, 240, 300].map(a => `<ellipse cx="0" cy="-26" rx="3.4" ry="8" fill="#fffaf0" transform="rotate(${a} 0 -26)"/>`).join("")}<circle cy="-26" r="4" fill="#ffd27a"/></g>`;
     else if (n % 7 === 0) out += `<g transform="translate(${x} ${y}) rotate(${Math.round(rnd() * 360)})"><path d="M0 0 L-8 -12 Q0 -16 8 -12 Z" fill="#f4e0c8" stroke="#c8a070" stroke-width="1.2"/></g>`;
-    else out += `<g class="tdb-grass" style="animation-delay:${(-rnd() * 3).toFixed(1)}s; transform-origin:${x}px ${y}px">${[-14, -6, 0, 6, 12].map((dx, j) => `<path d="M${x + dx / 3} ${y} Q${x + dx} ${y - 20} ${x + dx * 2 + 10} ${y - 34 - j * 2}" stroke="${j % 2 ? "#6a8a3a" : "#8aa04a"}" stroke-width="2.6" fill="none" stroke-linecap="round"/>`).join("")}</g>`;
+    else out += `<g class="tdb-grass" style="animation-delay:calc(${(-rnd() * 3).toFixed(1)}s / var(--tv, 1)); transform-origin:${x}px ${y}px">${[-14, -6, 0, 6, 12].map((dx, j) => `<path d="M${x + dx / 3} ${y} Q${x + dx} ${y - 20} ${x + dx * 2 + 10} ${y - 34 - j * 2}" stroke="${j % 2 ? "#6a8a3a" : "#8aa04a"}" stroke-width="2.6" fill="none" stroke-linecap="round"/>`).join("")}</g>`;
   }
   return out;
 }
@@ -431,7 +431,7 @@ function tdbAsh() {
   const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   return `<rect x="-1600" y="-900" width="4800" height="2700" fill="#1a1614"/>
     ${Array.from({ length: 50 }, () => `<ellipse cx="${(-600 + rnd() * 2800).toFixed(0)}" cy="${(-400 + rnd() * 1700).toFixed(0)}" rx="${(50 + rnd() * 130).toFixed(0)}" ry="${(25 + rnd() * 60).toFixed(0)}" fill="${rnd() < 0.5 ? "#0e0b0a" : "#2a2420"}" opacity="0.7"/>`).join("")}
-    ${Array.from({ length: 70 }, (_, i) => `<circle class="tdb-ember" style="animation-delay:${(-rnd() * 3).toFixed(1)}s" cx="${(-400 + rnd() * 2400).toFixed(0)}" cy="${(-200 + rnd() * 1300).toFixed(0)}" r="${(2 + rnd() * 3).toFixed(1)}" fill="${["#ff6a1a", "#ff9a3a", "#ffc23f"][i % 3]}"/>`).join("")}`;
+    ${Array.from({ length: 70 }, (_, i) => `<circle class="tdb-ember" style="animation-delay:calc(${(-rnd() * 3).toFixed(1)}s / var(--tv, 1))" cx="${(-400 + rnd() * 2400).toFixed(0)}" cy="${(-200 + rnd() * 1300).toFixed(0)}" r="${(2 + rnd() * 3).toFixed(1)}" fill="${["#ff6a1a", "#ff9a3a", "#ffc23f"][i % 3]}"/>`).join("")}`;
 }
 // troncs cremats drets (vistos des de dalt: soca negra amb esquerdes que brillen), brots verds i fum que puja
 function tdbBurntDeco(free) {
@@ -442,7 +442,7 @@ function tdbBurntDeco(free) {
     if (!free(x, y, 80)) continue;
     n++;
     if (n % 3) out += `<g transform="translate(${x} ${y})"><circle r="26" fill="#000" opacity="0.35" transform="translate(8 10)"/><circle r="22" fill="#141010"/><circle r="22" fill="none" stroke="#2a2220" stroke-width="4"/>
-      <path d="M-12 -6 L-2 2 L6 -8 M-4 10 L4 4 L12 12" stroke="#ff6a1a" stroke-width="2" fill="none" class="tdb-ember" style="animation-delay:${(-rnd() * 3).toFixed(1)}s"/>
+      <path d="M-12 -6 L-2 2 L6 -8 M-4 10 L4 4 L12 12" stroke="#ff6a1a" stroke-width="2" fill="none" class="tdb-ember" style="animation-delay:calc(${(-rnd() * 3).toFixed(1)}s / var(--tv, 1))"/>
       <path d="M${(rnd() * 10 - 5).toFixed(0)} -10 C-20 -60 30 -90 0 -150" stroke="#9a9490" stroke-width="16" fill="none" stroke-linecap="round" opacity="0.08" class="tdb-smoke"/></g>`;
     else out += `<g transform="translate(${x} ${y})">${[-1, 0, 1].map(k => `<path d="M${k * 8} 6 Q${k * 10} -6 ${k * 14} -14" stroke="#7cd36a" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="${k * 14}" cy="-16" rx="4" ry="6" fill="#9fe07a" transform="rotate(${k * 30} ${k * 14} -16)"/>`).join("")}</g>`;
   }
@@ -508,8 +508,8 @@ function tdbNeonCityBackground(world) {
   // terrats dels edificis (rectangles vists des de dalt) amb coses damunt
   const roofs = spots(16, 60).map(([x, y], n) => { const w = 90 + rnd() * 80, h = 70 + rnd() * 70, c = neon[n % neon.length];
     const top = n % 3 === 0 ? `<rect x="${f(-w / 2 + 12)}" y="${f(-h / 2 + 12)}" width="34" height="24" rx="3" fill="#3a4150" stroke="#1a1e28" stroke-width="2"/><circle cx="${f(-w / 2 + 29)}" cy="${f(-h / 2 + 24)}" r="8" fill="#22262e"/>`
-      : n % 3 === 1 ? `<path d="M${f(w / 2 - 22)} ${f(-h / 2 + 16)} v-26 M${f(w / 2 - 30)} ${f(-h / 2 - 2)} h16" stroke="#8a93a2" stroke-width="3"/><circle class="tdb-led" cx="${f(w / 2 - 22)}" cy="${f(-h / 2 - 10)}" r="4" fill="#ff3a2a" style="animation-delay:${(-rnd() * 2).toFixed(1)}s"/>`
-      : `<rect x="${f(-w / 2 + 14)}" y="${f(h / 2 - 30)}" width="${f(w - 28)}" height="14" rx="4" fill="${c}" class="tdb-neon" style="animation-delay:${(-rnd() * 3).toFixed(1)}s"/>`;
+      : n % 3 === 1 ? `<path d="M${f(w / 2 - 22)} ${f(-h / 2 + 16)} v-26 M${f(w / 2 - 30)} ${f(-h / 2 - 2)} h16" stroke="#8a93a2" stroke-width="3"/><circle class="tdb-led" cx="${f(w / 2 - 22)}" cy="${f(-h / 2 - 10)}" r="4" fill="#ff3a2a" style="animation-delay:calc(${(-rnd() * 2).toFixed(1)}s / var(--tv, 1))"/>`
+      : `<rect x="${f(-w / 2 + 14)}" y="${f(h / 2 - 30)}" width="${f(w - 28)}" height="14" rx="4" fill="${c}" class="tdb-neon" style="animation-delay:calc(${(-rnd() * 3).toFixed(1)}s / var(--tv, 1))"/>`;
     return `<g transform="translate(${f(x)} ${f(y)})"><rect x="${f(-w / 2)}" y="${f(-h / 2)}" width="${f(w)}" height="${f(h)}" rx="4" fill="#000" opacity="0.45" transform="translate(10 16)"/>
       <rect x="${f(-w / 2)}" y="${f(-h / 2)}" width="${f(w)}" height="${f(h)}" rx="4" fill="#1e2433" stroke="${c}" stroke-opacity="0.45" stroke-width="2.4"/>
       <rect x="${f(-w / 2 + 6)}" y="${f(-h / 2 + 6)}" width="${f(w - 12)}" height="${f(h - 12)}" rx="2" fill="none" stroke="#2c3446" stroke-width="2"/>${top}</g>`; }).join("");

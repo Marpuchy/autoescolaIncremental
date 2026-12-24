@@ -4,63 +4,63 @@
 .tdb-lights .tl-stop { stroke: #fff; stroke-width: 6; stroke-dasharray: 8 6; opacity: 0.55; }
 .tdb-lights .tl-pole { stroke: #5a6270; stroke-width: 4; }
 .tdb-lights .tl-box { fill: #0c0f16; stroke: #8a93a2; stroke-width: 2; }
-.tdb-lights .tl-r, .tdb-lights .tl-a, .tdb-lights .tl-g { fill: #1c2028; transition: fill 0.15s; }
+.tdb-lights .tl-r, .tdb-lights .tl-a, .tdb-lights .tl-g { fill: #1c2028; transition: fill calc(0.15s / var(--tv, 1)); }
 .tdb-lights .red .tl-r { fill: #ff3b4e; filter: drop-shadow(0 0 6px #ff3b4e); }
 .tdb-lights .amber .tl-a { fill: #ffb347; filter: drop-shadow(0 0 6px #ffb347); }
 .tdb-lights .green .tl-g { fill: #3fdc8a; filter: drop-shadow(0 0 6px #3fdc8a); }
 .tdb-lights .red .tl-stop { stroke: #ff3b4e; opacity: 0.9; }
 
 /* ---- els enemics nous: el clàxon, el mòbil del repartidor, el patinet que tremola */
-.tdb-enemy .honk { animation: mm-honk 0.6s ease-in-out infinite; }
-.tdb-enemy .ping { animation: mm-ping 1.2s steps(2) infinite; }
-.tdb-enemy .ride { animation: mm-ride 0.25s linear infinite; }
+.tdb-enemy .honk { animation: mm-honk calc(0.6s / var(--tv, 1)) ease-in-out infinite; }
+.tdb-enemy .ping { animation: mm-ping calc(1.2s / var(--tv, 1)) steps(2) infinite; }
+.tdb-enemy .ride { animation: mm-ride calc(0.25s / var(--tv, 1)) linear infinite; }
 @keyframes mm-honk { 50% { opacity: 0.2; } }
 @keyframes mm-ping { 50% { opacity: 0.4; } }
 @keyframes mm-ride { 50% { transform: translateY(-1px); } }
 /* les peces de l'estudiant */
-.cascflors .cl { animation: mm-ping 1s steps(2) infinite; }
+.cascflors .cl { animation: mm-ping calc(1s / var(--tv, 1)) steps(2) infinite; }
 
 /* ---- món 3: els anuncis hologràfics i les distraccions falses */
 .tdb-holos .hb-pole { stroke: #5a6270; stroke-width: 4; }
 .tdb-holos .hb-box { fill: #140c22; stroke: #c58cff; stroke-width: 2.4; filter: drop-shadow(0 0 6px #c58cff); }
 .tdb-holos .hb-txt { stroke: #ff9ad8; stroke-width: 3; stroke-linecap: round; opacity: 0.8; }
-.tdb-holos .hb-dot { fill: #4ad8ff; animation: mm-ping 1s steps(2) infinite; }
+.tdb-holos .hb-dot { fill: #4ad8ff; animation: mm-ping calc(1s / var(--tv, 1)) steps(2) infinite; }
 .tdb-holos .hb-beam { stroke: #4ad8ff; stroke-width: 10; opacity: 0; stroke-linecap: round; }
-.tdb-holos .hb.on .hb-beam { animation: mm-beam 0.8s ease-out; }
+.tdb-holos .hb.on .hb-beam { animation: mm-beam calc(0.8s / var(--tv, 1)) ease-out; }
 @keyframes mm-beam { 0% { opacity: 0.55; } 100% { opacity: 0; } }
-.tdb-enemy.holo svg { filter: drop-shadow(0 0 6px #4ad8ff) hue-rotate(160deg) saturate(0.6); opacity: 0.55; animation: mm-flicker 0.9s steps(3) infinite; }
+.tdb-enemy.holo svg { filter: drop-shadow(0 0 6px #4ad8ff) hue-rotate(160deg) saturate(0.6); opacity: 0.55; animation: mm-flicker calc(0.9s / var(--tv, 1)) steps(3) infinite; }
 .tdb-enemy.holo .tdb-hp { display: none; }
-.tdb-enemy.holo-off { transition: opacity 0.3s; opacity: 0; }
+.tdb-enemy.holo-off { transition: opacity calc(0.3s / var(--tv, 1)); opacity: 0; }
 @keyframes mm-flicker { 0% { opacity: 0.6; } 40% { opacity: 0.35; } 70% { opacity: 0.55; } }
-.tdb-enemy .hearts { animation: mm-ping 1.4s ease-in-out infinite; }
-.branquiesled .led { animation: mm-led 1.8s linear infinite; }
-.branquiesled .l1 { animation-delay: -0.6s; } .branquiesled .l2 { animation-delay: -1.2s; }
+.tdb-enemy .hearts { animation: mm-ping calc(1.4s / var(--tv, 1)) ease-in-out infinite; }
+.branquiesled .led { animation: mm-led calc(1.8s / var(--tv, 1)) linear infinite; }
+.branquiesled .l1 { animation-delay: calc(-0.6s / var(--tv, 1)); } .branquiesled .l2 { animation-delay: calc(-1.2s / var(--tv, 1)); }
 @keyframes mm-led { 0%, 100% { filter: hue-rotate(0); } 50% { filter: hue-rotate(180deg); } }
 
 /* ---- món 4: la ferralla (tremola quan s'està a punt de muntar) */
 .tdb-enemy.pile .tdb-hp-bar { fill: #e8c070; }
-.tdb-enemy.pile.shake svg { animation: pk-shake 0.08s linear infinite; }
-.tdb-enemy .mag { animation: mm-honk 0.8s ease-in-out infinite; }
+.tdb-enemy.pile.shake svg { animation: pk-shake calc(0.08s / var(--tv, 1)) linear infinite; }
+.tdb-enemy .mag { animation: mm-honk calc(0.8s / var(--tv, 1)) ease-in-out infinite; }
 
 /* ---- món 5: l'apagada (el mapa fosc menys els cercles dels generadors), els generadors i les criatures sense corrent */
-.tdb-black .blk { fill: #04050a; opacity: 0; transition: opacity 0.6s; pointer-events: none; }
+.tdb-black .blk { fill: #04050a; opacity: 0; transition: opacity calc(0.6s / var(--tv, 1)); pointer-events: none; }
 .tdb-black.on .blk { opacity: 0.72; }
 .tdb-gens { pointer-events: none; } /* (16/12) els generadors i el seu radi no tapen els buits: es podia no poder-hi posar res */
 .tdb-gens .gen-r { fill: #ffd23f; opacity: 0.05; stroke: #ffd23f; stroke-width: 2; stroke-dasharray: 8 8; }
 .tdb-gens.on .gen-r { opacity: 0.12; }
 .tdb-gens .gen-box { fill: #16141a; stroke: #ffd23f; stroke-width: 2.4; }
 .tdb-gens .gen-bolt { fill: #ffd23f; }
-.tdb-gens .gen-led { fill: #3fdc8a; animation: mm-ping 1s steps(2) infinite; }
+.tdb-gens .gen-led { fill: #3fdc8a; animation: mm-ping calc(1s / var(--tv, 1)) steps(2) infinite; }
 .tdb-tower.unpowered, g.unpowered { filter: grayscale(0.9) brightness(0.45); }
 .tdb-enemy.shadow { opacity: 0.25; }
-.tdb-enemy .sparks { animation: mm-ping 0.4s steps(2) infinite; }
-.cq, .pellfosfo .fs { animation: mm-ping 1.6s ease-in-out infinite; } /* (les cuques de llum i els puntets fluorescents de les pells) */
-.cq.c1, .pellfosfo .f1 { animation-delay: -0.5s; } .cq.c2, .pellfosfo .f2 { animation-delay: -1s; }
+.tdb-enemy .sparks { animation: mm-ping calc(0.4s / var(--tv, 1)) steps(2) infinite; }
+.cq, .pellfosfo .fs { animation: mm-ping calc(1.6s / var(--tv, 1)) ease-in-out infinite; } /* (les cuques de llum i els puntets fluorescents de les pells) */
+.cq.c1, .pellfosfo .f1 { animation-delay: calc(-0.5s / var(--tv, 1)); } .cq.c2, .pellfosfo .f2 { animation-delay: calc(-1s / var(--tv, 1)); }
 
 /* ---- món 6: la Torre (el guàrdia protegix, l'ascensor puja, es puja de planta) */
 .tdb-enemy.guarded svg { filter: drop-shadow(0 0 5px #4ab8ff); }
 .tdb-enemy.lifting { opacity: 0.55; }
-.tdb-enemy .leds .ld { animation: mm-ping 0.8s steps(2) infinite; }
-.tdb-enemy .leds .l1, .tdb-enemy .leds .l3 { animation-delay: -0.4s; }
-#tdb-map.floorup { animation: mm-floor 0.9s ease-out; }
+.tdb-enemy .leds .ld { animation: mm-ping calc(0.8s / var(--tv, 1)) steps(2) infinite; }
+.tdb-enemy .leds .l1, .tdb-enemy .leds .l3 { animation-delay: calc(-0.4s / var(--tv, 1)); }
+#tdb-map.floorup { animation: mm-floor calc(0.9s / var(--tv, 1)) ease-out; }
 @keyframes mm-floor { 0% { filter: brightness(2.2); transform: translateY(18px); } 100% { filter: none; transform: none; } }

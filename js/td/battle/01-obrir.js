@@ -40,6 +40,11 @@ const el = (tag, attrs = {}, parent) => {
 // Posa una classe d'animació CSS (i en lleva d'altres). Si ja la tenia, l'animació torna a començar: es lleva ara i es
 // torna a posar al fotograma següent. Abans es feia «remove → getBoundingClientRect → add» (37 llocs), que obliga el
 // navegador a recalcular tota la pàgina cada vegada: era el 6,5 % del temps de CPU del combat.
+// (24/12, Marc) A ×2 i ×4, les animacions també van a ×2 i ×4: si no, una criatura disparava abans d'haver-se tornat a carregar. Als estils, tot el que
+// dura alguna cosa al combat es dividix per --tv (1 fora del combat i a la demostració); ací, el mateix per a les esperes i les animacions del codi.
+// El que ja es dividia pel seu compte (--ns, --sp, --uqs) es queda com estava
+const tdbV = () => Math.max(1, tdb?.speed || 1), tdbT = (fn, ms) => setTimeout(fn, ms / tdbV());
+function tdbVSet() { $("tdb-svg")?.style.setProperty("--tv", tdbV()); }
 function tdbRestart(el, add, ...remove) {
   if (!el) return;
   const had = el.classList.contains(add);
@@ -49,7 +54,7 @@ function tdbRestart(el, add, ...remove) {
 // Una peça que s'ha llançat torna a créixer (cls, en dur segons). Com tdbRestart, però amagada fins al fotograma següent, perquè no es veja
 // sencera un instant (abans es llegia la posició per a obligar a reiniciar: recalculava la pàgina a cada tir)
 function tdbRegrow(g, cls, dur) {
-  g.style.animationDuration = `${dur.toFixed(2)}s`;
+  g.style.animationDuration = `${(dur / tdbV()).toFixed(3)}s`;
   if (!g.classList.contains(cls)) { g.classList.add(cls); return; }
   g.classList.remove(cls); g.style.opacity = "0";
   requestAnimationFrame(() => { g.style.opacity = ""; g.classList.add(cls); });
@@ -94,7 +99,7 @@ const tdbSpeeds = () => tdb?.idle && (td.worlds[tdb.world.id]?.best || 0) >= TD_
 function tdbSpeedBtn() {
   const b = $("tdb-speed"), sp = tdbSpeeds(), cur = tdb?.speed || 1;
   b.innerHTML = sp.map(v => `<span class="${v === cur ? "sel" : ""}">${v === 1 ? "▶" : v === 2 ? "⏩" : "⏭"} ×${v}</span>`).join("");
-  b.classList.toggle("on", cur > 1);
+  b.classList.toggle("on", cur > 1); tdbVSet();
   b.setAttribute("aria-pressed", cur > 1);
   b.title = `Velocitat ×${cur} (toca per a canviar-la)`;
 }

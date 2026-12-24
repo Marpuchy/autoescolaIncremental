@@ -3,11 +3,11 @@
 @keyframes gn-resp { 50% { transform: scale(1.018, 1.035); } }
 
 /* ---- Guineu de l'aurora: les cues s'obrin i es tanquen com un ventall, respira i mou el cap. Atac: les arreplega i les obri de colp */
-.tdc-guineuaurora .cues { transform-box: view-box; transform-origin: 60px 78px; animation: gn-ventall 5.2s ease-in-out infinite; }
+.tdc-guineuaurora .cues { transform-box: view-box; transform-origin: 60px 78px; animation: gn-ventall calc(5.2s / var(--tv, 1)) ease-in-out infinite; }
 @keyframes gn-ventall { 0%, 100% { transform: scale(0.95) rotate(-3deg); } 50% { transform: scale(1.05) rotate(3deg); } }
 .tdc-guineuaurora .cu { animation-name: gn-cua; } @keyframes gn-cua { 0%, 100% { transform: rotate(-7deg); } 50% { transform: rotate(7deg) scaleY(1.08); } }
-.tdc-guineuaurora :is(.cos, .cons) { transform-box: view-box; transform-origin: 60px 101px; animation: gn-resp 3.2s ease-in-out infinite; }
-.tdc-guineuaurora .cp { transform-box: view-box; transform-origin: 60px 66px; animation: gn-cap 6.4s ease-in-out infinite; }
+.tdc-guineuaurora :is(.cos, .cons) { transform-box: view-box; transform-origin: 60px 101px; animation: gn-resp calc(3.2s / var(--tv, 1)) ease-in-out infinite; }
+.tdc-guineuaurora .cp { transform-box: view-box; transform-origin: 60px 66px; animation: gn-cap calc(6.4s / var(--tv, 1)) ease-in-out infinite; }
 @keyframes gn-cap { 0%, 100% { transform: rotate(0); } 20%, 38% { transform: rotate(-7deg) translateY(-1px); } 58%, 78% { transform: rotate(6deg) translateY(1px); } }
 .tdc-guineuaurora.atk .cues { animation: gn-obri calc(0.95s * var(--ns, 1)) ease-out; } .tdc-guineuaurora.atk .cp { animation: gn-capatk calc(0.95s * var(--ns, 1)) ease-out; } .tdc-guineuaurora.atk :is(.cos, .cons) { animation: gn-bot calc(0.95s * var(--ns, 1)) ease-out; }
 @keyframes gn-obri { 20% { transform: scale(0.72) rotate(-14deg); } 36% { transform: scale(1.24) rotate(12deg); } 60% { transform: scale(1.06) rotate(-4deg); } }
@@ -17,9 +17,9 @@
 @keyframes gn-rosa { 24% { transform: scale(0.62) rotate(-40deg); } 60% { transform: scale(1.32) rotate(250deg); } 100% { transform: rotate(360deg); } }
 
 /* ---- Llop del gel: respira, la llum corre per les dues branques i el commit batega. Atac: s'arrupix i es tira avant; en l'habilitat, udola */
-.tdc-llopgel .cos { transform-box: view-box; transform-origin: 74px 105px; animation: gn-llop 3.4s ease-in-out infinite; }
+.tdc-llopgel .cos { transform-box: view-box; transform-origin: 74px 105px; animation: gn-llop calc(3.4s / var(--tv, 1)) ease-in-out infinite; }
 @keyframes gn-llop { 0%, 100% { transform: none; } 50% { transform: scale(1.012, 1.03) rotate(-1.2deg); } }
-.tdc-llopgel .flux { stroke-dasharray: 0.22 1; stroke-dashoffset: 0.22; animation: gn-flux 2.8s linear infinite; } .tdc-llopgel .f2 { animation-delay: -1.4s; }
+.tdc-llopgel .flux { stroke-dasharray: 0.22 1; stroke-dashoffset: 0.22; animation: gn-flux calc(2.8s / var(--tv, 1)) linear infinite; } .tdc-llopgel .f2 { animation-delay: calc(-1.4s / var(--tv, 1)); }
 @keyframes gn-flux { 0%, 10% { stroke-dashoffset: 0.22; } 60%, 100% { stroke-dashoffset: -1; } }
 .tdc-llopgel.atk .cos { animation: gn-salt calc(0.9s * var(--ns, 1)) ease-out; } .tdc-llopgel.atk .flux, .tdc-llopgel.hab .flux { animation-duration: calc(0.45s * var(--ns, 1)); animation-delay: 0s; }
 @keyframes gn-salt { 22% { transform: translate(9px, 3px) scale(1.06, 0.88) rotate(4deg); } 38% { transform: translate(-15px, -6px) scale(1.07, 1) rotate(-7deg); } 62% { transform: translate(-3px, 1px) scale(1, 0.97); } }
@@ -27,12 +27,12 @@
 @keyframes gn-udola { 16% { transform: translateX(5px) scale(1.05, 0.9); } 34%, 66% { transform: rotate(17deg) translateY(-3px); } 42%, 58% { transform: rotate(20deg) translateY(-4px); } }
 
 /* ---- Canó de raïls: busca amunt i avall, les bobines s'encenen una darrere de l'altra i la bala sura. Atac: es carrega, retrocedix i s'assenta */
-.tdc-canorails .pun { transform-box: view-box; transform-origin: 60px 79px; animation: gn-busca 7s ease-in-out infinite; }
+.tdc-canorails .pun { transform-box: view-box; transform-origin: 60px 79px; animation: gn-busca calc(7s / var(--tv, 1)) ease-in-out infinite; }
 @keyframes gn-busca { 0%, 100% { transform: rotate(-3deg); } 40%, 55% { transform: rotate(5deg); } }
 .tdc-canorails .bala { animation-name: gn-bala; } @keyframes gn-bala { 0%, 100% { transform: translate(0, 1.4px); } 50% { transform: translate(7px, -1.4px); } }
-.tdc-canorails .boira circle { transform-box: fill-box; transform-origin: center; animation: gn-boira 4.6s ease-in-out infinite; } .tdc-canorails .boira circle:nth-child(2n) { animation-delay: -2.2s; }
+.tdc-canorails .boira circle { transform-box: fill-box; transform-origin: center; animation: gn-boira calc(4.6s / var(--tv, 1)) ease-in-out infinite; } .tdc-canorails .boira circle:nth-child(2n) { animation-delay: calc(-2.2s / var(--tv, 1)); }
 @keyframes gn-boira { 0%, 100% { transform: translate(0, 2px) scale(0.85); opacity: 0.6; } 50% { transform: translate(6px, -6px) scale(1.25); opacity: 1; } }
-.tdc-canorails .plasma { transform-box: fill-box; transform-origin: 100% 50%; animation: gn-plasma 1.8s ease-in-out infinite; } @keyframes gn-plasma { 50% { transform: scale(1.3, 1.15); opacity: 0.6; } }
+.tdc-canorails .plasma { transform-box: fill-box; transform-origin: 100% 50%; animation: gn-plasma calc(1.8s / var(--tv, 1)) ease-in-out infinite; } @keyframes gn-plasma { 50% { transform: scale(1.3, 1.15); opacity: 0.6; } }
 .tdc-canorails.atk .pun { animation: gn-dispara calc(1.2s * var(--ns, 1)) ease-out; } .tdc-canorails.atk .bala { animation: gn-surt calc(1.2s * var(--ns, 1)) linear; } .tdc-canorails.atk .bob { animation: gn-carrega calc(0.4s * var(--ns, 1)) ease-in; } .tdc-canorails.atk .b1 { animation-delay: calc(0.09s * var(--ns, 1)); } .tdc-canorails.atk .b0 { animation-delay: calc(0.18s * var(--ns, 1)); } .tdc-canorails.atk .plasma { animation: gn-foc calc(1.2s * var(--ns, 1)) ease-out; }
 .tdc-canorails .bob { transform-box: fill-box; transform-origin: center; }
 @keyframes gn-dispara { 25% { transform: translate(-3px, 0) rotate(-1deg); } 29% { transform: none; } 36% { transform: translate(20px, 5px) rotate(5deg); } 58% { transform: translate(6px, 1px) rotate(1deg); } 72% { transform: translate(-2px, 0); } }
@@ -43,11 +43,11 @@
 @keyframes gn-disparah { 26% { transform: translate(-6px, -1px) rotate(-3deg); } 31% { transform: none; } 40% { transform: translate(27px, 8px) rotate(9deg); } 64% { transform: translate(8px, 2px) rotate(2deg); } 80% { transform: translate(-3px, 0); } }
 
 /* ---- La Gran Arxivera: gira el cap com un mussol, bat les ales i les fitxes s'escampen un poc. Atac: ales arrere i colp avant */
-.tdc-granarxivera .cap { transform-box: view-box; transform-origin: 60px 34px; animation: gn-mussol 7.5s ease-in-out infinite; }
+.tdc-granarxivera .cap { transform-box: view-box; transform-origin: 60px 34px; animation: gn-mussol calc(7.5s / var(--tv, 1)) ease-in-out infinite; }
 @keyframes gn-mussol { 0%, 24%, 100% { transform: none; } 30%, 48% { transform: rotate(-17deg); } 56%, 66% { transform: none; } 72%, 90% { transform: rotate(15deg); } }
-.tdc-granarxivera .cosa { transform-box: view-box; transform-origin: 60px 94px; animation: gn-resp 3s ease-in-out infinite; }
-.tdc-granarxivera .ala { animation: gn-ala 3.2s ease-in-out infinite; } @keyframes gn-ala { 0%, 100% { transform: rotate(-7deg); } 50% { transform: rotate(8deg) scale(1.03); } }
-.tdc-granarxivera .pl { transform-origin: 0 0; animation: gn-ploma 3.2s ease-in-out infinite; } .tdc-granarxivera .ala > :nth-child(2) .pl { animation-delay: -0.2s; } .tdc-granarxivera .ala > :nth-child(3) .pl { animation-delay: -0.4s; } .tdc-granarxivera .ala > :nth-child(4) .pl { animation-delay: -0.6s; } .tdc-granarxivera .ala > :nth-child(n + 5) .pl { animation-delay: -0.8s; }
+.tdc-granarxivera .cosa { transform-box: view-box; transform-origin: 60px 94px; animation: gn-resp calc(3s / var(--tv, 1)) ease-in-out infinite; }
+.tdc-granarxivera .ala { animation: gn-ala calc(3.2s / var(--tv, 1)) ease-in-out infinite; } @keyframes gn-ala { 0%, 100% { transform: rotate(-7deg); } 50% { transform: rotate(8deg) scale(1.03); } }
+.tdc-granarxivera .pl { transform-origin: 0 0; animation: gn-ploma calc(3.2s / var(--tv, 1)) ease-in-out infinite; } .tdc-granarxivera .ala > :nth-child(2) .pl { animation-delay: calc(-0.2s / var(--tv, 1)); } .tdc-granarxivera .ala > :nth-child(3) .pl { animation-delay: calc(-0.4s / var(--tv, 1)); } .tdc-granarxivera .ala > :nth-child(4) .pl { animation-delay: calc(-0.6s / var(--tv, 1)); } .tdc-granarxivera .ala > :nth-child(n + 5) .pl { animation-delay: calc(-0.8s / var(--tv, 1)); }
 @keyframes gn-ploma { 50% { transform: scaleY(1.1) rotate(3deg); } }
 .tdc-granarxivera.atk .ala { animation: gn-aleteig calc(0.8s * var(--ns, 1)) ease-out; } .tdc-granarxivera.atk .cap, .tdc-granarxivera.atk.fire .cap { animation: gn-picada calc(0.8s * var(--ns, 1)) ease-out; } .tdc-granarxivera.atk .cosa { animation: gn-bot calc(0.8s * var(--ns, 1)) ease-out; }
 @keyframes gn-aleteig { 22% { transform: rotate(26deg) scale(1.06); } 40% { transform: rotate(-30deg) scale(0.92, 1.02); } 66% { transform: rotate(9deg); } }
@@ -58,10 +58,10 @@
 @keyframes gn-volta { 20% { transform: translateY(6px); } 36% { transform: translateY(-9px) scale(1.12); } 50% { transform: translateY(-9px) scale(1.12) rotate(-14deg); } 64% { transform: translateY(-9px) scale(1.12) rotate(14deg); } }
 
 /* ---- Drac de l'hivern: el coll es gronxa, bat les ales sense pressa i mou la punta de la cua. Atac: tira el coll arrere, es llança i bufa */
-.tdc-drachivern .cc { transform-box: view-box; transform-origin: 62px 60px; animation: gn-coll 4.8s ease-in-out infinite; } @keyframes gn-coll { 0%, 100% { transform: rotate(-2.4deg); } 50% { transform: rotate(4deg) translateY(1.5px); } }
+.tdc-drachivern .cc { transform-box: view-box; transform-origin: 62px 60px; animation: gn-coll calc(4.8s / var(--tv, 1)) ease-in-out infinite; } @keyframes gn-coll { 0%, 100% { transform: rotate(-2.4deg); } 50% { transform: rotate(4deg) translateY(1.5px); } }
 .tdc-drachivern .ala.prop, .tdc-drachivern .ala.far { animation-name: gn-aladrac; } @keyframes gn-aladrac { 0%, 100% { transform: rotate(4deg); } 50% { transform: rotate(-13deg) scale(0.94, 1.03); } }
-.tdc-drachivern .cua { transform-box: view-box; transform-origin: 78px 106px; animation: gn-cuadrac 5s ease-in-out infinite; } @keyframes gn-cuadrac { 50% { transform: rotate(2.6deg); } }
-.tdc-drachivern .ale { transform-box: view-box; transform-origin: 14px 36px; animation: gn-bafarada 3.2s ease-out infinite; } @keyframes gn-bafarada { 0% { transform: scale(0.3); opacity: 0; } 30% { opacity: 0.9; } 80%, 100% { transform: translateX(-9px) scale(1.4); opacity: 0; } }
+.tdc-drachivern .cua { transform-box: view-box; transform-origin: 78px 106px; animation: gn-cuadrac calc(5s / var(--tv, 1)) ease-in-out infinite; } @keyframes gn-cuadrac { 50% { transform: rotate(2.6deg); } }
+.tdc-drachivern .ale { transform-box: view-box; transform-origin: 14px 36px; animation: gn-bafarada calc(3.2s / var(--tv, 1)) ease-out infinite; } @keyframes gn-bafarada { 0% { transform: scale(0.3); opacity: 0; } 30% { opacity: 0.9; } 80%, 100% { transform: translateX(-9px) scale(1.4); opacity: 0; } }
 .tdc-drachivern.atk .cc { animation: gn-llanca calc(0.95s * var(--ns, 1)) ease-out; } .tdc-drachivern.atk .ala { animation: gn-vol calc(0.95s * var(--ns, 1)) ease-out; } .tdc-drachivern.atk .cua { animation: gn-cuacop calc(0.95s * var(--ns, 1)) ease-out; }
 @keyframes gn-llanca { 24% { transform: rotate(17deg) translate(5px, 1px); } 38% { transform: rotate(-13deg) translate(-7px, 2px); } 66% { transform: rotate(-8deg) translate(-4px, 1px); } }
 @keyframes gn-vol { 24% { transform: rotate(-30deg) scale(1.08); } 42% { transform: rotate(20deg) scale(0.98, 1.05); } 70% { transform: rotate(-5deg); } }
@@ -71,9 +71,9 @@
 
 /* ---- Eruga d'expedició: la bandera i la sonda es vinclen, els fars s'encenen i s'apaguen i la pala puja i baixa. Atac: tira la sonda */
 :is(.tdc-erugaexp, .tdb-gmeruga) :is(.sonda, .pala, .cabana, .tot, .fars) { transform-box: fill-box; }
-:is(.tdc-erugaexp, .tdb-gmeruga) .tot { transform-origin: 86% 100%; } :is(.tdc-erugaexp, .tdb-gmeruga) .cabana { transform-origin: 50% 100%; } :is(.tdc-erugaexp, .tdb-gmeruga) .fars { transform-origin: 100% 50%; animation: gm-llum 3s ease-in-out infinite; }
-:is(.tdc-erugaexp, .tdb-gmeruga) .sonda, .tdb-gmeruga.roda .sonda { transform-origin: 10% 100%; animation: gn-vincla 3.6s ease-in-out infinite; } @keyframes gn-vincla { 0%, 100% { transform: rotate(-3.5deg); } 50% { transform: rotate(3.5deg); } }
-:is(.tdc-erugaexp, .tdb-gmeruga) .pala { transform-origin: 100% 40%; animation: gn-pala 4.2s ease-in-out infinite; } @keyframes gn-pala { 0%, 60%, 100% { transform: none; } 78% { transform: rotate(13deg) translateY(-3px); } }
+:is(.tdc-erugaexp, .tdb-gmeruga) .tot { transform-origin: 86% 100%; } :is(.tdc-erugaexp, .tdb-gmeruga) .cabana { transform-origin: 50% 100%; } :is(.tdc-erugaexp, .tdb-gmeruga) .fars { transform-origin: 100% 50%; animation: gm-llum calc(3s / var(--tv, 1)) ease-in-out infinite; }
+:is(.tdc-erugaexp, .tdb-gmeruga) .sonda, .tdb-gmeruga.roda .sonda { transform-origin: 10% 100%; animation: gn-vincla calc(3.6s / var(--tv, 1)) ease-in-out infinite; } @keyframes gn-vincla { 0%, 100% { transform: rotate(-3.5deg); } 50% { transform: rotate(3.5deg); } }
+:is(.tdc-erugaexp, .tdb-gmeruga) .pala { transform-origin: 100% 40%; animation: gn-pala calc(4.2s / var(--tv, 1)) ease-in-out infinite; } @keyframes gn-pala { 0%, 60%, 100% { transform: none; } 78% { transform: rotate(13deg) translateY(-3px); } }
 :is(.tdc-erugaexp, .tdb-gmeruga).atk .sonda { animation: gn-tira calc(0.8s * var(--ns, 1)) ease-out; } :is(.tdc-erugaexp, .tdb-gmeruga).atk .cabana { animation: gn-saltet calc(0.8s * var(--ns, 1)) ease-out; }
 @keyframes gn-tira { 22% { transform: rotate(26deg); } 38% { transform: rotate(-30deg) scaleY(0.7); } 60% { transform: rotate(9deg) scaleY(1.05); } 80% { transform: rotate(-4deg); } }
 @keyframes gn-saltet { 28% { transform: scale(1.03, 0.93); } 42% { transform: translateY(-5px) scale(0.98, 1.05); } 64% { transform: scale(1.02, 0.97); } }
@@ -83,9 +83,9 @@
 @keyframes gn-fars { 30%, 70% { transform: scale(1.9); opacity: 0.8; } }
 
 /* ---- Fenrir: respira, la cadena tintineja i la lluna batega. Atac: s'arrupix i mossega amb tot el cos; en l'habilitat, udola a la lluna */
-.tdc-fenrir .cosf { transform-box: view-box; transform-origin: 80px 105px; animation: gn-resp 2.8s ease-in-out infinite; }
-.tdc-fenrir .lluna { transform-box: fill-box; transform-origin: center; animation: gn-lluna 5s ease-in-out infinite; } @keyframes gn-lluna { 50% { transform: scale(1.05); opacity: 0.86; } }
-.tdc-fenrir .cadena > g { transform-box: fill-box; } .tdc-fenrir .cadena { animation: gn-cadena 4s ease-in-out infinite; } @keyframes gn-cadena { 0%, 70%, 100% { transform: none; } 76% { transform: translate(1.6px, -1.6px); } 82% { transform: translate(-1.2px, 0); } 88% { transform: translate(1px, -0.8px); } }
+.tdc-fenrir .cosf { transform-box: view-box; transform-origin: 80px 105px; animation: gn-resp calc(2.8s / var(--tv, 1)) ease-in-out infinite; }
+.tdc-fenrir .lluna { transform-box: fill-box; transform-origin: center; animation: gn-lluna calc(5s / var(--tv, 1)) ease-in-out infinite; } @keyframes gn-lluna { 50% { transform: scale(1.05); opacity: 0.86; } }
+.tdc-fenrir .cadena > g { transform-box: fill-box; } .tdc-fenrir .cadena { animation: gn-cadena calc(4s / var(--tv, 1)) ease-in-out infinite; } @keyframes gn-cadena { 0%, 70%, 100% { transform: none; } 76% { transform: translate(1.6px, -1.6px); } 82% { transform: translate(-1.2px, 0); } 88% { transform: translate(1px, -0.8px); } }
 .tdc-fenrir .cap { animation-name: gn-ensuma; } @keyframes gn-ensuma { 0%, 100% { transform: none; } 30% { transform: rotate(-5deg) translateY(2px); } 65% { transform: rotate(4deg); } }
 .tdc-fenrir .bestia { transform-box: view-box; transform-origin: 98px 105px; }
 .tdc-fenrir.atk .bestia { animation: gn-envesteix calc(0.85s * var(--ns, 1)) ease-out; }
@@ -97,10 +97,10 @@
 @keyframes gn-obribo { 16% { transform: none; } 34%, 54% { transform: rotate(-22deg); } }
 
 /* ---- Parc del permagel: el bou rumia, el ren alça el cap, el mamut lluïx dins del gel i les flors es mouen. Atac: salta un i xafa; després, l'altre */
-.tdc-parcgel .bou, .tdc-parcgel.bou .bou { transform-box: view-box; transform-origin: 34px 84px; animation: gn-resp 3s ease-in-out infinite; } .tdc-parcgel .bou .cap { animation-name: gn-rumia; } @keyframes gn-rumia { 0%, 100% { transform: none; } 25% { transform: translate(-1.4px, 2.6px) rotate(-3deg); } 50% { transform: translateY(1px); } 75% { transform: translate(1.4px, 2.6px) rotate(3deg); } }
-.tdc-parcgel .ren, .tdc-parcgel.ren .ren { transform-box: view-box; transform-origin: 74px 74px; animation: gn-pasta 6s ease-in-out infinite; } @keyframes gn-pasta { 0%, 100% { transform: none; } 30%, 45% { transform: rotate(5deg); } 65%, 80% { transform: rotate(-3deg); } }
-.tdc-parcgel .mamut { animation: gn-mamut 4.4s ease-in-out infinite; } @keyframes gn-mamut { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
-.tdc-parcgel .bloc { transform-box: view-box; transform-origin: 60px 106px; } .tdc-parcgel .flors { transform-box: view-box; transform-origin: 90px 82px; animation: gn-flors 3.4s ease-in-out infinite; } @keyframes gn-flors { 0%, 100% { transform: skewX(-7deg); } 50% { transform: skewX(7deg); } }
+.tdc-parcgel .bou, .tdc-parcgel.bou .bou { transform-box: view-box; transform-origin: 34px 84px; animation: gn-resp calc(3s / var(--tv, 1)) ease-in-out infinite; } .tdc-parcgel .bou .cap { animation-name: gn-rumia; } @keyframes gn-rumia { 0%, 100% { transform: none; } 25% { transform: translate(-1.4px, 2.6px) rotate(-3deg); } 50% { transform: translateY(1px); } 75% { transform: translate(1.4px, 2.6px) rotate(3deg); } }
+.tdc-parcgel .ren, .tdc-parcgel.ren .ren { transform-box: view-box; transform-origin: 74px 74px; animation: gn-pasta calc(6s / var(--tv, 1)) ease-in-out infinite; } @keyframes gn-pasta { 0%, 100% { transform: none; } 30%, 45% { transform: rotate(5deg); } 65%, 80% { transform: rotate(-3deg); } }
+.tdc-parcgel .mamut { animation: gn-mamut calc(4.4s / var(--tv, 1)) ease-in-out infinite; } @keyframes gn-mamut { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
+.tdc-parcgel .bloc { transform-box: view-box; transform-origin: 60px 106px; } .tdc-parcgel .flors { transform-box: view-box; transform-origin: 90px 82px; animation: gn-flors calc(3.4s / var(--tv, 1)) ease-in-out infinite; } @keyframes gn-flors { 0%, 100% { transform: skewX(-7deg); } 50% { transform: skewX(7deg); } }
 .tdc-parcgel.atk[data-k="1"] .bou, .tdc-parcgel.atk[data-k="0"] .ren, .tdc-parcgel.hab :is(.bou, .ren) { animation: gn-xafa calc(0.9s * var(--ns, 1)) ease-in; } .tdc-parcgel.atk .bloc { animation: gn-bloc calc(0.9s * var(--ns, 1)) ease-out; }
 @keyframes gn-xafa { 10% { transform: scale(1.04, 0.92); } 24% { transform: translateY(-19px) rotate(5deg); } 33% { transform: translateY(3px) scale(1.09, 0.86); } 46% { transform: translateY(-2px) scale(0.98, 1.04); } 60%, 100% { transform: none; } }
 @keyframes gn-bloc { 32% { transform: none; } 36% { transform: scale(1.03, 0.92); } 50% { transform: scale(0.99, 1.03); } }
@@ -108,7 +108,7 @@
 @keyframes gn-xafah { 10% { transform: scale(1.06, 0.88); } 26% { transform: translateY(-30px) rotate(-6deg); } 35% { transform: translateY(4px) scale(1.13, 0.8); } 48% { transform: translateY(-3px) scale(0.97, 1.06); } 62%, 100% { transform: none; } }
 
 /* ---- al mapa */
-.gn-gira { animation: b4-gira 0.4s linear infinite; }
-.gn-udol .ud { animation: gn-ona 0.7s ease-out both; } @keyframes gn-ona { 0% { transform: scale(0.15); opacity: 1; } 100% { transform: scale(1.7); opacity: 0; } }
-.gn-boca .bk { animation: gn-bocana 0.45s ease-out both; } .gn-boca .b2 { animation-delay: 0.06s; } @keyframes gn-bocana { 0% { transform: translateX(16px) scale(0.3); opacity: 1; } 100% { transform: translateX(-34px) scale(1.5); opacity: 0; } }
+.gn-gira { animation: b4-gira calc(0.4s / var(--tv, 1)) linear infinite; }
+.gn-udol .ud { animation: gn-ona calc(0.7s / var(--tv, 1)) ease-out both; } @keyframes gn-ona { 0% { transform: scale(0.15); opacity: 1; } 100% { transform: scale(1.7); opacity: 0; } }
+.gn-boca .bk { animation: gn-bocana calc(0.45s / var(--tv, 1)) ease-out both; } .gn-boca .b2 { animation-delay: calc(0.06s / var(--tv, 1)); } @keyframes gn-bocana { 0% { transform: translateX(16px) scale(0.3); opacity: 1; } 100% { transform: translateX(-34px) scale(1.5); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { :is(.tdc-guineuaurora, .tdc-llopgel, .tdc-canorails, .tdc-granarxivera, .tdc-drachivern, .tdc-erugaexp, .tdb-gmeruga, .tdc-fenrir, .tdc-parcgel) *, :is(.gn-gira, .gn-udol .ud, .gn-boca .bk) { animation: none !important; } }

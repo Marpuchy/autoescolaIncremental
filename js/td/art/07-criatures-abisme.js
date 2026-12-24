@@ -62,7 +62,7 @@ Object.assign(TD_ART, {
       ${coralBranch(60, 82, 1.6, "#ff7a8a")}${coralBranch(30, 96, 0.9, "#ffb36b")}${coralBranch(96, 98, 0.8, "#ff8aa8")}
       <g class="anemone">${[-8, -4, 0, 4, 8].map(dx => tube(`M${66 + dx * 0.3} 96 q${dx * 0.5} -6 ${dx} -12`, "#7fe8d8", 1.6)).join("")}</g>
       <g class="reef-fish">${[[24, 62, 1, "#ffd27a"], [96, 50, -1, "#7fd4ff"], [70, 34, 1, "#ff9a5a"]].map(([x, y, s, c]) => `<path d="M${x} ${y} q${s * 6} -4 ${s * 10} 0 q${-s * 4} 4 ${-s * 10} 0 Z M${x} ${y} l${-s * 4} -3 v6 Z" fill="${c}"/>`).join("")}</g>
-      <g class="eggs">${[[44, 70], [60, 62], [80, 66], [52, 54]].map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="1.8" fill="#ffe0ea" style="animation-delay:-${i * 0.7}s"/>`).join("")}</g>
+      <g class="eggs">${[[44, 70], [60, 62], [80, 66], [52, 54]].map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="1.8" fill="#ffe0ea" style="animation-delay:calc(-${i * 0.7}s / var(--tv, 1))"/>`).join("")}</g>
       ${core(60, 96, TD_RARITIES.mitic.color, 2.6)}</g>
       <g class="al">${coralBranch(30, 40, 1.2, "#ff7a8a")}</g>${sparks(TD_RARITIES.mitic.color)}`,
     proj: coralBranch(0, 10, 1.2, "#ff7a8a"), throw: { l: [30, 34] },
@@ -76,7 +76,7 @@ const kelpStalk = (x, y, h, i, c = "#d8b050", leaf = "#8fd45a") => { const s = i
   const stem = tube(d, c, 3).replace(/<path /g, '<path pathLength="1" class="kp-stem" ');
   const leaves = [0.3, 0.5, 0.7, 0.88].map((k, j) => { const sd = j % 2 ? -s : s, px = x + s * (k < 0.5 ? 3 : k < 0.8 ? -4 : 3), py = y - h * k;
     return `<g class="kp-leaf" style="--at:${k}"><path d="M${px} ${py} q${sd * 12} -5 ${sd * 18} -14 q${-sd * 10} 2 ${-sd * 18} 14 Z" fill="${leaf}" fill-opacity="0.25" stroke="${leaf}" stroke-width="1.6"/>${j < 2 ? `<circle cx="${px}" cy="${py}" r="3" fill="#0c1408" stroke="${c}" stroke-width="1.6"/>` : ""}</g>`; }).join("");
-  return `<g class="kp" style="animation-delay:${(i * 0.07).toFixed(2)}s">${stem}${leaves}</g>`; };
+  return `<g class="kp" style="animation-delay:calc(${(i * 0.07).toFixed(2)}s / var(--tv, 1))">${stem}${leaves}</g>`; };
 const kelpPatch = (rs, side) => [0, 1, 2].map(i => { const x = (-0.6 + i * 0.6 + (side > 0 ? 0.3 : 0)) * rs, y = side * rs * (0.16 + (i % 2) * 0.08);
   return kelpStalk(+x.toFixed(1), +y.toFixed(1), Math.min(rs * 0.95, 40 + ((i * 7 + (side > 0 ? 3 : 0)) % 4) * 8), i + (side > 0 ? 3 : 0)); }).join("");
 const TD_ZONE_ART = {
@@ -142,8 +142,8 @@ Object.assign(TD_ART, {
 // la termoclina: una cortina d'aigua freda que travessa el camí (perpendicular), amb ones i cristallets de gel
 TD_ZONE_ART.thermo = (rs, ang) => `<g transform="rotate(${(ang + 90).toFixed(1)})"><g class="tdb-thermo">
   <rect x="${-rs * 1.5}" y="-14" width="${rs * 3}" height="28" rx="14" fill="url(#tdb-thermog)" opacity="0.75"/>
-  ${[-8, 0, 8].map((y, i) => `<path class="th-wave" style="animation-delay:-${i * 0.4}s" d="M${-rs * 1.4} ${y} q${rs * 0.175} -5 ${rs * 0.35} 0 t${rs * 0.35} 0 t${rs * 0.35} 0 t${rs * 0.35} 0 t${rs * 0.35} 0 t${rs * 0.35} 0 t${rs * 0.35} 0 t${rs * 0.35} 0" stroke="#e6fbff" stroke-width="1.6" fill="none" opacity="0.7"/>`).join("")}
-  ${[-1, -0.4, 0.3, 0.9].map((k, i) => `<path class="th-ice" style="animation-delay:-${i * 0.5}s" d="M${k * rs} ${(i % 2 ? -6 : 6)} m-4 0 h8 m-4 -4 v8 m-3 -3 l6 6 m0 -6 l-6 6" stroke="#fff" stroke-width="1.2"/>`).join("")}
+  ${[-8, 0, 8].map((y, i) => `<path class="th-wave" style="animation-delay:calc(-${i * 0.4}s / var(--tv, 1))" d="M${-rs * 1.4} ${y} q${rs * 0.175} -5 ${rs * 0.35} 0 t${rs * 0.35} 0 t${rs * 0.35} 0 t${rs * 0.35} 0 t${rs * 0.35} 0 t${rs * 0.35} 0 t${rs * 0.35} 0 t${rs * 0.35} 0" stroke="#e6fbff" stroke-width="1.6" fill="none" opacity="0.7"/>`).join("")}
+  ${[-1, -0.4, 0.3, 0.9].map((k, i) => `<path class="th-ice" style="animation-delay:calc(-${i * 0.5}s / var(--tv, 1))" d="M${k * rs} ${(i % 2 ? -6 : 6)} m-4 0 h8 m-4 -4 v8 m-3 -3 l6 6 m0 -6 l-6 6" stroke="#fff" stroke-width="1.2"/>`).join("")}
   <linearGradient id="tdb-thermog" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4aa8ff" stop-opacity="0"/><stop offset="0.5" stop-color="#9ae0ff"/><stop offset="1" stop-color="#4aa8ff" stop-opacity="0"/></linearGradient></g></g>`;
 TD_ZONE_ART.secchi = rs => `<g class="tdb-secchi"><path d="M${-rs * 0.55} 0 L${-rs * 0.25} -420 H${rs * 0.25} L${rs * 0.55} 0 Z" fill="url(#tdb-secchig)" opacity="0.55"/>
   <ellipse rx="${rs}" ry="${rs * 0.42}" fill="#e8f6ff" opacity="0.2" stroke="#e8f6ff" stroke-width="2"/>${secchiDisc(1.3)}
@@ -299,7 +299,7 @@ Object.assign(TD_ART, {
       <g class="calc" style="opacity: calc(0.15 + var(--calc, 0) * 0.85)">${tube("M24 104 C24 72 40 56 60 56 C80 56 96 72 96 104 M26 88 H94", "#f4f2ea", 5)}${[[30, 84], [44, 62], [76, 62], [90, 84], [60, 56], [52, 88]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3.6" fill="#f4f2ea"/>`).join("")}</g>
       ${coralBranch(36, 90, 0.6, "#ff8a7a")}${coralBranch(82, 90, 0.55, "#c58cff")}${coralBranch(60, 70, 0.5, "#ffb36b")}
       ${tube("M60 56 C62 40 72 30 84 22", "#2b313b", 2)}<g class="buoy"><ellipse cx="88" cy="22" rx="10" ry="5" fill="#f2c200" stroke="#8a6a00" stroke-width="1.2"/><rect x="80" y="12" width="16" height="6" rx="1" fill="#2a4a8a" stroke="#9aa4b4" stroke-width="1"/><path d="M84 12 v6 M88 12 v6 M92 12 v6" stroke="#9aa4b4" stroke-width="0.6"/></g>
-      <g class="zaps">${[[38, 74], [82, 74], [60, 60]].map(([x, y], i) => `<path d="M${x} ${y} l3 -5 l-4 -1 l3 -5" stroke="#7fd4ff" stroke-width="1.6" fill="none" style="animation-delay:-${i * 0.4}s"/>`).join("")}</g>
+      <g class="zaps">${[[38, 74], [82, 74], [60, 60]].map(([x, y], i) => `<path d="M${x} ${y} l3 -5 l-4 -1 l3 -5" stroke="#7fd4ff" stroke-width="1.6" fill="none" style="animation-delay:calc(-${i * 0.4}s / var(--tv, 1))"/>`).join("")}</g>
       ${core(60, 92, TD_RARITIES.llegendari.color, 2)}</g>${sparks(TD_RARITIES.llegendari.color)}`,
     proj: `<circle r="3" fill="#7fd4ff"/>`,
   },
@@ -310,7 +310,7 @@ Object.assign(TD_ART, {
     svg: `${runeBase(TD_RARITIES.llegendari.color)}<g class="b">
       <path d="M16 104 C13 97 18 90 24 87 C21 79 29 72 38 74 C42 66 54 63 61 68 C67 62 79 64 83 71 C93 70 101 78 99 86 C105 90 107 98 104 104 Z" fill="#3a3550" stroke="#8a7cc8" stroke-width="2"/>
       <path d="M28 96 C34 90 40 93 44 88 M62 80 C66 76 72 78 74 74 M80 96 C86 92 92 94 96 90" stroke="#5a5078" stroke-width="1.4" fill="none"/>
-      <g class="anem">${[-3, -2, -1, 0, 1, 2, 3].map(k => `<path class="tent" style="animation-delay:-${(Math.abs(k) * 0.3).toFixed(1)}s" d="M${82 + k * 2.2} 72 C${82 + k * 4} 64 ${82 + k * 5.5} 58 ${82 + k * 6} ${52 + Math.abs(k) * 2}" stroke="#ff8ac8" stroke-width="2.2" fill="none" stroke-linecap="round"/>`).join("")}
+      <g class="anem">${[-3, -2, -1, 0, 1, 2, 3].map(k => `<path class="tent" style="animation-delay:calc(-${(Math.abs(k) * 0.3).toFixed(1)}s / var(--tv, 1))" d="M${82 + k * 2.2} 72 C${82 + k * 4} 64 ${82 + k * 5.5} 58 ${82 + k * 6} ${52 + Math.abs(k) * 2}" stroke="#ff8ac8" stroke-width="2.2" fill="none" stroke-linecap="round"/>`).join("")}
         <ellipse cx="82" cy="72" rx="9" ry="3" fill="#c84a8a"/></g>
       <g class="shrimp"><g transform="translate(46 62)">
         <path d="M-14 2 C-10 -6 4 -8 12 -2 C14 0 14 3 11 4 C2 8 -10 8 -14 2 Z" fill="#ff5a4a" stroke="#ffd0c8" stroke-width="1"/>
@@ -326,7 +326,7 @@ Object.assign(TD_ART, {
   santuari: {
     svg: `${runeBase(TD_RARITIES.mitic.color)}<g class="b"><g class="mother"><g transform="translate(62 58)">${HUMPBACK(1)}</g></g>
       <g class="calf"><g transform="translate(70 86) scale(0.42)">${HUMPBACK(1, true)}</g></g>
-      <g class="notes">${[0, 1].map(i => `<text x="${18 + i * 10}" y="${40 - i * 8}" font-size="10" fill="#7fd4ff" style="animation-delay:-${i * 0.8}s">${i ? "♪" : "♫"}</text>`).join("")}</g>
+      <g class="notes">${[0, 1].map(i => `<text x="${18 + i * 10}" y="${40 - i * 8}" font-size="10" fill="#7fd4ff" style="animation-delay:calc(-${i * 0.8}s / var(--tv, 1))">${i ? "♪" : "♫"}</text>`).join("")}</g>
       ${core(60, 102, TD_RARITIES.mitic.color, 1.8)}</g>${sparks(TD_RARITIES.mitic.color)}`,
     proj: `<circle r="3" fill="#7fd4ff"/>`, whale: `<g transform="translate(0 0)">${HUMPBACK(1.8)}</g>`,
   },
@@ -434,7 +434,7 @@ Object.assign(TD_ART, {
           const rx = 32 + (i * 7) % 16, ry = 15 + (i * 5) % 11, cx = 60 + ((i * 3) % 7) - 3, cy = 54 + ((i * 4) % 9) - 4, dur = 4.4 + ((i * 13) % 30) / 10, s = 0.42 + (i % 3) * 0.06;
           const path = `M${cx - rx} ${cy} a${rx} ${ry} 0 1 0 ${2 * rx} 0 a${rx} ${ry} 0 1 0 ${-2 * rx} 0`;
           return `<g opacity="${(0.65 + (i % 3) * 0.12).toFixed(2)}"><g class="tf">${tuna(s)}</g><animateMotion dur="${dur.toFixed(1)}s" begin="-${(i * 0.83 % dur).toFixed(2)}s" repeatCount="indefinite" rotate="auto" path="${path}"/></g>`; }).join("")}</g>
-        <g class="bub">${[[24, 40], [92, 36], [100, 70], [30, 80]].map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="${1.6 + i % 2}" fill="none" stroke="#bff4ff" stroke-width="1" style="animation-delay:-${i * 0.6}s"/>`).join("")}</g>
+        <g class="bub">${[[24, 40], [92, 36], [100, 70], [30, 80]].map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="${1.6 + i % 2}" fill="none" stroke="#bff4ff" stroke-width="1" style="animation-delay:calc(-${i * 0.6}s / var(--tv, 1))"/>`).join("")}</g>
         <g class="boss"><g transform="translate(58 64)">${big(0.95)}</g></g>
         ${core(60, 100, GMH, 2.2)}</g>${sparks(GF)}`,
       proj: tuna(0.8), throw: { c: [60, 64] },
@@ -451,7 +451,7 @@ Object.assign(TD_ART, {
     const ring = tube(ph[0], GQ, 4.6).replace(/<path ([^>]*)\/>/g, (m, at) => `<path ${at}>${anim(1.8)}</path>`);
     // els rajos del voltant: llampets en zig-zag que canvien de forma (també amb <animate>) i espurnegen
     const bolt = (x, y, a, k) => { const zz = s => Array.from({ length: 5 }, (_, i) => { const t = i / 4, w = i % 4 ? (i % 2 ? 4 : -4) * s : 0; return `${i ? "L" : "M"}${f(x + Math.cos(a) * 14 * t - Math.sin(a) * w)} ${f(y + Math.sin(a) * 14 * t + Math.cos(a) * w)}`; }).join(" ");
-      return `<path class="bolt" style="animation-delay:-${(k * 0.17).toFixed(2)}s" d="${zz(1)}" stroke="#ffe27a" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><animate attributeName="d" values="${zz(1)};${zz(-0.6)};${zz(0.4)};${zz(-1)};${zz(1)}" dur="${(0.5 + k * 0.07).toFixed(2)}s" repeatCount="indefinite"/></path>`; };
+      return `<path class="bolt" style="animation-delay:calc(-${(k * 0.17).toFixed(2)}s / var(--tv, 1))" d="${zz(1)}" stroke="#ffe27a" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><animate attributeName="d" values="${zz(1)};${zz(-0.6)};${zz(0.4)};${zz(-1)};${zz(1)}" dur="${(0.5 + k * 0.07).toFixed(2)}s" repeatCount="indefinite"/></path>`; };
     const bolts = [0, 1, 2, 3, 4, 5].map(k => { const a = k / 6 * Math.PI * 2 + 0.3; return bolt(cx + Math.cos(a) * 48, cy + Math.sin(a) * 48, a, k); }).join("");
     const pole = (a, cls, col, plus) => { const x = cx + Math.cos(a) * R0, y = cy + Math.sin(a) * R0;
       return `<g class="${cls}"><circle cx="${f(x)}" cy="${f(y)}" r="13" fill="${col}" opacity="0.18" class="halo"/><circle cx="${f(x)}" cy="${f(y)}" r="8.5" fill="#0a1a2a" stroke="${col}" stroke-width="2.4"/>
@@ -473,7 +473,7 @@ Object.assign(TD_ART, {
         ${tube("M16 104 C18 88 30 80 44 82 C50 74 70 74 76 82 C90 80 102 88 104 104 Z", GQ, 3.4)}
         <ellipse class="lavacore" cx="60" cy="92" rx="18" ry="7" fill="#ff7a2a"/><ellipse cx="60" cy="92" rx="10" ry="3.6" fill="#ffe0a0"/>
         ${tube("M28 88 V58 M92 88 V58", GQ, 3)}${tube("M23 58 H33 M87 58 H97", GQ, 3)}
-        <g class="steam">${[28, 92].map((x, i) => `<path d="M${x} 52 q-5 -7 0 -14 q5 -7 0 -14" stroke="#e8f4ff" stroke-width="2.2" fill="none" opacity="0.6" style="animation-delay:-${i * 0.6}s"/>`).join("")}</g>
+        <g class="steam">${[28, 92].map((x, i) => `<path d="M${x} 52 q-5 -7 0 -14 q5 -7 0 -14" stroke="#e8f4ff" stroke-width="2.2" fill="none" opacity="0.6" style="animation-delay:calc(-${i * 0.6}s / var(--tv, 1))"/>`).join("")}</g>
         ${tube("M58 82 L59 40 H61 L62 82", GQ, 3)}
         ${tube("M56 76 C46 72 46 66 56 64 C66 62 66 56 56 54 C46 52 48 46 58 44", "#ffe27a", 2.6)}<circle cx="58" cy="44" r="2" fill="#ffe27a"/>
         <g class="rotor">${[0, 120, 240].map(r => `<path transform="rotate(${r} 60 36)" d="M60 36 C56 26 58 14 60 8 C62 14 64 26 60 36 Z" fill="#0a1a2a" stroke="${GQ}" stroke-width="2.2"/>`).join("")}
@@ -540,7 +540,7 @@ Object.assign(TD_ART, {
         <path d="M60 104 V76" stroke="#2a2a2a" stroke-width="3"/><ellipse cx="60" cy="92" rx="13" ry="7" fill="#f5c02a" stroke="#8a6a10" stroke-width="1.8"/>
         <path d="M49 88 L71 96 M71 88 L49 96" stroke="#c81e1e" stroke-width="2.6"/><rect x="56" y="68" width="8" height="10" rx="2" fill="#2a2a2a"/>
         <g class="lamp"><circle cx="60" cy="66" r="12" fill="#fff2b0" opacity="0.25"/><circle cx="60" cy="66" r="4.4" fill="#fff6d0" stroke="#e8a64a" stroke-width="1.4"/></g>
-        <g class="bubs">${[[40, 104], [78, 106], [58, 108]].map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="2.2" fill="none" stroke="#bff4ff" stroke-width="1" style="animation-delay:-${i * 0.8}s"/>`).join("")}</g>
+        <g class="bubs">${[[40, 104], [78, 106], [58, 108]].map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="2.2" fill="none" stroke="#bff4ff" stroke-width="1" style="animation-delay:calc(-${i * 0.8}s / var(--tv, 1))"/>`).join("")}</g>
         ${core(60, 112, GMH, 2)}</g>${sparks(GMH)}`,
   },
   boscsubmari: {
@@ -562,7 +562,7 @@ const TD_ROLL_ART = {
   aurea: `<circle r="44" fill="${GOLD}" opacity="0.12"/><g class="aurea-spin">${tube("M0 0 a4 4 0 0 1 -4 -4 a7 7 0 0 1 7 -7 a11 11 0 0 1 11 11 a18 18 0 0 1 -18 18 a29 29 0 0 1 -29 -29 a29 29 0 0 1 29 -29 a12 12 0 0 1 6 1", GOLD, 4)}
     ${tube("M-26 -26 H26 V26 H-26 Z M-26 -8 H8 V26 M8 -8 V-26", GOLD, 1, 'opacity="0.45"')}</g><circle r="4" fill="#fff"/>`,
   tuna: `<ellipse rx="80" ry="38" fill="#5ad8ff" opacity="0.1"/>${[[-30, -24, 0.8], [-44, 14, 0.85], [-64, -4, 0.75], [-14, 26, 0.75], [-70, 26, 0.7], [-8, -30, 0.7]].map(([x, y, k], i) =>
-    `<g transform="translate(${x} ${y})"><g class="tuna-sw" style="animation-delay:-${(i * 0.13).toFixed(2)}s">${TD_ART.tonyines.tuna(k)}</g></g>`).join("")}
+    `<g transform="translate(${x} ${y})"><g class="tuna-sw" style="animation-delay:calc(-${(i * 0.13).toFixed(2)}s / var(--tv, 1))">${TD_ART.tonyines.tuna(k)}</g></g>`).join("")}
     <g transform="translate(26 0)"><g class="tuna-sw big">${TD_ART.tonyines.big(0.8)}</g></g>
     ${[-60, -70, -52].map((x, i) => `<path d="M${x} ${-10 + i * 10} h-${18 + i * 6}" stroke="#bff4ff" stroke-width="2" stroke-linecap="round" opacity="0.5"/>`).join("")}`,
 };
@@ -598,7 +598,7 @@ const TD_ROLL_ART = {
 TD_ART.clinica = { svg: TD_ART.corredor.svg.split(TD_RARITIES.llegendari.color).join(GMH)
   .replace('<g class="b">', `<g class="b"><path class="dome" d="M10 106 C8 50 32 18 60 18 C88 18 112 50 110 106" fill="#7ff0ff" fill-opacity="0.08" stroke="#9ff4ff" stroke-width="2" stroke-opacity="0.6"/>
     <path d="M24 60 C30 40 42 30 54 26" stroke="#fff" stroke-width="2.4" fill="none" opacity="0.5" stroke-linecap="round"/>
-    ${[[30, 90, 0], [92, 84, 0.7], [60, 92, 1.4], [44, 80, 2.1], [78, 96, 2.8]].map(([x, y, d]) => `<circle class="bub" cx="${x}" cy="${y}" r="2.6" fill="none" stroke="#bff8ff" stroke-width="1.2" style="animation-delay:-${d}s"/>`).join("")}
+    ${[[30, 90, 0], [92, 84, 0.7], [60, 92, 1.4], [44, 80, 2.1], [78, 96, 2.8]].map(([x, y, d]) => `<circle class="bub" cx="${x}" cy="${y}" r="2.6" fill="none" stroke="#bff8ff" stroke-width="1.2" style="animation-delay:calc(-${d}s / var(--tv, 1))"/>`).join("")}
     <g transform="translate(96 30)"><circle r="9" fill="#0a2a3a" stroke="#9ff4ff" stroke-width="2"/><path d="M-5 0 H5 M0 -5 V5" stroke="#7fffc0" stroke-width="3" stroke-linecap="round"/></g>`) };
 // Narval blanc de la boira (MH, món 6, evolució de la Balena big data; abans la Balena del remolí): un narval gros i
 // blanc, vell i enfadat, en forma de gota (cap gros davant, cua prima darrere; aprimat en vertical), que nada per l'aire. L'ullal, blanc com

@@ -27,7 +27,7 @@ const runeBase = c => `<g class="rune"><ellipse cx="60" cy="108" rx="34" ry="8" 
   <ellipse cx="60" cy="108" rx="24" ry="5.5" fill="none" stroke="${c}" stroke-width="1" opacity="0.5"/></g>`;
 const core = (x, y, c, r = 4.5) => `<g class="core"><circle cx="${x}" cy="${y}" r="${r * 2.4}" fill="${c}" opacity="0.25"/><circle cx="${x}" cy="${y}" r="${r}" fill="#fff"/></g>`;
 const sparks = c => `<g class="sparks">${[[30, 60], [92, 50], [84, 92], [38, 92]].map(([x, y], i) =>
-  `<circle cx="${x}" cy="${y}" r="1.6" fill="${c}" style="animation-delay:${i * 0.4}s"/>`).join("")}</g>`;
+  `<circle cx="${x}" cy="${y}" r="1.6" fill="${c}" style="animation-delay:calc(${i * 0.4}s / var(--tv, 1))"/>`).join("")}</g>`;
 
 const GA = TD_GLOW.alg, GP = TD_GLOW.prg;
 const GM = TD_GLOW.mnt, GN = TD_GLOW.pin, GB = "#c98a4a"; // fulla, ambre i fusta

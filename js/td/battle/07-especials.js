@@ -26,7 +26,7 @@ const TD_SPECIAL_FX = {
     const ally = tdbCorridorOf(t), [tx, ty] = tdbTPos(t), [ox, oy] = ally ? tdbTPos(ally) : [tx, ty], c = [(tx + ox) / 2, (ty + oy) / 2 - 50], [sx, sy] = tdbS(...c);
     const g = el("g", { class: "tdb-migra", transform: `translate(${sx.toFixed(1)} ${sy.toFixed(1)})` }, $("tdb-fx"));
     g.innerHTML = `<g class="sc-spin">${Array.from({ length: 22 }, (_, i) => { const a = i / 22 * 360 + (i % 2) * 8, r = 40 + (i % 4) * 18; return `<g transform="rotate(${a.toFixed(0)}) translate(${r} 0) rotate(90) scale(1.7)"><path d="M10 0 q-10 -6 -20 0 q10 6 20 0 Z M-10 0 l-6 -5 v10 Z" fill="${i % 3 ? "#cfe8e0" : "#9ad8ff"}" stroke="#5a8a80" stroke-width="0.8"/><circle cx="5" cy="-1" r="1" fill="#0a1220"/></g>`; }).join("")}</g>`;
-    setTimeout(() => g.remove(), 1500);
+    tdbT(() => g.remove(), 1500);
     const pool = tdb.enemies.filter(e => tdbVisible(e)).sort((a, b) => b.dist - a.dist), targets = Array.from({ length: s.n }, (_, i) => pool[i % Math.max(1, pool.length)]).filter(Boolean);
     targets.forEach((e, i) => (tdb.later ||= []).push({ at: tdb.time + 0.7 + i * 0.05, fn: () => { if (e.hp > 0) tdbProjectile(t, e, t.stats.dmg * s.mult, { from: [c[0] + Math.cos(i) * 30, c[1] + Math.sin(i) * 30], part: "c", cls: "echo" }); } }));
     tdbNumber(sx, sy - 60, "🐟 migració!", "#7fe8a8", true); return; } },
@@ -76,14 +76,14 @@ const TD_SPECIAL_FX = {
       if (s.abyss) tdbInk(tx, ty); else tdbBurst("abyssLite", ...tdbS(tx, ty - 60), 260, "#a98bff");
       tdbNumber(...tdbS(tx, ty - 120), s.abyss ? "HALT 🦑" : "HALT", s.abyss ? "#5ff0ff" : "#a98bff", true);
       for (const e of tdb.enemies.filter(tdbVisible)) {
-        e.stunT = Math.max(e.stunT, s.stun * Math.min(1.5, ab)); e.el?.classList.add("collapsed"); setTimeout(() => e.el?.classList.remove("collapsed"), 900);
+        e.stunT = Math.max(e.stunT, s.stun * Math.min(1.5, ab)); e.el?.classList.add("collapsed"); tdbT(() => e.el?.classList.remove("collapsed"), 900);
         tdbDamage(e, t.stats.dmg * (s.abyss ? 1.2 : 0.6), t);
         if (s.vuln) { e.vuln = Math.max(e.vuln, s.vuln); e.vulnT = Math.max(e.vulnT || 0, s.stun * Math.min(1.5, ab)); }
       }
       return;
     }
     tdbNumber(...tdbS(tx, ty - 120), "HALT", "#ff3b4e", true);
-    for (const e of tdb.enemies.filter(tdbVisible)) { e.stunT = Math.max(e.stunT, s.stun * Math.min(1.5, ab)); e.el?.classList.add("collapsed"); setTimeout(() => e.el?.classList.remove("collapsed"), 700); }
+    for (const e of tdb.enemies.filter(tdbVisible)) { e.stunT = Math.max(e.stunT, s.stun * Math.min(1.5, ab)); e.el?.classList.add("collapsed"); tdbT(() => e.el?.classList.remove("collapsed"), 700); }
     return;
   } },
   growl: (t, s, target, ab, tx, ty) => { { // l'ós grunyix: les del voltant reculen pel camí i es queden parades un moment
@@ -126,7 +126,7 @@ const TD_SPECIAL_FX = {
       else tdbFx("ring", ...tdbS(sx, sy - 30), ph != null ? "#a98bff" : TD_GLOW.cns, Math.min(r, 260));
       for (const e of tdb.enemies) if (!hit.has(e) && tdbSeeable(e) && tdbDistTo(e, sx, sy) <= r) {
         hit.add(e); tdbDamage(e, t.stats.dmg * s.mult, t, true); tdbSlow(e, s.slow, s.dur * Math.min(1.5, ab));
-        if (s.abyss) { const [ex, ey] = tdbS(...tdbPos(e)); tdbBurst("lum", ex, ey - e.size * 0.45, 34, "#5ff0ff"); e.el?.classList.add("collapsed"); setTimeout(() => e.el?.classList.remove("collapsed"), 900); }
+        if (s.abyss) { const [ex, ey] = tdbS(...tdbPos(e)); tdbBurst("lum", ex, ey - e.size * 0.45, 34, "#5ff0ff"); e.el?.classList.add("collapsed"); tdbT(() => e.el?.classList.remove("collapsed"), 900); }
       }
     }
     tdbNumber(...tdbS(x, y - 120), s.abyss ? "✨ bioluminescència" : s.all ? "🍄 esporada del bosc" : "🍄 esporada", s.abyss ? "#5ff0ff" : ph != null ? "#a98bff" : TD_GLOW.cns, true);
@@ -213,12 +213,12 @@ const TD_SPECIAL_FX = {
     if (s.abyss) { tdbAbyssCollapse(t, s, ab, x, y, sx, sy); return; }
     if (TD_DEFENDERS[t.id].phase === 3) { tdbAbyssCollapse(t, s, ab, x, y, sx, sy, true); return; } // (potenciada: ja del color de l'abissal, només l'abast)
     const g = el("g", { class: "tdb-collapse", transform: `translate(${sx} ${sy - 50})` }, $("tdb-fx"));
-    g.innerHTML = [0, 1, 2].map(i => `<rect class="tdb-collapse-sq" x="-40" y="-40" width="80" height="80" rx="6" fill="none" stroke="${i % 2 ? "#5ad8ff" : TD_DEFENDERS[t.id].phase != null ? "#9a8cff" : "#ff3b4e"}" stroke-width="5" style="animation-delay:${i * 0.12}s"/>`).join("")
+    g.innerHTML = [0, 1, 2].map(i => `<rect class="tdb-collapse-sq" x="-40" y="-40" width="80" height="80" rx="6" fill="none" stroke="${i % 2 ? "#5ad8ff" : TD_DEFENDERS[t.id].phase != null ? "#9a8cff" : "#ff3b4e"}" stroke-width="5" style="animation-delay:calc(${i * 0.12}s / var(--tv, 1))"/>`).join("")
       + `<circle r="26" fill="#fff" class="tdb-collapse-core"/>`;
-    setTimeout(() => g.remove(), 900);
+    tdbT(() => g.remove(), 900);
     tdbRestart(t.svg, "collapse");
     for (const e of tdb.enemies) if (tdbSeeable(e) && tdbDistTo(e, x, y) <= t.stats.range * (s.area || 1)) { // (el col·lapse arriba més lluny que el tir)
-      e.stunT = Math.max(e.stunT, s.stun * ab); e.el?.classList.add("collapsed"); setTimeout(() => e.el?.classList.remove("collapsed"), 700);
+      e.stunT = Math.max(e.stunT, s.stun * ab); e.el?.classList.add("collapsed"); tdbT(() => e.el?.classList.remove("collapsed"), 700);
       tdbBolt([sx, sy - 50], tdbS(...tdbPos(e)).map((v, i) => v - (i ? e.size * 0.45 : 0)), TD_DEFENDERS[t.id].phase != null ? "#9a8cff" : "#ff3b4e");
     }
     tdbNumber(...tdbS(x, y - 120), "⟨ψ| col·lapse", "#ff3b4e", true);
@@ -233,9 +233,9 @@ const TD_SPECIAL_FX = {
       const b = tdbS(...tdbPos(e)), pts = Array.from({ length: 9 }, (_, i) => [a[0] + (b[0] - a[0]) * i / 8, a[1] + (b[1] - a[1]) * i / 8]);
       const g = el("g", { class: "tdb-goto" }, $("tdb-fx"));
       g.innerHTML = `<polyline points="${pts.map(([x, y], i) => `${x.toFixed(0)},${(y - 40 - Math.sin(i / 8 * Math.PI) * 120).toFixed(0)}`).join(" ")}" fill="none" stroke="${gc}" stroke-width="4" stroke-dasharray="10 8" class="tdb-goto-line"/>
-        ${[0, 1].map(j => { const [x, y] = j ? pts[8] : pts[0]; return `<g transform="translate(${x} ${y - 30})">${Array.from({ length: 10 }, (_, i) => `<rect class="tdb-goto-px" x="${(i % 4) * 9 - 18}" y="${Math.floor(i / 4) * 9 - 14}" width="7" height="7" fill="${j ? gc : ph != null ? "#a98bff" : "#ff3b4e"}" style="animation-delay:${(i * 0.03 + j * 0.35).toFixed(2)}s"/>`).join("")}</g>`; }).join("")}
+        ${[0, 1].map(j => { const [x, y] = j ? pts[8] : pts[0]; return `<g transform="translate(${x} ${y - 30})">${Array.from({ length: 10 }, (_, i) => `<rect class="tdb-goto-px" x="${(i % 4) * 9 - 18}" y="${Math.floor(i / 4) * 9 - 14}" width="7" height="7" fill="${j ? gc : ph != null ? "#a98bff" : "#ff3b4e"}" style="animation-delay:calc(${(i * 0.03 + j * 0.35).toFixed(2)}s / var(--tv, 1))"/>`).join("")}</g>`; }).join("")}
         <text x="${pts[4][0]}" y="${pts[4][1] - 180}" text-anchor="middle" class="tdb-goto-txt" style="fill:${gc}">goto rand();</text>`;
-      setTimeout(() => g.remove(), 1100);
+      tdbT(() => g.remove(), 1100);
       tdbRestart(e.el, "warped");
     }
   } },
@@ -269,13 +269,13 @@ const TD_SPECIAL_FX = {
     if (s.shade) { tdbShade(t, s); return; } // (l'Àguila de mar: l'ombra de la manta)
     if (ph === 3) { // (potenciada: lila i un poc de mal a les marcades)
       tdbBurst("abyssLite", tx, ty - 60, t.stats.range * 0.9, "#a98bff"); tdbNumber(tx, ty - 110, "xiscle!", "#a98bff", true);
-      t.svg?.classList.add("cry"); setTimeout(() => t.svg?.classList.remove("cry"), 700);
+      t.svg?.classList.add("cry"); tdbT(() => t.svg?.classList.remove("cry"), 700);
       for (const e of tdb.enemies) if (e.hp > 0 && e.skyT > 0) { e.stunT = Math.max(e.stunT, s.dur * ab); if (tdbVisible(e)) tdbDamage(e, t.stats.dmg * 0.6, t); }
       return;
     }
     tdbFx("ring", tx, ty - 60, "#ffd27a", t.stats.range * 0.9);
     tdbNumber(tx, ty - 110, "xiscle!", "#ffd27a", true);
-    t.svg?.classList.add("cry"); setTimeout(() => t.svg?.classList.remove("cry"), 700); // obri el bec
+    t.svg?.classList.add("cry"); tdbT(() => t.svg?.classList.remove("cry"), 700); // obri el bec
     for (const e of tdb.enemies) if (e.hp > 0 && e.skyT > 0) e.stunT = Math.max(e.stunT, s.dur * ab);
   } },
   convert: (t, s, target, ab, tx, ty) => { {
@@ -303,7 +303,7 @@ const TD_SPECIAL_FX = {
         { transform: `translate(${(p0.x + ex) / 2}px, ${Math.min(p0.y, ey) - 90}px) rotate(360deg)`, offset: 0.5 },
         { transform: `translate(${ex}px, ${ey - weak.size * 0.45}px) rotate(720deg)` },
       ], { duration: 520 / (tdb.speed * tdDevSpeed), easing: "ease-in" });
-      a.onfinish = () => { fly.remove(); hitIt(); gear.classList.remove("gone"); gear.classList.add("regrow"); setTimeout(() => gear.classList.remove("regrow"), 600); };
+      a.onfinish = () => { fly.remove(); hitIt(); gear.classList.remove("gone"); gear.classList.add("regrow"); tdbT(() => gear.classList.remove("regrow"), 600); };
     }
   } },
 };
@@ -463,7 +463,7 @@ function tdbEscalaOne(t, s, best) {
   tdb.escales.push({ t, P: best.P, a, b, until: tdb.time + s.dur, back: s.back, boss: s.boss, el: g });
   const [mx, my] = tdbS(...best.P.at(best.d)); tdbNumber(mx, my - 50, "⇣ en contra", "#5ad8ff", true);
 }
-function tdbEscalaOff(E) { E.el?.classList.add("gone"); setTimeout(() => E.el?.remove(), 350); tdb.escales = tdb.escales.filter(o => o !== E); }
+function tdbEscalaOff(E) { E.el?.classList.add("gone"); tdbT(() => E.el?.remove(), 350); tdb.escales = tdb.escales.filter(o => o !== E); }
 function tdbEscalaK(e) {
   for (const E of tdb.escales) if (tdbP(e) === E.P && e.dist >= E.a && e.dist <= E.b) return e.def.boss ? E.boss : -E.back;
   return 1;
@@ -488,7 +488,7 @@ function tdbBiga(t, s) {
       ${Array.from({ length: Math.floor(L / 34) }, (_, i) => `<path d="M${(-L / 2 + 17 + i * 34).toFixed(0)} -9 l12 18 M${(-L / 2 + 29 + i * 34).toFixed(0)} -9 l-12 18" stroke="#5ad8ff" stroke-width="1.6" opacity="0.6"/>`).join("")}
       ${[-1, 1].map(k => `<circle cx="${(k * (L / 2 - 8)).toFixed(0)}" cy="0" r="3.4" fill="#cfd6e0"/>`).join("")}</g></g>
     <g transform="${R}"><g class="bg-dust">${[-0.4, -0.15, 0.15, 0.4].map((k, i) => `<circle cx="${(k * L).toFixed(0)}" cy="${i % 2 ? 10 : -10}" r="16" fill="#cfd6e0" opacity="0.5"/>`).join("")}</g></g>`;
-  setTimeout(() => g.remove(), 1600);
+  tdbT(() => g.remove(), 1600);
   (tdb.bigues ||= []).push({ t, s, P, a, b, at: tdb.time + TDB_BIGA.fall, mx, my });
 }
 function tdbBiguesTick() {

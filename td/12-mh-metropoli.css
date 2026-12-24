@@ -2,98 +2,98 @@
    (15/12) animacions de repòs de les formes de la Metròpoli; només a les que porten .mtform (TD_MH_METRO[id].cls), perquè
    no toquen les de l'Abisme, que tenen el mateix id */
 /* Rotonda àuria: la línia del mig corre, els cotxes s'encenen i el cap del cavallet es mou */
-.mtform.tdc-espiral .lane { animation: mm2-lane 1.2s linear infinite; }
+.mtform.tdc-espiral .lane { animation: mm2-lane calc(1.2s / var(--tv, 1)) linear infinite; }
 @keyframes mm2-lane { to { stroke-dashoffset: -14; } }
-.mtform.tdc-espiral .car { animation: mm2-blink 1.4s ease-in-out infinite; } .mtform.tdc-espiral .c1 { animation-delay: -0.5s; } .mtform.tdc-espiral .c2 { animation-delay: -0.9s; }
+.mtform.tdc-espiral .car { animation: mm2-blink calc(1.4s / var(--tv, 1)) ease-in-out infinite; } .mtform.tdc-espiral .c1 { animation-delay: calc(-0.5s / var(--tv, 1)); } .mtform.tdc-espiral .c2 { animation-delay: calc(-0.9s / var(--tv, 1)); }
 @keyframes mm2-blink { 50% { opacity: 0.3; } }
-.mtform.tdc-espiral .hhead { animation: mm2-nod 2.6s ease-in-out infinite; transform-origin: 0 0; }
+.mtform.tdc-espiral .hhead { animation: mm2-nod calc(2.6s / var(--tv, 1)) ease-in-out infinite; transform-origin: 0 0; }
 @keyframes mm2-nod { 50% { transform: rotate(-8deg); } }
 /* Cranc del camió del fem: el llum taronja gira, les pinces fan grapa, les llums de la ferralla */
-.mtform.tdc-crancreial .beacon { transform-box: view-box; transform-origin: 60px 32px; animation: mm2-spin 1.2s linear infinite; }
+.mtform.tdc-crancreial .beacon { transform-box: view-box; transform-origin: 60px 32px; animation: mm2-spin calc(1.2s / var(--tv, 1)) linear infinite; }
 @keyframes mm2-spin { to { transform: rotate(360deg); } }
-.mtform.tdc-crancreial .clawl .pinch { transform-box: view-box; transform-origin: 7px 44px; animation: mm2-pinch 2.4s ease-in-out infinite; }
-.mtform.tdc-crancreial .clawr .pinch { transform-box: view-box; transform-origin: 113px 44px; animation: mm2-pinch 2.4s ease-in-out infinite reverse; }
+.mtform.tdc-crancreial .clawl .pinch { transform-box: view-box; transform-origin: 7px 44px; animation: mm2-pinch calc(2.4s / var(--tv, 1)) ease-in-out infinite; }
+.mtform.tdc-crancreial .clawr .pinch { transform-box: view-box; transform-origin: 113px 44px; animation: mm2-pinch calc(2.4s / var(--tv, 1)) ease-in-out infinite reverse; }
 @keyframes mm2-pinch { 0%, 70%, 100% { transform: none; } 80% { transform: scale(0.8, 1.1); } }
-.mtform.tdc-crancreial .led { animation: mm2-blink 1.6s steps(2) infinite; } .mtform.tdc-crancreial .l1 { animation-delay: -0.4s; } .mtform.tdc-crancreial .l2 { animation-delay: -0.8s; }
+.mtform.tdc-crancreial .led { animation: mm2-blink calc(1.6s / var(--tv, 1)) steps(2) infinite; } .mtform.tdc-crancreial .l1 { animation-delay: calc(-0.4s / var(--tv, 1)); } .mtform.tdc-crancreial .l2 { animation-delay: calc(-0.8s / var(--tv, 1)); }
 /* Plànol del metro: el tren va i ve per la línia blava; les estacions parpellegen */
-.mtform.tdc-dijkstra .train { animation: mm2-train 3s ease-in-out infinite; }
+.mtform.tdc-dijkstra .train { animation: mm2-train calc(3s / var(--tv, 1)) ease-in-out infinite; }
 @keyframes mm2-train { 0%, 100% { transform: translate(-12px, 12px); } 50% { transform: translate(8px, -6px); } }
-.mtform.tdc-dijkstra .st { transform-box: fill-box; transform-origin: center; animation: mm2-st 2.4s ease-in-out infinite; } .mtform.tdc-dijkstra .s1 { animation-delay: -0.8s; } .mtform.tdc-dijkstra .s2 { animation-delay: -1.6s; }
+.mtform.tdc-dijkstra .st { transform-box: fill-box; transform-origin: center; animation: mm2-st calc(2.4s / var(--tv, 1)) ease-in-out infinite; } .mtform.tdc-dijkstra .s1 { animation-delay: calc(-0.8s / var(--tv, 1)); } .mtform.tdc-dijkstra .s2 { animation-delay: calc(-1.6s / var(--tv, 1)); }
 @keyframes mm2-st { 50% { transform: scale(0.75); } }
 /* Anell d'alta tensió: l'anguila de guspires dona voltes dins de l'anell */
-.mtform.tdc-anell .eel { transform-box: view-box; transform-origin: 60px 58px; animation: mm2-spin 2.2s linear infinite; }
+.mtform.tdc-anell .eel { transform-box: view-box; transform-origin: 60px 58px; animation: mm2-spin calc(2.2s / var(--tv, 1)) linear infinite; }
 /* Central nuclear: el vapor puja i s'esvaïx, el trèvol i el reactor bateguen */
-.mtform.tdc-geotermica .steam { transform-box: fill-box; transform-origin: center; animation: mm2-steam 3.2s ease-out infinite; }
-.mtform.tdc-geotermica .s1 { animation-delay: -0.8s; } .mtform.tdc-geotermica .s2 { animation-delay: -1.6s; } .mtform.tdc-geotermica .s3 { animation-delay: -2.4s; }
+.mtform.tdc-geotermica .steam { transform-box: fill-box; transform-origin: center; animation: mm2-steam calc(3.2s / var(--tv, 1)) ease-out infinite; }
+.mtform.tdc-geotermica .s1 { animation-delay: calc(-0.8s / var(--tv, 1)); } .mtform.tdc-geotermica .s2 { animation-delay: calc(-1.6s / var(--tv, 1)); } .mtform.tdc-geotermica .s3 { animation-delay: calc(-2.4s / var(--tv, 1)); }
 @keyframes mm2-steam { 0% { transform: translateY(8px) scale(0.6); opacity: 0; } 30% { opacity: 0.25; } 100% { transform: translateY(-14px) scale(1.3); opacity: 0; } }
-.mtform.tdc-geotermica .tref, .mtform.tdc-geotermica .glow, .mtform.tdc-geotermica .lavacore { animation: mm2-pulse 1.8s ease-in-out infinite; }
+.mtform.tdc-geotermica .tref, .mtform.tdc-geotermica .glow, .mtform.tdc-geotermica .lavacore { animation: mm2-pulse calc(1.8s / var(--tv, 1)) ease-in-out infinite; }
 @keyframes mm2-pulse { 50% { opacity: 0.55; } }
 /* Narval radioactiu: les taques tòxiques bateguen, el fum puja i el ¬ s'encén */
-.mtform.tdc-balenaremoli .tox { animation: mm2-pulse 1.6s ease-in-out infinite; } .mtform.tdc-balenaremoli .t1 { animation-delay: -0.5s; } .mtform.tdc-balenaremoli .t2 { animation-delay: -1s; }
-.mtform.tdc-balenaremoli .smogpuff .sp { transform-box: fill-box; transform-origin: center; animation: mm2-puff 3s ease-in-out infinite; }
-.mtform.tdc-balenaremoli .smogpuff .s1 { animation-delay: -0.75s; } .mtform.tdc-balenaremoli .smogpuff .s2 { animation-delay: -1.5s; } .mtform.tdc-balenaremoli .smogpuff .s3 { animation-delay: -2.25s; }
+.mtform.tdc-balenaremoli .tox { animation: mm2-pulse calc(1.6s / var(--tv, 1)) ease-in-out infinite; } .mtform.tdc-balenaremoli .t1 { animation-delay: calc(-0.5s / var(--tv, 1)); } .mtform.tdc-balenaremoli .t2 { animation-delay: calc(-1s / var(--tv, 1)); }
+.mtform.tdc-balenaremoli .smogpuff .sp { transform-box: fill-box; transform-origin: center; animation: mm2-puff calc(3s / var(--tv, 1)) ease-in-out infinite; }
+.mtform.tdc-balenaremoli .smogpuff .s1 { animation-delay: calc(-0.75s / var(--tv, 1)); } .mtform.tdc-balenaremoli .smogpuff .s2 { animation-delay: calc(-1.5s / var(--tv, 1)); } .mtform.tdc-balenaremoli .smogpuff .s3 { animation-delay: calc(-2.25s / var(--tv, 1)); }
 @keyframes mm2-puff { 50% { transform: translateY(-3px) scale(1.12); } }
-.mtform.tdc-balenaremoli .neg { animation: mm2-pulse 2.2s ease-in-out infinite; }
+.mtform.tdc-balenaremoli .neg { animation: mm2-pulse calc(2.2s / var(--tv, 1)) ease-in-out infinite; }
 /* Reflector del terrat: el vidre del reflector brilla (sense feix que gira: el feix només quan dispara) */
-.mtform.tdc-observatori .lens { animation: mm2-pulse 1.6s ease-in-out infinite; }
+.mtform.tdc-observatori .lens { animation: mm2-pulse calc(1.6s / var(--tv, 1)) ease-in-out infinite; }
 /* Murmuri d'estornells: el núvol respira i cada part es mou a destemps */
-.mtform.tdc-tonyines .flock { transform-box: view-box; transform-origin: 60px 44px; animation: mm2-breathe 4s ease-in-out infinite; }
+.mtform.tdc-tonyines .flock { transform-box: view-box; transform-origin: 60px 44px; animation: mm2-breathe calc(4s / var(--tv, 1)) ease-in-out infinite; }
 @keyframes mm2-breathe { 0%, 100% { transform: scale(1, 1); } 30% { transform: scale(1.06, 0.9) skewX(-4deg); } 65% { transform: scale(0.95, 1.08) skewX(3deg); } }
-.mtform.tdc-tonyines .fl { animation: mm2-drift 2.6s ease-in-out infinite; } .mtform.tdc-tonyines .f1 { animation-delay: -0.9s; } .mtform.tdc-tonyines .f2 { animation-delay: -1.7s; }
+.mtform.tdc-tonyines .fl { animation: mm2-drift calc(2.6s / var(--tv, 1)) ease-in-out infinite; } .mtform.tdc-tonyines .f1 { animation-delay: calc(-0.9s / var(--tv, 1)); } .mtform.tdc-tonyines .f2 { animation-delay: calc(-1.7s / var(--tv, 1)); }
 @keyframes mm2-drift { 50% { transform: translate(2px, -2px); } }
 /* Farmàcia de guàrdia: la creu fa pampallugues i els bitxos volen */
-.mtform.tdc-clinica .cross { animation: mm2-cross 2s steps(1) infinite; }
+.mtform.tdc-clinica .cross { animation: mm2-cross calc(2s / var(--tv, 1)) steps(1) infinite; }
 @keyframes mm2-cross { 0%, 60% { opacity: 1; } 65% { opacity: 0.3; } 70%, 100% { opacity: 1; } }
-.mtform.tdc-clinica .bug { animation: mm2-bug 3s ease-in-out infinite; } .mtform.tdc-clinica .b1 { animation-duration: 2.4s; } .mtform.tdc-clinica .b2 { animation-delay: -1s; } .mtform.tdc-clinica .b3 { animation-duration: 2.8s; animation-direction: reverse; }
+.mtform.tdc-clinica .bug { animation: mm2-bug calc(3s / var(--tv, 1)) ease-in-out infinite; } .mtform.tdc-clinica .b1 { animation-duration: calc(2.4s / var(--tv, 1)); } .mtform.tdc-clinica .b2 { animation-delay: calc(-1s / var(--tv, 1)); } .mtform.tdc-clinica .b3 { animation-duration: calc(2.8s / var(--tv, 1)); animation-direction: reverse; }
 @keyframes mm2-bug { 25% { transform: translate(3px, -4px); } 50% { transform: translate(-2px, -6px); } 75% { transform: translate(-4px, -1px); } }
 /* Hidra biònica: els caps es mouen per torns i la visera escaneja */
-.mtform.tdc-hidra .hd { animation: mm2-head 2.8s ease-in-out infinite; transform-origin: -6px 0; } .mtform.tdc-hidra .h1 { animation-delay: -0.9s; } .mtform.tdc-hidra .h2 { animation-delay: -1.8s; }
+.mtform.tdc-hidra .hd { animation: mm2-head calc(2.8s / var(--tv, 1)) ease-in-out infinite; transform-origin: -6px 0; } .mtform.tdc-hidra .h1 { animation-delay: calc(-0.9s / var(--tv, 1)); } .mtform.tdc-hidra .h2 { animation-delay: calc(-1.8s / var(--tv, 1)); }
 @keyframes mm2-head { 50% { transform: rotate(-7deg) translateY(-1px); } }
-.mtform.tdc-hidra .visor { animation: mm2-blink 1.1s steps(2) infinite; }
+.mtform.tdc-hidra .visor { animation: mm2-blink calc(1.1s / var(--tv, 1)) steps(2) infinite; }
 /* Jardí vertical: les plantes es mouen amb l'aire */
-.mtform.tdc-reservafosa .pl { transform-box: fill-box; transform-origin: 50% 100%; animation: mm2-sway 3s ease-in-out infinite; }
-.mtform.tdc-reservafosa .p1 { animation-delay: -1s; } .mtform.tdc-reservafosa .p2 { animation-delay: -2s; }
+.mtform.tdc-reservafosa .pl { transform-box: fill-box; transform-origin: 50% 100%; animation: mm2-sway calc(3s / var(--tv, 1)) ease-in-out infinite; }
+.mtform.tdc-reservafosa .p1 { animation-delay: calc(-1s / var(--tv, 1)); } .mtform.tdc-reservafosa .p2 { animation-delay: calc(-2s / var(--tv, 1)); }
 @keyframes mm2-sway { 50% { transform: rotate(5deg); } }
 /* Selva de l'autopista: les enfiladisses que pengen es gronxen */
-.mtform.tdc-boscsubmari .vine { transform-box: fill-box; transform-origin: 50% 0; animation: mm2-swing 3.4s ease-in-out infinite; }
-.mtform.tdc-boscsubmari .v1 { animation-delay: -1.1s; } .mtform.tdc-boscsubmari .v2 { animation-delay: -2.2s; }
+.mtform.tdc-boscsubmari .vine { transform-box: fill-box; transform-origin: 50% 0; animation: mm2-swing calc(3.4s / var(--tv, 1)) ease-in-out infinite; }
+.mtform.tdc-boscsubmari .v1 { animation-delay: calc(-1.1s / var(--tv, 1)); } .mtform.tdc-boscsubmari .v2 { animation-delay: calc(-2.2s / var(--tv, 1)); }
 @keyframes mm2-swing { 50% { transform: rotate(4deg); } }
 @media (prefers-reduced-motion: reduce) { .mtform.tdc-espiral *, .mtform.tdc-crancreial *, .mtform.tdc-dijkstra *, .mtform.tdc-anell *, .mtform.tdc-geotermica *, .mtform.tdc-balenaremoli *, .mtform.tdc-observatori *, .mtform.tdc-tonyines *, .mtform.tdc-clinica *, .mtform.tdc-hidra *, .mtform.tdc-reservafosa *, .mtform.tdc-boscsubmari * { animation: none !important; } }
 /* (15/12, nit) les formes noves: el corrent del metall de la Hidra, el carril de la Rotonda, les guspires de l'Anell */
-.mtform.tdc-hidra .visor2 { animation: mm2-blink 1.1s steps(2) infinite; }
-.mtform.tdc-dijkstra .train { animation: mm2-train2 3s ease-in-out infinite; }
+.mtform.tdc-hidra .visor2 { animation: mm2-blink calc(1.1s / var(--tv, 1)) steps(2) infinite; }
+.mtform.tdc-dijkstra .train { animation: mm2-train2 calc(3s / var(--tv, 1)) ease-in-out infinite; }
 @keyframes mm2-train2 { 0%, 100% { transform: translate(-6px, -2px); } 50% { transform: translate(6px, 2px); } }
-.mtform.tdc-anell .bolt2 { animation: mm2-blink 0.5s steps(2) infinite; }
+.mtform.tdc-anell .bolt2 { animation: mm2-blink calc(0.5s / var(--tv, 1)) steps(2) infinite; }
 /* (15/12) la cerimònia de la Gemma de neó */
 .td-imbue.neo .tdim-flash { background: radial-gradient(circle, #fff0fb, #ff4ad888 40%, transparent 70%); }
 .tdim-fx.ifx-neo { filter: drop-shadow(0 0 6px #ff4ad8); }
 /* combat: la rotonda, la recollida, el tren exprés, el curtcircuit, la fusió, la pluja radioactiva, el focus, el murmuri,
    les tapes i la selva (js/td/battle/12-mh-metro.js) */
-.tdb-rotonda .rt-lane { animation: rt-lane 0.9s linear infinite; } .tdb-rotonda .rt-lane2 { animation: rt-lane 1.6s linear infinite reverse; }
+.tdb-rotonda .rt-lane { animation: rt-lane calc(0.9s / var(--tv, 1)) linear infinite; } .tdb-rotonda .rt-lane2 { animation: rt-lane calc(1.6s / var(--tv, 1)) linear infinite reverse; }
 @keyframes rt-lane { to { stroke-dashoffset: -32; } }
-.tdb-mtfx { pointer-events: none; animation: mt-fade 0.9s ease-out forwards; }
+.tdb-mtfx { pointer-events: none; animation: mt-fade calc(0.9s / var(--tv, 1)) ease-out forwards; }
 @keyframes mt-fade { 0% { opacity: 1; } 100% { opacity: 0; } }
-.tdb-mtfx .mt-truck { animation: mt-drive 0.9s ease-in-out forwards; }
+.tdb-mtfx .mt-truck { animation: mt-drive calc(0.9s / var(--tv, 1)) ease-in-out forwards; }
 @keyframes mt-drive { from { transform: translateX(var(--from)); } to { transform: translateX(var(--to)); } }
-.tdb-mtfx .mt-rain { animation: mt-rain 0.7s linear infinite; }
+.tdb-mtfx .mt-rain { animation: mt-rain calc(0.7s / var(--tv, 1)) linear infinite; }
 @keyframes mt-rain { from { transform: translateY(-30px); } to { transform: translateY(10px); } }
-.tdb-zone.selva .sv-leaf { animation: st-sway 1.6s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 100%; }
-.tdc.tapes .hd { animation-duration: 0.6s !important; }
+.tdb-zone.selva .sv-leaf { animation: st-sway calc(1.6s / var(--tv, 1)) ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 100%; }
+.tdc.tapes .hd { animation-duration: calc(0.6s / var(--tv, 1)) !important; }
 .tdc.tapes { filter: drop-shadow(0 0 6px #ff4a5a); }
 /* (15/12, nit) els tirs i els especials propis de les fases 3-4 (js/td/battle/12-mh-metro.js) */
 .tdb-mtproj { pointer-events: none; }
-.tdb-mtproj .mt-spin { animation: td-spin 0.5s linear infinite; transform-box: fill-box; transform-origin: center; }
-.tdb-mtfx.flash { animation-duration: 0.5s; }
-.tdb-mtfx.rain { animation: mt-fade 1.6s ease-in forwards; }
-.tdb-mtfx .mt-circle { transform-box: fill-box; transform-origin: center; animation: mt-circle 0.4s ease-out both; }
+.tdb-mtproj .mt-spin { animation: td-spin calc(0.5s / var(--tv, 1)) linear infinite; transform-box: fill-box; transform-origin: center; }
+.tdb-mtfx.flash { animation-duration: calc(0.5s / var(--tv, 1)); }
+.tdb-mtfx.rain { animation: mt-fade calc(1.6s / var(--tv, 1)) ease-in forwards; }
+.tdb-mtfx .mt-circle { transform-box: fill-box; transform-origin: center; animation: mt-circle calc(0.4s / var(--tv, 1)) ease-out both; }
 @keyframes mt-circle { from { transform: scale(0.2); opacity: 0; } }
-.tdb-mtfx .mt-runes { animation: rt-lane 0.8s linear infinite; }
-.tdb-mtfx .mt-drop { animation: mt-drop 0.45s linear infinite; }
+.tdb-mtfx .mt-runes { animation: rt-lane calc(0.8s / var(--tv, 1)) linear infinite; }
+.tdb-mtfx .mt-drop { animation: mt-drop calc(0.45s / var(--tv, 1)) linear infinite; }
 @keyframes mt-drop { from { transform: translateY(0); opacity: 1; } to { transform: translateY(var(--fall, 60px)); opacity: 0.2; } }
-.tdb-mtfx .mt-shape { animation: mt-breathe 0.55s ease-in-out; transform-box: fill-box; transform-origin: center; }
+.tdb-mtfx .mt-shape { animation: mt-breathe calc(0.55s / var(--tv, 1)) ease-in-out; transform-box: fill-box; transform-origin: center; }
 @keyframes mt-breathe { from { transform: scale(0.6); opacity: 0; } }
-.tdb-zone .radz .radtref { animation: mm2-pulse 1.2s ease-in-out infinite; } .tdb-zone .radz .rt1 { animation-delay: -0.4s; } .tdb-zone .radz .rt2 { animation-delay: -0.8s; }
-.tdb-zone .radz .radp { animation: rad-up 1.6s ease-out infinite; } .tdb-zone .radz .rp1 { animation-delay: -0.5s; } .tdb-zone .radz .rp2 { animation-delay: -1s; }
+.tdb-zone .radz .radtref { animation: mm2-pulse calc(1.2s / var(--tv, 1)) ease-in-out infinite; } .tdb-zone .radz .rt1 { animation-delay: calc(-0.4s / var(--tv, 1)); } .tdb-zone .radz .rt2 { animation-delay: calc(-0.8s / var(--tv, 1)); }
+.tdb-zone .radz .radp { animation: rad-up calc(1.6s / var(--tv, 1)) ease-out infinite; } .tdb-zone .radz .rp1 { animation-delay: calc(-0.5s / var(--tv, 1)); } .tdb-zone .radz .rp2 { animation-delay: calc(-1s / var(--tv, 1)); }
 @keyframes rad-up { from { transform: translateY(0); opacity: 1; } to { transform: translateY(-34px); opacity: 0; } }
 .tdb-redbeam.laser .rb-glow { stroke: #ff2a3a; opacity: 0.45; }
 .tdb-redbeam.laser .rb-core { stroke: #ff6a74; stroke-width: 3; }
@@ -103,5 +103,5 @@
 /* (16/12) el cercle màgic de la pluja radioactiva: el del Narval blanc, en verd */
 .tdb-psy.green .pshex { filter: drop-shadow(0 0 4px #3fdc4a); } .tdb-psy.green .psneg { filter: drop-shadow(0 0 6px #3fdc4a); }
 /* (16/12) el Narval radioactiu: en disparar, la màscara no puja (com la boca del Narval blanc); el filtre s'unfla un poc */
-.mtform.tdc-balenaremoli.fire .mouth { transform-box: view-box; transform-origin: 22px 70px; animation: mm-maskpuff 0.9s ease-out; }
+.mtform.tdc-balenaremoli.fire .mouth { transform-box: view-box; transform-origin: 22px 70px; animation: mm-maskpuff calc(0.9s / var(--tv, 1)) ease-out; }
 @keyframes mm-maskpuff { 30% { transform: scale(1.14); } }

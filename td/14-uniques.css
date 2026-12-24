@@ -1,24 +1,24 @@
 /* ===== ESTUDI: les criatures Úniques (js/td/art/12-uniques.js): animacions de repòs pròpies i efectes del combat ===== */
 /* els ulls: dues ranures de llum que es tanquen (cada una amb el seu ritme; de tant en tant, dos parpellejos seguits) */
-:is(.tdc-granreina, .tdc-tio, .tdc-tioreis) .eye { transform-box: fill-box; transform-origin: center; animation: uq-blink 4.6s infinite; }
-:is(.tdc-tio, .tdc-tioreis) .eye { animation-duration: 5.7s; animation-delay: -2s; }
+:is(.tdc-granreina, .tdc-tio, .tdc-tioreis) .eye { transform-box: fill-box; transform-origin: center; animation: uq-blink calc(4.6s / var(--tv, 1)) infinite; }
+:is(.tdc-tio, .tdc-tioreis) .eye { animation-duration: calc(5.7s / var(--tv, 1)); animation-delay: calc(-2s / var(--tv, 1)); }
 @keyframes uq-blink { 0%, 60%, 64%, 93%, 96%, 100% { transform: none; } 62%, 94.5% { transform: scaleY(0.1); } }
 /* Granoteta reina: la gola batega com la d'una granota, el cap es mou, la capa oneja, la corona fa una brillantor */
-.tdc-granreina .head { transform-box: fill-box; transform-origin: 50% 100%; animation: uq-head 5s ease-in-out infinite; }
+.tdc-granreina .head { transform-box: fill-box; transform-origin: 50% 100%; animation: uq-head calc(5s / var(--tv, 1)) ease-in-out infinite; }
 @keyframes uq-head { 0%, 100% { transform: rotate(-1.5deg); } 50% { transform: translateY(-1px) rotate(1.8deg); } }
-.tdc-granreina .cape { transform-box: view-box; transform-origin: 58px 62px; animation: uq-cape 3.6s ease-in-out infinite; }
+.tdc-granreina .cape { transform-box: view-box; transform-origin: 58px 62px; animation: uq-cape calc(3.6s / var(--tv, 1)) ease-in-out infinite; }
 @keyframes uq-cape { 0%, 100% { transform: scaleX(0.98) skewX(-1.2deg); } 50% { transform: scaleX(1.05) skewX(1.2deg); } }
-.tdc-granreina .orb { animation: uq-orb 1.8s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 80%; }
+.tdc-granreina .orb { animation: uq-orb calc(1.8s / var(--tv, 1)) ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 80%; }
 @keyframes uq-orb { 50% { transform: scale(1.12); filter: brightness(1.3); } }
-.tdc-granreina .ripple ellipse { transform-box: fill-box; transform-origin: center; animation: uq-ripple 3.6s ease-out infinite; opacity: 0; }
-.tdc-granreina .ripple ellipse + ellipse { animation-delay: -1.8s; }
+.tdc-granreina .ripple ellipse { transform-box: fill-box; transform-origin: center; animation: uq-ripple calc(3.6s / var(--tv, 1)) ease-out infinite; opacity: 0; }
+.tdc-granreina .ripple ellipse + ellipse { animation-delay: calc(-1.8s / var(--tv, 1)); }
 @keyframes uq-ripple { 0% { transform: scale(0.86); opacity: 0.7; } 100% { transform: scale(1.14); opacity: 0; } }
-.tdc-granreina .sac { transform-box: fill-box; transform-origin: 50% 0%; opacity: 0; transform: scale(0.3); animation: uq-sac 9s ease-in-out infinite; } /* de tant en tant, rauca: s'infla la gola */
+.tdc-granreina .sac { transform-box: fill-box; transform-origin: 50% 0%; opacity: 0; transform: scale(0.3); animation: uq-sac calc(9s / var(--tv, 1)) ease-in-out infinite; } /* de tant en tant, rauca: s'infla la gola */
 @keyframes uq-sac { 0%, 78%, 83.5%, 89%, 100% { opacity: 0; transform: scale(0.3); } 79% { opacity: 1; } 81%, 86.5% { opacity: 1; transform: scale(1.08, 1.12); } }
 /* es giren cap on llancen */
 :is(.tdc-granreina, .tdc-tio, .tdc-tioreis) .dir { transform-box: view-box; transform-origin: 60px 60px; transition: transform calc(0.12s * var(--uqs, 1)) ease-out; }
 :is(.tdc-granreina, .tdc-tio, .tdc-tioreis).left .dir { transform: scaleX(-1); }
-:is(.tdc-granreina, .tdc-tio, .tdc-tioreis).fire .b { animation: td-float 2.6s ease-in-out infinite; } /* (el colp el fa el seu gest) */
+:is(.tdc-granreina, .tdc-tio, .tdc-tioreis).fire .b { animation: td-float calc(2.6s / var(--tv, 1)) ease-in-out infinite; } /* (el colp el fa el seu gest) */
 /* el tir: carrega la gota i apunta amb el ceptre com una vareta (l'encanteri ix de la gota) */
 .tdc-granreina .al { animation: none; }
 .tdc-granreina .arm { transform-box: view-box; transform-origin: 74px 75px; }
@@ -42,20 +42,20 @@
 .tdc-granreina.decret .lily { animation: uq-dlily calc(1s * var(--uqs, 1)) ease-out; transform-box: fill-box; transform-origin: 50% 50%; }
 @keyframes uq-dlily { 42% { transform: scale(1.1, 0.86); } 58% { transform: scale(0.97, 1.05); } }
 /* Tió: respira, la punta de la barretina penja i es gronxa, la branqueta es mou, les brases bateguen, els regals boten */
-:is(.tdc-tio, .tdc-tioreis) .face { transform-box: view-box; transform-origin: 34px 90px; animation: uq-face 3.4s ease-in-out infinite; }
-:is(.tdc-tio, .tdc-tioreis) .cap { transform-box: view-box; transform-origin: 34px 90px; animation: uq-face 3.4s ease-in-out infinite; }
+:is(.tdc-tio, .tdc-tioreis) .face { transform-box: view-box; transform-origin: 34px 90px; animation: uq-face calc(3.4s / var(--tv, 1)) ease-in-out infinite; }
+:is(.tdc-tio, .tdc-tioreis) .cap { transform-box: view-box; transform-origin: 34px 90px; animation: uq-face calc(3.4s / var(--tv, 1)) ease-in-out infinite; }
 @keyframes uq-face { 0%, 100% { transform: rotate(-1.2deg); } 50% { transform: rotate(1.6deg); } }
-:is(.tdc-tio, .tdc-tioreis) .tip { transform-box: view-box; transform-origin: 40px 26px; animation: uq-tip 3.4s -0.5s ease-in-out infinite; }
+:is(.tdc-tio, .tdc-tioreis) .tip { transform-box: view-box; transform-origin: 40px 26px; animation: uq-tip calc(3.4s / var(--tv, 1)) calc(-0.5s / var(--tv, 1)) ease-in-out infinite; }
 @keyframes uq-tip { 0%, 100% { transform: rotate(3deg); } 50% { transform: rotate(-5deg); } }
-:is(.tdc-tio, .tdc-tioreis) .blanket { transform-box: view-box; transform-origin: 80px 100px; animation: uq-blk 3.4s ease-in-out infinite; }
+:is(.tdc-tio, .tdc-tioreis) .blanket { transform-box: view-box; transform-origin: 80px 100px; animation: uq-blk calc(3.4s / var(--tv, 1)) ease-in-out infinite; }
 @keyframes uq-blk { 50% { transform: scale(1.012, 1.02); } }
-:is(.tdc-tio, .tdc-tioreis) .twig { transform-box: fill-box; transform-origin: 0% 100%; animation: uq-twig 3s ease-in-out infinite; }
+:is(.tdc-tio, .tdc-tioreis) .twig { transform-box: fill-box; transform-origin: 0% 100%; animation: uq-twig calc(3s / var(--tv, 1)) ease-in-out infinite; }
 @keyframes uq-twig { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(5deg); } }
-:is(.tdc-tio, .tdc-tioreis) .ember { animation: uq-ember 1.7s ease-in-out infinite; }
+:is(.tdc-tio, .tdc-tioreis) .ember { animation: uq-ember calc(1.7s / var(--tv, 1)) ease-in-out infinite; }
 @keyframes uq-ember { 50% { opacity: 0.5; } }
-:is(.tdc-tio, .tdc-tioreis) .hop { animation: uq-hop 2.2s ease-in-out infinite; }
+:is(.tdc-tio, .tdc-tioreis) .hop { animation: uq-hop calc(2.2s / var(--tv, 1)) ease-in-out infinite; }
 @keyframes uq-hop { 0%, 70%, 100% { transform: none; } 82% { transform: translateY(-4px) rotate(5deg); } }
-:is(.tdc-tio, .tdc-tioreis) .snow path { animation: uq-snow 3.6s linear infinite; }
+:is(.tdc-tio, .tdc-tioreis) .snow path { animation: uq-snow calc(3.6s / var(--tv, 1)) linear infinite; }
 @keyframes uq-snow { 0% { transform: translateY(-6px); opacity: 0; } 20% { opacity: 1; } 100% { transform: translateY(42px); opacity: 0; } }
 /* el tir: alça el cul (gira sobre les potes de davant), pega el colp i el regal ix; el nou cau de davall de la manta i bota */
 :is(.tdc-tio, .tdc-tioreis) .log { transform-box: view-box; transform-origin: 18px 106px; }
@@ -64,7 +64,7 @@
 :is(.tdc-tio, .tdc-tioreis).kick .tip { animation: uq-tipkick calc(0.7s * var(--uqs, 1)) ease-out; }
 @keyframes uq-tipkick { 25% { transform: rotate(14deg); } 45% { transform: rotate(-16deg); } 70% { transform: rotate(7deg); } 100% { transform: rotate(3deg); } }
 :is(.tdc-tio, .tdc-tioreis) :is(.al, .ar) { animation: none; transform-origin: 50% 100%; }
-:is(.tdc-tio, .tdc-tioreis).regrow-l .al, .tdc-tio.regrow-r .ar { animation: uq-newgift var(--regrow, 0.7s) ease-in both; }
+:is(.tdc-tio, .tdc-tioreis).regrow-l .al, .tdc-tio.regrow-r .ar { animation: uq-newgift calc(var(--regrow, 0.7s) / var(--tv, 1)) ease-in both; }
 @keyframes uq-newgift { 0% { transform: translate(6px, -20px) scale(0.3); opacity: 0; } 15% { opacity: 1; } 50% { transform: translate(0, 0) scale(1.1, 0.85); } 70% { transform: translateY(-5px) scale(0.97, 1.04); } 88% { transform: scale(1.04, 0.95); } 100% { transform: none; opacity: 1; } }
 /* «Caga tió»: fa força (tremola, es posa roig i tanca els ulls), alça la manta, i cada regal el sacseja (.pop) */
 :is(.tdc-tio, .tdc-tioreis) .push { opacity: 0; }
@@ -105,24 +105,24 @@
 .uq-beams { animation: uq-beams calc(0.8s * var(--uqs, 1)) ease-out forwards; }
 @keyframes uq-beams { 0% { transform: scale(0.3) rotate(0); } 40% { opacity: 1; } 100% { transform: scale(1.25) rotate(25deg); opacity: 0; } }
 /* la coroneta del decret: cau, bota i es queda surant mentre dura la millora */
-.uq-crownlet { animation: uq-crdrop 0.45s cubic-bezier(.4, 0, .6, 1) both, uq-crfloat 1.6s 0.45s ease-in-out infinite; }
+.uq-crownlet { animation: uq-crdrop calc(0.45s / var(--tv, 1)) cubic-bezier(.4, 0, .6, 1) both, uq-crfloat calc(1.6s / var(--tv, 1)) calc(0.45s / var(--tv, 1)) ease-in-out infinite; }
 @keyframes uq-crdrop { 0% { transform: translateY(-50px); opacity: 0; } 55% { transform: translateY(3px); opacity: 1; } 78% { transform: translateY(-6px); } 100% { transform: translateY(0); } }
 @keyframes uq-crfloat { 50% { transform: translateY(-3px); } }
-.uq-crownlet.out { animation: uq-crout 0.35s ease-in forwards; }
+.uq-crownlet.out { animation: uq-crout calc(0.35s / var(--tv, 1)) ease-in forwards; }
 @keyframes uq-crout { to { transform: translateY(-26px); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .tdc-granreina *, .tdc-tio *, .tdc-tioreis *, .tdc-estrellareis *, .uq-fling, .uq-crownlet { animation: none !important; } .uq-fling, .uq-lid { opacity: 0; } }
 
 /* les connexions de la Granoteta reina: canal d'aigua amb un fil d'or i una coroneta (tdbReinaLink, 05-atacs.js) */
-.tdb-reina .rl { fill: none; stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: 100; animation: rl-grow 0.7s ease-out forwards; }
+.tdb-reina .rl { fill: none; stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: 100; animation: rl-grow calc(0.7s / var(--tv, 1)) ease-out forwards; }
 .tdb-reina.grown .rl { animation: none; stroke-dashoffset: 0; }
 @keyframes rl-grow { to { stroke-dashoffset: 0; } }
 .rl-vora { stroke: #1f7f9e; stroke-width: 13; opacity: 0.55; } .rl-aigua { stroke: #4ac4e6; stroke-width: 8; opacity: 0.75; } .rl-llum { stroke: #d6f8ff; stroke-width: 2; opacity: 0.55; transform: translateY(-2.4px); }
-.rl-or { fill: none; stroke: #ffd65a; stroke-width: 3.6; stroke-linecap: round; stroke-dasharray: 1 21; animation: rl-or 1.1s linear infinite; }
+.rl-or { fill: none; stroke: #ffd65a; stroke-width: 3.6; stroke-linecap: round; stroke-dasharray: 1 21; animation: rl-or calc(1.1s / var(--tv, 1)) linear infinite; }
 @keyframes rl-or { to { stroke-dashoffset: -22; } }
-.rl-ona { fill: none; stroke: #d6f8ff; stroke-width: 1.8; opacity: 0; transform-box: fill-box; transform-origin: center; animation: rl-ona 2.1s ease-out infinite; }
+.rl-ona { fill: none; stroke: #d6f8ff; stroke-width: 1.8; opacity: 0; transform-box: fill-box; transform-origin: center; animation: rl-ona calc(2.1s / var(--tv, 1)) ease-out infinite; }
 @keyframes rl-ona { 0% { transform: scale(0.4); opacity: 0.8; } 100% { transform: scale(1.5); opacity: 0; } }
 .rl-bassa { fill: #4ac4e6; fill-opacity: 0.4; stroke: #d6f8ff; stroke-width: 1.6; }
-.tdb-reina:not(.grown) .rl-fi { animation: rl-fi 0.4s 0.55s ease-out both; } @keyframes rl-fi { from { opacity: 0; } }
+.tdb-reina:not(.grown) .rl-fi { animation: rl-fi calc(0.4s / var(--tv, 1)) calc(0.55s / var(--tv, 1)) ease-out both; } @keyframes rl-fi { from { opacity: 0; } }
 .tdb-aura-reina .tdb-aura-ring { fill: #4ac4e6; fill-opacity: 0.12; stroke: #ffd65a; }
 .tdb-aura-reina .tdc { filter: drop-shadow(0 0 9px rgba(74, 196, 230, 0.7)); }
 @media (prefers-reduced-motion: reduce) { .tdb-reina * { animation: none !important; } .tdb-reina .rl { stroke-dashoffset: 0; } }
@@ -136,13 +136,13 @@
 .t-unica { width: fit-content; color: transparent !important; filter: none; background: linear-gradient(100deg, #0b7f96, #6b45c4, #b5317f, #a8620c); -webkit-background-clip: text; background-clip: text; }
 
 /* ===== les Úniques dels Reis (23/12) ===== */
-.tdc-estrellareis .star { transform-box: view-box; transform-origin: 72px 44px; animation: er-star 5s ease-in-out infinite; }
+.tdc-estrellareis .star { transform-box: view-box; transform-origin: 72px 44px; animation: er-star calc(5s / var(--tv, 1)) ease-in-out infinite; }
 @keyframes er-star { 0%, 100% { transform: rotate(-4deg) scale(0.98); } 50% { transform: rotate(4deg) scale(1.03); } }
-.tdc-estrellareis .halo { transform-box: fill-box; transform-origin: center; animation: er-halo 2.5s ease-in-out infinite; }
+.tdc-estrellareis .halo { transform-box: fill-box; transform-origin: center; animation: er-halo calc(2.5s / var(--tv, 1)) ease-in-out infinite; }
 @keyframes er-halo { 50% { transform: scale(1.14); opacity: 0.22; } }
-.tdc-estrellareis .cua > g { transform-box: view-box; transform-origin: 70px 50px; animation: er-cua 3.4s ease-in-out infinite; } .tdc-estrellareis .cua .c1 { animation-delay: -1.1s; } .tdc-estrellareis .cua .c2 { animation-delay: -2.2s; }
+.tdc-estrellareis .cua > g { transform-box: view-box; transform-origin: 70px 50px; animation: er-cua calc(3.4s / var(--tv, 1)) ease-in-out infinite; } .tdc-estrellareis .cua .c1 { animation-delay: calc(-1.1s / var(--tv, 1)); } .tdc-estrellareis .cua .c2 { animation-delay: calc(-2.2s / var(--tv, 1)); }
 @keyframes er-cua { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3.5deg) scaleX(1.04); } }
-.tdc-estrellareis .corones > g { animation: er-cor 3s ease-in-out infinite; } .tdc-estrellareis .corones .k1 { animation-delay: -1s; } .tdc-estrellareis .corones .k2 { animation-delay: -2s; }
+.tdc-estrellareis .corones > g { animation: er-cor calc(3s / var(--tv, 1)) ease-in-out infinite; } .tdc-estrellareis .corones .k1 { animation-delay: calc(-1s / var(--tv, 1)); } .tdc-estrellareis .corones .k2 { animation-delay: calc(-2s / var(--tv, 1)); }
 @keyframes er-cor { 50% { transform: translateY(-4px); } }
 .tdc-estrellareis .nucli { transform-box: fill-box; transform-origin: center; }
 .tdc-estrellareis.cast .star { animation: er-cast calc(0.5s * var(--uqs, 1)) ease-out; }
@@ -153,15 +153,15 @@
 @keyframes er-nit { 20% { transform: scale(0.8) rotate(-20deg); } 45%, 80% { transform: scale(1.22) rotate(180deg); } 100% { transform: rotate(356deg) scale(0.98); } }
 .tdc-estrellareis.nit .corones > g { animation: er-cornit calc(1.45s * var(--uqs, 1)) ease-in-out; }
 @keyframes er-cornit { 35%, 75% { transform: translateY(-13px); } }
-.tdc-estrellareis.fire .b { animation: td-float 2.6s ease-in-out infinite; }
-.tdc-tioreis .estel { transform-box: view-box; transform-origin: 76px 17px; animation: er-halo2 2.4s ease-in-out infinite; }
+.tdc-estrellareis.fire .b { animation: td-float calc(2.6s / var(--tv, 1)) ease-in-out infinite; }
+.tdc-tioreis .estel { transform-box: view-box; transform-origin: 76px 17px; animation: er-halo2 calc(2.4s / var(--tv, 1)) ease-in-out infinite; }
 @keyframes er-halo2 { 50% { transform: scale(1.12) rotate(8deg); } }
 .uq-ray { transform-box: fill-box; transform-origin: 50% 0; animation: uq-ray calc(0.55s * var(--uqs, 1)) ease-out forwards; }
 @keyframes uq-ray { 0% { transform: scale(1, 0.1); opacity: 0.6; } 22% { transform: none; opacity: 1; } 55% { opacity: 0.85; } 100% { transform: scale(0.12, 1); opacity: 0; } }
 /* la targeta d'una Única nova i la fusió */
-.uniq-art { width: 190px; height: 190px; margin: 12px auto; border: 3px solid; border-radius: 14px; box-sizing: border-box; padding: 10px; border-color: transparent; background: radial-gradient(circle at 50% 45%, #3b3560, #0b0e16 72%) padding-box, var(--iris) border-box; animation: suit-in 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.1); }
+.uniq-art { width: 190px; height: 190px; margin: 12px auto; border: 3px solid; border-radius: 14px; box-sizing: border-box; padding: 10px; border-color: transparent; background: radial-gradient(circle at 50% 45%, #3b3560, #0b0e16 72%) padding-box, var(--iris) border-box; animation: suit-in calc(0.5s / var(--tv, 1)) cubic-bezier(0.2, 0.9, 0.3, 1.1); }
 .uniq-art svg, .fusio-row svg { width: 100%; height: 100%; display: block; } .uniq-art.big { width: 220px; height: 220px; }
 .fusio-row { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 14px 0; } .fusio-row span { width: 128px; height: 128px; } .fusio-row b { font-size: 1.8rem; color: #ffe27a; }
 .fusio-btn { width: 100%; margin: 8px 0; }
-@media (prefers-reduced-motion: reduce) { .uq-ray, .uniq-art { animation-duration: 0.01s !important; } }
+@media (prefers-reduced-motion: reduce) { .uq-ray, .uniq-art { animation-duration: calc(0.01s / var(--tv, 1)) !important; } }
 #uniq-host { position: fixed; inset: 0; z-index: 75; background: #04030a; } /* (24/12) la cerimònia d'una Única, damunt de qualsevol pantalla */

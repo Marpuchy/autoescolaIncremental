@@ -1,250 +1,250 @@
 /* ===== ESTUDI: acte 2 · la Metròpoli (combat: cintes, fons de ciutat i enemics nous) ===== */
 /* les cintes transportadores: les ratlles avancen cap al cristall */
-.tdb-belt-run { animation: td-belt 0.6s linear infinite; }
+.tdb-belt-run { animation: td-belt calc(0.6s / var(--tv, 1)) linear infinite; }
 @keyframes td-belt { to { stroke-dashoffset: -30; } }
-.tdb-belt polyline[stroke="#ffd23f"].tdb-belt-run { animation-duration: 0.8s; animation-name: td-belt2; }
+.tdb-belt polyline[stroke="#ffd23f"].tdb-belt-run { animation-duration: calc(0.8s / var(--tv, 1)); animation-name: td-belt2; }
 @keyframes td-belt2 { to { stroke-dashoffset: -40; } }
 /* rètols de neó dels terrats: parpellegen de tant en tant */
-.tdb-neon { animation: tdb-neon 4s steps(1) infinite; }
+.tdb-neon { animation: tdb-neon calc(4s / var(--tv, 1)) steps(1) infinite; }
 @keyframes tdb-neon { 0%, 100% { opacity: 0.9; } 46% { opacity: 0.25; } 48% { opacity: 0.9; } 50% { opacity: 0.3; } 52% { opacity: 0.9; } }
 /* el Televisor de tub: les criatures enceguides per la neu */
 .tdb-tower.tvstatic .tdc { filter: grayscale(1) contrast(0.7) brightness(1.3); }
-.tdb-tower.tvstatic { animation: tdb-tvstatic 0.12s steps(2) infinite; }
+.tdb-tower.tvstatic { animation: tdb-tvstatic calc(0.12s / var(--tv, 1)) steps(2) infinite; }
 @keyframes tdb-tvstatic { 50% { opacity: 0.75; } }
 /* enemics: la bateria inflada tremola, el tamagotchi pita, el televisor fa neu a la pantalla */
-.tde-bateria .bat { transform-box: fill-box; transform-origin: 50% 100%; animation: tde-bat 0.9s ease-in-out infinite; }
+.tde-bateria .bat { transform-box: fill-box; transform-origin: 50% 100%; animation: tde-bat calc(0.9s / var(--tv, 1)) ease-in-out infinite; }
 @keyframes tde-bat { 50% { transform: scale(1.04, 0.97); } }
-.tde-tamagotchi .beep { animation: tde-beep 1s steps(1) infinite; }
+.tde-tamagotchi .beep { animation: tde-beep calc(1s / var(--tv, 1)) steps(1) infinite; }
 @keyframes tde-beep { 50% { opacity: 0; } }
-.tde-tamagotchi .egg { transform-box: fill-box; transform-origin: 50% 100%; animation: tde-wob 1.6s ease-in-out infinite; }
+.tde-tamagotchi .egg { transform-box: fill-box; transform-origin: 50% 100%; animation: tde-wob calc(1.6s / var(--tv, 1)) ease-in-out infinite; }
 @keyframes tde-wob { 25% { transform: rotate(-4deg); } 75% { transform: rotate(4deg); } }
-.tde-televisor .snow { animation: tde-snow 0.25s steps(3) infinite; }
+.tde-televisor .snow { animation: tde-snow calc(0.25s / var(--tv, 1)) steps(3) infinite; }
 @keyframes tde-snow { 33% { transform: translate(2px, 1px); } 66% { transform: translate(-1px, 2px); } }
 @media (prefers-reduced-motion: reduce) { .tdb-belt-run, .tdb-neon, .tdb-tower.tvstatic, .tde-bateria .bat, .tde-tamagotchi .egg, .tde-televisor .snow { animation: none; } }
 /* peces de l'estudiant: l'antena de conill (les boletes s'encenen per torns) i la bombeta de la corona de cables */
-.antenaconill .ac { animation: tde-beep 1.6s steps(1) infinite; } .antenaconill .ac1 { animation-delay: -0.8s; }
-.coronacables .bombeta { animation: td-hum 2.2s ease-in-out infinite; }
+.antenaconill .ac { animation: tde-beep calc(1.6s / var(--tv, 1)) steps(1) infinite; } .antenaconill .ac1 { animation-delay: calc(-0.8s / var(--tv, 1)); }
+.coronacables .bombeta { animation: td-hum calc(2.2s / var(--tv, 1)) ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) { .antenaconill .ac, .coronacables .bombeta { animation: none; } }
 /* ---- criatures de la Metròpoli */
 /* Engranatge π: gira 60° a cada tir (amb un poc de rebot, com un trinquet); la dent llançada torna a créixer */
-.tdc-engranatge .gw { transition: transform 0.35s cubic-bezier(.3, 1.5, .5, 1); }
+.tdc-engranatge .gw { transition: transform calc(0.35s / var(--tv, 1)) cubic-bezier(.3, 1.5, .5, 1); }
 .tdc-engranatge .gti { transform-box: fill-box; transform-origin: 50% 100%; }
 .tdc-engranatge .gti.grow { animation: gt-grow linear forwards; }
 @keyframes gt-grow { 0% { opacity: 0; transform: scale(0.15); } 12% { opacity: 0.35; } 100% { opacity: 1; transform: scale(1); } }
-.pj-engranatge .tdb-proj-in > * { transform-box: fill-box; transform-origin: center; animation: ab-spin 0.45s linear infinite; }
-.tdb-burst .bz-gt { transform-box: fill-box; transform-origin: center; animation: bz-gt 0.8s cubic-bezier(.2, .7, .4, 1) forwards; }
+.pj-engranatge .tdb-proj-in > * { transform-box: fill-box; transform-origin: center; animation: ab-spin calc(0.45s / var(--tv, 1)) linear infinite; }
+.tdb-burst .bz-gt { transform-box: fill-box; transform-origin: center; animation: bz-gt calc(0.8s / var(--tv, 1)) cubic-bezier(.2, .7, .4, 1) forwards; }
 @keyframes bz-gt { to { transform: translateY(calc(-1 * var(--r))) rotate(540deg); opacity: 0.15; } }
 @media (prefers-reduced-motion: reduce) { .tdc-engranatge .gw { transition: none; } .pj-engranatge .tdb-proj-in > * { animation: none; } }
-.tdb-burst .bz-gring { transform-box: fill-box; transform-origin: center; animation: bz-gring 0.8s ease-out forwards; }
+.tdb-burst .bz-gring { transform-box: fill-box; transform-origin: center; animation: bz-gring calc(0.8s / var(--tv, 1)) ease-out forwards; }
 @keyframes bz-gring { from { transform: scale(0.25) rotate(0deg); opacity: 1; } to { transform: scale(1) rotate(60deg); opacity: 0; } }
 /* Braç robòtic bucle: el cable de la pinza (ix del canell i es recull en pegar) */
 .tdb-cable { stroke: #3fdc8a; stroke-width: 2.6; stroke-linecap: round; stroke-dasharray: 1 1; filter: drop-shadow(0 0 3px #3fdc8a); }
-.tdb-cable.back { animation: tdb-cable-back 0.26s ease-in forwards; }
+.tdb-cable.back { animation: tdb-cable-back calc(0.26s / var(--tv, 1)) ease-in forwards; }
 @keyframes tdb-cable-back { from { stroke-dasharray: 1 1; } to { stroke-dasharray: 0 1; } }
 /* Àbac de neó: la boleta llançada desapareix; la vareta buida s'omple de colp (les boletes entren lliscant per l'esquerra) */
-.tdc-abac .bd { transition: opacity 0.12s; }
+.tdc-abac .bd { transition: opacity calc(0.12s / var(--tv, 1)); }
 .tdc-abac .bd.out { opacity: 0; }
-.tdc-abac .vareta.refill .bd { animation: abac-in 0.45s cubic-bezier(.3, 1.4, .5, 1) backwards; }
-.tdc-abac .vareta.refill .i1 { animation-delay: 0.03s; } .tdc-abac .vareta.refill .i2 { animation-delay: 0.06s; } .tdc-abac .vareta.refill .i3 { animation-delay: 0.09s; }
-.tdc-abac .vareta.refill .i4 { animation-delay: 0.12s; } .tdc-abac .vareta.refill .i5 { animation-delay: 0.15s; } .tdc-abac .vareta.refill .i6 { animation-delay: 0.18s; }
-.tdc-abac .vareta.refill .i7 { animation-delay: 0.21s; } .tdc-abac .vareta.refill .i8 { animation-delay: 0.24s; } .tdc-abac .vareta.refill .i9 { animation-delay: 0.27s; }
+.tdc-abac .vareta.refill .bd { animation: abac-in calc(0.45s / var(--tv, 1)) cubic-bezier(.3, 1.4, .5, 1) backwards; }
+.tdc-abac .vareta.refill .i1 { animation-delay: calc(0.03s / var(--tv, 1)); } .tdc-abac .vareta.refill .i2 { animation-delay: calc(0.06s / var(--tv, 1)); } .tdc-abac .vareta.refill .i3 { animation-delay: calc(0.09s / var(--tv, 1)); }
+.tdc-abac .vareta.refill .i4 { animation-delay: calc(0.12s / var(--tv, 1)); } .tdc-abac .vareta.refill .i5 { animation-delay: calc(0.15s / var(--tv, 1)); } .tdc-abac .vareta.refill .i6 { animation-delay: calc(0.18s / var(--tv, 1)); }
+.tdc-abac .vareta.refill .i7 { animation-delay: calc(0.21s / var(--tv, 1)); } .tdc-abac .vareta.refill .i8 { animation-delay: calc(0.24s / var(--tv, 1)); } .tdc-abac .vareta.refill .i9 { animation-delay: calc(0.27s / var(--tv, 1)); }
 @keyframes abac-in { from { transform: translateX(-30px); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .tdc-abac .vareta.refill .bd { animation: none; } }
 /* Fractal de neó: els nivells s'encenen per torns (del gran al menut) i el triangle llançat es dividix en tres */
-.tdc-fractal .lv { animation: frac-lv 2.4s ease-in-out infinite; }
-.tdc-fractal .lv2 { animation-delay: 0.4s; }
+.tdc-fractal .lv { animation: frac-lv calc(2.4s / var(--tv, 1)) ease-in-out infinite; }
+.tdc-fractal .lv2 { animation-delay: calc(0.4s / var(--tv, 1)); }
 @keyframes frac-lv { 0%, 100% { opacity: 0.55; } 30% { opacity: 1; filter: brightness(1.5); } }
-.tdb-burst .bz-tri { transform-box: fill-box; transform-origin: 50% 100%; animation: bz-tri 0.6s cubic-bezier(.2, .7, .4, 1) forwards; }
+.tdb-burst .bz-tri { transform-box: fill-box; transform-origin: 50% 100%; animation: bz-tri calc(0.6s / var(--tv, 1)) cubic-bezier(.2, .7, .4, 1) forwards; }
 @keyframes bz-tri { from { transform: translateY(0) scale(1); opacity: 1; } to { transform: translateY(-14px) scale(0.5); opacity: 0; } }
-.pj-fractal .tdb-proj-in > * { transform-box: fill-box; transform-origin: center; animation: ab-spin 0.9s linear infinite; }
+.pj-fractal .tdb-proj-in > * { transform-box: fill-box; transform-origin: center; animation: ab-spin calc(0.9s / var(--tv, 1)) linear infinite; }
 @media (prefers-reduced-motion: reduce) { .tdc-fractal .lv, .pj-fractal .tdb-proj-in > * { animation: none; } }
 .tdc-fractal .inn { transform-box: fill-box; transform-origin: center; }
 .tdc-fractal .inn.grow { animation: frac-grow linear forwards; }
 @keyframes frac-grow { 0% { opacity: 0; transform: scale(0.1); } 15% { opacity: 0.3; } 100% { opacity: 1; transform: scale(1); } }
 /* Dron depurador: sura amb les hèlixs girant; els breakpoints del camí bateguen; la distracció atrapada parpelleja */
-.tdc-drondebug .hover { animation: dd-hover 1.6s ease-in-out infinite; }
+.tdc-drondebug .hover { animation: dd-hover calc(1.6s / var(--tv, 1)) ease-in-out infinite; }
 @keyframes dd-hover { 50% { transform: translateY(-4px); } }
-.tdc-drondebug .rot { animation: dd-rot 0.18s linear infinite; }
+.tdc-drondebug .rot { animation: dd-rot calc(0.18s / var(--tv, 1)) linear infinite; }
 @keyframes dd-rot { 50% { transform: scaleX(0.25); } }
-.tdb-bp .bp-glow { transform-box: fill-box; transform-origin: center; animation: bp-glow 1s ease-in-out infinite; }
+.tdb-bp .bp-glow { transform-box: fill-box; transform-origin: center; animation: bp-glow calc(1s / var(--tv, 1)) ease-in-out infinite; }
 @keyframes bp-glow { 50% { transform: scale(1.4); opacity: 0.35; } }
-.tdb-bp { transition: opacity 0.3s; } .tdb-bp.gone { opacity: 0; }
-.tdb-enemy.paused svg.tde { animation: tdb-paused 1.5s steps(2) 1; }
+.tdb-bp { transition: opacity calc(0.3s / var(--tv, 1)); } .tdb-bp.gone { opacity: 0; }
+.tdb-enemy.paused svg.tde { animation: tdb-paused calc(1.5s / var(--tv, 1)) steps(2) 1; }
 @keyframes tdb-paused { 0%, 100% { filter: none; } 50% { filter: drop-shadow(0 0 6px #ff3b4e) saturate(0.4); } }
 @media (prefers-reduced-motion: reduce) { .tdc-drondebug .hover, .tdc-drondebug .rot, .tdb-bp .bp-glow { animation: none; } }
 /* Satèl·lit de ping: sura en òrbita; en fer ping, la punta s'encén i els arcs s'obrin; el ping viatja batent; la resposta cau del cel */
-.tdc-satelit .orbit { animation: sat-orbit 4s ease-in-out infinite; }
+.tdc-satelit .orbit { animation: sat-orbit calc(4s / var(--tv, 1)) ease-in-out infinite; }
 @keyframes sat-orbit { 50% { transform: translateY(-3px) rotate(-2deg); } }
 .tdc-satelit .arc { opacity: 0.25; }
-.tdc-satelit.pinging .arc { animation: sat-arc 0.6s ease-out; }
-.tdc-satelit.pinging .a1 { animation-delay: 0.1s; } .tdc-satelit.pinging .a2 { animation-delay: 0.2s; }
+.tdc-satelit.pinging .arc { animation: sat-arc calc(0.6s / var(--tv, 1)) ease-out; }
+.tdc-satelit.pinging .a1 { animation-delay: calc(0.1s / var(--tv, 1)); } .tdc-satelit.pinging .a2 { animation-delay: calc(0.2s / var(--tv, 1)); }
 @keyframes sat-arc { 30% { opacity: 1; filter: brightness(1.8); } }
-.tdc-satelit.pinging .tip { animation: sat-tip 0.5s ease-out; }
+.tdc-satelit.pinging .tip { animation: sat-tip calc(0.5s / var(--tv, 1)) ease-out; }
 @keyframes sat-tip { 30% { fill: #3fdc8a; r: 5; } }
-.pj-satelit .tdb-proj-in > * { transform-box: fill-box; transform-origin: center; animation: sat-ping 0.4s ease-in-out infinite; }
+.pj-satelit .tdb-proj-in > * { transform-box: fill-box; transform-origin: center; animation: sat-ping calc(0.4s / var(--tv, 1)) ease-in-out infinite; }
 @keyframes sat-ping { 50% { transform: scale(1.35); opacity: 0.7; } }
-.tdb-burst .bz-beam { animation: bz-beam 0.5s ease-in forwards; }
+.tdb-burst .bz-beam { animation: bz-beam calc(0.5s / var(--tv, 1)) ease-in forwards; }
 @keyframes bz-beam { 0% { opacity: 0; transform: scaleX(0.2); } 25% { opacity: 1; transform: scaleX(1.2); } 100% { opacity: 0; transform: scaleX(0.4); } }
 @media (prefers-reduced-motion: reduce) { .tdc-satelit .orbit, .pj-satelit .tdb-proj-in > * { animation: none; } }
 /* Git de la ciutat: el corrent puja per les branques, els commits s'encenen per torns, les marques del conflicte tremolen;
    les distraccions en conflicte duen <<<< i >>>> damunt i tremolen */
-.tdc-gitciutat .trunk { animation: git-flow 1.6s linear infinite; }
+.tdc-gitciutat .trunk { animation: git-flow calc(1.6s / var(--tv, 1)) linear infinite; }
 @keyframes git-flow { to { stroke-dashoffset: -36; } }
-.tdc-gitciutat .cm { transform-box: fill-box; transform-origin: center; animation: git-cm 2.8s ease-in-out infinite; }
-.tdc-gitciutat .k1 { animation-delay: 0.4s; } .tdc-gitciutat .k2 { animation-delay: 0.8s; } .tdc-gitciutat .k3 { animation-delay: 1.2s; }
-.tdc-gitciutat .k4 { animation-delay: 0.6s; } .tdc-gitciutat .k5 { animation-delay: 1s; } .tdc-gitciutat .k6 { animation-delay: 1.4s; }
+.tdc-gitciutat .cm { transform-box: fill-box; transform-origin: center; animation: git-cm calc(2.8s / var(--tv, 1)) ease-in-out infinite; }
+.tdc-gitciutat .k1 { animation-delay: calc(0.4s / var(--tv, 1)); } .tdc-gitciutat .k2 { animation-delay: calc(0.8s / var(--tv, 1)); } .tdc-gitciutat .k3 { animation-delay: calc(1.2s / var(--tv, 1)); }
+.tdc-gitciutat .k4 { animation-delay: calc(0.6s / var(--tv, 1)); } .tdc-gitciutat .k5 { animation-delay: calc(1s / var(--tv, 1)); } .tdc-gitciutat .k6 { animation-delay: calc(1.4s / var(--tv, 1)); }
 @keyframes git-cm { 0%, 70%, 100% { filter: none; } 80% { filter: brightness(1.8) drop-shadow(0 0 3px #3fdc8a); } }
 .tdc-gitciutat .cm.grow { animation: frac-grow linear forwards; }
-.tdc-gitciutat .mk { animation: git-mk 0.9s steps(2) infinite; }
+.tdc-gitciutat .mk { animation: git-mk calc(0.9s / var(--tv, 1)) steps(2) infinite; }
 @keyframes git-mk { 50% { transform: translateX(1.5px); } }
-.tdb-conflict text { font: 800 15px ui-monospace, monospace; paint-order: stroke; stroke: #0b0f18; stroke-width: 3px; animation: git-mk 0.5s steps(2) infinite; }
-.tdb-burst .bz-mg { animation: bz-mg 0.6s ease-out forwards; }
+.tdb-conflict text { font: 800 15px ui-monospace, monospace; paint-order: stroke; stroke: #0b0f18; stroke-width: 3px; animation: git-mk calc(0.5s / var(--tv, 1)) steps(2) infinite; }
+.tdb-burst .bz-mg { animation: bz-mg calc(0.6s / var(--tv, 1)) ease-out forwards; }
 @keyframes bz-mg { from { opacity: 1; stroke-dasharray: 0 200; } to { opacity: 0; stroke-dasharray: 200 0; } }
 @media (prefers-reduced-motion: reduce) { .tdc-gitciutat .trunk, .tdc-gitciutat .cm, .tdc-gitciutat .mk, .tdb-conflict text { animation: none; } }
-.tdb-link { stroke-width: 4; stroke-linecap: round; stroke-dasharray: 1 1; filter: drop-shadow(0 0 4px currentColor); animation: tdb-link 0.7s ease-out forwards; }
+.tdb-link { stroke-width: 4; stroke-linecap: round; stroke-dasharray: 1 1; filter: drop-shadow(0 0 4px currentColor); animation: tdb-link calc(0.7s / var(--tv, 1)) ease-out forwards; }
 /* (14/12) el feix recte de l'Accelerador: més gruixut i brillant, com un raig de partícules */
 .tdb-link.straight { stroke-width: 7; filter: drop-shadow(0 0 6px #ffe27a) drop-shadow(0 0 14px #ff5ab0); }
 @keyframes tdb-link { 0% { stroke-dashoffset: 1; opacity: 1; } 50% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
 /* Git de la ciutat: les dues boles daurades del merge (giren i deixen estela) i el graf que s'encén en llançar-les */
 .tdb-proj.gitgold .tdb-proj-in { filter: drop-shadow(0 0 8px #ffd23f); }
-.tdb-proj.gitgold .tdb-proj-in > * { transform-box: fill-box; transform-origin: center; animation: sat-ping 0.35s ease-in-out infinite; }
-.tdc-gitciutat.merging .b { animation: git-merging 0.6s ease-out; }
+.tdb-proj.gitgold .tdb-proj-in > * { transform-box: fill-box; transform-origin: center; animation: sat-ping calc(0.35s / var(--tv, 1)) ease-in-out infinite; }
+.tdc-gitciutat.merging .b { animation: git-merging calc(0.6s / var(--tv, 1)) ease-out; }
 @keyframes git-merging { 30% { filter: brightness(1.8) drop-shadow(0 0 6px #ffd23f); } }
 /* Escala mecànica: els graons corren cap avall (en contra) i el passamà es mou; el tram del camí que posa, amb els graons
    que corren cap enrere (cap a l'entrada del camí) */
-.tdc-escala .st { animation: esc-st 0.7s linear infinite; }
+.tdc-escala .st { animation: esc-st calc(0.7s / var(--tv, 1)) linear infinite; }
 @keyframes esc-st { to { transform: translate(-8px, 9.4px); } }
-.tdc-escala .hand { animation: git-flow 1.2s linear infinite reverse; }
-.tdb-escala .esc-run { animation: td-belt 0.6s linear infinite reverse; }
-.tdb-escala { animation: esc-in 0.35s ease-out; transition: opacity 0.35s; } .tdb-escala.gone { opacity: 0; }
+.tdc-escala .hand { animation: git-flow calc(1.2s / var(--tv, 1)) linear infinite reverse; }
+.tdb-escala .esc-run { animation: td-belt calc(0.6s / var(--tv, 1)) linear infinite reverse; }
+.tdb-escala { animation: esc-in calc(0.35s / var(--tv, 1)) ease-out; transition: opacity calc(0.35s / var(--tv, 1)); } .tdb-escala.gone { opacity: 0; }
 @keyframes esc-in { from { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .tdc-escala .st, .tdc-escala .hand, .tdb-escala .esc-run { animation: none; } }
 /* la previsualització de l'Escala mecànica en triar el buit: el tram amb els graons que corren en contra */
 .tdb-struct-preview .esc-prev { stroke: rgba(90, 216, 255, 0.22); }
 .tdb-struct-preview .esc-prev-outline { fill: none; stroke: #e6fbff; stroke-width: 3; stroke-dasharray: 12 10; opacity: 0.75; }
-.tdb-struct-preview .esc-prev-steps { stroke: rgba(90, 216, 255, 0.45); animation: td-belt 0.6s linear infinite reverse; }
+.tdb-struct-preview .esc-prev-steps { stroke: rgba(90, 216, 255, 0.45); animation: td-belt calc(0.6s / var(--tv, 1)) linear infinite reverse; }
 /* Grua torre: el braç es gronxa a poc a poc, el ganxo puja i baixa i el llum de dalt parpelleja; en deixar caure la biga,
    el braç gira cap allà. La biga: l'ombra creix, la biga cau de dalt i, en tocar terra, pols */
-.tdc-grua .jib { animation: grua-sway 5s ease-in-out infinite; }
+.tdc-grua .jib { animation: grua-sway calc(5s / var(--tv, 1)) ease-in-out infinite; }
 @keyframes grua-sway { 50% { transform: rotate(-2deg); } }
-.tdc-grua .jib.swing { animation: grua-swing 1.1s cubic-bezier(.3, 1.4, .5, 1); }
+.tdc-grua .jib.swing { animation: grua-swing calc(1.1s / var(--tv, 1)) cubic-bezier(.3, 1.4, .5, 1); }
 @keyframes grua-swing { 40% { transform: rotate(calc(var(--dir, 1) * 7deg)); } }
-.tdc-grua .hk { animation: grua-hk 2.6s ease-in-out infinite; }
+.tdc-grua .hk { animation: grua-hk calc(2.6s / var(--tv, 1)) ease-in-out infinite; }
 @keyframes grua-hk { 50% { transform: translateY(4px); } }
-.tdc-grua .lamp { animation: tde-beep 1.4s steps(1) infinite; }
-.tdb-biga .bg-shadow { transform-box: fill-box; transform-origin: center; animation: bg-shadow 0.55s ease-in forwards; }
+.tdc-grua .lamp { animation: tde-beep calc(1.4s / var(--tv, 1)) steps(1) infinite; }
+.tdb-biga .bg-shadow { transform-box: fill-box; transform-origin: center; animation: bg-shadow calc(0.55s / var(--tv, 1)) ease-in forwards; }
 @keyframes bg-shadow { from { transform: scale(0.3); opacity: 0.1; } to { transform: scale(1); opacity: 0.45; } }
-.tdb-biga .bg-fall { animation: bg-fall 1.6s forwards; }
+.tdb-biga .bg-fall { animation: bg-fall calc(1.6s / var(--tv, 1)) forwards; }
 @keyframes bg-fall { 0% { transform: translateY(-420px); opacity: 0; animation-timing-function: cubic-bezier(.5, 0, 1, .6); } 12% { opacity: 1; } 34% { transform: translateY(0); } 40% { transform: translateY(-6px); } 46% { transform: translateY(0); } 85% { opacity: 1; } 100% { opacity: 0; } }
-.tdb-biga .bg-dust { opacity: 0; transform-box: fill-box; transform-origin: center; animation: bg-dust 0.9s 0.5s ease-out forwards; }
+.tdb-biga .bg-dust { opacity: 0; transform-box: fill-box; transform-origin: center; animation: bg-dust calc(0.9s / var(--tv, 1)) calc(0.5s / var(--tv, 1)) ease-out forwards; }
 @keyframes bg-dust { 0% { opacity: 0.9; transform: scale(0.5); } 100% { opacity: 0; transform: scale(1.8); } }
 @media (prefers-reduced-motion: reduce) { .tdc-grua .jib, .tdc-grua .hk, .tdc-grua .lamp { animation: none; } }
 /* Rellotge de la torre: el pèndol oscil·la, l'escombrat de llum fa la volta a l'esfera, les agulles avancen a salts (com
    un rellotge de torre) i la campana sona en disparar; les marques llançades tornen a créixer */
-.tdc-rellotgetorre .pend { animation: rt-pend 1.4s ease-in-out infinite; }
+.tdc-rellotgetorre .pend { animation: rt-pend calc(1.4s / var(--tv, 1)) ease-in-out infinite; }
 @keyframes rt-pend { 0%, 100% { transform: rotate(-22deg); } 50% { transform: rotate(22deg); } }
-.tdc-rellotgetorre .sweep { animation: ab-spin 6s linear infinite; }
-.tdc-rellotgetorre .mh { transition: transform 0.25s cubic-bezier(.3, 1.6, .5, 1); }
-.tdc-rellotgetorre .hh { transition: transform 0.6s ease; }
+.tdc-rellotgetorre .sweep { animation: ab-spin calc(6s / var(--tv, 1)) linear infinite; }
+.tdc-rellotgetorre .mh { transition: transform calc(0.25s / var(--tv, 1)) cubic-bezier(.3, 1.6, .5, 1); }
+.tdc-rellotgetorre .hh { transition: transform calc(0.6s / var(--tv, 1)) ease; }
 .tdc-rellotgetorre .tk { transform-box: fill-box; transform-origin: center; }
 .tdc-rellotgetorre .tk.grow { animation: frac-grow linear forwards; }
-.tdc-rellotgetorre.dong .bell { animation: rt-bell 0.7s ease-out; }
+.tdc-rellotgetorre.dong .bell { animation: rt-bell calc(0.7s / var(--tv, 1)) ease-out; }
 @keyframes rt-bell { 20% { transform: rotate(18deg); } 45% { transform: rotate(-14deg); } 70% { transform: rotate(8deg); } }
 /* la rebobinada: l'esfera fantasma creix girant, l'escombrat i les agulles giren cap enrere (tres voltes), l'anell de
    fletxes al revés, tres ones de campana i, al final, es plega cap a dins */
-.tdb-burst .bz-rwall { animation: rw-all 1.6s cubic-bezier(.3, 1.2, .5, 1) forwards; }
+.tdb-burst .bz-rwall { animation: rw-all calc(1.6s / var(--tv, 1)) cubic-bezier(.3, 1.2, .5, 1) forwards; }
 @keyframes rw-all { 0% { transform: scale(0.2) rotate(90deg); opacity: 0; } 18% { transform: scale(1.06) rotate(-6deg); opacity: 1; } 26% { transform: scale(1) rotate(0); } 82% { transform: scale(1); opacity: 1; } 100% { transform: scale(0.1) rotate(-160deg); opacity: 0; } }
-.tdb-burst .bz-mh { animation: rw-hand 1.2s 0.25s cubic-bezier(.4, 0, .5, 1) both; }
-.tdb-burst .bz-hh { animation: rw-hand2 1.2s 0.25s cubic-bezier(.4, 0, .5, 1) both; }
-.tdb-burst .bz-sweep { animation: rw-hand 1.2s 0.25s cubic-bezier(.4, 0, .5, 1) both; }
+.tdb-burst .bz-mh { animation: rw-hand calc(1.2s / var(--tv, 1)) calc(0.25s / var(--tv, 1)) cubic-bezier(.4, 0, .5, 1) both; }
+.tdb-burst .bz-hh { animation: rw-hand2 calc(1.2s / var(--tv, 1)) calc(0.25s / var(--tv, 1)) cubic-bezier(.4, 0, .5, 1) both; }
+.tdb-burst .bz-sweep { animation: rw-hand calc(1.2s / var(--tv, 1)) calc(0.25s / var(--tv, 1)) cubic-bezier(.4, 0, .5, 1) both; }
 @keyframes rw-hand { to { transform: rotate(-1080deg); } }
 @keyframes rw-hand2 { to { transform: rotate(-90deg); } }
-.tdb-burst .bz-ring { animation: rw-ring 1.6s linear both; }
+.tdb-burst .bz-ring { animation: rw-ring calc(1.6s / var(--tv, 1)) linear both; }
 @keyframes rw-ring { to { transform: rotate(-240deg); } }
-.tdb-burst .bz-chime { transform-box: fill-box; transform-origin: center; animation: rw-chime 0.9s ease-out both; }
+.tdb-burst .bz-chime { transform-box: fill-box; transform-origin: center; animation: rw-chime calc(0.9s / var(--tv, 1)) ease-out both; }
 @keyframes rw-chime { from { transform: scale(0.95); opacity: 0.9; } to { transform: scale(1.6); opacity: 0; } }
-.tdb-enemy.rewound svg.tde { animation: tdb-rewound 0.9s ease-out; }
+.tdb-enemy.rewound svg.tde { animation: tdb-rewound calc(0.9s / var(--tv, 1)) ease-out; }
 @keyframes tdb-rewound { 0% { filter: drop-shadow(30px 0 0 rgba(157, 139, 255, 0.6)) drop-shadow(60px 0 0 rgba(157, 139, 255, 0.3)) hue-rotate(180deg) brightness(1.6); opacity: 0.5; } 100% { filter: none; opacity: 1; } }
 /* Accelerador de partícules: les partícules (amb estela) giren per l'anell cada vegada més ràpid (--lap); els llums dels
    imants s'encenen en cadena al mateix ritme i el detector gira; a prop de la llum, l'anell es torna blanc i els imants
    parpellegen; en xocar, flaix blanc al mig */
-.tdc-accelerador .pt { offset-rotate: 0deg; animation: acc-lap var(--lap, 2.2s) linear infinite; }
+.tdc-accelerador .pt { offset-rotate: 0deg; animation: acc-lap calc(var(--lap, 2.2s) / var(--tv, 1)) linear infinite; }
 @keyframes acc-lap { from { offset-distance: 0%; } to { offset-distance: 100%; } }
-.tdc-accelerador .mag { animation: acc-mag var(--lap, 2.2s) steps(1) infinite; }
-.tdc-accelerador .m1 { animation-delay: calc(var(--lap, 2.2s) * 0.125); } .tdc-accelerador .m2 { animation-delay: calc(var(--lap, 2.2s) * 0.25); }
-.tdc-accelerador .m3 { animation-delay: calc(var(--lap, 2.2s) * 0.375); } .tdc-accelerador .m4 { animation-delay: calc(var(--lap, 2.2s) * 0.5); }
-.tdc-accelerador .m5 { animation-delay: calc(var(--lap, 2.2s) * 0.625); } .tdc-accelerador .m6 { animation-delay: calc(var(--lap, 2.2s) * 0.75); }
-.tdc-accelerador .m7 { animation-delay: calc(var(--lap, 2.2s) * 0.875); }
+.tdc-accelerador .mag { animation: acc-mag calc(var(--lap, 2.2s) / var(--tv, 1)) steps(1) infinite; }
+.tdc-accelerador .m1 { animation-delay: calc((var(--lap, 2.2s) * 0.125) / var(--tv, 1)); } .tdc-accelerador .m2 { animation-delay: calc((var(--lap, 2.2s) * 0.25) / var(--tv, 1)); }
+.tdc-accelerador .m3 { animation-delay: calc((var(--lap, 2.2s) * 0.375) / var(--tv, 1)); } .tdc-accelerador .m4 { animation-delay: calc((var(--lap, 2.2s) * 0.5) / var(--tv, 1)); }
+.tdc-accelerador .m5 { animation-delay: calc((var(--lap, 2.2s) * 0.625) / var(--tv, 1)); } .tdc-accelerador .m6 { animation-delay: calc((var(--lap, 2.2s) * 0.75) / var(--tv, 1)); }
+.tdc-accelerador .m7 { animation-delay: calc((var(--lap, 2.2s) * 0.875) / var(--tv, 1)); }
 @keyframes acc-mag { 0%, 15% { fill: #5ad8ff; } 16%, 100% { fill: #24445a; } }
-.tdc-accelerador .det { animation: ab-spin 3s linear infinite; }
-.tdc-accelerador .ringglow { transition: opacity 0.4s; }
-.tdc-accelerador.light .ringglow { opacity: 0.55; animation: acc-glow 0.25s ease-in-out infinite; }
+.tdc-accelerador .det { animation: ab-spin calc(3s / var(--tv, 1)) linear infinite; }
+.tdc-accelerador .ringglow { transition: opacity calc(0.4s / var(--tv, 1)); }
+.tdc-accelerador.light .ringglow { opacity: 0.55; animation: acc-glow calc(0.25s / var(--tv, 1)) ease-in-out infinite; }
 @keyframes acc-glow { 50% { opacity: 0.85; } }
 .tdc-accelerador.light .cglyph { filter: drop-shadow(0 0 4px #fff) brightness(1.8); }
-.tdc-accelerador.collide .cflash { animation: acc-flash 0.6s ease-out; }
+.tdc-accelerador.collide .cflash { animation: acc-flash calc(0.6s / var(--tv, 1)) ease-out; }
 @keyframes acc-flash { 0% { opacity: 1; r: 4; } 40% { opacity: 0.9; r: 30; } 100% { opacity: 0; r: 44; } }
-.tdc-accelerador.collide .b { animation: acc-collide 0.6s ease-out; }
+.tdc-accelerador.collide .b { animation: acc-collide calc(0.6s / var(--tv, 1)) ease-out; }
 @keyframes acc-collide { 15% { filter: brightness(2.2) drop-shadow(0 0 10px #ffe27a); } }
 @media (prefers-reduced-motion: reduce) { .tdc-rellotgetorre .pend, .tdc-rellotgetorre .sweep, .tdc-accelerador .pt, .tdc-accelerador .mag, .tdc-accelerador .det, .tdb-burst .bz-rwall, .tdb-burst .bz-mh, .tdb-burst .bz-ring { animation: none; } }
 /* ---- Dades del gratacel */
 /* Semàfor lògic: les llums llançades s'apaguen i tornen; la porta AND batega quan la roja para algú */
 .tdc-semaforlogic .lt { transform-box: fill-box; transform-origin: center; }
 .tdc-semaforlogic .lt.grow { animation: frac-grow linear forwards; }
-.tdc-semaforlogic .gate { animation: git-mk 2.2s steps(2) infinite; }
+.tdc-semaforlogic .gate { animation: git-mk calc(2.2s / var(--tv, 1)) steps(2) infinite; }
 .tdb-proj.sem0, .tdb-proj.sem1, .tdb-proj.sem2 { filter: drop-shadow(0 0 6px currentColor); }
 /* Radar de velocitat: les ones bateguen d'una en una, la lent fa el flaix i la pantalla diu els km/h */
-.tdc-radarvel .wv { animation: radar-wv 1.2s ease-out infinite; opacity: 0.3; } .tdc-radarvel .w1 { animation-delay: 0.2s; } .tdc-radarvel .w2 { animation-delay: 0.4s; }
+.tdc-radarvel .wv { animation: radar-wv calc(1.2s / var(--tv, 1)) ease-out infinite; opacity: 0.3; } .tdc-radarvel .w1 { animation-delay: calc(0.2s / var(--tv, 1)); } .tdc-radarvel .w2 { animation-delay: calc(0.4s / var(--tv, 1)); }
 @keyframes radar-wv { 30% { opacity: 1; } }
-.tdc-radarvel.flash .lens { animation: radar-flash 0.4s ease-out; }
+.tdc-radarvel.flash .lens { animation: radar-flash calc(0.4s / var(--tv, 1)) ease-out; }
 @keyframes radar-flash { 20% { r: 9; fill: #fff; filter: drop-shadow(0 0 8px #fff); } }
 /* Mapa de calor: els píxels de la pantalla canvien de calor a poc a poc i una línia d'escaneig baixa; en esclatar, tot roig.
    Al camí, els trossos transitats pintats de blau a roig */
-.tdc-mapacalor .px { animation: heat-px 3.1s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.tdc-mapacalor .px { animation: heat-px calc(3.1s / var(--tv, 1)) ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
 @keyframes heat-px { 50% { opacity: 0.45; } }
 .tdc-mapacalor .px.grow { animation: frac-grow linear forwards; }
-.tdc-mapacalor .scan { animation: heat-scan 2s linear infinite; }
+.tdc-mapacalor .scan { animation: heat-scan calc(2s / var(--tv, 1)) linear infinite; }
 @keyframes heat-scan { from { transform: translateY(0); } to { transform: translateY(50px); } }
-.tdc-mapacalor.erupt .b { animation: heat-erupt 0.6s ease-out; }
+.tdc-mapacalor.erupt .b { animation: heat-erupt calc(0.6s / var(--tv, 1)) ease-out; }
 @keyframes heat-erupt { 25% { filter: sepia(1) saturate(4) hue-rotate(-30deg) brightness(1.4); } }
-.tdb-heat rect { transition: fill 0.5s, opacity 0.5s; }
+.tdb-heat rect { transition: fill calc(0.5s / var(--tv, 1)), opacity calc(0.5s / var(--tv, 1)); }
 /* Bessó digital: el raig que copia, la línia d'escaneig i l'holograma de la criatura clonada (cian, parpellejant, ratllat) */
-.tdc-besso .beam { animation: git-flow 1.4s linear infinite; }
-.tdc-besso .scanl { animation: heat-scan 1.6s linear infinite; }
-.tdc-besso .holo { filter: drop-shadow(0 0 3px #7ff) sepia(1) hue-rotate(140deg) saturate(3) brightness(1.2); opacity: 0.75; animation: besso-holo 2.4s steps(1) infinite; }
+.tdc-besso .beam { animation: git-flow calc(1.4s / var(--tv, 1)) linear infinite; }
+.tdc-besso .scanl { animation: heat-scan calc(1.6s / var(--tv, 1)) linear infinite; }
+.tdc-besso .holo { filter: drop-shadow(0 0 3px #7ff) sepia(1) hue-rotate(140deg) saturate(3) brightness(1.2); opacity: 0.75; animation: besso-holo calc(2.4s / var(--tv, 1)) steps(1) infinite; }
 @keyframes besso-holo { 0%, 100% { opacity: 0.75; } 48% { opacity: 0.4; transform: translateX(1px); } 50% { opacity: 0.8; transform: none; } }
 .tdc-besso.cloning .tag { filter: drop-shadow(0 0 4px #7ff); }
 .tdb-proj.holoshot .tdb-proj-in { filter: sepia(1) hue-rotate(140deg) saturate(3) drop-shadow(0 0 5px #7ff); }
 @media (prefers-reduced-motion: reduce) { .tdc-semaforlogic .gate, .tdc-radarvel .wv, .tdc-mapacalor .px, .tdc-mapacalor .scan, .tdc-besso .beam, .tdc-besso .scanl, .tdc-besso .holo { animation: none; } }
 /* (15/12) peces noves de l'ajolot i pells de la granoteta (la Metròpoli) */
-.cables .spk { animation: st-spark 1.5s steps(1) infinite; opacity: 0; } .cables .s1 { animation-delay: -0.5s; } .cables .s2 { animation-delay: -1s; }
+.cables .spk { animation: st-spark calc(1.5s / var(--tv, 1)) steps(1) infinite; opacity: 0; } .cables .s1 { animation-delay: calc(-0.5s / var(--tv, 1)); } .cables .s2 { animation-delay: calc(-1s / var(--tv, 1)); }
 @keyframes st-spark { 0%, 12% { opacity: 1; } 13%, 100% { opacity: 0; } }
-.pantalla .scr { animation: st-scroll 2.4s linear infinite; } .pantalla .c1 { animation-duration: 3s; animation-direction: reverse; } .pantalla .c2 { animation-duration: 2s; }
+.pantalla .scr { animation: st-scroll calc(2.4s / var(--tv, 1)) linear infinite; } .pantalla .c1 { animation-duration: calc(3s / var(--tv, 1)); animation-direction: reverse; } .pantalla .c2 { animation-duration: calc(2s / var(--tv, 1)); }
 @keyframes st-scroll { to { transform: translateX(-24px); } }
-.pantalla .led { animation: st-glow 1.8s ease-in-out infinite; } .pantalla .l1 { animation-delay: -0.6s; } .pantalla .l2 { animation-delay: -1.2s; }
+.pantalla .led { animation: st-glow calc(1.8s / var(--tv, 1)) ease-in-out infinite; } .pantalla .l1 { animation-delay: calc(-0.6s / var(--tv, 1)); } .pantalla .l2 { animation-delay: calc(-1.2s / var(--tv, 1)); }
 @keyframes st-glow { 50% { opacity: 0.6; } }
-.esprai .ms { transform-box: fill-box; transform-origin: center; animation: st-puff 1.8s ease-out infinite; opacity: 0; }
-.esprai .m1 { animation-delay: -0.36s; } .esprai .m2 { animation-delay: -0.72s; } .esprai .m3 { animation-delay: -1.08s; } .esprai .m4 { animation-delay: -1.44s; }
+.esprai .ms { transform-box: fill-box; transform-origin: center; animation: st-puff calc(1.8s / var(--tv, 1)) ease-out infinite; opacity: 0; }
+.esprai .m1 { animation-delay: calc(-0.36s / var(--tv, 1)); } .esprai .m2 { animation-delay: calc(-0.72s / var(--tv, 1)); } .esprai .m3 { animation-delay: calc(-1.08s / var(--tv, 1)); } .esprai .m4 { animation-delay: calc(-1.44s / var(--tv, 1)); }
 @keyframes st-puff { 0% { transform: translate(0, 0) scale(0.4); opacity: 0.85; } 100% { transform: translate(-22px, -30px) scale(2.6); opacity: 0; } }
-.comandament .ir { animation: st-ir 1.2s steps(2) infinite; }
+.comandament .ir { animation: st-ir calc(1.2s / var(--tv, 1)) steps(2) infinite; }
 @keyframes st-ir { 0% { opacity: 0.9; } 50% { opacity: 0.15; } }
-.neo .nf, .hat .nf { animation: st-neon 4s linear infinite; }
-.neo .n1, .hat .n1 { animation-delay: -1.3s; } .neo .n2, .hat .n2 { animation-delay: -2.6s; }
-.neo .n3 { animation: st-broken 2.2s steps(1) infinite; }
+.neo .nf, .hat .nf { animation: st-neon calc(4s / var(--tv, 1)) linear infinite; }
+.neo .n1, .hat .n1 { animation-delay: calc(-1.3s / var(--tv, 1)); } .neo .n2, .hat .n2 { animation-delay: calc(-2.6s / var(--tv, 1)); }
+.neo .n3 { animation: st-broken calc(2.2s / var(--tv, 1)) steps(1) infinite; }
 @keyframes st-neon { 0%, 46%, 50%, 54%, 100% { opacity: 1; } 48%, 52% { opacity: 0.25; } }
 @keyframes st-broken { 0%, 30%, 38%, 70% { opacity: 1; } 32%, 36%, 72%, 100% { opacity: 0.15; } }
 .td-student-svg.skin-fosfo .eyes circle { filter: drop-shadow(0 0 3px #ff4ad8); }
-.frogfx .ff { animation: st-ff0 6s ease-in-out infinite; }
-.frogfx .f1 { animation-name: st-ff1; animation-duration: 7s; } .frogfx .f2 { animation-name: st-ff2; animation-duration: 5.4s; }
-.frogfx .f3 { animation-name: st-ff0; animation-duration: 6.6s; animation-direction: reverse; } .frogfx .f4 { animation-name: st-ff1; animation-duration: 5.8s; animation-direction: reverse; } .frogfx .f5 { animation-name: st-ff2; animation-duration: 7.4s; }
+.frogfx .ff { animation: st-ff0 calc(6s / var(--tv, 1)) ease-in-out infinite; }
+.frogfx .f1 { animation-name: st-ff1; animation-duration: calc(7s / var(--tv, 1)); } .frogfx .f2 { animation-name: st-ff2; animation-duration: calc(5.4s / var(--tv, 1)); }
+.frogfx .f3 { animation-name: st-ff0; animation-duration: calc(6.6s / var(--tv, 1)); animation-direction: reverse; } .frogfx .f4 { animation-name: st-ff1; animation-duration: calc(5.8s / var(--tv, 1)); animation-direction: reverse; } .frogfx .f5 { animation-name: st-ff2; animation-duration: calc(7.4s / var(--tv, 1)); }
 @keyframes st-ff0 { 25% { transform: translate(8px, -10px); } 50% { transform: translate(-4px, -18px); } 75% { transform: translate(-10px, -6px); } }
 @keyframes st-ff1 { 25% { transform: translate(-9px, 6px); } 50% { transform: translate(-14px, -8px); } 75% { transform: translate(4px, -12px); } }
 @keyframes st-ff2 { 33% { transform: translate(10px, 8px); } 66% { transform: translate(-6px, 12px); } }
-.frogfx .wg { animation: st-wing 0.12s linear infinite alternate; transform-origin: 0 -3px; }
+.frogfx .wg { animation: st-wing calc(0.12s / var(--tv, 1)) linear infinite alternate; transform-origin: 0 -3px; }
 @keyframes st-wing { to { transform: scaleY(0.4); } }
-.frogfx .ms { animation: st-moss 3.2s ease-in-out infinite; } .frogfx .m1 { animation-delay: -1.1s; } .frogfx .m2 { animation-delay: -2.2s; }
+.frogfx .ms { animation: st-moss calc(3.2s / var(--tv, 1)) ease-in-out infinite; } .frogfx .m1 { animation-delay: calc(-1.1s / var(--tv, 1)); } .frogfx .m2 { animation-delay: calc(-2.2s / var(--tv, 1)); }
 @keyframes st-moss { 50% { scale: 1.25; } }
-.frogfx .sw { animation: st-sway 2.6s ease-in-out infinite; } .frogfx .s1 { animation-delay: -1.3s; }
+.frogfx .sw { animation: st-sway calc(2.6s / var(--tv, 1)) ease-in-out infinite; } .frogfx .s1 { animation-delay: calc(-1.3s / var(--tv, 1)); }
 @keyframes st-sway { 50% { rotate: 12deg; } }
-.frogfx .sp { transform-box: fill-box; animation: st-spore 4s ease-out infinite; opacity: 0; } .frogfx .p1 { animation-delay: -1.4s; } .frogfx .p2 { animation-delay: -2.8s; }
+.frogfx .sp { transform-box: fill-box; animation: st-spore calc(4s / var(--tv, 1)) ease-out infinite; opacity: 0; } .frogfx .p1 { animation-delay: calc(-1.4s / var(--tv, 1)); } .frogfx .p2 { animation-delay: calc(-2.8s / var(--tv, 1)); }
 @keyframes st-spore { 0% { opacity: 0; transform: none; } 20% { opacity: 0.9; } 100% { opacity: 0; transform: translate(6px, -40px); } }
 @media (prefers-reduced-motion: reduce) { .cables .spk, .pantalla .scr, .pantalla .led, .esprai .ms, .comandament .ir, .neo .nf, .hat .nf, .frogfx * { animation: none; } .esprai .ms { opacity: 0.4; } .cables .spk { opacity: 1; } }

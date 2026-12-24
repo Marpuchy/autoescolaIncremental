@@ -421,7 +421,7 @@ set("geotermica", k => { const lava = k >= 3 ? N.cyan : "#ff7a2a";
     ${k >= 1 && k < 3 ? tref(36, 96, 5) : ""}
     ${k >= 4 ? tube("M22 104 L28 50 L34 104 M24 86 H32 M26 68 H30 M22 104 L32 86 M34 104 L24 86 M22 58 H34 M28 50 V46", MO, 1.3) + tube("M22 58 Q40 64 44 56", N.yellow, 0.9, 'opacity="0.7"') : tube("M28 88 V58", GQ, 3) + tube("M23 58 H33", GQ, 3)}
     ${k >= 3 ? `<path d="M84 104 V88 A14 14 0 0 1 112 88 V104 Z" fill="#1e140a" stroke="${N.amber}" stroke-width="2.2"/><circle class="glow" cx="98" cy="90" r="4" fill="${N.amber}" opacity="0.6"/>${k >= 4 ? tref(98, 97, 3.4) : ""}` : tube("M92 88 V58", GQ, 3) + tube("M87 58 H97", GQ, 3)}
-    <g class="steam">${(k >= 3 ? [20, 46, 76] : [28, 92]).map((x, i) => `<path d="M${x} ${k >= 3 ? 84 : 52} q-5 -7 0 -14 q5 -7 0 -14" stroke="#e8f4ff" stroke-width="2.2" fill="none" opacity="0.6" style="animation-delay:-${i * 0.6}s"/>`).join("")}</g>
+    <g class="steam">${(k >= 3 ? [20, 46, 76] : [28, 92]).map((x, i) => `<path d="M${x} ${k >= 3 ? 84 : 52} q-5 -7 0 -14 q5 -7 0 -14" stroke="#e8f4ff" stroke-width="2.2" fill="none" opacity="0.6" style="animation-delay:calc(-${i * 0.6}s / var(--tv, 1))"/>`).join("")}</g>
     ${tower}
     ${k >= 2 ? "" : `${tube("M58 82 L59 40 H61 L62 82", GQ, 3)}${tube("M56 76 C46 72 46 66 56 64 C66 62 66 56 56 54 C46 52 48 46 58 44", "#ffe27a", 2.6)}`}
     ${k >= 3 ? "" : `<g class="${k >= 2 ? "" : "rotor"}">${[0, 120, 240].map(r => `<path transform="rotate(${r} 60 ${k >= 2 ? 50 : 36})" d="M60 ${k >= 2 ? 50 : 36} C56 ${k >= 2 ? 40 : 26} 58 ${k >= 2 ? 28 : 14} 60 ${k >= 2 ? 22 : 8} C62 ${k >= 2 ? 28 : 14} 64 ${k >= 2 ? 40 : 26} 60 ${k >= 2 ? 50 : 36} Z" fill="#0a1a2a" stroke="${k >= 2 ? "#4a5060" : GQ}" stroke-width="2.2"/>`).join("")}</g>`}
@@ -547,4 +547,4 @@ set("boscsubmari", k => { const green = s => s.split('<g class="sway s').join('<
 const TD_IMBUE_NEO = `<circle class="ifx-a" cx="60" cy="58" r="44" fill="none" stroke="#ff4ad8" stroke-width="2.4" stroke-dasharray="14 10"/>
   <circle class="ifx-b" cx="60" cy="58" r="34" fill="none" stroke="#4af0ff" stroke-width="2" stroke-dasharray="6 8"/>
   <rect class="ifx-draw" x="18" y="16" width="84" height="84" rx="10" fill="none" stroke="#ffe14a" stroke-width="2" pathLength="100"/>
-  ${[[20, 30], [100, 34], [24, 92], [96, 88], [60, 8], [60, 108]].map(([x, y], i) => `<path class="ifx-c" style="animation-delay:-${i * 0.07}s" d="M${x} ${y} l4 -5 l-1 4 l5 -2" stroke="${i % 2 ? "#4af0ff" : "#ff4ad8"}" stroke-width="2" fill="none"/>`).join("")}`;
+  ${[[20, 30], [100, 34], [24, 92], [96, 88], [60, 8], [60, 108]].map(([x, y], i) => `<path class="ifx-c" style="animation-delay:calc(-${i * 0.07}s / var(--tv, 1))" d="M${x} ${y} l4 -5 l-1 4 l5 -2" stroke="${i % 2 ? "#4af0ff" : "#ff4ad8"}" stroke-width="2" fill="none"/>`).join("")}`;

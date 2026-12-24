@@ -107,7 +107,7 @@ function tdbHolosTick(dt) {
 function tdbFakesTick(dt) {
   for (const e of [...tdb.enemies]) if (e.def.fake && ((e.fakeT -= dt) <= 0 || !tdb.waveRunning || e.dist > tdbP(e).total - 80)) tdbFakeOff(e);
 }
-function tdbFakeOff(e) { e.hp = 0; e.counted = true; e.el?.classList.add("holo-off"); const g = e.el; setTimeout(() => g?.remove(), 300); tdb.enemies = tdb.enemies.filter(o => o !== e); }
+function tdbFakeOff(e) { e.hp = 0; e.counted = true; e.el?.classList.add("holo-off"); const g = e.el; tdbT(() => g?.remove(), 300); tdb.enemies = tdb.enemies.filter(o => o !== e); }
 
 // ---- Món 4: la Ferralla que es reconstruïx. scrap: { dur, k }: cada distracció que mor (no els caps, ni les gegants, ni
 // les falses, ni les que en són: noPile) deixa un munt de ferralla al camí (una «distracció» quieta, `ferralla`, amb
@@ -232,7 +232,7 @@ function tdbMetroEnemy(e, d, dt) {
 // (dins de tdbMetroEnemy) l'Algoritme de recomanacions i l'Influencer
 function tdbMetroBosses(e, d, dt) {
   if (d.lift && (e.liftCd = (e.liftCd || 0) + dt) >= d.lift.every) { // l'Ascensor espatllat: puja (avança) i, mentre puja, no se li pot fer res
-    e.liftCd = 0; e.liftT = tdb.time + d.lift.dur; /* (24/12: l'hora en què acaba, no un compte arrere: atordit no baixava i es quedava immortal) */ e.dist = Math.min(tdbP(e).total - 80, e.dist + d.lift.up); e.el?.classList.add("lifting"); setTimeout(() => e.el?.classList.remove("lifting"), d.lift.dur * 1000);
+    e.liftCd = 0; e.liftT = tdb.time + d.lift.dur; /* (24/12: l'hora en què acaba, no un compte arrere: atordit no baixava i es quedava immortal) */ e.dist = Math.min(tdbP(e).total - 80, e.dist + d.lift.up); e.el?.classList.add("lifting"); tdbT(() => e.el?.classList.remove("lifting"), d.lift.dur * 1000);
     const [sx, sy] = tdbS(...tdbPos(e)); tdbNumber(sx, sy - e.size - 24, "🛗 ding!", "#ffd23f", true);
   }
   if (d.surge && (e.surgeT = (e.surgeT || 0) + dt) >= d.surge.every) { // la Subestació avariada: una apagada de més

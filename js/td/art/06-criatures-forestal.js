@@ -199,7 +199,7 @@ const xbShroom = (x, y, k, o = {}) => {
 };
 const xbNet = (c, op = 0.85, cls = "myc-net") => `<g class="${cls}">${tube("M60 102 Q40 108 22 102 M60 102 Q80 110 98 102 M34 104 Q30 112 18 114 M86 105 Q92 112 104 114 M60 102 Q60 110 60 116", c, 1.6, `opacity="${op}"`)}</g>`;
 const xbMat = (n, cA, cB) => `<g class="ph-plank">${Array.from({ length: n }, (_, i) => { const a = i / n * Math.PI * 2, r = 22 + (i % 3) * 8;
-  return `<circle cx="${(60 + Math.cos(a) * r * 1.5).toFixed(1)}" cy="${(108 + Math.sin(a) * r * 0.3).toFixed(1)}" r="${(1.4 + (i % 2)).toFixed(1)}" fill="${i % 2 ? cA : cB}" style="animation-delay:-${(i * 0.3).toFixed(1)}s"/>`; }).join("")}</g>`;
+  return `<circle cx="${(60 + Math.cos(a) * r * 1.5).toFixed(1)}" cy="${(108 + Math.sin(a) * r * 0.3).toFixed(1)}" r="${(1.4 + (i % 2)).toFixed(1)}" fill="${i % 2 ? cA : cB}" style="animation-delay:calc(-${(i * 0.3).toFixed(1)}s / var(--tv, 1))"/>`; }).join("")}</g>`;
 const xbSpore = (c, core = "#e6eeea", r = 4, glow = 9) => (x, y) => `<g><circle cx="${x}" cy="${y}" r="${glow}" fill="${c}" opacity="0.22"/><circle cx="${x}" cy="${y}" r="${r}" fill="${core}" stroke="${c}" stroke-width="1.8"/>
   <circle cx="${x - 5}" cy="${y - 4}" r="1.4" fill="${core}"/><circle cx="${x + 5}" cy="${y + 3}" r="1.2" fill="${core}"/></g>`;
 const xbS0 = xbSpore(AB_GREY, "#cfdcd6", 3.4, 7), xbS1 = xbSpore("#8fb4d0", "#e8f2f8"), xbS2 = xbSpore("#8f9cf0", "#eef0ff"), xbS3 = xbSpore(AB_VIO, "#f2eeff", 4.4, 11);
@@ -243,10 +243,10 @@ TD_MH_FORMS.xarxa = [
       <ellipse cx="60" cy="108" rx="30" ry="6.4" fill="none" stroke="${AB_CYAN}" stroke-width="1.2" stroke-dasharray="4 4" opacity="0.8" class="ph-vd r"/></g>
     <g class="b">${xbNet(AB_CYAN, 1, "myc-net ph-veins")}${tube("M22 102 Q40 96 60 102 Q80 96 98 102", AB_VIO, 1.4, 'opacity="0.8"')}
     <g class="ph-float">${xbShroom(24, 96, 0.55, { lift: 10, noStem: true, fill: "#2a1a5a", capOp: 0.6, edge: AB_VIO, gills: AB_CYAN, frill: 30, frillC: AB_VIO, dots: AB_CYAN })}</g>
-    <g class="ph-float" style="animation-delay:-1.1s">${xbShroom(96, 96, 0.58, { lift: 10, noStem: true, fill: "#2a1a5a", capOp: 0.6, edge: AB_VIO, gills: AB_CYAN, frill: 30, frillC: AB_VIO, dots: AB_CYAN })}</g>
-    <g class="ph-float" style="animation-delay:-0.5s">${xbShroom(60, 94, 0.95, { lift: 12, noStem: true, fill: "#2a1a5a", capOp: 0.6, edge: "#c0a8ff", gills: AB_CYAN, frill: 34, frillC: "#8a6cff", dots: "#eafdff" })}</g>
+    <g class="ph-float" style="animation-delay:calc(-1.1s / var(--tv, 1))">${xbShroom(96, 96, 0.58, { lift: 10, noStem: true, fill: "#2a1a5a", capOp: 0.6, edge: AB_VIO, gills: AB_CYAN, frill: 30, frillC: AB_VIO, dots: AB_CYAN })}</g>
+    <g class="ph-float" style="animation-delay:calc(-0.5s / var(--tv, 1))">${xbShroom(60, 94, 0.95, { lift: 12, noStem: true, fill: "#2a1a5a", capOp: 0.6, edge: "#c0a8ff", gills: AB_CYAN, frill: 34, frillC: "#8a6cff", dots: "#eafdff" })}</g>
     ${core(60, 70, AB_CYAN, 2.6)}</g>${xbMat(20, AB_VIO, AB_CYAN)}
-    <g class="ph-motes">${[[14, 80], [106, 74], [34, 30], [88, 24], [60, 14]].map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="1.8" fill="${i % 2 ? AB_VIO : AB_CYAN}" style="animation-delay:-${i * 0.6}s"/>`).join("")}</g>
+    <g class="ph-motes">${[[14, 80], [106, 74], [34, 30], [88, 24], [60, 14]].map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="1.8" fill="${i % 2 ? AB_VIO : AB_CYAN}" style="animation-delay:calc(-${i * 0.6}s / var(--tv, 1))"/>`).join("")}</g>
     <g class="al">${xbS4(12, 40)}</g><g class="ar">${xbS4(108, 40)}</g>`, proj: xbS4(0, 0), throw: { l: [12, 40], r: [108, 40] } },
 ];
 
@@ -270,8 +270,8 @@ function drForm(p) {
     const path = K < 0.3 ? `M${x0} ${y0} L${end[0]} ${end[1]}` : `M${x0} ${y0} C${x0 + s * 10} ${y0 + 6} ${x1 - s * 8} ${(y0 + y1) / 2} ${x1} ${y1}`;
     const tip = p >= 4 ? `<circle cx="${x1}" cy="${y1}" r="2.6" fill="${AB_CYAN}"/><circle cx="${x1}" cy="${y1}" r="6" fill="${AB_CYAN}" opacity="0.3"/>`
       : p === 3 ? `<path d="M${x1 - 7} ${y1} Q${x1} ${y1 - 6} ${x1 + 7} ${y1} Q${x1} ${y1 + 4} ${x1 - 7} ${y1} Z" fill="${E}" opacity="0.7"/>` // aleta
-      : `<ellipse cx="${end[0]}" cy="${end[1]}" rx="${16 - p * 3}" ry="4.5" fill="${G}" opacity="0.14"/><g class="${p === 0 ? "" : p === 1 ? "rotor slow" : "rotor"}" style="animation-delay:-${i * 0.05}s">${tube(`M${end[0] - 16 + p * 3} ${end[1]} H${end[0] + 16 - p * 3}`, p === 0 ? "#6f7f78" : G, 2, 'opacity="0.9"')}</g>`;
-    return `<g class="${K >= 0.4 ? "ph-tent" : ""}" style="animation-delay:-${i * 0.4}s">${tube(path, p === 0 ? "#9aa8a2" : K >= 0.7 ? "#7a4bff" : "#d8dde6", K >= 0.7 ? 2.6 : 3.4)}${tip}</g>`;
+      : `<ellipse cx="${end[0]}" cy="${end[1]}" rx="${16 - p * 3}" ry="4.5" fill="${G}" opacity="0.14"/><g class="${p === 0 ? "" : p === 1 ? "rotor slow" : "rotor"}" style="animation-delay:calc(-${i * 0.05}s / var(--tv, 1))">${tube(`M${end[0] - 16 + p * 3} ${end[1]} H${end[0] + 16 - p * 3}`, p === 0 ? "#6f7f78" : G, 2, 'opacity="0.9"')}</g>`;
+    return `<g class="${K >= 0.4 ? "ph-tent" : ""}" style="animation-delay:calc(-${i * 0.4}s / var(--tv, 1))">${tube(path, p === 0 ? "#9aa8a2" : K >= 0.7 ? "#7a4bff" : "#d8dde6", K >= 0.7 ? 2.6 : 3.4)}${tip}</g>`;
   }).join("");
   const domeR = [0, 0, 8, 16, 26][p];
   const dome = domeR ? `<path d="M${60 - domeR} 44 A${domeR} ${domeR * 0.9} 0 0 1 ${60 + domeR} 44 Z" fill="${p >= 3 ? "#3a1e8a" : "#2a3a8a"}" opacity="${p >= 4 ? 0.55 : 0.4}"/>
@@ -291,7 +291,7 @@ function drForm(p) {
     ${tube("M60 60 V66", "#d8dde6", 2.6)}<rect x="47" y="66" width="26" height="14" rx="6" fill="${F}"/>${tube("M53 66 H67 A6 6 0 0 1 73 72 V74 A6 6 0 0 1 67 80 H53 A6 6 0 0 1 47 74 V72 A6 6 0 0 1 53 66 Z", G, 2.6)}
     ${core(60, 52, p >= 3 ? AB_VIO : G, 1.6)}${extras}
     <g class="al">${L(54, 73)}</g>${p >= 2 ? `<g class="ar">${L(66, 73)}</g>` : `<circle cx="66" cy="73" r="2.4" fill="${p ? "#9fd8e8" : "#5f6f68"}"/>`}</g></g>
-    ${p >= 3 ? `<g class="ph-motes">${[[18, 40], [102, 46], [26, 90], [96, 84]].map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="1.8" fill="${i % 2 ? AB_VIO : AB_CYAN}" style="animation-delay:-${i * 0.6}s"/>`).join("")}</g>` : ""}`,
+    ${p >= 3 ? `<g class="ph-motes">${[[18, 40], [102, 46], [26, 90], [96, 84]].map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="1.8" fill="${i % 2 ? AB_VIO : AB_CYAN}" style="animation-delay:calc(-${i * 0.6}s / var(--tv, 1))"/>`).join("")}</g>` : ""}`,
     proj: L(0, 0), throw: p >= 2 ? { l: [54, 73 + drop], r: [66, 73 + drop] } : { l: [54, 73 + drop] } };
 }
 TD_MH_FORMS.dron = [0, 1, 2, 3, 4].map(drForm);
@@ -312,7 +312,7 @@ function pmKelp(x, h, c, bl, sw = 0) {
     return `<path d="M${x} ${y.toFixed(1)} C${x + s * L * 0.5} ${(y - 8).toFixed(1)} ${x + s * L} ${(y - 2).toFixed(1)} ${x + s * L * 1.1} ${(y + 6).toFixed(1)} C${x + s * L * 0.6} ${(y + 4).toFixed(1)} ${x + s * 4} ${(y + 3).toFixed(1)} ${x} ${y.toFixed(1)} Z" fill="${c}" opacity="0.55" stroke="${c}" stroke-width="1"/>`; }).join("");
   const blads = bl ? Array.from({ length: n - 1 }, (_, i) => { const y = 92 - (i + 1.5) * h / (n + 0.6), s = i % 2 ? -1 : 1;
     return `<circle cx="${(x + s * 5).toFixed(1)}" cy="${y.toFixed(1)}" r="2.6" fill="${bl}"/><circle cx="${(x + s * 5).toFixed(1)}" cy="${y.toFixed(1)}" r="5" fill="${bl}" opacity="0.3"/>`; }).join("") : "";
-  return `<g class="ph-kelp" style="animation-delay:-${sw}s">${tube(stalk, c, 2.4)}${blades}${blads}</g>`;
+  return `<g class="ph-kelp" style="animation-delay:calc(-${sw}s / var(--tv, 1))">${tube(stalk, c, 2.4)}${blades}${blads}</g>`;
 }
 function pmForm(p) {
   const C = PM_C[p], G = PM_G[p], pineOp = [1, 1, 0.55, 0.2, 0][p], kH = [0, 34, 64, 88, 104][p], tilt = [9, 4, 2, 0, 0][p];
@@ -331,7 +331,7 @@ function pmForm(p) {
   const base = p >= 3 ? `<g class="ph-vortex"><ellipse cx="60" cy="108" rx="${32 + p * 3}" ry="8" fill="#1a0e3a" opacity="0.55"/><ellipse cx="60" cy="108" rx="${32 + p * 3}" ry="8" fill="none" stroke="${AB_VIO}" stroke-width="1.6" stroke-dasharray="10 6" class="ph-vd"/></g>` : runeBase(p ? G : AB_GREY);
   const slots = p >= 2 ? [[32, 74], [88, 74]] : [[34, 80]];
   return { cls: `ph${p}`, svg: `${base}<g class="b">${stump}${trunk}${pine}${kelp}${core(60, 97, p >= 3 ? AB_CYAN : G, 2.4)}</g>
-    ${p >= 1 && p <= 2 ? abBubbles(p === 2 ? "#c8d0ff" : "#bff4ff") : ""}${p >= 3 ? `<g class="ph-motes">${[[18, 40], [102, 46], [24, 80], [98, 84], [60, 4]].map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="1.8" fill="${i % 2 ? AB_VIO : AB_CYAN}" style="animation-delay:-${i * 0.6}s"/>`).join("")}</g>` : ""}
+    ${p >= 1 && p <= 2 ? abBubbles(p === 2 ? "#c8d0ff" : "#bff4ff") : ""}${p >= 3 ? `<g class="ph-motes">${[[18, 40], [102, 46], [24, 80], [98, 84], [60, 4]].map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="1.8" fill="${i % 2 ? AB_VIO : AB_CYAN}" style="animation-delay:calc(-${i * 0.6}s / var(--tv, 1))"/>`).join("")}</g>` : ""}
     <g class="al">${B(...slots[0])}</g>${slots[1] ? `<g class="ar">${B(...slots[1])}</g>` : ""}`,
     proj: B(0, 0), throw: slots[1] ? { l: slots[0], r: slots[1], pulse: [60, 97] } : { l: slots[0], pulse: [60, 97] } };
 }
@@ -355,7 +355,7 @@ function tardOso(x, y, k, p) {
       ${p >= 3 ? tube("M44 -23 L49 -21 M44 -17 L49 -19", AB_CYAN, 0.9) : ""}`;
   const gills = p === 1 || p === 2 ? tube("M20 -26 l3 -2 M18 -22 l3 -2 M16 -18 l3 -2", p === 1 ? "#7ac8c0" : "#8a9cff", 1.1) : "";
   const glow = p >= 3 ? `<path d="${body}" fill="${AB_VIO}" opacity="0.18"/>${tube(`M${-18 - len} -14 Q0 -22 20 -14`, AB_CYAN, 1, 'opacity="0.6" class="ph-veins"')}
-    ${p >= 4 ? `<g class="ph-plank">${[-30, -18, -6, 6, 18].map((sx, i) => `<circle cx="${sx}" cy="${-17 + (i % 2) * 4}" r="1.8" fill="${i % 2 ? AB_VIO : AB_CYAN}" style="animation-delay:-${i * 0.4}s"/>`).join("")}</g>
+    ${p >= 4 ? `<g class="ph-plank">${[-30, -18, -6, 6, 18].map((sx, i) => `<circle cx="${sx}" cy="${-17 + (i % 2) * 4}" r="1.8" fill="${i % 2 ? AB_VIO : AB_CYAN}" style="animation-delay:calc(-${i * 0.4}s / var(--tv, 1))"/>`).join("")}</g>
       <path d="${body}" fill="none" stroke="${AB_CYAN}" stroke-width="5" opacity="0.18"/>` : ""}` : "";
   return `<g transform="translate(${x} ${y}) scale(${k})">
     <path d="${body}" fill="${F}" opacity="${p >= 3 ? 0.85 : 1}"/>${glow}${tube(`M${-24 - len} -6 C${-26 - len} -22 -10 -30 6 -28 C18 -27 26 -20 26 -8`, E, 2.6)}${segs}
@@ -376,7 +376,7 @@ function osForm(p) {
   const D = osDrop(p);
   return { cls: `ph${p}`, svg: `${base}<g class="b">${cave}${pot}${core(58, 58, p >= 3 ? AB_CYAN : p ? E : "#a8a090", 2.4)}${p === 1 ? tube("M14 100 C10 92 16 88 12 80", "#4f9a88", 1.8) : ""}</g>
     <g class="walk">${tardOso(42, 98, p >= 4 ? 0.9 : 0.78, p)}</g>${p >= 1 && p <= 2 ? abBubbles("#c8e8f0") : ""}
-    ${p >= 3 ? `<g class="ph-motes">${[[14, 40], [104, 44], [22, 84], [100, 80]].map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="1.8" fill="${i % 2 ? AB_VIO : AB_CYAN}" style="animation-delay:-${i * 0.6}s"/>`).join("")}</g>` : ""}
+    ${p >= 3 ? `<g class="ph-motes">${[[14, 40], [104, 44], [22, 84], [100, 80]].map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="1.8" fill="${i % 2 ? AB_VIO : AB_CYAN}" style="animation-delay:calc(-${i * 0.6}s / var(--tv, 1))"/>`).join("")}</g>` : ""}
     ${p <= 1 ? `<g class="al">${D(82, 66)}</g>` : ""}`,
     proj: D(0, 0), throw: p <= 1 ? { l: [82, 66] } : { c: [58, 80] } };
 }
@@ -416,7 +416,7 @@ function agRay(p) {
     <path d="M22 54 C16 52 9 53 7 56 C9 59 16 60 22 58 Z" fill="${p >= 3 ? "#2a1a5a" : "#24305a"}" stroke="${E}" stroke-width="1.4"/>${horns}
     <circle cx="27" cy="51.5" r="2.2" fill="${p >= 3 ? AB_CYAN : "#dfe4ff"}"/><circle cx="27" cy="51.5" r="1" fill="#000"/>
     ${near}${core(56, 58, p >= 3 ? AB_CYAN : E, 1.6)}</g></g></g>
-    ${p >= 3 ? `<g class="ph-motes">${[[14, 30], [106, 40], [22, 88], [100, 92]].map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="1.8" fill="${i % 2 ? AB_VIO : AB_CYAN}" style="animation-delay:-${i * 0.6}s"/>`).join("")}</g>` : abBubbles("#c8d0ff")}`;
+    ${p >= 3 ? `<g class="ph-motes">${[[14, 30], [106, 40], [22, 88], [100, 92]].map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="1.8" fill="${i % 2 ? AB_VIO : AB_CYAN}" style="animation-delay:calc(-${i * 0.6}s / var(--tv, 1))"/>`).join("")}</g>` : abBubbles("#c8d0ff")}`;
 }
 function agForm(p) {
   if (p <= 1) return { cls: `ph${p}`, svg: agEagle(p), proj: agSpine(p).replace(/#dfe4ff/g, p ? "#bfeee8" : "#c8c0a8"), throw: TD_ART.aguila.throw };
@@ -440,7 +440,7 @@ const brShot = p => (x, y) => p === 0 ? `<g transform="translate(${x} ${y})"><ci
 const brWorm = (x, y, h, c, plume) => `<g class="ph-kelp">${tube(`M${x} ${y} C${x - 2} ${y - h * 0.5} ${x + 2} ${y - h * 0.8} ${x} ${y - h}`, "#d8d0c8", 2.4)}
   <path d="M${x - 5} ${y - h} Q${x} ${y - h - 9} ${x + 5} ${y - h} Q${x} ${y - h + 3} ${x - 5} ${y - h} Z" fill="${plume}" stroke="${c}" stroke-width="1"/></g>`;
 // el fum ix de la boca (x, y) i puja: bufades que naixen menudes, s'eixamplen i s'esvaixen, una darrere l'altra
-const brSmoke = (x, y, n, c, dark) => `<g class="ph-smoke">${Array.from({ length: n }, (_, i) => `<circle cx="${x + (i % 2 ? 3 : -3)}" cy="${y - 4}" r="${6 + (i % 3) * 1.5}" fill="${dark}" stroke="${c}" stroke-width="1" style="animation-delay:-${(i * 3 / n).toFixed(2)}s"/>`).join("")}</g>`;
+const brSmoke = (x, y, n, c, dark) => `<g class="ph-smoke">${Array.from({ length: n }, (_, i) => `<circle cx="${x + (i % 2 ? 3 : -3)}" cy="${y - 4}" r="${6 + (i % 3) * 1.5}" fill="${dark}" stroke="${c}" stroke-width="1" style="animation-delay:calc(-${(i * 3 / n).toFixed(2)}s / var(--tv, 1))"/>`).join("")}</g>`;
 function brForm(p) {
   const E = BR_E[p], S = brShot(p);
   const base = p >= 3 ? `<g class="ph-vortex"><ellipse cx="60" cy="108" rx="${32 + p * 3}" ry="8" fill="#1a0e3a" opacity="0.55"/><ellipse cx="60" cy="108" rx="${32 + p * 3}" ry="8" fill="none" stroke="${AB_VIO}" stroke-width="1.6" stroke-dasharray="10 6" class="ph-vd"/></g>` : runeBase(p ? E : AB_GREY);
@@ -467,14 +467,14 @@ function brForm(p) {
   }
   const at = p <= 1 ? [94, 32] : p === 2 ? [94, 34] : p === 3 ? [94, 34] : [58, 14];
   return { cls: `ph${p}`, svg: `${base}<g class="b">${body}${core(57, 94, p >= 3 ? AB_CYAN : p ? E : "#8a7a60", 2.6)}</g>
-    ${p >= 1 && p <= 2 ? abBubbles(p === 2 ? "#c8d0ff" : "#bff4ff") : ""}${p >= 3 ? `<g class="ph-motes">${[[14, 40], [104, 46], [20, 84], [102, 80]].map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="1.8" fill="${i % 2 ? AB_VIO : AB_CYAN}" style="animation-delay:-${i * 0.6}s"/>`).join("")}</g>` : ""}
+    ${p >= 1 && p <= 2 ? abBubbles(p === 2 ? "#c8d0ff" : "#bff4ff") : ""}${p >= 3 ? `<g class="ph-motes">${[[14, 40], [104, 46], [20, 84], [102, 80]].map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="1.8" fill="${i % 2 ? AB_VIO : AB_CYAN}" style="animation-delay:calc(-${i * 0.6}s / var(--tv, 1))"/>`).join("")}</g>` : ""}
     <g class="al flicker">${S(...at)}</g>`, proj: S(0, 0), throw: { l: at } };
 }
 TD_MH_FORMS.brigada = [0, 1, 2, 3, 4].map(brForm);
 
 // ---- Les Matrícules de Marc a l'Abisme ----
 const abBase = p => p >= 3 ? `<g class="ph-vortex"><ellipse cx="60" cy="108" rx="${32 + p * 3}" ry="8" fill="#1a0e3a" opacity="0.55"/><ellipse cx="60" cy="108" rx="${32 + p * 3}" ry="8" fill="none" stroke="${AB_VIO}" stroke-width="1.6" stroke-dasharray="10 6" class="ph-vd"/></g>` : runeBase([AB_GREY, "#6ab8c8", "#8a8cff"][p]);
-const abMotes = (pts = [[14, 40], [104, 46], [20, 84], [102, 80]]) => `<g class="ph-motes">${pts.map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="1.8" fill="${i % 2 ? AB_VIO : AB_CYAN}" style="animation-delay:-${i * 0.6}s"/>`).join("")}</g>`;
+const abMotes = (pts = [[14, 40], [104, 46], [20, 84], [102, 80]]) => `<g class="ph-motes">${pts.map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="1.8" fill="${i % 2 ? AB_VIO : AB_CYAN}" style="animation-delay:calc(-${i * 0.6}s / var(--tv, 1))"/>`).join("")}</g>`;
 const PH_E = ["#a8a090", "#6ac8c8", "#8a8cff", "#a07cff", "#b48cff"];
 // Màquina de Turing → Nàutil de Turing: la cinta s'enrotlla de fase en fase fins a ser la closca d'un nàutil, amb un 0 o
 // un 1 a cada cambra; el capçal es fa tentacles. Llança el 0 i l'1 (a la 0 i la 1, només el 0)
@@ -503,7 +503,7 @@ function tuForm(p) {
   } else {
     const R = [0, 0, 26, 34, 40][p], cy = p === 2 ? 54 : 58, turns = [0, 0, 1.3, 1.9, 2.4][p];
     const tents = p >= 3 ? [[26, 70, -1], [30, 76, -1], [36, 80, 1], [44, 82, 1], ...(p >= 4 ? [[22, 64, -1], [48, 80, 1]] : [])].map(([x, y, s], i) =>
-      `<g class="ph-tent" style="animation-delay:-${i * 0.3}s">${tube(`M${x} ${y} C${x + s * 4} ${y + 10} ${x - s * 6} ${y + 18} ${x + s * 2} ${y + 26}`, i % 2 ? "#8a5cff" : AB_VIO, 1.8)}<circle cx="${x + s * 2}" cy="${y + 26}" r="1.4" fill="${AB_CYAN}"/></g>`).join("") : "";
+      `<g class="ph-tent" style="animation-delay:calc(-${i * 0.3}s / var(--tv, 1))">${tube(`M${x} ${y} C${x + s * 4} ${y + 10} ${x - s * 6} ${y + 18} ${x + s * 2} ${y + 26}`, i % 2 ? "#8a5cff" : AB_VIO, 1.8)}<circle cx="${x + s * 2}" cy="${y + 26}" r="1.4" fill="${AB_CYAN}"/></g>`).join("") : "";
     body = (p === 2 ? `<rect x="46" y="80" width="30" height="22" rx="4" fill="#10142e"/>${tube("M46 80 H76 V102 H46 Z", E, 2.4)}${core(68, 92, E, 2)}${tube("M40 82 C38 90 42 94 40 100", "#7a6ad0", 1.6)}` : "")
       + tents + `<g class="ph-shell">${tuSpiral(62, cy, R, turns, p >= 3 ? AB_VIO : E, p >= 4 ? 3.2 : 2.6, p >= 3 ? 12 : 8)}</g>`
       + (p >= 3 ? `<path d="M${62 - R} ${cy - 6} C${54 - R} ${cy + 2} ${56 - R} ${cy + 14} ${64 - R} ${cy + 18}" fill="${AB_VIO}" opacity="0.35" stroke="${AB_VIO}" stroke-width="1.4"/>` : "")
@@ -546,7 +546,7 @@ function vmForm(p) {
   const cy = y + h / 2, lv = p >= 4 ? 3 : 2;
   const inner = Array.from({ length: lv }, (_, i) => { const s = [0.58, 0.34, 0.16][i], iw = w * s, ih = h * s, irx = Math.min(iw, ih) / 2 * k + 2 * (1 - k);
     const c = p === 0 ? (i ? "#6f7f78" : "#8a8070") : p >= 3 ? (i % 2 ? AB_CYAN : AB_VIO) : i ? "#dff" : E;
-    return `<rect x="${(60 - iw / 2).toFixed(1)}" y="${(cy - ih / 2).toFixed(1)}" width="${iw.toFixed(1)}" height="${ih.toFixed(1)}" rx="${irx.toFixed(1)}" fill="none" stroke="${c}" stroke-width="${2 - i * 0.4}"${p >= 3 ? ' class="ph-veins"' : ""} style="animation-delay:-${i * 0.4}s"/>`; }).join("");
+    return `<rect x="${(60 - iw / 2).toFixed(1)}" y="${(cy - ih / 2).toFixed(1)}" width="${iw.toFixed(1)}" height="${ih.toFixed(1)}" rx="${irx.toFixed(1)}" fill="none" stroke="${c}" stroke-width="${2 - i * 0.4}"${p >= 3 ? ' class="ph-veins"' : ""} style="animation-delay:calc(-${i * 0.4}s / var(--tv, 1))"/>`; }).join("");
   const crack = p === 0 ? `<path d="M40 46 L50 58 L46 66 L56 74" fill="none" stroke="#05090a" stroke-width="1.8"/>` : "";
   const neck = p >= 3 ? `<path d="M40 ${y + h - 2} Q60 ${y + h + 12} 80 ${y + h - 2} L84 100 H36 Z" fill="${p >= 4 ? "#1a0e40" : "#160c36"}" stroke="${E}" stroke-width="2.4"/>${tube("M40 100 H80", AB_VIO, 2)}`
     : tube("M60 84 V96 M48 98 H72", p ? E : "#8a8070", 3);
@@ -585,7 +585,7 @@ TD_MH_FORMS.sumatori = [0, 1, 2, 3, 4].map(smForm);
 // de sifonòfor) amb el flotador a dalt; la forquilla cau i desapareix. Llança els caps dels fideus (de la 2, amb campaneta)
 const spNoodleA = "M30 92 C18 70 50 62 40 48 C30 34 62 30 66 44 C70 58 96 50 88 70 C80 90 52 70 46 86 C42 98 70 104 82 92";
 const spNoodleB = "M36 80 C48 66 70 80 74 62 C78 44 52 46 56 60 C60 74 88 82 84 98";
-const spBells = (pts, c, k = 1) => pts.map(([x, y], i) => `<g class="ph-bell" style="animation-delay:-${(i * 0.3).toFixed(1)}s"><path d="M${x - 4 * k} ${y + 2 * k} C${x - 4 * k} ${y - 4 * k} ${x + 4 * k} ${y - 4 * k} ${x + 4 * k} ${y + 2 * k} Z" fill="${c}" opacity="0.55" stroke="${c}" stroke-width="1"/>${tube(`M${x - 2 * k} ${y + 2 * k} q-1 ${4 * k} 0 ${7 * k} M${x + 2 * k} ${y + 2 * k} q1 ${4 * k} 0 ${7 * k}`, c, 0.8)}</g>`).join("");
+const spBells = (pts, c, k = 1) => pts.map(([x, y], i) => `<g class="ph-bell" style="animation-delay:calc(-${(i * 0.3).toFixed(1)}s / var(--tv, 1))"><path d="M${x - 4 * k} ${y + 2 * k} C${x - 4 * k} ${y - 4 * k} ${x + 4 * k} ${y - 4 * k} ${x + 4 * k} ${y + 2 * k} Z" fill="${c}" opacity="0.55" stroke="${c}" stroke-width="1"/>${tube(`M${x - 2 * k} ${y + 2 * k} q-1 ${4 * k} 0 ${7 * k} M${x + 2 * k} ${y + 2 * k} q1 ${4 * k} 0 ${7 * k}`, c, 0.8)}</g>`).join("");
 const spHead = (p, c) => p >= 2 ? `${tube("M-13 6 C-9 -3 -3 9 1 0 C5 -9 10 3 13 -6", c, 3)}<path d="M9 -10 C9 -16 17 -16 17 -10 Z" fill="${c}" opacity="0.7" stroke="${c}" stroke-width="1"/>` : tube("M-13 6 C-9 -3 -3 9 1 0 C5 -9 10 3 13 -6", c, 3);
 function spForm(p) {
   const E = PH_E[p], cA = p ? (p >= 3 ? AB_VIO : E) : "#a8a090", cB = p ? (p >= 3 ? AB_CYAN : "#c8d0ff") : "#8a8070";
@@ -621,29 +621,29 @@ const TD_IMBUE_FX = {
     <g class="ifx-c">${tube("M60 62 L30 30 L40 34 L18 10 M60 62 L96 26 L86 32 L108 6 M60 62 L92 98 L82 94 L104 114", "#a98bff", 2)}</g>`,
   // la cinta s'enrotlla en espiral des de fora fins a la gemma, amb 0 i 1
   turing: `<path class="ifx-draw" pathLength="100" d="M110 62 C110 20 20 14 14 60 C10 98 92 106 96 64 C100 32 36 30 34 60 C32 84 80 86 80 62 C80 46 50 46 52 62 C54 72 66 70 64 62" fill="none" stroke="#a98bff" stroke-width="4" stroke-linecap="round"/>
-    ${[[110, 50, "0"], [20, 30, "1"], [92, 98, "0"], [38, 40, "1"], [78, 74, "1"]].map(([x, y, t], i) => `<text class="ifx-pop" style="animation-delay:${1.5 + i * 0.12}s" x="${x}" y="${y}" font-size="12" font-weight="900" fill="#5ff0ff" font-family="ui-monospace, monospace">${t}</text>`).join("")}`,
+    ${[[110, 50, "0"], [20, 30, "1"], [92, 98, "0"], [38, 40, "1"], [78, 74, "1"]].map(([x, y, t], i) => `<text class="ifx-pop" style="animation-delay:calc(${1.5 + i * 0.12}s / var(--tv, 1))" x="${x}" y="${y}" font-size="12" font-weight="900" fill="#5ff0ff" font-family="ui-monospace, monospace">${t}</text>`).join("")}`,
   // les dues valves es tanquen damunt de la gemma (que fa de perla)
   matriu: `<g class="ifx-l">${tube("M58 18 C18 30 18 94 58 106", "#a98bff", 5)}</g><g class="ifx-r">${tube("M62 18 C102 30 102 94 62 106", "#a98bff", 5)}</g><circle class="ifx-pearl" cx="60" cy="62" r="10" fill="#eafdff"/>`,
   // ulls de bou un dins de l'altre que s'acosten fins a la gemma
-  vm: ifxArc(4, i => `<rect class="ifx-zoom" style="animation-delay:${1.4 + i * 0.18}s" x="${60 - 46}" y="${62 - 46}" width="92" height="92" rx="46" fill="none" stroke="${i % 2 ? "#5ff0ff" : "#a98bff"}" stroke-width="4"/>`),
+  vm: ifxArc(4, i => `<rect class="ifx-zoom" style="animation-delay:calc(${1.4 + i * 0.18}s / var(--tv, 1))" x="${60 - 46}" y="${62 - 46}" width="92" height="92" rx="46" fill="none" stroke="${i % 2 ? "#5ff0ff" : "#a98bff"}" stroke-width="4"/>`),
   // de la gemma ixen les punxes de l'eriçó i la Σ
-  sumatori: ifxArc(24, (i, a) => `<path class="ifx-spine" style="animation-delay:${1.5 + (i % 6) * 0.04}s" d="M${(60 + Math.cos(a) * 12).toFixed(1)} ${(62 + Math.sin(a) * 12).toFixed(1)} L${(60 + Math.cos(a) * 56).toFixed(1)} ${(62 + Math.sin(a) * 56).toFixed(1)}" stroke="${i % 2 ? "#5ff0ff" : "#a98bff"}" stroke-width="3" stroke-linecap="round"/>`)
-    + `<text class="ifx-pop" style="animation-delay:1.9s" x="60" y="74" text-anchor="middle" font-size="34" font-weight="900" fill="#5ff0ff">Σ</text>`,
+  sumatori: ifxArc(24, (i, a) => `<path class="ifx-spine" style="animation-delay:calc(${1.5 + (i % 6) * 0.04}s / var(--tv, 1))" d="M${(60 + Math.cos(a) * 12).toFixed(1)} ${(62 + Math.sin(a) * 12).toFixed(1)} L${(60 + Math.cos(a) * 56).toFixed(1)} ${(62 + Math.sin(a) * 56).toFixed(1)}" stroke="${i % 2 ? "#5ff0ff" : "#a98bff"}" stroke-width="3" stroke-linecap="round"/>`)
+    + `<text class="ifx-pop" style="animation-delay:calc(1.9s / var(--tv, 1))" x="60" y="74" text-anchor="middle" font-size="34" font-weight="900" fill="#5ff0ff">Σ</text>`,
   // els fideus s'enrotllen a la gemma i en floreixen campanetes
   spaghetti: `<path class="ifx-draw" pathLength="100" d="M10 20 C40 30 30 60 60 62 C90 64 80 96 110 104" fill="none" stroke="#a98bff" stroke-width="4"/><path class="ifx-draw" pathLength="100" d="M110 20 C80 34 92 60 60 62 C28 64 40 96 10 104" fill="none" stroke="#5ff0ff" stroke-width="3"/>
-    ${[[30, 40], [86, 38], [34, 88], [90, 86], [60, 30], [60, 96]].map(([x, y], i) => `<path class="ifx-pop" style="animation-delay:${1.9 + i * 0.08}s" d="M${x - 7} ${y + 3} C${x - 7} ${y - 7} ${x + 7} ${y - 7} ${x + 7} ${y + 3} Z" fill="#a98bff" opacity="0.8"/>`).join("")}`,
+    ${[[30, 40], [86, 38], [34, 88], [90, 86], [60, 30], [60, 96]].map(([x, y], i) => `<path class="ifx-pop" style="animation-delay:calc(${1.9 + i * 0.08}s / var(--tv, 1))" d="M${x - 7} ${y + 3} C${x - 7} ${y - 7} ${x + 7} ${y - 7} ${x + 7} ${y + 3} Z" fill="#a98bff" opacity="0.8"/>`).join("")}`,
   // la gemma puja a la cúpula i en baixa un feix de llum
   dron: `<path class="ifx-beam" d="M48 40 L18 118 H102 L72 40 Z" fill="#5ff0ff" opacity="0.35"/><path class="ifx-draw" pathLength="100" d="M30 46 A30 28 0 0 1 90 46" fill="none" stroke="#a98bff" stroke-width="4"/>`,
   // de la gemma creixen tiges de kelp amb vesícules que s'encenen
-  pimare: [24, 44, 60, 76, 96].map((x, i) => `<g class="ifx-grow" style="animation-delay:${1.4 + i * 0.07}s">${tube(`M${x} 112 C${x - 8} 90 ${x + 8} 70 ${x} ${40 - (i % 2) * 14}`, i % 2 ? "#a98bff" : "#7a4bff", 3)}<circle cx="${x}" cy="${60 - (i % 2) * 10}" r="4" fill="#5ff0ff"/></g>`).join(""),
+  pimare: [24, 44, 60, 76, 96].map((x, i) => `<g class="ifx-grow" style="animation-delay:calc(${1.4 + i * 0.07}s / var(--tv, 1))">${tube(`M${x} 112 C${x - 8} 90 ${x + 8} 70 ${x} ${40 - (i % 2) * 14}`, i % 2 ? "#a98bff" : "#7a4bff", 3)}<circle cx="${x}" cy="${60 - (i % 2) * 10}" r="4" fill="#5ff0ff"/></g>`).join(""),
   // l'ós es fa bola (el «tun»), fa una volta i s'obri
   os: `<g class="ifx-roll"><circle cx="60" cy="62" r="26" fill="#1c0e44" stroke="#b48cff" stroke-width="4"/>${[0, 1, 2, 3].map(i => `<path d="M${40 + i * 11} 44 Q${38 + i * 11} 62 ${40 + i * 11} 80" stroke="#5ff0ff" stroke-width="2" fill="none"/>`).join("")}</g>`,
   // de la gemma ixen fils de micorriza que s'encenen
-  xarxa: ifxArc(10, (i, a) => `<path class="ifx-draw" style="animation-delay:${1.4 + (i % 5) * 0.06}s" pathLength="100" d="M60 62 Q${(60 + Math.cos(a + 0.5) * 30).toFixed(0)} ${(62 + Math.sin(a + 0.5) * 30).toFixed(0)} ${(60 + Math.cos(a) * 56).toFixed(0)} ${(62 + Math.sin(a) * 56).toFixed(0)}" fill="none" stroke="${i % 2 ? "#5ff0ff" : "#a98bff"}" stroke-width="2.4"/><circle class="ifx-pop" style="animation-delay:${1.9 + (i % 5) * 0.06}s" cx="${(60 + Math.cos(a) * 56).toFixed(0)}" cy="${(62 + Math.sin(a) * 56).toFixed(0)}" r="3.4" fill="#5ff0ff"/>`),
+  xarxa: ifxArc(10, (i, a) => `<path class="ifx-draw" style="animation-delay:calc(${1.4 + (i % 5) * 0.06}s / var(--tv, 1))" pathLength="100" d="M60 62 Q${(60 + Math.cos(a + 0.5) * 30).toFixed(0)} ${(62 + Math.sin(a + 0.5) * 30).toFixed(0)} ${(60 + Math.cos(a) * 56).toFixed(0)} ${(62 + Math.sin(a) * 56).toFixed(0)}" fill="none" stroke="${i % 2 ? "#5ff0ff" : "#a98bff"}" stroke-width="2.4"/><circle class="ifx-pop" style="animation-delay:calc(${1.9 + (i % 5) * 0.06}s / var(--tv, 1))" cx="${(60 + Math.cos(a) * 56).toFixed(0)}" cy="${(62 + Math.sin(a) * 56).toFixed(0)}" r="3.4" fill="#5ff0ff"/>`),
   // l'ombra d'una manta passa per damunt de la gemma
   aguila: `<g class="ifx-glide"><path d="M-40 62 C-20 50 0 20 20 14 C10 40 16 54 30 62 C16 70 10 84 20 110 C0 104 -20 74 -40 62 Z" fill="#2a1060" opacity="0.85" stroke="#a98bff" stroke-width="2.4"/><path d="M30 62 H70" stroke="#a98bff" stroke-width="2"/></g>`,
   // la gemma cau dins de la xemeneia: fum negre que puja i esquerdes de lava
-  brigada: `${[0, 1, 2, 3, 4].map(i => `<circle class="ifx-smoke" style="animation-delay:${1.4 + i * 0.1}s" cx="${60 + (i % 2 ? 6 : -6)}" cy="62" r="${10 + i * 3}" fill="#08040e" stroke="#a98bff" stroke-width="1.6"/>`).join("")}
+  brigada: `${[0, 1, 2, 3, 4].map(i => `<circle class="ifx-smoke" style="animation-delay:calc(${1.4 + i * 0.1}s / var(--tv, 1))" cx="${60 + (i % 2 ? 6 : -6)}" cy="62" r="${10 + i * 3}" fill="#08040e" stroke="#a98bff" stroke-width="1.6"/>`).join("")}
     <g class="ifx-c">${tube("M60 70 L54 86 L60 98 L52 112 M60 70 L70 88 L64 104", "#5ff0ff", 2)}</g>`,
 };
 

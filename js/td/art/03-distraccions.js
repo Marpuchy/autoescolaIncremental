@@ -69,7 +69,7 @@ const TD_ENEMY_ART = {
     <rect x="20" y="14" width="60" height="80" rx="5" fill="#1c1a1e" stroke="#ff8a3a" stroke-width="2.6"/>
     ${[22, 38, 54].map((y, i) => `<rect x="26" y="${y}" width="48" height="12" rx="2" fill="#2a2228" stroke="#5a3a2a" stroke-width="1.4"/><circle cx="66" cy="${y + 6}" r="2.2" class="tw tw${i}" fill="#ff3a2a"/><path d="M30 ${y + 6} h24" stroke="#ff8a3a" stroke-width="1.6" opacity="0.7"/>`).join("")}
     <circle cx="50" cy="80" r="10" fill="#120e10" stroke="#5a3a2a" stroke-width="1.6"/><path d="M50 72 v16 M42 80 h16 M44 74 l12 12 M56 74 l-12 12" stroke="#4a3a34" stroke-width="2"/>
-    <g class="steam">${[30, 50, 70].map((x, i) => `<path d="M${x} 12 q-5 -7 0 -13 q5 -7 0 -13" stroke="#e0c8b8" stroke-width="2.4" fill="none" opacity="0.5" style="animation-delay:-${i * 0.5}s"/>`).join("")}</g>
+    <g class="steam">${[30, 50, 70].map((x, i) => `<path d="M${x} 12 q-5 -7 0 -13 q5 -7 0 -13" stroke="#e0c8b8" stroke-width="2.4" fill="none" opacity="0.5" style="animation-delay:calc(-${i * 0.5}s / var(--tv, 1))"/>`).join("")}</g>
     <path d="M20 30 q-6 4 0 8 M80 46 q6 4 0 8" stroke="#ff5a2a" stroke-width="2" fill="none"/>${spotGlow([[40, 28, 2.6], [58, 28, 2.6]], "#ff5a2a")}`,
   // La Glitch mare: una finestra d'error enorme partida en franges, amb una boca de píxels i glitchets que se'n desprenen
   glitchmare: `<ellipse cx="50" cy="96" rx="44" ry="4.5" fill="#000" opacity="0.45"/>
@@ -627,7 +627,7 @@ const TD_FOREST_ENEMY_ART = {
   // Corro de bolets: tres bolets en rogle (el del mig, gros) i el micel·li brillant per davall
   series: `<ellipse cx="50" cy="96" rx="40" ry="5" fill="${TD_GLOW.bad}" opacity="0.25"/>
     ${tube("M8 94 Q30 88 50 94 Q70 100 92 92 M22 92 Q30 98 40 94 M60 96 Q70 90 80 96", "#ffb3a0", 1.4, 'class="myc" opacity="0.7"')}
-    ${[[20, 94, 0.7], [80, 94, 0.75], [50, 96, 1.15]].map(([x, y, k], i) => `<g transform="translate(${x} ${y}) scale(${k})"><g class="shroom" style="animation-delay:${-i * 0.45}s">
+    ${[[20, 94, 0.7], [80, 94, 0.75], [50, 96, 1.15]].map(([x, y, k], i) => `<g transform="translate(${x} ${y}) scale(${k})"><g class="shroom" style="animation-delay:calc(${-i * 0.45}s / var(--tv, 1))">
       <path d="M-7 0 Q-8 -18 -5 -26 H5 Q8 -18 7 0 Z" fill="#f2e2c8" stroke="#ffb3a0" stroke-width="2.4"/>
       <path d="M-24 -24 Q-22 -46 0 -48 Q22 -46 24 -24 Q0 -18 -24 -24 Z" fill="#c8321e" stroke="${TD_GLOW.bad}" stroke-width="3"/>
       ${[[-12, -36], [4, -42], [12, -30], [-2, -30]].map(([a, b]) => `<circle cx="${a}" cy="${b}" r="3" fill="#fff4e0"/>`).join("")}</g></g>`).join("")}`,

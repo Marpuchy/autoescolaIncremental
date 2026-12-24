@@ -7,7 +7,7 @@ function tdbDissolve(e) {
   const [x, y] = tdbS(...tdbPos(e));
   el.setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)})`); // on ha mort, encara que no s'haja pintat mai
   el.classList.add("dying");
-  setTimeout(() => el.remove(), 420);
+  tdbT(() => el.remove(), 420);
   const c = TD_ENEMY_GLOW[e.def.art || e.type] || "#aab3c0";
   const g = tdbFx("dissolve", x, y - e.size * 0.45, c);
   if (g) g.innerHTML = Array.from({ length: e.def.boss ? 18 : 9 }, (_, i) => {
@@ -22,7 +22,7 @@ function tdbNumber(x, y, text, color, big = false, cls = "") {
   if (fx.childElementCount > tdbFxMax()) return;
   const t = el("text", { x, y, class: `tdb-num${big ? " big" : ""}${cls ? " " + cls : ""}`, fill: color }, fx);
   t.textContent = text;
-  setTimeout(() => t.remove(), 800);
+  tdbT(() => t.remove(), 800);
 }
 // Rajolí en zig-zag entre dos punts (pantalla) que s'esvaïx
 function tdbBolt([x0, y0], [x1, y1], color) {
@@ -31,7 +31,7 @@ function tdbBolt([x0, y0], [x1, y1], color) {
   const pts = Array.from({ length: n + 1 }, (_, i) => { const t = i / n, j = i && i < n ? (Math.random() - 0.5) * 26 : 0; return `${(x0 + dx * t + nx * j).toFixed(1)},${(y0 + dy * t + ny * j).toFixed(1)}`; }).join(" ");
   const g = el("g", { class: "tdb-bolt" }, $("tdb-fx"));
   g.innerHTML = `<polyline points="${pts}" fill="none" stroke="${color}" stroke-width="7" opacity="0.35" stroke-linejoin="round"/><polyline points="${pts}" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/>`;
-  setTimeout(() => g.remove(), 320);
+  tdbT(() => g.remove(), 320);
 }
 function tdbFx(kind, x, y, color, r = 60) {
   if (!Number.isFinite(x) || !Number.isFinite(y) || !tdbFxOn()) return null;
@@ -41,7 +41,7 @@ function tdbFx(kind, x, y, color, r = 60) {
   if (kind === "pop") g.innerHTML = [0, 60, 120, 180, 240, 300].map(a => `<line x1="0" y1="0" x2="${Math.cos(a * Math.PI / 180) * 26}" y2="${Math.sin(a * Math.PI / 180) * 26}" stroke="${color}" stroke-width="4" stroke-linecap="round"/>`).join("");
   else if (kind === "summon") g.innerHTML = `<ellipse rx="70" ry="24" cy="34" fill="none" stroke="${color}" stroke-width="4"/><ellipse rx="40" ry="14" cy="34" fill="${color}" opacity="0.3"/>`;
   else g.innerHTML = `<circle r="${r}" fill="${color}" opacity="${kind === "blast" ? 0.18 : 0.12}" stroke="${color}" stroke-width="${kind === "freeze" ? 4 : 3}"/>`;
-  setTimeout(() => at.remove(), kind === "blast" ? 700 : kind === "dissolve" ? 800 : 500);
+  tdbT(() => at.remove(), kind === "blast" ? 700 : kind === "dissolve" ? 800 : 500);
   return g;
 }
 
@@ -157,7 +157,7 @@ function tdbUpdate(dt) {
       if (flock) { const [cx, cy] = tdbS(...tdb.world.crystal); tdbNumber(cx, cy - 70, "×2", "#ff6a6a", true); }
       if (!tdb.god) tdb.lives -= Math.max(1, Math.round((tdb.idle && (e.def.boss || e.def.giant) ? TD_IDLE.bossLives : e.def.lives * (e.def.boss || e.def.giant ? 1 : 1 + tdb.wave / TD_LIVES_WAVE)) * (e.livesK || 1) * (flock ? 2 : 1) * tdLivesMult(tdb.world)));
       $("tdb-student")?.classList.add("hurt");
-      setTimeout(() => $("tdb-student")?.classList.remove("hurt"), 500);
+      tdbT(() => $("tdb-student")?.classList.remove("hurt"), 500);
       tdbCrystalHit();
       if (tdb.lives <= 0) { tdb.lives = 0; if (tdb.idle) tdbWaveLost(); else tdbFinish(false); return; }
     }
@@ -247,9 +247,9 @@ function tdbUpdate(dt) {
     if (p.d.fall) { // no desapareix en l'aire: cau a terra girant i s'apaga
       const inner = p.el.firstElementChild;
       inner?.classList.add("tdb-falling");
-      setTimeout(() => p.el.remove(), 900);
+      tdbT(() => p.el.remove(), 900);
     } else p.el.remove();
-    if (p.cable) { const c = p.cable; c.classList.add("back"); setTimeout(() => c.remove(), 260); } // (el cable del Braç robòtic: es recull)
+    if (p.cable) { const c = p.cable; c.classList.add("back"); tdbT(() => c.remove(), 260); } // (el cable del Braç robòtic: es recull)
   }
   tdb.projs = tdb.projs.filter(p => !p.done);
   // fi de l'onada
@@ -376,7 +376,7 @@ function tdbEnemyAbility(e, dt) {
     e.staticT = (e.staticT || 0) + dt;
     if (e.staticT >= d.static.every) { e.staticT = 0; const [sx, sy] = tdbS(...tdbPos(e)); tdbFx("ring", sx, sy - e.size * 0.4, "#d8dde6", d.static.radius);
       tdbNumber(sx, sy - e.size - 24, "📺 neu", "#d8dde6");
-      for (const [t] of near(d.static.radius)) { t.sleepT = Math.max(t.sleepT, d.static.dur); t.el?.classList.add("tvstatic"); setTimeout(() => t.el?.classList.remove("tvstatic"), d.static.dur * 1000); } }
+      for (const [t] of near(d.static.radius)) { t.sleepT = Math.max(t.sleepT, d.static.dur); t.el?.classList.add("tvstatic"); tdbT(() => t.el?.classList.remove("tvstatic"), d.static.dur * 1000); } }
   }
   if (d.needy) { // el Tamagotchi oblidat: si fa estona que no li pegues, creix i guanya vida
     const N = d.needy; e.hitAt ??= tdb.time;
@@ -388,18 +388,18 @@ function tdbEnemyAbility(e, dt) {
   }
   if (d.dive && !e.dived && e.hp < e.maxHp * d.dive.at) { // la Murena: s'amaga a l'escletxa i ix molt més avant
     e.dived = true; const [x0, y0] = tdbS(...tdbPos(e)); tdbFx("ring", x0, y0, "#4ad8ff", 60);
-    e.dist = Math.min(tdbP(e).total - 40, e.dist + d.dive.jump); e.el?.classList.add("dive"); setTimeout(() => e.el?.classList.remove("dive"), 600);
+    e.dist = Math.min(tdbP(e).total - 40, e.dist + d.dive.jump); e.el?.classList.add("dive"); tdbT(() => e.el?.classList.remove("dive"), 600);
   }
   if (d.oil) { // la Taca d'oli: deixa oli pel camí; les que hi passen van més ràpid
     e.oilDrop = (e.oilDrop || 0) + dt;
     if (e.oilDrop >= d.oil.every) { e.oilDrop = 0; (tdb.oils ||= []).push({ d: e.dist, P: tdbP(e), t: d.oil.dur * 2 });
-      const [ox, oy] = tdbS(...tdbPos(e)); const g = el("ellipse", { class: "tdb-oil", cx: ox.toFixed(1), cy: oy.toFixed(1), rx: 46, ry: 18, fill: "#1a1408" }, $("tdb-lines")); setTimeout(() => g.remove(), d.oil.dur * 2000); }
+      const [ox, oy] = tdbS(...tdbPos(e)); const g = el("ellipse", { class: "tdb-oil", cx: ox.toFixed(1), cy: oy.toFixed(1), rx: 46, ry: 18, fill: "#1a1408" }, $("tdb-lines")); tdbT(() => g.remove(), d.oil.dur * 2000); }
     for (const o of tdb.enemies) if (o !== e && o.hp > 0) for (const s of tdb.oils || []) if (s.P === tdbP(o) && Math.abs(o.dist - s.d) < d.oil.radius) o.oilT = d.oil.dur;
   }
   if (d.net) { // la Xarxa fantasma: atrapa la criatura més pròxima
     e.netT = (e.netT || 0) + dt;
     if (e.netT >= d.net.every) { e.netT = 0; const t = near(d.net.radius).sort((a, b) => a[1] - b[1])[0]?.[0];
-      if (t) { t.sleepT = Math.max(t.sleepT, d.net.dur); t.netT = d.net.dur; t.el.classList.add("netted"); setTimeout(() => t.el?.classList.remove("netted"), d.net.dur * 1000); } }
+      if (t) { t.sleepT = Math.max(t.sleepT, d.net.dur); t.netT = d.net.dur; t.el.classList.add("netted"); tdbT(() => t.el?.classList.remove("netted"), d.net.dur * 1000); } }
   }
   if (e.boostT > 0) e.boostT -= dt;
   if (d.hermit) { // el Cranc ermità (i l'Ermità del Silenci): cada poc es fica a la closca
@@ -408,7 +408,7 @@ function tdbEnemyAbility(e, dt) {
   }
   if (d.stain) { // la Taca de quitrà: taca les criatures per on passa (disparen més a poc a poc, com amb el «lag»)
     for (const [t] of near(d.stain.radius)) if (tdb.time - (t.stainAt || -99) >= d.stain.cd && !(t.protectUntil > tdb.time)) {
-      t.stainAt = tdb.time; t.lagT = d.stain.dur; t.lagMult = d.stain.mult; t.el?.classList.add("stained"); setTimeout(() => t.el?.classList.remove("stained"), d.stain.dur * 1000);
+      t.stainAt = tdb.time; t.lagT = d.stain.dur; t.lagMult = d.stain.mult; t.el?.classList.add("stained"); tdbT(() => t.el?.classList.remove("stained"), d.stain.dur * 1000);
       const [sx, sy] = tdbS(...tdb.world.slots[t.slot]); tdbNumber(sx, sy - 70, d.stain.txt || "🛢️ tacada", d.stain.col || "#3a3a3a"); }
   }
   if (d.eruptCall) { // el Silenci, la Reina de la Marea Negra: fan entrar en erupció totes les fumaroles
@@ -426,7 +426,7 @@ function tdbEnemyAbility(e, dt) {
   if (d.lag) { // el Router caigut: «lag», les criatures de prop disparen a la meitat de ritme
     e.lagE = (e.lagE || 0) + dt;
     if (e.lagE >= d.lag.every) { e.lagE = 0; const [sx, sy] = tdbS(...tdbPos(e)); tdbFx("ring", sx, sy - e.size * 0.3, d.heat ? "#ff8a3a" : "#7fd1ff", d.lag.radius);
-      for (const [t] of near(d.lag.radius)) { t.lagT = d.lag.dur; t.lagMult = d.lag.mult; t.el?.classList.add("lagged"); setTimeout(() => t.el?.classList.remove("lagged"), d.lag.dur * 1000); } }
+      for (const [t] of near(d.lag.radius)) { t.lagT = d.lag.dur; t.lagMult = d.lag.mult; t.el?.classList.add("lagged"); tdbT(() => t.el?.classList.remove("lagged"), d.lag.dur * 1000); } }
   }
   if (d.crust && !(e.shield > 0)) { // l'Escòria: en passar per una fumarola, es cobrix de crosta (una vegada per fumarola)
     const k = tdbNearVent(e, d.crust.radius); if (k >= 0 && e.crustAt !== k) { e.crustAt = k; tdbCrust(e, d.crust.hits); } }
@@ -450,11 +450,11 @@ function tdbEnemyAbility(e, dt) {
     e[key] = (e[key] || 0) + dt;
     if (e[key] >= A.every) { e[key] = 0; const [ex, ey] = tdbS(...tdbPos(e));
       for (const [t] of near(A.radius).sort((a, b) => a[1] - b[1]).slice(0, A.n || 1)) {
-        t.sleepT = Math.max(t.sleepT, A.dur); const cls = d.lure ? "lured" : "inked"; t.el?.classList.add(cls); setTimeout(() => t.el?.classList.remove(cls), A.dur * 1000);
+        t.sleepT = Math.max(t.sleepT, A.dur); const cls = d.lure ? "lured" : "inked"; t.el?.classList.add(cls); tdbT(() => t.el?.classList.remove(cls), A.dur * 1000);
         const [tx, ty] = tdbS(...tdb.world.slots[t.slot]), g = el("g", { class: d.lure ? "tdb-lure" : "tdb-ink" }, $("tdb-fx"));
         g.innerHTML = d.lure ? `<path d="M${ex} ${ey - e.size * 0.8} Q${(ex + tx) / 2} ${Math.min(ey, ty) - 120} ${tx} ${ty - 50}" stroke="#ffe27a" stroke-width="2" stroke-dasharray="3 7" fill="none"/><circle cx="${tx}" cy="${ty - 50}" r="16" fill="#ffe27a" opacity="0.5"/>`
           : `<path d="M${ex} ${ey - e.size * 0.5} Q${(ex + tx) / 2} ${Math.min(ey, ty) - 100} ${tx} ${ty - 40}" stroke="#14100a" stroke-width="10" fill="none" stroke-linecap="round" opacity="0.8"/><circle cx="${tx}" cy="${ty - 40}" r="34" fill="#14100a" opacity="0.75"/>`;
-        setTimeout(() => g.remove(), 900); } }
+        tdbT(() => g.remove(), 900); } }
   }
   if (d.heal) {
     const [x, y] = tdbPos(e);
@@ -637,7 +637,7 @@ function tdbShatter(e) {
   const g = el("g", { class: "tdb-shards", transform: `translate(${cx} ${cy})` }, $("tdb-fx"));
   g.innerHTML = `<circle r="20" fill="#fff" class="tdb-shard-flash"/>` + Array.from({ length: 14 }, (_, i) => {
     const a = i / 14 * Math.PI * 2 + Math.random() * 0.3, d = 90 + Math.random() * 110, r = 6 + Math.random() * 12;
-    return `<g class="tdb-shard" style="--dx:${(Math.cos(a) * d).toFixed(0)}px;--dy:${(Math.sin(a) * d - 30).toFixed(0)}px;--rot:${Math.round(Math.random() * 540 - 270)}deg;animation-delay:${(0.35 + Math.random() * 0.1).toFixed(2)}s">
+    return `<g class="tdb-shard" style="--dx:${(Math.cos(a) * d).toFixed(0)}px;--dy:${(Math.sin(a) * d - 30).toFixed(0)}px;--rot:${Math.round(Math.random() * 540 - 270)}deg;animation-delay:calc(${(0.35 + Math.random() * 0.1).toFixed(2)}s / var(--tv, 1))">
       <path d="M0 ${-r} L${r * 0.7} ${r * 0.2} L${-r * 0.4} ${r}" fill="${C[0]}" stroke="${C[1]}" stroke-width="2.5" stroke-linejoin="round"/></g>`; }).join("");
   const B = tdb;
   if (B.idle) { setTimeout(() => { if (tdb === B && !B.ended) { $("tdb-crystal")?.classList.remove("shatter"); tdbWaveLost(); } }, 1500); return; }
@@ -766,7 +766,7 @@ function tdbRender() {
     t.svg?.classList.toggle("tdb-clean-on", t.cleanUntil > tdb.time); t.el?.classList.toggle("protected", t.protectUntil > tdb.time); // (a tope per l'Estació de neteja)
     if (t.cleanUntil > tdb.time && performance.now() - (t.cleanFxAt || 0) > 700) { t.cleanFxAt = performance.now(); // (i una bombolleta de tant en tant)
       const [bx, by] = tdbS(...tdbTPos(t)), g = el("circle", { class: "tdb-cleanbub", cx: (bx + (Math.random() - 0.5) * 36).toFixed(0), cy: (by + 14).toFixed(0), r: (2 + Math.random() * 2).toFixed(1) }, $("tdb-fx"));
-      setTimeout(() => g.remove(), 1400); } // (ix de davall de la criatura i puja)
+      tdbT(() => g.remove(), 1400); } // (ix de davall de la criatura i puja)
     t.el.classList.toggle("asleep", t.sleepT > 0);
     if (TD_DEFENDERS[t.id].role === "stacks") t.el.style.setProperty("--stacks", t.stacks);
   }

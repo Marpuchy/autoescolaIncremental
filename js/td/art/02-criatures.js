@@ -151,7 +151,7 @@ const TD_ART = {
   catxalot: {
     svg: `${runeBase(GQ)}<g class="face"><g class="b"><path d="M18 50 C18 40 24 36 36 36 H66 C82 38 96 52 100 64 L110 56 L108 74 L100 70 C92 82 70 88 50 86 H30 C22 86 18 80 18 72 Z" fill="#0a1a2a"/>${tube("M18 50 C18 40 24 36 36 36 H66 C82 38 96 52 100 64 L110 56 L108 74 L100 70 C92 82 70 88 50 86 H30 C22 86 18 80 18 72 Z", GQ, 2.6)}
         <path d="M22 46 C22 42 26 40 32 40 H50 C54 46 54 60 50 66 H22 Z" fill="${GQ}" opacity="0.25"/>${tube("M22 78 H40", GQ, 1.6, 'opacity="0.6"')}
-        <circle cx="48" cy="56" r="2.6" fill="#fff"/>${[0, 1, 2].map(i => `<path class="ping" style="animation-delay:${i * 0.4}s" d="M${12 - i * 6} ${46 - i * 5} Q${4 - i * 6} 58 ${12 - i * 6} ${70 + i * 5}" stroke="${GQ}" stroke-width="2.4" fill="none"/>`).join("")}<circle class="mouth" cx="16" cy="58" r="1" fill="none"/></g></g>${sparks(GQ)}`,
+        <circle cx="48" cy="56" r="2.6" fill="#fff"/>${[0, 1, 2].map(i => `<path class="ping" style="animation-delay:calc(${i * 0.4}s / var(--tv, 1))" d="M${12 - i * 6} ${46 - i * 5} Q${4 - i * 6} 58 ${12 - i * 6} ${70 + i * 5}" stroke="${GQ}" stroke-width="2.4" fill="none"/>`).join("")}<circle class="mouth" cx="16" cy="58" r="1" fill="none"/></g></g>${sparks(GQ)}`,
     proj: `<path d="M-4 -10 Q6 0 -4 10 M2 -8 Q10 0 2 8" stroke="${GQ}" stroke-width="3" fill="none" stroke-linecap="round"/>`, projScale: 2.6, throw: { c: [16, 58] },
   },
   // Peix pallasso k-means: el peix (taronja amb les franges blanques) i, dins del cos, dues creus de centroide (×), que
@@ -189,8 +189,8 @@ const TD_ART = {
     return {
       svg: `${runeBase(C)}<g class="b"><g class="head"><path d="M60 8 C76 18 82 36 80 58 L72 62 H48 L40 58 C38 36 44 18 60 8 Z" fill="#1a1608" stroke="${C}" stroke-width="3"/>
           <path d="M44 22 L30 30 L42 34 M76 22 L90 30 L78 34" fill="#1a1608" stroke="${C}" stroke-width="2.4" stroke-linejoin="round"/>
-          <g class="neuro"><path d="${edges}" stroke="${C}" stroke-width="1" opacity="0.5"/>${L.flatMap((l, k) => l.map(([x, y]) => `<circle class="nrn" style="animation-delay:${k * 0.35}s" cx="${x}" cy="${y}" r="2.6" fill="${C}"/>`)).join("")}</g></g>
-          ${[[45, 16, 90], [49, 24, 100], [53, 34, 107], [57, 48, 110], [63, 72, 110], [67, 86, 107], [71, 96, 100], [75, 104, 90]].map(([x0, x1, y1], i) => `<g class="tent" style="animation-delay:${-i * 0.4}s; transform-origin:${x0}px 62px">` + tube(`M${x0} 62 C${x0} 76 ${x1} ${y1 - 22} ${x1} ${y1} q${x1 < 60 ? -6 : 6} 0 ${x1 < 60 ? -4 : 4} -6`, C, 3) + "</g>").join("")}
+          <g class="neuro"><path d="${edges}" stroke="${C}" stroke-width="1" opacity="0.5"/>${L.flatMap((l, k) => l.map(([x, y]) => `<circle class="nrn" style="animation-delay:calc(${k * 0.35}s / var(--tv, 1))" cx="${x}" cy="${y}" r="2.6" fill="${C}"/>`)).join("")}</g></g>
+          ${[[45, 16, 90], [49, 24, 100], [53, 34, 107], [57, 48, 110], [63, 72, 110], [67, 86, 107], [71, 96, 100], [75, 104, 90]].map(([x0, x1, y1], i) => `<g class="tent" style="animation-delay:calc(${-i * 0.4}s / var(--tv, 1)); transform-origin:${x0}px 62px">` + tube(`M${x0} 62 C${x0} 76 ${x1} ${y1 - 22} ${x1} ${y1} q${x1 < 60 ? -6 : 6} 0 ${x1 < 60 ? -4 : 4} -6`, C, 3) + "</g>").join("")}
           ${[[34, 84], [40, 96], [80, 96], [86, 84]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.8" fill="#fff" opacity="0.8"/>`).join("")}</g>
         <g class="al">${tube("M48 62 C36 70 22 64 16 52", C, 2.4)}<circle cx="15" cy="50" r="5" fill="#1a1608" stroke="${C}" stroke-width="2.4"/></g>
         <g class="ar">${tube("M72 62 C84 70 98 64 104 52", C, 2.4)}<circle cx="105" cy="50" r="5" fill="#1a1608" stroke="${C}" stroke-width="2.4"/></g>${sparks(C)}`,
@@ -315,9 +315,9 @@ const TD_ART = {
   // Stack Overflow: una pila de blocs d'energia que trontolla i vessa espurnes per dalt
   stack: {
     svg: `${runeBase(TD_GLOW.myth)}<g class="b">${[0, 1, 2, 3].map(i =>
-        `<g class="blk" style="animation-delay:${i * 0.15}s">${tube(`M${36 + (i % 2) * 4} ${98 - i * 17} H${84 - (i % 2) * 4}`, i === 3 ? "#ff8a1f" : GP, 9)}</g>`).join("")}
+        `<g class="blk" style="animation-delay:calc(${i * 0.15}s / var(--tv, 1))">${tube(`M${36 + (i % 2) * 4} ${98 - i * 17} H${84 - (i % 2) * 4}`, i === 3 ? "#ff8a1f" : GP, 9)}</g>`).join("")}
       <g class="flame">${[[52, 36], [60, 28], [68, 34], [56, 22], [65, 18]].map(([x, y], i) =>
-        `<circle cx="${x}" cy="${y}" r="${3.4 - i * 0.4}" fill="#ffe27a" stroke="#ff8a1f" stroke-width="2" style="animation-delay:${i * 0.12}s"/>`).join("")}</g></g>`,
+        `<circle cx="${x}" cy="${y}" r="${3.4 - i * 0.4}" fill="#ffe27a" stroke="#ff8a1f" stroke-width="2" style="animation-delay:calc(${i * 0.12}s / var(--tv, 1))"/>`).join("")}</g></g>`,
     proj: `<circle r="9" fill="#ff8a1f" opacity="0.3"/><circle r="5" fill="#ffe27a" stroke="#ff8a1f" stroke-width="2"/>`, throw: { c: [60, 28] },
   },
 

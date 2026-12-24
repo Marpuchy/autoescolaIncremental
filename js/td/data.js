@@ -1282,9 +1282,9 @@ const TD_ENEMIES = {
   arxiucorr:      { name: "L'Arxiu corrupte", hp: 2000, speed: 24, lives: 15, mana: 130, saber: 110, size: 166, boss: true, corromp: { radius: 270, falla: 3 },
                     lore: "Era l'arxiu més ordenat de tots. Un bit es va girar, i ningú se'n va adonar; després, un altre.",
                     desc: "A les criatures que té a prop (270) els falla un de cada tres trets." },
-  zeroabs:        { name: "El Zero Absolut", hp: 2500, speed: 21, lives: 15, mana: 150, saber: 140, size: 188, boss: true, gelor: { max: 0.45 },
+  zeroabs:        { name: "El Zero Absolut", hp: 1500, speed: 21, lives: 15, mana: 150, saber: 140, size: 188, boss: true, gelor: { max: 0.25 },
                     lore: "No és dolent: és que vol que tot es quede com està. Per sempre. Que no es perda res, encara que siga a canvi que no passe res.",
-                    desc: "Com més a prop del final està, més lentes van les criatures (fins a un 45 %). A les de foc, el fred no els fa res." },
+                    desc: "Com més a prop del final està, més lentes van les criatures (fins a un 25 %). A les de foc, el fred no els fa res." },
   blocderiva:     { name: "Bloc a la deriva", hp: 92, speed: 42, lives: 1, mana: 6, saber: 4, size: 90, art: "blocderiva", balsa: true, sura: true,
                     lore: "S'ha soltat del glaciar i se'n va a veure món. Porta damunt tot el que s'ha trobat dormint.",
                     desc: "Sura: creua el llac encara que estiga desfet, i les que venen darrere hi pugen (fins a 5). Si el trenques, cauen a l'aigua." },
@@ -1485,7 +1485,7 @@ const TD_ENEMY_ELEMENTS = {
   foczombi:       { weak: "gel", strong: "natura", why: "Neu i gel fins a baix de tot; la torba i les arrels són el que crema." },
   versiosg:       { weak: "electric", strong: "buit", why: "Una bona descàrrega fa saltar els ploms abans que puga guardar; del no-res, ja en torna sola." },
   arxiucorr:      { weak: "arca", strong: "ombra", why: "El bon codi arregla els bits girats; ell ja viu en el que no es veu." },
-  zeroabs:        { weak: "foc", strong: "gel", why: "Un sol grau més i ja no és zero; de fred, no en pot fer més." },
+  zeroabs:        { weak: "foc", strong: "ombra", why: "Un sol grau més i ja no és zero. A dins no hi ha llum: l'ombra hi és com a casa." },
   blocderiva:     { weak: "foc", strong: "aigua", why: "La calor el fa cada vegada més menut; l'aigua és el que el porta." },
   icecapgirat:    { weak: "foc", strong: "gel", why: "Dret, la calor li desfà la punta; més gel només el fa més gros. En girar-se, canvia." },
   desgel:         { weak: "gel", strong: "foc", why: "El fred el torna a parar; la calor és el que l'ha fet." },
@@ -2396,7 +2396,7 @@ TD_WORLDS.push({ id: 605, mode: "gli", name: "L'Aurora de l'arxiu", layout: "La 
 TD_WORLDS.push({ ...TD_WORLDS.find(w => w.id === 605), id: 705, mode: "glf", name: "L'Aurora de la taigà", needs: 704,
   waves: TD_WORLDS.find(w => w.id === 605).waves.map(w => w.map(([t, n, g]) => [{ pixelmort: "mosquitartic", salvapantalles: "virusantic", contrasenya: "foczombi", adjunt: "fangvessant", error404: "sutge" }[t] || t, n, g])) });
 // món 6, el Cor del glaciar: un llac al mig amb el Cor. dreceres: per on el creuen quan és gelat, una per camí (22-glacera-cor.js)
-TD_WORLDS.push({ id: 606, mode: "gli", name: "El Cor del glaciar", layout: "El llac", hp: 0.34, mana: 0, needs: 605, glac: true,
+TD_WORLDS.push({ id: 606, mode: "gli", name: "El Cor del glaciar", layout: "El llac", hp: 0.27, /* (24/12: en Marc no podia passar l'última onada; l'Alba, 0,34) */ mana: 0, needs: 605, glac: true,
   llac: [800, 500, 560, 300], dreceres: [[[170, 330], [1430, 330]], [[170, 670], [1430, 670]]],
   view: [-700, -340, 3000, 1688],
   paths: [[[-760, 60], [-60, 60], [-60, 330], [170, 330], [170, -80], [1430, -80], [1430, 330], [1740, 330], [1740, 500], [2130, 500]],
@@ -2417,7 +2417,7 @@ TD_WORLDS.push({ id: 606, mode: "gli", name: "El Cor del glaciar", layout: "El l
     [["versiosg", 9, 0.8], ["zeroabs", 1, 1], ["scroll", 7, 1], ["procrastinacio", 5, 1.5]],
   ],
 });
-TD_WORLDS.push({ ...TD_WORLDS.find(w => w.id === 606), id: 706, mode: "glf", name: "La Boca del glaciar", needs: 705,
+TD_WORLDS.push({ ...TD_WORLDS.find(w => w.id === 606), id: 706, hp: 0.34, mode: "glf", name: "La Boca del glaciar", needs: 705,
   waves: TD_WORLDS.find(w => w.id === 606).waves.map(w => w.map(([t, n, g]) => [{ versiosg: "blocderiva", arxiucorr: "icecapgirat", zeroabs: "desgel", pixelmort: "mosquitartic", correucadena: "bombmeta", error404: "sutge", adjunt: "fangvessant" }[t] || t, n, g])) });
 const TD_ACT2_HP = { abyss: 2.2, metro: 1.2, glac: 3 }, TD_ACT2_RAMP = 30;
 for (const w of TD_WORLDS) if (w.abyss || w.metro || w.glac) w.hpRamp = TD_ACT2_HP[w.abyss ? "abyss" : w.metro ? "metro" : "glac"];
