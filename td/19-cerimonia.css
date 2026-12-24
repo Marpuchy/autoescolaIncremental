@@ -52,3 +52,10 @@ button.cine-film { cursor: pointer; } button.cine-film:hover, button.cine-film:f
 #td-cine.obert .cine-cort.l { transform: translateX(-101%); } #td-cine.obert .cine-cort.r { transform: translateX(101%); }
 @media (prefers-reduced-motion: reduce) { .cine-cort, .cine-agulla, .cine-raig { animation: none; transition: none; } }
 .cine-tabs .td-tab { background: #2c1019; color: #e8c8b8; border: 2px solid #6a2436; } .cine-tabs .td-tab.on { background: #d8a848; color: #1c0a12; border-color: #ffd86a; }
+/* la Gemma d'aurora (js/td/cerimonia-mh.js): la d'abans s'esvaïx quan la toca, i la nova es munta; el nom i el botó, en acabar */
+.td-imbue.munta .tdim-stage { width: min(360px, 82vw); cursor: pointer; } .td-imbue.munta .tdim-fx { display: none; }
+.td-imbue.munta .tdim-old { animation: mu-vell 0.9s 1.45s ease-in forwards; } @keyframes mu-vell { 40% { opacity: 1; } 100% { opacity: 0; } }
+.td-imbue.munta .tdim-new { opacity: 1; animation: none; } .td-imbue.munta .tdim-new svg { overflow: visible; } .td-imbue.munta .tdim-flash { animation-delay: 1.3s; pointer-events: none; }
+.td-imbue.munta :is(.tdim-name, .tdim-text, .tdim-ok) { animation: none; visibility: hidden; } .td-imbue.munta.fet :is(.tdim-name, .tdim-text, .tdim-ok) { visibility: visible; animation: tdim-in 0.6s ease-out forwards; } .td-imbue.munta.fet .tdim-old { visibility: hidden; }
+/* en un mòbil, la que es munta s'acosta: si no, quedaria menuda */
+@media (max-width: 700px) { .fs-stage { transition: transform 0.7s ease-in-out; transform-origin: 50% 45%; } #td-forge-show.gran .fs-stage { transform: scale(1.75); } }

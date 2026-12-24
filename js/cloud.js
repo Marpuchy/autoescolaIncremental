@@ -131,7 +131,7 @@ async function cloudCopyReal(manual) {
         localStorage.setItem(CLOUD_LOCAL[game](), JSON.stringify(row.data)); any = true;
       }
     }
-    localStorage.setItem("estudi-proves-copiat", "1");
+    localStorage.setItem("estudi-proves-copiat", "1"); if (localStorage.getItem("estudi-dev-tot") !== "no") localStorage.removeItem("estudi-dev-tot"); // (la còpia nova es torna a desbloquejar: tdDevTot)
     if (any) { savingSuspended = true; tdSavingSuspended = true; location.reload(); }
     else if (manual) toast("Encara no hi ha cap partida real guardada al núvol", "info");
   } catch { if (manual) toast("⚠️ No s'ha pogut copiar: sense connexió", "bad"); }
@@ -145,7 +145,7 @@ async function cloudCopyCommon(manual) {
     const put = (key, data) => { const old = localStorage.getItem(key); if (old) localStorage.setItem(`${key}-backup-proves-${Date.now()}`, old); localStorage.setItem(key, JSON.stringify(data)); };
     if (auto) put(SAVE_KEY, auto.data);
     if (mE || aE) put(TD_SAVE_KEY, tdMergeRooms(mE?.data, aE?.data));
-    localStorage.setItem("estudi-proves-copiat", "1");
+    localStorage.setItem("estudi-proves-copiat", "1"); if (localStorage.getItem("estudi-dev-tot") !== "no") localStorage.removeItem("estudi-dev-tot"); // (la còpia nova es torna a desbloquejar: tdDevTot)
     if (auto || mE || aE) { savingSuspended = true; tdSavingSuspended = true; location.reload(); }
     else if (manual) toast("Encara no hi ha cap partida real guardada al núvol", "info");
   } catch { if (manual) toast("⚠️ No s'ha pogut copiar: sense connexió", "bad"); }

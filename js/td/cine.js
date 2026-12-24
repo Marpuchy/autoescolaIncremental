@@ -4,14 +4,17 @@
 // cortines i, a dins, la mateixa animació de sempre (lobby.js, act2.js, cerimonia.js). Estils: td/19-cerimonia.css
 const TD_CINE = { comics: ["📖", "Còmics"], mitics: ["🌟", "Mítiques"], fusions: ["🎓", "Fusions"], gemmes: ["💎", "Gemmes"] };
 let tdCineTab = "comics";
+const tdCineTot = typeof DEV_ENABLED !== "undefined" && DEV_ENABLED; // (en mode desenvolupador ixen totes, de les dues carreres, vistes o no)
 // les pel·lícules de cada secció: { id, name, art, seen, play }. A la cartellera només ixen les vistes. Només les de la carrera de qui juga
 function tdCineList(tab) {
-  const room = tdA2Room(), mine = id => tdBase(tdModeOf(id)) === room && TD_ART[id] && (tdGlacOn() || tdPlanetOf(tdModeOf(id)) !== "glacera");
+  const room = tdA2Room(), mine = id => (tdCineTot || tdBase(tdModeOf(id)) === room) && TD_ART[id] && (tdGlacOn() || tdPlanetOf(tdModeOf(id)) !== "glacera");
   const byPlace = (a, b) => tdShipPlace(a) - tdShipPlace(b);
-  if (tab === "comics") return tdComicKeys().filter(k => { const pl = tdComicPl(k); return pl === "glacera" && !tdGlacOn() ? false : TD_A2_PLANETS[pl] ? tdA2Unlocked(pl) || tdHeartHave(pl) : true; }).map(k => ({ id: k, name: TD_COMICS[k].title, where: tdComicPl(k), art: TD_COMICS[k].part ? cmThumb(k) : `<svg viewBox="-60 -60 120 120" aria-hidden="true">${cmIds(tdHeartSvg(k))}</svg>`, seen: !!td.comics[k] || (!!TD_COMICS[k].part && tdComicOver(k)), play: () => tdComicOpen(k) })); // (els capítols d'un planeta ja acabat, tots)
+  if (tab === "comics") return tdComicKeys().filter(k => { const pl = tdComicPl(k); if (tdCineTot) return true; return pl === "glacera" && !tdGlacOn() ? false : TD_A2_PLANETS[pl] ? tdA2Unlocked(pl) || tdHeartHave(pl) : true; }).map(k => ({ id: k, name: TD_COMICS[k].title, where: tdComicPl(k), art: TD_COMICS[k].part ? cmThumb(k) : `<svg viewBox="-60 -60 120 120" aria-hidden="true">${cmIds(tdHeartSvg(k))}</svg>`, seen: !!td.comics[k] || (!!TD_COMICS[k].part && tdComicOver(k)), play: () => tdComicOpen(k) })); // (els capítols d'un planeta ja acabat, tots)
   if (tab === "mitics") return Object.keys(TD_DEFENDERS).filter(id => TD_DEFENDERS[id].rar === "mitic" && mine(id)).sort(byPlace).map(id => ({ id, name: TD_DEFENDERS[id].name, where: tdPlanetOf(tdModeOf(id)), art: tdCreatureSvg(id), seen: tdKnown(id) || !!TD_MERGED[id], play: () => tdCineStage((host, done) => {
     const box = $("td-summon"), home = box.parentNode, next = box.nextSibling; host.append(box); tdReveal([{ id, stars: 1, after: () => { home.insertBefore(box, next); done(); } }]); }) }));
   if (tab === "fusions") return Object.keys(TD_FORGE).filter(id => TD_DEFENDERS[id]?.rar === "mh" && mine(id)).sort(byPlace).map(id => ({ id, name: TD_DEFENDERS[id].name, where: tdPlanetOf(tdModeOf(id)), art: tdCreatureSvg(id), seen: tdKnown(id), play: () => tdCineStage((host, done) => tdForgeAnim(id, { host, done })) }));
+  if (tdCineTot) return Object.keys(TD_A2_GEM).flatMap(pl => Object.keys(TD_FORGE).filter(id => TD_DEFENDERS[id]?.rar === "mh" && TD_ART[id] && tdPlanetOf(tdModeOf(id)) === TD_A2_PLANETS[pl].prev).map(id => { const mode = TD_A2_PLANETS[pl].rooms[tdBase(tdModeOf(id))], name = ({ abisme: TD_MH_ABYSS, metropoli: TD_MH_METRO_DATA, glacera: TD_MH_GLAC_DATA })[pl][id]?.name || TD_DEFENDERS[id].name;
+    return { id, name, where: pl, art: tdFormSvg(id, 4), seen: true, play: () => tdCineStage((host, done) => tdImbueShow(id, mode, done, name)) }; }));
   return Object.keys(TD_A2_GEM).filter(tdA2Unlocked).map(pl => { const mode = TD_A2_PLANETS[pl].rooms[room], id = tdA2Carry(room, pl), form = id && (TD_MH_GLAC_DATA[id]?.name || TD_MH_METRO_DATA[id]?.name || TD_MH_ABYSS[id]?.name || TD_DEFENDERS[id].name);
     return { id: pl, name: form || TD_A2_GEM[pl].name, where: pl, art: id ? tdFormSvg(id, 4) : "", seen: !!(id && td.a2?.imbued?.[mode]), play: () => tdCineStage((host, done) => tdImbueShow(id, mode, done, form)) }; });
 }
@@ -26,7 +29,7 @@ function tdCineOpen(tab = tdCineTab) {
     <div class="cine-grid">${L.map((m, i) => `<button class="cine-film" data-cine="${i}"><span class="cine-art">${m.art}</span><b>${m.name}</b><small>${tdPlanetIcon(m.where)} ${tdPlanetName(m.where)}</small></button>`).join("")}</div></div>`;
   box.hidden = false;
 }
-const tdCineSeen = () => tdCineWith(() => tdCineList(tdCineTab)).filter(m => m.seen);
+const tdCineSeen = () => tdCineWith(() => tdCineList(tdCineTab)).filter(m => m.seen || tdCineTot);
 function tdCinePlay(i) { tdCineSeen()[i]?.play(); }
 // l'escenari: s'apaguen els llums, s'obrin les cortines i, en acabar, es tanquen
 function tdCineStage(run) {

@@ -86,6 +86,7 @@ const lastPlace = getPlace(); // on s'estava abans de recarregar (openRoom ho so
 if (state.examPending) { setPlace("carretera"); showExamIntro(); } // l'examen pendent no es pot evitar recarregant (és de l'autoescola)
 else { openRoom(); if (!lastPlace || lastPlace === "room") toast("🏠 Benvingut a casa!"); } // s'entra per l'habitació (o on s'estava, més avall)
 initCloud(); // qui eres, guardar i baixar del núvol, mode visita (js/cloud.js)
+setTimeout(() => { if (cloudWho() && (localStorage.getItem("estudi-proves-copiat") || !navigator.onLine)) tdDevTot(); }, 400); // en local, tot desbloquejat de sèrie (js/td/dev.js)
 if (sessionStorage.getItem("estudi-visita-obrir") === "dgt") { sessionStorage.removeItem("estudi-visita-obrir"); if (!state.examPending) { closeRoom(); openHub(); } }
 else if (!state.examPending) restorePlace(lastPlace);
 // En recarregar (F5) es torna on s'estava: la DGT, la carretera o la sala d'Informàtica o de Forestal. L'autoescola de

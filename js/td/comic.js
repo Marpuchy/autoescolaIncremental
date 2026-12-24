@@ -318,13 +318,14 @@ function tdComicClose() {
 // N'hi ha algun per a llegir? (es mira en entrar a la sala o a la nau i quan arriba la partida de l'altre). Amb una altra
 // finestra oberta o un combat a la vista, no: ja eixirà en tornar a la sala
 let tdComicT = 0;
-// Els capítols d'un planeta: part 1 (en arribar), 2 (món 3) i 3 (món 5); sense part, el del Cor. En l'ordre de la història
+// Els capítols d'un planeta: part 1 (en baixar-hi per primera vegada), 2 (món 3) i 3 (món 5); sense part, el del Cor. En l'ordre de la història
 const tdComicPl = k => TD_COMICS[k].pl || k;
 const tdComicKeys = () => { const P = Object.keys(TD_COMICS).filter(k => !TD_COMICS[k].part); return Object.keys(TD_COMICS).sort((a, b) => P.indexOf(tdComicPl(a)) - P.indexOf(tdComicPl(b)) || (TD_COMICS[a].part || 9) - (TD_COMICS[b].part || 9)); };
 const tdComicOver = k => tdHeartHave(tdComicPl(k)) || !!td.comics[tdComicPl(k)]; // (amb el Cor aconseguit, els capítols d'abans no ixen sols: són al cine)
+const tdComicAlli = pl => $("ship").hidden ? !$("td-lobby").hidden && tdPlanetOf(tdRoom) === pl : tdShipRoom === pl; // ets al planeta: al vestíbul o a una de les seues sales
 function tdComicReady(k) {
   const { part } = TD_COMICS[k], pl = tdComicPl(k), base = tdA2Room(); if (pl === "glacera" && !tdGlacOn()) return false; if (!part || tdComicOver(k)) return tdHeartHave(pl);
-  if (part === 1) return pl === "terra" || tdA2Arrived(pl);
+  if (part === 1) return pl === "terra" || (tdA2Arrived(pl) && tdComicAlli(pl)); // (Marc, 24/12: el de l'arribada, quan baixes al planeta, no en obrir la nau)
   return tdClearedIn(TD_A2_PLANETS[pl]?.rooms[base] || base, part === 2 ? 3 : 5);
 }
 function tdComicCheck() {

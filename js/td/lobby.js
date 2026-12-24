@@ -386,8 +386,8 @@ function tdForgeAnim(k, replay = null) { // replay: { host, done }, el cine de l
   core.animate([{ r: 0, opacity: 0 }, { r: 70, opacity: 0.9 }], { duration: T1 - T0, delay: T0 + 300, fill: "both" });
   core.animate([{ r: 70, opacity: 0.9 }, { r: 150, opacity: 0.22 }], { duration: 600, delay: T1 + 300, fill: "forwards" });
   // 2. del nucli ix la silueta de la nova, i les seues peces hi van encaixant d'una en una, de baix a dalt
-  setTimeout(() => { if (!box.isConnected || box.classList.contains("done")) return; nova.style.visibility = ""; box.classList.add("munta");
-    const T = tdMunta(svg, nova, { wait: 700, step: 330, fly: 700 });
+  setTimeout(() => { if (!box.isConnected || box.classList.contains("done")) return; nova.style.visibility = ""; box.classList.add("munta"); if (TD_MUNTES[k]) box.classList.add("gran");
+    const T = TD_MUNTES[k] ? tdMuntaMH(svg, nova, k) : tdMunta(svg, nova, { wait: 700, step: 330, fly: 700 });
     box.timer = setTimeout(() => { if (!box.isConnected || box.classList.contains("done")) return; box.classList.add("lit"); tdCereGest(nova, k); setTimeout(() => box.isConnected && !box.classList.contains("done") && finish(), 1100); }, T + 100); }, T1);
   if (!replay) toast(`✨ ${TD_DEFENDERS[k].name}: Matrícula d'Honor!`, "good");
 }

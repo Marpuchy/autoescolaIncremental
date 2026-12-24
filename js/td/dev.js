@@ -135,12 +135,31 @@ const tdDev = {
   wipe() {
     if (!confirm("Esborrar del tot la partida del joc d'estudi (també les criatures i els pergamins)? Se'n guardarà una còpia.")) return;
     try { localStorage.setItem(`${TD_SAVE_KEY}-backup-${Date.now()}`, JSON.stringify(td)); } catch {}
-    td = tdNewState();
+    td = tdNewState(); localStorage.setItem(TD_DEV_TOT, "no"); // (que no es torne a desbloquejar sola)
     tdSave();
     tdRefreshAll();
   },
   export() { tdSave(); return localStorage.getItem(TD_SAVE_KEY); },
 };
+// (24/12, Marc) En mode desenvolupador, tot ve desbloquejat de sèrie. Es fa una vegada i es repetix quan el joc té coses noves (la firma canvia).
+// Abans se'n guarda una còpia; «Partida normal» la torna a posar i ja no es desbloqueja sola. Mai a la web publicada
+const TD_DEV_TOT = "estudi-dev-tot", tdDevCopia = () => `${TD_SAVE_KEY}-backup-dev`;
+const tdDevFirma = () => [TD_DEFENDERS, TD_WORLDS, TD_ENEMIES, TD_ARTIFACTS, TD_COMICS, TD_EGGS, TD_SUITS].map(o => Object.keys(o).length).join("-");
+function tdDevTot() {
+  if (typeof DEV_ENABLED === "undefined" || !DEV_ENABLED || cloudProd() || !cloudWho() || tdViewingOf || tdSavingSuspended || typeof TD_SB_EVENT !== "undefined" || (tdb && !$("td-battle").hidden)) return;
+  try {
+    const f = localStorage.getItem(TD_DEV_TOT), firma = tdDevFirma(); if (f === "no" || f === firma || (navigator.webdriver && f !== "auto")) return; // (les proves automàtiques posen la seua partida)
+    if (!localStorage.getItem(tdDevCopia()) || !f) localStorage.setItem(tdDevCopia(), JSON.stringify(td));
+    const say = toast, runs = Object.entries(td.worlds).filter(([, w]) => w.run).map(([id, w]) => [id, w.run]); toast = () => {};
+    try { tdDev.news(); for (const k of Object.keys(TD_FORGE)) for (const id of tdForgeParts(k)) td.owned[id] ||= { copies: tdMaxCopies(id), level: TD_LEVEL_MAX, stars: TD_STAR_COPIES.length }; for (const k of Object.keys(TD_COMICS)) td.comics[k] ||= Date.now(); for (const [id, run] of runs) if (td.worlds[id]) td.worlds[id].run = run; tdSave(); } finally { toast = say; }
+    localStorage.setItem(TD_DEV_TOT, firma); toast("🔓 Mode desenvolupador: tot desbloquejat", "good");
+  } catch (e) { console.error("tdDevTot", e); }
+}
+function tdDevNormal(on) { // on: la partida d'abans de desbloquejar; si no, tot desbloquejat
+  if (on) { const c = localStorage.getItem(tdDevCopia()); if (!c) { toast("No hi ha cap còpia d'abans de desbloquejar", "bad"); return; } localStorage.setItem(TD_SAVE_KEY, c); localStorage.setItem(TD_DEV_TOT, "no"); }
+  else { tdSave(); localStorage.removeItem(TD_DEV_TOT); }
+  tdSavingSuspended = true; location.reload();
+}
 function tdRefreshAll() {
   if (tdLobbyOpen()) { tdRenderLobby(); if (!$("td-dialog").hidden) tdRenderPanel(); }
   if (tdBattleOpen()) tdbRenderDeck();
@@ -151,7 +170,7 @@ function initTdDev() {
   const sec = document.createElement("div");
   sec.className = "dev-section";
   sec.dataset.ctx = "study"; // a les sales d'estudi, al combat, a l'habitació i a l'acte 2 (no a l'autoescola)
-  sec.innerHTML = `<div class="dev-row"><strong>✨ Novetats</strong> <button class="small" data-tddev="news">🔓 Tot de colp</button><button class="small" data-tddev="planets">🪐 Obrir els planetes</button><button class="small" data-tddev="evolved">🎓 Matrícules evolucionades</button><button class="small" data-tddev="uniques">🎁 Úniques</button></div>
+  sec.innerHTML = `<div class="dev-row"><strong>✨ Novetats</strong> <button class="small" data-tddev="tot">🔓 Tot desbloquejat</button><button class="small secondary" data-tddev="normal">Partida normal</button><button class="small" data-tddev="planets">🪐 Obrir els planetes</button><button class="small" data-tddev="evolved">🎓 Matrícules evolucionades</button><button class="small" data-tddev="uniques">🎁 Úniques</button></div>
     <div class="dev-row"><button class="small" data-tddev="notes">📔 Totes les notes</button><button class="small secondary" data-tddev="nonotes">Buidar quadern</button><button class="small" data-tddev="suits">🧥 Tots els vestits</button><button class="small secondary" data-tddev="nosuits">Llevar vestits</button></div>
     <div class="dev-row"><strong>🎒 Records</strong> <button class="small" data-tddev="records">Tots (també la Glacera)</button></div>
     <div class="dev-row"><strong>💬 Còmics</strong> <button class="small" data-tddev="comicT1">Terra 1</button><button class="small" data-tddev="comicT2">2</button><button class="small" data-tddev="comicT3">3</button><button class="small" data-tddev="comicT">Cor de la Terra</button><button class="small" data-tddev="comicG1">Glacera 1</button><button class="small" data-tddev="comicG2">2</button><button class="small" data-tddev="comicG3">3</button><button class="small" data-tddev="comicG">Cor de la Glacera</button><button class="small" data-tddev="comicA1">Abisme 1</button><button class="small" data-tddev="comicA2">2</button><button class="small" data-tddev="comicA3">3</button><button class="small" data-tddev="comicA">Cor de l'Abisme</button><button class="small" data-tddev="comicM1">Metròpoli 1</button><button class="small" data-tddev="comicM2">2</button><button class="small" data-tddev="comicM3">3</button><button class="small" data-tddev="comicM">Cor de la Metròpoli</button><button class="small secondary" data-tddev="nocomics">Sense llegir</button></div>
@@ -174,7 +193,7 @@ function initTdDev() {
     mana: () => tdDev.mana(500), god: () => tdDev.god(!(tdb && tdb.god)), win: tdDev.winWave,
     comicT: () => tdDev.comic("terra"), comicT1: () => tdDev.comic("terra1"), comicT2: () => tdDev.comic("terra2"), comicT3: () => tdDev.comic("terra3"), comicG1: () => tdDev.comic("glacera1"), comicG2: () => tdDev.comic("glacera2"), comicG3: () => tdDev.comic("glacera3"), comicG: () => tdDev.comic("glacera"), comicA: () => tdDev.comic("abisme"), comicA1: () => tdDev.comic("abisme1"), comicA2: () => tdDev.comic("abisme2"), comicA3: () => tdDev.comic("abisme3"), comicM: () => tdDev.comic("metropoli"), comicM1: () => tdDev.comic("metropoli1"), comicM2: () => tdDev.comic("metropoli2"), comicM3: () => tdDev.comic("metropoli3"), records: tdDev.records, nocomics: tdDev.nocomics, news: tdDev.news, planets: tdDev.planets, evolved: tdDev.evolved, uniques: tdDev.uniques, notes: () => tdDev.notes(), nonotes: () => tdDev.notes(false),
     suits: () => tdDev.suits(), nosuits: () => tdDev.suits(false), xmas: tdDev.xmas, ev: () => tdDev.event(Number($("td-dev-ev").value)), evwin: tdDev.eventWin, ev1: () => tdDev.eventLv(1), ev2: () => tdDev.eventLv(2), ev0: () => tdDev.event(0),
-    wave: () => tdDev.gotoWave(Number($("td-dev-wave").value)), wipe: tdDev.wipe,
+    wave: () => tdDev.gotoWave(Number($("td-dev-wave").value)), wipe: () => { tdDev.wipe(); }, tot: () => tdDevNormal(false), normal: () => tdDevNormal(true),
     export: () => { const t = tdDev.export(); $("dev-save").value = t; navigator.clipboard?.writeText(t).then(() => toast("📋 Partida d'estudi copiada"), () => {}); },
   };
   sec.addEventListener("click", ev => {

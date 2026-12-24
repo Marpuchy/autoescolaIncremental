@@ -136,7 +136,8 @@ function tdLoad(fromRaw = null) { // fromRaw: una partida que no és la d'este d
     td.share = tdCleanShare(td.share);
     td.forge = td.forge.filter((id, i, a) => TD_FORGE[id] && a.indexOf(id) === i);
     // fusionades: les originals ja no existixen (si n'hi ha alguna, les seues còpies es tornen punts d'estrella / espores)
-    for (const k of Object.keys(TD_FORGE)) if (td.owned[k]) for (const id of tdForgeParts(k)) if (td.owned[id]) {
+    // (en mode desenvolupador amb tot desbloquejat, es queden: s'hi han de poder provar totes; js/td/dev.js)
+    if (!tdDevTotOn()) for (const k of Object.keys(TD_FORGE)) if (td.owned[k]) for (const id of tdForgeParts(k)) if (td.owned[id]) {
       tdCopiesToPoints(id, td.owned[id].copies || 0);
       delete td.owned[id];
       td.team = td.team.filter(x => x !== id); td.favs = td.favs.filter(x => x !== id);
@@ -449,6 +450,7 @@ const tdCanBuyCopy = id => TD_DEFENDERS[id].rar !== "mh" && (TD_DEFENDERS[id].ra
 // ---------------------------------------------------------------- Matrícula d'Honor: fusions i evolució (TD_FORGE)
 // La criatura de Matrícula d'Honor en què s'ha convertit una altra (si la tens): les còpies d'esta van a aquella
 let tdForgePoints = 0; // punts que ha donat l'última fusió (per a dir-ho a la cerimònia)
+const tdDevTotOn = () => { try { return typeof DEV_ENABLED !== "undefined" && DEV_ENABLED && !["no", null].includes(localStorage.getItem("estudi-dev-tot")); } catch { return false; } };
 const tdForgedInto = id => Object.keys(TD_FORGE).find(k => td.owned[k] && (TD_FORGE[k].from?.includes(id) || TD_FORGE[k].evolve === id)) || null;
 const tdKnown = id => !!td.owned[id] || !!tdForgedInto(id); // (al grimori, les fusionades ixen com a desbloquejades)
 const tdForgeParts = k => TD_FORGE[k].from || [TD_FORGE[k].evolve];

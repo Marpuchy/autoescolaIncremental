@@ -15,7 +15,11 @@ Abans de fer res de disseny (criatures, animacions, sales), **proposar opcions i
 ## Muntatges i cine (23/12)
 - `js/td/cerimonia.js`: com es munta una mítica en eixir i una Matrícula en fusionar-la. `tdMunta` ho fa per peces (`tdPeces` les calcula de
   qualsevol dibuix); `TD_MUNTES` té les que es munten a la seua manera: les huit de la Glacera, triades per Marc.
-  Falten les mítiques dels altres planetes: primer, proposar-li la idea de cada una.
+  Les Matrícules de la Glacera (24/12), a `js/td/cerimonia-mh.js`: les huit natives en fusionar-se (`TD_MUNTES`) i les huit formes boreals en rebre
+  la gemma (`TD_MUNTES_BOR`; un toc se la salta). Falten les mítiques i Matrícules dels altres planetes: primer, proposar-li la idea de cada una.
+- El còmic de l'arribada a un planeta ix en baixar-hi (`tdComicAlli`), no en obrir la nau.
+- Mode desenvolupador (en local): tot desbloquejat de sèrie (`tdDevTot`, dev.js; abans en guarda una còpia i «Partida normal» la torna), i el cine
+  ensenya totes les animacions. Les proves amb Playwright no es desbloquegen soles (`navigator.webdriver`), excepte amb `estudi-dev-tot` = "auto".
 - Secrets de la Glacera (`js/td/notes.js`, triats per Marc): els escriuen dos germans barallats, Gel (arxiu) i Pol (taigà); i una entrada vella al cine.
   Mentre `tdGlacOn()` és fals, ni es compten (`tdEggsOn`).
 - El cine de la nau: `js/td/cine.js` i la sala `cine` de `tools/nau.js` (porta a la sala de control). Còmics, mítiques, fusions i gemmes; només
