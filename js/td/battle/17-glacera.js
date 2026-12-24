@@ -301,10 +301,10 @@ function tdbCheckout(t, e, s, ab) {
 }
 // el Trineu maglev: ix de la part del camí més avançada del seu abast, on hi ha distraccions
 function tdbSled(t, e, n) {
-  const M = TD_DEFENDERS.maglev.mag, P = tdbP(e), d0 = Math.min(P.total - 10, e.dist + 120);
+  const M = TD_DEFENDERS.maglev.mag, w = tdb.llac?.desfet && tdb.enemies.filter(o => o.nada && o.hp > 0).sort((a, b) => b.dist - a.dist)[0], P = tdbP(w || e), d0 = w ? P.surt : Math.min(P.total - 10, e.dist + 120); // (w: n'hi ha nadant al llac del Cor; el creua sencer i les arrossega)
   t.svg?.classList.add("fora");
   for (let k = 0; k < n; k++) { const g = el("g", { class: "tdb-sled" }, $("tdb-fx")); g.innerHTML = `<g transform="scale(0.9)">${TD_ART.maglev.sled}</g>`;
-    (tdb.renos ||= []).push({ t, P, d: d0 + k * 74, end: Math.max(6, d0 - M.len), side: 0, dmg: tdbDm(t), hit: new Set(), el: g, v: M.speed, ice: M.ice, fall: M.fall, knock: M.knock, boss: M.boss, done: k === n - 1 ? () => t.svg?.classList.remove("fora") : null }); }
+    (tdb.renos ||= []).push({ t, P, d: d0 + k * 74, end: w ? P.fork : Math.max(6, d0 - M.len), side: 0, dmg: tdbDm(t), hit: new Set(), el: g, v: M.speed, ice: M.ice, fall: M.fall, knock: M.knock * (w ? TD_DEFENDERS.maglev.llac.creua : 1), boss: M.boss, done: k === n - 1 ? () => t.svg?.classList.remove("fora") : null }); }
 }
 // el Testimoni de gel: els millors colps dels últims segons (t.capes: [valor, color, quan])
 function tdbTestiNote(src, v) {

@@ -171,7 +171,7 @@ Esperit amb l'allau (M4), Generador amb el cel (M5).
    **La Matrícula triada per a un planeta no es pot canviar** (Marc, 23/12); només a la versió de proves, des del grimori.
 **Món 6: fet (24/12, només en proves).** `js/td/battle/22-glacera-cor.js` (llac, enemics i fons), dibuixos a `js/td/art/21-glacera-cor.js`, ids 606 i 706. Les dreceres són camins de més a
   `tdb.paths` (`tdbCamins`, amb `llarg`/`curt`), no entrades. Corregit de pas: al món 5, el dany del Píxel mort i la
-  Contrasenya no comptava (es multiplicava després de restar la vida). Falta que Marc trie: les dues peces de l'onada 100 i quines criatures interactuen amb el llac.
+  Contrasenya no comptava (es multiplicava després de restar la vida). **Fet (24/12):** les peces de l'onada 100 (`pioletgel` i `remgel`, stat2 `llac`) i les deu criatures del llac (camp `llac` a data.js, `tdbLlacCriatures` a 22-glacera-cor.js; prova: rev/llac.py).
 **Món 6, triat per Marc (24/12):** 1B el llac el canvia l'equip (els colps de foc el desfan, els de gel el gelen; gelat, drecera; desfet, volta) · 2A Versió sense guardar:
    en morir torna una vegada on era fa 4 s · 3A Bloc a la deriva: amb el llac desfet, les altres hi pugen i creuen · 4B L'Arxiu corrupte: les criatures de prop fallen un de
    cada tres tirs · 5B L'Iceberg capgirat: amb mitja vida es gira i canvia el punt feble · 6A El Zero Absolut: com més a prop del final, més lentes van les criatures (les de

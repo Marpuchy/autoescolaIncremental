@@ -14,28 +14,50 @@ function tdbCamins(world) {
 }
 const tdbAlLlac = e => { const P = tdbP(e); return !!P.llarg && e.dist > P.fork + 80 && e.dist < P.surt - 80; };
 function tdbLlacHit(t) { // un colp d'una criatura
-  const L = tdb.llac; if (!L || tdb.time < (t.llacT || 0)) return; const foc = tdbHasEl(t.id, "foc"), gel = tdbHasEl(t.id, "gel"); if (foc === gel) return;
-  t.llacT = tdb.time + TD_LLAC.cada; L.v += foc ? (L.desfet ? TD_LLAC.focDesfet : TD_LLAC.foc) : -TD_LLAC.gel;
+  const L = tdb.llac; if (!L || tdb.time < (t.llacT || 0)) return; const foc = tdbHasEl(t.id, "foc"), gel = tdbHasEl(t.id, "gel");
+  if (TD_DEFENDERS[t.id].llac?.cop && !L.desfet) { t.llacT = tdb.time + TD_LLAC.cada; L.v += TD_DEFENDERS[t.id].llac.cop; return; } // (el Mamut el trenca)
+  if (foc === gel) return;
+  t.llacT = tdb.time + TD_LLAC.cada; L.v += foc ? (L.desfet ? TD_LLAC.focDesfet : TD_LLAC.foc * (1 + tdArtBonus("llac"))) : -TD_LLAC.gel;
 }
 function tdbLlacTick(dt) {
   const L = tdb.llac ||= { v: 0, desfet: false };
-  if (tdb.enemies.length || tdb.spawnQueue.length) L.v += (L.desfet ? -TD_LLAC.fred : TD_LLAC.cor) * dt;
+  if (tdb.enemies.length || tdb.spawnQueue.length) L.v += (L.desfet ? -TD_LLAC.fred * Math.min(1, ...tdbLlacDe("calor").map(t => TD_DEFENDERS[t.id].llac.calor)) : TD_LLAC.cor) * dt;
   L.v = Math.max(0, Math.min(1, L.v));
-  if (!L.desfet && L.v >= 1) { L.desfet = true; tdbLlacCanvi("es desfà!", "#ffd27a"); for (const e of tdb.enemies) if (e.hp > 0 && tdbAlLlac(e) && !e.def.sura && !e.balsa) tdbCau(e); }
-  else if (L.desfet && L.v <= 0) { L.desfet = false; tdbLlacCanvi("es gela!", "#dff8ff"); }
+  if (!L.desfet && L.v >= 1) { L.desfet = true; tdbLlacCanvi("es desfà!", "#ffd27a"); for (const e of tdb.enemies) if (e.hp > 0 && tdbAlLlac(e) && !e.def.sura && !e.balsa) tdbCau(e); tdbLlacTaps(L); }
+  else if (L.desfet && L.v <= 0) { L.desfet = false; tdbLlacCanvi("es gela!", "#dff8ff"); const I = tdbLlacDe("gela")[0]; if (I) for (const e of tdb.enemies) if (e.hp > 0 && e.nada) { tdbHold(e, TD_DEFENDERS[I.id].llac.gela); tdbTellE(e, "gelada!", "#dff8ff"); const [x, y] = tdbS(...tdbPos(e)); tdbBurst("gelcrac", x, y - e.size * 0.4, 44, "#a8ecff"); } }
   for (const e of tdb.enemies) { if (e.hp <= 0 || e.def.fake) continue; const P = tdbP(e);
     if (P.curt && e.dist >= P.fork - 12 && e.dist <= P.fork + 6) { // a la vora: drecera o volta
       const b = L.desfet && !e.def.boss && !e.def.balsa && tdb.enemies.find(o => o !== e && o.hp > 0 && o.def.balsa && tdbP(o) === P.curt && o.dist < P.fork + TD_LLAC.balsa && (o.carrega || 0) < TD_LLAC.passatgers);
       if (!L.desfet || e.def.balsa || b) { e.P = P.curt; if (b) { b.carrega = (b.carrega || 0) + 1; e.balsa = b; tdbTellE(e, "puja!", "#a8e4f0"); } } }
     else if (P.llarg && L.desfet && !e.def.balsa && !e.balsa && e.dist < P.fork - 12) e.P = P.llarg; // (l'han feta recular fins abans de la vora)
     const dins = tdbAlLlac(e); if (e.balsa) { if (!dins && e.dist > P.fork + 80) e.balsa = null; else if (e.balsa.hp <= 0) { e.balsa = null; if (dins && L.desfet) tdbCau(e); } }
-    const nada = L.desfet && dins && !e.def.sura && !e.balsa; if (nada !== !!e.nada) { e.nada = nada; e.el?.classList.toggle("nada", nada); if (nada) { const [x, y] = tdbS(...tdbPos(e)); tdbBurst("neu", x, y, 36, "#7fd0ea"); } } }
+    const nada = L.desfet && dins && !e.def.sura && !e.balsa && !(e.pescT > tdb.time); if (e.nada && !nada) e.mullT = tdb.time; if (nada !== !!e.nada) { e.nada = nada; e.el?.classList.toggle("nada", nada); if (nada) { const [x, y] = tdbS(...tdbPos(e)); tdbBurst("neu", x, y, 36, "#7fd0ea"); } } }
   // les del foc no noten el fred del Zero Absolut; a les altres, com més a prop del final, més lentes
   const Z = tdb.enemies.filter(e => e.hp > 0 && e.def.gelor && !(e.forgetT > 0)), z = Math.max(0, ...Z.map(e => e.def.gelor.max * Math.min(1, e.dist / (tdbP(e).total * 0.92))));
   if (z || tdb.zero) { tdb.zero = z; for (const t of Object.values(tdb.towers)) t.zeroK = tdbHasEl(t.id, "foc") ? 0 : z; }
-  tdbLlacDraw(L, z);
+  tdbLlacCriatures(L); tdbLlacDraw(L, z);
 }
-function tdbCau(e) { const gran = e.def.boss || e.def.giant; tdbHold(e, TD_LLAC.caure); tdbTellE(e, "xof!", "#7fd0ea"); tdbDamage(e, e.maxHp * (gran ? TD_LLAC.boss : TD_LLAC.k), null, true); }
+// ---- les criatures que juguen amb el llac (aprovades per Marc, 24/12; el camp `llac` de cada una, a data.js). Tot passiu
+const tdbLlacDe = k => Object.values(tdb.towers).filter(t => TD_DEFENDERS[t.id].llac?.[k]);
+function tdbLlacDany(e, src) { // el Superconductor, a les que neden; la Manada, a les que acaben d'eixir de l'aigua
+  const D = TD_DEFENDERS[src.id]?.llac; return !D ? 1 : D.nada && e.nada ? D.nada : D.riba && !e.nada && tdb.time - (e.mullT ?? -99) < D.dur ? D.riba : 1;
+}
+function tdbLlacTaps(L) { // l'Iceberg integral: un bloc tapa cada volta, a la mitat, fins que el llac es torna a gelar
+  const t = tdbLlacDe("tapa")[0]; if (!t) return; L.taps = tdb.paths.filter(P => P.curt).map(P => { const at = (P.fork + P.total - (P.curt.total - P.curt.surt)) / 2, [x, y] = tdbS(...P.at(at)), g = el("g", { class: "tdb-tap", transform: `translate(${x.toFixed(0)} ${y.toFixed(0)})` }, $("tdb-lines"));
+    g.innerHTML = '<g class="in"><ellipse cy="16" rx="66" ry="20" fill="#04203a" opacity="0.4"/><path d="M-58 14 L-46 -22 L-22 -34 L-8 -74 L18 -62 L28 -28 L50 -16 L60 14 Q0 34 -58 14 Z" fill="#a8e4f4" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><path d="M18 -62 L28 -28 L50 -16 L60 14 Q34 25 12 25 L4 -20 Z" fill="#4a9cc4" opacity="0.65"/><path d="M-22 -34 L-8 -74 L18 -62 L2 -46 L-8 -24 Z" fill="#fff"/></g>'; return { P, at, el: g, id: t.id }; });
+}
+function tdbLlacCriatures(L) {
+  if (L.taps && !L.desfet) { for (const T of L.taps) { T.el.classList.add("gone"); setTimeout(() => T.el.remove(), 500); } L.taps = null; }
+  if (L.taps?.[0] && (!L.taps[0].el.isConnected || !tdb.paths.includes(L.taps[0].P))) { for (const T of L.taps) T.el.remove(); L.taps = null; tdbLlacTaps(L); } // (el mapa s'ha tornat a dibuixar)
+  if (L.taps) for (const T of L.taps) { const D = TD_DEFENDERS[T.id].llac; for (const e of tdb.enemies) if (e.hp > 0 && !e.def.fake && tdbP(e) === T.P && Math.abs(e.dist - T.at) < D.len / 2) { tdbSlow(e, e.def.boss || e.def.giant ? D.tapa / 2 : D.tapa, 0.3); if (e.tapat !== T) { e.tapat = T; tdbHold(e, D.hold); tdbTellE(e, "pum!", "#dff8ff"); } } }
+  const V = tdbLlacDe("lliris")[0]; if (V) for (const e of tdb.enemies) if (e.nada && e.hp > 0) tdbSlow(e, TD_DEFENDERS[V.id].llac.lliris, 0.3);
+  for (const t of tdbLlacDe("ritme")) t.llacR = L.desfet ? 1 : TD_DEFENDERS[t.id].llac.ritme;
+  for (const t of tdbLlacDe("pesca")) { const D = TD_DEFENDERS[t.id].llac; if (tdb.time < (t.pescaT || 0) || !tdbFree(t)) continue; const e = tdb.enemies.filter(o => o.nada && o.hp > 0).sort((a, b) => b.dist - a.dist)[0]; if (!e) continue;
+    t.pescaT = tdb.time + D.pesca; e.pescT = tdb.time + D.hold; tdbHold(e, D.hold); const [x, y] = tdbS(...tdbPos(e)); tdbRestart(e.el, "pescada"); tdbBurst("neu", x, y - 10, 60, "#7fd0ea"); tdbTellE(e, "zas!", "#eafaff"); tdbDamage(e, tdbDm(t) * D.k, t, true); }
+  if (V && !L.lliris?.isConnected && tdbSeen()) { const g = document.querySelector("#tdb-bg .tdb-llac .la"), [x, y, rx, ry] = tdbGlacW().llac; if (g) { const c = document.createElementNS("http://www.w3.org/2000/svg", "g"); c.setAttribute("class", "tdb-lliris"); c.innerHTML = Array.from({ length: 16 }, (_, i) => { const a = i * 2.4 + 0.5, r = 0.48 + (i * 29 % 40) / 100; return `<g transform="translate(${(x + Math.cos(a) * rx * r).toFixed(0)} ${(y + Math.sin(a) * ry * r).toFixed(0)}) scale(${1.1 + i % 3 * 0.25})"><path d="M0 0 L26 -8 A28 16 0 1 0 24 9 Z" fill="${i % 2 ? "#3f9a5a" : "#58b46a"}" stroke="#1c5a3a" stroke-width="2.4"/>${i % 3 ? "" : '<path d="M-6 -2 C-18 -10 -16 -20 -14 -22 C-10 -20 -8 -18 -6 -14 C-6 -22 -4 -26 -2 -28 C2 -24 3 -20 2 -14 C6 -18 10 -20 12 -21 C13 -14 10 -6 2 -2 Z" fill="#ffd0ec" stroke="#c45a9a" stroke-width="1.8"/>'}</g>`; }).join(""); g.append(c); L.lliris = c; } }
+  if (!V && L.lliris) { L.lliris.remove(); L.lliris = null; }
+}
+function tdbCau(e) { const gran = e.def.boss || e.def.giant; tdbHold(e, TD_LLAC.caure); tdbTellE(e, "xof!", "#7fd0ea"); tdbDamage(e, e.maxHp * (gran ? TD_LLAC.boss : TD_LLAC.k) * (1 + tdArtBonus("llac")), null, true); }
 function tdbLlacCanvi(txt, c) { const [x, y] = tdbS(tdbGlacW().llac[0], tdbGlacW().llac[1]); tdbNumber(x, y - 150, `el llac ${txt}`, c, true); tdbBurst("gelcrac", x, y, 190, "#dff8ff"); tdbShakeMap?.(6, 350); }
 function tdbLlacDraw(L, z) { // el fons només canvia de classe; el rètol diu com va el llac, i la gebrada del Zero és una capa a banda
   if (!tdbSeen()) return; if (!L.el?.isConnected) { L.el = document.querySelector("#tdb-bg .tdb-llac"); L.k = null; }
