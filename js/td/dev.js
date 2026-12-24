@@ -68,6 +68,13 @@ const tdDev = {
     }
     tdSave(); tdRefreshAll(); toast("🪐 L'Abisme, la Metròpoli i la Glacera, oberts", "good");
   },
+  // els cristalls de les dues carreres, units (el premi del món 6 de la Metròpoli) i al màxim a tots els planetes
+  crystals() {
+    for (const b of ["informatic", "forestal"]) td.crysUnion[b] = true;
+    const ple = () => Object.fromEntries(Object.keys(TD_UPGRADES).map(id => [id, TD_UPGRADES[id].max + TD_UP_EXTRA]));
+    td.upgrades = ple(); for (const r of TD_UP_ROOMS) if (r !== td.upRoom) td.upBank[r] = ple();
+    tdSave();
+  },
   // totes les Matrícules d'Honor, i la que portes a cada planeta, ja en la forma evolucionada (abissal i de neó)
   evolved() {
     tdDev.planets();
@@ -112,7 +119,7 @@ const tdDev = {
   records() { tdMemoAll = true; if (!$("ship").hidden) tdShipGo(tdShipRoom); toast("🎒 Tots els records dels planetes, a les sales de la nau", "good"); },
   nocomics() { td.comics = {}; tdSave(); toast("💬 Còmics sense llegir: ixen en entrar a la sala o a la nau", "good"); },
   // tot el d'ací dalt de colp
-  news() { tdDev.unlockAll(); tdDev.evolved(); tdDev.uniques(); tdDev.notes(); tdDev.suits(); toast("✨ Totes les novetats desbloquejades", "good"); },
+  news() { tdDev.crystals(); tdDev.unlockAll(); tdDev.evolved(); tdDev.uniques(); tdDev.notes(); tdDev.suits(); toast("✨ Totes les novetats desbloquejades", "good"); },
   // combat
   mana(n = 500) { if (tdb) tdb.mana += n; },
   god(on = true) { if (tdb) tdb.god = on; },
@@ -144,7 +151,7 @@ const tdDev = {
 // (24/12, Marc) En mode desenvolupador, tot ve desbloquejat de sèrie. Es fa una vegada i es repetix quan el joc té coses noves (la firma canvia).
 // Abans se'n guarda una còpia; «Partida normal» la torna a posar i ja no es desbloqueja sola. Mai a la web publicada
 const TD_DEV_TOT = "estudi-dev-tot", tdDevCopia = () => `${TD_SAVE_KEY}-backup-dev`;
-const tdDevFirma = () => [TD_DEFENDERS, TD_WORLDS, TD_ENEMIES, TD_ARTIFACTS, TD_COMICS, TD_EGGS, TD_SUITS].map(o => Object.keys(o).length).join("-");
+const tdDevFirma = () => [TD_DEFENDERS, TD_WORLDS, TD_ENEMIES, TD_ARTIFACTS, TD_COMICS, TD_EGGS, TD_SUITS].map(o => Object.keys(o).length).join("-") + "-c2"; // (c2: els cristalls units i al màxim)
 function tdDevTot() {
   if (typeof DEV_ENABLED === "undefined" || !DEV_ENABLED || cloudProd() || !cloudWho() || tdViewingOf || tdSavingSuspended || typeof TD_SB_EVENT !== "undefined" || (tdb && !$("td-battle").hidden)) return;
   try {
