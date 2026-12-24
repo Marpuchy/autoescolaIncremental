@@ -53,9 +53,10 @@ function tdA2Phase(mode) {
   return td.a2?.imbued?.[mode] && tdA2GemPlanet(mode) ? 4 : TD_MH_PHASES.reduce((p, ph, i) => i < 4 && n >= ph.worlds ? i : p, 0); // (la 4, la forma abissal, només a l'Abisme)
 }
 // (15/12) la gemma: la de l'Abisme i, a la Metròpoli, la Gemma de neó (en passar el món 5 de cada planeta)
-const tdA2GemPlanet = mode => ["abisme", "metropoli"].includes(TD_MODE_PLANET[mode]);
+const tdA2GemPlanet = mode => ["abisme", "metropoli", "glacera"].includes(TD_MODE_PLANET[mode]);
 const TD_A2_GEM = { abisme: { name: "Gemma de l'Abisme", fill: "#2a1060", line: "#a98bff", in: "#5ff0ff", text: "La Gemma de l'Abisme s'ha fos amb l'arma: ja no és de la Terra, és de les fosses.", from: "Ve de la Terra", out: "Del fons de l'Abisme", hint: "La gemma es fon amb l'arma que t'has endut de la Terra. El que en surt només ho sap l'Abisme." },
-  metropoli: { name: "Gemma de neó", fill: "#2a0a2a", line: "#ff4ad8", in: "#4af0ff", text: "La Gemma de neó s'ha fos amb l'arma: ja no és de l'Abisme, és de la ciutat.", from: "Ve de l'Abisme", out: "Dels carrers de la Metròpoli", hint: "La gemma es fon amb l'arma que t'has endut de l'Abisme. El que en surt només ho sap la ciutat." } };
+  metropoli: { name: "Gemma de neó", fill: "#2a0a2a", line: "#ff4ad8", in: "#4af0ff", text: "La Gemma de neó s'ha fos amb l'arma: ja no és de l'Abisme, és de la ciutat.", from: "Ve de l'Abisme", out: "Dels carrers de la Metròpoli", hint: "La gemma es fon amb l'arma que t'has endut de l'Abisme. El que en surt només ho sap la ciutat." },
+  glacera: { name: "Gemma d'aurora", fill: "#0c3a40", line: "#3dffa8", in: "#8affd4", text: "La Gemma d'aurora s'ha fos amb l'arma: ja no és de la ciutat, és del nord.", from: "Ve de la Metròpoli", out: "Del cel de la Glacera", hint: "La gemma es fon amb l'arma que t'has endut de la Metròpoli. El que en surt només ho sap l'aurora." } };
 const tdA2GemOf = mode => TD_A2_GEM[TD_MODE_PLANET[mode]] || TD_A2_GEM.abisme;
 const tdA2Gem = mode => tdA2GemPlanet(mode) && tdClearedIn(mode, 5) && !td.a2?.imbued?.[mode] && !!tdA2Carry(tdBase(mode)); // la tens i encara no l'has usada
 // Imbuir: la gemma entra a l'arma i es fa la forma abissal (amb una animació que la revela)

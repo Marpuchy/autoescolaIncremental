@@ -156,11 +156,12 @@ Esperit amb l'allau (M4), Generador amb el cel (M5).
   tipus passa a gel). Triades per Marc: `gratacel` → Palau de glaç (disseny propi: res del palau de Frozen, que és de Disney), `nauping` → Trencaglaç, `mecha` →
   Gòlem de gel. Esbossos per aprovar: `tools/esbossos/boreal.js`. Per triar (A / B): `ciutatintel` (Base polar / Ciutat en una bola de neu), `parallamps` (Antena
   d'aurores / Estació del torb), `gatscarrer` (L'iglú dels gats / Els gats de Freyja), `riurenat` (Riu del desgel / Riu termal), `selvaurbana` (Taigà urbana / Yggdrasil).
-- (24/12) **Formes boreals de les Matrícules de la Metròpoli, en marxa** (Marc: 1A 2A 3A 4B 5A 6B 7A 8B). Dibuixos finals, per aprovar, a
-  `js/td/art/20-glacera-boreals.js` (`TD_MH_GLAC`, encara sense carregar als html): Palau de glaç (gratacel; propi, no el d'Elsa), Trencaglaç (nauping), Gòlem de gel
-  (mecha), Ciutat en una bola de neu (ciutatintel) · Antena d'aurores (parallamps), Els gats de Freyja (gatscarrer), Riu del desgel (riurenat) i la
-  Selva urbana: la fase 3 és Yggdrasil i la final, **Nidhogg**, que s'ha menjat l'arbre (Marc, 24/12). Nidhogg, amb les llums blaves (Marc: B). Les fases 0-3 també estan dibuixades (`TD_MH_GLAC[id].phases`), per aprovar.
-  Després: carregar-ho als html i a `tdMhApply`/`tdFormSvg`, noms i textos de cada fase, un element a gel, habilitats, i llevar `tdGlacForm`.
+- (24/12) **Formes boreals de les Matrícules de la Metròpoli: fetes i al joc**. Dibuixos (fases 0-4): `tdMhGlac()`
+  (`js/td/art/20-glacera-boreals.js`, es fan la primera vegada que calen). Dades: `TD_MH_GLAC_DATA` i `TD_MH_PHASES_GLAC` (data.js). Combat:
+  `js/td/battle/20-glacera-boreals.js`. La Gemma d'aurora: `TD_A2_GEM.glacera` (en passar el món 5). Palau de glaç (propi, no el d'Elsa), Trencaglaç, Gòlem de gel,
+  Ciutat en una bola de neu · Antena d'aurores, Els gats de Freyja, Riu del desgel i la Selva urbana, que a la 3 és Yggdrasil (amb un ull entre les arrels) i a la 4,
+  **Nidhogg** (negre i blau, amb llums blaves). Dany (3 distraccions, fase 4): 145-325.
+  Els gats de Freyja són el disseny C (carro de cara), amb dues ales de falcó d'una peça cada una; cada 6 tirs el carro (`carrofreyja`) creua el camí i arrolla.
 
 ## Ordre
 1. Planeta al mapa, arribada i les dues sales (**fet**). 2. Món 1 a les dues sales, amb les huit criatures bàsiques (**fet**). 3. La resta de criatures (**fet**).

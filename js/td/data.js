@@ -152,6 +152,62 @@ const TD_MH_PHASES_METRO = [
   { name: "Desconnectada", color: "#8a8a98", bolt: ["#8a8a98", "#e6e6ee", "#c0c0cc"] }, { name: "Reiniciant", color: "#a08ab8", bolt: ["#a08ab8", "#f0eaff", "#cfc0e8"] },
   { name: "Connectada", color: "#c08ad8", bolt: ["#c08ad8", "#fbeaff", "#e0c0f0"] }, { name: "Sobrecarregada", color: "#e07ae8", bolt: ["#e07ae8", "#fff0ff", "#4af0ff"] },
   { name: "De neó", color: "#ff4ad8", bolt: ["#ff4ad8", "#fff0fb", "#4af0ff"] }].map((m, i) => ({ ...TD_MH_PHASES[i], ...m }));
+// (24/12) Les Matrícules de la Metròpoli a la Glacera: el nom, els elements de la forma boreal (un, de gel), la descripció de cada fase (0-4) i el que
+// canvia a la 4 (la Gemma d'aurora, en passar el món 5). Dibuixos: tdMhGlac (js/td/art/20-glacera-boreals.js); combat: js/td/battle/20-glacera-boreals.js
+const TD_MH_GLAC_DATA = {
+  gratacel: { name: "Palau de glaç", el: "gel", el2: "llum", phase4: { special: { every: 8, type: "palauglac", n: 3, dur: 7, every2: 0.6, radius: 95, mult: 0.5, gela: 0.9 } }, desc: [
+    "Ha arribat a la Glacera dins d'un bloc de gel sencer. Darrere del gel, les finestres quasi no fan llum: només llança un feix fluix, com qualsevol comuna.",
+    "El bloc s'ha partit. Darrere de tot, les quatre torres menudes ja s'han fet de gel. Fa més mal, però encara dispara a una sola.",
+    "Les torres del mig també són de gel, i el feix torna a ramificar-se en Y. Encara no recorda com es replica.",
+    "Totes les torres són agulles de gel i a l'engranatge de π li han crescut les branques d'un floc. Torna la rèplica: naixen dos gratacels menuts al seu costat.",
+    "Boreal (imbuït amb la Gemma d'aurora): un palau de glaç amb set torres iguals, cada una a escala 0,6 de l'altra. Gel i llum: el feix fractal i, cada 8 tirs, les rèpliques naixen a la vora del camí: tres torres de gel que, durant 7 s, congelen la primera vegada les que passen i els van fent mal."] },
+  nauping: { name: "Trencaglaç", el: "gel", el2: "ombra", phase4: { special: { every: 7, type: "trencaglac", stun: 1.6, mult: 1.5, aigua: { len: 210, dur: 6, slow: 0.5, dps: 0.8 } } }, desc: [
+    "Ha arribat a la Glacera dins d'un bloc de gel sencer. Els rotors no giren. Només llança un ping fluix, com qualsevol comuna.",
+    "El bloc s'ha partit i la nau hi jau damunt, amb neu a les ales. Fa més mal, però encara dispara a una sola.",
+    "El gel s'ha desfet i ara sura: la proa se li ha fet de gel i li ha eixit una xemeneia. El raig torna a pegar més com més lluny.",
+    "Ja és un vaixell, amb pont, dues xemeneies i hèlix. Torna l'abducció: alça la més forta i la torna al principi.",
+    "Boreal (imbuïda amb la Gemma d'aurora): un trencaglaç que partix la placa amb la proa, amb el sonar davall de l'aigua. Gel i ombra: el ping de sempre i, cada 7 tirs, l'abducció, que deixa el gel partit al camí: durant 6 s, les que hi cauen naden a mitja velocitat i reben mal."] },
+  mecha: { name: "Gòlem de gel", el: "gel", el2: "fisic", phase4: { trossos: { n: 4, k: 0.4, radius: 190 }, special: { every: 6, type: "potadagel", radius: 130, mult: 2.4, stun: 1, gela: 1.3 } }, desc: [
+    "Ha arribat a la Glacera dins d'un bloc de gel sencer. Només es mou el punt roig del visor. Pega un colp fluix, com qualsevol comuna.",
+    "El bloc s'ha partit fins a la cintura i als muscles li han crescut cristalls. Fa més mal, però encara pega a una sola.",
+    "Els braços ja són de gel: el puny és un bloc sencer. Torna l'esquitx i el ganxo. Encara no recorda la potada.",
+    "El cos i les cames són blocs de gel; el cap encara és el de sempre. Torna la potada.",
+    "Boreal (imbuït amb la Gemma d'aurora): un gòlem de gel amb un cor d'aurora al pit. Gel i físic: el puny esclata i quatre trossos boten a les del voltant (un 40 %) i, cada 6 tirs, la potada deixa tot el grup congelat 1,3 s."] },
+  ciutatintel: { name: "Ciutat en una bola de neu", el: "gel", el2: "llum", phase4: { dmg: 38, special: { every: 6, type: "bolaneu", mult: 1.2, per: 0.2, max: 3, slow: 0.35, dur: 4, roig: 0.8 } }, desc: [
+    "Ha arribat a la Glacera dins d'un bloc de gel sencer. Els semàfors, apagats. Només envia un paquet de dades, com qualsevol comuna.",
+    "El bloc s'ha partit i les teulades són blanques. Fa més mal, però encara dispara a una sola.",
+    "Algú l'ha posada damunt d'una peanya. Tornen els semàfors intel·ligents als carrers.",
+    "Ara la tapa una bola de vidre, i la peanya té tres botons. Torna la xarxa de dades.",
+    "Boreal (imbuïda amb la Gemma d'aurora): la ciutat sencera dins d'una bola de neu, amb aurora i tot. Gel i llum: els semàfors de sempre i, cada 6 tirs, a més de la xarxa de dades, la bola s'agita: neva a tot el mapa, totes van un 35 % més a poc a poc 4 s i les del seu abast troben el semàfor en roig."] },
+  parallamps: { name: "Antena d'aurores", el: "electric", el2: "gel", phase4: { special: { every: 7, type: "tempestasolar2", len: 760, speed: 300, mult: 1.6, raig: 0.7, slow: 0.3, slowDur: 2.5 } }, desc: [
+    "Ha arribat a la Glacera dins d'un bloc de gel sencer. El núvol s'ha quedat fora. Només cau un llamp fluix, com qualsevol comuna.",
+    "El bloc s'ha partit i el terrat és blanc. Fa més mal, però encara pega a una sola.",
+    "El núvol s'ha gelat i a la punta ha aparegut un anell de llum. El llamp torna a botar a una altra, i torna la ràfega.",
+    "El núvol se n'ha anat: ara, damunt, hi ha la primera aurora, i els anells ja són tres. Torna la tempesta.",
+    "Boreal (imbuïda amb la Gemma d'aurora): una antena amb un cristall a la punta que crida les tempestes solars. Elèctric i gel: el llamp de sempre i, cada 7 tirs, tempesta solar: una cortina d'aurora recorre el camí cap a l'entrada, pega a totes les que troba, les alentix i va soltant raigs."] },
+  gatscarrer: { name: "Els gats de Freyja", el: "gel", el2: "fisic", phase4: { special: { every: 6, type: "carrofreyja", n: 6, mult: 1.4, carro: 1.1, speed: 420, len: 900, fall: 0.85, knock: 40, boss: 6 } }, desc: [
+    "Ha arribat a la Glacera dins d'un bloc de gel sencer. Els tres gats miren des de dins. Només en bota un, com qualsevol comuna.",
+    "El bloc s'ha partit i la paret és blanca. Fan més mal, però encara van a per una de sola.",
+    "Han deixat el carreró: els ha crescut el pèl dels gats del nord i tiren de la caixa, que ara té rodes. Tornen les emboscades.",
+    "La caixa s'ha fet un carro de fusta. Torna la colònia: sis gats boten alhora.",
+    "Boreals (imbuïts amb la Gemma d'aurora): els gats que tiren del carro de la deessa Freyja. Gel i físic: les emboscades de sempre i, cada 6 tirs, el carro es posa en marxa: creua el camí cap a l'entrada, arrolla i espenta arrere tot el que troba, i mentrestant sis gats boten a esgarrapar."] },
+  riurenat: { name: "Riu del desgel", el: "gel", el2: "natura", phase4: { blocs: { every: 7, n: 4, len: 420, speed: 260, mult: 0.8, knock: 55, boss: 8 } }, desc: [
+    "Ha arribat a la Glacera dins d'un bloc de gel sencer. El riu no corre. Només l'aigua que en regalima fa un poc de mal, com una comuna.",
+    "El bloc s'ha partit, però el riu encara té una placa de gel damunt. Fa més mal.",
+    "L'asfalt s'ha fet riba nevada i el riu torna a córrer, amb els primers blocs. Tornen les ones.",
+    "Han crescut cristalls als costats i baixen més blocs. Torna la plaga de mosquits.",
+    "Boreal (imbuït amb la Gemma d'aurora): el riu del desgel, davall de l'aurora. Gel i natura: les ones i els mosquits de sempre i, cada 7 s, quatre blocs de gel baixen pel camí cap a l'entrada i s'emporten arrere el que troben (els caps, molt poc)."] },
+  selvaurbana: { name: "Nidhogg", el: "gel", el2: "ombra", phase4: { special: { every: 6, type: "engolix", mult: 5, per: 0.08, max: 10 } }, desc: [
+    "Ha arribat a la Glacera dins d'un bloc de gel sencer. L'arbre dorm. Només li cau una fulla, com a qualsevol comuna.",
+    "El bloc s'ha partit i la copa és blanca. Fa més mal, però encara llança a una sola.",
+    "Les plaques d'asfalt s'han fet de gel i a la copa han nascut tres llumetes: són mons. Torna l'heura.",
+    "És Yggdrasil, l'arbre que aguanta els nou mons. Tornen les arrels que esclaten. Entre elles, si mires bé, hi ha un ull blau.",
+    "Boreal (imbuïda amb la Gemma d'aurora): Nidhogg, el drac que rosegava les arrels, s'ha menjat l'arbre. Gel i ombra: el que en queda encara cobrix el camí i, cada 6 tirs, ix de davall de terra i mossega la més forta amb ×5. Si se la menja, pega un 8 % més durant l'onada (fins a un 80 %). Als caps, només els mossega."] },
+};
+const TD_MH_PHASES_GLAC = [
+  { name: "Congelada", color: "#7f9fb4", bolt: ["#7f9fb4", "#e6f2f8", "#b4ccd8"] }, { name: "Desgelant-se", color: "#7fb8d4", bolt: ["#7fb8d4", "#eaf8ff", "#b8e0f0"] },
+  { name: "Gebrada", color: "#7fd8f4", bolt: ["#7fd8f4", "#effcff", "#c8f0ff"] }, { name: "Cristal·litzada", color: "#8affd4", bolt: ["#8affd4", "#f0fffa", "#a8ecff"] },
+  { name: "Boreal", color: "#3dffa8", bolt: ["#3dffa8", "#f0fffa", "#b46aff"] }].map((m, i) => ({ ...TD_MH_PHASES[i], ...m }));
 // per Matrícula: el segon element de la forma abissal, el nom, la descripció de cada fase i què canvia a la 4
 const TD_MH_ABYSS = {
   quantic: { el2: "aigua", name: "Processador abissal",

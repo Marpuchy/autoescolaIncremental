@@ -1,15 +1,6 @@
 // ===== ESTUDI: DIBUIXOS · la Glacera (planeta 4): criatures de l'arxiu polar i de la taigà, i les seues distraccions =====
 // El mateix estil de neó precís de la Metròpoli (TD_FI, 13-metropoli-precisa.js): formes exactes, tres gruixos de línia i peces reals
 // que es llancen (.pc.kN). viewBox 0-120, els peus a y ≈ 106. Les animacions: td/18-glacera.css
-// Les Matrícules de la Metròpoli a la Glacera, mentre no tinguen el seu dibuix boreal: el d'abans amb el gel damunt, fase a fase (de tancada
-// en un bloc a només els cristalls i l'aurora). La fa servir tdMhApply (el combat i el grimori) i tdFormSvg (la tria al mapa de l'espai)
-function tdGlacForm(svg, p) {
-  const vidre = (x, h, w, a = 0) => `<g transform="translate(${x} 106) rotate(${a})"><path d="M${-w} 0 L${-w * 0.7} ${-h * 0.72} L0 ${-h} L${w * 0.8} ${-h * 0.66} L${w} 0 Z" fill="#8fdcf4" stroke="#eafaff" stroke-width="1.6" stroke-linejoin="round"/><path d="M0 ${-h} L${w * 0.8} ${-h * 0.66} L${w} 0 H${w * 0.1} Z" fill="#3f9cc4"/></g>`;
-  const cel = p >= 2 ? `<g class="gf-cel"><path d="M4 34 C22 6 40 30 60 12 C80 -4 96 22 116 4 L116 30 C96 44 82 22 62 38 C42 52 24 30 4 56 Z" fill="#4dffb0" opacity="${p >= 3 ? 0.4 : 0.2}"/><path d="M4 22 C26 0 44 18 64 4 C84 -8 100 10 116 -4 L116 12 C98 22 84 8 64 20 C44 32 26 16 4 38 Z" fill="#a78bff" opacity="${p >= 3 ? 0.38 : 0.18}"/></g>` : "";
-  const peus = vidre(12, p >= 3 ? 34 : 24, 8, -10) + vidre(24, p >= 3 ? 20 : 15, 6, 4) + vidre(108, p >= 3 ? 38 : 26, 8.5, 9) + vidre(95, 17, 6, -5) + `<path d="M4 108 Q24 99 44 105 Q74 99 116 108 Q60 115 4 108 Z" fill="#e8f8ff"/>`;
-  const bloc = p <= 1 ? `<path d="M14 106 L8 52 L26 12 L66 2 L104 20 L113 62 L106 106 Z" fill="#a8ecff" fill-opacity="${p ? 0.16 : 0.34}" stroke="#eafaff" stroke-width="2.4" stroke-linejoin="round"/><path d="M20 60 L30 24" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity="0.7"/>${p ? `<path d="M66 2 L58 28 L72 44 L56 66 L66 84" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/>` : ""}` : "";
-  return cel + svg + bloc + peus;
-}
 (() => {
 const { f, N, P, B, D, C, mir, pc } = TD_FI, G = TD_GLOW, SNOW = "#e8f8ff", ICE = "#a8ecff";
 

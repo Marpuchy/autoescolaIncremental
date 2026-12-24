@@ -125,9 +125,9 @@ Object.assign(TDB_MT_SHOT, {
   puny(t, [e], D) { // (16/12) el puny ix disparat del braç del dibuix i hi torna
     const fist = t.svg?.querySelector(".fist"), from = fist ? tdbS(...tdbThrowFrom(t, "c", ".fist")) : tdbMtTop(t);
     if (fist) { fist.style.opacity = 0; clearTimeout(t.fistTO); t.fistTO = setTimeout(() => { fist.style.opacity = ""; }, 900 / Math.max(1, tdb.speed || 1)); }
-    tdbMtFly(from, tdbHead(e), MN_ART.puny, 0.32, () => { if (e.hp <= 0) return; const [x, y] = tdbPos(e), [hx, hy] = tdbHead(e);
+    tdbMtFly(from, tdbHead(e), MN_ART[D.trossos ? "punyGel" : "puny"], 0.32, () => { if (e.hp <= 0) return; const [x, y] = tdbPos(e), [hx, hy] = tdbHead(e);
       tdbDamage(e, t.stats.dmg, t); for (const o of tdb.enemies) if (o !== e && o.hp > 0 && !o.def.pile && tdbDistTo(o, x, y) <= D.fistR) tdbDamage(o, t.stats.dmg * 0.5, t);
-      tdbBurst("rafega", hx, hy, 34, "#ffb347"); tdbMtFly([hx, hy], from, MN_ART.puny, 0.3, null, 0.1); }, 0.12); },
+      tdbBurst("rafega", hx, hy, 34, "#ffb347"); tdbMtFly([hx, hy], from, MN_ART[D.trossos ? "punyGel" : "puny"], 0.3, null, 0.1); }, 0.12); },
   // Parallamps: el llamp cau del núvol i salta a una altra
   llamp(t, [e], D) { const [x, y] = tdbHead(e); tdbBolt([x + (Math.random() - 0.5) * 60, y - 230], [x, y], "#ffe14a"); tdbDamage(e, t.stats.dmg, t);
     const o = tdbMtNear(e, D.arc2.jump, new Set([e]))[0]; if (o) { tdbBolt([x, y], tdbHead(o), "#ffe14a"); tdbDamage(o, t.stats.dmg * D.arc2.k, t); } },
@@ -148,9 +148,9 @@ Object.assign(TD_SPECIAL_FX, {
     const pool = tdbInRange(t).filter(o => !o.def.pile); if (!pool.length) return;
     const e = pool.map(o => [o, pool.filter(q => tdbDistTo(q, ...tdbPos(o)) <= s.radius).length]).sort((a, b) => b[1] - a[1])[0][0];
     const [wx, wy] = tdbPos(e), [x, y] = tdbS(wx, wy), R = tdbS(wx + s.radius, wy)[0] - x;
-    tdbMtFly([x, y - 280], [x, y - 10], MN_ART.bota, 0.35, () => {
+    tdbMtFly([x, y - 280], [x, y - 10], MN_ART[s.gela ? "botaGel" : "bota"], 0.35, () => {
       tdbMtFx(`<ellipse class="mn-shock" cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" rx="${R.toFixed(0)}" ry="${(R * 0.42).toFixed(0)}" fill="${TD_GLOW.maq}" fill-opacity="0.15" stroke="${TD_GLOW.maq}" stroke-width="5"/>
-        <g transform="translate(${x.toFixed(0)} ${(y - 10).toFixed(0)})">${MN_ART.bota}</g>`, 700, "flash");
+        <g transform="translate(${x.toFixed(0)} ${(y - 10).toFixed(0)})">${MN_ART[s.gela ? "botaGel" : "bota"]}</g>`, 700, "flash");
       tdbShakeMap?.(6, 260);
       for (const o of tdb.enemies) if (o.hp > 0 && !o.def.pile && tdbDistTo(o, wx, wy) <= s.radius) { tdbDamage(o, t.stats.dmg * s.mult * ab, t, true); o.stunT = Math.max(o.stunT, o.def.boss ? s.stun / 3 : s.stun); }
     }, 0);

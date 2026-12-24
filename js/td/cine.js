@@ -12,7 +12,7 @@ function tdCineList(tab) {
   if (tab === "mitics") return Object.keys(TD_DEFENDERS).filter(id => TD_DEFENDERS[id].rar === "mitic" && mine(id)).sort(byPlace).map(id => ({ id, name: TD_DEFENDERS[id].name, where: tdPlanetOf(tdModeOf(id)), art: tdCreatureSvg(id), seen: tdKnown(id) || !!TD_MERGED[id], play: () => tdCineStage((host, done) => {
     const box = $("td-summon"), home = box.parentNode, next = box.nextSibling; host.append(box); tdReveal([{ id, stars: 1, after: () => { home.insertBefore(box, next); done(); } }]); }) }));
   if (tab === "fusions") return Object.keys(TD_FORGE).filter(id => TD_DEFENDERS[id]?.rar === "mh" && mine(id)).sort(byPlace).map(id => ({ id, name: TD_DEFENDERS[id].name, where: tdPlanetOf(tdModeOf(id)), art: tdCreatureSvg(id), seen: tdKnown(id), play: () => tdCineStage((host, done) => tdForgeAnim(id, { host, done })) }));
-  return Object.keys(TD_A2_GEM).filter(tdA2Unlocked).map(pl => { const mode = TD_A2_PLANETS[pl].rooms[room], id = tdA2Carry(room, pl), form = id && (TD_MH_METRO_DATA[id]?.name || TD_MH_ABYSS[id]?.name || TD_DEFENDERS[id].name);
+  return Object.keys(TD_A2_GEM).filter(tdA2Unlocked).map(pl => { const mode = TD_A2_PLANETS[pl].rooms[room], id = tdA2Carry(room, pl), form = id && (TD_MH_GLAC_DATA[id]?.name || TD_MH_METRO_DATA[id]?.name || TD_MH_ABYSS[id]?.name || TD_DEFENDERS[id].name);
     return { id: pl, name: form || TD_A2_GEM[pl].name, where: pl, art: id ? tdFormSvg(id, 4) : "", seen: !!(id && td.a2?.imbued?.[mode]), play: () => tdCineStage((host, done) => tdImbueShow(id, mode, done, form)) }; });
 }
 // (les Matrícules, amb la forma de la Terra mentre s'és al cine, com al grimori de la nau)

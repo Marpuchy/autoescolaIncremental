@@ -337,16 +337,18 @@ function tdMhApply() {
     TD_DEFENDERS[id] = p == null ? o : tdMhPhaseDef(id, p);
     if (typeof TD_ART !== "undefined") {
       const forms = typeof TD_MH_FORMS !== "undefined" && TD_MH_FORMS[id], mt = typeof TD_MH_METRO !== "undefined" && TD_MH_METRO[id]; // (15/12) les de l'Abisme, a la Metròpoli
-      TD_ART[id] = p == null ? TD_ART_ORIG[id] : forms ? forms[p] : mt ? { ...TD_ART_ORIG[id], svg: p >= 4 ? mt.svg : mt.phases[p], cls: mt.cls + (p >= 4 ? " neo4" : "") } : tdPlanetOf(tdModeOf(id)) === "metropoli" && typeof tdGlacForm === "function" ? { ...TD_ART_ORIG[id], svg: tdGlacForm(TD_ART_ORIG[id].svg, p), cls: `${TD_ART_ORIG[id].cls || ""} glac-ph` } : { ...TD_ART_ORIG[id], cls: `ph${p} ph-generic` };
+      TD_ART[id] = p == null ? TD_ART_ORIG[id] : forms ? forms[p] : mt ? { ...TD_ART_ORIG[id], svg: p >= 4 ? mt.svg : mt.phases[p], cls: mt.cls + (p >= 4 ? " neo4" : "") } : tdPlanetOf(tdModeOf(id)) === "metropoli" && typeof tdMhGlac === "function" ? tdGlacArt(id, p) : { ...TD_ART_ORIG[id], cls: `ph${p} ph-generic` };
     }
   }
 }
+// (24/12) les de la Metròpoli, a la Glacera: el dibuix de la fase (js/td/art/20-glacera-boreals.js)
+const tdGlacArt = (id, p) => { const o = TD_ART_ORIG[id] || TD_ART[id], M = tdMhGlac()[id]; return { ...o, svg: p >= 4 ? M.svg : M.phases[p], cls: `${o.cls || ""} glac-ph bor${p}`, ...(p >= 4 && M.proj ? { proj: M.proj, projs: null } : {}) }; };
 function tdMhPhaseDef(id, p) {
-  const o = TD_DEF_ORIG[id], ab = TD_MH_ABYSS[id] || (typeof TD_MH_METRO_DATA !== "undefined" && TD_MH_METRO_DATA[id]) || {}; // (les de l'Abisme, a la Metròpoli: TD_MH_METRO_DATA)
+  const o = TD_DEF_ORIG[id], ab = TD_MH_ABYSS[id] || (typeof TD_MH_METRO_DATA !== "undefined" && TD_MH_METRO_DATA[id]) || TD_MH_GLAC_DATA[id] || {}, gl = TD_MH_GLAC_DATA[id] ? { glacMH: true } : {}; // (les de l'Abisme, a la Metròpoli: TD_MH_METRO_DATA)
   const desc = ab.desc?.[p] || o.desc;
-  if (p <= 1) return { subj: o.subj, rar: o.rar, mode: o.mode, name: o.name, dmg: o.dmg, rate: o.rate, range: o.range, cost: o.cost, role: "single", el: o.el, phase: p, desc, ...(TD_MH_METRO_DATA?.[id] ? { metroMH: true } : {}) }; // com una comuna
-  if (p === 2) { const d = { ...o, phase: p, desc, ...(TD_MH_METRO_DATA?.[id] ? { metroMH: true } : {}) }; delete d.special; delete d.sigma; return d; } // (el Sumatori: la Σ és el seu especial)
-  if (p === 3 && !TD_MH_METRO_DATA?.[id]) return { ...o, phase: p, desc, ...(tdPlanetOf(o.mode) === "metropoli" ? { el2: "gel" } : {}) }; // (les de la Metròpoli, a la Glacera: ja mig de gel)
+  if (p <= 1) return { subj: o.subj, rar: o.rar, mode: o.mode, name: o.name, dmg: o.dmg, rate: o.rate, range: o.range, cost: o.cost, role: "single", el: o.el, phase: p, desc, ...gl, ...(TD_MH_METRO_DATA?.[id] ? { metroMH: true } : {}) }; // com una comuna
+  if (p === 2) { const d = { ...o, phase: p, desc, ...gl, ...(TD_MH_METRO_DATA?.[id] ? { metroMH: true } : {}) }; delete d.special; delete d.sigma; return d; } // (el Sumatori: la Σ és el seu especial)
+  if (p === 3 && !TD_MH_METRO_DATA?.[id]) return { ...o, phase: p, desc, ...gl, ...(tdPlanetOf(o.mode) === "metropoli" ? { el2: "gel" } : {}) }; // (les de la Metròpoli, a la Glacera: ja mig de gel)
   if (typeof TD_MH_METRO_DATA !== "undefined" && TD_MH_METRO_DATA[id]) { // (15/12) les de l'Abisme a la Metròpoli
     // des de la 3 («Sobrecarregada»), el seu atac propi (mt: tdbMtShot) i l'especial nou, més fluix; a la 4 («De neó»), sencer,
     // amb els passius i un element de ciutat. El pas per fotograma: tdbMhMetroTick
@@ -354,6 +356,7 @@ function tdMhPhaseDef(id, p) {
     if (p === 3) return { ...base, special: S4 ? { ...S4, every: S4.every + 2, mult: (S4.mult || 1) * 0.7, n: S4.n && Math.max(2, S4.n - 1), gens: S4.gens && S4.gens - 1, trains: S4.trains && S4.trains - 1, weak3: true } : o.special };
     return { ...base, ...(ab.phase4 || {}), name: ab.name, el: ab.el, el2: ab.el2 };
   }
+  if (gl.glacMH) return { ...o, ...ab.phase4, phase: p, desc, ...gl, name: ab.name, el: ab.el, el2: ab.el2 }; // (la forma boreal)
   return { ...o, ...(ab.phase4 || {}), phase: p, desc, name: ab.name || o.name, el2: ab.el2 || o.el2, abyss: true };
 }
 function tdStats(id, up = 0, pl = null) { // pl: el planeta del combat (si no, el de la sala on estàs)

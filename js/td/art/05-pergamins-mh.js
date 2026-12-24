@@ -20,7 +20,7 @@ function tdFormSvg(id, p) {
   const f = typeof TD_MH_FORMS !== "undefined" && TD_MH_FORMS[id]?.[p];
   const mt = !f && typeof TD_MH_METRO !== "undefined" && TD_MH_METRO[id]; // (15/12) les de l'Abisme a la Metròpoli
   if (mt) return `<svg viewBox="-6 -10 132 132" class="tdc tdc-${id} ${mt.cls}${p >= 4 ? " neo4" : ""}" aria-hidden="true" overflow="visible">${p >= 4 ? mt.svg : mt.phases[p]}</svg>`;
-  if (!f && typeof tdGlacForm === "function" && tdPlanetOf(tdModeOf(id)) === "metropoli") { const A = (typeof TD_ART_ORIG !== "undefined" && TD_ART_ORIG[id]) || TD_ART[id]; return `<svg viewBox="-6 -10 132 132" class="tdc tdc-${id} ${A.cls || ""} glac-ph" aria-hidden="true" overflow="visible">${tdGlacForm(A.svg, p)}</svg>`; } // (les de la Metròpoli, a la Glacera)
+  if (!f && typeof tdMhGlac === "function" && tdPlanetOf(tdModeOf(id)) === "metropoli") { const A = tdGlacArt(id, p); return `<svg viewBox="-6 -10 132 132" class="tdc tdc-${id} ${A.cls}" aria-hidden="true" overflow="visible">${A.svg}</svg>`; } // (les de la Metròpoli, a la Glacera)
   if (!f) return tdCreatureSvg(id);
   return `<svg viewBox="-6 -10 132 132" class="tdc tdc-${id} ${f.cls || ""}" aria-hidden="true" overflow="visible">${f.svg}</svg>`;
 }
