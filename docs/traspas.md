@@ -149,6 +149,10 @@ Pruebas rápidas: `python tools/proves/galeria.py granreina,tio salida.png 640 2
 
 **24/12 · Cerimònies de totes:** `js/td/cerimonia-totes.js` (motor `TD_K` i 80 escenes): les 24 mítiques i 32 Matrícules de la Terra, l'Abisme i la Metròpoli, i les 24 evolucions (12 abissals i 12 de neó, `tdEvo`: parteixen de la fase 3). Les de la Glacera ja en tenien. Pendent que Marc les revise des del mòbil i diga «publica». Propostes per a la mà de l'onada 100 a `tools/proves/ma100/ma.js` (sense triar).
 
+**24/12 · De visita (Marc a la sala de l'Alba i al revés), només mirar:** `TD_VISITA_OK` (lobby.js) és la llista de botons que SÍ que funcionen de visita; tots els altres s'apaguen sols (`tdVisitaMarca`) i un oient en captura els para. En entrar ja no es toca la partida de qui mira (`cloudVisita`, cloud.js). Prova: rev/visita.py.
+
+**24/12 · Úniques:** la fusió de l'Estrella i el Tió els gasta (`tdFusioFes`, nadal-reis.js; nivell més alt, combats guardats convertits). Escenes de les quatre a cerimonia-totes.js, `tdUniqShow` i la pestanya Úniques del cine. Prova: rev/fus.py.
+
 **24/12 · Armari d'aparença (premi del món 6 de la Glacera, 606 i 706; idea de Marc):** a l'estudiant, dues pestanyes: Equip (efectes) i Aparença (què es veu per espai: com l'equip, res, un artefacte o un vestit). `td.look`, `tdLook()`, `tdLookOpen()` a state.js; `tdLookSideHtml` a lobby.js. Els vestits de Nadal posats bonifiquen encara que no es vegen. Prova: rev/look.py.
 
 **24/12 · Transformacions amb història:** Marc volia que les 24 evolucions contaren el seu lore, com les del gel. Refetes: cada `tdEvo(id, k => …)` és una història (eines noves en `TD_EVO`: `k.A`, `k.dibuix`, `k.nit`, `k.recorre`, `k.traç`, `k.escriu`, `k.noves`). Falta que Marc les veja.

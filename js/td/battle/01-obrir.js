@@ -245,6 +245,7 @@ function tdResumeActive() {
 }
 
 function tdOpenBattle(worldId = 1, background = false) {
+  if (tdbViewing()) { if (!background) tdVisitaNo(); return; } // (de visita només es mira)
   tdMhApply(); // (la forma de la Matrícula de la Terra, si és l'Abisme)
   const world = TD_WORLDS.find(w => w.id === worldId && !w.soon);
   if (!world || tdWorldShut(world) || tdEventOver(world)) return;

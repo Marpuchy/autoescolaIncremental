@@ -1038,6 +1038,8 @@ body.hub-open:has(#hub-dialog:not([hidden])) #toasts { top: auto; bottom: 16px; 
 .visit-banner { position: fixed; z-index: 70; left: 50%; bottom: 14px; transform: translateX(-50%); display: flex; gap: 10px; align-items: center;
   background: #1f2430; color: #ffe27a; border: 2px solid #ffc23f; border-radius: 12px; padding: 8px 12px; font-weight: 700; max-width: calc(100vw - 24px); }
 .visit-banner[hidden] { display: none; }
+@media (max-width: 700px) { .visit-banner { left: 8px; right: 8px; bottom: 8px; transform: none; max-width: none; justify-content: space-between; padding: 6px 6px 6px 12px; font-size: 0.9rem; line-height: 1.2; } .visit-banner button { white-space: nowrap; min-height: 44px; }
+  body.visita :is(#td-lobby, #td-dialog) { padding-bottom: 72px; box-sizing: border-box; } body.visita #td-dialog .td-card { max-height: calc(100dvh - 104px); } body.visita #td-dialog .tdbook-spread { height: calc(100dvh - 226px); } }
 /* (a baix a l'esquerra: dalt tapava els comptadors de les barres) */
 body.proves::before { content: "🧪 PROVES"; position: fixed; z-index: 90; bottom: 6px; left: 6px; background: #ff8a1f; color: #1a1a1a; opacity: 0.85;
   font-weight: 900; font-size: 0.75rem; padding: 2px 7px; border-radius: 8px; pointer-events: none; }

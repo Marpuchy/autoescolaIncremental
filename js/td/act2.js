@@ -99,6 +99,7 @@ function tdGoHome() {
 // Eixir d'una sala d'estudi: de les de l'Abisme (l'Estació o la Cúpula), al vestíbul del planeta (les dues portes i
 // l'ascensor a la nau); de les de la Terra, com sempre (a la nau o a l'habitació)
 function tdLeaveRoom(room) {
+  if (typeof cloudVisita === "function" && cloudVisita(tdBase(room))) { tdGoHome(); return; } // (s'acaba la visita: a casa teua, no a la nau de l'altra persona)
   if (TD_MODE_PLANET[room] && tdA2Open()) { tdFromShip = true; tdOpenShip(TD_MODE_PLANET[room]); }
   else tdGoHome();
 }

@@ -672,3 +672,4 @@ iframe.tdbook-arena:not(.ready) { background: #07090f url("data:image/svg+xml,%3
 .tdb-card, .tdbook-tslot, .tdbook-mini { position: relative; }
 .td-cnode-next { font-size: 0.78rem; color: #cfe3ff; }
 .td-cnode-next span { color: #8fa0b8; }
+.td-card button.vis-no { opacity: 0.4; cursor: not-allowed; filter: grayscale(0.6); } /* (24/12) de visita a la sala de l'altra persona: només es mira */

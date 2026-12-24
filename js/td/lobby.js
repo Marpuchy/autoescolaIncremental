@@ -41,7 +41,7 @@ function tdOpenLobby(room = tdRoom) {
   if (tdMatriuBack && room === "informatic") { tdMatriuBack = false; setTimeout(() => toast("🎓 S'ha arreglat l'error de la Matriu inversa: ja la tens (i les còpies del Vector, en punts d'estrella)", "good"), 600); }
   if (typeof roomOpen === "function" && roomOpen()) closeRoom();
   tdRoom = TD_ROOMS[room] ? room : "informatic";
-  if (td.a2 && typeof tdA2Open === "function" && tdA2Open()) { const pl = tdPlanetOf(tdRoom); if (td.a2.last !== pl) { td.a2.last = pl; tdSave(); } } // (l'últim planeta on has estat)
+  if (td.a2 && !cloudVisita(tdBase(tdRoom)) && typeof tdA2Open === "function" && tdA2Open()) { const pl = tdPlanetOf(tdRoom); if (td.a2.last !== pl) { td.a2.last = pl; tdSave(); } } // (l'últim planeta on has estat)
   tdMhApply();
   if (typeof tdA2Gem === "function" && tdA2Gem(tdRoom)) setTimeout(() => toast(`💎 Tens la ${tdA2GemOf(tdRoom).name}: porta-la a l'altar (Fusió) per a imbuir la teua Matrícula`), 600);
   setPlace("td-" + tdRoom + (tdFromShip ? "@nau" : "")); // (@nau: s'hi ha entrat des de la nau, i s'hi torna)
@@ -50,12 +50,12 @@ function tdOpenLobby(room = tdRoom) {
   if (sb?.firstChild) sb.firstChild.textContent = tdBase(tdRoom) === "forestal" ? "🐸" : "🎓";
   const settle = () => {
     if (!tdFields().includes(tdSubj)) tdSubj = tdFields()[0];
-    if (tdViewingOf) return;
     tdUseRoomArtifacts(tdBase(tdRoom));
     tdUseRoomUpgrades(tdRoom); // cada sala, el seu cristall (també les de l'Abisme)
+    if (tdViewingOf) return;
     if (!TD_MODE_BASE[tdRoom] && tdStartRoom(tdRoom)) toast(`🎁 Benvinguda: dues criatures i 5 pergamins de cada camp`, "good");
   };
-  settle();
+  if (!cloudVisita(tdBase(tdRoom))) settle(); // (24/12: abans, en visitar l'altra sala, primer s'hi col·locava la partida de qui mira)
   cloudTdEnter(tdBase(tdRoom)).then(() => { settle(); cloudVisitBanner(); if (tdLobbyOpen()) tdRenderLobby(); return Promise.all([tdShareFetch(), typeof cloudMail === "function" && cloudMail()]); }).then(() => tdMailboxFlag());
   $("td-lobby").hidden = false;
   $("td-lobby").classList.toggle("forest", tdBase(tdRoom) === "forestal");
@@ -69,7 +69,8 @@ function tdOpenLobby(room = tdRoom) {
 // (20/12) les sales a on es pot anar des d'una sala: les de la teua línia (Marc, Informàtica; Alba, Forestal) de la Terra
 // i dels planetes on ja has arribat; en proves, totes les de tots els planetes
 function tdRoomsList() {
-  const test = typeof tdA2Test === "function" && tdA2Test(), base = typeof tdA2Room === "function" ? tdA2Room() : tdBase(tdRoom);
+  const test = typeof tdA2Test === "function" && tdA2Test(), base = !tdViewingOf && typeof tdA2Room === "function" ? tdA2Room() : tdBase(tdRoom);
+  if (tdViewingOf) return ["terra", ...Object.keys(TD_A2_PLANETS)].map(pl => ({ pl, room: pl === "terra" ? base : TD_A2_PLANETS[pl].rooms[base] })).filter(({ pl, room }) => TD_ROOMS[room] && (pl === "terra" || (tdA2Arrived(pl, base) && (pl !== "glacera" || tdGlacOn())))); // (de visita: les sales on ha arribat l'altra persona)
   const lines = test ? ["informatic", "forestal"] : [base], out = [];
   for (const pl of ["terra", ...Object.keys(TD_A2_PLANETS)]) for (const l of lines) {
     const r = pl === "terra" ? l : TD_A2_PLANETS[pl].rooms[l];
@@ -183,8 +184,20 @@ function tdRenderPanel() {
     for (const sel of [".tdbook-tabs", ".tdbook-head", ".tdbook-page.right", ".tdbook-nav"]) swap(sel);
     for (const [cls, top] of scr) { const n = cls === body.className ? body : body.querySelector("." + cls.trim().split(/\s+/).join(".")); if (n) n.scrollTop = top; }
   } else body.innerHTML = html;
+  tdVisitaMarca();
   tdArenaWatch();
   tdLobbyHud();
+}
+// (24/12, Marc) De visita a la sala de l'altra persona només es mira: es poden obrir les finestres, passar pàgines i canviar de pestanya. La
+// resta de botons (tirades, nivells, equip, mons, correu, apunts…) es veuen apagats i no fan res. Llista del que SÍ que es pot: tot el que
+// s'hi afija de nou queda bloquejat mentre no es pose ací
+const TD_VISITA_OK = ["atab", "forgesel", "mtab", "subj", "bktab", "bk", "goto", "filter", "tsort", "go", "recbook", "recx", "eslot", "looktab", "mailopen"];
+const tdVisitaOk = b => Object.keys(b.dataset).length > 0 && Object.keys(b.dataset).filter(k => k !== "field").every(k => TD_VISITA_OK.includes(k));
+const tdVisitaNo = () => toast(`👀 És la partida ${tdViewingOf ? cloudDe(tdViewingOf) : "de l'altra persona"}: només es pot mirar`, "info");
+function tdVisitaMarca() {
+  if (!tdViewingOf) return; const body = $("td-card-body");
+  for (const b of body.querySelectorAll("button")) if (!tdVisitaOk(b) && !b.disabled) { b.classList.add("vis-no"); b.setAttribute("aria-disabled", "true"); }
+  for (const i of body.querySelectorAll("input, select, textarea")) i.disabled = true;
 }
 // La demostració del grimori avisa quan ha arrancat (tddemo.html fa postMessage). Si acaba de carregar i no avisa, és que té
 // fitxers vells a la memòria del navegador (22/12: després d'una actualització, les criatures noves es quedaven en negre):
@@ -1126,6 +1139,9 @@ function initTdLobby() {
   $("td-summon").addEventListener("click", tdsTap);
   $("tds-skip").addEventListener("click", tdsSkip);
   $("tds-done").addEventListener("click", tdsClose);
+  for (const t of ["click", "change", "input", "submit"]) $("td-dialog").addEventListener(t, ev => { // de visita, res que canvie la partida (abans que cap altre botó ho reba)
+    if (!tdViewingOf) return; const b = ev.target.closest("#td-card-body button, #td-card-body input, #td-card-body select, #td-card-body form, #td-card-body [draggable]"); if (!b || (b.tagName === "BUTTON" && tdVisitaOk(b))) return;
+    ev.preventDefault(); ev.stopImmediatePropagation(); if (t === "click") tdVisitaNo(); }, true);
   $("td-card-body").addEventListener("click", ev => {
     const b = ev.target.closest("button");
     if (!b || b.disabled) return;

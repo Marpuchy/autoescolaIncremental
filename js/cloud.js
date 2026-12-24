@@ -202,6 +202,8 @@ function cloudEndVisit() {
 }
 // Joc d'estudi: la partida de l'altre es carrega en memòria (tdViewingOf) i no es guarda
 let tdViewingOf = null;
+const cloudDe = who => { const n = PLAYERS[who].name; return /^[aeiouàèéíòóú]/i.test(n) ? `d'${n}` : `de ${n}`; };
+const cloudVisita = room => { const o = ROOM_OWNER[room], who = cloudWho(); return !!who && !!o && o !== who && !PLAYERS[who].test; }; // entrar ací és anar de visita?
 async function cloudTdEnter(room) {
   const owner = ROOM_OWNER[room], who = cloudWho();
   if (!who || owner === who || PLAYERS[who].test) { if (tdViewingOf) cloudTdLeave(); return; } // el comú juga a les dues
@@ -225,8 +227,8 @@ function cloudTdLeave() {
 }
 const cloudVisitBanner = () => {
   const who = tdViewingOf || (sessionStorage.getItem("estudi-visita-autoescola") ? ROOM_OWNER.autoescola : null);
-  $("visit-banner").hidden = !who;
-  if (who) $("visit-banner-text").textContent = `👀 Mires la partida de ${PLAYERS[who].name}: no es guarda res`;
+  $("visit-banner").hidden = !who; document.body.classList.toggle("visita", !!who);
+  if (who) $("visit-banner-text").textContent = `👀 ${tdViewingOf ? `Sala ${cloudDe(who)} · només mirar` : `Mires la partida de ${PLAYERS[who].name}: no es guarda res`}`;
 };
 
 // ---- triar qui eres (la primera vegada) i ajustos (vitrina de l'habitació)
