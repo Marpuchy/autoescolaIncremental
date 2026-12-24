@@ -2424,7 +2424,7 @@ for (const w of TD_WORLDS) if (w.metro && w.hp) w.hp = +(w.hp * (TD_METRO_EASE[w
 // (24/12) Marc: «són molt fàcils els nivells de la Metròpoli». El bot no comprava ni el ◆5 ni el ×2 i jugava sense Matrícules: amb un equip com el de
 // veres (tools/td-real.py) passava els cinc primers mons d'una tirada. Puja la vida des de l'onada 30 cap avant (hpRamp); les primeres onades, igual
 const TD_MONS_RAMP = { // onada 30 cap avant, per sala i món (abans, 1,2 a la Metròpoli i 3 a la Glacera)
-  mti: [3.4, 3.8, 5.4, 5, 4.4, 2.4], mtf: [7, 3, 3.1, 2.8, 3.1, 1.5], gli: [9, 9, 11, 8, 4.8, 5.3], glf: [12, 12, 10, 7.5, 6.8, 8] };
+  mti: [3.4, 3.1, 5.4, 5, 4.4, 2.4], mtf: [7, 3, 3.1, 2.1, 3.1, 1.5], gli: [9, 9, 11, 8, 4.8, 5.3], glf: [12, 12, 10, 7.5, 6.8, 8] };
 for (const w of TD_WORLDS) if ((w.metro || w.glac) && !w.event && TD_MONS_RAMP[w.mode]) w.hpRamp = TD_MONS_RAMP[w.mode][w.id % 100 - 1] || w.hpRamp;
 
 // Un món s'obri quan s'ha superat el d'abans (needs)
