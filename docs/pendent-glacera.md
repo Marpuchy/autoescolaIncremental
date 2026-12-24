@@ -152,6 +152,10 @@ Esperit amb l'allau (M4), Generador amb el cel (M5).
   que reviuen o es dupliquen no tornen: `e.arxT`). Alba: `drachivern` (alé i bosc de bedolls, `tdb.desfets` amb `gm`) · `erugaexp` (patrulla el camí i
   espenta, `t.er`, amb límit per distracció; aura de caliu; desenterra) · `fenrir` (mossega, devora i creua el camí sencer; el Torb no el gela i pega més) ·
   `parcgel` (potades; torna a gelar les basses amb les que nedaven dins). Danys (danys.py, grup): 87-144. Falta provar-ho en un mòbil de veres.
+- (24/12) **Formes boreals de les de la Metròpoli, en marxa.** Es veu sempre la base i canvia peça a peça en cinc fases; la 4, amb la Gemma d'aurora (un dels dos
+  tipus passa a gel). Triades per Marc: `gratacel` → Palau de glaç (disseny propi: res del palau de Frozen, que és de Disney), `nauping` → Trencaglaç, `mecha` →
+  Gòlem de gel. Esbossos per aprovar: `tools/esbossos/boreal.js`. Per triar (A / B): `ciutatintel` (Base polar / Ciutat en una bola de neu), `parallamps` (Antena
+  d'aurores / Estació del torb), `gatscarrer` (L'iglú dels gats / Els gats de Freyja), `riurenat` (Riu del desgel / Riu termal), `selvaurbana` (Taigà urbana / Yggdrasil).
 - Falta: el dibuix boreal de cada Matrícula de la Metròpoli (ara, el de sempre amb gel i aurora damunt: `tdGlacForm`).
 
 ## Ordre
