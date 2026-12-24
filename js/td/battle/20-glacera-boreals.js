@@ -60,7 +60,7 @@ function tdbBorTick(dt) {
   for (const T of tdb.desfets || []) if (T.aigua && tdb.time - T.aigua.at >= 0.5) { T.aigua.at = tdb.time; for (const e of tdb.enemies) if (e.hp > 0 && !e.def.pile && tdbP(e) === T.P && e.dist >= T.a && e.dist <= T.b) tdbDamage(e, tdbDm(T.aigua.t) * T.F.dps * 0.5, T.aigua.t, false, 0.5); }
   for (const t of Object.values(tdb.towers)) { const B = TD_DEFENDERS[t.id].blocs; // Riu del desgel: els blocs que baixen pel camí i s'emporten el que troben
     if (!B || t.sleepT > 0 || (t.bloT = (t.bloT ?? B.every / 2) - dt) > 0) continue; const e = tdbReal(t).sort((a, b) => b.dist - a.dist)[0]; if (!e) { t.bloT = 0.4; continue; }
-    t.bloT = B.every; const P = tdbP(e), d0 = Math.min(P.total - 10, e.dist + 110);
+    t.bloT = B.every; if (tdbBor(t)) tdbNeoGest(t, "hab", 1.3); const P = tdbP(e), d0 = Math.min(P.total - 10, e.dist + 110);
     for (let k = 0; k < B.n; k++) { const g = el("g", { class: "tdb-reno gm-bloc" }, $("tdb-fx")), z = 1.5 + (k % 2) * 0.35; g.innerHTML = `<g class="rn-in"><g transform="scale(${z})"><path d="M-13 1 L-8 -7 L5 -9 L14 -3 L10 5 L-6 6 Z" fill="#fff" stroke="#d8f6ff" stroke-width="1.4"/><path d="M-13 1 L-6 6 L10 5 L14 -3 V4 L10 12 L-6 13 L-13 8 Z" fill="#66bfe0" stroke="#d8f6ff" stroke-width="1.2"/></g></g>`;
       (tdb.renos ||= []).push({ t, P, d: d0 + k * 62, end: Math.max(8, d0 - B.len), side: [-14, 12, 0][k % 3], dmg: tdbDm(t) * B.mult, hit: new Set(), el: g, v: B.speed, knock: B.knock, boss: B.boss, s: { slow: 0.25, dur: 1.5 } }); }
     const [x, y] = tdbS(...P.at(d0)); tdbNumber(x, y - 60, "desgel!", "#a8ecff", true); }

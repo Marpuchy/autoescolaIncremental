@@ -173,7 +173,7 @@ const TD_MH_GLAC_DATA = {
     "Els braços ja són de gel: el puny és un bloc sencer. Torna l'esquitx i el ganxo. Encara no recorda la potada.",
     "El cos i les cames són blocs de gel; el cap encara és el de sempre. Torna la potada.",
     "Boreal (imbuït amb la Gemma d'aurora): un gòlem de gel amb un cor d'aurora al pit. Gel i físic: el puny esclata i quatre trossos boten a les del voltant (un 40 %) i, cada 6 tirs, la potada deixa tot el grup congelat 1,3 s."] },
-  ciutatintel: { name: "Ciutat en una bola de neu", el: "gel", el2: "llum", phase4: { dmg: 38, special: { every: 6, type: "bolaneu", mult: 1.2, per: 0.2, max: 3, slow: 0.35, dur: 4, roig: 0.8 } }, desc: [
+  ciutatintel: { name: "Ciutat en una bola de neu", el: "gel", el2: "llum", phase4: { dmg: 38, mtShot: "globus", special: { every: 6, type: "bolaneu", mult: 1.2, per: 0.2, max: 3, slow: 0.35, dur: 4, roig: 0.8 } }, desc: [
     "Ha arribat a la Glacera dins d'un bloc de gel sencer. Els semàfors, apagats. Només envia un paquet de dades, com qualsevol comuna.",
     "El bloc s'ha partit i les teulades són blanques. Fa més mal, però encara dispara a una sola.",
     "Algú l'ha posada damunt d'una peanya. Tornen els semàfors intel·ligents als carrers.",
@@ -197,7 +197,7 @@ const TD_MH_GLAC_DATA = {
     "L'asfalt s'ha fet riba nevada i el riu torna a córrer, amb els primers blocs. Tornen les ones.",
     "Han crescut cristalls als costats i baixen més blocs. Torna la plaga de mosquits.",
     "Boreal (imbuït amb la Gemma d'aurora): el riu del desgel, davall de l'aurora. Gel i natura: les ones i els mosquits de sempre i, cada 7 s, quatre blocs de gel baixen pel camí cap a l'entrada i s'emporten arrere el que troben (els caps, molt poc)."] },
-  selvaurbana: { name: "Nidhogg", el: "gel", el2: "ombra", phase4: { special: { every: 6, type: "engolix", mult: 5, per: 0.08, max: 10 } }, desc: [
+  selvaurbana: { name: "Nidhogg", el: "gel", el2: "ombra", phase4: { mtShot: "alenegre", special: { every: 6, type: "engolix", mult: 5, per: 0.08, max: 10 } }, desc: [
     "Ha arribat a la Glacera dins d'un bloc de gel sencer. L'arbre dorm. Només li cau una fulla, com a qualsevol comuna.",
     "El bloc s'ha partit i la copa és blanca. Fa més mal, però encara llança a una sola.",
     "Les plaques d'asfalt s'han fet de gel i a la copa han nascut tres llumetes: són mons. Torna l'heura.",

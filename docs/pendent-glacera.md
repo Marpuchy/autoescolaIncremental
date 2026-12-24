@@ -161,11 +161,16 @@ Esperit amb l'allau (M4), Generador amb el cel (M5).
   `js/td/battle/20-glacera-boreals.js`. La Gemma d'aurora: `TD_A2_GEM.glacera` (en passar el món 5). Palau de glaç (propi, no el d'Elsa), Trencaglaç, Gòlem de gel,
   Ciutat en una bola de neu · Antena d'aurores, Els gats de Freyja, Riu del desgel i la Selva urbana, que a la 3 és Yggdrasil (amb un ull entre les arrels) i a la 4,
   **Nidhogg** (negre i blau, amb llums blaves). Dany (3 distraccions, fase 4): 145-325.
-  Els gats de Freyja són el disseny C (carro de cara), amb dues ales de falcó d'una peça cada una; cada 6 tirs el carro (`carrofreyja`) creua el camí i arrolla.
+  **Gestos (24/12):** cada una té repòs, atac i habilitat propis, amb el sistema de les de neó (`tdbNeoDo`): temps i tirs a
+  `js/td/battle/21-boreals-gestos.js`, moviments a `td/22-boreals.css`. Els gats de Freyja són el disseny C (carro de cara), amb dues ales de falcó d'una peça cada una; cada 6 tirs el carro (`carrofreyja`) creua el camí i arrolla.
 
 ## Ordre
 1. Planeta al mapa, arribada i les dues sales (**fet**). 2. Món 1 a les dues sales, amb les huit criatures bàsiques (**fet**). 3. La resta de criatures (**fet**).
    **Fet (23/12):** els quatre còmics (un sol menut en una gàbia, que furten disfressats de ninots de neu), el Cor (`tdGlacHeartSvg`, `tdGlacHeart`: el món 6
    dels dos, 606 i 706) i els records de la nau. Ixen sols quan toca. Els germans Gel i Pol queden només a les notes.
    **La Matrícula triada per a un planeta no es pot canviar** (Marc, 23/12); només a la versió de proves, des del grimori.
+**Món 6, triat per Marc (24/12):** 1B el llac el canvia l'equip (els colps de foc el desfan, els de gel el gelen; gelat, drecera; desfet, volta) · 2A Versió sense guardar:
+   en morir torna una vegada on era fa 4 s · 3A Bloc a la deriva: amb el llac desfet, les altres hi pugen i creuen · 4B L'Arxiu corrupte: les criatures de prop fallen un de
+   cada tres tirs · 5B L'Iceberg capgirat: amb mitja vida es gira i canvia el punt feble · 6A El Zero Absolut: com més a prop del final, més lentes van les criatures (les de
+   foc aguanten) · 7B El Desgel: tres fases (gota, riuada que espenta avant, onada que es partix). Dibuixos i fons per aprovar a `tools/proves/mon6/`.
 4. Mons 2, 3, 4 i 5 (**fets**); món 6. 5. Matrícules, formes boreals, Cor i còmic. Balanç al final de cada part.

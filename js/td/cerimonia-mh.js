@@ -140,7 +140,7 @@ Object.assign(TD_MUNTES_BOR, {
     tdMhV(tdMhRest(g, ".cel, .b, .rune, g"), 60, 106, null, 0, 0, "", 500); tdMhV(tdMhQ(g, ":scope > g[transform]"), 60, 106, ["scale(1, 0)", ["scale(1, 1.12)", 0.75], "none"], 300, 700);
     P.sort((a, c) => (Math.abs(a.x - m) - a.a / 60) - (Math.abs(c.x - m) - c.a / 60)).forEach((p, i) => { p.g.style.transformBox = "fill-box"; p.g.style.transformOrigin = "50% 100%"; const s = Math.abs(p.x - m) < 4 ? 0 : p.x < m ? 1 : -1, o = { duration: 850, delay: i ? 1350 + i * 250 : 650, easing: "cubic-bezier(0.2, 0.8, 0.3, 1)", fill: "both" };
       p.g.animate(i ? [{ transform: `translate(${s * 20}px, 34px) scale(0.8, 0.5)` }, { transform: "translateY(-3px)", offset: 0.75 }, { transform: "none" }] : [{ transform: "scale(0.9, 0)" }, { transform: "scale(1.01, 1.07)", offset: 0.75 }, { transform: "none" }], o); p.g.animate([{ opacity: 0, offset: 0 }], { ...o, duration: 200 }); });
-    const T = 1350 + (P.length - 1) * 250 + 850; tdMhMou(r, 60, 64, ["rotate(0)", "rotate(180deg)", "rotate(360deg)"], T - 300, 1100); tdMhV(cel, 60, 0, ["scale(1, 0.1)", "none"], T - 500, 1200, "ease-out", 800); tdMhEsclat(svg, 60, 0, T - 200, { n: 10, r: 40, c: ["#fff", "#ffb8ec", "#a8ecff"] });
+    const T = 1350 + (P.length - 1) * 250 + 850; tdMhMou(r, 60, 64, ["rotate(0)", "rotate(180deg)", "rotate(360deg)"], T - 300, 1100); tdMhV([cel, ...tdMhQ(g, ".fl")], 60, 0, ["scale(1, 0.1)", "none"], T - 500, 1200, "ease-out", 800); tdMhEsclat(svg, 60, 0, T - 200, { n: 10, r: 40, c: ["#fff", "#ffb8ec", "#a8ecff"] });
     return T + 850;
   },
   // Trencaglaç: ve de lluny, xoca contra la placa de gel i la trenca
@@ -158,14 +158,14 @@ Object.assign(TD_MUNTES_BOR, {
     O.forEach(([c, x, y], i) => { const at = 350 + i * 520, W = tdMuG(svg, `<g><ellipse cx="${x}" cy="${y}" rx="22" ry="20" fill="#5fc8ff" opacity="0.6"/></g><g>${Array.from({ length: 8 }, (_, j) => `<path transform="translate(${x} ${y}) rotate(${j * 45})" d="M0 -14 V-30 M0 -24 l-4 -5 M0 -24 l4 -5" stroke="#eafcff" stroke-width="2" fill="none" stroke-linecap="round"/>`).join("")}</g>`);
       tdMuA(W.children[0], x, y, [{ transform: "translateY(60px) scale(0.2, 0.5)", opacity: 0 }, { transform: "translateY(-3px) scale(0.8, 1.1)", opacity: 1, offset: 0.7 }, { transform: "scale(1.3, 1)", opacity: 0 }], at - 250, 620); tdMuA(W.children[1], x, y, [{ transform: "scale(0.3)", opacity: 0 }, { transform: "scale(1)", opacity: 1, offset: 0.4 }, { transform: "scale(1.35)", opacity: 0 }], at + 100, 600);
       tdMhV(k(c), x, y, ["scale(0.4, 0.6)", ["scale(1.06)", 0.6], "none"], at + 80, 480); });
-    const T = 3650; tdMhV(tdMhQ(b, ".visor"), 58, 22, ["scale(1, 0)", "none"], T - 200, 200, "ease-out", 60);
+    const T = 3650; tdMhV(tdMhQ(b, ".ale"), 0, 0, null, T + 200, 0, "", 500); tdMhV(tdMhQ(b, ".visor"), 58, 22, ["scale(1, 0)", "none"], T - 200, 200, "ease-out", 60);
     for (const [c, x, s] of [[".armL", 28, 1], [".armR", 92, -1]]) tdMhMou(k(c), x, 45, ["none", `translateY(-5px) rotate(${s * 16}deg)`, `translateY(-7px) rotate(${s * 20}deg)`, `translateY(-6px) rotate(${s * 18}deg)`, "none"], T + 100, 1000);
     tdMhMou(k(".muscles"), 60, 40, ["none", "scale(1.07)", "scale(1.1)", "scale(1.08)", "none"], T + 100, 1000); tdMhMou(k(".testa"), 60, 34, ["none", "translateY(-3px)", "translateY(-4px)", "none"], T + 100, 1000); tdMhEsclat(svg, 28, 78, T + 450, { n: 8, r: 24 }); tdMhEsclat(svg, 92, 78, T + 450, { n: 8, r: 24 });
     return T + 1200;
   },
   // Ciutat en una bola de neu: la ciutat puja, la bola es tanca, algú la sacseja i neva
   ciutatintel(svg, g) {
-    const neva = g.querySelector(".neva"), glob = neva.parentNode, cel = glob.querySelector(".cel"), b = glob.querySelector(".b"), fora = tdMhRest(g, ".rune").filter(n => n !== glob), vidre = n => tdMhCaixa(svg, n).dalt < 72, vid = [...tdMhRest(glob, ".cel, .neva, :has(.b)"), ...fora.filter(vidre)];
+    const neva = g.querySelector(".neva"), glob = neva.parentNode, cel = glob.querySelector(".cel"), b = glob.querySelector(".b"), arrel = g.querySelector(".bola") || g, fora = tdMhRest(arrel, ".rune").filter(n => n !== glob), vidre = n => tdMhCaixa(svg, n).dalt < 72, vid = [...tdMhRest(glob, ".cel, .neva, :has(.b)"), ...fora.filter(vidre)];
     const C = "fill=\"#8fdcff\" fill-opacity=\"0.22\" stroke=\"#f4fdff\" stroke-width=\"3\"", W = tdMuG(svg, `<g><path d="M60 -6 A52 52 0 0 0 30 88 H60 Z" ${C}/></g><g><path d="M60 -6 A52 52 0 0 1 90 88 H60 Z" ${C}/></g>`), B2 = tdMuG(svg, Array.from({ length: 34 }, (_, i) => `<circle r="${1.2 + i % 4 * 0.5}" fill="#fff"/>`).join(""));
     tdMhV(fora.filter(n => !vid.includes(n)), 60, 106, ["translateY(14px)", "none"], 0, 500); tdMhV(b, 60, 84, ["scale(0.9, 0)", ["scale(1, 1.06)", 0.8], "none"], 500, 950);
     [...W.children].forEach((n, i) => tdMhV(n, 60, 46, [`translate(${i ? 75 : -75}px, -8px) rotate(${i ? 40 : -40}deg)`, [`translateX(${i ? 14 : -14}px)`, 0.7], "none"], 1450, 950, "ease-in")); tdMhFora(W, 2500, 350);

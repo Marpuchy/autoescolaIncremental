@@ -25,7 +25,7 @@ function tdbDrawTower(t) {
 function tdbThrowFrom(t, side, sel = null) { // (sel: una peça concreta, com els nodes de l'Estrella de mar)
   // llegir la posició obliga a recalcular la pàgina (era més de la mitat del temps de JS del combat): es mesura una vegada per
   // criatura i peça, respecte d'on és, i es recorda. Les que volen o caminen es tornen a mirar, però com a molt una per pas
-  const mou = t.fx != null || t.w, key = (t.neoK || "") + (t.faceR ? "R" : "") + (sel || side), C = (t.throwAt ||= {})[key], [hx, hy] = mou ? tdbTPos(t) : tdb.world.slots[t.slot] || [0, 0];
+  const mou = t.fx != null || t.w, key = (t.neoK || "") + (t.faceR || t.mira ? "R" : "") + (sel || side), C = (t.throwAt ||= {})[key], [hx, hy] = mou ? tdbTPos(t) : tdb.world.slots[t.slot] || [0, 0];
   if (C && (!mou || tdb.time - C.t < 1.5 || tdb.readAt === tdb.time)) return [hx + C.dx, hy + C.dy];
   const part = sel ? t.svg?.querySelector(sel) : side === "c" ? null : t.svg?.querySelector(side === "r" ? ".ar" : ".al");
   const N = t.throwNo ||= {}; if (C && N[key] === undefined && !part) return [hx + C.dx, hy + C.dy];

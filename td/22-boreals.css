@@ -1,0 +1,131 @@
+/* ===== ESTUDI: les huit formes boreals (.bor4): el repòs, l'atac (.atk) i l'habilitat (.hab) =====
+   (24/12) Els posa js/td/battle/21-boreals-gestos.js (com 15-neo.css). --ns: 1 / velocitat del combat. Només transform i opacity. El colp cau cap al 28 % */
+.bor4 :is(.roda, .ulls, .mir, .punta, .rotor) { transform-box: fill-box; transform-origin: center; }
+.bor4 :is(.lluor, .esquitx, .esclat, .crescuda) { opacity: 0; }
+@keyframes b4-gira { to { transform: rotate(360deg); } }
+@keyframes b4-glop { 28% { opacity: 0.9; } }
+
+/* ---- Palau de glaç: el floc de la torre roda, una llum passa per les teulades i els flocs li donen voltes. Atac: s'encongix, s'estira i el floc dispara */
+.tdc-gratacel.bor4 .roda { animation: b4-gira 9s linear infinite; }
+.tdc-gratacel.bor4 .lluor { animation: b4-llu 5s linear infinite; } .tdc-gratacel.bor4 .l0 { animation-delay: 0.25s; } .tdc-gratacel.bor4 .l2 { animation-delay: 0.5s; }
+@keyframes b4-llu { 0%, 14%, 100% { opacity: 0; } 5% { opacity: 0.85; } }
+.tdc-gratacel.bor4 .fl { transform-box: fill-box; transform-origin: center; animation: b4-floc 4.4s ease-in-out infinite; } .tdc-gratacel.bor4 .f1 { animation-delay: -1.1s; } .tdc-gratacel.bor4 .f2 { animation-delay: -2.2s; } .tdc-gratacel.bor4 .f3 { animation-delay: -3s; } .tdc-gratacel.bor4 .f4 { animation-delay: -0.6s; } .tdc-gratacel.bor4 .f5 { animation-delay: -3.7s; }
+@keyframes b4-floc { 0%, 100% { transform: translateY(7px) rotate(0); } 50% { transform: translateY(-9px) rotate(120deg); } }
+.tdc-gratacel.bor4 .b { transform-box: view-box; transform-origin: 60px 106px; }
+.tdc-gratacel.bor4.atk .b { animation: b4-torre calc(0.8s * var(--ns, 1)) ease-out; } .tdc-gratacel.bor4.atk .roda { animation: b4-tret calc(0.8s * var(--ns, 1)) ease-in-out; } .tdc-gratacel.bor4.atk .lluor { animation: b4-glop calc(0.6s * var(--ns, 1)) ease-out; animation-delay: 0s; }
+@keyframes b4-torre { 16% { transform: scale(1.07, 0.9); } 34% { transform: scale(0.95, 1.1); } 60% { transform: scale(1.02, 0.98); } }
+@keyframes b4-tret { 28% { transform: rotate(200deg) scale(1.9); } 50% { transform: rotate(320deg) scale(1.3); } 100% { transform: rotate(360deg); } }
+.tdc-gratacel.bor4.hab .b { animation: b4-palau calc(1.4s * var(--ns, 1)) ease-in-out; } .tdc-gratacel.bor4.hab .roda { animation: b4-tret calc(0.7s * var(--ns, 1)) ease-in-out 2; } .tdc-gratacel.bor4.hab .lluor { animation: b4-glop calc(0.45s * var(--ns, 1)) ease-out 3; animation-delay: 0s; }
+@keyframes b4-palau { 18% { transform: scale(1.1, 0.8); } 36% { transform: scale(0.93, 1.2); } 70% { transform: scale(0.97, 1.13); } }
+
+/* ---- Trencaglaç: es gronxa damunt de l'aigua, els trossos de gel suren cada un al seu ritme i fumeja. Atac: alça la proa i cau; ix esquitx */
+.tdc-nauping.bor4 .hover { animation: b4-ones 3.4s ease-in-out infinite; transform-box: view-box; transform-origin: 58px 94px; }
+@keyframes b4-ones { 0%, 100% { transform: translateY(2px) rotate(-3deg); } 50% { transform: translateY(-4px) rotate(3deg); } }
+.tdc-nauping.bor4 .trencat > * { animation: b4-sura 2.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; } .tdc-nauping.bor4 .trencat > :nth-child(2n) { animation-delay: -1.2s; } .tdc-nauping.bor4 .trencat > :nth-child(3n) { animation-delay: -2s; }
+@keyframes b4-sura { 0%, 100% { transform: translateY(2.4px) rotate(-5deg); } 50% { transform: translateY(-3px) rotate(6deg); } }
+.tdc-nauping.bor4 .fum { transform-box: fill-box; transform-origin: 50% 100%; animation: b4-fum 2s ease-in-out infinite; }
+@keyframes b4-fum { 0%, 100% { transform: skewX(-8deg) scaleY(0.8); opacity: 0.75; } 50% { transform: skewX(12deg) scaleY(1.25); opacity: 1; } }
+.tdc-nauping.bor4 .esquitx { transform-box: view-box; transform-origin: 104px 92px; }
+.tdc-nauping.bor4.atk .hover { animation: b4-proa calc(0.9s * var(--ns, 1)) ease-in-out; } .tdc-nauping.bor4.atk .esquitx { animation: b4-esq calc(0.7s * var(--ns, 1)) calc(0.2s * var(--ns, 1)) ease-out; } .tdc-nauping.bor4.atk .ping { transform-box: fill-box; transform-origin: 50% 100%; animation: b4-pingg calc(0.7s * var(--ns, 1)) ease-out; }
+@keyframes b4-proa { 22% { transform: translateY(-8px) rotate(-13deg); } 42% { transform: translateY(5px) rotate(9deg); } 66% { transform: rotate(-4deg); } }
+@keyframes b4-esq { 0% { transform: scale(0.3); opacity: 0; } 30% { opacity: 1; } 100% { transform: scale(1.35) translateY(-8px); opacity: 0; } }
+@keyframes b4-pingg { 30% { transform: scale(2.4); opacity: 1; } 100% { transform: scale(3); opacity: 0; } }
+.tdc-nauping.bor4.hab .hover { animation: b4-trenca calc(1.4s * var(--ns, 1)) ease-in-out; } .tdc-nauping.bor4.hab .esquitx { animation: b4-esq calc(0.6s * var(--ns, 1)) calc(0.35s * var(--ns, 1)) ease-out 2; }
+@keyframes b4-trenca { 20% { transform: translate(-12px, -10px) rotate(-18deg); } 36% { transform: translate(14px, 6px) rotate(12deg); } 52% { transform: translate(9px, 0) rotate(-6deg); } 70% { transform: translate(4px, 1px) rotate(4deg); } }
+
+/* ---- Gòlem de gel: respira (el pit, els muscles, el cap), mira d'un costat a l'altre i trau baf. Atac: arma el braç, el cos gira i el solta */
+.tdc-mecha.bor4 :is(.tors, .muscles, .testa, .armL, .armR) { transform-box: view-box; }
+.tdc-mecha.bor4 .muscles { animation: b4-resp 3s ease-in-out infinite; transform-origin: 60px 60px; } .tdc-mecha.bor4 .testa { animation: b4-testa 6s ease-in-out infinite; transform-origin: 60px 38px; }
+@keyframes b4-resp { 50% { transform: translateY(-3.4px) scale(1.035, 1); } }
+@keyframes b4-testa { 0%, 100% { transform: translateY(0); } 20%, 38% { transform: translate(-3px, -2px) rotate(-6deg); } 60%, 80% { transform: translate(3px, -2px) rotate(6deg); } }
+.tdc-mecha.bor4 .armL { animation: b4-braL 3s ease-in-out infinite; transform-origin: 26px 50px; } .tdc-mecha.bor4 .armR { animation: b4-braR 3s ease-in-out infinite; transform-origin: 94px 50px; }
+@keyframes b4-braL { 0%, 100% { transform: rotate(-3deg); } 50% { transform: translateY(-3px) rotate(7deg); } }
+@keyframes b4-braR { 0%, 100% { transform: rotate(3deg); } 50% { transform: translateY(-3px) rotate(-7deg); } }
+.tdc-mecha.bor4 .ale { transform-box: fill-box; transform-origin: 100% 0; animation: b4-baf 3s ease-out infinite; }
+@keyframes b4-baf { 0%, 45% { transform: scale(0.2); opacity: 0; } 58% { opacity: 1; } 100% { transform: translate(-14px, 3px) scale(1.6); opacity: 0; } }
+.tdc-mecha.bor4.atk .armR { animation: b4-puny calc(0.95s * var(--ns, 1)) ease-in-out; } .tdc-mecha.bor4.atk .muscles, .tdc-mecha.bor4.atk .testa { animation: b4-gir calc(0.95s * var(--ns, 1)) ease-in-out; } .tdc-mecha.bor4.atk .tors { animation: b4-gir calc(0.95s * var(--ns, 1)) ease-in-out; transform-origin: 60px 106px; } .tdc-mecha.bor4.atk .armL { animation: b4-contra calc(0.95s * var(--ns, 1)) ease-in-out; }
+@keyframes b4-puny { 20% { transform: translate(5px, -4px) rotate(-42deg); } 32% { transform: translate(-3px, 2px) rotate(34deg) scale(1.12); } 60% { transform: rotate(12deg); } }
+@keyframes b4-gir { 20% { transform: translateX(3px) rotate(4deg); } 34% { transform: translateX(-5px) rotate(-6deg); } 64% { transform: rotate(1deg); } }
+@keyframes b4-contra { 20% { transform: rotate(-14deg); } 34% { transform: rotate(26deg); } }
+.tdc-mecha.bor4 .b { transform-box: view-box; transform-origin: 60px 107px; } .tdc-mecha.bor4.hab .b { animation: b4-salt calc(1.3s * var(--ns, 1)) ease-in; }
+@keyframes b4-salt { 12% { transform: scale(1.1, 0.84); } 24% { transform: translateY(-34px) scale(0.95, 1.07); animation-timing-function: ease-in; } 34% { transform: scale(1.16, 0.78); animation-timing-function: ease-out; } 52% { transform: translateY(-3px) scale(0.98, 1.03); } 70% { transform: none; } }
+
+/* ---- Ciutat en una bola de neu: es balanceja com una bola que algú acaba de tocar. Atac: s'infla, fa un flaix i escup la bola. Habilitat: la sacseja de veritat */
+.tdc-ciutatintel.bor4, .tdc-ciutatintel.bor4.agita { animation: none; } .tdc-ciutatintel.bor4 .bola { transform-box: view-box; transform-origin: 60px 107px; animation: b4-bola 4.6s ease-in-out infinite; }
+@keyframes b4-bola { 0%, 100% { transform: rotate(-2.6deg); } 50% { transform: rotate(2.6deg); } }
+.tdc-ciutatintel.bor4 .neva > * { animation-duration: 2.4s; } .tdc-ciutatintel.bor4 .cel { animation: b4-onda 3.6s ease-in-out infinite; }
+@keyframes b4-onda { 0%, 100% { transform: skewX(-12deg) scaleY(0.85); opacity: 0.75; } 50% { transform: skewX(12deg) scaleY(1.2); opacity: 1; } }
+.tdc-ciutatintel.bor4.atk .bola { animation: b4-escup calc(0.8s * var(--ns, 1)) ease-in-out; } .tdc-ciutatintel.bor4.atk .esclat { animation: b4-flaix calc(0.6s * var(--ns, 1)) ease-out; }
+@keyframes b4-escup { 16% { transform: scale(1.1, 0.88) rotate(-4deg); } 32% { transform: scale(0.93, 1.12) translateY(-4px) rotate(4deg); } 58% { transform: scale(1.03, 0.97); } }
+@keyframes b4-flaix { 0%, 18% { opacity: 0; } 34% { opacity: 0.6; } 100% { opacity: 0; } }
+.tdc-ciutatintel.bor4.hab .bola { animation: b4-sacseja calc(1.5s * var(--ns, 1)) ease-in-out; } .tdc-ciutatintel.bor4.hab .neva > * { animation-duration: 0.5s; } .tdc-ciutatintel.bor4.hab .esclat { animation: b4-flaix calc(1.2s * var(--ns, 1)) ease-out; }
+@keyframes b4-sacseja { 8% { transform: translateY(-16px) rotate(0); } 18%, 38%, 58% { transform: translateY(-16px) rotate(-19deg); } 28%, 48%, 68% { transform: translateY(-16px) rotate(19deg); } 80% { transform: translateY(-11px); } 88% { transform: scale(1.06, 0.92); } }
+
+/* ---- Antena d'aurores: els dos vels de l'aurora ondegen a contratemps, el cristall sura i gira, i els anells li pugen. Atac: el cristall s'alça, s'infla i ho tira tot avall */
+.tdc-parallamps.bor4 .cel { transform-origin: 50% 0; animation: b4-vel 4.2s ease-in-out infinite; } .tdc-parallamps.bor4 .cel ~ .cel { animation-delay: -2.1s; }
+@keyframes b4-vel { 0%, 100% { transform: skewX(-11deg) scaleY(0.82); opacity: 0.8; } 50% { transform: skewX(11deg) scaleY(1.2); opacity: 1; } }
+.tdc-parallamps.bor4 .punta { animation: b4-crist 3s ease-in-out infinite; }
+@keyframes b4-crist { 0%, 100% { transform: translateY(2px) scaleX(1); } 25% { transform: translateY(-1px) scaleX(0.45); } 50% { transform: translateY(-4px) scaleX(1); } 75% { transform: translateY(-1px) scaleX(0.45); } }
+.tdc-parallamps.bor4 .anells ellipse { transform-box: view-box; transform-origin: 60px 30px; animation: b4-puja 2.1s linear infinite; } .tdc-parallamps.bor4 .anells ellipse:nth-child(n + 3) { animation-delay: -0.7s; } .tdc-parallamps.bor4 .anells ellipse:nth-child(n + 5) { animation-delay: -1.4s; }
+@keyframes b4-puja { 0% { transform: translateY(9px) scale(1.15, 1); opacity: 0; } 25%, 65% { opacity: 1; } 100% { transform: translateY(-13px) scale(0.6, 1); opacity: 0; } }
+.tdc-parallamps.bor4.atk .punta { animation: b4-carrega calc(0.95s * var(--ns, 1)) ease-in-out; } .tdc-parallamps.bor4.atk .anells ellipse { animation-duration: 0.35s; } .tdc-parallamps.bor4.atk .cel { animation: b4-cau calc(0.95s * var(--ns, 1)) ease-in-out; animation-delay: 0s; } .tdc-parallamps.bor4.atk .raigs { animation: b4-glop calc(0.6s * var(--ns, 1)) ease-out; }
+@keyframes b4-carrega { 24% { transform: translateY(-9px) scale(1.5); } 34% { transform: translateY(5px) scale(1.15, 0.8); } 55% { transform: translateY(-2px); } }
+@keyframes b4-cau { 22% { transform: translateY(-7px) scaleY(0.7); } 36% { transform: translateY(5px) scaleY(1.6); opacity: 1; } }
+.tdc-parallamps.bor4.hab .punta { animation: b4-turbina calc(1.6s * var(--ns, 1)) ease-in-out; } .tdc-parallamps.bor4.hab .cel { animation: b4-cau calc(0.8s * var(--ns, 1)) ease-in-out 2; animation-delay: 0s; } .tdc-parallamps.bor4.hab .anells ellipse { animation-duration: 0.3s; }
+@keyframes b4-turbina { 10% { transform: translateY(-6px) scale(0.3, 1.3); } 20% { transform: translateY(-9px) scale(1.5); } 30% { transform: translateY(-9px) scale(0.3, 1.5); } 40% { transform: translateY(-9px) scale(1.6); } 55% { transform: translateY(-9px) scale(0.4, 1.4); } 70% { transform: translateY(-6px) scale(1.3); } }
+
+/* ---- Els gats de Freyja: baten les ales de falcó, el carro es gronxa, els tres gats parpellegen i el de dalt vigila. Atac: el gat d'eixe costat s'ajup, bota i torna a caure */
+.tdc-gatscarrer.bor4 .ales { animation: b4-ales 2.6s ease-in-out infinite; }
+@keyframes b4-ales { 0%, 100% { transform: scale(1, 1); } 45% { transform: scale(1.05, 0.8); } 60% { transform: scale(0.98, 1.06); } }
+.tdc-gatscarrer.glac-ph .gat { animation: b4-gat 2.2s ease-in-out infinite; } .tdc-gatscarrer.glac-ph .gg1 { animation-delay: -1.1s; }
+@keyframes b4-gat { 0%, 100% { transform: none; } 30% { transform: scale(1.025, 0.955); } 60% { transform: translateY(-1.6px) rotate(1.6deg) scale(0.99, 1.02); } }
+.tdc-gatscarrer.glac-ph .ulls { transform-box: fill-box; transform-origin: center; animation: gz-ulls 4.6s linear infinite; } .tdc-gatscarrer.glac-ph .gg1 .ulls { animation-delay: -1.7s; } .tdc-gatscarrer.glac-ph .mir .ulls { animation-delay: -3.1s; }
+.tdc-gatscarrer.glac-ph .mir { transform-box: fill-box; transform-origin: 50% 100%; animation: b4-mira 5s ease-in-out infinite; }
+@keyframes b4-mira { 0%, 100% { transform: none; } 15%, 38% { transform: translateX(-4px) rotate(-11deg); } 55%, 80% { transform: translateX(4px) rotate(11deg); } }
+.tdc-gatscarrer.bor4 .wheel { transform-box: fill-box; transform-origin: center; animation: b4-roda 2.6s ease-in-out infinite; }
+@keyframes b4-roda { 0%, 100% { transform: rotate(-9deg); } 50% { transform: rotate(9deg); } }
+.tdc-gatscarrer.bor4.atk[data-k="0"] .gg0 { animation: b4-botaL calc(0.95s * var(--ns, 1)) ease-in; animation-delay: 0s; } .tdc-gatscarrer.bor4.atk[data-k="1"] .gg1 { animation: b4-botaR calc(0.95s * var(--ns, 1)) ease-in; animation-delay: 0s; }
+@keyframes b4-botaL { 13% { transform: scale(1.12, 0.78); } 22% { transform: translate(-16px, -22px) rotate(-16deg); opacity: 1; } 27% { transform: translate(-28px, -26px) scale(0.7); opacity: 0; } 84% { transform: translate(-16px, -26px) scale(0.8); opacity: 0; } 90% { opacity: 1; } 96% { transform: scale(1.08, 0.88); } }
+@keyframes b4-botaR { 13% { transform: scale(1.12, 0.78); } 22% { transform: translate(16px, -22px) rotate(16deg); opacity: 1; } 27% { transform: translate(28px, -26px) scale(0.7); opacity: 0; } 84% { transform: translate(16px, -26px) scale(0.8); opacity: 0; } 90% { opacity: 1; } 96% { transform: scale(1.08, 0.88); } }
+.tdc-gatscarrer.bor4.atk .ales, .tdc-gatscarrer.bor4.hab .ales { animation: b4-aleteig calc(0.4s * var(--ns, 1)) ease-in-out 2; }
+@keyframes b4-aleteig { 50% { transform: scale(1.12, 0.62); } }
+.tdc-gatscarrer.bor4 .b { transform-box: view-box; transform-origin: 60px 104px; } .tdc-gatscarrer.bor4.hab .b { animation: b4-arranca calc(1.2s * var(--ns, 1)) ease-in; } .tdc-gatscarrer.bor4.hab .wheel { animation: b4-gira 0.3s linear infinite; }
+@keyframes b4-arranca { 18% { transform: scale(1.06, 0.88); } 36% { transform: translateY(-16px) rotate(-5deg) scale(1.04); } }
+
+/* ---- Riu del desgel: els blocs baixen surant, l'aigua corre de pressa i les boges s'inclinen. Quan solta els blocs, ve una crescuda */
+.tdc-riurenat.bor4 .gi { animation: b4-baixa 3.6s linear infinite; } .tdc-riurenat.bor4 .g1 .gi { animation-delay: -0.7s; } .tdc-riurenat.bor4 .g2 .gi { animation-delay: -1.5s; } .tdc-riurenat.bor4 .g3 .gi { animation-delay: -2.2s; } .tdc-riurenat.bor4 .g4 .gi { animation-delay: -2.9s; }
+@keyframes b4-baixa { 0% { transform: translate(2px, -9px) rotate(-7deg); opacity: 0; } 18% { opacity: 1; } 50% { transform: translate(-2px, 0) rotate(6deg); } 82% { opacity: 1; } 100% { transform: translate(1px, 9px) rotate(-4deg); opacity: 0; } }
+.tdc-riurenat.bor4 .fl { animation-duration: 0.7s; } .tdc-riurenat.bor4 .reeds { animation: b4-boges 2.6s ease-in-out infinite; }
+@keyframes b4-boges { 0%, 100% { transform: skewX(-6deg); } 50% { transform: skewX(6deg); } }
+.tdc-riurenat.bor4 .cel { animation: b4-onda 4.4s ease-in-out infinite; } .tdc-riurenat.bor4 .fly { animation: b4-libel 4s ease-in-out infinite; }
+@keyframes b4-libel { 0%, 100% { transform: translate(0, 0); } 25% { transform: translate(-16px, -8px) rotate(-9deg); } 50% { transform: translate(4px, -14px); } 75% { transform: translate(18px, -3px) rotate(9deg); } }
+.tdc-riurenat.bor4 .b { transform-box: view-box; transform-origin: 60px 106px; } .tdc-riurenat.bor4 .crescuda { transform-box: view-box; transform-origin: 60px 54px; }
+.tdc-riurenat.bor4.hab .b { animation: b4-tremola calc(1.2s * var(--ns, 1)) ease-in-out; } .tdc-riurenat.bor4.hab .crescuda { animation: b4-creix calc(1.3s * var(--ns, 1)) ease-in; } .tdc-riurenat.bor4.hab .gi { animation-duration: 0.6s; }
+@keyframes b4-tremola { 10%, 30% { transform: translateX(-2px); } 20%, 40% { transform: translateX(2px); } 55% { transform: scale(1.05, 0.96); } }
+@keyframes b4-creix { 0% { transform: scale(0.8, 0.05); opacity: 0; } 20% { opacity: 1; } 45% { transform: scale(1.12, 1.06); opacity: 1; } 100% { transform: scale(1.2, 1.12); opacity: 0; } }
+
+/* ---- Nidhogg: bat les ales, el coll li ondeja, belluga la punta de la cua i la llengua. Atac: tira el cap arrere, obri la boca i mossega l'aire amb l'alé */
+.tdc-selvaurbana.bor4 { animation: none; } .tdc-selvaurbana.bor4 .ala { animation: b4-ala 2.8s ease-in-out infinite; } .tdc-selvaurbana.bor4 .ala.far { animation-delay: -0.25s; }
+@keyframes b4-ala { 0%, 100% { transform: rotate(3deg); } 45% { transform: rotate(-13deg) scaleY(0.8); } 62% { transform: rotate(5deg) scaleY(1.06); } }
+.tdc-selvaurbana.bor4 .colls { animation: b4-coll 3.8s ease-in-out infinite; } .tdc-selvaurbana.bor4 .cap { transform-box: view-box; transform-origin: 52px 16px; animation: b4-cap 3.8s -0.5s ease-in-out infinite; }
+@keyframes b4-coll { 0%, 100% { transform: rotate(-2.5deg); } 50% { transform: rotate(4.5deg) translateY(-2px); } }
+@keyframes b4-cap { 0%, 100% { transform: rotate(4deg); } 50% { transform: rotate(-7deg); } }
+.tdc-selvaurbana.bor4 .volta { transform-box: view-box; transform-origin: 60px 100px; animation: b4-volta 3.8s ease-in-out infinite; } @keyframes b4-volta { 50% { transform: scale(1.02, 1.045); } }
+.tdc-selvaurbana.bor4 .cua > path:first-child { transform-box: fill-box; } .tdc-selvaurbana.bor4 .mand { transform-box: view-box; transform-origin: 6px 6px; animation: b4-mand 3.8s ease-in-out infinite; }
+@keyframes b4-mand { 0%, 60%, 100% { transform: none; } 78% { transform: rotate(-9deg); } }
+.tdc-selvaurbana.bor4.atk .colls { animation: b4-mos calc(0.95s * var(--ns, 1)) ease-in-out; } .tdc-selvaurbana.bor4.atk .mand { animation: b4-boca calc(0.95s * var(--ns, 1)) ease-in-out; } .tdc-selvaurbana.bor4.atk .ala { animation: b4-colpala calc(0.95s * var(--ns, 1)) ease-in-out; animation-delay: 0s; }
+@keyframes b4-mos { 24% { transform: rotate(17deg) translate(5px, -5px); } 38%, 58% { transform: rotate(-15deg) translate(-7px, 5px); } }
+@keyframes b4-boca { 20% { transform: rotate(-4deg); } 32%, 60% { transform: rotate(-30deg); } }
+@keyframes b4-colpala { 24% { transform: rotate(-24deg) scale(1.1, 0.8); } 42% { transform: rotate(12deg) scale(1.08, 1.12); } }
+@media (prefers-reduced-motion: reduce) { .tdc.bor4, .tdc.bor4 * { animation: none !important; } }
+
+/* ---- el que es veu al mapa: punxes que broten, anells, el bloc que cau, la columna d'aurora, l'urpada i la bola que esclata */
+.gb-punxes .px { transform-box: fill-box; transform-origin: 50% 100%; animation: b4-punxa 0.85s ease-out both; }
+@keyframes b4-punxa { 0% { transform: scale(0.6, 0); } 18% { transform: scale(1.05, 1.15); } 28%, 70% { transform: none; opacity: 1; } 100% { transform: scale(0.9, 0.1); opacity: 0; } }
+.gb-anell .an { animation: b4-anell 0.55s ease-out both; } .gb-anell .a2 { animation-delay: 0.07s; } @keyframes b4-anell { 0% { transform: scale(0.2); opacity: 1; } 100% { transform: scale(1.5); opacity: 0; } }
+.gb-cau .bl { animation: b4-bloc 0.3s ease-in both; } @keyframes b4-bloc { 0% { transform: translateY(-330px) rotate(-20deg); opacity: 0.4; } 70% { transform: none; opacity: 1; } 100% { transform: scale(1.3, 0.6); opacity: 0; } }
+.gb-columna .cl { transform-box: fill-box; transform-origin: 50% 0; animation: b4-colu 0.5s ease-out both; } @keyframes b4-colu { 0% { transform: scale(0.6, 0); } 22% { transform: scale(1.15, 1); opacity: 1; } 55% { transform: scale(0.9, 1); opacity: 0.9; } 100% { transform: scale(0.1, 1); opacity: 0; } }
+.gb-urpa .ur { stroke-dasharray: 1; animation: b4-urpa 0.45s ease-out both; } @keyframes b4-urpa { 0% { stroke-dashoffset: 1; } 35%, 60% { stroke-dashoffset: 0; opacity: 1; } 100% { opacity: 0; } }
+.gb-esclat .es { animation: b4-neuesc 0.55s ease-out both; } @keyframes b4-neuesc { 60% { opacity: 1; } 100% { transform: translate(var(--dx), var(--dy)) scale(0.4); opacity: 0; } }
+.gb-creix { animation: b4-bolac 0.46s ease-in both; } @keyframes b4-bolac { from { transform: scale(0.45); } to { transform: scale(1.35); } }
+.gb-ale { animation: b4-alep 0.26s ease-out both; } @keyframes b4-alep { from { transform: scale(0.4); } }

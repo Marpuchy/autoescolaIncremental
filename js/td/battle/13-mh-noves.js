@@ -52,7 +52,7 @@ Object.assign(TD_SPECIAL_FX, {
     const all = tdbInRange(t).filter(o => !o.def.pile).sort((a, b) => b.dist - a.dist).slice(0, s.n); if (!all.length) return;
     const [tx, ty] = tdbMtTop(t);
     all.forEach((e, i) => tdbLater(i * 0.08, () => { if (!tdb || tdb.over || e.hp <= 0) return; const from = [tx + (i % 3 - 1) * 26, ty + 10];
-      tdbMtFly(from, tdbHead(e), MN_ART.gat, 0.4, () => { if (e.hp <= 0) return; const [x, y] = tdbHead(e); tdbDamage(e, t.stats.dmg * s.mult * ab, t, true); tdbMnScratch(x, y); tdbMnClaw(t, e); }, 0.6); }));
+      const to = tdbHead(e), art = tdbBor(t) ? `<g transform="scale(0.8 ${to[0] >= from[0] ? 0.8 : -0.8})">${MN_ART.gatF}</g>` : MN_ART.gat; tdbMtFly(from, to, art, 0.4, () => { if (e.hp <= 0) return; const [x, y] = tdbHead(e); tdbDamage(e, t.stats.dmg * s.mult * ab, t, true); tdbMnScratch(x, y); tdbMnClaw(t, e); }, 0.6); }));
     tdbNumber(tx, ty - 50, `🐈‍⬛ la colònia! ×${all.length}`, TD_GLOW.fau, true);
   },
 });
