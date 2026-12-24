@@ -861,6 +861,31 @@ const TD_DEFENDERS = {
   horta:       { mode: "mtf", subj: "cns", rar: "mitic", name: "Horta urbana", dmg: 111, rate: 0.45, range: 280, cost: 150, role: "pcs", pcs: 3, tomato: { radius: 40, k: 0.5, slow: 0.4, dur: 5, max: 5 },
                  horta: { mana: 25, dur: 20, demo: 10 },
                  desc: "Un bancal elevat amb tomaqueres, enciams i la regadora. Llança tomates madures a poc a poc: esclaten, esquitxen les del voltant (la meitat) i es queden al terra 5 s, on les que hi passen van un 40 % més lentes. A l'inici de cada onada cull: dona maná (25) i les criatures del voltant reben una millora de 20 s (més mal o més ritme, a torns)." },
+  // les Matrícules d'Honor natives de la Glacera (24/12): js/td/battle/19-glacera-mh.js
+  guineuaurora:{ mode: "gli", subj: "alg", rar: "mh", name: "Guineu de l'aurora", dmg: 72, rate: 0.95, range: 310, cost: 170, role: "rosa", aurora: { sempre: true, segueix: 260 },
+                 special: { every: 6, type: "rosasencera", mult: 1.4, slow: 0.35, dur: 3 },
+                 desc: "L'Iceberg integral i la Guineu polar, fets u. A Finlàndia diuen que l'aurora ix de la cua d'una guineu que escombra la neu. Esta en té set: cada tir, una cua dibuixa un pètal de la rosa polar (r = cos 3θ) i pega a totes les que toca. Cada 6 tirs, la rosa sencera: set pètals, ×1,4 a tot el seu abast, i caminen un 35 % més a poc a poc 3 s. Al món de l'Aurora, la cortina de llum va darrere d'ella, i qualsevol color li va bé." },
+  llopgel:     { mode: "gli", subj: "prg", rar: "mh", name: "Llop del gel", dmg: 38, rate: 0.6, range: 310, cost: 170, role: "branques", branques: { len: 330, speed: 360, fall: 0.74, merge: 0.5, side: 0.5, radius: 90 },
+                 special: { every: 5, type: "rebase", len: 900, mult: 1.5 },
+                 desc: "El Commit congelat i els Gossos de la cua, fets u. A cada atac es dividix en dues branques, una verda i una taronja, i cada una corre per un camí, cap a l'entrada. Quan acaben fan el merge: la mitat de tot el mal que han fet les dues cau de colp damunt del grup més atapeït. Damunt del gel corren el doble. Cada 5 atacs, les branques són molt més llargues i peguen un 50 % més." },
+  canorails:   { mode: "gli", subj: "maq", rar: "mh", name: "Canó de raïls", dmg: 150, rate: 0.45, range: 330, cost: 170, role: "rail", rail: { w: 26, clavilla: 3 },
+                 special: { every: 4, type: "sobrecarrega", mult: 1.7 },
+                 desc: "El Trineu maglev i el Superconductor, fets u. Dos raïls d'imants i cap fregament: carrega i dispara un raig que creua tot el mapa en línia recta, i travessa totes les que troba. Cada 4 tirs, sobrecàrrega: un raig més ample, ×1,7. Al Gel prim, els tirs clavillen les basses que travessen, i la sobrecàrrega les trenca de colp." },
+  granarxivera:{ mode: "gli", subj: "dad", rar: "mh", name: "La Gran Arxivera", dmg: 82, rate: 1, range: 310, cost: 170, role: "arxiu", arxiu: { max: 12, k: 0.12, top: 1.6 },
+                 special: { every: 6, type: "expedient", n: 7, mult: 0.7 },
+                 desc: "El Testimoni de gel i el Mussol nival, fets u. Cada distracció que cau, on siga, queda arxivada en una fitxa (en guarda les dotze millors) i torna a eixir com a munició: com més vida tenia, més mal fa. Cada 6 tirs obri l'expedient: set fitxes de colp. Les que es dupliquen o reviuen, si estan al seu abast, queden arxivades del tot i no tornen." },
+  drachivern:  { mode: "glf", subj: "mnt", rar: "mh", name: "Drac de l'hivern", dmg: 68, rate: 0.9, range: 300, cost: 170, role: "ale", ale: { half: 24, slow: 0.25, dur: 2 },
+                 special: { every: 6, type: "nevada", mult: 1.3, gela: 1.2, bosc: { len: 260, dur: 6, slow: 0.45 } },
+                 desc: "El Bosc de bedolls i la Barrera d'allaus, fets u: un drac d'escorça, amb banyes de bedoll i avets a l'esquena. Bufa un alé de neu que pega a totes les que té davant i les frena un 25 %. Cada 6 tirs porta l'hivern: ×1,3, congela tot un tram del camí 1,2 s i hi fa créixer un bosc de bedolls, que durant 6 s alentix un 45 % les que hi passen (i, si hi havia gel, ja no llisca)." },
+  erugaexp:    { mode: "glf", subj: "pin", rar: "mh", name: "Eruga d'expedició", dmg: 85, rate: 0.95, range: 320, cost: 170, role: "eruga", aura: { radius: 235, dmg: 0.2, warm: true }, torb: { warm: 260 }, allau: { troba: 4000 },
+                 eruga: { v: 85, torna: 170, len: 520, max: 150, boss: 26, k: 0.5, every: 0.5 }, special: { every: 7, type: "llevaneus", mult: 2, dur: 3 },
+                 desc: "La Cabana refugi i la Sonda de neu, fetes una: una casa amb erugues. Patrulla el camí amb la pala davant: espenta cap arrere el que troba (cada una, fins a 150; els caps, 26) i li fa mal, mentre llança sondes a la més avançada. Les criatures de prop del seu lloc fan un 20 % més de mal i no es congelen. Cada 7 tirs va a tota màquina 3 s: el doble de mal i torna a espentar-les totes. A l'Allau, desenterra de seguida les criatures soterrades." },
+  fenrir:      { mode: "glf", subj: "fau", rar: "mh", name: "Fenrir", dmg: 80, rate: 0.85, range: 310, cost: 170, role: "fenrir", boca: { radius: 75, side: 0.4, at: 0.12 }, furia: 0.5,
+                 special: { every: 6, type: "cacera", mult: 1.2, fall: 0.8, speed: 780, at: 0.2 },
+                 desc: "La Manada de llops i el Linx boreal, fets u: el llop gegant dels mites del nord, que va trencar totes les cadenes. Mossega amb una boca enorme (les del costat, un 40 %) i devora la que quede per davall del 12 % de vida. Cada 6 mossegades es solta: creua el camí sencer, de l'eixida a l'entrada, atropella tot el que troba i devora les que estan per davall del 20 % (els caps, no). Al Torb, la ràfega no el gela i, mentre bufa, pega un 50 % més." },
+  parcgel:     { mode: "glf", subj: "cns", rar: "mh", name: "Parc del permagel", dmg: 52, rate: 0.8, range: 280, cost: 170, role: "parc", gebre: { slow: 0.25, dur: 1.6, knock: 14, boss: 3 },
+                 special: { every: 6, type: "permagel", mult: 1.3, gela: 1.1, slow: 0.45, dur: 4, presa: 3 },
+                 desc: "El Rogle de bous mesquers i el Ren migrador, fets u: una reserva on els animals, xafant la neu, mantenen la terra gelada. Una potada cada un, per torns: pega a totes les del seu abast i les frena un 25 %; la del bou, a més, les espenta. Cada 6 potades, permagel: ×1,3, congelades 1,1 s i un 45 % més lentes 4 s. Al Gel prim, torna a gelar les basses trencades, i les que nedaven queden preses 3 s." },
 };
 // Com s'aconseguixen les de Matrícula d'Honor: a l'onada 100 del món (world) es guanya la recepta o la pedra
 const TD_FORGE = {
@@ -899,6 +924,15 @@ const TD_FORGE = {
   gatscarrer:  { world: 502, from: ["mapatxe", "cervolciutat"], key: "📜 Recepta de la colònia de gats de carrer" },
   riurenat:    { world: 503, from: ["compactadora", "hotel"], key: "📜 Recepta del riu renaturalitzat" },
   selvaurbana: { world: 504, from: ["heura", "arrel"], key: "📜 Recepta de la selva urbana" },
+  // la Glacera (24/12): una per assignatura, als mons 1-4 de cada sala
+  guineuaurora:{ world: 601, from: ["iceberg", "guineu"], key: "📜 Recepta de la guineu de l'aurora" },
+  llopgel:     { world: 602, from: ["commitgel", "gossos"], key: "📜 Recepta del llop del gel" },
+  canorails:   { world: 603, from: ["maglev", "superconductor"], key: "📜 Recepta del canó de raïls" },
+  granarxivera:{ world: 604, from: ["testimoni", "mussol"], key: "📜 Recepta de la gran arxivera" },
+  drachivern:  { world: 701, from: ["bedolls", "barrerallaus"], key: "📜 Recepta del drac de l'hivern" },
+  erugaexp:    { world: 702, from: ["cabana", "sondaneu"], key: "📜 Recepta de l'eruga d'expedició" },
+  fenrir:      { world: 703, from: ["llops", "linx"], key: "📜 Recepta de Fenrir" },
+  parcgel:     { world: 704, from: ["mesquers", "ren"], key: "📜 Recepta del parc del permagel" },
 };
 
 // Distraccions (enemics). lore: la descripció del bestiari (amb gràcia, com al compendi de l'autoescola); desc: què fa.
@@ -1286,8 +1320,8 @@ const TD_DEFENDER_ELEMENT = { mamut: "buit", ieti: "gel", aurora: "electric", or
 // Les Matrícules d'Honor tenen dos elements: cada colp fa la meitat del dany amb cadascun
 const TD_DEFENDER_ELEMENT2 = { granreina: "llum", tio: "natura", estrellareis: "arca", tioreis: "foc", dron: "electric", pimare: "arca", quantic: "buit", spaghetti: "foc", turing: "arca", os: "natura", matriu: "arca", xarxa: "arca", vm: "arca", aguila: "natura", sumatori: "arca", brigada: "natura" };
 // Matrícules de l'Abisme: l'element de les seues ingredients, i el segon, el de l'altra (o el de l'Abisme)
-Object.assign(TD_DEFENDER_ELEMENT, { nauping: "llum", gatscarrer: "ombra", gratacel: "llum", mecha: "neo", parallamps: "electric", riurenat: "aigua", ciutatintel: "llum", selvaurbana: "natura", espiral: "buit", crancreial: "arca", dijkstra: "aigua", observatori: "llum", tonyines: "aigua", boscsubmari: "natura", anell: "electric", geotermica: "aigua", hidra: "ombra", balenaremoli: "aigua", reservafosa: "natura", clinica: "aigua" });
-Object.assign(TD_DEFENDER_ELEMENT2, { nauping: "ombra", gatscarrer: "fisic", gratacel: "neo", mecha: "fisic", parallamps: "aigua", riurenat: "natura", ciutatintel: "neo", selvaurbana: "fisic", espiral: "aigua", crancreial: "fisic", dijkstra: "llum", observatori: "fisic", tonyines: "fisic", boscsubmari: "aigua", anell: "aigua", geotermica: "foc", hidra: "foc", balenaremoli: "arca", reservafosa: "llum", clinica: "natura" });
+Object.assign(TD_DEFENDER_ELEMENT, { guineuaurora: "gel", llopgel: "gel", canorails: "electric", granarxivera: "gel", drachivern: "natura", erugaexp: "foc", fenrir: "fisic", parcgel: "gel", nauping: "llum", gatscarrer: "ombra", gratacel: "llum", mecha: "neo", parallamps: "electric", riurenat: "aigua", ciutatintel: "llum", selvaurbana: "natura", espiral: "buit", crancreial: "arca", dijkstra: "aigua", observatori: "llum", tonyines: "aigua", boscsubmari: "natura", anell: "electric", geotermica: "aigua", hidra: "ombra", balenaremoli: "aigua", reservafosa: "natura", clinica: "aigua" });
+Object.assign(TD_DEFENDER_ELEMENT2, { guineuaurora: "buit", llopgel: "arca", canorails: "gel", granarxivera: "arca", drachivern: "gel", erugaexp: "fisic", fenrir: "ombra", parcgel: "natura", nauping: "ombra", gatscarrer: "fisic", gratacel: "neo", mecha: "fisic", parallamps: "aigua", riurenat: "natura", ciutatintel: "neo", selvaurbana: "fisic", espiral: "aigua", crancreial: "fisic", dijkstra: "llum", observatori: "fisic", tonyines: "fisic", boscsubmari: "aigua", anell: "aigua", geotermica: "foc", hidra: "foc", balenaremoli: "arca", reservafosa: "llum", clinica: "natura" });
 for (const [id, d] of Object.entries(TD_DEFENDERS)) { d.el = TD_DEFENDER_ELEMENT[id] || "fisic"; if (TD_DEFENDER_ELEMENT2[id]) d.el2 = TD_DEFENDER_ELEMENT2[id]; }
 // weak: feble a; strong: forta contra; why: per què (al bestiari)
 const TD_ENEMY_ELEMENTS = {

@@ -90,7 +90,8 @@ function tdbGlacEnemy(e, d, dt) {
   }
 }
 function tdbGlacKill(e) { // quan en cau una
-  if (e.def.cadena && !(e.forgetT > 0)) for (let i = 0; i < e.def.cadena.n; i++) tdbSpawn(e.type, Math.max(0, e.dist - 26 - i * 26), false, tdbP(e), "mini");
+  tdbGmArxiva(e); // (la Gran Arxivera)
+  if (e.def.cadena && !(e.arxT > tdb.time) && !(e.forgetT > 0)) for (let i = 0; i < e.def.cadena.n; i++) tdbSpawn(e.type, Math.max(0, e.dist - 26 - i * 26), false, tdbP(e), "mini");
   if (!e.def.boss && !e.def.giant && !e.kind) tdb.ultima = e.type; // (la que torna a enviar el Reenviat)
   if (e.def.clavilla && e.bas && !(e.forgetT > 0)) e.bas.clav += e.def.clavilla;
   if (e.def.bruta && !(e.forgetT > 0)) tdbBruta(tdbP(e), e.dist, e.def.bruta);
@@ -247,14 +248,14 @@ Object.assign(TD_SPECIAL_FX, {
 // els que corren pel camí cap a l'entrada: els rens i el trineu (v: velocitat; ice: mal de més al gel; knock: espenta)
 function tdbRenosTick(dt) {
   for (const R of [...tdb.renos]) {
-    R.d -= (R.v || 330) * dt; const on = R.d <= R.P.total;
+    R.d -= (R.v || 330) * (R.patina && R.gel ? R.patina : 1) * dt; const on = R.d <= R.P.total;
     if (R.d <= R.end || tdb.towers[R.t.slot] !== R.t || !R.el.isConnected) { R.el.classList.add("gone"); setTimeout(() => R.el.remove(), 300); tdb.renos = tdb.renos.filter(o => o !== R); R.done?.(); continue; }
     const [x, y] = R.P.at(Math.min(R.P.total, R.d)), [x2, y2] = R.P.at(Math.max(0, Math.min(R.P.total, R.d) - 8)), [sx, sy] = tdbS(x, y), [ax, ay] = tdbS(x2, y2);
     if (Math.abs(ax - sx) > 1) R.m = ax > sx ? -1 : 1;
-    const gel = R.ice && tdbIceIv(R.P).some(([a, b]) => R.d >= a && R.d <= b); if (R.ice) R.el.classList.toggle("gel", gel);
+    const gel = R.gel = (R.ice || R.patina) && tdbIceIv(R.P).some(([a, b]) => R.d >= a && R.d <= b); if (R.ice) R.el.classList.toggle("gel", gel);
     const rot = R.ice && Math.abs(ay - sy) > 2 ? (ay > sy ? -1 : 1) * (R.m || 1) * 62 : 0; // (el trineu s'inclina en pujar i baixar)
     R.el.style.opacity = on ? 1 : 0; R.el.setAttribute("transform", `translate(${sx.toFixed(0)} ${(sy + R.side).toFixed(0)}) rotate(${rot}) scale(${R.m || 1} 1)`);
-    if (on) for (const e of tdb.enemies) if (e.hp > 0 && !e.def.pile && !R.hit.has(e) && tdbDistTo(e, x, y) < 34) { tdbDamage(e, R.dmg * (gel ? R.ice : 1) * Math.max(0.3, (R.fall || 1) ** R.hit.size), R.t, gel); R.hit.add(e); if (R.s) tdbSlow(e, R.s.slow, R.s.dur);
+    if (on) for (const e of tdb.enemies) if (e.hp > 0 && !e.def.pile && !R.hit.has(e) && tdbDistTo(e, x, y) < 34) { tdbDamage(e, R.dmg * (gel && R.ice ? R.ice : 1) * Math.max(0.3, (R.fall || 1) ** R.hit.size), R.t, gel); R.hit.add(e); if (R.s) tdbSlow(e, R.s.slow, R.s.dur); if (R.devora) tdbGmDevora(R.t, e, R.devora);
       if (R.knock && e.hp > 0) e.dist = Math.max(0, e.dist - (e.def.boss || e.def.giant ? R.boss : R.knock)); }
   }
 }
@@ -768,9 +769,9 @@ function tdbAllauEnemy(e, d, dt) {
 const TD_AURORA = { w: 330, v: 125, bo: 0.4, mal: 0.15, ordre: ["blau", "verd", "roig"], nom: { blau: "llum blava", verd: "llum verda", roig: "llum roja" }, tipus: { gel: "blau", aigua: "blau", natura: "verd", electric: "verd", llum: "verd", foc: "roig", fisic: "roig", arca: "roig", buit: "roig", neo: "roig", ombra: "roig" } };
 const tdbAurEs = (id, c) => { const D = TD_DEFENDERS[id]; return !!D && (TD_AURORA.tipus[D.el] === c || (!!D.el2 && TD_AURORA.tipus[D.el2] === c)); };
 function tdbAurTick(dt) {
-  const [vx, , vw] = tdbGlacW().view, a = vx + 330, b = vx + vw - 330; // (sempre damunt del mapa del principi, encara que haja crescut)
+  const [vx, , vw] = tdbGlacW().view, G = Object.values(tdb.towers).find(t => TD_DEFENDERS[t.id].aurora?.segueix), S = TD_DEFENDERS.guineuaurora.aurora.segueix, gx = G ? Math.max(vx + 330 + S, Math.min(vx + vw - 330 - S, tdb.world.slots[G.slot][0])) : 0, a = G ? gx - S : vx + 330, b = G ? gx + S : vx + vw - 330; // (la Guineu de l'aurora: la cortina va darrere d'ella)  (sempre damunt del mapa del principi, encara que haja crescut)
   const A = tdb.aur ||= { x: a, s: 1, i: 0, c: TD_AURORA.ordre[0], t: 0, a0: 1 };
-  A.x += A.s * TD_AURORA.v * dt; if (A.x > b || A.x < a) { A.x = Math.max(a, Math.min(b, A.x)); A.s = -A.s; A.i = (A.i + 1) % 3; A.c = TD_AURORA.ordre[A.i]; A.nou = tdb.time; }
+  A.x += A.s * TD_AURORA.v * dt; if ((A.x > b && A.s > 0) || (A.x < a && A.s < 0)) { if (!G) A.x = Math.max(a, Math.min(b, A.x)); A.s = -A.s; A.i = (A.i + 1) % 3; A.c = TD_AURORA.ordre[A.i]; A.nou = tdb.time; }
   if ((A.t -= dt) <= 0) { A.t = 0.12; tdbAurTorres(A); }
   tdbAurDraw(A);
 }

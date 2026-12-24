@@ -238,9 +238,9 @@ function tdbDamage(e, amount, src = null, big = false, tick = 0) { // tick: sego
     e.tickAcc = (e.tickAcc || 0) + amount;
     if ((e.tickT = (e.tickT || 0) + tick) >= 0.5 || e.hp <= 0) { tdbNumber(x, y - e.size, Math.round(e.tickAcc), color, false, cls); e.tickAcc = 0; e.tickT = 0; }
   } else tdbNumber(x, y - e.size, Math.round(amount), color, big || k > 1, cls);
-  if (e.hp <= 0 && e.def.revifa && !e.revifat && !(e.forgetT > 0)) { tdbRevifa(e); return; } // (el Foc zombi)
+  if (e.hp <= 0 && e.def.revifa && !e.revifat && !(e.forgetT > 0) && !(e.arxT > tdb.time)) { tdbRevifa(e); return; } // (el Foc zombi)
   if (e.hp <= 0) { tdbOnKill(e, src); tdbKill(e); }
-  else if (e.def.fork && !(e.forgetT > 0) && (e.gen || 0) < e.def.fork.gens && e.hp <= e.maxHp / 2) tdbFork(e);
+  else if (e.def.fork && !(e.forgetT > 0) && !(e.arxT > tdb.time) && (e.gen || 0) < e.def.fork.gens && e.hp <= e.maxHp / 2) tdbFork(e);
 }
 // Esclats propis de les criatures de l'Abisme (cada un amb el seu dibuix i la seua animació a td.css)
 // El col·lapse abissal (Processador abissal): l'esquer s'encén, s'obri un remolí d'aigua fosca amb venes de llum que
@@ -571,7 +571,7 @@ function tdbKill(e, byTower) {
   // als mons de 100 onades les distraccions no donen maná (es guanya en passar l'onada); el de les criatures, sí
   tdb.mana += (tdb.idle ? 0 : e.def.mana) + (byTower ? TD_DEFENDERS[byTower.id].manaOnKill || 0 : 0);
   tdb.saber += e.def.saber * TD_DIFFICULTY.saber * (1 + 0.1 * td.upgrades.saber + tdArtBonus("saber")) * (tdb.idle && tdb.wave > TD_IDLE.extAt ? TD_IDLE.lateSaber : 1);
-  if (e.def.splitInto && !(e.forgetT > 0)) for (const off of [-18, 18]) tdbSpawn(e.def.splitInto, Math.max(0, e.dist + off), false, tdbP(e));
+  if (e.def.splitInto && !(e.forgetT > 0) && !(e.arxT > tdb.time)) for (const off of [-18, 18]) tdbSpawn(e.def.splitInto, Math.max(0, e.dist + off), false, tdbP(e));
   if (e.def.burst && !(e.forgetT > 0)) { const B = e.def.burst, [x, y] = tdbPos(e), [sx, sy] = tdbS(x, y); // la Bateria inflada: rebenta i empeny les del voltant
     tdbBurst("cavit", sx, sy - 40, B.radius * 0.5, "#9fff6a"); tdbNumber(sx, sy - 90, "💥", "#9fff6a");
     for (const o of tdb.enemies) if (o !== e && o.hp > 0 && tdbDistTo(o, x, y) <= B.radius) o.dist = Math.min(tdbP(o).total - 40, o.dist + B.push * (e.growK || 1)); }

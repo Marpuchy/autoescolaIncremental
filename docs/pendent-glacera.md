@@ -145,12 +145,13 @@ Esperit amb l'allau (M4), Generador amb el cel (M5).
   Criatures (camp `aurora`): `sempre` (Generador), `guarda` (Globus: 4 s més), `encerta` (Oracle), `encomana` (Superconductor) i `rebrot`
   (Bedolls). Peces: `aurora` (el bo, +60 %; els altres, +20 %). Bot (`--mon=5 --temps=7000`), gli: Nv. 5 i 10, onada 39; Nv. 15, 59; final, 99.
   glf: 29, 39, 39 i 100. (Compte: al bot, els errors de la pàgina ixen per stderr; no amagar-los.)
-- (24/12) **Matrícules natives, en marxa** (abans del món 6, Marc): quatre per sala, llegendària + èpica de la mateixa assignatura, als mons 1-4.
-  Els huit dibuixos, aprovats el 24/12 (`js/td/art/19-glacera-mh.js`). Falten les habilitats (primer, proposar), les
-  receptes (`TD_FORGE`), les animacions, el grimori i el balanç.
-  gli: `guineuaurora` (Iceberg + Guineu; cos de nit i set cues) · `llopgel`, Llop del gel (Commit + Gossos; de gel, amb el commit dins) · `canorails` (Trineu maglev +
-  Superconductor) · `granarxivera` (Testimoni + Mussol). glf: `drachivern`, Drac de l'hivern (Bedolls + Barrera; Marc va demanar un drac a Forestal) · `erugaexp`
-  (Cabana + Sonda) · `fenrir`, Fenrir (Llops + Linx; abans Cacera salvatge) · `parcgel` (Bous + Ren).
+- (24/12) **Matrícules natives: fetes.** Quatre per sala, llegendària + èpica de la mateixa assignatura, receptes a l'onada 100 dels mons 1-4 (`TD_FORGE`).
+  Dibuixos: `js/td/art/19-glacera-mh.js` (`.dir`: les de perfil es giren). Combat: `js/td/battle/19-glacera-mh.js`. Animacions: `td/21-glacera-mh.css`.
+  Marc: `guineuaurora` (pètals de la rosa polar; la cortina de l'Aurora la seguix) · `llopgel` (dues branques, una per camí, i merge amb la meitat del
+  mal; pel gel, el doble de ràpid) · `canorails` (raig de punta a punta; clavilla i trenca basses) · `granarxivera` (munició amb la vida de les que cauen; les
+  que reviuen o es dupliquen no tornen: `e.arxT`). Alba: `drachivern` (alé i bosc de bedolls, `tdb.desfets` amb `gm`) · `erugaexp` (patrulla el camí i
+  espenta, `t.er`, amb límit per distracció; aura de caliu; desenterra) · `fenrir` (mossega, devora i creua el camí sencer; el Torb no el gela i pega més) ·
+  `parcgel` (potades; torna a gelar les basses amb les que nedaven dins). Danys (danys.py, grup): 87-144. Falta provar-ho en un mòbil de veres.
 - Falta: el dibuix boreal de cada Matrícula de la Metròpoli (ara, el de sempre amb gel i aurora damunt: `tdGlacForm`).
 
 ## Ordre
