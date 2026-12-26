@@ -214,13 +214,13 @@ Amagat a la web fins al final. Les mecàniques, amb `tdbSistema` (07b-sistemes.j
 
 **Regla dels diàlegs.** Cap diàleg «perquè sí»: cada escena demana, conta, dona una pista o canvia alguna cosa.
 
-**Amistat (proposta, de 0 a 5 cors per personatge).** Obri escenes a soles, escenes entre dos (cal el nivell amb els dos) i encàrrecs. Mai dona rotllos.
+**Amistat (aprovada, de 0 a 5 cors per personatge).** Puja construint les seues peces, amb encàrrecs i veient escenes. Cadascú té la seua, però els canvis per a sempre els veuen els dos. Obri escenes a soles, escenes entre dos (cal el nivell amb els dos) i encàrrecs. Mai dona rotllos.
 
 **Canvis per a sempre (es veuen després en totes les escenes):**
-- Filomena fa guants a Tòfol (amistat 2 amb els dos).
+- Filomena fa peücs a Tòfol (amistat 2 amb els dos).
 - Filomena fa un coll de llana a Set (2).
 - Tòfol posa un vidre lila al fanal d'Ona (2).
 
-**Joc de Set, «Qui diu set».** Es compta junts des de l'u, un número o dos per torn, i qui diu set perd. Es guanya dient el 3 i el 6. Set quasi sempre perd perquè li agrada dir el seu nom; amb amistat 3 ja en sap.
+**Joc de Set, «Qui diu set».** Es compta junts des de l'u, un número o dos per torn, i qui diu set perd. Es guanya dient el 3 i el 6. Set quasi sempre perd perquè li agrada dir el seu nom; amb amistat 3 ja en sap. Qui comença perd si l'altre ho fa bé; per això, si perds, et pots picar i dir-li que comence ell.
 
-**Per decidir:** com puja l'amistat, si és de cadascú o compartida, i si els canvis per a sempre els veuen els dos.
+**Plànol.** El cap de cada personatge va dins de la seua zona, al costat de la icona de la sala (sense fletxes).
