@@ -616,6 +616,7 @@ function tdbFinish(won, quiet = false, prize = null) {
   if (won) {
     tdb.saber += TD_BATTLE.worldBonusSaber;
     tdRun(id).clears++;
+    if (typeof tdFet === "function" && tdb.idle) tdFet("nivell", String(id));
     if (tdb.idle && (id === 6 || id === 106) && tdRun(id).clears === 1) {
       news.push("👥 Desbloquejat: un 7é buit a l'equip d'aquesta sala (al grimori)");
       if (tdLoan2Open()) news.push("🤝 Desbloquejat: el segon buit de préstec (al correu de la sala)");

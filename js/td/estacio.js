@@ -20,10 +20,10 @@ const TD_ESTACIO = [
 // Les peces es fan en l'orde que es vulga (Marc, 26/12), menys l'última. El planeta canvia segons quantes n'hi ha
 const tdPecaTe = i => td.estacio.niv[i + 1]?.e === 3; // i: 0-6
 const tdPecesFetes = () => TD_ESTACIO.filter((_, i) => tdPecaTe(i)).length;
-// muntar la peça n (1-7): un tros més i un cor més amb qui l'ha ajudat a trobar (la crida js/td/nivells.js)
+// muntar la peça n (1-7): un tros més i tres cors més amb qui l'ha ajudat a trobar (la crida js/td/nivells.js)
 function tdPecaFeta(n = TD_ESTACIO.findIndex((_, i) => !tdPecaTe(i)) + 1) {
   const e = TD_ESTACIO[n - 1]; if (!e || tdViewingOf || tdPecaTe(n - 1)) return [];
-  tdNiv(n).e = 3; tdSave(); return tdAmistatPuja(e.npc);
+  tdNiv(n).e = 3; tdSave(); tdFet("peca", String(n)); return tdAmistatPuja(e.npc, TD_PUNTS.peca);
 }
 const tdNiv = n => td.estacio.niv[n] ||= { e: 0, falla: 0, ajuda: 0, llegida: 0 };
 
@@ -100,7 +100,7 @@ const tdSalaOberta = i => i >= 0 && tdEstacioOberta() && tdPecaTe(i) && typeof T
 // Les sales on viurà un personatge (les del seu cap al plànol) estan buides fins que hi arriba amb el seu equipatge (Marc, 26/12). Quan hi
 // siguen les secundàries, tdNpcViu dirà qui ja s'ha mudat; de moment, ningú (en proves es pot moblar: tdDev.mobles)
 let tdMoblesProva = false;
-const tdNpcViu = w => tdMoblesProva;
+const tdNpcViu = w => tdMoblesProva || !!td.npc.viu[w];
 const tdSalaMoblada = i => !TD_ESTACIO[i].viu || tdNpcViu(TD_ESTACIO[i].viu);
 const tdSalaDibuix = i => `<g class="ml-g${tdPecesFetes()}">${(TD_ESTACIO_SALES[TD_ESTACIO[i].art] + (tdSalaMoblada(i) ? TD_ESTACIO_SALES.mobles[TD_ESTACIO[i].art] || "" : "")).replaceAll("@@CEL@@", TD_ESTACIO_SALES.cel)}</g>`; // (el planeta, segons les peces)
 // el que es pot tocar a cada sala, a més de les portes: [punt, títol, x, y, w, h] i el dibuixet que hi va damunt (per a que es note)
@@ -145,7 +145,7 @@ const tdPecaTitol = i => tdPecaTe(i) ? TD_ESTACIO[i].sala : "Un tros per descobr
 const tdPlanolInici = () => { for (const k of ["peca", "obert", "pista"]) { const i = TD_ESTACIO.findIndex((_, q) => tdNivellEstat(q + 1) === k); if (i >= 0) return i; } const i = TD_ESTACIO.findIndex((_, q) => !tdPecaTe(q)); return i < 0 ? 6 : i; };
 function tdPlanolText(sel) {
   const meu = tdA2Room() === "forestal" ? 1 : 0;
-  if (TD_NPCS[sel]) { const a = tdAmistat(sel); return tdNpcConegut(sel) ? [TD_NPCS[sel].nom, `${tdCors(a)}`] : ["???", "Encara no el coneixes."]; }
+  if (TD_NPCS[sel]) { return tdNpcConegut(sel) ? [TD_NPCS[sel].nom, `Viu ací, a l'estació.`] : ["???", "Encara no el coneixes."]; }
   const i = sel ? +sel.slice(1) : tdPlanolInici(), e = TD_ESTACIO[i];
   return tdPecaTe(i) ? [e.sala, `${e.peca[meu]}, muntada.`] : tdNivellPlanol(i + 1); // (js/td/nivells.js)
 }

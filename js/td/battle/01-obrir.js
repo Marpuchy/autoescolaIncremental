@@ -212,6 +212,7 @@ function tdbPut(slot, id, up = 0, spent = 0) { // una criatura, sense pagar-la n
 }
 // L'onada s'ha perdut: el saber es queda, i es torna a fer tal com havia començat
 function tdbWaveLost() {
+  if (typeof tdFet === "function") tdFet("perdut", String((tdb.world.base || tdb.world).id));
   tdbBank();
   tdbPassa("perduda");
   tdbBanner(`Onada ${tdb.wave} perduda · es torna a fer`);

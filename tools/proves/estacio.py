@@ -45,14 +45,14 @@ with sync_playwright() as p:
     pg = b.new_page(viewport={"width": 390, "height": 844}); er = []; pg.on("pageerror", lambda e: er.append(str(e))); pg.goto(f"file://{R}/index.html"); pg.wait_for_timeout(1000); pg.click("text=Comú (proves)"); pg.wait_for_timeout(1500); ev = pg.evaluate
     ev("tdDev.news(); tdDev.estacio(0)"); pg.wait_for_timeout(1500); ev("td.comics.estacio1 = 1; td.estacio.nota = 1; td.npc.vist.tofol0 = 1")
     ok("sense peces, el moll està tancat", ev("(tdShipGo('sala1'), tdShipRoom)") == "control")
-    ev("tdPlanolOpen('ona')"); ok("amb Ona encara no es pot parlar", ev("!document.querySelector('[data-parla=ona]')")); ok("ni amb Tòfol, del plànol estant", ev("(tdPlanolOpen(), !document.querySelector('[data-parla]'))")); ev("tdParlaOpen('tofol')"); ok("Tòfol: 1 diàleg i 3 tancats", ev("[document.querySelectorAll('[data-dialeg]').length, document.querySelector('.tde-mes').textContent.includes('3')]") == [1, True])
-    pg.click("[data-dialeg=tofol0]"); ev("delete td.npc.vist.tofol0"); ok("sense moll, per ràdio", ev("!!document.querySelector('.dl-ona')"))
+    ev("tdPlanolOpen('ona')"); ok("amb Ona encara no es pot parlar", ev("!document.querySelector('[data-parla=ona]')")); ok("ni amb Tòfol, del plànol estant", ev("(tdPlanolOpen(), !document.querySelector('[data-parla]'))")); 
+    ev("(delete td.npc.vist.tofol0, tdDialegObri('tofol0'))"); ok("sense moll, per ràdio", ev("!!document.querySelector('.dl-ona')"))
     for _ in range(40):
         if not ev("!!tdlg"): break
         pg.click("#td-dialeg", position={"x": 60, "y": 200}); pg.wait_for_timeout(30)
-    ev("tdNotesClose()"); ok("llegit tocant, i un cor més", ev("[tdDialegVist('tofol0'), tdAmistat('tofol')]") == [True, 1]); ev("tdDialegObri('tofol0'); tdlgBota(); tdDialegTanca()"); ok("repetir-lo no en dona més", ev("tdAmistat('tofol')") == 1)
+    ev("tdNotesClose()"); ok("llegit tocant, i un cor més", ev("[tdDialegVist('tofol0'), tdAmistat('tofol')]") == [True, 10]); ev("tdDialegObri('tofol0'); tdlgBota(); tdDialegTanca()"); ok("repetir-lo no en dona més", ev("tdAmistat('tofol')") == 10)
     ev("tdDialegObri('tofol0')"); pg.keyboard.press("Escape"); ok("Escape tanca", ev("!tdlg && !document.getElementById('td-dialeg')")); ev("tdDialegObri('tofol0')"); pg.wait_for_timeout(50); ok("enrere (mòbil) tanca només el diàleg", ev("(navBack(), !tdlg && !$('ship').hidden)"))
-    ok("fer peces: 7 trossos i els seus cors", ev("(() => { for (let i = 0; i < 9; i++) tdPecaFeta(); return [tdPecesFetes(), tdAmistat('tofol'), tdAmistat('ona'), tdAmistat('set'), tdAmistat('filo')]; })()") == [7, 3, 2, 2, 1])
+    ok("fer peces: 7 trossos i els seus cors", ev("(() => { for (let i = 0; i < 9; i++) tdPecaFeta(); return [tdPecesFetes(), tdAmistat('tofol'), tdAmistat('ona'), tdAmistat('set'), tdAmistat('filo')]; })()") == [7, 70, 60, 60, 30])
     ev("tdShipGo('sala1')"); pg.wait_for_timeout(500); ok("ara sí: El moll", "El moll" in ev("$('ship-title').textContent")); ok("buida, sense mobles ni punts", ev("!document.querySelector('#ship-scene [data-shipspot=mirar], #ship-scene [data-shipspot=estacio]')")); ev("tdDev.mobles(true)"); pg.click("#ship-actions [data-shipspot=mirar]"); ev("tdMoblesProva = false"); ok("amb els mobles, el telescopi", ev("!!document.querySelector('.tde-ull')"))
     ok("res es desborda", ev("document.documentElement.scrollWidth <= innerWidth"))
     # les set sales, caminant per les portes
@@ -64,7 +64,7 @@ with sync_playwright() as p:
     ev("td.estacio = tdEstacioNet({ nota: 1, fetes: 4 }); tdShipGo('control'); tdPlanolOpen('p3')"); pg.click("[data-shipspot='go:sala4']"); ok("del plànol, directe a una sala", aci() == noms[3]); pg.click("#ship-actions [data-shipspot=missatges]"); ok("a comunicacions, els missatges", ev("!!document.querySelector('[data-missatge]')"))
     ev("tdSave()"); pg.reload(); pg.wait_for_timeout(1500); pg.wait_for_function("tdShipRoom === 'sala4'", timeout=15000); ok("en recarregar, a la mateixa sala", ev("tdShipRoom") == "sala4", ev("tdShipRoom")); ev("td.comics.estacio1 = 1; td.estacio = tdEstacioNet({ nota: 1, fetes: 7 }); tdShipGo('sala1')")
     # tots els diàlegs, sencers, sense errors ni forats
-    ev("for (const q of Object.keys(TD_NPCS)) tdAmistatPuja(q, 9)")
+    ev("for (const q of Object.keys(TD_NPCS)) tdAmistatPuja(q, 150)")
     for id in ev("Object.keys(TD_DIALEGS)"):
         r = ev("""id => { tdDialegObri(id); const D = TD_DIALEGS[id], bad = []; let maxim = 0;
           for (let i = 0; i < D.lin.length; i++) { tdlgSencera(); const [w, c, , re] = D.lin[i]; if (!TD_ESTACIO_ART[w].car[c]) bad.push(w + ':' + c); if (re && !D.qui.some(q => q !== w && TD_ESTACIO_ART[q].car[re])) bad.push('reac:' + re);
@@ -76,7 +76,7 @@ with sync_playwright() as p:
     # el joc: totes les partides possibles
     ok("Set, amb poca amistat, sempre es pot guanyar; amb molta, només si comença ell", ev("""() => { const guanya = (n, meu, ll) => { if (meu) return [1, 2].some(q => n + q < 7 && guanya(n + q, false, ll)); const q = tdSetTorn(n, ll); if (q < 1 || q > 2 || n + q > 7) throw 1; return n + q >= 7 || guanya(n + q, true, ll); };
         return [guanya(0, true, false), guanya(0, false, false), guanya(0, true, true), guanya(0, false, true)]; }""") == [True, True, False, True])
-    ev("td.npc.vist.set0 = 1; tdShipGo('sala1'); tdParlaOpen('set')"); pg.click("[data-joc=set0]"); T = lambda: ev("(() => { for (let i = 0; i < 6 && tdlg.estat !== 'tria'; i++) tdlgAvanca(); return document.querySelector('.dl-ops').innerText; })()")
+    ev("td.npc.vist.set0 = 1; tdShipGo('sala1'); td.npc.amis.set = 150; tdDialegObri('set0'); clearInterval(tdlg.t); TD_JOCS.set.comenca()"); T = lambda: ev("(() => { for (let i = 0; i < 6 && tdlg.estat !== 'tria'; i++) tdlgAvanca(); return document.querySelector('.dl-ops').innerText; })()")
     t = T()
     while "Comença tu" not in t: pg.click(".dl-ops button >> nth=0"); t = T()
     pg.click(".dl-ops button >> nth=0"); T(); pg.click(".dl-ops button >> nth=0"); T(); vist = []

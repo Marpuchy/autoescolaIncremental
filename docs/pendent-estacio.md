@@ -15,7 +15,7 @@
 - Dins de cada nota de pista n'hi ha **una altra amagada**, molt amagada, que ajuda.
 - Enemics i caps: aprovats.
 
-## Com comença (Marc, 26/12; fet amb Tòfol, falten els amagatalls d'Ona, Set i Filomena)
+## Com comença (Marc, 26/12; fet)
 - **Missatges:** la pantalla només guarda els que arriben **per holograma**. Les **notes de paper** van al **registre de notes** (📔).
 - Al pedestal del plànol, algú ha deixat una **nota de paper**: diu que s'han d'explorar els planetes d'abans. En llegir-la, **tots els personatges es posen al seu lloc**, amagats.
 - **Tòfol** està amagat a la sala de Marc, a la Terra. No us coneixeu: presentació llarga, i al final dona la nota amb la pista. Ací comença la seua missió.
@@ -224,7 +224,7 @@ Amagat a la web fins al final. Les mecàniques, amb `tdbSistema` (07b-sistemes.j
 
 **Regla dels diàlegs.** Cap diàleg «perquè sí»: cada escena demana, conta, dona una pista o canvia alguna cosa.
 
-**Amistat (aprovada, de 0 a 15 cors per personatge; Marc els va triplicar el 26/12).** Puja construint les seues peces, amb encàrrecs i veient escenes. Cadascú té la seua, però els canvis per a sempre els veuen els dos. Obri escenes a soles, escenes entre dos (cal el nivell amb els dos) i encàrrecs. Mai dona rotllos.
+**Amistat (de 0 a 150 punts, en 15 cors; Marc, 26/12).** Les missions grans són als 5, 10 i 15 cors; el pla és a part, amb Marc (porta els finals). Puja construint les seues peces, amb encàrrecs i veient escenes. Cadascú té la seua, però els canvis per a sempre els veuen els dos. Obri escenes a soles, escenes entre dos (cal el nivell amb els dos) i encàrrecs. Mai dona rotllos.
 
 **Canvis per a sempre (es veuen després en totes les escenes):**
 - Filomena fa peücs a Tòfol (amistat 2 amb els dos).

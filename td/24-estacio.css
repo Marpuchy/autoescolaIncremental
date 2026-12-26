@@ -9,7 +9,7 @@
 .tde-tros:is(.sel, :focus-visible) .tde-vora { opacity: 0.9; }
 .tde-cap:is(.sel, :focus-visible) > circle:nth-of-type(2) { stroke: #fff; stroke-width: 6; }
 .tde-text { width: 100%; min-height: 76px; text-align: center; } .tde-text b { color: #ffd27a; font-size: 1.1rem; } .tde-text p { margin: 4px 0 0; text-wrap: balance; }
-.tde-cors { display: inline-flex; flex-wrap: wrap; gap: 0 9px; color: #ffd27a; letter-spacing: 1px; } .tde-cors b { color: inherit; font-size: 1rem; }
+.tde-cors { color: #ffd27a; letter-spacing: 0; white-space: nowrap; font-size: min(1rem, 3.3vw); }
 @media (prefers-reduced-motion: no-preference) {
   .tde-orbita { animation: tde-volta 60s linear infinite; }
   .tde-tros.seg .tde-holo, .tde-llum { animation: tde-llum 1.8s ease-in-out infinite alternate; }
@@ -134,7 +134,19 @@ body:has(#td-dialeg) :is(#ship-scene, #ship-info) { visibility: hidden; } /* (qu
   .npc-puja.ara { animation: npc-puja 0.55s 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.25) backwards; } .npc-sala:has(.npc-puja.ara) .npc-rajola { animation: npc-treu 0.5s ease-in; }
   .tdn-paper { animation: none; }
 }
+@media (prefers-reduced-motion: no-preference) {
+  .npc-sura { animation: npc-sura 3.4s ease-in-out infinite alternate; } .npc-gronxa { transform-box: view-box; transform-origin: 1095px 0; animation: npc-gronxa 2.8s ease-in-out infinite alternate; } .npc-baixa.ara { animation: npc-baixa 0.9s 0.1s cubic-bezier(0.2, 0.9, 0.3, 1.2) backwards; }
+}
+@keyframes npc-sura { to { transform: translateY(-7px); } }
+@keyframes npc-gronxa { from { transform: rotate(-3deg); } to { transform: rotate(3deg); } }
+@keyframes npc-baixa { from { transform: translateY(-260px); } to { transform: none; } }
 @keyframes npc-mou { 0%, 78%, 100% { transform: none; } 84% { transform: rotate(-5deg); } 90% { transform: rotate(-1deg); } 94% { transform: rotate(-4deg); } }
 @keyframes npc-ulls { 0%, 40%, 46%, 100% { transform: none; } 43% { transform: scaleY(0.1); } }
 @keyframes npc-puja { from { transform: translateY(170px); } to { transform: none; } }
 @keyframes npc-treu { from { transform: none; } 45% { transform: translate(40px, -70px) rotate(24deg); } to { transform: translate(150px, 22px); } }
+
+/* xarrar: un cor que puja o que es trenca, sense dir quant */
+.dl-cor { position: absolute; left: 50%; top: 24%; font-size: 2.4rem; pointer-events: none; opacity: 0; } .tde-reg .tde-llista { overflow-y: auto; min-height: 0; } .tde-reg section { margin-bottom: 14px; } .tde-reg .tde-qui { padding-right: 0; } .tde-reg .tde-qui .tde-cors { font-size: min(1.1rem, 3.5vw); } .tde-reg .tde-fila { width: 100%; box-sizing: border-box; margin-top: 4px; } .tde-reg h4 { margin: 0; color: #fbf3e2; font-size: 1.1rem; }
+.dl-cor.on { animation: dl-cor 1.3s ease-out; }
+@keyframes dl-cor { 0% { transform: translate(60px, 20px) scale(0.4); opacity: 0; } 25% { opacity: 1; transform: translate(60px, 0) scale(1.1); } 100% { transform: translate(60px, -60px) scale(1); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .dl-cor.on { animation: none; opacity: 1; } }

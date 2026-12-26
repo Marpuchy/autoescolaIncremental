@@ -37,7 +37,7 @@ function tdNewState() {
     look: {},                                         // (24/12) armari d'aparença: carrera → { espai: el que es veu } (tdLook); el posa el món 6 de la Glacera
     comics: {},                                       // (23/12) els còmics dels Cors ja llegits: planeta → quan (js/td/comic.js)
     notes: {},                                        // (22/12) notes perdudes trobades: id → quan (js/td/notes.js)
-    npc: { amis: {}, vist: {} },                      // (26/12) amistat amb els personatges de l'Estació i diàlegs ja vistos (js/td/amistat.js)
+    npc: { v: 2, amis: {}, vist: {}, viu: {}, ult: {}, usat: {}, dia: { d: "", n: {}, on: 0 }, dit: {}, rec: {}, fets: [] },                      // (26/12) amistat amb els personatges de l'Estació i diàlegs ja vistos (js/td/amistat.js)
     estacio: { nota: 0, niv: {} },                    // (26/12) l'Estació: quan has agafat la nota del plànol, i cada peça (1-7) amb el seu estat (js/td/nivells.js)
     log: [],                                          // què s'ha estudiat (els 40 últims)
     daily: { date: "", alg: 0, prg: 0 },
@@ -199,8 +199,8 @@ function tdLoad(fromRaw = null) { // fromRaw: una partida que no és la d'este d
     td.look = tdCleanLook(td.look);
     td.comics = Object.fromEntries(Object.keys(data.comics || {}).filter(p => /^((terra|abisme|metropoli|glacera)[123]?|estacio1)$/.test(p) && data.comics[p]).map(p => [p, Number(data.comics[p]) || 1]));
     td.estacio = tdEstacioNet(td.estacio);
-    if (!td.estacio.nota) td.npc = { amis: {}, vist: {} }; // (sense la nota del plànol encara no has pogut conéixer ningú: els que havien parlat amb Tòfol a les proves del 26/12)
     if (typeof tdNpcNet === "function") td.npc = tdNpcNet(td.npc);
+    if (!td.estacio.nota && typeof tdNpcNet === "function") td.npc = tdNpcNet(null); // (sense la nota del plànol encara no has pogut conéixer ningú: els que havien parlat amb Tòfol a les proves del 26/12)
     td.notes = typeof tdCleanNotes === "function" ? tdCleanNotes(td.notes) : td.notes; // (les demos no carreguen notes.js)
     // les criatures que ja has mirat al grimori (per a il·luminar les noves); la primera vegada, totes les que ja tenies
     // (camp a banda: td.seen és el bestiari d'enemics, una llista)
@@ -440,6 +440,7 @@ function tdGrant(id) {
     return { points, mode, rar: TD_DEFENDERS[id].rar, subj: TD_DEFENDERS[id].subj, from: id };
   }
   const before = tdStars(id);
+  if (typeof tdFet === "function" && !td.owned[id] && ["mitic", "mh"].includes(TD_DEFENDERS[id].rar)) tdFet(TD_DEFENDERS[id].rar === "mh" ? "honor" : "mitica", id); // (els personatges de l'Estació en parlen: js/td/xarrada.js)
   if (!td.owned[id]) td.owned[id] = { copies: 0, level: 1 };
   const o = td.owned[id];
   let saber = 0;
@@ -721,6 +722,7 @@ function tdEditExam(i, nota, final, cls = "") { // i: la posició a td.record.ex
 }
 function tdLog(subj, what, rolls, mythic = false) {
   td.log.unshift({ t: Date.now(), subj, what, rolls, mythic });
+  if (typeof tdFet === "function") tdFet("estudi", subj);
   td.log.length = Math.min(td.log.length, 40);
 }
 

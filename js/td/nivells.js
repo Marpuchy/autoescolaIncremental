@@ -58,18 +58,30 @@ document.addEventListener("click", ev => { if (!ev.target.closest?.("#ship-info 
 // ---------------------------------------------------------------- on està cada personatge
 // lloc: { sala, on (com es diu), hit, dibuix(estat: "amagat" | "obri" | "fora") } a l'escena 1600×900 de la sala. Sense lloc, encara no s'ha fet el seu amagatall
 const TD_NPC_LLOC = {
-  tofol: { sala: "informatic", on: "a la sala d'estudi d'Informàtica", hit: [540, 640, 230, 200], amagat: [525, 730, 235, 135], dibuix: est => `<g transform="translate(640 800)"><ellipse cy="6" rx="92" ry="20" fill="#000" opacity="0.5"/><path d="M-80 4Q-60 -22 -30 -14Q0 -34 34 -16Q64 -22 82 4Q40 22 0 20T-80 4Z" fill="#6b4a30"/><path d="M-50 0Q-20 -14 8 -8T56 2" stroke="#8a6444" stroke-width="7" fill="none" stroke-linecap="round"/>
+  tofol: { sala: "informatic", on: "a la sala d'estudi d'Informàtica", nom: "Una rajola mal posada", hit: [540, 640, 230, 200], amagat: [525, 730, 235, 135], dibuix: est => `<g transform="translate(640 800)"><ellipse cy="6" rx="92" ry="20" fill="#000" opacity="0.5"/><path d="M-80 4Q-60 -22 -30 -14Q0 -34 34 -16Q64 -22 82 4Q40 22 0 20T-80 4Z" fill="#6b4a30"/><path d="M-50 0Q-20 -14 8 -8T56 2" stroke="#8a6444" stroke-width="7" fill="none" stroke-linecap="round"/>
     ${est === "amagat" ? "" : `<clipPath id="npc-forat"><path d="M-140 -220H140V4Q40 24 0 20T-80 4H-140Z"/></clipPath><g clip-path="url(#npc-forat)"><g class="npc-puja${est === "obri" ? " ara" : ""}"><svg x="-74" y="-146" width="148" height="150" viewBox="46 14 148 150">${tdNpcSvg("tofol", est === "obri" ? "sorpres" : "normal").replace(/^<svg[^>]*>|<\/svg>$/g, "")}</svg></g></g><path d="M-80 4Q-50 -6 -20 0T40 -2T82 4Q40 24 0 22T-80 4Z" fill="#5a3d27"/>`}
     <g class="npc-rajola${est === "amagat" ? "" : " treta"}"><g class="npc-mou"><path d="M-64 -10L-22 14V20L-64 -4Z" fill="#171228"/><path d="M-64 -10L36 -34L84 -14L-22 14Z" fill="#241d3c" stroke="#5a4a90" stroke-width="3" stroke-linejoin="round"/></g></g>${est === "amagat" ? '<g class="npc-ulls"><circle cx="-34" cy="8" r="5" fill="#bff2ff"/><circle cx="-16" cy="14" r="5" fill="#bff2ff"/></g>' : ""}</g>` },
+  // a l'altra banda del vidre de la Cúpula: primer, només el fanal
+  ona: { sala: "abf", on: "a la Cúpula de kelp, a l'altra banda del vidre", nom: "Una llumeta a l'altra banda del vidre", hit: [790, 200, 190, 200], amagat: [830, 270, 130, 125], dibuix: est => `<clipPath id="npc-vidre"><rect x="803" y="211" width="167" height="180"/></clipPath><g clip-path="url(#npc-vidre)">${est === "amagat"
+    ? '<g class="npc-mou"><circle cx="900" cy="345" r="40" fill="#ffd98a" opacity="0.16"/><circle cx="900" cy="345" r="20" fill="#ffd98a" opacity="0.3"/><circle class="npc-ulls" cx="900" cy="345" r="8" fill="#fff0b8"/></g><circle cx="866" cy="312" r="5" fill="none" stroke="#c8fff0" stroke-width="2"/><circle cx="858" cy="290" r="3.5" fill="none" stroke="#c8fff0" stroke-width="2"/>'
+    : `<g class="npc-puja${est === "obri" ? " ara" : ""}"><g class="npc-sura"><svg x="803" y="214" width="167" height="178" viewBox="0 0 240 256">${tdNpcDins("ona", est)}</svg></g></g>`}<rect x="803" y="211" width="167" height="180" fill="#2a8a80" opacity="0.2"/><path d="M812 300L870 214H890L812 330Z" fill="#fff" opacity="0.08"/></g>` },
+  // dins d'una caixa de cartó
+  set: { sala: "mti", on: "al gratacel", nom: "Una caixa que diu «RES»", hit: [600, 640, 330, 220], amagat: [605, 722, 200, 140], dibuix: est => `<g transform="translate(700 850)"><ellipse cy="2" rx="96" ry="13" fill="#000" opacity="0.45"/>${est === "amagat" ? "" : `<clipPath id="npc-terra"><path d="M-160 -260H160V6H-160Z"/></clipPath><g clip-path="url(#npc-terra)"><g class="npc-puja${est === "obri" ? " ara" : ""}"><svg x="-88" y="-186" width="176" height="188" viewBox="0 0 240 256">${tdNpcDins("set", est)}</svg></g></g>`}
+    <g class="npc-rajola${est === "amagat" ? "" : " treta"}"><g class="npc-mou"><path d="M-66 -92L-50 -110H82L66 -92Z" fill="#8a6238"/><path d="M66 -92L82 -110V-16L66 0Z" fill="#94683c"/><path d="M-66 -92H66V0H-66Z" fill="#c0925a"/><path d="M-11 -92H11V-62L0 -68L-11 -62Z" fill="#e2c894"/><path d="M-32 -48H32V-34H-32Z" fill="#33220f"/>${est === "amagat" ? '<g class="npc-ulls"><circle cx="-14" cy="-41" r="5" fill="#6af0ff"/><circle cx="14" cy="-41" r="5" fill="#6af0ff"/></g>' : ""}<text y="-10" text-anchor="middle" font-size="20" font-weight="800" fill="#7a5228">RES</text></g></g></g>` },
+  // penjada del sostre: primer, només un cabdell
+  filo: { sala: "glf", on: "a la cabanya de la taigà, penjada del sostre", nom: "Un cabdell que penja del sostre", hit: [1005, 30, 185, 240], amagat: [1035, 60, 120, 110], dibuix: est => est === "amagat"
+    ? '<path d="M1095 0V80" stroke="#f4e6d0" stroke-width="2.5"/><g class="npc-gronxa"><path d="M1095 60V84" stroke="#c9483a" stroke-width="3"/><circle cx="1095" cy="108" r="25" fill="#c9483a"/><path d="M1074 98Q1095 82 1116 100M1071 110Q1095 94 1119 112M1078 124Q1097 108 1114 122M1084 88Q1078 108 1088 130M1104 86Q1114 108 1102 131" stroke="#e8806a" stroke-width="3" fill="none" stroke-linecap="round"/></g>'
+    : `<clipPath id="npc-sostre"><path d="M900 14H1290V420H900Z"/></clipPath><g clip-path="url(#npc-sostre)"><g class="npc-baixa${est === "obri" ? " ara" : ""}"><path d="M1095 -300V70" stroke="#f4e6d0" stroke-width="2.5"/><svg x="1007" y="58" width="176" height="188" viewBox="0 0 240 256">${tdNpcDins("filo", est)}</svg></g></g>` },
 };
+function tdNpcDins(w, est) { return tdNpcSvg(w, est === "obri" ? "sorpres" : "normal").replace(/^<svg[^>]*>|<\/svg>$/g, ""); }
 const tdNpcPosat = w => tdEstacioOberta() && !!tdMeu().estacio.nota && !tdNpcViu(w); // ja és al seu lloc: algú ha llegit la nota i encara no s'ha mudat a l'estació
 const tdNpcAci = sala => Object.keys(TD_NPC_LLOC).filter(w => TD_NPC_LLOC[w].sala === sala && tdNpcPosat(w) && typeof TD_ESTACIO_ART !== "undefined");
 let tdNpcObri = null; // el que s'està destapant ara
 const tdNpcSala = sala => tdNpcAci(sala).map(w => { const Q = TD_NPC_LLOC[w], con = tdNpcConegut(w), [x, y, a, b] = con ? Q.hit : Q.amagat;
-  return `<g class="npc-sala" id="npc-${w}">${Q.dibuix(tdNpcObri === w ? "obri" : con ? "fora" : "amagat")}</g><rect class="hub-hit" data-td="npc:${w}" tabindex="0" role="button" aria-label="${con ? TD_NPCS[w].nom : "Una rajola mal posada"}" x="${x}" y="${y}" width="${a}" height="${b}" fill="transparent"></rect>`; }).join("");
+  return `<g class="npc-sala" id="npc-${w}">${Q.dibuix(tdNpcObri === w ? "obri" : con ? "fora" : "amagat")}</g><rect class="hub-hit" data-td="npc:${w}" tabindex="0" role="button" aria-label="${con ? TD_NPCS[w].nom : Q.nom}" x="${x}" y="${y}" width="${a}" height="${b}" fill="transparent"></rect>`; }).join("");
 function tdNpcToca(w) {
   if (tdlg || tdNpcObri) return;
-  if (tdNpcConegut(w)) return tdViewingOf ? tdDialegObri(TD_NPCS[w].trobat) : tdParlaOpen(w);
+  if (tdNpcConegut(w)) return tdXarra(w);
   tdNpcObri = w; tdRenderLobby();
   setTimeout(() => { if (tdLobbyOpen()) tdDialegObri(TD_NPCS[w].trobat); tdNpcObri = null; }, matchMedia("(prefers-reduced-motion: reduce)").matches ? 60 : 1150);
 }
@@ -152,7 +164,7 @@ function tdNivellEntra(w) {
 // (la crida tdbFinish) el que diu la targeta del final
 function tdNivellGuanyat(w) {
   const v = tdNiv(w.secret); if (v.e !== 1 && v.e !== 2) return [];
-  v.e = 2;
+  v.e = 2; tdFet("secret", String(w.id));
   return ["🛰️ Porta-la al plànol de l'Estació i munta-la"];
 }
 const tdNivellPeca = w => TD_ESTACIO[w.secret - 1].peca[tdBase(w.mode) === "forestal" ? 1 : 0];
@@ -161,7 +173,7 @@ function tdNivellMunta(n) {
   if (td.saber < L.preu) { toast(`Et falten ${fmtNum(L.preu - td.saber)} de saber`, "bad"); return; }
   td.saber -= L.preu; const nous = tdPecaFeta(n); // (guarda)
   tdPlanolOpen(`p${n - 1}`); $("ship-info").querySelector(`[data-estacio="p${n - 1}"]`)?.classList.add("nou");
-  toast(`🛰️ ${TD_ESTACIO[n - 1].sala}: muntada. +1 ♥ amb ${TD_NPCS[TD_ESTACIO[n - 1].npc].nom}${nous.length ? ` · 💬 ${nous.map(id => TD_DIALEGS[id].nom).join(", ")}` : ""}`, "good");
+  toast(`🛰️ ${TD_ESTACIO[n - 1].sala}: muntada. +3 ♥ amb ${TD_NPCS[TD_ESTACIO[n - 1].npc].nom}${nous.length ? ` · 💬 ${nous.map(id => TD_DIALEGS[id].nom).join(", ")}` : ""}`, "good");
 }
 
 // ---------------------------------------------------------------- què diu el plànol del tros que toca: [títol, text, botó]

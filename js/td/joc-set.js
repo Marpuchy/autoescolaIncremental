@@ -12,7 +12,7 @@ function tdSetTorn(n, llest) {
   let n = 0; const nums = q => Array.from({ length: q }, (_, i) => n + i + 1), diu = (cara, text, post) => tdlgDiu("set", cara, text, { post });
   const meu = () => tdlgTria([1, 2].filter(q => n + q <= TD_SET_FI).map(q => [nums(q).join(", "), () => { n += q; n >= TD_SET_FI ? fi(true) : seu(); }]));
   function seu() {
-    const q = tdSetTorn(n, tdAmistat("set") >= 3), d = nums(q); n += q;
+    const q = tdSetTorn(n, tdCor("set") >= 3), d = nums(q); n += q;
     if (n >= TD_SET_FI) tdlgDiu("set", "sorpres", `${d.join("… ")}! …Ai.`, { segueix: () => fi(false) });
     else diu(n === 6 ? "content" : "normal", d.join(", ") + (n === 6 ? "! Et toca, et toca!" : "."), meu);
   }
@@ -20,7 +20,7 @@ function tdSetTorn(n, llest) {
   const pic = () => { n = 0; diu("sorpres", "T'has picat! T'has picat! Val, val… comence jo.", () => tdlgTria([["Va, comença!", seu]])); };
   function prou(perds) {
     tdlg.sortida = true;
-    diu(perds ? "content" : "normal", tdAmistat("set") >= 3 ? "El truc és dir el tres i el sis. Però si comences tu i jo ho faig bé… no pots! Per això sempre et deixe començar." : "Demà en fem cent més. Per cert: els braços estan on ningú mira. On res no brilla.");
+    diu(perds ? "content" : "normal", tdCor("set") >= 3 ? "El truc és dir el tres i el sis. Però si comences tu i jo ho faig bé… no pots! Per això sempre et deixe començar." : "Demà en fem cent més. Per cert: els braços estan on ningú mira. On res no brilla.");
   }
   function fi(perds) {
     diu("content", perds ? "Has dit set! M'has trobat! Et toca parar!" : "He dit set! Sempre se m'escapa! És que és el meu nom!", () => tdlgTria([...(perds ? [["Comença tu!", pic]] : []), ["Una altra!", comenca], ["Prou", () => prou(perds)]]));

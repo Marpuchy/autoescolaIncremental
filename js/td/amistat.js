@@ -1,12 +1,13 @@
 // ===== ESTUDI: l'amistat amb els personatges de l'Estació (26/12) =====
 // Només el sistema: en arribar a cada nivell s'obrin els diàlegs que toquen. Els textos són a dialegs-textos.js i la finestra, a
 // dialegs.js. Afegir un personatge o un diàleg = una fitxa.
-// L'amistat puja (Marc, 26/12) construint les seues peces (+1 cada una), veient les seues escenes a soles (+1 la primera vegada) i,
-// quan hi siguen, amb encàrrecs.
+// L'amistat va de 0 a 150 punts i es veu en 15 cors, de 10 punts cada un (Marc, 26/12). Una xarrada dona o lleva d'1 a 3 punts (xarrada.js); una escena
+// de la seua història, 5; una missió seua ben feta, 10, i una peça de l'estació, 30. Els diàlegs d'història s'obrin segons els cors (niv: 6, 9, 12).
 //
-// Partida: td.npc = { amis: { personatge: 0-5 }, vist: { diàleg: quan } }. Cadascú té la seua amistat.
-const TD_AMIS_MAX = 15; // (26/12: el triple, abans 5)
-const tdCors = a => { const c = "♥".repeat(a) + "♡".repeat(TD_AMIS_MAX - a); return `<span class="tde-cors" role="img" aria-label="Amistat ${a} de ${TD_AMIS_MAX}">${c.match(/.{1,5}/gu).map(g => `<b>${g}</b>`).join("")}</span>`; }; // de cinc en cinc
+// Partida: td.npc = { v: 2, amis: { personatge: 0-150 }, vist: { diàleg: quan }, i el de les xarrades: dia, dit, rec, fets, ult } (tdNpcNet). Cadascú té
+// la seua amistat, i de visita a l'altra sala compta la teua (tdMeu, tdMeuFes: js/td/nivells.js).
+const TD_AMIS_MAX = 150, TD_COR = 10, TD_PUNTS = { trobat: 10, escena: 5, missio: 10, peca: 30 };
+const tdCors = p => { const n = TD_AMIS_MAX / TD_COR, a = Math.floor(p / TD_COR); return `<span class="tde-cors" role="img" aria-label="Amistat ${a} de ${n}">${"♥".repeat(a)}${"♡".repeat(n - a)}</span>`; };
 
 /** @typedef {{ nom: string }} TdNpc */
 const TD_NPCS = {}; // id → fitxa. trobat: el diàleg on us presenteu; des de llavors el coneixes. N'hi haurà més de quatre
@@ -23,32 +24,38 @@ function tdDialegs(fitxes) {
   }
 }
 
-const tdAmistat = npc => td.npc.amis[npc] || 0;
-const tdDialegObert = id => !!TD_DIALEGS[id] && TD_DIALEGS[id].qui.every(q => tdAmistat(q) >= TD_DIALEGS[id].niv);
-const tdDialegVist = id => !!td.npc.vist[id];
+const tdAmistat = npc => tdMeu().npc.amis[npc] || 0; // punts
+const tdCor = npc => Math.floor(tdAmistat(npc) / TD_COR); // cors sencers
+const tdDialegObert = id => !!TD_DIALEGS[id] && TD_DIALEGS[id].qui.every(q => tdCor(q) >= TD_DIALEGS[id].niv);
+const tdDialegVist = id => !!tdMeu().npc.vist[id];
 // els diàlegs que es poden tindre ara amb un personatge (o amb tots): primer els nous
 const tdDialegsOberts = (npc = null) => Object.keys(TD_DIALEGS).filter(id => tdDialegObert(id) && (!npc || TD_DIALEGS[id].qui.includes(npc))).sort((a, b) => tdDialegVist(a) - tdDialegVist(b));
-// puja l'amistat i torna els diàlegs que s'acaben d'obrir (per a avisar)
+// apuntar alguna cosa a la teua partida (f rep el seu npc). Ha de valdre repetir-la: de visita, es torna a fer en eixir
+const tdNpcFes = f => { if (!tdViewingOf || tdPropia) tdMeuFes(S => f(S.npc)); };
+// suma (o lleva) punts i torna els diàlegs que s'acaben d'obrir (per a avisar)
 function tdAmistatPuja(npc, n = 1) {
-  if (!TD_NPCS[npc] || tdViewingOf) return [];
-  const abans = new Set(tdDialegsOberts(npc)), niv = Math.max(0, Math.min(TD_AMIS_MAX, tdAmistat(npc) + n));
-  if (niv === tdAmistat(npc)) return [];
-  td.npc.amis[npc] = niv; tdSave();
+  if (!TD_NPCS[npc] || !n) return [];
+  const abans = new Set(tdDialegsOberts(npc));
+  tdNpcFes(N => { N.amis[npc] = Math.max(0, Math.min(TD_AMIS_MAX, (N.amis[npc] || 0) + n)); });
   return tdDialegsOberts(npc).filter(id => !abans.has(id));
 }
-// marca'l com a vist; a soles, la primera vegada puja l'amistat. Torna els diàlegs que s'acaben d'obrir
+// marca'l com a vist; la primera vegada, puja l'amistat amb els que hi ixen. Torna els diàlegs que s'acaben d'obrir
 function tdDialegLlegit(id) {
-  if (tdViewingOf && Object.values(TD_NPCS).some(q => q.trobat === id)) { const w = TD_DIALEGS[id].qui[0]; if (!tdNpcConegut(w)) tdMeuFes(S => { S.npc.vist[id] ||= Date.now(); S.npc.amis[w] = Math.min(TD_AMIS_MAX, (S.npc.amis[w] || 0) + 1); }); return []; } // (de visita, a la teua partida)
-  if (tdViewingOf || !tdDialegObert(id) || tdDialegVist(id)) return [];
-  td.npc.vist[id] = Date.now(); tdSave();
-  return TD_DIALEGS[id].qui.length === 1 ? tdAmistatPuja(TD_DIALEGS[id].qui[0]) : [];
+  if (!tdDialegObert(id) || tdDialegVist(id)) return [];
+  const D = TD_DIALEGS[id], ara = Date.now(), punts = TD_NPCS[D.qui[0]].trobat === id ? TD_PUNTS.trobat : TD_PUNTS.escena;
+  tdNpcFes(N => { N.vist[id] = ara; });
+  return D.qui.flatMap(q => tdAmistatPuja(q, punts));
 }
 // els canvis per a sempre els veieu els dos: val el que ha vist qualsevol (la partida de l'altre ve del núvol, tdShareOther)
 const tdCanviFet = canvi => Object.keys(TD_DIALEGS).some(id => TD_DIALEGS[id].canvi === canvi && (tdDialegVist(id) || (typeof tdShareOther !== "undefined" && Number(tdShareOther?.data?.npc?.vist?.[id]) > 0)));
 // el que ve d'una partida guardada: només números i claus conegudes de forma
 function tdNpcNet(v) {
-  const net = (o, f) => Object.fromEntries(Object.entries(o && typeof o === "object" ? o : {}).filter(([k, x]) => /^[a-z][a-z0-9]{1,23}$/.test(k) && Number.isFinite(x) && x > 0).map(([k, x]) => [k, f(x)]));
-  return { amis: net(v?.amis, x => Math.min(TD_AMIS_MAX, Math.floor(x))), vist: net(v?.vist, x => x) };
+  const obj = o => o && typeof o === "object" && !Array.isArray(o) ? o : {}, clau = k => /^[a-z][a-z0-9]{1,23}$/.test(k), net = (o, f, d = 0) => Object.fromEntries(Object.entries(obj(o)).filter(([k, x]) => clau(k) && Number.isFinite(x) && x > d).map(([k, x]) => [k, f(x)]));
+  const k = v?.v === 2 ? 1 : TD_COR; // (el 26/12 al matí anava per cors: 1 cor = 10 punts)
+  return { v: 2, amis: net(v?.amis, x => Math.min(TD_AMIS_MAX, Math.floor(x * k))), vist: net(v?.vist, x => x), viu: net(v?.viu, x => x), ult: net(v?.ult, x => x), usat: net(v?.usat, x => x),
+    dia: { d: String(v?.dia?.d || "").slice(0, 10), n: net(v?.dia?.n, x => Math.min(99, x)), on: Math.max(0, Math.floor(Number(v?.dia?.on)) || 0) },
+    dit: net(v?.dit, x => x), rec: Object.fromEntries(Object.entries(obj(v?.rec)).filter(([w, L]) => clau(w) && Array.isArray(L)).map(([w, L]) => [w, L.filter(x => typeof x === "string").slice(-14)])),
+    fets: (Array.isArray(v?.fets) ? v.fets : []).filter(f => f && clau(String(f.k)) && Number.isFinite(f.t)).slice(-14).map(f => ({ k: f.k, id: String(f.id || "").slice(0, 24), t: f.t })) };
 }
 
 // ---------------------------------------------------------------- fitxes
