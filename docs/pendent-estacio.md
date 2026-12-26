@@ -128,7 +128,7 @@ caminant per l'anell, a esquerra o a dreta; quan està tancat, dona la volta sen
 | 6 Espills / Vidres | La galeria dels espills | Tot de reflexos; encara plegats |
 | 7 El sol | La sala del sol | El carril per on passa el sol, i l'anell tancat |
 
-**Al plànol**, el cap de cada personatge ix a la sala on viurà (Set 1, Ona 3, Tòfol 5, Filomena 7), apagat fins que el coneixes. Les peces les ajuden a fer: Tòfol 1-2, Ona 3-4, Set 5-6 i Filomena 7.
+**Al plànol**, el cap de cada personatge ix a la sala on viurà (Set 1, Ona 3, Tòfol 5, Filomena 7), però **només quan ja és allà**. Mentre no el coneixes, un interrogant; si el coneixes i no s'ha mudat, res (s'hi parla amb un botó, davall). Les peces les ajuden a fer: Tòfol 1-2, Ona 3-4, Set 5-6 i Filomena 7.
 
 Queden **quatre portes tancades**, una per personatge, per a les secundàries.
 

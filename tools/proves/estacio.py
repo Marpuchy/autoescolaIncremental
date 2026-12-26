@@ -45,7 +45,7 @@ with sync_playwright() as p:
     pg = b.new_page(viewport={"width": 390, "height": 844}); er = []; pg.on("pageerror", lambda e: er.append(str(e))); pg.goto(f"file://{R}/index.html"); pg.wait_for_timeout(1000); pg.click("text=Comú (proves)"); pg.wait_for_timeout(1500); ev = pg.evaluate
     ev("tdDev.news(); tdDev.estacio(0)"); pg.wait_for_timeout(1500); ev("td.comics.estacio1 = 1")
     ok("sense peces, el moll està tancat", ev("(tdShipGo('sala1'), tdShipRoom)") == "control")
-    ev("tdPlanolOpen('ona')"); ok("amb Ona encara no es pot parlar", ev("!document.querySelector('[data-parla]')")); ev("tdPlanolOpen('tofol')"); pg.click("[data-parla=tofol]"); ok("Tòfol: 1 diàleg i 3 tancats", ev("[document.querySelectorAll('[data-dialeg]').length, document.querySelector('.tde-mes').textContent.includes('3')]") == [1, True])
+    ev("tdPlanolOpen('ona')"); ok("amb Ona encara no es pot parlar", ev("!document.querySelector('[data-parla=ona]')")); ev("tdPlanolOpen('tofol')"); pg.click("[data-parla=tofol]"); ok("Tòfol: 1 diàleg i 3 tancats", ev("[document.querySelectorAll('[data-dialeg]').length, document.querySelector('.tde-mes').textContent.includes('3')]") == [1, True])
     pg.click("[data-dialeg=tofol0]"); ok("sense moll, per ràdio", ev("!!document.querySelector('.dl-ona')"))
     for _ in range(20):
         if not ev("!!tdlg"): break
