@@ -52,7 +52,7 @@ const tdCanviFet = canvi => Object.keys(TD_DIALEGS).some(id => TD_DIALEGS[id].ca
 function tdNpcNet(v) {
   const obj = o => o && typeof o === "object" && !Array.isArray(o) ? o : {}, clau = k => /^[a-z][a-z0-9]{1,23}$/.test(k), net = (o, f, d = 0) => Object.fromEntries(Object.entries(obj(o)).filter(([k, x]) => clau(k) && Number.isFinite(x) && x > d).map(([k, x]) => [k, f(x)]));
   const k = v?.v === 2 ? 1 : TD_COR; // (el 26/12 al matí anava per cors: 1 cor = 10 punts)
-  return { v: 2, amis: net(v?.amis, x => Math.min(TD_AMIS_MAX, Math.floor(x * k))), vist: net(v?.vist, x => x), viu: net(v?.viu, x => x), mis: net(v?.mis, x => Math.min(39, Math.floor(x))), ult: net(v?.ult, x => x), usat: net(v?.usat, x => x),
+  return { v: 2, amis: net(v?.amis, x => Math.min(TD_AMIS_MAX, Math.floor(x * k))), vist: net(v?.vist, x => x), viu: net(v?.viu, x => x), mis: net(v?.mis, x => Math.min(39, Math.floor(x))), ult: net(v?.ult, x => x), usat: net(v?.usat, x => x), tria: net(v?.tria, x => Math.min(9, Math.floor(x))),
     dia: { d: String(v?.dia?.d || "").slice(0, 10), n: net(v?.dia?.n, x => Math.min(99, x)), on: Math.max(0, Math.floor(Number(v?.dia?.on)) || 0) },
     dit: net(v?.dit, x => x), rec: Object.fromEntries(Object.entries(obj(v?.rec)).filter(([w, L]) => clau(w) && Array.isArray(L)).map(([w, L]) => [w, L.filter(x => typeof x === "string").slice(-14)])),
     fets: (Array.isArray(v?.fets) ? v.fets : []).filter(f => f && clau(String(f.k)) && Number.isFinite(f.t)).slice(-14).map(f => ({ k: f.k, id: String(f.id || "").slice(0, 24), t: f.t })) };

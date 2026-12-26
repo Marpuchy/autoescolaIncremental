@@ -51,7 +51,7 @@ const tdXarraId = (w, F) => F._id ||= `${w[0]}${(tdXarraHash(F.t) * 1000).toFixe
 /** tria què diu: { F, classe, fet?, clau? } */
 function tdXarraTria(w, azar = Math.random) {
   const X = tdXarraDe(w), A = tdXarraAra(w), N = A.N, rec = N.rec[w] || [];
-  const val = L => (L || []).filter(F => (!F.c || (A.cor >= F.c[0] && A.cor <= F.c[1])) && (!F.quan || F.quan(A)) && !(F.una && N.dit[F.una]));
+  const val = L => (L || []).filter(F => (!F.c || (A.cor >= F.c[0] && A.cor <= F.c[1])) && (!F.quan || F.quan(A)) && (!F.tria || tdTriaMeua(F.tria[0]) === F.tria[1]) && !(F.una && N.dit[F.una]));
   const una = L => { const V = val(L), nous = V.filter(F => !rec.includes(tdXarraId(w, F))), P = nous.length ? nous : V; return P[Math.floor(azar() * P.length)]; };
   // una festa, una vegada l'any
   const y = new Date().getFullYear(); for (const k of tdFestes()) { const clau = `f${k}${y}${w}`, F = !N.dit[clau] && una(X.festa[k]); if (F) return { F, classe: "festa", clau }; }

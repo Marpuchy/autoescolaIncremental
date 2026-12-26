@@ -12,7 +12,7 @@ function tdMiniObri(nom, fi) {
   tdMiniRonda(0);
 }
 function tdMiniRonda(n) {
-  const J = tdMini; J.ronda = n; J.feta = false; J.el.classList.remove("feta"); J.el.querySelector(".mj-ronda").textContent = `${n + 1} de ${J.G.rondes}`; J.el.querySelector(".mj-ajuda").textContent = J.G.ajuda; J.diu(""); J.cos.innerHTML = ""; J.net?.(); J.net = null; J.G.pinta(J);
+  const J = tdMini; J.ronda = n; J.feta = false; J.el.classList.remove("feta"); J.el.querySelector(".mj-ronda").textContent = J.G.rondes > 1 ? `${n + 1} de ${J.G.rondes}` : ""; J.el.querySelector(".mj-ajuda").textContent = J.G.ajuda; J.diu(""); J.cos.innerHTML = ""; J.net?.(); J.net = null; J.G.pinta(J);
 }
 function tdMiniTanca(guanyat) { const J = tdMini; if (!J) return; J.net?.(); clearTimeout(J.t); tdMini = null; J.el.remove(); if (J.back?.isConnected) J.back.focus?.({ preventScroll: true }); J.fi?.(guanyat); }
 const tdMiniEines = {
@@ -37,9 +37,10 @@ function tdEngrGir(T, S) {
 }
 const tdEngrDents = (r, n, col, vora) => { let d = ""; for (let i = 0; i < n; i++) for (const [k, q] of [[-0.27, -4], [-0.15, 4.5], [0.15, 4.5], [0.27, -4]]) { const a = (i + k) / n * Math.PI * 2; d += `${d ? "L" : "M"}${(Math.cos(a) * (r + q)).toFixed(1)} ${(Math.sin(a) * (r + q)).toFixed(1)}`; }
   return `<path d="${d}Z" fill="${col}" stroke="${vora}" stroke-width="2.5" stroke-linejoin="round"/><circle r="${r * 0.62}" fill="none" stroke="${vora}" stroke-width="2.5" opacity="0.55"/><path d="M0 ${-r * 0.6}V${r * 0.6}M${-r * 0.6} 0H${r * 0.6}" stroke="${vora}" stroke-width="4" opacity="0.55"/><circle r="6" fill="${vora}"/>`; };
-TD_MINI.engranatges = { titol: "El muntacàrregues", rondes: TD_ENGR.length, ajuda: "Toca un eix per a posar-hi una roda. Torna a tocar per a canviar-la de mida. La politja ha de girar cap on diu la fletxa.",
+// (un joc d'engranatges = una llista de taulers, el nom i el que es diu en acabar cada un)
+const tdJocEngr = (L, titol, ajuda, dits) => ({ titol, rondes: L.length, ajuda,
   pinta(J) {
-    const T = TD_ENGR[J.ronda], S = T.eixos.map(() => 0); J.S = S;
+    const T = L[J.ronda], S = T.eixos.map(() => 0); J.S = S;
     const queden = () => T.peces.map((n, i) => n - S.filter(x => x === i + 1).length);
     const arc = g => `<path d="M-24 -46A52 52 0 0 1 24 -46" fill="none" stroke="#ffe27a" stroke-width="6" stroke-linecap="round"/><path d="M${g > 0 ? 24 : -24} -46l${g > 0 ? -5 : 5} -14m${g > 0 ? 5 : -5} 14l${g > 0 ? -16 : 16} 1" fill="none" stroke="#ffe27a" stroke-width="6" stroke-linecap="round"/>`;
     const G = [0, 1, 2, 3].map(k => k && tdEngrDents(TD_ENGR_R[k], [0, 9, 13, 18][k], ["", "#e0a84a", "#c98a3a", "#a8702e"][k], "#4a2f12"));
@@ -49,7 +50,7 @@ TD_MINI.engranatges = { titol: "El muntacàrregues", rondes: TD_ENGR.length, aju
         <g transform="translate(${TD_ENGR_M})"><g${gira(1, 38)}>${tdEngrDents(38, 13, "#ff9a5a", "#5a2410")}</g></g><g transform="translate(${T.fi})"><g${gira(c.at(-1), 38)}>${tdEngrDents(38, 13, c.at(-1) === T.gir ? "#7dffb0" : "#8aa0b8", "#1f2f3a")}</g>${arc(T.gir)}</g>
         ${T.eixos.map((e, i) => `<g class="mj-eix${i === mal ? " mal" : ""}" data-eix="${i}" tabindex="0" role="button" aria-label="Eix ${i + 1}: ${["buit", "roda menuda", "roda mitjana", "roda gran"][S[i]]}" transform="translate(${e})"><circle r="24" fill="transparent"/><g class="mj-r">${S[i] ? `<g${gira(c[i + 1], TD_ENGR_R[S[i]])}>${G[S[i]]}</g>` : '<circle r="11" fill="#120c08" stroke="#c98a3a" stroke-width="3"/><circle r="3.5" fill="#c98a3a"/>'}</g></g>`).join("")}</svg>
         <div class="mj-peces" aria-label="Rodes que et queden">${[1, 2, 3].map(k => `<span class="${q[k - 1] ? "" : "zero"}"><svg viewBox="-58 -58 116 116" aria-hidden="true">${G[k]}</svg><b>×${q[k - 1]}</b></span>`).join("")}<button class="secondary small" data-mj="buida">Buidar</button></div>`;
-      if (!J.feta && c.at(-1) === T.gir) J.guanya(["Gira!", "Gira! I cap on toca!", "Puja! Puja!"][J.ronda]); else if (c.at(-1) === -T.gir) J.diu("Gira… però al revés. Cal una roda de més, o una de menys.");
+      if (!J.feta && c.at(-1) === T.gir) J.guanya(dits[J.ronda]); else if (c.at(-1) === -T.gir) J.diu("Gira… però al revés. Cal una roda de més, o una de menys.");
     };
     const toca = i => { if (J.feta) return; const q = queden(), v = S[i]; let mal = false; J.diu("");
       for (let k = 1; k <= 4; k++) { const n = (v + k) % 4; if (!n) { S[i] = 0; break; } if (!q[n - 1]) continue; S[i] = n; if (tdEngrGir(T, S)) break; mal = true; S[i] = v; }
@@ -57,28 +58,34 @@ TD_MINI.engranatges = { titol: "El muntacàrregues", rondes: TD_ENGR.length, aju
     J.cos.onclick = ev => { const e = ev.target.closest("[data-eix]"); if (e) toca(+e.dataset.eix); else if (ev.target.closest('[data-mj="buida"]') && !J.feta) { S.fill(0); J.diu(""); pinta(); } };
     J.cos.onkeydown = ev => { const e = ev.target.closest?.("[data-eix]"); if (e && (ev.key === "Enter" || ev.key === " ")) { ev.preventDefault(); toca(+e.dataset.eix); } };
     pinta();
-  } };
+  } });
+TD_MINI.engranatges = tdJocEngr(TD_ENGR, "El muntacàrregues", "Toca un eix per a posar-hi una roda. Torna a tocar per a canviar-la de mida. La politja ha de girar cap on diu la fletxa.", ["Gira!", "Gira! I cap on toca!", "Puja! Puja!"]);
+
 
 // ---------------------------------------------------------------- sonar (Ona): a fosques, un so i el que torna. Trobar el fons bo i deixar-hi una boia
 const TD_SONAR = [{ n: 2, roques: 3, llavor: 7 }, { n: 3, roques: 5, llavor: 19 }];
 function tdSonarMapa({ n, roques, llavor }) { const q = cmRnd(llavor * 977), P = []; while (P.length < n + roques) { const x = 45 + q() * 310, y = 60 + q() * 290; if (P.every(p => Math.hypot(p.x - x, p.y - y) > 78)) P.push({ x, y, bo: P.length < n }); } return P; }
-TD_MINI.sonar = { titol: "Cinc boies", rondes: TD_SONAR.length, ajuda: "Toca l'aigua per a llançar un so. Si torna daurat, és un bon lloc: acosta't i toca'l per a deixar-hi la boia. Si torna gris, és una roca.",
+// (un joc de sonar = una llista de fons, el que es diu en acabar cada un i marca(p): el que queda pintat on has encertat)
+const tdJocSonar = (L, titol, ajuda, dits, marca) => ({ titol, rondes: L.length, ajuda,
   pinta(J) {
-    const P = tdSonarMapa(TD_SONAR[J.ronda]), falten = () => P.filter(p => p.bo && !p.boia).length, R = 105; J.P = P;
+    const P = tdSonarMapa(L[J.ronda]), falten = () => P.filter(p => p.bo && !p.boia).length, R = 105; J.P = P;
     J.cos.innerHTML = `<svg class="mj-tauler mj-mar" viewBox="0 0 400 400" tabindex="0" role="application" aria-label="El fons de la mar, a fosques. Amb el teclat: fletxes per a moure't i Intro per a llançar un so"><defs><radialGradient id="mj-boia"><stop stop-color="#ffe9a0" stop-opacity="0.75"/><stop offset="1" stop-color="#ffe9a0" stop-opacity="0"/></radialGradient></defs><rect width="400" height="400" rx="18" fill="#04141c"/>
       <path d="M0 372Q60 350 120 368T250 360T400 370V400H0Z" fill="#0a2430"/><g class="mj-boies"></g><g class="mj-sons"></g><g class="mj-cursor" transform="translate(200 200)" opacity="0"><circle r="12" fill="none" stroke="#7ff6ff" stroke-width="3"/><path d="M-18 0H-8M8 0H18M0 -18V-8M0 8V18" stroke="#7ff6ff" stroke-width="3"/></g></svg>`;
     const svg = J.cos.querySelector("svg"), sons = svg.querySelector(".mj-sons"), boies = svg.querySelector(".mj-boies"), cur = svg.querySelector(".mj-cursor"); let C = [200, 200];
     const posa = (t, ms) => { const g = document.createElementNS("http://www.w3.org/2000/svg", "g"); g.innerHTML = t; sons.append(g); setTimeout(() => g.remove(), ms); };
     const diu = () => J.diu(falten() ? `En falten ${falten()}` : ""); diu();
     const so = (x, y) => { if (J.feta) return; const prop = P.find(p => p.bo && !p.boia && Math.hypot(p.x - x, p.y - y) < 27);
-      if (prop) { prop.boia = true; boies.insertAdjacentHTML("beforeend", `<g transform="translate(${prop.x.toFixed(0)} ${prop.y.toFixed(0)})"><circle r="62" fill="url(#mj-boia)"/><path d="M0 10V${(372 - prop.y).toFixed(0)}" stroke="#5a7a80" stroke-width="2.5"/><path d="M-11 0Q-11 14 0 14T11 0Z" fill="#ff7a4a"/><path d="M-11 0Q-11 -13 0 -13T11 0Z" fill="#fff4d8"/><circle cy="-17" r="5" fill="#ffd23f" class="cm-beat"/></g>`); diu(); if (!falten()) J.guanya(J.ronda ? "Cinc llums. Ara ningú es perdrà del tot." : "Dues! Anem més fondo!"); return; }
+      if (prop) { prop.boia = true; boies.insertAdjacentHTML("beforeend", `<g transform="translate(${prop.x.toFixed(0)} ${prop.y.toFixed(0)})"><circle r="62" fill="url(#mj-boia)"/>${marca(prop)}</g>`); diu(); if (!falten()) J.guanya(dits[J.ronda]); return; }
       posa(`<circle class="mj-so" cx="${x}" cy="${y}" r="${R}" fill="none" stroke="#7ff6ff" stroke-width="3" style="transform-origin:${x}px ${y}px"/>`, 1300);
       let sent = 0; for (const p of P) { const d = Math.hypot(p.x - x, p.y - y); if (p.boia || d > R) continue; sent++; const k = d / R, a = Math.atan2(p.y - y, p.x - x), v = 14 + k * 26; // com més lluny, menys clar d'on torna
         posa(`<g class="mj-eco" style="animation-delay:${(d / R * 0.55).toFixed(2)}s"><path d="M${(x + Math.cos(a - v / 90) * d).toFixed(1)} ${(y + Math.sin(a - v / 90) * d).toFixed(1)}A${d.toFixed(1)} ${d.toFixed(1)} 0 0 1 ${(x + Math.cos(a + v / 90) * d).toFixed(1)} ${(y + Math.sin(a + v / 90) * d).toFixed(1)}" fill="none" stroke="${p.bo ? "#ffd23f" : "#8a9aa4"}" stroke-width="${(11 - 6 * k).toFixed(1)}" stroke-linecap="round" opacity="${(1 - 0.55 * k).toFixed(2)}"/></g>`, 2600); }
       if (!sent) J.diu("Silenci. Per ací no hi ha res."); else diu(); };
     J.cos.onclick = ev => { const b = svg.getBoundingClientRect(); if (ev.target.closest("svg") !== svg) return; so((ev.clientX - b.left) / b.width * 400, (ev.clientY - b.top) / b.height * 400); };
     J.cos.onkeydown = ev => { const D = { ArrowLeft: [-14, 0], ArrowRight: [14, 0], ArrowUp: [0, -14], ArrowDown: [0, 14] }[ev.key]; if (D) { C = [Math.max(10, Math.min(390, C[0] + D[0])), Math.max(10, Math.min(390, C[1] + D[1]))]; cur.setAttribute("transform", `translate(${C})`); cur.setAttribute("opacity", "1"); } else if (ev.key === "Enter" || ev.key === " ") so(...C); else return; ev.preventDefault(); };
-  } };
+  } });
+TD_MINI.sonar = tdJocSonar(TD_SONAR, "Cinc boies", "Toca l'aigua per a llançar un so. Si torna daurat, és un bon lloc: acosta't i toca'l per a deixar-hi la boia. Si torna gris, és una roca.", ["Dues! Anem més fondo!", "Cinc llums. Ara ningú es perdrà del tot."],
+  p => `<path d="M0 10V${(372 - p.y).toFixed(0)}" stroke="#5a7a80" stroke-width="2.5"/><path d="M-11 0Q-11 14 0 14T11 0Z" fill="#ff7a4a"/><path d="M-11 0Q-11 -13 0 -13T11 0Z" fill="#fff4d8"/><circle cy="-17" r="5" fill="#ffd23f" class="cm-beat"/>`);
+
 
 // ---------------------------------------------------------------- punt (Filomena): mirar la passada i fer-la de memòria. Si t'equivoques, dos punts arrere
 // D: dret (fletxa avall) · R: revés (onada)

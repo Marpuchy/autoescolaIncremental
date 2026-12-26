@@ -67,7 +67,7 @@ function tdPlanolSvg(n, sel = null) {
     return `<g class="tde-tros${seg ? " seg" : ""}${sel === "p" + i ? " sel" : ""}" data-estacio="p${i}" tabindex="0" role="button" aria-label="${tdPecaTitol(i)}"><path d="${tdeTros(400, 304, a, b)}" fill="transparent"/>${dins}<path class="tde-vora" d="${tdeTros(400, 304, a, b)}"/></g>`; }).join("");
   const caps = TD_ESTACIO.map((e, i) => { const w = tdPlanolCap(e.viu); if (!w) return ""; const [x, y] = tdePol(351, (i + 0.5) * TDE_PAS + 12.5).split(" ").map(Number);
     return `<g class="tde-cap${sel === w ? " sel" : ""}" data-estacio="${w}" tabindex="0" role="button" aria-label="${TD_NPCS[w].nom}"><circle cx="${x}" cy="${y}" r="44" fill="transparent"/>${tdNpcCap(w, x, y, 37)}</g>`; }).join("");
-  return `<svg class="tde-planol" viewBox="-446 -446 892 892" role="group" aria-label="Plànol de l'estació: ${n} de 7 trossos">${tdPlanetaViu(n)}<circle r="428" fill="none" stroke="#c08a30" stroke-width="3" stroke-dasharray="3 11"/>${trossos}${caps}<g class="tde-orbita"><g transform="translate(0 -428)"><circle r="17" fill="#ffc23f" opacity="0.3"/><circle r="11" fill="#ffe08a"/><circle r="7" fill="#fff8e0"/></g></g></svg>`;
+  return `<svg class="tde-planol" viewBox="-446 -446 892 892" role="group" aria-label="Plànol de l'estació: ${n} de 7 trossos">${tdPlanetaViu(n)}${tdPobleAlPlanol()}<circle r="428" fill="none" stroke="#c08a30" stroke-width="3" stroke-dasharray="3 11"/>${trossos}${caps}<g class="tde-orbita"><g transform="translate(0 -428)"><circle r="17" fill="#ffc23f" opacity="0.3"/><circle r="11" fill="#ffe08a"/><circle r="7" fill="#fff8e0"/></g></g></svg>`;
 }
 
 // ---------------------------------------------------------------- la sala de control: el pedestal del plànol i la pantalla dels missatges
@@ -102,7 +102,7 @@ const tdSalaOberta = i => i >= 0 && tdEstacioOberta() && tdPecaTe(i) && typeof T
 let tdMoblesProva = false;
 const tdNpcViu = w => tdMoblesProva || !!tdMeu().npc.viu[w];
 const tdSalaMoblada = i => !TD_ESTACIO[i].viu || tdNpcViu(TD_ESTACIO[i].viu);
-const tdSalaDibuix = i => `<g class="ml-g${tdPecesFetes()}">${(TD_ESTACIO_SALES[TD_ESTACIO[i].art] + (tdSalaMoblada(i) ? TD_ESTACIO_SALES.mobles[TD_ESTACIO[i].art] || "" : "")).replaceAll("@@CEL@@", TD_ESTACIO_SALES.cel)}</g>`; // (el planeta, segons les peces)
+const tdSalaDibuix = i => `<g class="ml-g${tdPecesFetes()}">${(TD_ESTACIO_SALES[TD_ESTACIO[i].art] + (tdSalaMoblada(i) ? TD_ESTACIO_SALES.mobles[TD_ESTACIO[i].art] || "" : "")).replaceAll("@@CEL@@", tdCelAra)}</g>`; // (el planeta, segons les peces)
 // el que es pot tocar a cada sala, a més de les portes: [punt, títol, x, y, w, h] i el dibuixet que hi va damunt (per a que es note)
 const TD_SALA_PUNTS = {
   moll: () => [{ spot: "estacio", title: "El plànol de l'Estació", hit: [1010, 490, 150, 176], svg: `<g transform="translate(1085 536)"><g class="tde-sura"><g transform="scale(0.62 0.26)">${tdMiniAnell()}</g><circle cy="-3" r="14" fill="#dff4ff"/></g></g>` },
@@ -135,7 +135,7 @@ function tdSalaEstacio(i) {
 }
 function tdMiraGlacera() { // pel telescopi o l'astrolabi: com està la Glacera ara
   const n = tdPecesFetes(), box = $("ship-info"), t = n ? TD_ESTACIO[n - 1].planeta : "Neu i nit.";
-  box.innerHTML = `<div class="td-card tde-card" role="dialog" aria-label="La Glacera, pel telescopi"><button class="small secondary hub-card-close" data-shipinfo="close" aria-label="Tancar">✕</button><h3>🔭 La Glacera</h3><svg class="tde-planol tde-ull" viewBox="-250 -250 500 500" aria-hidden="true">${tdPlanetaViu(n)}</svg><div class="tde-text"><b>${n} de 7</b><p>${t}</p></div></div>`;
+  box.innerHTML = `<div class="td-card tde-card" role="dialog" aria-label="La Glacera, pel telescopi"><button class="small secondary hub-card-close" data-shipinfo="close" aria-label="Tancar">✕</button><h3>🔭 La Glacera</h3><svg class="tde-planol tde-ull" viewBox="-250 -250 500 500" aria-hidden="true">${tdPlanetaViu(n)}${tdPobleAlPlanol()}</svg><div class="tde-text"><b>${n} de 7</b><p>${t}</p></div></div>`;
   box.hidden = false;
 }
 

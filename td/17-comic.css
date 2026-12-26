@@ -87,3 +87,7 @@
 .now .cf-trem { animation: ca-trem .09s linear 26 alternate; } @keyframes ca-trem { from { transform: translate(-3px, 1px); } to { transform: translate(3px, -1px); } }
 .now .cf-ix { animation: cf-ix 1.6s .5s cubic-bezier(.2,.7,.3,1.1) backwards; } .now .cf-ix.b { animation-delay: .9s; } @keyframes cf-ix { from { transform: translate(-90px, 60px) scale(.05); opacity: 0; } }
 .cf-plana { animation: cf-plana 5s ease-in-out infinite; } .cf-plana.b { animation-duration: 6s; animation-delay: -2s; } @keyframes cf-plana { 50% { transform: translate(10px, -14px) rotate(-3deg); } }
+/* els còmics dels 10 cors (comic-grans.js) */
+.cg-min { transform-box: view-box; transform-origin: 0 0; } .now .cg-min { animation: cm-spin 24s steps(24) infinite; }
+.now .cg-llanca { animation: cg-llanca 1.5s .5s ease-in backwards; } @keyframes cg-llanca { from { transform: translate(-110px, -40px) rotate(-30deg); } 45% { transform: translate(-50px, -90px) rotate(20deg); } }
+.now .cg-tira { animation: cg-tira 2.6s .3s cubic-bezier(.4,0,.3,1) backwards; } @keyframes cg-tira { from { transform: translateX(-70px); } 40% { transform: translateX(-30px); } 60% { transform: translateX(-42px); } }

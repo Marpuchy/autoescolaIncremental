@@ -2,7 +2,8 @@
 // Una missió gran cada cinc cors. La primera, als 5, és la d'arribada: acaba amb un còmic i el personatge es muda a la seua sala. Fins que no es fa,
 // l'amistat no passa d'ací (tdAmisSostre). Per a fer-la poden caldre cors amb uns altres (cal) i tindre muntada la sala on viurà (peca).
 // Una missió = una llista de passos, i en tocar el personatge es fa el que toca:
-//   { lin, linF?, o? }  una escena (com a dialegs-textos.js); o: una tria, com a xarrada.js
+//   { lin, o?, tria?, qui? }  una escena (com a dialegs-textos.js; pot ser una funció); o: una tria, com a xarrada.js; tria: amb quin nom es guarda
+//                       (td.npc.tria, 1 o 2); qui: si en parlen dos, i llavors cada frase comença per qui la diu
 //   { busca, recorda }  has de trobar una cosa (TD_OBJECTES) en una sala; mentrestant et diu recorda
 //   { joc, abans? }     un minijoc (jocs-estacio.js); si el deixes a mitges, es torna a provar
 //   { comic }           el còmic, i passa al següent
@@ -64,11 +65,11 @@ const tdMissioBusca = w => { const M = tdMissio(w); return M && !tdMissioFalta(w
 // ---- fer el pas que toca. Torna false si ara no n'hi ha cap
 function tdMissioFes(w) {
   const falta = tdMissioFalta(w); if (falta === "cors") return false;
-  if (falta) { const clau = `falta${w}`, d = tdDiaClau(), N = tdMeu().npc; if (N.dia.d === d && N.dia.n[clau]) return false; tdNpcFes(Q => { tdXarraDia(Q).n[clau] = 1; }); tdDialegObri("xarrada", { qui: [w], nom: "Missió", lin: tdXarraLin(w, TD_MISSIO_FALTA[w][falta]) }); return true; }
+  if (falta) { const clau = `falta${w}`, d = tdDiaClau(), N = tdMeu().npc; if (N.dia.d === d && N.dia.n[clau]) return false; tdNpcFes(Q => { tdXarraDia(Q).n[clau] = 1; }); tdDialegObri("xarrada", { qui: [w], nom: "Missió", lin: tdXarraLin(w, (tdMisFetes(w) ? TD_MISSIO_FALTA_2 : TD_MISSIO_FALTA)[w][falta]) }); return true; }
   const M = tdMissio(w), P = M.passos[tdMisPas(w)], seg = () => { tdMissioAvant(w); setTimeout(() => tdMissioFes(w), 60); };
   if (!P) return tdMissioFi(w), true;
-  if (P.lin) { const ella = w === "filo" ? P.lin.map(([c, t]) => [w, c, tdXarraElla(w, t)]) : P.lin.map(l => [w, ...l]); let fet = false; const D = { qui: [w], nom: M.nom, lin: ella, despres: () => { if (fet) seg(); } };
-    D.ultima = () => { if (!P.o) { fet = true; return; } tdlgTria(P.o.map(([t, p, r]) => [t, () => { tdlg.D = { ...D, lin: tdXarraLin(w, r), ultima: () => { fet = true; tdXarraPunts(w, p); } }; tdlgLinia(0); }])); };
+  if (P.lin) { const L = typeof P.lin === "function" ? P.lin() : P.lin, ella = P.qui ? L : L.map(([c, t]) => [w, c, tdXarraElla(w, t)]); let fet = false; const D = { qui: P.qui || [w], nom: M.nom, lin: ella, despres: () => { if (fet) seg(); } };
+    D.ultima = () => { if (!P.o) { fet = true; return; } tdlgTria(P.o.map(([t, p, r], i) => [t, () => { tdlg.D = { ...D, lin: tdXarraLin(w, r), ultima: () => { fet = true; if (P.tria) tdNpcFes(N => { N.tria[P.tria] = i + 1; }); tdXarraPunts(w, p); } }; tdlgLinia(0); }])); };
     tdDialegObri("missio", D); return true; }
   if (P.busca) { const R = P.recorda; if (!R) return false; tdDialegObri("xarrada", { qui: [w], nom: M.nom, lin: tdXarraLin(w, R[Math.floor(Math.random() * R.length)]) }); return true; }
   if (P.joc) { tdMiniObri(P.joc, ok => { if (ok) seg(); }); return true; }
@@ -80,7 +81,7 @@ function tdMissioFi(w) {
   if (!n) { tdNpcFes(N => { N.viu[w] ||= ara; }); const i = TD_ESTACIO.findIndex(e => e.viu === w); if (tdViewingOf) { cloudTdLeave(); cloudVisitBanner(); } // (s'acaba la visita: a l'estació, a casa)
     tdFet("arriba", w); tdSave();
     if (!$("td-lobby").hidden) { $("td-lobby").hidden = true; document.body.classList.remove("td-open"); } tdOpenShip(tdSalaOberta(i) ? `sala${i + 1}` : "control"); toast(`🧳 ${TD_NPCS[w].nom} ja viu a l'estació`, "good"); }
-  else toast(`✦ ${M.nom}`, "good");
+  else { tdSave(); if (!$("ship").hidden) tdShipGo(tdShipRoom); toast(`✦ ${M.nom}`, "good"); } // (el que ha canviat a la sala es veu ja)
 }
 // ---- les coses per trobar, a les sales (les pinta tdNpcSala)
 const tdObjAci = sala => Object.keys(TD_OBJECTES).filter(k => TD_OBJECTES[k].sala === sala && tdMissioBusca(TD_OBJECTES[k].de) === k && typeof TD_ESTACIO_ART !== "undefined");
@@ -100,5 +101,5 @@ const TD_NPC_CASA = { set: [905, 850, 250], ona: [800, 860, 250], tofol: [745, 8
 function tdNpcCasa(i) {
   const w = TD_ESTACIO[i].viu; if (!w || !tdNpcViu(w) || typeof TD_ESTACIO_ART === "undefined") return [];
   const [x, y, h, penja] = TD_NPC_CASA[w], a = h * 240 / 256;
-  return [{ spot: `npc:${w}`, title: TD_NPCS[w].nom, hit: [x - a / 2 + 20, y - h, a - 40, h], svg: `<g class="npc-casa">${penja ? `<path d="M${x} -900V${y - h + 14}" stroke="#f4e6d0" stroke-width="3"/>` : `<ellipse cx="${x}" cy="${y - 4}" rx="${a * 0.34}" ry="12" fill="#000" opacity="0.35"/>`}<g class="${penja ? "npc-sura" : "npc-viu"}"><svg x="${x - a / 2}" y="${y - h}" width="${a}" height="${h}" viewBox="0 0 240 256">${tdNpcDins(w, "fora")}</svg></g></g>` }];
+  return [{ svg: tdCasaCanvis(w) }, { spot: `npc:${w}`, title: TD_NPCS[w].nom, hit: [x - a / 2 + 20, y - h, a - 40, h], svg: `<g class="npc-casa">${penja ? `<path d="M${x} -900V${y - h + 14}" stroke="#f4e6d0" stroke-width="3"/>` : `<ellipse cx="${x}" cy="${y - 4}" rx="${a * 0.34}" ry="12" fill="#000" opacity="0.35"/>`}<g class="${penja ? "npc-sura" : "npc-viu"}"><svg x="${x - a / 2}" y="${y - h}" width="${a}" height="${h}" viewBox="0 0 240 256">${tdNpcDins(w, "fora")}</svg></g></g>` }];
 }

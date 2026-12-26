@@ -161,12 +161,18 @@ body:has(#td-dialeg) :is(#ship-scene, #ship-info) { visibility: hidden; } /* (qu
 .mj-peces, .mj-ops { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 10px; } .mj-peces span { display: flex; align-items: center; gap: 4px; } .mj-peces svg { width: 44px; height: 44px; } .mj-peces .zero { opacity: 0.35; } .mj-peces button { min-height: 44px; margin-left: 8px; }
 .mj-ops button { flex: 1 1 0; min-height: 60px; font-size: 1.1rem; display: flex; align-items: center; justify-content: center; gap: 10px; } .mj-ops svg { width: 38px; height: 34px; }
 .mj-so { opacity: 0; } .mj-eco { opacity: 0; }
+.mj-tros, .mj-fin { cursor: pointer; outline: none; } .mj-vora { fill: none; stroke: #6a5638; stroke-width: 1.5; } .mj-tros.tria .mj-vora, .mj-tros:focus-visible .mj-vora { stroke: #ff7a4a; stroke-width: 6; }
+.mj-llum { opacity: 0; } .mj-fin.on .mj-llum { opacity: 1; } .mj-fin:focus-visible > rect:first-child { stroke-width: 9; } .mj-mira .mj-fin { cursor: default; }
+.mj-pista { margin: 0 0 10px; padding: 12px 14px; min-height: 5.6em; display: grid; place-content: center; text-align: center; line-height: 1.35; font-size: 1.05rem; background: #f7ecd6; color: #3a2418; border-radius: 14px; }
+.mj-jers { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; } .mj-jers button { display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 2px; padding: 8px 4px; min-height: 92px; min-width: 0; } .mj-jers svg { width: 100%; max-width: 110px; height: auto; } .mj-jers small { font-size: 0.75rem; line-height: 1.1; } .mj-jers :disabled { opacity: 0.6; } .mj-jers .mal { border-color: #ff8a6a; }
+.ms-hora, .ms-minut, .ms-pendol { transform-box: view-box; transform-origin: 0 0; }
 @media (prefers-reduced-motion: no-preference) {
   .mj-gira { animation: mj-gira var(--t) linear infinite; } .mj-gira.r { animation-direction: reverse; } .mj-eix.mal .mj-r { animation: mj-mal 0.3s linear; } .mj-torna { animation: mj-torna 1.4s linear forwards; }
+  .ms-minut { animation: mj-gira 60s steps(60) infinite; } .ms-hora { animation: mj-gira 720s linear infinite; } .ms-pendol { animation: ms-pendol 1s ease-in-out infinite alternate; } .mj-jers .mal { animation: mj-mal 0.3s linear; }
   .mj-so { animation: mj-so 1.2s ease-out; } .mj-eco { animation: mj-eco 1.9s ease-out backwards; } .npc-viu { transform-box: fill-box; transform-origin: 50% 100%; animation: dl-re 2.6s ease-in-out infinite alternate; } .npc-guaita { animation: npc-guaita 4.5s ease-in-out infinite; }
 }
 @media (prefers-reduced-motion: reduce) { .mj-so { opacity: 0.5; } .mj-eco { opacity: 1; } }
-@keyframes mj-gira { to { transform: rotate(360deg); } } @keyframes mj-mal { 0%, 100% { transform: none; } 25%, 75% { transform: translateX(-5px); } 50% { transform: translateX(5px); } } @keyframes mj-torna { 70% { opacity: 1; } to { opacity: 0; } }
+@keyframes ms-pendol { from { transform: rotate(9deg); } to { transform: rotate(-9deg); } } @keyframes mj-gira { to { transform: rotate(360deg); } } @keyframes mj-mal { 0%, 100% { transform: none; } 25%, 75% { transform: translateX(-5px); } 50% { transform: translateX(5px); } } @keyframes mj-torna { 70% { opacity: 1; } to { opacity: 0; } }
 @keyframes mj-so { from { transform: scale(0.05); opacity: 0.9; } to { transform: scale(1); opacity: 0; } } @keyframes mj-eco { 0% { opacity: 0; } 12%, 45% { opacity: 1; } 100% { opacity: 0; } } @keyframes npc-guaita { 0%, 60%, 100% { transform: translateX(34px); } 72%, 88% { transform: none; } }
 
 /* els nivells 2 a 7 (js/td/battle/26-nivells.js) */

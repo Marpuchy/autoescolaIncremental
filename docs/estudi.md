@@ -600,6 +600,9 @@ Consola: «🛰️ Estació», `tdDev.estacio(n)`, `tdDev.secret(nivell, onada)`
 - **El sostre** (`tdAmisSostre`): fins que no es fa la missió que toca, l'amistat no passa dels seus cors. En les proves, `td.npc.mis[qui] = 10` la dona per feta.
 - **Minijocs** (`jocs-estacio.js`, `TD_MINI`): `engranatges` (els taulers ixen de `tools/esbossos/engranatges_nivells.py`), `sonar` i `punt`. S'obrin amb `tdMiniObri(nom, fi)`, i es poden deixar i reprendre.
 - **Còmics de les arribades** (`comic-arribades.js`): `arriba<qui>`. No ixen a soles: els obri la missió, i després són al cine. No ixen a la web mentre l'Estació hi estiga amagada.
+- **Les dels 10 cors** (`missions-2.js`, segona entrada de cada `TD_MISSIONS`): demanen cors amb uns altres (`cal`; el que diuen mentrestant, `TD_MISSIO_FALTA_2`). Un pas pot tindre `lin` com a funció, `qui` (en parlen dos) i `tria` (el nom amb què es guarda el que tries, 1 o 2, a `td.npc.tria`). `tdTriaMeua` és la teua; `tdTria`, la teua o la de l'altre, per a pintar les sales.
+  Canvis per a sempre, que veieu els dos (`tdMissio2`): el rellotge del taller (en marxa o parat), les caixes del mirador i el poble pel finestral i al plànol (`tdCelAra`, `tdPobleAlPlanol`). Hi ha frases de 10 a 15 cors, algunes només per a una tria (`tria: [quina, valor]` en una frase de `xarrada.js`).
+  Minijocs nous (`jocs-estacio-2.js`): `rellotge` i `caixes` (els d'engranatges i sonar amb taulers propis: `tdJocEngr`, `tdJocSonar`), `papers`, `sequencia` (l'únic lloc del joc amb so; es pot llevar) i `jerseis`. Còmics: `gran<qui>` (`comic-grans.js`). Proves: `tools/proves/missions10.py`. Consola: `tdDev.missio10(qui, pas, tries)`.
 - De visita, tot això s'apunta a la partida pròpia (`tdMeuFes`, `tdNpcFes`), i en acabar la missió es torna a casa.
 
 @@ Proves: `tools/proves/estacio.py`, `amistat.py`, `xarrada.py` i `missions.py`.
