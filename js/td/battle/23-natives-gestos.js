@@ -15,7 +15,7 @@ const tdbNatAhi = t => tdbLive() && tdb.towers[t.slot] === t;
 // un estel de quatre puntes, i les espurnes que ixen d'un colp
 const gnEstel = (r, c = "#fff") => `<path d="M0 ${-r} L${r * 0.26} ${-r * 0.26} L${r} 0 L${r * 0.26} ${r * 0.26} L0 ${r} L${-r * 0.26} ${r * 0.26} L${-r} 0 L${-r * 0.26} ${-r * 0.26} Z" fill="${c}"/>`;
 const tdbNatEspurnes = (e, cols, n = 7) => { if (!tdbFxOn()) return; const [x, y] = tdbHead(e); tdbGz("gb-esclat", x, y, Array.from({ length: n }, (_, i) => { const A = i / n * 6.28 + 0.4; return `<g class="es" style="--dx:${(Math.cos(A) * (44 + i % 3 * 12)).toFixed(0)}px;--dy:${(Math.sin(A) * (34 + i % 3 * 10)).toFixed(0)}px">${gnEstel(9 + i % 3 * 3, cols[i % cols.length])}</g>`; }).join(""), 620); };
-{ const nat = (rol, abans, despres) => { const f0 = TDB_PARC[rol]; TDB_PARC[rol] = (t, e) => { if (t.skip) { t.skip = false; return; } if (e) tdbGmMira(t, e); abans?.(t, e); tdbNeoDo(t, "atk", e, o => { if (!o) return; f0(t, o); despres?.(t, o); }); }; };
+{ const nat = (rol, abans, despres) => { tdRolEmbolcalla(rol, f0 => (t, e) => { if (t.skip) { t.skip = false; return; } if (e) tdbGmMira(t, e); abans?.(t, e); tdbNeoDo(t, "atk", e, o => { if (!o) return; f0(t, o); despres?.(t, o); }); }); };
   nat("rosa", null, (t, e) => { const [x, y] = tdbS(...tdbTPos(t)); tdbMtFly([x, y - 20], tdbHead(e), `<g class="gn-gira">${gnEstel(20)}${gnEstel(11, "#b46aff")}</g>`, 0.2, () => tdbNatEspurnes(e, ["#3dffa8", "#4ab4ff", "#ff9ae8"]), 0.05); });
   nat("branques", null, t => tdbGz("gn-udol", ...tdbGmPt(t, 14, 40), ["#3fdc8a", "#d8f6ff", "#ff8a6a"].map((c, i) => `<circle class="ud" style="animation-delay:calc(${i * 0.09}s / var(--tv, 1))" r="40" fill="none" stroke="${c}" stroke-width="${7 - i}"/>`).join(""), 760));
   nat("arxiu", null, (t, e) => tdbLater(0.3, () => tdbLive() && tdbNatEspurnes(e, ["#ffe27a", "#f4f0e2"], 5)));
@@ -25,7 +25,7 @@ const tdbNatEspurnes = (e, cols, n = 7) => { if (!tdbFxOn()) return; const [x, y
   nat("parc", null, t => { const [x, y] = tdbS(...tdbTPos(t)); tdbBorAnell(x, y + 34, "#c98aff", 1.6); tdbShakeMap?.(1.5, 90); });
 }
 // el Canó: el gest ja du la càrrega (0,35 s) i, en soltar, l'anell de la boca
-TDB_PARC.rail = (t, e) => { tdbGmMira(t, e); if (t.skip) { t.skip = false; return; } tdbNeoDo(t, "atk", e, o => { if (!o) return; tdbGmRaig(t, o, 1); tdbNatBoca(t, 1); tdbNatEspurnes(o, ["#fff", "#4ad8ff"], 6); }); };
+tdRolsTir({ rail: (t, e) => { tdbGmMira(t, e); if (t.skip) { t.skip = false; return; } tdbNeoDo(t, "atk", e, o => { if (!o) return; tdbGmRaig(t, o, 1); tdbNatBoca(t, 1); tdbNatEspurnes(o, ["#fff", "#4ad8ff"], 6); }); } });
 function tdbNatBoca(t, s) { const [x, y] = tdbGmPt(t, 6, 40); tdbGz("gn-boca", x, y, `<g transform="scale(${t.mira ? -s : s} ${s}) rotate(13)"><ellipse class="bk" rx="14" ry="34" fill="none" stroke="#4ad8ff" stroke-width="6"/><ellipse class="bk b2" rx="10" ry="26" fill="none" stroke="#fff" stroke-width="4"/></g>`, 520); }
 function tdbNatEruga(t, cls, dur) { const g = t.er.g; g.style.setProperty("--ns", (1 / Math.max(1, tdb.speed || 1)).toFixed(2)); tdbRestart(g, cls); const n = t.erN = (t.erN || 0) + 1; tdbLater(dur, () => { if (t.erN === n) g.classList.remove("atk", "hab"); }); }
 // les habilitats: primer el gest (la del Canó i la de l'Eruga ja fan la seua espera)

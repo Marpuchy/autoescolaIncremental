@@ -1,7 +1,7 @@
 // ===== ESTUDI: BATALLA · la Glacera (planeta 4): les mecàniques dels mons, els enemics i les criatures (l'ordre dels <script> importa) =====
 // Norma de Marc (23/12): res actiu. Cap mecànica demana tocar ni prémer res durant l'onada.
 // S'enganxa als punts de sempre: tdbGlacTick i tdbGlacEnemy (08-bucle.js), tdbIcePush, tdbStuck i tdbGlacKill (04-criatures.js),
-// TDB_PARC (el tir de cada criatura, 10-parc.js) (els fons: 18-glacera-fons.js)
+// tdRolsTir (el tir de cada criatura; el contracte, a 05b-contracte.js) (els fons: 18-glacera-fons.js)
 
 // ---- món 1, la Pista: els trams gelats del camí
 // fast: com corren damunt del gel · push: el que torna arrere amb cada colp (els caps i gegants, bossPush) · regen i cap: el màxim
@@ -126,7 +126,7 @@ function tdbLiquenWave(t) {
   tdb.mana += L.mana; tdbNumber(x, y - 90, `+${L.mana} maná`, "#a8f0ff"); tdbRestart(t.svg, "creix");
 }
 const tdbLast = () => tdb.projs[tdb.projs.length - 1];
-Object.assign(TDB_PARC, {
+tdRolsTir({
   // Floc de Koch: ×4/3 a cada tir, i al quart es desfà
   koch(t, e) {
     const K = TD_DEFENDERS.flockoch.koch, n = t.koch || 0;
@@ -198,7 +198,7 @@ function tdbLinxJump(t, e, k, opts = {}) {
   if (k > 1) { tdbLast().onHit = (p, o) => tdbTellE(o, "sorpresa!", TD_GLOW.fau); tdbLast().scale *= 1.15; }
   (e.linx ||= new Set()).add(t.uid);
 }
-Object.assign(TDB_PARC, {
+tdRolsTir({
   polar(t, e) {
     if (t.skip) { t.skip = false; return; } // (ja ha fet la volta completa)
     const h = TD_DEFENDERS.guineu.polar.half, a = tdbAngTo(t, e); tdbPolarFx(t, a, h);
@@ -348,7 +348,7 @@ function tdbLlegTick(dt) {
       for (const o of T) if (o !== t && Math.hypot(tdb.world.slots[o.slot][0] - x, tdb.world.slots[o.slot][1] - y) <= D.rogle.radius) { o.protectUntil = Math.max(o.protectUntil || 0, tdb.time + 0.8); o.sleepT = 0; o.lagT = 0; } }
   }
 }
-Object.assign(TDB_PARC, {
+tdRolsTir({
   iceberg(t, e) {
     if (t.skip) { t.skip = false; return; }
     const B = TD_DEFENDERS.iceberg.berg; t.fons = (t.fons || 0) + tdbDm(t) * (1 - B.tip); tdbBergShow(t);
@@ -504,7 +504,7 @@ function tdbMiticTick(dt, T) {
       if (o) { t.bancAt = tdb.time + D.banc.cd; o.sleepT = 0; o.lagT = 0; o.protectUntil = Math.max(o.protectUntil || 0, tdb.time + D.banc.safe); tdbGermina(o, t); tdbRestart(t.svg, "obri"); tdbSay(o, "torna a nàixer", TD_GLOW.cns); } }
   }
 }
-Object.assign(TDB_PARC, {
+tdRolsTir({
   matriu(t, e) { if (t.skip) { t.skip = false; return; } tdbMatriu(t, e, t.shots % 2 === 0); },
   recursiu(t, e) { if (t.skip) { t.skip = false; return; } tdbRecur(t, e, TD_DEFENDERS.ieti.rec.n, 1, tdbThrowFrom(t, "c"), new Set()); },
   aurora(t, e) {

@@ -851,7 +851,7 @@ les Matrícules d'Honor. 4 per camp (comuna o rara, èpica, llegendària, mític
 
 Dibuixos: els esbossos aprovats (`tools/esbossos/esb2.js`) passats al joc a `js/td/art/09-criatures-parc.js`, amb les peces
 que llancen per damunt (`.pc.k0…`: ixen volant i tornen a créixer, `tdbPc`). Codi: `js/td/battle/10-parc.js`
-(`TDB_PARC`: els tirs; `TD_SPECIAL_FX`: les habilitats; `tdbParcTower`/`tdbParcTick`/`tdbParcWave`/`tdbParcKill`: els
+(`tdRolsTir`: els tirs; `TD_SPECIAL_FX`: les habilitats; `tdbParcTower`/`tdbParcTick`/`tdbParcWave`/`tdbParcKill`: els
 ganxos de 08-bucle.js i 04-criatures.js). CSS: `td/10-parc.css`. DPS sol del bot (W=301, criatura a nivell 1):
 
 | Camp | Criatura (id) | Rar. | El. | Què fa | DPS |

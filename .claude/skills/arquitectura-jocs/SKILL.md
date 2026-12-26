@@ -53,12 +53,13 @@ Referencia: *Game Programming Patterns*, de Robert Nystrom (gratis en gameprogra
 ## En Autoescola Incremental (`js/td/`)
 Ya hay piezas buenas: úsalas.
 - **Fichas:** `TD_DEFENDERS`, `TD_ENEMIES`, `TD_WORLDS` en `data.js`.
-- **Registro de tiros:** `TDB_PARC[rol] = (t, objectiu, objectius) => …`. Todo rol nuevo va aquí.
+- **Contrato de roles (`TD_ROLS`, `battle/05b-contracte.js`):** `tdRols({ nom: { dispara, colp, estat, despres… } })` o `tdRolsTir`.
+  Todo rol nuevo va aquí; `tdbFire0` y `tdbHit` no se tocan.
+- **Prueba de refactor:** `tools/proves/petjada.py` (huella de 496 combates, antes y después).
 - **Registro de especiales:** `TD_SPECIAL_FX`. **De estructuras:** `TD_STRUCTS` (`match` + `html`).
 - **Tiempo:** `tdbT(fn, ms)` y `tdb.later`, no `setTimeout`.
 
 Deuda conocida (26/12/2026). No la aumentes:
-- `tdbFire0` y `tdbHit` (`battle/05-atacs.js`) eligen por rol con cadenas largas de `if (d.role === …)`.
 - `tdbUpdate` (`battle/08-bucle.js`) llama a mano a cada mecánica; una nueva obliga a tocar el bucle.
 - El estado de la oleada son banderas sueltas (`waveRunning`, `started`, `hold`, `over`, `won`, `pause`).
 

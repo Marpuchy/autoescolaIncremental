@@ -1,6 +1,6 @@
 // ===== ESTUDI: BATALLA · les criatures del parc de la Metròpoli (Forestal, mode "mtf") =====
 // Els rols i les habilitats propis del parc. Es carrega després de 08-bucle.js i s'enganxa als punts de sempre:
-// TDB_PARC (el tir, des de tdbFire0), TD_SPECIAL_FX (les habilitats), TD_STRUCTS (la previsualització en col·locar),
+// tdRolsTir (el tir; el contracte, a 05b-contracte.js), TD_SPECIAL_FX (les habilitats), TD_STRUCTS (la previsualització en col·locar),
 // tdbParcTower (cada criatura, cada fotograma), tdbParcTick (les coses que posen al camí), tdbParcWave (inici d'onada)
 // i tdbParcKill (quan en mor una).
 
@@ -18,7 +18,7 @@ function tdbLater(sec, fn) { (tdb.later ||= []).push({ at: tdb.time + sec, fn })
 function tdbLaterTick() { const now = tdb.time, due = tdb.later.filter(L => L.at <= now); tdb.later = tdb.later.filter(L => L.at > now); for (const L of due) { try { L.fn(); } catch (e) { console.error(e); } } }
 
 // ---- els tirs
-const TDB_PARC = {
+tdRolsTir({
   // el tir bàsic del parc: una peça del cos (llavor, fulla, ploma, envàs…); amb `knock`, empenta; amb `splash`, en zona
   pcs(t, e) {
     const D = TD_DEFENDERS[t.id];
@@ -61,7 +61,7 @@ const TDB_PARC = {
     if (n) tdbParcNum(e, `ferralla ×${n}`, "#e8c070", n >= 10);
     t.scrap = 0; tdbScrapShow(t); tdbRestart(t.svg, "press");
   },
-};
+});
 
 // ---- les habilitats
 Object.assign(TD_SPECIAL_FX, {
@@ -189,7 +189,7 @@ Object.assign(TD_SPECIAL_FX, {
   },
 });
 // el cérvol, en el bot, ja ha tirat dins de l'habilitat: el tir normal d'eixe torn no ix
-TDB_PARC.cervol = (base => (t, e) => { if (t.skip) { t.skip = false; return; } base(t, e); })(TDB_PARC.cervol);
+tdRolEmbolcalla("cervol", base => (t, e) => { if (t.skip) { t.skip = false; return; } base(t, e); });
 
 // ---- l'índex de l'aire
 function tdbAqi(t) { const k = Math.min(1, tdbInRange(t).length / TD_DEFENDERS[t.id].aqi.full); tdbAqiShow(t, k); return k; }

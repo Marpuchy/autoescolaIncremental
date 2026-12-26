@@ -1,6 +1,6 @@
 // ===== ESTUDI: COMBAT · les Matrícules d'Honor natives de la Glacera (una per assignatura) =====
 // (va després de 18-glacera-fons.js; fa servir les eines de 17-glacera.js: tdbGz, tdbReal, tdbDm, tdbSay, tdbCongela, tdb.renos, tdb.desfets…)
-// Cada una té el seu tir (TDB_PARC), la seua habilitat (TD_SPECIAL_FX) i, al mapa, controla la mecànica d'un món. Tot passiu, sense tocar res.
+// Cada una té el seu tir (tdRolsTir), la seua habilitat (TD_SPECIAL_FX) i, al mapa, controla la mecànica d'un món. Tot passiu, sense tocar res.
 const tdbGmTick0 = tdbLlegTick; // (el pas per fotograma: tdbGlacTick crida tdbLlegTick)
 tdbLlegTick = dt => { tdbGmTick0(dt); tdbGmTick(dt); };
 const GM_C = { verd: "#3fdc8a", tar: "#ff8a6a" };
@@ -112,7 +112,7 @@ function tdbGmGebre(t, big) {
   tdbGz(`gm-gebre${big ? " big" : ""}`, sx, sy, `<circle class="ge" r="${R}" fill="#a8ecff" fill-opacity="${big ? 0.22 : 0.1}" stroke="#e8fbff" stroke-width="${big ? 9 : 5}"/>${Array.from({ length: big ? 14 : 8 }, (_, i) => { const a = i * 2.4, r = R * (0.35 + (i * 29 % 60) / 100); return `<g transform="translate(${(Math.cos(a) * r).toFixed(0)} ${(Math.sin(a) * r).toFixed(0)})"><path class="cr" style="animation-delay:calc(${(r / R * 0.3).toFixed(2)}s / var(--tv, 1))" d="M-9 4 L-5 -20 L0 -30 L5 -18 L10 4 Z M8 5 L13 -12 L18 5 Z" fill="#c8f2ff" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></g>`; }).join("")}`, big ? 1300 : 750, "tdb-lines");
 }
 
-Object.assign(TDB_PARC, {
+tdRolsTir({
   rosa(t, e) { if (t.skip) { t.skip = false; return; } const [sx, sy] = tdbS(...tdbTPos(t)), [x, y] = tdbS(...tdbPos(e)), n = (t.shots - 1) % 7; tdbGmRosa(t, Math.atan2(y - sy, x - sx), 1); const q = t.svg?.querySelector(`.cu.k${n}`); if (q) tdbRestart(q, "bat"); },
   branques(t, e) { tdbGmMira(t, e); if (t.skip) { t.skip = false; return; } tdbGmBranques(t, e, TD_DEFENDERS.llopgel.branques.len, 1); },
   rail(t, e) { tdbGmMira(t, e); if (t.skip) { t.skip = false; return; } tdbRestart(t.svg, "carrega"); tdbLater(0.35, () => { if (!tdbLive() || tdb.towers[t.slot] !== t) return; const o = e.hp > 0 ? e : tdbTargets(t)[0]; if (o) { tdbRestart(t.svg, "tira"); tdbGmRaig(t, o, 1); } }); },

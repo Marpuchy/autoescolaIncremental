@@ -249,7 +249,7 @@ que ja tenies comptem que ja les has vistes. Al grimori, les pestanyes amb criat
 
 ## El parc de la Metròpoli (14/12, `js/td/art/09-criatures-parc.js`, `js/td/battle/10-parc.js`, `td/10-parc.css`)
 
-- Les 16 criatures del parc (Forestal, mode `mtf`); el detall és a `docs/acte2.md`. Ganxos nous al motor: `TDB_PARC[role]` a
+- Les 16 criatures del parc (Forestal, mode `mtf`); el detall és a `docs/acte2.md`. Ganxos nous al motor: `tdRolsTir` (el contracte dels rols, `05b-contracte.js`) a
   `tdbFire0`, `p.onHit` a `tdbHit`, `TDB_BURST_EXTRA` a `tdbBurst`, `tdbParcTick`/`tdbParcTower` (les que tenen `parcT`) a
   `tdbUpdate`, `tdbParcWave` a `tdbStartWave`, `tdbParcKill` a `tdbOnKill`, `tdbParcRelines` a `tdbRelines`, i `chainC` (el color
   del raig) a `tdbChainDraw`. Les peces que llancen: `.pc.kN` i `tdbPc(t, n)`.
@@ -264,6 +264,13 @@ que ja tenies comptem que ja les has vistes. Al grimori, les pestanyes amb criat
   que bota i brilla (`tdbLevelCelebrate`, `.tdb-prize`, `tdb.lastKill`). Es toca (o als 2,5 s) i vola al centre, creix amb
   raigs, la pantalla es torna blanca i ix el final amb el premi damunt (`tdbFinish(true, false, premi)`, `.tdb-end-prize`).
 - Res d'açò si el combat no es veu o amb «menys moviment» (`tdbJuiceOn`).
+
+## Rols: el contracte (26/12, `05b-contracte.js`)
+El que fa cada tipus de criatura (`def.role`) és una entrada de `TD_ROLS`, amb parts opcionals: `objectius`, `pols`, `apunt`, `cadaTir`, `dispara`,
+`colp`, `estat`, `despres`, `recte`, `especialPropi` (explicades al fitxer). El motor (`tdbFire0`, `tdbHit`) no pregunta mai pel rol. **Rol nou:**
+`tdRols({ nom: { dispara, colp } })` o, si només té el tir, `tdRolsTir({ nom: (t, e) => … })`, sense tocar el motor. Per a afegir-hi un gest: `tdRolEmbolcalla`.
+Els de la Terra, l'Abisme i el gratacel, a `05c-rols-base.js`; els del parc, a `10-parc.js`; els de la Glacera, a `17` i `19`. Un camp que pot dur
+qualsevol (`aim`, `sproutEvery`, `execute`, `randDmg`…) va al motor. **Després de reordenar codi:** `tools/proves/petjada.py` (abans i després: 496 combats idèntics).
 
 ## Estructures (10/12, `05-atacs.js`)
 

@@ -173,14 +173,6 @@ function tdbUpdate(dt) {
       if (L && L.hp > t.lock.until) continue;
       t.lock = null; t.el?.querySelector(".tdb-lock")?.remove();
     }
-    if (t.burst > 0) {
-      t.burstT -= dt;
-      if (t.burstT <= 0) {
-        const target = t.burstTarget?.hp > 0 ? t.burstTarget : tdbTargets(t)[0];
-        if (target) tdbProjectile(t, target, t.stats.dmg, { part: "l" });
-        t.burst--; t.burstT = 0.12;
-      }
-    }
     if (t.realId && tdb.towers[t.clone?.slot] !== t.clone) tdbBessoPick(t); // (16/12) la que imitava el Bessó ja no hi és
     if (t.pending) {
       t.pending.wait -= dt;
