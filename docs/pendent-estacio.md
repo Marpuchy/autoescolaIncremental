@@ -204,3 +204,23 @@ Amagat a la web fins al final. Les mecàniques, amb `tdbSistema` (07b-sistemes.j
 - **Finals:** tres per missió. Canvien els diàlegs, la sala i qui hi ha, **mai la utilitat**, perquè cap final siga un càstig.
 - **Posar-se d'acord:** un proposa «la faig jo» o «la fem junts» i l'altre ho ha d'acceptar des de la seua partida. El final val per als dos.
 - **Regla que es manté:** cap personatge no dona pergamins; només s'aconseguixen estudiant.
+
+## Moll, amistat i joc de Set (ronda del 26/12)
+
+**Moll.** La forma ja val. L'estètica és de maquinària: engranatges, llautó, ferro fosc, ivori i tubs amb manòmetres (res de palau). Tot es mou amb sentit:
+- Els engranatges veïns giren al revés i a la mateixa velocitat a la vora; els pinyons de baix espenten la cremallera i la cremallera fa girar la comporta.
+- Per les finestres: el planeta gira, l'aurora ondula, les estrelles passen, el sol menut corre pel seu carril i de tant en tant cau un estel.
+- Només `transform` i `opacity`; es para si no es veu o si el mòbil demana menys moviment.
+
+**Regla dels diàlegs.** Cap diàleg «perquè sí»: cada escena demana, conta, dona una pista o canvia alguna cosa.
+
+**Amistat (proposta, de 0 a 5 cors per personatge).** Obri escenes a soles, escenes entre dos (cal el nivell amb els dos) i encàrrecs. Mai dona rotllos.
+
+**Canvis per a sempre (es veuen després en totes les escenes):**
+- Filomena fa guants a Tòfol (amistat 2 amb els dos).
+- Filomena fa un coll de llana a Set (2).
+- Tòfol posa un vidre lila al fanal d'Ona (2).
+
+**Joc de Set, «Qui diu set».** Es compta junts des de l'u, un número o dos per torn, i qui diu set perd. Es guanya dient el 3 i el 6. Set quasi sempre perd perquè li agrada dir el seu nom; amb amistat 3 ja en sap.
+
+**Per decidir:** com puja l'amistat, si és de cadascú o compartida, i si els canvis per a sempre els veuen els dos.
