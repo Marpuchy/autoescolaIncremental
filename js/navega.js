@@ -8,6 +8,7 @@ const navEsc = e => e.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape"
 // [què hi ha obert, com es tanca]. El primer que es troba és el que es tanca
 const NAV = [
   [() => navEl("td-comic"), () => tdComicClose()],
+  [() => navEl("td-dialeg"), () => tdDialegTanca()],
   [() => navEl("td-cine") || document.querySelector(".td-imbue"), () => {}], // (una animació: s'acaba sola)
   [() => navEl("suit-dialog"), navEsc],
   [() => navEl("notes-dialog"), () => tdNotesClose()],
@@ -30,7 +31,7 @@ const NAV = [
   [() => navEl("hub"), () => openHubPanel("exit")],
   [() => !navEl("room") && !navEl("who-dialog") && document.body.classList.contains("auto-on"), () => openHub()], // (la carretera)
 ];
-const NAV_FINESTRES = 12; // les primeres són finestres damunt d'una escena; la resta, llocs
+const NAV_FINESTRES = 13; // les primeres són finestres damunt d'una escena; la resta, llocs
 const navTop = () => { for (let i = 0; i < NAV.length; i++) { const e = NAV[i][0](); if (e) return { i, e }; } return null; };
 function navBack() { const t = navTop(); if (!t) return false; NAV[t.i][1](t.e); return true; }
 

@@ -557,11 +557,17 @@ tots dos heu recuperat la Glacera. A la sala de control hi ha, com a punts de la
 - Qui envia el missatge no se sap i **no s'explica encara enlloc** (Marc, 26/12).
 Consola: «🛰️ Estació», `tdDev.estacio(n)`. Proves: `python3 tools/proves/estacio.py` i `amistat.py`.
 
-## Amistat amb els personatges de l'Estació (26/12, `js/td/amistat.js`)
-Només el sistema, i el joc encara no el crida: en arribar a un nivell d'amistat (0-5) s'obrin els diàlegs que toquen. Un personatge nou és una fitxa a
-`tdNpcs`; un diàleg, una fitxa a `tdDialegs` (`qui`, `niv`; si en són dos, cal el nivell amb tots dos). `tdAmistatPuja(npc)` torna els que s'acaben
-d'obrir, `tdDialegsOberts(npc)` els que hi ha (primer els nous) i `tdDialegLlegit(id)` el marca. Partida: `td.npc` (de cadascú). En mode visita no canvia res.
-Consola: `tdDev.amistat("tofol", 3)`. El text i la finestra, amb la resta de l'Estació (`docs/pendent-estacio.md`).
+## El moll, els diàlegs, l'amistat i «Qui diu set» (26/12)
+Tot amagat a la web, com la resta de l'Estació.
+- **El moll** (`tdMollSala`, `js/td/estacio.js`): una sala més de la nau (`tdShipGo("moll")`), oberta amb la primera peça; s'hi entra des del plànol. Porta a la nau, plànol,
+  telescopi (`tdMollMira`: com està la Glacera) i la comporta de la sala següent. Dibuix: `js/data/td-moll-art.js`, de `tools/esbossos/estacio_art.py`.
+- **Amistat** (`amistat.js`): de 0 a 5. Puja construint les seues peces (`tdPecaFeta`, +1) i veient les seues escenes a soles (+1 la primera vegada). Cadascú té la seua (`td.npc.amis`, `td.npc.vist`).
+  Un diàleg de dos demana el nivell amb tots dos. Amb algú que encara no coneixes (`tdNpcConegut`, segons les peces) no es pot parlar.
+- **Diàlegs** (`dialegs.js`, màquina d'estats; textos a `dialegs-textos.js`): afegir-ne un = una fitxa. Regla de Marc: cap diàleg «perquè sí». S'obrin des del plànol, tocant un cap → «Parlar».
+  Sense el moll, per ràdio; amb el moll, allí. La finestra és `#td-dialeg` (a `NAV`).
+- **Canvis per a sempre** (`canvi`): els peücs de Tòfol, el coll de Set i el vidre lila d'Ona. `tdCanviFet` mira les dues partides (la de l'altre ve del núvol): **els veieu els dos**.
+- **«Qui diu set»** (`joc-set.js`, `TD_JOCS`): es pot repetir des de la fitxa de Set. No dona res.
+Consola: «🛰️ Estació» i `tdDev.estacio(n)`. Proves: `tools/proves/estacio.py` i `amistat.py`.
 
 ## Els dos nivells dels Reis i la fusió (23/12, `js/td/nadal-reis.js`)
 Ho va demanar Marc («2 de 50, un per a l'estrella i un altre per a la fórmula de fusió», només fins al 6 de gener). A la capsa de

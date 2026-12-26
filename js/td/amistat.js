@@ -1,6 +1,8 @@
 // ===== ESTUDI: l'amistat amb els personatges de l'Estació (26/12) =====
-// Només el sistema (ho va demanar Marc): en arribar a cada nivell s'obrin els diàlegs que toquen. Ací no hi ha cap text ni cap
-// finestra, i el joc encara no el crida (l'Estació està per fer, docs/pendent-estacio.md). Afegir un personatge o un diàleg = una fitxa.
+// Només el sistema: en arribar a cada nivell s'obrin els diàlegs que toquen. Els textos són a dialegs-textos.js i la finestra, a
+// dialegs.js. Afegir un personatge o un diàleg = una fitxa.
+// L'amistat puja (Marc, 26/12) construint les seues peces (+1 cada una), veient les seues escenes a soles (+1 la primera vegada) i,
+// quan hi siguen, amb encàrrecs.
 //
 // Partida: td.npc = { amis: { personatge: 0-5 }, vist: { diàleg: quan } }. Cadascú té la seua amistat.
 const TD_AMIS_MAX = 5;
@@ -8,7 +10,7 @@ const TD_AMIS_MAX = 5;
 /** @typedef {{ nom: string }} TdNpc */
 const TD_NPCS = {}; // id → fitxa. N'hi haurà més de quatre
 /** Un diàleg possible. Si en són dos, cal el nivell amb tots dos.
- *  @typedef {{ qui: string[], niv: number, nom?: string }} TdDialeg */
+ *  @typedef {{ qui: string[], niv: number, nom: string, per: string, lin: string[][], canvi?: string, avis?: string, joc?: string }} TdDialeg */
 const TD_DIALEGS = {}; // id → fitxa (els id es guarden a la partida: no es canvien mai)
 
 const tdNpcs = fitxes => Object.assign(TD_NPCS, fitxes);
@@ -33,7 +35,14 @@ function tdAmistatPuja(npc, n = 1) {
   td.npc.amis[npc] = niv; tdSave();
   return tdDialegsOberts(npc).filter(id => !abans.has(id));
 }
-function tdDialegLlegit(id) { if (tdViewingOf || !tdDialegObert(id) || tdDialegVist(id)) return; td.npc.vist[id] = Date.now(); tdSave(); }
+// marca'l com a vist; a soles, la primera vegada puja l'amistat. Torna els diàlegs que s'acaben d'obrir
+function tdDialegLlegit(id) {
+  if (tdViewingOf || !tdDialegObert(id) || tdDialegVist(id)) return [];
+  td.npc.vist[id] = Date.now(); tdSave();
+  return TD_DIALEGS[id].qui.length === 1 ? tdAmistatPuja(TD_DIALEGS[id].qui[0]) : [];
+}
+// els canvis per a sempre els veieu els dos: val el que ha vist qualsevol (la partida de l'altre ve del núvol, tdShareOther)
+const tdCanviFet = canvi => Object.keys(TD_DIALEGS).some(id => TD_DIALEGS[id].canvi === canvi && (tdDialegVist(id) || (typeof tdShareOther !== "undefined" && Number(tdShareOther?.data?.npc?.vist?.[id]) > 0)));
 // el que ve d'una partida guardada: només números i claus conegudes de forma
 function tdNpcNet(v) {
   const net = (o, f) => Object.fromEntries(Object.entries(o && typeof o === "object" ? o : {}).filter(([k, x]) => /^[a-z][a-z0-9]{1,23}$/.test(k) && Number.isFinite(x) && x > 0).map(([k, x]) => [k, f(x)]));
@@ -42,12 +51,4 @@ function tdNpcNet(v) {
 
 // ---------------------------------------------------------------- fitxes
 tdNpcs({ tofol: { nom: "Tòfol" }, ona: { nom: "Ona" }, set: { nom: "Set" }, filo: { nom: "Filomena" } });
-// (els esbossos de les escenes són a tools/esbossos/estacio_pagina.py; els textos vindran amb la finestra de diàlegs)
-tdDialegs({
-  tofol0: { qui: ["tofol"], niv: 0, nom: "Falta una lent" }, tofol3: { qui: ["tofol"], niv: 3, nom: "El rellotge parat" },
-  ona0: { qui: ["ona"], niv: 0, nom: "El casc de la fosa" }, ona3: { qui: ["ona"], niv: 3, nom: "La caixa sense amo" },
-  set0: { qui: ["set"], niv: 0, nom: "Els braços amagats" }, set3: { qui: ["set"], niv: 3, nom: "Cent" },
-  filo0: { qui: ["filo"], niv: 0, nom: "Mides per a un sol" }, filo3: { qui: ["filo"], niv: 3, nom: "El cabdell roig" },
-  peucs: { qui: ["tofol", "filo"], niv: 2, nom: "Els peücs" }, coll: { qui: ["set", "filo"], niv: 2, nom: "Els cables freds" },
-  fanal: { qui: ["ona", "tofol"], niv: 2, nom: "La llum que rebota" }, buscar: { qui: ["ona", "set"], niv: 4, nom: "Buscar o trobar" },
-});
+// (els diàlegs, a js/td/dialegs-textos.js)
