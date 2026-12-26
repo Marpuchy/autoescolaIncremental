@@ -1,7 +1,12 @@
-import json,random
+import json,random,base64,io
+from PIL import Image
+def b64(n): # el còmic, fotografiat del motor del joc (cc.py)
+    o=io.BytesIO();Image.open(f"comic_{n}.png").convert("RGB").save(o,"WEBP",quality=86);return "data:image/webp;base64,"+base64.b64encode(o.getvalue()).decode()
 from math import *
 J=json.load(open("cares.json"))
 from estacio_moll import moll
+from estacio_personatges import CT as _CT
+J["tofol"]["cos"]=J["tofol"]["cos"].replace(f'<path d="{_CT}',f'<!--P--><path d="{_CT}',1); assert "<!--P-->" in J["tofol"]["cos"]
 # ---- el plànol: l'anell i el planeta segons les peces (0..7)
 def anell():
     c=500; P=lambda r,a:f"{c+r*cos(radians(a-90)):.1f} {c+r*sin(radians(a-90)):.1f}"
@@ -55,10 +60,10 @@ def extres():
           +p(f"M{q(14)} 232C{q(30)} 233 {q(35)} 241 {q(32)} 248Q{q(31)} 251 {q(26)} 251H{q(19)}Q{q(24)} 240 {q(14)} 232Z","#d83b3b")
           +"".join(l(f"M{x-13+i*6.5:.1f} 238l3.250 5l3.250 -5","#f6d27a",1.8) for i in range(4))
           +p(f"M{x-19} 219Q{x} 214 {x+19} 219L{x+18} 230Q{x} 225 {x-18} 230Z","#f3e3c2")+"".join(l(f"M{x+a} 219.500L{x+a} 226.500","#cdb88c",1.6) for a in(-12,-6,0,6,12)))
-    peucs=peuc(90,-1)+peuc(150,1)
+    peucs="".join(f'<g transform="translate({a} -10) scale(1.06)">{peuc(x,k)}</g>' for a,x,k in((-14,84,-1),(-1,150,1)))
     coll=p("M88 110Q120 122 152 110Q160 118 152 128Q120 142 88 128Q80 118 88 110Z","#e0a83a")+p("M132 116Q146 114 152 110Q160 118 152 128Q144 132 134 134Z","#b8801f")+"".join(l(f"M{94+i*9} {118+6*sin(i/6*pi):.1f}l3.500 6l3.500 -6","#f6d27a",2) for i in range(6))
     fanal='<circle cx="120" cy="200" r="50" fill="#b98cff" opacity=".16"/><circle cx="120" cy="200" r="34" fill="#b98cff" opacity=".22"/>'+p("M111 190h18l3 23h-24Z","#c9a4ff")+E(120,203,6,8.5,"#f6ecff")+l("M120 189V214","#5a3f8a",2)
-    return {"tofol":["peucs",peucs],"set":["coll",coll],"ona":["fanal",fanal]}
+    return {"tofol":["peucs",peucs,1],"set":["coll",coll],"ona":["fanal",fanal]}
 EXT=extres()
 html='''<!DOCTYPE html><html lang="ca"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>L'Estació: esbossos</title><style>
 :root{--or:#ffc23f;--fons:#120d18;--card:#261b20;--tx:#fbf3e2;--tx2:#cbb999}
@@ -78,6 +83,7 @@ button{font:inherit;font-weight:600;color:var(--tx);background:var(--card);borde
 .rd,.mou,.crem,.aur,.plan,.sol,.bat,.fug,.bb{transform-box:view-box;transform-origin:0 0}.sol{transform:translate(860px,324px);animation-delay:-33s!important}.fug{opacity:0}.quiet *{animation-play-state:paused!important}.am{display:grid;grid-template-columns:52px 1fr auto auto;gap:10px;align-items:center;background:var(--card);border-radius:12px;padding:6px 10px;margin:6px 0}.am i{width:48px;height:48px;border-radius:50%;overflow:hidden;border:2px solid var(--or)}.am i svg{width:100%;height:100%}.cor{color:var(--or);letter-spacing:3px}.am small{display:block;color:var(--tx2)}.am button{width:44px;padding:0}.es{display:flex;width:100%;text-align:left;gap:10px;align-items:center;margin:6px 0;justify-content:space-between}.es small{color:var(--tx2);font-weight:400;display:block}.es[aria-pressed=true] small{color:#5a3f00}.es[disabled]{opacity:.5;cursor:not-allowed}#ops{display:none;gap:8px;flex-wrap:wrap;margin-top:8px}#ops.on{display:flex}#ops.tres{margin-left:-104px;flex-wrap:nowrap}#ops.tres button{flex:1 1 0!important;padding:0 6px;font-size:14px;white-space:nowrap}#ops button{background:#4a3416;flex:1 1 40%}#av{position:absolute;left:50%;top:64px;translate:-50% 0;width:88%;text-align:center;background:var(--or);color:#2a1c00;font-weight:700;border-radius:12px;padding:10px;opacity:0;pointer-events:none;transition:opacity .3s}#av.on{opacity:1}#an{display:block;width:100%;max-width:560px;margin:auto}.f,.fet{opacity:0;transition:opacity .7s}.f.on,.on>.fet{opacity:1}.cap{opacity:.38;filter:saturate(.25);transition:opacity .5s,filter .5s;cursor:pointer}.cap.on{opacity:1;filter:none}.holo{fill:#bfa8ff;fill-opacity:.05;stroke:#bfa8ff;stroke-width:3;stroke-dasharray:12 9;opacity:.45;transition:opacity .7s}.on>.holo{opacity:0}.seg>.holo{opacity:1;fill-opacity:.16}.inter{fill:#bfa8ff;font:700 44px system-ui;text-anchor:middle;opacity:.5}.seg>.inter{opacity:1}.on>.inter{opacity:0}.fosc{transition:opacity .7s}
 input[type=range]{width:100%;accent-color:var(--or);height:44px}#pe{text-align:center;font-weight:600;color:var(--tx);min-height:3em}
 </style></head><body><main><h1>L'Estació: esbossos</h1><p>Toca l'escena per a avançar. Puja l'amistat i s'obrin escenes noves.</p><div id="ami"></div><div id="esc" role="button" tabindex="0" aria-label="Diàleg: toca per a avançar"><button id="bot">Botar ⏭</button><svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">MOLL</svg><div id="cos" class="cs"></div><div id="cos2" class="cs"></div><div id="dl"><div id="ret"></div><div id="nom"></div><div id="txt" aria-live="polite"></div><div id="ops"></div><div id="seg">▼</div></div><div id="av" role="status"></div></div>
+<h2>Còmic d'entrada: «La crida»</h2><picture><source media="(min-width:760px)" srcset="COMICAMPLE"><img src="COMICALT" alt="Sis vinyetes: el sol menut no basta per a la Glacera, el gel torna, el sol crida a la finestra de la nau, dibuixa un anell de set trossos al voltant del planeta i els dos s'hi posen." style="width:100%;height:auto;border-radius:10px;display:block"></picture>
 <h2>Escenes</h2><p>Cada una fa alguna cosa: demana, conta, dona una pista o canvia algú.</p><div id="llista"></div><button id="res">Tornar a començar</button>
 <h2>Les cares</h2><p>De qui ix a l'escena.</p><div id="cares"></div>
 <h2>El plànol de la nau</h2><p>Mou la barra: cada peça és un tros de l'anell, i el planeta canvia.</p><svg id="an" viewBox="-70 -70 1140 1140" role="group" aria-label="L'anell al voltant de la Glacera">ANELL</svg><label for="n" style="display:block;text-align:center;color:var(--tx2)">Peces construïdes</label><input id="n" type="range" min="0" max="7" value="1"><div id="pe"></div>
@@ -86,7 +92,7 @@ const J=DADES,ES=ESCENES,EX=EXTRES,NE={normal:"Normal",content:"Content",sorpres
 const $=i=>document.getElementById(i),calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
 let AM={tofol:0,ona:0,set:0,filo:0},CV={},S=null,i=0,tt=0,k=0,u=0,ara="",parlant=[],post=null;
 const face=(w,e)=>J[w].car[e]?e:"content";
-const dib=(w,e,vb)=>{const c=J[w].car[face(w,e)],id="d"+(++u),x=EX[w]&&CV[EX[w][0]]?EX[w][1]:"";return `<svg viewBox="${vb}" aria-hidden="true">${(J[w].cos.replace("@@U@@",c[0]).replace("@@B@@",`<g class="t">${c[1]}</g><g class="o">${c[2]}</g>`)+x).replace(/(id="|url\\(#)/g,"$1"+id)}</svg>`};
+const dib=(w,e,vb)=>{const c=J[w].car[face(w,e)],id="d"+(++u),x=EX[w]&&CV[EX[w][0]]?EX[w][1]:"";return `<svg viewBox="${vb}" aria-hidden="true">${(J[w].cos.replace("@@U@@",c[0]).replace("@@B@@",`<g class="t">${c[1]}</g><g class="o">${c[2]}</g>`).replace("<!--P-->",()=>EX[w][2]?x:"")+(EX[w]&&EX[w][2]?"":x)).replace(/(id="|url\\(#)/g,"$1"+id)}</svg>`};
 const nodes=()=>[$("cos"),$("cos2"),$("ret")],pop=n=>{n.classList.remove("pop");void n.offsetWidth;n.classList.add("pop")};
 function pinta(w,e,re){const P=S.qui,d=P.length>1,m=d&&w===P[1];$("esc").classList.toggle("dos",d);$("dl").classList.toggle("dreta",m);const A=m?$("cos2"):$("cos"),B=m?$("cos"):$("cos2");A.innerHTML=dib(w,e,"0 0 240 256");if(d)B.innerHTML=dib(m?P[0]:P[1],re||"normal","0 0 240 256");A.classList.remove("calla");B.classList.toggle("calla",d);$("ret").innerHTML=dib(w,e,"54 14 132 157");$("ret").style.background=J[w].fons[1];$("nom").textContent=J[w].nom;parlant=[A,$("ret")];pop(A);pop($("ret"))}
 const parla=on=>{for(const n of nodes())n.classList.toggle("parla",on&&parlant.includes(n))};
@@ -124,4 +130,4 @@ $("n").addEventListener("input",e=>peces(+e.target.value));obri(ES[0]);peces(1);
 </script></body></html>'''
 import re
 net=lambda s:re.sub(r'(\d+\.\d)\d+',r'\1',s)
-open("/mnt/user-data/outputs/estacio-esbossos.html","w").write(html.replace("MOLL",net(moll())).replace("ANELL",net(anell())).replace("DADES",json.dumps(J,ensure_ascii=False)).replace("ESCENES",json.dumps(ESC,ensure_ascii=False)).replace("EXTRES",json.dumps(EXT,ensure_ascii=False)))
+open("/mnt/user-data/outputs/estacio-esbossos.html","w").write(html.replace("COMICAMPLE",b64("ample")).replace("COMICALT",b64("alt")).replace("MOLL",net(moll())).replace("ANELL",net(anell())).replace("DADES",json.dumps(J,ensure_ascii=False)).replace("ESCENES",json.dumps(ESC,ensure_ascii=False)).replace("EXTRES",json.dumps(EXT,ensure_ascii=False)))

@@ -224,3 +224,7 @@ Amagat a la web fins al final. Les mecàniques, amb `tdbSistema` (07b-sistemes.j
 **Joc de Set, «Qui diu set».** Es compta junts des de l'u, un número o dos per torn, i qui diu set perd. Es guanya dient el 3 i el 6. Set quasi sempre perd perquè li agrada dir el seu nom; amb amistat 3 ja en sap. Qui comença perd si l'altre ho fa bé; per això, si perds, et pots picar i dir-li que comence ell.
 
 **Plànol.** El cap de cada personatge va dins de la seua zona, al costat de la icona de la sala (sense fletxes).
+
+**Còmic d'entrada, «La crida»** (esbós: `tools/esbossos/estacio_comic.js`, fet amb el motor de `js/td/comic.js`; encara no el carrega el joc). Ixen els dos junts i acaba només amb ells dos: **hi haurà més de quatre personatges**, així que res de siluetes (Marc, 26/12).
+1. La nau s'allunya: el sol que vau soltar és massa menut i només hi ha un clar verd. 2. El gel torna. 3. El sol crida a la finestra. 4. Amb la seua llum dibuixa un anell. 5. A la taula de control, set trossos buits. 6. Els dos, preparats.
+Continua des de «Bon dia» (final del Cor de la Glacera): el sol ja no està en cap gàbia ni pot.
