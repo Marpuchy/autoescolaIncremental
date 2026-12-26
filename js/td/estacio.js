@@ -6,15 +6,15 @@ const TD_ESTACIO_LIVE = false;
 const tdEstacioOn = () => TD_ESTACIO_LIVE || tdA2Test();
 const tdEstacioOberta = () => tdEstacioOn() && tdGlacHeart();
 
-// Els set trossos, en ordre. peca: [Marc, Alba]; npc: qui ajuda a trobar-la; cap: el tros on ix el seu cap; planeta: com queda en fer-la
+// Els set trossos, en ordre. peca: [Marc, Alba]; npc: qui ajuda a trobar-la; viu: qui hi viurà (el seu cap ix ací al plànol); planeta: com queda en fer-la
 const TD_ESTACIO = [
-  { sala: "El moll", art: "moll", paret: "#33261f", terra: "#6b5337", on: "terra", npc: "tofol", cap: true, peca: ["La lent", "Terra viva"], planeta: "Un cercle de llum damunt de la neu.", icona: '<circle r="19" fill="#bfeaf2"/><circle r="25" fill="none" stroke-width="5"/>' },
+  { sala: "El moll", art: "moll", paret: "#33261f", terra: "#6b5337", on: "terra", npc: "tofol", viu: "set", peca: ["La lent", "Terra viva"], planeta: "Un cercle de llum damunt de la neu.", icona: '<circle r="19" fill="#bfeaf2"/><circle r="25" fill="none" stroke-width="5"/>' },
   { sala: "La sala de control", art: "control", paret: "#33261f", terra: "#6b5337", on: "terra", npc: "tofol", peca: ["La memòria", "Els anells de l'arbre"], planeta: "Terra fosca enmig del blanc.", icona: '<rect x="-20" y="-20" width="40" height="40" rx="6"/><path d="M-9 -9H9V9H-9Z" fill="#6af0ff" stroke="none"/>' },
-  { sala: "El mirador", art: "mirador", paret: "#241d2c", terra: "#4a4054", on: "abisme", npc: "ona", cap: true, peca: ["El casc", "Algues d'oxigen"], planeta: "El llac respira.", icona: '<path d="M-24 14A24 26 0 0 1 24 14Z"/><path d="M-13 6A13 14 0 0 1 13 6Z" fill="#9fe8f4" stroke="none"/>' },
+  { sala: "El mirador", art: "mirador", paret: "#241d2c", terra: "#4a4054", on: "abisme", npc: "ona", viu: "ona", peca: ["El casc", "Algues d'oxigen"], planeta: "El llac respira.", icona: '<path d="M-24 14A24 26 0 0 1 24 14Z"/><path d="M-13 6A13 14 0 0 1 13 6Z" fill="#9fe8f4" stroke="none"/>' },
   { sala: "Comunicacions", art: "comunicacions", paret: "#33221f", terra: "#63463a", on: "abisme", npc: "ona", peca: ["L'antena", "El filtre d'aigua"], planeta: "El primer riu.", icona: '<path d="M-20 -14A26 26 0 0 0 14 20Z"/><path d="M-3 3L16 -16" fill="none"/><circle cx="18" cy="-18" r="5" fill="#ff6a5a" stroke="none"/>' },
-  { sala: "El taller i l'hivernacle", art: "taller", paret: "#3a2a22", terra: "#5f4a34", on: "metropoli", npc: "set", cap: true, peca: ["Els braços", "Les llavors"], planeta: "Brots verds.", icona: '<path d="M-20 20L-8 -6L16 -14" fill="none"/><circle cx="-8" cy="-6" r="7"/><path d="M16 -14l12 -6M16 -14l10 8" fill="none"/>' },
+  { sala: "El taller i l'hivernacle", art: "taller", paret: "#3a2a22", terra: "#5f4a34", on: "metropoli", npc: "set", viu: "tofol", peca: ["Els braços", "Les llavors"], planeta: "Brots verds.", icona: '<path d="M-20 20L-8 -6L16 -14" fill="none"/><circle cx="-8" cy="-6" r="7"/><path d="M16 -14l12 -6M16 -14l10 8" fill="none"/>' },
   { sala: "La galeria dels espills", art: "espills", paret: "#1d1730", terra: "#3a3160", on: "metropoli", npc: "set", peca: ["Els espills", "Els vidres"], planeta: "Les primeres flors.", icona: '<path d="M0 24L-24 -10L-10 -22L0 -6L10 -22L24 -10Z" fill="#dff6ff"/>' },
-  { sala: "La sala del sol", art: "sol", paret: "#7a4a16", terra: "#8a5a22", on: "glacera", npc: "filo", cap: true, peca: ["El sol", "El sol"], planeta: "L'anell es tanca i es fa de dia.", icona: `<circle r="17" fill="#ffd97a"/>${Array.from({ length: 8 }, (_, k) => `<path transform="rotate(${k * 45})" d="M24 0H32"/>`).join("")}` },
+  { sala: "La sala del sol", art: "sol", paret: "#7a4a16", terra: "#8a5a22", on: "glacera", npc: "filo", viu: "filo", peca: ["El sol", "El sol"], planeta: "L'anell es tanca i es fa de dia.", icona: `<circle r="17" fill="#ffd97a"/>${Array.from({ length: 8 }, (_, k) => `<path transform="rotate(${k * 45})" d="M24 0H32"/>`).join("")}` },
 ];
 const tdPecesFetes = () => td.estacio.fetes;
 // construir la peça que toca: un tros més i un cor més amb qui l'ha ajudat a trobar (la cridaran els nivells secrets)
@@ -53,13 +53,13 @@ function tdPlanetaViu(n) {
 // el plànol sencer (centre a 0,0; radi 440)
 function tdPlanolSvg(n, sel = null) {
   const trossos = TD_ESTACIO.map((e, i) => {
-    const a = i * TDE_PAS + 1.4, b = (i + 1) * TDE_PAS - 1.4, m = (i + 0.5) * TDE_PAS, fet = i < n, seg = i === n, sol = i === 6, [x, y] = tdePol(352, e.cap ? m - 10.5 : m).split(" ");
-    const fin = e.cap ? [a + 3, a + 21.5] : [a + 4, a + 9, b - 12.4, b - 7.4];
+    const a = i * TDE_PAS + 1.4, b = (i + 1) * TDE_PAS - 1.4, m = (i + 0.5) * TDE_PAS, fet = i < n, seg = i === n, sol = i === 6, [x, y] = tdePol(352, e.viu ? m - 10.5 : m).split(" ");
+    const fin = e.viu ? [a + 3, a + 21.5] : [a + 4, a + 9, b - 12.4, b - 7.4];
     const dins = fet ? `<path d="${tdeTros(396, 308, a, b)}" fill="${sol ? "#b98322" : "#8a5e20"}"/><path d="${tdeTros(396, 384, a, b)}" fill="${sol ? "#fff0b8" : "#ffd27a"}"/><path d="${tdeTros(322, 308, a, b)}" fill="#54380f"/>${fin.map(f => `<path d="${tdeTros(376, 330, f, f + 3.4)}" fill="${sol ? "#fffbe6" : "#bfa8ff"}" opacity="0.85"/>`).join("")}<g transform="translate(${x} ${y})" stroke="#2a1b0c" stroke-width="4" fill="#ffdf8c" stroke-linecap="round" stroke-linejoin="round">${e.icona}</g>`
       : `<path class="tde-holo" d="${tdeTros(396, 308, a, b)}"/><text x="${x}" y="${(+y + 15).toFixed(0)}">?</text>`;
     return `<g class="tde-tros${seg ? " seg" : ""}${sel === "p" + i ? " sel" : ""}" data-estacio="p${i}" tabindex="0" role="button" aria-label="${tdPecaTitol(i, n)}"><path d="${tdeTros(400, 304, a, b)}" fill="transparent"/>${dins}<path class="tde-vora" d="${tdeTros(400, 304, a, b)}"/></g>`; }).join("");
-  const caps = TD_ESTACIO.map((e, i) => { if (!e.cap) return ""; const [x, y] = tdePol(351, (i + 0.5) * TDE_PAS + 12.5).split(" ").map(Number);
-    return `<g class="tde-cap${n >= i ? "" : " lluny"}${sel === e.npc ? " sel" : ""}" data-estacio="${e.npc}" tabindex="0" role="button" aria-label="${n >= i ? TD_NPCS[e.npc].nom : "Algú que encara no coneixes"}"><circle cx="${x}" cy="${y}" r="44" fill="transparent"/>${tdNpcCap(e.npc, x, y, 37)}</g>`; }).join("");
+  const caps = TD_ESTACIO.map((e, i) => { const w = e.viu; if (!w) return ""; const [x, y] = tdePol(351, (i + 0.5) * TDE_PAS + 12.5).split(" ").map(Number), con = tdNpcConegut(w);
+    return `<g class="tde-cap${con ? "" : " lluny"}${sel === w ? " sel" : ""}" data-estacio="${w}" tabindex="0" role="button" aria-label="${con ? TD_NPCS[w].nom : "Algú que encara no coneixes"}"><circle cx="${x}" cy="${y}" r="44" fill="transparent"/>${tdNpcCap(w, x, y, 37)}</g>`; }).join("");
   return `<svg class="tde-planol" viewBox="-446 -446 892 892" role="group" aria-label="Plànol de l'estació: ${n} de 7 trossos">${tdPlanetaViu(n)}<circle r="428" fill="none" stroke="#c08a30" stroke-width="3" stroke-dasharray="3 11"/>${trossos}${caps}<g class="tde-orbita"><g transform="translate(0 -428)"><circle r="17" fill="#ffc23f" opacity="0.3"/><circle r="11" fill="#ffe08a"/><circle r="7" fill="#fff8e0"/></g></g></svg>`;
 }
 
@@ -94,15 +94,15 @@ const tdSalaOberta = i => i >= 0 && tdEstacioOberta() && tdPecesFetes() > i && t
 // siguen les secundàries, tdNpcViu dirà qui ja s'ha mudat; de moment, ningú (en proves es pot moblar: tdDev.mobles)
 let tdMoblesProva = false;
 const tdNpcViu = w => tdMoblesProva;
-const tdSalaMoblada = i => !TD_ESTACIO[i].cap || tdNpcViu(TD_ESTACIO[i].npc);
+const tdSalaMoblada = i => !TD_ESTACIO[i].viu || tdNpcViu(TD_ESTACIO[i].viu);
 const tdSalaDibuix = i => `<g class="ml-g${tdPecesFetes()}">${(TD_ESTACIO_SALES[TD_ESTACIO[i].art] + (tdSalaMoblada(i) ? TD_ESTACIO_SALES.mobles[TD_ESTACIO[i].art] || "" : "")).replaceAll("@@CEL@@", TD_ESTACIO_SALES.cel)}</g>`; // (el planeta, segons les peces)
 // el que es pot tocar a cada sala, a més de les portes: [punt, títol, x, y, w, h] i el dibuixet que hi va damunt (per a que es note)
 const TD_SALA_PUNTS = {
   moll: () => [{ spot: "estacio", title: "El plànol de l'Estació", hit: [1010, 490, 150, 176], svg: `<g transform="translate(1085 536)"><g class="tde-sura"><g transform="scale(0.62 0.26)">${tdMiniAnell()}</g><circle cy="-3" r="14" fill="#dff4ff"/></g></g>` },
-    { spot: "mirar", title: "El telescopi", hit: [436, 520, 146, 148], svg: '<circle class="tde-llum" cx="572" cy="552" r="9" fill="#8fe8ff"/>' }],
+    { spot: "mirar", title: "El telescopi", hit: [462, 484, 90, 184], svg: '<circle class="tde-llum" cx="501" cy="626" r="5.5" fill="#8fe8ff"/>' }],
   control: () => [{ spot: "estacio", title: "El plànol de l'Estació", hit: [690, 500, 220, 86], svg: `<g transform="translate(800 520)"><g class="tde-sura"><g transform="scale(0.7 0.24)">${tdMiniAnell()}</g><circle cy="-3" r="13" fill="#dff4ff"/></g></g>` },
     { spot: "mirar", title: "L'astrolabi: com està la Glacera", hit: [560, 90, 480, 400], svg: '<circle cx="800" cy="88" r="7" fill="#fff3c0"/>' }],
-  mirador: () => [{ spot: "mirar", title: "El telescopi gran", hit: [850, 530, 480, 300], svg: '<circle class="tde-llum" cx="863" cy="571" r="10" fill="#c4f6ff"/>' }],
+  mirador: () => [{ spot: "mirar", title: "El telescopi gran", hit: [1010, 410, 230, 420], svg: '<circle class="tde-llum" cx="1144" cy="722" r="7" fill="#e8fcff"/>' }],
   comunicacions: () => [{ spot: "missatges", title: "Els missatges rebuts", hit: [490, 520, 624, 190], svg: '<circle class="tde-llum" cx="876" cy="682" r="8" fill="#7ff6ff"/>' }],
 };
 const tdMiniAnell = () => TD_ESTACIO.map((_, i) => `<path d="${tdeTros(100, 74, i * TDE_PAS + 3, (i + 1) * TDE_PAS - 3)}" fill="${i < tdPecesFetes() ? "#ffc23f" : "#bfa8ff"}" fill-opacity="${i < tdPecesFetes() ? 0.95 : 0.2}" stroke="${i < tdPecesFetes() ? "#ffe9a8" : "#cdbcff"}" stroke-width="5"/>`).join("");

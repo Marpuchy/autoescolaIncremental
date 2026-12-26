@@ -128,7 +128,7 @@ caminant per l'anell, a esquerra o a dreta; quan està tancat, dona la volta sen
 | 6 Espills / Vidres | La galeria dels espills | Tot de reflexos; encara plegats |
 | 7 El sol | La sala del sol | El carril per on passa el sol, i l'anell tancat |
 
-**Al plànol**, el cap de cada personatge ix al costat dels trossos que ajuda a fer (Tòfol 1-2, Ona 3-4, Set 5-6, Filomena 7), apagat fins que hi arribes.
+**Al plànol**, el cap de cada personatge ix a la sala on viurà (Set 1, Ona 3, Tòfol 5, Filomena 7), apagat fins que el coneixes. Les peces les ajuden a fer: Tòfol 1-2, Ona 3-4, Set 5-6 i Filomena 7.
 
 Queden **quatre portes tancades**, una per personatge, per a les secundàries.
 
@@ -229,5 +229,5 @@ Amagat a la web fins al final. Les mecàniques, amb `tdbSistema` (07b-sistemes.j
 1. Ixen del planeta amb la nau. 2. Arriba un missatge. 3. «Abans.»: un escàner lleva el gel i es veu el planeta verd, girant. 4. El plànol de l'estació es dibuixa a soles; ampliat, el tros que porta el sol dins. 5. «Som-hi.»: el sol entra al seu tros i l'anell s'encén.
 **Aprovat i dins del joc** (`js/td/comic-estacio.js`). Qui envia el missatge no se sap i no es descobrix encara (Marc, 26/12).
 
-**Fet a la sala de control:** pedestal amb el plànol i una tele a la paret esquerra amb els missatges (`js/td/estacio.js`). També el moll, la finestra de diàlegs amb les 12 escenes, l'amistat, els canvis per a sempre i el joc de Set. **Les set sales també estan fetes** (Marc, 26/12: sense personatges, de moment) i s'obrin amb les peces. Les de Tòfol (moll), Ona (mirador), Set (taller) i Filomena (sol) estan **buides fins que cada un hi arribe amb el seu equipatge** (secundàries); els mobles dels tres primers ja estan dibuixats, falten els de Filomena. **La part 1 està acabada** (amagada a la web); el que ve és la part 2: els nivells 1 i 2, a la Terra.
+**Fet a la sala de control:** pedestal amb el plànol i una tele a la paret esquerra amb els missatges (`js/td/estacio.js`). També el moll, la finestra de diàlegs amb les 12 escenes, l'amistat, els canvis per a sempre i el joc de Set. **Les set sales també estan fetes** (Marc, 26/12: sense personatges, de moment) i s'obrin amb les peces. Les de Set (moll), Ona (mirador), Tòfol (taller) i Filomena (sol; repartiment de Marc, 26/12) estan **buides fins que cada un hi arribe amb el seu equipatge** (secundàries); els mobles dels tres primers ja estan dibuixats, falten els de Filomena. **La part 1 està acabada** (amagada a la web); el que ve és la part 2: els nivells 1 i 2, a la Terra.
 

@@ -96,7 +96,8 @@ def moll():
 def moll_mobles():
     # taula del plànol i telescopi: ve amb qui hi viurà
     s=en(1085,662,f'<path d="M-9 -78H9V4H-9Z" fill="{F4}"/><path d="M-36 4H36V-8H-36Z" fill="{B3}"/><path d="M-72 -96H72V-66H-72Z" fill="{I2}"/><path d="M-72 -96H72V-90H-72Z" fill="{I1}"/>{rebl([(-62,-76),(62,-76)])}{"".join(cx(k,-77,4,c) for k,c in((-20,"#7dffb0"),(-6,"#ffcf5a"),(8,"#d8503a")))}<ellipse cy="-128" rx="44" ry="15" fill="none" stroke="{LL}" stroke-width="4"/>{cx(0,-128,15,LC,'opacity=".8"')}<path d="M-30 -96L-44 -128M30 -96L44 -128" stroke="{LL}" stroke-width="2" opacity=".5"/>')
-    s+=en(505,662,f'<path d="M0 -60L-34 4M0 -60L34 4M0 -60V4" stroke="{F4}" stroke-width="7" stroke-linecap="round"/><path d="M-62 -74L50 -122L62 -94L-50 -46Z" fill="{I2}"/><path d="M-62 -74L50 -122L54 -113L-58 -65Z" fill="{I1}"/><path d="M-14 -94L4 -102L16 -74L-2 -66Z" fill="{B2}"/><path d="M46 -128L64 -88L76 -93L58 -133Z" fill="{B3}"/><g transform="scale(.5) translate(0 -128)">{roda(12,6,3,(B2,B3,B1),0,14)}</g>')
+    # el telescopi, vist de darrere: mira cap a fora, per la finestra
+    s+=en(505,662,f'<path d="M0 -62L-36 4M0 -62L36 4M0 -62V2" stroke="{F4}" stroke-width="7" stroke-linecap="round"/><g transform="translate(0 -66) rotate(9)"><ellipse cy="-98" rx="25" ry="8" fill="{B4}"/><path d="M-10 18L-20 -96H20L10 18Z" fill="{I2}"/><path d="M-10 18L-20 -96H-8L-4 18Z" fill="{I1}"/><path d="M-25 -100V-88Q0 -80 25 -88V-100Q0 -92 -25 -100Z" fill="{B2}"/><path d="M-25 -100V-96Q0 -88 25 -96V-100Q0 -92 -25 -100Z" fill="{B1}"/><path d="M-15 -42H15L14 -28H-14Z" fill="{B2}"/>{cx(0,24,14,B3)}{cx(0,24,10,B1)}{cx(0,24,6.5,F1)}</g><g transform="translate(20 -62) scale(.42)">{roda(12,6,3,(B2,B3,B1),0,14)}</g>')
     return s
 if __name__=="__main__":
     open("moll.svg","w").write(f'<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">{moll()+moll_mobles()}</svg>')
