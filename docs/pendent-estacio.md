@@ -225,6 +225,8 @@ Amagat a la web fins al final. Les mecàniques, amb `tdbSistema` (07b-sistemes.j
 
 **Plànol.** El cap de cada personatge va dins de la seua zona, al costat de la icona de la sala (sense fletxes).
 
-**Còmic d'entrada, «La crida»** (esbós: `tools/esbossos/estacio_comic.js`, fet amb el motor de `js/td/comic.js`; encara no el carrega el joc). Ixen els dos junts i acaba només amb ells dos: **hi haurà més de quatre personatges**, així que res de siluetes (Marc, 26/12).
-1. La nau s'allunya: el sol que vau soltar és massa menut i només hi ha un clar verd. 2. El gel torna. 3. El sol crida a la finestra. 4. Amb la seua llum dibuixa un anell. 5. A la taula de control, set trossos buits. 6. Els dos, preparats.
-Continua des de «Bon dia» (final del Cor de la Glacera): el sol ja no està en cap gàbia ni pot.
+**Còmic d'entrada, «El missatge»** (segona versió, història de Marc; esbós: `tools/esbossos/estacio_comic.js`, amb el motor de `js/td/comic.js`). Totes les vinyetes es mouen, i també quan ja han passat. Ixen els dos junts i cap personatge més (**n'hi haurà més de quatre**).
+1. Ixen del planeta amb la nau. 2. Arriba un missatge. 3. «Abans.»: un escàner lleva el gel i es veu el planeta verd, girant. 4. El plànol de l'estació es dibuixa a soles; ampliat, el tros que porta el sol dins. 5. «Som-hi.»: el sol entra al seu tros i l'anell s'encén.
+Per decidir: qui envia el missatge.
+
+**Sistema d'amistat: fet** (`js/td/amistat.js`, sense textos ni finestra; el joc encara no el crida). Marc (26/12): dels diàlegs, de moment només el fet de desbloquejar-los per nivell.

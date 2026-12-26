@@ -118,6 +118,9 @@ const tdDev = {
   comic(pl = "terra") { tdComicOpen(pl); },
   records() { tdMemoAll = true; if (!$("ship").hidden) tdShipGo(tdShipRoom); toast("🎒 Tots els records dels planetes, a les sales de la nau", "good"); },
   nocomics() { td.comics = {}; tdSave(); toast("💬 Còmics sense llegir: ixen en entrar a la sala o a la nau", "good"); },
+  // l'Estació: posa l'amistat amb un personatge a un nivell i diu quins diàlegs s'obrin (sense arguments, com està tot)
+  amistat(npc = null, niv = 0) { if (npc) { const nous = tdAmistatPuja(npc, niv - tdAmistat(npc)); toast(`${TD_NPCS[npc]?.nom || npc}: amistat ${tdAmistat(npc)}${nous.length ? ` · s'obrin: ${nous.map(id => TD_DIALEGS[id].nom).join(", ")}` : ""}`, "good"); }
+    return Object.fromEntries(Object.keys(TD_NPCS).map(q => [q, { amistat: tdAmistat(q), dialegs: tdDialegsOberts(q) }])); },
   // tot el d'ací dalt de colp
   news() { tdDev.crystals(); tdDev.unlockAll(); tdDev.evolved(); tdDev.uniques(); tdDev.notes(); tdDev.suits(); toast("✨ Totes les novetats desbloquejades", "good"); },
   // combat
