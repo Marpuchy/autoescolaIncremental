@@ -8,13 +8,13 @@ const tdEstacioOberta = () => tdEstacioOn() && tdGlacHeart();
 
 // Els set trossos, en ordre. peca: [Marc, Alba]; npc: qui ajuda a trobar-la; cap: el tros on ix el seu cap; planeta: com queda en fer-la
 const TD_ESTACIO = [
-  { sala: "El moll", on: "terra", npc: "tofol", cap: true, peca: ["La lent", "Terra viva"], planeta: "Un cercle de llum damunt de la neu.", icona: '<circle r="19" fill="#bfeaf2"/><circle r="25" fill="none" stroke-width="5"/>' },
-  { sala: "La sala de control", on: "terra", npc: "tofol", peca: ["La memòria", "Els anells de l'arbre"], planeta: "Terra fosca enmig del blanc.", icona: '<rect x="-20" y="-20" width="40" height="40" rx="6"/><path d="M-9 -9H9V9H-9Z" fill="#6af0ff" stroke="none"/>' },
-  { sala: "El mirador", on: "abisme", npc: "ona", cap: true, peca: ["El casc", "Algues d'oxigen"], planeta: "El llac respira.", icona: '<path d="M-24 14A24 26 0 0 1 24 14Z"/><path d="M-13 6A13 14 0 0 1 13 6Z" fill="#9fe8f4" stroke="none"/>' },
-  { sala: "Comunicacions", on: "abisme", npc: "ona", peca: ["L'antena", "El filtre d'aigua"], planeta: "El primer riu.", icona: '<path d="M-20 -14A26 26 0 0 0 14 20Z"/><path d="M-3 3L16 -16" fill="none"/><circle cx="18" cy="-18" r="5" fill="#ff6a5a" stroke="none"/>' },
-  { sala: "El taller i l'hivernacle", on: "metropoli", npc: "set", cap: true, peca: ["Els braços", "Les llavors"], planeta: "Brots verds.", icona: '<path d="M-20 20L-8 -6L16 -14" fill="none"/><circle cx="-8" cy="-6" r="7"/><path d="M16 -14l12 -6M16 -14l10 8" fill="none"/>' },
-  { sala: "La galeria dels espills", on: "metropoli", npc: "set", peca: ["Els espills", "Els vidres"], planeta: "Les primeres flors.", icona: '<path d="M0 24L-24 -10L-10 -22L0 -6L10 -22L24 -10Z" fill="#dff6ff"/>' },
-  { sala: "La sala del sol", on: "glacera", npc: "filo", cap: true, peca: ["El sol", "El sol"], planeta: "L'anell es tanca i es fa de dia.", icona: `<circle r="17" fill="#ffd97a"/>${Array.from({ length: 8 }, (_, k) => `<path transform="rotate(${k * 45})" d="M24 0H32"/>`).join("")}` },
+  { sala: "El moll", art: "moll", paret: "#33261f", terra: "#6b5337", on: "terra", npc: "tofol", cap: true, peca: ["La lent", "Terra viva"], planeta: "Un cercle de llum damunt de la neu.", icona: '<circle r="19" fill="#bfeaf2"/><circle r="25" fill="none" stroke-width="5"/>' },
+  { sala: "La sala de control", art: "control", paret: "#33261f", terra: "#6b5337", on: "terra", npc: "tofol", peca: ["La memòria", "Els anells de l'arbre"], planeta: "Terra fosca enmig del blanc.", icona: '<rect x="-20" y="-20" width="40" height="40" rx="6"/><path d="M-9 -9H9V9H-9Z" fill="#6af0ff" stroke="none"/>' },
+  { sala: "El mirador", art: "mirador", paret: "#241d2c", terra: "#4a4054", on: "abisme", npc: "ona", cap: true, peca: ["El casc", "Algues d'oxigen"], planeta: "El llac respira.", icona: '<path d="M-24 14A24 26 0 0 1 24 14Z"/><path d="M-13 6A13 14 0 0 1 13 6Z" fill="#9fe8f4" stroke="none"/>' },
+  { sala: "Comunicacions", art: "comunicacions", paret: "#33221f", terra: "#63463a", on: "abisme", npc: "ona", peca: ["L'antena", "El filtre d'aigua"], planeta: "El primer riu.", icona: '<path d="M-20 -14A26 26 0 0 0 14 20Z"/><path d="M-3 3L16 -16" fill="none"/><circle cx="18" cy="-18" r="5" fill="#ff6a5a" stroke="none"/>' },
+  { sala: "El taller i l'hivernacle", art: "taller", paret: "#3a2a22", terra: "#5f4a34", on: "metropoli", npc: "set", cap: true, peca: ["Els braços", "Les llavors"], planeta: "Brots verds.", icona: '<path d="M-20 20L-8 -6L16 -14" fill="none"/><circle cx="-8" cy="-6" r="7"/><path d="M16 -14l12 -6M16 -14l10 8" fill="none"/>' },
+  { sala: "La galeria dels espills", art: "espills", paret: "#1d1730", terra: "#3a3160", on: "metropoli", npc: "set", peca: ["Els espills", "Els vidres"], planeta: "Les primeres flors.", icona: '<path d="M0 24L-24 -10L-10 -22L0 -6L10 -22L24 -10Z" fill="#dff6ff"/>' },
+  { sala: "La sala del sol", art: "sol", paret: "#7a4a16", terra: "#8a5a22", on: "glacera", npc: "filo", cap: true, peca: ["El sol", "El sol"], planeta: "L'anell es tanca i es fa de dia.", icona: `<circle r="17" fill="#ffd97a"/>${Array.from({ length: 8 }, (_, k) => `<path transform="rotate(${k * 45})" d="M24 0H32"/>`).join("")}` },
 ];
 const tdPecesFetes = () => td.estacio.fetes;
 // construir la peça que toca: un tros més i un cor més amb qui l'ha ajudat a trobar (la cridaran els nivells secrets)
@@ -86,21 +86,39 @@ function tdMissatgesPantalla() {
     ${nous ? `<ellipse cx="${T(0.85, 0.73).split(" ")[0]}" cy="${T(0.85, 0.73).split(" ")[1]}" rx="6" ry="9.5" fill="#ff5a5a" stroke="#0a2038" stroke-width="3"/>` : ""}${rec(0.46, 0.02, 0.54, 0.045, `fill="${nous ? "#ff5a5a" : "#3cc46a"}"`)}` };
 }
 
-// ---------------------------------------------------------------- El moll: la primera sala, amb el primer tros fet. És una sala més de la nau (tdShipGo)
-const tdMollObert = () => tdEstacioOberta() && tdPecesFetes() > 0 && typeof TD_MOLL_ART !== "undefined";
-function tdMollSala() {
-  if (!tdMollObert()) return null;
-  // la porta de la nau, acoblada a l'esquerra; el telescopi i la taula ja són al dibuix: ací només el que es toca
-  const nau = `<g transform="translate(272 0)"><path d="M-66 654V400Q-66 340 0 340Q66 340 66 400V654Z" fill="#8a5e20"/><path d="M-66 654V400Q-66 340 0 340V350Q-56 350 -56 402V654Z" fill="#ffd98a"/><path d="M-52 654V404Q-52 356 0 356Q52 356 52 404V654Z" fill="#2b313d"/><path d="M-45 654V406Q-45 364 0 364V654Z" fill="#d8dee8"/><path d="M45 654V406Q45 364 0 364V654Z" fill="#b8c0cc"/><path d="M0 364V654" stroke="#2b313d" stroke-width="4"/><path d="M-34 420H-12V520H-34ZM12 420H34V520H12Z" fill="#9adcf0"/><rect x="-24" y="372" width="48" height="13" rx="4" fill="#4aa8ff"/>${[[-59, 430], [-59, 520], [-59, 610], [59, 430], [59, 520], [59, 610]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3.500" fill="#fff0c8"/>`).join("")}</g>`;
-  const mini = TD_ESTACIO.map((_, i) => `<path d="${tdeTros(100, 74, i * TDE_PAS + 3, (i + 1) * TDE_PAS - 3)}" fill="${i < tdPecesFetes() ? "#ffc23f" : "#bfa8ff"}" fill-opacity="${i < tdPecesFetes() ? 0.95 : 0.2}" stroke="${i < tdPecesFetes() ? "#ffe9a8" : "#cdbcff"}" stroke-width="5"/>`).join("");
-  return { name: "El moll", estacio: true, defs: '<linearGradient id="ml-ombra" x2="0" y2="1"><stop stop-color="#0b0a18" stop-opacity="0"/><stop offset="0.6" stop-color="#0b0a18" stop-opacity="0.75"/></linearGradient>', layers: [{ svg: `<rect x="-1600" y="-900" width="4800" height="910" fill="#33261f"/>
-      <rect x="-1600" y="0" width="1601" height="900" fill="#0b0a18"/><svg x="0" y="0" width="1600" height="900" viewBox="0 0 1600 900">${TD_MOLL_ART}</svg><rect x="-1600" y="896" width="4800" height="910" fill="#6b5337"/><path d="${Array.from({ length: 29 }, (_, i) => `M${800 + (i - 14) * 184} 896L${800 + (i - 14) * 420} 1800`).join("")}" stroke="#33261f" stroke-width="6"/><path d="M-1600 1040H3200M-1600 1260H3200" stroke="#33261f" stroke-width="8"/><rect x="-1600" y="890" width="4800" height="910" fill="url(#ml-ombra)"/><rect x="-1600" y="-900" width="4800" height="910" fill="#0b0a18" opacity="0.55"/>` },
-    { svg: nau, spot: "go:control", title: "La nau", hit: [206, 338, 132, 318] },
-    { svg: `<g transform="translate(1085 536)"><g class="tde-sura"><g transform="scale(0.62 0.26)">${mini}</g><circle cy="-3" r="14" fill="#dff4ff"/></g></g>`, spot: "estacio", title: "El plànol de l'Estació", hit: [1010, 490, 150, 176] },
-    { svg: '<g transform="translate(505 662)"><circle class="tde-llum" cx="67" cy="-110" r="9" fill="#8fe8ff"/></g>', spot: "mirar", title: "El telescopi", hit: [436, 520, 146, 148] },
-    { svg: '<circle cx="1322" cy="449" r="9" fill="#ff8a6a"/>', spot: "lock", title: "La comporta de la sala següent", hit: [1160, 280, 326, 340] }] };
+// ---------------------------------------------------------------- les set sales: una per tros, i són sales de la nau (tdShipGo("sala1") … "sala7")
+// Es va d'una a la següent per les portes, i amb l'anell tancat es dona la volta sencera. Dibuixos: js/data/td-estacio-sales-art.js
+const tdSalaNum = id => /^sala[1-7]$/.test(id) ? +id[4] - 1 : -1; // (-1: no és una sala de l'Estació)
+const tdSalaOberta = i => i >= 0 && tdEstacioOberta() && tdPecesFetes() > i && typeof TD_ESTACIO_SALES !== "undefined";
+const tdSalaDibuix = i => `<g class="ml-g${tdPecesFetes()}">${TD_ESTACIO_SALES[TD_ESTACIO[i].art].replaceAll("@@CEL@@", TD_ESTACIO_SALES.cel)}</g>`; // (el planeta, segons les peces)
+// el que es pot tocar a cada sala, a més de les portes: [punt, títol, x, y, w, h] i el dibuixet que hi va damunt (per a que es note)
+const TD_SALA_PUNTS = {
+  moll: () => [{ spot: "estacio", title: "El plànol de l'Estació", hit: [1010, 490, 150, 176], svg: `<g transform="translate(1085 536)"><g class="tde-sura"><g transform="scale(0.62 0.26)">${tdMiniAnell()}</g><circle cy="-3" r="14" fill="#dff4ff"/></g></g>` },
+    { spot: "mirar", title: "El telescopi", hit: [436, 520, 146, 148], svg: '<circle class="tde-llum" cx="572" cy="552" r="9" fill="#8fe8ff"/>' }],
+  control: () => [{ spot: "estacio", title: "El plànol de l'Estació", hit: [690, 500, 220, 86], svg: `<g transform="translate(800 520)"><g class="tde-sura"><g transform="scale(0.7 0.24)">${tdMiniAnell()}</g><circle cy="-3" r="13" fill="#dff4ff"/></g></g>` },
+    { spot: "mirar", title: "L'astrolabi: com està la Glacera", hit: [560, 90, 480, 400], svg: '<circle cx="800" cy="88" r="7" fill="#fff3c0"/>' }],
+  mirador: () => [{ spot: "mirar", title: "El telescopi gran", hit: [850, 530, 480, 300], svg: '<circle class="tde-llum" cx="863" cy="571" r="10" fill="#c4f6ff"/>' }],
+  comunicacions: () => [{ spot: "missatges", title: "Els missatges rebuts", hit: [490, 520, 624, 190], svg: '<circle class="tde-llum" cx="876" cy="682" r="8" fill="#7ff6ff"/>' }],
+};
+const tdMiniAnell = () => TD_ESTACIO.map((_, i) => `<path d="${tdeTros(100, 74, i * TDE_PAS + 3, (i + 1) * TDE_PAS - 3)}" fill="${i < tdPecesFetes() ? "#ffc23f" : "#bfa8ff"}" fill-opacity="${i < tdPecesFetes() ? 0.95 : 0.2}" stroke="${i < tdPecesFetes() ? "#ffe9a8" : "#cdbcff"}" stroke-width="5"/>`).join("");
+// la sala, tal com la vol tdShipGo: { name, layers }
+function tdSalaEstacio(i) {
+  if (!tdSalaOberta(i)) return null;
+  const e = TD_ESTACIO[i], N = TD_ESTACIO.length, tancat = tdPecesFetes() >= N, S = TD_ESTACIO_SALES, L = [];
+  // al mòbil es veu per dalt i per baix de l'escena: la paret i el terra continuen
+  const terra = `<rect x="-1600" y="896" width="4800" height="910" fill="${e.terra}"/><path d="${Array.from({ length: 29 }, (_, k) => `M${800 + (k - 14) * 184} 896L${800 + (k - 14) * 420} 1800`).join("")}M-1600 1040H3200M-1600 1260H3200" stroke="${e.paret}" stroke-width="7"/><rect x="-1600" y="896" width="4800" height="910" fill="url(#ml-ombra)"/>`;
+  L.push({ svg: `<rect x="-1600" y="-900" width="4800" height="1800" fill="${e.paret}"/><rect x="-1600" y="-900" width="4800" height="910" fill="#0b0a18" opacity="0.5"/>${i || tancat ? "" : '<rect x="-1600" y="0" width="1601" height="900" fill="#0b0a18"/>'}<svg x="0" y="0" width="1600" height="900" viewBox="0 0 1600 900"${i === N - 1 ? ' class="ml-sensesol"' : ""}>${tdSalaDibuix(i)}${!i && tancat ? S.tros : ""}</svg>${terra}` });
+  const porta = (k, x, flip) => { const j = (k + N) % N, ob = tdSalaOberta(j); L.push({ svg: `<g transform="translate(${x} 0)${flip ? " scale(-1 1)" : ""}">${ob ? S.oberta : S.tancada}</g>`, spot: ob ? `go:sala${j + 1}` : "lock", title: ob ? TD_ESTACIO[j].sala : "La comporta de la sala següent", hit: [x - 76, 334, 152, 326] }); };
+  if (i || tancat) porta(i - 1, 102, true);
+  if (i) porta(i + 1, 1498, false);
+  else { // el moll: la comporta gran és una roda, i a més hi ha la porta de la nau
+    const ob = tdSalaOberta(1); L.push({ svg: `<circle cx="1322" cy="449" r="9" fill="${ob ? "#7dffb0" : "#ff8a6a"}"/>`, spot: ob ? "go:sala2" : "lock", title: ob ? TD_ESTACIO[1].sala : "La comporta de la sala següent", hit: [1160, 280, 326, 340] });
+    L.push({ spot: "go:control", title: "La nau", hit: [206, 338, 132, 318], svg: `<g transform="translate(272 0)"><path d="M-66 654V400Q-66 340 0 340Q66 340 66 400V654Z" fill="#8a5e20"/><path d="M-66 654V400Q-66 340 0 340V350Q-56 350 -56 402V654Z" fill="#ffd98a"/><path d="M-52 654V404Q-52 356 0 356Q52 356 52 404V654Z" fill="#2b313d"/><path d="M-45 654V406Q-45 364 0 364V654Z" fill="#d8dee8"/><path d="M45 654V406Q45 364 0 364V654Z" fill="#b8c0cc"/><path d="M0 364V654" stroke="#2b313d" stroke-width="4"/><path d="M-34 420H-12V520H-34ZM12 420H34V520H12Z" fill="#9adcf0"/><rect x="-24" y="372" width="48" height="13" rx="4" fill="#4aa8ff"/>${[[-59, 430], [-59, 520], [-59, 610], [59, 430], [59, 520], [59, 610]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3.5" fill="#fff0c8"/>`).join("")}</g>` });
+  }
+  L.push(...(TD_SALA_PUNTS[e.art]?.() || []));
+  return { name: e.sala, estacio: true, layers: L, defs: '<linearGradient id="ml-ombra" x2="0" y2="1"><stop stop-color="#0b0a18" stop-opacity="0"/><stop offset="0.6" stop-color="#0b0a18" stop-opacity="0.75"/></linearGradient>' };
 }
-function tdMollMira() { // pel telescopi: com està la Glacera ara
+function tdMiraGlacera() { // pel telescopi o l'astrolabi: com està la Glacera ara
   const n = tdPecesFetes(), box = $("ship-info"), t = n ? TD_ESTACIO[n - 1].planeta : "Neu i nit.";
   box.innerHTML = `<div class="td-card tde-card" role="dialog" aria-label="La Glacera, pel telescopi"><button class="small secondary hub-card-close" data-shipinfo="close" aria-label="Tancar">✕</button><h3>🔭 La Glacera</h3><svg class="tde-planol tde-ull" viewBox="-250 -250 500 500" aria-hidden="true">${tdPlanetaViu(n)}</svg><div class="tde-text"><b>${n} de 7</b><p>${t}</p></div></div>`;
   box.hidden = false;
@@ -118,8 +136,8 @@ function tdPlanolText(sel, n) {
   if (i === n) return [tdPecaTitol(i, n), `Falta una peça, i deu estar ${{ terra: "a la Terra", abisme: "a l'Abisme", metropoli: "a la Metròpoli", glacera: "a la Glacera" }[e.on]}. La pista encara no ha arribat.`];
   return [tdPecaTitol(i, n), "Va en ordre: abans falten els altres."];
 }
-// el que es pot fer amb el que has triat: parlar amb algú, o entrar a la sala (de moment, només El moll)
-const tdPlanolPeu = (sel, h, t) => `<b>${h}</b><p>${t}</p>${TD_NPCS[sel] && tdNpcConegut(sel) ? `<button data-parla="${sel}">💬 Parlar</button>` : sel === "p0" && tdMollObert() && tdShipRoom !== "moll" ? '<button data-shipspot="go:moll">🚪 Entrar</button>' : ""}`;
+// el que es pot fer amb el que has triat: parlar amb algú, o entrar a la sala (les que ja estan fetes)
+const tdPlanolPeu = (sel, h, t) => `<b>${h}</b><p>${t}</p>${TD_NPCS[sel] && tdNpcConegut(sel) ? `<button data-parla="${sel}">💬 Parlar</button>` : /^p\d$/.test(sel || "") && tdSalaOberta(+sel[1]) && tdShipRoom !== `sala${+sel[1] + 1}` ? `<button data-shipspot="go:sala${+sel[1] + 1}">🚪 Entrar</button>` : ""}`;
 function tdPlanolOpen(sel = null) {
   if (typeof TD_ESTACIO_ART === "undefined") return;
   const n = tdPecesFetes(), box = $("ship-info"), [h, t] = tdPlanolText(tdPlanolSel = sel, n);

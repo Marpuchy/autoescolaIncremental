@@ -12,7 +12,7 @@ function tdNpcSvg(w, cara, vb = "0 0 240 256", ocult = false) {
   return `<svg viewBox="${vb}" aria-hidden="true">${cos.replace(/(\bid="|url\(#)/g, `$1${k}`)}</svg>`;
 }
 // el fons: el moll si ja està fet; si no, una comunicació per ràdio
-const tdlgFons = () => tdPecesFetes() > 0 && typeof TD_MOLL_ART !== "undefined" ? TD_MOLL_ART
+const tdlgFons = () => tdPecesFetes() > 0 && typeof TD_ESTACIO_SALES !== "undefined" ? tdSalaDibuix(0)
   : `<rect width="1600" height="900" fill="#0d1230"/><path d="${Array.from({ length: 60 }, (_, i) => `M0 ${i * 15}H1600`).join("")}" stroke="#1a2350" stroke-width="3"/>${[0, 1, 2, 3].map(i => `<circle class="dl-ona" style="--i:${i}" cx="800" cy="430" r="430" fill="none" stroke="#7ff6ff" stroke-width="5"/>`).join("")}<path d="M0 700Q800 660 1600 700V900H0Z" fill="#161c44"/>`;
 
 function tdDialegObri(id) {

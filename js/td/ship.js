@@ -29,13 +29,13 @@ function tdOpenShip(roomId = "control") {
 }
 // «abisme» i «metropoli» són els vestíbuls dels planetes (tools/sala-abisme.js, tools/sala-metropoli.js): es pinten
 // igual que una sala de la nau
-const tdShipArt = id => id === "moll" ? tdMollSala() : id === "abisme" ? TD_ABYSS_HALL_ART : id === "metropoli" ? (typeof TD_METRO_HALL_ART !== "undefined" ? TD_METRO_HALL_ART : null)
+const tdShipArt = id => tdSalaNum(id) >= 0 ? tdSalaEstacio(tdSalaNum(id)) : id === "abisme" ? TD_ABYSS_HALL_ART : id === "metropoli" ? (typeof TD_METRO_HALL_ART !== "undefined" ? TD_METRO_HALL_ART : null)
   : id === "glacera" ? (typeof TD_GLAC_HALL_ART !== "undefined" ? TD_GLAC_HALL_ART : null)
   : SHIP_ART.rooms[id === "estar" ? "servidors" : id]; // (la sala d'estar ara és la de servidors)
 function tdShipGo(roomId) {
   if (!tdAct2Ready()) { tdAct2Load().then(() => tdShipGo(roomId), () => toast("⚠️ No s'ha pogut carregar la nau: torna-ho a provar", "bad")); return; } // (lobby.js)
   if (roomId === "estar") roomId = "servidors";
-  if (roomId === "moll" && !tdMollObert()) roomId = "control";
+  if (tdSalaNum(roomId) >= 0 && !tdSalaOberta(tdSalaNum(roomId))) roomId = "control";
   const R = tdShipArt(roomId);
   if (!R) return;
   tdShipRoom = roomId;
@@ -62,7 +62,7 @@ function tdShipGo(roomId) {
   tdComicCheck(); // (un Cor nou: el còmic)
   $("ship-scene").classList.remove("sh-in"); void $("ship-scene").offsetWidth; $("ship-scene").classList.add("sh-in"); // entrar per la porta
   // al mòbil: els mateixos punts, en botons
-  $("ship-actions").innerHTML = L.filter(l => l.spot && shown(l) && TD_SHIP_BTN[l.spot.split(":")[0]] !== null && TD_SHIP_BTN[l.spot] !== null).map(l => `<button data-shipspot="${l.spot}">${l.spot.startsWith("go:") ? (TD_A2_PLANETS[roomId] || R.estacio ? `⬆️<span>La nau</span>` : `🚪<span>${SHIP_ART.rooms[l.spot.slice(3)].name}</span>`) : TD_SHIP_BTN[l.spot].replace(" ", "<span>") + "</span>"}</button>`).join("");
+  $("ship-actions").innerHTML = L.filter(l => l.spot && shown(l) && TD_SHIP_BTN[l.spot.split(":")[0]] !== null && TD_SHIP_BTN[l.spot] !== null).map(l => `<button data-shipspot="${l.spot}">${l.spot.startsWith("go:") ? (TD_A2_PLANETS[roomId] || (R.estacio && l.spot === "go:control") ? `⬆️<span>La nau</span>` : `🚪<span>${R.estacio ? l.title : SHIP_ART.rooms[l.spot.slice(3)].name}</span>`) : TD_SHIP_BTN[l.spot].replace(" ", "<span>") + "</span>"}</button>`).join("");
 }
 function tdCloseShip(toMap = true) {
   $("ship").hidden = true;
@@ -85,7 +85,7 @@ function tdShipSpot(id) {
   else if (id === "notes") tdNotesOpen();
   else if (id === "estacio") tdPlanolOpen();
   else if (id === "missatges") tdMissatgesOpen();
-  else if (id === "mirar") tdMollMira();
+  else if (id === "mirar") tdMiraGlacera();
   else if (id === "exit") tdCloseShip();
   else if (id === "earth") tdGoEarth();
   else if (id === "cat") { const c = document.querySelector("#ship-scene .sh-cat"); tdbRestart(c, "purr"); toast("🐈 Mrrrr… (la gata també ha vingut)", ""); }

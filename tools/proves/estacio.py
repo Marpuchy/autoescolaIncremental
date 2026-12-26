@@ -21,7 +21,7 @@ with sync_playwright() as p:
     ok("web: la Glacera, recuperada pels dos", pg.evaluate("tdGlacHeart()"))
     pg.evaluate("tdOpenShip('control')"); pg.wait_for_timeout(2500)
     ok("web: ni taula, ni botó, ni còmic", pg.evaluate("!document.querySelector('[data-shipspot=estacio], [data-shipspot=missatges]') && !document.getElementById('td-comic')"))
-    ok("web: el dibuix no es descarrega", not [x for x in D if "estacio-art" in x or "moll-art" in x]); ok("web: el cine no l'ensenya", pg.evaluate("(tdCineOpen('comics'), !$('ship-info').textContent.includes('El missatge'))")); ok("web: cap error", not er, er); ctx.close()
+    ok("web: el dibuix no es descarrega", not [x for x in D if "estacio-art" in x or "sales-art" in x]); ok("web: el cine no l'ensenya", pg.evaluate("(tdCineOpen('comics'), !$('ship-info').textContent.includes('El missatge'))")); ok("web: cap error", not er, er); ctx.close()
     # --- local
     for nom, w, h in (("PC", 1440, 860), ("mòbil", 390, 844)):
         pg = b.new_page(viewport={"width": w, "height": h}); er = []; pg.on("pageerror", lambda e: er.append(str(e))); pg.goto(f"file://{R}/index.html"); pg.wait_for_timeout(1000); pg.click("text=Comú (proves)"); pg.wait_for_timeout(1500)
@@ -42,8 +42,8 @@ with sync_playwright() as p:
 
     # --- el moll, els diàlegs i el joc de Set
     pg = b.new_page(viewport={"width": 390, "height": 844}); er = []; pg.on("pageerror", lambda e: er.append(str(e))); pg.goto(f"file://{R}/index.html"); pg.wait_for_timeout(1000); pg.click("text=Comú (proves)"); pg.wait_for_timeout(1500); ev = pg.evaluate
-    ev("tdDev.estacio(0)"); pg.wait_for_timeout(1500); ev("td.comics.estacio1 = 1")
-    ok("sense peces, el moll està tancat", ev("(tdShipGo('moll'), tdShipRoom)") == "control")
+    ev("tdDev.news(); tdDev.estacio(0)"); pg.wait_for_timeout(1500); ev("td.comics.estacio1 = 1")
+    ok("sense peces, el moll està tancat", ev("(tdShipGo('sala1'), tdShipRoom)") == "control")
     ev("tdPlanolOpen('ona')"); ok("amb Ona encara no es pot parlar", ev("!document.querySelector('[data-parla]')")); ev("tdPlanolOpen('tofol')"); pg.click("[data-parla=tofol]"); ok("Tòfol: 1 diàleg i 3 tancats", ev("[document.querySelectorAll('[data-dialeg]').length, document.querySelector('.tde-mes').textContent.includes('3')]") == [1, True])
     pg.click("[data-dialeg=tofol0]"); ok("sense moll, per ràdio", ev("!!document.querySelector('.dl-ona')"))
     for _ in range(20):
@@ -52,8 +52,16 @@ with sync_playwright() as p:
     ok("llegit tocant, i un cor més", ev("[tdDialegVist('tofol0'), tdAmistat('tofol')]") == [True, 1]); ev("tdDialegObri('tofol0'); tdlgBota(); tdDialegTanca()"); ok("repetir-lo no en dona més", ev("tdAmistat('tofol')") == 1)
     ev("tdDialegObri('tofol0')"); pg.keyboard.press("Escape"); ok("Escape tanca", ev("!tdlg && !document.getElementById('td-dialeg')")); ev("tdDialegObri('tofol0')"); pg.wait_for_timeout(50); ok("enrere (mòbil) tanca només el diàleg", ev("(navBack(), !tdlg && !$('ship').hidden)"))
     ok("fer peces: 7 trossos i els seus cors", ev("(() => { for (let i = 0; i < 9; i++) tdPecaFeta(); return [td.estacio.fetes, tdAmistat('tofol'), tdAmistat('ona'), tdAmistat('set'), tdAmistat('filo')]; })()") == [7, 3, 2, 2, 1])
-    ev("tdShipGo('moll')"); pg.wait_for_timeout(500); ok("ara sí: El moll", "El moll" in ev("$('ship-title').textContent")); pg.click("#ship-actions [data-shipspot=mirar]"); ok("el telescopi", ev("!!document.querySelector('.tde-ull')"))
+    ev("tdShipGo('sala1')"); pg.wait_for_timeout(500); ok("ara sí: El moll", "El moll" in ev("$('ship-title').textContent")); pg.click("#ship-actions [data-shipspot=mirar]"); ok("el telescopi", ev("!!document.querySelector('.tde-ull')"))
     ok("res es desborda", ev("document.documentElement.scrollWidth <= innerWidth"))
+    # les set sales, caminant per les portes
+    noms = ev("TD_ESTACIO.map(e => e.sala)"); aci = lambda: ev("$('ship-title').textContent.split('· ')[1]"); ev("tdShipGo('sala1')"); volta = [aci()]
+    for i in range(7): pg.click(f"#ship-actions [data-shipspot='go:sala{(i + 1) % 7 + 1}']"); volta.append(aci())
+    ok("la volta sencera, per les portes", volta == noms + [noms[0]], volta); ev("tdShipGo('sala3')"); pg.click("#ship-actions [data-shipspot='go:sala2']"); ok("i cap enrere", aci() == noms[1])
+    ok("amb n peces, n sales i la següent tancada", ev("""() => { const mal = []; for (let n = 1; n <= 7; n++) { td.estacio.fetes = n; for (let i = 1; i <= 7; i++) { tdShipGo('sala' + i); const dins = tdShipRoom === 'sala' + i; if (dins !== i <= n) mal.push([n, i]);
+        if (dins && !!document.querySelector('#ship-scene [data-shipspot=lock]') !== (i === n && n < 7)) mal.push(['porta', n, i]); if (dins && $('ship-scene').innerHTML.includes('@@')) mal.push(['@@', i]); } } return mal; }""") == [])
+    ev("td.estacio.fetes = 4; tdShipGo('control'); tdPlanolOpen('p3')"); pg.click("[data-shipspot='go:sala4']"); ok("del plànol, directe a una sala", aci() == noms[3]); pg.click("#ship-actions [data-shipspot=missatges]"); ok("a comunicacions, els missatges", ev("!!document.querySelector('[data-missatge]')"))
+    ev("tdSave()"); pg.reload(); pg.wait_for_timeout(1500); pg.wait_for_function("tdShipRoom === 'sala4'", timeout=15000); ok("en recarregar, a la mateixa sala", ev("tdShipRoom") == "sala4", ev("tdShipRoom")); ev("td.comics.estacio1 = 1; td.estacio.fetes = 7; tdShipGo('sala1')")
     # tots els diàlegs, sencers, sense errors ni forats
     ev("for (const q of Object.keys(TD_NPCS)) tdAmistatPuja(q, 9)")
     for id in ev("Object.keys(TD_DIALEGS)"):
@@ -67,7 +75,7 @@ with sync_playwright() as p:
     # el joc: totes les partides possibles
     ok("Set, amb poca amistat, sempre es pot guanyar; amb molta, només si comença ell", ev("""() => { const guanya = (n, meu, ll) => { if (meu) return [1, 2].some(q => n + q < 7 && guanya(n + q, false, ll)); const q = tdSetTorn(n, ll); if (q < 1 || q > 2 || n + q > 7) throw 1; return n + q >= 7 || guanya(n + q, true, ll); };
         return [guanya(0, true, false), guanya(0, false, false), guanya(0, true, true), guanya(0, false, true)]; }""") == [True, True, False, True])
-    ev("td.npc.vist.set0 = 1; tdShipGo('moll'); tdParlaOpen('set')"); pg.click("[data-joc=set0]"); T = lambda: ev("(() => { for (let i = 0; i < 6 && tdlg.estat !== 'tria'; i++) tdlgAvanca(); return document.querySelector('.dl-ops').innerText; })()")
+    ev("td.npc.vist.set0 = 1; tdShipGo('sala1'); tdParlaOpen('set')"); pg.click("[data-joc=set0]"); T = lambda: ev("(() => { for (let i = 0; i < 6 && tdlg.estat !== 'tria'; i++) tdlgAvanca(); return document.querySelector('.dl-ops').innerText; })()")
     t = T()
     while "Comença tu" not in t: pg.click(".dl-ops button >> nth=0"); t = T()
     pg.click(".dl-ops button >> nth=0"); T(); pg.click(".dl-ops button >> nth=0"); T(); vist = []
