@@ -8,8 +8,6 @@ cut(''' +l("M108 131Q120 138 132 129","#3a2d38",2.6)+p("M116 134.500h8v6.500a2 2
 i=src.index(' +E(97,80,7.500,8.500,"#22161a")');j=src.index(' +E(108,97,15,11,"#fbeeda")'); src=src[:i]+' +"@@U@@"\n'+src[j:]
 i=src.index(' +p("M106 104Q120 111');j=src.index(' +"".join(l(d,"#fff8ec"'); src=src[:i]+' +"@@B@@"\n'+src[j:]
 i=src.index('+p("M90 68h16v14h-16Z",NEO)');j=src.index('+"".join(l(f"M74 {y}H162"'); src=src[:i]+'+"@@U@@@@B@@"'+src[j:]
-i=src.index(' +E(103,78,7,8.500,"#231a20")');j=src.index(' +p("M115 86Q122 82'); src=src[:i]+' +"@@U@@"\n'+src[j:]
-i=src.index('+l("M122 95V99Q113 107');j=src.index('\n',i); src=src[:i]+'+l("M122 95V98","#4a3a42",2.4)+"@@B@@"'+src[j:]
 exec(src)
 EX=["normal","content","sorpres","preocupat","enfadat","trist"]
 D="#3a2d38"
@@ -79,16 +77,31 @@ def cara_set():
     B={"normal":("M108 91H128","M108 88H128V94H108Z"),"content":("M106 88V92H130V88","M106 87H130V95H106Z"),"sorpres":("M114 88H122V95H114Z","M112 87H124V96H112Z"),"preocupat":("M106 92H112V89H118V92H124V89H130","M108 90H128V94H108Z"),"enfadat":("M106 94V90H130V94","M106 88H130V95H106Z"),"trist":("M108 94V91H128V94","M110 90H126V94H110Z"),"error":("M104 91H110L113 87L118 95L123 87L126 91H132","M104 90H110L113 86L118 97L123 86L126 90H132")}
     f=lambda ex,i:l(B[ex][i],V if ex in("enfadat","error") else NEO,3,1,"butt")
     return {ex:(U[ex],f(ex,0),f(ex,1)) for ex in EX+["error"]}
-def cara_bruc():
-    o={}
-    for ex in EX+["xulo"]:
-        b=boca(122,99,15,ex,"#5a2430","#e8808a","#4a3a42"); cl=p("M130 100L134.5 99.4L133 105.5Z","#fff")
-        bb=b[ex] if ex!="xulo" else (l("M108 99Q122 107 142 94","#4a3a42",2.6)+p("M129 102L134 100L132.6 106.5Z","#fff"),p("M108 99Q124 104 142 94Q138 110 122 110Q112 108 108 99Z","#5a2430")+p("M129 101.4L134.400 99.8L133 106Z","#fff"))
-        if ex=="normal": bb=(l("M122 98Q114 106 106 101M122 98Q131 107 140 99","#4a3a42",2.4),b["normal"][1])
-        o[ex]=(ulls(103,140,78,7,8.5,ex,"#8d8790",3.4,"#231a20",cella=13),)+bb
+def cara_filo():
+    o={}; DK="#1f1836"
+    for ex in EX+["compta"]:
+        s=""
+        for sg,x in((-1,99),(1,141)):
+            y=86; k={"sorpres":1.12}.get(ex,1); r=15*k
+            # els ulls menuts del costat i de dalt (vuit en total)
+            for dx,dy,q in((25,-3,6.2),(17,-20,4.4),(8,-22,3.2)):
+                X,Yy=x+sg*dx,y+dy
+                if ex in("content",): s+=l(f"M{X-q} {Yy+1.5}Q{X} {Yy-q} {X+q} {Yy+1.5}",DK,2.4)
+                else: s+=E(X,Yy,q*k,q*k,DK)+E(X-q*.3,Yy-q*.35,q*.32,q*.32,"#fff")
+            if ex=="content": s+=l(f"M{x-13} {y+4}Q{x} {y-15} {x+13} {y+4}",DK,4.6)
+            else:
+                px,py={"compta":(sg*-4,6),"preocupat":(0,2),"trist":(0,3)}.get(ex,(0,0))
+                s+=E(x,y,r,r,DK)+E(x+px*.5,y+py*.6,r*.66,r*.66,"#4b3d86")+E(x+px*.5,y+py*.6,r*.4,r*.4,"#0f0a20")+E(x-4.5+px*.6,y-5+py*.5,4.6*k,4.6*k,"#fff")+E(x+5+px*.5,y+5+py*.3,2.2,2.2,"#fff",0,.85)
+                if ex in("enfadat","trist","compta","preocupat"):
+                    a,b={"enfadat":(-9,8),"trist":(7,-8),"compta":(-3,-3),"preocupat":(3,-9)}[ex]; xo,xi=x+sg*(r+2),x-sg*(r+2)
+                    s+=f'<clipPath id="fl{ex}{sg}"><circle cx="{x}" cy="{y}" r="{r+1}"/></clipPath><path clip-path="url(#fl{ex}{sg})" d="M{xo} {y-r-4}H{xi}L{xi} {y-6+b}L{xo} {y-6+a}Z" fill="{FA2}"/>'
+                if ex=="trist" and sg==1: s+=E(x+3,y+18,3.4,5,"#7fd8ff")
+        b=boca(120,113,13,ex,"#4a2350","#e27aa8",DK) if ex!="compta" else {"compta":(l("M113 115H127",DK,2.6),E(120,116,4.5,3.6,"#4a2350"))}
+        ull="".join(f'<path d="M{x} 112.5h6l-2.200 7q-.8 1.500 -1.600 0Z" fill="#fff" stroke="#8c7fb8" stroke-width="1"/>' for x in(112.5,121.5))
+        o[ex]=(s,b[ex][0]+(ull if ex in("normal","sorpres") else ""),b[ex][1])
     return o
-NOMS=dict(tofol="Tòfol",ona="Ona",set="Set",bruc="Bruc")
-COS=dict(tofol=tofol,ona=ona,set=seti,bruc=bruc); CAR=dict(tofol=cara_tofol(),ona=cara_ona(),set=cara_set(),bruc=cara_bruc())
+NOMS=dict(tofol="Tòfol",ona="Ona",set="Set",filo="Filomena")
+COS=dict(tofol=tofol,ona=ona,set=seti,filo=filo); CAR=dict(tofol=cara_tofol(),ona=cara_ona(),set=cara_set(),filo=cara_filo())
 if __name__=="__main__":
     net=lambda s:re.sub(r'(\d+\.\d)\d+',r'\1',s)
     J={k:dict(nom=NOMS[k],fons=FONS[k],cos=net(COS[k]),car={e:[net(x) for x in v] for e,v in CAR[k].items()}) for k in COS}
@@ -99,3 +112,11 @@ if __name__=="__main__":
             s=J[k]["cos"].replace("@@U@@",v[0]).replace("@@B@@",v[2 if n%2 else 1]); s=re.sub(r'(id="|url\(#)',lambda m:m.group(1)+f"{k}{n}",s)
             o+=f'<g transform="translate({10+n*169} {8+i*172})"><rect width="160" height="162" rx="12" fill="{FONS[k][1]}"/><svg width="160" height="162" viewBox="44 8 154 156">{s}</svg></g>'
     open("cares.svg","w").write(o+"</svg>")
+    T=lambda x,y,t,z,cc:f'<text x="{x}" y="{y}" font-family="system-ui,sans-serif" font-size="{z}" font-weight="600" fill="{cc}" text-anchor="middle">{t}</text>'
+    o='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1500" width="1080" height="1500"><rect width="1080" height="1500" fill="#0e1524"/>'
+    for i,k in enumerate(J):
+        n,d,_=P[k];x,y=20+(i%2)*530,20+(i//2)*570;a,b=FONS[k];v=J[k]["car"]["normal"];s=J[k]["cos"].replace("@@U@@",v[0]).replace("@@B@@",v[1])
+        o+=f'<g transform="translate({x} {y})"><rect width="510" height="550" rx="20" fill="{a}"/><path d="M0 430Q255 396 510 430V530Q510 550 490 550H20Q0 550 0 530Z" fill="{b}"/><g transform="translate(50 12) scale(1.720)">{re.sub(r'(id="|url[(]#)',lambda m:m.group(1)+"p"+k,s)}</g>{T(255,484,n,32,"#fff")}{T(255,518,d,20,"#b9c6da")}</g>'
+    cs=open("cares.svg").read(); cs=cs[cs.index("<rect"):cs.rindex("</svg>")]
+    o+=f'<svg x="20" y="1165" width="1040" height="612" viewBox="0 0 1190 700">{cs}</svg></svg>'
+    open("personatges.svg","w").write(o.replace('0 0 1080 1500','0 0 1080 1790').replace('height="1500"','height="1790"'))

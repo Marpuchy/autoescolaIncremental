@@ -29,18 +29,18 @@ Un per planeta (corregit per Marc el 26/12: només un ha de vindre de les notes)
 
 | Qui | Què és | Planeta | Què fa | Com parla | Notes perdudes |
 |---|---|---|---|---|---|
-| **Tòfol** | Talp rellotger, amb una lupa a cada ull | Terra | Fa lents perquè no hi veu tres en un burro | Remuga, però ho acaba fent | Res |
-| **Ona** | Llúdria de mar, rescatadora | Abisme | Trau del fons el que han perdut els altres | Alegre, ho conta tot | Una frase: va trobar un telegrama sense firma que deia «encara soc ací» |
+| **Tòfol** | Talp rellotger i inventor, amb una lupa a cada ull | Terra | Fa lents perquè no hi veu tres en un burro | Remuga, però ho acaba fent | Res |
+| **Ona** | Llúdria de mar, rescatadora | Abisme | Fa cascos i respiradors, i trau del fons el que han perdut els altres | Alegre, ho conta tot | Una frase: va trobar un telegrama sense firma que deia «encara soc ací» |
 | **Set** (R-07) | Robot vigilant | Metròpoli | Vigila una torre on ja no queda ningú | Literal; fa gràcia sense voler | **És qui escrivia les del gratacel** |
-| **Bruc** | Ermini, repartidor en trineu | Glacera | Porta paquets encara que no hi haja carreteres | Ràpid i fanfarró | Res |
+| **Filomena** | Aranya, amb gorret i xal de llana | Glacera | Teixidora: fa roba per a qui té fred, encara que no li'n demanen | Conta punts en veu alta, es descompta i s'enfada; de seguida se li passa | Res |
 
 Dibuixos (plans i sense vora, com l'axolot i la granota; les criatures sí que porten neó): `tools/esbossos/estacio_personatges.py`.
 
 Cada un ajuda els dos jugadors al seu planeta: Marc i Alba parlen amb el mateix, però amb diàlegs diferents.
 La **nau** (només veu) i el **sol menut** (sense cara: parla amb la llum) també hi són, però no compten com a personatges.
 
-**Oficis, pendents:** Marc vol decidir-los a partir de la **funció que faran a l'estació** (26/12). Vol qui fusione les pells (una teixidora), qui fusione les peces
-de la mà (ferrer, rellotger, inventor) i qui fusione les del cap o les brànquies. Pot canviar qui és cada personatge.
+**Oficis (decidits per Marc el 26/12), segons la funció a l'estació:** Tòfol fusiona les peces de la **mà**; Ona, les del **cap i les brànquies**; Filomena, les **pells**.
+La funció de Set, i com va la fusió, es decidixen més avant.
 
 **Diàlegs** (aprovat): una finestra baixa amb el retrat i una frase cada vegada, lletra a lletra (en tocar, ix sencera), 3-5 frases per escena.
 **Amb expressions:** sis per a tots (normal, content, sorprés, preocupat, enfadat, trist) i una pròpia de cada u; la boca es mou mentre parla. Fetes: `tools/esbossos/estacio_cares.py`. Es toca per a avançar i es poden botar. Es tornen a vore al cine.
@@ -102,7 +102,7 @@ Cap no demana estudiar, tindre una criatura concreta ni tocar res durant l'onada
 | A4 | Ona | «L'aigua, amb aigua. I el que és verd, amb verd.» | Dues taques de tinta: una gota i una fulla | Els Escalons de la Marea Negra, onada 15 només amb Aigua i Natura |
 | A5 | Set | «Algú plantava on ningú plantaria. No ho vaig entendre. Ara tampoc.» | Al plànol del fons, quatre puntets quasi invisibles, lluny del camí | La Deixalleria, onada 10 només als quatre buits més allunyats |
 | A6 | Set | «Ordre: que no s'adorma ningú. Jo no dorm. Problema resolt.» | Totes les finestres del dibuix són a fosques, menys les que tenen un generador al costat | El Parc a les Fosques, una apagada sencera sense cap criatura adormida |
-| 7 | Bruc | «Un trineu té dos patins. Primer l'un i després l'altre, el mateix dia; si no, gires en redó.» | Les dues petjades a la neu: l'esquerra, dins d'una mina, va davant; la dreta, entre pins, darrere | Marc passa l'onada 20 del Cor del glaciar i, el mateix dia, Alba la de la Boca |
+| 7 | Filomena | «Dos agulles, un sol fil. Primer l'una i després l'altra, el mateix dia; si no, es desfà tot.» | Al mànec de les agulles: l'esquerra, una mina de gel, amb un punt fet; la dreta, un pi, amb dos | Marc passa l'onada 20 del Cor del glaciar i, el mateix dia, Alba la de la Boca |
 
 Per comprovar abans de programar: que les 13 siguen possibles amb els vostres equips de veritat (sobretot M2, M5, A4 i A5).
 
@@ -182,15 +182,17 @@ Amagat a la web fins al final. Les mecàniques, amb `tdbSistema` (07b-sistemes.j
 - **Els dos jugadors s'han de posar d'acord** en qui la fa. Abans de començar, un avís: «És recomanable fer-la els dos junts, per a vore la missió».
 
 ## Funcions a l'estació (Marc, 26/12)
-- **Fusió de pells**, **fusió de peces de la mà** i **fusió de cap / brànquies**: un personatge per a cada una. La quarta funció, per decidir.
+- **Tòfol:** fusió de peces de la mà. **Ona:** fusió de cap i brànquies. **Filomena:** fusió de pells.
+- **Per a decidir més avant** (no cal encara): com va la fusió (juntar els efectes de dues peces, receptes fixes o les dues coses) i què fa Set
+  (guardar equips i desfer fusions, desmuntar peces o expedicions).
 
 ## Idees per a eixa part (proposta, sense aprovar; la columna d'utilitat queda substituïda per l'apartat anterior)
 | Qui | Per què encara no se'n va del seu planeta | Utilitat possible a l'estació |
 |---|---|---|
-| Tòfol | Té un rellotge a mig fer des de fa anys i no el vol acabar | Taller: canviar i millorar peces d'equip |
-| Ona | Busca l'última cosa que li van encomanar | Cura: les criatures que no uses guanyen un poc de nivell |
-| Set | Espera una ordre que no arribarà. **El fil de les notes** | Arxiu: guardar equips fets i tornar-los a posar d'un toc |
-| Bruc | Li queda un paquet sense adreça | Ruta: expedicions als planetes |
+| Tòfol | Té un rellotge a mig fer des de fa anys i no el vol acabar | — |
+| Ona | Busca l'última cosa que li van encomanar | — |
+| Set | Espera una ordre que no arribarà. **El fil de les notes** | — |
+| Filomena | Té una bufanda a mig fer per a algú que no va tornar | — |
 
 - **Finals:** tres per missió. Canvien els diàlegs, la sala i qui hi ha, **mai la utilitat**, perquè cap final siga un càstig.
 - **Posar-se d'acord:** un proposa «la faig jo» o «la fem junts» i l'altre ho ha d'acceptar des de la seua partida. El final val per als dos.
