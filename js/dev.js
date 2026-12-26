@@ -128,7 +128,7 @@ const DEV_ACTIONS = {
   "max-upgrades": dev.maxUpgrades,
   "all-items": dev.giveAllItems,
   "unlock-all": dev.unlockAll,
-  "unlock-everything": () => { dev.unlockAll(); if (typeof tdDev !== "undefined") tdDev.unlockAll(); },
+  "unlock-everything": () => { dev.unlockAll(); if (typeof tdDev !== "undefined") tdDev.news(); },
   "clear-items": dev.clearInventory,
   "dvd": dev.dvdCorner,
   "export": () => {
@@ -144,7 +144,10 @@ const DEV_ACTIONS = {
   "wipe": dev.wipeSave,
 };
 
+// a les sales d'estudi, al combat, a l'habitació i a la nau, la finestra és la del joc d'estudi (js/td/dev-panell.js)
+const devObert = () => !$("dev-console").hidden || (typeof tdPanell !== "undefined" && !!tdPanell?.isConnected);
 function setDevOpen(open) {
+  if (typeof tdDevPanell === "function") { if (open && devPlace() !== "auto") { $("dev-console").hidden = true; return tdDevPanell(true); } tdDevPanell(false); }
   devSettings.open = open;
   $("dev-console").hidden = !open;
   applyDevSettings();
@@ -160,7 +163,7 @@ function devPlace() {
   return "auto";
 }
 function devApplyPlace() {
-  const place = devPlace();
+  const place = devPlace(); if (place !== "auto" && !$("dev-console").hidden && typeof tdDevPanell === "function") return setDevOpen(true);
   for (const sec of $("dev-console").querySelectorAll("[data-ctx]")) {
     const c = sec.dataset.ctx;
     sec.hidden = !(c === "all" || (c === "auto" && place === "auto") || (c === "study" && place !== "auto"));
@@ -272,10 +275,10 @@ function initDevConsole() {
   });
   $("dev-level").addEventListener("keydown", ev => { if (ev.key === "Enter") DEV_ACTIONS.goto(); });
 
-  btn.addEventListener("click", () => setDevOpen($("dev-console").hidden));
+  btn.addEventListener("click", () => setDevOpen(!devObert()));
   document.addEventListener("keydown", ev => {
     if (ev.target.matches("input, textarea")) return;
-    if (ev.key === "º" || ev.key === "`") setDevOpen($("dev-console").hidden);
+    if (ev.key === "º" || ev.key === "`") setDevOpen(!devObert());
   });
   setInterval(refreshDevInfo, 250);
 
