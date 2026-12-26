@@ -15,6 +15,13 @@
 - Dins de cada nota de pista n'hi ha **una altra amagada**, molt amagada, que ajuda.
 - Enemics i caps: aprovats.
 
+## Com comença (Marc, 26/12; per programar)
+- **Missatges:** la pantalla només guarda els que arriben **per holograma**. Les **notes de paper** van al **registre de notes** (📔).
+- Al pedestal del plànol, algú ha deixat una **nota de paper**: diu que s'han d'explorar els planetes d'abans. En llegir-la, **tots els personatges es posen al seu lloc**, amagats.
+- **Tòfol** està amagat a la sala de Marc, a la Terra. No us coneixeu: presentació llarga, i al final dona la nota amb la pista. Ací comença la seua missió.
+- Les missions es poden fer **en l'orde que es vulga**, menys l'última (Filomena), que és al final. (Substituïx «van en ordre».)
+- Esbossos: `tools/esbossos/estacio_tofol_pagina.py`.
+
 ## Com va
 1. En recuperar la Glacera, la nau rep una crida. A la sala de control apareix el **plànol**: set peces en silueta.
 2. El plànol dona una pista de la peça següent, en boca de qui la guarda.
