@@ -39,7 +39,11 @@ Dibuixos (plans i sense vora, com l'axolot i la granota; les criatures sí que p
 Cada un ajuda els dos jugadors al seu planeta: Marc i Alba parlen amb el mateix, però amb diàlegs diferents.
 La **nau** (només veu) i el **sol menut** (sense cara: parla amb la llum) també hi són, però no compten com a personatges.
 
-**Diàlegs:** una finestra baixa amb el retrat i una frase cada vegada, 3-5 frases per escena. Es toca per a avançar i es poden botar. Es tornen a vore al cine.
+**Oficis, pendents:** Marc vol decidir-los a partir de la **funció que faran a l'estació** (26/12). Vol qui fusione les pells (una teixidora), qui fusione les peces
+de la mà (ferrer, rellotger, inventor) i qui fusione les del cap o les brànquies. Pot canviar qui és cada personatge.
+
+**Diàlegs** (aprovat): una finestra baixa amb el retrat i una frase cada vegada, lletra a lletra (en tocar, ix sencera), 3-5 frases per escena.
+**Amb expressions:** sis per a tots (normal, content, sorprés, preocupat, enfadat, trist) i una pròpia de cada u; la boca es mou mentre parla. Fetes: `tools/esbossos/estacio_cares.py`. Es toca per a avançar i es poden botar. Es tornen a vore al cine.
 Hi ha escena en rebre la pista, en obrir el nivell, abans del cap i en construir la peça. Durant l'onada no parla ningú.
 
 ## Els nivells
@@ -177,7 +181,10 @@ Amagat a la web fins al final. Les mecàniques, amb `tdbSistema` (07b-sistemes.j
 - **Opcions de diàleg i diversos finals** per a cada missió.
 - **Els dos jugadors s'han de posar d'acord** en qui la fa. Abans de començar, un avís: «És recomanable fer-la els dos junts, per a vore la missió».
 
-## Idees per a eixa part (proposta, sense aprovar)
+## Funcions a l'estació (Marc, 26/12)
+- **Fusió de pells**, **fusió de peces de la mà** i **fusió de cap / brànquies**: un personatge per a cada una. La quarta funció, per decidir.
+
+## Idees per a eixa part (proposta, sense aprovar; la columna d'utilitat queda substituïda per l'apartat anterior)
 | Qui | Per què encara no se'n va del seu planeta | Utilitat possible a l'estació |
 |---|---|---|
 | Tòfol | Té un rellotge a mig fer des de fa anys i no el vol acabar | Taller: canviar i millorar peces d'equip |
