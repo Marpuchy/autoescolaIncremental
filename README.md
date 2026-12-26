@@ -39,6 +39,8 @@ les dades han d'anar abans que el codi que les usa en carregar-se, i `main.js` s
 Només en local (`file://`, `localhost`) apareix el botó 🛠 (o la tecla `º`): aprovar exàmens sols
 (activat per defecte), invulnerabilitat, velocitat 1-10×, diners i L, saltar de nivell o d'escenari, exportar/importar
 la partida... Des de la consola del navegador també es pot usar l'objecte `dev` (p. ex. `dev.gotoLevel(51)`).
+Al joc d'estudi (sales, combat, nau) la finestra és una altra (`js/td/dev-panell.js`): nou pestanyes (partida, criatures, mons, combat, Estació, animacions,
+simular, eines), buscador de tot, accions preferides, punts guardats i editor de valors. Les ferramentes són l'objecte `tdDev` (`js/td/dev.js`).
 Els ajustos es guarden a part de la partida, i `CONFIG.debug` es queda desactivat per als jugadors.
 
 ## No perdre les partides dels jugadors

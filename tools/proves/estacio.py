@@ -71,7 +71,7 @@ with sync_playwright() as p:
             const x = document.querySelector('.dl-txt'), k = document.querySelector('.dl-baix'); maxim = Math.max(maxim, k.offsetHeight); if (document.querySelector('.dl-cos.a').innerHTML.includes('@@')) bad.push('@@'); if (i < D.lin.length - 1) tdlgAvanca(); }
           if (D.canvi) { if (/calla/.test('') || document.querySelector('.dl-avis.on')) bad.push('abans'); tdlgAvanca(); if (!document.querySelector('.dl-avis.on') || !tdCanviFet(D.canvi)) bad.push('canvi'); }
           tdDialegTanca(); return [bad, maxim]; }""", id); ok(f"diàleg {id}", not r[0] and r[1] < 330, r)
-    ok("el canvi es veu en altres escenes", ev("(tdNpcSvg('tofol', 'normal').length > tdNpcSvg('tofol', 'normal', undefined, true).length)"))
+    ok("el canvi es veu en altres escenes", ev("(tdNpcSvg('tofol', 'normal').length > tdNpcSvg('tofol', 'normal', undefined, 'peucs').length)"))
     ok("i si només l'ha vist l'altre, també", ev("(td.npc.vist = {}, [tdCanviFet('coll'), (tdShareOther = { data: { npc: { vist: { coll: 5 } } } }, tdCanviFet('coll')), tdCanviFet('peucs')])") == [False, True, False]); ev("tdShareOther = null")
     # el joc: totes les partides possibles
     ok("Set, amb poca amistat, sempre es pot guanyar; amb molta, només si comença ell", ev("""() => { const guanya = (n, meu, ll) => { if (meu) return [1, 2].some(q => n + q < 7 && guanya(n + q, false, ll)); const q = tdSetTorn(n, ll); if (q < 1 || q > 2 || n + q > 7) throw 1; return n + q >= 7 || guanya(n + q, true, ll); };
