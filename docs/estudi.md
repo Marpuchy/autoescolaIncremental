@@ -574,7 +574,14 @@ Tot amagat a la web, com la resta de l'Estació.
 - **La setena** es fa entre els dos: cada u apunta a `td.estacio.niv[7].dia` el dia que passa l'onada 20 al seu món. Si coincidixen, s'obri als dos (`tdAgullaMira`, en llegir la partida de l'altre).
 - **Preu de les peces** (`TD_PECES_PREU`): segons quantes n'hi ha ja, perquè l'orde és lliure: 40, 50, 60, 75, 90, 110 i 150 mil.
 - **Dificultat:** el 2, amb els equips de veres. Del 3 al 7, amb un equip suposat (mítiques i Matrícules, com a mínim a nivell 10 i dues estrelles): s'ha de repassar quan hi arribeu (`tools/td-secret.py`).
-- **Pendent:** les dues Úniques (el Falcó solar i la Manta de l'alba) i l'escena final.
+
+### El final de l'Estació i les seues Úniques (26/12)
+
+- **El final** (`final-estacio.js`): quan els dos teniu muntada la setena, al plànol ix «Que es faça de dia» (`tdFinalLlest`; la de l'altre es llig de la seua partida). Són dos còmics seguits, `estacio2` i `estacio3`, i després naix l'Única de cada u. Si es talla, el botó seguix on era.
+- **Falcó solar** (Marc, llum i elèctric): cau en picat damunt de la més forta; mentre espera es carrega, fins al doble. **Manta de l'alba** (Alba, llum i aigua): plana per damunt del camí, toca totes les que té davall i les frena. Codi, `battle/27-uniques-estacio.js`: el vol és un camí en funció del temps de joc (`tdbVola`), i el dibuix que vola és un per criatura. Dibuixos, `art/24-estacio-uniques.js` (els fa `tools/esbossos/estacio_uniques.py`).
+- El Falcó és per a una de forta; la Manta, per a moltes. Mesurat amb `danys.py`, al costat del Tió dels Reis.
+- `estacio: true` a la fitxa d'una criatura o d'un còmic: no ix al cine mentre l'Estació estiga amagada a la web.
+- Proves: `tools/proves/final.py`. Consola: `tdDev.final()`.
 
 Consola: «🛰️ Estació», `tdDev.estacio(n)`, `tdDev.secret(nivell, onada)` i `tdDev.missio(qui, pas)`. (També, `tools/proves/pistes.py`.)CEL@@`).
 - **Amistat** (`amistat.js`): de 0 a 5. Puja construint les seues peces (`tdPecaFeta`, +1) i veient les seues escenes a soles (+1 la primera vegada). Cadascú té la seua (`td.npc.amis`, `td.npc.vist`).

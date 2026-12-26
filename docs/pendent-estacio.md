@@ -181,7 +181,7 @@ La primera, 40.000 (provisional; el 26/12 Marc en tenia 268.000 i Alba 214.000).
 2. Nivells 1 i 2 (Terra), amb les pistes i els primers canvis del planeta. **El nivell 1, fet el 26/12** (La secció prohibida · La clariana que calla; tècnic a `docs/estudi.md`).
 3. Nivells 3 i 4 (Abisme). **Fets el 26/12, com el 2, el 5, el 6 i el 7** (tots de colp, Marc).
 4. Nivells 5 i 6 (Metròpoli). **Fets.**
-5. Nivell 7 (**fet**), el final i les dues Úniques (falten).
+5. Nivell 7, el final i les dues Úniques. **Fets el 26/12.** Falta la part 6: dificultat amb partides de veres, mòbil i publicar.
 6. Dificultat, danys, mòbil i publicar.
 
 Amagat a la web fins al final. Les mecàniques, amb `tdbSistema` (07b-sistemes.js); la missió, amb estats (com 00-estat.js).

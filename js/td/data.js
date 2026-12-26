@@ -779,6 +779,13 @@ const TD_DEFENDERS = {
   tioreis:     { uniq: true, subj: "mnt", rar: "unica", name: "Tió dels Reis", dmg: 22, rate: 0.8, range: 340, cost: 170, role: "single", alt: true, uqShot: "regal", giftBlast: { radius: 90, k: 0.6 }, star: { radius: 0, k: 0 }, giftStar: 0.5,
                  special: { every: 10, type: "nitreis", n: 10, mult: 1.3, mana: 60, rays: 5 },
                  desc: "L'Estrella dels Reis i el Tió, fets u: porta corona, mantell i un estel de cua dalt de la branqueta. Cada regal que s'obri crida un raig de llum damunt de la distracció més forta de l'abast. Cada 10 regals, «Nit de Reis»: deu regals, cinc raigs per tot el mapa i maná." },
+  // (26/12) les de l'Estació: el premi del final (js/td/final-estacio.js; el codi, a battle/27-uniques-estacio.js). estacio: no ixen al cine de la web fins que s'òbriga
+  falcosolar:  { uniq: true, estacio: true, subj: "maq", rar: "unica", name: "Falcó solar", dmg: 76, rate: 0.5, range: 460, cost: 170, role: "single", uqShot: "picat", carrega: { per: 0.2, max: 5 },
+                 special: { every: 7, type: "migdia", n: 3, mult: 1.2, stun: 1.2 },
+                 desc: "Va nàixer amb el primer sol de la Glacera. Cau en picat damunt de la distracció més forta de l'abast i torna. Mentre espera es carrega al sol: cada segon, un 20 % més de dany, fins al doble. Cada 7 atacs, «Migdia»: tres picats a plena càrrega per tot el mapa, i les deixa parades." },
+  mantalba:    { uniq: true, estacio: true, subj: "cns", rar: "unica", name: "Manta de l'alba", dmg: 30, rate: 0.5, range: 380, cost: 170, role: "single", uqShot: "plana", plana: { len: 400, slow: { k: 0.2, dur: 1.5 } },
+                 special: { every: 7, type: "primerallum", mult: 1.3, slow: { k: 0.4, dur: 3 } },
+                 desc: "Feta amb les línies de llum de la primera matinada. Plana per damunt del camí, toca totes les distraccions que té davall i les frena un poc. Cada 7 atacs, «Primera llum»: recorre un camí sencer, del cristall a l'entrada, i el deixa tot més lent." },
   // ---- ACTE 2, la Metròpoli (el parc de ferralla, Forestal): mode "mtf" (els dibuixos, de tools/esbossos/esb2.js; el codi, a battle/10-parc.js)
   dentlleo:    { mode: "mtf", subj: "mnt", rar: "comu", name: "Dent de lleó", dmg: 16, rate: 1.4, range: 240, cost: 30, role: "pcs", pcs: 12, projSpeed: 0.5,
                  desc: "Un dent de lleó que ha crescut entre dues lloses. Bufa les llavors de la bola d'una en una, que planegen amb el seu paracaigudes fins a la distracció; la bola es torna a omplir a poc a poc." },
@@ -1373,7 +1380,7 @@ const TD_ELEMENTS = {
 };
 const TD_ELEM_WEAK = 2, TD_ELEM_STRONG = 0.3; // feble: el doble de dany; forta: menys d'un terç
 const TD_DEFENDER_ELEMENT = { mamut: "buit", ieti: "fisic", aurora: "foc", oracle: "llum", esperit: "gel", globus: "electric", osblanc: "gel", llavors: "natura", flockoch: "buit", pingui: "arca", dissipador: "foc", termometre: "foc", avetnevat: "gel", raquetes: "fisic", llebreartica: "fisic", liquen: "natura", guineu: "buit", gossos: "arca", superconductor: "electric", mussol: "ombra", barrerallaus: "gel", sondaneu: "electric", linx: "ombra", ren: "natura", iceberg: "gel", commitgel: "gel", maglev: "electric", testimoni: "gel", bedolls: "natura", cabana: "foc", llops: "fisic", mesquers: "fisic",
-  granreina: "aigua", tio: "foc", estrellareis: "llum", tioreis: "llum",
+  granreina: "aigua", tio: "foc", estrellareis: "llum", tioreis: "llum", falcosolar: "llum", mantalba: "llum",
   sumador: "buit", vector: "buit", determinant: "buit", lambda: "buit",
   puntcoma: "arca", ifelse: "arca", compilador: "buit", stack: "arca",
   rellotge: "electric", tesla: "electric", resistencia: "electric", condensador: "electric",
@@ -1394,7 +1401,7 @@ const TD_DEFENDER_ELEMENT = { mamut: "buit", ieti: "fisic", aurora: "foc", oracl
   anguilaac: "electric", turbina: "aigua", catxalot: "aigua", pallasso: "arca", balena: "aigua", kraken: "arca",
 };
 // Les Matrícules d'Honor tenen dos elements: cada colp fa la meitat del dany amb cadascun
-const TD_DEFENDER_ELEMENT2 = { granreina: "llum", tio: "natura", estrellareis: "arca", tioreis: "foc", dron: "electric", pimare: "arca", quantic: "buit", spaghetti: "foc", turing: "arca", os: "natura", matriu: "arca", xarxa: "arca", vm: "arca", aguila: "natura", sumatori: "arca", brigada: "natura" };
+const TD_DEFENDER_ELEMENT2 = { granreina: "llum", tio: "natura", estrellareis: "arca", tioreis: "foc", falcosolar: "electric", mantalba: "aigua", dron: "electric", pimare: "arca", quantic: "buit", spaghetti: "foc", turing: "arca", os: "natura", matriu: "arca", xarxa: "arca", vm: "arca", aguila: "natura", sumatori: "arca", brigada: "natura" };
 // Matrícules de l'Abisme: l'element de les seues ingredients, i el segon, el de l'altra (o el de l'Abisme)
 Object.assign(TD_DEFENDER_ELEMENT, { guineuaurora: "gel", llopgel: "gel", canorails: "electric", granarxivera: "gel", drachivern: "natura", erugaexp: "foc", fenrir: "fisic", parcgel: "gel", nauping: "llum", gatscarrer: "ombra", gratacel: "llum", mecha: "neo", parallamps: "electric", riurenat: "aigua", ciutatintel: "llum", selvaurbana: "natura", espiral: "buit", crancreial: "arca", dijkstra: "aigua", observatori: "llum", tonyines: "aigua", boscsubmari: "natura", anell: "electric", geotermica: "aigua", hidra: "ombra", balenaremoli: "aigua", reservafosa: "natura", clinica: "aigua" });
 Object.assign(TD_DEFENDER_ELEMENT2, { guineuaurora: "buit", llopgel: "arca", canorails: "gel", granarxivera: "arca", drachivern: "gel", erugaexp: "fisic", fenrir: "ombra", parcgel: "natura", nauping: "ombra", gatscarrer: "fisic", gratacel: "neo", mecha: "fisic", parallamps: "aigua", riurenat: "natura", ciutatintel: "neo", selvaurbana: "fisic", espiral: "aigua", crancreial: "fisic", dijkstra: "llum", observatori: "fisic", tonyines: "fisic", boscsubmari: "aigua", anell: "aigua", geotermica: "foc", hidra: "foc", balenaremoli: "arca", reservafosa: "llum", clinica: "natura" });

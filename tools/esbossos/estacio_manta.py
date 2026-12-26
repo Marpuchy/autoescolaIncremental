@@ -107,7 +107,7 @@ def manta(ver="or",det=1.0,seed=5):
     cua=f'<path d="{line(L+R[::-1])}Z" fill="#33261a" stroke="{A}" stroke-width="1.2" stroke-linejoin="round"/>'+"".join(f'<ellipse cx="{f(pts[i][0])}" cy="{f(pts[i][1])}" rx="{f(3.4*(1-i/40))}" ry="{f(1.7*(1-i/40))}" transform="rotate({f(degrees(atan2(pts[i+1][1]-pts[i][1],pts[i+1][0]-pts[i][0])))} {P(pts[i])})" fill="{V if i%4 else "#fff"}"/>' for i in range(3,33,2))
     ulls="".join(f'<ellipse cx="{s*10.5}" cy="-44" rx="2.600" ry="3.400" fill="#0c0c14" stroke="{A}" stroke-width="1"/><circle cx="{s*10.5}" cy="-45" r="1.200" fill="#fff"/>' for s in(-1,1))
     cos=f'<path d="{cs}" fill="#3a2a1a" stroke="{A}" stroke-width="1.500"/><path d="{ones}" stroke="{A}" stroke-width=".9" fill="none" opacity=".9"/><path d="{br}" stroke="#fff2c4" stroke-width="1.300" fill="none" stroke-linecap="round"/>{ulls}'
-    return cua+f'<g transform="scale(-1 1)">{mit}</g>'+mit+cos
+    return f'<g class="cua">{cua}</g><g transform="scale(-1 1)"><g class="al">{mit}</g></g><g class="al">{mit}</g><g class="cos">{cos}</g>'
 if __name__=="__main__":
     M=lambda ver,d,x,y,s,r=22:f'<g transform="translate({x} {y}) rotate({r}) scale({s})">{manta(ver,d)}</g>'
     open("fulla.svg","w").write(f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 860" width="1200" height="860"><rect width="1200" height="860" fill="#0e1524"/><rect x="600" width="600" height="860" fill="#101a2a"/>

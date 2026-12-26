@@ -62,7 +62,7 @@ function tdXarraTria(w, azar = Math.random) {
   for (const f of [...N.fets].reverse()) { if (f.t <= des || ara - f.t > TD_FET_HORES * 36e5) break;
     if (f.k === "arriba" && f.id === w) continue;
     if (f.k === "parlat") { if (f.id === w || (N.dia.d === tdDiaClau() && N.dia.n[w + "x" + f.id])) continue; const F = una(X.altre[f.id]); if (F) return { F, classe: "fet", fet: f }; continue; }
-    if (tdXarraHash(w + f.k + f.id + Math.floor(f.t / 6e4)) > (["mitica", "honor", "secret", "peca", "arriba"].includes(f.k) ? 0.8 : 0.55)) { passa ||= f.t; continue; }
+    if (tdXarraHash(w + f.k + f.id + Math.floor(f.t / 6e4)) > (["mitica", "honor", "secret", "peca", "arriba", "dia"].includes(f.k) ? 0.8 : 0.55)) { passa ||= f.t; continue; }
     const prop = val(X.fet[f.k + "_" + f.id]), F = prop.length && azar() < 0.85 ? prop[Math.floor(azar() * prop.length)] : una(X.fet[f.k]); if (F) return { F, classe: "fet", fet: f }; }
   if ((A.N.dia.d === tdDiaClau() && A.N.dia.n[w] || 0) < TD_XARRA_DIA) { const F = una(X.normal); if (F) return { F, classe: "normal", passa }; }
   return { F: una(X.prou), classe: "prou", passa };

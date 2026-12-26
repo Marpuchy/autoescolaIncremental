@@ -172,7 +172,7 @@ body:has(#td-dialeg) :is(#ship-scene, #ship-info) { visibility: hidden; } /* (qu
 /* els nivells 2 a 7 (js/td/battle/26-nivells.js) */
 .tdb-enemy.eco > svg, .tdb-enemy.eco .tdb-grow { opacity: 0.45; }
 .tdb-enemy.enfonsat { opacity: 0.22; }
-.tdb-tower.tapada .tdc { opacity: 0.6; } .tdb-tower.alsol .tdc { filter: brightness(1.18); }
+.tdb-tower.tapada .tdc { opacity: 0.6; } .tdb-tower.ple .bitxo { filter: brightness(1.35); } .tdb-tower.alsol .tdc { filter: brightness(1.18); }
 .nv-cab { fill: none; stroke: #0a2030; stroke-width: 13; stroke-linecap: round; } .nv-cab.llum { stroke: #6ae0ff; stroke-width: 7; } .nv-cab.tall { stroke: #6a4a3a; stroke-width: 8; opacity: 0.8; }
 #tdb-llum { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
 #tdb-llum .g { position: absolute; left: 50%; top: 50%; width: 260vmax; height: 260vmax; transform: translate(-50%, -50%); will-change: transform; background: linear-gradient(90deg, #04061aa6 0 47%, #ffd98a00 53%, #ffd98a1f 60%, #ffd98a00 100%); }
@@ -191,3 +191,18 @@ body.tdb-away #tdb-llum { display: none; }
 @keyframes nv-bufa { from { transform: scale(0.97, 1.01); } to { transform: scale(1.03, 0.98); } } @keyframes nv-flama { from { transform: scale(0.97, 1); } to { transform: scale(1.02, 1.05); } }
 @keyframes nv-sura { from { transform: translateY(1.5px) rotate(-1.5deg); } to { transform: translateY(-2.5px) rotate(1.5deg); } } @keyframes nv-orb { from { transform: rotate(-9deg); } to { transform: rotate(9deg); } }
 @keyframes nv-gira { to { transform: rotate(360deg); } } @keyframes nv-helix { from { transform: scaleX(1); } to { transform: scaleX(0.86); } } @keyframes nv-espurna { to { opacity: 0.35; } }
+
+/* les Úniques de l'Estació: el Falcó solar i la Manta de l'alba (js/td/battle/27-uniques-estacio.js) */
+:is(.tdc-falcosolar, .tdc-mantalba) .dir { transform-box: view-box; transform-origin: 60px 60px; transition: transform calc(0.12s * var(--uqs, 1)) ease-out; } :is(.tdc-falcosolar, .tdc-mantalba).left .dir { transform: scaleX(-1); }
+:is(.tdc-falcosolar, .tdc-mantalba) .bitxo { transition: opacity 0.12s; } :is(.tdc-falcosolar, .tdc-mantalba).fora .bitxo { opacity: 0; }
+.uq-vol { pointer-events: none; }
+@media (prefers-reduced-motion: no-preference) {
+  :is(.tdc-falcosolar, .tdc-mantalba) .bitxo { transform-box: view-box; transform-origin: 60px 60px; animation: ue-sura calc(2.6s / var(--tv, 1)) ease-in-out infinite; }
+  .tdc-falcosolar .ap, .tdc-falcosolar .ad, .uq-vol :is(.ap, .ad) { transform-box: view-box; transform-origin: 140px 116px; animation: ue-ala calc(1.7s / var(--tv, 1)) ease-in-out infinite; } .tdc-falcosolar .ad, .uq-vol .ad { animation-delay: calc(-0.35s / var(--tv, 1)); }
+  .tdc-falcosolar .cues { transform-box: view-box; transform-origin: 88px 130px; animation: ue-cua calc(2.2s / var(--tv, 1)) ease-in-out infinite; }
+  .tdc-mantalba .al { transform-origin: 0 0; animation: ue-manta calc(1.9s / var(--tv, 1)) ease-in-out infinite; } .tdc-mantalba .cua { transform-origin: 0 44px; animation: ue-cua calc(2.4s / var(--tv, 1)) ease-in-out infinite; }
+  .uq-vol .al { transform-origin: 0 0; animation: ue-manta calc(0.7s / var(--tv, 1)) ease-in-out infinite; } .uq-vol :is(.ap, .ad) { animation-duration: calc(0.42s / var(--tv, 1)); }
+}
+@keyframes ue-sura { 50% { transform: translateY(-4px); } } @keyframes ue-ala { 50% { transform: rotate(-5deg) scaleY(0.94); } } @keyframes ue-cua { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(5deg); } } @keyframes ue-manta { 50% { transform: scaleX(0.86) skewY(4deg); } }
+
+.tde-text button + button { margin-left: 8px; }

@@ -148,6 +148,7 @@ function tdPlanolText(sel) {
   const meu = tdA2Room() === "forestal" ? 1 : 0;
   if (TD_NPCS[sel]) { return tdNpcConegut(sel) ? [TD_NPCS[sel].nom, `Viu ací, a l'estació.`] : ["???", "Encara no el coneixes."]; }
   const i = sel ? +sel.slice(1) : tdPlanolInici(), e = TD_ESTACIO[i];
+  if (i === 6 && typeof tdFinalPlanol === "function") { const F = tdFinalPlanol(); if (F) return F; } // (la setena, muntada: el final, js/td/final-estacio.js)
   return tdPecaTe(i) ? [e.sala, `${e.peca[meu]}, muntada.`] : tdNivellPlanol(i + 1); // (js/td/nivells.js)
 }
 // el que es pot fer amb el que has triat: parlar amb algú, o entrar a la sala (les que ja estan fetes)

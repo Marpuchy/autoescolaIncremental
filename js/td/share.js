@@ -50,7 +50,7 @@ async function tdShareFetch(force = false) {
   if (local) tdShareOther.data = { ...tdShareOther.data, share: local.share, owned: { ...(tdShareOther.data.owned || {}), ...(local.owned || {}) }, abyss6: !!local.abyss6 || tdShareOther.data.abyss6, metro6: !!local.metro6 || tdShareOther.data.metro6, glac6: !!local.glac6 || tdShareOther.data.glac6, estacio: local.estacio || tdShareOther.data.estacio };
   if (tdShareSync()) tdSave();
   if (typeof tdComicCheck === "function") tdComicCheck(); // (si l'altre ha acabat el món 6 de l'Abisme, ja teniu el Cor)
-  if (typeof tdAgullaMira === "function") tdAgullaMira(); // (la setena peça de l'Estació, entre els dos)
+  if (typeof tdAgullaMira === "function") tdAgullaMira(); if (typeof tdFinalMira === "function") tdFinalMira(); // (la setena peça de l'Estació, entre els dos)
   return tdShareOther.data;
 }
 // Missatges de l'altre (només els ben formats) i les seues criatures de la seua sala

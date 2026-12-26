@@ -35,10 +35,10 @@ def cinta(ps,ang,l,cel,llu=1):
     e=pts[-1];c=(CEL,OR,"#4a7ab0")
     return s+ploma(pol(e,ang+180,4),ang-13,l*.8,12,cel=0,cols=("#8a6420",OR,OR))+ploma(pol(e,ang+180,4),ang+9,l,14,cel=cel,cols=c)
 def falco2(cel=3,rot=14,n=8):
-    s=ala2((150,112),(153,82),(178,56),(-62,-138),(62,48),(-140,-160),(44,30),n-1,n-2,10.5,cel,.6)
-    s+=ala2((122,124),(128,146),(148,166),(62,128),(44,34),(130,160),(32,22),n-2,n-3,9.5,cel,.6)
+    s='<g class="ad">'+ala2((150,112),(153,82),(178,56),(-62,-138),(62,48),(-140,-160),(44,30),n-1,n-2,10.5,cel,.6)
+    s+=ala2((122,124),(128,146),(148,166),(62,128),(44,34),(130,160),(32,22),n-2,n-3,9.5,cel,.6)+'</g><g class="cues">'
     s+=cinta([((88,128),(64,112),(50,128),(36,120)),((36,120),(20,110),(12,86),(26,70))],-52,32,cel,.6)
-    s+=cinta([((86,132),(62,142),(56,168),(38,176)),((38,176),(18,184),(4,166),(10,148))],-70,34,cel)
+    s+=cinta([((86,132),(62,142),(56,168),(38,176)),((38,176),(18,184),(4,166),(10,148))],-70,34,cel)+'</g>'
     pota=f'<path d="M108 138L98 147L88 146" stroke="{OR}" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M88 146l-9 -3M88 146l-9 2M88 146l-7 6" stroke="{ORL}" stroke-width="2" stroke-linecap="round"/>'
     cos=f'''<path d="M80 131C96 116 120 98 146 98C160 98 170 104 170 114C170 126 152 138 128 142C108 145 92 140 80 131Z" fill="{BR2}" stroke="{OR}" stroke-width="2" stroke-linejoin="round"/>
 <path d="M148 137C158 130 164 122 166 112M134 141C144 134 150 124 151 113M118 142.500C127 136 132 128 133 119M103 140C110 136 115 130 116 124" stroke="{OR}" stroke-width="1.300" fill="none" opacity=".75"/>
@@ -50,8 +50,8 @@ def falco2(cel=3,rot=14,n=8):
 <path d="M176 92L196 96L191 102L179 99.500Z" fill="#0c1220" stroke="{ORL}" stroke-width="1.100" stroke-linejoin="round"/><circle cx="188" cy="97.500" r="2.200" fill="#fff"/>
 <path d="M158 108Q168 113 180 108M164 98Q169 102 175 102" stroke="{OR}" stroke-width="1.100" fill="none" opacity=".7"/></g>'''
     sol=f'<circle cx="151" cy="124" r="11" fill="{BR2}" stroke="{OR}" stroke-width="1.6"/><circle cx="151" cy="124" r="6.400" fill="#fff6d0" stroke="{OR}" stroke-width="1.4"/><circle cx="151" cy="124" r="8.800" fill="none" stroke="{ORL}" stroke-width="1.200" stroke-dasharray="1.800 2.800"/>'
-    prop=ala2((112,130),(96,150),(108,176),(74,150),(48,40),(152,176),(36,24),n-1,n-2,10,cel)
-    prop+=ala2((138,110),(112,86),(118,46),(-84,-160),(76,58),(-164,-190),(54,34),n,n,11.5,cel)
+    prop='<g class="ap">'+ala2((112,130),(96,150),(108,176),(74,150),(48,40),(152,176),(36,24),n-1,n-2,10,cel)
+    prop+=ala2((138,110),(112,86),(118,46),(-84,-160),(76,58),(-164,-190),(54,34),n,n,11.5,cel)+'</g>'
     return f'<g transform="rotate({rot} 120 120)">{s}{pota}{cos}{prop}{coll}{sol}{cap}</g>'
 if __name__=="__main__":
     M=lambda ver,d,x,y,s,r=22:f'<g transform="translate({x} {y}) rotate({r}) scale({s})">{manta(ver,d)}</g>'

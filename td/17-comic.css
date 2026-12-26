@@ -78,3 +78,12 @@
 .now .ca-esclat { animation: ca-esclat .6s .2s cubic-bezier(.2,1.5,.4,1) backwards; } @keyframes ca-esclat { from { transform: scale(.1); } }
 .now .ca-llagrima { animation: ca-llagrima 1.6s 1.4s ease-in backwards; } @keyframes ca-llagrima { from { opacity: 0; transform: translateY(-26px); } 40% { opacity: 1; } }
 .now .ca-baixa { animation: ca-baixa 1.3s .4s cubic-bezier(.2,.8,.3,1.15) backwards; } @keyframes ca-baixa { from { transform: translateY(-340px); } }
+
+/* el final de l'Estació (js/td/final-estacio.js) */
+.now .cf-tapa { animation: cf-tapa 2.8s .5s cubic-bezier(.4,0,.3,1) backwards; } @keyframes cf-tapa { from { transform: translate(var(--x), var(--y)); } }
+.cf-apaga { opacity: .12; } .now .cf-apaga { animation: cf-apaga .5s calc(2.6s + var(--i) * .12s) linear backwards; } @keyframes cf-apaga { from { opacity: 1; } }
+.now .cf-nit { animation: cq-ple 2s .4s ease-in backwards; }
+.cf-petal { transform-origin: 0 0; } .now .cf-petal { animation: cf-petal 1s 1.2s cubic-bezier(.3,1.4,.5,1) backwards; } @keyframes cf-petal { from { transform: rotate(var(--r)) scaleX(.5); } }
+.now .cf-trem { animation: ca-trem .09s linear 26 alternate; } @keyframes ca-trem { from { transform: translate(-3px, 1px); } to { transform: translate(3px, -1px); } }
+.now .cf-ix { animation: cf-ix 1.6s .5s cubic-bezier(.2,.7,.3,1.1) backwards; } .now .cf-ix.b { animation-delay: .9s; } @keyframes cf-ix { from { transform: translate(-90px, 60px) scale(.05); opacity: 0; } }
+.cf-plana { animation: cf-plana 5s ease-in-out infinite; } .cf-plana.b { animation-duration: 6s; animation-delay: -2s; } @keyframes cf-plana { 50% { transform: translate(10px, -14px) rotate(-3deg); } }

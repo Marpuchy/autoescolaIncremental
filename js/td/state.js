@@ -197,7 +197,7 @@ function tdLoad(fromRaw = null) { // fromRaw: una partida que no és la d'este d
     td.a2 = tdCleanA2(td.a2);
     if (typeof tdCleanSuits === "function") td.suits = tdCleanSuits(td.suits);
     td.look = tdCleanLook(td.look);
-    td.comics = Object.fromEntries(Object.keys(data.comics || {}).filter(p => /^((terra|abisme|metropoli|glacera)[123]?|estacio1|arriba[a-z]+)$/.test(p) && data.comics[p]).map(p => [p, Number(data.comics[p]) || 1]));
+    td.comics = Object.fromEntries(Object.keys(data.comics || {}).filter(p => /^((terra|abisme|metropoli|glacera)[123]?|estacio[123]|arriba[a-z]+)$/.test(p) && data.comics[p]).map(p => [p, Number(data.comics[p]) || 1]));
     td.estacio = tdEstacioNet(td.estacio);
     if (typeof tdNpcNet === "function") td.npc = tdNpcNet(td.npc);
     if (!td.estacio.nota && typeof tdNpcNet === "function") td.npc = tdNpcNet(null); // (sense la nota del plànol encara no has pogut conéixer ningú: els que havien parlat amb Tòfol a les proves del 26/12)
