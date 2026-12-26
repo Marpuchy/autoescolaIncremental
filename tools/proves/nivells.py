@@ -65,6 +65,7 @@ with sync_playwright() as p:
             ok(f"{N}: muntada, pagada, i un cor més", ev("tdPecaTe(0) && td.saber === 10000 && tdAmistat('tofol') === 2 && !tdSecretObert(TD_WORLDS.find(w => w.secret))"), ev("[td.estacio, td.saber, tdAmistat('tofol')]"))
             ok(f"{N}: es guarda", ev("() => { const r = JSON.parse(localStorage.getItem(TD_SAVE_KEY)).estacio; return r.niv[1].e === 3; }"))
         # partides velles i trencades, i la web
+        ok(f"{vw}: qui havia parlat amb Tòfol abans de la nota, encara no el coneix", ev("() => { const r = JSON.parse(localStorage.getItem(TD_SAVE_KEY)); r.estacio = { fetes: 0, obert: 0 }; r.npc = { amis: { tofol: 1 }, vist: { tofol0: 5 } }; td = tdNewState(); tdLoad(JSON.stringify(r)); return !tdNpcConegut('tofol') && !tdAmistat('tofol'); }"))
         ok(f"{vw}: partida d'abans o trencada", ev("() => JSON.stringify([undefined, { fetes: 1, obert: 2, peca: 2 }, { nota: 'x', niv: { 1: { e: 9, falla: -2 }, 9: { e: 1 }, 3: null } }, { nota: 5, niv: [] }].map(tdEstacioNet))") == '[{"nota":0,"niv":{}},{"nota":1,"niv":{"1":{"e":3,"falla":0,"ajuda":0,"llegida":0},"2":{"e":2,"falla":0,"ajuda":0,"llegida":0}}},{"nota":1,"niv":{"1":{"e":3,"falla":0,"ajuda":0,"llegida":0}}},{"nota":5,"niv":{}}]')
         ok(f"{vw}: sense errors", not errs, errs[:3]); b.close()
 print("\nTOT BÉ" if not mal else f"\n{len(mal)} MAL: {mal}")

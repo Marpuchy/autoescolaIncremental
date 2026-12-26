@@ -5,7 +5,8 @@
 // quan hi siguen, amb encàrrecs.
 //
 // Partida: td.npc = { amis: { personatge: 0-5 }, vist: { diàleg: quan } }. Cadascú té la seua amistat.
-const TD_AMIS_MAX = 5;
+const TD_AMIS_MAX = 15; // (26/12: el triple, abans 5)
+const tdCors = a => { const c = "♥".repeat(a) + "♡".repeat(TD_AMIS_MAX - a); return `<span class="tde-cors" role="img" aria-label="Amistat ${a} de ${TD_AMIS_MAX}">${c.match(/.{1,5}/gu).map(g => `<b>${g}</b>`).join("")}</span>`; }; // de cinc en cinc
 
 /** @typedef {{ nom: string }} TdNpc */
 const TD_NPCS = {}; // id → fitxa. trobat: el diàleg on us presenteu; des de llavors el coneixes. N'hi haurà més de quatre

@@ -199,6 +199,7 @@ function tdLoad(fromRaw = null) { // fromRaw: una partida que no és la d'este d
     td.look = tdCleanLook(td.look);
     td.comics = Object.fromEntries(Object.keys(data.comics || {}).filter(p => /^((terra|abisme|metropoli|glacera)[123]?|estacio1)$/.test(p) && data.comics[p]).map(p => [p, Number(data.comics[p]) || 1]));
     td.estacio = tdEstacioNet(td.estacio);
+    if (!td.estacio.nota) td.npc = { amis: {}, vist: {} }; // (sense la nota del plànol encara no has pogut conéixer ningú: els que havien parlat amb Tòfol a les proves del 26/12)
     if (typeof tdNpcNet === "function") td.npc = tdNpcNet(td.npc);
     td.notes = typeof tdCleanNotes === "function" ? tdCleanNotes(td.notes) : td.notes; // (les demos no carreguen notes.js)
     // les criatures que ja has mirat al grimori (per a il·luminar les noves); la primera vegada, totes les que ja tenies

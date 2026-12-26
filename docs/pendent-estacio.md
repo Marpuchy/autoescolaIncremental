@@ -138,7 +138,7 @@ caminant per l'anell, a esquerra o a dreta; quan està tancat, dona la volta sen
 | 6 Espills / Vidres | La galeria dels espills | Tot de reflexos; encara plegats |
 | 7 El sol | La sala del sol | El carril per on passa el sol, i l'anell tancat |
 
-**Al plànol**, el cap de cada personatge ix a la sala on viurà (Set 1, Ona 3, Tòfol 5, Filomena 7), però **només quan ja és allà**. Si no, res (s'hi parla amb un botó, davall). Les peces les ajuden a fer: Tòfol 1-2, Ona 3-4, Set 5-6 i Filomena 7.
+**Al plànol**, el cap de cada personatge ix a la sala on viurà (Set 1, Ona 3, Tòfol 5, Filomena 7), però **només quan ja és allà**. Si no, res: s'hi parla allí on està, no des del plànol. Les peces les ajuden a fer: Tòfol 1-2, Ona 3-4, Set 5-6 i Filomena 7.
 
 Queden **quatre portes tancades**, una per personatge, per a les secundàries.
 
@@ -224,7 +224,7 @@ Amagat a la web fins al final. Les mecàniques, amb `tdbSistema` (07b-sistemes.j
 
 **Regla dels diàlegs.** Cap diàleg «perquè sí»: cada escena demana, conta, dona una pista o canvia alguna cosa.
 
-**Amistat (aprovada, de 0 a 5 cors per personatge).** Puja construint les seues peces, amb encàrrecs i veient escenes. Cadascú té la seua, però els canvis per a sempre els veuen els dos. Obri escenes a soles, escenes entre dos (cal el nivell amb els dos) i encàrrecs. Mai dona rotllos.
+**Amistat (aprovada, de 0 a 15 cors per personatge; Marc els va triplicar el 26/12).** Puja construint les seues peces, amb encàrrecs i veient escenes. Cadascú té la seua, però els canvis per a sempre els veuen els dos. Obri escenes a soles, escenes entre dos (cal el nivell amb els dos) i encàrrecs. Mai dona rotllos.
 
 **Canvis per a sempre (es veuen després en totes les escenes):**
 - Filomena fa peücs a Tòfol (amistat 2 amb els dos).

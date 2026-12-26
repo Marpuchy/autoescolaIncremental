@@ -568,7 +568,7 @@ Tot amagat a la web, com la resta de l'Estació.
   Dibuixos: `tools/esbossos/estacio_moll.py` i `estacio_sales.py` → `estacio_art.py` → `js/data/td-estacio-sales-art.js` (el cel va una sola vegada, `@@CEL@@`).
 - **Amistat** (`amistat.js`): de 0 a 5. Puja construint les seues peces (`tdPecaFeta`, +1) i veient les seues escenes a soles (+1 la primera vegada). Cadascú té la seua (`td.npc.amis`, `td.npc.vist`).
   Un diàleg de dos demana el nivell amb tots dos. Amb algú que encara no coneixes (`tdNpcConegut`, segons les peces) no es pot parlar.
-- **Diàlegs** (`dialegs.js`, màquina d'estats; textos a `dialegs-textos.js`): afegir-ne un = una fitxa. Regla de Marc: cap diàleg «perquè sí». S'obrin des del plànol: un botó per cada persona que coneixes (`tdPlanolGent`) o, si ja viu a l'estació, la seua cara → «Parlar». Els que no coneixes, un interrogant.
+- **Diàlegs** (`dialegs.js`, màquina d'estats; textos a `dialegs-textos.js`): afegir-ne un = una fitxa. Regla de Marc: cap diàleg «perquè sí». S'obrin tocant-lo allí on està (`tdNpcToca`) o, si ja viu a l'estació, la seua cara al plànol → «Parlar».
   Sense la primera peça, per ràdio; amb ella, al moll. La finestra és `#td-dialeg` (a `NAV`).
 - **Canvis per a sempre** (`canvi`): els peücs de Tòfol, el coll de Set i el vidre lila d'Ona. `tdCanviFet` mira les dues partides (la de l'altre ve del núvol): **els veieu els dos**.
 - **«Qui diu set»** (`joc-set.js`, `TD_JOCS`): es pot repetir des de la fitxa de Set. No dona res.
