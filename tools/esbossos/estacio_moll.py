@@ -93,11 +93,21 @@ def moll():
     s+=f'<g stroke="{LL}" stroke-width="4" fill="none" stroke-dasharray="15 12" opacity=".8"><path d="M0 {Y(0,34):.0f}H182M0 {Y(0,176):.0f}H182M0 {Y(0,556):.0f}H182M0 {Y(0,646):.0f}H182M40 {Y(50,34):.0f}V{Y(50,646):.0f}"/><circle cx="96" cy="{Y(90,104):.0f}" r="56"/></g>'
     s+=f'<path d="M170 -10H210V910H170Z" fill="{F3}"/><path d="M170 -10H177V910H170Z" fill="{F4}"/><path d="M174 0'+"".join(f"L{206 if k%2 else 174} {k*46}" for k in range(1,21))+f'" stroke="{B3}" stroke-width="6" fill="none"/>'+"".join(f'<path d="M162 {y}H218V{y+24}H162Z" fill="{B2}"/><path d="M162 {y}H218V{y+6}H162Z" fill="{B1}"/>'+rebl([(170,y+15),(210,y+15)],3) for y in range(60,900,150))
     return s
+def tub_fora(x,y,dx,dy,r0,r1,gid):
+    """un tub que s'allunya de qui mira: des del disc de darrere (x,y, radi r0) fins a la boca, a (dx,dy) i radi r1"""
+    s=f'<linearGradient id="{gid}" x1="0" y1="0" x2="1" y2="1"><stop stop-color="{I1}"/><stop offset=".45" stop-color="{I2}"/><stop offset="1" stop-color="#8f8264"/></linearGradient><linearGradient id="{gid}b" x1="0" y1="0" x2="1" y2="1"><stop stop-color="{B1}"/><stop offset=".5" stop-color="{B2}"/><stop offset="1" stop-color="{B4}"/></linearGradient>'
+    N=max(24,int(hypot(dx,dy)/2))
+    for i in range(N+1):
+        t=1-i/N; r=r0+(r1-r0)*t; boca=t>.86; banda=.42<t<.54
+        s+=cx(f"{x+dx*t:.1f}",f"{y+dy*t:.1f}",f"{r*(1.16 if boca else 1.06 if banda else 1):.1f}",f"url(#{gid}{'b' if boca or banda else ''})")
+    q=lambda k,r,c,ex="":cx(f"{x-dx*k:.1f}",f"{y-dy*k:.1f}",f"{r0*r:.1f}",c,ex)
+    s+=q(0,1.08,B3)+q(0,.98,B2)+q(0,.8,B3)+q(0,.74,F3)+"".join(cx(f"{x+r0*.88*cos(radians(a)):.1f}",f"{y+r0*.88*sin(radians(a)):.1f}",f"{r0*.06:.1f}",F1) for a in range(0,360,45))
+    return s+q(.04,.5,B4)+q(.09,.5,B3)+q(.14,.48,B2)+q(.14,.42,B1)+q(.14,.32,F1)+q(.14,.21,LC,'class="pk"')
 def moll_mobles():
     # taula del plànol i telescopi: ve amb qui hi viurà
     s=en(1085,662,f'<path d="M-9 -78H9V4H-9Z" fill="{F4}"/><path d="M-36 4H36V-8H-36Z" fill="{B3}"/><path d="M-72 -96H72V-66H-72Z" fill="{I2}"/><path d="M-72 -96H72V-90H-72Z" fill="{I1}"/>{rebl([(-62,-76),(62,-76)])}{"".join(cx(k,-77,4,c) for k,c in((-20,"#7dffb0"),(-6,"#ffcf5a"),(8,"#d8503a")))}<ellipse cy="-128" rx="44" ry="15" fill="none" stroke="{LL}" stroke-width="4"/>{cx(0,-128,15,LC,'opacity=".8"')}<path d="M-30 -96L-44 -128M30 -96L44 -128" stroke="{LL}" stroke-width="2" opacity=".5"/>')
-    # el telescopi, vist de darrere: mira cap a fora, per la finestra
-    s+=en(505,662,f'<path d="M0 -62L-36 4M0 -62L36 4M0 -62V2" stroke="{F4}" stroke-width="7" stroke-linecap="round"/><g transform="translate(0 -66) rotate(9)"><ellipse cy="-98" rx="25" ry="8" fill="{B4}"/><path d="M-10 18L-20 -96H20L10 18Z" fill="{I2}"/><path d="M-10 18L-20 -96H-8L-4 18Z" fill="{I1}"/><path d="M-25 -100V-88Q0 -80 25 -88V-100Q0 -92 -25 -100Z" fill="{B2}"/><path d="M-25 -100V-96Q0 -88 25 -96V-100Q0 -92 -25 -100Z" fill="{B1}"/><path d="M-15 -42H15L14 -28H-14Z" fill="{B2}"/>{cx(0,24,14,B3)}{cx(0,24,10,B1)}{cx(0,24,6.5,F1)}</g><g transform="translate(20 -62) scale(.42)">{roda(12,6,3,(B2,B3,B1),0,14)}</g>')
+    # el telescopi, vist de darrere: el tub s'allunya cap a la finestra (cap al punt de fuga de la sala)
+    s+=en(505,662,f'<path d="M4 -66L-32 4M4 -66L40 4M8 -66L12 -2" stroke="{F4}" stroke-width="7" stroke-linecap="round"/><path d="M-10 -52H20V-40H-10Z" fill="{B3}"/><g transform="translate(26 -58) scale(.34)">{roda(12,6,3,(B2,B3,B1),0,14)}</g>'+tub_fora(0,-78,24,-24,19,27,"ml1g"))
     return s
 if __name__=="__main__":
     open("moll.svg","w").write(f'<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">{moll()+moll_mobles()}</svg>')

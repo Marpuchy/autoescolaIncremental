@@ -99,10 +99,10 @@ const tdSalaDibuix = i => `<g class="ml-g${tdPecesFetes()}">${(TD_ESTACIO_SALES[
 // el que es pot tocar a cada sala, a més de les portes: [punt, títol, x, y, w, h] i el dibuixet que hi va damunt (per a que es note)
 const TD_SALA_PUNTS = {
   moll: () => [{ spot: "estacio", title: "El plànol de l'Estació", hit: [1010, 490, 150, 176], svg: `<g transform="translate(1085 536)"><g class="tde-sura"><g transform="scale(0.62 0.26)">${tdMiniAnell()}</g><circle cy="-3" r="14" fill="#dff4ff"/></g></g>` },
-    { spot: "mirar", title: "El telescopi", hit: [462, 484, 90, 184], svg: '<circle class="tde-llum" cx="501" cy="626" r="5.5" fill="#8fe8ff"/>' }],
+    { spot: "mirar", title: "El telescopi", hit: [462, 510, 110, 160], svg: '<circle class="tde-llum" cx="501.6" cy="590.4" r="4" fill="#c4f6ff"/>' }],
   control: () => [{ spot: "estacio", title: "El plànol de l'Estació", hit: [690, 500, 220, 86], svg: `<g transform="translate(800 520)"><g class="tde-sura"><g transform="scale(0.7 0.24)">${tdMiniAnell()}</g><circle cy="-3" r="13" fill="#dff4ff"/></g></g>` },
     { spot: "mirar", title: "L'astrolabi: com està la Glacera", hit: [560, 90, 480, 400], svg: '<circle cx="800" cy="88" r="7" fill="#fff3c0"/>' }],
-  mirador: () => [{ spot: "mirar", title: "El telescopi gran", hit: [1010, 410, 230, 420], svg: '<circle class="tde-llum" cx="1144" cy="722" r="7" fill="#e8fcff"/>' }],
+  mirador: () => [{ spot: "mirar", title: "El telescopi gran", hit: [900, 420, 330, 400], svg: '<circle class="tde-llum" cx="1140" cy="624.7" r="9" fill="#e8fcff"/>' }],
   comunicacions: () => [{ spot: "missatges", title: "Els missatges rebuts", hit: [490, 520, 624, 190], svg: '<circle class="tde-llum" cx="876" cy="682" r="8" fill="#7ff6ff"/>' }],
 };
 const tdMiniAnell = () => TD_ESTACIO.map((_, i) => `<path d="${tdeTros(100, 74, i * TDE_PAS + 3, (i + 1) * TDE_PAS - 3)}" fill="${i < tdPecesFetes() ? "#ffc23f" : "#bfa8ff"}" fill-opacity="${i < tdPecesFetes() ? 0.95 : 0.2}" stroke="${i < tdPecesFetes() ? "#ffe9a8" : "#cdbcff"}" stroke-width="5"/>`).join("");
