@@ -98,8 +98,9 @@ const tdSalaDarrere = () => { const g = document.createElement("div"); g.innerHT
 // al mapa dels planetes: un interrogant on hi ha algú per trobar i, quan el coneixes, la seua cara. A la fitxa, on està
 const tdPlanetaNpc = pl => { const w = TD_ESTACIO.find(e => e.on === pl)?.npc; return w && tdNpcPosat(w) ? w : null; };
 const tdPlanetaFalta = pl => { const w = tdPlanetaNpc(pl); return !!w && !tdNpcConegut(w); };
-const tdPlanetaGent = pl => { const w = tdPlanetaNpc(pl); if (!w) return ""; if (tdNpcConegut(w)) return typeof TD_ESTACIO_ART === "undefined" ? "" : `<g class="tdsp-npc">${tdNpcCap(w, 32, -30, 17)}</g>`;
-  return `<g class="tdsp-npc"><circle cx="32" cy="-30" r="15" fill="#1c1838" stroke="#ffd27a" stroke-width="3"/><text x="32" y="-23" text-anchor="middle" font-size="21" font-weight="800" fill="#ffd27a">?</text></g>`; };
+const tdPlanetaLloc = pl => pl === "glacera" && tdEstacioAlMapa() ? ' transform="translate(24 -24)"' : ""; // (per fora de l'anell de l'Estació)
+const tdPlanetaGent = pl => { const w = tdPlanetaNpc(pl); if (!w) return ""; if (tdNpcConegut(w)) return typeof TD_ESTACIO_ART === "undefined" ? "" : `<g class="tdsp-npc"${tdPlanetaLloc(pl)}>${tdNpcCap(w, 32, -30, 17)}</g>`;
+  return `<g class="tdsp-npc"${tdPlanetaLloc(pl)}><circle cx="32" cy="-30" r="15" fill="#1c1838" stroke="#ffd27a" stroke-width="3"/><text x="32" y="-23" text-anchor="middle" font-size="21" font-weight="800" fill="#ffd27a">?</text></g>`; };
 const tdPlanetaOn = pl => { const w = tdPlanetaNpc(pl); return w ? `<p class="tdsp-on">${tdNpcConegut(w) ? `<b>${TD_NPCS[w].nom}</b> està ${TD_NPC_LLOC[w]?.on || "ací"}.` : "❔ Hi ha algú amagat."}</p>` : ""; };
 
 // ---------------------------------------------------------------- les notes de paper, al quadern (js/td/notes.js)

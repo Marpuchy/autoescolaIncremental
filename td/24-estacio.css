@@ -68,6 +68,7 @@ body:has(#td-dialeg) :is(#ship-scene, #ship-info) { visibility: hidden; } /* (qu
 .dl-fons { position: absolute; inset: 0; width: 100%; height: 100%; }
 .dl-cos { position: absolute; left: 50%; bottom: max(24.5%, 206px); height: min(46%, 380px); max-width: 48%; aspect-ratio: 240 / 256; translate: -50% 0; transition: filter 0.25s; } .dl-cos svg { width: 100%; height: 100%; object-position: bottom; }
 .dl-cos.b { display: none; } .dos .dl-cos.b { display: block; left: 72%; } .dos .dl-cos.a { left: 28%; } .dl-cos.calla { filter: brightness(0.62) saturate(0.8); }
+.dl-viu { overflow: visible; transition: filter 0.25s; } .dl-viu.calla { filter: brightness(0.62) saturate(0.8); } .dl-viu.dl-pop { animation: none !important; }
 .dl-o { display: none; } .parla .dl-o { display: inline; } .parla .dl-t { display: none; }
 .dl-dalt { position: absolute; right: max(10px, env(safe-area-inset-right)); top: max(10px, env(safe-area-inset-top)); display: flex; gap: 8px; } .dl-dalt button { min-height: 44px; min-width: 44px; background: rgba(28, 18, 16, 0.86); }
 .dl-baix { position: absolute; left: 50%; translate: -50% 0; bottom: max(12px, env(safe-area-inset-bottom)); width: min(820px, calc(100% - 20px)); min-height: 150px; box-sizing: border-box; background: rgba(28, 18, 16, 0.96); border: 2px solid #c08a30; border-radius: 16px; padding: 14px 16px 34px 122px; }
@@ -78,6 +79,7 @@ body:has(#td-dialeg) :is(#ship-scene, #ship-info) { visibility: hidden; } /* (qu
 .dl-ops { display: flex; gap: 8px; margin-top: 8px; } .dl-ops:empty { display: none; } .dl-ops button { flex: 1 1 0; min-height: 46px; padding: 4px 8px; background: #4a3416; color: #fbf3e2; border: 1px solid #c08a30; } .dl-ops ~ .dl-seg { pointer-events: auto; }
 .dl-ops.tres { margin-left: -106px; } .dl-ops.tres button { white-space: nowrap; }
 .dl-avis { position: absolute; left: 50%; top: max(70px, 12%); translate: -50% 0; width: max-content; max-width: 88%; box-sizing: border-box; padding: 11px 16px; border-radius: 12px; background: #ffc23f; color: #2a1c00; font-weight: 800; text-align: center; opacity: 0; transition: opacity 0.35s; pointer-events: none; } .dl-avis.on { opacity: 1; }
+@media (max-width: 700px) { .dl-baix, .dreta .dl-baix { padding-bottom: 46px; } }
 @media (max-height: 520px) { .dl-cos { bottom: 130px; height: calc(100% - 150px); } .dl-baix { min-height: 116px; padding-bottom: 12px; } }
 @media (prefers-reduced-motion: no-preference) {
   .dl-pop { animation: dl-pop 0.28s ease-out; } .dl-cos svg { animation: dl-re 2.6s ease-in-out infinite alternate; transform-origin: 50% 100%; } .llest .dl-seg { animation: dl-seg 0.8s ease-in-out infinite alternate; }
@@ -212,3 +214,5 @@ body.tdb-away #tdb-llum { display: none; }
 @keyframes ue-sura { 50% { transform: translateY(-4px); } } @keyframes ue-ala { 50% { transform: rotate(-5deg) scaleY(0.94); } } @keyframes ue-cua { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(5deg); } } @keyframes ue-manta { 50% { transform: scaleX(0.86) skewY(4deg); } }
 
 .tde-text button + button { margin-left: 8px; }
+/* l'Estació al mapa dels planetes */
+.tdsp-anell { transform-origin: 0 0; } @media (prefers-reduced-motion: no-preference) { .tdsp-anell { animation: mj-gira 150s linear infinite; } }

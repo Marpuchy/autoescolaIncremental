@@ -5,7 +5,7 @@ U = "file://" + os.path.abspath(os.path.join(os.path.dirname(__file__), "../../i
 with sync_playwright() as p:
     pg = p.chromium.launch().new_page(); er = []; pg.on("pageerror", lambda e: er.append(str(e))); pg.goto(U); pg.wait_for_timeout(1000); pg.click("text=Comú (proves)"); pg.wait_for_timeout(1500)
     ok = lambda n, v: print("bé " if v else "MAL", n)
-    ev = pg.evaluate; ev("Object.keys(TD_NPCS).forEach(w => td.npc.mis[w] = 10)") # (amb les missions d'arribada fetes: sense elles, l'amistat s'atura als 5 cors)
+    ev = pg.evaluate; ev("Object.keys(TD_NPCS).forEach(w => td.npc.mis[w] = 20)") # (amb les missions grans fetes: sense elles, l'amistat s'atura als 5 cors)
     ok("a zero, només els 4 primers", ev("tdDialegsOberts().length") == 4)
     ok("un cor no obri res", ev("tdAmistatPuja('tofol', 10)") == [])
     ok("a 6 cors, els de dos encara no (falta l'altre)", ev("tdAmistatPuja('tofol', 50)") == [])

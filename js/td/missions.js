@@ -85,21 +85,35 @@ function tdMissioFi(w) {
 }
 // ---- les coses per trobar, a les sales (les pinta tdNpcSala)
 const tdObjAci = sala => Object.keys(TD_OBJECTES).filter(k => TD_OBJECTES[k].sala === sala && tdMissioBusca(TD_OBJECTES[k].de) === k && typeof TD_ESTACIO_ART !== "undefined");
-function tdObjSvg(sala) { return tdObjAci(sala).map(k => { const O = TD_OBJECTES[k], [x, y, s] = TD_OBJ_LLOC[k];
-  const d = O.treu ? `<g class="npc-guaita"><svg x="-120" y="-256" width="240" height="256" viewBox="0 0 240 256">${tdNpcDins(O.treu, "obri")}</svg></g>` : O.dibuix();
+function tdObjDibuix(k, gent) { const O = TD_OBJECTES[k], [x, y, s] = TD_OBJ_LLOC[k]; // gent: el que hi ha dins, si s'hi amaga algú (en un diàleg, dialegs.js)
+  const d = O.treu ? gent ? gent : `<g class="npc-guaita"><svg x="-120" y="-256" width="240" height="256" viewBox="0 0 240 256">${tdNpcDins(O.treu, "obri")}</svg></g>` : O.dibuix();
   const tapa = { amaga1: '<path d="M1139 480H1500V760H1139Z"/>', amaga2: '<path d="M1100 380H1376V660H1100Z"/>', amaga3: '<path d="M1100 380H1396V646H1100Z"/>' }[k];
-  return `${tapa ? `<clipPath id="obj-${k}">${k === "amaga1" ? '<path d="M900 300H1139V760H900Z"/>' : tapa}</clipPath><g class="npc-sala" clip-path="url(#obj-${k})">` : '<g class="npc-sala">'}<g class="obj-${k}" transform="translate(${x} ${y}) scale(${s})">${d}</g></g><rect class="hub-hit" data-td="obj:${k}" tabindex="0" role="button" aria-label="${O.nom}" x="${x - 75}" y="${y - (O.treu ? 150 : 90)}" width="150" height="${O.treu ? 155 : 105}" fill="transparent"></rect>`; }).join(""); }
+  return `${tapa ? `<clipPath id="obj-${k}">${k === "amaga1" ? '<path d="M900 300H1139V760H900Z"/>' : tapa}</clipPath><g class="npc-sala" clip-path="url(#obj-${k})">` : '<g class="npc-sala">'}<g class="obj-${k}" transform="translate(${x} ${y}) scale(${s})">${d}</g></g>`; }
+function tdObjSvg(sala) { return tdObjAci(sala).map(k => { const O = TD_OBJECTES[k], [x, y] = TD_OBJ_LLOC[k];
+  return `${tdObjDibuix(k)}<rect class="hub-hit" data-td="obj:${k}" tabindex="0" role="button" aria-label="${O.nom}" x="${x - 75}" y="${y - (O.treu ? 150 : 90)}" width="150" height="${O.treu ? 155 : 105}" fill="transparent"></rect>`; }).join(""); }
 function tdObjToca(k) {
   const O = TD_OBJECTES[k]; if (tdlg || tdMissioBusca(O.de) !== k) return;
   const seg = () => { tdMissioAvant(O.de); tdRenderLobby(); };
   if (!O.lin) { seg(); toast(O.trobat, "good"); return; }
-  let fet = false; tdDialegObri("missio", { qui: [O.de], nom: "T'he trobat", lin: O.lin.map(l => [O.de, ...l]), ultima: () => { fet = true; }, despres: () => { if (!fet) return; seg(); const P = tdMissio(O.de)?.passos[tdMisPas(O.de)]; if (P && !P.busca) setTimeout(() => tdMissioFes(O.de), 200); } });
+  let fet = false; tdDialegObri("missio", { qui: [O.de], obj: k, nom: "T'he trobat", lin: O.lin.map(l => [O.de, ...l]), ultima: () => { fet = true; }, despres: () => { if (!fet) return; seg(); const P = tdMissio(O.de)?.passos[tdMisPas(O.de)]; if (P && !P.busca) setTimeout(() => tdMissioFes(O.de), 200); } });
 }
 
 // ---------------------------------------------------------------- a l'estació: cada u, a la seua sala
-const TD_NPC_CASA = { set: [905, 850, 250], ona: [800, 860, 250], tofol: [745, 850, 250], filo: [1302, 300, 240, true] }; // x, peus, alçària (i si penja del sostre)
+// (Marc, 26/12: que estiguen on té sentit, i no enmig de la sala.) Tòfol, darrere del banc de treball; Set, a la porta de la nau, rebent; Ona, al
+// telescopi; Filomena, penjada davant de la finestra. x, peus, alçària (i si penja del sostre)
+const TD_NPC_CASA = { set: [402, 690, 226], ona: [1312, 800, 236], tofol: [480, 682, 256], filo: [1302, 300, 240, true] };
+let tdBancId = 0; const tdBanc = () => `<clipPath id="npc-banc${++tdBancId}"><path d="M0 -900H1600V614H0Z"/></clipPath>`; // (de Tòfol, darrere del banc, només se'n veu el que passa de la taula; un id per dibuix: amb la sala amagada, el d'ella no val)
+// en les converses: on es posa qui ve de visita (a la sala de qui), i on es posa l'amo si no pot quedar-se al seu lloc (Filomena baixa pel fil; quan
+// hi ha un canvi per a sempre, se'ls ha de vore sencers)
+const TD_NPC_VISITA = { set: [640, 790, 250], ona: [962, 806, 250], tofol: [782, 830, 250], filo: [930, 820, 250] };
+const TD_NPC_PARLA = { filo: [1188, 640, 250, true] }, TD_NPC_CANVI = { tofol: [600, 850, 250], filo: [1188, 640, 250, true] };
+// algú al seu lloc: el fil o l'ombra, i el banc si hi és darrere
+function tdNpcAlLloc(w, [x, y, h, penja], dibuix) {
+  const banc = w === "tofol" && y === TD_NPC_CASA.tofol[1], g = `<g class="npc-casa">${penja ? `<path d="M${x} -900V${y - h + 14}" stroke="#f4e6d0" stroke-width="3"/>` : banc ? "" : `<ellipse cx="${x}" cy="${y - 4}" rx="${h * 0.32}" ry="12" fill="#000" opacity="0.35"/>`}<g class="${penja ? "npc-sura" : "npc-viu"}">${dibuix}</g></g>`;
+  return banc ? `${tdBanc()}<g clip-path="url(#npc-banc${tdBancId})">${g}</g>` : g;
+}
 function tdNpcCasa(i) {
   const w = TD_ESTACIO[i].viu; if (!w || !tdNpcViu(w) || typeof TD_ESTACIO_ART === "undefined") return [];
   const [x, y, h, penja] = TD_NPC_CASA[w], a = h * 240 / 256;
-  return [{ svg: tdCasaCanvis(w) }, { spot: `npc:${w}`, title: TD_NPCS[w].nom, hit: [x - a / 2 + 20, y - h, a - 40, h], svg: `<g class="npc-casa">${penja ? `<path d="M${x} -900V${y - h + 14}" stroke="#f4e6d0" stroke-width="3"/>` : `<ellipse cx="${x}" cy="${y - 4}" rx="${a * 0.34}" ry="12" fill="#000" opacity="0.35"/>`}<g class="${penja ? "npc-sura" : "npc-viu"}"><svg x="${x - a / 2}" y="${y - h}" width="${a}" height="${h}" viewBox="0 0 240 256">${tdNpcDins(w, "fora")}</svg></g></g>` }];
+  return [{ svg: tdCasaCanvis(w) }, { spot: `npc:${w}`, title: TD_NPCS[w].nom, hit: [x - a / 2 + 20, y - h, a - 40, w === "tofol" ? 602 - y + h : h], svg: tdNpcAlLloc(w, TD_NPC_CASA[w], `<svg x="${x - a / 2}" y="${y - h}" width="${a}" height="${h}" viewBox="0 0 240 256">${tdNpcDins(w, "fora")}</svg>`) }];
 }

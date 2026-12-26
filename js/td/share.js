@@ -39,6 +39,10 @@ function tdShareRestore() {
   td.share = tdCleanShare(d?.share); td.loan = tdCleanLoan(d?.loan); td.loan2 = tdCleanLoan(d?.loan2); // sense res guardat: buit (la partida local pot ser d'un altre perfil)
 }
 
+// (26/12) el mapa i la nau depenen de la partida de l'altre (els Cors, la Glacera, l'Estació): en obrir-los es demana i, si canvia alguna cosa, es
+// tornen a pintar. Abans només es demanava en entrar a una sala d'estudi, i fins llavors al mapa faltaven planetes
+const tdAltreClau = () => JSON.stringify([tdPlanetsShown().map(p => p.id), ["abisme", "metropoli", "glacera"].map(tdHeartHave), tdEstacioOberta(), tdShareOther?.data?.npc?.mis, tdShareOther?.data?.npc?.tria]);
+function tdAltreMira(id, pinta) { if (!tdShareOn()) return; const abans = tdAltreClau(); tdShareFetch().then(() => { if (!$(id).hidden && !tdViewingOf && tdAltreClau() !== abans) pinta(); }).catch(() => {}); }
 async function tdShareFetch(force = false) {
   if (!tdShareOn()) return null;
   if (!force && tdShareOther && Date.now() - tdShareOther.at < 20000) return tdShareOther.data;

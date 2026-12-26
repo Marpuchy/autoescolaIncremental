@@ -25,7 +25,7 @@ function tdOpenShip(roomId = "control") {
   $("space").hidden = true; cancelAnimationFrame(tdSpaceRaf); document.body.classList.remove("space-open");
   $("ship").hidden = false; tdOnEarth = false;
   document.body.classList.add("ship-open");
-  tdShipGo(roomId);
+  tdShipGo(roomId); tdAltreMira("ship", () => { if ($("ship-info").hidden && !tdlg) tdShipGo(tdShipRoom); });
 }
 // «abisme» i «metropoli» són els vestíbuls dels planetes (tools/sala-abisme.js, tools/sala-metropoli.js): es pinten
 // igual que una sala de la nau
@@ -121,7 +121,8 @@ function tdAbyssOther() {
   const D = typeof tdShareOther !== "undefined" && tdShareOther?.data; if (!D) return false;
   return !!D.abyss6 || (+(D.worlds?.[who === "marc" ? 306 : 206]?.clears) || 0) > 0;
 }
-const tdAbyssHeart = () => tdAbyssMine() && tdAbyssOther();
+// (si ja has arribat al planeta següent, el Cor el teniu segur: no cal esperar la partida de l'altre, que pot tardar o no arribar del núvol)
+const tdAbyssHeart = () => tdAbyssMine() && (tdA2Arrived("metropoli") || tdAbyssOther());
 // (23/12) el Cor de la Metròpoli: el mateix, quan tots dos heu superat el món 6 de la Metròpoli (406 i 506)
 const tdMetroMine = () => tdClearedIn(tdA2Room() === "forestal" ? "mtf" : "mti", 6);
 function tdMetroOther() {
@@ -130,7 +131,7 @@ function tdMetroOther() {
   const D = typeof tdShareOther !== "undefined" && tdShareOther?.data;
   return !!D && (!!D.metro6 || (+(D.worlds?.[who === "marc" ? 506 : 406]?.clears) || 0) > 0);
 }
-const tdMetroHeart = () => tdMetroMine() && tdMetroOther();
+const tdMetroHeart = () => tdMetroMine() && (tdA2Arrived("glacera") || tdMetroOther());
 // (23/12) el de la Glacera: igual, el món 6 dels dos (606 i 706)
 function tdGlacHeart() {
   if (!tdGlacOn() || !tdClearedIn(tdA2Room() === "forestal" ? "glf" : "gli", 6)) return false;
