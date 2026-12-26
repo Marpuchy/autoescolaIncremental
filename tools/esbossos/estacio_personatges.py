@@ -63,7 +63,7 @@ seti=(terra
  +"".join(p(f"M{x} 206h24v26h-24Z",c)+l(f"M{x+2} 214h20M{x+2} 222h20",B2,2.4) for x,c in((84,G),(132,G2)))+p("M74 246Q74 230 92 230H108Q112 230 112 236V246Z",B2)+p("M128 246V236Q128 230 132 230H148Q166 230 166 246Z","#2c3b58")
  +p("M76 122H164L172 200Q172 210 162 210H78Q68 210 68 200Z",B)+p("M132 122H164L172 200Q172 210 162 210H132Z",B2)+p("M76 122H164L165.500 134H74.500Z",B3)
  # calaix obert al pit, amb un paper que ix
- +p("M88 150H136V186H88Z","#25324c")+p("M96 142L124 137L129 160H98Z","#fff3d2")+l("M102 147L120 144M103 153L122 150","#b39a62",2)+p("M84 158H140V188Q140 191 137 191H87Q84 191 84 188Z",G)+p("M84 158H140V163H84Z","#dfe6ee")+E(112,175,7,4,G2)+p("M105 175h14v3h-14Z","#6a7488")
+ +p("M88 150H136V186H88Z","#25324c")+p("M90 128L128 121L134 160H94Z","#fff8e6")+l("M103 151V141M103 145l-5 4M103 145l5 3M103 151l-3 6M103 151l3 6","#e0508a",2.2)+E(103,137,4,4,"#e0508a")+p("M115 135l11 -2 1.500 10 -11 2Z","#3f8fe0")+l("M119 146l1 8M126 145l1 8M116 141l-6 5","#3f8fe0",2.2)+l("M97 131q2 -3 4 0M121 127l3 -3","#ffb020",2)+E(124,127,3,3,"#ffb020")+p("M84 158H140V188Q140 191 137 191H87Q84 191 84 188Z",G)+p("M84 158H140V163H84Z","#dfe6ee")+E(112,175,7,4,G2)+p("M105 175h14v3h-14Z","#6a7488")
  +p("M147 146l5 3 6 -1 1 6 4 5 -5 4 -2 6 -6 -1 -6 2 -3 -6 -5 -3 3 -5 0 -6 6 0Z","#ffd23f")+E(151.500,157,4,4,"#c9962a")
  # coll i cap (un monitor)
  +p("M106 108h28v16h-28Z",G2)+l("M106 113h28M106 118h28","#6a7488",2)
@@ -96,9 +96,9 @@ def pota(a,b,c,w=11,f=0):
 neu=lambda x,y,r,c,w=2.4:"".join(l(f"M{x} {y}L{x+r*cos(k*pi/3+pi/6):.1f} {y+r*sin(k*pi/3+pi/6):.1f}M{x+r*.6*cos(k*pi/3+pi/6):.1f} {y+r*.6*sin(k*pi/3+pi/6):.1f}L{x+r*.85*cos(k*pi/3+pi/6+.42):.1f} {y+r*.85*sin(k*pi/3+pi/6+.42):.1f}",c,w) for k in range(6))
 filo=(terra
  # potes de darrere, a terra
- +pota((78,168),(32,142),(22,243),11,1)+pota((162,168),(208,142),(218,243),11,1)
- +pelut(120,178,55,54,34,6,FA2)+E(114,174,50,50,FA)+E(150,190,26,40,FA2,0,.7)
- +pota((88,196),(56,190),(62,245),11)+pota((152,196),(184,190),(178,245),11)
+ +pota((70,168),(24,140),(14,243),11,1)+pota((170,168),(216,140),(226,243),11,1)
+ +pelut(120,172,73,62,44,6,FA2)+E(114,168,67,58,FA)+E(163,186,27,42,FA2,0,.7)+E(84,140,20,11,FA3,-32,.7)
+ +pota((84,206),(46,196),(50,245),11)+pota((156,206),(194,196),(190,245),11)
  # braços de dalt: el cabdell i el fil
  +pota((76,128),(34,122),(28,76),10)+pota((164,128),(206,124),(214,84),10)
  +E(30,60,20,20,LV2)+E(28.500,58.500,18.500,18.500,LV)+l("M14 52Q28 44 43 52M12 61Q28 52 46 62M17 70Q30 62 43 71M24 42Q36 56 32 77M36 42Q20 56 20 74","#f0686a",1.8,.85)
@@ -118,7 +118,7 @@ filo=(terra
  +E(80,103,8,5,"#e59ac0",0,.55)+E(160,103,8,5,"#d57fae",0,.5)
  +"@@B@@"
  +l("M176 118L194 74","#c9b48a",0.01))
-P=dict(tofol=("Tòfol","Terra · talp rellotger",tofol),ona=("Ona","Abisme · llúdria rescatadora",ona),set=("Set (R-07)","Metròpoli · robot vigilant",seti),filo=("Filomena","Glacera · aranya teixidora",filo))
+P=dict(tofol=("Tòfol","Terra · talp rellotger",tofol),ona=("Ona","Abisme · llúdria rescatadora",ona),set=("Set (R-07)","Metròpoli · robot",seti),filo=("Filomena","Glacera · la iaia teixidora",filo))
 FONS=dict(tofol=("#2a2440","#3a3058"),ona=("#0c3148","#134662"),set=("#241a3c","#3a2658"),filo=("#143c4a","#1f5a6a"))
 if __name__=="__main__":
     T=lambda x,y,t,z,c:f'<text x="{x}" y="{y}" font-family="system-ui,sans-serif" font-size="{z}" font-weight="600" fill="{c}" text-anchor="middle">{t}</text>'

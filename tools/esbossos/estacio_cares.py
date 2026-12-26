@@ -71,7 +71,7 @@ def cara_ona():
     return o
 def cara_set():
     r=lambda x,y,w,h:p(f"M{x-w/2} {y-h/2}h{w}v{h}h{-w}Z",NEO); ln=lambda d,w=4:l(d,NEO,w,1,"butt"); V="#ff6a5a"
-    U={"normal":r(98,76,16,13)+r(138,76,16,13),"content":ln("M89 81V73H107V81M129 81V73H147V81",5),"sorpres":ln("M90 67H106V85H90ZM130 67H146V85H130Z",4)+r(98,76,4,4)+r(138,76,4,4),
+    U={"normal":r(98,76,17,19)+r(138,76,17,19)+p("M92 69h5v5h-5ZM132 69h5v5h-5Z","#eaffff"),"content":ln("M89 81V73H107V81M129 81V73H147V81",5),"sorpres":ln("M88 65H108V86H88ZM128 65H148V86H128Z",4)+r(98,76,6,6)+r(138,76,6,6),
      "preocupat":r(98,79,15,9)+r(138,79,15,9)+ln("M90 71L105 66M146 71L131 66",3.5),"enfadat":p("M89 68L107 77V84H89ZM147 68L129 77V84H147Z",V),"trist":ln("M90 78H106M130 78H146",5)+p("M136 84h5v5h-5ZM136 91h5v4h-5Z","#4ab8ff"),
      "error":l("M91 69L105 83M105 69L91 83M131 69L145 83M145 69L131 83",V,4.5)}
     B={"normal":("M108 91H128","M108 88H128V94H108Z"),"content":("M106 88V92H130V88","M106 87H130V95H106Z"),"sorpres":("M114 88H122V95H114Z","M112 87H124V96H112Z"),"preocupat":("M106 92H112V89H118V92H124V89H130","M108 90H128V94H108Z"),"enfadat":("M106 94V90H130V94","M106 88H130V95H106Z"),"trist":("M108 94V91H128V94","M110 90H126V94H110Z"),"error":("M104 91H110L113 87L118 95L123 87L126 91H132","M104 90H110L113 86L118 97L123 86L126 90H132")}
@@ -97,6 +97,7 @@ def cara_filo():
                     s+=f'<clipPath id="fl{ex}{sg}"><circle cx="{x}" cy="{y}" r="{r+1}"/></clipPath><path clip-path="url(#fl{ex}{sg})" d="M{xo} {y-r-4}H{xi}L{xi} {y-6+b}L{xo} {y-6+a}Z" fill="{FA2}"/>'
                 if ex=="trist" and sg==1: s+=E(x+3,y+18,3.4,5,"#7fd8ff")
         b=boca(120,113,13,ex,"#4a2350","#e27aa8",DK) if ex!="compta" else {"compta":(l("M113 115H127",DK,2.6),E(120,116,4.5,3.6,"#4a2350"))}
+        s+=l("M83 95A16 14 0 0 0 114 95M126 95A16 14 0 0 0 157 95M114 96Q120 91 126 96M83 95L70 90M157 95L170 90","#d9a441",2.4)+p("M85 96A14 12 0 0 0 112 96ZM128 96A14 12 0 0 0 155 96Z","#fff",.22)
         ull="".join(f'<path d="M{x} 112.5h6l-2.200 7q-.8 1.500 -1.600 0Z" fill="#fff" stroke="#8c7fb8" stroke-width="1"/>' for x in(112.5,121.5))
         o[ex]=(s,b[ex][0]+(ull if ex in("normal","sorpres") else ""),b[ex][1])
     return o

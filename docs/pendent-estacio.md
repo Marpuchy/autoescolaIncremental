@@ -31,8 +31,8 @@ Un per planeta (corregit per Marc el 26/12: només un ha de vindre de les notes)
 |---|---|---|---|---|---|
 | **Tòfol** | Talp rellotger i inventor, amb una lupa a cada ull | Terra | Fa lents perquè no hi veu tres en un burro | Remuga, però ho acaba fent | Res |
 | **Ona** | Llúdria de mar, rescatadora | Abisme | Fa cascos i respiradors, i trau del fons el que han perdut els altres | Alegre, ho conta tot | Una frase: va trobar un telegrama sense firma que deia «encara soc ací» |
-| **Set** (R-07) | Robot vigilant | Metròpoli | Vigila una torre on ja no queda ningú | Literal; fa gràcia sense voler | **És qui escrivia les del gratacel** |
-| **Filomena** | Aranya, amb gorret i xal de llana | Glacera | Teixidora: fa roba per a qui té fred, encara que no li'n demanen | Conta punts en veu alta, es descompta i s'enfada; de seguida se li passa | Res |
+| **Set** (R-07) | Robot, abans d'un xiquet; ara, amb una gorra de vigilant que li ve gran | Metròpoli | Vigila una torre on ja no queda ningú, i amaga coses perquè les busquen | **Com un xiquet:** tot és un joc, s'emociona i s'entristix de pressa. Encara espera que l'amic el trobe | **És qui escrivia les del gratacel** |
+| **Filomena** | Aranya gran i peluda, amb gorret, xal i ulleres de mitja lluna | Glacera | Teixidora: fa roba per a qui té fred, encara que no li'n demanen | **Com una iaia:** «fill meu», «rei», «has menjat?». Conta punts i es descompta. Dolça, però amb l'Oblit no té manies | Res |
 
 Dibuixos (plans i sense vora, com l'axolot i la granota; les criatures sí que porten neó): `tools/esbossos/estacio_personatges.py`.
 
@@ -43,6 +43,8 @@ La **nau** (només veu) i el **sol menut** (sense cara: parla amb la llum) tamb�
 La funció de Set, i com va la fusió, es decidixen més avant.
 
 **Diàlegs** (aprovat): una finestra baixa amb el retrat i una frase cada vegada, lletra a lletra (en tocar, ix sencera), 3-5 frases per escena.
+**Parlen entre ells** (Marc, 26/12): escenes a dos, amb els dos en pantalla; qui calla s'enfosquix i va reaccionant amb la cara. Mentre cada un és al seu planeta, per comunicacions;
+quan visquen a l'estació, en persona. Parelles provades: Tòfol i Filomena, Set i Filomena, Ona i Set, Tòfol i Ona.
 **Amb expressions:** sis per a tots (normal, content, sorprés, preocupat, enfadat, trist) i una pròpia de cada u; la boca es mou mentre parla. Fetes: `tools/esbossos/estacio_cares.py`. Es toca per a avançar i es poden botar. Es tornen a vore al cine.
 Hi ha escena en rebre la pista, en obrir el nivell, abans del cap i en construir la peça. Durant l'onada no parla ningú.
 
@@ -110,7 +112,10 @@ Per comprovar abans de programar: que les 13 siguen possibles amb els vostres eq
 Cada peça és un **tros de l'anell**; amb la setena, es tanca. El sol menut corre pel carril de l'anell i dona la volta al planeta: així torna a haver-hi
 dia i nit (i d'ací ix la mecànica de llum i ombra del nivell 7).
 
-**Per dins:** el terra i el sostre fan corba i les parets s'inclinen, i sempre hi ha una finestra llarga amb el planeta davall. Es va d'una sala a la següent
+**Estil** (Marc, 26/12): **tota daurada**, amb les sales **molt altes**, arcs apuntats, incrustacions i llum freda (lila i blau clar). La inspiració és l'estació solar d'Outer Wilds,
+amb disseny propi: no se'n copia cap peça ni cap símbol.
+
+**Per dins:** és un anell, però la corba **a penes es nota** (corregit per Marc). Sempre hi ha finestrals amb el planeta davall. Es va d'una sala a la següent
 caminant per l'anell, a esquerra o a dreta; quan està tancat, dona la volta sencera. No s'assembla a la nau, que és recta.
 
 | Peça | Sala que obri | Què s'hi veu |
@@ -122,6 +127,8 @@ caminant per l'anell, a esquerra o a dreta; quan està tancat, dona la volta sen
 | 5 Braços / Llavors | El taller i l'hivernacle | Una meitat de cada jugador |
 | 6 Espills / Vidres | La galeria dels espills | Tot de reflexos; encara plegats |
 | 7 El sol | La sala del sol | El carril per on passa el sol, i l'anell tancat |
+
+**Al plànol**, el cap de cada personatge ix al costat dels trossos que ajuda a fer (Tòfol 1-2, Ona 3-4, Set 5-6, Filomena 7), apagat fins que hi arribes.
 
 Queden **quatre portes tancades**, una per personatge, per a les secundàries.
 
