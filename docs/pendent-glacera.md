@@ -1,7 +1,7 @@
 # Planeta 4: la Glacera (pla aprovat per Marc el 23/12/2026)
 
 Decisions de Marc (23/12): tema **gel i aurora**; enemics **distints en cada sala**; primer el pla i després per parts. **Res actiu**: cap mecànica
-demana tocar ni prémer res durant l'onada (Marc, 23/12). Mentre no estiga llest, a la web es continua veient «???».
+demana tocar ni prémer res durant l'onada (Marc, 23/12). **Oberta a la web des del 26/12** (`TD_GLAC_LIVE = true`).
 
 ## L'Oblit, amb dues cares contràries
 - **Informàtica · el Zero Absolut:** ho para tot. Un arxiu polar on es guarden totes les dades del món s'està congelant.
@@ -12,7 +12,7 @@ demana tocar ni prémer res durant l'onada (Marc, 23/12). Mentre no estiga llest
 - `gli` Marc: l'**arxiu polar**, dins d'una mina de gel (prestatges de bobines, consoles gebrades, l'aurora per la boca de la mina).
 - `glf` Alba: l'**estació de la taigà**, una cabana amb un banc de llavors (estufa, raquetes, finestral a la neu).
 - Mons 601-606 (gli) i 701-706 (glf). Compte: `tdPlanetOfWorld` dona «metropoli» per a tot id >= 400. Element nou: **gel**.
-- S'obri quan els dos heu passat el món 6 de la Metròpoli (com el Cor).
+- S'obri quan els dos heu passat el món 6 de la Metròpoli (com el Cor). Marc ho va confirmar el 26/12: hi entreu alhora, encara que un acabe abans.
 
 ## Mapes (norma de Marc, 23/12, per a tots els mapes nous)
 Més grans i **sempre amb dues entrades**. En ser més gran hi caben més buits, però **ben separats: 225 o més entre un i el següent** (ho va

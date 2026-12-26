@@ -10,8 +10,8 @@ const tdA2Open = () => (TD_ACT2_LIVE || (typeof cloudProd === "function" && !clo
 // buit). S'hi passa igual que de la Terra a l'Abisme: amb els 6 mons de l'Abisme de la teua sala superats
 const TD_METRO_LIVE = true; // (20/12) oberta: ja té els mons, les criatures, les Matrícules i la dificultat ajustada
 const tdA2Test = () => typeof cloudProd === "function" && !cloudProd();
-// (23/12) La Glacera, el planeta 4: en construcció, només a la versió de proves. S'hi va quan TOTS DOS teniu el Cor de la Metròpoli
-const TD_GLAC_LIVE = false;
+// (23/12) La Glacera, el planeta 4. S'hi va quan TOTS DOS heu passat el món 6 de la Metròpoli (Marc ho va confirmar el 26/12: hi entreu alhora)
+const TD_GLAC_LIVE = true; // (26/12) oberta
 const tdGlacOn = () => TD_GLAC_LIVE || tdA2Test();
 const tdA2Unlocked = pl => pl === "terra" || (pl === "abisme" ? tdA2Open()
   : pl === "metropoli" ? (TD_METRO_LIVE || tdA2Test()) && tdA2Open() && tdPlanetDone(TD_A2_PLANETS.abisme.rooms[tdA2Room()])
