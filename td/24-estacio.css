@@ -168,3 +168,26 @@ body:has(#td-dialeg) :is(#ship-scene, #ship-info) { visibility: hidden; } /* (qu
 @media (prefers-reduced-motion: reduce) { .mj-so { opacity: 0.5; } .mj-eco { opacity: 1; } }
 @keyframes mj-gira { to { transform: rotate(360deg); } } @keyframes mj-mal { 0%, 100% { transform: none; } 25%, 75% { transform: translateX(-5px); } 50% { transform: translateX(5px); } } @keyframes mj-torna { 70% { opacity: 1; } to { opacity: 0; } }
 @keyframes mj-so { from { transform: scale(0.05); opacity: 0.9; } to { transform: scale(1); opacity: 0; } } @keyframes mj-eco { 0% { opacity: 0; } 12%, 45% { opacity: 1; } 100% { opacity: 0; } } @keyframes npc-guaita { 0%, 60%, 100% { transform: translateX(34px); } 72%, 88% { transform: none; } }
+
+/* els nivells 2 a 7 (js/td/battle/26-nivells.js) */
+.tdb-enemy.eco > svg, .tdb-enemy.eco .tdb-grow { opacity: 0.45; }
+.tdb-enemy.enfonsat { opacity: 0.22; }
+.tdb-tower.tapada .tdc { opacity: 0.6; } .tdb-tower.alsol .tdc { filter: brightness(1.18); }
+.nv-cab { fill: none; stroke: #0a2030; stroke-width: 13; stroke-linecap: round; } .nv-cab.llum { stroke: #6ae0ff; stroke-width: 7; } .nv-cab.tall { stroke: #6a4a3a; stroke-width: 8; opacity: 0.8; }
+#tdb-llum { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+#tdb-llum .g { position: absolute; left: 50%; top: 50%; width: 260vmax; height: 260vmax; transform: translate(-50%, -50%); will-change: transform; background: linear-gradient(90deg, #04061aa6 0 47%, #ffd98a00 53%, #ffd98a1f 60%, #ffd98a00 100%); }
+#tdb-llum .g i { position: absolute; left: calc(50% + min(43vw, 40vh)); top: 50%; width: 70px; height: 70px; margin: -35px; border-radius: 50%; background: radial-gradient(#fff6d0 30%, #ffc84a 62%, #ffc84a00 72%); }
+#tdb-llum .n { position: absolute; inset: 0; background: #04061aa8; opacity: 0; transition: opacity 0.8s; } #tdb-llum.nit .n { opacity: 1; } #tdb-llum.nit .g { opacity: 0; } #tdb-llum .g { transition: opacity 0.8s; }
+body.tdb-away #tdb-llum { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .es-mou, .es-alga, .es-pressio, .es-flama, .es-sura, .es-orbita, .es-gira, .es-gira2, .es-helix, .es-espurna { transform-box: view-box; transform-origin: 50% 90%; animation: nv-mou calc(0.5s / var(--tv, 1)) ease-in-out infinite alternate; }
+  .es-alga { animation-duration: calc(1.1s / var(--tv, 1)); animation-name: nv-alga; } .es-pressio { transform-origin: 50% 55%; animation-name: nv-bufa; animation-duration: calc(0.9s / var(--tv, 1)); }
+  .es-flama { animation-name: nv-flama; animation-duration: calc(0.28s / var(--tv, 1)); } .es-sura { animation-name: nv-sura; animation-duration: calc(1.3s / var(--tv, 1)); } .es-orbita { transform-origin: 50% 50%; animation-name: nv-orb; animation-duration: calc(1.4s / var(--tv, 1)); }
+  .es-gira { transform-origin: 50% 50%; animation: nv-gira calc(14s / var(--tv, 1)) linear infinite; } .es-gira2 { transform-box: fill-box; transform-origin: 50% 50%; animation: nv-gira calc(0.5s / var(--tv, 1)) linear infinite; }
+  .es-helix { transform-origin: 50% 22%; animation: nv-helix calc(0.09s / var(--tv, 1)) linear infinite alternate; } .es-espurna { animation: nv-espurna calc(0.16s / var(--tv, 1)) steps(2) infinite; }
+  .nv-flama { transform-box: fill-box; transform-origin: 50% 100%; animation: nv-flama calc(0.3s / var(--tv, 1)) ease-in-out infinite alternate; }
+}
+@keyframes nv-mou { from { transform: rotate(-2deg); } to { transform: rotate(2deg) translateY(-1.5px); } } @keyframes nv-alga { from { transform: skewX(-5deg); } to { transform: skewX(5deg); } }
+@keyframes nv-bufa { from { transform: scale(0.97, 1.01); } to { transform: scale(1.03, 0.98); } } @keyframes nv-flama { from { transform: scale(0.97, 1); } to { transform: scale(1.02, 1.05); } }
+@keyframes nv-sura { from { transform: translateY(1.5px) rotate(-1.5deg); } to { transform: translateY(-2.5px) rotate(1.5deg); } } @keyframes nv-orb { from { transform: rotate(-9deg); } to { transform: rotate(9deg); } }
+@keyframes nv-gira { to { transform: rotate(360deg); } } @keyframes nv-helix { from { transform: scaleX(1); } to { transform: scaleX(0.86); } } @keyframes nv-espurna { to { opacity: 0.35; } }

@@ -106,7 +106,7 @@ Cap no demana estudiar, tindre una criatura concreta ni tocar res durant l'onada
 | M2 | Tòfol | «Una màquina només recorda el que passa dues vegades.» | Cada lletra que es repetix en la frase està escrita dues vegades, una damunt de l'altra | Servidor Abissal, onada 15 amb dues de cada criatura |
 | M3 | Ona | «Ací baix les coses no es busquen amb llum. S'apaga i s'escolta.» | Els punts i ratlles de la vora són Morse: FOSCA | La Fosa fosca, onada 15 sense cap criatura que faça llum |
 | M4 | Ona | «Quan una corrent et porta, no toques res. Conta fins a deu.» | Al full hi ha deu marques de got idèntiques, l'una damunt de l'altra | Corrents del Silenci, 10 onades sense posar, millorar ni vendre |
-| M5 | Set | «Registre 88: amague els records on ningú no mira. Ningú mira el que no brilla.» | Les inicials de les línies del registre fan COMUNES | El Desballestament, onada 15 només amb comunes i rares |
+| M5 | Set | «Registre 88: amague els records on ningú no mira. Ningú mira el que no brilla.» | Les inicials de les línies del registre fan COMUNES | El Desballestament, onada 10 només amb comunes i rares |
 | M6 | Set | «El vidre només ensenya qui eres. Jo, per exemple, soc un reflex amb porra.» | Al reflex del dibuix, Set no porta ni gorra ni placa | L'Avinguda dels Hologrames, onada 15 sense cap peça d'equip |
 | A1 | Tòfol | «Un arbre sense nom és el primer que es talla.» | Les quatre fulles del marge tenen els colors dels quatre camps | Sendera de les Arrels, onada 15 amb una criatura de cada camp |
 | A2 | Tòfol | «Els anells es fan a poc a poc. Els rellotges també.» | El número de pàgina: «×1» | El Cor del Bosc, onada 15 sempre a ×1 |
@@ -179,9 +179,9 @@ La primera, 40.000 (provisional; el 26/12 Marc en tenia 268.000 i Alba 214.000).
 ## Per parts
 1. El plànol, els diàlegs, els quatre personatges, el moll i el còmic d'inici.
 2. Nivells 1 i 2 (Terra), amb les pistes i els primers canvis del planeta. **El nivell 1, fet el 26/12** (La secció prohibida · La clariana que calla; tècnic a `docs/estudi.md`).
-3. Nivells 3 i 4 (Abisme).
-4. Nivells 5 i 6 (Metròpoli).
-5. Nivell 7, el final i les dues Úniques.
+3. Nivells 3 i 4 (Abisme). **Fets el 26/12, com el 2, el 5, el 6 i el 7** (tots de colp, Marc).
+4. Nivells 5 i 6 (Metròpoli). **Fets.**
+5. Nivell 7 (**fet**), el final i les dues Úniques (falten).
 6. Dificultat, danys, mòbil i publicar.
 
 Amagat a la web fins al final. Les mecàniques, amb `tdbSistema` (07b-sistemes.js); la missió, amb estats (com 00-estat.js).

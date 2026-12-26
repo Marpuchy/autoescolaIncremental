@@ -307,7 +307,7 @@ function tdbBgSvg() {
 }
 const tdbSetView = v => { if (tdb) tdb.view = v.split(" ").map(Number); $("tdb-svg").setAttribute("viewBox", v); tdbBgSvg().setAttribute("viewBox", v); }; // (els dos, sempre iguals)
 function tdbBuildView() {
-  $("tdb-soroll")?.remove(); // (la barra del soroll: la torna a posar 24-silenci.js si toca)
+  $("tdb-soroll")?.remove(); $("tdb-llum")?.remove(); // (la barra del soroll: la torna a posar 24-silenci.js si toca)
   tdb.portrait = tdbWin().innerWidth < tdbWin().innerHeight * 0.9; // (la finestra on es veu: la pàgina o la flotant)
   const svg = $("tdb-svg");
   const V = tdb.world.extended ? tdb.world.ext.view : (tdb.world.base || tdb.world).view || [0, 0, 1600, 900]; // el mapa ampliat (onada 51+) es veu més lluny; (14/12) alguns mons ja són més grans (view)

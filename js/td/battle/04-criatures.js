@@ -125,13 +125,16 @@ function tdbSpawn(type, dist = 0, small = false, P = null, kind = "") {
   if (kind === "big") { const G = TD_IDLE.bigBoss; def = { ...def, size: def.size * G.size, hp: def.hp * G.hp }; }
   if (kind === "copia") { const C = def.copies; def = { ...def, boss: false, copies: null, size: def.size * C.size, hp: C.hp, lives: 1, mana: 2, saber: 1, name: "Còpia" }; } // (el que deixa la Còpia de seguretat)
   if (kind === "mini") { const C = def.cadena; def = { ...def, cadena: null, size: def.size * C.size, hp: def.hp * C.hp, mana: 2, saber: 1 }; } // (el que ix del Correu en cadena)
+  if (TDB_MENES[kind]) def = TDB_MENES[kind](def); // (els nivells de l'Estació: 26-nivells.js)
   // camí: el que se li diu (les que naixen d'una altra van pel mateix) o, si n'hi ha diversos, un per torns
+  if (!P && def.estacio && def.boss && tdbNiv().secret > 1) P = tdb.paths.reduce((a, b) => b.total > a.total ? b : a); // (els caps de l'Estació, pel camí llarg)
   { const n = tdb.paths.filter(p => !p.llarg).length; P ||= tdb.paths[(tdb.pathTurn = ((tdb.pathTurn ?? -1) + 1) % n)]; } // (les dreceres del llac no són entrades)
   const ramp = (tdb.world.base || tdb.world).hpRamp && tdb.idle ? 1 + ((tdb.world.base || tdb.world).hpRamp - 1) * Math.min(1, (tdb.wave - 1) / TD_ACT2_RAMP) : 1; // (l'acte 2, cada vegada més dur)
   const hp = ramp * def.hp * TD_DIFFICULTY.hp * (tdb.world.hp || 1) * (tdb.idle ? tdIdleHp(tdb.wave, def.boss) : 1 + TD_WAVE_HP * (def.boss ? 0.5 : 1) * (tdb.wave - 1)); // els caps ja són durs: pugen la meitat per onada
   const e = { uid: ++tdb.uid, type, def, P, hp, maxHp: hp, dist, slowT: 0, slowMult: 1, stunT: 0, vuln: 0, vulnT: 0,
     dotT: 0, dot: 0, abilityT: 0, convertT: 0, size: def.size, shield: def.shield ? def.shield.hits : 0, kind };
   e.el = el("g", { class: `tdb-enemy${def.boss || def.giant ? " boss" : ""}${def.giant ? " giant" : ""}` }, $("tdb-enemies"));
+  if (def.classe) e.el.classList.add(def.classe);
   const s = def.size;
   e.el.innerHTML = tdEnemySvg(def.art || type).replace("<svg ", `<svg x="${-s / 2}" y="${-s * 0.96}" width="${s}" height="${s}" `) +
     `<g class="tdb-hp" transform="translate(0 ${-s - 10})"><rect x="-26" y="-4" width="52" height="7" rx="3" fill="#000" opacity="0.6"/><rect class="tdb-hp-bar" x="-25" y="-3" width="50" height="5" rx="2.5" fill="#ff5a4a"/></g>`;
@@ -201,6 +204,7 @@ function tdbDamage(e, amount, src = null, big = false, tick = 0) { // tick: sego
     for (const o of tdb.enemies) if (o !== e && o.hp > 0 && tdbDistTo(o, x, y) <= 80) tdbDamage(o, amount * 0.4, src, false, 0.0001);
     amount *= 1.3;
   }
+  if (e.def.selfie && !e.selfie && !tick && amount > 0 && src && typeof src === "object") return tdbSelfie(e, src);
   if (e.liftT > tdb.time && amount > 0) return; // (l'Ascensor espatllat, mentre puja: no se li pot fer res)
   if (e.guarded) amount *= 1 - e.guarded; // (el Guàrdia de seguretat de la Torre protegix les del voltant)
   if (e.shield > 0 && !tick) { // l'escut dels Reels (la closca del cranc) para el colp; el dany continu el travessa

@@ -76,7 +76,7 @@ function tdbUpdate(dt) {
   tdbPasCriatures(dt);
   tdbPasProjectils(dt);
   // fi de l'onada
-  if (tdb.waveRunning && !tdb.spawnQueue.length && !tdb.enemies.some(e => !e.def.fake)) tdbWaveDone(); // (els hologrames no fan esperar)
+  if (tdb.waveRunning && !tdb.spawnQueue.length && !(tdb.esperaT > tdb.time) && !tdb.enemies.some(e => !e.def.fake)) tdbWaveDone(); // (els hologrames no fan esperar)
 }
 // La pausa entre onades (la següent comença sola) i les distraccions que van eixint
 function tdbPasOnada(dt) {
@@ -188,7 +188,7 @@ function tdbPasCriatures(dt) {
     if (d.integral) tdbIntegrate(t, dt); // (l'Hipocamp i l'Espiral àuria)
     if (d.catch) tdbTryCatch(t, dt); // (el Cranc try/catch i el Cranc reial)
     if (d.parcT) tdbParcTower(t, dt); // (les del parc: el cérvol nerviós, l'índex de l'aire, l'horta…)
-    t.cd -= dt * tdbTideMult(t) * (t.lagT > 0 ? t.lagMult : 1) * (1 + tdbCleanBonus(t, "rate")) * (1 + (t.coolK || 0)) * (1 - (t.zeroK || 0)) * (t.llacR || 1); if (t.lagT > 0) t.lagT -= dt; // (el «lag» del Router caigut; la neteja, més de pressa)
+    t.cd -= dt * tdbTideMult(t) * (t.lagT > 0 ? t.lagMult : 1) * (1 + tdbCleanBonus(t, "rate")) * (1 + (t.coolK || 0)) * (1 - (t.zeroK || 0)) * (t.llacR || 1) * (t.nivR || 1); if (t.lagT > 0) t.lagT -= dt; // (el «lag» del Router caigut; la neteja, més de pressa)
     if (t.cd <= 0 && tdbFire(t)) t.cd = 1 / t.stats.rate;
     else if (t.cd < 0) t.cd = 0;
   }
@@ -822,7 +822,7 @@ function tdbSelectCard(id) {
 }
 function tdbPreview(id) {
   if (tdb.pickSlot == null || !id) return tdbShowRange(null);
-  tdbShowRange({ slot: tdb.pickSlot, stats: tdStats(id, 0, tdbPl()) }, true);
+  { const s = tdStats(id, 0, tdbPl()); s.range *= tdbAbastBuit(tdb.pickSlot); tdbShowRange({ slot: tdb.pickSlot, stats: s }, true); }
   // (07/12) les que posen estructures fixes (TD_STRUCTS, 05-atacs.js): on aniran, abans d'invocar-les
   const D = TD_DEFENDERS[id], st = tdStats(id, 0, tdbPl()), prev = el("g", { class: "tdb-struct-preview" }, $("tdb-range"));
   prev.innerHTML = Object.values(TD_STRUCTS).filter(S => S.match(D)).map(S => S.html(tdb.pickSlot, st, D)).join("");

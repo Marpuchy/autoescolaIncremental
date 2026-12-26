@@ -565,7 +565,18 @@ Tot amagat a la web, com la resta de l'Estació.
   **Les sales d'un personatge estan buides fins que hi arriba amb el seu equipatge** (Marc, 26/12): la 1, la 3, la 5 i la 7 (les del seu cap al plànol). `tdNpcViu` dirà qui s'ha mudat (de
   moment, ningú); els mobles i els seus punts són a banda (`TD_ESTACIO_SALES.mobles`, `TD_SALA_PUNTS`). A la 7 encara no n'hi ha: s'han de dibuixar. En proves: «🧳 Mobles», `tdDev.mobles()`.
   Per les finestres es veu la Glacera segons les peces (`.ml-g0`…`.ml-g7`: variables CSS).
-  Dibuixos: `tools/esbossos/estacio_moll.py` i `estacio_sales.py` → `estacio_art.py` → `js/data/td-estacio-sales-art.js` (el cel va una sola vegada, `@@CEL@@`).
+  Dibuixos: `tools/esbossos/estacio_moll.py` i `estacio_sales.py` → `estacio_art.py` → `js/data/td-estacio-sales-art.js` (el cel va una sola vegada, `### Els nivells secrets 2 a 7 (26/12)
+
+- **On és cada cosa:** fitxes i onades, `data-estacio-2.js` (els mapes els escriu `tools/esbossos/nivells_dades.py`, a partir de `nivells_mapes.py`); mecàniques i habilitats, `battle/26-nivells.js` (els números, a `TD_NIV`); fons, `battle/25b-estacio-fons-2.js`; dibuixos, `art/23-estacio-nivells.js` (de `nivells_bitxos.py`); notes i pistes, `nivells-pistes.js`.
+- **Mecàniques**, cada una amb la seua propietat del món: `eco` (torna l'onada anterior amb mitja vida i sense donar saber), `fondos` (+40 % de mal, −25 % d'abast), `cable` (parelles: cada una suma el 25 % del que pega l'altra; tallat, 6 s), `arcs` (escut, rodes i motor), `vidres` (el tir rebota amb la meitat de mal), `orbita` (al sol, +40 % de ritme i es calfen; a l'ombra, les distraccions es curen).
+- `TDB_MENES`: les formes amb què pot eixir una distracció (el `kind` de `tdbSpawn`): eco, la Tasca ajornada que creix, els reflexos del Perfil. Els caps d'estos nivells van sempre pel camí llarg.
+- **Pistes:** `val(ids, B)` rep el combat, i `B.pis` porta el que s'ha anat apuntant (si has anat ràpid, onades sense tocar res, criatures noves seguides, una nit sense dormir). La del Desballestament demana l'onada 10 i no la 15: només amb comunes i rares, a la 15 no s'hi arribava ni a nivell 25.
+- **La setena** es fa entre els dos: cada u apunta a `td.estacio.niv[7].dia` el dia que passa l'onada 20 al seu món. Si coincidixen, s'obri als dos (`tdAgullaMira`, en llegir la partida de l'altre).
+- **Preu de les peces** (`TD_PECES_PREU`): segons quantes n'hi ha ja, perquè l'orde és lliure: 40, 50, 60, 75, 90, 110 i 150 mil.
+- **Dificultat:** el 2, amb els equips de veres. Del 3 al 7, amb un equip suposat (mítiques i Matrícules, com a mínim a nivell 10 i dues estrelles): s'ha de repassar quan hi arribeu (`tools/td-secret.py`).
+- **Pendent:** les dues Úniques (el Falcó solar i la Manta de l'alba) i l'escena final.
+
+Consola: «🛰️ Estació», `tdDev.estacio(n)`, `tdDev.secret(nivell, onada)` i `tdDev.missio(qui, pas)`. (També, `tools/proves/pistes.py`.)CEL@@`).
 - **Amistat** (`amistat.js`): de 0 a 5. Puja construint les seues peces (`tdPecaFeta`, +1) i veient les seues escenes a soles (+1 la primera vegada). Cadascú té la seua (`td.npc.amis`, `td.npc.vist`).
   Un diàleg de dos demana el nivell amb tots dos. Amb algú que encara no coneixes (`tdNpcConegut`, segons les peces) no es pot parlar.
 - **L'amistat** (`amistat.js`): de 0 a 150 punts, que es veuen en 15 cors. Xarrada, d'1 a 3 (o −1 a −3); escena, 5; missió, 10; conéixer-se, 10; peça, 30. Els diàlegs d'història s'obrin als 6, 9 i 12 cors.
@@ -582,7 +593,7 @@ Tot amagat a la web, com la resta de l'Estació.
 - **Còmics de les arribades** (`comic-arribades.js`): `arriba<qui>`. No ixen a soles: els obri la missió, i després són al cine. No ixen a la web mentre l'Estació hi estiga amagada.
 - De visita, tot això s'apunta a la partida pròpia (`tdMeuFes`, `tdNpcFes`), i en acabar la missió es torna a casa.
 
-Consola: «🛰️ Estació», `tdDev.estacio(n)` i `tdDev.missio(qui, pas)`. Proves: `tools/proves/estacio.py`, `amistat.py`, `xarrada.py` i `missions.py`.
+@@ Proves: `tools/proves/estacio.py`, `amistat.py`, `xarrada.py` i `missions.py`.
 
 ## Els dos nivells dels Reis i la fusió (23/12, `js/td/nadal-reis.js`)
 Ho va demanar Marc («2 de 50, un per a l'estrella i un altre per a la fórmula de fusió», només fins al 6 de gener). A la capsa de

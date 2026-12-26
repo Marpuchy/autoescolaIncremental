@@ -10,7 +10,7 @@
 function tdOnadesSecret(mostra, gegant, cap, n = 30) {
   return Array.from({ length: n }, (_, i) => {
     const k = 1 + 0.045 * i, W = mostra[i % mostra.length].map(([t, c, g]) => [t, Math.max(1, Math.round(c * k)), +(g / Math.sqrt(k)).toFixed(2), ""]);
-    if (i === n - 1) W.push([cap, 1, 1, ""]); else if (i % 10 === 9) W.push([gegant, 1, 1, "giant"]);
+    if (i === n - 1) W.push([cap.split(":")[0], 1, 1, cap.split(":")[1] || ""]); /* (cap:forma, si no ix com sempre) */ else if (i % 10 === 9) W.push([gegant, 1, 1, "giant"]);
     return W;
   });
 }
