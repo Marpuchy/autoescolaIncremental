@@ -15,7 +15,8 @@ with sync_playwright() as p:
     # l'Estació
     ev("() => { tdDev.planets(); tdShareOther = { data: { abyss6: true, metro6: true, glac6: true }, at: Date.now() + 9e6, ok: true }; td.comics.estacio1 = 1; }")
     for n in (0, 3, 7):
-        ev("n => { td.estacio = tdEstacioNet({ nota: 1, fetes: n }); $('space').hidden = false; tdSpaceSel = 'glacera'; tdRenderSpace(); }", n); r = ev("[document.querySelectorAll('#tdsp-glacera .tdsp-anell > path[stroke-dasharray]').length, document.querySelector('.tdsp-card').textContent.includes('Estació')]"); ok(f"amb {n} trossos, {7 - n} per fer", r == [7 - n, True], r)
+        ev("n => { td.estacio = tdEstacioNet({ nota: 1, fetes: n }); $('space').hidden = false; tdSpaceSel = 'glacera'; tdRenderSpace(); }", n); r = ev("[document.querySelectorAll('#tdsp-glacera .tdsp-anell > path[stroke-dasharray]').length / 2, document.querySelector('.tdsp-card').textContent.includes('Estació')]"); ok(f"amb {n} trossos, {7 - n} per fer", r == [7 - n, True], r)
     ev("() => { td.estacio = tdEstacioNet({ nota: 0 }); tdRenderSpace(); }"); ok("sense la nota del plànol, res", ev("!document.querySelector('.tdsp-anell')"))
+    ok("l'anell passa per darrere i per davant del planeta", ev("(() => { td.estacio = tdEstacioNet({ nota: 1, fetes: 7 }); tdRenderSpace(); const F = [...document.querySelector('#tdsp-glacera').children].map(g => !!g.querySelector('.tdsp-anell')); return F.indexOf(true) < F.indexOf(false) && F.lastIndexOf(true) > F.indexOf(false); })()"))
     ok("sense errors", not er, er[:3]); b.close()
 print("\nTOT BÉ" if not mal else f"\n{len(mal)} MAL")
