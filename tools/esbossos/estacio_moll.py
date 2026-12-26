@@ -74,9 +74,9 @@ def moll():
     # sòcol: canonada, cremallera i rodetes
     s+=cinta(556,646,F2)+cinta(550,566,B3)+cinta(550,555,B1)+cinta(574,592,I2)+cinta(574,579,I1)
     for x in range(-60,1660,100): s+=en(x+50,0,f'<path d="M-7 570H7V596H-7Z" fill="{B2}"/><path d="M-7 570H7V574H-7Z" fill="{B1}"/>')
-    PAS=17;m=PAS/pi;N=14;T=11.2
-    s+=f'<g class="crem" style="--x:{PAS*7}px;--t:{T*7/N:.3f}s">'+"".join(f'<path d="M{x-6} {Y(x,616):.1f}L{x-3} {Y(x,606):.1f}H{x+3}L{x+6} {Y(x,616):.1f}Z" fill="{B2}"/>' for x in range(-40-PAS*8,1650,PAS))+"</g>"
-    for x in(PAS*41+2.5,PAS*57+2.5): s+=f'<g transform="translate({x} {Y(x,610)-N*m/2:.1f})"><g class="rd" style="--t:{T}s;--s:reverse">{roda(N,m,4,(B2,B3,B1),pi/2,0).split(">",2)[2][:-8]}</g></g>'
+    PAS=25;m=PAS/pi;N=9;T=7.2 # la mateixa dent per a cremallera, pinyons i comporta
+    s+=f'<g class="crem" style="--x:{PAS*7}px;--t:{T*7/N:.3f}s">'+"".join(f'<path d="M{x-9} {Y(x,617):.1f}L{x-4.5} {Y(x,602):.1f}H{x+4.5}L{x+9} {Y(x,617):.1f}Z" fill="{B2}"/>' for x in range(-40-PAS*8,1650,PAS))+"</g>"
+    for x in(PAS*27+22.5,PAS*38+22.5): s+=f'<g transform="translate({x} {Y(x,610)-N*m/2:.1f})"><g class="rd" style="--t:{T}s;--s:reverse">{roda(N,m,4,(B2,B3,B1),pi/2,0).split(">",2)[2][:-8]}</g></g>'
     s+=cinta(615,626,B2)+cinta(622,626,B3)+cinta(634,646,F1)
     # terra: planxes, reixeta amb llum davall
     s+=cinta(644,960,"#6b5337")+cinta(644,652,B2)+cinta(644,647,B1)+cinta(684,688,F2)+cinta(752,757,F2)
@@ -86,7 +86,9 @@ def moll():
     s+=cinta(700,734,F1)+cinta(706,728,LL,.55)+"".join(en(x,0,f'<path d="M-3 700H3V734H-3Z" fill="{F3}"/>') for x in range(-30,1650,19))+cinta(699,703,B3)+cinta(731,735,B3)
     # dreta: comporta amb corona dentada i diafragma
     ir="".join(f'<path d="M0 0L{118*cos(radians(k*60)):.0f} {118*sin(radians(k*60)):.0f}A118 118 0 0 1 {118*cos(radians(k*60+60)):.0f} {118*sin(radians(k*60+60)):.0f}L{44*cos(radians(k*60+92)):.0f} {44*sin(radians(k*60+92)):.0f}Z" fill="{(I2,I1)[k%2]}" stroke="{F2}" stroke-width="4" stroke-linejoin="round"/>' for k in range(6))
-    s+=en(1330,498,cx(0,0,186,F1)+f'<g class="rd" style="--t:50.6s;--s:reverse">{roda(30,11.4,6,(B2,B3,B1),0,0)}</g>'.replace('class="rd" style="--t:0.00s;--s:normal"','')+cx(0,0,136,F3)+cx(0,0,126,B3)+ir+cx(0,0,46,F2)+cx(0,0,38,B2)+cx(0,0,28,LC)+cx(-8,-9,8,"#fff")+rebl([(131*cos(radians(a)),131*sin(radians(a))) for a in range(0,360,30)],4)+f'<path d="M-90 178H90L104 158H-104Z" fill="{F4}"/>')
+    # la comporta roda damunt de la cremallera, tota davant de la paret i per damunt del terra
+    ND=42;xd=PAS*52+22.5;R=ND*m/2
+    s+=f'<g transform="translate({xd} {Y(xd,610)-R:.1f})">'+cx(0,0,150,F1)+f'<g class="rd" style="--t:{T*ND/N:.1f}s;--s:reverse">{roda(ND,m,6,(B2,B3,B1),pi/2,0).split(">",2)[2][:-8]}</g>'+cx(0,0,136,F3)+cx(0,0,126,B3)+ir+cx(0,0,46,F2)+cx(0,0,38,B2)+cx(0,0,28,LC)+cx(-8,-9,8,"#fff")+rebl([(131*cos(radians(a)),131*sin(radians(a))) for a in range(0,360,30)],4)+"</g>"
     # esquerra: la bastida del tros que falta
     s+='<path d="M-10 -10H182V910H-10Z" fill="#0b0a18"/>'+"".join(f'<circle cx="{rnd.uniform(0,176):.0f}" cy="{rnd.uniform(20,880):.0f}" r="{rnd.choice((1,1.6,2.4))}" fill="#fff" opacity=".7"/>' for _ in range(34))
     s+=f'<g stroke="{LL}" stroke-width="4" fill="none" stroke-dasharray="15 12" opacity=".8"><path d="M0 {Y(0,34):.0f}H182M0 {Y(0,176):.0f}H182M0 {Y(0,556):.0f}H182M0 {Y(0,646):.0f}H182M40 {Y(50,34):.0f}V{Y(50,646):.0f}"/><circle cx="96" cy="{Y(90,104):.0f}" r="56"/></g>'
