@@ -46,9 +46,8 @@ def cel():
     serra=lambda a,k:"".join(f'<path d="M{pg(a+q-.5*z,0)}L{pg(a+q,-34*z)}L{pg(a+q+.55*z,0)}Z" fill="#a6c4dc"/><path d="M{pg(a+q-.17*z,-22*z)}L{pg(a+q,-34*z)}L{pg(a+q+.2*z,-21*z)}L{pg(a+q+.03*z,-15*z)}Z" fill="#f4fbff"/>' for q,z in ((-.8,.7),(0,1),(.7,.6)))
     un=lambda g:serra(g+3,0)+serra(g+15.5,1)+"".join(taca(g+a,d,w,h,c) for a,d,w,h,c in((1.5,42,2.2,16,"#a6cbe2"),(5,30,2.6,12,"#b9d9ec"),(8.5,60,2.9,20,"#a6cbe2"),(12,34,2.3,13,"#b4d6ea"),(15.5,66,3,22,"#a0c6de"),(19,38,2.6,14,"#b9d9ec"),(22.5,56,2.4,18,"#a6cbe2"),(3.5,82,3,22,"#94bcd6"),(17,92,3.200,22,"#94bcd6"),(10.5,96,2.8,22,"#9cc4de")))
     s+=f'<g class="plan" style="transform-origin:800px {PC}px">{un(-12)}{un(12)}</g>'
-    s+=f'<path d="M-40 352Q800 296 1640 352" stroke="{B3}" stroke-width="7" fill="none"/><path d="M-40 349Q800 293 1640 349" stroke="{B1}" stroke-width="2" fill="none"/>'
-    # el sol menut corre pel seu carril i batega
-    s+='<g class="sol">'+f'<g class="bat">{"".join(cx(0,0,r,"#ffc23f",f"""opacity="{o}" """) for r,o in((126,.08),(90,.14),(60,.26)))}</g>'+cx(0,0,37,"#ffd97a")+cx(0,0,25,"#fff8e0")+f'<path d="M-30 -6H-44M30 -6H44" stroke="{B2}" stroke-width="7"/></g>'
+    # el sol menut passa a poc a poc i batega
+    s+='<g class="sol">'+f'<g class="bat">{"".join(cx(0,0,r,"#ffc23f",f"""opacity="{o}" """) for r,o in((126,.08),(90,.14),(60,.26)))}</g>'+cx(0,0,37,"#ffd97a")+cx(0,0,25,"#fff8e0")+'</g>'
     return s
 def moll():
     s=cel(); A=[-100,200,500,800,1100,1400,1700]; w=120; top=206; bot=556; h=46
