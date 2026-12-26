@@ -55,13 +55,14 @@ Ya hay piezas buenas: úsalas.
 - **Fichas:** `TD_DEFENDERS`, `TD_ENEMIES`, `TD_WORLDS` en `data.js`.
 - **Contrato de roles (`TD_ROLS`, `battle/05b-contracte.js`):** `tdRols({ nom: { dispara, colp, estat, despres… } })` o `tdRolsTir`.
   Todo rol nuevo va aquí; `tdbFire0` y `tdbHit` no se tocan.
-- **Prueba de refactor:** `tools/proves/petjada.py` (huella de 496 combates, antes y después).
+- **Estado del combate (`battle/00-estat.js`):** `tdb.estat` solo cambia con `tdbPassa`; `tdb.over`, `tdb.waveRunning`… se leen, no se escriben.
+  Un combate nuevo solo se crea con `tdbNou` (fábrica).
+- **Pruebas de refactor (antes y después):** `tools/proves/petjada.py` (496 combates) y `tools/proves/onades.py` (62 recorridos: ganar, perder, salir, recargar).
 - **Registro de especiales:** `TD_SPECIAL_FX`. **De estructuras:** `TD_STRUCTS` (`match` + `html`).
 - **Tiempo:** `tdbT(fn, ms)` y `tdb.later`, no `setTimeout`.
 
 Deuda conocida (26/12/2026). No la aumentes:
 - `tdbUpdate` (`battle/08-bucle.js`) llama a mano a cada mecánica; una nueva obliga a tocar el bucle.
-- El estado de la oleada son banderas sueltas (`waveRunning`, `started`, `hold`, `over`, `won`, `pause`).
 
 ## Al terminar
 - [ ] ¿El contenido nuevo se ha añadido sin tocar el motor?

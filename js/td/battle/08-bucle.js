@@ -76,7 +76,7 @@ function tdbUpdate(dt) {
   // coses que han de passar d'ací a un moment, en temps de joc (p. ej. els blocs de l'Stack Overflow quan arriben)
   if (tdb.later?.length) { const now = tdb.later.filter(l => l.at <= tdb.time); tdb.later = tdb.later.filter(l => l.at > tdb.time); now.forEach(l => l.fn()); }
   // pausa entre onades (als mons de 100 onades, la següent comença sola)
-  if (!tdb.waveRunning && (tdb.wave > 0 || tdb.started) && tdb.pause > 0 && !tdb.hold) { // (parat per a reorganitzar: espera a «Continuar»)
+  if (tdb.estat === "descans" && tdb.pause > 0 && !tdb.hold) { // (parat per a reorganitzar: espera a «Continuar»)
     tdb.pause -= dt;
     if (tdb.pause <= 0) tdbStartWave();
   }
@@ -567,9 +567,7 @@ function tdbStartWave() {
   for (const t of Object.values(tdb.towers)) if (TD_DEFENDERS[t.realId || t.id].role === "besso") tdbBessoPick(t); // (el Bessó digital torna a triar cada onada)
   tdb.waveStartT = tdb.time; // (els apagons de la Metròpoli compten des d'ací)
   tdbParcWave(); // (el parc: la collita de l'horta, les arrels i l'heura creixen)
-  tdb.started = true;
-  tdb.waveRunning = true;
-  tdb.pause = 0;
+  tdbPassa("onada");
   tdb.spawnQueue = [];
   if (tdb.idle) {
     tdb.lives = tdbMaxLives(); // cada onada, el cristall sencer
@@ -582,7 +580,7 @@ function tdbStartWave() {
   tdbBanner(`Onada ${tdb.wave}${tdb.idle ? ` / ${tdbWaveCount()}` : ""}`);
 }
 function tdbWaveDone() {
-  tdb.waveRunning = false;
+  tdbPassa("descans");
   const n = tdb.wave, id = (tdb.world.base || tdb.world).id, w = tdRun(id);
   tdb.saber += TD_BATTLE.waveBonusSaber * n * (tdb.idle && n > TD_IDLE.extAt ? TD_IDLE.lateSaber : 1);
   const wasBest = w.best;
@@ -620,7 +618,7 @@ function tdbBanner(text) {
 // Fi del combat: el saber guanyat es queda sempre (també si perds o ixes)
 // El cristall es trenca: tremola, esclata en trossos que salten i cauen, i després ix el final de la partida
 function tdbShatter(e) {
-  tdb.over = true; tdb.shattering = true; // ja no es mou res
+  tdbPassa("trencat");
   tdbHud?.();
   const cr = $("tdb-crystal"), [cx, cy] = tdbS(...tdb.world.crystal), forest = tdBase(tdb.world.mode) === "forestal";
   const C = forest ? ["#1f6a3e", "#9ff07a"] : ["#0b2a3a", "#7fe8ff"];
@@ -632,11 +630,11 @@ function tdbShatter(e) {
     return `<g class="tdb-shard" style="--dx:${(Math.cos(a) * d).toFixed(0)}px;--dy:${(Math.sin(a) * d - 30).toFixed(0)}px;--rot:${Math.round(Math.random() * 540 - 270)}deg;animation-delay:calc(${(0.35 + Math.random() * 0.1).toFixed(2)}s / var(--tv, 1))">
       <path d="M0 ${-r} L${r * 0.7} ${r * 0.2} L${-r * 0.4} ${r}" fill="${C[0]}" stroke="${C[1]}" stroke-width="2.5" stroke-linejoin="round"/></g>`; }).join("");
   const B = tdb;
-  if (B.idle) { setTimeout(() => { if (tdb === B && !B.ended) { $("tdb-crystal")?.classList.remove("shatter"); tdbWaveLost(); } }, 1500); return; }
-  tdbDespres(() => { if (tdb === B && !B.ended) { B.ended = true; tdbFinish(false); } }, 1500);
+  if (B.idle) { setTimeout(() => { if (tdb === B && B.estat === "trencat") { $("tdb-crystal")?.classList.remove("shatter"); tdbWaveLost(); } }, 1500); return; }
+  tdbDespres(() => { if (tdb === B && B.estat === "trencat") tdbFinish(false); }, 1500);
 }
 function tdbFinish(won, quiet = false, prize = null) {
-  tdb.over = true; tdb.won = won;
+  tdbPassa(won ? "guanyat" : "vencut");
   const id = (tdb.world.base || tdb.world).id;
   const news = []; // (el que es desbloqueja: s'ensenya al final amb el premi, i no en un avís que se'n va sol)
   if (won) {
@@ -779,9 +777,9 @@ function tdbHud() {
   tdbTxt("tdb-saber", fmtNum(Math.round(tdb.saber)));
   const next = $("tdb-next");
   if (tdb.over) next.hidden = true;
-  else if (tdb.wave === 0 && !tdb.started) { next.hidden = false; next.textContent = "▶ Començar"; }
-  else if (!tdb.waveRunning && tdb.hold) { next.hidden = false; next.textContent = "▶ Continuar"; }
-  else if (!tdb.waveRunning && tdb.pause > 0) { next.hidden = false; next.textContent = `▶ Ja! (${Math.ceil(tdb.pause)})`; }
+  else if (tdb.estat === "inici" && tdb.wave === 0) { next.hidden = false; next.textContent = "▶ Començar"; }
+  else if (tdb.estat === "descans" && tdb.hold) { next.hidden = false; next.textContent = "▶ Continuar"; }
+  else if (tdb.estat === "descans" && tdb.pause > 0) { next.hidden = false; next.textContent = `▶ Ja! (${Math.ceil(tdb.pause)})`; }
   else next.hidden = true;
   const hold = $("tdb-hold");
   if (hold) { // parar en acabar l'onada: per a tornar a muntar l'equip amb calma

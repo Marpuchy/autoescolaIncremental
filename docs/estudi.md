@@ -265,6 +265,11 @@ que ja tenies comptem que ja les has vistes. Al grimori, les pestanyes amb criat
   raigs, la pantalla es torna blanca i ix el final amb el premi damunt (`tdbFinish(true, false, premi)`, `.tdb-end-prize`).
 - Res d'açò si el combat no es veu o amb «menys moviment» (`tdbJuiceOn`).
 
+## L'estat del combat (26/12, `00-estat.js`)
+`tdb.estat`: `inici`, `onada`, `descans`, `perduda`, `trencat`, `guanyat` o `vencut`; només canvia amb `tdbPassa(estat, pausa)`, que avisa a la consola si el
+pas no toca. `tdb.over`, `waveRunning`, `started`, `lost` i `won` es calculen de l'estat (no s'escriuen). `tdb.hold` (parar a la següent) és una tria del
+jugador, no un estat. Un combat nou, només amb `tdbNou`; el que s'ha de buidar en repetir una onada, a `tdbBuit`. Prova: `tools/proves/onades.py`.
+
 ## Rols: el contracte (26/12, `05b-contracte.js`)
 El que fa cada tipus de criatura (`def.role`) és una entrada de `TD_ROLS`, amb parts opcionals: `objectius`, `pols`, `apunt`, `cadaTir`, `dispara`,
 `colp`, `estat`, `despres`, `recte`, `especialPropi` (explicades al fitxer). El motor (`tdbFire0`, `tdbHit`) no pregunta mai pel rol. **Rol nou:**

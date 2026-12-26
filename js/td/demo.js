@@ -238,7 +238,7 @@ function tdDemoBoot() {
   const fit = () => tdbSetView(view);
   fit();
   addEventListener("resize", () => setTimeout(fit, 0));
-  tdb.god = true; tdb.mana = 1e9; tdb.wave = 1; tdb.waveRunning = false; tdb.demo = true;
+  tdb.god = true; tdb.mana = 1e9; tdb.wave = 1; tdb.demo = true;
   ids.forEach((id, i) => tdbPlace(i, id));
   // la demostració comença amb tot carregat a la meitat (l'habilitat especial, el tic doble del Rellotge, les piles de
   // l'Stack, la càrrega del Condensador) i després va al ritme de debò

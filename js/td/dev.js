@@ -128,13 +128,13 @@ const tdDev = {
   // salta a l'onada n (la següent que comence serà la n)
   gotoWave(n) {
     if (!tdb) return;
+    if (tdb.over) { toast("El combat ja s'ha acabat: torna a començar el món", "bad"); return; }
     n = Math.max(1, Math.min(Math.floor(n), tdbWaveCount()));
     tdb.spawnQueue = [];
     for (const e of tdb.enemies) e.el.remove();
     tdb.enemies = [];
-    tdb.waveRunning = false;
     tdb.wave = n - 1;
-    tdb.pause = 0;
+    tdbPassa("descans");
     tdbStartWave();
   },
   speed(x) { tdDevSpeed = x; },

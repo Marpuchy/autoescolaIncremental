@@ -173,8 +173,7 @@ function tdbRestore(snap) {
   for (const e of tdb.enemies) e.el?.remove();
   for (const p of tdb.projs) p.el?.remove();
   for (const f of tdb.fronts || []) f.el?.remove();
-  Object.assign(tdb, { enemies: [], rumors: [], fronts: [], oils: [], projs: [], lines: [], pulses: [], zones: [], chains: [], waves: [], hooks: [], spawnQueue: [], towers: {},
-    over: false, lost: false, won: false, shattering: false, ended: false, rushT: 0, waveRunning: false });
+  Object.assign(tdb, tdbBuit(), { towers: {} });
   const base = tdb.world.base || tdb.world;
   tdb.world = snap.wave > TD_IDLE.extAt ? tdWorldExtended(base) : base;
   tdb.world = tdWorldForWave(tdb.world, snap.wave, snap.layout | 0); // món 6: el traçat d'aquella onada
@@ -194,8 +193,7 @@ function tdbRestore(snap) {
   for (const t of Object.values(tdb.towers)) if (TD_DEFENDERS[t.id].bed) t.brots = Math.min(TD_DEFENDERS[t.id].bed.max, Math.max(0, tdb.wave));
   for (const t of Object.values(tdb.towers)) if (TD_DEFENDERS[t.id].liquen) tdbLiquen(t, Math.max(0, tdb.wave)); // (el Líquen dels rens, igual)
   tdbPruneTeam();
-  tdb.started = true;
-  tdb.pause = 3;
+  tdbPassa("descans", 3);
   if (!$("td-battle").hidden) { tdbRenderDeck(); tdbCloseBottom(); }
   tdbHud();
 }
@@ -213,7 +211,7 @@ function tdbPut(slot, id, up = 0, spent = 0) { // una criatura, sense pagar-la n
 // L'onada s'ha perdut: el saber es queda, i es torna a fer tal com havia començat
 function tdbWaveLost() {
   tdbBank();
-  tdb.over = true; tdb.lost = true;
+  tdbPassa("perduda");
   tdbBanner(`Onada ${tdb.wave} perduda · es torna a fer`);
   const B = tdb, snap = tdRun(tdb.world.id).run?.snap;
   tdbDespres(() => { if (tdb === B && B.lost && snap) tdbRestore(snap); }, 1800);
@@ -257,15 +255,7 @@ function tdOpenBattle(worldId = 1, background = false) {
   if (tdb && (tdb.world.base || tdb.world).id === worldId && tdb.idle) { tdbPruneTeam(); if (!background) tdbShow(); return; } // ja està en marxa: només es mira
   if (!tdDeck(world.mode).length) { toast("Tria almenys una criatura per a l'equip (al grimori)", "bad"); return; }
   if (tdb) tdStopBattle(); // un món en marxa cada vegada
-  tdb = {
-
-    // camins: un, o diversos que es bifurquen i tornen a ajuntar-se (world.paths). Les distraccions es reparteixen.
-    world, paths: tdbCamins(world), wave: 0, waveRunning: false, pause: 0, spawnQueue: [], spawnT: 0,
-    lives: TD_BATTLE.lives + 3 * td.upgrades.vida, mana: TD_BATTLE.startMana + (world.mana || 0) + 20 * td.upgrades.mana,
-    saber: 0, kills: 0, enemies: [], towers: {}, projs: [], selected: null, selectedTower: null,
-    speed: 1, over: false, time: 0, rushT: 0, uid: 0, artifactsWon: [], bossesSeen: new Set(),
-    god: false, lines: [], pulses: [], zones: [], idle: tdIdleWorld(world), bank: 0, dmg: {},
-  };
+  tdb = tdbNou(world, { idle: tdIdleWorld(world), lives: TD_BATTLE.lives + 3 * td.upgrades.vida, mana: TD_BATTLE.startMana + (world.mana || 0) + 20 * td.upgrades.mana });
   const run = tdb.idle && tdRun(world.id).run;
   if (run?.snap) { tdb.speed = tdbSpeeds().includes(run.speed) ? run.speed : 1; tdbRestore(run.snap); }
   else tdbBuildView();
@@ -293,7 +283,7 @@ function tdbShow() {
 // Eixir del combat: als mons de 100 onades continua en segon pla (el portal de la sala el deixa veure)
 function tdCloseBattle(toLobby = true) {
   if (typeof tdPipWin !== "undefined" && tdPipWin) { tdPipClosing = true; tdPipWin.close(); } // (🚪 a la finestra flotant: es tanca)
-  if (tdb && !tdb.idle) { if (!tdb.over || (tdb.shattering && !tdb.ended)) { tdb.ended = true; tdbFinish(false, true); } tdb = null; }
+  if (tdb && !tdb.idle) { if (!tdb.over || tdb.estat === "trencat") tdbFinish(false, true); tdb = null; }
   else if (tdb) { tdbBank(); tdbCloseBottom(); tdSave(); }
   $("td-battle").hidden = true;
   if (toLobby) tdOpenLobby(tdRoom);
