@@ -8,7 +8,7 @@
 const TD_AMIS_MAX = 5;
 
 /** @typedef {{ nom: string }} TdNpc */
-const TD_NPCS = {}; // id → fitxa. N'hi haurà més de quatre
+const TD_NPCS = {}; // id → fitxa. trobat: el diàleg on us presenteu; des de llavors el coneixes. N'hi haurà més de quatre
 /** Un diàleg possible. Si en són dos, cal el nivell amb tots dos.
  *  @typedef {{ qui: string[], niv: number, nom: string, per: string, lin: string[][], canvi?: string, avis?: string, joc?: string }} TdDialeg */
 const TD_DIALEGS = {}; // id → fitxa (els id es guarden a la partida: no es canvien mai)
@@ -37,6 +37,7 @@ function tdAmistatPuja(npc, n = 1) {
 }
 // marca'l com a vist; a soles, la primera vegada puja l'amistat. Torna els diàlegs que s'acaben d'obrir
 function tdDialegLlegit(id) {
+  if (tdViewingOf && Object.values(TD_NPCS).some(q => q.trobat === id)) { const w = TD_DIALEGS[id].qui[0]; if (!tdNpcConegut(w)) tdMeuFes(S => { S.npc.vist[id] ||= Date.now(); S.npc.amis[w] = Math.min(TD_AMIS_MAX, (S.npc.amis[w] || 0) + 1); }); return []; } // (de visita, a la teua partida)
   if (tdViewingOf || !tdDialegObert(id) || tdDialegVist(id)) return [];
   td.npc.vist[id] = Date.now(); tdSave();
   return TD_DIALEGS[id].qui.length === 1 ? tdAmistatPuja(TD_DIALEGS[id].qui[0]) : [];
@@ -50,5 +51,5 @@ function tdNpcNet(v) {
 }
 
 // ---------------------------------------------------------------- fitxes
-tdNpcs({ tofol: { nom: "Tòfol" }, ona: { nom: "Ona" }, set: { nom: "Set" }, filo: { nom: "Filomena" } });
+tdNpcs({ tofol: { nom: "Tòfol", trobat: "tofol0" }, ona: { nom: "Ona", trobat: "ona0" }, set: { nom: "Set", trobat: "set0" }, filo: { nom: "Filomena", trobat: "filo0" } });
 // (els diàlegs, a js/td/dialegs-textos.js)

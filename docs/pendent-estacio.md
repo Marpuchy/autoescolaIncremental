@@ -15,11 +15,14 @@
 - Dins de cada nota de pista n'hi ha **una altra amagada**, molt amagada, que ajuda.
 - Enemics i caps: aprovats.
 
-## Com comença (Marc, 26/12; per programar)
+## Com comença (Marc, 26/12; fet amb Tòfol, falten els amagatalls d'Ona, Set i Filomena)
 - **Missatges:** la pantalla només guarda els que arriben **per holograma**. Les **notes de paper** van al **registre de notes** (📔).
 - Al pedestal del plànol, algú ha deixat una **nota de paper**: diu que s'han d'explorar els planetes d'abans. En llegir-la, **tots els personatges es posen al seu lloc**, amagats.
 - **Tòfol** està amagat a la sala de Marc, a la Terra. No us coneixeu: presentació llarga, i al final dona la nota amb la pista. Ací comença la seua missió.
-- Les missions es poden fer **en l'orde que es vulga**, menys l'última (Filomena), que és al final. (Substituïx «van en ordre».)
+- **Alba** també el troba a la sala de Marc, entrant-hi de visita.
+- Les sis peces es poden fer **en l'orde que es vulga**; l'última (Filomena), al final. (Substituïx «van en ordre».)
+- Amb qualsevol nota se li pot **demanar ajuda** a qui te la va donar: si veu que no te'n surts, t'ajuda.
+- Al **mapa dels planetes**, un interrogant on falta algú per trobar i, després, la seua cara. Al plànol de l'estació, els trossos buits no porten res.
 - Esbossos: `tools/esbossos/estacio_tofol_pagina.py`.
 
 ## Com va
@@ -135,7 +138,7 @@ caminant per l'anell, a esquerra o a dreta; quan està tancat, dona la volta sen
 | 6 Espills / Vidres | La galeria dels espills | Tot de reflexos; encara plegats |
 | 7 El sol | La sala del sol | El carril per on passa el sol, i l'anell tancat |
 
-**Al plànol**, el cap de cada personatge ix a la sala on viurà (Set 1, Ona 3, Tòfol 5, Filomena 7), però **només quan ja és allà**. Mentre no el coneixes, un interrogant; si el coneixes i no s'ha mudat, res (s'hi parla amb un botó, davall). Les peces les ajuden a fer: Tòfol 1-2, Ona 3-4, Set 5-6 i Filomena 7.
+**Al plànol**, el cap de cada personatge ix a la sala on viurà (Set 1, Ona 3, Tòfol 5, Filomena 7), però **només quan ja és allà**. Si no, res (s'hi parla amb un botó, davall). Les peces les ajuden a fer: Tòfol 1-2, Ona 3-4, Set 5-6 i Filomena 7.
 
 Queden **quatre portes tancades**, una per personatge, per a les secundàries.
 

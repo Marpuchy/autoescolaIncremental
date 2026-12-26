@@ -4,11 +4,9 @@
 .tde-planol { width: 100%; max-height: calc(100dvh - 270px); min-height: 0; flex: 0 1 auto; display: block; }
 .tde-tros, .tde-cap { cursor: pointer; outline: none; }
 .tde-holo { fill: #bfa8ff; fill-opacity: 0.05; stroke: #bfa8ff; stroke-width: 3; stroke-dasharray: 12 9; opacity: 0.5; }
-.tde-tros text { fill: #bfa8ff; font: 700 44px system-ui, sans-serif; text-anchor: middle; opacity: 0.55; pointer-events: none; }
-.tde-tros.seg .tde-holo { opacity: 1; fill-opacity: 0.2; } .tde-tros.seg text { opacity: 1; }
+.tde-tros.seg .tde-holo { opacity: 1; fill-opacity: 0.2; }
 .tde-vora { fill: none; stroke: #fff; stroke-width: 5; opacity: 0; pointer-events: none; }
 .tde-tros:is(.sel, :focus-visible) .tde-vora { opacity: 0.9; }
-.tde-cap.lluny circle + circle { fill: #1c1838; stroke: #bfa8ff; stroke-width: 4; stroke-dasharray: 9 7; } .tde-cap text { fill: #e6dcff; font: 800 42px system-ui, sans-serif; text-anchor: middle; pointer-events: none; }
 .tde-gent { gap: 6px; } .tde-gent button { min-height: 44px; padding: 4px 10px; }
 .tde-cap:is(.sel, :focus-visible) > circle:nth-of-type(2) { stroke: #fff; stroke-width: 6; }
 .tde-text { width: 100%; min-height: 76px; text-align: center; } .tde-text b { color: #ffd27a; font-size: 1.1rem; } .tde-text p { margin: 4px 0 0; text-wrap: balance; }
@@ -97,7 +95,7 @@ body:has(#td-dialeg) :is(#ship-scene, #ship-info) { visibility: hidden; } /* (qu
 
 /* ===== Els nivells secrets (js/td/nivells.js) ===== */
 .tdn-nota { margin: 4px auto 14px; max-width: 420px; padding: 16px 18px 14px; box-sizing: border-box; background: #efe2c2; color: #3b2a18; border-radius: 4px 10px 5px 12px; rotate: -1.2deg; box-shadow: 0 10px 0 -6px rgba(0, 0, 0, 0.35), inset 0 0 0 2px #cdb98a; text-align: center; }
-.tdn-nota svg { display: block; width: 100%; height: auto; } .tdn-nota p { margin: 8px 0 0; font: italic 1.16rem/1.35 Georgia, "Times New Roman", serif; color: inherit; } .tdn-nota .tdn-mes { font-size: 0.98rem; color: #7a3020; }
+.tdn-nota svg { display: block; width: 100%; height: auto; } .tdn-nota p { margin: 8px 0 0; font: italic 1.16rem/1.35 Georgia, "Times New Roman", serif; color: inherit; } 
 .tde-tros.nou { transform-box: view-box; transform-origin: 0 0; }
 #tdn-clivell { position: absolute; inset: 0; z-index: 5; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 16px; background: rgba(8, 6, 18, 0.62); }
 #tdn-clivell svg { width: min(400px, 78vw, 48vh); height: auto; overflow: visible; }
@@ -125,3 +123,19 @@ body:has(#td-dialeg) :is(#ship-scene, #ship-info) { visibility: hidden; } /* (qu
 @keyframes tdn-vola { from { transform: translateY(2px); } to { transform: translateY(-5px); } }
 @keyframes tdn-vibra { from { transform: translateX(-0.7px); } to { transform: translateX(0.7px); } }
 @keyframes tdn-sacseig { from { transform: translateX(-5px); } to { transform: translateX(5px); } }
+
+/* trobar els personatges: a la sala, al mapa dels planetes i les notes al quadern */
+#tde-caixa { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; background: rgba(5, 7, 12, 0.6); padding: 12px; }
+#notes-dialog .tdn-nota { margin: 10px auto 12px; } .tdn-dit { margin: 6px 0 10px; } .tdn-ajuda { min-height: 44px; margin: 2px 0 10px; }
+.tdsp-npc { pointer-events: none; } .tdsp-chip.falta { position: relative; } .tdsp-chip.falta::after { content: "?"; position: absolute; right: -6px; top: -8px; width: 20px; height: 20px; line-height: 20px; border-radius: 50%; background: #ffd27a; color: #1c1838; font-size: 0.85rem; font-weight: 800; }
+.tdsp-on { margin: 8px 0; color: #ffd27a; }
+.npc-rajola.treta { transform: translate(150px, 22px); }
+@media (prefers-reduced-motion: no-preference) {
+  .npc-mou { transform-box: fill-box; transform-origin: 0% 100%; } .npc-sala:not(:has(.treta)) .npc-mou { animation: npc-mou 5s ease-in-out infinite; } .npc-ulls { transform-box: fill-box; transform-origin: 50% 50%; animation: npc-ulls 5s ease-in-out infinite; }
+  .npc-puja.ara { animation: npc-puja 0.55s 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.25) backwards; } .npc-sala:has(.npc-puja.ara) .npc-rajola { animation: npc-treu 0.5s ease-in; }
+  .tdn-paper { animation: none; }
+}
+@keyframes npc-mou { 0%, 78%, 100% { transform: none; } 84% { transform: rotate(-5deg); } 90% { transform: rotate(-1deg); } 94% { transform: rotate(-4deg); } }
+@keyframes npc-ulls { 0%, 40%, 46%, 100% { transform: none; } 43% { transform: scaleY(0.1); } }
+@keyframes npc-puja { from { transform: translateY(170px); } to { transform: none; } }
+@keyframes npc-treu { from { transform: none; } 45% { transform: translate(40px, -70px) rotate(24deg); } to { transform: translate(150px, 22px); } }

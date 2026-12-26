@@ -197,7 +197,7 @@ function tdRenderSpace() {
     return `<circle class="tdsp-star${i % 4 ? "" : " tw"}" cx="${x}" cy="${y}" r="${r}" fill="#fff" opacity="${0.25 + (i % 7) * 0.08}"/>`; }).join("");
   const orbits = tdPlanetsShown().map(p => `<ellipse cx="800" cy="450" rx="${p.orbit}" ry="${(p.orbit * p.tilt).toFixed(1)}" transform="rotate(${p.rot} 800 450)" fill="none" stroke="${p.id === tdSpaceSel ? "#f2c200" : "#6b7480"}" stroke-width="${p.id === tdSpaceSel ? 2 : 1}" stroke-dasharray="${p.look === "unknown" ? "4 8" : "none"}" opacity="0.5"/>`).join("");
   const planets = tdPlanetsShown().map(p => `<g id="tdsp-${p.id}" class="tdsp-planet${p.id === tdSpaceSel ? " sel" : ""}" data-planet="${p.id}" tabindex="0" role="button" aria-label="${p.name}">
-      ${tdPlanetSvg(p.look, { terra: 30, abisme: 38, metropoli: 34, glacera: 32 }[p.look] || 26)}<circle r="48" fill="transparent"/></g>`).join("");
+      ${tdPlanetSvg(p.look, { terra: 30, abisme: 38, metropoli: 34, glacera: 32 }[p.look] || 26)}${typeof tdPlanetaGent === "function" ? tdPlanetaGent(p.id) : ""}<circle r="48" fill="transparent"/></g>`).join("");
   $("space").innerHTML = `<div class="hub-top tdsp-top"><h2>🪐 El sistema solar</h2><button class="small secondary" data-space="close">↩ Tornar ${tdA2Home() && !tdOnEarth ? "a la nau" : "a l'habitació"}</button></div>
     <div class="tdsp-body"><svg class="tdsp-map" viewBox="150 110 1300 680" preserveAspectRatio="xMidYMid meet" aria-label="Mapa del sistema solar">
       <defs><radialGradient id="tdsp-sun"><stop offset="0" stop-color="#fff6c8"/><stop offset="0.4" stop-color="#ffd23f"/><stop offset="1" stop-color="#ff8a1f" stop-opacity="0"/></radialGradient></defs>
@@ -256,8 +256,8 @@ function tdSpaceCard() {
   } else act = `<p class="muted">🔒 Encara no s'hi pot anar.</p>`;
   if (tdA2Test() && typeof tdDev !== "undefined" && TD_A2_PLANETS[p.id] && p.look !== "unknown" && !tdA2Arrived(p.id)) act += `<button class="secondary" data-space="proves" data-to="${p.id}">🧪 Proves: entrar-hi ja</button>`;
   // els planetes també en una fila de botons (al mòbil, al mapa queden menuts)
-  const chips = `<div class="tdsp-chips">${tdPlanetsShown().map(q => `<button class="tdsp-chip${q.id === p.id ? " sel" : ""}" data-planet="${q.id}" aria-pressed="${q.id === p.id}" title="${q.name}">${{ terra: "🌍", abisme: "🌊", metropoli: "🏙️", glacera: "❄️" }[q.look] || "❔"}</button>`).join("")}</div>`;
-  return `${chips}<h3>${p.name}</h3><p class="tdsp-lore">${p.lore}</p>${act}`;
+  const chips = `<div class="tdsp-chips">${tdPlanetsShown().map(q => `<button class="tdsp-chip${q.id === p.id ? " sel" : ""}${tdPlanetaFalta(q.id) ? " falta" : ""}" data-planet="${q.id}" aria-pressed="${q.id === p.id}" title="${q.name}">${{ terra: "🌍", abisme: "🌊", metropoli: "🏙️", glacera: "❄️" }[q.look] || "❔"}</button>`).join("")}</div>`;
+  return `${chips}<h3>${p.name}</h3><p class="tdsp-lore">${p.lore}</p>${tdPlanetaOn(p.id)}${act}`;
 }
 
 // En arribar a un planeta, el diari de bord de la nau (un missatge del correu, sense regal)

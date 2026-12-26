@@ -201,7 +201,7 @@ function cloudEndVisit() {
   location.reload();
 }
 // Joc d'estudi: la partida de l'altre es carrega en memòria (tdViewingOf) i no es guarda
-let tdViewingOf = null;
+let tdViewingOf = null, tdPropia = null;
 const cloudDe = who => { const n = PLAYERS[who].name; return /^[aeiouàèéíòóú]/i.test(n) ? `d'${n}` : `de ${n}`; };
 const cloudVisita = room => { const o = ROOM_OWNER[room], who = cloudWho(); return !!who && !!o && o !== who && !PLAYERS[who].test; }; // entrar ací és anar de visita?
 async function cloudTdEnter(room) {
@@ -209,6 +209,7 @@ async function cloudTdEnter(room) {
   if (!who || owner === who || PLAYERS[who].test) { if (tdViewingOf) cloudTdLeave(); return; } // el comú juga a les dues
   if (tdViewingOf === owner) return;
   tdSave();
+  tdPropia = td; // (la teua, per a l'Estació: js/td/nivells.js)
   tdViewingOf = owner;
   tdSavingSuspended = true;
   td = tdNewState();
@@ -221,9 +222,10 @@ async function cloudTdEnter(room) {
 function cloudTdLeave() {
   if (!tdViewingOf) return;
   tdViewingOf = null;
-  tdSavingSuspended = false;
+  tdSavingSuspended = false; tdPropia = null;
   td = tdNewState();
   tdLoad();
+  if (typeof tdVisitaTorna === "function") tdVisitaTorna(); // (a qui has conegut mentre estaves de visita)
 }
 const cloudVisitBanner = () => {
   const who = tdViewingOf || (sessionStorage.getItem("estudi-visita-autoescola") ? ROOM_OWNER.autoescola : null);

@@ -255,14 +255,16 @@ function tdNotesOpen(place = null) {
   tdNotesBack ||= document.activeElement;
   const here = !$("td-lobby").hidden ? tdRoom : !$("ship").hidden ? TD_NOTE_SHIP[tdShipRoom] : null;
   tdNotesTab = place || here || tdNotesTab || "informatic";
-  if (!TD_NOTE_PLACES[tdNotesTab] || !tdNoteKnown(tdNotesTab)) tdNotesTab = "informatic";
+  if (place === "estacio" && tdPaperets().length) tdNotesTab = place;
+  else if (!TD_NOTE_PLACES[tdNotesTab] || !tdNoteKnown(tdNotesTab)) tdNotesTab = "informatic";
   tdNotesRender();
   $("notes-dialog").querySelector(".nt-close").focus({ preventScroll: true });
   // les de l'altra persona, al dia (només es lligen)
   if (typeof tdShareFetch === "function" && cloudWho() && !tdViewingOf) Promise.resolve(tdShareFetch()).then(() => { if (!$("notes-dialog").hidden && $("notes-dialog").querySelector(".nt-book")) tdNotesRender(); tdNotesBadge(); }).catch(() => {});
 }
 function tdNotesRender() {
-  const d = tdNotesBox(), P = TD_NOTE_PLACES[tdNotesTab], mine = tdNotesMine(), other = tdNotesOther(), owner = tdNoteOwner(tdNotesTab);
+  const papers = typeof tdPaperets === "function" ? tdPaperets() : [], est = tdNotesTab === "estacio"; // les notes de l'Estació, en una pestanya a part (no compten per al total)
+  const d = tdNotesBox(), P = est ? { col: "#c08a30", icon: "🛰️", name: "L'Estació" } : TD_NOTE_PLACES[tdNotesTab], mine = tdNotesMine(), other = tdNotesOther(), owner = est ? null : tdNoteOwner(tdNotesTab);
   const oname = cloudWho() && PLAYERS[cloudOther()]?.name;
   const top = d.querySelector(".nt-tabs")?.scrollLeft || 0;
   const tabs = Object.entries(TD_NOTE_PLACES).filter(([id]) => tdPlaceOn(id)).map(([id, p]) => { const all = tdNotesOf(id), n = all.filter(e => tdNotesHave(e.id)).length;
@@ -270,14 +272,15 @@ function tdNotesRender() {
       : `<span class="nt-tab off"><span>🔒</span> Encara no hi has arribat</span>`; });
   // (els llocs tancats, només una vegada)
   const known = tabs.filter(t => t.startsWith("<button")), off = tabs.find(t => t.startsWith("<span"));
-  const notes = tdNotesOf(tdNotesTab).map((e, i) => tdNotesHave(e.id)
+  if (papers.length) known.unshift(`<button class="nt-tab${est ? " on" : ""}" data-notes="tab" data-place="estacio" aria-pressed="${est}" style="--nc:#c08a30"><span>🛰️</span> L'Estació<b>${papers.length}</b></button>`);
+  const notes = est ? papers.map(p => p.html).join("") : tdNotesOf(tdNotesTab).map((e, i) => tdNotesHave(e.id)
     ? `<article class="nt-entry"><h4>${e.title}</h4><p class="nt-text">${e.text}</p>${!mine[e.id] && other[e.id] && oname ? `<p class="nt-by">La va trobar ${oname}</p>` : ""}</article>`
     : `<article class="nt-entry lost"><h4>Nota ${i + 1}</h4><p>${owner ? `Està a la sala de ${owner}: l'ha de trobar qui hi estudia.` : e.hint}</p></article>`).join("");
   d.innerHTML = `<div class="nt-book" role="dialog" aria-modal="true" aria-label="Quadern de notes" style="--nc:${P.col}">
     <div class="nt-head"><h3>📔 Quadern de notes</h3><span class="nt-count">${tdNotesCount()} de ${tdEggsOn().length}</span><button class="small secondary nt-close" data-notes="close" aria-label="Tancar">✕</button></div>
     <div class="nt-cols"><nav class="nt-tabs" aria-label="Llocs">${known.join("")}${off || ""}</nav>
     <div class="nt-page"><h3>${P.icon} ${P.name}</h3>${notes}
-      <div class="nt-end${tdPlaceDone(tdNotesTab) ? "" : " lost"}">${tdPlaceDone(tdNotesTab) ? `<p class="nt-text">${P.end}</p>` : `<p>L'última pàgina està en blanc. Quan tingues totes les notes d'este lloc, sabràs qui les escrivia.</p>`}${tdNoteSign(tdNotesTab)}</div></div></div></div>`;
+      ${est ? "" : `<div class="nt-end${tdPlaceDone(tdNotesTab) ? "" : " lost"}">${tdPlaceDone(tdNotesTab) ? `<p class="nt-text">${P.end}</p>` : `<p>L'última pàgina està en blanc. Quan tingues totes les notes d'este lloc, sabràs qui les escrivia.</p>`}${tdNoteSign(tdNotesTab)}</div>`}</div></div></div>`;
   d.hidden = false;
   const nav = d.querySelector(".nt-tabs"), on = d.querySelector(".nt-tab.on");
   nav.scrollLeft = top;

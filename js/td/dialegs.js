@@ -12,12 +12,13 @@ function tdNpcSvg(w, cara, vb = "0 0 240 256", ocult = false) {
   return `<svg viewBox="${vb}" aria-hidden="true">${cos.replace(/(\bid="|url\(#)/g, `$1${k}`)}</svg>`;
 }
 // el fons: el moll si ja està fet; si no, una comunicació per ràdio
-const tdlgFons = () => tdPecesFetes() > 0 && typeof TD_ESTACIO_SALES !== "undefined" ? tdSalaDibuix(0)
+// (a la sala on l'has trobat, la mateixa sala)
+const tdlgFons = () => !$("td-lobby").hidden && $("ship").hidden ? tdSalaDarrere() : tdPecaTe(0) && typeof TD_ESTACIO_SALES !== "undefined" ? tdSalaDibuix(0)
   : `<rect width="1600" height="900" fill="#0d1230"/><path d="${Array.from({ length: 60 }, (_, i) => `M0 ${i * 15}H1600`).join("")}" stroke="#1a2350" stroke-width="3"/>${[0, 1, 2, 3].map(i => `<circle class="dl-ona" style="--i:${i}" cx="800" cy="430" r="430" fill="none" stroke="#7ff6ff" stroke-width="5"/>`).join("")}<path d="M0 700Q800 660 1600 700V900H0Z" fill="#161c44"/>`;
 
-function tdDialegObri(id) {
-  let D = TD_DIALEGS[id]; if (D?.linF && tdA2Room() === "forestal") D = { ...D, lin: D.linF }; // (linF: el que li diu a Forestal)
-  if (!D || tdlg || !tdDialegObert(id) || typeof TD_ESTACIO_ART === "undefined") return;
+function tdDialegObri(id, meua = null) { // meua: una escena d'un sol ús (una ajuda), que no es guarda
+  let D = meua || TD_DIALEGS[id]; if (D?.linF && tdA2Room() === "forestal") D = { ...D, lin: D.linF }; // (linF: el que li diu a Forestal)
+  if (!D || tdlg || (!meua && !tdDialegObert(id)) || typeof TD_ESTACIO_ART === "undefined") return;
   const el = document.createElement("div"), dos = D.qui.length > 1; el.id = "td-dialeg"; el.className = dos ? "dos" : ""; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-label", `${D.qui.map(q => TD_NPCS[q].nom).join(" i ")}: ${D.nom}`);
   el.innerHTML = `<svg class="dl-fons" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${tdlgFons()}</svg><div class="dl-cos a"></div><div class="dl-cos b"></div><div class="dl-avis" role="status"></div>
     <div class="dl-dalt"><button class="secondary small" data-dl="bota">Botar ⏭</button><button class="secondary small" data-dl="tanca" aria-label="Tancar">✕</button></div>
@@ -71,7 +72,8 @@ function tdlgLinia(i) {
   tdlgDiu(w, cara, text, { reac, post: ultima ? tdlgUltima : null });
 }
 function tdlgUltima() { // la darrera frase ja s'ha dit: compta com a vist
-  const { D, id } = tdlg; tdlg.primera = !tdDialegVist(id); tdlg.nous.push(...tdDialegLlegit(id));
+  const { D, id } = tdlg; if (!TD_DIALEGS[id]) return;
+  tdlg.primera = !tdDialegVist(id); tdlg.nous.push(...tdDialegLlegit(id));
   if (D.joc) tdlgTria([["Vinga, juguem!", () => TD_JOCS[D.joc].comenca()], ["Ara no puc", () => tdDialegTanca()]]);
 }
 function tdlgAvanca() {
@@ -93,25 +95,32 @@ function tdDialegTanca() {
   clearInterval(T.t); tdlg = null; removeEventListener("keydown", tdlgTecla, true); T.el.remove();
   const nous = [...new Set(T.nous)].filter(id => TD_DIALEGS[id].qui.every(tdNpcConegut));
   if (nous.length) toast(`💬 Diàleg nou: ${nous.map(id => TD_DIALEGS[id].nom).join(", ")}`, "good");
-  tdNivellAvisa();
-  if (!$("ship").hidden) tdParlaOpen(T.D.qui[0]); else if (T.back?.isConnected) T.back.focus?.();
+  if (T.D.despres) return T.D.despres();
+  if (T.primera && TD_NPCS[T.D.qui[0]]?.trobat === T.id) return tdNpcAcabatTrobar(T.D.qui[0]);
+  if (!$("ship").hidden || $("tde-caixa")) tdParlaOpen(T.D.qui[0]); else if (T.back?.isConnected) T.back.focus?.();
 }
 
 // ---------------------------------------------------------------- triar de què parlar (des del plànol)
-const tdNpcConegut = w => tdPecesFetes() >= TD_ESTACIO.findIndex(e => e.npc === w);
+const tdNpcConegut = w => !!tdMeu().npc.vist[TD_NPCS[w].trobat]; // l'has trobat, i us heu presentat
+// la finestra: la de la nau o, si estàs en una sala, una a part (#tde-caixa)
+function tdCaixa() {
+  if (!$("ship").hidden) return $("ship-info");
+  let c = $("tde-caixa"); if (!c) { c = document.createElement("div"); c.id = "tde-caixa"; document.body.append(c); c.addEventListener("click", ev => { if (ev.target === c || ev.target.closest('[data-shipinfo="close"]')) c.remove(); }); }
+  return c;
+}
 const tdDialegsAra = w => tdDialegsOberts(w).filter(id => TD_DIALEGS[id].qui.every(tdNpcConegut));
 function tdParlaOpen(w) {
   if (!tdNpcConegut(w)) return;
-  const L = tdDialegsAra(w), a = tdAmistat(w), resten = Object.keys(TD_DIALEGS).filter(id => TD_DIALEGS[id].qui.includes(w)).length - L.length, box = $("ship-info"), joc = Object.values(TD_DIALEGS).find(d => d.joc && d.qui[0] === w), jocId = joc && Object.keys(TD_DIALEGS).find(k => TD_DIALEGS[k] === joc);
+  const L = tdDialegsAra(w), a = tdAmistat(w), resten = Object.keys(TD_DIALEGS).filter(id => TD_DIALEGS[id].qui.includes(w)).length - L.length, box = tdCaixa(), nau = box.id === "ship-info", joc = Object.values(TD_DIALEGS).find(d => d.joc && d.qui[0] === w), jocId = joc && Object.keys(TD_DIALEGS).find(k => TD_DIALEGS[k] === joc);
   box.innerHTML = `<div class="td-card tde-card" role="dialog" aria-label="Parlar amb ${TD_NPCS[w].nom}"><button class="small secondary hub-card-close" data-shipinfo="close" aria-label="Tancar">✕</button>
     <div class="tde-qui"><i style="background:${TD_ESTACIO_ART[w].fons[1]}">${tdNpcSvg(w, a >= 3 ? "content" : "normal", TDE_CAP[w])}</i><div><h3>${TD_NPCS[w].nom}</h3><span class="tde-cors" role="img" aria-label="Amistat ${a} de ${TD_AMIS_MAX}">${"♥".repeat(a)}${"♡".repeat(TD_AMIS_MAX - a)}</span></div></div>
     <div class="tde-llista">${L.map(id => { const D = TD_DIALEGS[id], altre = D.qui.find(q => q !== w), v = tdDialegVist(id); return `<button class="tde-fila" data-dialeg="${id}"><span aria-hidden="true">${v ? "💬" : "✨"}</span><b>${D.nom}</b><small>${altre ? `Amb ${TD_NPCS[altre].nom}` : v ? "Tornar a parlar-ne" : "Nou"}</small></button>`; }).join("")}
     ${joc && tdDialegVist(jocId) ? `<button class="tde-fila" data-joc="${jocId}"><span aria-hidden="true">🎲</span><b>${TD_JOCS[joc.joc].nom}</b><small>Una partida</small></button>` : ""}</div>
-    ${resten > 0 ? `<p class="tde-mes">🔒 ${resten === 1 ? "En queda 1" : `En queden ${resten}`}: amb més amistat</p>` : ""}<div class="tde-bot"><button class="secondary" data-shipspot="estacio">◂ El plànol</button></div></div>`;
+    ${resten > 0 ? `<p class="tde-mes">🔒 ${resten === 1 ? "En queda 1" : `En queden ${resten}`}: amb més amistat</p>` : ""}${nau ? `<div class="tde-bot"><button class="secondary" data-shipspot="estacio">◂ El plànol</button></div>` : ""}</div>`;
   box.hidden = false; box.querySelector(".tde-fila")?.focus({ preventScroll: true });
 }
 document.addEventListener("click", ev => {
-  const b = ev.target.closest?.("#ship-info :is([data-parla], [data-dialeg], [data-joc])"); if (!b) return;
+  const b = ev.target.closest?.(":is(#ship-info, #tde-caixa) :is([data-parla], [data-dialeg], [data-joc])"); if (!b) return;
   if (b.dataset.parla) tdParlaOpen(b.dataset.parla); else if (b.dataset.dialeg) tdDialegObri(b.dataset.dialeg);
   else { const id = b.dataset.joc; tdDialegObri(id); if (tdlg) { clearInterval(tdlg.t); TD_JOCS[tdlg.D.joc].comenca(); } }
 });

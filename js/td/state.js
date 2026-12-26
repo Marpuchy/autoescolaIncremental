@@ -3,6 +3,14 @@
 // Camps nous: s'omplin sols amb els valors de tdNewState(). Si es canvia l'estructura, cal una migració ací.
 const TD_SAVE_KEY = "estudi-save-v1";
 
+// l'Estació guardada: niv = { peça (1-7): { e: 0 res · 1 descobert · 2 guanyada · 3 muntada, falla: combats sense encertar la pista, ajuda: el que ja li ha dit qui la guarda } }
+// Es fan en l'orde que es vulga. (Les partides de proves del 26/12 al matí ho portaven en ordre: fetes, obert, peca)
+function tdEstacioNet(E) {
+  const net = (v, m) => Math.max(0, Math.min(m, Math.floor(Number(v)) || 0)), niv = {}, fetes = net(E?.fetes, 7);
+  for (let n = 1; n <= 7; n++) { const v = E?.niv?.[n], e = Math.max(net(v?.e, 3), n <= fetes ? 3 : E?.peca === n ? 2 : E?.obert === n ? 1 : 0), falla = net(v?.falla, 99), ajuda = net(v?.ajuda, 2), llegida = net(v?.llegida, 1); if (e || falla || ajuda || llegida) niv[n] = { e, falla, ajuda, llegida }; }
+  return { nota: net(E?.nota, 1e14) || (Object.values(niv).some(v => v.e) ? 1 : 0), niv };
+}
+
 function tdNewState() {
   return {
     v: 1,
@@ -30,7 +38,7 @@ function tdNewState() {
     comics: {},                                       // (23/12) els còmics dels Cors ja llegits: planeta → quan (js/td/comic.js)
     notes: {},                                        // (22/12) notes perdudes trobades: id → quan (js/td/notes.js)
     npc: { amis: {}, vist: {} },                      // (26/12) amistat amb els personatges de l'Estació i diàlegs ja vistos (js/td/amistat.js)
-    estacio: { fetes: 0, obert: 0, peca: 0, llegida: 0, falla: 0 }, // (26/12) l'Estació, sempre en ordre (0-7): peces muntades, nivells descoberts, peces guanyades i notes llegides; falla: intents de la pista d'ara (js/td/nivells.js)
+    estacio: { nota: 0, niv: {} },                    // (26/12) l'Estació: quan has agafat la nota del plànol, i cada peça (1-7) amb el seu estat (js/td/nivells.js)
     log: [],                                          // què s'ha estudiat (els 40 últims)
     daily: { date: "", alg: 0, prg: 0 },
     missions: { date: "", list: [] },                 // missions diàries (pergamins extra si es fan abans de mitjanit)
@@ -190,7 +198,7 @@ function tdLoad(fromRaw = null) { // fromRaw: una partida que no és la d'este d
     if (typeof tdCleanSuits === "function") td.suits = tdCleanSuits(td.suits);
     td.look = tdCleanLook(td.look);
     td.comics = Object.fromEntries(Object.keys(data.comics || {}).filter(p => /^((terra|abisme|metropoli|glacera)[123]?|estacio1)$/.test(p) && data.comics[p]).map(p => [p, Number(data.comics[p]) || 1]));
-    { const E = td.estacio, net = (v, m) => Math.max(0, Math.min(m, Math.floor(Number(v)) || 0)); td.estacio = { fetes: net(E?.fetes, 7), obert: net(E?.obert, 7), peca: net(E?.peca, 7), llegida: net(E?.llegida, 7), falla: net(E?.falla, 99) }; }
+    td.estacio = tdEstacioNet(td.estacio);
     if (typeof tdNpcNet === "function") td.npc = tdNpcNet(td.npc);
     td.notes = typeof tdCleanNotes === "function" ? tdCleanNotes(td.notes) : td.notes; // (les demos no carreguen notes.js)
     // les criatures que ja has mirat al grimori (per a il·luminar les noves); la primera vegada, totes les que ja tenies

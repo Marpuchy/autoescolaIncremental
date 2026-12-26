@@ -4,18 +4,33 @@
 // (pensa, riu, error, compta). canvi: el que canvia per a sempre (TD_ESTACIO_ART[qui].canvi), i es veu a les dues partides.
 // Els id es guarden a la partida (td.npc.vist): no es canvien mai.
 tdDialegs({
-  tofol0: { qui: ["tofol"], niv: 0, nom: "Falta una lent", per: "Et demana una cosa", lin: [
-    ["tofol", "normal", "Qui hi ha? Acosta't. Més. Més. Ah, ets tu."],
-    ["tofol", "pensa", "Un sol menut… Cal una lent que l'aguante sense cremar-se. En vaig fer una fa trenta anys."],
-    ["tofol", "enfadat", "I la vaig deixar a la Biblioteca. Mai més l'he vista! Cinc cartes els he enviat!"],
-    ["tofol", "preocupat", "Està en un prestatge que no troba ningú. L'Elna deia que només s'obri quan ningú crida."],
-    ["tofol", "normal", "Porta-me-la i et munte el primer tros. I no la toques amb els dits!"],
+  // us trobeu per primera vegada: està amagat a la sala de Marc, davall d'una rajola (Marc, 26/12: llarga, no us coneixeu)
+  tofol0: { qui: ["tofol"], niv: 0, nom: "Davall de la rajola", per: "Us coneixeu, i et dona la nota", lin: [
+    ["tofol", "preocupat", "No, no, no! No mires ací! …Massa tard. Ja has mirat."],
+    ["tofol", "pensa", "Un moment. Ets una cadira? …No. Les cadires no respiren."],
+    ["tofol", "normal", "Tòfol. Talp i rellotger. I no estic amagat, eh? Estic treballant en un lloc menut."],
+    ["tofol", "trist", "Bé. Amagat sí. Quan va vindre l'Oblit em vaig ficar ací, i després ningú em va dir que ja podia eixir."],
+    ["tofol", "sorpres", "I tu qui eres? …Que has portat els llibres de tornada? Tot tu? Amb eixes mans?"],
+    ["tofol", "normal", "I ara busques set peces. Per a què, si es pot saber?"],
+    ["tofol", "sorpres", "Per a un SOL?! Però quin cap teniu els menuts!"],
+    ["tofol", "enfadat", "Un sol no s'aguanta amb cola i cartó! Es crema tot! Cal una lent, i de les bones."],
+    ["tofol", "pensa", "…En vaig fer una. Fa trenta anys. La millor que he fet mai."],
+    ["tofol", "preocupat", "Me la va guardar l'Elna, la bibliotecària, en una secció que no ix a cap plànol. I la porta fa el que vol."],
+    ["tofol", "normal", "Em va deixar esta nota de com s'hi entra. Jo no la puc llegir: vaig fer la lent, però no em vaig fer ulleres. Té, tu que hi veus."],
+    ["tofol", "content", "Porta-me-la i et munte el primer tros. Tracte fet? Digues que sí en veu alta, que si mous el cap no ho veig."],
   ], linF: [ // Forestal: la seua peça és una altra
-    ["tofol", "normal", "Qui hi ha? Acosta't. Més. Més. Ah, ets tu."],
-    ["tofol", "pensa", "Un sol menut, sí. I a baix, què? Neu damunt de pedra. Ahí no agarra ni una mala herba."],
-    ["tofol", "enfadat", "Fa falta terra viva, de la de veres. De la que venen en sac no em parles!"],
-    ["tofol", "preocupat", "L'Elna en va trobar, en una clariana on no canta res. Mai em va dir com s'hi entrava."],
-    ["tofol", "normal", "Em va deixar una nota, això sí. Te l'envie. I no me la taques de fang, que ens coneixem!"],
+    ["tofol", "preocupat", "No, no, no! No mires ací! …Massa tard. Ja has mirat."],
+    ["tofol", "pensa", "Un moment. Ets una cadira? …No. Les cadires no respiren."],
+    ["tofol", "normal", "Tòfol. Talp i rellotger. I no estic amagat, eh? Estic treballant en un lloc menut."],
+    ["tofol", "trist", "Bé. Amagat sí. Quan va vindre l'Oblit em vaig ficar ací, i després ningú em va dir que ja podia eixir."],
+    ["tofol", "sorpres", "I tu qui eres? …Que has fet tornar el bosc? Tot tu? Amb eixes mans?"],
+    ["tofol", "normal", "I ara busques set peces. Per a què, si es pot saber?"],
+    ["tofol", "sorpres", "Per a un SOL?! Però quin cap teniu els menuts!"],
+    ["tofol", "enfadat", "I a baix, què? Neu damunt de pedra! Ja li pots posar sol, que ahí no agarra ni una mala herba."],
+    ["tofol", "pensa", "…Cal terra viva. De la que venen en sac, no: de la que encara es mou si l'escoltes."],
+    ["tofol", "preocupat", "En Bernat, el guarda, en sabia un lloc. Una clariana on no canta res. No ix a cap plànol, i no s'hi entra per les bones."],
+    ["tofol", "normal", "Em va deixar esta nota de com s'hi va. Jo no la puc llegir: faig ulleres per a tots i per a mi mai. Té, tu que hi veus."],
+    ["tofol", "content", "Porta-me'n un grapat i et munte el primer tros. Tracte fet? Digues que sí en veu alta, que si mous el cap no ho veig."],
   ] },
   tofol3: { qui: ["tofol"], niv: 3, nom: "El rellotge parat", per: "Et conta un secret", lin: [
     ["tofol", "pensa", "Veus este rellotge? El que duc a la butxaca. Està parat des que el tinc."],

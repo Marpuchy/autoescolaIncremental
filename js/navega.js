@@ -9,6 +9,7 @@ const navEsc = e => e.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape"
 const NAV = [
   [() => navEl("td-comic"), () => tdComicClose()],
   [() => navEl("td-dialeg"), () => tdDialegTanca()],
+  [() => navEl("tde-caixa"), () => navEl("tde-caixa").remove()],
   [() => navEl("td-cine") || document.querySelector(".td-imbue"), () => {}], // (una animació: s'acaba sola)
   [() => navEl("suit-dialog"), navEsc],
   [() => navEl("notes-dialog"), () => tdNotesClose()],
