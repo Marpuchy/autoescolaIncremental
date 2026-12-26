@@ -52,7 +52,7 @@ with sync_playwright() as p:
     ok("llegit tocant, i un cor més", ev("[tdDialegVist('tofol0'), tdAmistat('tofol')]") == [True, 1]); ev("tdDialegObri('tofol0'); tdlgBota(); tdDialegTanca()"); ok("repetir-lo no en dona més", ev("tdAmistat('tofol')") == 1)
     ev("tdDialegObri('tofol0')"); pg.keyboard.press("Escape"); ok("Escape tanca", ev("!tdlg && !document.getElementById('td-dialeg')")); ev("tdDialegObri('tofol0')"); pg.wait_for_timeout(50); ok("enrere (mòbil) tanca només el diàleg", ev("(navBack(), !tdlg && !$('ship').hidden)"))
     ok("fer peces: 7 trossos i els seus cors", ev("(() => { for (let i = 0; i < 9; i++) tdPecaFeta(); return [td.estacio.fetes, tdAmistat('tofol'), tdAmistat('ona'), tdAmistat('set'), tdAmistat('filo')]; })()") == [7, 3, 2, 2, 1])
-    ev("tdShipGo('sala1')"); pg.wait_for_timeout(500); ok("ara sí: El moll", "El moll" in ev("$('ship-title').textContent")); pg.click("#ship-actions [data-shipspot=mirar]"); ok("el telescopi", ev("!!document.querySelector('.tde-ull')"))
+    ev("tdShipGo('sala1')"); pg.wait_for_timeout(500); ok("ara sí: El moll", "El moll" in ev("$('ship-title').textContent")); ok("buida, sense mobles ni punts", ev("!document.querySelector('#ship-scene [data-shipspot=mirar], #ship-scene [data-shipspot=estacio]')")); ev("tdDev.mobles(true)"); pg.click("#ship-actions [data-shipspot=mirar]"); ev("tdMoblesProva = false"); ok("amb els mobles, el telescopi", ev("!!document.querySelector('.tde-ull')"))
     ok("res es desborda", ev("document.documentElement.scrollWidth <= innerWidth"))
     # les set sales, caminant per les portes
     noms = ev("TD_ESTACIO.map(e => e.sala)"); aci = lambda: ev("$('ship-title').textContent.split('· ')[1]"); ev("tdShipGo('sala1')"); volta = [aci()]

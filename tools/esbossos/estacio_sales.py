@@ -1,4 +1,5 @@
 # Les sales 2-7 de l'Estació (26/12), amb les peces del moll (estacio_moll.py). Sense personatges. El cel va a banda (@@CEL@@): és el mateix a totes.
+# Els mobles (…_mobles) van a banda: les sales d'un personatge estan buides fins que hi arriba amb el seu equipatge (Marc, 26/12).
 # Les portes les posa el joc (js/td/estacio.js): deixar lliure x < 185 i x > 1415, entre y 330 i 660.
 from math import *
 import random
@@ -74,8 +75,10 @@ def mirador():
     # barana corba amb la llum del planeta
     s+=l("M150 610Q800 540 1450 610",F1,16)+l("M150 604Q800 534 1450 604",B2,13)+l("M150 600Q800 530 1450 600",B1,4)+l("M160 650Q800 588 1440 650",B3,7)
     for x in range(200,1420,86): y=604-70*(1-((x-800)/650)**2)*.5; s+=R(x-5,y,10,56+(y-570)*.35,B3)+R(x-5,y,4,56+(y-570)*.35,B1)+cx(x,y-2,9,B2)+cx(x-2,y-4,3.500,"#fff3c8")
+    return s
+def mirador_mobles():
     # banc corb, a l'esquerra
-    s+='<ellipse cx="452" cy="806" rx="196" ry="20" fill="#000" opacity=".3"/>'+p("M262 760Q452 700 642 760L634 806Q452 752 270 806Z","#5a2f48")+p("M262 760Q452 700 642 760L640 772Q452 714 264 772Z","#8a4a6a")+p("M256 700Q452 634 648 700L642 762Q452 700 262 762Z","#7a3f5c")+p("M256 700Q452 634 648 700L647 712Q452 648 257 712Z","#a8607f")+"".join(l(f"M{x} {700-(1-((x-452)/196)**2)*30:.0f}V{750-(1-((x-452)/196)**2)*28:.0f}","#5a2f48",4) for x in(324,388,452,516,580))+l("M256 700Q452 634 648 700",B2,7)+"".join(R(x-6,790,12,28,B3) for x in(290,614))
+    s='<ellipse cx="452" cy="806" rx="196" ry="20" fill="#000" opacity=".3"/>'+p("M262 760Q452 700 642 760L634 806Q452 752 270 806Z","#5a2f48")+p("M262 760Q452 700 642 760L640 772Q452 714 264 772Z","#8a4a6a")+p("M256 700Q452 634 648 700L642 762Q452 700 262 762Z","#7a3f5c")+p("M256 700Q452 634 648 700L647 712Q452 648 257 712Z","#a8607f")+"".join(l(f"M{x} {700-(1-((x-452)/196)**2)*30:.0f}V{750-(1-((x-452)/196)**2)*28:.0f}","#5a2f48",4) for x in(324,388,452,516,580))+l("M256 700Q452 634 648 700",B2,7)+"".join(R(x-6,790,12,28,B3) for x in(290,614))
     # el telescopi gran, damunt d'una corona dentada
     s+='<ellipse cx="1130" cy="822" rx="150" ry="20" fill="#000" opacity=".32"/>'+p("M1042 816L1090 700H1170L1218 816Q1130 836 1042 816Z",F3)+p("M1042 816L1090 700H1106L1072 820Z",F4)+p("M1030 812Q1130 836 1230 812V824Q1130 850 1030 824Z",B3)
     tub=p("M-250 -34L120 -52V52L-250 34Z",I2)+p("M-250 -34L120 -52V-24L-250 -14Z",I1)+p("M-292 -44H-244V44H-292Z",B2)+p("M-292 -44H-244V-26H-292Z",B1)+R(-300,-50,14,100,B3,'rx="4"')+R(-60,-46,26,92,B2)+R(-60,-46,26,16,B1)+R(104,-60,26,120,B3)+p("M130 -26L186 -18V18L130 26Z",F3)+R(182,-24,20,48,B2,'rx="4"')+f'<ellipse cx="-297" cy="0" rx="7" ry="42" fill="{LC}" class="pk"/>'
@@ -125,6 +128,16 @@ test=lambda x,y,w,h,c="#b5603a":p(f"M{x-w/2} {y-h}H{x+w/2}L{x+w*.38:.0f} {y}H{x-
 def taller():
     d="M846 556V190L1120 84L1394 190V556Z"
     s="@@CEL@@"+paret([d],"#3a2a22")+sostre()
+    # panells de ferro a la mitat del taller i, al sostre, els ganxos on es penja el carril
+    s+="".join(R(x,120,166,400,"#443228",'rx="5"')+R(x,120,166,7,"#5a4230",'rx="3"')+rebl([(x+12,134),(x+154,134),(x+12,508),(x+154,508)],3.500)+l(f"M{x+22} 320H{x+144}","#33251d",4) for x in(200,384,568))
+    # --- dreta: l'hivernacle
+    for x in(983,1120,1257): s+=l(f"M{x} 556V{190-(1-abs(x-1120)/274)*106:.0f}",B3,9)+l(f"M{x-1} 556V{190-(1-abs(x-1120)/274)*106:.0f}",B1,2.500)
+    for y in(210,330,440): s+=l(f"M846 {y}H1394",B3,7)+l(f"M846 {y-1}H1394",B1,2)
+    s+=p("M866 540L1000 150L1040 134L920 540Z","#fff",'opacity=".06"')+l(d,I2,19)+l(d,I1,11)+l(d,B2,3.500)+cx(1120,84,17,B3)+cx(1120,84,11,B1)
+    s+=pilar(780,40,"#8fe06a")+socol()+terra("#5f4a34",F2,"#9fe07a")
+    return s
+def taller_mobles():
+    s=''
     # --- esquerra: la fornal, el tauler de ferramentes i els braços
     s+=R(196,120,520,250,F3,'rx="6"')+R(206,130,500,230,"#5a4230",'rx="4"')+"".join(cx(x,y,2.500,F2) for x in range(222,700,24) for y in range(144,356,24))
     s+=G(258,176,l("M0 0V94",I3,11)+p("M-26 -16H20Q34 -16 34 2H-26Z",F4)+p("M-26 -16H20Q34 -16 34 -9H-26Z",I3))+G(336,170,l("M0 26V112",B2,12)+p("M-17 0A20 20 0 1 0 17 0L12 14H-12Z",I2,'transform="translate(0 6)"')+cx(0,102,5,F2))+G(404,166,l("M-12 0L14 112M12 0L-14 112","#8a94a4",9)+l("M-8 62L-14 112M8 62L14 112","#d8503a",13)+cx(0,54,7,F2))
@@ -134,13 +147,8 @@ def taller():
     def brac(x,g,t,c):
         return G(x,78,R(-28,-12,56,26,F4,'rx="5"')+cx(0,14,17,B3)+f'<g class="bal" style="--g:{g}deg;--t:{t}s"><g transform="rotate({g*1.2})">'+R(-11,10,22,150,c,'rx="8"')+R(-11,10,8,150,I1,'rx="4"')+cx(0,164,19,B3)+cx(0,164,11,B1)+f'<g transform="translate(0 164) rotate({-g*5})">'+R(-9,8,18,112,c,'rx="7"')+cx(0,124,14,B3)+l("M-4 130Q-26 146 -16 170M4 130Q26 146 16 170",I3,8)+"</g></g></g>")
     s+=brac(430,7,5,I2)+brac(610,-8,6.500,I2)
-    # --- dreta: l'hivernacle
-    for x in(983,1120,1257): s+=l(f"M{x} 556V{190-(1-abs(x-1120)/274)*106:.0f}",B3,9)+l(f"M{x-1} 556V{190-(1-abs(x-1120)/274)*106:.0f}",B1,2.500)
-    for y in(210,330,440): s+=l(f"M846 {y}H1394",B3,7)+l(f"M846 {y-1}H1394",B1,2)
-    s+=p("M866 540L1000 150L1040 134L920 540Z","#fff",'opacity=".06"')+l(d,I2,19)+l(d,I1,11)+l(d,B2,3.500)+cx(1120,84,17,B3)+cx(1120,84,11,B1)
     s+=l("M870 246H1370",F4,9)+"".join(cx(x,246,8,B2)+l(f"M{x} 254V272","#7fd8ff",3,f'class="pk" style="animation-delay:-{i*.5}s"') for i,x in enumerate(range(900,1360,70)))
     for i,x in enumerate((920,1052,1188,1320)): h=(60,96,74,52)[i]; s+=l(f"M{x} 250V{250+h}",F2,3)+G(0,0,"")+"".join(planta(x+a,250+h+6,3,(66,84)[i%2],i+j) for j,a in enumerate((-8,10)))+test(x,250+h+34,54,34,"#8a5a7a")
-    s+=pilar(780,40,"#8fe06a")+socol()+terra("#5f4a34",F2,"#9fe07a")
     # el banc de treball
     s+='<ellipse cx="450" cy="752" rx="280" ry="18" fill="#000" opacity=".3"/>'+R(196,600,508,24,"#9a6a3a",'rx="4"')+R(196,600,508,8,"#c08a50",'rx="4"')+R(214,624,472,16,"#6a4526")+"".join(R(x,640,26,108,"#7a5230")+R(x,640,9,108,"#9a6a3a") for x in(222,654))+R(270,646,170,80,F3,'rx="5"')+R(280,656,150,28,F2)+R(280,690,150,28,F2)+R(340,666,30,7,B1)+R(340,700,30,7,B1)
     s+=G(268,600,R(-34,-14,68,14,F3)+R(-26,-44,18,32,F4)+R(12,-44,18,32,F4)+l("M30 -28H62",I3,7)+l("M62 -42V-14",I3,6))+G(398,570,roda(11,6,3,(B2,B3,B1),0,18))+G(398+57,570+3,roda(8,6,3,(I2,I3,B1),pi/8+.05,18,-1))

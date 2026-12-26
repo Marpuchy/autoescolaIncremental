@@ -562,6 +562,8 @@ Tot amagat a la web, com la resta de l'Estació.
 - **Les set sales** (`tdSalaEstacio`, `js/td/estacio.js`): una per peça, de `sala1` (El moll) a `sala7` (La sala del sol). Són sales de la nau (`tdShipGo("sala3")`). S'hi va per les
   portes o des del plànol («Entrar»); la següent està tancada fins que en tens la peça i, amb les set, l'anell es tanca i es dona la volta sencera (la bastida del moll es torna paret i porta).
   Punts: al moll i a la sala de control, el plànol; telescopi i astrolabi (`tdMiraGlacera`); a comunicacions, els missatges. Les altres són només per a vore. **Sense personatges** (Marc, 26/12).
+  **Les sales d'un personatge estan buides fins que hi arriba amb el seu equipatge** (Marc, 26/12): la 1, la 3, la 5 i la 7 (les del seu cap al plànol). `tdNpcViu` dirà qui s'ha mudat (de
+  moment, ningú); els mobles i els seus punts són a banda (`TD_ESTACIO_SALES.mobles`, `TD_SALA_PUNTS`). A la 7 encara no n'hi ha: s'han de dibuixar. En proves: «🧳 Mobles», `tdDev.mobles()`.
   Per les finestres es veu la Glacera segons les peces (`.ml-g0`…`.ml-g7`: variables CSS).
   Dibuixos: `tools/esbossos/estacio_moll.py` i `estacio_sales.py` → `estacio_art.py` → `js/data/td-estacio-sales-art.js` (el cel va una sola vegada, `@@CEL@@`).
 - **Amistat** (`amistat.js`): de 0 a 5. Puja construint les seues peces (`tdPecaFeta`, +1) i veient les seues escenes a soles (+1 la primera vegada). Cadascú té la seua (`td.npc.amis`, `td.npc.vist`).

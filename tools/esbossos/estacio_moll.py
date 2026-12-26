@@ -92,9 +92,11 @@ def moll():
     s+='<path d="M-10 -10H182V910H-10Z" fill="#0b0a18"/>'+"".join(f'<circle cx="{rnd.uniform(0,176):.0f}" cy="{rnd.uniform(20,880):.0f}" r="{rnd.choice((1,1.6,2.4))}" fill="#fff" opacity=".7"/>' for _ in range(34))
     s+=f'<g stroke="{LL}" stroke-width="4" fill="none" stroke-dasharray="15 12" opacity=".8"><path d="M0 {Y(0,34):.0f}H182M0 {Y(0,176):.0f}H182M0 {Y(0,556):.0f}H182M0 {Y(0,646):.0f}H182M40 {Y(50,34):.0f}V{Y(50,646):.0f}"/><circle cx="96" cy="{Y(90,104):.0f}" r="56"/></g>'
     s+=f'<path d="M170 -10H210V910H170Z" fill="{F3}"/><path d="M170 -10H177V910H170Z" fill="{F4}"/><path d="M174 0'+"".join(f"L{206 if k%2 else 174} {k*46}" for k in range(1,21))+f'" stroke="{B3}" stroke-width="6" fill="none"/>'+"".join(f'<path d="M162 {y}H218V{y+24}H162Z" fill="{B2}"/><path d="M162 {y}H218V{y+6}H162Z" fill="{B1}"/>'+rebl([(170,y+15),(210,y+15)],3) for y in range(60,900,150))
-    # taula del plànol i telescopi
-    s+=en(1085,662,f'<path d="M-9 -78H9V4H-9Z" fill="{F4}"/><path d="M-36 4H36V-8H-36Z" fill="{B3}"/><path d="M-72 -96H72V-66H-72Z" fill="{I2}"/><path d="M-72 -96H72V-90H-72Z" fill="{I1}"/>{rebl([(-62,-76),(62,-76)])}{"".join(cx(k,-77,4,c) for k,c in((-20,"#7dffb0"),(-6,"#ffcf5a"),(8,"#d8503a")))}<ellipse cy="-128" rx="44" ry="15" fill="none" stroke="{LL}" stroke-width="4"/>{cx(0,-128,15,LC,'opacity=".8"')}<path d="M-30 -96L-44 -128M30 -96L44 -128" stroke="{LL}" stroke-width="2" opacity=".5"/>')
+    return s
+def moll_mobles():
+    # taula del plànol i telescopi: ve amb qui hi viurà
+    s=en(1085,662,f'<path d="M-9 -78H9V4H-9Z" fill="{F4}"/><path d="M-36 4H36V-8H-36Z" fill="{B3}"/><path d="M-72 -96H72V-66H-72Z" fill="{I2}"/><path d="M-72 -96H72V-90H-72Z" fill="{I1}"/>{rebl([(-62,-76),(62,-76)])}{"".join(cx(k,-77,4,c) for k,c in((-20,"#7dffb0"),(-6,"#ffcf5a"),(8,"#d8503a")))}<ellipse cy="-128" rx="44" ry="15" fill="none" stroke="{LL}" stroke-width="4"/>{cx(0,-128,15,LC,'opacity=".8"')}<path d="M-30 -96L-44 -128M30 -96L44 -128" stroke="{LL}" stroke-width="2" opacity=".5"/>')
     s+=en(505,662,f'<path d="M0 -60L-34 4M0 -60L34 4M0 -60V4" stroke="{F4}" stroke-width="7" stroke-linecap="round"/><path d="M-62 -74L50 -122L62 -94L-50 -46Z" fill="{I2}"/><path d="M-62 -74L50 -122L54 -113L-58 -65Z" fill="{I1}"/><path d="M-14 -94L4 -102L16 -74L-2 -66Z" fill="{B2}"/><path d="M46 -128L64 -88L76 -93L58 -133Z" fill="{B3}"/><g transform="scale(.5) translate(0 -128)">{roda(12,6,3,(B2,B3,B1),0,14)}</g>')
     return s
 if __name__=="__main__":
-    open("moll.svg","w").write(f'<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">{moll()}</svg>')
+    open("moll.svg","w").write(f'<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">{moll()+moll_mobles()}</svg>')
