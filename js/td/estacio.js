@@ -100,7 +100,7 @@ const tdSalaOberta = i => i >= 0 && tdEstacioOberta() && tdPecaTe(i) && typeof T
 // Les sales on viurà un personatge (les del seu cap al plànol) estan buides fins que hi arriba amb el seu equipatge (Marc, 26/12). Quan hi
 // siguen les secundàries, tdNpcViu dirà qui ja s'ha mudat; de moment, ningú (en proves es pot moblar: tdDev.mobles)
 let tdMoblesProva = false;
-const tdNpcViu = w => tdMoblesProva || !!td.npc.viu[w];
+const tdNpcViu = w => tdMoblesProva || !!tdMeu().npc.viu[w];
 const tdSalaMoblada = i => !TD_ESTACIO[i].viu || tdNpcViu(TD_ESTACIO[i].viu);
 const tdSalaDibuix = i => `<g class="ml-g${tdPecesFetes()}">${(TD_ESTACIO_SALES[TD_ESTACIO[i].art] + (tdSalaMoblada(i) ? TD_ESTACIO_SALES.mobles[TD_ESTACIO[i].art] || "" : "")).replaceAll("@@CEL@@", TD_ESTACIO_SALES.cel)}</g>`; // (el planeta, segons les peces)
 // el que es pot tocar a cada sala, a més de les portes: [punt, títol, x, y, w, h] i el dibuixet que hi va damunt (per a que es note)
@@ -130,6 +130,7 @@ function tdSalaEstacio(i) {
     L.push({ spot: "go:control", title: "La nau", hit: [206, 338, 132, 318], svg: `<g transform="translate(272 0)"><path d="M-66 654V400Q-66 340 0 340Q66 340 66 400V654Z" fill="#8a5e20"/><path d="M-66 654V400Q-66 340 0 340V350Q-56 350 -56 402V654Z" fill="#ffd98a"/><path d="M-52 654V404Q-52 356 0 356Q52 356 52 404V654Z" fill="#2b313d"/><path d="M-45 654V406Q-45 364 0 364V654Z" fill="#d8dee8"/><path d="M45 654V406Q45 364 0 364V654Z" fill="#b8c0cc"/><path d="M0 364V654" stroke="#2b313d" stroke-width="4"/><path d="M-34 420H-12V520H-34ZM12 420H34V520H12Z" fill="#9adcf0"/><rect x="-24" y="372" width="48" height="13" rx="4" fill="#4aa8ff"/>${[[-59, 430], [-59, 520], [-59, 610], [59, 430], [59, 520], [59, 610]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3.5" fill="#fff0c8"/>`).join("")}</g>` });
   }
   if (tdSalaMoblada(i)) L.push(...(TD_SALA_PUNTS[e.art]?.() || []));
+  L.push(...tdNpcCasa(i)); // (js/td/missions.js)
   return { name: e.sala, estacio: true, layers: L, defs: '<linearGradient id="ml-ombra" x2="0" y2="1"><stop stop-color="#0b0a18" stop-opacity="0"/><stop offset="0.6" stop-color="#0b0a18" stop-opacity="0.75"/></linearGradient>' };
 }
 function tdMiraGlacera() { // pel telescopi o l'astrolabi: com està la Glacera ara

@@ -3,6 +3,7 @@
 // altre: el que li conten d'un altre personatge, si has parlat amb ell després de l'última vegada.
 tdXarrades("tofol", {
   fet: {
+    arriba: ["content: {nom} ja viu dalt! ¶ normal: Li he dit que tanque bé la comporta. ¶ preocupat: No la tancarà bé."],
     tornat: ["sorpres: Eh! Eixes passes! ¶ content: Feia dies! Ja havia començat a parlar amb la rajola.", "enfadat: On et ficaves? ¶ normal: No, no em contestes. Ja m'havia preocupat prou, no cal que m'explique per què."],
     mitica: ["sorpres: He sentit un esclat ací dalt i una cosa nova que respira! {nom}, dius? ¶ content: Enhorabona. No toques res fins que s'acostume.", "content: {nom}! Mira que hi ha criatures al món i t'ha triat a tu. ¶ pensa: Alguna cosa faràs bé."],
     honor: ["sorpres: Una Matrícula d'Honor! {nom}! ¶ content: Això no és sort. Això són hores. I d'hores jo n'entenc."],
@@ -33,6 +34,7 @@ tdXarrades("tofol", {
 
 tdXarrades("ona", {
   fet: {
+    arriba: ["riu: {nom} ja és a l'estació! Més companyia! ¶ content: Li he fet un regal de benvinguda. Estava mullat, però ja s'eixuga."],
     tornat: ["sorpres: HAS TORNAT! ¶ riu: Jo sabia que tornaries! Tot el que se'n va amb la marea torna! ¶ normal: Quasi tot.", "content: Et tenia en la llista de coses perdudes! ¶ riu: Et ratlle! Trobat!"],
     mitica: ["sorpres: {nom}?! I estava ací, esperant que algú la traguera? ¶ content: És el que jo dic sempre! Cal baixar a mirar!", "riu: {nom}! Quina troballa! ¶ normal: T'ho dic jo, que en sé, de troballes."],
     honor: ["sorpres: {nom} amb honors! ¶ riu: Jo una vegada vaig trobar una medalla. Era d'un gos. ¶ content: La teua és millor."],
@@ -64,6 +66,7 @@ tdXarrades("ona", {
 
 tdXarrades("set", {
   fet: {
+    arriba: ["content: {nom} ha vingut a viure ací! ¶ sorpres: PER SEMPRE? ¶ normal: Vaig a apuntar-ho en lletra bona."],
     tornat: ["sorpres: T'HE TROBAT! ¶ normal: Bé, has vingut tu. ¶ content: Però jo mirava cap ací!", "trist: Han passat dies. Els he comptats. ¶ content: Però ara el comptador torna a zero! M'encanta el zero!"],
     mitica: ["sorpres: {nom}! És nou! És nova! És NOU! ¶ content: Puc ser el seu millor amic? El segon millor?", "content: He mirat {nom} vint minuts i no ha parpellejat. ¶ normal: Jo tampoc. Empat."],
     honor: ["sorpres: {nom} té una MATRÍCULA? ¶ content: Jo en tinc una també! R-07! ¶ normal: La meua és d'inventari, però brilla."],
@@ -95,6 +98,7 @@ tdXarrades("set", {
 
 tdXarrades("filo", {
   fet: {
+    arriba: ["content: {nom} ja té lloc a taula! ¶ compta: Un plat més, una cullera més, una manta més… ¶ content: Aixina sí."],
     tornat: ["sorpres: Mira qui ha recordat el camí! ¶ content: Vine, vine. La sopa l'he calfada cada dia, per si era hui.", "preocupat: Dies i dies! Tan difícil és tocar a la porta? ¶ content: Ai, vine ací. Ja està. Ja està."],
     mitica: ["sorpres: Una criatura nova! {nom}! ¶ compta: Quina talla fa? Quantes potes? ¶ content: Tu porta-me-la, que alguna cosa li faré.", "content: {nom}, quin nom més bonic. ¶ normal: Ha menjat?"],
     honor: ["content: {nom} amb Matrícula! Ai, quin orgull! ¶ normal: Ho penjaré a la paret. Damunt de la tetera, que es veja."],

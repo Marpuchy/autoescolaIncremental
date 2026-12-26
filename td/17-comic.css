@@ -69,3 +69,12 @@
 .now .cq-entra { animation: cq-entra 1.5s .7s cubic-bezier(.5,-.3,.4,1) backwards; } @keyframes cq-entra { from { transform: translate(0, var(--y)) scale(1.5); } }
 .now .cq-encen { animation: cq-ple .5s 2.1s ease-out backwards; }
 @media (prefers-reduced-motion: reduce) { #td-comic, #td-comic *, .cm-page.cam { animation: none !important; transition: none !important; } }
+
+/* els còmics de les arribades (js/td/comic-arribades.js) */
+.now .ca-cau { animation: ca-cau .55s calc(.25s + var(--i) * .13s) cubic-bezier(.4,0,.6,1.35) backwards; } @keyframes ca-cau { from { transform: translateY(-420px); } }
+.now .ca-puja { animation: ca-puja 3.6s .2s cubic-bezier(.2,.5,.3,1) backwards; } @keyframes ca-puja { from { transform: translateY(var(--y)); } }
+.ca-apaga { opacity: .06; } .now .ca-apaga { animation: ca-apaga .2s calc(.7s + var(--i) * .5s) linear backwards; } @keyframes ca-apaga { from { opacity: 1; } }
+.now .ca-camina { animation: ca-camina 3.6s .3s linear backwards; } @keyframes ca-camina { from { transform: translateX(var(--x)); } }
+.now .ca-esclat { animation: ca-esclat .6s .2s cubic-bezier(.2,1.5,.4,1) backwards; } @keyframes ca-esclat { from { transform: scale(.1); } }
+.now .ca-llagrima { animation: ca-llagrima 1.6s 1.4s ease-in backwards; } @keyframes ca-llagrima { from { opacity: 0; transform: translateY(-26px); } 40% { opacity: 1; } }
+.now .ca-baixa { animation: ca-baixa 1.3s .4s cubic-bezier(.2,.8,.3,1.15) backwards; } @keyframes ca-baixa { from { transform: translateY(-340px); } }

@@ -33,7 +33,7 @@ const tdDiaClau = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() 
 const tdXarraDia = N => { const d = tdDiaClau(); if (N.dia.d !== d) N.dia = { d, n: {}, on: 0 }; return N.dia; };
 // ---- les festes que hi ha hui (pot haver-n'hi més d'una). aniv: el de qui juga
 function tdPasqua(y) { const a = y % 19, b = Math.floor(y / 100), c = y % 100, d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3), h = (19 * a + b - d - g + 15) % 30, i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451), n = h + l - 7 * m + 114; return new Date(y, Math.floor(n / 31) - 1, n % 31 + 1); }
-const TD_ANIVERSARIS = { parella: [12, 8] }; // (falta el de Marc)
+const TD_ANIVERSARIS = { marc: [1, 20], parella: [12, 8] };
 function tdFestes(d = new Date(), qui = typeof cloudWho === "function" ? cloudWho() : null) {
   const m = d.getMonth() + 1, n = d.getDate(), P = Math.round((new Date(d.getFullYear(), m - 1, n) - tdPasqua(d.getFullYear())) / 864e5), F = [], si = (k, v) => { if (v) F.push(k); };
   const [am, an] = TD_ANIVERSARIS[qui] || []; si("aniv", m === am && n === an);
@@ -60,8 +60,9 @@ function tdXarraTria(w, azar = Math.random) {
   // el que has fet (del més nou al més vell; no sempre: depén de la cosa i de qui és). El que ja ha comentat o ha deixat passar, no hi torna
   const des = N.usat[w] || 0, ara = Date.now(); let passa = 0;
   for (const f of [...N.fets].reverse()) { if (f.t <= des || ara - f.t > TD_FET_HORES * 36e5) break;
+    if (f.k === "arriba" && f.id === w) continue;
     if (f.k === "parlat") { if (f.id === w || (N.dia.d === tdDiaClau() && N.dia.n[w + "x" + f.id])) continue; const F = una(X.altre[f.id]); if (F) return { F, classe: "fet", fet: f }; continue; }
-    if (tdXarraHash(w + f.k + f.id + Math.floor(f.t / 6e4)) > (["mitica", "honor", "secret", "peca"].includes(f.k) ? 0.8 : 0.55)) { passa ||= f.t; continue; }
+    if (tdXarraHash(w + f.k + f.id + Math.floor(f.t / 6e4)) > (["mitica", "honor", "secret", "peca", "arriba"].includes(f.k) ? 0.8 : 0.55)) { passa ||= f.t; continue; }
     const prop = val(X.fet[f.k + "_" + f.id]), F = prop.length && azar() < 0.85 ? prop[Math.floor(azar() * prop.length)] : una(X.fet[f.k]); if (F) return { F, classe: "fet", fet: f }; }
   if ((A.N.dia.d === tdDiaClau() && A.N.dia.n[w] || 0) < TD_XARRA_DIA) { const F = una(X.normal); if (F) return { F, classe: "normal", passa }; }
   return { F: una(X.prou), classe: "prou", passa };
@@ -70,7 +71,7 @@ function tdXarraTria(w, azar = Math.random) {
 const TD_FILO_ELLA = { rei: "reina", fill: "filla", bonic: "bonica", solet: "soleta" };
 const tdXarraElla = (w, t) => w === "filo" && tdA2Room() === "forestal" ? t.replace(/fill meu/g, "filla meua").replace(/(?<!\p{L})(rei|fill|bonic|solet)(?!\p{L})/gu, m => TD_FILO_ELLA[m]) : t;
 const tdXarraLin = (w, t, f) => t.split("¶").map(q => { const m = q.trim().match(/^([a-z]+): ([\s\S]+)$/); return [w, m ? m[1] : "normal", tdXarraElla(w, tdXarraOmpli(m ? m[2] : q.trim(), f))]; });
-const tdXarraOmpli = (t, f) => t.replace("{nom}", f && TD_DEFENDERS[f.id] ? TD_DEFENDERS[f.id].name : "").replace("{mon}", f && TD_WORLDS.find(m => m.id === +f.id)?.name || "eixe món").replace("{camp}", f && TD_SUBJECTS[f.id]?.name || "això");
+const tdXarraOmpli = (t, f) => t.replace("{nom}", f && (TD_DEFENDERS[f.id]?.name || TD_NPCS[f.id]?.nom) || "").replace("{mon}", f && TD_WORLDS.find(m => m.id === +f.id)?.name || "eixe món").replace("{camp}", f && TD_SUBJECTS[f.id]?.name || "això");
 function tdXarraPunts(w, p) { // apuntar-ho, i un cor que puja o es trenca
   if (!p) return; tdAmistatPuja(w, p);
   const el = tdlg?.el; if (!el) return; let c = el.querySelector(".dl-cor"); if (!c) { c = document.createElement("div"); c.className = "dl-cor"; c.setAttribute("aria-hidden", "true"); el.append(c); }
@@ -82,6 +83,7 @@ function tdXarra(w) {
   tdXarraVa(w);
 }
 function tdXarraVa(w) {
+  if (tdMissioFes(w)) return; // la seua missió, si en té una a mitges o ja li toca
   // la seua història, si s'acaba d'obrir una escena
   const esc = tdDialegsOberts(w).find(id => !tdDialegVist(id) && TD_DIALEGS[id].qui.every(tdNpcConegut)); if (esc) return tdDialegObri(esc);
   const { F, classe, fet, clau, passa } = tdXarraTria(w), id = tdXarraId(w, F), ara = Date.now();

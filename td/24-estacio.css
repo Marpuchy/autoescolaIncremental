@@ -128,6 +128,7 @@ body:has(#td-dialeg) :is(#ship-scene, #ship-info) { visibility: hidden; } /* (qu
 #notes-dialog .tdn-nota { margin: 10px auto 12px; } .tdn-dit { margin: 6px 0 10px; } .tdn-ajuda { min-height: 44px; margin: 2px 0 10px; }
 .tdsp-npc { pointer-events: none; } .tdsp-chip.falta { position: relative; } .tdsp-chip.falta::after { content: "?"; position: absolute; right: -6px; top: -8px; width: 20px; height: 20px; line-height: 20px; border-radius: 50%; background: #ffd27a; color: #1c1838; font-size: 0.85rem; font-weight: 800; }
 .tdsp-on { margin: 8px 0; color: #ffd27a; }
+.npc-sala { pointer-events: none; }
 .npc-rajola.treta { transform: translate(150px, 22px); }
 @media (prefers-reduced-motion: no-preference) {
   .npc-mou { transform-box: fill-box; transform-origin: 0% 100%; } .npc-sala:not(:has(.treta)) .npc-mou { animation: npc-mou 5s ease-in-out infinite; } .npc-ulls { transform-box: fill-box; transform-origin: 50% 50%; animation: npc-ulls 5s ease-in-out infinite; }
@@ -150,3 +151,20 @@ body:has(#td-dialeg) :is(#ship-scene, #ship-info) { visibility: hidden; } /* (qu
 .dl-cor.on { animation: dl-cor 1.3s ease-out; }
 @keyframes dl-cor { 0% { transform: translate(60px, 20px) scale(0.4); opacity: 0; } 25% { opacity: 1; transform: translate(60px, 0) scale(1.1); } 100% { transform: translate(60px, -60px) scale(1); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .dl-cor.on { animation: none; opacity: 1; } }
+
+/* els minijocs (js/td/jocs-estacio.js) i els personatges a la seua sala */
+#td-mini { position: fixed; inset: 0; z-index: 9000; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: max(12px, env(safe-area-inset-top)) 14px max(12px, env(safe-area-inset-bottom)); box-sizing: border-box; overflow-y: auto; background: #140d12; color: #fbf3e2; }
+.mj-cap { display: flex; align-items: center; gap: 12px; width: min(620px, 100%); } .mj-cap h2 { margin: 0; font-size: 1.25rem; color: #ffd27a; } .mj-ronda { margin-left: auto; color: #cbb999; } .mj-cap button { min-width: 44px; min-height: 44px; }
+.mj-ajuda, .mj-diu { width: min(620px, 100%); margin: 0; line-height: 1.4; } .mj-ajuda { color: #cbb999; } .mj-diu { min-height: 1.5em; text-align: center; font-weight: 700; color: #ffd27a; }
+.mj-cos { width: min(620px, 100%, calc(100dvh - 300px)); min-width: min(300px, 100%); } .mj-tauler { display: block; width: 100%; height: auto; border-radius: 18px; touch-action: manipulation; } .mj-tauler:focus-visible { outline: 3px solid #7ff6ff; } .mj-mar { cursor: crosshair; }
+.mj-eix { cursor: pointer; outline: none; } .mj-eix:focus-visible > circle { stroke: #fff; stroke-width: 3; } #td-mini.feta .mj-tauler { outline: 4px solid #7dffb0; }
+.mj-peces, .mj-ops { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 10px; } .mj-peces span { display: flex; align-items: center; gap: 4px; } .mj-peces svg { width: 44px; height: 44px; } .mj-peces .zero { opacity: 0.35; } .mj-peces button { min-height: 44px; margin-left: 8px; }
+.mj-ops button { flex: 1 1 0; min-height: 60px; font-size: 1.1rem; display: flex; align-items: center; justify-content: center; gap: 10px; } .mj-ops svg { width: 38px; height: 34px; }
+.mj-so { opacity: 0; } .mj-eco { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .mj-gira { animation: mj-gira var(--t) linear infinite; } .mj-gira.r { animation-direction: reverse; } .mj-eix.mal .mj-r { animation: mj-mal 0.3s linear; } .mj-torna { animation: mj-torna 1.4s linear forwards; }
+  .mj-so { animation: mj-so 1.2s ease-out; } .mj-eco { animation: mj-eco 1.9s ease-out backwards; } .npc-viu { transform-box: fill-box; transform-origin: 50% 100%; animation: dl-re 2.6s ease-in-out infinite alternate; } .npc-guaita { animation: npc-guaita 4.5s ease-in-out infinite; }
+}
+@media (prefers-reduced-motion: reduce) { .mj-so { opacity: 0.5; } .mj-eco { opacity: 1; } }
+@keyframes mj-gira { to { transform: rotate(360deg); } } @keyframes mj-mal { 0%, 100% { transform: none; } 25%, 75% { transform: translateX(-5px); } 50% { transform: translateX(5px); } } @keyframes mj-torna { 70% { opacity: 1; } to { opacity: 0; } }
+@keyframes mj-so { from { transform: scale(0.05); opacity: 0.9; } to { transform: scale(1); opacity: 0; } } @keyframes mj-eco { 0% { opacity: 0; } 12%, 45% { opacity: 1; } 100% { opacity: 0; } } @keyframes npc-guaita { 0%, 60%, 100% { transform: translateX(34px); } 72%, 88% { transform: none; } }

@@ -576,7 +576,13 @@ Tot amagat a la web, com la resta de l'Estació.
   Sense la primera peça, per ràdio; amb ella, al moll. La finestra és `#td-dialeg` (a `NAV`).
 - **Canvis per a sempre** (`canvi`): els peücs de Tòfol, el coll de Set i el vidre lila d'Ona. `tdCanviFet` mira les dues partides (la de l'altre ve del núvol): **els veieu els dos**.
 - **«Qui diu set»** (`joc-set.js`, `TD_JOCS`): es pot repetir des de la fitxa de Set. No dona res.
-Consola: «🛰️ Estació» i `tdDev.estacio(n)`. Proves: `tools/proves/estacio.py` i `amistat.py`.
+- **Les missions grans** (`missions.js`, `TD_MISSIONS`): una als 5 cors per personatge, i en acabar-la es muda a l'Estació (`td.npc.viu`). `cal` són els cors que fan falta amb uns altres i `peca` la sala on viurà. Els `passos` van en orde: `lin` (escena, amb tria `o`), `busca` (una cosa amagada en una sala, `TD_OBJECTES` i `TD_OBJ_LLOC`), `joc` (minijoc) i `comic`. El pas es guarda a `td.npc.mis[qui]` = fetes×10 + pas; una vegada començada, ja no s'atura encara que baixen els cors.
+- **El sostre** (`tdAmisSostre`): fins que no es fa la missió que toca, l'amistat no passa dels seus cors. En les proves, `td.npc.mis[qui] = 10` la dona per feta.
+- **Minijocs** (`jocs-estacio.js`, `TD_MINI`): `engranatges` (els taulers ixen de `tools/esbossos/engranatges_nivells.py`), `sonar` i `punt`. S'obrin amb `tdMiniObri(nom, fi)`, i es poden deixar i reprendre.
+- **Còmics de les arribades** (`comic-arribades.js`): `arriba<qui>`. No ixen a soles: els obri la missió, i després són al cine. No ixen a la web mentre l'Estació hi estiga amagada.
+- De visita, tot això s'apunta a la partida pròpia (`tdMeuFes`, `tdNpcFes`), i en acabar la missió es torna a casa.
+
+Consola: «🛰️ Estació», `tdDev.estacio(n)` i `tdDev.missio(qui, pas)`. Proves: `tools/proves/estacio.py`, `amistat.py`, `xarrada.py` i `missions.py`.
 
 ## Els dos nivells dels Reis i la fusió (23/12, `js/td/nadal-reis.js`)
 Ho va demanar Marc («2 de 50, un per a l'estrella i un altre per a la fórmula de fusió», només fins al 6 de gener). A la capsa de

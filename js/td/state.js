@@ -37,7 +37,7 @@ function tdNewState() {
     look: {},                                         // (24/12) armari d'aparença: carrera → { espai: el que es veu } (tdLook); el posa el món 6 de la Glacera
     comics: {},                                       // (23/12) els còmics dels Cors ja llegits: planeta → quan (js/td/comic.js)
     notes: {},                                        // (22/12) notes perdudes trobades: id → quan (js/td/notes.js)
-    npc: { v: 2, amis: {}, vist: {}, viu: {}, ult: {}, usat: {}, dia: { d: "", n: {}, on: 0 }, dit: {}, rec: {}, fets: [] },                      // (26/12) amistat amb els personatges de l'Estació i diàlegs ja vistos (js/td/amistat.js)
+    npc: { v: 2, amis: {}, vist: {}, viu: {}, mis: {}, ult: {}, usat: {}, dia: { d: "", n: {}, on: 0 }, dit: {}, rec: {}, fets: [] },                      // (26/12) amistat amb els personatges de l'Estació i diàlegs ja vistos (js/td/amistat.js)
     estacio: { nota: 0, niv: {} },                    // (26/12) l'Estació: quan has agafat la nota del plànol, i cada peça (1-7) amb el seu estat (js/td/nivells.js)
     log: [],                                          // què s'ha estudiat (els 40 últims)
     daily: { date: "", alg: 0, prg: 0 },
@@ -197,7 +197,7 @@ function tdLoad(fromRaw = null) { // fromRaw: una partida que no és la d'este d
     td.a2 = tdCleanA2(td.a2);
     if (typeof tdCleanSuits === "function") td.suits = tdCleanSuits(td.suits);
     td.look = tdCleanLook(td.look);
-    td.comics = Object.fromEntries(Object.keys(data.comics || {}).filter(p => /^((terra|abisme|metropoli|glacera)[123]?|estacio1)$/.test(p) && data.comics[p]).map(p => [p, Number(data.comics[p]) || 1]));
+    td.comics = Object.fromEntries(Object.keys(data.comics || {}).filter(p => /^((terra|abisme|metropoli|glacera)[123]?|estacio1|arriba[a-z]+)$/.test(p) && data.comics[p]).map(p => [p, Number(data.comics[p]) || 1]));
     td.estacio = tdEstacioNet(td.estacio);
     if (typeof tdNpcNet === "function") td.npc = tdNpcNet(td.npc);
     if (!td.estacio.nota && typeof tdNpcNet === "function") td.npc = tdNpcNet(null); // (sense la nota del plànol encara no has pogut conéixer ningú: els que havien parlat amb Tòfol a les proves del 26/12)

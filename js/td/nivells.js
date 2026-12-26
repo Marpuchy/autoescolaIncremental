@@ -74,11 +74,11 @@ const TD_NPC_LLOC = {
     : `<clipPath id="npc-sostre"><path d="M900 14H1290V420H900Z"/></clipPath><g clip-path="url(#npc-sostre)"><g class="npc-baixa${est === "obri" ? " ara" : ""}"><path d="M1095 -300V70" stroke="#f4e6d0" stroke-width="2.5"/><svg x="1007" y="58" width="176" height="188" viewBox="0 0 240 256">${tdNpcDins("filo", est)}</svg></g></g>` },
 };
 function tdNpcDins(w, est) { return tdNpcSvg(w, est === "obri" ? "sorpres" : "normal").replace(/^<svg[^>]*>|<\/svg>$/g, ""); }
-const tdNpcPosat = w => tdEstacioOberta() && !!tdMeu().estacio.nota && !tdNpcViu(w); // ja és al seu lloc: algú ha llegit la nota i encara no s'ha mudat a l'estació
+const tdNpcPosat = w => tdEstacioOberta() && !!tdMeu().estacio.nota && !tdNpcViu(w) && !(w === "set" && /^amaga/.test(tdMissioBusca("set") || "")); // ja és al seu lloc: algú ha llegit la nota i encara no s'ha mudat a l'estació
 const tdNpcAci = sala => Object.keys(TD_NPC_LLOC).filter(w => TD_NPC_LLOC[w].sala === sala && tdNpcPosat(w) && typeof TD_ESTACIO_ART !== "undefined");
 let tdNpcObri = null; // el que s'està destapant ara
 const tdNpcSala = sala => tdNpcAci(sala).map(w => { const Q = TD_NPC_LLOC[w], con = tdNpcConegut(w), [x, y, a, b] = con ? Q.hit : Q.amagat;
-  return `<g class="npc-sala" id="npc-${w}">${Q.dibuix(tdNpcObri === w ? "obri" : con ? "fora" : "amagat")}</g><rect class="hub-hit" data-td="npc:${w}" tabindex="0" role="button" aria-label="${con ? TD_NPCS[w].nom : Q.nom}" x="${x}" y="${y}" width="${a}" height="${b}" fill="transparent"></rect>`; }).join("");
+  return `<g class="npc-sala" id="npc-${w}">${Q.dibuix(tdNpcObri === w ? "obri" : con ? "fora" : "amagat")}</g><rect class="hub-hit" data-td="npc:${w}" tabindex="0" role="button" aria-label="${con ? TD_NPCS[w].nom : Q.nom}" x="${x}" y="${y}" width="${a}" height="${b}" fill="transparent"></rect>`; }).join("") + tdObjSvg(sala);
 function tdNpcToca(w) {
   if (tdlg || tdNpcObri) return;
   if (tdNpcConegut(w)) return tdXarra(w);

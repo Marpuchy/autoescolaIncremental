@@ -20,7 +20,7 @@ function tdShipIcon() {
 
 // ---- l'interior: cada sala és una escena en perspectiva (tools/nau.js → js/data/ship-art.js); les portes porten d'una a l'altra
 let tdShipRoom = "control";
-const TD_SHIP_BTN = { "sala:abi": "🟣 Estació del Silenci", "sala:abf": "🟢 Cúpula de kelp", "sala:mti": "🏢 El gratacel", "sala:mtf": "🌳 El parc", "sala:gli": "🧊 L'arxiu", "sala:glf": "🌲 La taigà", pc: "💻 Informàtica", bag: "🎒 Forestal", grimori: "📖 Grimori", notes: "📔 Notes", estacio: "🛰️ L'Estació", missatges: "📨 Missatges", mirar: "🔭 Telescopi", cat: "🐈 La gata", exit: "🪐 Mapa", lock: "🔒 Tancada", cine: "🎬 Cartellera", "cine:comics": null, "cine:mitics": null, "cine:fusions": null, "cine:gemmes": null, plant: null, case: null, memo: null };
+const TD_SHIP_BTN = { "sala:abi": "🟣 Estació del Silenci", "sala:abf": "🟢 Cúpula de kelp", "sala:mti": "🏢 El gratacel", "sala:mtf": "🌳 El parc", "sala:gli": "🧊 L'arxiu", "sala:glf": "🌲 La taigà", pc: "💻 Informàtica", bag: "🎒 Forestal", grimori: "📖 Grimori", notes: "📔 Notes", estacio: "🛰️ L'Estació", missatges: "📨 Missatges", "npc:tofol": "💬 Tòfol", "npc:ona": "💬 Ona", "npc:set": "💬 Set", "npc:filo": "💬 Filomena", mirar: "🔭 Telescopi", cat: "🐈 La gata", exit: "🪐 Mapa", lock: "🔒 Tancada", cine: "🎬 Cartellera", "cine:comics": null, "cine:mitics": null, "cine:fusions": null, "cine:gemmes": null, plant: null, case: null, memo: null };
 function tdOpenShip(roomId = "control") {
   $("space").hidden = true; cancelAnimationFrame(tdSpaceRaf); document.body.classList.remove("space-open");
   $("ship").hidden = false; tdOnEarth = false;
@@ -84,6 +84,7 @@ function tdShipSpot(id) {
   else if (id === "cine" || id.startsWith("cine:")) tdCineOpen(id.slice(5) || undefined);
   else if (id === "notes") tdNotesOpen();
   else if (id === "estacio") tdPlanolOpen();
+  else if (id.startsWith("npc:")) tdXarra(id.slice(4));
   else if (id === "missatges") tdMissatgesOpen();
   else if (id === "mirar") tdMiraGlacera();
   else if (id === "exit") tdCloseShip();
