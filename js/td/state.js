@@ -35,6 +35,7 @@ function tdNewState() {
     seenDef: {},                                      // criatures ja mirades al grimori (per a il·luminar les noves)
     suits: { got: [], on: {} },                       // (22/12) vestits de l'estudiant: els que té i el posat a cada carrera (js/td/art/16-vestits.js)
     look: {},                                         // (24/12) armari d'aparença: carrera → { espai: el que es veu } (tdLook); el posa el món 6 de la Glacera
+    cine: {},                                         // quan has vist per última vegada cada animació, al cine (js/td/cine.js)
     comics: {},                                       // (23/12) els còmics dels Cors ja llegits: planeta → quan (js/td/comic.js)
     notes: {},                                        // (22/12) notes perdudes trobades: id → quan (js/td/notes.js)
     npc: { v: 2, amis: {}, vist: {}, viu: {}, mis: {}, ult: {}, usat: {}, tria: {}, enc: {}, dia: { d: "", n: {}, on: 0 }, dit: {}, rec: {}, fets: [] },                      // (26/12) amistat amb els personatges de l'Estació i diàlegs ja vistos (js/td/amistat.js)
@@ -198,6 +199,7 @@ function tdLoad(fromRaw = null) { // fromRaw: una partida que no és la d'este d
     td.a2 = tdCleanA2(td.a2);
     if (typeof tdCleanSuits === "function") td.suits = tdCleanSuits(td.suits);
     td.look = tdCleanLook(td.look);
+    td.cine = Object.fromEntries(Object.entries(data.cine && typeof data.cine === "object" ? data.cine : {}).filter(([k, v]) => /^[a-zA-Z0-9:]{3,60}$/.test(k) && Number(v) > 0).map(([k, v]) => [k, Number(v)]));
     td.comics = Object.fromEntries(Object.keys(data.comics || {}).filter(p => /^((terra|abisme|metropoli|glacera)[123]?|estacio[123]|(arriba|gran)[a-z]+|sopar)$/.test(p) && data.comics[p]).map(p => [p, Number(data.comics[p]) || 1]));
     td.estacio = tdEstacioNet(td.estacio);
     if (typeof tdNpcNet === "function") td.npc = tdNpcNet(td.npc);
