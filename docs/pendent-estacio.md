@@ -1,6 +1,6 @@
 # L'Estació: un sol per a la Glacera (pla, 26/12/2026)
 
-**Estat: proposta, pendent que Marc l'aprove.** No hi ha res dibuixat ni programat.
+**Estat (26/12):** pla aprovat per parts. Dibuixos fets: les dues Úniques (aprovades) i els quatre personatges (per a revisar). Res programat.
 
 ## Decidit per Marc (26/12)
 - La història seguix a la Glacera: amb el sol menut furtat a l'Oblit es construïx una **estació en òrbita**, i el planeta torna a ser habitable.
@@ -33,6 +33,8 @@ Un per planeta (corregit per Marc el 26/12: només un ha de vindre de les notes)
 | **Ona** | Llúdria de mar, rescatadora | Abisme | Trau del fons el que han perdut els altres | Alegre, ho conta tot | Una frase: va trobar un telegrama sense firma que deia «encara soc ací» |
 | **Set** (R-07) | Robot vigilant | Metròpoli | Vigila una torre on ja no queda ningú | Literal; fa gràcia sense voler | **És qui escrivia les del gratacel** |
 | **Bruc** | Ermini, repartidor en trineu | Glacera | Porta paquets encara que no hi haja carreteres | Ràpid i fanfarró | Res |
+
+Dibuixos (plans i sense vora, com l'axolot i la granota; les criatures sí que porten neó): `tools/esbossos/estacio_personatges.py`.
 
 Cada un ajuda els dos jugadors al seu planeta: Marc i Alba parlen amb el mateix, però amb diàlegs diferents.
 La **nau** (només veu) i el **sol menut** (sense cara: parla amb la llum) també hi són, però no compten com a personatges.
@@ -143,9 +145,9 @@ Les sales i els sis mons de la Glacera es queden com estan.
 - **El final:** una escena llarga entre els dos. L'ombra tapa el sol; els quatre personatges encenen el seu llum, un a un, **cada un des del seu planeta**; els espills s'obrin, l'anell es tanca i es fa de dia per primera vegada.
 - Dos còmics, a l'inici i al final. Tot es pot tornar a vore al cine, amb una secció nova: «L'Estació».
 
-## Les dues Úniques (triades per Marc el 26/12; dibuixos per a revisar)
+## Les dues Úniques (aprovades per Marc el 26/12)
 - **Marc, el Falcó solar:** robot amb **quatre ales** de plaques i **dues cues** de cinta. Es carrega al sol i cau en picat. Llum i Elèctric.
-- **Alba, la Manta de l'alba:** raia feta de línies de llum, amb una cua llarga de punts. Plana per damunt del camí. Llum i Aigua.
+- **Alba, la Manta de l'alba:** raia feta de línies de llum, amb una cua llarga de punts. Plana per damunt del camí. Llum i Aigua. Color: tot or.
 - Inspirades en dues imatges que va passar Marc, sense copiar-ne el dibuix. Esbossos: `tools/esbossos/estacio_falco.py` i `estacio_manta.py`.
 
 Com les altres Úniques: ocupen un buit normal, van a totes les sales i pugen amb saber.
