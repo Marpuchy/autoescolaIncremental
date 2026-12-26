@@ -68,11 +68,17 @@ function tdEstacioTaula() {
     <path d="M-22 -112L-74 -138H74L22 -112Q0 -106 -22 -112Z" fill="#4b5361"/><path d="M-76 -148V-138Q0 -112 76 -138V-148Z" fill="#59637e"/><ellipse cy="-148" rx="76" ry="16" fill="#7a8498"/><ellipse cy="-149" rx="60" ry="11" fill="#1c1838"/><ellipse class="tde-llum" cy="-149" rx="50" ry="8" fill="#bfa8ff"/>
     <path class="tde-llum" d="M-50 -149L-76 -196A78 28 0 0 1 76 -196L50 -149Z" fill="#bfa8ff" opacity="0.14"/><g class="tde-sura"><g transform="translate(0 -198) scale(0.78 0.34)">${t}</g><circle cy="-199" r="23" fill="#dff4ff" opacity="0.85"/><path d="M-18 -204q9 -7 17 0t17 -2M-15 -191q9 -6 17 0t13 -1" stroke="#7fc4e4" stroke-width="3.500" fill="none" stroke-linecap="round"/></g></g>` };
 }
+// una tele penjada a la paret esquerra, entre la porta i el fons: amb la mateixa càmera que tools/nau.js (P)
 function tdMissatgesPantalla() {
-  const nous = tdMissatges().filter(k => !tdMissatgeLlegit(k)).length;
-  return { spot: "missatges", title: nous ? `Missatges: ${nous} per llegir` : "Els missatges rebuts", hit: [1072, 440, 116, 296], svg: `<g transform="translate(1130 734)"><ellipse cy="2" rx="40" ry="7" fill="#000" opacity="0.32"/><path d="M-30 0L-24 -10H24L30 0Q0 7 -30 0Z" fill="#39414f"/><path d="M-9 -8V-176H9V-8Z" fill="#59637e"/><path d="M2 -8V-176H9V-8Z" fill="#434b5a"/>
-    <path d="M-34 -166H34L42 -148H-42Z" fill="#4b5361"/><path d="M-26 -160H26" stroke="#7ff6ff" stroke-width="3" stroke-dasharray="6 5"/><rect x="-58" y="-272" width="116" height="100" rx="9" fill="#2b313d"/><rect x="-54" y="-268" width="108" height="92" rx="6" fill="#59637e"/><rect x="-47" y="-261" width="94" height="78" rx="3" fill="#0a2038"/>
-    <path d="${Array.from({ length: 9 }, (_, i) => `M-47 ${-257 + i * 9}H47`).join("")}" stroke="#123a5c" stroke-width="1.500"/><g${nous ? ' class="tde-llum"' : ""}><rect x="-26" y="-242" width="52" height="36" rx="4" fill="#0a2038" stroke="#7ff6ff" stroke-width="4"/><path d="M-24 -240L0 -221L24 -240" stroke="#7ff6ff" stroke-width="4" fill="none" stroke-linejoin="round"/></g>${nous ? '<circle cx="28" cy="-243" r="8" fill="#ff5a5a" stroke="#0a2038" stroke-width="3"/>' : ""}<path d="M-26 -194H8" stroke="#7ff6ff" stroke-width="3" opacity="0.6"/></g>` };
+  const nous = tdMissatges().filter(k => !tdMissatgeLlegit(k)).length, P = (x, y, z) => { const k = 1150 / (z + 3.1); return `${(800 + x * k).toFixed(1)} ${(410 + (1.45 - y) * k).toFixed(1)}`; };
+  const Z0 = 2.08, Z1 = 3.3, Y0 = 1.16, Y1 = 2.04, D = -1.92; // de prop a lluny, de baix a dalt; D: el davant de la tele
+  const T = (u, v) => P(D, Y0 + (Y1 - Y0) * v, Z0 + (Z1 - Z0) * u), pol = (L, a) => `<path d="M${L.map(([u, v]) => T(u, v)).join("L")}Z" ${a}/>`, rec = (a, b, c, d, at) => pol([[a, d], [c, d], [c, b], [a, b]], at), lin = (L, a) => `<path d="M${L.map(([u, v]) => T(u, v)).join("L")}" fill="none" stroke-linejoin="round" stroke-linecap="round" ${a}/>`;
+  const marca = nous ? ' class="tde-llum"' : "";
+  return { spot: "missatges", title: nous ? `Missatges: ${nous} per llegir` : "Els missatges rebuts", hit: [354, 268, 96, 206], svg: `<path d="M${[[Z0 - 0.02, Y1 - 0.02], [Z1 + 0.05, Y1 - 0.02], [Z1 + 0.05, Y0 - 0.06], [Z0 - 0.02, Y0 - 0.06]].map(([z, y]) => P(-2, y, z)).join("L")}Z" fill="#000" opacity="0.25"/>
+    <path d="M${P(-2, Y1, Z0)}L${P(D, Y1, Z0)}L${P(D, Y0, Z0)}L${P(-2, Y0, Z0)}Z" fill="#14181f"/>${rec(0, 0, 1, 1, 'fill="#2b313d"')}${rec(0.045, 0.07, 0.955, 0.94, 'fill="#0a2038"')}
+    ${Array.from({ length: 11 }, (_, i) => lin([[0.05, 0.12 + i * 0.075], [0.95, 0.12 + i * 0.075]], 'stroke="#123a5c" stroke-width="1.5"')).join("")}${pol([[0.07, 0.92], [0.42, 0.92], [0.2, 0.09], [0.07, 0.09]], 'fill="#7ff6ff" opacity="0.07"')}
+    <g${marca}>${rec(0.14, 0.36, 0.86, 0.72, 'fill="#0a2038" stroke="#7ff6ff" stroke-width="4" stroke-linejoin="round"')}${lin([[0.16, 0.7], [0.5, 0.5], [0.84, 0.7]], 'stroke="#7ff6ff" stroke-width="4"')}</g>${lin([[0.3, 0.19], [0.7, 0.19]], 'stroke="#7ff6ff" stroke-width="3" opacity="0.6"')}
+    ${nous ? `<ellipse cx="${T(0.85, 0.73).split(" ")[0]}" cy="${T(0.85, 0.73).split(" ")[1]}" rx="6" ry="9.5" fill="#ff5a5a" stroke="#0a2038" stroke-width="3"/>` : ""}${rec(0.46, 0.02, 0.54, 0.045, `fill="${nous ? "#ff5a5a" : "#3cc46a"}"`)}` };
 }
 
 // ---------------------------------------------------------------- la finestra del plànol

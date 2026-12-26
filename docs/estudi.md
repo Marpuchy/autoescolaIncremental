@@ -551,7 +551,7 @@ Tancada a la web publicada: amb `TD_ESTACIO_LIVE = false` ni es veu ni es descar
 tots dos heu recuperat la Glacera. A la sala de control hi ha, com a punts de la nau:
 - **El pedestal** (`tdEstacioTaula`): obri el plànol (`tdPlanolOpen`), un anell de set trossos (`TD_ESTACIO`, en ordre; `peca` és [Marc, Alba]) i el planeta segons
   les peces fetes (`td.estacio.fetes`, 0-7). Els caps dels personatges van dins de la seua zona, amb els cors de l'amistat.
-- **La pantalla** (`tdMissatgesPantalla`), a la dreta dels comandaments: els missatges rebuts. Un de nou és una fitxa a `TD_MISSATGES`.
+- **La pantalla** (`tdMissatgesPantalla`), una tele a la paret esquerra: els missatges rebuts. Un de nou és una fitxa a `TD_MISSATGES`.
 - **El còmic** `estacio1` («El missatge», `comic-estacio.js`) ix a soles en entrar a la nau, després del del Cor de la Glacera. Dos camps nous dels còmics: `quan`
   (condició pròpia) i `viu` (les vinyetes que ja han eixit continuen movent-se). Les classes són `cq-`: `ce-` ja és de les cerimònies.
 - Qui envia el missatge no se sap i **no s'explica encara enlloc** (Marc, 26/12).
