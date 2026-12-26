@@ -92,21 +92,21 @@ TD_MINI.sonar = tdJocSonar(TD_SONAR, "Cinc boies", "Toca l'aigua per a llançar 
 const TD_PUNT = [["DDRR", "DRDR"], ["DDRDDR", "RDDRDD"], ["DRRDDRRD", "DDRRDRDR"]];
 const TD_PUNT_COL = ["#e8604a", "#ffd27a", "#5fb8a8"];
 TD_MINI.punt = { titol: "El jersei a mitges", rondes: TD_PUNT.length, ajuda: "Mira bé la passada i, quan es tape, fes-la de memòria. Si t'equivoques, es desfan dos punts i els tornes a vore.",
-  pinta(J) {
-    const F = TD_PUNT[J.ronda]; let fila = 0, k = 0, vist = true, t = 0; J.F = F; J.estat = () => ({ fila, k, vist });
+  pinta(J, L = TD_PUNT, col = TD_PUNT_COL, dits = ["Mira tu quines mans!", "Aixina, aixina!", "Acabat! Ai, que ens ha quedat gran…"]) { // (L, col i dits: per a fer-ne un altre amb unes altres passades)
+    const F = L[J.ronda]; let fila = 0, k = 0, vist = true, t = 0; J.F = F; J.estat = () => ({ fila, k, vist });
     const punt = (x, y, c, col, o = 1) => c === "D" ? `<path d="M${x - 13} ${y - 11}Q${x - 2} ${y - 6} ${x} ${y + 12}Q${x + 2} ${y - 6} ${x + 13} ${y - 11}" fill="none" stroke="${col}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" opacity="${o}"/>` : `<path d="M${x - 14} ${y + 3}Q${x - 7} ${y - 10} ${x} ${y + 1}T${x + 14} ${y - 2}" fill="none" stroke="${col}" stroke-width="8" stroke-linecap="round" opacity="${o}"/>`;
     const pinta = (cau = -1) => { const n = F[0].length, w = 400 / n, X = i => w * (i + 0.5), fet = [];
-      for (let r = 0; r < J.ronda; r++) for (const f of TD_PUNT[r]) fet.push([f, TD_PUNT_COL[r % 3]]); for (let r = 0; r < fila; r++) fet.push([F[r], TD_PUNT_COL[J.ronda % 3]]);
+      for (let r = 0; r < J.ronda; r++) for (const f of L[r]) fet.push([f, col[r % 3]]); for (let r = 0; r < fila; r++) fet.push([F[r], col[J.ronda % 3]]);
       const roba = fet.slice(-4).map(([f, c], i, A) => { const y = 250 - (A.length - i) * 32; return Array.from({ length: 12 }, (_, j) => punt(17 + j * 33.3, y, f[j % f.length], c)).join(""); }).join("");
       J.cos.innerHTML = `<svg class="mj-tauler mj-llana" viewBox="0 0 400 320" aria-hidden="true"><rect width="400" height="320" rx="18" fill="#3a241c"/>${roba}<path d="M6 262H394" stroke="#c9a87a" stroke-width="7" stroke-linecap="round"/><circle cx="394" cy="262" r="9" fill="#e8604a"/>
-        ${[...F[fila]].map((c, i) => i < k ? punt(X(i), 288, c, TD_PUNT_COL[J.ronda % 3]) : vist || i <= cau ? `<g class="${vist ? "" : "mj-torna"}">${punt(X(i), 288, c, "#fff4e0", 0.75)}</g>` : `<circle cx="${X(i)}" cy="288" r="${i === k ? 9 : 6}" fill="${i === k ? "#ffd27a" : "#6a4a3a"}"/>`).join("")}</svg>
+        ${[...F[fila]].map((c, i) => i < k ? punt(X(i), 288, c, col[J.ronda % 3]) : vist || i <= cau ? `<g class="${vist ? "" : "mj-torna"}">${punt(X(i), 288, c, "#fff4e0", 0.75)}</g>` : `<circle cx="${X(i)}" cy="288" r="${i === k ? 9 : 6}" fill="${i === k ? "#ffd27a" : "#6a4a3a"}"/>`).join("")}</svg>
         <div class="mj-ops">${vist ? '<button data-punt="ja">Ja me\'l sé</button>' : '<button data-punt="D"><svg viewBox="-20 -18 40 36" aria-hidden="true">' + punt(0, 0, "D", "#2a1c00") + '</svg>Dret</button><button data-punt="R"><svg viewBox="-20 -18 40 36" aria-hidden="true">' + punt(0, 0, "R", "#2a1c00") + "</svg>Revés</button>"}</div>`;
       if (!J.feta) J.cos.querySelector("button")?.focus({ preventScroll: true }); };
     const llig = () => [...F[fila]].map(c => c === "D" ? "dret" : "revés").join(", ");
     const mostra = () => { vist = true; k = 0; J.diu(`La passada: ${llig()}.`); pinta(); };
     J.cos.onclick = ev => { const b = ev.target.closest("[data-punt]")?.dataset.punt; if (!b || J.feta) return;
       if (b === "ja") { vist = false; J.diu(["Un, dos…", "Va, va, que jo compte.", "No em mires a mi, mira la llana."][Math.floor(Math.random() * 3)]); return pinta(); }
-      if (F[fila][k] === b) { k++; if (k < F[fila].length) return pinta(); fila++; if (fila < F.length) return mostra(); fila = F.length - 1; pinta(); J.guanya(["Mira tu quines mans!", "Aixina, aixina!", "Acabat! Ai, que ens ha quedat gran…"][J.ronda]); return; }
+      if (F[fila][k] === b) { k++; if (k < F[fila].length) return pinta(); fila++; if (fila < F.length) return mostra(); fila = F.length - 1; pinta(); J.guanya(dits[J.ronda]); return; }
       const cau = k; k = Math.max(0, k - 2); J.diu("Ui, n'ha caigut un. Pas enrere i avant."); pinta(cau); clearTimeout(t); t = setTimeout(() => { if (tdMini === J && !vist && !J.feta) pinta(); }, 1400); };
     J.net = () => clearTimeout(t); mostra();
   } };

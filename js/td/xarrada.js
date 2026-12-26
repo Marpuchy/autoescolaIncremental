@@ -86,6 +86,7 @@ function tdXarraVa(w) {
   if (tdMissioFes(w)) return; // la seua missió, si en té una a mitges o ja li toca
   // la seua història, si s'acaba d'obrir una escena
   const esc = tdDialegsOberts(w).find(id => !tdDialegVist(id) && TD_DIALEGS[id].qui.every(tdNpcConegut)); if (esc) return tdDialegObri(esc);
+  if (tdEncFes(w)) return; // un encàrrec (encarrecs.js)
   const { F, classe, fet, clau, passa } = tdXarraTria(w), id = tdXarraId(w, F), ara = Date.now();
   tdNpcFes(N => { const D = tdXarraDia(N); if (classe === "normal") D.n[w] = (D.n[w] || 0) + 1; if (classe === "fet") D.n[w + "e"] = (D.n[w + "e"] || 0) + 1; if (fet?.k === "parlat") D.n[w + "x" + fet.id] = 1; if (clau) N.dit[clau] = ara; if (F.una) N.dit[F.una] = ara; if (fet || passa) N.usat[w] = Math.max(N.usat[w] || 0, fet?.t || passa);
     N.ult[w] = ara; N.rec[w] = [...(N.rec[w] || []), id].slice(-14); if (classe !== "prou") { N.fets = N.fets.filter(f => !(f.k === "parlat" && f.id === w)); N.fets.push({ k: "parlat", id: w, t: ara }); N.fets = N.fets.slice(-14); } });

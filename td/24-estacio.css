@@ -167,6 +167,11 @@ body:has(#td-dialeg) :is(#ship-scene, #ship-info) { visibility: hidden; } /* (qu
 .mj-llum { opacity: 0; } .mj-fin.on .mj-llum { opacity: 1; } .mj-fin:focus-visible > rect:first-child { stroke-width: 9; } .mj-mira .mj-fin { cursor: default; }
 .mj-pista { margin: 0 0 10px; padding: 12px 14px; min-height: 5.6em; display: grid; place-content: center; text-align: center; line-height: 1.35; font-size: 1.05rem; background: #f7ecd6; color: #3a2418; border-radius: 14px; }
 .mj-jers { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; } .mj-jers button { display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 2px; padding: 8px 4px; min-height: 92px; min-width: 0; } .mj-jers svg { width: 100%; max-width: 110px; height: auto; } .mj-jers small { font-size: 0.75rem; line-height: 1.1; } .mj-jers :disabled { opacity: 0.6; } .mj-jers .mal { border-color: #ff8a6a; }
+.mj-foc { transition: none; } .mj-lents { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); column-gap: 18px; gap: 6px; margin-top: 12px; } .mj-lents label { display: grid; gap: 2px; font-weight: 700; color: #ffd27a; } .mj-lents input { width: 100%; height: 44px; margin: 0; accent-color: #e8604a; touch-action: none; }
+.mj-neu { cursor: pointer; outline: none; } .mj-neu:focus-visible rect { stroke: #ff7a4a; stroke-width: 5; }
+.mj-taula { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; } .mj-com { width: 112px; text-align: center; color: #ffd27a; flex: none; } .mj-com svg { width: 100%; height: 112px; display: block; } .mj-plat { flex: 1; min-width: 0; display: flex; justify-content: center; gap: 6px; padding: 22px 10px; background: #fff; border: 8px solid #e8dcc8; border-radius: 50%; } .mj-plat span { width: 46px; height: 46px; display: grid; place-content: center; font-size: 2rem; border-radius: 50%; background: #efe6d6; }
+.mj-rebost { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; } .mj-rebost button { display: grid; justify-items: center; gap: 2px; padding: 6px 2px; min-height: 66px; min-width: 0; } .mj-rebost span { font-size: 1.6rem; } .mj-rebost small { font-size: 0.75rem; line-height: 1.1; } .mj-rebost .tria { border-color: #ffc23f; background: #4a3416; }
+.tde-enct { margin: 16px 0 8px; text-align: left; color: #ffc23f; } div.tde-fila { padding: 8px 14px; border-radius: 12px; }
 .ms-hora, .ms-minut, .ms-pendol { transform-box: view-box; transform-origin: 0 0; }
 @media (prefers-reduced-motion: no-preference) {
   .mj-gira { animation: mj-gira var(--t) linear infinite; } .mj-gira.r { animation-direction: reverse; } .mj-eix.mal .mj-r { animation: mj-mal 0.3s linear; } .mj-torna { animation: mj-torna 1.4s linear forwards; }
@@ -216,3 +221,4 @@ body.tdb-away #tdb-llum { display: none; }
 .tde-text button + button { margin-left: 8px; }
 /* l'Estació al mapa dels planetes */
 .tdsp-anell { transform-origin: 0 0; } @media (prefers-reduced-motion: no-preference) { .tdsp-anell { animation: mj-gira 150s linear infinite; } }
+.tde-reg { overflow-y: auto; } .tde-reg .tde-llista { max-height: none; overflow: visible; flex: none; }

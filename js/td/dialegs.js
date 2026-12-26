@@ -7,7 +7,7 @@ let tdlgUid = 0;
 
 // el dibuix d'un personatge amb una cara; ocult: no li poses encara el canvi (dins de l'escena on passa)
 function tdNpcSvg(w, cara, vb = "0 0 240 256", ocult = false) {
-  const A = TD_ESTACIO_ART[w], [ulls, boca, oberta] = A.car[cara] || A.car.normal, c = A.canvi, x = c && !ocult && tdCanviFet(c.id) ? c.svg : "", k = `dl${++tdlgUid}-`;
+  const A = tdRoba(w, TD_ESTACIO_ART[w], cara, ocult), [ulls, boca, oberta] = A.car[cara] || A.car.normal, c = A.canvi, x = c && ocult !== c.id && tdCanviFet(c.id) ? c.svg : "", k = `dl${++tdlgUid}-`;
   const cos = A.cos.replace("@@D@@", c?.darrere ? x : "").replace("@@U@@", ulls).replace("@@B@@", `<g class="dl-t">${boca}</g><g class="dl-o">${oberta}</g>`) + (c?.darrere ? "" : x);
   return `<svg viewBox="${vb}" aria-hidden="true">${cos.replace(/(\bid="|url\(#)/g, `$1${k}`)}</svg>`;
 }
@@ -70,7 +70,7 @@ function tdlgTecla(ev) {
 }
 // ---- pintar
 function tdlgPinta(w, cara, reac) {
-  const { D, el, fi } = tdlg, dos = D.qui.length > 1, seg = dos && w === D.qui[1], oc = !!D.canvi && !fi, [A, B] = seg ? [".b", ".a"] : [".a", ".b"], a = tdlgQ(`:is(.dl-cos, .dl-viu)${A}`), b = tdlgQ(`:is(.dl-cos, .dl-viu)${B}`), dins = n => n?.matches(".dl-viu") ? t => t.replace(/^<svg[^>]*>|<\/svg>$/g, "") : t => t, r = tdlgQ(".dl-ret");
+  const { D, el, fi } = tdlg, dos = D.qui.length > 1, seg = dos && w === D.qui[1], oc = !!D.canvi && !fi && D.canvi, [A, B] = seg ? [".b", ".a"] : [".a", ".b"], a = tdlgQ(`:is(.dl-cos, .dl-viu)${A}`), b = tdlgQ(`:is(.dl-cos, .dl-viu)${B}`), dins = n => n?.matches(".dl-viu") ? t => t.replace(/^<svg[^>]*>|<\/svg>$/g, "") : t => t, r = tdlgQ(".dl-ret");
   el.classList.toggle("dreta", seg);
   a.innerHTML = dins(a)(tdNpcSvg(w, cara, undefined, oc)); if (dos) b.innerHTML = dins(b)(tdNpcSvg(D.qui[seg ? 0 : 1], reac || "normal", undefined, oc));
   a.classList.remove("calla"); b?.classList.toggle("calla", dos);
@@ -138,7 +138,7 @@ function tdRegistreOpen() {
   const box = tdCaixa(), W = Object.keys(TD_NPCS).filter(tdNpcConegut), esc = w => tdDialegsOberts(w).filter(id => tdDialegVist(id) && TD_DIALEGS[id].qui[0] === w);
   box.innerHTML = `<div class="td-card tde-card tde-reg" role="dialog" aria-label="El registre de Set"><button class="small secondary hub-card-close" data-shipinfo="close" aria-label="Tancar">✕</button><h3>📋 El registre</h3>
     <div class="tde-llista">${W.map(w => `<section><div class="tde-qui"><i style="background:${TD_ESTACIO_ART[w].fons[1]}">${tdNpcSvg(w, tdCor(w) >= 5 ? "content" : "normal", TDE_CAP[w])}</i><div><h4>${TD_NPCS[w].nom}</h4>${tdCors(tdAmistat(w))}</div></div>
-      ${esc(w).map(id => `<button class="tde-fila" data-dialeg="${id}"><span aria-hidden="true">💬</span><b>${TD_DIALEGS[id].nom}</b><small>${TD_DIALEGS[id].qui[1] ? `Amb ${TD_NPCS[TD_DIALEGS[id].qui[1]].nom}` : "Tornar a vore-la"}</small></button>`).join("")}</section>`).join("")}</div></div>`;
+      ${esc(w).map(id => `<button class="tde-fila" data-dialeg="${id}"><span aria-hidden="true">💬</span><b>${TD_DIALEGS[id].nom}</b><small>${TD_DIALEGS[id].qui[1] ? `Amb ${TD_NPCS[TD_DIALEGS[id].qui[1]].nom}` : "Tornar a vore-la"}</small></button>`).join("")}</section>`).join("")}</div>${tdEncLlista()}</div>`;
   box.hidden = false;
 }
 document.addEventListener("click", ev => {

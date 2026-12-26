@@ -35,7 +35,7 @@ with sync_playwright() as p:
         # Tòfol: escena, sac, escena, engranatges, còmic
         entra("informatic"); pg.click("[data-td='npc:tofol']"); ok(f"{qui}: comença la missió", ev("tdlg?.D.nom") == "La mudança d'un talp"); parla(0); pg.wait_for_timeout(250);
         ok(f"{qui}: a buscar el sac", ev("tdMissioBusca('tofol')") == "sac"); entra("forestal"); foto(pg, f"sac_{vw}"); pg.click("[data-td='obj:sac']"); pg.wait_for_timeout(200); ok(f"{qui}: agafat, i ja no hi és", ev("tdMissioBusca('tofol') === null && !document.querySelector(\"[data-td='obj:sac']\")"))
-        entra("informatic"); pg.click("[data-td='npc:tofol']"); parla(); pg.wait_for_selector("#td-mini"); ok(f"{qui}: els engranatges", ev("tdMini.nom") == "engranatges"); pg.click("[data-mj='ix']"); ok(f"{qui}: es pot deixar i tornar", ev("!tdMini && tdMisPas('tofol')") == 4); pg.click("[data-td='npc:tofol']"); pg.wait_for_selector("#td-mini")
+        entra("informatic"); pg.click("[data-td='npc:tofol']"); parla(); pg.wait_for_selector("#td-mini"); ok(f"{qui}: els engranatges", ev("tdMini.nom") == "engranatges"); pg.click("[data-mj='ix']"); ok(f"{qui}: es pot deixar i tornar", ev("!tdMini && tdMisPas('tofol')") == 4); pg.click("[data-td='npc:tofol']"); parla(); pg.wait_for_selector("#td-mini")
         for n in range(ev("TD_ENGR.length")):
             pg.wait_for_function(f"tdMini?.ronda === {n}"); sol = ev(f"TD_ENGR[{n}].sol")
             for i, s in enumerate(sol):
