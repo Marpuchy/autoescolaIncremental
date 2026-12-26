@@ -93,3 +93,34 @@ body:has(#td-dialeg) :is(#ship-scene, #ship-info) { visibility: hidden; } /* (qu
 /* triar de què parlar */
 .tde-qui { display: flex; align-items: center; gap: 14px; width: 100%; padding-right: 50px; box-sizing: border-box; margin-bottom: 8px; } .tde-qui i { width: 74px; height: 74px; border-radius: 50%; overflow: hidden; border: 3px solid #ffd27a; flex: none; } .tde-qui i svg { width: 100%; height: 100%; display: block; } .tde-qui h3 { margin: 0; min-height: 0; } .tde-cors { font-size: 1.15rem; }
 .tde-mes { margin: 8px 0 0; color: #bfa8ff; } .tde-text button { margin-top: 6px; min-height: 44px; min-width: 150px; } .tde-text { min-height: 122px; } .tde-planol { max-height: calc(100dvh - 310px); } .tde-ull { max-height: 420px; }
+
+/* ===== Els nivells secrets (js/td/nivells.js) ===== */
+.tdn-nota { margin: 4px auto 14px; max-width: 420px; padding: 16px 18px 14px; box-sizing: border-box; background: #efe2c2; color: #3b2a18; border-radius: 4px 10px 5px 12px; rotate: -1.2deg; box-shadow: 0 10px 0 -6px rgba(0, 0, 0, 0.35), inset 0 0 0 2px #cdb98a; text-align: center; }
+.tdn-nota svg { display: block; width: 100%; height: auto; } .tdn-nota p { margin: 8px 0 0; font: italic 1.16rem/1.35 Georgia, "Times New Roman", serif; color: inherit; } .tdn-nota .tdn-mes { font-size: 0.98rem; color: #7a3020; }
+.tde-tros.nou { transform-box: view-box; transform-origin: 0 0; }
+#tdn-clivell { position: absolute; inset: 0; z-index: 5; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 16px; background: rgba(8, 6, 18, 0.62); }
+#tdn-clivell svg { width: min(400px, 78vw, 48vh); height: auto; overflow: visible; }
+.tdn-cl path { fill: none; stroke: #fff3c4; stroke-width: 6; stroke-linejoin: round; stroke-linecap: round; stroke-dasharray: 1; } .tdn-forat { fill: #ffe9a0; stroke: #fff; stroke-width: 4; stroke-linejoin: round; transform-box: fill-box; transform-origin: 50% 50%; }
+.tdn-txt { display: grid; gap: 6px; justify-items: center; text-align: center; color: #fbf3e2; } .tdn-txt b { font-size: 1.5rem; color: #ffd27a; } .tdn-txt div { display: flex; gap: 10px; margin-top: 6px; } .tdn-txt button { min-height: 46px; min-width: 120px; }
+
+/* el silenci (js/td/battle/24-silenci.js): la barra del soroll i les criatures callades */
+#tdb-soroll { position: absolute; left: 50%; top: 10px; translate: -50% 0; z-index: 1; display: flex; align-items: center; gap: 8px; padding: 5px 12px 5px 8px; border-radius: 999px; background: rgba(12, 9, 24, 0.86); border: 2px solid #6d5aa0; pointer-events: none; }
+#tdb-soroll span { font-size: 1.15rem; line-height: 1; } #tdb-soroll i { display: block; width: min(260px, 44vw); height: 12px; border-radius: 6px; background: #2a2144; overflow: hidden; }
+#tdb-soroll b { display: block; height: 100%; background: #b48cff; transform: scaleX(0); transform-origin: 0 50%; } #tdb-soroll.alt { border-color: #ff8a5a; } #tdb-soroll.alt b { background: #ff8a5a; }
+.tdb-tower.calla .tdc { opacity: 0.4; filter: grayscale(1); }
+@media (prefers-reduced-motion: no-preference) {
+  .tde-tros.nou { animation: tdn-peca 0.9s cubic-bezier(0.2, 0.9, 0.3, 1.2); }
+  .tdn-cl path { animation: tdn-clivella 0.5s calc(var(--i) * 0.05s + 0.1s) ease-out backwards; } .tdn-forat { animation: tdn-forat 0.5s 0.6s ease-out backwards; } .tdn-txt { animation: tdn-puja 0.35s 0.95s ease-out backwards; }
+  #tdb-soroll.ple { animation: tdn-ple 0.45s ease-out; }
+  .es-vola { transform-box: view-box; transform-origin: 50% 50%; animation: tdn-vola calc(0.7s / var(--tv, 1)) ease-in-out infinite alternate; }
+  .es-vibra { animation: tdn-vibra calc(0.12s / var(--tv, 1)) linear infinite alternate; } .es-tremola { animation: tdn-vibra calc(0.16s / var(--tv, 1)) linear infinite alternate; }
+  .tdb-enemy.vibrant svg { animation: tdn-sacseig calc(0.09s / var(--tv, 1)) linear 8 alternate; }
+}
+@keyframes tdn-peca { from { transform: translateY(-160px) scale(1.25); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes tdn-clivella { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes tdn-forat { from { transform: scale(0); } to { transform: none; } }
+@keyframes tdn-puja { from { transform: translateY(14px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes tdn-ple { 0%, 60% { transform: translateX(-7px); } 30%, 90% { transform: translateX(7px); } 100% { transform: none; } }
+@keyframes tdn-vola { from { transform: translateY(2px); } to { transform: translateY(-5px); } }
+@keyframes tdn-vibra { from { transform: translateX(-0.7px); } to { transform: translateX(0.7px); } }
+@keyframes tdn-sacseig { from { transform: translateX(-5px); } to { transform: translateX(5px); } }

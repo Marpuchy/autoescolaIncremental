@@ -30,7 +30,7 @@ function tdNewState() {
     comics: {},                                       // (23/12) els còmics dels Cors ja llegits: planeta → quan (js/td/comic.js)
     notes: {},                                        // (22/12) notes perdudes trobades: id → quan (js/td/notes.js)
     npc: { amis: {}, vist: {} },                      // (26/12) amistat amb els personatges de l'Estació i diàlegs ja vistos (js/td/amistat.js)
-    estacio: { fetes: 0 },                            // (26/12) l'Estació: quantes peces ha construït (0-7, sempre en ordre; js/td/estacio.js)
+    estacio: { fetes: 0, obert: 0, peca: 0, llegida: 0, falla: 0 }, // (26/12) l'Estació, sempre en ordre (0-7): peces muntades, nivells descoberts, peces guanyades i notes llegides; falla: intents de la pista d'ara (js/td/nivells.js)
     log: [],                                          // què s'ha estudiat (els 40 últims)
     daily: { date: "", alg: 0, prg: 0 },
     missions: { date: "", list: [] },                 // missions diàries (pergamins extra si es fan abans de mitjanit)
@@ -190,7 +190,7 @@ function tdLoad(fromRaw = null) { // fromRaw: una partida que no és la d'este d
     if (typeof tdCleanSuits === "function") td.suits = tdCleanSuits(td.suits);
     td.look = tdCleanLook(td.look);
     td.comics = Object.fromEntries(Object.keys(data.comics || {}).filter(p => /^((terra|abisme|metropoli|glacera)[123]?|estacio1)$/.test(p) && data.comics[p]).map(p => [p, Number(data.comics[p]) || 1]));
-    td.estacio = { fetes: Math.max(0, Math.min(7, Math.floor(Number(td.estacio?.fetes)) || 0)) };
+    { const E = td.estacio, net = (v, m) => Math.max(0, Math.min(m, Math.floor(Number(v)) || 0)); td.estacio = { fetes: net(E?.fetes, 7), obert: net(E?.obert, 7), peca: net(E?.peca, 7), llegida: net(E?.llegida, 7), falla: net(E?.falla, 99) }; }
     if (typeof tdNpcNet === "function") td.npc = tdNpcNet(td.npc);
     td.notes = typeof tdCleanNotes === "function" ? tdCleanNotes(td.notes) : td.notes; // (les demos no carreguen notes.js)
     // les criatures que ja has mirat al grimori (per a il·luminar les noves); la primera vegada, totes les que ja tenies

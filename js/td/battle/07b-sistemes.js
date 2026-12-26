@@ -11,17 +11,20 @@
  * @property {(e, d, dt) => void} [enemic]  les habilitats de les seues distraccions, cada pas (sense mirar quan: poden eixir a un altre món, com a Nadal)
  * @property {() => void} [onada]           en començar una onada
  * @property {(e) => void} [mort]           quan cau una distracció
+ * @property {(t, W) => void} [tir]         quan una criatura dispara (mira quan)
+ * @property {(W) => void} [acabada]        en acabar una onada, abans de guardar (mira quan)
  */
-const TDB_SIS = { abans: [], tick: [], velocitat: [], enemic: [], onada: [], mort: [], noms: new Set() };
+const TDB_SIS = { abans: [], tick: [], velocitat: [], enemic: [], onada: [], mort: [], tir: [], acabada: [], noms: new Set() };
 function tdbSistema(...llista) {
   for (const s of llista) {
     if (TDB_SIS.noms.has(s.nom)) { console.error(`Sistema «${s.nom}» repetit (07b-sistemes.js)`); continue; }
     TDB_SIS.noms.add(s.nom);
     if (s.tick) TDB_SIS[s.abans ? "abans" : "tick"].push(s);
-    for (const part of ["velocitat", "enemic", "onada", "mort"]) if (s[part]) TDB_SIS[part].push(s);
+    for (const part of ["velocitat", "enemic", "onada", "mort", "tir", "acabada"]) if (s[part]) TDB_SIS[part].push(s);
   }
 }
 const tdbSisTick = (llista, dt) => { const W = tdb.world.base || tdb.world; for (const s of llista) if (!s.quan || s.quan(W)) s.tick(dt, W); };
+const tdbSisAvisa = (part, ...a) => { const L = TDB_SIS[part]; if (!L.length) return; const W = tdb.world.base || tdb.world; for (const s of L) if (!s.quan || s.quan(W)) s[part](...a, W); };
 const tdbSisVelocitat = e => { const W = tdb.world.base || tdb.world; let k = 1; for (const s of TDB_SIS.velocitat) if (!s.quan || s.quan(W)) k *= s.velocitat(e); return k; };
 
 const tdbHiHa = k => () => !!tdb[k]?.length; // només si n'hi ha alguna al mapa

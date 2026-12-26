@@ -590,3 +590,12 @@ joguets, tres nivells en ordre (`TD_XMAS_LV`; cada un s'obri en acabar l'anterio
 - Consola: «🌟 Camí dels Reis» i «🧪 El taller» obrin el nivell; «Anar» i «Guanyar onada» van sobre el nivell triat.
 - El desplegable de mons del camp de proves és propi (`tdXmasWorldHtml`): el del navegador eixia blanc.
 
+## Els nivells secrets de l'Estació (26/12, `js/td/nivells.js`, `js/td/data-estacio.js`)
+- **Un nivell secret és un món més de `TD_WORLDS`** amb `secret: n` (la peça que guarda). Id `101n` (Informàtica) i `111n` (Forestal). 30 onades escrites una a una (`tdOnadesEscrites`, com els d'esdeveniment), sense pergamins ni recepta: només la peça. `tdWorldShut` el tanca si no està descobert (`tdSecretObert`), i mentre es juga ix a la llista de mons de la sala.
+- **Estats** (`tdNivellEstat(n)`): res → pista → obert → peca → muntada. Es guarden a `td.estacio` (`obert`, `peca`, `fetes`, `llegida`, `falla`). Una fitxa nova a `TD_NIVELLS` (preu, quan arriba la nota i les dues pistes) + els seus dos mons = un nivell nou.
+- **Pistes:** el sistema `pistes` mira, en acabar cada onada del món de la pista, si les criatures posades la complixen (`val`). La nota diu un poc més cada tres combats fallats o cada dia (`tdPistaAjuda`).
+  - Nivell 1, Marc: Biblioteca Arcana, onada 15 o més, amb tres criatures o menys. Alba: Sendera de les Arrels, onada 15 o més, amb quatre criatures, una de cada camp.
+- **El silenci** (`js/td/battle/24-silenci.js`, `silenci: true`): cada tir suma 1 a la barra (`TD_SOROLL`: 45, baixa 3 per segon). Plena, callen 7 s les tres que més n'han fet, i mentrestant no puja. `soroll`, `crit` i `vibra` a la fitxa d'una distracció la fan créixer.
+- **Fons:** `TDB_FONS[fons]` (`js/td/battle/25-estacio-fons.js`). **Sistemes:** dos avisos nous, `tir` i `acabada` (07b).
+- **Dificultat:** `tools/td-secret.py partides.json` juga el nivell amb un equip de veres i compra com una persona. Vida ×14 (Marc) i ×26 (Alba): es passen sense perdre cap onada; amb un 30 % més, Marc es queda a la 19.
+- **Proves:** `tools/proves/nivells.py` (tot el recorregut, els dos, PC i mòbil). Al panell de proves: 🛰️ Nivell 1 · Nivell 1, onada 30 · Peça guanyada.

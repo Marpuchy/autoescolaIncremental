@@ -662,7 +662,7 @@ function tdBookList(kind, tab) {
   if (kind === "bestiary") { // les de la Terra, les mateixes a les dues sales (al bosc, amb una altra pell); les de l'Abisme, les de la teua sala
     // (a la Metròpoli, les distraccions són les mateixes a les dues sales)
     const own = TD_A2_PLANETS[tab]?.rooms[tdBase(tdRoom)]; // (a l'Abisme i a la Glacera, cada sala té les seues)
-    return Object.keys(TD_ENEMIES).filter(id => { const h = tdBeastHome(id); return h.planet === tab && (!["abisme", "glacera"].includes(tab) || h.mode === own); });
+    return Object.keys(TD_ENEMIES).filter(id => { if (TD_ENEMIES[id].estacio && !td.seen.includes(id)) return false; const h = tdBeastHome(id); return h.planet === tab && (!["abisme", "glacera"].includes(tab) || h.mode === own); });
   }
   // (les que s'han fusionat ja no hi són)
   // (només les de la sala on s'està: a l'Abisme, les seues i la Matrícula que t'has endut, ferida)
@@ -967,13 +967,13 @@ function tdWorldsHtml() {
           <span class="td-portal-name">${d.name}${lent ? " 🤝" : ""}</span><span class="muted">Nv. ${s.level} ${"★".repeat(s.stars)} · 🔮 ${d.cost}</span></div>`; }).join("")}
       <button class="secondary small" data-go="grimori">📖 Canviar l'equip</button></aside>
     <div class="td-portal-main"><p class="td-hint">${TD_IDLE.waves} onades per món, i no es perd mai el que has fet: si una onada va mal, es torna a fer. El combat continua sol encara que te'n vages. A la 50, ×4, mapa més gran i el món següent.</p>
-    <div class="td-worlds">${TD_WORLDS.filter(w => w.mode === tdRoom && !w.event).map(w => {
+    <div class="td-worlds">${TD_WORLDS.filter(w => w.mode === tdRoom && !w.event && (!w.secret || tdSecretObert(w))).map(w => {
       const p = td.worlds[w.id] || { best: 0, clears: 0 }, shut = tdWorldShut(w), prev = shut && TD_WORLDS.find(o => o.id === w.needs);
       const run = p.run, live = tdb?.idle && (tdb.world.base || tdb.world).id === w.id, now = live ? Math.max(1, tdb.wave) : run?.snap?.wave;
-      const pct = Math.round(100 * Math.min(p.best, TD_IDLE.waves) / TD_IDLE.waves);
-      return `<div class="td-world${w.soon || shut ? " locked" : ""}${live ? " live" : ""}">${tdWorldMhHtml(w)}<div class="td-world-info"><strong>${tdWorldNum(w)}. ${w.name}</strong> <span class="muted">· ${w.layout}</span>
+      const pct = Math.round(100 * Math.min(p.best, tdWorldOnades(w)) / tdWorldOnades(w));
+      return `<div class="td-world${w.soon || shut ? " locked" : ""}${live ? " live" : ""}">${tdWorldMhHtml(w)}<div class="td-world-info"><strong>${w.secret ? "🛰️" : `${tdWorldNum(w)}.`} ${w.name}</strong> <span class="muted">· ${w.layout}</span>
         ${w.soon ? `<div class="muted">Pròximament</div>` : shut ? `<div class="muted">Arriba a l'onada ${TD_IDLE.openAt} de «${prev.name}» per a obrir-lo</div>`
-          : `<div class="td-world-bar" title="Millor onada: ${p.best} / ${TD_IDLE.waves}"><i style="width:${pct}%"></i><b>${p.best} / ${TD_IDLE.waves}</b></div>
+          : `<div class="td-world-bar" title="Millor onada: ${p.best} / ${tdWorldOnades(w)}"><i style="width:${pct}%"></i><b>${p.best} / ${tdWorldOnades(w)}</b></div>
           <div class="muted">${live ? `⚔️ En marxa · onada ${now}` : now ? `En pausa a l'onada ${now}` : "Encara no hi has jugat"}${p.clears ? ` · acabat ${p.clears}×` : ""}</div>`}</div>
         ${w.soon || shut ? "<span>🔒</span>" : `<div class="td-world-btns"><button data-play="${w.id}">${live ? "👀 Mirar" : now ? "▶ Continuar" : "▶ Jugar"}</button>
           ${run?.tens || live && tdRun(w.id).run?.tens ? `<button class="secondary small" data-wreset="${w.id}:10" title="Torna a com començava l'onada ${(run?.tens || tdRun(w.id).run.tens).wave}, amb les criatures i el maná d'aquell moment">↺ A l'onada ${(run?.tens || tdRun(w.id).run.tens).wave}</button>` : ""}

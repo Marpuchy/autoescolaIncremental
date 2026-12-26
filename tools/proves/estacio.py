@@ -21,6 +21,7 @@ with sync_playwright() as p:
     ok("web: la Glacera, recuperada pels dos", pg.evaluate("tdGlacHeart()"))
     pg.evaluate("tdOpenShip('control')"); pg.wait_for_timeout(2500)
     ok("web: ni taula, ni botó, ni còmic", pg.evaluate("!document.querySelector('[data-shipspot=estacio], [data-shipspot=missatges]') && !document.getElementById('td-comic')"))
+    ok("web: els nivells secrets, tampoc", pg.evaluate("(() => { td.estacio = { fetes: 0, obert: 1, peca: 0, llegida: 0, falla: 0 }; const r = [!tdWorldsHtml().includes('1011'), !tdBookList('bestiary', 'terra').includes('xiuxiueig'), tdNivellEstat(1) === 'res', (tdOpenBattle(1011, true), tdb?.world.id !== 1011)]; return r.every(Boolean); })()"))
     ok("web: el dibuix no es descarrega", not [x for x in D if "estacio-art" in x or "sales-art" in x]); ok("web: el cine no l'ensenya", pg.evaluate("(tdCineOpen('comics'), !$('ship-info').textContent.includes('El missatge'))")); ok("web: cap error", not er, er); ctx.close()
     # --- local
     for nom, w, h in (("PC", 1440, 860), ("mòbil", 390, 844)):

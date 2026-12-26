@@ -1,6 +1,7 @@
 // ===== ESTUDI: COMBAT · els fons de cada món (es dibuixen en obrir el combat) (un tros de js/td/battle/: l'ordre dels <script> importa) =====
 function tdbBackground(world) { return tdbBackgroundOf(world); }
 function tdbBackgroundOf(world) {
+  if ((world.base || world).fons) return TDB_FONS[(world.base || world).fons](world); // els nivells secrets de l'Estació (25-estacio-fons.js)
   if (typeof (world.base || world).xmasMap === "string") return tdbReisBackground(world); // els dos nivells dels Reis (nadal-reis.js)
   if ((world.base || world).xmasMap) return tdbXmasBackground(world); // esdeveniment de Nadal (nadal-mon.js)
   if ((world.base || world).glac) return tdbGlacBackground(world); // acte 2: la Glacera (17-glacera.js)

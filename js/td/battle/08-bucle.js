@@ -155,6 +155,7 @@ function tdbPasCriatures(dt) {
   for (const t of Object.values(tdb.towers)) {
     if (!tdbFree(t)) { t.sleepT = 0; t.lagT = 0; } // (protegida per la Clínica de l'escull o immune, com l'Espiral àuria)
     if (t.sleepT > 0) { t.sleepT -= dt; continue; }
+    if (t.callT > 0) { t.callT -= dt; continue; } // ha fet massa soroll (24-silenci.js)
     if (t.lock) { // xifrada pel Ransomware: no fa res fins que li baixes prou la vida (o mor)
       const L = tdb.enemies.find(o => o.uid === t.lock.uid && o.hp > 0);
       if (L && L.hp > t.lock.until) continue;
@@ -564,7 +565,7 @@ function tdbWaveDone() {
     tdb.mana += mana;
     tdbBank();
     // els caps amb nom: la primera vegada que cauen, pergamins de cada camp de la sala
-    const perg = TD_IDLE.bossScrolls[n];
+    const perg = !(tdb.world.base || tdb.world).secret && TD_IDLE.bossScrolls[n]; // (dels secrets, només la peça)
     if (perg && !(w.scrolls ||= []).includes(n)) {
       w.scrolls.push(n);
       for (const s of tdFieldsOf(tdb.world.mode)) td.pergamins[s] += perg;
@@ -577,6 +578,7 @@ function tdbWaveDone() {
     }
     if (!$("td-battle").hidden) tdbNumber(...tdbS(...tdb.world.crystal), `+${mana} 🔮`, "#b48cff", true);
   }
+  tdbSisAvisa("acabada");
   tdSave();
   if (typeof tdSuitCheer === "function") tdSuitCheer(); // (el vestit de Nadal)
   if (n >= tdbWaveCount()) { tdbLevelCelebrate(P => tdbFinish(true, false, P)); return; } // (el premi, amb la seua animació, l'obri el jugador: tdbEndPrize)
@@ -622,6 +624,7 @@ function tdbFinish(won, quiet = false, prize = null) {
       news.push(`💎 Desbloquejat: el cristall és el mateix a tots els planetes (el millor de cada millora), cada millora pot pujar 30 nivells més i a l'equip hi caben ${tdTeamMax(tdb.world.mode)} criatures a tots els planetes · +${fmtNum(TD_CRYS_SABER)} de saber`);
     if (tdb.idle && (id === 5 || id === 105) && tdRun(id).clears === 1) news.push(`∞ Desbloquejat: als combats d'aquesta sala, després del ×2, pots pagar ${fmtNum(TD_NOLIMIT_COST)} de maná per a posar totes les criatures iguals que vulgues`);
     if (tdb.idle && (id === 606 || id === 706) && tdRun(id).clears === 1) news.push("👕 Desbloquejat: l'armari d'aparença. A l'estudiant, tria què es veu; el que portes a l'equip dona l'efecte encara que no es veja"); // (24/12)
+    if ((tdb.world.base || tdb.world).secret) news.push(...tdNivellGuanyat(tdb.world.base || tdb.world)); // la peça de l'Estació
     // onada 100: la recepta (o la pedra) de Matrícula d'Honor del món
     if (tdb.idle) for (const [k, F] of Object.entries(TD_FORGE)) if (F.world === id) {
       if (!td.forge.includes(k)) { td.forge.push(k); news.push("Ves a l'altar → Fusió"); }
@@ -648,7 +651,7 @@ function tdbEndCard() {
   const { saber, prize, news, wait } = tdb.end, back = $("tdb-end-lobby");
   tdbEndBack ||= back.textContent;
   $("tdb-end-title").textContent = tdb.won ? "🏆 Món superat!" : "💥 El cristall s'ha trencat";
-  back.textContent = wait ? "🎁 Arreplegar el premi" : tdbEndBack; $("tdb-end-retry").hidden = wait;
+  back.textContent = wait ? "🎁 Arreplegar el premi" : tdb.won && (tdb.world.base || tdb.world).secret ? "🛰️ Al plànol" : tdbEndBack; $("tdb-end-retry").hidden = wait;
   const res = `<p>Has arribat a l'onada <strong>${tdb.wave} / ${tdbWaveCount()}</strong> i has eliminat <strong>${tdb.kills}</strong> distraccions.</p>`;
   $("tdb-end-body").innerHTML = wait ? `${res}<p>El premi t'espera: obri'l quan vulgues.</p>` : `${prize ? `<div class="tdb-end-prize"><span class="tdb-end-prize-icon">${prize.icon}</span><span>${prize.name}</span></div>` : ""}${news.map(t => `<p>${t}</p>`).join("")}${res}
     <p class="tdb-end-saber">✨ +${fmtNum(saber)} de saber</p>
@@ -740,7 +743,7 @@ function tdbRender() {
 const tdbTxt = (id, v) => { const n = $(id); if (n && n.textContent !== String(v)) n.textContent = v; };
 function tdbHud() {
   if ($("tdb-statsbox") && !$("tdb-statsbox").hidden && tdb.time - (tdb.statsAt || 0) >= 1) { tdb.statsAt = tdb.time; tdbStats(false); }
-  tdbTxt("tdb-world", `${(tdb.world.base || tdb.world).event ? "🎄" : `${tdWorldNum(tdb.world)}.`} ${tdb.world.name}`);
+  tdbTxt("tdb-world", `${(tdb.world.base || tdb.world).event ? "🎄" : (tdb.world.base || tdb.world).secret ? "🛰️" : `${tdWorldNum(tdb.world)}.`} ${tdb.world.name}`);
   tdbTxt("tdb-wave", `${Math.max(1, tdb.wave)} / ${tdbWaveCount()}`);
   const bank = $("tdb-bank"), lost = $("tdb-lost");
   if (bank) { bank.hidden = !(tdb.bank > 0); if (tdb.bank > 0) bank.textContent = `⏳ ×${TD_IDLE.offlineBoost} ${Math.ceil(tdb.bank / 60)} min`; }
@@ -984,7 +987,7 @@ function initTdBattle() {
   });
   // eixir: el combat dels mons de 100 onades continua sol (es veu pel portal de la sala)
   $("tdb-exit").addEventListener("click", () => tdCloseBattle());
-  $("tdb-end-lobby").addEventListener("click", () => { if (tdbEndPrize()) return; if (tdb?.idle) { const ev = (tdb.world.base || tdb.world).event; tdStopBattle(); if (ev) tdCloseBattle(); else tdOpenLobby(tdRoom); } else tdCloseBattle(); });
+  $("tdb-end-lobby").addEventListener("click", () => { if (tdbEndPrize()) return; if (tdb?.idle) { const { event: ev, secret } = tdb.world.base || tdb.world, won = tdb.won; tdStopBattle(); if (ev) tdCloseBattle(); else if (secret && won) { tdCloseBattle(false); tdOpenShip("control"); tdPlanolOpen(); } else tdOpenLobby(tdRoom); } else tdCloseBattle(); });
   $("tdb-end-retry").addEventListener("click", () => { const w = (tdb.world.base || tdb.world).id; if (tdb.idle) tdStopBattle(); else tdCloseBattle(false); tdOpenBattle(w); });
   // amb el joc amagat (una altra pestanya o finestra) el combat continua: el navegador para els fotogrames, així que
   // un rellotge el fa avançar a trossos (el temps real que ha passat). Si el navegador el congela del tot (mòbil

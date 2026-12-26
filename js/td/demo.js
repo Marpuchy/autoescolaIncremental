@@ -201,7 +201,7 @@ const TD_DEMO_SCENES = {
 // grandària): les escenes estan ajustades a la vida i la velocitat de la Notificació i la Procrastinació, i els trucs de cada món taparien l'habilitat
 function tdDemoSkins() {
   const seen = new Set(tdPlanetOf(tdRoom) === "terra" ? ["scroll"] : ["notificacio", "procrastinacio", "scroll"]), own = [];
-  for (const w of TD_WORLDS) if (w.mode === tdRoom && !w.event && w.waves) for (const [k] of w.waves.flat()) { const e = TD_ENEMIES[k]; if (seen.has(k) || !e || e.boss || e.xmas) continue; seen.add(k); own.push(k); }
+  for (const w of TD_WORLDS) if (w.mode === tdRoom && !w.event && !w.secret && w.waves) for (const [k] of w.waves.flat()) { const e = TD_ENEMIES[k]; if (seen.has(k) || !e || e.boss || e.xmas) continue; seen.add(k); own.push(k); }
   own.sort((a, b) => TD_ENEMIES[a].hp - TD_ENEMIES[b].hp); const m = Math.ceil(own.length / 2);
   return own.length ? { notificacio: own.slice(0, m), procrastinacio: own.slice(m).length ? own.slice(m) : own } : null;
 }

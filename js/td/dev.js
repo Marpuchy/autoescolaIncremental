@@ -48,8 +48,8 @@ const tdDev = {
     const equip = arts => Object.keys(arts).filter((id, i, a) => a.findIndex(o => tdArtSlot(o) === tdArtSlot(id)) === i);
     td.equipped = equip(td.artifacts);
     for (const b of Object.values(td.artBank)) b.equipped = equip(b.artifacts);
-    for (const w of TD_WORLDS) if (!w.soon && w.waves && !w.event) td.worlds[w.id] = { best: w.waves.length, clears: Math.max(1, td.worlds[w.id]?.clears || 0) };
-    td.seen = Object.keys(TD_ENEMIES);
+    for (const w of TD_WORLDS) if (!w.soon && w.waves && !w.event && !w.secret) td.worlds[w.id] = { best: w.waves.length, clears: Math.max(1, td.worlds[w.id]?.clears || 0) };
+    td.seen = Object.keys(TD_ENEMIES).filter(id => !TD_ENEMIES[id].estacio);
     for (const s of Object.keys(TD_SUBJECTS)) { td.boost[s] = true; td.pergamins[s] += 100; }
     td.saber += 1e6;
     for (const m of Object.keys(TD_POINTS)) td.stelles[m] = (td.stelles[m] || 0) + 1000;
@@ -59,7 +59,7 @@ const tdDev = {
   // ---- novetats (22/12): planetes, Matrícules evolucionades, Úniques, notes, vestits i l'esdeveniment de Nadal
   // l'Abisme i la Metròpoli oberts per a les dues carreres, amb la Matrícula que t'hi endus de cada planeta
   planets() {
-    for (const w of TD_WORLDS) if (!w.soon && !w.event && w.waves) td.worlds[w.id] = { ...(td.worlds[w.id] || {}), best: 100, clears: Math.max(1, td.worlds[w.id]?.clears || 0) };
+    for (const w of TD_WORLDS) if (!w.soon && !w.event && !w.secret && w.waves) td.worlds[w.id] = { ...(td.worlds[w.id] || {}), best: 100, clears: Math.max(1, td.worlds[w.id]?.clears || 0) };
     const mh = (pl, base) => Object.keys(TD_FORGE).find(id => TD_DEFENDERS[id]?.rar === "mh" && tdPlanetOfWorld(TD_FORGE[id].world) === pl && tdBase(tdModeOf(id)) === base);
     for (const base of Object.keys(TD_POINTS)) {
       for (const pl of ["terra", "abisme", ...(tdGlacOn() ? ["metropoli"] : [])]) { const id = td.a2.taken?.[pl]?.[base] || mh(pl, base); (td.a2.taken[pl] ||= {})[base] = id; td.owned[id] ||= { copies: 1, level: 1, stars: 1 }; }
@@ -124,7 +124,9 @@ const tdDev = {
   // les sales dels personatges, amb els seus mobles o buides
   mobles(si = !tdMoblesProva) { tdMoblesProva = si; if (!$("ship").hidden) tdShipGo(tdShipRoom); toast(si ? "🧳 Sales moblades" : "Sales buides", "good"); },
   // l'Estació, amb n peces fetes: dona per recuperada la Glacera de tots dos i obri el plànol a la sala de control
-  estacio(n = 0) { for (const w of [606, 706]) (td.worlds[w] ||= { best: 100 }).clears ||= 1; for (const k of tdComicKeys()) if (k !== "estacio1") td.comics[k] ||= 1; td.estacio.fetes = 0; td.npc = { amis: {}, vist: {} }; for (let i = 0; i < Math.min(7, n); i++) tdPecaFeta(); tdSave(); tdOpenShip("control"); setTimeout(() => tdPlanolOpen(), 400); },
+  estacio(n = 0) { for (const w of [606, 706]) (td.worlds[w] ||= { best: 100 }).clears ||= 1; for (const k of tdComicKeys()) if (k !== "estacio1") td.comics[k] ||= 1; td.estacio = { fetes: 0, obert: 0, peca: 0, llegida: 0, falla: 0 }; for (const w of TD_WORLDS) if (w.secret) delete td.worlds[w.id]; td.npc = { amis: {}, vist: {} }; for (let i = 0; i < Math.min(7, n); i++) tdPecaFeta(); tdSave(); tdOpenShip("control"); setTimeout(() => tdPlanolOpen(), 400); },
+  // el nivell secret que toca ara, ja descobert (n: directe a l'onada n) o ja guanyat
+  nivell(n = 1, peca = false) { const k = td.estacio.fetes + 1; if (!TD_NIVELLS[k]) return toast("Eixe nivell encara no està fet", "bad"); if (!tdEstacioOberta()) tdDev.estacio(0); td.estacio.obert = k; if (peca) td.estacio.peca = k; const w = tdNivellMon(k); if (n > 1) td.worlds[w.id] = { best: n - 1, clears: 0, run: { snap: { wave: n, mana: 3000, towers: td.worlds[w.id]?.run?.snap?.towers || [] }, speed: 1 } }; tdSave(); if (peca) tdPlanolOpen(); else tdNivellEntra(w); },
   // tot el d'ací dalt de colp
   news() { tdDev.crystals(); tdDev.unlockAll(); tdDev.evolved(); tdDev.uniques(); tdDev.notes(); tdDev.suits(); toast("✨ Totes les novetats desbloquejades", "good"); },
   // combat
@@ -187,7 +189,7 @@ function initTdDev() {
   sec.innerHTML = `<div class="dev-row"><strong>✨ Novetats</strong> <button class="small" data-tddev="tot">🔓 Tot desbloquejat</button><button class="small secondary" data-tddev="normal">Partida normal</button><button class="small" data-tddev="planets">🪐 Obrir els planetes</button><button class="small" data-tddev="evolved">🎓 Matrícules evolucionades</button><button class="small" data-tddev="uniques">🎁 Úniques</button></div>
     <div class="dev-row"><button class="small" data-tddev="notes">📔 Totes les notes</button><button class="small secondary" data-tddev="nonotes">Buidar quadern</button><button class="small" data-tddev="suits">🧥 Tots els vestits</button><button class="small secondary" data-tddev="nosuits">Llevar vestits</button></div>
     <div class="dev-row"><strong>🎒 Records</strong> <button class="small" data-tddev="records">Tots (també la Glacera)</button></div>
-    <div class="dev-row"><strong>🛰️ Estació</strong> <button class="small" data-tddev="est0">Plànol buit</button><button class="small" data-tddev="est3">3 peces</button><button class="small" data-tddev="est7">Sencera</button><button class="small" data-tddev="estA">Tota l'amistat</button><button class="small" data-tddev="estM">🧳 Mobles</button><button class="small" data-tddev="comicE">Còmic</button></div>
+    <div class="dev-row"><strong>🛰️ Estació</strong> <button class="small" data-tddev="est0">Plànol buit</button><button class="small" data-tddev="niv1">Nivell 1</button><button class="small" data-tddev="niv30">Nivell 1, onada 30</button><button class="small" data-tddev="nivP">Peça guanyada</button><button class="small" data-tddev="est3">3 peces</button><button class="small" data-tddev="est7">Sencera</button><button class="small" data-tddev="estA">Tota l'amistat</button><button class="small" data-tddev="estM">🧳 Mobles</button><button class="small" data-tddev="comicE">Còmic</button></div>
     <div class="dev-row"><strong>💬 Còmics</strong> <button class="small" data-tddev="comicT1">Terra 1</button><button class="small" data-tddev="comicT2">2</button><button class="small" data-tddev="comicT3">3</button><button class="small" data-tddev="comicT">Cor de la Terra</button><button class="small" data-tddev="comicG1">Glacera 1</button><button class="small" data-tddev="comicG2">2</button><button class="small" data-tddev="comicG3">3</button><button class="small" data-tddev="comicG">Cor de la Glacera</button><button class="small" data-tddev="comicA1">Abisme 1</button><button class="small" data-tddev="comicA2">2</button><button class="small" data-tddev="comicA3">3</button><button class="small" data-tddev="comicA">Cor de l'Abisme</button><button class="small" data-tddev="comicM1">Metròpoli 1</button><button class="small" data-tddev="comicM2">2</button><button class="small" data-tddev="comicM3">3</button><button class="small" data-tddev="comicM">Cor de la Metròpoli</button><button class="small secondary" data-tddev="nocomics">Sense llegir</button></div>
     <div class="dev-row"><strong>🎄 Nadal</strong> <button class="small" data-tddev="xmas">Sala de Nadal</button>Onada <input type="number" id="td-dev-ev" min="1" max="50" value="12" aria-label="Onada de l'esdeveniment"><button class="small" data-tddev="ev">Anar</button>
       <button class="small" data-tddev="evwin">Guanyar onada</button><button class="small" data-tddev="ev1">🌟 Camí dels Reis</button><button class="small" data-tddev="ev2">🧪 El taller</button><button class="small secondary" data-tddev="ev0">Des de zero</button></div>
@@ -206,7 +208,7 @@ function initTdDev() {
     perg: () => tdDev.pergamins(10), perg100: () => tdDev.pergamins(100), saber: () => tdDev.saber(1000),
     all: () => tdDev.allCreatures(1), unlock: tdDev.unlockAll, stars: tdDev.maxStars, arts: tdDev.allArtifacts, act2: tdDev.act2,
     mana: () => tdDev.mana(500), god: () => tdDev.god(!(tdb && tdb.god)), win: tdDev.winWave,
-    est0: () => tdDev.estacio(0), estM: () => tdDev.mobles(), est3: () => tdDev.estacio(3), est7: () => tdDev.estacio(7), estA: () => { tdDev.estacio(7); for (const q of Object.keys(TD_NPCS)) tdAmistatPuja(q, 9); }, comicE: () => tdDev.comic("estacio1"),
+    est0: () => tdDev.estacio(0), niv1: () => tdDev.nivell(), nivP: () => tdDev.nivell(1, true), niv30: () => tdDev.nivell(30), estM: () => tdDev.mobles(), est3: () => tdDev.estacio(3), est7: () => tdDev.estacio(7), estA: () => { tdDev.estacio(7); for (const q of Object.keys(TD_NPCS)) tdAmistatPuja(q, 9); }, comicE: () => tdDev.comic("estacio1"),
     comicT: () => tdDev.comic("terra"), comicT1: () => tdDev.comic("terra1"), comicT2: () => tdDev.comic("terra2"), comicT3: () => tdDev.comic("terra3"), comicG1: () => tdDev.comic("glacera1"), comicG2: () => tdDev.comic("glacera2"), comicG3: () => tdDev.comic("glacera3"), comicG: () => tdDev.comic("glacera"), comicA: () => tdDev.comic("abisme"), comicA1: () => tdDev.comic("abisme1"), comicA2: () => tdDev.comic("abisme2"), comicA3: () => tdDev.comic("abisme3"), comicM: () => tdDev.comic("metropoli"), comicM1: () => tdDev.comic("metropoli1"), comicM2: () => tdDev.comic("metropoli2"), comicM3: () => tdDev.comic("metropoli3"), records: tdDev.records, nocomics: tdDev.nocomics, news: tdDev.news, planets: tdDev.planets, evolved: tdDev.evolved, uniques: tdDev.uniques, notes: () => tdDev.notes(), nonotes: () => tdDev.notes(false),
     suits: () => tdDev.suits(), nosuits: () => tdDev.suits(false), xmas: tdDev.xmas, ev: () => tdDev.event(Number($("td-dev-ev").value)), evwin: tdDev.eventWin, ev1: () => tdDev.eventLv(1), ev2: () => tdDev.eventLv(2), ev0: () => tdDev.event(0),
     wave: () => tdDev.gotoWave(Number($("td-dev-wave").value)), wipe: () => { tdDev.wipe(); }, tot: () => tdDevNormal(false), normal: () => tdDevNormal(true),

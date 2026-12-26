@@ -164,11 +164,11 @@ Les sales i els sis mons de la Glacera es queden com estan.
 Com les altres Úniques: ocupen un buit normal, van a totes les sales i pugen amb saber.
 
 ## Preus en saber (per a ajustar amb partides de veritat)
-De la primera a la sèptima, en augment. S'han de calcular mirant quant guanyeu per dia quan arribeu ací.
+La primera, 40.000 (provisional; el 26/12 Marc en tenia 268.000 i Alba 214.000). De la primera a la sèptima, en augment. S'han de calcular mirant quant guanyeu per dia quan arribeu ací.
 
 ## Per parts
 1. El plànol, els diàlegs, els quatre personatges, el moll i el còmic d'inici.
-2. Nivells 1 i 2 (Terra), amb les pistes i els primers canvis del planeta.
+2. Nivells 1 i 2 (Terra), amb les pistes i els primers canvis del planeta. **El nivell 1, fet el 26/12** (La secció prohibida · La clariana que calla; tècnic a `docs/estudi.md`).
 3. Nivells 3 i 4 (Abisme).
 4. Nivells 5 i 6 (Metròpoli).
 5. Nivell 7, el final i les dues Úniques.

@@ -10,6 +10,12 @@ tdDialegs({
     ["tofol", "enfadat", "I la vaig deixar a la Biblioteca. Mai més l'he vista! Cinc cartes els he enviat!"],
     ["tofol", "preocupat", "Està en un prestatge que no troba ningú. L'Elna deia que només s'obri quan ningú crida."],
     ["tofol", "normal", "Porta-me-la i et munte el primer tros. I no la toques amb els dits!"],
+  ], linF: [ // Forestal: la seua peça és una altra
+    ["tofol", "normal", "Qui hi ha? Acosta't. Més. Més. Ah, ets tu."],
+    ["tofol", "pensa", "Un sol menut, sí. I a baix, què? Neu damunt de pedra. Ahí no agarra ni una mala herba."],
+    ["tofol", "enfadat", "Fa falta terra viva, de la de veres. De la que venen en sac no em parles!"],
+    ["tofol", "preocupat", "L'Elna en va trobar, en una clariana on no canta res. Mai em va dir com s'hi entrava."],
+    ["tofol", "normal", "Em va deixar una nota, això sí. Te l'envie. I no me la taques de fang, que ens coneixem!"],
   ] },
   tofol3: { qui: ["tofol"], niv: 3, nom: "El rellotge parat", per: "Et conta un secret", lin: [
     ["tofol", "pensa", "Veus este rellotge? El que duc a la butxaca. Està parat des que el tinc."],

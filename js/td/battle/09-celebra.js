@@ -43,6 +43,7 @@ function tdbBossCelebrate(e, newArt) {
 function tdbLevelPrize(id) {
   const F = Object.values(TD_FORGE).find(f => f.world === id);
   if (F) { const icon = [...F.key][0] === "🎓" || /\p{Extended_Pictographic}/u.test([...F.key][0]) ? [...F.key][0] : "🎓"; return { icon, name: F.key.replace(/^\S+\s*/, "") }; }
+  const W = TD_WORLDS.find(w => w.id === id); if (W?.secret) return { icon: "🧩", name: tdNivellPeca(W) }; // la peça de l'Estació
   return { icon: "🏆", name: `${tdb.world.name}, superat` };
 }
 // (24/12) Món acabat: es guarda tot de seguida i ix el final, però el premi s'espera: l'animació no comença fins que el jugador

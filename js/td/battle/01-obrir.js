@@ -136,8 +136,10 @@ const tdWorldTypes = world => [...new Set(world.waves.flat().map(x => x[0]).filt
 const tdGiantTypes = world => tdWorldTypes(world).filter(t => !TD_ENEMIES[t].noGiant); // (noGiant: les massa ràpides, com el Patinet, no ixen gegants)
 // Onada n d'un món: la plantilla de les 10 onades del món (sense els caps), cada vegada amb més distraccions; cada 10, una
 // gegant; a la 30, 50, 70 i 100, els caps amb nom
+const tdOnadesEscrites = w => !!((w.base || w).event || (w.base || w).secret); // els mons d'esdeveniment i els secrets de l'Estació porten les onades escrites una a una
+const tdWorldOnades = w => tdOnadesEscrites(w) ? (w.base || w).waves.length : TD_IDLE.waves;
 function tdWaveSpec(world, n) {
-  if ((world.base || world).event) return (world.base || world).waves[n - 1].map(([t, c, g]) => [t, c, g, ""]); // (els mons d'esdeveniment porten les onades escrites una a una)
+  if (tdOnadesEscrites(world)) return (world.base || world).waves[n - 1].map(([t, c, g, k]) => [t, c, g, (world.base || world).secret && k || ""]);
   const I = TD_IDLE, src = world.base || world, T = src.waves[(n - 1) % src.waves.length].filter(([t]) => !TD_ENEMIES[t].boss);
   const grow = (1 + I.countGrow * (n - 1)) * (TD_DIFFICULTY.count || 1);
   const spec = (T.length ? T : src.waves[0]).map(([t, c, g]) => [t, Math.max(1, Math.round(c * grow)), +(g / Math.sqrt(grow)).toFixed(2), ""]);
@@ -148,7 +150,7 @@ function tdWaveSpec(world, n) {
 }
 // Vida de les distraccions a l'onada n: puja de pressa al principi i encara més al final (els caps, la meitat)
 const tdIdleHp = (n, boss) => 1 + (boss ? 0.5 : 1) * (TD_IDLE.waveHp * (n - 1) + TD_IDLE.waveHp2 * (n - 1) ** 2);
-const tdbWaveCount = () => tdb.idle && !(tdb.world.base || tdb.world).event ? TD_IDLE.waves : tdb.world.waves.length;
+const tdbWaveCount = () => tdb.idle && !tdOnadesEscrites(tdb.world) ? TD_IDLE.waves : tdb.world.waves.length;
 const tdEventOver = w => !!w?.event && typeof TD_SB_EVENT === "undefined"; // (els esdeveniments només es juguen dins del seu iframe: nadal-camp.js)
 const tdbMaxLives = () => Math.round((TD_BATTLE.lives + 3 * td.upgrades.vida) * (1 + tdArtBonus("crystal"))); // (la Closca de tortuga: +15 %)
 const tdbWaveMana = n => Math.round((TD_IDLE.waveMana[0] + TD_IDLE.waveMana[1] * n + ((tdb?.world.base || tdb?.world)?.waveMana || 0)) * (1 + 0.08 * td.upgrades.mana + tdArtBonus("waveMana")));
@@ -304,6 +306,7 @@ function tdbBgSvg() {
 }
 const tdbSetView = v => { if (tdb) tdb.view = v.split(" ").map(Number); $("tdb-svg").setAttribute("viewBox", v); tdbBgSvg().setAttribute("viewBox", v); }; // (els dos, sempre iguals)
 function tdbBuildView() {
+  $("tdb-soroll")?.remove(); // (la barra del soroll: la torna a posar 24-silenci.js si toca)
   tdb.portrait = tdbWin().innerWidth < tdbWin().innerHeight * 0.9; // (la finestra on es veu: la pàgina o la flotant)
   const svg = $("tdb-svg");
   const V = tdb.world.extended ? tdb.world.ext.view : (tdb.world.base || tdb.world).view || [0, 0, 1600, 900]; // el mapa ampliat (onada 51+) es veu més lluny; (14/12) alguns mons ja són més grans (view)

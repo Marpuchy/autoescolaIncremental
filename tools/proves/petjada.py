@@ -63,7 +63,7 @@ def corre(filtre=None):
                     for k, v in pg.evaluate(JS, [ids[i:i+6], room, fase, st, lv]).items(): res[f"{room}/{nom}/{k}"] = v
             print(room, len(res), flush=True)
         # cada món, amb les seues mecàniques i els seus caps, a quatre onades (la resta de la sala, d'equip)
-        for room, w, id in pg.evaluate("()=>TD_WORLDS.filter(w=>!w.soon&&!w.event&&w.id<900).map(w=>[w.mode,w.id,Object.keys(TD_DEFENDERS).find(k=>tdModeOf(k)===w.mode&&!tdUniq(k)&&TD_DEFENDERS[k].role)])"):
+        for room, w, id in pg.evaluate("()=>TD_WORLDS.filter(w=>!w.soon&&!w.event&&!w.secret&&w.id<900).map(w=>[w.mode,w.id,Object.keys(TD_DEFENDERS).find(k=>tdModeOf(k)===w.mode&&!tdUniq(k)&&TD_DEFENDERS[k].role)])"):
             if filtre and room not in filtre: continue
             for n in (6, 30, 55, 100): res[f"{room}/mon{w}/onada{n}"] = pg.evaluate(JS, [[id], room, 1, 3, 15, w, n])[id]
         print("mons", len(res), flush=True)

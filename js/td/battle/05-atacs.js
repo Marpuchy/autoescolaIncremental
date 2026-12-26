@@ -25,7 +25,7 @@ const TD_SHOT_SPECIALS = ["scale", "sprout", "overload", "honey", "roar"];
 function tdbFire(t) {
   const r = tdbFire0(t);
   t.boostShot = null;
-  if (r) tdbCorridorEcho(t);
+  if (r) { tdbCorridorEcho(t); tdbSisAvisa("tir", t); }
   return r;
 }
 // Corredor biològic: s'unix a la criatura més pròxima (que no siga un altre corredor); quan aquella tira, un peix del

@@ -4,7 +4,7 @@
 // Tancada a la web publicada fins que estiga tota la missió: amb TD_ESTACIO_LIVE false ni es veu ni es descarrega.
 const TD_ESTACIO_LIVE = false;
 const tdEstacioOn = () => TD_ESTACIO_LIVE || tdA2Test();
-const tdEstacioOberta = () => tdEstacioOn() && tdGlacHeart();
+const tdEstacioOberta = () => tdEstacioOn() && (tdGlacHeart() || !!td.comics.estacio1); // (una vegada començada no es tanca, encara que la partida de l'altre no haja arribat del núvol)
 
 // Els set trossos, en ordre. peca: [Marc, Alba]; npc: qui ajuda a trobar-la; viu: qui hi viurà (el seu cap ix ací al plànol); planeta: com queda en fer-la
 const TD_ESTACIO = [
@@ -17,7 +17,7 @@ const TD_ESTACIO = [
   { sala: "La sala del sol", art: "sol", paret: "#7a4a16", terra: "#8a5a22", on: "glacera", npc: "filo", viu: "filo", peca: ["El sol", "El sol"], planeta: "L'anell es tanca i es fa de dia.", icona: `<circle r="17" fill="#ffd97a"/>${Array.from({ length: 8 }, (_, k) => `<path transform="rotate(${k * 45})" d="M24 0H32"/>`).join("")}` },
 ];
 const tdPecesFetes = () => td.estacio.fetes;
-// construir la peça que toca: un tros més i un cor més amb qui l'ha ajudat a trobar (la cridaran els nivells secrets)
+// construir la peça que toca: un tros més i un cor més amb qui l'ha ajudat a trobar (la crida js/td/nivells.js)
 function tdPecaFeta() {
   const e = TD_ESTACIO[tdPecesFetes()]; if (!e || tdViewingOf) return [];
   td.estacio.fetes++; tdSave(); return tdAmistatPuja(e.npc);
@@ -138,24 +138,24 @@ function tdPlanolText(sel, n) {
     return n >= i ? [TD_NPCS[sel].nom, `${tdPlanetIcon(TD_ESTACIO[i].on)} ${tdPlanetName(TD_ESTACIO[i].on)} · <span class="tde-cors" aria-label="Amistat ${a} de ${TD_AMIS_MAX}">${"♥".repeat(a)}${"♡".repeat(TD_AMIS_MAX - a)}</span>`] : ["???", "Encara no el coneixes."]; }
   const i = sel ? +sel.slice(1) : Math.min(n, 6), e = TD_ESTACIO[i];
   if (i < n) return [e.sala, `${e.peca[meu]}. ${e.planeta}`];
-  if (i === n) return [tdPecaTitol(i, n), `Falta una peça, i deu estar ${{ terra: "a la Terra", abisme: "a l'Abisme", metropoli: "a la Metròpoli", glacera: "a la Glacera" }[e.on]}. La pista encara no ha arribat.`];
+  if (i === n) return tdNivellPlanol(n + 1); // (js/td/nivells.js)
   return [tdPecaTitol(i, n), "Va en ordre: abans falten els altres."];
 }
 // el que es pot fer amb el que has triat: parlar amb algú, o entrar a la sala (les que ja estan fetes)
-const tdPlanolPeu = (sel, h, t) => `<b>${h}</b><p>${t}</p>${TD_NPCS[sel] && tdNpcConegut(sel) ? `<button data-parla="${sel}">💬 Parlar</button>` : /^p\d$/.test(sel || "") && tdSalaOberta(+sel[1]) && tdShipRoom !== `sala${+sel[1] + 1}` ? `<button data-shipspot="go:sala${+sel[1] + 1}">🚪 Entrar</button>` : ""}`;
+const tdPlanolPeu = (sel, h, t, bot = "") => `<b>${h}</b><p>${t}</p>${bot}${TD_NPCS[sel] && tdNpcConegut(sel) ? `<button data-parla="${sel}">💬 Parlar</button>` : /^p\d$/.test(sel || "") && tdSalaOberta(+sel[1]) && tdShipRoom !== `sala${+sel[1] + 1}` ? `<button data-shipspot="go:sala${+sel[1] + 1}">🚪 Entrar</button>` : ""}`;
 function tdPlanolOpen(sel = null) {
   if (typeof TD_ESTACIO_ART === "undefined") return;
-  const n = tdPecesFetes(), box = $("ship-info"), [h, t] = tdPlanolText(tdPlanolSel = sel, n);
+  const n = tdPecesFetes(), box = $("ship-info"), [h, t, bot] = tdPlanolText(tdPlanolSel = sel, n);
   box.innerHTML = `<div class="td-card tde-card" role="dialog" aria-label="El plànol de l'Estació"><button class="small secondary hub-card-close" data-shipinfo="close" aria-label="Tancar">✕</button>
-    <h3>🛰️ L'Estació <small>${n} de 7</small></h3>${tdPlanolSvg(n, sel)}<div class="tde-text" aria-live="polite">${tdPlanolPeu(sel, h, t)}</div></div>`;
+    <h3>🛰️ L'Estació <small>${n} de 7</small></h3>${tdPlanolSvg(n, sel)}<div class="tde-text" aria-live="polite">${tdPlanolPeu(sel, h, t, bot)}</div></div>`;
   box.hidden = false;
 }
 document.addEventListener("click", ev => { const g = ev.target.closest?.("#ship-info [data-estacio]"); if (g) tdPlanolTria(g.dataset.estacio); });
 document.addEventListener("keydown", ev => { if (ev.key !== "Enter" && ev.key !== " ") return; const g = ev.target.closest?.("#ship-info [data-estacio]"); if (g) { ev.preventDefault(); tdPlanolTria(g.dataset.estacio); } });
 function tdPlanolTria(sel) { // (sense tornar a pintar el dibuix: el sol seguix on era)
-  tdPlanolSel = sel; const box = $("ship-info"), [h, t] = tdPlanolText(sel, tdPecesFetes());
+  tdPlanolSel = sel; const box = $("ship-info"), [h, t, bot] = tdPlanolText(sel, tdPecesFetes());
   for (const g of box.querySelectorAll("[data-estacio]")) g.classList.toggle("sel", g.dataset.estacio === sel);
-  box.querySelector(".tde-text").innerHTML = tdPlanolPeu(sel, h, t);
+  box.querySelector(".tde-text").innerHTML = tdPlanolPeu(sel, h, t, bot);
 }
 
 // ---------------------------------------------------------------- els missatges

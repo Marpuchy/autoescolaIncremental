@@ -16,7 +16,8 @@ const tdlgFons = () => tdPecesFetes() > 0 && typeof TD_ESTACIO_SALES !== "undefi
   : `<rect width="1600" height="900" fill="#0d1230"/><path d="${Array.from({ length: 60 }, (_, i) => `M0 ${i * 15}H1600`).join("")}" stroke="#1a2350" stroke-width="3"/>${[0, 1, 2, 3].map(i => `<circle class="dl-ona" style="--i:${i}" cx="800" cy="430" r="430" fill="none" stroke="#7ff6ff" stroke-width="5"/>`).join("")}<path d="M0 700Q800 660 1600 700V900H0Z" fill="#161c44"/>`;
 
 function tdDialegObri(id) {
-  const D = TD_DIALEGS[id]; if (!D || tdlg || !tdDialegObert(id) || typeof TD_ESTACIO_ART === "undefined") return;
+  let D = TD_DIALEGS[id]; if (D?.linF && tdA2Room() === "forestal") D = { ...D, lin: D.linF }; // (linF: el que li diu a Forestal)
+  if (!D || tdlg || !tdDialegObert(id) || typeof TD_ESTACIO_ART === "undefined") return;
   const el = document.createElement("div"), dos = D.qui.length > 1; el.id = "td-dialeg"; el.className = dos ? "dos" : ""; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-label", `${D.qui.map(q => TD_NPCS[q].nom).join(" i ")}: ${D.nom}`);
   el.innerHTML = `<svg class="dl-fons" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${tdlgFons()}</svg><div class="dl-cos a"></div><div class="dl-cos b"></div><div class="dl-avis" role="status"></div>
     <div class="dl-dalt"><button class="secondary small" data-dl="bota">Botar ⏭</button><button class="secondary small" data-dl="tanca" aria-label="Tancar">✕</button></div>
@@ -92,6 +93,7 @@ function tdDialegTanca() {
   clearInterval(T.t); tdlg = null; removeEventListener("keydown", tdlgTecla, true); T.el.remove();
   const nous = [...new Set(T.nous)].filter(id => TD_DIALEGS[id].qui.every(tdNpcConegut));
   if (nous.length) toast(`💬 Diàleg nou: ${nous.map(id => TD_DIALEGS[id].nom).join(", ")}`, "good");
+  tdNivellAvisa();
   if (!$("ship").hidden) tdParlaOpen(T.D.qui[0]); else if (T.back?.isConnected) T.back.focus?.();
 }
 
