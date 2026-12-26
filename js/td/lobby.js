@@ -29,9 +29,9 @@ const TD_ROOMS = {
 // després d'obrir-la i, si s'hi entra abans, s'espera a tindre'l (tdOpenLobby, tdShipGo)
 let tdAct2Promise = null;
 const tdAct2Ready = () => typeof TD_ABYSS_I_ART !== "undefined" && typeof SHIP_ART !== "undefined" && typeof TD_METRO_I_ART !== "undefined"
-  && (!tdGlacOn() || typeof TD_GLAC_I_ART !== "undefined"); // (la Glacera, mentre no estiga oberta, ni es descarrega)
+  && (!tdGlacOn() || typeof TD_GLAC_I_ART !== "undefined") && (!tdEstacioOn() || typeof TD_ESTACIO_ART !== "undefined"); // (la Glacera, mentre no estiga oberta, ni es descarrega)
 function tdAct2Load() {
-  return tdAct2Promise ||= Promise.all(["js/data/td-abyss-art.js", "js/data/ship-art.js", "js/data/td-metro-art.js", ...(tdGlacOn() ? ["js/data/td-glacera-art.js"] : [])].map(src => new Promise((ok, ko) => {
+  return tdAct2Promise ||= Promise.all(["js/data/td-abyss-art.js", "js/data/ship-art.js", "js/data/td-metro-art.js", ...(tdGlacOn() ? ["js/data/td-glacera-art.js"] : []), ...(tdEstacioOn() ? ["js/data/td-estacio-art.js"] : [])].map(src => new Promise((ok, ko) => {
     const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = () => { tdAct2Promise = null; ko(); }; document.head.appendChild(s); })));
 }
 addEventListener("load", () => setTimeout(() => tdAct2Load().catch(() => {}), 1500));

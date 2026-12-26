@@ -546,6 +546,17 @@ primera versió era la mateixa història amb un altre fons):
   A `tdHeartHave`, `TD_HEARTS`, la vitrina i el diari de bord (`a2-cor-metropoli`).
 - Tentacles i liana: `cmLong` (grossària que s'aprima, passa per darrere i per davant amb `from`/`to`). Res de braços que isquen dels personatges: la liana ix de terra i la màgia són fulles soltes que ixen del llibre (ni llengua ni cinta: ho va demanar Marc).
 
+## L'Estació: còmic, plànol i missatges (26/12, `js/td/estacio.js`, `td/24-estacio.css`)
+Tancada a la web publicada: amb `TD_ESTACIO_LIVE = false` ni es veu ni es descarrega `js/data/td-estacio-art.js`. En proves s'obri (`tdEstacioOberta`) quan
+tots dos heu recuperat la Glacera. A la sala de control hi ha, com a punts de la nau:
+- **El pedestal** (`tdEstacioTaula`): obri el plànol (`tdPlanolOpen`), un anell de set trossos (`TD_ESTACIO`, en ordre; `peca` és [Marc, Alba]) i el planeta segons
+  les peces fetes (`td.estacio.fetes`, 0-7). Els caps dels personatges van dins de la seua zona, amb els cors de l'amistat.
+- **La pantalla** (`tdMissatgesPantalla`), a la dreta dels comandaments: els missatges rebuts. Un de nou és una fitxa a `TD_MISSATGES`.
+- **El còmic** `estacio1` («El missatge», `comic-estacio.js`) ix a soles en entrar a la nau, després del del Cor de la Glacera. Dos camps nous dels còmics: `quan`
+  (condició pròpia) i `viu` (les vinyetes que ja han eixit continuen movent-se). Les classes són `cq-`: `ce-` ja és de les cerimònies.
+- Qui envia el missatge no se sap i **no s'explica encara enlloc** (Marc, 26/12).
+Consola: «🛰️ Estació», `tdDev.estacio(n)`. Proves: `python3 tools/proves/estacio.py` i `amistat.py`.
+
 ## Amistat amb els personatges de l'Estació (26/12, `js/td/amistat.js`)
 Només el sistema, i el joc encara no el crida: en arribar a un nivell d'amistat (0-5) s'obrin els diàlegs que toquen. Un personatge nou és una fitxa a
 `tdNpcs`; un diàleg, una fitxa a `tdDialegs` (`qui`, `niv`; si en són dos, cal el nivell amb tots dos). `tdAmistatPuja(npc)` torna els que s'acaben

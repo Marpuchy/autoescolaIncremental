@@ -227,6 +227,8 @@ Amagat a la web fins al final. Les mecàniques, amb `tdbSistema` (07b-sistemes.j
 
 **Còmic d'entrada, «El missatge»** (segona versió, història de Marc; esbós: `tools/esbossos/estacio_comic.js`, amb el motor de `js/td/comic.js`). Totes les vinyetes es mouen, i també quan ja han passat. Ixen els dos junts i cap personatge més (**n'hi haurà més de quatre**).
 1. Ixen del planeta amb la nau. 2. Arriba un missatge. 3. «Abans.»: un escàner lleva el gel i es veu el planeta verd, girant. 4. El plànol de l'estació es dibuixa a soles; ampliat, el tros que porta el sol dins. 5. «Som-hi.»: el sol entra al seu tros i l'anell s'encén.
-Per decidir: qui envia el missatge.
+**Aprovat i dins del joc** (`js/td/comic-estacio.js`). Qui envia el missatge no se sap i no es descobrix encara (Marc, 26/12).
+
+**Fet a la sala de control:** pedestal amb el plànol i pantalla dels missatges, a la dreta dels comandaments (`js/td/estacio.js`). Falta: la finestra de diàlegs, el joc de Set i el moll.
 
 **Sistema d'amistat: fet** (`js/td/amistat.js`, sense textos ni finestra; el joc encara no el crida). Marc (26/12): dels diàlegs, de moment només el fet de desbloquejar-los per nivell.

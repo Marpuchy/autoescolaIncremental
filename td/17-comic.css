@@ -48,4 +48,24 @@
 @keyframes cm-shard { from { transform: scale(0.2); opacity: 0; } }
 @keyframes cm-away { from { transform: scale(0.4); } }
 @keyframes cm-blink { 0%, 92%, 100% { transform: none; } 95.5% { transform: scaleY(0.08); } }
+/* l'Estació (js/td/comic-estacio.js): vinyetes que es mouen */
+:is(.cq-nau, .cq-lluny, .cq-ona, .cq-carta, .cq-lupa, .cq-roda, .cq-batec, .cq-entra) { transform-box: fill-box; transform-origin: 50% 50%; }
+.now .cq-nau { animation: cq-nau 3.6s cubic-bezier(.3,.1,.2,1) backwards; } @keyframes cq-nau { from { transform: translate(var(--x), var(--y)) rotate(16deg) scale(.16); } }
+.now .cq-lluny { animation: cq-lluny 3.8s cubic-bezier(.25,.1,.2,1) backwards; } @keyframes cq-lluny { from { transform: translate(40px, 60px) scale(1.75); } }
+.now .cq-corre { animation: cq-corre var(--t) linear infinite; } @keyframes cq-corre { to { transform: translateX(var(--x)); } }
+.now .cq-rastre { stroke-dashoffset: 0; animation: cq-ratlla 3s .2s ease-out backwards; } @keyframes cq-ratlla { from { stroke-dashoffset: 1; } }
+.now .cq-ona { animation: cq-ona 1.8s calc(var(--i) * .6s) ease-out infinite backwards; } @keyframes cq-ona { from { transform: scale(.35); opacity: 1; } to { transform: scale(1.5); opacity: 0; } }
+.now .cq-carta { animation: cq-carta .7s .7s cubic-bezier(.2,1.6,.4,1) backwards, cq-crida 1.2s 1.6s ease-in-out infinite; } @keyframes cq-carta { from { transform: scale(0); } } @keyframes cq-crida { 0%,60%,100% { transform: none; } 70% { transform: rotate(-9deg) scale(1.08); } 80% { transform: rotate(9deg) scale(1.08); } 90% { transform: rotate(-5deg); } }
+.now .cq-bot { animation: cq-bot .5s .8s cubic-bezier(.3,0,.5,1) 2 alternate backwards; } .now .cq-bot.b { animation-delay: .95s; } @keyframes cq-bot { to { transform: translateY(-20px); } }
+.now .cq-avis { animation: cq-avis .9s ease-in-out infinite alternate; } @keyframes cq-avis { from { opacity: .08; } }
+.now .cq-fora { animation: cq-fora 2.6s 1.1s ease-in-out backwards; } @keyframes cq-fora { from { transform: translateX(0); } }
+.now .cq-dins { animation: cq-dins 2.6s 1.1s ease-in-out backwards; } @keyframes cq-dins { from { transform: translateX(0); } }
+.now .cq-escaner { animation: cq-escaner 2.6s 1.1s ease-in-out backwards; } @keyframes cq-escaner { from { transform: translateX(-216px); opacity: 1; } 96% { opacity: 1; } }
+.now .cq-traç { stroke-dashoffset: 0; animation: cq-ratlla 1s calc(.3s + var(--i) * .16s) ease-in-out backwards; }
+.now .cq-ple { animation: cq-ple .6s calc(.9s + var(--i) * .16s) ease-out backwards; } @keyframes cq-ple { from { opacity: 0; } }
+.now .cq-lupa { animation: cq-lupa .8s 2.1s cubic-bezier(.2,1.4,.4,1) backwards; } @keyframes cq-lupa { from { transform: scale(0); } }
+.now .cq-roda { animation: cm-spin var(--t) linear infinite; } .now .cq-roda.r { animation-direction: reverse; }
+.now .cq-batec { animation: cq-batec 1.4s ease-in-out infinite alternate; } @keyframes cq-batec { to { transform: scale(1.12); } }
+.now .cq-entra { animation: cq-entra 1.5s .7s cubic-bezier(.5,-.3,.4,1) backwards; } @keyframes cq-entra { from { transform: translate(0, var(--y)) scale(1.5); } }
+.now .cq-encen { animation: cq-ple .5s 2.1s ease-out backwards; }
 @media (prefers-reduced-motion: reduce) { #td-comic, #td-comic *, .cm-page.cam { animation: none !important; transition: none !important; } }

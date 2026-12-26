@@ -288,7 +288,7 @@ function tdComicNext() {
 }
 function tdComicPaint() {
   const T = tdComic, C = TD_COMICS[T.pl], N = C.panels.length, end = T.n > N, now = Math.min(T.n, N) - 1;
-  T.el.querySelectorAll(".cm-panel").forEach((p, i) => { p.classList.toggle("on", i < T.n); p.classList.toggle("now", i === now); }); // (només es mou la d'ara)
+  T.el.querySelectorAll(".cm-panel").forEach((p, i) => { p.classList.toggle("on", i < T.n); p.classList.toggle("now", i === now || (!!C.viu && i < now)); }); // (només es mou la d'ara; si és «viu», també les que ja han eixit)
   T.el.classList.toggle("end", end);
   T.el.querySelector(".cm-live").textContent = C.panels[now].cap || "";
   T.el.querySelector('[data-cm="next"]').textContent = end ? "Continuar" : "Següent ▸";
@@ -324,7 +324,7 @@ const tdComicKeys = () => { const P = Object.keys(TD_COMICS).filter(k => !TD_COM
 const tdComicOver = k => tdHeartHave(tdComicPl(k)) || !!td.comics[tdComicPl(k)]; // (amb el Cor aconseguit, els capítols d'abans no ixen sols: són al cine)
 const tdComicAlli = pl => $("ship").hidden ? !$("td-lobby").hidden && tdPlanetOf(tdRoom) === pl : tdShipRoom === pl; // ets al planeta: al vestíbul o a una de les seues sales
 function tdComicReady(k) {
-  const { part } = TD_COMICS[k], pl = tdComicPl(k), base = tdA2Room(); if (pl === "glacera" && !tdGlacOn()) return false; if (!part || tdComicOver(k)) return tdHeartHave(pl);
+  const { part, quan } = TD_COMICS[k], pl = tdComicPl(k), base = tdA2Room(); if (quan) return quan(); if (pl === "glacera" && !tdGlacOn()) return false; if (!part || tdComicOver(k)) return tdHeartHave(pl);
   if (part === 1) return pl === "terra" || (tdA2Arrived(pl) && tdComicAlli(pl)); // (Marc, 24/12: el de l'arribada, quan baixes al planeta, no en obrir la nau)
   return tdClearedIn(TD_A2_PLANETS[pl]?.rooms[base] || base, part === 2 ? 3 : 5);
 }
@@ -334,7 +334,7 @@ function tdComicCheck() {
     if (tdComic || tdViewingOf || typeof TD_SB_EVENT !== "undefined") return;
     if ($("td-lobby").hidden && $("ship").hidden) return;
     if (!$("td-dialog").hidden || !$("td-battle").hidden || !$("td-summon").hidden || !$("ship-info").hidden || document.querySelector(".td-imbue, #xmas:not([hidden])")) return;
-    const pl = tdComicKeys().find(k => !td.comics[k] && tdComicReady(k) && !(TD_COMICS[k].part && tdComicOver(k)));
+    const pl = tdComicKeys().find(k => !td.comics[k] && tdComicReady(k) && !(TD_COMICS[k].part && !TD_COMICS[k].quan && tdComicOver(k)));
     if (pl) tdComicOpen(pl);
   }, 700);
 }

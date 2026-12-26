@@ -3,7 +3,7 @@ from cg import obri
 from playwright.sync_api import sync_playwright
 from PIL import Image
 import json
-J="/home/claude/autoescolaIncremental/tools/esbossos/estacio_comic.js"; O={}
+J="/home/claude/autoescolaIncremental/js/td/comic-estacio.js"; O={}
 with sync_playwright() as p:
     for n,(w,h) in {"ample":(1280,964),"alt":(390,844)}.items():
         pg,er=obri(p,J,w,h);pg.evaluate("tdComicOpen('estacio1')")
