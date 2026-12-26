@@ -49,6 +49,8 @@ HTML + CSS + JavaScript sin dependencias ni compilación. Scripts clásicos que 
   con los datos del juego de `autoescola-design-system` (paleta, iconos, medidas). Sprites y fondos: `dibujo-sprites` + skill importada `svg-creator`.
 - Sensación de juego (temblor, hit-stop, números, rebotes): skill importada `game-feel`, traducida a CSS/JS sin
   dependencias. Sonido y música (si se añaden): skill importada `game-audio` (Web Audio, sin archivos ni paquetes).
+- **Arquitectura de juego** (lo pide el usuario, 26/12): esto es un juego, no solo una web. Antes de escribir lógica (criaturas, enemigos, efectos, oleadas,
+  mecánicas), skill `arquitectura-jocs`: contrato + registro en vez de `if` por rol o id, fábricas, máquinas de estados y eventos. Sin pasarse.
 - Código: `/simplify` (ordenar y simplificar) y `/code-review` (buscar fallos) tras cambios grandes.
 - Seguridad: `/security-review`. Juego estático sin backend: lo que viene de la partida guardada o de una importación
   no es fiable (nada de meterlo en `innerHTML` sin pasarlo por los datos del juego); nada de scripts ni recursos externos.
