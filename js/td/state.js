@@ -190,6 +190,7 @@ function tdLoad(fromRaw = null) { // fromRaw: una partida que no és la d'este d
       const snap = okSnap(w.run?.snap), tens = okSnap(w.run?.tens);
       if (snap) w.run = { snap, ...(tens ? { tens } : {}), speed: [1, 2, 4].includes(w.run.speed) ? w.run.speed : 1 }; else delete w.run;
     }
+    tdFusioNet(td); // (qui té el Tió dels Reis ja no té ni el Tió ni l'Estrella)
     td.idle = { world: Number(td.idle?.world) || 0, at: Number(td.idle?.at) || 0 };
     td.record = tdCleanRecord(td.record, !data.record);
     td.loan = tdCleanLoan(td.loan);
@@ -563,8 +564,23 @@ function tdClaimMail(id) {
 }
 
 // Una criatura de regal (les Úniques): arriba a ★5 (no se'n poden traure més còpies) i puja de nivell amb saber
+// les criatures dels combats guardats: on hi havia el Tió o l'Estrella, el Tió dels Reis (un); de l'altra, es torna el maná
+function tdFusioSnap(s) {
+  if (!Array.isArray(s?.towers)) return; let fet = s.towers.some(t => t[1] === "tioreis");
+  s.towers = s.towers.filter(t => { if (t[1] !== "tio" && t[1] !== "estrellareis") return true; if (fet) { s.mana = (s.mana || 0) + (t[3] || 0); return false; } fet = true; t[1] = "tioreis"; return true; });
+}
+// Qui ja té el Tió dels Reis no pot tindre ni el Tió ni l'Estrella: es van gastar en la fusió. (26/12) Es mira també en carregar: la primera versió
+// de la fusió (24/12, abans de les 14:43) no els llevava, i qui la va fer llavors es va quedar amb els tres
+function tdFusioNet(S) {
+  if (!S.owned?.tioreis) return; const V = ["tio", "estrellareis"].filter(id => S.owned[id]); if (!V.length) return;
+  const R = S.owned.tioreis; R.level = Math.max(R.level || 1, ...V.map(id => S.owned[id].level || 1)); // (el nivell que se'ls haja pujat no es perd)
+  for (const id of V) delete S.owned[id];
+  for (const m of Object.keys(S.uniqTeam || {})) { const L = S.uniqTeam[m]; if (!L.some(id => V.includes(id))) continue; S.uniqTeam[m] = [...new Set(L.map(id => V.includes(id) ? "tioreis" : id))]; }
+  if (Array.isArray(S.favs)) S.favs = S.favs.filter(id => !V.includes(id));
+  for (const w of Object.values(S.worlds || {})) { tdFusioSnap(w?.run?.snap); if (w?.run?.tens !== w?.run?.snap) tdFusioSnap(w?.run?.tens); }
+}
 function tdGiftCreature(id) {
-  if (!TD_DEFENDERS[id]) return;
+  if (!TD_DEFENDERS[id] || (td.owned.tioreis && (id === "tio" || id === "estrellareis"))) return; // (gastades en la fusió)
   const o = td.owned[id] ||= { copies: 0, level: 1 };
   o.copies = tdMaxCopies(id); o.stars = TD_STAR_COPIES.length;
   // a l'equip de cada sala de la teua carrera (la Terra, l'Abisme i la Metròpoli) on hi haja lloc

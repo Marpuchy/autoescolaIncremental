@@ -141,11 +141,6 @@ function tdUniqShow(id, tag, after) {
   const box = $("td-summon"), home = box.parentNode, next = box.nextSibling, host = document.createElement("div"); host.id = "uniq-host"; host.setAttribute("role", "dialog"); host.setAttribute("aria-label", TD_DEFENDERS[id].name);
   document.body.append(host); host.append(box); tdReveal([{ id, stars: 5, tag, after: () => { home.insertBefore(box, next); host.remove(); after?.(); } }]);
 }
-// les distraccions guardades: on hi havia el Tió o l'Estrella, el Tió dels Reis (un); de l'altra, es torna el maná
-function tdFusioSnap(s) {
-  if (!Array.isArray(s?.towers)) return; let fet = s.towers.some(t => t[1] === "tioreis");
-  s.towers = s.towers.filter(t => { if (t[1] !== "tio" && t[1] !== "estrellareis") return true; if (fet) { s.mana = (s.mana || 0) + (t[3] || 0); return false; } fet = true; t[1] = "tioreis"; return true; });
-}
 function tdFusioFes() { // les dues es gasten
   if (!tdFusioReady() || tdViewingOf) return false; const V = ["tio", "estrellareis"], nivell = Math.max(...V.map(id => td.owned[id].level || 1)), sales = Object.keys(td.uniqTeam).filter(m => td.uniqTeam[m].some(id => V.includes(id)));
   if (tdb && Object.values(tdb.towers || {}).some(t => V.includes(t.realId || t.id))) tdStopBattle(); // (un combat en marxa amb elles: es repren des de l'inici de l'onada, ja amb la nova)

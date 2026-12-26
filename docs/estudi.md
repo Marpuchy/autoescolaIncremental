@@ -575,6 +575,8 @@ Tot amagat a la web, com la resta de l'Estació.
 - **Preu de les peces** (`TD_PECES_PREU`): segons quantes n'hi ha ja, perquè l'orde és lliure: 40, 50, 60, 75, 90, 110 i 150 mil.
 - **Dificultat:** el 2, amb els equips de veres. Del 3 al 7, amb un equip suposat (mítiques i Matrícules, com a mínim a nivell 10 i dues estrelles): s'ha de repassar quan hi arribeu (`tools/td-secret.py`).
 
+**La fusió de l'Estrella i el Tió** les gasta (`tdFusioFes`). La primera versió (24/12, matí) no ho feia: `tdFusioNet` (state.js) ho corregix en carregar qualsevol partida que encara tinga els tres. Proves: `tools/proves/fusio.py`.
+
 ### El final de l'Estació i les seues Úniques (26/12)
 
 - **El final** (`final-estacio.js`): quan els dos teniu muntada la setena, al plànol ix «Que es faça de dia» (`tdFinalLlest`; la de l'altre es llig de la seua partida). Són dos còmics seguits, `estacio2` i `estacio3`, i després naix l'Única de cada u. Si es talla, el botó seguix on era.
