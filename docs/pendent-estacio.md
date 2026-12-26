@@ -10,6 +10,10 @@
 - 30 onades per nivell, i 50 l'últim. La pista és una endevinalla i, si no ix, es va aclarint.
 - Premi: només la peça. En acabar el 7, **una criatura Única per a cada u**.
 - Animacions, diàlegs i personatges al llarg de tota la missió.
+- **Quatre personatges, un per planeta**, relacionats amb les notes perdudes. En esta part ajuden des del seu planeta; anar a l'estació ve després (secundàries, al final).
+- L'estació és un **anell al voltant del planeta**, amb diverses sales, com la nau però **corbes**, no quadrades.
+- Dins de cada nota de pista n'hi ha **una altra amagada**, molt amagada, que ajuda.
+- Enemics i caps: aprovats.
 
 ## Com va
 1. En recuperar la Glacera, la nau rep una crida. A la sala de control apareix el **plànol**: set peces en silueta.
@@ -21,19 +25,17 @@
 Cada u va al seu ritme fins a la 6. La 7 demana que els dos les tingueu totes.
 
 ## Personatges
-Els que van escriure les notes perdudes. Tots animals o robots, perquè puguen tindre cara (norma de Marc).
+Un per planeta. Els que falten (Bernat, Nora, Roser i Gel) no ixen, però se'n parla: són el fil de les secundàries.
 
-| Qui | Què és | On | Com parla |
-|---|---|---|---|
-| Elna, la bibliotecària | Òliba | Terra, Marc | Fluixet i exacta. No suporta que es criden |
-| Bernat, el guarda | Teixó vell | Terra, Alba | Poques paraules. Posa nom a tot |
-| Nora, la telegrafista | Pop amb auriculars | Abisme, Marc | Frases curtes, com telegrames |
-| Marina, la bussejadora | Llúdria de mar | Abisme, Alba | Alegre, ho apunta tot |
-| Set (R-07) | Robot vigilant | Metròpoli, Marc | Literal; fa gràcia sense voler |
-| Roser, la jardinera | Eriçona | Metròpoli, Alba | Dolça i tossuda |
-| Gel i Pol | Dos erminis germans, blanc i marró | Glacera, els dos | S'acaben les frases l'un a l'altre |
-| La nau | Només veu | Sempre | Seca i protectora |
-| El sol menut | Sense cara: parla amb la llum | L'estació | Batega, s'encongix, brilla |
+| Qui | Què és | Planeta | Com parla | De qui parla |
+|---|---|---|---|---|
+| **Elna**, la bibliotecària | Rata de biblioteca, amb ulleres | Terra | Fluixet i exacta. No suporta que es criden | Bernat, el guarda del bosc |
+| **Marina**, la bussejadora | Llúdria de mar | Abisme | Alegre, ho apunta tot | Nora, a l'altra banda de la porta |
+| **Set** (R-07), el vigilant | Robot | Metròpoli | Literal; fa gràcia sense voler | Roser, que li contava qui era |
+| **Pol**, el guarda de la taigà | Ermini | Glacera | Despreocupat, fins que ix la cançó | Gel, la seua germana |
+
+Cada un ajuda els dos jugadors al seu planeta: Marc i Alba parlen amb el mateix, però amb diàlegs diferents.
+La **nau** (només veu) i el **sol menut** (sense cara: parla amb la llum) també hi són, però no compten com a personatges.
 
 **Diàlegs:** una finestra baixa amb el retrat i una frase cada vegada, 3-5 frases per escena. Es toca per a avançar i es poden botar. Es tornen a vore al cine.
 Hi ha escena en rebre la pista, en obrir el nivell, abans del cap i en construir la peça. Durant l'onada no parla ningú.
@@ -76,40 +78,60 @@ Cada parella compartix la mecànica i té enemic i cap propis. Res actiu durant 
 **L'Eclipsi i la Nit que no acaba són el mateix enemic**, l'ombra de l'Oblit, vist des de l'òrbita i des del terra. Cada u en venç la meitat.
 
 ## Les 13 pistes
-Primera, l'endevinalla. Si no ix en tres intents (o un dia), la segona; després, la tercera, que ho diu clar. Cap no demana estudiar, tindre una criatura
-concreta ni tocar res durant l'onada. Es comprova en un món ja passat i no compta com a perdre res.
+Cada pista és una **nota dibuixada**. Dalt, l'endevinalla. Dins del dibuix, **una segona pista molt amagada**, que no s'anuncia enlloc.
+I si passa un dia o tres intents, qui guarda la peça ho diu cada vegada més clar.
+Cap no demana estudiar, tindre una criatura concreta ni tocar res durant l'onada. Es fa en un món ja passat i no es perd res.
 
-| # | Qui | Endevinalla | Què s'ha de fer |
-|---|---|---|---|
-| M1 | Elna | «Este prestatge només s'obri quan ningú crida.» | Biblioteca, onada 15 amb 3 criatures o menys |
-| M2 | Elna | «Una màquina només recorda el que passa dues vegades.» | Servidor Abissal, onada 15 amb cada criatura repetida: de cada una, dues |
-| M3 | Nora | «Apague el llum. Escolte. Hi ha algú. Stop.» | La Fosa fosca, onada 15 sense cap criatura que faça llum |
-| M4 | Nora | «Encara soc ací. Sense tocar res. Stop.» | Corrents del Silenci, 10 onades seguides sense posar, millorar ni vendre |
-| M5 | Set | «Amagava els records en el que ja no volia ningú.» | El Desballestament, onada 15 només amb comunes i rares |
-| M6 | Set | «El vidre només ensenya qui eres sense res damunt.» | L'Avinguda dels Hologrames, onada 15 sense cap peça d'equip |
-| A1 | Bernat | «Un arbre sense nom és el primer que es talla. Digues-los tots.» | Sendera de les Arrels, onada 15 amb una criatura de cada camp |
-| A2 | Bernat | «Els anells es fan a poc a poc.» | El Cor del Bosc, onada 15 sempre a ×1 |
-| A3 | Marina | «Una fulla cada dia, i el dia sis, un bosc!» | La Fosa de la Marea Negra: una criatura nova cada onada, sis onades seguides |
-| A4 | Marina | «L'aigua, amb aigua. I el que és verd, amb verd.» | Els Escalons de la Marea Negra, onada 15 només amb Aigua i Natura |
-| A5 | Roser | «Planta on ningú plantaria.» | La Deixalleria, onada 10 només als quatre buits més allunyats del camí |
-| A6 | Roser | «Que no s'adorma cap, encara que vinga la nit.» | El Parc a les Fosques, una apagada sencera sense cap criatura adormida |
-| 7 | Gel i Pol | «La cançó té dues cares. La d'ell comença… —…on acaba la d'ella.» | Marc passa l'onada 20 del Cor del glaciar i, el mateix dia, Alba la de la Boca |
+| # | Qui | Endevinalla | Amagat a la nota | Què s'ha de fer |
+|---|---|---|---|---|
+| M1 | Elna | «Este prestatge només s'obri quan ningú crida.» | Al prestatge dibuixat, tots els llibres estan tombats menys tres | Biblioteca, onada 15 amb 3 criatures o menys |
+| M2 | Elna | «Una màquina només recorda el que passa dues vegades.» | Cada lletra que es repetix en la frase està escrita dues vegades, una damunt de l'altra | Servidor Abissal, onada 15 amb dues de cada criatura |
+| M3 | Marina | «Ací baix, Nora deia: apaga el llum i escolta.» | Els punts i ratlles de la vora són Morse: FOSCA | La Fosa fosca, onada 15 sense cap criatura que faça llum |
+| M4 | Marina | «Nora va enviar el mateix quatre-cents dies. No va tocar ni un botó.» | Al full hi ha deu marques de got idèntiques, l'una damunt de l'altra | Corrents del Silenci, 10 onades sense posar, millorar ni vendre |
+| M5 | Set | «Registre 88: amague els records on ningú no mira. Ningú mira el que no brilla.» | Les inicials de les línies del registre fan COMUNES | El Desballestament, onada 15 només amb comunes i rares |
+| M6 | Set | «El vidre només ensenya qui eres. Jo, per exemple, soc un reflex amb porra.» | Al reflex del dibuix, Set no porta ni gorra ni placa | L'Avinguda dels Hologrames, onada 15 sense cap peça d'equip |
+| A1 | Elna | «Bernat deia: un arbre sense nom és el primer que es talla.» | Les quatre fulles del marge tenen els colors dels quatre camps | Sendera de les Arrels, onada 15 amb una criatura de cada camp |
+| A2 | Elna | «Els anells es fan a poc a poc. Els llibres també.» | El número de pàgina: «×1» | El Cor del Bosc, onada 15 sempre a ×1 |
+| A3 | Marina | «Una fulla cada dia, i el dia sis, un bosc!» | El dibuix del kelp té una fulla més en cada racó del full, d'una a sis | La Fosa de la Marea Negra: una criatura nova cada onada, sis seguides |
+| A4 | Marina | «L'aigua, amb aigua. I el que és verd, amb verd.» | Dues taques de tinta: una gota i una fulla | Els Escalons de la Marea Negra, onada 15 només amb Aigua i Natura |
+| A5 | Set | «Roser plantava on ningú plantaria. No ho vaig entendre. Ara tampoc.» | Al plànol del fons, quatre puntets quasi invisibles, lluny del camí | La Deixalleria, onada 10 només als quatre buits més allunyats |
+| A6 | Set | «Roser no volia que s'adormira ningú. Jo no dorm. Problema resolt.» | Totes les finestres del dibuix són a fosques, menys les que tenen un generador al costat | El Parc a les Fosques, una apagada sencera sense cap criatura adormida |
+| 7 | Pol | «La cançó té dues cares. La meua comença on acaba la d'ella.» | La duració escrita a la cinta, 3:11, i dues fletxes: A → B | Marc passa l'onada 20 del Cor del glaciar i, el mateix dia, Alba la de la Boca |
 
-Per comprovar abans de programar: que les 13 siguen possibles amb els vostres equips de veritat (sobretot M5, A4 i A5).
+Per comprovar abans de programar: que les 13 siguen possibles amb els vostres equips de veritat (sobretot M2, M5, A4 i A5).
+
+## L'estació: un anell al voltant de la Glacera
+Cada peça és un **tros de l'anell**; amb la setena, es tanca. El sol menut corre pel carril de l'anell i dona la volta al planeta: així torna a haver-hi
+dia i nit (i d'ací ix la mecànica de llum i ombra del nivell 7).
+
+**Per dins:** el terra i el sostre fan corba i les parets s'inclinen, i sempre hi ha una finestra llarga amb el planeta davall. Es va d'una sala a la següent
+caminant per l'anell, a esquerra o a dreta; quan està tancat, dona la volta sencera. No s'assembla a la nau, que és recta.
+
+| Peça | Sala que obri | Què s'hi veu |
+|---|---|---|
+| 1 Lent / Terra viva | El moll | On arriba la nau. El primer tros, sol enmig del buit |
+| 2 Memòria / Anells | La sala de control | El plànol i l'estat del planeta |
+| 3 Casc / Algues | El mirador | La finestra més gran, cap a la Glacera |
+| 4 Antena / Filtre | Comunicacions | Les veus dels quatre personatges, des dels seus planetes |
+| 5 Braços / Llavors | El taller i l'hivernacle | Una meitat de cada jugador |
+| 6 Espills / Vidres | La galeria dels espills | Tot de reflexos; encara plegats |
+| 7 El sol | La sala del sol | El carril per on passa el sol, i l'anell tancat |
+
+Queden **quatre portes tancades**, una per personatge, per a les secundàries.
 
 ## Com canvia el planeta
-Es veu al vestíbul de la Glacera, al mapa de l'espai i per la finestra de la nau.
+Es veu al vestíbul de la Glacera, al mapa de l'espai i per la finestra de l'estació.
 
-| Peces | En òrbita | A la Glacera |
-|---|---|---|
-| 0 | El sol menut, a soles, tremolant | Neu i nit |
-| 1 | La lent: el sol deixa de tremolar | Un cercle de llum damunt de la neu |
-| 2 | La memòria: s'encenen els controls | Terra fosca enmig del blanc |
-| 3 | El casc: ja és una nau | El llac respira; bambolles |
-| 4 | L'antena: arriben veus | Primer riu |
-| 5 | Els braços: ella mateixa s'acaba de muntar | Brots verds |
-| 6 | Els espills, plegats | Primeres flors i l'hivernacle |
-| 7 | S'obrin els espills: el sol, sencer | Matinada: prats, aigua i neu només als cims. L'aurora es queda |
+| Peces | A la Glacera |
+|---|---|
+| 0 | Neu i nit |
+| 1 | Un cercle de llum damunt de la neu |
+| 2 | Terra fosca enmig del blanc |
+| 3 | El llac respira; bambolles |
+| 4 | Primer riu |
+| 5 | Brots verds |
+| 6 | Primeres flors i l'hivernacle |
+| 7 | Matinada: prats, aigua i neu només als cims. L'aurora es queda |
 
 Les sales i els sis mons de la Glacera es queden com estan.
 
@@ -118,14 +140,14 @@ Les sales i els sis mons de la Glacera es queden com estan.
 - **El clavill:** el mapa antic es trenca amb llum i ensenya el nivell de davall. Una per planeta.
 - **La peça:** set muntatges distints, cada un amb la seua història (la lent es polix, l'antena busca fins que algú contesta, els espills s'obrin com una flor).
 - **Els caps:** entrada pròpia per a cada un.
-- **El final:** una escena llarga entre els dos. L'ombra tapa el sol; tots els personatges encenen el seu llum, un a un, des del seu planeta; els espills s'obrin i es fa de dia per primera vegada.
+- **El final:** una escena llarga entre els dos. L'ombra tapa el sol; els quatre personatges encenen el seu llum, un a un, **cada un des del seu planeta**; els espills s'obrin, l'anell es tanca i es fa de dia per primera vegada.
 - Dos còmics, a l'inici i al final. Tot es pot tornar a vore al cine, amb una secció nova: «L'Estació».
 
 ## Les dues Úniques (tria Marc; primer, els dibuixos)
-| Per a | Opció A | Opció B |
-|---|---|---|
-| Marc | **Falcó solar:** robot amb plaques per ales. Es carrega al sol i cau en picat. Llum i Elèctric | **Tortuga estació:** porta l'estació a la closca i protegix les veïnes. Llum i Buit |
-| Alba | **Cigonya de la primavera:** porta llavors al bec; on cauen, brota. Natura i Llum | **Salmó que torna:** puja pel camí a contracorrent. Natura i Aigua |
+**Marc:** la idea del **Falcó solar** li agrada (plaques per ales, es carrega al sol i cau en picat), però els ocells no m'ixen bé. Es prova vist des de dalt i
+fet de plaques planes, com un avió plegat; si no convenç, la mateixa idea amb un altre cos: **Libèl·lula solar** (quatre ales de placa) o **Manta solar**.
+
+**Alba** (la Cigonya i el Salmó, descartats; noves propostes): **Tortuga jardí**, **Drac del desgel**, **Marmota que desperta** o **Tritó de primavera**.
 
 Com les altres Úniques: ocupen un buit normal, van a totes les sales i pugen amb saber.
 
@@ -133,7 +155,7 @@ Com les altres Úniques: ocupen un buit normal, van a totes les sales i pugen am
 De la primera a la sèptima, en augment. S'han de calcular mirant quant guanyeu per dia quan arribeu ací.
 
 ## Per parts
-1. El plànol, els diàlegs, els nou personatges i el còmic d'inici.
+1. El plànol, els diàlegs, els quatre personatges, el moll i el còmic d'inici.
 2. Nivells 1 i 2 (Terra), amb les pistes i els primers canvis del planeta.
 3. Nivells 3 i 4 (Abisme).
 4. Nivells 5 i 6 (Metròpoli).
@@ -141,3 +163,29 @@ De la primera a la sèptima, en augment. S'han de calcular mirant quant guanyeu 
 6. Dificultat, danys, mòbil i publicar.
 
 Amagat a la web fins al final. Les mecàniques, amb `tdbSistema` (07b-sistemes.js); la missió, amb estats (com 00-estat.js).
+
+---
+
+# DESPRÉS (no es fa encara): les secundàries i l'estació habitada
+**Apuntat per Marc el 26/12.** De moment es construïx només fins al final de la missió principal, tot l'anterior.
+
+- **Quan:** acabada la missió principal, en anar a parlar amb cada personatge al seu planeta, s'obri la seua secundària.
+- **Què passa:** fas alguna cosa per ell que acaba fent que **se'n vaja a viure a l'estació**. Al final s'hi reunixen els quatre.
+- **L'estació, un lloc comú:** s'hi pot parlar amb ells, i cada un hi fa la seua funció i **té utilitat**.
+- **Lligades a les notes perdudes** que hi ha repartides pels mapes.
+- **Opcions de diàleg i diversos finals** per a cada missió.
+- **Els dos jugadors s'han de posar d'acord** en qui la fa. Abans de començar, un avís: «És recomanable fer-la els dos junts, per a vore la missió».
+
+## Idees per a eixa part (proposta, sense aprovar)
+Cada nota perduda parla de dos que l'Oblit va separar. La secundària és decidir què fer amb això.
+
+| Qui | Amb qui | El fil, a les notes | Utilitat possible a l'estació |
+|---|---|---|---|
+| Elna | Bernat | Els llibres i els arbres que van perdre el nom | Arxiu: guardar equips fets i tornar-los a posar d'un toc |
+| Marina | Nora | Cinc passes i dues portes, un any sense obrir-les | Cura: les criatures que no uses guanyen un poc de nivell |
+| Set | Roser | Ell guardava els noms de les plantes; ella li contava qui era | Taller: canviar i millorar peces d'equip |
+| Pol | Gel | Les dues cares de la mateixa cançó | Ruta: expedicions als planetes |
+
+- **Finals:** tres per missió (es retroben · es perdonen de lluny · se'n va a soles). Canvien els diàlegs, la sala i qui hi ha, **mai la utilitat**, perquè cap final siga un càstig.
+- **Posar-se d'acord:** un proposa «la faig jo» o «la fem junts» i l'altre ho ha d'acceptar des de la seua partida. El final val per als dos.
+- **Regla que es manté:** cap personatge no dona pergamins; només s'aconseguixen estudiant.
