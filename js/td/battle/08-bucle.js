@@ -66,50 +66,34 @@ function tdbLoop(now) {
   document.body.classList.toggle("tdb-away", !seen);
   if (seen || (tdbPortalSeen() && now - (B.drawn || 0) > 160)) { B.drawn = now; tdbRender(); if (!seen) tdbPortalSnap(); }
 }
+// Un pas del combat (dt, en segons de joc, 0,05 com a molt). L'orde importa. Les mecàniques, a la llista de sistemes (07b-sistemes.js)
 function tdbUpdate(dt) {
   tdb.time += dt;
-  if (tdb.blackoutT > 0 && (tdb.blackoutT -= dt) <= 0) $("tdb-svg")?.classList.remove("blackout");
-  tdbBubbles(dt);
-  tdbDarkUpdate(dt);
-  tdbTideTick(dt); // (la marea del món 4)
-  tdbVentTick(dt); // (les erupcions dels mons 5 i 6)
-  // coses que han de passar d'ací a un moment, en temps de joc (p. ej. els blocs de l'Stack Overflow quan arriben)
-  if (tdb.later?.length) { const now = tdb.later.filter(l => l.at <= tdb.time); tdb.later = tdb.later.filter(l => l.at > tdb.time); now.forEach(l => l.fn()); }
-  // pausa entre onades (als mons de 100 onades, la següent comença sola)
+  tdbSisTick(TDB_SIS.abans, dt);
+  tdbPasOnada(dt);
+  tdbSisTick(TDB_SIS.tick, dt);
+  if (!tdbPasEnemics(dt)) return;
+  tdbPasCriatures(dt);
+  tdbPasProjectils(dt);
+  // fi de l'onada
+  if (tdb.waveRunning && !tdb.spawnQueue.length && !tdb.enemies.some(e => !e.def.fake)) tdbWaveDone(); // (els hologrames no fan esperar)
+}
+// La pausa entre onades (la següent comença sola) i les distraccions que van eixint
+function tdbPasOnada(dt) {
   if (tdb.estat === "descans" && tdb.pause > 0 && !tdb.hold) { // (parat per a reorganitzar: espera a «Continuar»)
     tdb.pause -= dt;
     if (tdb.pause <= 0) tdbStartWave();
   }
-  // aparicions
-  if (tdb.spawnQueue.length) {
-    tdb.spawnT -= dt;
-    while (tdb.spawnQueue.length && tdb.spawnT <= 0) {
-      const [type, gap, kind] = tdb.spawnQueue.shift();
-      tdbSpawn(type, 0, false, null, kind);
-      tdb.spawnT += gap;
-    }
+  if (!tdb.spawnQueue.length) return;
+  tdb.spawnT -= dt;
+  while (tdb.spawnQueue.length && tdb.spawnT <= 0) {
+    const [type, gap, kind] = tdb.spawnQueue.shift();
+    tdbSpawn(type, 0, false, null, kind);
+    tdb.spawnT += gap;
   }
-  if (tdb.rushT > 0) tdb.rushT -= dt;
-  if (tdb.lines.length) tdbLines(dt);
-  tdbBridges();
-  if (tdb.pulses.length) tdbPulses(dt);
-  if (tdb.chains?.length) tdbChains(dt);
-  if (tdb.waves?.length) tdbWaves(dt);
-  if (tdb.zones?.length) tdbZones(dt);
-  if (tdb.escales?.length) for (const E of [...tdb.escales]) if (tdb.time > E.until || !tdb.towers[E.t.slot]) tdbEscalaOff(E); // (els trams de l'Escala mecànica s'acaben)
-  if (tdbGlacOn()) tdbGlacTick(dt); // (les mecàniques dels mons de la Glacera i les seues criatures: 17-glacera.js)
-  if ((tdb.world.base || tdb.world).metro) tdbMetroTick(dt); // (les mecàniques dels mons de la Metròpoli)
-  tdbUqTick(dt); // (22/12) el que llancen les Úniques, i les coronetes del decret
-  if (tdb.later?.length) tdbLaterTick(); // (14/12) el que ha de passar d'ací a uns segons de joc (el robatori del Mapatxe, les bales de ferralla)
-  if (tdb.parc?.length) tdbParcTick(dt); // (les arrels, l'heura i les fulles daurades del parc)
-  if (tdb.bigues?.length) tdbBiguesTick(); // (les bigues de la Grua torre, en tocar terra)
-  if (tdb.bps?.length) tdbBreakpointsTick();
-  if ((tdb.heatDrawT = (tdb.heatDrawT || 0) + dt) >= 0.5) { tdb.heatDrawT = 0; for (const t of Object.values(tdb.towers)) if (TD_DEFENDERS[t.id].role === "heat") tdbHeatDraw(t); } // (el Mapa de calor, damunt del camí)
-  if (tdb.pings?.length) tdbPingsTick(); // (les respostes del Satèl·lit de ping) // (els breakpoints del Dron depurador)
-  if (tdb.fronts?.length) tdbFronts(dt);
-  tdbTapes();
-  if (tdb.oils?.length) { for (const o of tdb.oils) o.t -= dt; tdb.oils = tdb.oils.filter(o => o.t > 0); }
-  // enemics
+}
+// Cada distracció: estats, habilitats, camí i, si arriba, el cristall. Torna fals si el combat s'ha acabat
+function tdbPasEnemics(dt) {
   for (const e of tdb.enemies) {
     if (e.hp <= 0) continue;
     for (const k of ["slowT", "vulnT", "dotT", "stunT", "revealT"]) if (e[k] > 0) e[k] -= dt;
@@ -151,7 +135,7 @@ function tdbUpdate(dt) {
       e.el.remove();
       // un cap que arriba al cristall el trenca: es perd el món, siguen les vides que siguen
       // (als mons de 100 onades, els caps i els gegants lleven 10 vides, com abans: no el trenquen de colp)
-      if (e.def.boss && !tdb.idle && !tdb.god) { tdb.lives = 0; tdbShatter(e); return; }
+      if (e.def.boss && !tdb.idle && !tdb.god) { tdb.lives = 0; tdbShatter(e); return false; }
       // l'estol de Spam (estornells): si n'arriben prou junts, cada un lleva el doble; les còpies del Fork bomb, la meitat
       const flock = e.def.flock && tdb.enemies.filter(o => o !== e && o.type === e.type && o.hp > 0 && e.dist - o.dist < e.def.flock.near).length >= e.def.flock.min;
       if (flock) { const [cx, cy] = tdbS(...tdb.world.crystal); tdbNumber(cx, cy - 70, "×2", "#ff6a6a", true); }
@@ -159,12 +143,15 @@ function tdbUpdate(dt) {
       $("tdb-student")?.classList.add("hurt");
       tdbT(() => $("tdb-student")?.classList.remove("hurt"), 500);
       tdbCrystalHit();
-      if (tdb.lives <= 0) { tdb.lives = 0; if (tdb.idle) tdbWaveLost(); else tdbFinish(false); return; }
+      if (tdb.lives <= 0) { tdb.lives = 0; if (tdb.idle) tdbWaveLost(); else tdbFinish(false); return false; }
     }
   }
   tdb.enemies = tdb.enemies.filter(e => e.hp > 0);
   if (tdb.rumors) tdb.rumors = tdb.rumors.filter(e => e.hp > 0);
-  // criatures
+  return true;
+}
+// Cada criatura: si està bé, el que fa sempre (la part «viu» del seu rol) i, quan toca, dispara
+function tdbPasCriatures(dt) {
   for (const t of Object.values(tdb.towers)) {
     if (!tdbFree(t)) { t.sleepT = 0; t.lagT = 0; } // (protegida per la Clínica de l'escull o immune, com l'Espiral àuria)
     if (t.sleepT > 0) { t.sleepT -= dt; continue; }
@@ -174,6 +161,7 @@ function tdbUpdate(dt) {
       t.lock = null; t.el?.querySelector(".tdb-lock")?.remove();
     }
     if (t.realId && tdb.towers[t.clone?.slot] !== t.clone) tdbBessoPick(t); // (16/12) la que imitava el Bessó ja no hi és
+    const d = TD_DEFENDERS[t.id]; // (després del Bessó, que pot haver canviat de criatura)
     if (t.pending) {
       t.pending.wait -= dt;
       if (t.pending.wait <= 0) {
@@ -182,7 +170,7 @@ function tdbUpdate(dt) {
         const tg = target.hp > 0 ? target : tdbTargets(t)[0];
         if (tg) tdbProjectile(t, tg, t.stats.dmg, { part, sp });
         t.svg?.classList.remove("load");
-        if (!TD_DEFENDERS[t.id].aimHold) t.aimBack = 0.45;
+        if (!d.aimHold) t.aimBack = 0.45;
       }
     }
     if (t.aimBack > 0 && (t.aimBack -= dt) <= 0) { // la V torna a estar dreta
@@ -193,29 +181,18 @@ function tdbUpdate(dt) {
     tdbParts(t, dt);
     if (t.buff && (t.buff.left -= dt) <= 0) { t.buff = null; tdbApplyBuff(t); }
     if (t.convT > 0 && (t.convT -= dt) <= 0) t.svg?.style.setProperty("--ramp", t.ramp || 0);
-    if (TD_DEFENDERS[t.id].role === "buffer" && (t.buffT = (t.buffT ?? TD_DEFENDERS[t.id].buff.every) - dt) <= 0 && (tdb.waveRunning || tdb.demo)) { t.buffT = TD_DEFENDERS[t.id].buff.every; tdbRoll(t, TD_DEFENDERS[t.id].buff.n); }
-    if (TD_DEFENDERS[t.id].role === "drone" || TD_DEFENDERS[t.id].role === "sky") tdbDrone(t, dt); // el dron i l'àguila volen
-    else if (TD_DEFENDERS[t.id].roam) tdbRoam(t, dt); // (la Metròpoli: el Dron depurador i el Satèl·lit de ping van volant pel mapa)
-    if (TD_DEFENDERS[t.id].role === "sky") tdbSky(t, dt);
-    if (TD_DEFENDERS[t.id].role === "capacitor") { tdbCapacitor(t, dt); continue; } // no dispara: es carrega
-    if (TD_DEFENDERS[t.id].role === "filter") { tdbFilter(t, dt); continue; } // el Tauró balena: xucla, no tira
-    if (TD_DEFENDERS[t.id].role === "biorock") { tdbBiorock(t, dt); continue; } // el Biorock: descàrrega a tot l'abast
-    if (TD_DEFENDERS[t.id].role === "song") { tdbSong(t, dt); continue; } // el Santuari: el cant de la balena
-    if (TD_DEFENDERS[t.id].role === "trap") { tdbLurk(t, dt); continue; } // l'Escórpora: gitada al camí
-    if (TD_DEFENDERS[t.id].role === "walker") { tdbWalker(t, dt); continue; } // l'ós i el ROV: ixen a córrer pel camí
-    if (TD_DEFENDERS[t.id].role === "cleaner") { tdbCleaner(t, dt); if (TD_DEFENDERS[t.id].mtT) tdbMhMetroTick(t, dt); continue; } // (la Farmàcia de guàrdia sí que llança: les càpsules) // l'Estació de neteja: no ataca, potencia
-    if (TD_DEFENDERS[t.id].integral) tdbIntegrate(t, dt); // (l'Hipocamp i l'Espiral àuria)
-    if (TD_DEFENDERS[t.id].role === "limit") { tdbLimitField(t, dt); if (t.scRegrow > 0) t.scRegrow -= dt; }
-    if (TD_DEFENDERS[t.id].role === "async") tdbPromLights(t);
-    if (TD_DEFENDERS[t.id].catch) tdbTryCatch(t, dt); // (el Cranc try/catch i el Cranc reial)
-    if (TD_DEFENDERS[t.id].role === "observatory") tdbObserve(t);
-    if (TD_DEFENDERS[t.id].role === "crowd") t.svg?.style.setProperty("--crowd", Math.min(1, tdb.enemies.length / 25).toFixed(2));
-    if (TD_DEFENDERS[t.id].parcT) tdbParcTower(t, dt); // (les del parc: el cérvol nerviós, l'índex de l'aire, l'horta…)
+    if (d.role === "drone" || d.role === "sky") tdbDrone(t, dt); // el dron i l'àguila volen
+    else if (d.roam) tdbRoam(t, dt); // (la Metròpoli: el Dron depurador i el Satèl·lit de ping van volant pel mapa)
+    if (tdRolDe(d).viu?.(t, d, dt) === true) continue; // (les que no disparen: es carreguen, xuclen, canten, ixen a caminar…)
+    if (d.integral) tdbIntegrate(t, dt); // (l'Hipocamp i l'Espiral àuria)
+    if (d.catch) tdbTryCatch(t, dt); // (el Cranc try/catch i el Cranc reial)
+    if (d.parcT) tdbParcTower(t, dt); // (les del parc: el cérvol nerviós, l'índex de l'aire, l'horta…)
     t.cd -= dt * tdbTideMult(t) * (t.lagT > 0 ? t.lagMult : 1) * (1 + tdbCleanBonus(t, "rate")) * (1 + (t.coolK || 0)) * (1 - (t.zeroK || 0)) * (t.llacR || 1); if (t.lagT > 0) t.lagT -= dt; // (el «lag» del Router caigut; la neteja, més de pressa)
     if (t.cd <= 0 && tdbFire(t)) t.cd = 1 / t.stats.rate;
     else if (t.cd < 0) t.cd = 0;
   }
-  // projectils
+}
+function tdbPasProjectils(dt) {
   const speed0 = TD_BATTLE.projSpeed;
   for (const p of tdb.projs) {
     const speed = speed0 * (p.d.projSpeed || 1); // la sàmara baixa a poc a poc, girant
@@ -244,8 +221,6 @@ function tdbUpdate(dt) {
     if (p.cable) { const c = p.cable; c.classList.add("back"); tdbT(() => c.remove(), 260); } // (el cable del Braç robòtic: es recull)
   }
   tdb.projs = tdb.projs.filter(p => !p.done);
-  // fi de l'onada
-  if (tdb.waveRunning && !tdb.spawnQueue.length && !tdb.enemies.some(e => !e.def.fake)) tdbWaveDone(); // (els hologrames no fan esperar)
 }
 // Velocitat pròpia: els Reels sense escut corren; la data d'entrega va més ràpid com menys vida li queda
 // Abisme: la corrent del tram on està (els trams es compten sobre el camí del món sense l'ampliació de l'onada 50)
@@ -313,7 +288,7 @@ function tdbSpeedMult(e) {
   let k = 1;
   if (d.shield && e.shield <= 0) k *= d.shield.rush;
   if (tdb.escales?.length) k *= tdbEscalaK(e);
-  if ((tdb.world.base || tdb.world).metro) k *= tdbMetroK(e) * tdbMetroSpeed(e); // (la Metròpoli: els semàfors, el patinet…)
+  k *= tdbSisVelocitat(e); // (els sistemes del món: els semàfors de la Metròpoli, el patinet…)
   if (e.fineT > 0) k *= e.fineK; // (la multa del Radar de velocitat) // (l'Escala mecànica: el tram en contra)
   if (d.deadline) k *= 1 + d.deadline.max * (1 - Math.max(0, e.hp) / e.maxHp);
   const cur = d.noCurrent ? 0 : tdbCurrentAt(e); // (l'Àncora perduda: les corrents no li fan res)
@@ -362,8 +337,7 @@ function tdbEnemyAbility(e, dt) {
     if (e.sparkT >= d.spark.every) { e.sparkT = 0; const [sx, sy] = tdbS(...tdbPos(e)); tdbFx("ring", sx, sy - e.size * 0.3, "#ffe27a", d.spark.radius);
       for (const [t] of near(d.spark.radius)) { t.sleepT = Math.max(t.sleepT, d.spark.dur); tdbFx("pop", ...tdbS(...tdb.world.slots[t.slot]), "#ffe27a"); } }
   }
-  tdbGlacEnemy(e, d, dt); // (17-glacera.js)
-  tdbMetroEnemy(e, d, dt); // (els enemics i caps dels mons 2-6 de la Metròpoli, 11-metro-mons.js)
+  for (const s of TDB_SIS.enemic) s.enemic(e, d, dt); // (els enemics i caps de la Glacera i la Metròpoli)
   if (d.static) { // el Televisor de tub: fa neu i les criatures de prop es queden enceguides (no disparen)
     e.staticT = (e.staticT || 0) + dt;
     if (e.staticT >= d.static.every) { e.staticT = 0; const [sx, sy] = tdbS(...tdbPos(e)); tdbFx("ring", sx, sy - e.size * 0.4, "#d8dde6", d.static.radius);
@@ -566,7 +540,7 @@ function tdbStartWave() {
   tdb.wave++;
   for (const t of Object.values(tdb.towers)) if (TD_DEFENDERS[t.realId || t.id].role === "besso") tdbBessoPick(t); // (el Bessó digital torna a triar cada onada)
   tdb.waveStartT = tdb.time; // (els apagons de la Metròpoli compten des d'ací)
-  tdbParcWave(); // (el parc: la collita de l'horta, les arrels i l'heura creixen)
+  for (const s of TDB_SIS.onada) s.onada();
   tdbPassa("onada");
   tdb.spawnQueue = [];
   if (tdb.idle) {

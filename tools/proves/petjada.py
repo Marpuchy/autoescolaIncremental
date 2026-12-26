@@ -3,7 +3,7 @@
 # Ús: python3 tools/proves/petjada.py abans.json · (canviar el codi) · python3 tools/proves/petjada.py despres.json abans.json
 import sys, json
 from base import *
-JS = r"""([ids, room, fase, stars, lvl]) => {
+JS = r"""([ids, room, fase, stars, lvl, mon, onada]) => {
   const out = {};
   const real = [Math.random, window.setTimeout, performance.now, Date.now, window.clearTimeout];
   for (const id of ids) {
@@ -13,7 +13,7 @@ JS = r"""([ids, room, fase, stars, lvl]) => {
     performance.now = () => tm; Date.now = () => 1.7e12 + tm;
     const d0 = tdbDamage, d1 = tdbKill;
     try {
-      const W = TD_WORLDS.find(w => w.mode === room && !w.soon && !w.event), base = tdBase(room);
+      const W = mon ? TD_WORLDS.find(w => w.id === mon) : TD_WORLDS.find(w => w.mode === room && !w.soon && !w.event), base = tdBase(room);
       if (tdb) tdStopBattle(); td.worlds = {}; td.suits.on = {}; td.equipped = []; tdRoom = room; const pl = tdPlanetOf(room);
       if (fase) for (const w of TD_WORLDS) if (w.mode === room && !w.event) td.worlds[w.id] = { best: 100, clears: 1, scrolls: [] };
       td.a2.imbued = fase === 2 ? { [room]: true } : {};
@@ -31,14 +31,15 @@ JS = r"""([ids, room, fase, stars, lvl]) => {
       tdbDamage = (e, dmg, ...a) => { s(e?.uid + ":" + (+dmg).toFixed(6) + (a[1] ? "!" : "")); return d0(e, dmg, ...a); };
       tdbKill = (e, ...a) => { s("k" + e?.uid); return d1(e, ...a); };
       const tipus = [...new Set(W.waves.flat().map(w => w[0]))].filter(t => !tdEnemy(t).boss).slice(0, 5); tipus.push("notificacio");
-      const poll = () => { for (let k = 0; k < 14; k++) tdbSpawn(tipus[k % tipus.length], (0.1 + 0.055 * k) * P.total); };
+      if (mon) { const S = tdb.world.slots.length, eq = Object.keys(TD_DEFENDERS).filter(k => tdModeOf(k) === room && !tdUniq(k) && td.owned[k]); tdb.nolim = true; for (let i = 3; i < 12; i++) if (ord[i] != null) tdbPlace(ord[i], eq[(i * 7 + onada) % eq.length]); tdDev.gotoWave(onada); }
+      const poll = () => { if (mon) return; for (let k = 0; k < 14; k++) tdbSpawn(tipus[k % tipus.length], (0.1 + 0.055 * k) * P.total); };
       poll();
-      for (let k = 0; k < 600 && tdb; k++) {
+      for (let k = 0; k < (mon ? 900 : 600) && tdb; k++) {
         tm += 50; const ara = cua.filter(q => q[0] <= tm).sort((a, b) => a[0] - b[0] || a[1] - b[1]); cua = cua.filter(q => q[0] > tm); for (const q of ara) try { q[2](); } catch (e) { err ||= "t:" + e.message; }
-        if (k === 200) for (const e of tdb.enemies) e.hp = e.maxHp = Math.max(e.maxHp, 5000);
+        if (k === 200 && !mon) for (const e of tdb.enemies) e.hp = e.maxHp = Math.max(e.maxHp, 5000);
         if (k % 200 === 199) poll();
         tdbUpdate(0.05);
-        if (k % 10 === 0 && tdb) s(k + "|" + tdb.mana.toFixed(3) + "|" + tdb.projs.length + "|" + tdb.zones.length + "|" + tdb.enemies.map(e => e.uid + "," + e.hp.toFixed(3) + "," + e.dist.toFixed(2) + "," + (e.stunT || 0).toFixed(2) + "," + (e.slowMult || 1).toFixed(3) + "," + (e.vuln || 0).toFixed(2)).join(";") + "|" + Object.values(tdb.towers).map(t => [t.shots, t.side, (t.cd || 0).toFixed(3), t.stacks, t.ramp, t.svg?.getAttribute("class")]).join(";") + "|" + $("tdb-fx").childElementCount + "," + $("tdb-proj").childElementCount + "," + $("tdb-lines").childElementCount);
+        if (k % 10 === 0 && tdb) s(k + "|" + tdb.mana.toFixed(3) + "|" + tdb.projs.length + "|" + tdb.zones.length + "|" + tdb.enemies.map(e => e.uid + "," + e.hp.toFixed(3) + "," + e.dist.toFixed(2) + "," + (e.stunT || 0).toFixed(2) + "," + (e.slowMult || 1).toFixed(3) + "," + (e.vuln || 0).toFixed(2) + (e.onIce ? "g" : "") + (e.revealT > 0 ? "r" : "")).join(";") + "|" + Object.values(tdb.towers).map(t => [t.shots, t.side, (t.cd || 0).toFixed(3), t.stacks, t.ramp, t.svg?.getAttribute("class")]).join(";") + "|" + $("tdb-fx").childElementCount + "," + $("tdb-proj").childElementCount + "," + $("tdb-lines").childElementCount);
       }
       out[id] = [(h >>> 0).toString(16), n, rol, err];
     } catch (e) { out[id] = "ERR " + e.message + " " + (e.stack || "").split("\n")[1]; }
@@ -61,6 +62,11 @@ def corre(filtre=None):
                 for i in range(0, len(ids), 6):
                     for k, v in pg.evaluate(JS, [ids[i:i+6], room, fase, st, lv]).items(): res[f"{room}/{nom}/{k}"] = v
             print(room, len(res), flush=True)
+        # cada món, amb les seues mecàniques i els seus caps, a quatre onades (la resta de la sala, d'equip)
+        for room, w, id in pg.evaluate("()=>TD_WORLDS.filter(w=>!w.soon&&!w.event&&w.id<900).map(w=>[w.mode,w.id,Object.keys(TD_DEFENDERS).find(k=>tdModeOf(k)===w.mode&&!tdUniq(k)&&TD_DEFENDERS[k].role)])"):
+            if filtre and room not in filtre: continue
+            for n in (6, 30, 55, 100): res[f"{room}/mon{w}/onada{n}"] = pg.evaluate(JS, [[id], room, 1, 3, 15, w, n])[id]
+        print("mons", len(res), flush=True)
         print("parts del contracte que no s'han arribat a provar:", pg.evaluate("()=>Object.keys(__cob).filter(k=>!__cob[k])"))
         print("errors de pàgina:", e[:3]); b.close(); return res
 if __name__ == "__main__":

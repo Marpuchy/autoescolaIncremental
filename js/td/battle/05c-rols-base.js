@@ -287,3 +287,20 @@ tdRols({
   bounce: { estat: ({ e, d, ab }) => { if (d.slow) { tdbSlow(e, d.slow, d.slowDur * ab); e.el?.classList.add("tangled"); tdbT(() => e.el?.classList.remove("tangled"), d.slowDur * 1000); } } }, // enredada en un fideu
   chain: { despres: c => tdbChain(c.t, c.e, c.dmg, c.p.sp === "overload") },
 });
+
+// ---- el que fan sempre, disparen o no
+const tdbNomes = fn => ({ viu: (t, d, dt) => { fn(t, dt); return true; } }); // (no disparen: tot el que fan és açò)
+tdRols({
+  capacitor: tdbNomes((t, dt) => tdbCapacitor(t, dt)), // es carrega
+  biorock: tdbNomes((t, dt) => tdbBiorock(t, dt)), // el Biorock: descàrrega a tot l'abast
+  song: tdbNomes((t, dt) => tdbSong(t, dt)), // el Santuari: el cant de la balena
+  trap: tdbNomes((t, dt) => tdbLurk(t, dt)), // l'Escórpora: gitada al camí
+  walker: tdbNomes((t, dt) => tdbWalker(t, dt)), // l'ós i el ROV: ixen a córrer pel camí
+  cleaner: tdbNomes((t, dt) => { tdbCleaner(t, dt); if (TD_DEFENDERS[t.id].mtT) tdbMhMetroTick(t, dt); }), // l'Estació de neteja: no ataca, potencia (la Farmàcia de guàrdia sí que llança: les càpsules)
+  sky: { viu: (t, d, dt) => { tdbSky(t, dt); } },
+  buffer: { viu: (t, d, dt) => { if ((t.buffT = (t.buffT ?? d.buff.every) - dt) <= 0 && (tdb.waveRunning || tdb.demo)) { t.buffT = d.buff.every; tdbRoll(t, d.buff.n); } } },
+  limit: { viu: (t, d, dt) => { tdbLimitField(t, dt); if (t.scRegrow > 0) t.scRegrow -= dt; } },
+  async: { viu: t => { tdbPromLights(t); } },
+  observatory: { viu: t => { tdbObserve(t); } },
+  crowd: { viu: t => { t.svg?.style.setProperty("--crowd", Math.min(1, tdb.enemies.length / 25).toFixed(2)); } },
+});

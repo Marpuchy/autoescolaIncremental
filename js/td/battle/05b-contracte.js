@@ -6,6 +6,7 @@
  * @typedef {Object} Rol  Tot és opcional: sense res, un tir normal a la primera.
  * @property {[number, string]} [objectius]  quantes en busca i com les tria: "first" (per defecte), "strong" o "smart"
  * @property {(t, e) => void} [pols]         ataca sense llançar cap peça: ni compta tirs ni espera que li torne a créixer
+ * @property {(t, d, dt) => any} [viu]       cada pas del joc, dispare o no. Si torna true, no dispara mai (ja ho fa ací tot)
  * @property {(t) => boolean} [apunt]        fals: encara no pot tirar
  * @property {(t) => void} [cadaTir]         a cada tir, abans de disparar
  * @property {(t, e, objectius, part, d) => any} [dispara]  el tir. Torna TDB_SEGUIX (fes també el tir normal) o TDB_ESPERA (no ha tirat)
@@ -18,7 +19,7 @@
  */
 const TD_ROLS = {}, TD_ROL_BUIT = {}, TDB_SEGUIX = Symbol("seguix"), TDB_ESPERA = Symbol("espera");
 const tdRolDe = d => TD_ROLS[d.role] || TD_ROL_BUIT;
-const TD_ROL_PARTS = ["objectius", "pols", "apunt", "cadaTir", "dispara", "colp", "estat", "despres", "recte", "especialPropi"];
+const TD_ROL_PARTS = ["viu", "objectius", "pols", "apunt", "cadaTir", "dispara", "colp", "estat", "despres", "recte", "especialPropi"];
 // Apunta rols al registre: { nom: { parts } }. Si el rol ja hi és, s'hi sumen les parts (una part repetida substituïx l'anterior)
 function tdRols(defs) {
   for (const [rol, parts] of Object.entries(defs)) {

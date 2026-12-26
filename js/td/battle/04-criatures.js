@@ -582,7 +582,7 @@ function tdbKill(e, byTower) {
   if (e.def.blast && !(e.forgetT > 0)) { const B = e.def.blast, [x, y] = tdbPos(e), [sx, sy] = tdbS(x, y); tdbBurst("cavit", sx, sy - 40, B.radius * 0.6, "#ffe27a"); tdbNumber(sx, sy - 120, "💥", "#ffe27a", true);
     for (const o of tdb.enemies) if (o !== e && o.hp > 0 && tdbDistTo(o, x, y) <= B.radius) o.boostT = B.dur; }
   if (e.mark) tdbMarkJump(e);
-  tdbGlacKill(e); // (la bassa de la Gota de desgel, el Toll que creix)
+  for (const s of TDB_SIS.mort) s.mort(e); // (la bassa de la Gota de desgel, el Toll que creix…)
   { const [kx, ky] = tdbS(...tdbPos(e)); tdb.lastKill = [kx, ky - e.size * 0.4]; } // (d'on ixirà el premi del món, 09-celebra.js)
   if (e.def.boss) tdbBossCelebrate(e, tdbBossDown(e.type)); // càmera lenta i, si és nova, la peça que dona
 }

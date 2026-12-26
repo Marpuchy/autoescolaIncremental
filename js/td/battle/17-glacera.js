@@ -1,6 +1,6 @@
 // ===== ESTUDI: BATALLA · la Glacera (planeta 4): les mecàniques dels mons, els enemics i les criatures (l'ordre dels <script> importa) =====
 // Norma de Marc (23/12): res actiu. Cap mecànica demana tocar ni prémer res durant l'onada.
-// S'enganxa als punts de sempre: tdbGlacTick i tdbGlacEnemy (08-bucle.js), tdbIcePush, tdbStuck i tdbGlacKill (04-criatures.js),
+// S'enganxa als punts de sempre: tdbGlacTick, tdbGlacEnemy i tdbGlacKill (la llista de sistemes, 07b-sistemes.js), tdbIcePush, tdbStuck i tdbGlacKill (04-criatures.js),
 // tdRolsTir (el tir de cada criatura; el contracte, a 05b-contracte.js) (els fons: 18-glacera-fons.js)
 
 // ---- món 1, la Pista: els trams gelats del camí
@@ -25,11 +25,6 @@ function tdbOnIce(e) {
   return tdbIceIv(P).some(([a, b]) => e.dist >= a && e.dist <= b) || !!tdb.iceTmp?.some(T => T.P === P && e.dist >= T.a && e.dist <= T.b);
 }
 function tdbGlacTick(dt) {
-  if (tdbGlacW().torb) tdbTorbTick(dt);
-  if (tdbGlacW().prim) tdbPrimTick(dt);
-  if (tdbGlacW().allau) tdbAllauTick(dt);
-  if (tdbGlacW().aurora) tdbAurTick(dt);
-  if (tdbGlacW().llac) tdbLlacTick(dt);
   if (tdb.obrits?.length) tdbObritsTick();
   if (tdb.bruts?.length) tdbBrutsTick();
   if (tdb.iceTmp?.length) for (const T of [...tdb.iceTmp]) if (tdb.time > T.until || !T.el.isConnected) { T.el.classList.add("gone"); tdbT(() => T.el.remove(), 400); tdb.iceTmp = tdb.iceTmp.filter(o => o !== T); }

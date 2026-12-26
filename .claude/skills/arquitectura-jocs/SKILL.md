@@ -57,12 +57,17 @@ Ya hay piezas buenas: úsalas.
   Todo rol nuevo va aquí; `tdbFire0` y `tdbHit` no se tocan.
 - **Estado del combate (`battle/00-estat.js`):** `tdb.estat` solo cambia con `tdbPassa`; `tdb.over`, `tdb.waveRunning`… se leen, no se escriben.
   Un combate nuevo solo se crea con `tdbNou` (fábrica).
-- **Pruebas de refactor (antes y después):** `tools/proves/petjada.py` (496 combates) y `tools/proves/onades.py` (62 recorridos: ganar, perder, salir, recargar).
+- **Pruebas de refactor (antes y después):** `tools/proves/petjada.py` (688 combates, con todos los mundos) y `tools/proves/onades.py` (62 recorridos: ganar, perder, salir, recargar).
 - **Registro de especiales:** `TD_SPECIAL_FX`. **De estructuras:** `TD_STRUCTS` (`match` + `html`).
 - **Tiempo:** `tdbT(fn, ms)` y `tdb.later`, no `setTimeout`.
 
+- **Sistemas (`battle/07b-sistemes.js`):** toda mecánica de un mundo o cosa que «pasa sola» es una entrada de `tdbSistema`
+  (`quan`, `tick`, `velocitat`, `enemic`, `onada`, `mort`). `tdbUpdate` no se toca.
+
 Deuda conocida (26/12/2026). No la aumentes:
-- `tdbUpdate` (`battle/08-bucle.js`) llama a mano a cada mecánica; una nueva obliga a tocar el bucle.
+- `tdbEnemyAbility` y `tdbSpeedMult` (`battle/08-bucle.js`): las habilidades de los enemigos antiguos son una lista de `if (d.camp)`.
+  Las nuevas van en la parte `enemic` / `velocitat` de su sistema.
+- Quedan consultas de rol sueltas en el pintado y las estructuras (`05-atacs.js`, `06-rols.js`, `08-bucle.js`).
 
 ## Al terminar
 - [ ] ¿El contenido nuevo se ha añadido sin tocar el motor?

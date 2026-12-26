@@ -270,12 +270,17 @@ que ja tenies comptem que ja les has vistes. Al grimori, les pestanyes amb criat
 pas no toca. `tdb.over`, `waveRunning`, `started`, `lost` i `won` es calculen de l'estat (no s'escriuen). `tdb.hold` (parar a la següent) és una tria del
 jugador, no un estat. Un combat nou, només amb `tdbNou`; el que s'ha de buidar en repetir una onada, a `tdbBuit`. Prova: `tools/proves/onades.py`.
 
+## Els sistemes (26/12, `07b-sistemes.js`)
+Tot el que passa sol durant el combat (marea, apagades, torb, gel prim, zones, arrels…) és una entrada de `tdbSistema({ nom, quan, tick, abans, velocitat,
+enemic, onada, mort })`. `tdbUpdate` és curt: temps → sistemes `abans` → onada → sistemes → distraccions → criatures → projectils, i no en coneix cap.
+**Mecànica nova d'un món:** una entrada (des del fitxer que siga, després de `07b`), sense tocar el bucle. L'orde és el d'apuntar-los, i importa.
+
 ## Rols: el contracte (26/12, `05b-contracte.js`)
-El que fa cada tipus de criatura (`def.role`) és una entrada de `TD_ROLS`, amb parts opcionals: `objectius`, `pols`, `apunt`, `cadaTir`, `dispara`,
+El que fa cada tipus de criatura (`def.role`) és una entrada de `TD_ROLS`, amb parts opcionals: `viu`, `objectius`, `pols`, `apunt`, `cadaTir`, `dispara`,
 `colp`, `estat`, `despres`, `recte`, `especialPropi` (explicades al fitxer). El motor (`tdbFire0`, `tdbHit`) no pregunta mai pel rol. **Rol nou:**
 `tdRols({ nom: { dispara, colp } })` o, si només té el tir, `tdRolsTir({ nom: (t, e) => … })`, sense tocar el motor. Per a afegir-hi un gest: `tdRolEmbolcalla`.
 Els de la Terra, l'Abisme i el gratacel, a `05c-rols-base.js`; els del parc, a `10-parc.js`; els de la Glacera, a `17` i `19`. Un camp que pot dur
-qualsevol (`aim`, `sproutEvery`, `execute`, `randDmg`…) va al motor. **Després de reordenar codi:** `tools/proves/petjada.py` (abans i després: 496 combats idèntics).
+qualsevol (`aim`, `sproutEvery`, `execute`, `randDmg`…) va al motor. **Després de reordenar codi:** `tools/proves/petjada.py` (abans i després: 688 combats, amb tots els mons).
 
 ## Estructures (10/12, `05-atacs.js`)
 
