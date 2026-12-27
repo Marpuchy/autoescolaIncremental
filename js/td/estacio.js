@@ -127,13 +127,15 @@ const TD_SALA_PUNTS = {
   comunicacions: () => [{ spot: "missatges", title: "Els missatges rebuts", hit: [490, 520, 624, 190], svg: '<circle class="tde-llum" cx="876" cy="682" r="8" fill="#7ff6ff"/>' }],
 };
 const tdMiniAnell = () => TD_ESTACIO.map((_, i) => `<path d="${tdeTros(100, 74, i * TDE_PAS + 3, (i + 1) * TDE_PAS - 3)}" fill="${tdPecaTe(i) ? "#ffc23f" : "#bfa8ff"}" fill-opacity="${tdPecaTe(i) ? 0.95 : 0.2}" stroke="${tdPecaTe(i) ? "#ffe9a8" : "#cdbcff"}" stroke-width="5"/>`).join("");
+// en pantalles amples es veu el que hi ha als costats de l'escena: un muntant de ferro la remata a cada banda
+const TD_SALA_MUNTANTS = [-44, 1600].map(x => `<g transform="translate(${x} 0)"><path d="M0 -900H44V1800H0Z" fill="#4f3c2b"/><path d="M0 -900H9V1800H0Z" fill="#7d6440"/><path d="M36 -900H44V1800H36Z" fill="#33261f"/>${Array.from({ length: 9 }, (_, i) => `<path d="M-6 ${30 + i * 118}H50V${52 + i * 118}H-6Z" fill="#94692a"/><path d="M-6 ${30 + i * 118}H50V${37 + i * 118}H-6Z" fill="#f0cf86"/><circle cx="6" cy="${45 + i * 118}" r="3" fill="#1a1315"/><circle cx="38" cy="${45 + i * 118}" r="3" fill="#1a1315"/>`).join("")}</g>`).join("");
 // la sala, tal com la vol tdShipGo: { name, layers }
 function tdSalaEstacio(i) {
   if (!tdSalaOberta(i)) return null;
   const e = TD_ESTACIO[i], N = TD_ESTACIO.length, S = TD_ESTACIO_SALES, L = [];
   // al mòbil es veu per dalt i per baix de l'escena: la paret i el terra continuen
   const terra = `<rect x="-1600" y="896" width="4800" height="910" fill="${e.terra}"/><path d="${Array.from({ length: 29 }, (_, k) => `M${800 + (k - 14) * 184} 896L${800 + (k - 14) * 420} 1800`).join("")}M-1600 1040H3200M-1600 1260H3200" stroke="${e.paret}" stroke-width="7"/><rect x="-1600" y="896" width="4800" height="910" fill="url(#ml-ombra)"/>`;
-  L.push({ svg: `<rect x="-1600" y="-900" width="4800" height="1800" fill="${e.paret}"/><rect x="-1600" y="-900" width="4800" height="910" fill="#0b0a18" opacity="0.5"/>${i || tdPecaTe(6) ? "" : '<rect x="-1600" y="0" width="1601" height="900" fill="#0b0a18"/>'}<svg x="0" y="0" width="1600" height="900" viewBox="0 0 1600 900"${i === N - 1 ? ' class="ml-sensesol"' : ""}>${tdSalaDibuix(i, "darrere")}${!i && tdPecaTe(6) ? S.tros : ""}</svg>${terra}` });
+  L.push({ svg: `<rect x="-1600" y="-900" width="4800" height="1800" fill="${e.paret}"/><rect x="-1600" y="-900" width="4800" height="910" fill="#0b0a18" opacity="0.5"/>${i || tdPecaTe(6) ? "" : '<rect x="-1600" y="0" width="1601" height="900" fill="#0b0a18"/>'}<svg x="0" y="0" width="1600" height="900" viewBox="0 0 1600 900"${i === N - 1 ? ' class="ml-sensesol"' : ""}>${tdSalaDibuix(i, "darrere")}${i || tdPecaTe(6) ? "" : S.bastida}</svg>${terra}${TD_SALA_MUNTANTS}` });
   const porta = (k, x, flip) => { const j = (k + N) % N, ob = tdSalaOberta(j); L.push({ svg: `<g transform="translate(${x} 0)${flip ? " scale(-1 1)" : ""}">${ob ? S.oberta : S.tancada}</g>`, spot: ob ? `go:sala${j + 1}` : "lock", title: ob ? TD_ESTACIO[j].sala : "La comporta de la sala següent", hit: [x - 76, 334, 152, 326] }); };
   // si la sala d'abans encara no està muntada, la nau s'acobla en eixa porta (es poden fer en qualsevol orde)
   if (i && !tdSalaOberta(i - 1)) L.push({ svg: `<g transform="translate(102 0) scale(-1 1)">${S.oberta}</g>`, spot: "go:control", title: "La nau", hit: [26, 334, 152, 326] });

@@ -18,6 +18,19 @@ def roda(n,m=11,forats=5,c=(B2,B3,B1),fase=0,t=30,sent=1,x=0,y=0):
     k=b*.62; rad="".join(f'M{b*.30*cos(j*2*pi/forats):.1f} {b*.30*sin(j*2*pi/forats):.1f}L{b*.8*cos(j*2*pi/forats):.1f} {b*.8*sin(j*2*pi/forats):.1f}' for j in range(forats))
     s=f'<path d="{d}Z" fill="{c[0]}"/><circle r="{b*.86:.1f}" fill="{c[1]}"/><circle r="{b*.74:.1f}" fill="{F1}"/><path d="{rad}" stroke="{c[0]}" stroke-width="{max(5,b*.13):.1f}"/><circle r="{b*.34:.1f}" fill="{c[0]}"/><circle r="{b*.2:.1f}" fill="{c[2]}"/><circle r="{b*.09:.1f}" fill="{F1}"/>'
     return f'<g transform="translate({x:.1f} {y:.1f})"><g class="rd" style="--t:{t*n/18:.2f}s;--s:{"normal" if sent>0 else "reverse"}">{s}</g></g>'
+def filera(dents,y0,y1,x,m,xf=1660):
+    """rodes que engranen dins d'una franja (y0-y1, sense la corba): el rogle de dents es repetix fins a xf. Les que hi caben, van a la mitat de dalt o de baix; cap no en passa"""
+    ps=[];ys=[];xs=[];i=0;prev=None
+    while x<xf:
+        n=dents[i%len(dents)];R=n*m/2+m*.78;lo,hi=y0+R,y1-R
+        if lo>hi: lo=hi=(lo+hi)/2
+        y=lo if (i%4==1) else hi if (i%4==3) else (lo+hi)/2
+        if prev is not None:
+            D=(prev[0]+n)*m/2;y=max(prev[2]-D*.8,min(prev[2]+D*.8,y));a=asin((y-prev[2])/D);ps.append((prev[0],degrees(a)));x=prev[1]+D*cos(a)
+        prev=(n,x,y);xs.append((n,x,y));i+=1
+    ps.append((prev[0],0))
+    for a,b in zip(xs,xs[2:]): assert hypot(a[1]-b[1],a[2]-b[2])>(a[0]+b[0])*m/2+m*1.7,("es toquen",a,b)
+    return tren(((xs[0][1],xs[0][2]),ps),m)
 def tren(ps,m=11,c=(B2,B3,B1)):
     """una fila de rodes que engranen: [(n, angle fins a la següent)], des de (x0,y0)"""
     (x,y),L=ps; out="";fase=0;sent=1
@@ -55,7 +68,7 @@ def moll():
     fin=lambda x,w,t,b,h:f'M{x-w} {Y(x,b):.0f}V{Y(x,t+h):.0f}L{x-w+h} {Y(x,t):.0f}H{x+w-h}L{x+w} {Y(x,t+h):.0f}V{Y(x,b):.0f}Z'
     s+=f'<path fill-rule="evenodd" d="M-40 -20H1640V700H-40Z{"".join(fin(x,w,top,bot,h) for x in A)}" fill="{F2}"/>'
     # el fris de dalt: un buit amb la maquinària que es mou
-    s+=cinta(30,176,F1)+tren(((-60,96),[(16,24),(9,-30),(18,26),(8,-34),(14,22),(10,-28),(19,30),(8,-32),(13,18),(11,-24),(17,30),(9,-26),(15,16),(12,0)]))
+    s+=cinta(30,176,F1)+filera((13,7,12,8,13,6,11,8),34,178,-60,11)
     s+="".join(en(x,0,f'<path d="M-46 30L-34 176M46 30L34 176" stroke="{F3}" stroke-width="9"/><path d="M-46 30L-34 176M46 30L34 176" stroke="{F4}" stroke-width="2.5"/>') for x in A)
     s+=cinta(168,186,B3)+cinta(168,173,B1)+cinta(-20,34,F3)+cinta(28,40,B3)+cinta(28,32,B1)
     for x in range(-20,1640,40): s+=en(x,0,rebl([(0,177),(0,14)],3))
@@ -88,8 +101,9 @@ def moll():
     # la comporta roda damunt de la cremallera, tota davant de la paret i per damunt del terra
     ND=42;xd=PAS*52+22.5;R=ND*m/2
     s+=f'<g transform="translate({xd} {Y(xd,610)-R:.1f})">'+cx(0,0,150,F1)+f'<g class="rd" style="--t:{T*ND/N:.1f}s;--s:reverse">{roda(ND,m,6,(B2,B3,B1),pi/2,0).split(">",2)[2][:-8]}</g>'+cx(0,0,136,F3)+cx(0,0,126,B3)+ir+cx(0,0,46,F2)+cx(0,0,38,B2)+cx(0,0,28,LC)+cx(-8,-9,8,"#fff")+rebl([(131*cos(radians(a)),131*sin(radians(a))) for a in range(0,360,30)],4)+"</g>"
-    # esquerra: la bastida del tros que falta
-    s+='<path d="M-10 -10H182V910H-10Z" fill="#0b0a18"/>'+"".join(f'<circle cx="{rnd.uniform(0,176):.0f}" cy="{rnd.uniform(20,880):.0f}" r="{rnd.choice((1,1.6,2.4))}" fill="#fff" opacity=".7"/>' for _ in range(34))
+    return s
+def bastida(): # a l'esquerra del moll, fins que l'anell es tanca (va a banda: després, la sala continua)
+    s='<path d="M-10 -10H182V910H-10Z" fill="#0b0a18"/>'+"".join(f'<circle cx="{rnd.uniform(0,176):.0f}" cy="{rnd.uniform(20,880):.0f}" r="{rnd.choice((1,1.6,2.4))}" fill="#fff" opacity=".7"/>' for _ in range(34))
     s+=f'<g stroke="{LL}" stroke-width="4" fill="none" stroke-dasharray="15 12" opacity=".8"><path d="M0 {Y(0,34):.0f}H182M0 {Y(0,176):.0f}H182M0 {Y(0,556):.0f}H182M0 {Y(0,646):.0f}H182M40 {Y(50,34):.0f}V{Y(50,646):.0f}"/><circle cx="96" cy="{Y(90,104):.0f}" r="56"/></g>'
     s+=f'<path d="M170 -10H210V910H170Z" fill="{F3}"/><path d="M170 -10H177V910H170Z" fill="{F4}"/><path d="M174 0'+"".join(f"L{206 if k%2 else 174} {k*46}" for k in range(1,21))+f'" stroke="{B3}" stroke-width="6" fill="none"/>'+"".join(f'<path d="M162 {y}H218V{y+24}H162Z" fill="{B2}"/><path d="M162 {y}H218V{y+6}H162Z" fill="{B1}"/>'+rebl([(170,y+15),(210,y+15)],3) for y in range(60,900,150))
     return s

@@ -74,7 +74,7 @@ const tdXarraLin = (w, t, f) => t.split("¶").map(q => { const m = q.trim().matc
 const tdXarraOmpli = (t, f) => t.replace("{nom}", f && (TD_DEFENDERS[f.id]?.name || TD_NPCS[f.id]?.nom) || "").replace("{mon}", f && TD_WORLDS.find(m => m.id === +f.id)?.name || "eixe món").replace("{camp}", f && TD_SUBJECTS[f.id]?.name || "això");
 function tdXarraPunts(w, p) { // apuntar-ho, i un cor que puja o es trenca
   if (!p) return; tdAmistatPuja(w, p);
-  const el = tdlg?.el; if (!el) return; let c = el.querySelector(".dl-cor"); if (!c) { c = document.createElement("div"); c.className = "dl-cor"; c.setAttribute("aria-hidden", "true"); el.append(c); }
+  const el = tdlg?.el; if (!el) return; let c = el.querySelector(".dl-cor"); if (!c) { c = document.createElement("div"); c.className = "dl-cor"; c.setAttribute("aria-hidden", "true"); el.append(c); } const V = tdlg.viu[tdlg.D.qui[0]]?.getBoundingClientRect(); if (V?.width) { c.style.left = `${V.left + V.width / 2}px`; c.style.top = `${Math.max(20, V.top - 30)}px`; } // (damunt del seu cap)
   c.textContent = p > 0 ? "💛" : "💔"; c.classList.remove("on"); void c.offsetWidth; c.classList.add("on");
 }
 function tdXarra(w) {

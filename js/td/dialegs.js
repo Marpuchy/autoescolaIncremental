@@ -1,5 +1,5 @@
 // ===== ESTUDI: la finestra de diàlegs de l'Estació (26/12) =====
-// Una escena baix, amb retrat i lletra a lletra. Tocar: la frase sencera i, després, la següent. Qui calla s'enfosquix i reacciona.
+// Una caixa baix, amb retrat i lletra a lletra. Tocar: la frase sencera i, després, la següent. Qui calla, reacciona.
 // Màquina d'estats (tdlg.estat): escriu → espera → (escriu… | tria | fi) → tancat. Els jocs (TD_JOCS) fan servir tdlgDiu i tdlgTria.
 let tdlg = null; // { id, D, i, estat, text, k, parlen, post, fi, nous }
 const TD_JOCS = {}; // nom → { nom, comenca() } (js/td/joc-set.js)
@@ -11,49 +11,39 @@ function tdNpcSvg(w, cara, vb = "0 0 240 256", ocult = false) {
   const cos = A.cos.replace("@@D@@", c?.darrere ? x : "").replace("@@U@@", ulls).replace("@@B@@", `<g class="dl-t">${boca}</g><g class="dl-o">${oberta}</g>`) + (c?.darrere ? "" : x);
   return `<svg viewBox="${vb}" aria-hidden="true">${cos.replace(/(\bid="|url\(#)/g, `$1${k}`)}</svg>`;
 }
-// el fons: el moll si ja està fet; si no, una comunicació per ràdio
-// (a la sala on l'has trobat, la mateixa sala)
-const tdlgFons = () => !$("td-lobby").hidden && $("ship").hidden ? tdSalaDarrere() : tdSalaNum(tdShipRoom) >= 0 && tdSalaOberta(tdSalaNum(tdShipRoom)) ? tdSalaDibuix(tdSalaNum(tdShipRoom)) : tdPecaTe(0) && typeof TD_ESTACIO_SALES !== "undefined" ? tdSalaDibuix(0)
-  : `<rect width="1600" height="900" fill="#0d1230"/><path d="${Array.from({ length: 60 }, (_, i) => `M0 ${i * 15}H1600`).join("")}" stroke="#1a2350" stroke-width="3"/>${[0, 1, 2, 3].map(i => `<circle class="dl-ona" style="--i:${i}" cx="800" cy="430" r="430" fill="none" stroke="#7ff6ff" stroke-width="5"/>`).join("")}<path d="M0 700Q800 660 1600 700V900H0Z" fill="#161c44"/>`;
-
-// (26/12) Si qui parla és ací, la conversa passa allí on està: la càmera s'acosta al seu lloc de la sala i el que es mou és el del dibuix. Torna
-// { svg, caixa: [x0, y0, x1, y1] } o null (per ràdio, o si no és ací: el fons i el personatge gran de sempre)
-const tdlgViu = (q, x, y, w, h, vb = "0 0 240 256") => `<svg class="dl-viu ${q}" x="${x}" y="${y}" width="${w}" height="${h}" viewBox="${vb}"></svg>`;
-function tdlgEscena(D, id) {
-  const i = tdSalaNum(tdShipRoom), Q = D.qui, terra = c => `<linearGradient id="dl-terra" x2="0" y2="1"><stop stop-color="${c}" stop-opacity="0"/><stop offset="1" stop-color="${c}"/></linearGradient><rect x="-1600" y="800" width="4800" height="100" fill="url(#dl-terra)"/><rect x="-1600" y="899" width="4800" height="1300" fill="${c}"/>`;
-  if (!$("ship").hidden && i >= 0 && tdSalaOberta(i)) { // a l'estació: a la sala d'algun dels que parlen
-    const w = TD_ESTACIO[i].viu, k = Q.indexOf(w); if (k < 0 || !tdNpcViu(w) || tdNpcIdo(w) || !TD_NPC_CASA[w]) return null;
-    const lloc = D.canvi && TD_NPC_CANVI[w] || TD_NPC_PARLA[w] || TD_NPC_CASA[w], cx = [], R = tdSalaEstacio(i), on = R.layers.findIndex(l => l.spot === `npc:${w}`);
-    const gent = (q, L) => { const [x, y, h] = L, a = h * 240 / 256; cx.push([x - a / 2, y - h, x + a / 2, L === TD_NPC_CASA.tofol ? 650 : y]); return tdNpcAlLloc(q, L, tdlgViu("ab"[Q.indexOf(q)], x - a / 2, y - h, a, h)); };
-    const amo = gent(w, lloc), altre = Q[1 - k], V = altre && [...TD_NPC_VISITA[w]]; if (altre === "filo") { V[1] -= 110; V[3] = true; } // (Filomena, sempre pel fil)
-    const L = R.layers.map((l, j) => j !== on ? l.svg : lloc === TD_NPC_CASA[w] ? amo : ""); if (lloc !== TD_NPC_CASA[w]) L.push(amo); if (altre) L.push(gent(altre, V));
-    return { svg: `<defs>${R.defs}</defs>${L.join("")}`, caixa: cx };
+// (27/12) La sala no canvia: damunt només ix la caixa del text, i qui parla fa les cares allí on està (tdlgMunta). Si no és ací, les fa al retrat.
+// Els dibuixos vius: a l'estació, el que porta data-viu (missions.js, tdNpcCasa); a les sales, el de #npc-<qui> o el de la cosa on s'amaga.
+const tdlgEscena = () => document.querySelector(!$("ship").hidden ? "#ship-scene svg" : !$("td-lobby").hidden ? "#td-lobby-scene svg" : "#td-cap");
+function tdlgMunta() { // busca els que parlen; qui ve de visita (o ix a ensenyar un canvi) es posa a la sala mentre dura
+  const T = tdlg, { D } = T, S = tdlgEscena(); tdlgDesmunta(T); T.escena = S; T.viu = {}; T.posats = []; T.tapats = []; if (!S) return;
+  const posa = (q, L) => { const [x, y, h] = L, a = h * 240 / 256, g = document.createElementNS("http://www.w3.org/2000/svg", "g"); g.setAttribute("class", "dl-visita"); g.innerHTML = tdNpcAlLloc(q, L, `<svg data-viu="${q}" x="${x - a / 2}" y="${y - h}" width="${a}" height="${h}" viewBox="0 0 240 256"></svg>`); S.append(g); T.posats.push(g); return g.querySelector("[data-viu]"); };
+  for (const q of D.qui) { const n = S.querySelector($("ship").hidden ? D.obj ? `.obj-${D.obj} svg` : `#npc-${q} svg` : `[data-viu="${q}"]`); if (n) T.viu[q] = n; }
+  if (!$("ship").hidden) {
+    const amo = D.qui.find(q => T.viu[q]), altre = D.qui.find(q => !T.viu[q]);
+    if (amo && D.canvi && TD_NPC_CANVI[amo]) { const g = T.viu[amo].closest(".npc-casa"); g.style.display = "none"; T.tapats.push(g); T.viu[amo] = posa(amo, TD_NPC_CANVI[amo]); }
+    if (amo && altre) { const V = [...TD_NPC_VISITA[altre]]; if (altre === "filo") { V[1] -= 110; V[3] = true; } T.viu[altre] = posa(altre, V); } // (Filomena, sempre pel fil)
   }
-  const w = Q[0]; if ($("td-lobby").hidden || !$("ship").hidden || Q.length > 1) return null;
-  if (D.obj && TD_OBJ_LLOC[D.obj]) { const [x, y, s] = TD_OBJ_LLOC[D.obj]; return { svg: tdSalaDarrere() + tdObjDibuix(D.obj, tdlgViu("a", -120, -256, 240, 256)) + terra("#070b18"), caixa: [[x - 120 * s, y - 256 * s, x + 120 * s, y]] }; }
-  const L = TD_NPC_LLOC[w]; if (!L || L.sala !== tdRoom || !tdNpcPosat(w)) return null; // al seu amagatall
-  const [x, y, a, b] = L.hit; return { svg: tdSalaDarrere() + L.dibuix("fora").replace(/<svg (x="[^"]*" y="[^"]*" width="[^"]*" height="[^"]*" viewBox="[^"]*")>[\s\S]*?<\/svg>/, '<svg class="dl-viu a" $1></svg>') + terra("#070b18"), caixa: [[x, y, x + a, y + b]] };
+  for (const n of Object.values(T.viu)) n.classList.add("dl-viu");
 }
-// la càmera: que hi càpien els que parlen, damunt de la caixa del text
-function tdlgCamara() {
-  const C = tdlg?.caixa, S = C && tdlgQ(".dl-fons"); if (!S) return; const W = innerWidth, H = innerHeight, baix = Math.max(120, tdlgQ(".dl-baix").offsetHeight + 34), dalt = 62, lliure = H - baix - dalt;
-  const x0 = Math.min(...C.map(c => c[0])), y0 = Math.min(...C.map(c => c[1])), x1 = Math.max(...C.map(c => c[2])), y1 = Math.max(...C.map(c => c[3])), alt = Math.max(...C.map(c => c[3] - c[1]));
-  const s = Math.max(W / 1600, Math.min(lliure / (y1 - y0), (W - 20) / (x1 - x0), Math.min(400, lliure) / alt)), w = W / s, h = H / s;
-  const x = Math.max(0, Math.min(1600 - w, (x0 + x1) / 2 - w / 2)), y = Math.max(0, y1 + baix / s - h); // (els peus, just damunt de la caixa del text)
-  S.setAttribute("viewBox", `${x.toFixed(1)} ${Math.min(y, y0 - dalt / s).toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)}`);
+function tdlgDesmunta(T) { // tot com estava
+  for (const [q, n] of Object.entries(T.viu || {})) if (n.isConnected) { n.classList.remove("dl-viu", "parla"); n.innerHTML = tdNpcDins(q, "fora"); }
+  T.posats?.forEach(g => g.remove()); T.tapats?.forEach(g => { g.style.display = ""; });
+}
+// la caixa, baix; si ací taparia la cara de qui parla, dalt
+function tdlgLloc() {
+  if (!tdlg) return; const { el } = tdlg, B = tdlgQ(".dl-baix"); el.classList.remove("alta"); const c = B.getBoundingClientRect();
+  el.classList.toggle("alta", Object.values(tdlg.viu).some(n => { const b = n.getBoundingClientRect(); return b.width && b.top + b.height * 0.7 > c.top && b.right > c.left + 40 && b.left < c.right - 40; }));
 }
 function tdDialegObri(id, meua = null) { // meua: una escena d'un sol ús (una ajuda), que no es guarda
   let D = meua || TD_DIALEGS[id]; if (D?.linF && tdA2Room() === "forestal") D = { ...D, lin: D.linF }; // (linF: el que li diu a Forestal)
   if (!D || tdlg || (!meua && !tdDialegObert(id)) || typeof TD_ESTACIO_ART === "undefined") return;
   const el = document.createElement("div"), dos = D.qui.length > 1; el.id = "td-dialeg"; el.className = dos ? "dos" : ""; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-label", `${D.qui.map(q => TD_NPCS[q].nom).join(" i ")}: ${D.nom}`);
-  const E = tdlgEscena(D, id); if (E) el.classList.add("casa");
-  el.innerHTML = `<svg class="dl-fons" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${E ? E.svg : tdlgFons()}</svg>${E ? "" : '<div class="dl-cos a"></div><div class="dl-cos b"></div>'}<div class="dl-avis" role="status"></div>
-    <div class="dl-dalt"><button class="secondary small" data-dl="bota">Botar ⏭</button><button class="secondary small" data-dl="tanca" aria-label="Tancar">✕</button></div>
-    <div class="dl-baix"><div class="dl-ret"></div><div class="dl-nom"></div><div class="dl-txt" aria-hidden="true"></div><p class="cm-live" aria-live="polite"></p><div class="dl-ops"></div><button class="dl-seg" data-dl="seg" aria-label="Següent">▼</button></div>`;
+  el.innerHTML = `<div class="dl-avis" role="status"></div>
+    <div class="dl-baix"><div class="dl-dalt"><button class="secondary small" data-dl="bota">Botar ⏭</button><button class="secondary small" data-dl="tanca" aria-label="Tancar">✕</button></div><div class="dl-ret"></div><div class="dl-nom"></div><div class="dl-txt" aria-hidden="true"></div><p class="cm-live" aria-live="polite"></p><div class="dl-ops"></div><button class="dl-seg" data-dl="seg" aria-label="Següent">▼</button></div>`;
   document.body.append(el);
-  tdlg = { id, D, i: 0, el, caixa: E?.caixa, estat: "escriu", back: document.activeElement, nous: [], calm: matchMedia("(prefers-reduced-motion: reduce)").matches };
-  el.addEventListener("click", tdlgClic); addEventListener("keydown", tdlgTecla, true); addEventListener("resize", tdlgCamara);
-  tdlgCamara(); tdlgLinia(0); el.querySelector(".dl-seg").focus({ preventScroll: true });
+  tdlg = { id, D, i: 0, el, estat: "escriu", back: document.activeElement, nous: [], calm: matchMedia("(prefers-reduced-motion: reduce)").matches };
+  el.addEventListener("click", tdlgClic); addEventListener("keydown", tdlgTecla, true); addEventListener("resize", tdlgLloc);
+  tdlgMunta(); tdlgLinia(0); tdlgLloc(); el.querySelector(".dl-seg").focus({ preventScroll: true });
 }
 const tdlgQ = s => tdlg.el.querySelector(s);
 function tdlgClic(ev) {
@@ -70,14 +60,13 @@ function tdlgTecla(ev) {
 }
 // ---- pintar
 function tdlgPinta(w, cara, reac) {
-  const { D, el, fi } = tdlg, dos = D.qui.length > 1, seg = dos && w === D.qui[1], oc = !!D.canvi && !fi && D.canvi, [A, B] = seg ? [".b", ".a"] : [".a", ".b"], a = tdlgQ(`:is(.dl-cos, .dl-viu)${A}`), b = tdlgQ(`:is(.dl-cos, .dl-viu)${B}`), dins = n => n?.matches(".dl-viu") ? t => t.replace(/^<svg[^>]*>|<\/svg>$/g, "") : t => t, r = tdlgQ(".dl-ret");
-  el.classList.toggle("dreta", seg);
-  a.innerHTML = dins(a)(tdNpcSvg(w, cara, undefined, oc)); if (dos) b.innerHTML = dins(b)(tdNpcSvg(D.qui[seg ? 0 : 1], reac || "normal", undefined, oc));
-  a.classList.remove("calla"); b?.classList.toggle("calla", dos);
+  if (tdlg.escena !== tdlgEscena()) { tdlgMunta(); tdlgLloc(); } // (la sala s'ha tornat a pintar)
+  const { D, el, fi, viu } = tdlg, oc = !!D.canvi && !fi && D.canvi, r = tdlgQ(".dl-ret"), dins = (n, q, c) => { if (n) n.innerHTML = tdNpcSvg(q, c, undefined, oc).replace(/^<svg[^>]*>|<\/svg>$/g, ""); };
+  el.classList.toggle("dreta", D.qui.length > 1 && w === D.qui[1]); dins(viu[w], w, cara); for (const q of D.qui) if (q !== w) dins(viu[q], q, reac || "normal");
   r.innerHTML = tdNpcSvg(w, cara, "54 14 132 157", oc); r.style.background = TD_ESTACIO_ART[w].fons[1]; tdlgQ(".dl-nom").textContent = TD_NPCS[w].nom;
-  tdlg.parlen = [a, r]; for (const n of tdlg.parlen) { n.classList.remove("dl-pop"); void n.offsetWidth; n.classList.add("dl-pop"); }
+  tdlg.parlen = [viu[w], r]; r.classList.remove("dl-pop"); void r.offsetWidth; r.classList.add("dl-pop");
 }
-const tdlgBoca = on => { for (const n of tdlg.el.querySelectorAll(".dl-cos, .dl-viu, .dl-ret")) n.classList.toggle("parla", on && tdlg.parlen.includes(n)); };
+const tdlgBoca = on => { for (const n of [...Object.values(tdlg.viu), tdlgQ(".dl-ret")]) n.classList.toggle("parla", on && tdlg.parlen.includes(n)); };
 // ---- dir una frase; en acabar d'escriure-la es crida post (una tria) o es queda esperant
 function tdlgDiu(w, cara, text, { reac = null, post = null, segueix = null } = {}) { // segueix: el que ve en tocar, una vegada llegida
   clearInterval(tdlg.t); tdlgTria(null); tdlgPinta(w, cara, reac); Object.assign(tdlg, { estat: "escriu", text, k: 0, post, segueix }); tdlg.el.classList.remove("llest");
@@ -119,7 +108,7 @@ function tdlgCanvi() { // el canvi per a sempre: es veu ara, i ja en totes les e
 function tdlgBota() { if (tdlg.jugant || tdlg.estat === "tria") return tdDialegTanca(); if (tdlg.i < tdlg.D.lin.length - 1) { clearInterval(tdlg.t); tdlgLinia(tdlg.D.lin.length - 1); } if (tdlg.estat === "escriu") tdlgSencera(); }
 function tdDialegTanca() {
   const T = tdlg; if (!T) return;
-  clearInterval(T.t); tdlg = null; removeEventListener("keydown", tdlgTecla, true); removeEventListener("resize", tdlgCamara); T.el.remove();
+  clearInterval(T.t); tdlg = null; removeEventListener("keydown", tdlgTecla, true); removeEventListener("resize", tdlgLloc); T.el.remove(); tdlgDesmunta(T);
   if (T.D.despres) return T.D.despres();
   if (T.primera && TD_NPCS[T.D.qui[0]]?.trobat === T.id) return tdNpcAcabatTrobar(T.D.qui[0]);
   if (T.back?.isConnected) T.back.focus?.();

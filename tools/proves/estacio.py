@@ -46,7 +46,7 @@ with sync_playwright() as p:
     ev("tdDev.news(); tdDev.estacio(0)"); pg.wait_for_timeout(1500); ev("td.comics.estacio1 = 1; td.estacio.nota = 1; td.npc.vist.tofol0 = 1")
     ok("sense peces, el moll està tancat", ev("(tdShipGo('sala1'), tdShipRoom)") == "control")
     ev("tdPlanolOpen('ona')"); ok("amb Ona encara no es pot parlar", ev("!document.querySelector('[data-parla=ona]')")); ok("ni amb Tòfol, del plànol estant", ev("(tdPlanolOpen(), !document.querySelector('[data-parla]'))")); 
-    ev("(delete td.npc.vist.tofol0, tdDialegObri('tofol0'))"); ok("sense moll, per ràdio", ev("!!document.querySelector('.dl-ona')"))
+    ev("(delete td.npc.vist.tofol0, tdDialegObri('tofol0'))"); ok("si no és ací, només la caixa i el retrat", ev("Object.keys(tdlg.viu).length === 0 && !!document.querySelector('.dl-ret svg')"))
     for _ in range(40):
         if not ev("!!tdlg"): break
         pg.click("#td-dialeg", position={"x": 60, "y": 200}); pg.wait_for_timeout(30)
@@ -68,7 +68,7 @@ with sync_playwright() as p:
     for id in ev("Object.keys(TD_DIALEGS)"):
         r = ev("""id => { tdDialegObri(id); const D = TD_DIALEGS[id], bad = []; let maxim = 0;
           for (let i = 0; i < D.lin.length; i++) { tdlgSencera(); const [w, c, , re] = D.lin[i]; if (!TD_ESTACIO_ART[w].car[c]) bad.push(w + ':' + c); if (re && !D.qui.some(q => q !== w && TD_ESTACIO_ART[q].car[re])) bad.push('reac:' + re);
-            const x = document.querySelector('.dl-txt'), k = document.querySelector('.dl-baix'); maxim = Math.max(maxim, k.offsetHeight); if (document.querySelector('.dl-cos.a').innerHTML.includes('@@')) bad.push('@@'); if (i < D.lin.length - 1) tdlgAvanca(); }
+            const x = document.querySelector('.dl-txt'), k = document.querySelector('.dl-baix'); maxim = Math.max(maxim, k.offsetHeight); if (document.querySelector('.dl-ret').innerHTML.includes('@@')) bad.push('@@'); if (i < D.lin.length - 1) tdlgAvanca(); }
           if (D.canvi) { if (/calla/.test('') || document.querySelector('.dl-avis.on')) bad.push('abans'); tdlgAvanca(); if (!document.querySelector('.dl-avis.on') || !tdCanviFet(D.canvi)) bad.push('canvi'); }
           tdDialegTanca(); return [bad, maxim]; }""", id); ok(f"diàleg {id}", not r[0] and r[1] < 330, r)
     ok("el canvi es veu en altres escenes", ev("(tdNpcSvg('tofol', 'normal').length > tdNpcSvg('tofol', 'normal', undefined, 'peucs').length)"))

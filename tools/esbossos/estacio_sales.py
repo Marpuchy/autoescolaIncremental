@@ -95,7 +95,7 @@ def comunicacions():
     s="@@CEL@@"+fora+paret([d],"#33221f")+sostre()
     s+=vora(d)+R(796,130,8,40,F4)
     # una fila de rodetes damunt de la finestra
-    s+=cinta(52,112,F1)+tren(((-40,82),[(8,10),(12,-10)]*17),6,(B2,B3,B1))+cinta(108,118,B3)+cinta(108,111,B1)
+    s+=cinta(52,112,F1)+filera((9,7),48,114,-40,6)+cinta(108,118,B3)+cinta(108,111,B1)
     # quatre estacions, una per planeta: trompa, llum i ona pròpia
     for x,y,c,k in((300,140,"#7dd86a",0),(300,350,"#4ab8ff",1),(1300,140,"#ff6ad0",2),(1300,350,"#9af0ff",3)):
         f=1 if x<800 else -1
@@ -225,7 +225,4 @@ def porta(oberta):
     if oberta: s+=p("M-34 656L-20 640V420A20 20 0 0 1 20 420V640L34 656Z","#ffcf6a",'opacity=".35"')+p("M-20 640V424A20 20 0 0 1 20 424V640Z","#ffe9a8",'opacity=".75" class="pk"')+p("M-46 656L-20 640H20L46 656Z",F4)+l("M-46 414L-20 424M46 414L20 424M-46 530L-20 530M46 530L20 530",F3,3)+l("M-8 516L8 532L-8 548",F2,6)
     else: s+=p("M-44 656V414A44 44 0 0 1 -2 370V656Z",F4)+p("M44 656V414A44 44 0 0 0 2 370V656Z",F3)+"".join(R(-44,y,88,9,B3) for y in(440,530,620))+rebl([(x,y) for x in(-34,-14,14,34) for y in(444.5,534.5,624.5)],3)+cx(0,488,17,B2)+cx(0,488,10,F1)
     return s+cx(0,345,13,F1)+cx(0,345,9,("#ff8a6a","#7dffb0")[oberta])+rebl([(x,y) for x in(-68,68) for y in(450,520,590)],3.5)
-def tancat(): # quan l'anell es tanca, on hi havia la bastida hi ha paret i una porta
-    s=R(-40,-20,300,700,F2)+cinta(30,176,F1)+tren(((-40,110),[(14,14),(10,-20),(12,10)]))+cinta(168,186,B3)+cinta(168,173,B1)+sostre()+socol()+terra()+pilar(188,186)
-    return f'<clipPath id="ml1t"><rect x="-40" y="-20" width="258" height="940"/></clipPath><g clip-path="url(#ml1t)">{s}</g>'
 SALES={"control":control,"mirador":mirador,"comunicacions":comunicacions,"taller":taller,"espills":espills,"sol":sol}

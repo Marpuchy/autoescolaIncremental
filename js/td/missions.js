@@ -113,7 +113,7 @@ let tdBancId = 0; const tdBanc = () => `<clipPath id="npc-banc${++tdBancId}"><pa
 // en les converses: on es posa qui ve de visita (a la sala de qui), i on es posa l'amo si no pot quedar-se al seu lloc (Filomena baixa pel fil; quan
 // hi ha un canvi per a sempre, se'ls ha de vore sencers)
 const TD_NPC_VISITA = { set: [640, 790, 250], ona: [962, 806, 250], tofol: [782, 830, 250], filo: [930, 820, 250] };
-const TD_NPC_PARLA = { filo: [1188, 640, 250, true] }, TD_NPC_CANVI = { tofol: [600, 850, 250], filo: [1188, 640, 250, true] };
+const TD_NPC_CANVI = { tofol: [600, 850, 250] }; // (ix de darrere del banc, que si no el canvi no es veuria)
 // algú al seu lloc: el fil o l'ombra, i el banc si hi és darrere
 function tdNpcAlLloc(w, [x, y, h, penja], dibuix) {
   const banc = w === "tofol" && y === TD_NPC_CASA.tofol[1], g = `<g class="npc-casa">${penja ? `<path d="M${x} -900V${y - h + 14}" stroke="#f4e6d0" stroke-width="3"/>` : banc ? "" : `<ellipse cx="${x}" cy="${y - 4}" rx="${h * 0.32}" ry="12" fill="#000" opacity="0.35"/>`}<g class="${penja ? "npc-sura" : "npc-viu"}">${dibuix}</g></g>`;
@@ -123,5 +123,5 @@ function tdNpcCasa(i) {
   const w = TD_ESTACIO[i].viu; if (!w || !tdNpcViu(w) || typeof TD_ESTACIO_ART === "undefined") return [];
   const [x, y, h, penja] = TD_NPC_CASA[w], a = h * 240 / 256;
   const R = tdNpcIdo(w) && TD_RECORDS[w], F = [...tdFinalsCasa(w), { svg: tdCasaCanvis(w) + tdEncCasa(w) }]; if (R) return [...F, { spot: `record:${w}`, title: R.title, hit: R.hit, svg: R.svg() }];
-  return [...F, { spot: `npc:${w}`, title: TD_NPCS[w].nom, hit: [x - a / 2 + 20, y - h, a - 40, w === "tofol" ? 602 - y + h : h], svg: tdNpcAlLloc(w, TD_NPC_CASA[w], `<svg x="${x - a / 2}" y="${y - h}" width="${a}" height="${h}" viewBox="0 0 240 256">${tdNpcDins(w, "fora")}</svg>`) + (tdTeCosa(w) ? `<g transform="translate(${x + a * 0.36} ${y - h * 0.94})"><g class="npc-sura"><path d="M0 26L-9 14H9Z" fill="#ffc23f"/><circle r="18" fill="#ffc23f" stroke="#2a1b0c" stroke-width="3"/><path d="M0 -10V3" stroke="#2a1b0c" stroke-width="6" stroke-linecap="round"/><circle cy="11" r="3.6" fill="#2a1b0c"/></g></g>` : "") }];
+  return [...F, { spot: `npc:${w}`, title: TD_NPCS[w].nom, hit: [x - a / 2 + 20, y - h, a - 40, w === "tofol" ? 602 - y + h : h], svg: tdNpcAlLloc(w, TD_NPC_CASA[w], `<svg data-viu="${w}" x="${x - a / 2}" y="${y - h}" width="${a}" height="${h}" viewBox="0 0 240 256">${tdNpcDins(w, "fora")}</svg>`) + (tdTeCosa(w) ? `<g transform="translate(${x + a * 0.36} ${y - h * 0.94})"><g class="npc-sura"><path d="M0 26L-9 14H9Z" fill="#ffc23f"/><circle r="18" fill="#ffc23f" stroke="#2a1b0c" stroke-width="3"/><path d="M0 -10V3" stroke="#2a1b0c" stroke-width="6" stroke-linecap="round"/><circle cy="11" r="3.6" fill="#2a1b0c"/></g></g>` : "") }];
 }
