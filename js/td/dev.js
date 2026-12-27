@@ -154,7 +154,8 @@ const tdDev = {
   // l'Estació, com el primer dia (per a jugar-la des de zero)
   estacioZero() { td.estacio = tdEstacioNet({}); td.npc = tdNpcNet(null); for (const w of TD_WORLDS) if (w.secret) delete td.worlds[w.id]; for (const k of tdComicKeys()) if (TD_COMICS[k].npc || TD_COMICS[k].estacio || /^estacio/.test(k)) delete td.comics[k]; tdSave(); tdRefreshAll(); },
   // com si haguera passat un dia: les xarrades tornen a comptar i els passos de «demà» es poden fer
-  dia() { const N = td.npc, d = 864e5; N.dia = { d: "", n: {}, on: 0 }; for (const k of Object.keys(N.dit)) if (/^(enc|sopar|ido|fardia)/.test(k)) N.dit[k] -= d; for (const k of Object.keys(N.ult)) N.ult[k] -= d; tdSave(); toast("🌙 Ha passat un dia", "good"); },
+  primavera(dia = null, hora = null) { tdPrimForca = dia === null && hora === null ? null : { ...(dia === null ? {} : { dia }), ...(hora === null ? {} : { hora }) }; if (!$("ship").hidden) tdShipGo(tdShipRoom); else if (!$("td-lobby").hidden) tdRenderLobby(); toast(tdPrimForca ? `🌱 Glacera: ${dia === null ? "" : `dia ${dia} `}${hora === null ? "" : `a les ${hora}`}` : "🌱 Glacera: el dia de veres", "good"); },
+  dia() { const N = td.npc, d = 864e5; N.dia = { d: "", n: {}, on: 0 }; for (const k of Object.keys(N.dit)) if (/^(enc|sopar|ido|fardia|primavera|poble)/.test(k)) N.dit[k] -= d; for (const k of Object.keys(N.ult)) N.ult[k] -= d; tdSave(); toast("🌙 Ha passat un dia", "good"); },
   // una missió gran (n: 0, la dels 5 cors; 1, la dels 10), a punt des del pas que es diga
   mis(w, n = 0, pas = 0) { if (n === 2) tdDev.missio15(w, pas); else if (n) tdDev.missio10(w, pas); else tdDev.missio(w, pas); },
   // fer com si fóra una festa ("" per a tornar a la data de veres)

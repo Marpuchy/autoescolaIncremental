@@ -30,7 +30,7 @@ function tdOpenShip(roomId = "control") {
 // «abisme» i «metropoli» són els vestíbuls dels planetes (tools/sala-abisme.js, tools/sala-metropoli.js): es pinten
 // igual que una sala de la nau
 const tdShipArt = id => tdSalaNum(id) >= 0 ? tdSalaEstacio(tdSalaNum(id)) : id === "abisme" ? TD_ABYSS_HALL_ART : id === "metropoli" ? (typeof TD_METRO_HALL_ART !== "undefined" ? TD_METRO_HALL_ART : null)
-  : id === "glacera" ? (typeof TD_GLAC_HALL_ART !== "undefined" ? TD_GLAC_HALL_ART : null)
+  : id === "glacera" ? (typeof TD_GLAC_HALL_ART !== "undefined" ? tdPrimArt(TD_GLAC_HALL_ART) : null) // (reviu amb els dies: primavera.js)
   : SHIP_ART.rooms[id === "estar" ? "servidors" : id]; // (la sala d'estar ara és la de servidors)
 function tdShipGo(roomId) {
   if (!tdAct2Ready()) { tdAct2Load().then(() => tdShipGo(roomId), () => toast("⚠️ No s'ha pogut carregar la nau: torna-ho a provar", "bad")); return; } // (lobby.js)

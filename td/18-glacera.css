@@ -8,7 +8,16 @@
 @keyframes gl-smoke { 50% { transform: translate(8px, -7px); } }
 .gl-flake { animation: gl-flake calc(14s / var(--tv, 1)) linear infinite; }
 @keyframes gl-flake { to { transform: translate(-90px, 1000px); } }
-@media (prefers-reduced-motion: reduce) { .gl-aur, .gl-drip, .gl-smoke circle, .gl-flake { animation: none; } }
+/* la primavera (js/td/primavera.js): la cascada, els núvols, la roba estesa i les papallones */
+.gl-cascada { animation: gl-cascada calc(1.6s / var(--tv, 1)) linear infinite; }
+@keyframes gl-cascada { to { stroke-dashoffset: -88; } }
+.gl-roba { transform-box: fill-box; transform-origin: 50% 0; animation: gl-roba calc(3.4s / var(--tv, 1)) ease-in-out infinite; }
+@keyframes gl-roba { 0%, 100% { transform: skewX(-4deg); } 50% { transform: skewX(6deg); } }
+.gl-pap { animation: gl-pap calc(12s / var(--tv, 1)) ease-in-out infinite; }
+@keyframes gl-pap { 20% { transform: translate(40px, -46px); } 45% { transform: translate(110px, -12px); } 70% { transform: translate(50px, 26px); } }
+.gl-pap path:first-child { transform-box: fill-box; transform-origin: 50% 50%; animation: gl-ales calc(0.5s / var(--tv, 1)) ease-in-out infinite alternate; }
+@keyframes gl-ales { to { transform: scaleX(0.35); } }
+@media (prefers-reduced-motion: reduce) { .gl-aur, .gl-drip, .gl-smoke circle, .gl-flake, .gl-cascada, .gl-roba, .gl-pap, .gl-pap path:first-child { animation: none; } }
 
 /* ---- en combat: el gel, els enemics i les criatures (js/td/battle/17-glacera.js, js/td/art/18-glacera.js) */
 .tdb-enemy.skate > svg:first-child { transform-box: fill-box; transform-origin: 50% 100%; animation: gz-skate calc(0.7s / var(--tv, 1)) ease-in-out infinite; }

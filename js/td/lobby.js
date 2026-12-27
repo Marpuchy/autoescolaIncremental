@@ -108,7 +108,7 @@ function tdRenderLobby() {
   const ups = Object.keys(TD_UPGRADES), frac = ups.reduce((a, id) => a + td.upgrades[id], 0) / ups.reduce((a, id) => a + tdUpMax(id), 0);
   const crystal = (tdBase(tdRoom) === "forestal" ? tdJadeSvg : tdCrystalSvg)(frac).replace("<svg ", `<svg x="-42" y="-64" width="84" height="114" `);
   const spots = [];
-  const ART = TD_ROOMS[tdRoom].art();
+  const ART = tdPrimArt(TD_ROOMS[tdRoom].art()); // (la Glacera reviu amb els dies: primavera.js)
   const layers = ART.layers.map(l => {
     let svg = l.svg.replace("%STUDENT%", student).replace("%CRYSTAL%", crystal);
     if (!l.spot) return svg;

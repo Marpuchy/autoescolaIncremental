@@ -6,6 +6,10 @@
 //  - la Cabana de la taigà (Forestal, Alba): de troncs, amb la llar de foc, el banc de llavors i un finestral a la neu
 //    (cada sala té la distribució de les del seu jugador: el portal d'Alba, al fons a l'esquerra; l'arxiu, a la dreta);
 //  - el Vestíbul: la vall nevada de nit, amb l'entrada de la mina de gel, la cabana i el raig de la nau.
+// (28/12) La Glacera reviu amb els dies de veres (js/td/primavera.js), quan l'anell de l'Estació es tanca. Ací es diu què canvia:
+//  - una capa amb gd: "herba" | "roca" | "serra" | "neu" (només el que és blanc) es torna d'eixe color a poc a poc (els colors en MAJÚSCULES no es toquen); amb nou, només ix si ha reviscut;
+//  - marques dins de les opacitats: ~b:dia~ (se'n va eixe dia), ~v:dia~ (apareix), ~c:dia~ (clapa de neu, fins eixe dia), ~p:n~ (la casa n del poble),
+//    ~d~ (llum de dia), ~n~ (nit) i ~x~ (la vinyeta).
 // Escriu js/data/td-glacera-art.js. Ús: node tools/sala-glacera.js [--preview-i f.svg] [--preview-f f.svg] [--preview-h f.svg]
 const fs = require("fs"), path = require("path");
 const { camera, r } = require("./perspectiva");
@@ -15,6 +19,7 @@ const { P, poly, box, face, quad, shadow, line, bbox, corners } = cam;
 const W = 4.5, H = 4.5, BACK = 9;
 const CY = "#7fe8ff", GR = "#5cf0a8", VI = "#a78bff", AM = "#ffc86a", RO = "#ff7a6a";
 let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+let seedN = 5; const rn = () => (seedN = (seedN * 16807) % 2147483647) / 2147483647; // (l'atzar del que és nou: el dibuix de sempre no canvia)
 const pt = (...a) => P(...a).map(r).join(" ");
 const pathOn = (fn, pts) => "M" + pts.map(([u, v]) => pt(...fn(u, v))).join(" L");
 const glow = (d, c, w = 4) => `<g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="${d}" stroke="${c}" stroke-width="${w * 2.8}" opacity="0.16"/><path d="${d}" stroke="${c}" stroke-width="${w}"/></g>`;
@@ -24,6 +29,15 @@ const ramp = (cs, t) => { t = Math.max(0, Math.min(0.999, t)) * (cs.length - 1);
 const SIGN_EXIT = `<rect width="68" height="28" rx="3" fill="#1e9e4a" stroke="#fff" stroke-width="1.5"/><path d="M8 14 H22 M17 8 L23 14 L17 20" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
   <rect x="46" y="4" width="14" height="20" fill="none" stroke="#fff" stroke-width="2.4"/><circle cx="36" cy="8" r="3" fill="#fff"/><path d="M35 12 L33 20 M33 16 L29 18 M35 14 L40 16" stroke="#fff" stroke-width="3" stroke-linecap="round"/>`;
 
+const FLORS = ["#FF9AD0", "#FFE27A", "#FFFFFF", "#C98AFF", "#FF7A6A"];
+// una flor o una mata d'herba (en cm, origen als peus); el dia que ix, a la marca
+const flor = (x, z, d, c, h = 14) => at(`<g opacity="~v:${d.toFixed(1)}~"><path d="M0 0 Q2 ${-h * 0.5} 0 ${-h} M0 -3 q6 -5 8 -9" stroke="#3F8A48" stroke-width="2.4" fill="none" stroke-linecap="round"/>${[0, 72, 144, 216, 288].map(a => `<ellipse transform="translate(0 ${-h}) rotate(${a})" cy="-3.6" rx="2.6" ry="3.8" fill="${c}"/>`).join("")}<circle cy="${-h}" r="2.2" fill="#FFC23F"/></g>`, x, z);
+const mata = (x, z, d, k = 1) => at(`<g opacity="~v:${d.toFixed(1)}~"><path d="M-10 0 Q-12 ${-12 * k} -16 ${-18 * k} M-4 0 Q-4 ${-16 * k} -6 ${-26 * k} M3 0 Q4 ${-14 * k} 6 ${-23 * k} M9 0 Q12 ${-10 * k} 17 ${-15 * k}" stroke="#4F9A48" stroke-width="3" fill="none" stroke-linecap="round"/></g>`, x, z);
+// el cel de dia: el blau, el sol i dos núvols, damunt del de nit
+const dia = (x, y, w, h, sx, sy, k = 1) => `<g opacity="~d~"><rect x="${r(x)}" y="${r(y)}" width="${r(w)}" height="${r(h)}" fill="url(#gl-dia)"/><circle cx="${r(sx)}" cy="${r(sy)}" r="${r(120 * k)}" fill="#FFF4C8" opacity="0.3"/><circle cx="${r(sx)}" cy="${r(sy)}" r="${r(52 * k)}" fill="#FFF0B0"/>${[[-300, -30, 1.2], [340, 46, 0.9], [620, -70, 1.4]].map(([a, b, q]) => `<g class="gl-nuvol" transform="translate(${r(sx + a * k)} ${r(sy + b * k)}) scale(${r(q * k)})" fill="#FFFFFF" opacity="0.9"><ellipse rx="70" ry="18"/><ellipse cx="-16" cy="-14" rx="34" ry="20"/><ellipse cx="22" cy="-10" rx="26" ry="15"/></g>`).join("")}</g>`;
+// heura que penja, amb flors
+const heura = (x, y, l, d, w = 5) => { let q = `M${r(x)} ${r(y)}`, f = ""; for (let i = 1; i <= 5; i++) { const a = x + Math.sin(i * 1.9 + x) * w * 1.6, b = y + l * i / 5; q += ` L${r(a)} ${r(b)}`; f += `<ellipse cx="${r(a + (i % 2 ? w : -w))}" cy="${r(b)}" rx="${r(w * 1.3)}" ry="${r(w * 0.75)}" fill="${i % 2 ? "#5FAA50" : "#4A9044"}" transform="rotate(${i % 2 ? 28 : -28} ${r(a)} ${r(b)})"/>${i % 2 ? "" : `<circle cx="${r(a)}" cy="${r(b)}" r="${r(w * 0.62)}" fill="${FLORS[(i + Math.round(x)) % 5]}"/>`}`; }
+  return `<g opacity="~v:${d.toFixed(1)}~"><path d="${q}" stroke="#4A8A44" stroke-width="${r(w * 0.6)}" fill="none" stroke-linejoin="round"/>${f}</g>`; };
 // ---- el cel de nit amb l'aurora: cortines verticals que onegen (gl-aur: només canvia l'opacitat)
 function aurora(x0, y0, w, h, n = 3) {
   // (tires verticals, cada una amb el seu degradat: així la vora de baix ondula i es fon, i els plecs es veuen com raigs)
@@ -62,12 +76,13 @@ const at = (svg, x, z, y = 0) => { const [a, b] = P(x, y, z); return `<g transfo
 // un munt de neu al terra
 const drift = (x, z, w, h, c = "#cfe6f4", d = "#9cc4de") => at(`<path d="M${-w} 4 Q${-w * 0.7} ${-h * 0.7} ${-w * 0.2} ${-h} Q${w * 0.35} ${-h * 1.1} ${w * 0.6} ${-h * 0.5} Q${w * 0.85} ${-h * 0.2} ${w} 4 Z" fill="${d}"/><path d="M${-w * 0.85} 0 Q${-w * 0.6} ${-h * 0.72} ${-w * 0.2} ${-h} Q${w * 0.2} ${-h * 1.05} ${w * 0.3} ${-h * 0.8} Q${-w * 0.1} ${-h * 0.4} ${-w * 0.85} 0 Z" fill="${c}"/>`, x, z);
 const skyDefs = `<linearGradient id="gl-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#060b22"/><stop offset="0.55" stop-color="#0d2446"/><stop offset="1" stop-color="#1e5470"/></linearGradient>
+  <linearGradient id="gl-dia" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3F94E8"/><stop offset="1" stop-color="#D8F0FF"/></linearGradient>
   <linearGradient id="gl-a1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a5cff" stop-opacity="0"/><stop offset="0.35" stop-color="#6a7cff" stop-opacity="0.28"/><stop offset="0.8" stop-color="#4cf0a0" stop-opacity="0.7"/><stop offset="1" stop-color="#9affc8" stop-opacity="0"/></linearGradient>
   <linearGradient id="gl-a2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff6ad0" stop-opacity="0"/><stop offset="0.45" stop-color="#a86aff" stop-opacity="0.35"/><stop offset="0.85" stop-color="#4adcf0" stop-opacity="0.6"/><stop offset="1" stop-color="#a0f0ff" stop-opacity="0"/></linearGradient>
   <filter id="gl-soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="6"/></filter>
   <filter id="pv-soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="6"/></filter>`;
 const vignette = (id, c) => `<radialGradient id="${id}" gradientUnits="userSpaceOnUse" cx="800" cy="450" r="1150"><stop offset="0.5" stop-color="#000" stop-opacity="0"/><stop offset="0.8" stop-color="${c}" stop-opacity="0.6"/></radialGradient>`;
-const vigRect = id => `<rect x="-1600" y="-900" width="4800" height="2700" fill="url(#${id})" pointer-events="none"/>`;
+const vigRect = id => `<rect x="-1600" y="-900" width="4800" height="2700" fill="url(#${id})" opacity="~x~" pointer-events="none"/>`;
 const PORTAL = () => { const [cx, cy] = P(0, 2.05, BACK - 0.05), sc = cam.scale(BACK); return { cx: r(cx), cy: r(cy), rx: r(sc * 1.05), ry: r(sc * 1.35) }; };
 const portalIn = (o, id, cs) => `<ellipse class="sl-portal-fill" cx="${o.cx}" cy="${o.cy}" rx="${o.rx}" ry="${o.ry}" fill="url(#${id})"/>
   <g class="sl-swirl" style="transform-origin:${o.cx}px ${o.cy}px">${[0.84, 0.62, 0.4].map((k, i) => `<ellipse cx="${o.cx}" cy="${o.cy}" rx="${r(o.rx * k)}" ry="${r(o.ry * k)}" fill="none" stroke="${cs[i % cs.length]}" stroke-width="2.6" stroke-dasharray="${26 - i * 6} ${12 + i * 5}" stroke-linecap="round" opacity="0.7"/>`).join("")}</g>`;
@@ -91,9 +106,9 @@ function arxiu() {
     let s = "";
     // el que es veu per la boca de la cova
     const [ax, ay] = P(-W, H + 0.4, BACK), [bx, by] = P(W, 0, BACK), w = bx - ax, h = by - ay;
-    s += `<rect x="${r(ax)}" y="${r(ay)}" width="${r(w)}" height="${r(h)}" fill="url(#gl-sky)"/>` + stars(ax, ay, w, h * 0.6, 50) + aurora(ax, ay, w, h * 0.95);
-    s += mountains(ax, bx, by - 8, h * 0.4, 5, "#23507a", "#8fbcd8") + mountains(ax, bx, by, h * 0.17, 8, "#3a7298", "#d4ebf6");
-    s += `<rect x="${r(ax)}" y="${r(by - 16)}" width="${r(w)}" height="20" fill="#cfe6f4"/>`;
+    s += `<rect x="${r(ax)}" y="${r(ay)}" width="${r(w)}" height="${r(h)}" fill="url(#gl-sky)"/>` + `<g opacity="~n~">${stars(ax, ay, w, h * 0.6, 50)}${aurora(ax, ay, w, h * 0.95)}</g>` + dia(ax, ay, w, h, ax + w * 0.24, ay + h * 0.36, 0.7);
+    add(s); s = mountains(ax, bx, by - 8, h * 0.4, 5, "#23507a", "#8FBCD8"); add(s, { gd: "serra" }); s = mountains(ax, bx, by, h * 0.17, 8, "#3a7298", "#d4ebf6");
+    s += `<rect x="${r(ax)}" y="${r(by - 16)}" width="${r(w)}" height="20" fill="#cfe6f4"/>`; add(s, { gd: "herba" }); s = "";
     // la cova: anells d'un perfil arredonit, de la boca cap a la càmera
     const NA = 16, zs = [-1.6, 1.1, 2.2, 3.3, 4.4, 5.5, 6.6, 7.8, BACK], G = zs.map((z, j) => Array.from({ length: NA + 1 }, (_, i) => {
       const a = Math.PI * i / NA, c = Math.cos(a), sn = Math.sin(a), low = sn < 0.75;
@@ -120,7 +135,11 @@ function arxiu() {
     // clivells al gel del terra
     for (const pts of [[[-3.4, 2.2], [-2.9, 2.9], [-3.1, 3.6], [-2.4, 4.4]], [[3.4, 6.6], [2.6, 5.9], [2.7, 5.2], [1.9, 4.9]], [[-0.6, 1.3], [0.1, 1.7], [0.5, 1.5], [1.0, 1.8]]])
       s += `<path d="M${pts.map(([x, z]) => pt(x, 0.003, z)).join(" L")}" fill="none" stroke="#d8f6ff" stroke-width="2.2" stroke-linejoin="round" opacity="0.45"/>`;
-    add(s);
+    add(s, { gd: "roca" });
+    { // l'heura que entra per la boca, i les flors del llindar
+      let q = ""; for (let i = 2; i < 21; i++) if (i % 2 === 0) { const [a, b] = P(...rim[i]); q += heura(a, b, 60 + rn() * 100, 6 + rn() * 14, 7); }
+      for (let i = 0; i < 46; i++) { const e = i % 2 ? 1 : -1, x = e * (1.7 + rn() * 2.4), z = i % 3 ? 7.4 + rn() * 1.5 : 4.6 + rn() * 3; q += i % 3 ? flor(x, z, 6 + rn() * 22, FLORS[i % 5], 12 + rn() * 8) : mata(x, z, 4 + rn() * 8); }
+      add(q, { nou: true }); }
   }
   // marcs d'acer de la mina, amb una llum penjada, i neu entrada pels costats
   {
@@ -132,12 +151,12 @@ function arxiu() {
       // neu i caramells damunt i davall de la biga
       const edge = Array.from({ length: 17 }, (_, i) => pt(-4 + i * 0.5, 3.92 + (i % 2 ? 0.09 : 0.03), z)).join(" L");
       s += `<path d="M${pt(-4, 3.9, z)} L${edge} L${pt(4, 3.9, z)} Z" fill="#dff2fb"/>`;
-      for (let i = 0; i < 15; i++) { const x = -3.7 + i * 0.52 + rnd() * 0.2, l = 0.1 + rnd() * 0.34; if (Math.abs(x) < 0.35) continue; s += `<path d="M${pt(x - 0.045, 3.72, z)} L${pt(x + 0.045, 3.72, z)} L${pt(x, 3.72 - l, z)} Z" fill="#c4ecfa" opacity="0.9"/>`; }
+      for (let i = 0; i < 15; i++) { const x = -3.7 + i * 0.52 + rnd() * 0.2, l = 0.1 + rnd() * 0.34; if (Math.abs(x) < 0.35) continue; s += `<path d="M${pt(x - 0.045, 3.72, z)} L${pt(x + 0.045, 3.72, z)} L${pt(x, 3.72 - l, z)} Z" fill="#C4ECFA" opacity="~b:${(2 + i * 0.45).toFixed(1)}~"/>`; }
     }
     for (const [x, on] of [[-2.4, 1], [2.4, 1]]) { const [lx, ly] = P(x, 3.3, 5.7), k = cam.scale(5.7) / 100;
       s += `<path d="M${pt(x, 3.74, 5.7)} L${r(lx)} ${r(ly)}" stroke="#23344a" stroke-width="3"/><circle cx="${r(lx)}" cy="${r(ly + 10 * k)}" r="${r(70 * k)}" fill="url(#gi-lamp)" class="ab-lamp"/><path d="M${r(lx - 15 * k)} ${r(ly + 8 * k)} L${r(lx - 7 * k)} ${r(ly - 4 * k)} H${r(lx + 7 * k)} L${r(lx + 15 * k)} ${r(ly + 8 * k)} Z" fill="#4a6178"/><rect x="${r(lx - 9 * k)}" y="${r(ly + 8 * k)}" width="${r(18 * k)}" height="${r(5 * k)}" rx="2" fill="#fff2cf"/>`; }
     s += drift(-3.5, 8.5, 90, 34) + drift(3.5, 8.6, 100, 40) + drift(4.1, 5.5, 50, 26) + drift(-3.7, 5.6, 46, 22);
-    add(s);
+    add(s, { gd: "neu" });
   }
   // ---- eixida (paret esquerra, al fons): la porta de l'arxiu, d'acer amb gebre
   {
@@ -146,7 +165,7 @@ function arxiu() {
     s += box({ x0: -W - 0.1, x1: -W + 0.16, y0: 0, y1: 2.62, z0: 6.32, z1: 7.86 }, ST);
     s += quad(df, 0, 0, 1, 1, `fill="url(#gi-steel)" stroke="#12202e" stroke-width="2"`) + quad(df, 0.12, 0.1, 0.88, 0.42, `fill="#1b2c3e"`) + quad(df, 0.12, 0.5, 0.88, 0.94, `fill="#1b2c3e"`);
     s += quad(df, 0.24, 0.15, 0.76, 0.34, `fill="#ffe2a0" opacity="0.9"`) + `<path d="${pathOn(df, [[0.08, 0.46], [0.92, 0.46]])}" stroke="#9fb4c6" stroke-width="5" stroke-linecap="round"/>`;
-    s += `<path d="${pathOn(df, [[0, 1], [0, 0.78], [0.12, 0.88], [0.3, 0.92], [0.55, 0.97], [1, 0.93], [1, 1]])} Z" fill="#dff2fb" opacity="0.9"/>`;
+    s += `<path d="${pathOn(df, [[0, 1], [0, 0.78], [0.12, 0.88], [0.3, 0.92], [0.55, 0.97], [1, 0.93], [1, 1]])} Z" fill="#dff2fb" opacity="~b:5~"/>`;
     const sp = (u, v) => P(...df(u, v));
     s += `<g transform="${cam.affine(sp(0.12, -0.21), sp(0.88, -0.21), sp(0.12, -0.07), 68, 28)}">${SIGN_EXIT}</g>`;
     add(s, { spot: "exit", title: "Porta de l'arxiu: tornar", hit: bbox([...corners(dB), df(0.5, -0.22)]) });
@@ -161,8 +180,8 @@ function arxiu() {
     // gebre que li creix per la vora, en dues taques (dalt a la dreta i baix a l'esquerra)
     let ic = ""; for (const [a0, a1, n] of [[-1.45, -0.25, 9], [2.0, 2.95, 7]]) { const p = (q, k) => `${r(o.cx + Math.cos(q) * o.rx * k)} ${r(o.cy + Math.sin(q) * o.ry * k)}`, O = [], I = [];
       for (let i = 0; i <= n * 2; i++) { const q = a0 + (a1 - a0) * i / (n * 2), m = Math.sin(Math.PI * i / (n * 2)); O.push(p(q, 1 + 0.2 * m)); I.push(p(q, 1 - m * (i % 2 ? 0.07 : 0.02) - m * rnd() * 0.05)); }
-      ic += `<path d="M${O.join(" L")} L${I.reverse().join(" L")} Z" fill="#d8f4fd" opacity="0.92"/>`; }
-    s += ic + box({ x0: -1.5, x1: 1.5, y0: 0, y1: 0.18, z0: BACK - 0.7, z1: BACK }, ST) + `<path d="M${pt(-1.5, 0.18, BACK - 0.7)} Q${pt(-0.9, 0.3, BACK - 0.7)} ${pt(-0.3, 0.19, BACK - 0.7)} T${pt(1.5, 0.18, BACK - 0.7)}" stroke="#dff2fb" stroke-width="7" fill="none" stroke-linecap="round"/>`;
+      ic += `<path d="M${O.join(" L")} L${I.reverse().join(" L")} Z" fill="#d8f4fd" opacity="~b:9~"/>`; }
+    s += ic + box({ x0: -1.5, x1: 1.5, y0: 0, y1: 0.18, z0: BACK - 0.7, z1: BACK }, ST) + `<path d="M${pt(-1.5, 0.18, BACK - 0.7)} Q${pt(-0.9, 0.3, BACK - 0.7)} ${pt(-0.3, 0.19, BACK - 0.7)} T${pt(1.5, 0.18, BACK - 0.7)}" stroke="#dff2fb" stroke-width="7" fill="none" stroke-linecap="round" opacity="~b:6~"/>`;
     add(s, { spot: "worlds", title: "Cambra cuirassada oberta a l'aurora: anar a un món (combat)", hit: [r(o.cx - o.rx * 1.24), r(o.cy - o.ry * 1.18), r(o.rx * 2.48), r(o.ry * 2.36)], portal: [o.cx, o.cy, o.rx, o.ry] });
   }
   // ---- cristall de les millores: dins d'un bloc de gel tallat, damunt d'un peu d'acer
@@ -190,7 +209,7 @@ function arxiu() {
         else s += quad(sf, u, v0 + 0.02 + (m % 2) * 0.015, u + 0.085, v1, `fill="${["#2f6f92", "#466a86", "#27506e", "#5f8aa6"][m - 3]}" stroke="#0b1826" stroke-width="1.2"`) + quad(sf, u + 0.015, v0 + 0.08, u + 0.07, v0 + 0.11, `fill="#e4eef4"`);
       }
       s += quad(sf, 0.03, v1, 0.97, v1 + 0.016, `fill="#5c7890"`);
-      s += `<path d="${pathOn(sf, [[0.03, v1], [0.03, v1 + 0.03], [0.1, v1 + 0.02], [0.17, v1 + 0.045], [0.24, v1 + 0.016], [0.6, v1 + 0.012], [0.7, v1 + 0.04], [0.78, v1 + 0.016], [0.97, v1 + 0.02], [0.97, v1]])} Z" fill="#dff2fb" opacity="0.9"/>`;
+      s += `<path d="${pathOn(sf, [[0.03, v1], [0.03, v1 + 0.03], [0.1, v1 + 0.02], [0.17, v1 + 0.045], [0.24, v1 + 0.016], [0.6, v1 + 0.012], [0.7, v1 + 0.04], [0.78, v1 + 0.016], [0.97, v1 + 0.02], [0.97, v1]])} Z" fill="#dff2fb" opacity="~b:${3 + row}~"/>`;
     }
     s += quad(sf, 0.37, 0.43, 0.62, 0.585, `fill="#fdf6e2"`) + [0, 1, 2, 3].map(i => line(sf(0.41, 0.46 + i * 0.03), sf(i % 2 ? 0.53 : 0.58, 0.46 + i * 0.03), `stroke="#2f7fb0" stroke-width="2"`)).join("");
     add(s, { spot: "study", title: "Prestatges de l'arxiu: apuntar el que has estudiat (pergamins d'invocació)", hit: bbox(corners(shB)) });
@@ -209,7 +228,7 @@ function arxiu() {
     const [lx, ly] = P(...mf(0.86, 0.92)); g += `<circle class="tdb-led" cx="${r(lx)}" cy="${r(ly)}" r="3" fill="${GR}"/>`;
     g += box({ x0: x - 0.24, x1: x + 0.18, y0: 0.78, y1: 0.81, z0: z - 0.18, z1: z - 0.05 }, { front: "#a9aea6", side: "#8a9088", top: "#eef0e8" });
     // la neu que li ha caigut damunt
-    g += `<path d="M${pt(x - 0.28, 1.21, z)} Q${pt(x - 0.2, 1.33, z)} ${pt(x - 0.04, 1.28, z)} T${pt(x + 0.28, 1.21, z)} Z" fill="#eaf7fd"/>`;
+    g += `<path d="M${pt(x - 0.28, 1.21, z)} Q${pt(x - 0.2, 1.33, z)} ${pt(x - 0.04, 1.28, z)} T${pt(x + 0.28, 1.21, z)} Z" fill="#eaf7fd" opacity="~b:3~"/>`;
     g += glyphs(x, 1.48, z, [["π", VI], ["{}", GR], ["∀", CY]]);
     add(g, { spot: "grimori", title: "Consola de l'arxiu: les teues criatures i l'equip", hit: bbox([[x - 0.54, 0, z - 0.2], [x + 0.54, 0, z + 0.3], [x, 1.65, z]]) });
   }
@@ -300,20 +319,23 @@ function cabana() {
   // el finestral, amb la taigà i l'aurora, i la neu apilada a l'ampit
   {
     let s = ""; const x0 = -0.75, x1 = 2.15, y0 = 1.25, y1 = 3.45, [a, b] = P(x0, y1, BACK), [c, d] = P(x1, y0, BACK), w = c - a, h = d - b;
-    s += `<clipPath id="gf-w"><rect x="${r(a)}" y="${r(b)}" width="${r(w)}" height="${r(h)}"/></clipPath><g clip-path="url(#gf-w)"><rect x="${r(a)}" y="${r(b)}" width="${r(w)}" height="${r(h)}" fill="url(#gl-sky)"/>${stars(a, b, w, h * 0.6, 26)}${aurora(a - w * 0.1, b - h * 0.1, w * 1.2, h * 0.9, 3)}`;
+    s += `<clipPath id="gf-w"><rect x="${r(a)}" y="${r(b)}" width="${r(w)}" height="${r(h)}"/></clipPath><g clip-path="url(#gf-w)"><rect x="${r(a)}" y="${r(b)}" width="${r(w)}" height="${r(h)}" fill="url(#gl-sky)"/><g opacity="~n~">${stars(a, b, w, h * 0.6, 26)}${aurora(a - w * 0.1, b - h * 0.1, w * 1.2, h * 0.9, 3)}</g>${dia(a, b, w, h, a + w * 0.72, b + h * 0.24, 0.5)}`;
     s += mountains(a, c, d - h * 0.13, h * 0.3, 4, "#23507a", "#a4cce2") + `<rect x="${r(a)}" y="${r(d - h * 0.19)}" width="${r(w)}" height="${r(h * 0.2)}" fill="#cfe6f4"/>`;
     for (const [u, hh, ln] of [[0.08, 190, 0], [0.25, 130, 5], [0.45, 105, -8], [0.62, 160, 15], [0.8, 120, -13], [0.94, 200, 9]]) s += `<g transform="translate(${r(a + w * u)} ${r(d - 4)}) scale(0.84)">${spruce(hh, 1, ln)}</g>`;
-    s += `</g>`;
+    s += Array.from({ length: 14 }, (_, i) => `<circle cx="${r(a + w * (0.04 + i * 0.07))}" cy="${r(d - 10 - (i * 7) % 22)}" r="5" fill="${FLORS[i % 5]}" opacity="~v:${(7 + i * 1.4).toFixed(1)}~"/>`).join("") + `</g>`;
     const fr = (u0, v0, u1, v1) => `<rect x="${r(a + w * u0)}" y="${r(b + h * v0)}" width="${r(w * (u1 - u0))}" height="${r(h * (v1 - v0))}" fill="#c08a56"/>`;
     s += fr(-0.035, -0.05, 1.035, 0.008) + fr(-0.055, 0.99, 1.055, 1.07) + fr(-0.035, -0.05, 0.006, 1) + fr(0.994, -0.05, 1.035, 1) + fr(0.322, 0, 0.345, 1) + fr(0.655, 0, 0.678, 1) + fr(0, 0.36, 1, 0.395);
-    for (const u of [0.006, 0.345, 0.678]) s += `<path d="M${r(a + w * u)} ${r(d - h * 0.01)} v${r(-h * 0.11)} q${r(w * 0.04)} ${r(h * 0.07)} ${r(w * 0.12)} ${r(h * 0.075)} q${r(w * 0.12)} ${r(h * 0.01)} ${r(w * 0.196)} ${r(h * 0.035)} Z" fill="#eaf7fd" opacity="0.95"/>`;
+    for (const u of [0.006, 0.345, 0.678]) s += `<path d="M${r(a + w * u)} ${r(d - h * 0.01)} v${r(-h * 0.11)} q${r(w * 0.04)} ${r(h * 0.07)} ${r(w * 0.12)} ${r(h * 0.075)} q${r(w * 0.12)} ${r(h * 0.01)} ${r(w * 0.196)} ${r(h * 0.035)} Z" fill="#eaf7fd" opacity="~b:5~"/>`;
+    for (const [u, dd, c] of [[0.1, 6, 0], [0.22, 8, 1], [0.45, 10, 3], [0.8, 12, 4], [0.9, 15, 2]]) s += `<g opacity="~v:${dd}~"><path d="M${r(a + w * u - 13)} ${r(d - 24)} h26 l-4 24 h-18 Z" fill="#B8603A"/><path d="M${r(a + w * u)} ${r(d - 24)} v-22 M${r(a + w * u)} ${r(d - 28)} q-14 -4 -16 -16 M${r(a + w * u)} ${r(d - 28)} q14 -4 16 -16" stroke="#4F9A48" stroke-width="4" fill="none" stroke-linecap="round"/>${[[0, -50], [-16, -44], [16, -44]].map(([p, q]) => `<circle cx="${r(a + w * u + p)}" cy="${r(d + q)}" r="7.5" fill="${FLORS[c]}"/><circle cx="${r(a + w * u + p)}" cy="${r(d + q)}" r="2.8" fill="#FFC23F"/>`).join("")}</g>`;
     // unes raquetes de neu penjades, a la dreta
     for (const [dx, rot] of [[-0.02, 24], [0.02, -24]]) s += `<g transform="translate(${pt(3.35 + dx, 2.75, BACK).replace(" ", ",")}) rotate(${rot})"><path d="M0 62 V44 Q-24 30 -24 -8 Q-24 -46 0 -46 Q24 -46 24 -8 Q24 30 0 44" fill="none" stroke="#d8a468" stroke-width="6"/><path d="M-22 -20 L18 20 M22 -20 L-18 20 M-24 2 L8 34 M24 2 L-8 34 M-12 -40 L22 -4 M12 -40 L-22 -4" stroke="#e8d4a8" stroke-width="1.8"/><path d="M-24 -4 H24" stroke="#c8453a" stroke-width="6"/></g>`;
     // la gotera (el Desgel): gotes que cauen a un poal
     const [gx, gy] = P(3.55, 0, 6.4), [, ty] = P(3.55, H - 0.3, 6.4);
-    s += `<path d="M${r(gx - 24)} ${r(ty)} q24 16 48 0" fill="#2c1a0e"/>${[0, 1].map(i => `<path class="gl-drip" style="animation-delay:${-i * 1.1}s" d="M${r(gx)} ${r(ty + 14)} q-6 10 0 14 q6 -4 0 -14 Z" fill="#9adcf0"/>`).join("")}`;
-    s += at(`<path d="M-20 -32 L-15 0 H15 L20 -32 Z" fill="#8fa4b4"/><ellipse cy="-32" rx="20" ry="5.5" fill="#5fb4d6" stroke="#c4d4de" stroke-width="2.4"/>`, 3.55, 6.4);
-    add(s);
+    s += `<path d="M${r(gx - 24)} ${r(ty)} q24 16 48 0" fill="#2c1a0e"/><g opacity="~b:12~">${[0, 1].map(i => `<path class="gl-drip" style="animation-delay:${-i * 1.1}s" d="M${r(gx)} ${r(ty + 14)} q-6 10 0 14 q6 -4 0 -14 Z" fill="#9ADCF0"/>`).join("")}</g>`;
+    s += at(`<path d="M-20 -32 L-15 0 H15 L20 -32 Z" fill="#8FA4B4"/><ellipse cy="-32" rx="20" ry="5.5" fill="#5FB4D6" stroke="#C4D4DE" stroke-width="2.4"/>`, 3.55, 6.4);
+    add(s, { gd: "herba" });
+    // el sol que entra per la finestra
+    add(`<path d="M${pt(-0.75, 0.01, 7.6)} L${pt(2.15, 0.01, 7.6)} L${pt(1.3, 0.01, 3.6)} L${pt(-2.0, 0.01, 3.6)} Z" fill="#FFF2C0" opacity="~l~"/>`, { nou: true });
   }
   // ---- eixida (paret esquerra, al fons): la porta de taulons
   {
@@ -322,7 +344,7 @@ function cabana() {
     for (let i = 0; i < 5; i++) s += quad(df, i / 5, 0, (i + 1) / 5, 1, `fill="${i % 2 ? "#a4683a" : "#96602f"}" stroke="#5c3a22" stroke-width="1.6"`);
     for (const v of [0.16, 0.8]) s += quad(df, 0, v, 1, v + 0.07, `fill="#6a4226"`);
     const [kx, ky] = P(...df(0.14, 0.52)); s += `<circle cx="${r(kx)}" cy="${r(ky)}" r="5" fill="#e4c070"/>`;
-    s += `<path d="${pathOn(df, [[0, 1], [0.05, 0.95], [0.3, 0.965], [0.6, 0.93], [0.9, 0.97], [1, 1]])} Z" fill="#eaf7fd"/>`;
+    s += `<path d="${pathOn(df, [[0, 1], [0.05, 0.95], [0.3, 0.965], [0.6, 0.93], [0.9, 0.97], [1, 1]])} Z" fill="#eaf7fd" opacity="~b:4~"/>`;
     const sp = (u, v) => P(...df(u, v)); s += `<g transform="${cam.affine(sp(0.12, -0.23), sp(0.88, -0.23), sp(0.12, -0.09), 68, 28)}">${SIGN_EXIT}</g>`;
     add(s, { spot: "exit", title: "Porta de la cabana: tornar", hit: bbox([...corners(dB), df(0.5, -0.24)]) });
   }
@@ -435,20 +457,43 @@ function cabana() {
 // =====================================================================================================================
 // El Vestíbul: la vall, de nit. A l'esquerra, on mana el Zero Absolut, la paret del glaciar amb l'entrada de la mina; a la
 // dreta, on mana el Desgel, la cabana entre arbres que tomben i basses. Al mig, el raig de la nau.
+// el prat del vestíbul: les clapes de neu que queden, el rierol amb el pont, l'herba i les flors, la roba estesa i les papallones. Cada cosa té el seu dia
+function prat(zB, hz) {
+  seedN = 77; let s = "";
+  // el rierol, de la cascada cap a l'esquerra
+  const C = [[-1.15, zB], [-1.35, 7.5], [-2.0, 6.7], [-3.1, 6.0], [-4.4, 5.6], [-6.4, 5.0], [-9, 4.6]], E = k => C.map(([x, z], i) => pt(x + k * (0.1 + i * 0.05) * (i < 2 ? 1 : 0.4), 0.004, z + k * (i < 2 ? 0 : 0.14 + i * 0.03)));
+  const suau = L => { const Q = L.map(p => p.split(" ").map(Number)); let d = `${Q[0][0]} ${Q[0][1]}`; for (let i = 1; i < Q.length - 1; i++) d += ` Q${Q[i][0]} ${Q[i][1]} ${r((Q[i][0] + Q[i + 1][0]) / 2)} ${r((Q[i][1] + Q[i + 1][1]) / 2)}`; return `${d} L${Q.at(-1)[0]} ${Q.at(-1)[1]}`; };
+  s += `<g opacity="~v:3~"><path d="M${suau(E(1.35))} L${suau(E(-1.35).reverse())} Z" fill="#8A7A58"/><path d="M${suau(E(1))} L${suau(E(-1).reverse())} Z" fill="#4AB0E0"/><path class="gl-cascada" d="M${suau(E(0.2))}" stroke="#DFF6FF" stroke-width="3" stroke-dasharray="30 44" fill="none" stroke-linecap="round" opacity="0.8"/></g>`;
+  const riu = s; s = "";
+  // clapes de neu
+  for (let i = 0; i < 42; i++) { const z = 1.2 + rn() * 8.6, x = (rn() - 0.5) * (z * 1.15 + 3); s += `<path d="${ring(x, z, 0.25 + rn() * 0.7, 0.09 + rn() * 0.2, 14)}" fill="#F0F8FD" opacity="~c:${(2 + rn() * 11).toFixed(1)}~"/>`; }
+  // el pont, on el camí de l'arxiu creua l'aigua
+  s += `<g opacity="~v:5~">${Array.from({ length: 7 }, (_, i) => poly([[-2.95, 0.05, 5.5 + i * 0.19], [-1.85, 0.05, 5.62 + i * 0.19], [-1.85, 0.05, 5.77 + i * 0.19], [-2.95, 0.05, 5.65 + i * 0.19]], `fill="${i % 2 ? "#A87244" : "#96602F"}" stroke="#5C3A22" stroke-width="1.6"`)).join("")}${[[-2.95, 5.5, 6.75], [-1.85, 5.62, 6.87]].map(([x, a, b]) => line([x, 0.55, a], [x, 0.55, b], 'stroke="#8A5A34" stroke-width="6" stroke-linecap="round"') + [a, (a + b) / 2, b].map(z => line([x, 0, z], [x, 0.58, z], 'stroke="#6A4226" stroke-width="7" stroke-linecap="round"')).join("")).join("")}</g>`;
+  // l'herba i les flors, de lluny a prop
+  const F = []; for (let i = 0; i < 260; i++) { const z = 1.15 + rn() ** 1.5 * 8.2, x = (rn() - 0.5) * (z * 1.25 + 3.4), cami = Math.abs(x - (-0.55 + (-2.5 + 0.55) * ((z - 1.6) / 6.2))) < 0.42 || Math.abs(x - (0.6 + (2.25 - 0.6) * ((z - 1.6) / 6.2))) < 0.42, aigua = z > 4.3 && z < zB && C.some(([a, b], k) => k < 6 && Math.hypot(x - a, (z - b) * 1.6) < 0.7), bassa = [[3.2, 6.3, 1.1, 0.6], [2.5, 4.3, 0.85, 0.45], [4.1, 5, 0.8, 0.45]].some(([a, b, p, q]) => ((x - a) / p) ** 2 + ((z - b) / q) ** 2 < 1), nau = Math.abs(x) < 0.9 && z > 7; if (cami || aigua || bassa || nau || (z > zB - 0.5)) continue; F.push([z, x, i]); }
+  F.sort((a, b) => b[0] - a[0]).forEach(([z, x, i]) => { s += i % 3 === 0 ? mata(x, z, 3 + rn() * 9, 0.8 + rn() * 0.5) : flor(x, z, 4 + rn() ** 0.8 * 26, FLORS[Math.floor(rn() * 5)], 12 + rn() * 9); });
+  // canyes a les basses
+  for (const [px, pz, a] of [[3.2, 6.3, 0.85], [4.1, 5.0, 0.55]]) for (let i = 0; i < 7; i++) s += at(`<g opacity="~v:${(8 + i).toFixed(0)}~"><path d="M0 0 Q3 -28 ${i % 2 ? 6 : -5} -58" stroke="#5A8A48" stroke-width="2.4" fill="none"/><path d="M${i % 2 ? 5 : -4} -50 L${i % 2 ? 7 : -6} -64" stroke="#7A4824" stroke-width="4.6" stroke-linecap="round"/></g>`, px + a * (0.75 + (i % 3) * 0.12), pz + 0.3 - i * 0.1);
+  // la roba estesa, al costat de la cabana
+  s += `<g opacity="~v:21~">${at('<path d="M0 0 V-150" stroke="#6A4226" stroke-width="9" stroke-linecap="round"/>', 4.75, 6.9) + at('<path d="M0 0 V-150" stroke="#6A4226" stroke-width="9" stroke-linecap="round"/>', 6.6, 6.4)}${(() => { const [a, b] = P(4.75, 1.45, 6.9), [c, d] = P(6.6, 1.45, 6.4); return `<path d="M${r(a)} ${r(b)} Q${r((a + c) / 2)} ${r((b + d) / 2 + 20)} ${r(c)} ${r(d)}" stroke="#FFF4E0" stroke-width="3" fill="none"/>${["#C9483A", "#FFD27A", "#3F8A7A", "#D8C8F0"].map((q, i) => { const t = 0.16 + i * 0.22, x = a + (c - a) * t, y = b + (d - b) * t + 40 * t * (1 - t); return `<g class="gl-roba" style="animation-delay:${-i * 0.6}s"><path d="M${r(x - 17)} ${r(y)} H${r(x + 17)} L${r(x + 26)} ${r(y + 14)} L${r(x + 15)} ${r(y + 20)} V${r(y + 46)} H${r(x - 15)} V${r(y + 20)} L${r(x - 26)} ${r(y + 14)} Z" fill="${q}"/></g>`; }).join("")}`; })()}</g>`;
+  // papallones
+  s += [[-3.1, 3.4, "#FF9A3A", 11], [1.6, 3.2, "#7AB8FF", 14], [3.6, 5.6, "#FFE27A", 18], [-1.2, 5.2, "#FF9AD0", 23]].map(([x, z, c, d], i) => { const [a, b] = P(x, 0.7, z); return `<g opacity="~v:${d}~"><g class="gl-pap" style="animation-delay:${-i * 2.3}s"><g transform="translate(${r(a)} ${r(b)})"><path d="M0 0 Q-14 -16 -20 -4 Q-18 6 0 2 Q-12 14 -7 16 Q0 14 0 4 Q0 14 7 16 Q12 14 0 2 Q18 6 20 -4 Q14 -16 0 0 Z" fill="${c}"/><path d="M0 -5 V9" stroke="#3A2414" stroke-width="3" stroke-linecap="round"/></g></g></g>`; }).join("");
+  return [riu, s];
+}
 function vestibul() {
   seed = 31;
   const layers = [], add = (svg, spot) => layers.push({ svg, ...(spot || {}) });
   const [, hz] = P(0, 0, BACK + 3), zB = BACK - 0.4;
   {
-    let s = `<rect x="-1600" y="-900" width="4800" height="2700" fill="url(#gv-sky)"/>` + stars(-600, -500, 2800, hz + 380, 170);
-    s += aurora(-700, -330, 3000, 900);
-    s += mountains(-900, 2500, hz + 10, 300, 11, "#235078", "#8fbcd8") + mountains(-900, 2500, hz + 14, 120, 19, "#3a7298", "#cfe6f2");
+    let s = `<rect x="-1600" y="-900" width="4800" height="2700" fill="url(#gv-sky)"/>` + `<g opacity="~n~">${stars(-600, -500, 2800, hz + 380, 170)}${aurora(-700, -330, 3000, 900)}</g>` + dia(-1600, -900, 4800, hz + 910, 905, 70);
+    add(s); s = "";
+    s += mountains(-900, 2500, hz + 10, 300, 11, "#235078", "#8FBCD8"); add(s, { gd: "serra" }); s = mountains(-900, 2500, hz + 14, 120, 19, "#3a7298", "#cfe6f2"); add(s, { gd: "herba" }); s = "%CASES%"; add(s, { nou: true }); s = `<linearGradient id="gv-snow" gradientUnits="userSpaceOnUse" x1="0" y1="${r(hz)}" x2="0" y2="1000"><stop offset="0" stop-color="#b8d8ea"/><stop offset="0.4" stop-color="#8ab6d2"/><stop offset="1" stop-color="#4f82a8"/></linearGradient>`;
     // el terra nevat, amb un llac gelat al mig
     s += `<path d="M-1600 ${r(hz)} H3200 V1800 H-1600 Z" fill="url(#gv-snow)"/>`;
-    s += `<path d="${ring(0.2, 10.4, 5.2, 1.5)}" fill="#4f9cc0" opacity="0.75"/><path d="${ring(0.2, 10.4, 3.4, 0.8)}" fill="#9af0d0" opacity="0.3"/>`;
+    s += `<path d="${ring(0.2, 10.4, 5.2, 1.5)}" fill="#4F9CC0" opacity="0.75"/><path d="${ring(0.2, 10.4, 3.4, 0.8)}" fill="#9AF0D0" opacity="0.3"/>`;
     // pícees al fons
     for (const [x, z, h, l] of [[-7.4, 12, 300, 0], [-6.2, 11, 260, 0], [5.6, 12, 320, 8], [6.9, 11.4, 280, -12], [7.8, 12.4, 330, 14], [4.4, 12.6, 240, -7], [-8.6, 11.6, 320, 0]]) s += at(spruce(h, 1, l), x, z);
-    add(s);
+    add(s, { gd: "herba" });
   }
   // la paret del glaciar (esquerra), en cares, amb la mina
   {
@@ -457,8 +502,16 @@ function vestibul() {
     const top = X.map((x, i) => [x, T[i], zB + 0.6 + (i % 2) * 0.3]), mid = X.map((x, i) => [x + (rnd() - 0.5) * 0.5, T[i] * (0.42 + rnd() * 0.16), zB + (i % 2 ? 0.35 : 0)]), low = X.map((x, i) => [x + (i === 6 ? 0.3 : 0), 0, zB + 0.05]);
     for (let i = 0; i < X.length - 1; i++) for (const [a, b, c, d, t] of [[top[i], top[i + 1], mid[i], mid[i + 1], 0.55], [mid[i], mid[i + 1], low[i], low[i + 1], 0.25]]) {
       const c1 = ramp(ICE, t + (rnd() - 0.4) * 0.35), c2 = ramp(ICE, t + (rnd() - 0.5) * 0.35); s += poly([a, b, c], `fill="${c1}" stroke="${c1}"`) + poly([b, d, c], `fill="${c2}" stroke="${c2}"`); }
-    s += `<path d="M${top.map(p => pt(...p)).join(" L")}" fill="none" stroke="#eaf8fd" stroke-width="13" stroke-linejoin="round" stroke-linecap="round"/>`;
-    add(s);
+    add(s, { gd: "roca" }); s = `<path d="M${top.map(p => pt(...p)).join(" L")}" fill="none" stroke="#eaf8fd" stroke-width="13" stroke-linejoin="round" stroke-linecap="round"/>`;
+    add(s, { gd: "herba" });
+    { // el que reviu a la roca: la cascada, la molsa i l'heura
+      const alt = x => { const k = top.findIndex((p, i) => i && p[0] >= x) || 1, [a, b] = [top[k - 1], top[k]]; return a[1] + (b[1] - a[1]) * (x - a[0]) / (b[0] - a[0]); };
+      const [cx, cy] = P(-1.45, alt(-1.45), zB), [, cb] = P(-1.15, 0, zB), salt = (w, c, at = "") => `<path d="M${r(cx - w * 0.35)} ${r(cy - 2)} L${r(cx + w * 0.35)} ${r(cy + 5)} C${r(cx + w * 0.7)} ${r(cy + 50)} ${r(cx + 12 + w * 0.6)} ${r(cb - 80)} ${r(cx + 14 + w * 0.75)} ${r(cb + 3)} H${r(cx + 14 - w * 0.75)} C${r(cx + 8 - w * 0.6)} ${r(cb - 80)} ${r(cx - w * 0.5)} ${r(cy + 50)} ${r(cx - w * 0.35)} ${r(cy - 2)} Z" fill="${c}" ${at}/>`;
+      let q = `<g opacity="~v:2~">${salt(17, "#A8DCF4")}${salt(9, "#D8F2FC")}<path class="gl-cascada" d="M${r(cx)} ${r(cy + 6)} C${r(cx + 2)} ${r(cy + 60)} ${r(cx + 12)} ${r(cb - 80)} ${r(cx + 14)} ${r(cb)}" stroke="#FFFFFF" stroke-width="5" stroke-dasharray="18 26" fill="none" stroke-linecap="round"/><ellipse cx="${r(cx + 14)}" cy="${r(cb + 3)}" rx="30" ry="7" fill="#FFFFFF" opacity="0.8"/></g>`;
+      // les enfiladisses que pengen de dalt
+      for (let i = 0; i < 13; i++) { const x = -5.6 + i * 0.3 + rn() * 0.12, [a, b] = P(x, alt(x), zB); q += heura(a, b - 2, 50 + rn() * 120, 5 + (i * 7) % 13 + rn(), 6); }
+      add(q, { nou: true });
+    }
   }
   {
     let s = ""; const x = -2.5, dB = { x0: x - 0.85, x1: x + 0.85, y0: 0, y1: 2.5, z0: zB - 0.1, z1: zB }, df = face(dB, "front"), ST = { front: "#4a6178", side: "#33475c", top: "#7894aa", bottom: "#23344a" };
@@ -467,9 +520,10 @@ function vestibul() {
     for (const k of [0.78, 0.58, 0.42]) { const [cx, cy] = P(...df(0.5, 0.52)), q = (u, v) => { const [a, b] = P(...df(u, v)); return `${r(cx + (a - cx) * k)} ${r(cy + (b - cy) * k)}`; }; s += `<path d="M${q(0.04, 1)} L${q(0.04, 0.16)} L${q(0.16, 0.04)} L${q(0.84, 0.04)} L${q(0.96, 0.16)} L${q(0.96, 1)}" fill="none" stroke="${mix("#5c7890", "#7fe8ff", 1 - k)}" stroke-width="${r(9 * k)}"/>`; }
     for (const a of [x - 0.98, x + 0.84]) s += box({ x0: a, x1: a + 0.14, y0: 0, y1: 2.55, z0: zB - 0.3, z1: zB - 0.1 }, ST);
     s += box({ x0: x - 1.08, x1: x + 1.08, y0: 2.5, y1: 2.7, z0: zB - 0.32, z1: zB - 0.08 }, ST);
-    for (let i = 0; i < 11; i++) { const a = x - 0.95 + i * 0.19, l = 0.1 + rnd() * 0.3; s += `<path d="M${pt(a - 0.04, 2.5, zB - 0.32)} L${pt(a + 0.04, 2.5, zB - 0.32)} L${pt(a, 2.5 - l, zB - 0.32)} Z" fill="#dff6ff"/>`; }
+    for (let i = 0; i < 11; i++) { const a = x - 0.95 + i * 0.19, l = 0.1 + rnd() * 0.3; s += `<path d="M${pt(a - 0.04, 2.5, zB - 0.32)} L${pt(a + 0.04, 2.5, zB - 0.32)} L${pt(a, 2.5 - l, zB - 0.32)} Z" fill="#dff6ff" opacity="~b:${(2.5 + i * 0.5).toFixed(1)}~"/>`; }
     const [lx, ly] = P(x, 2.92, zB - 0.3); s += `<rect x="${r(lx - 58)}" y="${r(ly - 15)}" width="116" height="28" rx="4" fill="#0d2a44" stroke="${CY}" stroke-width="2.4"/><text x="${r(lx)}" y="${r(ly + 5)}" text-anchor="middle" font-size="16" font-weight="800" letter-spacing="1.5" fill="#dff6ff">ARXIU</text>`;
-    s += drift(x - 1.15, zB - 0.4, 50, 34, "#e4f3fb", "#a4cce2") + drift(x + 1.1, zB - 0.4, 36, 24, "#e4f3fb", "#a4cce2");
+    const [vx0, vy0] = P(x - 1.05, 2.66, zB - 0.34), [vx1] = P(x + 1.05, 2.66, zB - 0.34); s += [[0, 150, 9], [16, 90, 11], [34, 50, 14]].map(([a, l, d]) => heura(vx0 + a, vy0, l, d) + heura(vx1 - a, vy0, l * 0.9, d + 1.5)).join("");
+    s += `<g opacity="~b:7~">${drift(x - 1.15, zB - 0.4, 50, 34, "#e4f3fb", "#a4cce2") + drift(x + 1.1, zB - 0.4, 36, 24, "#e4f3fb", "#a4cce2")}</g>`;
     add(s, { spot: "sala:gli", title: "Entrada de la mina de gel: l'arxiu polar (Informàtica)", hit: bbox([...corners(dB), df(0.5, -0.2)]) });
   }
   // la cabana (dreta)
@@ -481,16 +535,20 @@ function vestibul() {
     for (let y = 0.17; y < y1; y += 0.336) for (const cx of [x0, x1]) { const [a, b] = P(cx, y, z - 0.04); s += `<circle cx="${r(a)}" cy="${r(b)}" r="${r(cam.scale(z) * 0.15)}" fill="#c89a64" stroke="#6a4226" stroke-width="2"/>`; }
     // xemeneia amb fum, teulada amb un gruix de neu
     s += box({ x0: 3.6, x1: 4.05, y0: 2.6, y1: 4.35, z0: z + 0.7, z1: z + 1.1 }, { front: "#7c838c", side: "#5c636c" });
-    const [sx, sy] = P(3.82, 4.4, z + 0.9); s += `<g class="gl-smoke">${[[0, -14, 13], [10, -44, 19], [28, -82, 26], [52, -128, 34]].map(([a, b, c], i) => `<circle cx="${r(sx + a)}" cy="${r(sy + b)}" r="${c}" fill="#cfe0ec" opacity="${0.42 - i * 0.09}"/>`).join("")}</g>`;
+    const [sx, sy] = P(3.82, 4.4, z + 0.9); s += `<g opacity="~b:21~"><g class="gl-smoke">${[[0, -14, 13], [10, -44, 19], [28, -82, 26], [52, -128, 34]].map(([a, b, c], i) => `<circle cx="${r(sx + a)}" cy="${r(sy + b)}" r="${c}" fill="#cfe0ec" opacity="${0.42 - i * 0.09}"/>`).join("")}</g></g>`;
     const rf = (a, b, c) => pt(a, b, c), m = (x0 + x1) / 2;
     s += poly([[x0 - 0.1, y1 - 0.1, z], [x1 + 0.1, y1 - 0.1, z], [m + 0.05, 3.95, z], [m - 0.05, 3.95, z]], `fill="#6a4226"`) + `<path d="M${rf(m - 0.5, 2.75, z)} L${rf(m + 0.5, 2.75, z)} L${rf(m, 3.3, z)} Z" fill="#8a5a34"/>`;
+    add(s, { also: "sala:glf" }); s = "";
     s += poly([[x0 - 0.35, y1 - 0.3, z - 0.25], [m, 3.85, z - 0.25], [m, 3.85, z + 2.2], [x0 - 0.35, y1 - 0.3, z + 2.2]], `fill="#b4d4e6"`);
-    s += `<path d="M${rf(x0 - 0.45, 1.98, z - 0.25)} L${rf(m, 3.72, z - 0.25)} L${rf(x1 + 0.45, 1.98, z - 0.25)} L${rf(x1 + 0.42, 2.3, z - 0.25)} Q${rf(x1 - 0.5, 3.1, z - 0.25)} ${rf(m, 4.1, z - 0.25)} Q${rf(x0 + 0.5, 3.1, z - 0.25)} ${rf(x0 - 0.42, 2.3, z - 0.25)} Z" fill="#f0f9fe"/><path d="M${rf(x0 - 0.45, 1.98, z - 0.25)} L${rf(m, 3.72, z - 0.25)} L${rf(x1 + 0.45, 1.98, z - 0.25)}" fill="none" stroke="#a8cadf" stroke-width="6" stroke-linejoin="round"/>`;
+    s += `<path d="M${rf(x0 - 0.45, 1.98, z - 0.25)} L${rf(m, 3.72, z - 0.25)} L${rf(x1 + 0.45, 1.98, z - 0.25)} L${rf(x1 + 0.42, 2.3, z - 0.25)} Q${rf(x1 - 0.5, 3.1, z - 0.25)} ${rf(m, 4.1, z - 0.25)} Q${rf(x0 + 0.5, 3.1, z - 0.25)} ${rf(x0 - 0.42, 2.3, z - 0.25)} Z" fill="#f0f9fe"/><path d="M${rf(x0 - 0.45, 1.98, z - 0.25)} L${rf(m, 3.72, z - 0.25)} L${rf(x1 + 0.45, 1.98, z - 0.25)}" fill="none" stroke="#a8cadf" stroke-width="6" stroke-linejoin="round"/>`; add(s, { gd: "herba" });
+    { let q = ""; for (let i = 0; i < 16; i++) { const e = i % 2 ? 1 : -1, t = 0.08 + rn() * 0.8, [a, b] = P(m + e * t * 2, 3.86 - t * 1.5, z - 0.26), c = FLORS[i % 5]; q += `<g opacity="~v:${(8 + i).toFixed(0)}~"><circle cx="${r(a)}" cy="${r(b)}" r="6.5" fill="${c}"/><circle cx="${r(a)}" cy="${r(b)}" r="2.4" fill="#FFC23F"/></g>`; } add(q, { nou: true }); }
+    s = "";
     // la porta i la finestra encesa
     const dB = { x0: 1.7, x1: 2.75, y0: 0, y1: 1.98, z0: z - 0.05, z1: z }, df = face(dB, "front"), wf = face({ x0: 3.15, x1: 4.2, y0: 0.95, y1: 1.85, z0: z - 0.05, z1: z }, "front");
     s += quad(df, -0.09, -0.05, 1.09, 1, `fill="#4a2c18"`); for (let i = 0; i < 4; i++) s += quad(df, i / 4, 0, (i + 1) / 4, 1, `fill="${i % 2 ? "#c8453a" : "#b63c32"}"`);
     s += quad(df, 0.27, 0.14, 0.73, 0.4, `fill="#ffd98a"`) + `<path d="${pathOn(df, [[0.5, 0.14], [0.5, 0.4]])}" stroke="#8e2c26" stroke-width="4"/>`; const [kx, ky] = P(...df(0.86, 0.56)); s += `<circle cx="${r(kx)}" cy="${r(ky)}" r="4.4" fill="#ffe2a0"/>`;
-    s += quad(wf, -0.09, -0.1, 1.09, 1.12, `fill="#5c3a22"`) + quad(wf, 0, 0, 1, 1, `fill="#ffd98a"`) + `<path d="${pathOn(wf, [[0.5, 0], [0.5, 1]])} ${pathOn(wf, [[0, 0.5], [1, 0.5]])}" stroke="#5c3a22" stroke-width="5"/><path d="${pathOn(wf, [[-0.1, 1.12], [-0.06, 0.98], [0.3, 0.9], [0.7, 0.96], [1.06, 0.98], [1.1, 1.12]])} Z" fill="#f0f9fe"/>`;
+    s += quad(wf, -0.09, -0.1, 1.09, 1.12, `fill="#5c3a22"`) + quad(wf, 0, 0, 1, 1, `fill="#ffd98a"`) + `<path d="${pathOn(wf, [[0.5, 0], [0.5, 1]])} ${pathOn(wf, [[0, 0.5], [1, 0.5]])}" stroke="#5c3a22" stroke-width="5"/><path d="${pathOn(wf, [[-0.1, 1.12], [-0.06, 0.98], [0.3, 0.9], [0.7, 0.96], [1.06, 0.98], [1.1, 1.12]])} Z" fill="#f0f9fe" opacity="~b:4~"/>`;
+    { const [a, b] = P(...wf(-0.12, 1.02)), [c] = P(...wf(1.12, 1.02)); s += `<g opacity="~v:6~"><rect x="${r(a)}" y="${r(b)}" width="${r(c - a)}" height="17" rx="3" fill="#8A5A34" stroke="#4A2C18" stroke-width="2.4"/></g>` + Array.from({ length: 9 }, (_, i) => { const q = a + 8 + i * (c - a - 16) / 8; return `<g opacity="~v:${(6 + i * 0.6).toFixed(1)}~"><path d="M${r(q)} ${r(b + 2)} v-10" stroke="#4F9A48" stroke-width="4"/><circle cx="${r(q)}" cy="${r(b - 12)}" r="8" fill="${FLORS[(i * 2) % 5]}"/><circle cx="${r(q)}" cy="${r(b - 12)}" r="3" fill="#FFC23F"/></g>`; }).join(""); }
     s += `<path d="M${pt(3.0, 0.004, z - 0.1)} L${pt(4.35, 0.004, z - 0.1)} L${pt(4.9, 0.004, z - 2)} L${pt(3.0, 0.004, z - 2)} Z" fill="#ffc86a" opacity="0.22"/>`;
     const [lx, ly] = P(2.22, 2.3, z - 0.3); s += `<path d="M${r(lx - 34)} ${r(ly - 30)} V${r(ly - 14)} M${r(lx + 34)} ${r(ly - 30)} V${r(ly - 14)}" stroke="#4a2c18" stroke-width="3"/><rect x="${r(lx - 52)}" y="${r(ly - 15)}" width="104" height="28" rx="4" fill="#8a5a34" stroke="#4a2c18" stroke-width="3"/><text x="${r(lx)}" y="${r(ly + 5)}" text-anchor="middle" font-size="16" font-weight="800" letter-spacing="1.5" fill="#fff3d8">TAIGÀ</text>`;
     add(s, { spot: "sala:glf", title: "Porta de la cabana: la taigà (Forestal)", hit: bbox([...corners(dB), df(0.5, -0.2)]) });
@@ -498,17 +556,19 @@ function vestibul() {
   // el terra de davant: les petjades cap a cada porta, i les basses del desgel a la dreta
   {
     let s = "";
-    for (const [px, pz, a, b] of [[3.2, 6.3, 0.85, 0.36], [2.5, 4.3, 0.6, 0.24], [4.1, 5.0, 0.55, 0.22]]) s += `<path d="${ring(px, pz, a, b)}" fill="#2f6f92" stroke="#e8f6fc" stroke-width="5"/><path d="${ring(px - a * 0.15, pz + b * 0.1, a * 0.55, b * 0.45)}" fill="#8af0c8" opacity="0.4"/>`;
+    for (const [px, pz, a, b] of [[3.2, 6.3, 0.85, 0.36], [2.5, 4.3, 0.6, 0.24], [4.1, 5.0, 0.55, 0.22]]) s += `<path d="${ring(px, pz, a, b)}" fill="#2F7FAA" stroke="#e8f6fc" stroke-width="5"/><path d="${ring(px - a * 0.15, pz + b * 0.1, a * 0.55, b * 0.45)}" fill="#8AF0C8" opacity="0.4"/>`;
     const trail = (to, from, foot) => { for (let i = 0; i < 13; i++) { const t = i / 12, z = 1.6 + t * (zB - 2.4), x = from + (to - from) * (t * t * (3 - 2 * t)) + (i % 2 ? 0.13 : -0.13); s += at(foot, x, z, 0.004); } };
     trail(-2.5, -0.55, `<path d="M-6 0 Q-7 -5 0 -5 Q7 -5 6 0 Q0 4 -6 0 Z M-4 4 H4 V6 H-4 Z" fill="#6fa4c4"/>`);
     trail(2.25, 0.6, `<ellipse rx="10" ry="4.6" fill="none" stroke="#6fa4c4" stroke-width="2"/><path d="M-8 0 H8 M0 -4 V4" stroke="#6fa4c4" stroke-width="1.4"/>`);
     s += drift(-2.6, 1.1, 150, 34, "#d8edf8", "#94bfd8") + drift(2.9, 1.2, 170, 30, "#d8edf8", "#94bfd8");
     s += drift(-4.2, 5.2, 120, 46, "#e4f3fb", "#a4cce2") + drift(-3.4, 3.4, 80, 26, "#e4f3fb", "#a4cce2") + drift(4.6, 3.6, 90, 28, "#e4f3fb", "#a4cce2");
+    add(s, { gd: "herba" }); s = "";
+    const [riu, camp] = prat(zB, hz); add(riu, { nou: true });
     // blocs de gel a l'esquerra i arbres borratxos a la dreta
-    s += at(`<path d="M-44 4 L-50 -40 L-22 -78 L8 -60 L12 4 Z" fill="#4f9cc0"/><path d="M-50 -40 L-22 -78 L-14 -30 Z" fill="#c4ecfa"/><path d="M-22 -78 L8 -60 L-14 -30 Z" fill="#8fd0e8"/><path d="M4 4 L0 -28 L24 -46 L42 -18 L40 4 Z" fill="#3f8ab0"/><path d="M0 -28 L24 -46 L20 -14 Z" fill="#a4e0f2"/>`, -3.7, 4.6);
-    s += at(spruce(330, 1, 0), -5.2, 6.6) + at(spruce(300, 1, 13), 5.6, 7.2) + at(spruce(340, 1, -15), 5.0, 4.4);
+    s += at(`<path d="M-44 4 L-50 -40 L-22 -78 L8 -60 L12 4 Z" fill="#4f9cc0"/><path d="M-50 -40 L-22 -78 L-14 -30 Z" fill="#c4ecfa"/><path d="M-22 -78 L8 -60 L-14 -30 Z" fill="#8fd0e8"/><path d="M4 4 L0 -28 L24 -46 L42 -18 L40 4 Z" fill="#3f8ab0"/><path d="M0 -28 L24 -46 L20 -14 Z" fill="#a4e0f2"/>`, -3.7, 4.6); add(s, { gd: "roca" }); s = "";
+    s += at(spruce(330, 1, 0), -5.2, 6.6) + at(spruce(300, 1, 13), 5.6, 7.2) + at(spruce(340, 1, -15), 5.0, 4.4); add(s, { gd: "herba" }); add(camp, { nou: true }); s = "";
     // la neu que cau, poca
-    for (let i = 0; i < 26; i++) s += `<circle class="gl-flake" style="animation-delay:${(-rnd() * 14).toFixed(1)}s;animation-duration:${(11 + rnd() * 7).toFixed(1)}s" cx="${r(-200 + rnd() * 2000)}" cy="-40" r="${r(2 + rnd() * 2.6)}" fill="#f0f9fe" opacity="0.8"/>`;
+    for (let i = 0; i < 26; i++) s += `<circle class="gl-flake" style="animation-delay:${(-rnd() * 14).toFixed(1)}s;animation-duration:${(11 + rnd() * 7).toFixed(1)}s" cx="${r(-200 + rnd() * 2000)}" cy="-40" r="${r(2 + rnd() * 2.6)}" fill="#f0f9fe" opacity="~b:1~"/>`;
     add(s);
   }
   // el raig de la nau
@@ -522,7 +582,6 @@ function vestibul() {
     add(s, { spot: "go:control", title: "El raig de la nau: pujar-hi", hit: [r(bx0 - 10), r(P(0, 3.4, z)[1]), r(bx1 - bx0 + 20), r(by - P(0, 3.4, z)[1] + 10)] });
   }
   const defs = `${skyDefs}<linearGradient id="gv-sky" gradientUnits="userSpaceOnUse" x1="0" y1="-200" x2="0" y2="${r(hz)}"><stop offset="0" stop-color="#060b22"/><stop offset="0.6" stop-color="#0d2446"/><stop offset="1" stop-color="#256080"/></linearGradient>
-    <linearGradient id="gv-snow" gradientUnits="userSpaceOnUse" x1="0" y1="${r(hz)}" x2="0" y2="1000"><stop offset="0" stop-color="#b8d8ea"/><stop offset="0.4" stop-color="#8ab6d2"/><stop offset="1" stop-color="#4f82a8"/></linearGradient>
     <linearGradient id="gv-mine" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#081a30"/><stop offset="1" stop-color="#1f6a94"/></linearGradient>
     <linearGradient id="gv-beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe27a" stop-opacity="0.4"/><stop offset="1" stop-color="#ffe27a" stop-opacity="0.12"/></linearGradient>${vignette("gv-vig", "#020a18").replace('stop-opacity="0.6"', 'stop-opacity="0.35"')}`;
   add(vigRect("gv-vig"));
@@ -530,8 +589,10 @@ function vestibul() {
 }
 
 // (els degradats comuns, amb un nom diferent a cada escena: si el vestíbul està amagat a la mateixa pàgina, un id repetit no es pinta)
-const own = (o, k) => JSON.parse(JSON.stringify(o).replace(/\b(gl-(?:sky|a1|a2|soft)|pv-soft)\b/g, `$1-${k}`));
-const rooms = { i: own(arxiu(), "i"), f: own(cabana(), "f"), h: own(vestibul(), "h") };
+// les cases del poble (~p:n~: la n-èsima ja hi és), al peu de les serres
+const casetes = () => { const [, hz] = P(0, 0, BACK + 3); return [[-0.95, 13.6], [1.0, 14.2], [0.35, 13.2], [-0.35, 14.6], [6.3, 13.8], [7.4, 14.4], [-9.4, 13], [8.6, 13.4]].map(([x, z], i) => at(`<g opacity="~p:${i}~"><path d="M22 -58 V-92 H34 V-46 Z" fill="#6A4A38"/><path d="M-38 0 V-46 H38 V0 Z" fill="${["#D8A860", "#C98A5A", "#E0C088", "#B8785A"][i % 4]}"/><path d="M-48 -42 L0 -84 L48 -42 Z" fill="${["#A8432F", "#8A4A6A", "#3F7A7A"][i % 3]}"/><path d="M-10 0 V-28 H8 V0 Z" fill="#5A3A24"/><path d="M16 -34 H30 V-18 H16 Z M-30 -34 H-18 V-18 H-30 Z" fill="#FFE08A"/></g>`, x, z)).join(""); };
+const own = (o, k) => JSON.parse(JSON.stringify(o).replace(/\b(gl-(?:sky|dia|a1|a2|soft)|pv-soft)\b/g, `$1-${k}`));
+const rooms = { i: own(arxiu(), "i"), f: own(cabana(), "f"), h: JSON.parse(JSON.stringify(own(vestibul(), "h")).replace("%CASES%", () => JSON.stringify(casetes()).slice(1, -1))) };
 const out = `// GENERAT per tools/sala-glacera.js (no l'edites a mà: canvia l'escena allà i torna a executar-lo)
 // Sales de la Glacera (acte 2, planeta 4), amb els mateixos punts que les altres. %STUDENT% i %CRYSTAL%: com a td-lobby-art.js.
 const TD_GLAC_I_ART = ${JSON.stringify(rooms.i)};
