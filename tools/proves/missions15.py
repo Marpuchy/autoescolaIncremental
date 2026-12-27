@@ -26,7 +26,7 @@ with sync_playwright() as p:
                 ev(PARLA, q); pg.wait_for_timeout(250)
                 if not ev("!!tdlg"): return
         def cap(n): r = ev("(() => { const m = $('td-mini'); return [m.scrollHeight - m.clientHeight, m.scrollWidth - innerWidth]; })()"); ok(f"{qui}: {n} cap a la pantalla", r[0] <= 1 and r[1] <= 0, r)
-        def final(w): pg.wait_for_function("!!tdComic", timeout=12000); ok(f"{qui}/{w}: el còmic", ev("tdComic.pl") == "fi" + w); ev("(() => { for (let i = 0; i < 8; i++) tdComicNext(); tdComicClose(); })()"); pg.wait_for_timeout(500)
+        def final(w): pg.wait_for_function("!!tdComic", timeout=12000); ok(f"{qui}/{w}: el còmic", ev("tdComic.pl") == "fi" + w); ev("(() => { for (let i = 0; i < 30; i++) tdComicNext(); tdComicClose(); })()"); pg.wait_for_timeout(500)
         def fet(w): r = ev("w => [td.npc.mis[w], !!td.comics['fi' + w], JSON.parse(localStorage.getItem(TD_SAVE_KEY)).npc.mis[w], !!tdViewingOf]", w); ok(f"{qui}/{w}: feta i guardada", r == [30, True, 30, False], r); ok(f"{qui}/{w}: sense desplaçament", ev("document.documentElement.scrollWidth <= innerWidth")); foto(f"fi_{w}")
         # Tòfol
         nau(5); toca("tofol"); ok(f"{qui}: comença", ev("tdlg?.D.nom") == "L'hora del planeta"); parla(t); ok(f"{qui}: la trapa", ev("tdMissioBusca('tofol')") == "trapa")

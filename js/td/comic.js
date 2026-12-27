@@ -295,6 +295,7 @@ function tdComicPaint() {
   T.el.querySelector('[data-cm="skip"]').hidden = end;
   // al mòbil, la càmera s'acosta a la vinyeta que toca; al final, s'allunya i es veu tota la pàgina
   const G = C.pages[T.tall ? "tall" : "wide"]; let s = T.fit, cx = G.w / 2, cy = G.h / 2;
+  if (G.full) cy = Math.floor(G.p[now][0][1] / G.pas) * G.pas + G.full / 2; // (uns quants fulls: es veu el de la vinyeta d'ara)
   if (T.cam && !end) { const pts = G.p[now], xs = pts.map(p => p[0]), ys = pts.map(p => p[1]), w = Math.max(...xs) - Math.min(...xs), h = Math.max(...ys) - Math.min(...ys);
     s = Math.min(T.vw * 0.96 / w, T.vh * 0.8 / h); cx = Math.min(...xs) + w / 2; cy = Math.min(...ys) + h / 2; }
   T.el.querySelector(".cm-page").style.transform = `translate(${cmF(T.vw / 2 - cx * s)}px, ${cmF(T.vh / 2 - cy * s)}px) scale(${s.toFixed(4)})`;
@@ -305,7 +306,7 @@ function tdComicFit() {
   if (T.tall !== tall) { T.tall = tall; page.innerHTML = cmPageHtml(T.pl); page.className = `cm-page ${tall ? "tall" : "wide"}`; page.style.width = G.w + "px"; page.style.height = G.h + "px"; }
   if (page.dataset.cap !== `${tall}`) { page.dataset.cap = `${tall}`; const k = page.getBoundingClientRect().width / G.w || 1, R = document.createRange(); // el cartellet, just de l'amplària del text (el navegador equilibra les línies, però deixa la caixa ampla)
     for (const c of page.querySelectorAll("figcaption")) { R.selectNodeContents(c); const st = getComputedStyle(c); c.style.width = Math.ceil(Math.max(...[...R.getClientRects()].map(b => b.width)) / k + parseFloat(st.paddingLeft) * 2 + parseFloat(st.borderLeftWidth) * 2 + 1) + "px"; } }
-  T.vw = view.clientWidth; T.vh = view.clientHeight; T.fit = Math.min(T.vw * 0.97 / G.w, T.vh * 0.98 / G.h, 1.5); T.cam = tall || T.fit * innerWidth / T.vw < 0.65; page.classList.toggle("cam", T.cam); // (en pantalles menudes, la càmera va de vinyeta en vinyeta)
+  T.vw = view.clientWidth; T.vh = view.clientHeight; T.fit = Math.min(T.vw * 0.97 / G.w, T.vh * 0.98 / (G.full || G.h), 1.5); T.cam = tall || T.fit * innerWidth / T.vw < 0.65; page.classList.toggle("cam", T.cam || !!G.full); // (en pantalles menudes, la càmera va de vinyeta en vinyeta)
   if (T.n) tdComicPaint();
 }
 function tdComicClose() {
