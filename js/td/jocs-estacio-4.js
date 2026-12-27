@@ -47,14 +47,18 @@ TD_MINI.cables = { titol: "La llum del taller", rondes: TD_CABLES.length, ajuda:
 const TD_SENYAL = [{ v: { f: 62, a: 38 }, diu: "Una cadira, una porta, una vela…" }, { v: { f: 34, a: 71, p: 58 }, diu: "Darrere hi ha ones. I una campana." }, { v: { f: 78, a: 52, p: 26 }, diu: "«…encara compte, Set.»" }];
 const TD_SENYAL_L = { f: ["To", "Quantes ones hi caben"], a: ["Força", "Com són d'altes"], p: ["Moment", "Més avant o més arrere"] };
 const tdOna = (v, x) => (18 + (v.a ?? 50) * 0.72) * Math.sin(x / 400 * Math.PI * (3 + (v.f ?? 50) * 0.09) + ((v.p ?? 50) - 50) * 0.062);
-TD_MINI.senyal = { titol: "Una veu entre el soroll", rondes: TD_SENYAL.length, ajuda: "L'ona groga és la veu. Mou els controls fins que la teua, la verda, vaja per damunt. El soroll se n'anirà.",
+TD_MINI.senyal = { titol: "Una veu entre el soroll", rondes: TD_SENYAL.length, ajuda: "L'ona groga és la veu. Mou els controls fins que la teua, la verda, vaja per damunt. Quan un control està al seu lloc, es queda quiet.",
   pinta(J) {
     const S = TD_SENYAL[J.ronda], K = Object.keys(S.v), v = Object.fromEntries(K.map(k => [k, S.v[k] > 50 ? S.v[k] - 38 : S.v[k] + 38])); J.S = S; J.v = v; const r = cmRnd(70 + J.ronda), soroll = Array.from({ length: 101 }, () => r() - 0.5);
     J.cos.innerHTML = `<svg class="mj-tauler" viewBox="0 0 400 260" role="img" aria-label="La pantalla de la ràdio"><rect width="400" height="260" rx="18" fill="#08131f"/><path d="M0 65H400M0 130H400M0 195H400M100 0V260M200 0V260M300 0V260" stroke="#1a3448" stroke-width="2"/><path class="mj-veu" fill="none" stroke="#ffd23f" stroke-width="5" stroke-linejoin="round"/><path class="mj-meua" fill="none" stroke="#7dffb0" stroke-width="4" stroke-linejoin="round" opacity="0.9"/></svg><div class="mj-lents">${K.map(k => `<label>${TD_SENYAL_L[k][0]}<input type="range" min="0" max="100" value="${v[k]}" data-ona="${k}" title="${TD_SENYAL_L[k][1]}"></label>`).join("")}</div>`;
     const [veu, meua] = [".mj-veu", ".mj-meua"].map(q => J.cos.querySelector(q)), linia = (o, s) => `M${Array.from({ length: 101 }, (_, i) => `${i * 4} ${(130 - tdOna(o, i * 4) + soroll[i] * s).toFixed(1)}`).join("L")}`;
-    const lluny = () => Math.max(...K.map(k => Math.abs(v[k] - S.v[k]))), pinta = () => { const d = lluny(); veu.setAttribute("d", linia(S.v, d <= 3 ? 0 : 12 + d * 1.5)); meua.setAttribute("d", linia(v, 0)); return d; };
-    J.cos.oninput = ev => { const k = ev.target.dataset?.ona; if (!k || J.feta) return; v[k] = +ev.target.value; const d = pinta(), bons = K.filter(q => Math.abs(v[q] - S.v[q]) <= 3).length; J.diu(d <= 3 ? "Ara! Solta!" : d < 12 ? "S'entén quasi tot…" : bons ? `${bons} de ${K.length}, al seu lloc.` : "Xxxxx…"); };
-    J.cos.onchange = () => { if (J.feta || lluny() > 3) return; Object.assign(v, S.v); pinta(); J.cos.querySelectorAll("input").forEach(i => { i.disabled = true; }); J.guanya(S.diu); };
+    // (Marc, 28/12: «no es pot passar») Abans calia encertar-los tots alhora amb un marge de 3 sobre 100, que a la vista no es nota, i el soroll tapava la veu.
+    // Ara cada control es para a soles quan se solta prop del seu lloc, i el soroll baixa amb cada un
+    const fet = new Set(), D = 8, prop = k => Math.abs(v[k] - S.v[k]) <= D, bons = () => K.filter(prop).length, pinta = () => { veu.setAttribute("d", linia(S.v, bons() === K.length ? 0 : 8 + 26 * (1 - bons() / K.length))); meua.setAttribute("d", linia(v, 0));
+      for (const k of K) { const e = J.cos.querySelector(`[data-ona="${k}"]`).parentElement; e.classList.toggle("prop", prop(k)); e.classList.toggle("fet", fet.has(k)); } };
+    J.cos.oninput = ev => { const k = ev.target.dataset?.ona; if (!k || J.feta || fet.has(k)) return; v[k] = +ev.target.value; pinta(); const d = Math.abs(v[k] - S.v[k]); J.diu(prop(k) ? "Ara! Solta!" : d < 20 ? "Quasi…" : "Xxxxx…"); };
+    J.cos.onchange = ev => { const k = ev.target.dataset?.ona; if (!k || J.feta || fet.has(k) || !prop(k)) return; v[k] = S.v[k]; fet.add(k); ev.target.value = v[k]; ev.target.disabled = true; pinta();
+      if (fet.size === K.length) J.guanya(S.diu); else J.diu(`${TD_SENYAL_L[k][0]}: ja està. ${fet.size} de ${K.length}.`); };
     J.net = () => { J.cos.oninput = J.cos.onchange = null; }; pinta();
   } };
 
