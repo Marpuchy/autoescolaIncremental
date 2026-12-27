@@ -12,12 +12,12 @@ function tdMiniObri(nom, fi) {
   tdMiniRonda(0);
 }
 function tdMiniRonda(n) {
-  const J = tdMini; J.ronda = n; J.feta = false; J.el.classList.remove("feta"); J.el.querySelector(".mj-ronda").textContent = J.G.rondes > 1 ? `${n + 1} de ${J.G.rondes}` : ""; J.el.querySelector(".mj-ajuda").textContent = J.G.ajuda; J.diu(""); J.cos.innerHTML = ""; J.net?.(); J.net = null; J.G.pinta(J);
+  const J = tdMini, part = J.G.parts?.[n], G = part?.[0] || J.G; J.part = n; J.ronda = part ? part[1] : n; J.feta = false; /* (parts: cada ronda és un altre joc, amb el tauler que es diga) */ J.el.classList.remove("feta"); J.el.querySelector(".mj-ronda").textContent = J.G.rondes > 1 ? `${n + 1} de ${J.G.rondes}` : ""; J.el.querySelector(".mj-ajuda").textContent = G.ajuda; J.diu(""); J.cos.innerHTML = ""; J.net?.(); J.net = null; J.cos.onclick = J.cos.onkeydown = J.cos.oninput = J.cos.onchange = null; G.pinta(J);
 }
 function tdMiniTanca(guanyat) { const J = tdMini; if (!J) return; J.net?.(); clearTimeout(J.t); tdMini = null; J.el.remove(); if (J.back?.isConnected) J.back.focus?.({ preventScroll: true }); J.fi?.(guanyat); }
 const tdMiniEines = {
   diu(t) { this.el.querySelector(".mj-diu").textContent = t; },
-  guanya(t = "Fet!") { if (this.feta) return; this.feta = true; this.el.classList.add("feta"); this.diu(t); this.t = setTimeout(() => { if (tdMini !== this) return; this.ronda + 1 < this.G.rondes ? tdMiniRonda(this.ronda + 1) : tdMiniTanca(true); }, this.calm ? 700 : 1500); },
+  guanya(t = "Fet!") { if (this.feta) return; this.feta = true; this.el.classList.add("feta"); this.diu(t); this.t = setTimeout(() => { if (tdMini !== this) return; this.part + 1 < this.G.rondes ? tdMiniRonda(this.part + 1) : tdMiniTanca(true); }, this.calm ? 700 : 1500); },
 };
 
 // ---------------------------------------------------------------- engranatges (Tòfol): fer arribar el gir fins a la politja, i en el sentit bo

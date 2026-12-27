@@ -136,13 +136,17 @@ const tdDev = {
   missio(w = "tofol", pas = 0) { if (!tdEstacioOberta() || tdPecesFetes() < 7) tdDev.estacio(7); for (const q of Object.keys(TD_NPCS)) { td.npc.vist[TD_NPCS[q].trobat] ||= 1; td.npc.amis[q] = Math.max(50, td.npc.amis[q] || 0); } delete td.npc.viu[w]; td.npc.mis[w] = pas; td.estacio.nota ||= 1; tdSave(); $("ship-info").hidden = true; if (!$("ship").hidden) { tdFromShip = true; tdCloseShip(false); } tdOpenLobby(TD_NPC_LLOC[w].sala); },
   // la missió dels 10 cors, a punt: ja viuen tots a l'estació
   missio10(w = "tofol", pas = 0, tria = null) { tdDev.estacio(7); setTimeout(() => { $("ship-info").hidden = true; }, 420); /* (sense el plànol davant) */ for (const q of Object.keys(TD_NPCS)) { td.npc.vist[TD_NPCS[q].trobat] ||= 1; td.npc.viu[q] ||= 1; td.npc.mis[q] = Math.max(10, td.npc.mis[q] || 0); td.npc.amis[q] = Math.max(100, td.npc.amis[q] || 0); } td.npc.mis[w] = 10 + pas; if (tria) Object.assign(td.npc.tria, tria); td.estacio.nota ||= 1; tdSave(); $("ship-info").hidden = true; tdOpenShip(`sala${TD_ESTACIO.findIndex(e => e.viu === w) + 1}`); },
+  // la missió dels 15 cors, a punt (l'altra persona, també amb 15 cors). Els finals de Set i de Filomena, amb tots els encàrrecs fets
+  missio15(w = "tofol", pas = 0) { tdDev.missio10(w); for (const q of Object.keys(TD_NPCS)) { td.npc.mis[q] = 20; td.npc.amis[q] = TD_AMIS_MAX; delete td.npc.dit[`ido${q}`]; } for (const k in TD_ENCARRECS) td.npc.enc[k] = TD_ENC_FET; for (const k of [...TD_TRIES, "colorona", "llumtaller"]) td.npc.tria[k] ||= 1; td.npc.mis[w] = 20 + pas; const o = tdShareOther?.data?.npc || {}; tdDev.altre({ npc: { ...o, amis: { ...o.amis, set: 150, filo: 150 } } }); tdSave(); tdOpenShip(`sala${TD_ESTACIO.findIndex(e => e.viu === w) + 1}`); },
+  // Set o Filomena, com si ja se n'haguera anat (o de tornada); dies: quants en fa
+  ido(w = "set", si = !tdNpcIdo(w), dies = 0) { if (si) { td.npc.viu[w] ||= 1; td.npc.mis[w] = 30; td.npc.dit[`ido${w}`] = Date.now() - dies * 864e5; } else { td.npc.mis[w] = 20; delete td.npc.dit[`ido${w}`]; } tdSave(); if (!$("ship").hidden) tdShipGo(tdShipRoom); toast(si ? `${TD_NPCS[w].nom} ja no hi és` : `${TD_NPCS[w].nom} ha tornat`, "good"); },
   // un encàrrec, a punt (o en el pas que es diga); sense dir quin, tots fets
   encarrec(id, pas = 0) { tdDev.missio10("set"); for (const q of Object.keys(TD_NPCS)) { td.npc.mis[q] = 20; td.npc.amis[q] = 130; } if (!id) for (const k in TD_ENCARRECS) td.npc.enc[k] = 90; else { for (const k in TD_ENCARRECS) td.npc.enc[k] = 90; if (id === "tots") td.npc.enc = {}; else if (pas) td.npc.enc[id] = pas; else delete td.npc.enc[id]; } tdSave(); const e = TD_ENCARRECS[id], w = e && e.passos[pas].amb || "set"; tdOpenShip(`sala${TD_ESTACIO.findIndex(x => x.viu === w) + 1}`); },
   // l'Estació sencera: les set peces, els nivells, el final, les missions, els encàrrecs i tota l'amistat (Marc, 26/12). No mou de lloc
   estacioTot() {
     if (!tdEstacioOn()) return;
     td.estacio = tdEstacioNet({ nota: td.estacio.nota || Date.now(), fetes: 7 }); for (const w of TD_WORLDS) if (w.secret) td.worlds[w.id] = { ...(td.worlds[w.id] || {}), best: w.waves.length, clears: Math.max(1, td.worlds[w.id]?.clears || 0) };
-    for (const w of Object.keys(TD_NPCS)) { td.npc.viu[w] ||= Date.now(); td.npc.mis[w] = TD_MISSIONS[w].length * 10; td.npc.amis[w] = TD_AMIS_MAX; } for (const id of Object.keys(TD_DIALEGS)) td.npc.vist[id] ||= Date.now();
+    for (const w of Object.keys(TD_NPCS)) { td.npc.viu[w] ||= Date.now(); td.npc.mis[w] = TD_SEN_VAN.includes(w) ? 20 : TD_MISSIONS[w].length * 10; /* (els finals de Set i de Filomena, per vore) */ td.npc.amis[w] = TD_AMIS_MAX; } for (const id of Object.keys(TD_DIALEGS)) td.npc.vist[id] ||= Date.now();
     for (const id of Object.keys(TD_ENCARRECS)) td.npc.enc[id] = TD_ENC_FET; for (const k of [...TD_TRIES, "colorona", "llumtaller"]) td.npc.tria[k] ||= 1; for (const k of tdComicKeys()) td.comics[k] ||= Date.now();
     td.seen = [...new Set([...td.seen, ...Object.keys(TD_ENEMIES)])]; const r = tdRoom; for (const [base, id] of Object.entries(TD_FINAL_PREMI)) { tdRoom = TD_MODE_BASE[base] ? base : r; if (TD_DEFENDERS[id]) tdGiftCreature(id); } tdRoom = r;
     tdSave(); tdRefreshAll();
@@ -150,9 +154,9 @@ const tdDev = {
   // l'Estació, com el primer dia (per a jugar-la des de zero)
   estacioZero() { td.estacio = tdEstacioNet({}); td.npc = tdNpcNet(null); for (const w of TD_WORLDS) if (w.secret) delete td.worlds[w.id]; for (const k of tdComicKeys()) if (TD_COMICS[k].npc || TD_COMICS[k].estacio || /^estacio/.test(k)) delete td.comics[k]; tdSave(); tdRefreshAll(); },
   // com si haguera passat un dia: les xarrades tornen a comptar i els passos de «demà» es poden fer
-  dia() { const N = td.npc, d = 864e5; N.dia = { d: "", n: {}, on: 0 }; for (const k of Object.keys(N.dit)) if (/^enc|^sopar/.test(k)) N.dit[k] -= d; for (const k of Object.keys(N.ult)) N.ult[k] -= d; tdSave(); toast("🌙 Ha passat un dia", "good"); },
+  dia() { const N = td.npc, d = 864e5; N.dia = { d: "", n: {}, on: 0 }; for (const k of Object.keys(N.dit)) if (/^(enc|sopar|ido|fardia)/.test(k)) N.dit[k] -= d; for (const k of Object.keys(N.ult)) N.ult[k] -= d; tdSave(); toast("🌙 Ha passat un dia", "good"); },
   // una missió gran (n: 0, la dels 5 cors; 1, la dels 10), a punt des del pas que es diga
-  mis(w, n = 0, pas = 0) { if (n) tdDev.missio10(w, pas); else tdDev.missio(w, pas); },
+  mis(w, n = 0, pas = 0) { if (n === 2) tdDev.missio15(w, pas); else if (n) tdDev.missio10(w, pas); else tdDev.missio(w, pas); },
   // fer com si fóra una festa ("" per a tornar a la data de veres)
   festa(k = "") { tdDevFesta0 ||= tdFestes; tdFestes = k ? () => [k] : tdDevFesta0; tdDevFesta = k; toast(k ? `🎉 Fem com si fóra: ${k}` : "📅 La data de veres", "good"); },
   // fins on ha arribat l'altra persona (només fins que es recarregue)
@@ -197,7 +201,7 @@ const tdDev = {
 // (24/12, Marc) En mode desenvolupador, tot ve desbloquejat de sèrie. Es fa una vegada i es repetix quan el joc té coses noves (la firma canvia).
 // Abans se'n guarda una còpia; «Partida normal» la torna a posar i ja no es desbloqueja sola. Mai a la web publicada
 const TD_DEV_TOT = "estudi-dev-tot", tdDevCopia = () => `${TD_SAVE_KEY}-backup-dev`;
-const tdDevFirma = () => [TD_DEFENDERS, TD_WORLDS, TD_ENEMIES, TD_ARTIFACTS, TD_COMICS, TD_EGGS, TD_SUITS, TD_ENCARRECS].map(o => Object.keys(o).length).join("-") + "-c3"; // (c2: els cristalls units i al màxim; c3: l'Estació, les missions i els encàrrecs)
+const tdDevFirma = () => [TD_DEFENDERS, TD_WORLDS, TD_ENEMIES, TD_ARTIFACTS, TD_COMICS, TD_EGGS, TD_SUITS, TD_ENCARRECS].map(o => Object.keys(o).length).join("-") + "-c4"; // (c2: els cristalls units i al màxim; c3: l'Estació, les missions i els encàrrecs)
 function tdDevTot() {
   if (typeof DEV_ENABLED === "undefined" || !DEV_ENABLED || cloudProd() || !cloudWho() || tdViewingOf || tdSavingSuspended || typeof TD_SB_EVENT !== "undefined" || (tdb && !$("td-battle").hidden)) return;
   try {

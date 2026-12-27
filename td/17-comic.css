@@ -91,3 +91,4 @@
 .cg-min { transform-box: view-box; transform-origin: 0 0; } .now .cg-min { animation: cm-spin 24s steps(24) infinite; }
 .now .cg-llanca { animation: cg-llanca 1.5s .5s ease-in backwards; } @keyframes cg-llanca { from { transform: translate(-110px, -40px) rotate(-30deg); } 45% { transform: translate(-50px, -90px) rotate(20deg); } }
 .now .cg-tira { animation: cg-tira 2.6s .3s cubic-bezier(.4,0,.3,1) backwards; } @keyframes cg-tira { from { transform: translateX(-70px); } 40% { transform: translateX(-30px); } 60% { transform: translateX(-42px); } }
+.now .cb-respira { transform-box: fill-box; transform-origin: 50% 100%; animation: cb-respira 4.4s ease-in-out infinite; } @keyframes cb-respira { 50% { transform: scale(1.012, .985); } }

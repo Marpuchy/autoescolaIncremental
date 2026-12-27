@@ -225,3 +225,16 @@ body.tdb-away #tdb-llum { display: none; }
 /* l'Estació al mapa dels planetes */
 .tdsp-anell { transform-origin: 0 0; } @media (prefers-reduced-motion: no-preference) { .tdsp-anell { animation: mj-gira 150s linear infinite; } }
 .tde-reg { overflow-y: auto; } .tde-reg .tde-llista { max-height: none; overflow: visible; flex: none; }
+
+/* les missions dels 15 cors (missions-3.js, jocs-estacio-5.js): les postals, el far, el rellotge del planeta i els minijocs */
+.tde-postals { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 8px; margin: 8px 0; }
+.tde-postal { display: grid; justify-items: center; gap: 4px; padding: 10px 6px; background: #fff8e6; color: #3a2c1c; border: 0; border-radius: 4px; font-size: 13px; } .tde-postal span { font-size: 28px; line-height: 1; } .tde-postal.nova { outline: 3px solid #ffc23f; }
+.tde-carta { display: grid; grid-template-columns: 104px 1fr; gap: 14px; align-items: center; background: #fff8e6; color: #3a2c1c; border-radius: 6px; padding: 16px; margin: 10px 0 14px; } .tde-carta .dib { display: grid; place-items: center; height: 104px; background: #bfe0ec; font-size: 54px; border-radius: 3px; } .tde-carta p { margin: 0; font-size: 17px; line-height: 1.45; } .tde-carta small { grid-column: 2; font-weight: 800; color: #3a5590; }
+.tde-far .nou { display: grid; justify-items: center; gap: 4px; margin: 6px 0 14px; text-align: center; } .tde-far .nou span { font-size: 64px; line-height: 1.1; } .tde-far .nou b { font-size: 19px; } .tde-far .nou p { margin: 0; }
+.tde-far .lleixa { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; } .tde-far .lleixa > * { display: grid; place-items: center; min-height: 44px; padding: 0; font-size: 24px; border-radius: 8px; } .tde-far .lleixa > span { background: #00000030; opacity: 0.6; } .tde-farnom { min-height: 2.8em; margin: 10px 0 0; text-align: center; }
+.mj-llumf { pointer-events: none; } .mj-tauler.mj-mar { touch-action: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .ms-pla { transform-box: view-box; transform-origin: 0 0; animation: mj-gira 3600s linear infinite; } .ms-pla.h { animation-duration: 43200s; }
+  .ms-far, .tdsp-far.te { transform-box: fill-box; transform-origin: 50% 50%; animation: ms-far 1.6s ease-in-out infinite alternate; } .mj-punt1 { animation: ms-punt 0.35s ease-out; }
+}
+@keyframes ms-far { from { opacity: 0.45; } to { opacity: 1; transform: scale(1.12); } } @keyframes ms-punt { from { opacity: 0; transform: translateY(-14px); } }

@@ -51,7 +51,7 @@ const tdXarraId = (w, F) => F._id ||= `${w[0]}${(tdXarraHash(F.t) * 1000).toFixe
 /** tria què diu: { F, classe, fet?, clau? } */
 function tdXarraTria(w, azar = Math.random) {
   const X = tdXarraDe(w), A = tdXarraAra(w), N = A.N, rec = N.rec[w] || [];
-  const val = L => (L || []).filter(F => (!F.c || (A.cor >= F.c[0] && A.cor <= F.c[1])) && (!F.quan || F.quan(A)) && (!F.tria || tdTriaMeua(F.tria[0]) === F.tria[1]) && !(F.una && N.dit[F.una]));
+  const val = L => (L || []).filter(F => tdXarraVal(F) && (!F.c || (A.cor >= F.c[0] && A.cor <= F.c[1])) && (!F.quan || F.quan(A)) && (!F.tria || tdTriaMeua(F.tria[0]) === F.tria[1]) && !(F.una && N.dit[F.una]));
   const una = L => { const V = val(L), nous = V.filter(F => !rec.includes(tdXarraId(w, F))), P = nous.length ? nous : V; return P[Math.floor(azar() * P.length)]; };
   // una festa, una vegada l'any
   const y = new Date().getFullYear(); for (const k of tdFestes()) { const clau = `f${k}${y}${w}`, F = !N.dit[clau] && una(X.festa[k]); if (F) return { F, classe: "festa", clau }; }
@@ -60,7 +60,7 @@ function tdXarraTria(w, azar = Math.random) {
   // el que has fet (del més nou al més vell; no sempre: depén de la cosa i de qui és). El que ja ha comentat o ha deixat passar, no hi torna
   const des = N.usat[w] || 0, ara = Date.now(); let passa = 0;
   for (const f of [...N.fets].reverse()) { if (f.t <= des || ara - f.t > TD_FET_HORES * 36e5) break;
-    if (f.k === "arriba" && f.id === w) continue;
+    if ((f.k === "arriba" && f.id === w) || (TD_NPCS[f.id] && tdNpcIdo(f.id))) continue;
     if (f.k === "parlat") { if (f.id === w || (N.dia.d === tdDiaClau() && N.dia.n[w + "x" + f.id])) continue; const F = una(X.altre[f.id]); if (F) return { F, classe: "fet", fet: f }; continue; }
     if (tdXarraHash(w + f.k + f.id + Math.floor(f.t / 6e4)) > (["mitica", "honor", "secret", "peca", "arriba", "dia"].includes(f.k) ? 0.8 : 0.55)) { passa ||= f.t; continue; }
     const prop = val(X.fet[f.k + "_" + f.id]), F = prop.length && azar() < 0.85 ? prop[Math.floor(azar() * prop.length)] : una(X.fet[f.k]); if (F) return { F, classe: "fet", fet: f }; }
@@ -78,14 +78,14 @@ function tdXarraPunts(w, p) { // apuntar-ho, i un cor que puja o es trenca
   c.textContent = p > 0 ? "💛" : "💔"; c.classList.remove("on"); void c.offsetWidth; c.classList.add("on");
 }
 function tdXarra(w) {
-  if (tdlg || !tdNpcConegut(w)) return;
+  if (tdlg || !tdNpcConegut(w) || tdNpcIdo(w)) return;
   if (w === "set" && tdNpcViu("set")) return tdSetMenu();
   tdXarraVa(w);
 }
 function tdXarraVa(w) {
   if (tdMissioFes(w)) return; // la seua missió, si en té una a mitges o ja li toca
   // la seua història, si s'acaba d'obrir una escena
-  const esc = tdDialegsOberts(w).find(id => !tdDialegVist(id) && TD_DIALEGS[id].qui.every(tdNpcConegut)); if (esc) return tdDialegObri(esc);
+  const esc = tdDialegsOberts(w).find(id => !tdDialegVist(id) && TD_DIALEGS[id].qui.every(q => tdNpcConegut(q) && !tdNpcIdo(q))); if (esc) return tdDialegObri(esc);
   if (tdEncFes(w)) return; // un encàrrec (encarrecs.js)
   const { F, classe, fet, clau, passa } = tdXarraTria(w), id = tdXarraId(w, F), ara = Date.now();
   tdNpcFes(N => { const D = tdXarraDia(N); if (classe === "normal") D.n[w] = (D.n[w] || 0) + 1; if (classe === "fet") D.n[w + "e"] = (D.n[w + "e"] || 0) + 1; if (fet?.k === "parlat") D.n[w + "x" + fet.id] = 1; if (clau) N.dit[clau] = ara; if (F.una) N.dit[F.una] = ara; if (fet || passa) N.usat[w] = Math.max(N.usat[w] || 0, fet?.t || passa);

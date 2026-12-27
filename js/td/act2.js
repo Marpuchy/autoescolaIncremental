@@ -258,7 +258,7 @@ function tdSpaceCard() {
   if (tdA2Test() && typeof tdDev !== "undefined" && TD_A2_PLANETS[p.id] && p.look !== "unknown" && !tdA2Arrived(p.id)) act += `<button class="secondary" data-space="proves" data-to="${p.id}">🧪 Proves: entrar-hi ja</button>`;
   // els planetes també en una fila de botons (al mòbil, al mapa queden menuts)
   const chips = `<div class="tdsp-chips">${tdPlanetsShown().map(q => `<button class="tdsp-chip${q.id === p.id ? " sel" : ""}${tdPlanetaFalta(q.id) ? " falta" : ""}" data-planet="${q.id}" aria-pressed="${q.id === p.id}" title="${q.name}">${{ terra: "🌍", abisme: "🌊", metropoli: "🏙️", glacera: "❄️" }[q.look] || "❔"}</button>`).join("")}</div>`;
-  return `${chips}<h3>${p.name}</h3><p class="tdsp-lore">${p.lore}</p>${p.id === "glacera" && tdEstacioAlMapa() ? `<p class="tdsp-on">🛰️ L'Estació: ${tdPecesFetes()} de 7 trossos construïts.</p>` : ""}${tdPlanetaOn(p.id)}${act}`;
+  return `${chips}<h3>${p.name}</h3><p class="tdsp-lore">${p.lore}</p>${p.id === "glacera" && tdEstacioAlMapa() ? `<p class="tdsp-on">🛰️ L'Estació: ${tdPecesFetes()} de 7 trossos construïts.</p>` : ""}${tdPlanetaOn(p.id)}${p.id === "glacera" ? tdFarFitxa() : ""}${act}`;
 }
 
 // En arribar a un planeta, el diari de bord de la nau (un missatge del correu, sense regal)

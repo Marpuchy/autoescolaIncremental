@@ -72,7 +72,7 @@ const TD_ENC_ON = { ona: "al mirador", tofol: "al taller", set: "al moll", filo:
 // ---------------------------------------------------------------- estat
 const tdEncN = id => tdMeu().npc.enc[id] || 0, tdEncMeu = id => tdEncN(id) >= TD_ENC_FET;
 const tdEncFet = id => tdEncMeu(id) || Number(tdShareOther?.data?.npc?.enc?.[id]) >= TD_ENC_FET; // (fet per qualsevol dels dos: el que canvia, ho veieu els dos)
-const tdEncPot = id => { const E = TD_ENCARRECS[id]; return !tdEncMeu(id) && (!E.sala || E.sala === tdA2Room()) && (tdEncN(id) > 0 || Object.keys(E.cor).every(w => tdNpcViu(w) && tdCor(w) >= E.cor[w])); };
+const tdEncPot = id => { const E = TD_ENCARRECS[id]; return !tdEncMeu(id) && (!E.sala || E.sala === tdA2Room()) && (tdEncN(id) > 0 || Object.keys(E.cor).every(w => tdNpcViu(w) && tdCor(w) >= E.cor[w])) && !Object.keys(E.cor).some(tdNpcIdo); };
 const tdEncPas = id => tdEncPot(id) ? TD_ENCARRECS[id].passos[tdEncN(id)] : null;
 const tdEncBusca = id => tdEncPas(id)?.busca || null;
 const tdEncDema = (id, P) => P.dema && tdMeu().npc.dit[`enc${id}`] && tdDiaClau(new Date(tdMeu().npc.dit[`enc${id}`])) === tdDiaClau(); // (encara és el mateix dia)
@@ -87,7 +87,7 @@ function tdEncAvant(id) {
 }
 // fer el pas que toca amb un personatge. Torna false si no en té cap
 function tdEncFes(w, id = tdEncAra(w), seguit = false) {
-  if (!id) return w === "filo" && tdSopem(); const E = TD_ENCARRECS[id], P = tdEncPas(id); if (!P || P.amb !== w) return false;
+  if (!id) return w === (tdNpcIdo("filo") ? "ona" : "filo") && tdSopem(); const E = TD_ENCARRECS[id], P = tdEncPas(id); if (!P || P.amb !== w) return false;
   if (tdEncDema(id, P)) { const clau = `espera${id}`, d = tdDiaClau(), N = tdMeu().npc; if (N.dia.d === d && N.dia.n[clau]) return false; tdNpcFes(Q => { tdXarraDia(Q).n[clau] = 1; }); tdDialegObri("xarrada", { qui: [w], nom: E.nom, lin: tdXarraLin(w, P.espera[Math.floor(Math.random() * P.espera.length)]) }); return true; } // (una vegada al dia; després, xarreu normal)
   const ultim = tdEncN(id) === E.passos.length - 1, Q = ultim && P.lin ? { ...P, alFi: () => tdEncAvant(id) } : P; // (l'últim compta quan s'ha dit l'última frase: el canvi ja es veu)
   return tdPasFa(Q, w, E.nom, () => {
@@ -98,10 +98,10 @@ function tdEncFes(w, id = tdEncAra(w), seguit = false) {
   }, seguit);
 }
 // (els dies de festa, una vegada fet el primer sopar, es pot tornar a sopar tots junts)
-function tdSopem() {
+function tdSopem() { const falta = TD_SEN_VAN.filter(tdNpcIdo), qui = falta.includes("filo") ? "ona" : "filo";
   const clau = `sopar${tdDiaClau()}`.replaceAll("-", ""); if (!tdEncMeu("sopar") || !tdFestes().length || tdMeu().npc.dit[clau]) return false; let va = false;
-  tdDialegObri("xarrada", { qui: ["filo"], nom: "El sopar", lin: tdXarraLin("filo", "content: Hui és festa, i en les festes se sopa junts. ¶ compta: Un, dos, tres… Hi som tots. Seiem?"), despres: () => { if (va) tdComicOpen("sopar", () => {}); },
-    ultima: () => tdlgTria([["Seiem!", () => { va = true; tdNpcFes(N => { N.dit[clau] = Date.now(); }); for (const q of Object.keys(TD_NPCS)) tdAmistatPuja(q, 2); tdDialegTanca(); }], ["Després", () => tdDialegTanca()]]) });
+  tdDialegObri("xarrada", { qui: [qui], nom: "El sopar", lin: tdXarraLin(qui, qui === "ona" ? "content: Hui és festa, i en les festes se sopa junts! ¶ normal: He posat els plats de sempre. Tots. ¶ content: Seiem?" : falta.length ? "content: Hui és festa, i en les festes se sopa junts. ¶ compta: Un, dos… I el plat del xiquet, que està lluny però és seu. Seiem?" : "content: Hui és festa, i en les festes se sopa junts. ¶ compta: Un, dos, tres… Hi som tots. Seiem?"), despres: () => { if (va && !falta.length) tdComicOpen("sopar", () => {}); },
+    ultima: () => tdlgTria([["Seiem!", () => { va = true; tdNpcFes(N => { N.dit[clau] = Date.now(); }); for (const q of Object.keys(TD_NPCS)) if (!tdNpcIdo(q)) tdAmistatPuja(q, 2); tdDialegTanca(); }], ["Després", () => tdDialegTanca()]]) });
   return true;
 }
 function tdEncTroba(k) { // tocar una cosa que es busca, a una sala

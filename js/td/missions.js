@@ -58,14 +58,14 @@ const TD_OBJ_LLOC = { sac: [585, 775, 0.95], amaga1: [1112, 640, 0.52], amaga2: 
 const tdMisN = w => tdMeu().npc.mis[w] || 0, tdMisFetes = w => Math.floor(tdMisN(w) / 10), tdMisPas = w => tdMisN(w) % 10;
 const tdMissio = w => TD_MISSIONS[w]?.[tdMisFetes(w)] || null; // la que toca (o cap, si encara no n'hi ha més de fetes)
 const tdAmisSostre = w => { const M = tdMissio(w); return M ? M.cor * TD_COR : TD_AMIS_MAX; };
-function tdMissioFalta(w) { const M = tdMissio(w); if (!M) return "cors"; if (tdMisPas(w)) return null; /* (començada, ja no es para) */ if (tdCor(w) < M.cor) return "cors"; if (M.peca && tdMeu().estacio.niv[M.peca]?.e !== 3) return "peca"; return Object.keys(M.cal || {}).find(q => tdCor(q) < M.cal[q]) || null; }
+function tdMissioFalta(w) { const M = tdMissio(w); if (!M) return "cors"; if (tdMisPas(w)) return null; /* (començada, ja no es para) */ if (tdCor(w) < M.cor) return "cors"; if (M.peca && tdMeu().estacio.niv[M.peca]?.e !== 3) return "peca"; return Object.keys(M.cal || {}).find(q => tdCor(q) < M.cal[q]) || (M.cor === 15 && TD_SEN_VAN.includes(w) ? tdFinalFalta(w) : null); }
 const tdMissioPosa = (w, n) => tdNpcFes(N => { N.mis[w] = n; });
 const tdMissioAvant = w => tdMissioPosa(w, tdMisN(w) + 1);
 const tdMissioBusca = w => { const M = tdMissio(w); return M && !tdMissioFalta(w) ? M.passos[tdMisPas(w)]?.busca || null : null; };
 // ---- fer el pas que toca. Torna false si ara no n'hi ha cap
 function tdMissioFes(w, seguit = false) { // seguit: ve del pas d'abans, no de tocar-lo
   const falta = tdMissioFalta(w); if (falta === "cors") return false;
-  if (falta) { const clau = `falta${w}`, d = tdDiaClau(), N = tdMeu().npc; if (N.dia.d === d && N.dia.n[clau]) return false; tdNpcFes(Q => { tdXarraDia(Q).n[clau] = 1; }); tdDialegObri("xarrada", { qui: [w], nom: "Missió", lin: tdXarraLin(w, (tdMisFetes(w) ? TD_MISSIO_FALTA_2 : TD_MISSIO_FALTA)[w][falta]) }); return true; }
+  if (falta) { const clau = `falta${w}`, d = tdDiaClau(), N = tdMeu().npc; if (N.dia.d === d && N.dia.n[clau]) return false; tdNpcFes(Q => { tdXarraDia(Q).n[clau] = 1; }); tdDialegObri("xarrada", { qui: [w], nom: "Missió", lin: tdXarraLin(w, [TD_MISSIO_FALTA, TD_MISSIO_FALTA_2, TD_MISSIO_FALTA_3][tdMisFetes(w)][w][falta]) }); return true; }
   const M = tdMissio(w), P = M.passos[tdMisPas(w)], seg = () => { tdMissioAvant(w); setTimeout(() => tdMissioFes(w, true), 60); };
   if (!P) return tdMissioFi(w), true;
   return tdPasFa(P, w, M.nom, seg, seguit);
@@ -75,6 +75,7 @@ function tdPasFa(P, w, nom, seg, seguit = false) {
   if (P.lin) { const L = typeof P.lin === "function" ? P.lin() : P.lin, ella = P.qui ? L : L.map(([c, t]) => [w, c, tdXarraElla(w, t)]); let fet = false; const D = { qui: P.qui || [w], nom, lin: ella, canvi: P.canvi, avis: P.avis, despres: () => { if (fet) seg(); } };
     D.ultima = () => { if (!P.o) { fet = true; P.alFi?.(); return; } tdlgTria(P.o.map(([t, p, r], i) => [t, () => { tdlg.D = { ...D, lin: tdXarraLin(w, r), ultima: () => { fet = true; if (P.tria) tdNpcFes(N => { N.tria[P.tria] = i + 1; }); tdXarraPunts(w, p); P.alFi?.(); } }; tdlgLinia(0); }])); };
     tdDialegObri("missio", D); return true; }
+  if (P.junts) { let fet = false; tdDialegObri("missio", { qui: [w], nom, lin: tdXarraLin(w, P.junts), ultima: () => tdlgTria([["Hi som els dos", () => { fet = true; tdDialegTanca(); }], ["Encara no", () => tdDialegTanca()]]), despres: () => { if (fet) seg(); } }); return true; }
   if (P.busca) { const R = P.recorda; if (!R) return false; tdDialegObri("xarrada", { qui: [w], nom, lin: tdXarraLin(w, R[Math.floor(Math.random() * R.length)]) }); return true; }
   if (P.joc) { const juga = () => tdMiniObri(P.joc, ok => { if (ok) seg(); }); if (seguit || !P.abans) juga(); else { let fet = false; tdDialegObri("missio", { qui: [w], nom, lin: tdXarraLin(w, P.abans), ultima: () => { fet = true; }, despres: () => { if (fet) setTimeout(juga, 60); } }); } return true; } // (si hi tornes, primer t'ho recorda)
   if (P.comic) { tdComicOpen(P.comic, () => { const ara = Date.now(); tdMeuFes(S => { S.comics[P.comic] ||= ara; }); seg(); }); return true; }
@@ -85,6 +86,7 @@ function tdMissioFi(w) {
   if (!n) { tdNpcFes(N => { N.viu[w] ||= ara; }); const i = TD_ESTACIO.findIndex(e => e.viu === w); if (tdViewingOf) { cloudTdLeave(); cloudVisitBanner(); } // (s'acaba la visita: a l'estació, a casa)
     tdFet("arriba", w); tdSave();
     if (!$("td-lobby").hidden) { $("td-lobby").hidden = true; document.body.classList.remove("td-open"); } tdOpenShip(tdSalaOberta(i) ? `sala${i + 1}` : "control"); toast(`🧳 ${TD_NPCS[w].nom} ja viu a l'estació`, "good"); }
+  else if (tdNpcIdo(w)) { tdNpcFes(N => { N.dit[`ido${w}`] ||= ara; }); tdSave(); if (tdViewingOf) { cloudTdLeave(); cloudVisitBanner(); } tdOpenShip(`sala${TD_ESTACIO.findIndex(e => e.viu === w) + 1}`); } // (se n'ha anat: a la seua sala, sense dir res)
   else { tdSave(); if (!$("ship").hidden) tdShipGo(tdShipRoom); toast(`✦ ${M.nom}`, "good"); } // (el que ha canviat a la sala es veu ja)
 }
 // ---- les coses per trobar, a les sales (les pinta tdNpcSala)
@@ -120,5 +122,6 @@ function tdNpcAlLloc(w, [x, y, h, penja], dibuix) {
 function tdNpcCasa(i) {
   const w = TD_ESTACIO[i].viu; if (!w || !tdNpcViu(w) || typeof TD_ESTACIO_ART === "undefined") return [];
   const [x, y, h, penja] = TD_NPC_CASA[w], a = h * 240 / 256;
-  return [{ svg: tdCasaCanvis(w) + tdEncCasa(w) }, { spot: `npc:${w}`, title: TD_NPCS[w].nom, hit: [x - a / 2 + 20, y - h, a - 40, w === "tofol" ? 602 - y + h : h], svg: tdNpcAlLloc(w, TD_NPC_CASA[w], `<svg x="${x - a / 2}" y="${y - h}" width="${a}" height="${h}" viewBox="0 0 240 256">${tdNpcDins(w, "fora")}</svg>`) + (tdTeCosa(w) ? `<g transform="translate(${x + a * 0.36} ${y - h * 0.94})"><g class="npc-sura"><path d="M0 26L-9 14H9Z" fill="#ffc23f"/><circle r="18" fill="#ffc23f" stroke="#2a1b0c" stroke-width="3"/><path d="M0 -10V3" stroke="#2a1b0c" stroke-width="6" stroke-linecap="round"/><circle cy="11" r="3.6" fill="#2a1b0c"/></g></g>` : "") }];
+  const R = tdNpcIdo(w) && TD_RECORDS[w], F = [...tdFinalsCasa(w), { svg: tdCasaCanvis(w) + tdEncCasa(w) }]; if (R) return [...F, { spot: `record:${w}`, title: R.title, hit: R.hit, svg: R.svg() }];
+  return [...F, { spot: `npc:${w}`, title: TD_NPCS[w].nom, hit: [x - a / 2 + 20, y - h, a - 40, w === "tofol" ? 602 - y + h : h], svg: tdNpcAlLloc(w, TD_NPC_CASA[w], `<svg x="${x - a / 2}" y="${y - h}" width="${a}" height="${h}" viewBox="0 0 240 256">${tdNpcDins(w, "fora")}</svg>`) + (tdTeCosa(w) ? `<g transform="translate(${x + a * 0.36} ${y - h * 0.94})"><g class="npc-sura"><path d="M0 26L-9 14H9Z" fill="#ffc23f"/><circle r="18" fill="#ffc23f" stroke="#2a1b0c" stroke-width="3"/><path d="M0 -10V3" stroke="#2a1b0c" stroke-width="6" stroke-linecap="round"/><circle cy="11" r="3.6" fill="#2a1b0c"/></g></g>` : "") }];
 }

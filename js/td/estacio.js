@@ -65,11 +65,11 @@ function tdEstacioMapa(gel) { // gel: el dibuix de la Glacera, per a quan encara
     : `<path d="${tdeTros(396, 312, a, b)}" fill="#bfa8ff" fill-opacity="0.1" stroke="#bfa8ff" stroke-width="9" stroke-dasharray="30 20" opacity="0.85"/>`);
   // mig anell: el de dalt (darrere) o el de baix (davant). El retall està quiet i el que hi ha dins gira
   const mig = k => `<g transform="rotate(-18) scale(0.205 0.072)"><clipPath id="tde-mig${k}"><rect x="-440" y="${k ? 0 : -440}" width="880" height="${k ? 900 : 440}"/></clipPath><g clip-path="url(#tde-mig${k})"><g transform="translate(0 95)"><g class="tdsp-anell">${cantell}</g></g><g class="tdsp-anell">${cara}</g></g></g>`;
-  return `${mig(0)}${n ? `<g transform="scale(0.165)">${tdPlanetaViu(n)}${tdPobleAlPlanol()}</g>` : gel}${mig(1)}`;
+  return `${mig(0)}${n ? `<g transform="scale(0.165)">${tdPlanetaViu(n)}${tdPobleAlPlanol()}</g>` : gel}${mig(1)}${tdFarMapa()}`;
 }
 // Qui ix al plànol (Marc, 26/12): només qui ja viu a l'estació, a la seua sala. La resta de trossos no porten res; on està cada u ho diu el mapa dels
 // planetes (tdPlanetaGent), i s'hi parla allí on està: del plànol estant, no
-const tdPlanolCap = w => w && tdNpcConegut(w) && tdNpcViu(w) ? w : null;
+const tdPlanolCap = w => w && tdNpcConegut(w) && tdNpcViu(w) && !tdNpcIdo(w) ? w : null;
 // el plànol sencer (centre a 0,0; radi 440)
 function tdPlanolSvg(n, sel = null) {
   const trossos = TD_ESTACIO.map((e, i) => {
@@ -161,13 +161,13 @@ const tdPecaTitol = i => tdPecaTe(i) ? TD_ESTACIO[i].sala : "Un tros per descobr
 const tdPlanolInici = () => { for (const k of ["peca", "obert", "pista"]) { const i = TD_ESTACIO.findIndex((_, q) => tdNivellEstat(q + 1) === k); if (i >= 0) return i; } const i = TD_ESTACIO.findIndex((_, q) => !tdPecaTe(q)); return i < 0 ? 6 : i; };
 function tdPlanolText(sel) {
   const meu = tdA2Room() === "forestal" ? 1 : 0;
-  if (TD_NPCS[sel]) { return tdNpcConegut(sel) ? [TD_NPCS[sel].nom, `Viu ací, a l'estació.`] : ["???", "Encara no el coneixes."]; }
+  if (TD_NPCS[sel]) { return tdNpcIdo(sel) ? [TD_NPCS[sel].nom, "Va viure ací."] : tdNpcConegut(sel) ? [TD_NPCS[sel].nom, `Viu ací, a l'estació.`] : ["???", "Encara no el coneixes."]; }
   const i = sel ? +sel.slice(1) : tdPlanolInici(), e = TD_ESTACIO[i];
   if (i === 6 && typeof tdFinalPlanol === "function") { const F = tdFinalPlanol(); if (F) return F; } // (la setena, muntada: el final, js/td/final-estacio.js)
   return tdPecaTe(i) ? [e.sala, `${e.peca[meu]}, muntada.`] : tdNivellPlanol(i + 1); // (js/td/nivells.js)
 }
 // el que es pot fer amb el que has triat: parlar amb algú, o entrar a la sala (les que ja estan fetes)
-const tdPlanolPeu = (sel, h, t, bot = "") => `<b>${h}</b><p>${t}</p>${bot}${TD_NPCS[sel] && tdNpcConegut(sel) && tdNpcViu(sel) ? `<button data-parla="${sel}">💬 Parlar</button>` : /^p\d$/.test(sel || "") && tdSalaOberta(+sel[1]) && tdShipRoom !== `sala${+sel[1] + 1}` ? `<button data-shipspot="go:sala${+sel[1] + 1}">🚪 Entrar</button>` : ""}`;
+const tdPlanolPeu = (sel, h, t, bot = "") => `<b>${h}</b><p>${t}</p>${bot}${TD_NPCS[sel] && tdNpcConegut(sel) && tdNpcViu(sel) && !tdNpcIdo(sel) ? `<button data-parla="${sel}">💬 Parlar</button>` : /^p\d$/.test(sel || "") && tdSalaOberta(+sel[1]) && tdShipRoom !== `sala${+sel[1] + 1}` ? `<button data-shipspot="go:sala${+sel[1] + 1}">🚪 Entrar</button>` : ""}`;
 function tdPlanolOpen(sel = null) {
   if (typeof TD_ESTACIO_ART === "undefined") return;
   if (tdNotaPosada()) return tdNotaPlanolObri(); // (damunt hi ha un paper: primer, el paper)

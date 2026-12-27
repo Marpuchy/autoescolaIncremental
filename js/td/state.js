@@ -200,7 +200,7 @@ function tdLoad(fromRaw = null) { // fromRaw: una partida que no és la d'este d
     if (typeof tdCleanSuits === "function") td.suits = tdCleanSuits(td.suits);
     td.look = tdCleanLook(td.look);
     td.cine = Object.fromEntries(Object.entries(data.cine && typeof data.cine === "object" ? data.cine : {}).filter(([k, v]) => /^[a-zA-Z0-9:]{3,60}$/.test(k) && Number(v) > 0).map(([k, v]) => [k, Number(v)]));
-    td.comics = Object.fromEntries(Object.keys(data.comics || {}).filter(p => /^((terra|abisme|metropoli|glacera)[123]?|estacio[123]|(arriba|gran)[a-z]+|sopar)$/.test(p) && data.comics[p]).map(p => [p, Number(data.comics[p]) || 1]));
+    td.comics = Object.fromEntries(Object.keys(data.comics || {}).filter(p => /^((terra|abisme|metropoli|glacera)[123]?|estacio[123]|(arriba|gran|fi)[a-z]+|sopar)$/.test(p) && data.comics[p]).map(p => [p, Number(data.comics[p]) || 1]));
     td.estacio = tdEstacioNet(td.estacio);
     if (typeof tdNpcNet === "function") td.npc = tdNpcNet(td.npc);
     if (!td.estacio.nota && typeof tdNpcNet === "function") td.npc = tdNpcNet(null); // (sense la nota del plànol encara no has pogut conéixer ningú: els que havien parlat amb Tòfol a les proves del 26/12)

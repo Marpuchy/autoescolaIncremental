@@ -22,7 +22,7 @@ const tdlgViu = (q, x, y, w, h, vb = "0 0 240 256") => `<svg class="dl-viu ${q}"
 function tdlgEscena(D, id) {
   const i = tdSalaNum(tdShipRoom), Q = D.qui, terra = c => `<linearGradient id="dl-terra" x2="0" y2="1"><stop stop-color="${c}" stop-opacity="0"/><stop offset="1" stop-color="${c}"/></linearGradient><rect x="-1600" y="800" width="4800" height="100" fill="url(#dl-terra)"/><rect x="-1600" y="899" width="4800" height="1300" fill="${c}"/>`;
   if (!$("ship").hidden && i >= 0 && tdSalaOberta(i)) { // a l'estació: a la sala d'algun dels que parlen
-    const w = TD_ESTACIO[i].viu, k = Q.indexOf(w); if (k < 0 || !tdNpcViu(w) || !TD_NPC_CASA[w]) return null;
+    const w = TD_ESTACIO[i].viu, k = Q.indexOf(w); if (k < 0 || !tdNpcViu(w) || tdNpcIdo(w) || !TD_NPC_CASA[w]) return null;
     const lloc = D.canvi && TD_NPC_CANVI[w] || TD_NPC_PARLA[w] || TD_NPC_CASA[w], cx = [], R = tdSalaEstacio(i), on = R.layers.findIndex(l => l.spot === `npc:${w}`);
     const gent = (q, L) => { const [x, y, h] = L, a = h * 240 / 256; cx.push([x - a / 2, y - h, x + a / 2, L === TD_NPC_CASA.tofol ? 650 : y]); return tdNpcAlLloc(q, L, tdlgViu("ab"[Q.indexOf(q)], x - a / 2, y - h, a, h)); };
     const amo = gent(w, lloc), altre = Q[1 - k], V = altre && [...TD_NPC_VISITA[w]]; if (altre === "filo") { V[1] -= 110; V[3] = true; } // (Filomena, sempre pel fil)
@@ -135,10 +135,10 @@ function tdCaixa() {
 }
 // El registre (Marc, 26/12): els cors de tots i les escenes que ja has vist. En parlar amb algú no es veuen: els guarda Set, quan ja viu a l'estació
 function tdRegistreOpen() {
-  const box = tdCaixa(), W = Object.keys(TD_NPCS).filter(tdNpcConegut), esc = w => tdDialegsOberts(w).filter(id => tdDialegVist(id) && TD_DIALEGS[id].qui[0] === w);
+  const box = tdCaixa(), W = Object.keys(TD_NPCS).filter(tdNpcConegut), esc = w => tdDialegsOberts(w).filter(id => (tdDialegVist(id) || TD_DIALEGS[id].qui.some(tdNpcIdo)) && TD_DIALEGS[id].qui[0] === w); // (les que van quedar per vore amb qui ja no hi és, també)
   box.innerHTML = `<div class="td-card tde-card tde-reg" role="dialog" aria-label="El registre de Set"><button class="small secondary hub-card-close" data-shipinfo="close" aria-label="Tancar">✕</button><h3>📋 El registre</h3>
     <div class="tde-llista">${W.map(w => `<section><div class="tde-qui"><i style="background:${TD_ESTACIO_ART[w].fons[1]}">${tdNpcSvg(w, tdCor(w) >= 5 ? "content" : "normal", TDE_CAP[w])}</i><div><h4>${TD_NPCS[w].nom}</h4>${tdCors(tdAmistat(w))}</div></div>
-      ${esc(w).map(id => `<button class="tde-fila" data-dialeg="${id}"><span aria-hidden="true">💬</span><b>${TD_DIALEGS[id].nom}</b><small>${TD_DIALEGS[id].qui[1] ? `Amb ${TD_NPCS[TD_DIALEGS[id].qui[1]].nom}` : "Tornar a vore-la"}</small></button>`).join("")}</section>`).join("")}</div>${tdEncLlista()}</div>`;
+      ${esc(w).map(id => `<button class="tde-fila" data-dialeg="${id}"><span aria-hidden="true">💬</span><b>${TD_DIALEGS[id].nom}</b><small>${TD_DIALEGS[id].qui[1] ? `Amb ${TD_NPCS[TD_DIALEGS[id].qui[1]].nom}` : "Tornar a vore-la"}</small></button>`).join("")}</section>`).join("")}</div>${tdPostalsLlista()}${tdEncLlista()}</div>`;
   box.hidden = false;
 }
 document.addEventListener("click", ev => {
