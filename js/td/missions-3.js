@@ -7,7 +7,8 @@ const TD_SEN_VAN = ["set", "filo"], tdNpcIdo = w => TD_SEN_VAN.includes(w) && td
 // el que falta per a les dues últimes (missions.js: tdMissioFalta)
 function tdFinalFalta(w) {
   const mig = Object.keys(TD_ENCARRECS).some(id => { const E = TD_ENCARRECS[id]; return !tdEncMeu(id) && (!E.sala || E.sala === tdA2Room()) && (E.cor[w] || E.passos.some(P => P.amb === w || P.qui?.includes(w))); });
-  if (mig) return "encs"; const clau = { set: "senyal", filo: "flor" }[w]; if (!tdEncFet(clau)) return "clau";
+  if (mig || Object.keys(TD_NPCS).some(q => tdDialegsOberts(q).some(id => !tdDialegVist(id) && TD_DIALEGS[id].qui.includes(w)))) return "encs"; // (ni cap escena amb ell o amb ella per vore: després ja no hi serà)
+  const clau = { set: "senyal", filo: "flor" }[w]; if (!tdEncFet(clau)) return "clau";
   const o = tdShareOther?.data?.npc; return Number(o?.amis?.[w]) >= TD_AMIS_MAX || Number(o?.mis?.[w]) >= 30 ? null : "altre";
 }
 
@@ -25,10 +26,10 @@ TD_MISSIONS.ona.push({ cor: 15, nom: "De qui era el fanal", cal: { filo: 8 }, pa
   { lin: [["normal", "Ho he tornat tot. Tot! Només em queda una cosa. Esta."], ["preocupat", "El fanal. El vaig trobar encés, en una barca buida. Mai he preguntat de qui era."], ["trist", "Crec que no ho preguntava perquè no el volia tornar."]],
     o: [["I si et busca a tu?", 3, "sorpres: A mi? Per què m'hauria de buscar algú a mi? ¶ normal: …Anem abans que em faça por."], ["El tornarem els dos", 3, "content: Els dos. ¶ normal: Si hi ha algú, parles tu primer. Jo m'amague darrere. Un poquet."]] },
   { joc: "immersio", abans: "normal: És fondo. És on el vaig trobar. ¶ content: El fanal ja sap el camí. Tu segueix la llum!" },
-  { lin: [["trist", "Hi havia una llúdria gran. Va eixir de nit, a fosques, a buscar-ne una de menuda que s'havia perdut."], ["preocupat", "I la menuda portava una pedra plana, amb una ratlla blanca."], ["normal", "Com esta. Com la meua. …És la meua."]],
-    o: [["T'estava buscant a tu", 3, "sorpres: A mi. ¶ trist: Jo que busque el que perden els altres… ¶ content: I era jo, el que s'havia perdut. I algú va eixir a buscar-me."], ["[Fer-li una abraçada]", 3, "trist: … ¶ content: No em soltes encara. ¶ content: …Ara. Ja pots."]] },
+  { lin: [["trist", "La barca, els dos llits, el dibuix. Ací vivien una mare i la seua menuda."], ["preocupat", "Una nit, la mar es va endur la menuda. I sa mare va eixir a buscar-la, amb el fanal encés."], ["normal", "La menuda portava una pedra plana, amb una ratlla blanca. Com esta. Com la meua."]],
+    o: [["La menuda eres tu", 3, "sorpres: Soc jo. ¶ trist: El fanal era de ma mare. ¶ content: Tota la vida buscant el que perden els altres… i ella em buscava a mi."], ["[Fer-li una abraçada]", 3, "trist: La menuda soc jo. El fanal era de ma mare. ¶ content: No em soltes encara. ¶ content: …Ara. Ja pots."]] },
   { comic: "fiona" },
-  { lin: [["content", "Ja no me l'he d'endur a cap lloc. Ací dalt el veu tothom! Fins i tot qui no sap que s'ha perdut!"], ["riu", "I a mi me n'ha fet un Tòfol, igualet! Diu que és per no sentir-me plorar a fosques!"], ["normal", "La llum crida coses, saps? Cada dia n'arriba una. Te la guarde al mirador."]] },
+  { lin: [["content", "És el fanal de ma mare, i ja no me l'he d'endur a cap lloc. Ací dalt el veu tothom! Fins i tot qui no sap que s'ha perdut!"], ["riu", "I a mi me n'ha fet un Tòfol, igualet! Diu que és per no sentir-me plorar a fosques!"], ["normal", "La llum crida coses, saps? Cada dia n'arriba una. Te la guarde al mirador."]] },
 ] });
 
 TD_MISSIONS.set.push({ cor: 15, nom: "Fins a cent", cal: { ona: 10 }, passos: [

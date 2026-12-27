@@ -5,8 +5,8 @@ const TD_RODA_GRAN = [{ fi: [300, 64], eixos: [[197, 188.6], [148.3, 147], [116.
 const TD_CORDA_GRAN = [["DRDRDR", "RRDDRR", "DDRRDR"]];
 TD_MINI.planeta = { titol: "L'hora del planeta", rondes: 4, ajuda: "", parts: [
   [tdJocEngr(TD_RODA_GRAN, "", "Les rodes de Tòfol. Toca un eix per a posar-hi una roda i torna a tocar per a canviar-la de mida. L'última ha de girar cap on diu la fletxa.", ["Les rodes, fetes. Que vinguen els cables!"]), 0],
-  [{ ajuda: "Els cables de Set. Toca un tros per a girar-lo. El corrent ha d'anar de dalt a l'esquerra fins a la bombeta.", pinta(J) { TD_MINI.cables.pinta(J); const g = J.guanya; J.guanya = function () { this.guanya = g; this.guanya("Hi ha llum! Ara, la corda dels pesos."); }; } }, 1],
-  [{ ajuda: "La corda de Filomena, que ha d'aguantar els pesos. Mira la passada i fes-la de memòria.", pinta(J) { TD_MINI.punt.pinta(J, TD_CORDA_GRAN, ["#ffd27a", "#e8604a", "#5fb8a8"], ["Això aguanta un planeta. I dos, si cal."]); } }, 0],
+  [{ get ajuda() { return (tdNpcIdo("set") ? "Els cables, com te'n va ensenyar Set. " : "Els cables de Set. ") + "Toca un tros per a girar-lo. El corrent ha d'anar de dalt a l'esquerra fins a la bombeta."; }, pinta(J) { TD_MINI.cables.pinta(J); const g = J.guanya; J.guanya = function () { this.guanya = g; this.guanya("Hi ha llum! Ara, la corda dels pesos."); }; } }, 1],
+  [{ get ajuda() { return (tdNpcIdo("filo") ? "La corda dels pesos, amb les agulles que et va deixar Filomena. " : "La corda de Filomena, que ha d'aguantar els pesos. ") + "Mira la passada i fes-la de memòria."; }, pinta(J) { TD_MINI.punt.pinta(J, TD_CORDA_GRAN, ["#ffd27a", "#e8604a", "#5fb8a8"], ["Això aguanta un planeta. I dos, si cal."]); } }, 0],
   [{ ajuda: "La lent d'Ona, per a vore l'hora des de la Glacera. Gira les dues lents fins que es veja ben clar.", pinta(J) { TD_MINI.enfocar.pinta(J); } }, 0],
 ] };
 
@@ -14,10 +14,10 @@ TD_MINI.planeta = { titol: "L'hora del planeta", rondes: 4, ajuda: "", parts: [
 // diu cap on tira. Es mou cap on toques (o amb les fletxes). Cada cosa que es troba, la llum creix
 const TD_FONS = { h: 1700, coses: [
   { x: 292, y: 300, t: "Un rem partit. Hi ha un nus al mànec, igual que el del fanal.", d: '<path d="M-40 16L18 -10" stroke="#a87a48" stroke-width="8" stroke-linecap="round"/><path d="M14 -20L46 -30L50 -12L20 0Z" fill="#a87a48"/><circle cx="-18" cy="6" r="7" fill="none" stroke="#e8604a" stroke-width="4"/>' },
-  { x: 96, y: 620, t: "La barca. No està trencada: algú la va deixar ací, ben lligada.", d: '<path d="M-62 -14H62Q50 24 24 24H-24Q-50 24 -62 -14Z" fill="#8a5a34"/><path d="M-62 -14H62L58 -4H-58Z" fill="#b98a52"/><path d="M-30 -14V-24H30V-14" stroke="#5a3a20" stroke-width="5" fill="none"/>' },
-  { x: 306, y: 930, t: "Un llit dins de la barca. I al costat, un altre, de menudíssim.", d: '<path d="M-52 -10Q-20 22 14 -10" fill="#5fb8a8"/><path d="M-52 -10Q-20 -2 14 -10" stroke="#fff4e0" stroke-width="4" fill="none"/><path d="M24 -8Q38 10 52 -8" fill="#ffd27a"/><path d="M24 -8Q38 -3 52 -8" stroke="#fff4e0" stroke-width="3" fill="none"/>' },
-  { x: 110, y: 1260, t: "Un dibuix en una llanda. Una llúdria gran i una de menuda, que porta una pedra.", d: '<path d="M-44 -30H44V30H-44Z" fill="#dfe8f0"/><path d="M-36 -22H36V22H-36Z" fill="#fff4d8"/><path d="M-20 18V-2Q-20 -14 -9 -14T2 -2V18ZM12 18V8Q12 1 18 1T24 8V18Z" fill="#8a5a34"/><ellipse cx="29" cy="13" rx="5" ry="3" fill="#8a9aa4"/>' },
-  { x: 236, y: 1580, t: "Una pedra plana, amb una ratlla blanca. És igual que la d'Ona.", d: '<ellipse rx="40" ry="20" fill="#7a8a98"/><ellipse cy="-4" rx="36" ry="15" fill="#9aaab8"/><path d="M-26 -8Q0 2 28 -7" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/>' },
+  { x: 96, y: 620, t: "La barca on va trobar el fanal. Ací dins hi vivia algú.", d: '<path d="M-62 -14H62Q50 24 24 24H-24Q-50 24 -62 -14Z" fill="#8a5a34"/><path d="M-62 -14H62L58 -4H-58Z" fill="#b98a52"/><path d="M-30 -14V-24H30V-14" stroke="#5a3a20" stroke-width="5" fill="none"/>' },
+  { x: 306, y: 930, t: "Un llit gran. I al costat, un altre, de menudíssim.", d: '<path d="M-52 -10Q-20 22 14 -10" fill="#5fb8a8"/><path d="M-52 -10Q-20 -2 14 -10" stroke="#fff4e0" stroke-width="4" fill="none"/><path d="M24 -8Q38 10 52 -8" fill="#ffd27a"/><path d="M24 -8Q38 -3 52 -8" stroke="#fff4e0" stroke-width="3" fill="none"/>' },
+  { x: 110, y: 1260, t: "Un dibuix. Una mare llúdria i la seua menuda, amb una pedra cada una.", d: '<path d="M-44 -30H44V30H-44Z" fill="#dfe8f0"/><path d="M-36 -22H36V22H-36Z" fill="#fff4d8"/><path d="M-20 18V-2Q-20 -14 -9 -14T2 -2V18ZM12 18V8Q12 1 18 1T24 8V18Z" fill="#8a5a34"/><ellipse cx="29" cy="13" rx="5" ry="3" fill="#8a9aa4"/>' },
+  { x: 236, y: 1580, t: "La pedra de la mare. És igual que la d'Ona.", d: '<ellipse rx="40" ry="20" fill="#7a8a98"/><ellipse cy="-4" rx="36" ry="15" fill="#9aaab8"/><path d="M-26 -8Q0 2 28 -7" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/>' },
 ] };
 TD_MINI.immersio = { titol: "On tira la llum", rondes: 1, ajuda: "Toca l'aigua cap on vulgues nadar, o mantin el dit. Només es veu el que toca el fanal: seguix el reflex.",
   pinta(J) {

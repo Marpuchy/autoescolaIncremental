@@ -135,7 +135,7 @@ function tdCaixa() {
 }
 // El registre (Marc, 26/12): els cors de tots i les escenes que ja has vist. En parlar amb algú no es veuen: els guarda Set, quan ja viu a l'estació
 function tdRegistreOpen() {
-  const box = tdCaixa(), W = Object.keys(TD_NPCS).filter(tdNpcConegut), esc = w => tdDialegsOberts(w).filter(id => (tdDialegVist(id) || TD_DIALEGS[id].qui.some(tdNpcIdo)) && TD_DIALEGS[id].qui[0] === w); // (les que van quedar per vore amb qui ja no hi és, també)
+  const box = tdCaixa(), W = Object.keys(TD_NPCS).filter(tdNpcConegut), esc = w => tdDialegsOberts(w).filter(id => tdDialegVist(id) && TD_DIALEGS[id].qui[0] === w);
   box.innerHTML = `<div class="td-card tde-card tde-reg" role="dialog" aria-label="El registre de Set"><button class="small secondary hub-card-close" data-shipinfo="close" aria-label="Tancar">✕</button><h3>📋 El registre</h3>
     <div class="tde-llista">${W.map(w => `<section><div class="tde-qui"><i style="background:${TD_ESTACIO_ART[w].fons[1]}">${tdNpcSvg(w, tdCor(w) >= 5 ? "content" : "normal", TDE_CAP[w])}</i><div><h4>${TD_NPCS[w].nom}</h4>${tdCors(tdAmistat(w))}</div></div>
       ${esc(w).map(id => `<button class="tde-fila" data-dialeg="${id}"><span aria-hidden="true">💬</span><b>${TD_DIALEGS[id].nom}</b><small>${TD_DIALEGS[id].qui[1] ? `Amb ${TD_NPCS[TD_DIALEGS[id].qui[1]].nom}` : "Tornar a vore-la"}</small></button>`).join("")}</section>`).join("")}</div>${tdPostalsLlista()}${tdEncLlista()}</div>`;
