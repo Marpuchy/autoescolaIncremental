@@ -143,7 +143,7 @@ const tdDev = {
     if (!tdEstacioOn()) return;
     td.estacio = tdEstacioNet({ nota: td.estacio.nota || Date.now(), fetes: 7 }); for (const w of TD_WORLDS) if (w.secret) td.worlds[w.id] = { ...(td.worlds[w.id] || {}), best: w.waves.length, clears: Math.max(1, td.worlds[w.id]?.clears || 0) };
     for (const w of Object.keys(TD_NPCS)) { td.npc.viu[w] ||= Date.now(); td.npc.mis[w] = TD_MISSIONS[w].length * 10; td.npc.amis[w] = TD_AMIS_MAX; } for (const id of Object.keys(TD_DIALEGS)) td.npc.vist[id] ||= Date.now();
-    for (const id of Object.keys(TD_ENCARRECS)) td.npc.enc[id] = TD_ENC_FET; for (const k of [...TD_TRIES, "colorona"]) td.npc.tria[k] ||= 1; for (const k of tdComicKeys()) td.comics[k] ||= Date.now();
+    for (const id of Object.keys(TD_ENCARRECS)) td.npc.enc[id] = TD_ENC_FET; for (const k of [...TD_TRIES, "colorona", "llumtaller"]) td.npc.tria[k] ||= 1; for (const k of tdComicKeys()) td.comics[k] ||= Date.now();
     td.seen = [...new Set([...td.seen, ...Object.keys(TD_ENEMIES)])]; const r = tdRoom; for (const [base, id] of Object.entries(TD_FINAL_PREMI)) { tdRoom = TD_MODE_BASE[base] ? base : r; if (TD_DEFENDERS[id]) tdGiftCreature(id); } tdRoom = r;
     tdSave(); tdRefreshAll();
   },
