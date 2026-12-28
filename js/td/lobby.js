@@ -110,7 +110,7 @@ function tdRenderLobby() {
   const crystal = (tdBase(tdRoom) === "forestal" ? tdJadeSvg : tdCrystalSvg)(frac).replace("<svg ", `<svg x="-42" y="-64" width="84" height="114" `);
   const spots = [];
   const ART = tdPrimArt(TD_ROOMS[tdRoom].art()); // (la Glacera reviu amb els dies: primavera.js)
-  const layers = ART.layers.map(l => {
+  const layers = tdSalaLlum(tdRoom, ART.layers).map(l => {
     let svg = l.svg.replace("%STUDENT%", student).replace("%CRYSTAL%", crystal);
     if (!l.spot) return svg;
     if (l.portal) svg = svg.replace('<ellipse class="sl-portal-fill"', m => tdPortalLive(l.portal) + m); // el combat en marxa, darrere del vidre del portal (als planetes el marc és opac: si va davant de tot, el tapa)

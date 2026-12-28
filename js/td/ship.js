@@ -50,8 +50,8 @@ function tdShipGo(roomId) {
   const shown = l => !l.memo || tdHeartHave(l.memo) || (tdMemoAll && tdGlacOn()); // els records de cada planeta (Informàtica i Botànica), quan en tens el Cor
   // (el quadern de notes, damunt de la consola de la sala de control; js/td/notes.js)
   const L = roomId === "control" ? R.layers.flatMap(l => l.also === "exit" ? [l, TD_NOTES_PROP, ...(tdEstacioOberta() ? [tdMissatgesPantalla()] : [])] : l.spot === "cat" && tdEstacioOberta() ? [l, tdEstacioTaula()] : [l]) : R.layers; // (i el pedestal del plànol i la pantalla dels missatges de l'Estació; js/td/estacio.js)
-  const layers = L.map((l, i) => {
-    const after = R.slotAfter?.[i] != null ? item(R.slotAfter[i]) : "";
+  const layers = tdSalaLlum(roomId, L).map((l, i) => {
+    const after = R.slotAfter?.[R.layers.indexOf(l)] != null ? item(R.slotAfter[R.layers.indexOf(l)]) : "";
     if (!shown(l)) return after;
     if (!l.spot) return l.also ? `<g data-spot="${l.also}" data-also>${l.svg}</g>${after}` : l.svg + after; // (also: també és eixe punt)
     const [x, y, w, h] = l.hit;
