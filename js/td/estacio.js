@@ -85,7 +85,7 @@ function tdPlanolSvg(n, sel = null) {
 }
 
 // ---------------------------------------------------------------- la sala de control: el pedestal del plànol i la pantalla dels missatges
-// (dos punts més de la nau, com el quadern: ship.js els posa després de la gata, i els missatges després de la finestra)
+// (dos punts més de la nau, com el quadern: ship.js els posa després de Guppy, i els missatges després de la finestra)
 function tdEstacioTaula() {
   const n = tdPecesFetes(), t = TD_ESTACIO.map((_, i) => `<path d="${tdeTros(100, 74, i * TDE_PAS + 3, (i + 1) * TDE_PAS - 3)}" fill="${tdPecaTe(i) ? "#ffc23f" : "#bfa8ff"}" fill-opacity="${tdPecaTe(i) ? 0.9 : 0.16}" stroke="${tdPecaTe(i) ? "#ffe9a8" : "#cdbcff"}" stroke-width="4"/>`).join("");
   return { spot: "estacio", title: `El plànol de l'Estació: ${n} de 7 trossos`, hit: [862, 606, 176, 252], svg: `<g transform="translate(950 840)"><ellipse cy="14" rx="84" ry="15" fill="#000" opacity="0.32"/>

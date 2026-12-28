@@ -4,7 +4,7 @@
 // per a passar d'una a l'altra. Es descriu en metres amb tools/perspectiva.js i escriu js/data/ship-art.js.
 // Ús: node tools/nau.js [--preview sala fitxer.svg]
 //   control  (sala de control): finestral a l'espai, la consola i les dues pantalles (→ Informàtica)
-//   estar    (sala d'estar): la gata, la torre, la motxilla (→ Forestal) i l'escotilla (→ mapa)
+//   estar    (sala d'estar): el gat, la torre, la motxilla (→ Forestal) i l'escotilla (→ mapa)
 //   hivernacle: jardineres, llums de cultiu i un arbre jove
 //   trofeus  (sala de trofeus): prestatges amb les Matrícules d'Honor (les posa ship.js als `slots`)
 // Portes: control ⇄ estar ⇄ hivernacle ⇄ trofeus; dues més, tancades (control i trofeus).
@@ -15,7 +15,7 @@ const cam = camera({ cx: 800, cy: 410, eye: 1.45, d: 3.1, f: 1150 });
 const { P, poly, box, face, quad, shadow, figure, line, bbox } = cam;
 const W = 2.0, H = 2.5, BACK = 3.4, Z = -2.6;
 
-// la gata i la motxilla són les mateixes que a l'habitació (tools/habitacio.js)
+// el gat i la motxilla són les mateixes que a l'habitació (tools/habitacio.js)
 const habit = fs.readFileSync(path.join(__dirname, "habitacio.js"), "utf8");
 const GUPPY = habit.match(/const GUPPY = `([\s\S]*?)`;/)[1];
 // (amb ids propis, sh-*: si es feren servir els de l'habitació, que està amagada, no es pintarien)
@@ -128,11 +128,11 @@ function lectern(add, x, z, k = 1, theme = "info") {
   l += [[-0.16, 0.2], [0.12, 0.28], [0.22, 0.14], [-0.05, 0.34]].map(([dx, dy], i) => { const [px, py] = P(x + dx * k, (1.08 + dy) * k, z); return `<circle cx="${r(px)}" cy="${r(py)}" r="${(1.5 + (i % 2)).toFixed(1)}" fill="${T.glow}" class="sh-spark" style="animation-delay:-${i * 0.6}s"/>`; }).join("");
   add(l, { spot: "grimori", title: "Grimori de la nau: totes les criatures de tots els mons", hit: bbox([[x - 0.34 * k, 0, z], [x + 0.34 * k, 1.2 * k, z]]) });
 }
-// la gata (la Guppy), dormint en un coixí redó (→ ronca si la toques)
+// Guppy, el gat, dormint en un coixí redó (→ ronca si la toques)
 function cat(add, x, z) {
   const cushion = Array.from({ length: 20 }, (_, i) => { const a = i / 20 * Math.PI * 2; return P(x + Math.cos(a) * 0.42, 0.06, z + Math.sin(a) * 0.26).map(r).join(","); }).join(" ");
   add(`<polygon points="${cushion}" fill="#7a5ab8"/>` + figure(`<g transform="scale(1.7)"><g class="sh-cat">${GUPPY}</g><text class="sh-zz" x="-8" y="-24" font-size="10" font-weight="800" fill="#bfe4ff">z</text></g>`, x, 0.08, z),
-    { spot: "cat", title: "La gata", hit: bbox([[x - 0.45, 0, z], [x + 0.45, 0.5, z]]) });
+    { spot: "cat", title: "Guppy", hit: bbox([[x - 0.45, 0, z], [x + 0.45, 0.5, z]]) });
 }
 // les dues pantalles de l'ordinador (→ la sala d'estudi d'Informàtica de l'últim planeta)
 function pcs(add, x0, y0, z) {
@@ -169,7 +169,7 @@ room("control", "Sala de control", C.control, (add) => {
   ch += box({ x0: cx - 0.3, x1: cx + 0.3, y0: 0.55, y1: 1.25, z0: cz - 0.3, z1: cz - 0.22 }, { front: "#2e3a52", side: "#232c40", top: "#3a4a6a" });
   ch += quad(face({ x0: cx - 0.3, x1: cx + 0.3, y0: 0.55, y1: 1.25, z0: cz - 0.3, z1: cz - 0.22 }, "front"), 0.42, 0.1, 0.58, 0.9, `fill="#f2c200" opacity="0.7"`);
   add(ch);
-  // la gata, dormint al costat de la cadira
+  // el gat, dormint al costat de la cadira
   cat(add, -0.9, 1.3);
   // les dues portes: a l'esquerra, Botànica; a la dreta, Informàtica (i de totes dues, a la sala de trofeus). A cada sala,
   // la porta per on entres queda a l'altre costat: si hi vas per la dreta, en entrar la tens a l'esquerra

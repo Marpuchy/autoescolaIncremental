@@ -1,6 +1,6 @@
 // ===== LA NAU (acte 2) =====
 // La base de Marc i Alba: aparcada al mapa del sistema solar (js/td/act2.js). Per dins, cada sala és una escena en
-// perspectiva, com l'habitació, i es passa d'una a l'altra per les portes. Des de control (la gata; per la finestra
+// perspectiva, com l'habitació, i es passa d'una a l'altra per les portes. Des de control (Guppy, el gat; per la finestra
 // s'ix al mapa) hi ha dues portes: la sala d'Informàtica (els ordinadors → Informàtica i el grimori) i l'hivernacle de
 // Botànica (la motxilla → Forestal, amb molsa, i el grimori); totes dues porten a la sala de trofeus. L'ordinador i la
 // motxilla porten a la sala de l'últim planeta on has estat.
@@ -21,7 +21,7 @@ function tdShipIcon() {
 
 // ---- l'interior: cada sala és una escena en perspectiva (tools/nau.js → js/data/ship-art.js); les portes porten d'una a l'altra
 let tdShipRoom = "control";
-const TD_SHIP_BTN = { "sala:abi": "🟣 Estació del Silenci", "sala:abf": "🟢 Cúpula de kelp", "sala:mti": "🏢 El gratacel", "sala:mtf": "🌳 El parc", "sala:gli": "🧊 L'arxiu", "sala:glf": "🌲 La taigà", pc: "💻 Informàtica", bag: "🎒 Forestal", grimori: "📖 Grimori", notes: "📔 Notes", estacio: "🛰️ L'Estació", missatges: "📨 Missatges", "npc:tofol": "💬 Tòfol", "npc:ona": "💬 Ona", "npc:set": "💬 Set", "npc:filo": "💬 Filomena", "npc:baga": "💬 Baga", cistell: "🧺 El cistell", "record:set": "📋 El registre", "record:filo": "🧶 El racó de Filomena", far: "🏮 El far", hora: "🕰️ L'hora", mirar: "🔭 Telescopi", cat: "🐈 La gata", exit: "🪐 Mapa", lock: "🔒 Tancada", cine: "🎬 Cartellera", "cine:comics": null, "cine:mitics": null, "cine:fusions": null, "cine:gemmes": null, plant: null, case: null, memo: null };
+const TD_SHIP_BTN = { "sala:abi": "🟣 Estació del Silenci", "sala:abf": "🟢 Cúpula de kelp", "sala:mti": "🏢 El gratacel", "sala:mtf": "🌳 El parc", "sala:gli": "🧊 L'arxiu", "sala:glf": "🌲 La taigà", pc: "💻 Informàtica", bag: "🎒 Forestal", grimori: "📖 Grimori", notes: "📔 Notes", estacio: "🛰️ L'Estació", missatges: "📨 Missatges", "npc:tofol": "💬 Tòfol", "npc:ona": "💬 Ona", "npc:set": "💬 Set", "npc:filo": "💬 Filomena", "npc:baga": "💬 Baga", cistell: "🧺 El cistell", "record:set": "📋 El registre", "record:filo": "🧶 El racó de Filomena", far: "🏮 El far", hora: "🕰️ L'hora", mirar: "🔭 Telescopi", cat: "🐈 Guppy", exit: "🪐 Mapa", lock: "🔒 Tancada", cine: "🎬 Cartellera", "cine:comics": null, "cine:mitics": null, "cine:fusions": null, "cine:gemmes": null, plant: null, case: null, memo: null };
 function tdOpenShip(roomId = "control") {
   $("space").hidden = true; cancelAnimationFrame(tdSpaceRaf); document.body.classList.remove("space-open");
   $("ship").hidden = false; tdOnEarth = false;
@@ -110,7 +110,7 @@ function tdShipSpot(id) {
   else if (id === "mirar") tdMiraGlacera();
   else if (id === "exit") tdCloseShip();
   else if (id === "earth") tdGoEarth();
-  else if (id === "cat") { const c = document.querySelector("#ship-scene .sh-cat"); tdbRestart(c, "purr"); toast("🐈 Mrrrr… (la gata també ha vingut)", ""); }
+  else if (id === "cat") { const c = document.querySelector("#ship-scene .sh-cat"); tdbRestart(c, "purr"); toast("🐈 Mrrrr… (Guppy també ha vingut)", ""); }
   else if (id === "lock") toast("🔒 Esta porta encara no s'obri", "bad");
 }
 // Els Cors dels planetes: el de la Terra te'l confien els savis en acabar el món 6 de la teua sala (la resta, més avant)

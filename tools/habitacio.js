@@ -5,7 +5,7 @@
 // Planta (segons el plànol de l'autor), mirant des de la porta:
 //   la part esquerra és menys fonda (paret a z = 2.0) i a la dreta la paret del fons fa un racó més fons (z = 3.6),
 //   amb el doblec de la paret a x = -0.4. Llit a l'esquerra davant; prestatgeria menuda al racó esquerre (amb la
-//   placa L); escriptori a la paret del fons, a l'esquerra del racó; zona de la gata al racó del fons a la dreta;
+//   placa L); escriptori a la paret del fons, a l'esquerra del racó; zona del gat al racó del fons a la dreta;
 //   moble llarg (calaixera i vitrina) a la paret dreta. Versió minimalista: després es detalla.
 // Punts interactius: la placa L (→ DGT), l'ordinador (→ sala d'Informàtica) i la motxilla (→ sala del bosc de Forestal).
 const fs = require("fs"), path = require("path");
@@ -109,10 +109,10 @@ add(pcSvg, { spot: "study", title: "Ordinador: sala d'estudi d'Informàtica", hi
   add(s);
 }
 
-// ---------------------------------------------------------------- zona de la gata (groc al plànol): racó del fons a la dreta
+// ---------------------------------------------------------------- zona del gat (groc al plànol): racó del fons a la dreta
 {
   let s = "";
-  // torre de la gata, 3 nivells: (1) una caseta amb forat i una manteta, (2) una plataforma sobre dos pals
+  // torre del gat, 3 nivells: (1) una caseta amb forat i una manteta, (2) una plataforma sobre dos pals
   // i (3) dalt de tot una plataforma sobre un sol pal
   const tx0 = W - 0.44, tx1 = W - 0.04, tz0 = BACK - 0.72, tz1 = BACK - 0.08, PL = { front: "#efe6d4", side: "#ddd2be", top: "#f6efe0" };
   const cave = { x0: tx0, x1: tx1, y0: 0, y1: 0.36, z0: tz0, z1: tz1 };
@@ -130,7 +130,7 @@ add(pcSvg, { spot: "study", title: "Ordinador: sala d'estudi d'Informàtica", hi
   add(s);
 }
 
-// ---------------------------------------------------------------- peluix menut de la gata, davall de la finestra (un cocodril blau genèric)
+// ---------------------------------------------------------------- peluix menut del gat, davall de la finestra (un cocodril blau genèric)
 {
   const CROC = `<g transform="scale(0.9)"><ellipse cy="0" rx="10" ry="2.4" fill="#000" opacity="0.2"/>
     <ellipse cx="0" cy="-7" rx="8" ry="7" fill="#3a8ad8"/><ellipse cx="0" cy="-5.5" rx="4.5" ry="5" fill="#f2e2b0"/>
@@ -228,10 +228,10 @@ let plate;
   add(s);
 }
 
-// ---------------------------------------------------------------- la Guppy, la gata, dormint feta un rogle damunt del llit
+// ---------------------------------------------------------------- Guppy, el gat, dormint feta un rogle damunt del llit
 {
   // atigrada gris i bruna amb el pit, la panxa i les potes blanques, el nas rosa i la cua amb anells
-  // menudeta (encara és una gateta): uns 25 cm feta un rogle. Atigrada gris i bruna, ratlles fosques al llom (l'última,
+  // menudet (encara és un gatet): uns 25 cm feta un rogle. Atigrada gris i bruna, ratlles fosques al llom (l'última,
   // abans de la cua, és blanca) i la
   // «M» al front, la ratlla blanca entre els ulls, el morro, el pit, la panxa i les potes blancs; nas i orelles roses; la punta de la cua, blanca
   const GUPPY = `<g transform="scale(0.55)">

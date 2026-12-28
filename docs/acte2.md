@@ -4,7 +4,7 @@ Pla aprovat per l'usuari el 30/11/2026.
 
 **Estat:** fase 1 feta: `td.a2`, el sistema solar per la finestra de l'habitació, el lore, la tria de la Matrícula i el diari de bord. Codi a `js/td/act2.js`. Cada òrbita està en el seu propi pla (`tilt` i `rot`, `tdOrbitAt`). **La nau** (`js/td/ship.js`, dibuix generat per `tools/nau.js` → `js/data/ship-art.js`): aparcada al mapa. Per dins, cada sala és una escena en perspectiva i s'hi passa per portes detallades: rètol del color de la sala on du; les tancades, amb franges grogues i llum roig.
   - **Control:** finestral, consola i pantalles (→ Informàtica). Porta a la sala d'estar i una de tancada.
-  - **Sala d'estar:** escotilla (→ mapa), torre de la gata, la Guppy i sofà al fons amb els dos braços. La motxilla (→ Forestal) és a la sala de control, al costat de la cadira.
+  - **Sala d'estar:** escotilla (→ mapa), torre del gat, Guppy i sofà al fons amb els dos braços. La motxilla (→ Forestal) és a la sala de control, al costat de la cadira.
   - **Hivernacle:** plantes de veritat que es toquen i ensenyen una fitxa (`SHIP_PLANTS`): carrasca, pi blanc, margalló, romer, farigola, llentiscle i un tanc amb kelp gegant.
   - **Sala de trofeus:** sis vitrines, una per planeta (`slotAfter`), amb el **Cor** de cada planeta salvat (`TD_HEARTS`, `tdHeartSvg`). El de la Terra te'l confien els savis quan has superat les 100 onades dels 6 mons de la teua sala (`tdPlanetDone`), amb un missatge al correu. Fins llavors no es pot passar a l'acte 2 (ni a cap planeta següent). Portes al fons.
   - **On es torna:** en eixir d'una sala d'estudi es torna on s'havia entrat. Si ja vius a l'acte 2, per defecte és la nau (`tdGoHome`, `tdFromShip`).
@@ -368,7 +368,7 @@ Per ordre, una part acabada abans de començar la següent, carregant la skill q
 - **Recorregut** (08/12): control → (porta esquerra) hivernacle de Botànica o (porta dreta) Informàtica → (de totes dues)
   sala de trofeus, que té les dues portes al fons (esquerra Botànica, dreta Informàtica). Ja no hi ha porta tancada. A cada
   sala, la porta per on entres queda a l'altre costat (a Informàtica, control a l'esquerra i trofeus a la dreta).
-- **Control**: finestral (`exit` → mapa: s'ix per la finestra, amb una franja groga), consola, cadira i la gata (`cat`).
+- **Control**: finestral (`exit` → mapa: s'ix per la finestra, amb una franja groga), consola, cadira i Guppy, el gat (`cat`).
   L'escotilla de la paret dreta ja no hi és: ara hi ha la porta d'Informàtica.
 - **🌍 Tornar a la Terra** (`tdGoEarth`, botó de dalt de la nau i a la fitxa de la Terra del mapa): a l'habitació, amb
   `td.a2.last = "terra"`. `tdOnEarth` (es posa en obrir l'habitació, es lleva en obrir la nau) fa que l'eixida de les sales
