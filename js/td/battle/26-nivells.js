@@ -114,9 +114,9 @@ tdbSistema({
       if (e.rosT > 0) { if ((e.rosT -= dt) <= 0 && e.rosC && tdbCableViu(e.rosC)) tdbCableTalla(e.rosC, TD_NIV.cable.talla); }
       else if ((e.rosE = (e.rosE || 0) - dt) <= 0) { const [x, y] = tdbPos(e), c = tdb.cables.find(c => tdbCableViu(c) && tdbCableProp(x, y, c) < TD_NIV.cable.prop && !tdb.enemies.some(o => o !== e && o.rosT > 0 && o.rosC === c)); if (c) { e.rosC = c; e.rosT = TD_NIV.cable.rosega; e.rosE = d.rosega; tdbRestart(e.el, "vibrant"); } } }
     if (d.sona && tdbCada(e, "sonT", d.sona.cada, dt, 3)) { tdb.sonaT = tdb.time + d.sona.dur; const [x, y] = tdbS(...tdbPos(e)); tdbNumber(x, y - e.size - 14, "RIIING", "#ff9a9a", true); tdbFx("blast", x, y - e.size * 0.4, "#ff6a6a", 260); tdbRestart(e.el, "vibrant"); }
-    if (d.engolix && tdbCada(e, "engT", d.engolix.cada, dt, 3)) { // l'Embós: es menja la que té més prop i en guanya la vida
-      const [x, y] = tdbPos(e), o = tdb.enemies.filter(o => o !== e && o.hp > 0 && !o.def.boss && !o.def.giant && !o.def.fake && tdbDistTo(o, x, y) < d.engolix.radius).sort((a, b) => tdbDistTo(a, x, y) - tdbDistTo(b, x, y))[0];
-      if (o) { e.hp = Math.min(e.maxHp, e.hp + Math.max(o.hp * d.engolix.k, e.maxHp * 0.015)); o.hp = 0; o.el?.remove(); e.engN = Math.min(8, (e.engN || 0) + 1); tdbGrowArt(e, 1 + 0.05 * e.engN); tdbTellE(e, "nyam", "#e8e0b8"); } }
+    if (d.embossa && tdbCada(e, "engT", d.embossa.cada, dt, 3)) { // l'Embós: es menja la que té més prop i en guanya la vida
+      const [x, y] = tdbPos(e), o = tdb.enemies.filter(o => o !== e && o.hp > 0 && !o.def.boss && !o.def.giant && !o.def.fake && tdbDistTo(o, x, y) < d.embossa.radius).sort((a, b) => tdbDistTo(a, x, y) - tdbDistTo(b, x, y))[0];
+      if (o) { e.hp = Math.min(e.maxHp, e.hp + Math.max(o.hp * d.embossa.k, e.maxHp * 0.015)); o.hp = 0; o.el?.remove(); e.engN = Math.min(8, (e.engN || 0) + 1); tdbGrowArt(e, 1 + 0.05 * e.engN); tdbTellE(e, "nyam", "#e8e0b8"); } }
   },
   mort(e) { if (e.def.sona) tdb.sonaT = 0; },
 });

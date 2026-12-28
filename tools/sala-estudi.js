@@ -12,6 +12,7 @@ const cam = camera({ cx: 800, cy: 380, eye: 1.7, d: 4, f: 1500 });
 const { P, poly, box, face, quad, shadow, figure, line, bbox, corners } = cam;
 const W = 4.5, H = 4.5, BACK = 9;
 const ll = require("./llum-sala")(cam, { W, H, BACK });
+const cara = (...a) => `<g class="ll-p">${ll.cara(...a)}</g>`; // (ll-p: la llum pintada; amb la llum de veres, js/td/llum-viva.js, no es veu)
 const layers = [];
 const add = (svg, spot) => layers.push({ svg, ...(spot || {}) });
 const wallRect = (x0, y0, x1, y1, attrs) => { const [a, b] = P(x0, y1, BACK), [c, d] = P(x1, y0, BACK); return `<rect x="${r(a)}" y="${r(b)}" width="${r(c - a)}" height="${r(d - b)}" ${attrs}/>`; };
@@ -26,7 +27,7 @@ function lectern({ x, z, top = 1.0, w = 0.62, h = 0.44, tilt = 32, wood = "#2a22
   const plane = (u, v, lift = 0) => [x + (u - 0.5) * w, top + v * h * Math.sin(t) + lift, z - h * Math.cos(t) / 2 + v * h * Math.cos(t)];
   let s = shadow({ x0: x - 0.2, x1: x + 0.2, z0: z - 0.15, z1: z + 0.15 }, 0.12, 0.35);
   s += box({ x0: x - 0.06, x1: x + 0.06, y0: 0, y1: top, z0: z - 0.05, z1: z + 0.07 }, { front: wood, side: woodSide });
-  s += ll.cara({ x0: x - 0.06, x1: x + 0.06, y0: 0, y1: top, z0: z - 0.05, z1: z + 0.07 }, LLUM.portal, x < 0);
+  s += cara({ x0: x - 0.06, x1: x + 0.06, y0: 0, y1: top, z0: z - 0.05, z1: z + 0.07 }, LLUM.portal, x < 0);
   s += box({ x0: x - 0.22, x1: x + 0.22, y0: 0, y1: 0.05, z0: z - 0.18, z1: z + 0.18 }, { front: wood, side: woodSide, top: woodTop });
   s += poly([plane(0, 0, -0.02), plane(1, 0, -0.02), plane(1, 1, -0.02), plane(0, 1, -0.02)], `fill="${woodTop}"`);
   s += poly([plane(0, 0, -0.02), plane(1, 0, -0.02), plane(1, 0, -0.06), plane(0, 0, -0.06)], `fill="${wood}"`);
@@ -78,10 +79,11 @@ const V = "#9d8bff", G = "#3fdc8a", PINK = "#ff5ab0", GOLD = "#ffc23f", CYAN = "
   for (let z = 1.2; z < BACK; z += 0.9) f += line([-W, 0, z], [W, 0, z]);
   s += `<g stroke="#2b2350" stroke-width="1.4">${f}</g>`;
   // la llum a les parets: tot un poc fosc, el portal que ompli el fons i es perd per les parets, i cada canelobre damunt de la seua
-  s += `<rect x="-1600" y="-900" width="4800" height="2700" fill="#04050f" opacity="0.3"/>`;
+  s += `<g class="ll-p"><rect x="-1600" y="-900" width="4800" height="2700" fill="#04050f" opacity="0.3"/>`;
   for (const m of [-1, 1]) s += poly([[m * W, 0, 0], [m * W, 0, BACK], [m * W, H, BACK], [m * W, H, 0]], `fill="${ll.def(`ll-mur${m}`, `<linearGradient id="ll-mur${m}" x1="${m < 0 ? 0 : 1}" x2="${m < 0 ? 1 : 0}"><stop offset="0" stop-color="${LLUM.portal}" stop-opacity="0"/><stop offset="1" stop-color="${LLUM.portal}" stop-opacity="0.1"/></linearGradient>`)}"`);
   { const [px, py] = P(0, 2.05, BACK), k = cam.scale(BACK), [ax, ay] = P(-W, H, BACK), [bx, by] = P(W, 0, BACK); ll.def("ll-fons", `<clipPath id="ll-fons"><rect x="${r(ax)}" y="${r(ay)}" width="${r(bx - ax)}" height="${r(by - ay)}"/></clipPath>`); s += `<g clip-path="url(#ll-fons)">${ll.bassal(LLUM.portal, px, py, k * 4.6, k * 3.8, 0.75)}</g>`; }
   for (const [m, z] of CANELOBRES) s += ll.paret(LLUM.flama, m, 2.8, z, 1.6, 0.24);
+  s += "</g>";
   // finestres altes en arc amb estrels (paret del fons, als costats del portal)
   for (const cx of [-3.1, 3.1]) {
     const [a] = P(cx - 0.45, 0, BACK), [b] = P(cx + 0.45, 0, BACK), [, top] = P(0, 3.7, BACK), [, bot] = P(0, 1.8, BACK);
@@ -95,16 +97,16 @@ const V = "#9d8bff", G = "#3fdc8a", PINK = "#ff5ab0", GOLD = "#ffc23f", CYAN = "
   // (la segona no té flama ni es mou: hi crema la blava, que és una nota perduda; js/td/notes.js)
   [[-2.2, 3.4, 6.5], [-0.9, 3.8, 7.6], [1.3, 3.6, 7.2], [2.6, 3.3, 6], [0.3, 3.55, 5]].forEach(([x, y, z], i) => {
     const [px, py] = P(x, y, z), k = cam.scale(z) / 150, blava = i === 1;
-    s += `<g class="sl-candle" transform="translate(${r(px)} ${r(py)}) scale(${k.toFixed(3)})"><g ${blava ? "" : `class="sl-candle-in" style="animation-delay:${(-(x * 7 + z) % 4).toFixed(1)}s"`}>
-      ${ll.flama(blava ? LLUM.blava : LLUM.flama, 0, -19.5, 13)}<rect x="-5" y="-14" width="10" height="26" rx="2" fill="#efe6d0"/><rect x="-5" y="-14" width="10" height="9" rx="2" fill="${blava ? "#d8f0ff" : "#fff3cf"}"/>
+    s += `<g class="sl-candle ls-dalt" data-z="${z}" transform="translate(${r(px)} ${r(py)}) scale(${k.toFixed(3)})"><g ${blava ? "" : `class="sl-candle-in" style="animation-delay:${(-(x * 7 + z) % 4).toFixed(1)}s"`}>
+      <g class="ll-p">${ll.flama(blava ? LLUM.blava : LLUM.flama, 0, -19.5, 13)}</g><rect x="-5" y="-14" width="10" height="26" rx="2" fill="#efe6d0"/><rect x="-5" y="-14" width="10" height="9" rx="2" fill="${blava ? "#d8f0ff" : "#fff3cf"}"/>
       <path d="M-5 -12 q3 4 0 8" stroke="#d8ccb0" stroke-width="1.5" fill="none"/>${blava ? "" : `
       <path class="sl-flame" d="M0 -26 C5 -20 4 -15 0 -13 C-4 -15 -5 -20 0 -26 Z" fill="#ffe2a0"/>`}</g></g>`;
   });
   // candelers de ferro a les parets laterals, amb una espelma cadascun
   for (const [sx, z] of CANELOBRES) {
     const [px, py] = P(sx * W, 2.55, z), k = cam.scale(z) / 120, m = -sx; // m: cap a on ix de la paret
-    s += `<g transform="translate(${r(px)} ${r(py)}) scale(${k.toFixed(3)})">
-      ${ll.flama(LLUM.flama, m * 16, -28.5, 11)}
+    s += `<g class="ls-dalt" data-z="${z}" transform="translate(${r(px)} ${r(py)}) scale(${k.toFixed(3)})">
+      <g class="ll-p">${ll.flama(LLUM.flama, m * 16, -28.5, 11)}</g>
       <rect x="-3" y="-6" width="6" height="22" rx="2" fill="#2a2f45"/>
       <path d="M0 8 Q${m * 14} 8 ${m * 16} -4" stroke="#3a4060" stroke-width="4" fill="none" stroke-linecap="round"/>
       <ellipse cx="${m * 16}" cy="-4" rx="9" ry="3" fill="#3a4060"/>
@@ -162,7 +164,7 @@ add(rugSvg(-W + 0.02, -2.6, 6.75, 7.65, { base: "#1f2a4a", inner: "#2a3a66", lin
   ll.def("ll-reflex", `<linearGradient id="ll-reflex" x2="0" y2="1"><stop offset="0" stop-color="#cbb8ff" stop-opacity="0.065"/><stop offset="0.5" stop-color="#a98bff" stop-opacity="0.03"/><stop offset="1" stop-color="#8f7bff" stop-opacity="0"/></linearGradient>`);
   const reflex = [1.5, 1.35, 1.2, 1.05, 0.9, 0.75, 0.6, 0.45, 0.3].map(k => poly([[-1.05 * k, 0, BACK - 0.6], [1.05 * k, 0, BACK - 0.6], [2.1 * k, 0, 0.9], [-2.1 * k, 0, 0.9]], `fill="url(#ll-reflex)"`)).join("");
   ll.def("ll-terra", `<clipPath id="ll-terra">${poly([[-W, 0, -2.4], [W, 0, -2.4], [W, 0, BACK], [-W, 0, BACK]])}</clipPath>`);
-  add(`<g clip-path="url(#ll-terra)">${reflex}${ll.terra(LLUM.portal, 0, 7.9, 4.2, 0.62)}${ll.terra(LLUM.cercle, 0, 4.3, 2.3, 0.4)}${ll.terra(LLUM.cristall, 2.95, 6.4, 1.3, 0.3)}${L.map(l => l.taca).join("")}${COS.map(c => ll.ombra(c, LP)).join("")}</g>${L.map(l => l.raig).join("")}`);
+  add(`<g class="ll-p"><g clip-path="url(#ll-terra)">${reflex}${ll.terra(LLUM.portal, 0, 7.9, 4.2, 0.62)}${ll.terra(LLUM.cercle, 0, 4.3, 2.3, 0.4)}${ll.terra(LLUM.cristall, 2.95, 6.4, 1.3, 0.3)}${L.map(l => l.taca).join("")}${COS.map(c => ll.ombra(c, LP)).join("")}</g>${L.map(l => l.raig).join("")}</g>`);
 }
 
 // ---------------------------------------------------------------- porta d'eixida (paret esquerra, al fons) i rellotge de sorra
@@ -208,9 +210,9 @@ add(rugSvg(-W + 0.02, -2.6, 6.75, 7.65, { base: "#1f2a4a", inner: "#2a3a66", lin
   let s = "";
   const pB = { x0: 2.6, x1: 3.3, y0: 0, y1: 0.95, z0: 6.8, z1: 7.5 };
   s += shadow(pB, 0.1, 0.35) + box(pB, { front: "#241d3a", side: "#1c1630", top: "#30285a" });
-  s += ll.cara(pB, LLUM.portal, false) + quad(face(pB, "front"), 0.15, 0.15, 0.85, 0.22, `fill="${CYAN}" opacity="0.6"`);
+  s += cara(pB, LLUM.portal, false) + quad(face(pB, "front"), 0.15, 0.15, 0.85, 0.22, `fill="${CYAN}" opacity="0.6"`);
   const [cx, cy] = P(2.95, 1.55, 7.15), k = cam.scale(7.15) / 110;
-  s += `<g class="sl-crystal" transform="translate(${r(cx)} ${r(cy)}) scale(${k.toFixed(3)})">
+  s += `<g class="sl-crystal ls-dalt" data-z="7.15" transform="translate(${r(cx)} ${r(cy)}) scale(${k.toFixed(3)})">
     <g class="sl-bob">%CRYSTAL%</g></g>`;
   add(s, { spot: "upgrades", title: "Cristall: millores (vida, maná, saber)", hit: bbox([...corners(pB), [2.95, 2.2, 7.15]]) });
 }
@@ -258,7 +260,7 @@ add(rugSvg(-W + 0.02, -2.6, 6.75, 7.65, { base: "#1f2a4a", inner: "#2a3a66", lin
   g += openBook(gl.plane, { cover: "#3a2a7a", page: "#efe6d0", line: "#8a80c8", lines: [2, 7], ink: [
     ["#5a43d6", 3, [[0.25, 0.78], [0.25, 0.38]]], ["#5a43d6", 3, [[0.13, 0.58], [0.37, 0.58]]],
     ["#8a80c8", 2, [[0.1, 0.83], [0.16, 0.83]]], ["#8a80c8", 2, [[0.13, 0.8], [0.13, 0.86]]], ["#8a80c8", 2, [[0.34, 0.83], [0.4, 0.83]]], ["#8a80c8", 2, [[0.37, 0.8], [0.37, 0.86]]]] });
-  g += `<g class="sl-float" transform="translate(${r(gx)} ${r(gy - 34 * gk)}) scale(${gk.toFixed(3)})" font-family="ui-monospace, monospace" font-weight="700" font-size="13">
+  g += `<g class="sl-float ls-dalt" data-z="2.3" transform="translate(${r(gx)} ${r(gy - 34 * gk)}) scale(${gk.toFixed(3)})" font-family="ui-monospace, monospace" font-weight="700" font-size="13">
     <text class="sl-glyph" x="-22" y="-4" fill="${V}">+</text><text class="sl-glyph" x="2" y="-12" fill="${G}">;</text><text class="sl-glyph" x="20" y="-2" fill="${V}">λ</text></g>`;
   add(g, { spot: "grimori", title: "Grimori: les teues criatures i l'equip", hit: bbox([[-2.5, 0, 2.1], [-1.9, 0, 2.5], [-2.2, 1.65, 2.3]]) });
 }
@@ -286,7 +288,7 @@ add(rugSvg(-W + 0.02, -2.6, 6.75, 7.65, { base: "#1f2a4a", inner: "#2a3a66", lin
   // estrela de cinc puntes dibuixada al terra
   const star = [];
   for (let i = 0; i <= 5; i++) { const a = -Math.PI / 2 + i * 4 * Math.PI / 5; star.push(P(Math.cos(a) * 0.85, 0.006, z + Math.sin(a) * 0.4)); }
-  s += neon("M" + star.map(p => p.map(r).join(" ")).join(" L"), PINK, 1.6);
+  s = `<g data-v="sala">${s}${neon("M" + star.map(p => p.map(r).join(" ")).join(" L"), PINK, 1.6)}</g>`;
   // pedestal i pergamí que sura
   const [px, py] = P(0, 0.6, z), k = cam.scale(z) / 100;
   // pergamí d'invocació que sura: paper vell desplegat entre dos rotlles de fusta amb poms, un cercle
@@ -302,7 +304,7 @@ add(rugSvg(-W + 0.02, -2.6, 6.75, 7.65, { base: "#1f2a4a", inner: "#2a3a66", lin
   const roll = yy => `<rect x="-34" y="${yy - 4}" width="68" height="8" rx="4" fill="#8a5a32"/><rect x="-34" y="${yy - 4}" width="68" height="3" rx="1.5" fill="#b07a4a" opacity="0.8"/>
     <circle cx="-36" cy="${yy}" r="4.5" fill="${GOLD}"/><circle cx="36" cy="${yy}" r="4.5" fill="${GOLD}"/>`;
   const seal = `<path d="M-4 22 L-6 34 L0 30 L6 34 L4 22" fill="#9a1f2e"/><circle cy="22" r="6" fill="#b52a3a" stroke="#7a1420" stroke-width="1.2"/><text y="24.5" font-size="7" font-weight="900" text-anchor="middle" fill="#ffd0d6" font-family="Georgia, serif">Σ</text>`;
-  s += `<g class="sl-scroll" transform="translate(${r(px)} ${r(py)}) scale(${k.toFixed(3)})"><g class="sl-bob"><g transform="rotate(-6)">
+  s += `<g class="sl-scroll" data-z="4.3" transform="translate(${r(px)} ${r(py)}) scale(${k.toFixed(3)})"><g class="sl-bob"><g transform="rotate(-6)">
     <g class="sl-paper">${paper}</g><g class="sl-roll-t">${roll(-26)}</g><g class="sl-roll-b">${roll(24)}${seal}</g></g></g></g>`;
   add(s, { spot: "gacha", title: "Altar: invocar criatures amb pergamins", hit: bbox([[-1.25, 0, z - 0.6], [1.25, 0, z + 0.6], [0, 1.5, z]]) });
 }
@@ -319,9 +321,10 @@ add(rugSvg(-W + 0.02, -2.6, 6.75, 7.65, { base: "#1f2a4a", inner: "#2a3a66", lin
     s += `<path d="M${r(ax + 6)} ${r(ay + 6)} H${r(cx - 6)} V${r(cy - 4)} L${r(mx)} ${r(my - 9)} L${r(ax + 6)} ${r(cy - 4)} Z" fill="none" stroke="${GOLD}" stroke-width="1" opacity="0.6"/>`;
     s += `<text x="${r(mx)}" y="${r((ay + cy) / 2 + 12)}" text-anchor="middle" font-family="Georgia, serif" font-size="34" font-weight="700" fill="${c}" opacity="0.9">${glyph}</text>`;
   }
+  s = `<g data-v="sala">${s}</g>`;
   // piles de llibres a terra, al costat de la prestatgeria (llibres de 4-6 cm de gruix)
   for (const [x, z, n] of [[-3.55, 3.3, 4], [-3.2, 2.15, 3]]) {
-    let y = 0;
+    let y = 0; s += `<g data-v="llibres${n}">`;
     for (let i = 0; i < n; i++) {
       const th = 0.055, w = 0.3, d = 0.21, dx = (i % 2 ? 1 : -1) * 0.012; // llibres de la mateixa mida, apilats una mica desplaçats
       const c = ["#8a2a4a", "#2f6fc0", "#1f9e5c", "#a37a2a", "#5a43d6"][(i + n) % 5];
@@ -329,6 +332,7 @@ add(rugSvg(-W + 0.02, -2.6, 6.75, 7.65, { base: "#1f2a4a", inner: "#2a3a66", lin
         { front: c, side: "#efe6d0", top: c });
       y += th;
     }
+    s += "</g>";
   }
   add(s);
 }
@@ -350,7 +354,7 @@ add(rugSvg(-W + 0.02, -2.6, 6.75, 7.65, { base: "#1f2a4a", inner: "#2a3a66", lin
   const [sx, sy] = P(1.9, 0, 2.4), k = cam.scale(2.4) / 100;
   // ombra de contacte als peus; el dibuix (viewBox -4 -6 152 160 → 100 × 105) toca terra a la y 150
   rug += `<ellipse cx="${r(sx)}" cy="${r(sy)}" rx="${r(46 * k)}" ry="${r(10 * k)}" fill="#000" opacity="0.35"/>`;
-  add(`${rug}<g transform="translate(${r(sx)} ${r(sy)}) scale(${k.toFixed(3)})"><g transform="translate(-50 -101)">%STUDENT%</g></g>`,
+  add(`<g data-v="sala">${rug}</g><g data-v="estudiant" transform="translate(${r(sx)} ${r(sy)}) scale(${k.toFixed(3)})"><g transform="translate(-50 -101)">%STUDENT%</g></g>`,
     { spot: "student", title: "Estudiant: artefactes", hit: [r(sx - 60 * k), r(sy - 112 * k), r(120 * k), r(120 * k)] });
 }
 
@@ -360,7 +364,7 @@ add(rugSvg(-W + 0.02, -2.6, 6.75, 7.65, { base: "#1f2a4a", inner: "#2a3a66", lin
   const x = -1.43, z = 1.8, X0 = x - 0.19, X1 = x + 0.19, Z0 = z - 0.17, Z1 = z + 0.17, Y0 = 0.9, Y1 = 1.1, R = 0.19;
   let s = shadow({ x0: X0, x1: X1, z0: Z0, z1: Z1 }, 0.05, 0.3);
   s += box({ x0: x - 0.15, x1: x + 0.15, y0: 0, y1: 0.03, z0: z - 0.12, z1: z + 0.12 }, { front: "#3b3160", side: "#2d2548", top: "#463a72" });
-  s += box({ x0: x - 0.04, x1: x + 0.04, y0: 0.03, y1: Y0, z0: z - 0.04, z1: z + 0.04 }, { front: "#2d2548", side: "#221c3a" }) + ll.cara({ x0: x - 0.04, x1: x + 0.04, y0: 0.03, y1: Y0, z0: z - 0.04, z1: z + 0.04 }, LLUM.portal, true);
+  s += box({ x0: x - 0.04, x1: x + 0.04, y0: 0.03, y1: Y0, z0: z - 0.04, z1: z + 0.04 }, { front: "#2d2548", side: "#221c3a" }) + cara({ x0: x - 0.04, x1: x + 0.04, y0: 0.03, y1: Y0, z0: z - 0.04, z1: z + 0.04 }, LLUM.portal, true);
   // cos: caixa de metall fosc amb el sostre en mig cilindre (tires del darrere cap al davant, de l'esquerra a la dreta)
   s += box({ x0: X0, x1: X1, y0: Y0, y1: Y1, z0: Z0, z1: Z1 }, { front: "#3b3160", side: "#2d2548" });
   const arc = (a, zz) => [x - R * Math.cos(a), Y1 + R * Math.sin(a), zz], N = 12;
@@ -400,8 +404,10 @@ const defs = `${cam.defs}
   <radialGradient id="sl-portal"><stop offset="0" stop-color="#ffffff" stop-opacity="0.9"/><stop offset="0.25" stop-color="#b48cff"/><stop offset="0.7" stop-color="#3a1f8a"/><stop offset="1" stop-color="#120a30"/></radialGradient>
   <radialGradient id="sl-portal-glow"><stop offset="0" stop-color="#9d8bff" stop-opacity="0.35"/><stop offset="1" stop-color="#9d8bff" stop-opacity="0"/></radialGradient>
   <radialGradient id="sl-vignette" gradientUnits="userSpaceOnUse" cx="800" cy="450" r="1150"><stop offset="0.42" stop-color="#000" stop-opacity="0"/><stop offset="0.8" stop-color="#000" stop-opacity="0.55"/></radialGradient>`;
-add(`<rect x="-1600" y="-900" width="4800" height="2700" fill="url(#sl-vignette)" pointer-events="none"/>`); // també fora del viewBox: sense bandes
+add(`<rect x="-1600" y="-900" width="4800" height="2700" fill="url(#sl-vignette)" pointer-events="none" class="ll-p"/>`); // també fora del viewBox: sense bandes
 
+// de quin tros és cada capa, per a la llum de veres: els que estan apegats a la sala (parets, terra, catifes, porta) van junts; el portal, el pergamí i el cristall es queden dibuixats
+["sala", "planta", "sala", null, "sala", null, "peu", "prestatgeria", "grimori", "bestiari", null, null, null, "bustia", null].forEach((v, i) => { if (v) layers[i].svg = `<g data-v="${v}">${layers[i].svg}</g>`; });
 const DEFS = defs + ll.defs();
 const out = `// GENERAT per tools/sala-estudi.js (no l'edites a mà: canvia l'escena allà i torna a executar-lo)
 // Capes de la sala d'estudi (del fons cap al davant). Les capes amb \`spot\` són punts interactius (js/td/lobby.js).

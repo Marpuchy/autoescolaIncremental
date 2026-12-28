@@ -49,7 +49,7 @@ Object.assign(TD_ENEMIES, {
                 why: "Al buit no hi ha línia. Amb electricitat sona encara més fort.",
                 lore: "La seua telefonada és important per a nosaltres. És vosté el número quatre-cents dotze.",
                 desc: "Mentre sona, cap cable funciona." },
-  embos:      { name: "L'Embós", hp: 1700, speed: 22, lives: 15, mana: 120, saber: 120, size: 192, boss: true, estacio: true, engolix: { cada: 4, radius: 240, k: 0.8 }, weak: "foc", strong: "aigua",
+  embos:      { name: "L'Embós", hp: 1700, speed: 22, lives: 15, mana: 120, saber: 120, size: 192, boss: true, estacio: true, embossa: { cada: 4, radius: 240, k: 0.8 }, weak: "foc", strong: "aigua",
                 why: "És greix: s'ha de fondre. Tirar-li aigua és com ha començat tot.",
                 lore: "Oli, tovalloletes i «això es pot tirar pel vàter».",
                 desc: "Engolix les que té a prop i en recupera vida." },

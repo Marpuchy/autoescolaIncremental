@@ -146,7 +146,9 @@ function tdbPasEnemics(dt) {
       if (tdb.lives <= 0) { tdb.lives = 0; if (tdb.idle) tdbWaveLost(); else tdbFinish(false); return false; }
     }
   }
-  tdb.enemies = tdb.enemies.filter(e => e.hp > 0);
+  // (Marc, 28/12: un cap es quedava dibuixat a l'entrada) Si la vida d'una deixa de ser un número, val la que li quedava; i cap que ja no hi siga es queda al mapa
+  for (const e of tdb.enemies) if (Number.isNaN(e.hp)) { console.error(`${e.type}: la vida ha deixat de ser un número`); e.hp = Number.isFinite(e.hpDrawn) ? e.hpDrawn : e.maxHp; }
+  tdb.enemies = tdb.enemies.filter(e => { if (e.hp > 0) return true; if (e.el?.isConnected && !e.el.classList.contains("dying") && !e.el.classList.contains("holo-off")) e.el.remove(); return false; });
   if (tdb.rumors) tdb.rumors = tdb.rumors.filter(e => e.hp > 0);
   return true;
 }
