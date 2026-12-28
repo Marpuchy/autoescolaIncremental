@@ -401,5 +401,4 @@ function tdbBuildView() {
   tdbAuraMarks(true); // en tornar a pintar el mapa (girar la pantalla), les arrels ja estan crescudes
   tdbDarkDraw(); tdb.vents = null; tdbBubblesDraw();
   if (typeof tdbLlum !== "undefined") tdbLlum.munta(); // (la llum del món, si en té: 29-llum.js)
-  if (typeof tdLV !== "undefined") tdLV.mon.munta(); // (prova: la llum de veres al món 1, llum-viva.js)
 }
