@@ -26,6 +26,34 @@ Al 6 els dos veuen el mateix Cor. En recuperar-lo, les dues mitats es tornen a a
 ## Fet
 - (29/12) **Les dues sales**, només en proves: `fji` (la Fosa) i `fjf` (el Jardí de cendra). Dibuix: `tools/sala-forja.js`; registre, llum i notes: `js/td/forja.js` (`TD_FORJA_LIVE = false`: a la web no se'n registra ni se'n descarrega res). Tres objectes amagats a cada una: Brau, el fonedor, i Alma, la jardinera. Prova: `tools/proves/forja.py`.
 
+## Enemics i criatures (triats per Marc, 29/12)
+Normal · cap de l'onada 50 · cap final:
+
+| # | Informàtica | Forestal |
+|---|---|---|
+| 1 | Ventilador a tope · Cafetera infinita · Procés en segon pla | Escarabat del foc · Crosta de cendra · Núvol ardent |
+| 2 | Hora extra · Fum que tapa · Xemeneia que no para | Remolí de cendra · Pluja àcida · Lahar |
+| 3 | Martell automàtic · Cadena de muntatge · Martinet | Escorpí de basalt · Despreniment · Gegant de columnes |
+| 4 | Peça defectuosa · Motle trencat · La còpia número mil | Bacteri del sofre · Bombolla àcida · Guèiser cec |
+| 5 | Carregador que crema · Curtcircuit · Reunió eterna | Gota de lava · Bomba volcànica · Riu que no s'apaga |
+| 6 | Espurna solta · Reactor sense fre · **El Burnout** | Brasa errant · Cor de cendra · **La Gran Cendra** |
+
+| Camp | Comuna o rara | Èpica o llegendària | Llegendària | Mítica |
+|---|---|---|---|---|
+| Matemàtiques | Paràbola solar | Sèrie de Fourier | Atractor de Lorenz | Fènix fractal |
+| Programació | Compilador en calent | Bucle de forja | Recol·lector de brossa | Drac del kernel |
+| Màquina | Soldador | Vàlvula de pressió | Martell piló | Motor Stirling |
+| Lògica i dades | Porta NOT tèrmica | Arbre de decisió en flames | Cadena de Màrkov | Dimoni de Maxwell |
+| Monts | Pi carrasc | Surera | Sequoia gegant | Drago mil·lenari |
+| Quadern | Mostra de cendra | Dron tèrmic | Torre de guaita | Mapa de colades |
+| Fauna | Sargantana de lava | Milà del foc | Iguana rosa del volcà | Salamandra del nucli |
+| Conservació | Epilobi | **Caragol volcànic (llegendari)** | Espasa de plata | Primer bosc |
+
+- **Món 4:** Calor i Pluja de cendra. **Món 6:** el **batec**: el Cor de la Forja batega i, a l'atzar, canvia de lloc les criatures.
+
+## Per aprovar
+- Quines de la segona columna són llegendàries; quantes canvien de lloc amb cada batec; els dibuixos del món 1 (`tools/esbossos/forja-mon1.js`) i el vestíbul (`node tools/sala-forja.js --vestibul eixida.json`).
+
 ## Falta
 - El vestíbul, amb les seues notes (mentrestant, eixir porta a la nau), el viatge i el correu d'arribada.
-- Els enemics i les criatures (proposats, per triar) i els mons (801-806 i 901-906; compte amb `tdPlanetOfWorld`).
+- Els mons (801-806 i 901-906; compte amb `tdPlanetOfWorld`).
