@@ -12,9 +12,20 @@
  * @property {number} r   fins on arriba
  * @property {number} f   força (0 … 1)
  */
-/** @typedef {{ cami: number, fosc: number, llums?: Llum[] }} LlumMon   cami: l'amplària del camí · fosc: com de fosc és on no arriba cap llum · llums: les del decorat */
+/**
+ * @typedef {Object} LlumMon
+ * @property {number} cami      l'amplària del camí
+ * @property {number} fosc      com de fosc és on no arriba cap llum
+ * @property {Llum[]} [llums]   llums que no es veuen al mapa però hi són (la lluna, d'un cel obert)
+ * @property {{ q: string, r: number, f: number, c?: string }[]} [decorat]   les coses dibuixades al fons que fan llum: q, el selector; el lloc i el color, els del dibuix (o c)
+ */
 const TDB_LLUMS = {
   1: { cami: 86, fosc: 0.5 }, // la Biblioteca Arcana: tancada i a les fosques. Només el cristall, la torre i les criatures
+  2: { cami: 80, fosc: 0.45, decorat: [{ q: ".tdb-led", r: 230, f: 0.6 }] }, // el Laboratori: els LED soldats a la placa
+  3: { cami: 84, fosc: 0.45, decorat: [{ q: ".tdb-led", r: 190, f: 0.3 }] }, // els Servidors: les llumetes dels racks
+  4: { cami: 92, fosc: 0.3, llums: [{ x: -260, y: -420, c: "196,214,255", r: 2500, f: 0.62 }] }, // el Núvol: a l'aire lliure, de nit. La lluna, dalt a l'esquerra
+  5: { cami: 90, fosc: 0.45, decorat: [{ q: ".tdb-jelly", r: 300, f: 0.6, c: "197,140,255" }, { q: ".tdb-led", r: 90, f: 0.2 }] }, // el Servidor Abissal: ací baix no arriba el sol. Les meduses i els racks enfonsats
+  6: { cami: 84, fosc: 0.5, decorat: [{ q: ".tdb-slide", r: 520, f: 0.8 }] }, // la Defensa del TFG: la sala d'actes amb els llums apagats, i la pantalla
 };
 // les criatures que fan llum, i quanta: les d'un element que brilla, i les que ja en fan a les fosques de l'Abisme (light)
 const TDB_BRILLA = { llum: 1, foc: 0.9, electric: 0.9, neo: 0.9, arca: 0.6, buit: 0.6 };
@@ -35,8 +46,14 @@ const tdbLlum = (() => {
   function llums(L) {
     const [cx, cy] = tdbS(...tdb.world.crystal), [ex, ey] = tdbS(...tdb.world.student), bosc = tdBase(tdb.world.mode) === "forestal", fanal = bosc ? "216,255,106" : "255,194,63";
     return [{ x: cx, y: cy, c: bosc ? "150,240,120" : "74,216,255", r: 620, f: 1, terra: 40 }, ...[-1, 1].map(s => ({ x: ex + s * 60, y: ey + 54, c: fanal, r: 170, f: 0.5, terra: 0 })),
-      ...(L.llums || []).map(l => { const [x, y] = tdbS(l.x, l.y); return { terra: 0, ...l, x, y }; }),
+      ...G.decorat, ...(L.llums || []).map(l => { const [x, y] = tdbS(l.x, l.y); return { terra: 0, ...l, x, y }; }),
       ...Object.values(tdb.towers).flatMap(t => { const f = tdbBrilla(t.id); if (!f) return []; const [x, y] = tdbS(...tdb.world.slots[t.slot]), D = TD_DEFENDERS[t.id]; return [{ x, y: y - 8, c: colorDe(t, D), r: 300, f: 0.75 * f, terra: 42, slot: t.slot }]; })];
+  }
+  // les coses del fons que fan llum: on són i de quin color (es mira una vegada, en obrir el mapa)
+  function decorat(L) {
+    const bg = $("tdb-bg"), M = bg?.getCTM()?.inverse(); if (!M) return []; return (L.decorat || []).flatMap(({ q, r, f, c }) => [...bg.querySelectorAll(q)].flatMap(e => {
+      const b = e.getBBox(), m = M.multiply(e.getCTM()), X = b.x + b.width / 2, Y = b.y + b.height / 2, [x, y] = tdbS(m.a * X + m.c * Y + m.e, m.b * X + m.d * Y + m.f), F = {}; for (const n of [e, ...e.querySelectorAll("[fill]")]) { const v = n.getAttribute("fill"); if (v) F[v] = (F[v] || 0) + 1; }
+      return [{ x, y, c: c || rgb(Object.keys(F).sort((a, z) => F[z] - F[a])[0]), r, f, terra: 0 }]; }));
   }
   // les vores del camí, a trossets: [x, y, cap on mira]. Les que cauen dins d'un altre tros de camí no compten
   function vores(W) {
@@ -64,7 +81,7 @@ const tdbLlum = (() => {
     document.querySelectorAll(".tdb-ll").forEach(e => e.remove()); $("tdb-map")?.querySelectorAll(".tdb-ll").forEach(e => e.remove()); G = null; clau = "-";
     const L = tdbLlumDe(), m = L && $("tdb-map"), w = m?.clientWidth, h = m?.clientHeight; if (!w || !h) return; const [vx, vy, vw, vh] = tdb.view, k = Math.min(w / vw, h / vh), q = Math.min(1, 1200 / Math.max(w, h));
     const c = document.createElement("canvas"); c.className = "tdb-ll"; c.width = Math.round(w * q); c.height = Math.round(h * q); $("tdb-svg").before(c);
-    G = { L, c, q, g: { k, x: (w - vw * k) / 2 - vx * k, y: (h - vh * k) / 2 - vy * k }, vores: vores(L.cami) }; mira();
+    G = { L, c, q, g: { k, x: (w - vw * k) / 2 - vx * k, y: (h - vh * k) / 2 - vy * k }, vores: vores(L.cami), decorat: decorat(L) }; mira();
   }
   // es torna a pintar només si n'hi ha alguna de nova o de menys
   function mira() { if (!G) return; const n = Object.values(tdb.towers).map(t => `${t.slot}${t.id}`).join(); if (n === clau) return; clau = n; pinta(); }

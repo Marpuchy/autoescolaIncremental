@@ -287,11 +287,9 @@ function tdbDefenseBackground(world) {
   }
   return `<rect x="-1600" y="-900" width="4800" height="2700" fill="#1e140c"/>${planks}
     <radialGradient id="tdb-vig" gradientUnits="userSpaceOnUse" cx="800" cy="450" r="1150"><stop offset="0.45" stop-color="#000" stop-opacity="0"/><stop offset="0.85" stop-color="#000" stop-opacity="0.6"/></radialGradient>
-    <radialGradient id="tdb-spot" gradientUnits="userSpaceOnUse" cx="1200" cy="200" r="900"><stop offset="0" stop-color="#ffe8b0" stop-opacity="0.14"/><stop offset="1" stop-color="#ffe8b0" stop-opacity="0"/></radialGradient>
     ${chairs}${screen}${table}
     ${lines(100, 'stroke="#000" opacity="0.35" transform="translate(8 16)"')}${lines(84, 'stroke="#6a1a24"')}${lines(70, 'stroke="#8a2430"')}
     ${lines(60, 'stroke="#c8963a" stroke-dasharray="2 14" opacity="0.5"')}${lines(4, 'stroke="#ffd27a" stroke-dasharray="10 26" opacity="0.45" class="tdb-flow"')}
-    <rect x="-1600" y="-900" width="4800" height="2700" fill="url(#tdb-spot)"/>
     <rect x="-1600" y="-900" width="4800" height="2700" fill="url(#tdb-vig)" pointer-events="none"/>`;
 }
 function tdbServerBackground(world) {
