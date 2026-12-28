@@ -32,6 +32,7 @@
 .tdb-range-circle { fill: rgba(157, 139, 255, 0.08); stroke: #9d8bff; stroke-width: 2; stroke-dasharray: 8 8; pointer-events: none; }
 .tdb-range-circle.preview { fill: rgba(255, 226, 122, 0.07); stroke: #ffe27a; animation: td-rune calc(1.2s / var(--tv, 1)) linear infinite; }
 .tdb-slot.picking .tdb-slot-ring { stroke: #ffe27a; fill: rgba(255, 226, 122, 0.14); animation: td-rune calc(1s / var(--tv, 1)) linear infinite; }
+.tdb-enemy :where(.tde:not(.tde-meme)) { animation: none; } /* (el pas el fa tdbPas, 08-bucle.js) */
 .tdb-enemy .tde { transition: opacity calc(0.3s / var(--tv, 1)); }
 .tdb-enemy.stealth .tde { opacity: 0.18; }
 .tdb-enemy.stealth .tdb-hp { display: none; }

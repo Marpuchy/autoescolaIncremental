@@ -89,7 +89,7 @@ Object.assign(TD_COMICS, {
 
 // ---------------------------------------------------------------- com es formen a la pantalla d'invocació (cerimonia.js): el mateix esquelet, peça a peça.
 for (const [id, c] of [["falcosolar", "#ffc23f"], ["mantalba", "#ff9ab0"]]) TD_MUNTES[id] = (svg, g) => {
-  const k = TD_K(svg, g), v = g.querySelector(".viu"), t0 = performance.now() + 500; if (v) { v._viu = () => { const q = (performance.now() - t0) / 2400; if (q > 1.4) { v._viu = null; v._t0 = performance.now() / 1000; } const b = TD_VIU.lim(1.5 - q); return { bat: 0.6 * TD_VIU.lim(q - 0.9), volta: 0, balanc: 0, neix: TD_VIU.lim(q), carrega: q > 0.5 ? b : 0, llum: 0.3 + b, amp: 0.2 + 0.7 * TD_VIU.lim(q * 2 - 1) * b, foc: Math.sin(TD_VIU.lim((q - 0.8) / 0.6) * Math.PI) }; }; TD_VIU[id].posa(v, { t: 0, neix: 0 }); TD_VIU.mira(); }
+  const k = TD_K(svg, g), v = g.querySelector(".viu"), t0 = performance.now() + 500; if (v) { v._viu = () => { const q = (performance.now() - t0) / 2400; if (q > 1.4) { v._viu = null; v._t0 = performance.now() / 1000; } const b = TD_VIU.lim(1.5 - q); return { bat: TD_VIU.lim(q - 0.9), cercle: null, corba: 0, estira: 0, neix: TD_VIU.lim(q), carrega: q > 0.5 ? b : 0, llum: 0.3 + b, amp: 0.2 + 0.7 * TD_VIU.lim(q * 2 - 1) * b, foc: Math.sin(TD_VIU.lim((q - 0.8) / 0.6) * Math.PI) }; }; TD_VIU[id].posa(v, { t: 0, neix: 0 }); TD_VIU.mira(); }
   k.flaix(60, 92, 0, "#fff6c8", 60, 1100); k.flaix(60, 56, 2700, c, 110, 1000); k.anells(60, 56, 2700, c, { n: 4, r: 100, pas: 160 }); k.esclat(60, 56, 2700, [c, "#fff", "#ffe27a"], 22, 66, 3);
   return 4200;
 };

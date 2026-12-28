@@ -672,11 +672,19 @@ function tdbEndPrize() {
 // ---------------------------------------------------------------- pintar
 // una classe que depén de l'estat, mirada a cada fotograma: només es toca el DOM quan canvia
 function tdbFlag(o, n, cls, on) { const F = o.flags ||= {}; on = !!on; if (F[cls] === on && F["_" + cls] === n) return; F[cls] = on; F["_" + cls] = n; n.classList.toggle(cls, on); }
+// Com caminen (Marc, 28/12: «de sobte paren i van rectes»). El vaivé ix del que avancen: si van lentes, a poc a poc; parades, quietes. Abans era una animació CSS, i es
+// perdia quan el dispositiu anava just (16-qualitat.js) o quan una superfície en posava una altra damunt (el gel, l'aigua, l'onada…).
+const TDB_PAS = { notificacio: [0.085, 0, 46], procrastinacio: [0.022, 0.8, 60] }, TDB_PAS0 = [0.05, 1.8, 74]; // [salt (part de la mida), balanceig (graus), unitats de camí per volta]
+function tdbPas(e) {
+  if (tdbCalm?.matches || e.hooked || e.suck) return ""; const d = Math.abs(e.dist - (e.pasD ?? e.dist)); e.pasD = e.dist; const [H, R, V] = TDB_PAS[e.def.art || e.type] || TDB_PAS0;
+  e.pas = (e.pas ?? e.uid * 1.7) + Math.min(d, 30) * 6.2832 / V; e.pasA = (e.pasA ?? 0) + ((d > 0.01 ? 1 : 0) - (e.pasA ?? 0)) * 0.12; if (e.pasA < 0.02) return ""; const K = e.pasA * (TDB_Q_DEMO ? 1.7 : 1), s = Math.sin(e.pas); // (a la demostració, més: es veu de prop)
+  return ` translate(0 ${(-Math.abs(s) * Math.min(9, e.size * H) * K).toFixed(1)})${R ? ` rotate(${(Math.cos(e.pas) * R * K).toFixed(1)})` : ""}`;
+}
 function tdbRender() {
   tdbLightsDraw();
   for (const e of tdb.enemies) {
     const [x, y] = tdbS(...tdbPos(e));
-    e.el.setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)})`);
+    e.el.setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)})${tdbPas(e)}`);
     if (e.hp !== e.hpDrawn) { e.hpDrawn = e.hp; e.hpBar.setAttribute("width", Math.max(0, 50 * e.hp / e.maxHp).toFixed(1)); }
     // si la barra de vida (i la icona de l'Algoritme) quedaria fora per dalt, va davall dels peus
     const low = y - e.size - 16 < 0;

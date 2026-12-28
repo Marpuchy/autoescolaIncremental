@@ -1578,7 +1578,7 @@ Object.assign(TD_ARTIFACTS, {
                desc: lvl => `Fils de fibra òptica pels ventalls de les branquies, amb la punta que s'encén. +${Math.round(0.12 * tdArtMult(lvl) * 100)} % d'abast.` },
   fumarola:  { name: "Pell de fumarola", icon: "🌋", slot: "pell", boss: "fumarolasil", world: 202, stat: "waveMana", value: 0.12, skin: "fumarola",
                desc: lvl => `L'ajolot es torna de basalt negre, amb esquerdes de lava lila que bateguen. +${Math.round(0.12 * tdArtMult(lvl) * 100)} % de maná per onada.` },
-  llanterna: { name: "Llanterna del rap", icon: "🏮", slot: "ma", boss: "rap", world: 203, stat: "dmg", value: 0.12, stat2: "light", value2: 0.25,
+  llumrap: { name: "Llanterna del rap", icon: "🏮", slot: "ma", boss: "rap", world: 203, stat: "dmg", value: 0.12, stat2: "light", value2: 0.25,
                desc: lvl => `L'esquer lluminós del rap, en una canya que l'ajolot sosté. +${Math.round(0.12 * tdArtMult(lvl) * 100)} % de dany i i, a la foscor, totes les criatures fan llum al voltant (${Math.round(90 + 240 * 0.25 * tdArtMult(lvl))}) i les que ja en feien, +${Math.round(0.25 * tdArtMult(lvl) * 100)} %.` },
   petxines:  { name: "Diadema de petxines", icon: "🐚", slot: "cap", boss: "xarxafantasma", world: 301, stat: "range", value: 0.12,
                desc: lvl => `Una diadema de petxines, estreles de mar i perles entre les fulles de la corona. +${Math.round(0.12 * tdArtMult(lvl) * 100)} % d'abast.` },

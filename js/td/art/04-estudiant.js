@@ -348,7 +348,7 @@ Object.assign(TD_AXO_WEAR, {
       <circle class="tw tw0" cx="134.5" cy="-9" r="3" fill="#7fff9a"/><circle cx="134.5" cy="-9" r="7" fill="#7fff9a" opacity="0.2"/>
       <g transform="translate(131 14)"><rect x="-1" y="-6" width="11" height="8" rx="2" fill="#2a3240" stroke="#7fd1ff" stroke-width="1"/><circle cx="3" cy="-2" r="1" fill="#7fff9a"/><circle cx="7" cy="-2" r="1" fill="#7fd1ff"/>
         <path d="M-1 0 C-5 1 -6 -2 -4 -4 M0 2 l-3 4 M4 2 l-1 4 M8 2 l1 4" stroke="#e8705a" stroke-width="1.4" fill="none" stroke-linecap="round"/><circle cx="-4" cy="-4" r="1" fill="#0a1220"/></g></g>` },
-  llanterna: { hides: ["foot-l"], front: () => `<g class="llanterna"><path d="M40 120 Q30 86 22 56 Q16 36 2 26" stroke="#2a2030" stroke-width="4.4" fill="none" stroke-linecap="round"/>
+  llumrap: { hides: ["foot-l"], front: () => `<g class="llanterna"><path d="M40 120 Q30 86 22 56 Q16 36 2 26" stroke="#2a2030" stroke-width="4.4" fill="none" stroke-linecap="round"/>
       <path d="M39 114 Q30 86 23 60" stroke="#5a4a6a" stroke-width="1.4" fill="none" stroke-linecap="round"/>
       <path d="M2 26 Q-6 28 -6 38" stroke="#2a2030" stroke-width="1.6" fill="none" stroke-linecap="round"/>
       <g class="esquer"><circle cx="-6" cy="46" r="16" fill="#5ff0ff" opacity="0.18"/><circle cx="-6" cy="46" r="9" fill="#bff8ff" opacity="0.35"/>

@@ -127,6 +127,7 @@ function tdLoad(fromRaw = null) { // fromRaw: una partida que no és la d'este d
       for (const [id, l] of Object.entries(td.artBank[k].artifacts)) dst.artifacts[id] = Math.max(dst.artifacts[id] || 0, l);
       delete td.artBank[k];
     }
+    tdSeparaLlanternes();
     // (20/12) les Úniques: el seu equip per sala (només sales que existixen i criatures que tens; cap a td.team)
     const uq = td.uniqTeam && typeof td.uniqTeam === "object" ? td.uniqTeam : {}; td.uniqTeam = {};
     for (const m of ["informatic", "forestal", ...Object.keys(TD_MODE_BASE)]) if (Array.isArray(uq[m])) td.uniqTeam[m] = [...new Set(uq[m].filter(id => tdUniq(id) && td.owned[id]))];
@@ -606,6 +607,14 @@ function tdDailyLeft(subj) {
 // De quina sala és un artefacte: la del món on cau (els de la Biblioteca, d'Informàtica; els del bosc, de Forestal)
 // (els de l'Abisme són de la sala base: l'Estació, d'Informàtica; la Cúpula, de Forestal)
 const tdArtMode = id => tdBase((TD_WORLDS.find(w => w.id === (TD_ARTIFACTS[id]?.world || 1)) || {}).mode || "informatic");
+// (28/12) La Llanterna del rap (món 203) i la de pescador (703) es deien igual, «llanterna»: la segona tapava la primera, que se n'anava a la sala de Forestal o no
+// eixia. Ara la del rap és «llumrap»: qui ha vençut el Rap la recupera, amb el nivell que tenia. La de pescador, només es queda si s'ha passat pel seu món o ja era de Forestal
+function tdSeparaLlanternes() {
+  const sala = b => td.artRoom === b ? td : td.artBank[b], I = sala("informatic"), F = sala("forestal"), onada = id => Math.max(td.worlds?.[id]?.best || 0, td.worlds?.[id]?.clears ? 100 : 0);
+  if (I?.artifacts?.llumrap) return; const nI = I?.artifacts?.llanterna || 0, nF = F?.artifacts?.llanterna || 0; if (!nI && onada(203) < 50) return;
+  const D = I || (td.artBank.informatic = { artifacts: {}, equipped: [] }); D.artifacts.llumrap = Math.max(1, nI, nF); delete D.artifacts.llanterna; D.equipped = D.equipped.map(id => id === "llanterna" ? "llumrap" : id);
+  if (td.look?.informatic?.ma === "llanterna") td.look.informatic.ma = "llumrap"; if (nF && onada(703) < 50) { delete F.artifacts.llanterna; F.equipped = F.equipped.filter(id => id !== "llanterna"); }
+}
 // Si un artefacte ha acabat en una sala que no és la seua (partides d'abans de separar-les), torna a la seua
 function tdSortRoomArtifacts() {
   for (const id of Object.keys(td.artifacts)) {
