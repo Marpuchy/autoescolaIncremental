@@ -19,10 +19,13 @@ const tdDev = {
   },
   maxStars() { tdDev.allCreatures(TD_STAR_COPIES[TD_STAR_COPIES.length - 1]); },
   allArtifacts() {
-    for (const id of Object.keys(TD_ARTIFACTS)) td.artifacts[id] = Math.max(td.artifacts[id] || 0, 1);
-    td.equipped = Object.keys(TD_ARTIFACTS).filter((id, i, a) => a.findIndex(o => tdArtSlot(o) === tdArtSlot(id)) === i);
+    for (const id of tdDevArts()) td.artifacts[id] = Math.max(td.artifacts[id] || 0, 1);
+    tdSortRoomArtifacts(); td.equipped = Object.keys(td.artifacts).filter((id, i, a) => a.findIndex(o => tdArtSlot(o) === tdArtSlot(id)) === i);
     tdSave(); tdRefreshAll();
   },
+  // les fusions: totes fetes, o totes per fer (amb les peces a nivell 3 i qui les fa, a l'estació)
+  fusions(fetes = true) { if (!fetes) { for (const T of [td, ...Object.values(td.artBank)]) { for (const k in TD_FUSIONS) delete T.artifacts[k]; T.equipped = T.equipped.filter(q => T.artifacts[q]); } for (const w of ["tofol", "ona", "filo", "baga"]) delete td.npc.dit[`fus${w}`]; }
+    for (const id of tdDevArts()) td.artifacts[id] = Math.max(td.artifacts[id] || 0, 3); tdSortRoomArtifacts(); if (fetes) for (const k in TD_FUSIONS) tdFusFes(k); tdSave(); tdRefreshAll(); toast(fetes ? "⚗️ Les dotze fusions, fetes" : "⚗️ Les dotze fusions, per fer", "good"); },
   // Desbloqueja tot el joc d'estudi (les dues sales): criatures a ★5 i nivell màxim, artefactes (i pells) de cada
   // sala a nivell 5 i posats, tots els mons superats, el bestiari sencer, els camps potenciats, pergamins i saber
   // acte 2: el món 6 de les dues sales passat i totes les Matrícules d'Honor, i directe al sistema solar
@@ -44,7 +47,7 @@ const tdDev = {
       o.stars = TD_STAR_COPIES.length; o.level = TD_LEVEL_MAX;
     }
     for (const m of Object.keys(TD_POINTS)) for (const id of Object.keys(TD_DEFENDERS)) if (td.owned[id] && tdModeOf(id) === m && tdTeam(m).length < tdTeamMax(m) && !td.team.includes(id)) td.team.push(id);
-    for (const id of Object.keys(TD_ARTIFACTS)) td.artifacts[id] = 5;
+    for (const id of tdDevArts()) td.artifacts[id] = 5;
     tdSortRoomArtifacts();
     const equip = arts => Object.keys(arts).filter((id, i, a) => a.findIndex(o => tdArtSlot(o) === tdArtSlot(id)) === i);
     td.equipped = equip(td.artifacts);
@@ -204,6 +207,7 @@ const tdDev = {
 // (24/12, Marc) En mode desenvolupador, tot ve desbloquejat de sèrie. Es fa una vegada i es repetix quan el joc té coses noves (la firma canvia).
 // Abans se'n guarda una còpia; «Partida normal» la torna a posar i ja no es desbloqueja sola. Mai a la web publicada
 const TD_DEV_TOT = "estudi-dev-tot", tdDevCopia = () => `${TD_SAVE_KEY}-backup-dev`;
+const tdDevArts = () => Object.keys(TD_ARTIFACTS).filter(id => !TD_ARTIFACTS[id].de && ![td, ...Object.values(td.artBank)].some(T => tdFusFeta(id, T.artifacts))); // (les fusionades no es donen: es fan; i les gastades no tornen)
 const tdDevFirma = () => [TD_DEFENDERS, TD_WORLDS, TD_ENEMIES, TD_ARTIFACTS, TD_COMICS, TD_EGGS, TD_SUITS, TD_ENCARRECS].map(o => Object.keys(o).length).join("-") + "-c4"; // (c2: els cristalls units i al màxim; c3: l'Estació, les missions i els encàrrecs)
 function tdDevTot() {
   if (typeof DEV_ENABLED === "undefined" || !DEV_ENABLED || cloudProd() || !cloudWho() || tdViewingOf || tdSavingSuspended || typeof TD_SB_EVENT !== "undefined" || (tdb && !$("td-battle").hidden)) return;

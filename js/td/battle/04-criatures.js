@@ -594,8 +594,8 @@ function tdbKill(e, byTower) {
 }
 // Un cap derrotat dona el seu artefacte (o el puja de nivell si ja el tens)
 function tdbBossDown(type) {
-  const id = Object.keys(TD_ARTIFACTS).find(k => TD_ARTIFACTS[k].boss === type && (TD_ARTIFACTS[k].world || 1) === (tdb.world.base || tdb.world).id);
-  if (!id) return null;
+  let id = Object.keys(TD_ARTIFACTS).find(k => TD_ARTIFACTS[k].boss === type && (TD_ARTIFACTS[k].world || 1) === (tdb.world.base || tdb.world).id);
+  if (!id) return null; id = tdFusFeta(id, td.artifacts) || id; // (si ja l'has gastat en una fusió, puja la fusionada)
   const had = td.artifacts[id] || 0;
   if (had >= 5) return null;
   td.artifacts[id] = had + 1;

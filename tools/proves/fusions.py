@@ -1,0 +1,49 @@
+# Les fusions d'artefactes de l'Estació: receptes, efectes, gastar les peces, partida i finestra. Ús: python3 tools/proves/fusions.py [carpeta de captures]
+import sys, os; sys.path.insert(0, os.path.dirname(__file__))
+from base import *
+F = sys.argv[1] if len(sys.argv) > 1 else None; mal = []
+def ok(n, v, x=""):
+    print("bé " if v else "MAL", n, "" if v else x); v or mal.append(n)
+with sync_playwright() as p:
+    for nom, w, h in (("PC", 1440, 900), ("tauleta", 820, 1100), ("mòbil", 390, 844)):
+        b, pg, er, _ = open_page(p, w, h, mobile=nom == "mòbil"); ev = pg.evaluate; foto = lambda n: F and pg.screenshot(path=f"{F}/{n}_{nom}.png")
+        ev("async () => { await tdAct2Load(); localStorage.setItem('estudi-dev-tot', 'no'); tdDev.estacioTot(); }"); pg.wait_for_timeout(300)
+        if nom == "PC":
+            ok("dotze receptes, dues per personatge i jugador", ev("Object.keys(TD_FUSIONS).length === 12 && ['tofol','ona','filo'].every(w => ['informatic','forestal'].every(b => tdFusLlista(w).filter(k => tdFusBase(k) === b).length === 2))"))
+            ok("cada una, amb el seu dibuix", ev("Object.keys(TD_FUSIONS).every(k => TD_AXO_WEAR[k] || TD_ARTIFACT_WEAR[k] || TD_SKIN_KIT[k])"))
+            ok("tots els efectes, un 25 % més forts", ev("Object.entries(TD_FUSIONS).every(([k, F]) => { const S = {}; for (const q of F.de) for (const [s, v] of tdArtEfectes(q)) S[s] = (S[s] || 0) + v; return Object.entries(S).every(([s, v]) => Math.abs(tdArtEfectes(k).find(e => e[0] === s)[1] - v * 1.25) < 1e-9); })"))
+            ok("les cares del que diuen existixen", ev("Object.entries({ ...TD_FUS_DIU }).every(([w, t]) => tdXarraLin(w, t).every(l => TD_ESTACIO_ART[w].car[l[1]])) && Object.entries(TD_FUS_FET).every(([k, t]) => tdXarraLin(TD_FUSIONS[k].npc, t).every(l => TD_ESTACIO_ART[TD_FUSIONS[k].npc].car[l[1]])) && Object.entries(TD_FUS_VA).every(([k, t]) => tdXarraLin(TD_FUSIONS[k].npc, t).every(l => TD_ESTACIO_ART[TD_FUSIONS[k].npc].car[l[1]])) && Object.keys(TD_FUSIONS).every(k => TD_FUS_VA[k] && TD_FUS_FET[k] && (TD_FUSIONS[k].npc !== 'filo' || TD_FUS_VA_BAGA[k])) && Object.values(TD_FUS_VA_BAGA).every(t => tdXarraLin('baga', t).every(l => TD_ESTACIO_ART.baga.car[l[1]])) && Object.entries(TD_FUS_QUI).every(([w, Q]) => !Q.hola || [...Q.hola, Q.nega, Q.fent, Q.tot].every(t => tdXarraLin(w, t).every(l => TD_ESTACIO_ART[w].car[l[1]]))) && tdXarraLin('baga', TD_FUS_BAGA).every(l => TD_ESTACIO_ART.baga.car[l[1]])"))
+            # gastar-les: nivell, equip, aparença i sala
+            r = ev("""() => { tdUseRoomArtifacts('informatic'); td.artifacts = { cafe: 2, orbe: 4, fibra: 1 }; td.equipped = ['cafe', 'fibra']; td.look = { informatic: { ma: 'orbe' } }; const no = tdFusFes('fuscorrent'), R = tdFusFes('fusremoli');
+              return { no, R, a: { ...td.artifacts }, e: [...td.equipped], l: td.look.informatic.ma, alt: tdFusFes('fusremoli') }; }""")
+            ok("sense les dues peces, res", r["no"] is None and r["alt"] is None); ok("es gasten, i queda el nivell més alt", r["a"] == {"fibra": 1, "fusremoli": 4}, r["a"]); ok("ocupa el lloc a l'equip i a l'aparença", r["e"] == ["fusremoli", "fibra"] and r["l"] == "fusremoli", r)
+            K = "(m => { tdRoom = m; td.equipped = ['fusremoli']; const v = [tdArtBonus('rate'), tdArtBonus('bossDmg'), tdArtBonus('dmg')]; tdRoom = 'informatic'; return v; })"
+            a, c = ev(K + "('informatic')"), ev(K + "('gli')"); ok("a casa, sencer", abs(a[0] - .15 * 1.25 * 1.75) < 1e-6 and abs(a[1] - .15 * 1.25 * 1.75) < 1e-6 and a[2] == 0, a); ok("fora, un 25 % menys", all(abs(y - x * .75) < 1e-6 for x, y in zip(a, c)), c)
+            ok("una peça normal, fora, la meitat", ev("(() => { tdRoom = 'gli'; td.artifacts.cafe = 1; td.equipped = ['cafe']; const v = tdArtBonus('rate'); tdRoom = 'informatic'; delete td.artifacts.cafe; return Math.abs(v - 0.075) < 1e-9; })()"))
+            ok("dos planetes: és de casa en els dos", ev("(() => { const v = ['informatic', 'gli', 'abi'].map(m => { tdRoom = m; return tdArtAway('fusventestel'); }); tdRoom = 'informatic'; return v.join(); })()") == "false,false,true")
+            ok("Pols d'estrelles, dins de la fusionada, també val", ev("(() => { td.artifacts.fusventestel = 1; td.equipped = ['fusventestel']; return tdHasArtifact('auriculars'); })()"))
+            # guardar i tornar a carregar
+            ev("(() => { td.equipped = ['fusremoli']; tdSave(); })()"); pg.reload(); pg.wait_for_function("td?.npc?.viu?.tofol", timeout=15000); ok("es guarda", ev("(() => { const T = td.artRoom === 'informatic' ? td : td.artBank.informatic; return T.artifacts.fusremoli === 4 && !T.artifacts.cafe && !T.artifacts.orbe && T.equipped.includes('fusremoli') && td.look.informatic.ma === 'fusremoli'; })()"))
+            ev("tdAct2Load()"); pg.wait_for_timeout(600)
+            # el cap que donava una peça gastada
+            ok("el cap torna a donar: puja la fusionada", ev("(() => { tdUseRoomArtifacts('informatic'); const t = tdb; tdb = { world: { id: 1 }, artifactsWon: [] }; tdbBossDown('series'); const v = td.artifacts.fusremoli === 5 && !td.artifacts.cafe; tdbBossDown('series'); tdb = t; return v && td.artifacts.fusremoli === 5; })()"))
+            ok("de visita, no", ev("(() => { const v = tdViewingOf; td.artifacts.fibra = td.artifacts.antena = 1; tdViewingOf = 'x'; const r = tdFusFes('fuscorrent'); tdViewingOf = v; return r === null && td.artifacts.fibra === 1; })()"))
+        # la finestra, de veres: es parla amb Tòfol, t'ho conta i se'n fa una
+        ev("tdDev.fusions(false); for (const k of Object.keys(TD_ENCARRECS)) td.npc.enc[k] = TD_ENC_FET; tdOpenShip('sala5')"); pg.wait_for_timeout(1200)
+        ok(f"{nom}: té una cosa per dir", ev("tdTeCosa('tofol')")); ev("tdXarra('tofol')"); pg.wait_for_timeout(200)
+        parla = "() => { for (let i = 0; i < 40 && tdlg && tdlg.estat !== 'tria'; i++) tdlg.estat === 'escriu' ? tdlgSencera() : tdlgAvanca(); }"
+        ev(parla); ok(f"{nom}: t'ho conta", ev("tdlg?.ops.map(o => o[0]).join()") == "Vejam-les,Més tard"); foto("diu"); pg.click(".dl-ops button >> nth=0"); pg.wait_for_selector(".fus-card"); pg.wait_for_timeout(300); foto("finestra")
+        ok(f"{nom}: quatre receptes, a punt", ev("document.querySelectorAll('.fus-rec.apunt').length") == 4); ok(f"{nom}: no se n'ix de l'ample", ev("document.documentElement.scrollWidth <= innerWidth && (c => c.scrollWidth <= c.clientWidth + 1)(document.querySelector('.fus-card'))"))
+        ok(f"{nom}: saluda", ev("document.querySelector('.fus-bafarada').textContent.length > 10")); pg.click("[data-fus]"); pg.wait_for_timeout(100); ok(f"{nom}: comenta el que farà", "arrels" in ev("document.querySelector('.fus-bafarada').textContent")); ok(f"{nom}: pregunta abans", ev("!!document.querySelector('.fus-segur') && !Object.values([td, ...Object.values(td.artBank)]).some(T => T.artifacts.fusremoli)")); foto("segur")
+        pg.click("[data-fusno]"); ok(f"{nom}: no és no", ev("!document.querySelector('.fus-segur') && document.querySelectorAll('.fus-rec.apunt').length === 4")); pg.click("[data-fus]"); pg.click("[data-fusfes]")
+        pg.wait_for_timeout(1500); foto("junta"); pg.wait_for_timeout(2700); foto("fet"); ok(f"{nom}: feta", ev("(T => T.artifacts.fusremoli === 3 && !T.artifacts.cafe)(td.artRoom === 'informatic' ? td : td.artBank.informatic)")); pg.click("[data-fustorna]"); pg.wait_for_timeout(200); ok(f"{nom}: torna a la parada", ev("document.querySelectorAll('.fus-rec.apunt').length") == 3); pg.click(".fus-cap .hub-card-close"); pg.wait_for_timeout(300)
+        ok(f"{nom}: es tanca", ev("$('ship-info').hidden")); ev("tdXarra('tofol')"); ev(parla); ok(f"{nom}: després, el menú", ev("tdlg?.ops.map(o => o[0]).join()") == "Parlem,Fusionem"); pg.click(".dl-ops button >> nth=0"); pg.wait_for_timeout(200); ok(f"{nom}: es pot parlar", ev("!!tdlg && tdlg.D.nom !== 'Tòfol'"), ev("tdlg?.D.nom")); ev("tdDialegTanca()")
+        # les pells: Filomena → les agulles → Baga
+        ev("tdFusObri('filo')"); pg.wait_for_timeout(300); foto("filo"); ok(f"{nom}: les pells, Filomena", ev("tdFusPells() === 'filo' && tdFusPot('filo') && !tdFusPot('agulles') && !tdFusPot('baga')"))
+        ev("tdDev.baga(0)"); pg.wait_for_timeout(500); ev("tdRecordObri('filo')"); ok(f"{nom}: sense ella, les seues agulles", ev("tdFusPells() === 'agulles' && !tdFusPot('filo') && !!document.querySelector('[data-fusobri=agulles]')")); pg.click("[data-fusobri]"); pg.wait_for_timeout(200); foto("agulles"); pg.click("[data-fus]"); pg.click("[data-fusfes]"); pg.wait_for_timeout(3600)
+        ok(f"{nom}: i ella no hi ix", ev("!!document.querySelector('.fus-fent') && !document.querySelector('.fus-npc') && !document.querySelector('.fus-card').textContent.includes('Filomena')")); pg.click(".fus-cap .hub-card-close")
+        ev("tdDev.baga(2)"); pg.wait_for_timeout(500); ok(f"{nom}: quan n'aprén, Baga", ev("tdFusPells() === 'baga' && tdFusPot('baga') && !tdFusPot('agulles')")); ev("tdFusObri('baga')"); pg.wait_for_timeout(200); foto("baga"); pg.click("[data-fus]"); pg.click("[data-fusfes]"); pg.wait_for_timeout(1700); foto("fil"); ev("tdFusObri('ona')"); pg.wait_for_timeout(300); foto("ona"); pg.click("[data-fus]"); pg.click("[data-fusfes]"); pg.wait_for_timeout(1300); foto("got")
+        # l'estudiant: la finestra de l'equip
+        ev("tdDev.fusions(true); tdCloseShip(false); tdOpenLobby('gli'); tdSpot('student')"); pg.wait_for_timeout(500); t = ev("document.querySelector('.td-inv')?.textContent || ''"); foto("equip"); ok(f"{nom}: a l'equip, amb el que perd fora", "25 % menys" in t, t[:300])
+        ok(f"{nom}: totes fetes", ev("tdFusLlista('tofol').every(k => tdFusEstat(k) === 'feta') && !tdFusQueda('tofol')")); er = [e for e in er if "supabase" not in e.lower() and "403" not in e and "Failed to load" not in e]; ok(f"{nom}: cap error", not er, er[:3]); b.close()
+print("TOT BÉ" if not mal else f"{len(mal)} MAL")

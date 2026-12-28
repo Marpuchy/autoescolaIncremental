@@ -579,6 +579,16 @@ Tot amagat a la web, com la resta de l'Estació.
 
 **La fusió de l'Estrella i el Tió** les gasta (`tdFusioFes`). La primera versió (24/12, matí) no ho feia: `tdFusioNet` (state.js) ho corregix en carregar qualsevol partida que encara tinga els tres. Proves: `tools/proves/fusio.py`.
 
+### Les fusions d'artefactes (28/12)
+
+- **Què són** (Marc): dotze receptes fixes, dues per personatge i jugador. Les dues peces **es gasten** i en queda una, amb els efectes de les dues sencers i un **25 % més forts** (`TD_FUS_FORT`) i el nivell més alt. Fora dels planetes de les seues peces perden un 25 % (`TD_FUS_LLUNY`) i no la meitat.
+- **On és cada cosa:** receptes i efectes, `js/td/data-fusions.js` (abans de `state.js`: en carregar, un artefacte desconegut s'esborra); dibuixos, `art/26-fusions.js`; parades, el que diuen i l'animació, `js/td/fusions.js`; estils (`fus-`), `td/24-estacio.css`. Una recepta nova = una fitxa a `TD_FUSIONS`, el dibuix, i una frase a `TD_FUS_VA` i a `TD_FUS_FET`.
+- **La peça** és un artefacte més, amb `de` (les dues d'on ix) i `ef` (tots els efectes). Els efectes es lligen sempre amb `tdArtEfectes(id)`, no amb `stat`/`stat2`. `tdHasArtifact("auriculars")` també val si és dins d'una fusionada.
+- **El cap que donava una peça gastada** dona ara la fusionada: puja de nivell (`tdFusFeta`, a `tdbBossDown`).
+- **Qui:** Tòfol, la mà; Ona, el cap i les branquies; Filomena, la pell, des de la missió dels 5 cors (`tdFusPot`). En parlar-hi, trien «Parlem» o «Fusionem» (`tdFusMenu`); les missions, les escenes i els encàrrecs pendents van abans (`tdFusPrimer`).
+- **Cada parada és diferent** (Marc): fons, colors, marcs, botons, el que diuen (`TD_FUS_QUI`) i com ho fan (`TD_FUS_MANERA`: a colps, dins del got o amb un fil). El resultat és una silueta fins que es fa.
+- Proves: `tools/proves/fusions.py`. En el mode proves, Estació → Fusions.
+
 ### El final de l'Estació i les seues Úniques (26/12)
 
 - **El final** (`final-estacio.js`): quan els dos teniu muntada la setena, al plànol ix «Que es faça de dia» (`tdFinalLlest`; la de l'altre es llig de la seua partida). Són dos còmics seguits, `estacio2` i `estacio3`, i després naix l'Única de cada u. Si es talla, el botó seguix on era.

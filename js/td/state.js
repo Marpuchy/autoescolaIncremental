@@ -327,10 +327,11 @@ function tdNextStar(id) {
 // Acte 2: els artefactes (i les pells) es conserven entre planetes, però fora del seu planeta fan la meitat
 const tdArtHome = id => tdPlanetOfWorld(TD_ARTIFACTS[id]?.world || 0);
 const tdHerePlanet = () => typeof tdRoom !== "undefined" ? tdPlanetOf(tdRoom) : "terra";
-const tdArtAway = id => tdArtHome(id) !== tdHerePlanet();
-const TD_ART_AWAY = 0.5;
-const tdArtBonus = stat => (typeof tdSuitBonus === "function" ? tdSuitBonus(stat) : 0) + td.equipped.reduce((sum, id) => { const A = TD_ARTIFACTS[id];
-  return sum + ((A.stat === stat ? A.value : 0) + (A.stat2 === stat ? A.value2 : 0)) * tdArtMult(td.artifacts[id]) * (tdArtAway(id) ? TD_ART_AWAY : 1); }, 0);
+// (les fusionades són de casa als planetes de les dues peces i, fora, només perden un quart: data-fusions.js)
+const tdArtAway = id => (TD_ARTIFACTS[id]?.de || [id]).every(q => tdArtHome(q) !== tdHerePlanet());
+const TD_ART_AWAY = 0.5, tdArtLluny = id => TD_ARTIFACTS[id]?.de ? TD_FUS_LLUNY : TD_ART_AWAY;
+const tdArtBonus = stat => (typeof tdSuitBonus === "function" ? tdSuitBonus(stat) : 0) + td.equipped.reduce((sum, id) => {
+  const v = tdArtEfectes(id).reduce((n, [s, x]) => n + (s === stat ? x : 0), 0); return v ? sum + v * tdArtMult(td.artifacts[id]) * (tdArtAway(id) ? tdArtLluny(id) : 1) : sum; }, 0);
 // (24/12, idea de Marc) L'armari d'aparença, el premi del món 6 de la Glacera de cada carrera: a cada espai es tria què es VEU, i el
 // que es porta a l'equip dona l'efecte encara que no es veja. td.look[carrera][espai]: un artefacte, «v:id» (un vestit, a la pell) o
 // «res» (res a la vista); si no hi ha res triat, es veu el de l'equip, com sempre
@@ -345,7 +346,7 @@ function tdSetLook(sid, v) { // (tornar a tocar el que ja hi ha: com l'equip)
   tdSave(); tdRenderPanel(); if (!$("td-lobby").hidden) tdRenderLobby(); if (typeof tdbRedrawStudent === "function") tdbRedrawStudent();
 }
 const tdCleanLook = k => Object.fromEntries(["informatic", "forestal"].map(b => [b, Object.fromEntries(Object.entries(k?.[b] && typeof k[b] === "object" ? k[b] : {}).filter(([s, v]) => /^(cap|branquies|ma|pell)$/.test(s) && (v === "res" || TD_ARTIFACTS[v]?.slot === s || (s === "pell" && /^v:[a-z]{2,20}$/.test(v)))))]).filter(([, o]) => Object.keys(o).length));
-const tdHasArtifact = id => td.equipped.includes(id);
+const tdHasArtifact = id => td.equipped.some(q => q === id || TD_ARTIFACTS[q]?.de?.includes(id)); // (o la fusionada que el porta dins)
 
 // Estadístiques d'una criatura fora del combat (nivell, estrelles i artefactes). up: nivell de millora dins del combat (0-2).
 const tdLevelCap = id => Math.min(TD_LEVEL_MAX, TD_LEVEL_PER_STAR * Math.max(1, tdStars(id)));

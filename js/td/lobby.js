@@ -1098,7 +1098,7 @@ function tdStudentHtml() {
       ${look ? tdLookSideHtml(slot, own) + "</div></div>" : `${own.length ? `<div class="td-inv-items">${own.map(id => { const a = TD_ARTIFACTS[id], on = td.equipped.includes(id);
         return `<button class="td-inv-item${on ? " equipped" : ""}" data-equip="${id}" aria-pressed="${on}" title="${on ? "Llevar" : "Posar"}">
           <span class="td-inv-icon">${a.icon}</span><span><strong>${a.name}</strong> <span class="muted">Nv. ${td.artifacts[id]}</span>
-          <span class="td-inv-desc">${a.desc(td.artifacts[id])}</span>${tdArtAway(id) ? `<span class="td-inv-away">${tdArtHome(id) === "terra" ? "🌍" : "🌊"} Fora del seu planeta: fa la meitat d'efecte</span>` : ""}</span>${on ? `<span class="td-inv-check">✔ Posat</span>` : ""}</button>`; }).join("")}</div>`
+          <span class="td-inv-desc">${a.desc(td.artifacts[id])}</span>${tdArtAway(id) ? `<span class="td-inv-away">${a.de ? "🪐 Fora dels seus planetes: fa un 25 % menys d'efecte" : `${tdArtHome(id) === "terra" ? "🌍" : "🌊"} Fora del seu planeta: fa la meitat d'efecte`}</span>` : ""}</span>${on ? `<span class="td-inv-check">✔ Posat</span>` : ""}</button>`; }).join("")}</div>`
         : `<p class="muted">Encara no tens res per a aquest espai.</p>`}
       ${cur ? "" : own.length ? `<p class="muted">Toca un artefacte per a posar-lo.</p>` : ""}${tdLookOf(slot.id) ? `<p class="muted">👕 En aquest espai, el que es veu el tries a «Aparença».</p>` : ""}
       <p class="td-hint">Els caps dels mons deixen artefactes; si en tornes a derrotar un, el seu puja de nivell (fins al 5). Milloren totes les criatures.</p></div></div>`}`;

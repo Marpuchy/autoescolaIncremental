@@ -103,7 +103,8 @@ function tdFinalsSala(i) { // els canvis que es poden tocar, a cada sala
   if (i === 2 && tdNpcViu("ona") && tdMissio3("ona")) return [{ spot: "far", title: "El far", hit: [730, 60, 140, 170], svg: tdFarSala() }];
   return [];
 }
-function tdRecordObri(w) { if (w === "set") return tdRegistreOpen(); tdShipInfo({ name: "Les agulles", sci: "Al seu racó del mirador", text: [tdXarraElla("filo", "Encara fan olor de sopa. Al cap d'una hi ha cosit un fil roig, amb el teu nom."), "La bufanda està acabada. No li falta ni un punt.", "Dins hi ha un paperet: «Per a qui tinga fred.»"] }); }
+function tdRecordObri(w) { if (w === "set") return tdRegistreOpen(); tdShipInfo({ name: "Les agulles", sci: "Al seu racó del mirador", text: [tdXarraElla("filo", "Encara fan olor de sopa. Al cap d'una hi ha cosit un fil roig, amb el teu nom."), "La bufanda està acabada. No li falta ni un punt.", "Dins hi ha un paperet: «Per a qui tinga fred.»"] });
+  if (tdFusQueda("agulles") && !tdViewingOf) $("ship-info").querySelector(".td-card").insertAdjacentHTML("beforeend", '<button data-fusobri="agulles">⚗️ Fusionar pells</button>'); }
 
 // ---------------------------------------------------------------- les postals de Set: la primera als dos dies, i després una cada quatre
 const TD_POSTALS = [

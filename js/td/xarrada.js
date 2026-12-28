@@ -81,6 +81,7 @@ function tdXarra(w) {
   if (w === "baga" && !tdlg && tdBagaParlen()) return;
   if (tdlg || !tdNpcConegut(w) || tdNpcIdo(w)) return;
   if (w === "set" && tdNpcViu("set")) return tdSetMenu();
+  if (tdFusMenu(w)) return;
   tdXarraVa(w);
 }
 function tdXarraVa(w) {

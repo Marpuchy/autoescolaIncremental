@@ -79,7 +79,7 @@ const tdEncDema = (id, P) => P.dema && tdMeu().npc.dit[`enc${id}`] && tdDiaClau(
 // l'encàrrec que toca amb un personatge: primer, els que ja estan començats
 const tdEncAra = w => Object.keys(TD_ENCARRECS).filter(id => tdEncPas(id)?.amb === w).sort((a, b) => (tdEncN(b) > 0) - (tdEncN(a) > 0) || (!!tdEncDema(a, tdEncPas(a))) - (!!tdEncDema(b, tdEncPas(b))))[0] || null;
 // té alguna cosa per a tu: una missió gran a punt o un encàrrec (el senyal damunt del cap)
-const tdTeCosa = w => { const M = tdMissio(w), id = tdEncAra(w), P = id && tdEncPas(id); return !!(M && !tdMissioFalta(w) && !M.passos[tdMisPas(w)]?.busca) || !!(P && !P.busca && !tdEncDema(id, P)); };
+const tdTeCosa = w => { if (tdFusAvis(w)) return true; const M = tdMissio(w), id = tdEncAra(w), P = id && tdEncPas(id); return !!(M && !tdMissioFalta(w) && !M.passos[tdMisPas(w)]?.busca) || !!(P && !P.busca && !tdEncDema(id, P)); };
 function tdEncAvant(id) {
   const n = tdEncN(id) + 1, E = TD_ENCARRECS[id], ara = Date.now(), fi = n >= E.passos.length;
   tdNpcFes(N => { N.enc[id] = fi ? TD_ENC_FET : n; N.dit[`enc${id}`] = ara; }); if (!fi) return;
