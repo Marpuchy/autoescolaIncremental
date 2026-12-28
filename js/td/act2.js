@@ -162,9 +162,10 @@ function tdSpaceTapa(L) { // L: [{ g, x, y, z }]
   }
 }
 // la Lluna: una volta cada minut, i sempre amb la mateixa cara (Marc, 28/12)
+const TD_ORBITES = false; // les línies de les òrbites, al mapa (Marc, 28/12: provar sense)
 const TD_LLUNA = { orbit: 62, volta: 60, r: 8 };
 const tdLlunaSvg = () => { const { r } = TD_LLUNA; return `<circle r="${r}" fill="#c9ccd4"/><circle cx="-2.6" cy="-2" r="2.4" fill="#a4a8b4"/><circle cx="2.8" cy="1.4" r="1.7" fill="#a4a8b4"/><circle cx="-1" cy="3.8" r="1.3" fill="#a4a8b4"/><circle cx="2.4" cy="-4" r="1" fill="#a4a8b4"/>${tdLlumCapa("lluna", r)}`; };
-const tdLlunaOrbita = davant => `<path d="M${-TD_LLUNA.orbit} 0A${TD_LLUNA.orbit} ${TD_LLUNA.orbit * 0.48} 0 0 ${davant ? 0 : 1} ${TD_LLUNA.orbit} 0" fill="none" stroke="#c9ccd4" stroke-width="1.2" opacity="${davant ? 0.4 : 0.2}"/><g class="tdsp-lluna ${davant ? "d" : "t"}">${tdLlunaSvg()}</g>`;
+const tdLlunaOrbita = davant => `${!TD_ORBITES ? "" : `<path d="M${-TD_LLUNA.orbit} 0A${TD_LLUNA.orbit} ${TD_LLUNA.orbit * 0.48} 0 0 ${davant ? 0 : 1} ${TD_LLUNA.orbit} 0" fill="none" stroke="#c9ccd4" stroke-width="1.2" opacity="${davant ? 0.4 : 0.2}"/>`}<g class="tdsp-lluna ${davant ? "d" : "t"}">${tdLlunaSvg()}</g>`;
 function tdLlunaMou(s) {
   const a = (s % TD_LLUNA.volta) / TD_LLUNA.volta * 2 * Math.PI, x = Math.cos(a) * TD_LLUNA.orbit, y = Math.sin(a) * TD_LLUNA.orbit * 0.48, k = 1 + 0.18 * Math.sin(a);
   for (const g of document.querySelectorAll("#tdsp-terra .tdsp-lluna")) { const v = g.classList.contains("d") === (y >= 0); g.style.display = v ? "" : "none"; if (v) g.setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${k.toFixed(3)})`); }
@@ -224,7 +225,7 @@ function tdRenderSpace() {
   const atzar = n => { const v = Math.sin(n * 12.9898) * 43758.5453; return v - Math.floor(v); }; // (sempre el mateix cel)
   const stars = Array.from({ length: 520 }, (_, i) => { const x = Math.round(atzar(i + 1) * 5600 - 2000), y = Math.round(atzar(i + 777) * 6400 - 2750), r = 1.4 + (i % 5) * 0.8;
     return `<circle class="tdsp-star${i % 4 ? "" : " tw"}" cx="${x}" cy="${y}" r="${r}" fill="#fff" opacity="${0.25 + (i % 7) * 0.08}"/>`; }).join("");
-  const T = tdMapaPlanetes(), orbits = T.map(p => [false, true].map(d => `<path d="${tdOrbitD(p, d)}" fill="none" stroke="${p.id === tdSpaceSel ? "#f2c200" : "#8f9aac"}" stroke-width="${p.id === tdSpaceSel ? 6.5 : 4.5}" opacity="${(d ? 0.45 : 0.17) * (p.desc || p.id === tdSpaceSel ? 1 : 0.45)}"/>`).join("")).join("");
+  const T = tdMapaPlanetes(), orbits = !TD_ORBITES ? "" : T.map(p => [false, true].map(d => `<path d="${tdOrbitD(p, d)}" fill="none" stroke="${p.id === tdSpaceSel ? "#f2c200" : "#8f9aac"}" stroke-width="${p.id === tdSpaceSel ? 6.5 : 4.5}" opacity="${(d ? 0.45 : 0.17) * (p.desc || p.id === tdSpaceSel ? 1 : 0.45)}"/>`).join("")).join("");
   const planets = T.map(p => { const r = tdPlanetR(p), est = p.id === "glacera" && tdEstacioAlMapa(), cap = `<g id="tdsp-${p.id}" class="tdsp-planet${p.id === tdSpaceSel ? " sel" : ""}" data-planet="${p.id}" tabindex="0" role="button" aria-label="${p.desc ? p.name : "Un planeta sense descobrir"}">`, toc = `<circle r="${est ? 125 : Math.max(90, r * 1.25)}" fill="transparent"/></g>`;
     return p.desc ? `${cap}${p.id === "terra" ? tdLlunaOrbita(false) : ""}${est ? `<g transform="scale(0.74)">${tdEstacioMapa(tdPlanetSvg(p.look, 32, { llum: true }), tdLlumCapa("glacera", tdPecesFetes() ? 36.6 : 32))}</g>` : tdPlanetSvg(p.look, r, { llum: true }) + tdLlumCapa(p.look, r)}${p.id === "terra" ? tdLlunaOrbita(true) : ""}${typeof tdPlanetaGent === "function" ? tdPlanetaGent(p.id) : ""}${toc}` : cap + tdSiluetaSvg(p.look, r) + toc; }).join("");
   $("space").innerHTML = `<div class="hub-top tdsp-top"><h2>🪐 El sistema solar</h2>${tdA2Test() ? `<button class="small secondary" data-space="destapa">🧪 ${tdNousDestapats ? "Tapar" : "Destapar"} els nous</button>` : ""}<button class="small secondary" data-space="close">↩ Tornar ${tdA2Home() && !tdOnEarth ? "a la nau" : "a l'habitació"}</button></div>
