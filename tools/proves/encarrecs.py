@@ -7,7 +7,7 @@ def ok(n, v, x=""):
     print("OK " if v else "MAL", n, "" if v else x); v or mal.append(n)
 def foto(pg, n):
     if D: pg.wait_for_timeout(300); pg.evaluate("document.querySelectorAll('.toast').forEach(t => t.remove())"); pg.screenshot(path=f"{D}/{n}.png")
-SALA = {"set": 1, "ona": 3, "tofol": 5, "filo": 7}
+SALA = {"set": 1, "ona": 3, "tofol": 5, "filo": 3}
 with sync_playwright() as p:
     for qui, vw, vh, t in (("marc", 1440, 860, 0), ("parella", 390, 844, 1)):
         b, pg, er, _ = open_page(p, vw, vh); ev = pg.evaluate; mob = vw < 700

@@ -69,7 +69,7 @@ with sync_playwright() as p:
                 for c in f: pg.click(f"[data-punt='{c}']")
             if n == 2: foto(pg, f"punt3_{vw}")
             ok(f"{qui}: punt {n + 1}", ev("tdMini.feta"))
-        pg.wait_for_function("!!tdlg", timeout=5000); parla(); final("filo", 7)
+        pg.wait_for_function("!!tdlg", timeout=5000); parla(); final("filo", 3)
         ok(f"{qui}: amb la missió feta, l'amistat pot seguir", ev("(tdAmistatPuja('ona', 40), tdAmistat('ona'))") > 90); ok(f"{qui}: el menú de Set, amb el registre", ev("(tdXarra('set'), tdlgSencera(), tdlg.ops.map(o => o[0]).join())") == "Parlem,El registre,Juguem"); ev("tdDialegTanca()")
         ok(f"{qui}: al cine hi ha els quatre", ev("tdComicKeys().filter(k => /^arriba/.test(k) && td.comics[k]).length") == 4)
         # (amb file:// i add_init_script, Chromium a vegades buida el localStorage en recarregar, també en una pàgina buida: si passa, es torna a posar i es repetix)

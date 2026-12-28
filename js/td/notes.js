@@ -7,6 +7,8 @@
 //   dels dos: les que ha trobat l'altra persona també s'hi lligen (tdShareOther, de només lectura).
 // - Cada sorpresa va a (x, y) de l'escena 1600×900. art(t): el dibuix; t = ja trobada. r: radi de toc.
 
+// (Marc, 28/12) Cada zona nova naix amb les seues notes i els seus objectes amagats. quan: des de quan hi són (un lloc o una nota); lloc: el del quadern, si no
+// és el de la sala; espera: el que diu el quadern mentre encara no hi és.
 // llocs, en l'ordre del quadern. who: qui escriu; end: l'última pàgina, quan ja se sap qui era
 const TD_NOTE_PLACES = {
   informatic: { pl: "terra", name: "Sala d'estudi", icon: "📚", col: "#8f7bff", who: "Elna, la bibliotecària",
@@ -31,10 +33,14 @@ const TD_NOTE_PLACES = {
     end: "Em dic Pol. Ho deixava anar tot, i d'això en deia ser lliure: les fulles, el gel, la gent. Però soltar una cosa no és el mateix que no cridar-la. Tinc la cara B de la cançó. Me la sé de memòria i fa anys que no la cante, perquè comença on acaba la d'ella." },
   glacera: { pl: "glacera", name: "Vestíbul de la Glacera", icon: "❄️", col: "#a8ecff", who: "Gel i Pol",
     end: "Ens vam barallar per una cançó: ella la volia guardar i ell la volia cantar. L'Oblit només va haver de tancar les portes. Mig planeta es va congelar d'orgull i l'altre mig es va fondre de pena. Hui hem ajuntat les dues cares de la cinta. Dura tres minuts i onze segons. Després hem callat una estona, però junts." },
+  primavera: { pl: "glacera", name: "Davall de la neu", icon: "🌱", col: "#a8e07a", who: "Neus, la mare de Gel i Pol", quan: () => tdPrimDia() >= 3,
+    end: "Em dic Neus. Vaig tindre una filla que ho guardava tot i un fill que ho soltava tot, i els vaig posar els llits a la mateixa habitació. Mentre es barallaven, parlaven. La primavera no és que se'n vaja el fred: és que algú obri la porta per a vore si ja se n'ha anat. Heu obrit. Gràcies." },
+  mirador: { pl: "estacio", name: "El racó del mirador", icon: "🧶", col: "#e8a05a", who: "Remei, la mare de Filomena", quan: () => tdEstacioOberta() && tdNpcViu("filo"),
+    end: "Em dic Remei. Vaig ensenyar a la meua filla a fer punt perquè tinguera les mans ocupades els dies dolents, i ella ha acabat abrigant mig poble. El meu nom va ser dels primers que es va emportar l'Oblit: el portava cosit per dins i no el mirava ningú. Si el lligs, és que algú ha girat la mànega. Abrigueu-vos." },
   nau: { pl: "nau", name: "La nau", icon: "🚀", col: "#f2c200", who: "La nau",
     end: "Soc jo. La nau. Escolte des que em vau encendre. He comparat les notes de tots els planetes i hi ha una cosa que es repetix: l'Oblit no comença mai apagant un llum. Comença separant dos que es parlaven. No sé on s'amaga, però sé què busca. No li ho poseu fàcil." },
 };
-const TD_NOTE_SHIP = { control: "nau", servidors: "nau", hivernacle: "nau", trofeus: "nau", cine: "nau", abisme: "abisme", metropoli: "metropoli", glacera: "glacera" };
+const TD_NOTE_SHIP = { control: "nau", servidors: "nau", hivernacle: "nau", trofeus: "nau", cine: "nau", abisme: "abisme", metropoli: "metropoli", glacera: "glacera", sala3: "mirador" };
 
 // una manyopla roja (sd: 1, l'esquerra; -1, la dreta). N'hi ha una a l'arxiu i l'altra al vestíbul
 const TD_MITTEN = sd => `<g transform="scale(${sd} 1)"><path d="M-9 14 L-11 -6 C-11 -20 9 -20 9 -6 L9 -2 C13 -8 20 -4 17 2 C15 6 11 8 9 9 L9 14 Z" fill="#d8402f" stroke="#6a140c" stroke-width="1.8" stroke-linejoin="round"/><rect x="-12" y="12" width="23" height="8" rx="3" fill="#fff0e0" stroke="#6a140c" stroke-width="1.6"/><path d="M-5 -6 L-1 -10 L3 -6 L-1 -2 Z" fill="#fff0e0"/></g>`;
@@ -139,6 +145,26 @@ const TD_EGGS = [
   { id: "vgl-tassa", at: "glacera", x: 1214, y: 458, r: 28, title: "La segona tassa", hint: "A la finestra de la cabana, algú sempre en posa una de més.",
     text: "—Sempre poses dues tasses? —Sempre. —I la segona, per a qui és? —Es gela cada nit. —Això no és una resposta. —Ja ho sé. Entra, que es gela.",
     art: t => [[-19, "#c8483a", 1], [15, "#4a86c8", t]].map(([x, c, calda]) => `<g transform="translate(${x} 0)"><path d="M10 -6 q9 0 7 8 q-2 6 -9 4" stroke="${c}" stroke-width="3" fill="none"/><path d="M-10 -10 H10 V7 Q10 12 4 12 H-4 Q-10 12 -10 7 Z" fill="${c}" stroke="#3a1a10" stroke-width="1.4"/><ellipse cy="-10" rx="10" ry="2.6" fill="${calda ? "#5a3218" : "#dff4ff"}"/>${calda ? `<path class="egg-fum" d="M-4 -15 q-4 -5 0 -9 t0 -8 M4 -15 q-4 -5 0 -9 t0 -7" stroke="#fff" stroke-width="1.8" fill="none" opacity="0.7" stroke-linecap="round"/>` : ""}</g>`).join("") },
+  // ---- la Glacera, quan es desgela (js/td/primavera.js): el que hi havia davall de la neu
+  { id: "pri-capsa", at: "glacera", lloc: "primavera", quan: () => tdPrimDia() >= 3, x: 560, y: 790, r: 34, title: "La capsa de llanda", hint: "Al vestíbul, la neu que s'ha fos ha deixat alguna cosa a terra.",
+    text: "He soterrat la capsa per la qual es barallaven els dos. Dins hi ha la cançó sencera: la part d'ella i la part d'ell. No els l'he donada. Quan la neu se'n vaja, que la troben junts.",
+    art: t => `<ellipse cy="19" rx="38" ry="7" fill="#1a3a1a" opacity="0.4"/><g transform="rotate(-7)"><path d="M-28 -8H28V17H-28Z" fill="#c9583a" stroke="#5a1f12" stroke-width="2.4"/><path d="M-28 3H28" stroke="#ffd27a" stroke-width="4"/><path d="M0 -1L4 4L0 9L-4 4Z" fill="#fff4d8"/><g transform="${t ? "translate(0 -12) rotate(-16)" : ""}"><path d="M-31 -16H31V-7H-31Z" fill="#e0764e" stroke="#5a1f12" stroke-width="2.4"/></g>${t ? '<path d="M-14 -9V-26L10 -29V-9" fill="#fff6e0" stroke="#b8a070" stroke-width="1.6"/><path d="M-7 -14V-23L4 -25V-16" stroke="#3a4a7a" stroke-width="2.2" fill="none"/>' : ""}</g><path d="M-38 20Q-32 8 -22 14Q-14 8 -8 20Z" fill="${t ? "#6fae55" : "#f0f8fd"}"/>` },
+  { id: "pri-fulla", at: "gli", lloc: "primavera", quan: () => tdPrimDia() >= 7, x: 1330, y: 214, r: 32, title: "Una fulla dins de la pedra", hint: "A l'arxiu, davall del gel hi havia roca. I a la roca, dalt a la dreta, un dibuix.", espera: "Encara hi ha gel al davant.",
+    text: "La meua filla vol que res no canvie. Li vaig ensenyar esta fulla: té mil anys i encara és una fulla. «Veus?», em va dir. Però al costat hi ha l'arrel que va trencar la pedra per a eixir. Això no ho va voler mirar.",
+    art: t => `<g fill="none" stroke="${t ? "#e8d8a8" : "#a89c80"}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M-22 22L16 -20"/><path d="M-12 12Q-26 -8 -4 -20Q12 -28 24 -28Q24 -10 14 4Q4 18 -12 12Z"/><path d="M-4 4L-10 -8M4 -5L-1 -17M12 -14L10 -23M-4 4L8 8M4 -5L16 -3"/></g><path d="M22 28Q14 16 24 8Q32 0 28 -10" stroke="${t ? "#7fc864" : "#7a6a50"}" stroke-width="4" fill="none" stroke-linecap="round"/>${t ? '<path d="M28 -10q10 -4 14 -13q-13 -1 -14 13Z" fill="#8fe07a"/>' : ""}` },
+  { id: "pri-llavors", at: "glf", lloc: "primavera", quan: () => tdPrimDia() >= 14, x: 930, y: 596, r: 32, title: "Mig grapat de cada u", hint: "A la cabana, davall de la finestra, algú ha plantat les llavors del pot sense etiqueta.", espera: "Encara no ha brotat.",
+    text: "Li vaig donar al meu fill un pot sense etiqueta: «planteu-les el dia que feu les paus». Em va preguntar què n'eixiria. Li vaig dir que no ho sabia, i era veritat. Les vaig mesclar jo: mig grapat de cada u.",
+    art: t => `<ellipse cy="21" rx="30" ry="5" fill="#000" opacity="0.35"/><path d="M-22 -4H22L16 20H-16Z" fill="#b8603a"/><path d="M-25 -10H25V-1H-25Z" fill="#d8804e"/><path d="M-7 -10Q-10 -24 -7 -34M7 -10Q11 -22 8 -30" stroke="#4f9a48" stroke-width="3.6" fill="none"/>${[[-7, -37, "#8fd8ff"], [8, -33, "#ff9a7a"]].map(([x, y, c]) => t ? `<g transform="translate(${x} ${y})">${[0, 72, 144, 216, 288].map(a => `<ellipse cy="-7" rx="4.6" ry="7" fill="${c}" transform="rotate(${a})"/>`).join("")}<circle r="4" fill="#ffd23f"/></g>` : `<ellipse cx="${x}" cy="${y}" rx="4.6" ry="7" fill="${c}"/>`).join("")}<path d="M-8 -20q-10 -1 -12 -9q10 -1 12 9ZM10 -18q10 -1 12 -9q-10 -1 -12 9Z" fill="#6fb552"/>` },
+  // ---- l'Estació · el racó de Filomena, al mirador
+  { id: "mir-quadret", at: "sala3", quan: () => tdNpcViu("filo"), x: 583, y: 772, r: 24, title: "El quadret que no casa", hint: "A la manta del banc n'hi ha un que no és com els altres.",
+    text: "Cada quadret és d'algú de casa. Quan un se n'anava, no el descosia: n'hi posava un altre al costat. Este és el de la meua filla. El vaig fer abans que nasquera, i em va eixir més gran: no sabia quant de lloc li caldria.",
+    art: t => `<g transform="skewY(12)"><path d="M-20 -20H20V20H-20Z" fill="#fff4e0" stroke="#c9483a" stroke-width="3" stroke-dasharray="6 4"/><path d="M0 12C-16 1 -13 -11 -6 -11Q-1 -11 0 -5Q1 -11 6 -11C13 -11 16 1 0 12Z" fill="${t ? "#e8402f" : "#e8a89a"}"/></g>` },
+  { id: "mir-butxaca", at: "sala3", quan: () => tdNpcViu("filo"), x: 643, y: 494, r: 26, title: "La butxaca", hint: "Dels jerseis menuts estesos, un guarda alguna cosa.",
+    text: "Dins de cada butxaca cus un paperet amb el nom de qui el porta. No és perquè no es perda el jersei: és perquè no es perda qui va dins. A la meua filla li fa vergonya. Algun dia també ho farà ella.",
+    art: t => `<path d="M-10 -26V-14M10 -26V-14" stroke="#c89a5a" stroke-width="4" stroke-linecap="round"/><path d="M-14 -20L-28 -10L-22 3L-14 -1V20H14V-1L22 3L28 -10L14 -20Q0 -11 -14 -20Z" fill="#8a6ac0" stroke="#4a3478" stroke-width="1.6"/><path d="M-7 ${t ? -9 : -2}H7V8H-7Z" fill="#fff6e0"/>${t ? '<path d="M-4 -5H4M-4 -1H2" stroke="#c9302a" stroke-width="1.8"/>' : ""}<path d="M-9 2H9V14H-9Z" fill="#ffd27a" stroke="#4a3478" stroke-width="1.6"/>` },
+  { id: "mir-got", at: "sala3", quan: () => tdNpcViu("filo"), x: 318, y: 842, r: 26, title: "Un got amb aigua", hint: "Damunt de la catifa, vora el banc, n'hi ha un que no és per a beure.",
+    text: "El got és per a la flor roja. Quan es mustia, la canvie i guarde les llavors dins d'una mitja. La xiqueta diu que no en sé, de despedir-me. I tant que en sé. El que no vull és quedar-me sense llavors.",
+    art: t => `<ellipse cy="20" rx="20" ry="4.5" fill="#000" opacity="0.35"/>${t ? `<path d="M2 14V-26" stroke="#4a8a3e" stroke-width="3.4"/><g transform="translate(2 -30)">${[0, 72, 144, 216, 288].map(a => `<ellipse cy="-8" rx="5.6" ry="8.4" fill="#e8402f" transform="rotate(${a})"/>`).join("")}<circle r="4.4" fill="#ffd23f"/></g>` : ""}<path d="M-13 -14H13L10 20H-10Z" fill="#dff4ff" fill-opacity="0.35" stroke="#eafaff" stroke-width="2.4" stroke-linejoin="round"/><path d="M-11.5 0H11.5L10 18H-10Z" fill="#7fc8e8" fill-opacity="0.7"/>${t ? "" : '<path d="M-2 0q6 -8 11 -3q-4 6 -11 3Z" fill="#e8402f"/>'}` },
   // ---- la nau
   { id: "nau-tapa", at: "control", x: 1052, y: 626, r: 28, title: "Una tapa mal tancada", hint: "Sala de control: a la consola hi ha un tauler que no encaixa.",
     text: "Registre 1. M'han encés dos persones a la vegada. Una ha preguntat si funcionava tot. L'altra ha preguntat si estava còmoda. He guardat les dues preguntes al mateix lloc.",
@@ -157,7 +183,7 @@ const TD_EGGS = [
     art: t => `<ellipse cy="13" rx="26" ry="4" fill="#000" opacity="0.4"/><g transform="rotate(${t ? -5 : -17})"><path d="M-26 -12 H26 V-4 A4 4 0 0 0 26 4 V12 H-26 V4 A4 4 0 0 0 -26 -4 Z" fill="${t ? "#ffe6a0" : "#d8b878"}" stroke="#7a5420" stroke-width="1.6"/><path d="M12 -11 V11" stroke="#7a5420" stroke-width="1.4" stroke-dasharray="2.6 2.6"/><path d="M-20 -6 H4 M-20 0 H-2" stroke="#a03a2a" stroke-width="2.2"/><text x="19" y="4" text-anchor="middle" font-size="9" font-weight="900" fill="#a03a2a" font-family="system-ui">7</text></g>` },
 ];
 const TD_EGG = Object.fromEntries(TD_EGGS.map(e => [e.id, e]));
-const tdEggPlace = e => TD_NOTE_SHIP[e.at] || e.at;
+const tdEggPlace = e => e.lloc || TD_NOTE_SHIP[e.at] || e.at;
 const tdNotesOf = place => TD_EGGS.filter(e => tdEggPlace(e) === place);
 
 // td.notes d'una partida (la del núvol o d'una versió antiga): només ids → moment. Els ids desconeguts es respecten
@@ -175,8 +201,9 @@ const tdNotesOther = () => { const who = cloudWho(); if (!who || PLAYERS[who]?.t
 const tdNotesHave = id => !!(tdNotesMine()[id] || tdNotesOther()[id]);
 const tdNotesCount = () => tdEggsOn().filter(e => tdNotesHave(e.id)).length;
 // (mentre la Glacera no estiga oberta, ni es compten ni es veu que hi haurà un altre lloc)
-const tdPlaceOn = place => TD_NOTE_PLACES[place]?.pl !== "glacera" || (typeof tdGlacOn === "function" && tdGlacOn());
-const tdEggsOn = () => TD_EGGS.filter(e => tdPlaceOn(tdEggPlace(e)));
+const tdPlaceOn = place => { const P = TD_NOTE_PLACES[place]; return (P?.pl !== "glacera" || (typeof tdGlacOn === "function" && tdGlacOn())) && (!P?.quan || !!P.quan()); };
+const tdEggHi = e => !e.quan || !!e.quan() || tdNotesHave(e.id); // (ja hi és? les del desgel ixen amb els dies)
+const tdEggsOn = () => TD_EGGS.filter(e => tdPlaceOn(tdEggPlace(e)) && tdEggHi(e));
 const tdPlaceDone = place => tdNotesOf(place).every(e => tdNotesHave(e.id));
 // de qui és un lloc, si és només d'una persona (les sales; el vestíbul i la nau són dels dos)
 function tdNoteOwner(place) {
@@ -185,13 +212,13 @@ function tdNoteOwner(place) {
   return PLAYERS[ROOM_OWNER[base]]?.name || null;
 }
 // es pot vore ja este lloc al quadern? (els planetes on no has arribat no es desvelen)
-const tdNoteKnown = place => { const pl = TD_NOTE_PLACES[place].pl;
-  return pl === "terra" || (pl === "nau" ? tdA2Open() : tdA2Unlocked(pl) && tdA2Arrived(pl)) || tdNotesOf(place).some(e => tdNotesHave(e.id)); };
+const tdNoteKnown = place => { const { pl, quan } = TD_NOTE_PLACES[place];
+  return quan ? !!quan() : pl === "terra" || (pl === "nau" ? tdA2Open() : tdA2Unlocked(pl) && tdA2Arrived(pl)) || tdNotesOf(place).some(e => tdNotesHave(e.id)); };
 
 // ---------------------------------------------------------------- les sorpreses, dins de l'escena
 const TD_EGG_GLINT = `<path class="egg-glint" d="M0 -12 L2 -2 L12 0 L2 2 L0 12 L-2 2 L-12 0 L-2 -2 Z" fill="#fff"/>`;
 function tdEggsSvg(at) {
-  return `<g class="td-eggs">${TD_EGGS.filter(e => e.at === at).map(e => { const t = !!(td.notes || {})[e.id];
+  return `<g class="td-eggs">${TD_EGGS.filter(e => e.at === at && tdEggHi(e)).map(e => { const t = !!(td.notes || {})[e.id];
     return `<g class="td-egg${t ? " found" : ""}" data-egg="${e.id}" tabindex="0" role="button" aria-label="${t ? e.title : "Alguna cosa amagada"}" transform="translate(${e.x} ${e.y})">${e.art(t)}${t ? "" : `<g transform="translate(${Math.round(e.r * 0.55)} ${Math.round(-e.r * 0.55)})">${TD_EGG_GLINT.replace("<path", `<path style="animation-delay:${(e.x * 7 + e.y) % 9}s"`)}</g>`}</g>`; }).join("")}</g>`;
 }
 // quina sorpresa hi ha a (x, y) de la pantalla. Amb el dit, un marge mínim de 20 px (al mòbil l'escena és molt menuda);
@@ -275,7 +302,7 @@ function tdNotesRender() {
   if (papers.length) known.unshift(`<button class="nt-tab${est ? " on" : ""}" data-notes="tab" data-place="estacio" aria-pressed="${est}" style="--nc:#c08a30"><span>🛰️</span> L'Estació<b>${papers.length}</b></button>`);
   const notes = est ? papers.map(p => p.html).join("") : tdNotesOf(tdNotesTab).map((e, i) => tdNotesHave(e.id)
     ? `<article class="nt-entry"><h4>${e.title}</h4><p class="nt-text">${e.text}</p>${!mine[e.id] && other[e.id] && oname ? `<p class="nt-by">La va trobar ${oname}</p>` : ""}</article>`
-    : `<article class="nt-entry lost"><h4>Nota ${i + 1}</h4><p>${owner ? `Està a la sala de ${owner}: l'ha de trobar qui hi estudia.` : e.hint}</p></article>`).join("");
+    : `<article class="nt-entry lost"><h4>Nota ${i + 1}</h4><p>${owner ? `Està a la sala de ${owner}: l'ha de trobar qui hi estudia.` : tdEggHi(e) ? e.hint : e.espera}</p></article>`).join("");
   d.innerHTML = `<div class="nt-book" role="dialog" aria-modal="true" aria-label="Quadern de notes" style="--nc:${P.col}">
     <div class="nt-head"><h3>📔 Quadern de notes</h3><span class="nt-count">${tdNotesCount()} de ${tdEggsOn().length}</span><button class="small secondary nt-close" data-notes="close" aria-label="Tancar">✕</button></div>
     <div class="nt-cols"><nav class="nt-tabs" aria-label="Llocs">${known.join("")}${off || ""}</nav>

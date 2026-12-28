@@ -63,13 +63,13 @@ with sync_playwright() as p:
             ok(f"{qui}: seqüència {n + 1}", True)
         final("set"); parla(t); pg.wait_for_timeout(300); parla(); ok(f"{qui}: la tria de Set", ev("td.npc.tria.nit84") == t + 1); fet("set")
         # Filomena, i els jerseis per les sales
-        nau(7); toca("filo"); parla(0); pg.wait_for_selector("#td-mini"); foto(pg, f"jerseis_{vw}"); cap("els jerseis"); pg.click(f"[data-jersei='{ev('(tdMini.toca() + 1) % 8')}']")
+        nau(3); toca("filo"); parla(0); pg.wait_for_selector("#td-mini"); foto(pg, f"jerseis_{vw}"); cap("els jerseis"); pg.click(f"[data-jersei='{ev('(tdMini.toca() + 1) % 8')}']")
         for _ in range(8): pg.click(f"[data-jersei='{ev('tdMini.toca()')}']")
         ok(f"{qui}: els huit jerseis", ev("tdMini.feta")); foto(pg, f"jerseisb_{vw}"); pg.wait_for_timeout(1900); parla()
         for i, s in enumerate(("informatic", "abi", "mti", "gli")):
             ok(f"{qui}: toca estendre a {s}", ev("tdMissioBusca('filo')") == f"estesa{i + 1}"); ev("s => { if (!$('ship').hidden) tdCloseShip(false); if (tdLobbyOpen()) tdCloseLobby(); tdOpenLobby(s); }", s); pg.wait_for_timeout(1000); foto(pg, f"estesa{i + 1}_{vw}"); pg.click(f"[data-td='obj:estesa{i + 1}']"); pg.wait_for_timeout(200)
         ok(f"{qui}: abans, el planeta no té cases", ev("!tdPobleTornat() && !tdCelAra().includes(tdCases)"))
-        ev("() => { if (tdViewingOf) { cloudTdLeave(); } }"); nau(7); toca("filo"); parla(); final("filo"); pg.wait_for_timeout(300); fet("filo"); ok(f"{qui}: el poble ha tornat", ev("tdPobleTornat() && tdCelAra().includes(tdCases) && tdPobleAlPlanol().length > 100"))
+        ev("() => { if (tdViewingOf) { cloudTdLeave(); } }"); nau(3); toca("filo"); parla(); final("filo"); pg.wait_for_timeout(300); fet("filo"); ok(f"{qui}: el poble ha tornat", ev("tdPobleTornat() && tdCelAra().includes(tdCases) && tdPobleAlPlanol().length > 100"))
         nau(3); foto(pg, f"poble_{vw}"); ev("tdPlanolOpen()"); foto(pg, f"planol_{vw}"); ev("$('ship-info').hidden = true")
         # el que queda
         ok(f"{qui}: ja pot passar dels 10 cors", ev("(tdAmistatPuja('ona', 999), tdAmistat('ona'))") == 150); ok(f"{qui}: al cine hi ha els quatre", ev("tdComicKeys().filter(k => /^gran/.test(k) && td.comics[k]).length") == 4)

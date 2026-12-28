@@ -16,6 +16,6 @@ M.rnd.seed(4); cel=M.cel()
 for v,L in {"a":("#c6e2f2",),"b":("#e2f1fa",),"c":("#a6cbe2","#a0c6de"),"d":("#b9d9ec","#b4d6ea"),"e":("#94bcd6","#9cc4de")}.items():
     for c in L: cel=cel.replace(f'fill="{c}"',f'style="fill:var(--g{v},{c})"')
 M.cel=lambda:"@@CEL@@"; prop=lambda s:re.sub(r'class="(\w+)"',r'class="ml-\1"',net(s))
-S={"cel":prop(cel),"moll":prop(M.moll()),**{k:prop(f()) for k,f in T.SALES.items()},"oberta":prop(T.porta(True)),"tancada":prop(T.porta(False)),"bastida":prop(M.bastida()),"mobles":{"moll":prop(M.moll_mobles()),"mirador":prop(T.mirador_mobles()),"taller":prop(T.taller_mobles())}}
+S={"cel":prop(cel),"moll":prop(M.moll()),**{k:prop(f()) for k,f in T.SALES.items()},"oberta":prop(T.porta(True)),"tancada":prop(T.porta(False)),"bastida":prop(M.bastida()),"banc":prop(T.mirador_banc()),"mobles":{"moll":prop(M.moll_mobles()),"mirador":prop(T.mirador_mobles()),"taller":prop(T.taller_mobles())}}
 w("td-estacio-sales-art.js","TD_ESTACIO_SALES",S,"les set sales de l'Estació (@@CEL@@: el que es veu per les finestres), les portes i la bastida del moll. Classes ml-, td/24-estacio.css")
 print({k:len(v)//1024 for k,v in S.items()})

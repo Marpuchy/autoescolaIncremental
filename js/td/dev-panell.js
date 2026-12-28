@@ -12,7 +12,7 @@ const tdpNet = t => t.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
 const tdpMobil = () => innerWidth < 700;
 // després de tocar la partida: guardar i repintar on s'estiga
 function tdpFet() { tdSave(); tdRefreshAll(); if (!$("ship").hidden && !tdlg) tdShipGo(tdShipRoom); if (!$("space").hidden) tdRenderSpace(); }
-const tdpSala = w => `sala${TD_ESTACIO.findIndex(e => e.viu === w) + 1}`;
+const tdpSala = w => `sala${tdNpcCasaN(w) + 1}`;
 function tdpEntra(id, onada = 0) { // entrar a un món, i per l'onada que es diga
   const w = TD_WORLDS.find(m => m.id === +id); if (!w) return; if (w.secret) return tdDev.secret((w.id % 100) - 10, onada || 1);
   if (onada > 1) td.worlds[w.id] = { ...(td.worlds[w.id] || { best: 0, clears: 0 }), run: { snap: { wave: onada, mana: 3000, towers: td.worlds[w.id]?.run?.snap?.towers || [] }, speed: 1 } };
@@ -154,7 +154,7 @@ function tdpClic(ev) {
   if (d.pvel != null) { tdDev.speed(+d.pvel); return tdpPinta(); }
   if (d.ptrau) { tdpF.en = $("dp-enemic").value; tdpF.quants = Math.max(1, Math.min(60, +$("dp-quants").value || 1)); for (let i = 0; i < tdpF.quants; i++) setTimeout(() => { if (tdb && !tdb.over) tdbSpawn(tdpF.en); }, i * 220); return; }
   if (d.pniv) { tdDev.secret(+d.pniv, +$(`dp-niv${d.pniv}`).value || 1); if (tdpMobil()) setDevOpen(false); return; }
-  if (d.pparla) { const w = d.pparla; if (tdNpcViu(w) && tdSalaOberta(TD_ESTACIO.findIndex(e => e.viu === w))) tdOpenShip(tdpSala(w)); else { if (!$("ship").hidden) { tdFromShip = true; tdCloseShip(false); } tdOpenLobby(TD_NPC_LLOC[w].sala); } td.npc.vist[TD_NPCS[w].trobat] ||= Date.now(); setDevOpen(false); return setTimeout(() => tdXarraVa(w), 350); }
+  if (d.pparla) { const w = d.pparla; if (tdNpcViu(w) && tdSalaOberta(tdNpcCasaN(w))) tdOpenShip(tdpSala(w)); else { if (!$("ship").hidden) { tdFromShip = true; tdCloseShip(false); } tdOpenLobby(TD_NPC_LLOC[w].sala); } td.npc.vist[TD_NPCS[w].trobat] ||= Date.now(); setDevOpen(false); return setTimeout(() => tdXarraVa(w), 350); }
   if (d.penc) { const n = td.npc.enc[d.penc] || 0; tdDev.encarrec(d.penc, n >= TD_ENC_FET ? 0 : n); if (tdpMobil()) setDevOpen(false); else setTimeout(tdpPinta, 500); return; }
   if (d.pqui) { if (d.pqui !== cloudWho() && confirm("Canviar de persona i copiar la seua partida del núvol? De l'actual se'n guardarà una còpia.")) cloudSetWho(d.pqui); return; }
   if (d.ppunt != null) { if (confirm("Tornar a este punt? De la partida d'ara se'n guardarà una còpia.")) tdDev.puntVa(+d.ppunt); return; }
