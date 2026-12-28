@@ -1,0 +1,12 @@
+/* ===== PLANETA 5: LA FORJA (js/td/forja.js, tools/sala-forja.js) ===== */
+.fj-colada { animation: fj-bat calc(1.7s / var(--tv, 1)) ease-in-out infinite; }
+.fj-guei { transform-box: fill-box; transform-origin: 50% 100%; animation: fj-guei calc(4.2s / var(--tv, 1)) ease-in-out infinite; }
+.fj-cendra { animation: fj-cau calc(9s / var(--tv, 1)) ease-in-out infinite alternate; }
+.fj-senyal { animation: fj-senyal calc(5s / var(--tv, 1)) ease-in-out infinite; }
+.fj-cabeja { animation: fj-cabeja calc(7s / var(--tv, 1)) steps(1) infinite; }
+@keyframes fj-bat { 50% { opacity: 0.82; } }
+@keyframes fj-guei { 0%, 100% { transform: scaleY(0.8); opacity: 0.75; } 40% { transform: scaleY(1.06); opacity: 1; } }
+@keyframes fj-cau { from { transform: translate(-14px, -26px); } to { transform: translate(18px, 30px); } }
+@keyframes fj-senyal { 0%, 40%, 100% { transform: none; } 48%, 64%, 80% { transform: translateX(-9px); } 56%, 72%, 88% { transform: translateX(9px); } }
+@keyframes fj-cabeja { 0% { opacity: 1; } 52% { opacity: 0.45; } 56% { opacity: 1; } 62% { opacity: 0.3; } 66% { opacity: 1; } 74% { opacity: 0.08; } }
+@media (prefers-reduced-motion: reduce) { .fj-colada, .fj-guei, .fj-cendra, .fj-senyal, .fj-cabeja { animation: none; } }

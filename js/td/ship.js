@@ -38,6 +38,7 @@ function tdShipGo(roomId) {
   if (!tdAct2Ready()) { tdAct2Load().then(() => tdShipGo(roomId), () => toast("⚠️ No s'ha pogut carregar la nau: torna-ho a provar", "bad")); return; } // (lobby.js)
   if (roomId === "estar") roomId = "servidors";
   if (tdSalaNum(roomId) >= 0 && !tdSalaOberta(tdSalaNum(roomId))) roomId = "control";
+  if (roomId in TD_A2_PLANETS && !tdShipArt(roomId)) roomId = "control"; // (un planeta que encara no té vestíbul: a la nau)
   const R = tdShipArt(roomId);
   if (!R) return;
   tdShipRoom = roomId;
