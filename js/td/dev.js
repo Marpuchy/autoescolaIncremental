@@ -49,7 +49,7 @@ const tdDev = {
     const equip = arts => Object.keys(arts).filter((id, i, a) => a.findIndex(o => tdArtSlot(o) === tdArtSlot(id)) === i);
     td.equipped = equip(td.artifacts);
     for (const b of Object.values(td.artBank)) b.equipped = equip(b.artifacts);
-    for (const w of TD_WORLDS) if (!w.soon && w.waves && !w.event && !w.secret) td.worlds[w.id] = { best: w.waves.length, clears: Math.max(1, td.worlds[w.id]?.clears || 0) };
+    for (const w of TD_WORLDS) if (!w.soon && w.waves && !w.event && !w.secret && !w.primavera) td.worlds[w.id] = { best: w.waves.length, clears: Math.max(1, td.worlds[w.id]?.clears || 0) };
     td.seen = Object.keys(TD_ENEMIES).filter(id => !TD_ENEMIES[id].estacio);
     for (const s of Object.keys(TD_SUBJECTS)) { td.boost[s] = true; td.pergamins[s] += 100; }
     td.saber += 1e6;
@@ -60,7 +60,7 @@ const tdDev = {
   // ---- novetats (22/12): planetes, Matrícules evolucionades, Úniques, notes, vestits i l'esdeveniment de Nadal
   // l'Abisme i la Metròpoli oberts per a les dues carreres, amb la Matrícula que t'hi endus de cada planeta
   planets() {
-    for (const w of TD_WORLDS) if (!w.soon && !w.event && !w.secret && w.waves) td.worlds[w.id] = { ...(td.worlds[w.id] || {}), best: 100, clears: Math.max(1, td.worlds[w.id]?.clears || 0) };
+    for (const w of TD_WORLDS) if (!w.soon && !w.event && !w.secret && !w.primavera && w.waves) td.worlds[w.id] = { ...(td.worlds[w.id] || {}), best: 100, clears: Math.max(1, td.worlds[w.id]?.clears || 0) };
     const mh = (pl, base) => Object.keys(TD_FORGE).find(id => TD_DEFENDERS[id]?.rar === "mh" && tdPlanetOfWorld(TD_FORGE[id].world) === pl && tdBase(tdModeOf(id)) === base);
     for (const base of Object.keys(TD_POINTS)) {
       for (const pl of ["terra", "abisme", ...(tdGlacOn() ? ["metropoli"] : [])]) { const id = td.a2.taken?.[pl]?.[base] || mh(pl, base); (td.a2.taken[pl] ||= {})[base] = id; td.owned[id] ||= { copies: 1, level: 1, stars: 1 }; }

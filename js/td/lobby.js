@@ -102,7 +102,7 @@ function tdNewsFor(spot) {
   return false;
 }
 function tdRenderLobby() {
-  tdComicCheck(); // (un Cor nou: el còmic de com l'heu recuperat; js/td/comic.js)
+  tdComicCheck(); tdPrimAvis(); // (un Cor nou: el còmic de com l'heu recuperat; js/td/comic.js)
   const student = tdStudentSvg(td.equipped, `x="0" y="0" width="100" height="105"`);
   // el cristall de la sala és el mateix que el de la finestra de millores: s'encén igual
   const ups = Object.keys(TD_UPGRADES), frac = ups.reduce((a, id) => a + td.upgrades[id], 0) / ups.reduce((a, id) => a + tdUpMax(id), 0);
@@ -969,11 +969,11 @@ function tdWorldsHtml() {
           <span class="td-portal-name">${d.name}${lent ? " 🤝" : ""}</span><span class="muted">Nv. ${s.level} ${"★".repeat(s.stars)} · 🔮 ${d.cost}</span></div>`; }).join("")}
       <button class="secondary small" data-go="grimori">📖 Canviar l'equip</button></aside>
     <div class="td-portal-main"><p class="td-hint">${TD_IDLE.waves} onades per món, i no es perd mai el que has fet: si una onada va mal, es torna a fer. El combat continua sol encara que te'n vages. A la 50, ×4, mapa més gran i el món següent.</p>
-    <div class="td-worlds">${TD_WORLDS.filter(w => w.mode === tdRoom && !w.event && (!w.secret || tdSecretObert(w))).map(w => {
+    <div class="td-worlds">${TD_WORLDS.filter(w => w.mode === tdRoom && !w.event && (!tdMonApart(w) || tdApartObert(w))).map(w => {
       const p = td.worlds[w.id] || { best: 0, clears: 0 }, shut = tdWorldShut(w), prev = shut && TD_WORLDS.find(o => o.id === w.needs);
       const run = p.run, live = tdb?.idle && (tdb.world.base || tdb.world).id === w.id, now = live ? Math.max(1, tdb.wave) : run?.snap?.wave;
       const pct = Math.round(100 * Math.min(p.best, tdWorldOnades(w)) / tdWorldOnades(w));
-      return `<div class="td-world${w.soon || shut ? " locked" : ""}${live ? " live" : ""}">${tdWorldMhHtml(w)}<div class="td-world-info"><strong>${w.secret ? "🛰️" : `${tdWorldNum(w)}.`} ${w.name}</strong> <span class="muted">· ${w.layout}</span>
+      return `<div class="td-world${w.soon || shut ? " locked" : ""}${live ? " live" : ""}">${tdWorldMhHtml(w)}<div class="td-world-info"><strong>${w.secret ? "🛰️" : w.primavera ? "🌱" : `${tdWorldNum(w)}.`} ${w.name}</strong> <span class="muted">· ${w.layout}</span>
         ${w.soon ? `<div class="muted">Pròximament</div>` : shut ? `<div class="muted">Arriba a l'onada ${TD_IDLE.openAt} de «${prev.name}» per a obrir-lo</div>`
           : `<div class="td-world-bar" title="Millor onada: ${p.best} / ${tdWorldOnades(w)}"><i style="width:${pct}%"></i><b>${p.best} / ${tdWorldOnades(w)}</b></div>
           <div class="muted">${live ? `⚔️ En marxa · onada ${now}` : now ? `En pausa a l'onada ${now}` : "Encara no hi has jugat"}${p.clears ? ` · acabat ${p.clears}×` : ""}</div>`}</div>

@@ -14,7 +14,7 @@ const tdpMobil = () => innerWidth < 700;
 function tdpFet() { tdSave(); tdRefreshAll(); if (!$("ship").hidden && !tdlg) tdShipGo(tdShipRoom); if (!$("space").hidden) tdRenderSpace(); }
 const tdpSala = w => `sala${tdNpcCasaN(w) + 1}`;
 function tdpEntra(id, onada = 0) { // entrar a un món, i per l'onada que es diga
-  const w = TD_WORLDS.find(m => m.id === +id); if (!w) return; if (w.secret) return tdDev.secret((w.id % 100) - 10, onada || 1);
+  const w = TD_WORLDS.find(m => m.id === +id); if (!w) return; if (w.secret) return tdDev.secret((w.id % 100) - 10, onada || 1); if (w.primavera && !tdPrimObert()) { if (tdPecesFetes() < TD_ESTACIO.length) tdDev.estacioTot(); tdPrimForca = { ...tdPrimForca, dia: 14 }; }
   if (onada > 1) td.worlds[w.id] = { ...(td.worlds[w.id] || { best: 0, clears: 0 }), run: { snap: { wave: onada, mana: 3000, towers: td.worlds[w.id]?.run?.snap?.towers || [] }, speed: 1 } };
   tdSave(); if (tdb && !$("td-battle").hidden) tdCloseBattle(false); if (!$("ship").hidden) { tdFromShip = true; tdCloseShip(false); } $("space").hidden = true; document.body.classList.remove("space-open"); if (typeof closeRoom === "function") closeRoom(); tdOpenLobby(w.mode); tdOpenBattle(w.id);
 }

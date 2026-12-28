@@ -125,7 +125,7 @@ function tdbSpawn(type, dist = 0, small = false, P = null, kind = "") {
   if (kind === "big") { const G = TD_IDLE.bigBoss; def = { ...def, size: def.size * G.size, hp: def.hp * G.hp }; }
   if (kind === "copia") { const C = def.copies; def = { ...def, boss: false, copies: null, size: def.size * C.size, hp: C.hp, lives: 1, mana: 2, saber: 1, name: "Còpia" }; } // (el que deixa la Còpia de seguretat)
   if (kind === "mini") { const C = def.cadena; def = { ...def, cadena: null, size: def.size * C.size, hp: def.hp * C.hp, mana: 2, saber: 1 }; } // (el que ix del Correu en cadena)
-  if (TDB_MENES[kind]) def = TDB_MENES[kind](def); // (els nivells de l'Estació: 26-nivells.js)
+  if (typeof TDB_MENES !== "undefined" && TDB_MENES[kind]) def = TDB_MENES[kind](def); // (els nivells de l'Estació: 26-nivells.js)
   // camí: el que se li diu (les que naixen d'una altra van pel mateix) o, si n'hi ha diversos, un per torns
   if (!P && def.estacio && def.boss && tdbNiv().secret > 1) P = tdb.paths.reduce((a, b) => b.total > a.total ? b : a); // (els caps de l'Estació, pel camí llarg)
   { const n = tdb.paths.filter(p => !p.llarg).length; P ||= tdb.paths[(tdb.pathTurn = ((tdb.pathTurn ?? -1) + 1) % n)]; } // (les dreceres del llac no són entrades)

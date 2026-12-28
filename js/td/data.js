@@ -2442,9 +2442,11 @@ for (const w of TD_WORLDS) if ((w.metro || w.glac) && !w.event && TD_MONS_RAMP[w
 // Un món s'obri quan s'ha superat el d'abans (needs)
 // Un món s'obri quan el d'abans arriba a l'onada 50 (o, de les partides d'abans de les 100 onades, si ja l'havies superat)
 const tdSecretObert = w => tdEstacioOn() && [1, 2].includes(td.estacio.niv[w.secret]?.e); // un nivell secret, descobert i encara sense muntar (js/td/nivells.js)
-const tdWorldShut = w => w.secret ? !tdSecretObert(w) : !!w.needs && !(typeof td !== "undefined" && (td.worlds?.[w.needs]?.clears > 0 || td.worlds?.[w.needs]?.best >= TD_IDLE.openAt));
+const tdMonApart = w => !!((w.base || w).secret || (w.base || w).primavera); // un nivell que no va en la fila dels altres: onades escrites, premi propi i sense pergamins
+const tdApartObert = w => w.secret ? tdSecretObert(w) : typeof tdPrimObert === "function" && tdPrimObert(); // (els de la primavera, des del dia 7 del desgel: primavera.js)
+const tdWorldShut = w => tdMonApart(w) ? !tdApartObert(w) : !!w.needs && !(typeof td !== "undefined" && (td.worlds?.[w.needs]?.clears > 0 || td.worlds?.[w.needs]?.best >= TD_IDLE.openAt));
 // Vida que lleven al cristall les que hi arriben, segons el món (el 2 com abans el 6, ×2,25; i el 6, cinc vegades això).
 // A més, les distraccions normals (no els caps ni els gegants) en lleven més com més avançada l'onada: +1 cada 50 (×3 a la 100)
 const TD_LIVES_WORLD = [1, 2.25, 4.5, 6.75, 9, 11.25], TD_LIVES_WAVE = 50;
-const tdLivesMult = w => ((w.base || w).secret ? 1 : TD_LIVES_WORLD[Math.min(TD_LIVES_WORLD.length, tdWorldNum(w)) - 1] || 1) * ((w.base || w).livesK || 1); // (14/12) livesK: els mons de la Metròpoli amb dues entrades, la meitat
+const tdLivesMult = w => (tdMonApart(w) ? 1 : TD_LIVES_WORLD[Math.min(TD_LIVES_WORLD.length, tdWorldNum(w)) - 1] || 1) * ((w.base || w).livesK || 1); // (14/12) livesK: els mons de la Metròpoli amb dues entrades, la meitat
 const tdWorldNum = w => TD_WORLDS.filter(o => o.mode === w.mode).findIndex(o => o.id === (w.base || w).id) + 1; // per id: el món 6 canvia d'objecte en canviar el camí

@@ -136,10 +136,10 @@ const tdWorldTypes = world => [...new Set(world.waves.flat().map(x => x[0]).filt
 const tdGiantTypes = world => tdWorldTypes(world).filter(t => !TD_ENEMIES[t].noGiant); // (noGiant: les massa ràpides, com el Patinet, no ixen gegants)
 // Onada n d'un món: la plantilla de les 10 onades del món (sense els caps), cada vegada amb més distraccions; cada 10, una
 // gegant; a la 30, 50, 70 i 100, els caps amb nom
-const tdOnadesEscrites = w => !!((w.base || w).event || (w.base || w).secret); // els mons d'esdeveniment i els secrets de l'Estació porten les onades escrites una a una
+const tdOnadesEscrites = w => !!((w.base || w).event || tdMonApart(w)); // els mons d'esdeveniment, els secrets de l'Estació i els de la primavera porten les onades escrites una a una
 const tdWorldOnades = w => tdOnadesEscrites(w) ? (w.base || w).waves.length : TD_IDLE.waves;
 function tdWaveSpec(world, n) {
-  if (tdOnadesEscrites(world)) return (world.base || world).waves[n - 1].map(([t, c, g, k]) => [t, c, g, (world.base || world).secret && k || ""]);
+  if (tdOnadesEscrites(world)) return (world.base || world).waves[n - 1].map(([t, c, g, k]) => [t, c, g, tdMonApart(world) && k || ""]);
   const I = TD_IDLE, src = world.base || world, T = src.waves[(n - 1) % src.waves.length].filter(([t]) => !TD_ENEMIES[t].boss);
   const grow = (1 + I.countGrow * (n - 1)) * (TD_DIFFICULTY.count || 1);
   const spec = (T.length ? T : src.waves[0]).map(([t, c, g]) => [t, Math.max(1, Math.round(c * grow)), +(g / Math.sqrt(grow)).toFixed(2), ""]);

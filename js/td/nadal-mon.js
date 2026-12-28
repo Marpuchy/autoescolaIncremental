@@ -189,7 +189,7 @@ function tdbXmasBackground(world) {
 }
 
 // ---- premis: a l'onada 12 i a la 24, un vestit de la teua carrera (una vegada; es queda per a sempre)
-const tdXmasSuits = base => Object.keys(TD_SUITS).filter(id => TD_SUITS[id].base === base);
+const tdXmasSuits = base => Object.keys(TD_SUITS).filter(id => TD_SUITS[id].base === base && !TD_SUITS[id].prim);
 // (el dibuix de la carrera del vestit, encara que la sala siga una altra)
 const tdSuitSvg = (id, worn = false) => { const r = tdRoom, base = TD_SUITS[id].base; if (tdBase(r) !== base) tdRoom = base;
   try { return tdStudentSvg(worn && tdBase(r) === base ? td.equipped : [], "", id); } finally { tdRoom = r; } };
@@ -213,10 +213,10 @@ function tdSuitShow(id) {
 }
 // a la fitxa de l'estudiant: els vestits de la carrera (els que falten, mentre dure l'esdeveniment)
 function tdSuitsHtml() {
-  const base = tdBase(tdRoom), on = tdXmasOn(), ids = tdXmasSuits(base).filter(id => td.suits.got.includes(id) || on);
+  const base = tdBase(tdRoom), on = tdXmasOn(), ids = [...tdXmasSuits(base).filter(id => td.suits.got.includes(id) || on), ...Object.keys(TD_SUITS).filter(id => TD_SUITS[id].prim && TD_SUITS[id].base === base && td.suits.got.includes(id))];
   if (!ids.length) return "";
   return `<section class="suits"><h3>🧥 Vestits</h3><div class="suits-row">${ids.map((id, i) => { const S = TD_SUITS[id], got = td.suits.got.includes(id), w = td.suits.on[base] === id;
-    return got ? `<button class="suit-item${w ? " on" : ""}" data-wear="${id}" aria-pressed="${w}"><span class="suit-mini">${tdSuitSvg(id)}</span><strong>${S.name}</strong>${on ? `<span class="suit-bonus">${tdSuitBonusText(id)}</span>` : ""}<span class="muted">${w ? "✔ Posat · toca per a llevar-lo" : "Toca per a posar-te'l"}</span></button>`
+    return got ? `<button class="suit-item${w ? " on" : ""}" data-wear="${id}" aria-pressed="${w}"><span class="suit-mini">${tdSuitSvg(id)}</span><strong>${S.name}</strong>${on && !S.prim ? `<span class="suit-bonus">${tdSuitBonusText(id)}</span>` : ""}<span class="muted">${w ? "✔ Posat · toca per a llevar-lo" : "Toca per a posar-te'l"}</span></button>`
       : `<div class="suit-item lost"><span class="suit-mini">${tdSuitSvg(id)}</span><strong>${S.name}</strong><span class="suit-bonus">${tdSuitBonusText(id)}</span><span class="muted">Onada ${Object.keys(TD_XMAS_SUIT_AT)[i]} de l'esdeveniment de Nadal</span></div>`; }).join("")}</div>
     <p class="td-hint">${on ? "La bonificació val a tots els mons mentre portes el vestit, fins al 6 de gener: si el veus amb efectes, està activa." : "Fora de Nadal, els vestits només canvien el dibuix."} Tapa la pell i el barret, però les seues millores continuen.</p></section>`;
 }

@@ -18,6 +18,18 @@ function tdPrimData(k, passa) {
 const tdPrimDia = () => { if (!tdEstacioOberta() || tdPecesFetes() < TD_ESTACIO.length) return null; const d = tdPrimData("primavera", true); return tdPrimForca?.dia ?? tdPrimFa(d); };
 // les cases del poble que ja hi ha: 3 el primer dia, i una més cada tres dies
 const tdPrimCases = () => { const t = tdPrimData("poble", tdPobleTornat()); return t ? 3 + Math.floor(tdPrimFa(t) / 3) : 0; };
+// els dos nivells de la primavera (data-primavera.js): s'obrin el dia 7, i passar-los dona un vestit
+const TD_PRIM_OBRI = 7, TD_PRIM_VESTIT = { informatic: "brot", forestal: "flora" };
+const tdPrimObert = () => (tdPrimDia() ?? -1) >= TD_PRIM_OBRI;
+function tdPrimGuanyat(w) {
+  const id = TD_PRIM_VESTIT[tdBase(w.mode)]; if (td.suits.got.includes(id)) return []; td.suits.got.push(id); // (tdbFinish ho guarda)
+  return [`${TD_SUITS[id].icon} Vestit nou: «${TD_SUITS[id].name}». El tens a l'armari de l'estudiant`];
+}
+// la primera vegada que s'entra a la sala amb el nivell obert, s'avisa
+function tdPrimAvis() {
+  const w = TD_WORLDS.find(o => o.primavera && o.mode === tdRoom); if (!w || tdViewingOf || !tdPrimObert() || td.npc.dit.nivellprim) return;
+  tdNpcFes(N => { N.dit.nivellprim = Date.now(); }); toast(`🌱 El desgel ha obert un camí nou: «${w.name}». El trobaràs al portal`, "good");
+}
 const tdPrimHora = () => tdPrimForca?.hora ?? new Date().getHours() + new Date().getMinutes() / 60;
 // la llum del dia, de 0 (nit) a 1: ix el sol de 7 a 9 i se'n va de 18 a 20.30
 const tdPrimLlum = (h = tdPrimHora()) => h < 7 || h > 20.5 ? 0 : h < 9 ? (h - 7) / 2 : h > 18 ? (20.5 - h) / 2.5 : 1;

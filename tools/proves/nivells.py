@@ -1,4 +1,5 @@
 # Els nivells secrets de l'Estació (js/td/nivells.js): la nota, descobrir-lo, jugar-lo, guanyar la peça i muntar-la; i la barra del soroll.
+import json
 # Ús: python3 tools/proves/nivells.py [carpeta de captures]
 import sys
 from base import *
@@ -10,10 +11,14 @@ def ok(nom, v, extra=""):
 def foto(pg, nom):
     if D: pg.screenshot(path=f"{D}/{nom}.png")
 QUI = [("informatic", 1, 1011, 606), ("forestal", 101, 1111, 706)]
+def difr(a, ev): # (què ha canviat, si canvia)
+    b = json.loads(ev("JSON.stringify(((S) => [S.owned, S.team, S.artifacts, Object.entries(S.worlds).map(([k, w]) => [k, w.best, w.clears])])(JSON.parse(localStorage.getItem(TD_SAVE_KEY))))")); a = json.loads(a)
+    D = lambda x, y: {k: [x.get(k), y.get(k)] for k in {*x, *y} if x.get(k) != y.get(k)} if isinstance(x, dict) else [x, y]
+    return str([[["owned", "team", "artifacts", "worlds"][n], D(a[n], b[n])] for n in range(4) if a[n] != b[n]])[:700]
 with sync_playwright() as p:
     for vw, vh in ((1440, 900), (390, 844)):
         b, pg, errs, _ = open_page(p, vw, vh); ev = pg.evaluate
-        ev("async () => { tdDev.unlockAll(); tdDev.allCreatures(1); setDevOpen(false); await tdAct2Load(); for (const k in TD_COMICS) td.comics[k] = 1; }"); pg.wait_for_timeout(500)
+        ev("async () => { tdDev.unlockAll(); tdDev.allCreatures(1); setDevOpen(false); await tdAct2Load(); for (const k in TD_COMICS) td.comics[k] = 1; delete td.owned.estrellareis; delete td.owned.tio; }"); pg.wait_for_timeout(500) # (amb la fusió feta, la partida les lleva)
         for sala, mon, sec, _g in QUI:
             N = f"{sala} {vw}"; ample = lambda q: ok(f"{N}: sense desplaçament horitzontal ({q})", ev("document.documentElement.scrollWidth <= innerWidth"))
             ev("s => { localStorage.setItem(CLOUD_WHO_KEY, s === 'forestal' ? 'parella' : 'comu'); tdShareOther = { data: { glac6: true, metro6: true, abyss6: true } }; if (tdb) tdStopBattle(); $('td-battle').hidden = true; $('td-lobby').hidden = true; tdRoom = s; if (tdViewingOf) cloudTdLeave(); tdDev.estacio(0); td.saber = 100000; }", sala)
@@ -32,7 +37,7 @@ with sync_playwright() as p:
                 if not ev("!!tdlg"): break
                 ev("tdlgAvanca()")
             pg.wait_for_timeout(700); ok(f"{N}: us coneixeu i et dona la nota", ev("tdNpcConegut('tofol') && !$('notes-dialog').hidden && !!document.querySelector('.nt-note .tdn-nota')")); foto(pg, f"nota_{sala}_{vw}"); ample("nota"); pg.click("[data-notes='close']"); foto(pg, f"fora_{sala}_{vw}")
-            ev("tdCloseLobby()"); ok(f"{N}: la resta de la partida, igual", ev("JSON.stringify(((S) => [S.owned, S.team, S.artifacts, Object.entries(S.worlds).map(([k, w]) => [k, w.best, w.clears])])(JSON.parse(localStorage.getItem(TD_SAVE_KEY))))") == abans); ok(f"{N}: es guarda, un cor i un sol diàleg", ev("() => { const S = JSON.parse(localStorage.getItem(TD_SAVE_KEY)); return !tdViewingOf && S.npc.vist.tofol0 > 0 && S.npc.amis.tofol === 10 && tdNivellEstat(1) === 'pista' && S.estacio.nota > 0; }"), ev("[tdViewingOf, JSON.parse(localStorage.getItem(TD_SAVE_KEY)).npc, tdNivellEstat(1)]"))
+            ev("tdCloseLobby()"); ok(f"{N}: la resta de la partida, igual", ev("JSON.stringify(((S) => [S.owned, S.team, S.artifacts, Object.entries(S.worlds).map(([k, w]) => [k, w.best, w.clears])])(JSON.parse(localStorage.getItem(TD_SAVE_KEY))))") == abans, difr(abans, ev)); ok(f"{N}: es guarda, un cor i un sol diàleg", ev("() => { const S = JSON.parse(localStorage.getItem(TD_SAVE_KEY)); return !tdViewingOf && S.npc.vist.tofol0 > 0 && S.npc.amis.tofol === 10 && tdNivellEstat(1) === 'pista' && S.estacio.nota > 0; }"), ev("[tdViewingOf, JSON.parse(localStorage.getItem(TD_SAVE_KEY)).npc, tdNivellEstat(1)]"))
             ev("s => { tdRoom = s; tdOpenShip('control'); tdPlanolOpen(); }", sala); pg.click("[data-nota='1']"); ok(f"{N}: del plànol a la nota, al quadern", ev("!!document.querySelector('#nota-1 [data-ajuda]') && document.querySelectorAll('.nt-entry').length === 3")); pg.wait_for_timeout(200); foto(pg, f"quadern_{sala}_{vw}"); ample("quadern")
             # demanar ajuda
             def ajuda():

@@ -565,7 +565,7 @@ function tdbWaveDone() {
     tdb.mana += mana;
     tdbBank();
     // els caps amb nom: la primera vegada que cauen, pergamins de cada camp de la sala
-    const perg = !(tdb.world.base || tdb.world).secret && TD_IDLE.bossScrolls[n]; // (dels secrets, només la peça)
+    const perg = !tdMonApart(tdb.world) && TD_IDLE.bossScrolls[n]; // (dels secrets, només la peça; dels de la primavera, el vestit)
     if (perg && !(w.scrolls ||= []).includes(n)) {
       w.scrolls.push(n);
       for (const s of tdFieldsOf(tdb.world.mode)) td.pergamins[s] += perg;
@@ -626,6 +626,7 @@ function tdbFinish(won, quiet = false, prize = null) {
     if (tdb.idle && (id === 5 || id === 105) && tdRun(id).clears === 1) news.push(`∞ Desbloquejat: als combats d'aquesta sala, després del ×2, pots pagar ${fmtNum(TD_NOLIMIT_COST)} de maná per a posar totes les criatures iguals que vulgues`);
     if (tdb.idle && (id === 606 || id === 706) && tdRun(id).clears === 1) news.push("👕 Desbloquejat: l'armari d'aparença. A l'estudiant, tria què es veu; el que portes a l'equip dona l'efecte encara que no es veja"); // (24/12)
     if ((tdb.world.base || tdb.world).secret) news.push(...tdNivellGuanyat(tdb.world.base || tdb.world)); // la peça de l'Estació
+    if ((tdb.world.base || tdb.world).primavera) news.push(...tdPrimGuanyat(tdb.world)); // el vestit de primavera
     // onada 100: la recepta (o la pedra) de Matrícula d'Honor del món
     if (tdb.idle) for (const [k, F] of Object.entries(TD_FORGE)) if (F.world === id) {
       if (!td.forge.includes(k)) { td.forge.push(k); news.push("Ves a l'altar → Fusió"); }
@@ -744,7 +745,7 @@ function tdbRender() {
 const tdbTxt = (id, v) => { const n = $(id); if (n && n.textContent !== String(v)) n.textContent = v; };
 function tdbHud() {
   if ($("tdb-statsbox") && !$("tdb-statsbox").hidden && tdb.time - (tdb.statsAt || 0) >= 1) { tdb.statsAt = tdb.time; tdbStats(false); }
-  tdbTxt("tdb-world", `${(tdb.world.base || tdb.world).event ? "🎄" : (tdb.world.base || tdb.world).secret ? "🛰️" : `${tdWorldNum(tdb.world)}.`} ${tdb.world.name}`);
+  tdbTxt("tdb-world", `${(tdb.world.base || tdb.world).event ? "🎄" : (tdb.world.base || tdb.world).secret ? "🛰️" : (tdb.world.base || tdb.world).primavera ? "🌱" : `${tdWorldNum(tdb.world)}.`} ${tdb.world.name}`);
   tdbTxt("tdb-wave", `${Math.max(1, tdb.wave)} / ${tdbWaveCount()}`);
   const bank = $("tdb-bank"), lost = $("tdb-lost");
   if (bank) { bank.hidden = !(tdb.bank > 0); if (tdb.bank > 0) bank.textContent = `⏳ ×${TD_IDLE.offlineBoost} ${Math.ceil(tdb.bank / 60)} min`; }

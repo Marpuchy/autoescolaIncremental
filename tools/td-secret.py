@@ -1,5 +1,5 @@
 """Dificultat dels nivells secrets de l'Estació (js/td/data-estacio.js) amb un equip de veres i comprant com una persona (mateix bucle que td-real.py).
-Ús: python3 tools/td-secret.py partides.json [--nivell=1] [--hp=1,2] [--max=100,60] [--fins=1: para en la primera que no passa]   (max: el que cap a la barra del soroll)
+Ús: python3 tools/td-secret.py partides.json [--nivell=1; 99: els de la primavera] [--hp=1,2] [--max=100,60] [--fins=1: para en la primera que no passa]   (max: el que cap a la barra del soroll)
 partides.json: { informatic: { owned: { id: [nivell, estreles, còpies] }, team: [], uniq: [], up: { mana, vida, saber } }, forestal: … }. No va al repositori."""
 import pathlib, sys, json
 from playwright.sync_api import sync_playwright
@@ -7,8 +7,8 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 arg = lambda k, d: next((a.split("=")[1] for a in sys.argv if a.startswith(f"--{k}=")), d)
 JS = r"""([mode, n, S, hpK, max]) => {
   let sd = 77; Math.random = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
-  const maxT = 14000, base = mode, W = TD_WORLDS.find(w => w.secret === n && tdBase(w.mode) === mode), o6 = mode === "forestal" ? 106 : 6;
-  if (tdb) tdStopBattle(); delete td.worlds[W.id]; for (let i = 0; i < 6; i++) td.worlds[o6 - i] = { best: 100, clears: 1 }; td.owned = {}; td.suits.on = {}; td.estacio = tdEstacioNet({ nota: 1, obert: n });
+  const maxT = 14000, base = mode, W = TD_WORLDS.find(w => (n === 99 ? w.primavera : w.secret === n) && tdBase(w.mode) === mode), o6 = mode === "forestal" ? 106 : 6;
+  if (tdb) tdStopBattle(); delete td.worlds[W.id]; for (let i = 0; i < 6; i++) td.worlds[o6 - i] = { best: 100, clears: 1 }; td.owned = {}; td.suits.on = {}; td.estacio = tdEstacioNet(n === 99 ? { nota: 1, fetes: 7 } : { nota: 1, obert: n }); if (n === 99) tdPrimForca = { dia: 14, hora: 12 };
   td.worlds[606] = td.worlds[706] = { best: 100, clears: 1 }; for (const k in S.owned) td.owned[k] = { level: S.owned[k][0], stars: S.owned[k][1], copies: S.owned[k][2] };
   tdRoom = W.mode; tdMhApply(); td.team = S.teams?.[W.mode] || S.team; td.uniqTeam = { [W.mode]: S.uniq }; td.upRoom = mode; td.upBank = {}; td.upgrades = { ...S.up }; td.artRoom = base; td.artBank = {}; td.artifacts = {}; td.equipped = [];
   TD_SOROLL.max = max; let calla = 0; const c0 = tdbCallen; tdbCallen = () => { calla++; c0(); }; const hp0 = W.hp; W.hp = hp0 * hpK; tdOpenBattle(W.id, true); if (!tdb) { W.hp = hp0; return { wave: -1 }; } tdb.speed = 0;

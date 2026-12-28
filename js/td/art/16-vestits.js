@@ -9,6 +9,9 @@ const TD_SUITS = {
   trencanous: { base: "informatic", name: "Trencanous", icon: "🥁", desc: "Morrió amb plomall, casaca de gala i totes les dents.", bonus: { dmg: 0.2, bossDmg: 0.3 } },
   reimag:     { base: "forestal", name: "Rei Mag", icon: "👑", desc: "Corona, mantell d'ermini i el llibre de les estreles.", bonus: { saber: 0.5, waveMana: 0.25 } },
   neus:       { base: "forestal", name: "Esperit de l'hivern", icon: "❄️", desc: "Banyes de gel, pell de gebre i mantell de neu.", bonus: { dmg: 0.2, slowAll: 0.1 } },
+  // (28/12, Marc) els de la primavera: el premi dels nivells 621 i 721. prim: no són de Nadal, només canvien el dibuix i tenen els efectes sempre
+  brot:       { base: "informatic", prim: true, name: "Jardiner del desgel", icon: "🌻", desc: "Barret de palla amb flors, granota verda i botes d'aigua. Netes, de moment.", bonus: {} },
+  flora:      { base: "forestal", prim: true, name: "Reina del prat", icon: "🌸", desc: "Corona de flors, mantell de pètals i una papallona que no se'n va.", bonus: {} },
 };
 // text curt de cada bonificació: [a la fitxa, al combat]
 const TD_SUIT_BONUS = { saber: ["de saber", "✨"], waveMana: ["de maná en acabar cada onada", "🔮"], dmg: ["de dany", "⚔️"], bossDmg: ["de dany als caps", "💀"], slowAll: ["enemics més lents", "❄️"] };
@@ -23,6 +26,7 @@ const TD_SUIT_ART = (() => {
   const flake = (x, y, r, c = "#fff", w = 1.3) => `<g transform="translate(${x} ${y})" stroke="${c}" stroke-width="${w}" stroke-linecap="round" fill="none">${[0, 60, 120].map(a => `<path transform="rotate(${a})" d="M0 ${-r} V${r} M${-r * 0.3} ${-r * 0.85} L0 ${-r * 0.55} L${r * 0.3} ${-r * 0.85} M${-r * 0.3} ${r * 0.85} L0 ${r * 0.55} L${r * 0.3} ${r * 0.85}"/>`).join("")}</g>`;
   // vora de pell blanca: boletes al llarg d'una línia de punts
   const fur = (pts, r, c = "#f8f6f2", s = "#d5d2dc") => pts.map(([x, y]) => `<circle cx="${x}" cy="${y + 1.4}" r="${r}" fill="${s}"/>`).join("") + pts.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`).join("");
+  const petals = (x, y, q, c) => `<g transform="translate(${x} ${y})">${[0, 72, 144, 216, 288].map(a => `<ellipse transform="rotate(${a})" cy="${(-q * 0.62).toFixed(1)}" rx="${(q * 0.44).toFixed(1)}" ry="${(q * 0.62).toFixed(1)}" fill="${c}" stroke="#00000030" stroke-width="0.8"/>`).join("")}<circle r="${(q * 0.36).toFixed(1)}" fill="#ffc23f"/></g>`;
   const arc = (x0, x1, y, dip, n) => Array.from({ length: n }, (_, i) => { const t = i / (n - 1); return [+(x0 + (x1 - x0) * t).toFixed(1), +(y + dip * 4 * t * (1 - t)).toFixed(1)]; });
   const boots = c => `<path class="foot-l" d="M65.5 149 A12.5 9.5 0 0 1 90.5 149 A12.5 9.5 0 0 1 65.5 149 Z" fill="${c}"/><path class="foot-r" d="M101.5 149 A12.5 9.5 0 0 1 126.5 149 A12.5 9.5 0 0 1 101.5 149 Z" fill="${c}"/>`;
   return {
@@ -57,7 +61,26 @@ const TD_SUIT_ART = (() => {
         <path d="M76 76.6 V86 M86 75.2 V84 M96 74.8 V83.6 M106 75.2 V84 M116 76.6 V86 M83 100.6 V109 M96 102 V111 M109 100.6 V109" stroke="#cfc4b0" stroke-width="1.5"/>
         <path d="M96 73 C88 63 72 63 62 71 C54 76 48 72 49 66 C44 76 54 83 66 80 C78 79 88 78 96 75 C104 78 114 79 126 80 C138 83 148 76 143 66 C144 72 138 76 130 71 C120 63 104 63 96 73 Z" fill="#2a2430"/>
         <circle cx="47" cy="82" r="8" fill="#ef5a6a" opacity="0.75"/><circle cx="145" cy="82" r="8" fill="#ef5a6a" opacity="0.75"/></g>` },
+    brot: {
+      hat: `<ellipse cx="0" cy="5" rx="86" ry="17" fill="#c9983a"/><ellipse cx="0" cy="2" rx="86" ry="16" fill="#f0cf78"/><path d="M-78 3Q0 21 78 3M-64 -4Q0 12 64 -4" stroke="#d8ae4e" stroke-width="2.4" fill="none"/>
+        <path d="M-46 0C-46 -32 -30 -46 0 -46S46 -32 46 0Q0 13 -46 0Z" fill="#f6dc8e"/><path d="M-46 0C-46 -32 -30 -46 0 -46C-18 -38 -28 -22 -28 5Q-38 3.6 -46 0Z" fill="#fff0b8"/><path d="M-38 -22Q0 -10 38 -22M-27 -36Q0 -28 27 -36" stroke="#d8ae4e" stroke-width="2" fill="none"/>
+        <path d="M-47 -10Q0 5 47 -10L48 2Q0 17 -48 2Z" fill="#d8402e"/>
+        ${[[-34, 0, "#ff9ad0", 9], [-16, 6, "#ffffff", 10], [6, 7, "#ffe27a", 11], [27, 3, "#c98aff", 9]].map(([x, y, c, q]) => petals(x, y, q, c)).join("")}<path d="M38 -2q12 -12 24 -8q-4 14 -22 12Z" fill="#6fb552"/><path d="M-46 0q-14 -8 -22 0q8 10 22 6Z" fill="#6fb552"/>`,
+      back: "",
+      front: `<g class="suit"><path d="M61 112 Q96 126 131 112 C137 122 139 134 138 144 Q96 152 54 144 C53 134 55 122 61 112 Z" fill="#4a8a4c"/><path d="M61 112 C55 122 53 134 54 144 Q60 145.6 66 146.4 C64 132 66 124 72 117 Z" fill="#66a862"/>
+        <path d="M66 114 L60 100 M126 114 L132 100" stroke="#3a7040" stroke-width="7" stroke-linecap="round"/><circle cx="68" cy="116" r="4" fill="#ffd27a" stroke="#a87414" stroke-width="1.4"/><circle cx="124" cy="116" r="4" fill="#ffd27a" stroke="#a87414" stroke-width="1.4"/>
+        <path d="M82 124 H110 V137 Q96 144 82 137 Z" fill="#3a7040" stroke="#8fc87a" stroke-width="1.8" stroke-dasharray="3 2.4"/><path d="M96 125 V112 M96 116 q-9 -1 -10 -9 q10 -1 10 9 M96 113 q8 -1 10 -8 q-9 -2 -10 8" stroke="#3a7040" stroke-width="1.6" fill="#8fd86a"/>
+        ${boots("#e8b830")}<path d="M66 143 h24 M102 143 h24" stroke="#fff0a8" stroke-width="3" stroke-linecap="round"/><path d="M68 152 q4 -4 8 0 M112 152 q4 -4 8 0" stroke="#7a4a2c" stroke-width="3" stroke-linecap="round" fill="none"/></g>` },
     // ---- granoteta (coordenades de TD_STUDENT_BACK: cos centrat a 70,106)
+    flora: {
+      look: { band: "#ff9ad0", twig: "#5f9a4a", book: ["#7a3a6a", "#a8568e", "#4a1c40"], trim: "#ffd0e8" },
+      emblem: `<path d="${bkD("M50 50 C30 40 34 14 50 14 C66 14 70 40 50 50 C70 40 90 56 82 70 C72 84 54 70 50 50 C54 70 46 88 32 82 C14 76 26 48 50 50 Z")}" fill="#ffd0e8"/>`,
+      back: `<path d="M30 92 C20 56 40 34 70 32 C100 34 120 56 110 92 Z" fill="#4a8a4c" stroke="#2c5a30" stroke-width="2"/>${[[8, 128, -64, "#f07ab8"], [18, 102, -38, "#ff9ad0"], [34, 86, -16, "#ffb8de"], [132, 128, 64, "#f07ab8"], [122, 102, 38, "#ff9ad0"], [106, 86, 16, "#ffb8de"], [24, 134, -30, "#ffc8e6"], [116, 134, 30, "#ffc8e6"]].map(([x, y, a, c]) => `<g transform="translate(${x} ${y}) rotate(${a})"><path d="M0 22C-22 12 -20 -18 0 -26C20 -18 22 12 0 22Z" fill="${c}" stroke="#a83a78" stroke-width="1.8"/><path d="M0 18V-14" stroke="#e85aa8" stroke-width="1.6" opacity="0.6"/></g>`).join("")}
+        <path d="M2 147 Q8 118 30 104 L110 104 Q132 118 138 147 Z" fill="#5fa050" stroke="#2c5a30" stroke-width="2.2" stroke-linejoin="round"/>`,
+      hat: `<g class="hat"><path d="M28 50 Q70 28 112 50" stroke="#4a8a3e" stroke-width="9" fill="none" stroke-linecap="round"/>${[[24, 44, -40], [44, 30, -20], [96, 30, 20], [116, 44, 40], [70, 22, 0]].map(([x, y, a]) => `<path transform="translate(${x} ${y}) rotate(${a})" d="M0 6C-10 -2 -7 -18 0 -24C7 -18 10 -2 0 6Z" fill="#6fb552" stroke="#3a7a32" stroke-width="1.4"/>`).join("")}
+        ${petals(30, 46, 12, "#ffe27a")}${petals(110, 46, 12, "#ffe27a")}${petals(49, 35, 14, "#c98aff")}${petals(91, 35, 14, "#c98aff")}${petals(70, 28, 19, "#ff9ad0")}
+        <g class="suit-star"><g transform="translate(97 8) rotate(16)"><path d="M0 0Q-14 -16 -20 -4Q-18 6 0 2Q-12 14 -7 16Q0 14 0 4Q0 14 7 16Q12 14 0 2Q18 6 20 -4Q14 -16 0 0Z" fill="#7ab8ff" stroke="#2a5a9a" stroke-width="1.4"/><path d="M0 -5V9" stroke="#2a1c14" stroke-width="2.6" stroke-linecap="round"/></g></g></g>`,
+      body: `${Array.from({ length: 11 }, (_, i) => { const t = i / 10, x = 27 + 86 * t, y = 101 + 7 * 4 * t * (1 - t); return `<ellipse transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(-34 + 68 * t).toFixed(0)})" cy="4" rx="6.4" ry="10" fill="${i % 2 ? "#ffb8de" : "#ff9ad0"}" stroke="#c85a98" stroke-width="1.2"/>`; }).join("")}${petals(70, 108, 8, "#ffffff")}`, over: "" },
     reimag: {
       look: { band: "#f2c84a", twig: "#8a5a1a", book: ["#3a2468", "#523690", "#1c1038"], trim: "#ffd65a" },
       emblem: `<path d="${bkD("M50 8 L58 42 L92 50 L58 58 L50 92 L42 58 L8 50 L42 42 Z")}" fill="#ffd65a" stroke="#fff3c0" stroke-width="0.8"/>`,
@@ -100,6 +123,9 @@ const TD_SUIT_FX = (() => {
   // caiguda (x, y del punt de dalt), amb retard; H: fins on cau
   const at = (x, y, cls, delay, inner, style = "") => `<g transform="translate(${x} ${y})"><g class="${cls}" style="animation-delay:calc(${delay}s / var(--tv, 1));${style}">${inner}</g></g>`;
   const burst = (cx, cy, items) => `<g class="sfx-burst" transform="translate(${cx} ${cy})">${items.map((it, i) => { const a = -Math.PI * (0.08 + 0.84 * i / (items.length - 1)), d = 78 + (i % 3) * 22; return `<g class="sb" style="--dx:${(Math.cos(a) * d).toFixed(0)}px;--dy:${(Math.sin(a) * d).toFixed(0)}px;--r:${i % 2 ? 200 : -200}deg">${it}</g>`; }).join("")}</g>`;
+  const B2 = ["#ff9ad0", "#ffe27a", "#ffffff", "#c98aff", "#ff7a6a"], flor = (c, q) => `${[0, 72, 144, 216, 288].map(a => `<ellipse transform="rotate(${a})" cy="${-q * 0.6}" rx="${q * 0.42}" ry="${q * 0.6}" fill="${c}"/>`).join("")}<circle r="${q * 0.34}" fill="#ffc23f"/>`;
+  const herba = (cx, y, w) => each(9, i => { const x = cx + (i / 8 - 0.5) * 2 * w; return `<g transform="translate(${x.toFixed(0)} ${y + (i % 2) * 3})"><path d="M-6 0Q-7 -8 -11 -13M0 0Q0 -10 -2 -17M6 0Q8 -8 12 -12" stroke="${i % 2 ? "#5fb552" : "#4a9a44"}" stroke-width="3" fill="none" stroke-linecap="round"/>${i % 3 === 1 ? `<g transform="translate(-2 -19)">${flor(B2[i % 5], 6)}</g>` : ""}</g>`; });
+  const petal = (cx, L) => L.map(([x, y], i) => at(x, y, "sfx-snow", -i * 0.9, `<ellipse rx="4.5" ry="2.6" transform="rotate(${i * 50})" fill="${B2[i % 5]}"/>`)).join("");
   const B = ["#ff4a4a", "#ffd23f", "#4ae08a", "#4ab8ff"];
   // la garlanda de llums en redó, a terra: mitja darrere i mitja davant
   const lights = (cx, cy, rx, ry, front) => `<path d="M${cx - rx} ${cy} A${rx} ${ry} 0 0 ${front ? 0 : 1} ${cx + rx} ${cy}" stroke="#1f6a3a" stroke-width="2.2" fill="none"/>${each(7, i => { const a = Math.PI * (i + (front ? 0.5 : 0)) / (front ? 7 : 6) * (front ? 1 : -1), x = (cx + Math.cos(a) * rx).toFixed(1), y = (cy + Math.sin(a) * ry).toFixed(1), c = B[i % 4];
@@ -116,6 +142,9 @@ const TD_SUIT_FX = (() => {
       front: `${[[6, 84, "#f2c84a", 1], [190, 92, "#ff7a7a", 0], [16, 118, "#ff7a7a", 0], [180, 58, "#f2c84a", 1]].map(([x, y, c, two], i) => at(x, y, "sfx-note", -i * 0.9, note(c, two))).join("")}
         <g transform="translate(182 146)"><g class="sfx-nut l"><path d="M0 -9 C-10 -9 -10 7 0 8 Z" fill="#a8703a"/><path d="M-3 -5 q-3 4 0 9" stroke="#6a4018" stroke-width="1.2" fill="none"/></g><g class="sfx-nut r"><path d="M0 -9 C10 -9 10 7 0 8 Z" fill="#c08a4e"/><path d="M3 -5 q3 4 0 9" stroke="#6a4018" stroke-width="1.2" fill="none"/></g><g class="sfx-crack">${[-60, -20, 20, 60].map(a => `<path transform="rotate(${a})" d="M0 -12 V-19" stroke="#ffe08a" stroke-width="2.4" stroke-linecap="round"/>`).join("")}</g></g>
         ${burst(96, 60, each(9, i => (i % 3 ? note(B[i % 4], i % 2) : star4(9, "#ffe08a")) + "|").split("|").slice(0, 9))}` },
+    // els de la primavera: pètals que cauen, herba als peus i, en acabar l'onada, un esclat de flors
+    brot: { back: "", front: `${herba(96, 152, 84)}${petal(96, [[6, -22], [36, -36], [152, -34], [188, -16], [20, 8], [176, 10]])}${burst(96, 60, each(9, i => flor(B2[i % 5], 9) + "|").split("|").slice(0, 9))}` },
+    flora: { back: "", front: `${herba(70, 147, 74)}${petal(70, [[-12, -20], [150, -26], [12, -34], [130, -14], [-22, -10], [164, -12]])}${burst(70, 50, each(9, i => flor(B2[i % 5], 9) + "|").split("|").slice(0, 9))}` },
     // Rei Mag: l'estel d'Orient fa voltes amb la cua darrere; pols d'or i, als costats, l'encens que fuma i el cofre
     reimag: { back: `<g transform="translate(70 62)">${comet("b")}</g>`,
       front: `<g transform="translate(-12 134)"><path d="M-9 4 H9 L6 12 H-6 Z" fill="#c8963a"/><path d="M-9 4 C-9 -6 9 -6 9 4 Z" fill="#f2c84a"/><circle cy="-5" r="2" fill="#a87414"/>${[0, 1, 2].map(i => `<circle class="sfx-smoke" style="animation-delay:calc(${-i * 1.1}s / var(--tv, 1))" cy="-9" r="5" fill="#d8c8f0"/>`).join("")}</g>
@@ -129,7 +158,7 @@ const TD_SUIT_FX = (() => {
       front: `${[[-12, -20, 6], [150, -26, 7], [12, -34, 4.5], [130, -14, 5], [-22, -10, 5], [164, -12, 4.5]].map(([x, y, r], i) => at(x, y, "sfx-flake", -i * 1.1, flake(r))).join("")}${burst(70, 50, each(9, i => flake(8 + (i % 2) * 3, 2) + "|").split("|").slice(0, 9))}` },
   };
 })();
-const tdSuitFx = id => tdSuitSeason() ? TD_SUIT_FX[id] : null;
+const tdSuitFx = id => TD_SUITS[id]?.prim || tdSuitSeason() ? TD_SUIT_FX[id] : null;
 // una onada acabada: l'estudiant del combat ho celebra amb un esclat del seu vestit
 function tdSuitCheer() { const s = $("tdb-student"); if (s && s.querySelector(".sfx-burst") && tdbSeen()) { tdbRestart(s, "cheer"); setTimeout(() => s.classList.remove("cheer"), 1400); } }
 

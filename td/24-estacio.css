@@ -234,3 +234,10 @@ body.tdb-away #tdb-llum { display: none; }
   .ms-far, .tdsp-far.te { transform-box: fill-box; transform-origin: 50% 50%; animation: ms-far 1.6s ease-in-out infinite alternate; } .mj-punt1 { animation: ms-punt 0.35s ease-out; }
 }
 @keyframes ms-far { from { opacity: 0.45; } to { opacity: 1; transform: scale(1.12); } } @keyframes ms-punt { from { opacity: 0; transform: translateY(-14px); } }
+
+/* els nivells de la primavera (28-corrents.js): les fletxes de la corrent i els remolins; .tapat, amb la resclosa del Castor */
+.co-tros .co-r, .co-tros .co-d { display: none; } .co-tros.rap .co-r { display: inline; } .co-tros.rap .co-l { display: none; } .co-tros.tapat .co-d { display: inline; }
+/* (a salts, i no contínua: el fons és un dibuix gran i només es repinta quatre voltes per segon) */
+.co-f { animation: co-corre calc(1.5s / var(--tv, 1)) step-end infinite; } .co-f.k1 { animation-delay: calc(-1s / var(--tv, 1)); } .co-f.k2 { animation-delay: calc(-0.5s / var(--tv, 1)); }
+@keyframes co-corre { 0% { opacity: 1; } 34% { opacity: 0.45; } }
+@media (prefers-reduced-motion: reduce) { .co-f { animation: none; } }
