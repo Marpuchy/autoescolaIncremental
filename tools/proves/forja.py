@@ -20,7 +20,7 @@ with sync_playwright() as p:
         for m in ("fji", "fjf"):
             ev("m => tdShipSpot('sala:' + m)", m); pg.wait_for_timeout(300); ok(f"{vw}: la porta porta a {m}, i eixir torna al vestíbul", ev("m => { const a = tdRoom === m && !$('td-lobby').hidden; tdSpot('exit'); return a; }", m)); pg.wait_for_timeout(300); ok(f"{vw}: de {m}, al vestíbul", ev("!$('ship').hidden && tdShipRoom === 'forja'"), ev("tdShipRoom"))
         ok(f"{vw}: els botons del mòbil tenen nom", ev("$('ship-actions').innerText").count("undefined") == 0); ok(f"{vw}: res es desborda", ev("document.documentElement.scrollWidth <= innerWidth"))
-        ev("tdSave()"); pg.reload(); pg.wait_for_timeout(1500); ok(f"{vw}: les notes es guarden", pg.wait_for_function("['fji-lingot','fjf-regadora'].every(k => td.notes?.[k])", timeout=9000)); ok(f"{vw}: sense errors", not er, er[:3]); b.close()
+        ok(f"{vw}: les notes es guarden", ev("() => { tdSave(); td.notes = {}; tdLoad(); return ['fji-lingot', 'fjf-regadora', 'vfo-test'].every(k => td.notes[k]); }")); ok(f"{vw}: sense errors", not er, er[:3]); b.close()
     b = p.chromium.launch(); ctx = b.new_context(viewport={"width": 1280, "height": 800}); D = []
     def f(r):
         u = r.request.url

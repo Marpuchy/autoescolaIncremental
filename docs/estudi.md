@@ -501,6 +501,7 @@ no surten a la llista de mons). No fer servir ids 9xx acabats en 01-06: la fosco
 **Vestits (`js/td/art/16-vestits.js`).** `td.suits = { got: [ids], on: { informatic, forestal } }`. Tapen la pell i el que es
 porta al cap (l'efecte es queda) i canvien el barret; la mà i les branquies es veuen. Onada 12 i 24: ajolot, `noel` i `trencanous`;
 granoteta, `reimag` i `neus`. Es posen a la fitxa de l'estudiant. No es perden en reiniciar ni en acabar Nadal.
+- **A l'armari d'aparença** (29/12) ixen sempre, siga quin siga l'espai obert (`tdLookSuitsHtml`). El que s'hi tria mana damunt del vestit posat a l'equip: una pell o un altre vestit el tapen, i un artefacte del cap va en lloc del seu barret. La bonificació és la del posat. A l'iframe de Nadal hi va per `&l=`.
 - Per a afegir-ne un: `TD_SUITS` + `TD_SUIT_ART` (ajolot: hat, back, front; granoteta: hat, back, body, over, i skin / look / emblem).
 - **Efectes de temporada** (`TD_SUIT_FX`, del 20/12 al 6/1): Pare Noel, garlanda de llums, neu i regals que boten; Trencanous, ones de tambor, notes i
   una anou que es trenca; Rei Mag, l'estel d'Orient fa voltes, encens i cofre; Esperit de l'hivern, aurora, cercle de gel i volves. En acabar cada

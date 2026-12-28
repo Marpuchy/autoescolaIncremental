@@ -272,7 +272,7 @@ function tdXmasMonGo(reset) {
   if (snap) snap = { ...snap, mana: snap.mana + snap.towers.filter(t => !mhs.includes(t[1])).reduce((q, t) => q + (+t[3] || TD_MH_ORIG(t[1])?.cost || 0), 0), towers: snap.towers.filter(t => mhs.includes(t[1])) };
   tdXmasCampClose(); tdXmasMonNow = { id, base, lv };
   const o = document.createElement("div"); o.id = "xmas-camp"; o.className = "mon";
-  o.innerHTML = `<iframe title="${TD_XMAS_LV[lv].world.name}" src="tdnadal.html?ev=${id}&m=${encodeURIComponent(tdXmasMhQuery(mhs))}&s=${td.suits.on[base] || ""}${snap ? `&r=${encodeURIComponent(JSON.stringify(snap))}` : ""}"></iframe>`;
+  o.innerHTML = `<iframe title="${TD_XMAS_LV[lv].world.name}" src="tdnadal.html?ev=${id}&m=${encodeURIComponent(tdXmasMhQuery(mhs))}&s=${td.suits.on[base] || ""}${tdLookOpen(base) && td.look?.[base] ? `&l=${encodeURIComponent(JSON.stringify(td.look[base]))}` : ""}${snap ? `&r=${encodeURIComponent(JSON.stringify(snap))}` : ""}"></iframe>`;
   $("xmas").appendChild(o); $("xmas-info").hidden = true;
 }
 // el que diu l'iframe: { best, clears, run, saber, seen }. Només es creu el que té sentit

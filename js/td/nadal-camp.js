@@ -54,10 +54,12 @@ if (!TD_SB_EVENT) tdbHud = () => { tdSbHud0(); const m = $("tdb-mana"); if (m) m
 // la porta: torna a la sala de Nadal (la pàgina de fora tanca l'iframe)
 tdCloseBattle = () => { try { parent.postMessage({ tdSandbox: "close" }, "*"); } catch (e) { /* (sense pare) */ } };
 // ---- l'esdeveniment: el que s'ha de guardar ho diu a la pàgina de fora (tdXmasMonSave)
-let tdSbWins = 0;
+let tdSbWins = 0, tdSbLook = false; // (tdSbLook: porta l'aparença triada a l'armari, que tapa el vestit posat)
 function tdSbEvent() {
   const id = TD_SB_EVENT.id, s = TD_SB_Q.get("s");
   if (TD_SUITS[s]) td.suits = { got: [s], on: { [TD_SUITS[s].base]: s } }; // (el vestit posat, amb la seua bonificació)
+  try { const l = JSON.parse(TD_SB_Q.get("l") || "null"); if (l) { td.look = tdCleanLook({ informatic: l, forestal: l }); tdSbLook = true;
+    for (const v of Object.values(l)) if (TD_ARTIFACTS[v]) td.artifacts[v] ||= 1; else if (TD_SUITS[String(v).slice(2)]) td.suits.got.push(v.slice(2)); } } catch { /* (com l'equip) */ }
   let snap = null; try { snap = JSON.parse(TD_SB_Q.get("r") || "null"); } catch { /* (des de zero) */ }
   if (snap && Number.isInteger(snap.wave) && snap.wave >= 1 && snap.wave <= TD_SB_EVENT.waves.length && Array.isArray(snap.towers))
     td.worlds[id] = { best: snap.wave - 1, clears: 0, run: { snap: { ...snap, mana: Math.max(0, +snap.mana || 0), towers: snap.towers.filter(t => Array.isArray(t) && TD_SB_DECK.includes(t[1])) }, speed: 1 } };

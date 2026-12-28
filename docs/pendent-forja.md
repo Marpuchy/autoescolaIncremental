@@ -45,18 +45,20 @@ Normal · cap de l'onada 50 · cap final:
 | Programació | Compilador en calent | Bucle de forja | Recol·lector de brossa | Drac del kernel |
 | Màquina | Soldador | Vàlvula de pressió | Martell piló | Motor Stirling |
 | Lògica i dades | Porta NOT tèrmica | Arbre de decisió en flames | Cadena de Màrkov | Dimoni de Maxwell |
-| Monts | Pi carrasc | Surera | Sequoia gegant | Drago mil·lenari |
+| Monts | **Violeta del Teide** | **Tajinaste roig** | Sequoia gegant | Drago mil·lenari |
 | Quadern | Mostra de cendra | Dron tèrmic | Torre de guaita | Mapa de colades |
 | Fauna | Sargantana de lava | Milà del foc | Iguana rosa del volcà | Salamandra del nucli |
-| Conservació | Epilobi | **Caragol volcànic (llegendari)** | Espasa de plata | Primer bosc |
+| Conservació | **Lliri de foc** | **Caragol volcànic (llegendari)** | Espasa de plata | Primer bosc |
 
 - **Món 4:** Calor i Pluja de cendra. **Món 6:** el **batec**: el Cor de la Forja batega i, a l'atzar, canvia de lloc les criatures. Avisa uns segons abans. A la primera onada en canvia 2 i cada volta més, fins a 20 a la 100 (o totes, si n'hi ha menys); el colp també es veu i se sent més fort. Cada criatura es queda on ha caigut fins al batec següent.
 - **Llegendàries de la segona columna** (Marc, 29/12): Bucle de forja, Vàlvula de pressió, Caragol volcànic i Milà del foc. Les altres quatre, èpiques.
 - **Plantes d'Alba, d'ara en avant:** reals, poc comunes i boniques, i també de màgiques inspirades en el mod Botania (només la idea: ni noms ni dibuixos).
 
+## Recordar-li-ho a Marc en fer les Matrícules d'Honor de la Forja
+Alguna pot eixir de les plantes màgiques (inspirades en Botania): **boca de lava** (es beu la calor de les veïnes i la torna de colp), **llançapol·len** (no ataca: potencia una altra), **bassal de nèctar** (guarda maná i el torna amb interessos), **campana d'espines** (fa mal al que passa pel costat) i **flor brasera** (crema les restes i dona maná).
+
 ## Per aprovar
-- **Pi carrasc, descartat.** Candidates: ʻohiʻa lehua, tajinaste roig, violeta del Teide, lliri de foc. I si la Surera i l'Epilobi també canvien.
-- Plantes màgiques: boca de lava, llançapol·len, bassal de nèctar, campana d'espines, flor brasera.
+- Els dibuixos quiets de la Violeta del Teide i del Lliri de foc.
 - Els dibuixos del món 1 que ja valen: les quatre de Marc i els sis enemics (`tools/esbossos/forja-mon1.js`).
 
 ## Falta

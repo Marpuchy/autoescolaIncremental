@@ -1078,23 +1078,29 @@ function tdTeamMailHtml() {
 let tdEquipSlot = ""; // espai triat a la finestra de l'estudiant (buit: el primer de la sala)
 let tdLookTab = false; // la finestra de l'estudiant: l'equip (els efectes) o l'aparença (el que es veu)
 function tdLookSideHtml(slot, own) { // el costat dret, a l'aparença
-  const v = tdLookOf(slot.id), eq = td.equipped.find(id => tdArtSlot(id) === slot.id), suits = slot.id === "pell" ? td.suits.got.filter(id => TD_SUITS[id]?.base === tdBase(tdRoom)) : [];
+  const v = tdLookOf(slot.id), eq = td.equipped.find(id => tdArtSlot(id) === slot.id), posat = slot.id === "pell" && tdSuitOn();
   const it = (val, svg, name, sub, on) => `<button class="td-look${on ? " on" : ""}" data-look="${slot.id}|${val}" aria-pressed="${on}"><span class="td-look-mini">${svg}</span><strong>${name}</strong><small>${on ? "✔ Es veu" : sub}</small></button>`;
-  return `<div class="td-looks">${it("", tdStudentSvg(eq ? [eq] : []), "Com l'equip", eq ? TD_ARTIFACTS[eq].name : "Ara, res", !v)}${it("res", tdStudentSvg([]), slot.id === "pell" ? "La pell de sempre" : "Res a la vista", "", v === "res")}
-    ${own.map(id => it(id, tdStudentSvg([id]), TD_ARTIFACTS[id].name, "", v === id)).join("")}${suits.map(id => it(`v:${id}`, tdSuitSvg(id), TD_SUITS[id].name, "Vestit", v === `v:${id}`)).join("")}</div>
+  return `<div class="td-looks">${it("", posat ? tdSuitSvg(posat) : tdStudentSvg(eq ? [eq] : []), "Com l'equip", posat ? TD_SUITS[posat].name : eq ? TD_ARTIFACTS[eq].name : "Ara, res", !v)}${it("res", tdStudentSvg([]), slot.id === "pell" ? "La pell de sempre" : "Res a la vista", "", v === "res")}
+    ${own.map(id => it(id, tdStudentSvg([id]), TD_ARTIFACTS[id].name, "", v === id)).join("")}</div>
     <p class="td-hint">Ací només tries què es veu. Els efectes ixen del que portes a «Equip», encara que quede amagat.</p>`;
+}
+// els vestits dels esdeveniments, a l'aparença: ixen sempre, siga quin siga l'espai obert (29/12: només eren a la pell i no es trobaven)
+function tdLookSuitsHtml() {
+  const v = tdLookOf("pell"), on = tdSuitOn(), L = td.suits.got.filter(id => TD_SUITS[id]?.base === tdBase(tdRoom)); if (!L.length) return "";
+  return `<section class="suits"><h3>🧥 Vestits</h3><div class="suits-row">${L.map(id => { const w = v === `v:${id}`; return `<button class="suit-item${w ? " on" : ""}" data-look="pell|v:${id}" aria-pressed="${w}"><span class="suit-mini">${tdSuitSvg(id)}</span><strong>${TD_SUITS[id].name}</strong><span class="muted">${w ? "✔ Es veu · toca per a llevar-lo" : on === id ? "Posat a l'equip" : "Toca per a vore'l"}</span></button>`; }).join("")}</div>
+    <p class="td-hint">Només canvien el dibuix. El vestit posat a «Equip» continua donant el seu efecte, encara que ací en tries un altre o una pell.</p></section>`;
 }
 function tdStudentHtml() {
   const slots = tdEquipSlots(), slot = slots.find(x => x.id === tdEquipSlot) || slots[0];
   const worn = sid => td.equipped.find(id => tdArtSlot(id) === sid);
   const own = Object.keys(td.artifacts).filter(id => tdArtSlot(id) === slot.id);
   const cur = worn(slot.id), open = tdLookOpen(), look = open && tdLookTab;
-  const seen = sid => { const v = tdLookOf(sid); return !v ? worn(sid) && TD_ARTIFACTS[worn(sid)].icon : v === "res" ? "🚫" : v.startsWith("v:") ? TD_SUITS[v.slice(2)]?.icon : TD_ARTIFACTS[v]?.icon; };
+  const seen = sid => { const v = tdLookOf(sid); return !v ? sid === "pell" && tdSuitOn() ? TD_SUITS[tdSuitOn()].icon : worn(sid) && TD_ARTIFACTS[worn(sid)].icon : v === "res" ? "🚫" : v.startsWith("v:") ? TD_SUITS[v.slice(2)]?.icon : TD_ARTIFACTS[v]?.icon; };
   return `<div class="td-inv">
     <div class="td-inv-left">${open ? `<div class="td-inv-tabs" role="group" aria-label="Què vols canviar">${[["", "⚔️ Equip", "els efectes"], ["1", "👕 Aparença", "el que es veu"]].map(([k, n, s]) => `<button data-looktab="${k}" aria-pressed="${!!k === look}">${n}<small>${s}</small></button>`).join("")}</div>` : ""}<div class="td-inv-stage${look ? " look" : ""}"><div class="td-inv-student">${tdStudentSvg(td.equipped)}</div>
       ${slots.map((x, i) => { const id = worn(x.id);
         return `<button class="td-inv-slot td-inv-slot-${i}${x.id === slot.id ? " selected" : ""}${(look ? seen(x.id) : id) ? "" : " empty"}" data-eslot="${x.id}">
-          <span class="td-inv-slot-item">${(look ? seen(x.id) : id && TD_ARTIFACTS[id].icon) || x.icon}</span><span class="td-inv-slot-name">${x.name}</span></button>`; }).join("")}</div>${!look && typeof tdSuitsHtml === "function" ? tdSuitsHtml() : ""}</div>
+          <span class="td-inv-slot-item">${(look ? seen(x.id) : id && TD_ARTIFACTS[id].icon) || x.icon}</span><span class="td-inv-slot-name">${x.name}</span></button>`; }).join("")}</div>${look ? tdLookSuitsHtml() : tdSuitsHtml()}</div>
     <div class="td-inv-side"><h3>${slot.icon} ${slot.name}</h3>
       ${look ? tdLookSideHtml(slot, own) + "</div></div>" : `${own.length ? `<div class="td-inv-items">${own.map(id => { const a = TD_ARTIFACTS[id], on = td.equipped.includes(id);
         return `<button class="td-inv-item${on ? " equipped" : ""}" data-equip="${id}" aria-pressed="${on}" title="${on ? "Llevar" : "Posar"}">

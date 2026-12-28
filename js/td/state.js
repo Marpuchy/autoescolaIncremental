@@ -335,11 +335,12 @@ const tdArtBonus = stat => (typeof tdSuitBonus === "function" ? tdSuitBonus(stat
 // (24/12, idea de Marc) L'armari d'aparença, el premi del món 6 de la Glacera de cada carrera: a cada espai es tria què es VEU, i el
 // que es porta a l'equip dona l'efecte encara que no es veja. td.look[carrera][espai]: un artefacte, «v:id» (un vestit, a la pell) o
 // «res» (res a la vista); si no hi ha res triat, es veu el de l'equip, com sempre
-const tdLookOpen = (base = tdBase(tdRoom)) => (td.worlds[base === "forestal" ? 706 : 606]?.clears || 0) > 0;
+const tdLookOpen = (base = tdBase(tdRoom)) => (td.worlds[base === "forestal" ? 706 : 606]?.clears || 0) > 0 || (typeof tdSbLook !== "undefined" && tdSbLook); // (tdSbLook: el combat de Nadal, que va en un iframe; nadal-camp.js)
 const tdLookOf = sid => (tdLookOpen() && td.look?.[tdBase(tdRoom)]?.[sid]) || null;
-function tdLook() { // el que es veu: [els artefactes, el vestit]
+// (29/12, Marc) el que es tria ací mana damunt d'un vestit posat: una altra pell o un altre vestit el tapen, i un del cap va en lloc del seu barret
+function tdLook() { // el que es veu: [els artefactes, el vestit, si el del cap s'ha triat]
   const S = tdEquipSlots(), L = S.map(s => { const v = tdLookOf(s.id); return !v ? td.equipped.find(id => tdArtSlot(id) === s.id) : td.artifacts[v] ? v : null; }).filter(Boolean), p = tdLookOf("pell");
-  return [L, !p ? tdSuitOn() : p.startsWith("v:") && td.suits.got.includes(p.slice(2)) ? p.slice(2) : null];
+  return [L, !p ? tdSuitOn() : p.startsWith("v:") && td.suits.got.includes(p.slice(2)) ? p.slice(2) : null, !!td.artifacts[tdLookOf("cap")]];
 }
 function tdSetLook(sid, v) { // (tornar a tocar el que ja hi ha: com l'equip)
   if (!tdLookOpen()) return; const b = tdBase(tdRoom), L = td.look[b] ||= {}; if (!v || L[sid] === v) delete L[sid]; else L[sid] = v;
