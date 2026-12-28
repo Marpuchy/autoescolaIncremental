@@ -25,6 +25,7 @@ Al 6 els dos veuen el mateix Cor. En recuperar-lo, les dues mitats es tornen a a
 
 ## Fet
 - (29/12) **Les dues sales**, només en proves: `fji` (la Fosa) i `fjf` (el Jardí de cendra). Dibuix: `tools/sala-forja.js`; registre, llum i notes: `js/td/forja.js` (`TD_FORJA_LIVE = false`: a la web no se'n registra ni se'n descarrega res). Tres objectes amagats a cada una: Brau, el fonedor, i Alma, la jardinera. Prova: `tools/proves/forja.py`.
+- (29/12) **El vestíbul** (`TD_FORJA_HALL_ART`, `tdOpenShip('forja')`), només en proves: les dues portes, el raig de la nau i tres objectes amagats (la campaneta, el guant i el test), de Brau i Alma.
 
 ## Enemics i criatures (triats per Marc, 29/12)
 Normal · cap de l'onada 50 · cap final:
@@ -49,11 +50,15 @@ Normal · cap de l'onada 50 · cap final:
 | Fauna | Sargantana de lava | Milà del foc | Iguana rosa del volcà | Salamandra del nucli |
 | Conservació | Epilobi | **Caragol volcànic (llegendari)** | Espasa de plata | Primer bosc |
 
-- **Món 4:** Calor i Pluja de cendra. **Món 6:** el **batec**: el Cor de la Forja batega i, a l'atzar, canvia de lloc les criatures.
+- **Món 4:** Calor i Pluja de cendra. **Món 6:** el **batec**: el Cor de la Forja batega i, a l'atzar, canvia de lloc les criatures. Avisa uns segons abans. A la primera onada en canvia 2 i cada volta més, fins a 20 a la 100 (o totes, si n'hi ha menys); el colp també es veu i se sent més fort. Cada criatura es queda on ha caigut fins al batec següent.
+- **Llegendàries de la segona columna** (Marc, 29/12): Bucle de forja, Vàlvula de pressió, Caragol volcànic i Milà del foc. Les altres quatre, èpiques.
+- **Plantes d'Alba, d'ara en avant:** reals, poc comunes i boniques, i també de màgiques inspirades en el mod Botania (només la idea: ni noms ni dibuixos).
 
 ## Per aprovar
-- Quines de la segona columna són llegendàries; quantes canvien de lloc amb cada batec; els dibuixos del món 1 (`tools/esbossos/forja-mon1.js`) i el vestíbul (`node tools/sala-forja.js --vestibul eixida.json`).
+- **Pi carrasc, descartat.** Candidates: ʻohiʻa lehua, tajinaste roig, violeta del Teide, lliri de foc. I si la Surera i l'Epilobi també canvien.
+- Plantes màgiques: boca de lava, llançapol·len, bassal de nèctar, campana d'espines, flor brasera.
+- Els dibuixos del món 1 que ja valen: les quatre de Marc i els sis enemics (`tools/esbossos/forja-mon1.js`).
 
 ## Falta
-- El vestíbul, amb les seues notes (mentrestant, eixir porta a la nau), el viatge i el correu d'arribada.
+- El viatge i el correu d'arribada.
 - Els mons (801-806 i 901-906; compte amb `tdPlanetOfWorld`).

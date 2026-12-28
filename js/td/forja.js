@@ -1,5 +1,5 @@
 // ===== PLANETA 5: LA FORJA (en construcció) =====
-// De moment només les dues sales, i només en proves: a la web publicada no se'n registra res (docs/pendent-forja.md). Dibuix: tools/sala-forja.js.
+// De moment només el vestíbul i les dues sales, i només en proves: a la web publicada no se'n registra res (docs/pendent-forja.md). Dibuix: tools/sala-forja.js.
 // Es carrega darrere de cloud.js perquè tdA2Test ja puga dir si és la web publicada. Les sales: fji (la Fosa, Marc) i fjf (el Jardí de cendra, Alba).
 const TD_FORJA_LIVE = false, tdForjaOn = () => TD_FORJA_LIVE || tdA2Test();
 if (tdForjaOn()) {
@@ -13,6 +13,7 @@ if (tdForjaOn()) {
   Object.assign(TD_SALES_LLUM, {
     fji: { fosc: 0.44, to: "8,4,12", portal: "255,150,80", llums: [lsL(800, 560, "255,150,60", 900, 0.7), lsL(430, 560, "255,160,60", 420, 0.85, [-3, 5.9, 2]), lsL(1180, 640, "255,130,50", 420, 0.6, [2.6, 5.9, 2]), lsL(800, 690, "255,170,70", 360, 0.7, [0, 4.2, 1.9]), lsL(150, 430, "255,140,60", 260, 0.4), lsL(1420, 200, "255,150,60", 240, 0.4), lsL(1445, 470, "255,150,60", 170, 0.5)] },
     fjf: { fosc: 0.44, to: "10,6,20", portal: "200,255,140", llums: [lsL(860, 560, "255,140,70", 900, 0.8), lsL(800, 640, "170,255,240", 300, 0.5, [0, 4.4, 1.7]), lsL(560, 700, "255,120,50", 260, 0.4), lsL(1100, 690, "255,120,50", 260, 0.35), lsL(830, 850, "255,120,50", 300, 0.45), lsL(1190, 380, "255,170,90", 420, 0.5)] },
+    forja: { nau: true, fosc: 0.42, to: "8,4,16", llums: [lsL(800, 640, "255,170,80", 1000, 0.95), lsL(800, 76, "255,224,150", 260, 0.7), lsL(800, 640, "255,224,150", 300, 0.5, [0, 4.9, 1.8]), lsL(337, 430, "255,150,60", 240, 0.5), lsL(1262, 520, "150,240,130", 300, 0.4), lsL(60, 235, "255,180,80", 230, 0.5), lsL(170, 210, "255,180,80", 180, 0.4)] },
   });
   // ---- les notes perdudes: Brau, que no sabia parar, i Alma, que plantava damunt de la cendra. Es veien per l'esquerda
   Object.assign(TD_NOTE_PLACES, {
@@ -20,7 +21,10 @@ if (tdForjaOn()) {
       end: "Em dic Brau. Pensava que si parava, el foc s'apagaria i seria culpa meua. Vaig treballar tant que vaig oblidar per a què volíem les peces. El planeta no es va partir per la calor: es va partir pel lloc on feia més temps que ningú descansava. Hui he deixat els guants a la taula. El foc continua encés. No era jo." },
     fjf: { pl: "forja", name: "El Jardí de cendra", icon: "🌺", col: "#ff7a5a", who: "Alma, la jardinera",
       end: "Em dic Alma. Damunt de la cendra creix tot més de pressa, però només si la deixes refredar primer. Li ho cridava a Brau cada nit, d'una vora a l'altra, i ell es pensava que li deia bona nit. També li ho deia. Encara guarde un test per a la seua banda. Quan les dues mitats s'ajunten, el planter jo." },
+    forja: { pl: "forja", name: "Vestíbul de la Forja", icon: "🌋", col: "#ffb04a", who: "Brau i Alma",
+      end: "Som Brau i Alma. Quan la terra es va obrir, cadascú va pensar que havia sigut culpa seua, i es va quedar a la seua vora per a no molestar. Vam lligar una corda abans que fora massa ampla. No servia per a passar: servia per a saber que a l'altra punta algú estirava. Si esteu cansats, no solteu la corda. Digueu-ho i seieu." },
   });
+  TD_NOTE_SHIP.forja = "forja";
   const E = [
     { id: "fji-lingot", at: "fji", x: 29, y: 178, r: 30, title: "El lingot que no es refreda", hint: "Una de les peces de la lleixa fa més claror que les altres.",
       text: "Comanda 8.041: una clau. Comanda 8.042: una clau. Comanda 8.043: una clau. Fa mesos que ningú ve a recollir-les. Les continue fent perquè, si pare, hauré de preguntar-me quina porta obrin.",
@@ -40,6 +44,16 @@ if (tdForjaOn()) {
     { id: "fjf-regadora", at: "fjf", x: 1330, y: 752, r: 32, title: "La regadora sense aigua", hint: "Prop de la pedra negra hi ha una eina deixada a terra.",
       text: "Ací no plou aigua: plou cendra. Al principi m'enfadava i l'agranava. Ara l'arreplegue amb la regadora i la repartisc. El que ho va cremar tot també és el que fa créixer. Però no el mateix dia.",
       art: t => `<ellipse cy="19" rx="32" ry="6" fill="#000" opacity="0.35"/><g transform="rotate(${t ? -16 : 0})"><path d="M-15 -10H15L18 17H-18Z" fill="#5a9ab0" stroke="#22404c" stroke-width="2"/><path d="M-15 -10H-7L-9 17H-18Z" fill="#8fc8d8"/><path d="M-15 -6L-36 -18" stroke="#5a9ab0" stroke-width="7"/><path d="M-43 -20L-32 -26L-31 -12Z" fill="#8fc8d8" stroke="#22404c" stroke-width="1.6"/><path d="M12 -8Q34 -14 18 12" stroke="#22404c" stroke-width="5" fill="none"/></g>${t ? `<g fill="#cfc6cc"><circle cx="-46" cy="4" r="2.4"/><circle cx="-41" cy="10" r="2"/><circle cx="-50" cy="13" r="2.2"/></g><path d="M-46 22v-6M-46 17q-7 0 -8 -6q7 0 8 6M-46 18q7 0 8 -6q-7 0 -8 6" stroke="#5a9a48" stroke-width="2" fill="#6ab85a"/>` : ""}` },
+    // ---- el vestíbul: la corda que uneix les dues mitats, el guant de Brau i el test d'Alma
+    { id: "vfo-campaneta", at: "forja", x: 700, y: 472, r: 34, title: "La campaneta de la corda", hint: "De la corda que creua l'esquerda, penja una cosa que sona.",
+      text: "Una estirada: bon dia. Dos: has menjat? Tres: para ja. Alma n'ha fet tres cada nit durant un any. Brau diu que el vent movia molt la campaneta.",
+      art: t => `<g class="${t ? "" : "fj-campaneta"}"><path d="M0 -20V-11" stroke="#8a6a4a" stroke-width="3"/><path d="M-14 13Q-12 -11 0 -11T14 13Z" fill="#d8ae4e" stroke="#5a3a14" stroke-width="1.8"/><path d="M-8 8Q-8 -5 -1 -7" stroke="#fff0b0" stroke-width="2.4" fill="none"/><circle cy="16" r="4.4" fill="#8a5a24"/></g>${t ? `<g stroke="#ffe9a0" stroke-width="2.6" fill="none" stroke-linecap="round"><path d="M-22 -4q-6 9 0 18M22 -4q6 9 0 18M-30 -8q-9 13 0 26M30 -8q9 13 0 26"/></g>` : ""}` },
+    { id: "vfo-guant", at: "forja", x: 168, y: 648, r: 44, title: "Un guant sense parella", hint: "Damunt de la caixa de la banda de ferro, algú s'ha deixat una cosa de treballar.",
+      text: "Només n'hi ha un. L'altre el va llançar a l'altra banda el dia que la terra es va obrir, perquè Alma no es cremara agafant la corda. No va dir «t'estime». Va dir «posa-te'l, que crema».",
+      art: t => `<path d="M-60 21Q-68 -10 -36 -13L22 -9Q42 -7 37 21Z" fill="#c98a4a"/><path d="M18 -7L54 -17M20 3L60 2M18 13L54 18" stroke="#c98a4a" stroke-width="14" stroke-linecap="round"/><path d="M-60 21Q-68 -10 -36 -13L-29 21Z" fill="#8a5a30"/><path d="M-24 -4H8" stroke="#a86c34" stroke-width="3" stroke-dasharray="5 4"/>${t ? `<path d="M-52 -8q-6 -20 4 -34" stroke="#4a7a3a" stroke-width="4" fill="none"/><path d="M-48 -40q-16 -14 0 -32q16 18 0 32Z" fill="#ff6a3a"/><path d="M-53 -22q-15 0 -17 -13q15 0 17 13" fill="#5a9a48"/>` : ""}` },
+    { id: "vfo-test", at: "forja", x: 1010, y: 742, r: 40, title: "El test de Brau", hint: "A la vora de la molsa hi ha un test que encara no té cap flor.",
+      text: "«Per a la banda de Brau. No regar: encara crema». L'etiqueta té set dates, totes ratllades. Cada una és un dia que Alma va pensar que ja estaria prou fred. No s'ha cansat d'apuntar-ne.",
+      art: t => `<ellipse cy="33" rx="36" ry="7" fill="#000" opacity="0.4"/><path d="M-24 -8H24L17 32H-17Z" fill="#b8603a" stroke="#4a2014" stroke-width="2"/><path d="M-29 -17H29V-6H-29Z" fill="#d07a4c" stroke="#4a2014" stroke-width="2"/><ellipse cy="-17" rx="26" ry="5" fill="#2a1c1a"/><rect x="-14" y="3" width="28" height="17" rx="2" fill="#f0e2c0"/><path d="M-9 8H9M-9 12H9M-9 16H3" stroke="#8a6a4a" stroke-width="1.8"/>${t ? `<path d="M0 -17V-42" stroke="#5a9a48" stroke-width="4"/><path d="M0 -28q-19 1 -22 -16q19 0 22 16M0 -36q17 0 20 -16q-18 0 -20 16" fill="#6ab85a"/>` : ""}` },
   ];
   TD_EGGS.push(...E); for (const e of E) TD_EGG[e.id] = e;
 }

@@ -21,7 +21,7 @@ function tdShipIcon() {
 
 // ---- l'interior: cada sala és una escena en perspectiva (tools/nau.js → js/data/ship-art.js); les portes porten d'una a l'altra
 let tdShipRoom = "control";
-const TD_SHIP_BTN = { "sala:abi": "🟣 Estació del Silenci", "sala:abf": "🟢 Cúpula de kelp", "sala:mti": "🏢 El gratacel", "sala:mtf": "🌳 El parc", "sala:gli": "🧊 L'arxiu", "sala:glf": "🌲 La taigà", pc: "💻 Informàtica", bag: "🎒 Forestal", grimori: "📖 Grimori", notes: "📔 Notes", estacio: "🛰️ L'Estació", missatges: "📨 Missatges", "npc:tofol": "💬 Tòfol", "npc:ona": "💬 Ona", "npc:set": "💬 Set", "npc:filo": "💬 Filomena", "npc:baga": "💬 Baga", cistell: "🧺 El cistell", "record:set": "📋 El registre", "record:filo": "🧶 El racó de Filomena", far: "🏮 El far", hora: "🕰️ L'hora", mirar: "🔭 Telescopi", cat: "🐈 Guppy", exit: "🪐 Mapa", lock: "🔒 Tancada", cine: "🎬 Cartellera", "cine:comics": null, "cine:mitics": null, "cine:fusions": null, "cine:gemmes": null, plant: null, case: null, memo: null };
+const TD_SHIP_BTN = { "sala:abi": "🟣 Estació del Silenci", "sala:abf": "🟢 Cúpula de kelp", "sala:mti": "🏢 El gratacel", "sala:mtf": "🌳 El parc", "sala:gli": "🧊 L'arxiu", "sala:glf": "🌲 La taigà", "sala:fji": "⚒️ La Fosa", "sala:fjf": "🌺 El Jardí", pc: "💻 Informàtica", bag: "🎒 Forestal", grimori: "📖 Grimori", notes: "📔 Notes", estacio: "🛰️ L'Estació", missatges: "📨 Missatges", "npc:tofol": "💬 Tòfol", "npc:ona": "💬 Ona", "npc:set": "💬 Set", "npc:filo": "💬 Filomena", "npc:baga": "💬 Baga", cistell: "🧺 El cistell", "record:set": "📋 El registre", "record:filo": "🧶 El racó de Filomena", far: "🏮 El far", hora: "🕰️ L'hora", mirar: "🔭 Telescopi", cat: "🐈 Guppy", exit: "🪐 Mapa", lock: "🔒 Tancada", cine: "🎬 Cartellera", "cine:comics": null, "cine:mitics": null, "cine:fusions": null, "cine:gemmes": null, plant: null, case: null, memo: null };
 function tdOpenShip(roomId = "control") {
   $("space").hidden = true; cancelAnimationFrame(tdSpaceRaf); document.body.classList.remove("space-open");
   $("ship").hidden = false; tdOnEarth = false;
@@ -33,6 +33,7 @@ function tdOpenShip(roomId = "control") {
 // igual que una sala de la nau
 const tdShipArt = id => tdSalaNum(id) >= 0 ? tdSalaEstacio(tdSalaNum(id)) : id === "abisme" ? TD_ABYSS_HALL_ART : id === "metropoli" ? (typeof TD_METRO_HALL_ART !== "undefined" ? TD_METRO_HALL_ART : null)
   : id === "glacera" ? (typeof TD_GLAC_HALL_ART !== "undefined" ? tdPrimArt(TD_GLAC_HALL_ART) : null) // (reviu amb els dies: primavera.js)
+  : id === "forja" ? (typeof TD_FORJA_HALL_ART !== "undefined" ? TD_FORJA_HALL_ART : null) // (només en proves: forja.js)
   : SHIP_ART.rooms[id === "estar" ? "servidors" : id]; // (la sala d'estar ara és la de servidors)
 function tdShipGo(roomId) {
   if (!tdAct2Ready()) { tdAct2Load().then(() => tdShipGo(roomId), () => toast("⚠️ No s'ha pogut carregar la nau: torna-ho a provar", "bad")); return; } // (lobby.js)
