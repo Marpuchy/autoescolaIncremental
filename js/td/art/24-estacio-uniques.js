@@ -40,8 +40,8 @@ const TD_VIU = {};
     // Les ales pugen i baixen (Marc, 28/12), no van avant i arrere: giren al voltant de l'eix del cos, i de costat això es veu com una ala que s'acurta, passa de cantó cap a
     // qui mira i s'estira per l'altre costat. vert: quant queda de l'alçada (1: com al dibuix; −: a l'altre costat). Les de davant i les de darrere van al contrari, i cada tros va
     // un poc més tard que l'anterior (muscle, canell, puntes): per això l'ala es doblega
-    const alt0 = Math.sin(68 * G), vert = tard => { if (!P.bat) return 1; const q = Math.cos(w - tard), a_ = dalt ? 6 + 66 * q : 38 + 34 * q; return mix(1, (Math.sin(a_ * G) - .16 * (W.fosc ? 1 : -1) * Math.cos(a_ * G)) / alt0, P.bat); };
-    const v1 = vert(0), v2 = vert(.45), v3 = t => vert(.8 + .55 * t), d = s * P.obri * -8 + (1 - P.bat) * 2.4 * Math.sin(viu) * s;
+    const alt0 = Math.sin(68 * G), vert = tard => { if (!P.bat) return 1; const q = Math.cos(w - tard), a_ = dalt ? 4 + 82 * q : 28 + 58 * q, v = (Math.sin(a_ * G) - .16 * (W.fosc ? 1 : -1) * Math.cos(a_ * G)) / alt0; return mix(1, v * (v > 0 ? 1.16 : dalt ? 1.36 : 1.1), P.bat); };
+    const v1 = vert(0), v2 = vert(.32), v3 = t => vert(.55 + .45 * t), d = s * P.obri * -8 + (1 - P.bat) * 2.4 * Math.sin(viu) * s;
     const e = (1 - P.bat) * 1.6 * Math.sin(viu - .5), h = (1 - P.bat) * 2.6 * Math.sin(viu - .9), ob = 1 + P.obri * .24 + P.bat * .12 * Math.sin(w - 1.2) + (1 - P.bat) * .025 * Math.sin(viu - .4);
     const f = suau(P.plega), F = W.plec, a1 = mix(W.a1 + d, F[0], f), a2 = mix(W.a2 + d + e, F[1], f), curt = 1 - .22 * f, cau = (p, a, l, v) => { const q = pol([0, 0], a, l); return [p[0] + q[0], p[1] + q[1] * v]; }, el = cau(W.sh, a1, W.l1 * curt, mix(v1, 1, f)), wr = cau(el, a2, W.l2 * curt, mix(v2, 1, f)), N = R.p.length;
     const os = t => t < .55 ? [mix(wr[0], el[0], t / .55), mix(wr[1], el[1], t / .55)] : [mix(el[0], W.sh[0], (t - .55) / .45), mix(el[1], W.sh[1], (t - .55) / .45)], mp = (W.ap[0] + W.ap[1]) / 2, ms = (W.as[0] + W.as[1]) / 2;
@@ -82,7 +82,7 @@ const TD_VIU = {};
       <path class="bec" d="M196 91C208 91 217 98 217 112C211 106 205 107 197 108.500C199 103 199 97 196 91Z" fill="${OR}" stroke="#7a5210" stroke-width="1.1" stroke-linejoin="round"/><path d="M198 101.500L209 102" stroke="#7a5210" stroke-width="1.1"/><path d="M176 92L196 96L191 102L179 99.500Z" fill="#0c1220" stroke="${ORL}" stroke-width="1.1" stroke-linejoin="round"/><circle class="ull" cx="188" cy="97.500" r="2.2" fill="#fff"/><path d="M158 108Q168 113 180 108M164 98Q169 102 175 102" stroke="${OR}" stroke-width="1.1" fill="none" opacity=".7"/></g></g></g></g></g>`,
     posa(g, Q) {
       const P = { ...FALCO0, ...Q }, R = g._f ||= { al: [...g.querySelectorAll(".ala")], cu: [...g.querySelectorAll(".cuaf")], ...Object.fromEntries(["corf", "co1", "co2", "co3", "cosf", "capf", "cara", "sg", "sn", "sr", "ull"].map(k => [k, g.querySelector("." + k)])) };
-      posaA(g, "transform", P.bat ? `translate(0 ${n1(P.bat * -4 * Math.sin(P.w - .5))})` : ""); // (en baixar les ales, el cos puja)
+      posaA(g, "transform", P.bat ? `translate(0 ${n1(P.bat * -7 * Math.sin(P.w - .4))})` : ""); // (en baixar les ales, el cos puja)
       ALES.forEach((W, i) => posaAla(R.al[i], W, i, P)); CUES.forEach((C, i) => posaCua(R.cu[i], C, i, P));
       const n = P.neix >= 1 ? 1 : suau(P.neix * 3), nc = P.neix >= 1 ? 1 : suau(P.neix * 2.6 - 1.2), res = 1 + .012 * Math.sin(P.t * 1.9), c = lim(P.carrega), foc = lim(P.foc);
       posaA(R.cosf, "transform", `translate(130 122) scale(${n3(n * res)}) translate(-130 -122)`); posaA(R.capf, "opacity", n3(suau(P.neix * 4))); posaA(R.cara, "transform", `translate(166 104) rotate(${n1(P.cap + 2 * Math.sin(P.t * 1.3))}) scale(${n3(nc)}) translate(-166 -104)`);
