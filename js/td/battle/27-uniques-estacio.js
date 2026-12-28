@@ -8,11 +8,11 @@ const tdbBez = (a, b, c, d, t) => { const u = 1 - t; return [0, 1].map(i => u * 
 // una capa entre les distraccions i els que volen: el cel que es fa fosc, el sol que s'obri…
 function tdbCel(html, ms) { if (!tdbSeen()) return null; const g = document.createElementNS("http://www.w3.org/2000/svg", "g"); g.setAttribute("class", "es-cel"); g.style.setProperty("--uqs", (1 / tdbUqSpd()).toFixed(2)); g.innerHTML = html; $("tdb-over").before(g); setTimeout(() => g.remove(), ms / tdbUqSpd()); return g; }
 /** on(k): el punt de la pantalla quan va per k (0-1) · passa(k, x, y): el que fa pel camí · posa(k): la postura (P de TD_VIU) · mida(k): com de gran · cap(k): cap on mira ([dx, dy]), si no és cap on va · gira: volta sencer (la Manta) */
-function tdbVola(t, o) { (tdb.vols ||= []).push({ t, k: 0, n: 0, ...o }); t.svg?.classList.add("fora"); }
+function tdbVola(t, o) { (tdb.vols ||= []).push({ t, k: 0, n: 0, des: t.svg?.classList.contains("fora") ? null : t.svg?.querySelector(".viu")?._on, ...o }); /* (des: la Manta ix d'on nadava, no del seu lloc; només el dibuix) */ t.svg?.classList.add("fora"); }
 tdbSistema({ nom: "vols", quan: tdbHiHa("vols"), tick(dt) {
   for (const V of tdb.vols) {
     const t = V.t, viu = tdb.towers[t.slot] === t; V.k = Math.min(1, V.k + dt / V.dur); if (!viu) { V.k = 1; t.vol?.remove(); t.vol = null; V.fi?.(); continue; }
-    const [x, y] = V.on(V.k); V.passa?.(V.k, x, y); if (!tdb) return;
+    let [x, y] = V.on(V.k); V.passa?.(V.k, x, y); if (!tdb) return; if (V.des) { const q = 1 - tdbSuau(tdbLim(V.k / 0.2)); x += V.des[0] * q; y += V.des[1] * q; }
     if (tdbSeen()) {
       t.svg?.classList.add("fora"); let g = t.vol; if (!g?.isConnected || g.parentNode !== $("tdb-over")) { g?.remove(); g = t.vol = el("g", { class: "uq-vol" }, $("tdb-over")); g.innerHTML = `<g class="es-cuafoc"><path fill="#ff6a1a" opacity=".45"/><path fill="#ffb02a" opacity=".7"/><path fill="#fff6d0" opacity=".9"/></g>${tdIdsUnics(TD_ART[t.id].vol)}`; g._v = g.querySelector(".viu"); g._v._ma = true; }
       const [dx, dy] = V.cap?.(V.k, x, y) || [x - (V.px ?? x), y - (V.py ?? y)], M = t.volR ||= { esq: t.svg?.classList.contains("left"), a: 0 };

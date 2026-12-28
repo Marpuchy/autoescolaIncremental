@@ -32,7 +32,7 @@ function tdCinturoMou(s) {
 // ---------------------------------------------------------------- l'asteroide (Marc, 28/12): no orbita. Passa de tant en tant, cada vegada per un lloc, i la gravetat li corba el camí
 // És una roca en 3D que dona voltes sobre si mateixa (planetes-3d.js). El camí es calcula sencer quan apareix: el sol i cada planeta l'estiren segons el que pesen.
 // (El seu temps va més de pressa que el dels planetes: si no, tardaria hores a creuar el mapa)
-const TD_ASTEROIDE = { cada: 45, primer: 6, r: 40, v: 250, G: 9e6, pas: 1 / 30 };
+const TD_ASTEROIDE = { cada: 480, primer: 150, r: 40, v: 250, G: 9e6, pas: 1 / 30 };
 const TD_AST_MALLA = td3.malla(9241, [1.28, 0.92, 0.86], 0.3), TD_AST_TROSSOS = [[0.32, 26, 8, 3], [0.55, -22, 6, 5], [0.8, 12, 5, 7], [1.1, -10, 4, 4], [1.45, 20, 3.4, 6]]; // [quant de temps va darrere, a quin costat, mida, com de ràpid gira]
 const tdAsteroideSvg = () => `<g id="tdsp-ast" style="display:none" pointer-events="none"><path class="pols" fill="#cdb89a" opacity=".16"/><path class="pols" fill="#f0dfc4" opacity=".2"/>${TD_AST_TROSSOS.map(() => '<path class="tros" d="M-1 -.2L-.3 -.9L.7 -.6L1 .3L.2 .9L-.8 .6Z" fill="#8a7a70"/>').join("")}<g class="roca">${td3.pathsMalla(td3.tons(["#2a2430", "#5c5058", "#a08e84", "#e0cdb8"], 10), 0.02)}</g></g>`;
 // el camí: [x, y, z] cada TD_ASTEROIDE.pas segons
