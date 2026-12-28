@@ -157,8 +157,8 @@ function tdSpaceTapa(L) { // L: [{ g, x, y, z }]
     const focus = document.activeElement === a.g; b.g.after(a.g); tdSpaceHora(a.g); if (focus) a.g.focus({ preventScroll: true });
   }
 }
-// la Lluna: al voltant de la Terra, en el mateix pla. Dotze voltes i mitja per any, com la de veritat, i sempre amb la mateixa cara
-const TD_LLUNA = { orbit: 62, voltes: 12.4, r: 8 };
+// la Lluna: al voltant de la Terra, en el mateix pla. Tres voltes per any (la de veritat en fa dotze i mitja, però es veia massa ràpida: Marc, 28/12), i sempre amb la mateixa cara
+const TD_LLUNA = { orbit: 62, voltes: 3, r: 8 };
 const tdLlunaSvg = () => { const { r } = TD_LLUNA; return `<circle r="${r}" fill="#c9ccd4"/><circle cx="-2.6" cy="-2" r="2.4" fill="#a4a8b4"/><circle cx="2.8" cy="1.4" r="1.7" fill="#a4a8b4"/><circle cx="-1" cy="3.8" r="1.3" fill="#a4a8b4"/><circle cx="2.4" cy="-4" r="1" fill="#a4a8b4"/><path d="M${r * 0.3} ${-r * 0.954}A${r} ${r} 0 0 1 ${r * 0.3} ${r * 0.954}A${r * 1.25} ${r * 1.25} 0 0 0 ${r * 0.3} ${-r * 0.954}Z" fill="#04081a" opacity="0.4"/>`; };
 const tdLlunaOrbita = davant => `<path d="M${-TD_LLUNA.orbit} 0A${TD_LLUNA.orbit} ${TD_LLUNA.orbit * 0.48} 0 0 ${davant ? 0 : 1} ${TD_LLUNA.orbit} 0" fill="none" stroke="#c9ccd4" stroke-width="1.2" opacity="${davant ? 0.4 : 0.2}"/><g class="tdsp-lluna ${davant ? "d" : "t"}">${tdLlunaSvg()}</g>`;
 function tdLlunaMou(s) {
