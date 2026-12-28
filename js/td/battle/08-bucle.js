@@ -865,7 +865,7 @@ function tdbTowerPanel() {
       <button class="secondary" data-tp="sell">♻ Retirar · +${Math.round(t.spent * TD_BATTLE.sellBack)} 🔮</button>
       <button class="secondary small" data-tp="close" aria-label="Tancar">✕</button></div>`;
   // només es torna a pintar si ha canviat (si es pinta a cada fotograma, els botons no reben el clic)
-  if (p.dataset.html !== html) { p.innerHTML = html; p.dataset.html = html; }
+  const clau = html.replace(/-s\d+(?=[")])/g, ""); if (p.dataset.html !== clau) { p.innerHTML = html; p.dataset.html = clau; } // (sense els sufixos de tdIdsUnics, que canvien cada vegada)
 }
 function tdbClickMap(ev) {
   if (!tdb || tdb.over) return;

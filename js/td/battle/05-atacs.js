@@ -1287,7 +1287,7 @@ function tdbBessoBecome(t, c) {
 }
 function tdbBessoHolo(t) { // l'holograma de la que clona (o el cub ratllat, si cap)
   const c = t.clone, h = t.svg?.querySelector(".holo"), cube = t.svg?.querySelector(".holo-cube");
-  if (h) h.innerHTML = c ? `<g transform="translate(54 22) scale(0.42)">${TD_ART[c.id].svg}</g>` : "";
+  if (h) h.innerHTML = c ? `<g transform="translate(54 22) scale(0.42)">${tdIdsUnics(TD_ART[c.id].svg)}</g>` : "";
   cube?.setAttribute("opacity", c ? 0 : 1);
   t.svg?.classList.toggle("cloning", !!c);
 }

@@ -171,7 +171,7 @@ const TD_PLANETS_DIBUIX = (() => {
   const arc = u => { const p = [[-0.62, -0.7], [-0.36, -1.24], [0.52, -1.26], [0.64, -0.42]], v = 1 - u, b = [v * v * v, 3 * v * v * u, 3 * v * u * u, u * u * u], c = [-3 * v * v, 3 * v * v - 6 * v * u, 6 * v * u - 3 * u * u, 3 * u * u], f = (B, i) => p.reduce((a, q, k) => a + q[i] * B[k], 0), dx = f(c, 0), dy = f(c, 1), h = Math.hypot(dx, dy); return [f(b, 0), f(b, 1), -dy / h, dx / h]; }, P2 = ([x, y]) => `${x.toFixed(3)} ${y.toFixed(3)}`, corba = L_ => P2(L_[0]) + L_.slice(1, -1).map((p, k) => `Q${P2(p)} ${P2([(p[0] + L_[k + 2][0]) / 2, (p[1] + L_[k + 2][1]) / 2])}`).join("") + `L${P2(L_[L_.length - 1])}`;
   // t: segons. En va i vindre (tot el Dia ple de llum, i després la Nit) tarda TD_DIANIT segons
   const mou = t => { const w = t * 2 * Math.PI / TD_DIANIT + 1.1, q = 0.5 - 0.5 * Math.cos(w), corre = Math.min(1, Math.abs(Math.sin(w)) * 1.6), x = (t * 0.22) % 1.1;
-    for (const g of document.querySelectorAll("#space .tdsp-dn")) {
+    for (const g of document.querySelectorAll("#space:not([hidden]) .tdsp-dn, #ship:not([hidden]) .tdsp-dn")) {
       const y = { a: 1.12 - 2.24 * q, b: -1.12 + 2.24 * q }; g.querySelectorAll(".dn-niv").forEach(e => e.setAttribute("transform", `translate(${(e.dataset.q === "a" ? x - 0.4 : -x + 0.4).toFixed(3)} ${y[e.dataset.q].toFixed(3)})`));
       // el raig que cau dins del que s'ompli de llum: més prim conforme baixa, amb una esguitada a la superfície
       const cap = Math.sin(w) > 0 ? "b" : "a"; g.querySelectorAll(".dn-col").forEach(e => { const q = e.dataset.q, X = q === "a" ? 0.33 : -0.33, Y = y[q]; if (q !== cap || Y < -0.9) return e.setAttribute("d", "");

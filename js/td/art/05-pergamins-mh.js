@@ -13,21 +13,21 @@ const tdDmgText = (id, dmg) => { const d = TD_DEFENDERS[id], r = d.randDmg;
   if (d.role === "bridge") return `${(tdBridgeTax(dmg) * 100).toFixed(1).replace(".", ",")} % de vida`;
   return r ? `${fmtNum(dmg * r[0])}–${fmtNum(dmg * r[1])}` : fmtNum(dmg); };
 function tdCreatureSvg(id, extraClass = "") {
-  return `<svg viewBox="-6 -10 132 132" class="tdc tdc-${id} ${TD_ART[id].cls || ""} ${extraClass}" aria-hidden="true" overflow="visible">${TD_ART[id].svg}</svg>`;
+  return tdIdsUnics(`<svg viewBox="-6 -10 132 132" class="tdc tdc-${id} ${TD_ART[id].cls || ""} ${extraClass}" aria-hidden="true" overflow="visible">${TD_ART[id].svg}</svg>`);
 }
 // Una criatura dibuixada amb una de les seues formes de l'Abisme (TD_MH_FORMS), sense tocar TD_ART
 function tdFormSvg(id, p) {
   const f = typeof TD_MH_FORMS !== "undefined" && TD_MH_FORMS[id]?.[p];
   const mt = !f && typeof TD_MH_METRO !== "undefined" && TD_MH_METRO[id]; // (15/12) les de l'Abisme a la Metròpoli
-  if (mt) return `<svg viewBox="-6 -10 132 132" class="tdc tdc-${id} ${mt.cls}${p >= 4 ? " neo4" : ""}" aria-hidden="true" overflow="visible">${p >= 4 ? mt.svg : mt.phases[p]}</svg>`;
-  if (!f && typeof tdMhGlac === "function" && tdPlanetOf(tdModeOf(id)) === "metropoli") { const A = tdGlacArt(id, p); return `<svg viewBox="-6 -10 132 132" class="tdc tdc-${id} ${A.cls}" aria-hidden="true" overflow="visible">${A.svg}</svg>`; } // (les de la Metròpoli, a la Glacera)
+  if (mt) return tdIdsUnics(`<svg viewBox="-6 -10 132 132" class="tdc tdc-${id} ${mt.cls}${p >= 4 ? " neo4" : ""}" aria-hidden="true" overflow="visible">${p >= 4 ? mt.svg : mt.phases[p]}</svg>`);
+  if (!f && typeof tdMhGlac === "function" && tdPlanetOf(tdModeOf(id)) === "metropoli") { const A = tdGlacArt(id, p); return tdIdsUnics(`<svg viewBox="-6 -10 132 132" class="tdc tdc-${id} ${A.cls}" aria-hidden="true" overflow="visible">${A.svg}</svg>`); } // (les de la Metròpoli, a la Glacera)
   if (!f) return tdCreatureSvg(id);
-  return `<svg viewBox="-6 -10 132 132" class="tdc tdc-${id} ${f.cls || ""}" aria-hidden="true" overflow="visible">${f.svg}</svg>`;
+  return tdIdsUnics(`<svg viewBox="-6 -10 132 132" class="tdc tdc-${id} ${f.cls || ""}" aria-hidden="true" overflow="visible">${f.svg}</svg>`);
 }
 function tdEnemySvg(id) {
   const R = typeof tdRoom !== "undefined" ? tdRoom : null, abyss = R && TD_ABYSS_ENEMY_ART[R]?.[id]; // a l'Abisme, la pell de cada sala
   const forest = !abyss && R && tdBase(R) === "forestal" && !TD_MODE_BASE[R] && typeof TD_FOREST_ENEMY_ART !== "undefined" && TD_FOREST_ENEMY_ART[id];
-  return `<svg viewBox="0 0 100 100" class="tde tde-${id}${forest ? " forest" : ""}${abyss ? " abyss" : ""}" aria-hidden="true" overflow="visible">${abyss || forest || TD_ENEMY_ART[id]}</svg>`;
+  return tdIdsUnics(`<svg viewBox="0 0 100 100" class="tde tde-${id}${forest ? " forest" : ""}${abyss ? " abyss" : ""}" aria-hidden="true" overflow="visible">${abyss || forest || TD_ENEMY_ART[id]}</svg>`);
 }
 
 // ---- pergamins de cada camp: cada un és diferent (paper, corrons, cinta i segell amb el símbol del camp)

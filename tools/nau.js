@@ -146,12 +146,11 @@ function pcs(add, x0, y0, z) {
   add(pc, { spot: "pc", title: "Ordinador: la sala d'estudi d'Informàtica (de l'últim planeta)", hit: bbox([[x0 - 0.03, y0 + 0.08, z], [x0 + 1.13, y0 + 0.48, z]]) });
 }
 room("control", "Sala de control", C.control, (add) => {
-  // finestral al fons: l'espai, amb el planeta on som
+  // finestral al fons: l'espai, amb el planeta on som i els altres, lluny
   let s = rect(-1.45, 0.85, 1.45, 2.25, `fill="#3a4250"`) + rect(-1.38, 0.92, 1.38, 2.18, `fill="url(#sh-space)"`);
   const [wx0, wy0] = P(-1.38, 2.18, BACK), [wx1, wy1] = P(1.38, 0.92, BACK);
   for (let i = 0; i < 40; i++) s += `<circle cx="${r(wx0 + ((i * 97) % 100) / 100 * (wx1 - wx0))}" cy="${r(wy0 + ((i * 53) % 100) / 100 * (wy1 - wy0))}" r="${(0.6 + (i % 3) * 0.5).toFixed(1)}" fill="#fff" opacity="${0.3 + (i % 5) * 0.12}"/>`;
-  const [px, py] = P(0.55, 1.6, BACK);
-  s += `<circle cx="${r(px)}" cy="${r(py)}" r="58" fill="#0a2a52"/><circle cx="${r(px)}" cy="${r(py)}" r="48" fill="#0f3d70"/><path d="M${r(px - 58)} ${r(py + 6)} q29 -14 58 0 t58 0" stroke="#4ad8ff" stroke-width="3" fill="none" opacity="0.6"/>`;
+  s += `<clipPath id="sh-vidre"><rect x="${r(wx0)}" y="${r(wy0)}" width="${r(wx1 - wx0)}" height="${r(wy1 - wy0)}"/></clipPath><g clip-path="url(#sh-vidre)"><g class="sh-planetes"></g></g>`; // (els planetes de veres els posa ship.js, tdFinestra)
   for (const x of [-0.48, 0.48]) s += rect(x - 0.03, 0.92, x + 0.03, 2.18, `fill="#3a4250"`);
   s += rect(-1.38, 2.1, 1.38, 2.18, `fill="#f2c200" opacity="0.55" class="sh-sign"`); // franja groga: per ací s'ix
   add(s, { spot: "exit", title: "Finestral: eixir al mapa del sistema solar", hit: bbox([[-1.45, 0.85, BACK], [1.45, 2.25, BACK]]) }); // per la finestra, a l'espai

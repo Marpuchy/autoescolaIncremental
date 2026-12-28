@@ -59,12 +59,27 @@ function tdShipGo(roomId) {
     return `<g class="hub-art" id="ship-art-${i}" data-spot="${l.spot}">${l.svg}${after}</g>`;
   }).join("");
   $("ship-scene").innerHTML = `<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet" aria-label="${R.name}"><defs>${SHIP_ART.defs}${R.defs || ""}</defs>${layers}${hits.join("")}${tdEggsSvg(roomId)}</svg>`;
-  hubFit($("ship-scene"), "nau-" + roomId); tdNotesBadge();
+  hubFit($("ship-scene"), "nau-" + roomId); tdNotesBadge(); tdFinestra();
   $("ship-info").hidden = true;
   tdComicCheck(); // (un Cor nou: el còmic)
   $("ship-scene").classList.remove("sh-in"); void $("ship-scene").offsetWidth; $("ship-scene").classList.add("sh-in"); // entrar per la porta
   // al mòbil: els mateixos punts, en botons
   $("ship-actions").innerHTML = L.filter(l => l.spot && shown(l) && TD_SHIP_BTN[l.spot.split(":")[0]] !== null && TD_SHIP_BTN[l.spot] !== null).map(l => `<button data-shipspot="${l.spot}">${l.spot.startsWith("go:") ? (TD_A2_PLANETS[roomId] || (R.estacio && l.spot === "go:control") ? `⬆️<span>La nau</span>` : `🚪<span>${R.estacio ? l.title : SHIP_ART.rooms[l.spot.slice(3)].name}</span>`) : TD_SHIP_BTN[l.spot].replace(" ", "<span>") + "</span>"}</button>`).join("");
+}
+// El finestral de la sala de control (Marc, 28/12: «s'han de vore els planetes com són»): el planeta on és la nau, gran, i els altres que ja coneixeu, lluny. Són els
+// mateixos dibuixos que al mapa, i giren igual. Cap a on es veu cada un i com de gran ix del lloc on és ara de veres; els que no heu descobert, no ixen
+const TD_FINESTRA = { gran: [966, 390, 64], lluny: { x: [592, 856], y: 372, r: [10, 26], dalt: 304, marc: 715 } }; // (marc: el muntant del vidre, perquè cap planeta hi quede darrere)
+let tdFinRaf = 0;
+function tdFinestra() {
+  cancelAnimationFrame(tdFinRaf); const F = document.querySelector("#ship-scene .sh-planetes"); if (!F) return;
+  const t0 = tdMapaHora(), T = tdPlanetsShown(), on = p => tdOrbit3(p, tdOrbitE(p, t0)), ara = T.find(p => p.id === tdA2Last()) || T[0], A = on(ara), { gran: [X, Y, R], lluny: L } = TD_FINESTRA;
+  const lluna = (p, c) => p.id === "terra" ? `<g class="tdsp-lluna ${c}">${tdLlunaSvg()}</g>` : "";
+  const posa = (p, x, y, r) => `<g class="tdsp-retrat" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${(r / (p.id === "glacera" && tdEstacioAlMapa() ? 44 : tdPlanetR(p) * (p.look === "diainit" ? 1.6 : 1))).toFixed(3)})">${lluna(p, "t")}${tdPlanetVist(p)}${lluna(p, "d")}</g>`;
+  const altres = T.filter(p => p !== ara).map(p => { const v = on(p).map((c, i) => c - A[i]), d = Math.hypot(...v); return { p, d, cap: Math.atan2(v[2], v[0]), alt: v[1] / d }; }).sort((a, b) => a.cap - b.cap), pas = (L.x[1] - L.x[0]) / Math.max(1, altres.length);
+  F.innerHTML = altres.map((q, i) => ({ ...q, x: L.x[0] + pas * (i + 0.5) })).sort((a, b) => b.d - a.d).map(({ p, d, x, alt }) => { const r = Math.max(L.r[0], Math.min(L.r[1], tdPlanetR(p) * 700 / d)), vora = r * 1.3 + 7; if (Math.abs(x - L.marc) < vora) x = L.marc + (x < L.marc ? -vora : vora); return posa(p, x, Math.max(L.dalt + r * 1.3, L.y - alt * 62), r); }).join("") + posa(ara, X, Y, R);
+  tdSpaceHora(F); let n = 0;
+  const gira = tot => { const t = tdMapaHora(); tdMou3(t, tot); TD_PLANETS_DIBUIX.mou(t); tdLlunaMou(t); }, volta = () => { if (!F.isConnected || $("ship").hidden) return; if (!(n++ % 3) && !td3Quiet.matches) gira(false); tdFinRaf = requestAnimationFrame(volta); }; // (un de cada tres quadres: giren molt a poc a poc)
+  gira(true); tdFinRaf = requestAnimationFrame(volta);
 }
 function tdCloseShip(toMap = true) {
   $("ship").hidden = true;

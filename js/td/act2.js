@@ -167,7 +167,7 @@ const tdLlunaSvg = () => { const { r } = TD_LLUNA; return `<circle r="${r}" fill
 const tdLlunaOrbita = davant => `<path d="M${-TD_LLUNA.orbit} 0A${TD_LLUNA.orbit} ${TD_LLUNA.orbit * 0.48} 0 0 ${davant ? 0 : 1} ${TD_LLUNA.orbit} 0" fill="none" stroke="#c9ccd4" stroke-width="1.2" opacity="${davant ? 0.18 : 0.09}"/><g class="tdsp-lluna ${davant ? "d" : "t"}">${tdLlunaSvg()}</g>`;
 function tdLlunaMou(s) {
   const a = (s % TD_LLUNA.volta) / TD_LLUNA.volta * 2 * Math.PI, x = Math.cos(a) * TD_LLUNA.orbit, y = Math.sin(a) * TD_LLUNA.orbit * 0.48, k = 1 + 0.18 * Math.sin(a);
-  for (const g of document.querySelectorAll("#tdsp-terra .tdsp-lluna")) { const v = g.classList.contains("d") === (y >= 0); g.style.display = v ? "" : "none"; if (v) g.setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${k.toFixed(3)})`); }
+  for (const g of document.querySelectorAll("#tdsp-terra .tdsp-lluna, .sh-planetes .tdsp-lluna")) { const v = g.classList.contains("d") === (y >= 0); g.style.display = v ? "" : "none"; if (v) g.setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${k.toFixed(3)})`); }
 }
 // Els planetes giren sobre si mateixos: la superfície és una cinta que passa per darrere del cercle (.tdsp-gir). dins(x) és mitja volta de dibuix, i l'altra
 // mitja és la mateixa del revés, que així encaixa sempre (o altra: el dibuix de l'altra cara). ample: el que fa mitja volta; t: segons per volta (com més gran, més lent)
@@ -189,6 +189,8 @@ const tdPlanetDescobert = p => p.esbos ? tdNousVistos() : tdA2Unlocked(p.id) && 
 const tdPlanetsShown = () => TD_PLANETS.filter(p => !p.hidden && tdPlanetDescobert(p));
 const tdMapaPlanetes = () => TD_PLANETS.filter(p => !p.hidden).map(p => tdPlanetDescobert(p) ? { ...p, desc: true } : { ...p, desc: false, name: "???", lore: "", icon: "" });
 const tdSiluetaSvg = (look, r) => `<path d="${tdSilueta(look)}" transform="scale(${r.toFixed(2)})" fill="#010207" stroke="#8794b4" stroke-width=".055" stroke-linejoin="round"/>`;
+// un planeta tal com es veu des de fora, amb la llum del sol i, si és la Glacera, l'Estació que li feu (al mapa i per la finestra de la nau)
+const tdPlanetVist = p => { const r = tdPlanetR(p); return p.id === "glacera" && tdEstacioAlMapa() ? `<g transform="scale(0.74)">${tdEstacioMapa(tdPlanetSvg(p.look, 32, { llum: true }), tdLlumCapa("glacera", tdPecesFetes() ? 36.6 : 32))}</g>` : tdPlanetSvg(p.look, r, { llum: true }) + tdLlumCapa(p.look, r); };
 // posa cada cosa al seu lloc. Els planetes van tan a poc a poc que no cal en cada quadre (tot: ara mateix, tot)
 let tdMapaQuadre = 0;
 function tdMapaMou(t, tot = false) {
@@ -226,7 +228,7 @@ function tdRenderSpace() {
     return `<circle class="tdsp-star${i % 4 ? "" : " tw"}" cx="${x}" cy="${y}" r="${r}" fill="#fff" opacity="${0.25 + (i % 7) * 0.08}"/>`; }).join("");
   const T = tdMapaPlanetes(), orbits = T.map(p => [false, true].map(d => `<path d="${tdOrbitD(p, d)}" fill="none" stroke="${p.id === tdSpaceSel ? "#f2c200" : "#8f9aac"}" stroke-width="${p.id === tdSpaceSel ? 6.5 : 4.5}" opacity="${(d ? 0.18 : 0.08) * (p.id === tdSpaceSel ? 2 : p.desc ? 1 : 0.6)}"/>`).join("")).join("");
   const planets = T.map(p => { const r = tdPlanetR(p), est = p.id === "glacera" && tdEstacioAlMapa(), cap = `<g id="tdsp-${p.id}" class="tdsp-planet${p.id === tdSpaceSel ? " sel" : ""}" data-planet="${p.id}" tabindex="0" role="button" aria-label="${p.desc ? p.name : "Un planeta sense descobrir"}">`, toc = `<circle r="${est ? 125 : Math.max(90, r * 1.25)}" fill="transparent"/></g>`;
-    return p.desc ? `${cap}${p.id === "terra" ? tdLlunaOrbita(false) : ""}${est ? `<g transform="scale(0.74)">${tdEstacioMapa(tdPlanetSvg(p.look, 32, { llum: true }), tdLlumCapa("glacera", tdPecesFetes() ? 36.6 : 32))}</g>` : tdPlanetSvg(p.look, r, { llum: true }) + tdLlumCapa(p.look, r)}${p.id === "terra" ? tdLlunaOrbita(true) : ""}${typeof tdPlanetaGent === "function" ? tdPlanetaGent(p.id) : ""}${toc}` : cap + tdSiluetaSvg(p.look, r) + toc; }).join("");
+    return p.desc ? `${cap}${p.id === "terra" ? tdLlunaOrbita(false) : ""}${tdPlanetVist(p)}${p.id === "terra" ? tdLlunaOrbita(true) : ""}${typeof tdPlanetaGent === "function" ? tdPlanetaGent(p.id) : ""}${toc}` : cap + tdSiluetaSvg(p.look, r) + toc; }).join("");
   $("space").innerHTML = `<div class="hub-top tdsp-top"><h2>🪐 El sistema solar</h2>${tdA2Test() ? `<button class="small secondary" data-space="destapa">🧪 ${tdNousDestapats ? "Tapar" : "Destapar"} els nous</button>` : ""}<button class="small secondary" data-space="close">↩ Tornar ${tdA2Home() && !tdOnEarth ? "a la nau" : "a l'habitació"}</button></div>
     <div class="tdsp-body"><svg class="tdsp-map" viewBox="${TD_MAPA.x} ${TD_MAPA.y} ${TD_MAPA.w} ${TD_MAPA.h}" preserveAspectRatio="xMidYMid meet" aria-label="Mapa del sistema solar">
       <defs>${tdLlumSol}${tdLlumNau}</defs>

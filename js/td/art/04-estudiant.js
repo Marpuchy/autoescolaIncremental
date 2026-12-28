@@ -511,13 +511,15 @@ const TD_AXO_HATS = [];
 TD_AXO_WEAR.pellcircuit = TD_AXO_WEAR.router; // (14/12) la pell de circuit del Nucli: la pell de router reservada (pistes de circuit) // caps que canvien el barret de l'ajolot (tdAxoSvg: HATS; les pells ja el canvien soles)
 // Cada dibuix de l'estudiant porta els seus id (degradats, retalls) amb un sufix propi: si n'hi ha diversos a la pàgina
 // i el primer està amagat (la sala, la vitrina…), els altres perdien el degradat (la pantalla de la càmera, les branquies)
-let tdStudentUid = 0;
-function tdStudentSvg(equipped = [], attrs = "", force = null) {
-  const svg = tdStudentSvg0(equipped, attrs, force), ids = [...new Set([...svg.matchAll(/\sid="([^"]+)"/g)].map(m => m[1]))];
-  if (!ids.length) return svg;
-  const k = `-s${++tdStudentUid}`;
+let tdDibuixUid = 0;
+// Un dibuix amb id propis (retalls, degradats), amb un sufix nou cada vegada. Si no, hi ha dos dibuixos amb el mateix id i, quan el primer és en una
+// pantalla amagada, el navegador perd el retall: l'Iceberg eixia quadrat al combat (Marc, 28/12)
+function tdIdsUnics(svg) {
+  if (!svg.includes(' id="')) return svg;
+  const ids = [...new Set([...svg.matchAll(/\sid="([^"]+)"/g)].map(m => m[1]))], k = `-s${++tdDibuixUid}`;
   return ids.reduce((out, id) => out.split(`id="${id}"`).join(`id="${id}${k}"`).split(`url(#${id})`).join(`url(#${id}${k})`).split(`href="#${id}"`).join(`href="#${id}${k}"`), svg);
 }
+function tdStudentSvg(equipped = [], attrs = "", force = null) { return tdIdsUnics(tdStudentSvg0(equipped, attrs, force)); }
 function tdStudentSvg0(equipped = [], attrs = "", force = null) { // force: un vestit concret (per a ensenyar-lo)
   const druid = typeof tdRoom !== "undefined" && tdBase(tdRoom) === "forestal"; // al bosc, l'Alba (granoteta druida)
   // (22/12) amb un vestit posat (16-vestits.js), la pell i el que es porta al cap no es veuen: només el vestit i la mà

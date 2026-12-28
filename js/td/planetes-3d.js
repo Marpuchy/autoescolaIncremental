@@ -56,7 +56,7 @@ const td3Quiet = matchMedia("(prefers-reduced-motion: reduce)");
 // t: segons. Giren a poc a poc: amb un de cada dos quadres en tenen prou, i així mai es calculen tots alhora
 let td3Quadre = 0;
 function tdMou3(t, tots = false) {
-  const n = td3Quadre++; document.querySelectorAll("#space .t3").forEach((g, i) => { if (!tots && g._fet && (i + n) % 2) return; const M = TD_COSSOS3[g.dataset.m]; if (!M || (td3Quiet.matches && g._fet)) return; g._fet = true;
+  const n = td3Quadre++; document.querySelectorAll("#space:not([hidden]) .t3, #ship:not([hidden]) .t3").forEach((g, i) => { if (!tots && g._fet && (i + n) % 2) return; const M = TD_COSSOS3[g.dataset.m]; if (!M || (td3Quiet.matches && g._fet)) return; g._fet = true;
     const ang = (td3Quiet.matches ? 0 : t / tdDiaDe(g.dataset.m) * 2 * Math.PI) + (M.fase || 0); M.mou(g, { t, ang, V: td3.vista(ang, (M.tomba || 0) * td3.G), llum: g._llum || TD_LLUM3 }); });
 }
 // on li ve el sol a un planeta del mapa (x, y, z: tdOrbitAt)
