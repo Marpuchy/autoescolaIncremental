@@ -743,6 +743,10 @@ function tdbCleanAdd(o, t, dur) {
   o.cleans = L.slice(0, TD_CLEAN_MAX); o.cleanAt = tdb.time; o.cleanBy = t; o.cleanUntil = o.cleans[0].until;
   return o.cleans.length;
 }
+// Les que no tiren (surten a caminar, estan gitades al camí, canten, fan un riu…): el seu mal no passa per tdbAuraMult i la netejada els el puja ací (Marc, 28/12: abans hi
+// anaven i no servia de res). Les zones de les altres, a tdbZones. (tools/proves/farmacia.py mira que li servisca a cada criatura)
+const TD_NET_DANY = ["trap", "walker", "biorock", "song", "reserve", "bridge"];
+const tdbNetMult = (t, zona = false) => t?.cleans && TD_NET_DANY.includes(TD_DEFENDERS[t.id]?.role) !== zona ? 1 + tdbCleanBonus(t, "dmg") : 1;
 const tdbCleanBonus = (o, k) => o.cleans ? tdbCleansOf(o).reduce((s, c) => s + (TD_DEFENDERS[c.by.id]?.clean?.[k] || 0) * tdbCleanPow(c.by), 0) : 0;
 function tdbRingPulse(t, storm = false) { // (storm: la tempesta, des de TD_SPECIAL_FX)
   const D = TD_DEFENDERS[t.id], P = D.polar, S = D.special;

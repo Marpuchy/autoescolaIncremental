@@ -56,9 +56,9 @@ const TD_SPECIAL_FX = {
   psique: (t, s, target) => tdbPsychic(t, s, target), // el Narval blanc: la boira gegant // la Central geotèrmica: la seua fumarola entra en erupció
   tripleraig: (t, s, target) => { if (!target) return; for (let h = 0; h < 3; h++) tdbHydraBeam(t, h, target, s.mult, s.width); // la Hidra: els tres caps a la mateixa
     const [ex, ey] = tdbPos(target); tdbNumber(...tdbS(ex, ey - target.size - 30), "🔥 raig triple!", "#ff8a3a", true); }, // l'Anell de corrent: el pols gran (tdbRingPulse)
-  netejatotal: (t, s, target, ab, tx, ty) => { { // l'Estació de neteja: totes les del seu abast, a tope alhora
+  netejatotal: (t, s, target, ab, tx, ty) => { { // l'Estació de neteja: totes, a tope alhora
     const home = tdb.world.slots[t.slot];
-    for (const o of Object.values(tdb.towers)) { if (o === t || TD_CLEAN_NO.includes(TD_DEFENDERS[o.id].role) || Math.hypot(...tdbTPos(o).map((v, k) => v - home[k])) > t.stats.range) continue;
+    for (const o of Object.values(tdb.towers)) { if (!tdbNetejable(t, o)) continue;
       tdbCleanAdd(o, t, s.dur * Math.min(1.5, ab)); tdbCure(t, o); const [ox, oy] = tdbS(...tdbTPos(o)); tdbBurst("spawn", ox, oy - 30, 30, "#7ff0ff"); }
     const [hx, hy] = tdbS(...home); tdbBurst("tide", hx, hy, 60, "#7ff0ff"); tdbNumber(hx, hy - 90, "🫧 neteja total!", "#9ff4ff", true); return; } },
   raigroig: (t, s, target, ab, tx, ty) => { { // el Peix drac negre: el raig roig llarg travessa totes les de la línia (fins a l'abast)

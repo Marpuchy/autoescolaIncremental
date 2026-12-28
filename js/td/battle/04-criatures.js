@@ -187,6 +187,7 @@ function tdbDamage(e, amount, src = null, big = false, tick = 0) { // tick: sego
   // (08/12) a fosques no se les pot apuntar (tdbTargets/tdbCanHit), però el mal de zona, el que roda o travessa i el continu
   // sí que els arriba (abans no: tornava ací si l'arma no veia a fosques)
   if (e.goneT > 0) return; // (l'Error 404, mentre no hi és)
+  if (src?.cleans) amount *= tdbNetMult(src);
   if (e.def.esquiva && !tick && amount > 0 && Math.random() < e.def.esquiva) { const [hx, hy] = tdbS(...tdbPos(e)); tdbNumber(hx, hy - e.size - 8, "bzz", "#8fe8d8"); tdbRestart(e.el, "esquiva"); return; } // (el Mosquit àrtic)
   if (e.hideT > 0) { if (!tick && Math.random() < 0.3) { const [hx, hy] = tdbS(...tdbPos(e)); tdbNumber(hx, hy - e.size - 10, "🐚", "#cfe4ff"); } return; } // (el Cranc ermità, dins de la closca: no rep mal)
   if (e.def.flicker && !tick) { // la Interferència: després d'un colp, mig segon que no se li pot pegar (parpelleja)

@@ -246,15 +246,16 @@ function tdbZones(dt) {
         if ((z.rehit = (z.rehit ?? G.every) - dt) <= 0) { z.rehit = G.every; z.hit.clear(); } } }
     const [zsx, zsy] = z.oval ? tdbS(z.x, z.y) : [0, 0], zr = z.oval ? Math.abs(tdbS(z.x + z.r, z.y)[0] - zsx) || z.r : 0;
     const inZ = e => z.oval ? (() => { const [ex, ey] = tdbS(...tdbPos(e)); return ((ex - zsx) / zr) ** 2 + ((ey - zsy) / (zr * z.oval)) ** 2 <= 1; })() : tdbDistTo(e, z.x, z.y) <= z.r;
+    const net = z.type === "fog" ? 1 : tdbNetMult(z.t, true); // (netejada: 05-atacs.js. La boira ja la porta posada)
     for (const e of tdb.enemies) if (tdbSeeable(e) && inZ(e)) {
       tdbSlow(e, z.slow, 0.25);
       if (z.forget) tdbForget(e, z.forget); // (la boira del Narval blanc: obliden les habilitats)
-      if (z.type === "posidonia") tdbDamage(e, z.t.stats.dmg * (TD_DEFENDERS[z.t.id].seedbed || TD_DEFENDERS[z.t.id].meadow).dps * dt, z.t, false, dt); // la mata fueteja
+      if (z.type === "posidonia") tdbDamage(e, net * z.t.stats.dmg * (TD_DEFENDERS[z.t.id].seedbed || TD_DEFENDERS[z.t.id].meadow).dps * dt, z.t, false, dt); // la mata fueteja
       if (z.type === "reserve") { const R = TD_DEFENDERS[z.t.id].reserve; e.vuln = Math.max(e.vuln, R.weak); e.vulnT = Math.max(e.vulnT, 0.3); }
       if (z.vuln) { e.vuln = Math.max(e.vuln, z.vuln); e.vulnT = Math.max(e.vulnT, 0.3); } // (el disc de Secchi: on l'aigua és clara)
-      if (z.dps) tdbDamage(e, z.dps * (z.grow || 1) * dt, z.t, false, dt); // (zones noves: mal continu, i el corall com més ha crescut)
-      if (z.stun && !z.hit.has(e)) { z.hit.add(e); if (!(z.stunned ||= new Set()).has(e)) { z.stunned.add(e); e.stunT = Math.max(e.stunT, z.stun); } tdbDamage(e, z.t.stats.dmg * z.hitMult * (z.grow || 1), z.t, true); } // (la xarxa de kelp: la primera vegada, para i pega)
-      if (z.type === "flower") tdbDamage(e, z.t.stats.dmg * TD_DEFENDERS.microreserva.flora.dps * (z.boostT > 0 ? TD_DEFENDERS.microreserva.special.mult : 1) * dt, z.t, false, dt); // la flor fa mal al que passa
+      if (z.dps) tdbDamage(e, net * z.dps * (z.grow || 1) * dt, z.t, false, dt); // (zones noves: mal continu, i el corall com més ha crescut)
+      if (z.stun && !z.hit.has(e)) { z.hit.add(e); if (!(z.stunned ||= new Set()).has(e)) { z.stunned.add(e); e.stunT = Math.max(e.stunT, z.stun); } tdbDamage(e, net * z.t.stats.dmg * z.hitMult * (z.grow || 1), z.t, true); } // (la xarxa de kelp: la primera vegada, para i pega)
+      if (z.type === "flower") tdbDamage(e, net * z.t.stats.dmg * TD_DEFENDERS.microreserva.flora.dps * (z.boostT > 0 ? TD_DEFENDERS.microreserva.special.mult : 1) * dt, z.t, false, dt); // la flor fa mal al que passa
     }
     z.el.setAttribute("opacity", Math.min(1, z.life / 0.6).toFixed(2)); // s'apaga al final
     z.front?.setAttribute("opacity", z.el.getAttribute("opacity"));
@@ -674,11 +675,13 @@ function tdbGrab(t, s, target) {
   tdbNumber(ex, ey - e.size - 24, "🦾 estirada!", "#ffd23f", true);
 }
 
-// Estació de neteja (08/12, en lloc del Corredor biològic): el peix netejador (c.cl) va d'una criatura a una altra dins de
-// l'abast (la que fa més temps que no ha netejat; les que no ataquen, no), s'hi queda `clean.work` s netejant i la deixa a
+// Estació de neteja (08/12, en lloc del Corredor biològic): el peix netejador (c.cl) va d'una criatura a una altra
+// (la que fa més temps que no ha netejat; les que no ataquen, no), s'hi queda `clean.work` s netejant i la deixa a
 // tope (o.cleanUntil: +clean.dmg de mal a tdbAuraMult i +clean.rate de cadència al bucle) `clean.dur` s; torna a casa si no
 // hi ha ningú. Cada special.every netejades, la neteja total (totes alhora). El peix es dibuixa a tdbCleanerDraw.
-const TD_CLEAN_NO = ["cleaner", "capacitor", "bridge", "reserve", "line"];
+// (Marc, 28/12) van a TOTES les del mapa que fan mal: abans es deixaven les de fora de l'abast (a molts mapes, més de la meitat) i les que no tiren (el Riu renaturalitzat, la
+// Reserva de la fosa…). Només es queden fora les que també netegen i les que no fan gens de mal (la Boia de reserva marina), que no hi guanyen res.
+const tdbNetejable = (t, o) => o !== t && TD_DEFENDERS[o.id].role !== "cleaner" && o.stats.dmg > 0;
 function tdbCleaner(t, dt) {
   // (08/12) dos netejadors: el peix i la gamba (més lenta), cadascun amb el seu estat; no van mai a la mateixa criatura
   const home = tdb.world.slots[t.slot];
@@ -690,27 +693,26 @@ function tdbCleanerOne(t, c, dt) {
   const sp = C.speed * c.k * Math.min(1.4, ab), go = (tx, ty) => { const dx = tx - c.x, dy = ty - c.y, L = Math.hypot(dx, dy), k = Math.min(1, sp * dt / (L || 1)); c.x += dx * k; c.y += dy * k; c.face = dx < -1 ? -1 : dx > 1 ? 1 : c.face; return L <= sp * dt + 0.5; };
   const busy = tdb.waveRunning || tdb.demo;
   if (c.mode === "back") { if (go(hx, hy)) { c.mode = "home"; c.rest = 0.8; } return; } // (torna a la roca i descansa un moment)
-  if (c.mode === "home") {
-    go(hx, hy);
+  // d'una a l'altra sense passar per casa (Marc, 28/12: tornant cada vegada, als mapes grans n'hi havia que no els tocava mai); si no en queda cap, a la roca
+  if (c.mode === "home" || c.mode === "wait") {
+    if (c.mode === "home") go(hx, hy); else if (!busy) { c.mode = "back"; return; }
     if (!busy || (c.rest = (c.rest || 0) - dt) > 0) return;
-    const taken = t.cls.filter(o => o !== c && o.mode !== "home" && o.mode !== "back").map(o => o.o);
-    const cand = Object.values(tdb.towers).filter(o => o !== t && !taken.includes(o) && !TD_CLEAN_NO.includes(TD_DEFENDERS[o.id].role) && tdbCleansOf(o).length < TD_CLEAN_MAX && Math.hypot(...tdbTPos(o).map((v, k) => v - home[k])) <= t.stats.range);
-    if (!cand.length && D.cure && c.kind === "shrimp") { // (la Clínica: la gamba també hi va, encara que el peix ja hi siga)
-      const o = Object.values(tdb.towers).find(o => o !== t && taken.includes(o) && !(o.protectUntil > tdb.time + 2) && Math.hypot(...tdbTPos(o).map((v, k) => v - home[k])) <= t.stats.range);
-      if (o) { c.o = o; c.mode = "go"; }
-    }
-    if (c.mode === "home" && !cand.length) return;
-    if (c.mode === "home") { cand.sort((a, b) => tdbCleansOf(a).length - tdbCleansOf(b).length || (a.cleanAt || 0) - (b.cleanAt || 0)); c.o = cand[0]; c.mode = "go"; }
+    const taken = t.cls.filter(o => o !== c && (o.mode === "go" || o.mode === "work")).map(o => o.o);
+    const cand = Object.values(tdb.towers).filter(o => tdbNetejable(t, o) && !taken.includes(o) && tdbCleansOf(o).length < TD_CLEAN_MAX).sort((a, b) => tdbCleansOf(a).length - tdbCleansOf(b).length || (a.cleanAt || 0) - (b.cleanAt || 0));
+    // (la Clínica: la gamba també hi va, encara que el peix ja hi siga)
+    const o = cand[0] || (D.cure && c.kind === "shrimp" && Object.values(tdb.towers).find(o => tdbNetejable(t, o) && taken.includes(o) && !(o.protectUntil > tdb.time + 2)));
+    if (!o) { if (c.mode === "wait") c.mode = "back"; return; }
+    c.o = o; c.mode = "go"; c.side = tdbTPos(o)[0] < c.x ? -1 : 1; // (per quin costat s'hi arrima, decidit d'entrada: abans el canviava pel camí i, si havia d'anar recte amunt o avall, no hi arribava mai)
   }
   if (c.mode === "go") { if (!tdb.towers[c.o.slot] || tdb.towers[c.o.slot] !== c.o) { c.mode = "back"; return; }
-    const [ox, oy] = tdbTPos(c.o); if (go(ox + (c.kind === "shrimp" ? 16 : -18) * (c.face || 1), oy - (c.kind === "shrimp" ? 14 : 34))) { c.mode = "work"; c.work = C.work; } }
+    const [ox, oy] = tdbTPos(c.o); if (go(ox + (c.kind === "shrimp" ? 16 : -18) * c.side, oy - (c.kind === "shrimp" ? 14 : 34))) { c.mode = "work"; c.work = C.work; } }
   if (c.mode === "work") {
     if ((c.work -= dt) > 0) return;
     const o = c.o, n = tdbCleanAdd(o, t, C.dur * ab); tdbCure(t, o);
     const [sx, sy] = tdbS(...tdbTPos(o)); tdbBurst("spawn", sx, sy - 30, 26, "#7ff0ff"); tdbNumber(sx, sy - 70, n > 1 ? `✨ neta ×${n}` : "✨ neta!", "#9ff4ff");
     t.shots = (t.shots || 0) + 1;
     if (D.special && t.shots % D.special.every === 0) tdbSpecial(t, null);
-    c.mode = "back";
+    c.mode = "wait"; c.rest = 0.8;
   }
 }
 // la Clínica de l'escull (MH, evolució de l'Estació): a més de netejar, cura (lleva el que frena: adormida, enxarxada,

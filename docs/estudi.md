@@ -79,9 +79,9 @@ Detalle de la parte de estudio (tower defense gacha). El resumen y las reglas qu
   El rol `filter` (`tdbFilter`) queda sin criatura. Elemento 2: ombra.
 - **Estació de neteja (08/12) en lugar del Corredor biològic** (mismo id `corredor`): buffer, no ataca (rol `cleaner`,
   `tdbCleaner` en 06-rols). El pez limpiador y la gamba (más lenta; cada uno a una distinta, `t.cls`, `tdbCleanerOne`) van por turnos a la criatura de su alcance (480) que hace más que no limpia
-  (no a las que no atacan, `TD_CLEAN_NO`), limpia 0,6 s y la deja a tope 5 s: +50 % de daño (`tdbAuraMult`) y +50 % de
+  (desde el 28/12, a **todas las del mapa que hacen daño**, `tdbNetejable`; las que no disparan —Riu renaturalitzat, Reserva de la fosa, ROV…— reciben la mejora en `tdbNetMult`; prueba: `tools/proves/farmacia.py`), limpia 0,6 s y la deja a tope 5 s: +50 % de daño (`tdbAuraMult`) y +50 % de
   cadencia (`t.cd` en el bucle), con un brillo flojito (`.tdb-clean-on`) y burbujitas que salen de debajo y suben (`.tdb-cleanbub`). Vuelve a la roca y descansa 0,8 s. Cada 6 limpiezas,
-  `netejatotal`: todas las de su alcance a tope 3 s. Dibujo: roca con anémona, gamba limpiadora (rayas rojas y blancas,
+  `netejatotal`: todas a tope 3 s. Dibujo: roca con anémona, gamba limpiadora (rayas rojas y blancas,
   antenas largas) y el pez (`.wrasse`, se esconde mientras está fuera; el que nada lo pinta `tdbCleanerDraw`). Las
   funciones del corredor (`tdbCorridor*`) quedan sin criatura.
 - **Luz, paso 4 (08/12): los mundos 3** (Estació y Fosa). Rayos de luz natural **fijos**: tres de los cuatro de antes del rework
