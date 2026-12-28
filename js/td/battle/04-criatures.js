@@ -52,6 +52,7 @@ const tdbLimit = id => tdb.nolim ? Infinity : (TD_PLACE_LIMIT[TD_DEFENDERS[id].r
 // (24/12) el Bessó digital que imita compta com a Bessó (realId), no com la que imita: si no, se'n podien posar tants com es volguera
 const tdbPlaced = id => Object.values(tdb.towers).filter(t => (t.realId || t.id) === id).length;
 const tdbFull = id => !tdb.demo && tdbPlaced(id) >= tdbLimit(id);
+const TDB_FORMA = {}; // les que no ixen del llibre de l'estudiant: { id: t => com arriba } (27-uniques-estacio.js)
 function tdbPlace(slot, id) {
   const cost = TD_DEFENDERS[id].cost;
   if (tdb.towers[slot] || tdb.mana < cost || tdbFull(id)) return false;
@@ -61,7 +62,7 @@ function tdbPlace(slot, id) {
   t.stats = tdStats(id, 0, tdbPl());
   tdb.towers[slot] = t;
   tdbDrawTower(t);
-  if (!tdb.demo) tdbSummonFromStudent(t); // a la demostració del grimori ja hi són des del principi
+  if (TDB_FORMA[id]) TDB_FORMA[id](t); else if (!tdb.demo) tdbSummonFromStudent(t); // a la demostració del grimori ja hi són des del principi
   tdbAuraMarks();
   if (TD_DEFENDERS[id].role === "line") tdbPlaceLine(t);
   if (TD_DEFENDERS[id].role === "bridge") tdbPlaceBridge(t);

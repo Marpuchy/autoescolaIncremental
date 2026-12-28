@@ -1,7 +1,7 @@
 // ===== ESTUDI: EL FINAL DE L'ESTACIÓ (26/12) =====
 // L'Eclipsi i la Nit que no acaba són la mateixa ombra: cada u en venç la meitat. Quan TOTS DOS teniu muntada la setena peça, al plànol ix un botó i
 // es fa de dia: dos còmics seguits («Es fa fosc» i «Bon dia») i, per a cada u, la seua criatura Única. Si es talla a mitges, el botó seguix on era.
-// Va després de nivells-pistes.js, comic-arribades.js i nadal-reis.js (tdUniqShow). Classes cf-: td/17-comic.css.
+// Després dels còmics, l'escena del sol (escena-sol.js), una vegada. Va després de nivells-pistes.js, comic-arribades.js i nadal-reis.js (tdUniqDialog). Classes cf-: td/17-comic.css.
 const TD_FINAL_PREMI = { informatic: "falcosolar", forestal: "mantalba" };
 const tdFinalMeitat = () => tdEstacioOberta() && !tdViewingOf && tdPecesFetes() === 7; // la meua
 const tdFinalAltra = () => Number(tdShareOther?.data?.estacio?.niv?.[7]?.e) === 3;
@@ -10,7 +10,7 @@ const tdFinalLlest = () => tdFinalMeitat() && !tdFinalFet() && (tdFinalAltra() |
 function tdFinalVa() {
   if (!tdFinalLlest() || tdComic) return; $("ship-info").hidden = true;
   const premi = () => { const base = tdA2Room(), id = TD_FINAL_PREMI[base]; if (td.owned[id]) return; tdUniqGive(id, base); tdFet("dia"); tdSave();
-    tdUniqShow(id, "NOVA!", () => { if ($("ship").hidden) return; tdShipGo(tdShipRoom); tdUniqDialog("Criatura Única", TD_DEFENDERS[id].name, `<div class="uniq-art rar-unica">${tdCreatureSvg(id)}</div>`, "Ha nascut amb el primer dia. És al grimori, a la pestanya de les Úniques, i va a totes les sales."); }); };
+    tdEscenaSol(null, () => { if ($("ship").hidden) return; tdShipGo(tdShipRoom); tdUniqDialog("Criatura Única", TD_DEFENDERS[id].name, `<div class="uniq-art rar-unica">${tdCreatureSvg(id)}</div>`, "Ha nascut amb el primer dia. És al grimori, a la pestanya de les Úniques, i va a totes les sales."); }); };
   const segon = () => td.comics.estacio3 ? premi() : tdComicOpen("estacio3", premi);
   if (td.comics.estacio2) segon(); else tdComicOpen("estacio2", segon);
 }
@@ -26,7 +26,7 @@ let tdFinalDit = false;
 function tdFinalMira() { if (tdFinalDit || !tdFinalLlest()) return; tdFinalDit = true; toast("🌅 Ja teniu les dues meitats: mira el plànol de l'Estació", "good"); }
 
 // ---------------------------------------------------------------- els còmics
-const cfVol = (id, x, y, s, cls = "", flip = false) => `<g transform="translate(${cmF(x)} ${cmF(y)}) scale(${flip ? -s : s} ${s})"><g class="${cls}">${TD_ART[id].vol}</g></g>`;
+const cfVol = (id, x, y, s, cls = "", flip = false) => `<g transform="translate(${cmF(x)} ${cmF(y)}) scale(${flip ? -s : s} ${s})"><g class="${cls}">${tdIdsUnics(TD_ART[id].vol)}</g></g>`;
 const cfAnell = (r, foc, i0 = 0) => Array.from({ length: 7 }, (_, i) => { const m = i * 360 / 7, d = ceTros(r, r * 0.8, m - 25.2, m + 25.2); return `<path d="${d}" fill="#7a5a2a" stroke="${CM_INK}" stroke-width="4" stroke-linejoin="round"/><path class="${foc ? "cq-ple" : "cf-apaga"}" style="--i:${i0 + i}" d="${d}" fill="#ffc23f"/>`; }).join("");
 const cfNpc = (w, bg, llum, cap, n, extra) => ({ cap, at: n % 2 ? "tr" : "tl", draw: (W, H) => { const f = H / 2 - 20, h = Math.min(H * 0.74, W * 0.96, 300); return `${cmRect(W, H, "#070817")}<g class="cq-ple" style="--i:2">${cmRect(W, H, bg)}${cmDots(W, H, "#04050e", 0.35)}${cmLlum(0, f - h * 0.42, h * 1.15, llum, 0.5)}</g><path d="M${-W / 2} ${f}H${W / 2}V${H / 2 + 6}H${-W / 2}Z" fill="#05060f"/>
   ${caNpc(w, n === 3 ? "compta" : n === 2 ? "sorpres" : "content", 0, f + 8, h, "cq-bot")}<g class="cq-ple" style="--i:0">${extra(h, f)}</g>`; } });
@@ -67,13 +67,9 @@ Object.assign(TD_COMICS, {
     ] },
 });
 
-// ---------------------------------------------------------------- com naixen (cerimonia.js): dels raigs de sol
-for (const [id, c, peces] of [["falcosolar", "#ffc23f", [".cues", ".ad", ".ap"]], ["mantalba", "#ffe9b0", [".cua", ".al"]]]) TD_MUNTES[id] = (svg, g) => {
-  const k = TD_K(svg, g), tot = k.tot(), P = k.u(peces.join(", "));
-  g.animate([{ opacity: 0 }, { opacity: 1 }], { delay: 900, duration: 500, fill: "both" });
-  tot.g.style.transformBox = "view-box"; tot.g.style.transformOrigin = "60px 60px";
-  tot.g.animate([{ transform: "translateY(46px) scale(0.12)", filter: "brightness(6)" }, { transform: "translateY(-8px) scale(1.06)", filter: "brightness(2.4)", offset: 0.75 }, { transform: "none", filter: "none" }], { delay: 900, duration: 1900, easing: "cubic-bezier(0.3, 0.7, 0.3, 1)", fill: "both" });
-  P.forEach((p, i) => k.entra(p, 1700 + i * 170, 900, { s: 0.2, rebot: 0.12 }));
+// ---------------------------------------------------------------- com es formen a la pantalla d'invocació (cerimonia.js): el mateix esquelet, peça a peça. L'escena gran és a escena-sol.js
+for (const [id, c] of [["falcosolar", "#ffc23f"], ["mantalba", "#ff9ab0"]]) TD_MUNTES[id] = (svg, g) => {
+  const k = TD_K(svg, g), v = g.querySelector(".viu"), t0 = performance.now() + 500; if (v) { v._viu = () => { const q = (performance.now() - t0) / 2400; if (q > 1.4) v._viu = null; const b = TD_VIU.lim(1.5 - q); return { neix: TD_VIU.lim(q), carrega: q > 0.5 ? b : 0, llum: 0.3 + b, amp: 0.2 + 0.7 * TD_VIU.lim(q * 2 - 1) * b, foc: Math.sin(TD_VIU.lim((q - 0.8) / 0.6) * Math.PI) }; }; TD_VIU[id].posa(v, { t: 0, neix: 0 }); TD_VIU.mira(); }
   k.flaix(60, 92, 0, "#fff6c8", 60, 1100); k.flaix(60, 56, 2700, c, 110, 1000); k.anells(60, 56, 2700, c, { n: 4, r: 100, pas: 160 }); k.esclat(60, 56, 2700, [c, "#fff", "#ffe27a"], 22, 66, 3);
-  return 4600;
+  return 4200;
 };

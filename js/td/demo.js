@@ -65,7 +65,7 @@ const TD_DEMO_SCENES = {
   tio:       { view: [380, 150, 780, 540], path: TD_DEMO_ROAD, slots: [[640, 330]], spawn: [["notificacio", "notificacio", "notificacio", "procrastinacio", "notificacio", "notificacio"], 2.2], gap: 0.22 },
   // (28/12) les de l'Estació: aire damunt per al picat del Falcó, i camí per davant per a la Manta, que plana cap a l'entrada
   falcosolar: { view: [300, 60, 880, 610], path: TD_DEMO_ROAD, slots: [[640, 330]], spawn: [["notificacio", "procrastinacio", "notificacio", "notificacio", "procrastinacio"], 2.4], gap: 0.45 },
-  mantalba:  { room: "forestal", view: [300, 90, 880, 610], path: TD_DEMO_ROAD, slots: [[640, 330]], spawn: [["notificacio", "notificacio", "procrastinacio", "notificacio", "notificacio", "notificacio"], 2.2], gap: 0.3 },
+  mantalba:  { room: "forestal", view: [440, 90, 960, 665], path: TD_DEMO_ROAD, slots: [[700, 330]], spawn: [["notificacio", "notificacio", "procrastinacio", "notificacio", "notificacio", "notificacio"], 2.2], gap: 0.3 },
   // Matrícules d'Honor de l'Abisme
   espiral:     { view: [380, 150, 780, 540], path: TD_DEMO_ROAD, slots: [[640, 320]], spawn: [["procrastinacio", "notificacio", "notificacio", "procrastinacio", "notificacio"], 3], gap: 0.5 },
   // (15/12) el Cranc del camió del fem: les de metall deixen ferralla a terra; l'arreplega i, amb 5, fa la recollida

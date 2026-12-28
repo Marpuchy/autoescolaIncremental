@@ -204,18 +204,30 @@ body.tdb-away #tdb-llum { display: none; }
 @keyframes nv-sura { from { transform: translateY(1.5px) rotate(-1.5deg); } to { transform: translateY(-2.5px) rotate(1.5deg); } } @keyframes nv-orb { from { transform: rotate(-9deg); } to { transform: rotate(9deg); } }
 @keyframes nv-gira { to { transform: rotate(360deg); } } @keyframes nv-helix { from { transform: scaleX(1); } to { transform: scaleX(0.86); } } @keyframes nv-espurna { to { opacity: 0.35; } }
 
-/* les Úniques de l'Estació: el Falcó solar i la Manta de l'alba (js/td/battle/27-uniques-estacio.js) */
+/* les Úniques de l'Estació: el Falcó solar i la Manta de l'alba. El cos el mou l'esquelet (art/24-estacio-uniques.js); ací, només els efectes (js/td/battle/27-uniques-estacio.js) */
 :is(.tdc-falcosolar, .tdc-mantalba) .dir { transform-box: view-box; transform-origin: 60px 60px; transition: transform calc(0.12s * var(--uqs, 1)) ease-out; } :is(.tdc-falcosolar, .tdc-mantalba).left .dir { transform: scaleX(-1); }
 :is(.tdc-falcosolar, .tdc-mantalba) .bitxo { transition: opacity 0.12s; } :is(.tdc-falcosolar, .tdc-mantalba).fora .bitxo { opacity: 0; }
-.uq-vol { pointer-events: none; }
+.uq-vol, .es-cel, .es-estela, .es-onallum { pointer-events: none; }
+.es-raig, .es-columna, .es-nit, .es-alba, .es-terra { opacity: 0; }
+.uq-fx :is(.es-ona, .es-terra, .es-brasa), .es-flor, .es-escuma { transform-box: fill-box; transform-origin: center; } .es-flama { transform-box: fill-box; transform-origin: 50% 100%; }
+.es-sol, .es-volta { transform-origin: 0 0; }
 @media (prefers-reduced-motion: no-preference) {
-  :is(.tdc-falcosolar, .tdc-mantalba) .bitxo { transform-box: view-box; transform-origin: 60px 60px; animation: ue-sura calc(2.6s / var(--tv, 1)) ease-in-out infinite; }
-  .tdc-falcosolar .ap, .tdc-falcosolar .ad, .uq-vol :is(.ap, .ad) { transform-box: view-box; transform-origin: 140px 116px; animation: ue-ala calc(1.7s / var(--tv, 1)) ease-in-out infinite; } .tdc-falcosolar .ad, .uq-vol .ad { animation-delay: calc(-0.35s / var(--tv, 1)); }
-  .tdc-falcosolar .cues { transform-box: view-box; transform-origin: 88px 130px; animation: ue-cua calc(2.2s / var(--tv, 1)) ease-in-out infinite; }
-  .tdc-mantalba .al { transform-origin: 0 0; animation: ue-manta calc(1.9s / var(--tv, 1)) ease-in-out infinite; } .tdc-mantalba .cua { transform-origin: 0 44px; animation: ue-cua calc(2.4s / var(--tv, 1)) ease-in-out infinite; }
-  .uq-vol .al { transform-origin: 0 0; animation: ue-manta calc(0.7s / var(--tv, 1)) ease-in-out infinite; } .uq-vol :is(.ap, .ad) { animation-duration: calc(0.42s / var(--tv, 1)); }
+  .es-raig { animation: es-raig calc(0.5s * var(--uqs, 1)) calc(var(--i) * 0.1s * var(--uqs, 1)) ease-out both; } .es-columna { animation: es-columna calc(2.1s * var(--uqs, 1)) ease-in-out both; } .es-terra { animation: es-columna calc(2.1s * var(--uqs, 1)) ease-in-out both; }
+  .es-ona { animation: es-ona calc(0.75s * var(--uqs, 1)) ease-out both; } .es-ona.b { animation-delay: calc(0.1s * var(--uqs, 1)); }
+  .es-crater { animation: es-apaga calc(1.9s * var(--uqs, 1)) ease-in both; } .es-flama { animation: es-flama calc(0.26s * var(--uqs, 1)) calc(var(--i) * -0.09s) ease-in-out infinite alternate; } .es-brasa { animation: es-brasa calc(0.4s * var(--uqs, 1)) ease-in-out infinite alternate; }
+  .es-nit { animation: es-nit calc(3.2s * var(--uqs, 1)) ease-in-out both; } .es-alba { animation: es-alba calc(3.5s * var(--uqs, 1)) ease-in-out both; }
+  .es-sol { animation: es-sol calc(var(--fi, 3s) * var(--uqs, 1)) cubic-bezier(0.3, 0.9, 0.4, 1) both; } .es-volta { animation: mj-gira calc(9s * var(--uqs, 1)) linear infinite; } .es-volta.r { animation-direction: reverse; animation-duration: calc(13s * var(--uqs, 1)); }
+  .es-estela.fi { animation: es-apaga calc(1.4s * var(--uqs, 1)) ease-out both; } .es-onallum.fi { animation: es-apaga calc(0.4s * var(--uqs, 1)) ease-out both; } .es-flor { animation: es-flor calc(0.55s * var(--uqs, 1)) ease-out both; } .es-escuma { animation: es-flama 0.3s calc(var(--i) * -0.07s) ease-in-out infinite alternate; }
 }
-@keyframes ue-sura { 50% { transform: translateY(-4px); } } @keyframes ue-ala { 50% { transform: rotate(-5deg) scaleY(0.94); } } @keyframes ue-cua { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(5deg); } } @keyframes ue-manta { 50% { transform: scaleX(0.86) skewY(4deg); } }
+@keyframes es-raig { 0% { opacity: 0; transform: translateY(-120px); } 30% { opacity: 0.95; transform: none; } 100% { opacity: 0; } } @keyframes es-columna { 0% { opacity: 0; } 30% { opacity: 0.16; } 80% { opacity: 0.34; } 100% { opacity: 0; } }
+@keyframes es-ona { from { transform: scale(0.15); opacity: 1; } to { transform: scale(1.9); opacity: 0; } } @keyframes es-apaga { 0%, 45% { opacity: 1; } 100% { opacity: 0; } } @keyframes es-flama { from { transform: scale(0.8, 0.72); } to { transform: scale(1.08, 1.18); } } @keyframes es-brasa { from { opacity: 0.35; } to { opacity: 0.75; } }
+@keyframes es-nit { 0% { opacity: 0; } 16%, 78% { opacity: 0.62; } 100% { opacity: 0; } } @keyframes es-alba { 0% { opacity: 0; } 25%, 65% { opacity: 0.16; } 100% { opacity: 0; } } @keyframes es-sol { 0% { transform: scale(0); } 22% { transform: scale(1.12); } 30%, 84% { transform: scale(1); } 92% { transform: scale(1.12); } 100% { transform: scale(0); } }
+@keyframes es-flor { 0% { transform: scale(0.1) rotate(-50deg); opacity: 1; } 55% { transform: scale(1.1); opacity: 1; } 100% { transform: scale(1.35) rotate(20deg); opacity: 0; } }
+
+/* l'escena del sol (js/td/escena-sol.js) */
+.esc-sol { position: absolute; inset: 0; overflow: hidden; background: #05040f; transition: opacity 0.36s; animation: es-entra 0.4s ease-out; } .esc-sol.fix { position: fixed; z-index: 75; } .esc-sol.fora { opacity: 0; } .esc-sol svg { display: block; } @keyframes es-entra { from { opacity: 0; } }
+.esc-salta { position: absolute; right: 14px; top: 14px; } .esc-va { position: absolute; left: 50%; bottom: max(18px, env(safe-area-inset-bottom)); transform: translateX(-50%); min-width: 150px; min-height: 46px; }
+.esc-noms { position: absolute; left: 0; right: 0; } .esc-noms b { position: absolute; top: 0; transform: translateX(-50%); opacity: 0; font-size: clamp(17px, 2.2vw, 28px); white-space: nowrap; color: #2a1608; background: #ffe9b0; padding: 4px 14px; border-radius: 6px; pointer-events: none; } @media (max-width: 700px) { .esc-noms b { font-size: 15px; padding: 4px 9px; } }
 
 .tde-text button + button { margin-left: 8px; }
 /* l'Estació al mapa dels planetes */
