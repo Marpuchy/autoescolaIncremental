@@ -115,27 +115,27 @@ function tdGoEarth() {
 // Planetes, de dins cap a fora. lore: el que diu el diari de bord de la nau
 // (la Invasió creuada no es veu ni al mapa ni a la nau fins que s'obri: `hidden`)
 const TD_PLANETS = [
-  { id: "terra", name: "La Terra", orbit: 140, speed: 0.11, tilt: 0.75, rot: -30, r: 30, open: true,
+  { id: "terra", name: "La Terra", orbit: 300, speed: 0.11, tilt: 0.6, rot: -18, r: 30, open: true,
     lore: "On va començar tot. Les distraccions dels sis mons eren l'avantguarda de l'Oblit, la força que es menja el que se sap. Ací ja l'hem fet recular.",
     look: "terra" },
-  { id: "abisme", name: "L'Abisme", orbit: 270, speed: -0.08, tilt: 0.62, rot: 24, fora: 34, r: 52, open: true,
+  { id: "abisme", name: "L'Abisme", orbit: 425, speed: -0.08, tilt: 0.6, rot: 15, fora: 30, r: 52, open: true,
     lore: "Un planeta d'oceà, fosc i fondo. L'Oblit hi té dues cares: el Silenci, que es menja el senyal dels cables submarins, i la Marea Negra, petroli i plàstic que ofeguen el bosc de kelp.",
     look: "abisme" },
   // (a la web publicada, mentre la Metròpoli no estiga oberta, es veu com abans: un planeta desconegut, tdPlanetView)
-  { id: "metropoli", name: "La Metròpoli", orbit: 292, speed: 0.06, tilt: 0.72, rot: -52, r: 25, look: "metropoli",
+  { id: "metropoli", name: "La Metròpoli", orbit: 455, speed: 0.06, tilt: 0.62, rot: -17, r: 25, look: "metropoli",
     lore: "Una ciutat-màquina que ho cobrix tot. L'Oblit hi té dues cares: l'Obsolescència, màquines fetes per a trencar-se que ho obliden tot en reiniciar, i la Ferralla, el que llancen, que s'amuntega i ofega els parcs.",
     hint: "Encara no se'n sap res. Els sensors de la nau només hi veuen boira." },
-  { id: "glacera", name: "La Glacera", orbit: 565, speed: -0.045, tilt: 0.53, rot: 14, fora: 26, r: 23, fase: 5.6, look: "glacera",
+  { id: "glacera", name: "La Glacera", orbit: 775, speed: -0.045, tilt: 0.47, rot: 8, fora: 20, r: 23, fase: 5.6, look: "glacera",
     lore: "Un planeta de gel i aurora. L'Oblit hi té dues cares contràries: el Zero Absolut, que ho congela tot perquè res no canvie, i el Desgel, que ho fon tot perquè res no quede.",
     hint: "Encara no se'n sap res. Arriben senyals estranys d'aquella òrbita." },
-  { id: "p5", name: "???", orbit: 590, speed: 0.035, tilt: 0.62, rot: 8, look: "unknown", lore: "Encara no se'n sap res. Està massa lluny per a veure'l bé." },
-  { id: "invasio", name: "La Invasió creuada", orbit: 640, speed: 0.025, tilt: 0.24, rot: -30, look: "invasio", hidden: true,
+  { id: "p5", name: "???", orbit: 800, speed: 0.035, tilt: 0.62, rot: 8, look: "unknown", lore: "Encara no se'n sap res. Està massa lluny per a veure'l bé." },
+  { id: "invasio", name: "La Invasió creuada", orbit: 830, speed: 0.025, tilt: 0.24, rot: -30, look: "invasio", hidden: true,
     lore: "L'origen de l'Oblit. Hi enfronta la natura i la màquina perquè les dues oblidin per què existixen. Només s'hi arriba havent salvat tots els altres planetes." },
 ];
-// (Marc, 28/12) Cada òrbita té la seua inclinació, el seu sentit (speed negativa: a l'inrevés) i el sol no sempre és al mig (fora); la Glacera, sempre la més allunyada. r: la mida (l'Abisme, el gran; la Metròpoli i la Glacera, menudes)
+// (Marc, 28/12) Cada òrbita té la seua inclinació, el seu sentit (speed negativa: a l'inrevés) i el sol no sempre és al mig (fora); la Glacera, sempre la més allunyada. (Marc, 28/12) Vist de més lluny: la Terra, ben separada del sol, i els de davant es veuen més grans que els de darrere (tdOrbitAt torna la fondària). r: la mida (l'Abisme, el gran; la Metròpoli i la Glacera, menudes)
 // Cada òrbita és un cercle en el seu propi pla: es veu com una el·lipse (tilt) girada (rot) al voltant del sol
 const tdOrbitAt = (p, a) => { const x = Math.cos(a) * p.orbit + (p.fora || 0), y = Math.sin(a) * p.orbit * p.tilt, r = p.rot * Math.PI / 180;
-  return [800 + x * Math.cos(r) - y * Math.sin(r), 450 + x * Math.sin(r) + y * Math.cos(r), Math.sin(a)]; };
+  return [800 + x * Math.cos(r) - y * Math.sin(r), 450 + x * Math.sin(r) + y * Math.cos(r), (x * Math.sin(r) + y * Math.cos(r)) / 390]; };
 
 // Els planetes giren sobre si mateixos: la superfície és una cinta que passa per darrere del cercle (.tdsp-gir). dins(x) és mitja volta de dibuix, i l'altra
 // mitja és la mateixa del revés, que així encaixa sempre (o altra: el dibuix de l'altra cara). ample: el que fa mitja volta; t: segons per volta (negatiu, cap a l'altre costat)
@@ -188,7 +188,7 @@ function tdOpenSpace() {
     const t = (now - t0) / 1000;
     tdPlanetsShown().forEach((p, i) => {
       const [x, y, z] = tdOrbitAt(p, (p.fase ?? i * 1.1) + t * p.speed), g = document.getElementById(`tdsp-${p.id}`);
-      if (g) g.setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${(0.85 + 0.25 * (z + 1) / 2).toFixed(3)})`);
+      if (g) g.setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${(1.08 + 0.42 * z).toFixed(3)})`);
     });
     tdSpaceRaf = requestAnimationFrame(spin);
   };
@@ -204,15 +204,15 @@ function tdCloseSpace() {
 }
 
 function tdRenderSpace() {
-  const stars = Array.from({ length: 90 }, (_, i) => { const x = (i * 977) % 1600, y = (i * 563) % 900, r = 0.6 + (i % 5) * 0.35;
+  const stars = Array.from({ length: 220 }, (_, i) => { const x = (i * 977) % 2600 - 500, y = (i * 563) % 1900 - 500, r = 0.6 + (i % 5) * 0.35;
     return `<circle class="tdsp-star${i % 4 ? "" : " tw"}" cx="${x}" cy="${y}" r="${r}" fill="#fff" opacity="${0.25 + (i % 7) * 0.08}"/>`; }).join("");
-  const orbits = tdPlanetsShown().map(p => `<ellipse cx="${800 + (p.fora || 0)}" cy="450" rx="${p.orbit}" ry="${(p.orbit * p.tilt).toFixed(1)}" transform="rotate(${p.rot} 800 450)" fill="none" stroke="${p.id === tdSpaceSel ? "#f2c200" : "#6b7480"}" stroke-width="${p.id === tdSpaceSel ? 2 : 1}" stroke-dasharray="${p.look === "unknown" ? "4 8" : "none"}" opacity="0.5"/>`).join("");
+  const orbits = tdPlanetsShown().map(p => `<ellipse cx="${800 + (p.fora || 0)}" cy="450" rx="${p.orbit}" ry="${(p.orbit * p.tilt).toFixed(1)}" transform="rotate(${p.rot} 800 450)" fill="none" stroke="url(#tdsp-o${p.id === tdSpaceSel ? 1 : 0})" stroke-width="${p.id === tdSpaceSel ? 3 : 2}" stroke-dasharray="${p.look === "unknown" ? "4 8" : "none"}" opacity="0.5"/>`).join("");
   const planets = tdPlanetsShown().map(p => `<g id="tdsp-${p.id}" class="tdsp-planet${p.id === tdSpaceSel ? " sel" : ""}" data-planet="${p.id}" tabindex="0" role="button" aria-label="${p.name}">
-      ${p.id === "glacera" && tdEstacioAlMapa() ? `<g transform="scale(0.74)">${tdEstacioMapa(tdPlanetSvg(p.look, 32))}</g>` : tdPlanetSvg(p.look, p.look === "unknown" ? 26 : p.r || 26)}${typeof tdPlanetaGent === "function" ? tdPlanetaGent(p.id) : ""}<circle r="${p.id === "glacera" && tdEstacioAlMapa() ? 56 : Math.max(48, (p.r || 0) * 1.15)}" fill="transparent"/></g>`).join("");
+      ${p.id === "glacera" && tdEstacioAlMapa() ? `<g transform="scale(0.74)">${tdEstacioMapa(tdPlanetSvg(p.look, 32))}</g>` : tdPlanetSvg(p.look, p.look === "unknown" ? 26 : p.r || 26)}${typeof tdPlanetaGent === "function" ? tdPlanetaGent(p.id) : ""}<circle r="${p.id === "glacera" && tdEstacioAlMapa() ? 72 : Math.max(66, (p.r || 0) * 1.15)}" fill="transparent"/></g>`).join("");
   $("space").innerHTML = `<div class="hub-top tdsp-top"><h2>🪐 El sistema solar</h2><button class="small secondary" data-space="close">↩ Tornar ${tdA2Home() && !tdOnEarth ? "a la nau" : "a l'habitació"}</button></div>
-    <div class="tdsp-body"><svg class="tdsp-map" viewBox="150 110 1300 680" preserveAspectRatio="xMidYMid meet" aria-label="Mapa del sistema solar">
-      <defs><radialGradient id="tdsp-sun"><stop offset="0" stop-color="#fff6c8"/><stop offset="0.4" stop-color="#ffd23f"/><stop offset="1" stop-color="#ff8a1f" stop-opacity="0"/></radialGradient></defs>
-      <rect width="1600" height="900" fill="#070912"/>${stars}${orbits}<circle class="tdsp-sun" cx="800" cy="450" r="90" fill="url(#tdsp-sun)"/><circle cx="800" cy="450" r="40" fill="#ffe27a"/>${planets}${tdShipIcon()}</svg>
+    <div class="tdsp-body"><svg class="tdsp-map" viewBox="-50 5 1700 890" preserveAspectRatio="xMidYMid meet" aria-label="Mapa del sistema solar">
+      <defs><radialGradient id="tdsp-sun"><stop offset="0" stop-color="#fff6c8"/><stop offset="0.4" stop-color="#ffd23f"/><stop offset="1" stop-color="#ff8a1f" stop-opacity="0"/></radialGradient>${["#8f9aac", "#f2c200"].map((c, i) => `<linearGradient id="tdsp-o${i}" gradientUnits="userSpaceOnUse" x1="800" y1="60" x2="800" y2="840"><stop offset="0" stop-color="${c}" stop-opacity="0.18"/><stop offset="1" stop-color="${c}" stop-opacity="0.95"/></linearGradient>`).join("")}</defs>
+      <rect x="-1000" y="-1000" width="3600" height="2900" fill="#070912"/>${stars}${orbits}<circle class="tdsp-sun" cx="800" cy="450" r="96" fill="url(#tdsp-sun)"/><circle cx="800" cy="450" r="38" fill="#ffe27a"/>${planets}${tdShipIcon()}</svg>
     <aside class="tdsp-card">${tdSpaceCard()}</aside></div>`;
 }
 
