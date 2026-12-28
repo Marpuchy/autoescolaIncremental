@@ -253,7 +253,7 @@ function tdEggAt(svg, x, y, touch) {
   let best = null, bd = Infinity;
   for (const g of svg.querySelectorAll(".td-egg")) {
     const e = TD_EGG[g.dataset.egg]; if (!e) continue;
-    const d = Math.hypot(m.a * e.x + m.e - x, m.d * e.y + m.f - y);
+    const d = Math.hypot(m.a * (e.x + (g._dx || 0)) + m.e - x, m.d * (e.y + (g._dy || 0)) + m.f - y); // (_dx, _dy: el que la mou la càmera, amb la llum de veres)
     if (d < Math.max(e.r * m.a, touch && !g.classList.contains("found") ? 20 : 0) && d < bd) { bd = d; best = e.id; }
   }
   return best;

@@ -122,7 +122,7 @@ function tdRenderLobby() {
   }).join("");
   document.querySelectorAll("#td-lobby [data-td]").forEach(b => { if (b.tagName === "BUTTON") b.classList.toggle("td-news", tdNewsFor(b.dataset.td)); }); // (la fila de botons del mòbil)
   $("td-lobby-scene").innerHTML = `<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet" aria-label="${TD_ROOMS[tdRoom].label}">${(`<defs>${ART.defs}${ART.defs.includes('"pv-soft"') ? "" : TD_SOFT}</defs>${layers}`).replaceAll("pv-soft", "tl-soft")}${spots.sort((x, y) => y[0] - x[0]).map(x => x[1]).join("")}${tdNpcSala(tdRoom)}${tdEggsSvg(tdRoom)}</svg>`; hubFit($("td-lobby-scene"), tdRoom); tdNotesBadge(); // les zones menudes, damunt (pv-soft: l'habitació, amagada, en té un altre amb el mateix nom)
-  tdLobbyHud();
+  tdLobbyHud(); if (typeof tdLV !== "undefined") tdLV.sala.munta(); // (prova: la llum de veres, llum-viva.js)
 }
 // Dins del portal es veu el combat que continua sol: una còpia del joc (#tdb-play-snap, que es refà quan es pinta el
 // portal, 6 vegades per segon), retallada per l'el·lipse. Abans era un <use> del joc en viu: cada canvi del combat (60

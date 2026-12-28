@@ -96,7 +96,7 @@ const tdbLlum = (() => {
   }
   // es torna a pintar només si n'hi ha alguna de nova o de menys
   function mira() { if (!G) return; const n = Object.values(tdb.towers).map(t => `${t.slot}${t.id}`).join(); if (n === clau) return; clau = n; pinta(); }
-  return { munta, mira };
+  return { munta, mira, llums: () => G ? llums(G.L) : [] }; // (llums: les fa servir la llum de veres, llum-viva.js)
 })();
 { let t = 0; tdbSistema({ nom: "llum-mon", quan: () => !!tdbLlumDe(), tick(dt) { if ((t += dt) < 0.4) return; t = 0; if (tdbSeen()) tdbLlum.mira(); } }); }
 { let t = 0; addEventListener("resize", () => { clearTimeout(t); t = setTimeout(() => { if (tdb && !$("td-battle").hidden) tdbLlum.munta(); }, 180); }); }
