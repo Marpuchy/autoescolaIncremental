@@ -40,7 +40,7 @@ function tdNpcCap(w, x, y, r, cara = "normal") {
 }
 // la Glacera segons les peces fetes (0-7): cada peça hi afig una capa
 let tdePlUid = 0;
-function tdPlanetaViu(n) {
+function tdPlanetaViu(n, damunt = "") { // (damunt: les flors i les cases, que giren amb el planeta)
   const B = (x, y, a, b, c) => `<path d="M${x - a} ${y}C${x - a} ${y - b * 1.2} ${x - a * 0.2} ${y - b} ${x + a * 0.1} ${y - b * 0.9}S${x + a * 1.1} ${y - b * 0.5} ${x + a} ${y + b * 0.1}S${x + a * 0.3} ${y + b} ${x - a * 0.1} ${y + b * 0.9}S${x - a} ${y + b * 0.7} ${x - a} ${y}Z" fill="${c}"/>`;
   const riu = (d, w, c) => `<path d="${d}" stroke="${c}" stroke-width="${w}" fill="none" stroke-linecap="round"/>`, R = "M62 -12C120 10 100 60 150 80S190 140 240 140M-30 -20C-80 0 -60 60 -110 90S-170 160 -220 160";
   let s = 3; const q = () => (s = (s * 16807) % 2147483647) / 2147483647, flors = m => Array.from({ length: m }, () => `<circle cx="${(q() * 360 - 170).toFixed(0)}" cy="${(q() * 290 - 135).toFixed(0)}" r="${[4, 5, 7][Math.floor(q() * 3)]}" fill="${["#ff9ad0", "#ffe27a", "#fff", "#c98aff"][Math.floor(q() * 4)]}"/>`).join("");
@@ -53,7 +53,7 @@ function tdPlanetaViu(n) {
     flors(34),
     B(-20, -110, 170, 80, "#5fa84c") + B(100, 60, 150, 100, "#76b858") + B(-100, 110, 140, 80, "#5fa84c") + B(20, -26, 74, 40, "#2fa4d0") + riu(R, 20, "#2fa4d0") + `<path d="M-170 -200Q0 -270 170 -200Q100 -170 60 -194T-50 -182T-170 -200Z" fill="#fff"/><path d="M-120 212Q0 180 120 212V260H-120Z" fill="#fff"/>` + flors(40),
   ];
-  return `<circle r="246" fill="#7fe8ff" opacity="0.1"/><circle r="234" fill="#7fe8ff" opacity="0.16"/><clipPath id="tde-pl${++tdePlUid}"><circle r="222"/></clipPath><circle r="222" fill="#dbeaf5"/><g clip-path="url(#tde-pl${tdePlUid})">${B(-100, -80, 110, 60, "#c4dbeb")}${B(110, 60, 120, 70, "#c4dbeb")}${B(-30, 140, 90, 40, "#cfe2ef")}${C.slice(0, n).join("")}<rect x="-230" y="-230" width="460" height="460" fill="#0a1430" opacity="${(0.62 * (1 - n / 7)).toFixed(2)}"/></g>`;
+  return `<circle r="246" fill="#7fe8ff" opacity="0.1"/><circle r="234" fill="#7fe8ff" opacity="0.16"/><clipPath id="tde-pl${++tdePlUid}"><circle r="222"/></clipPath><circle r="222" fill="#dbeaf5"/><g clip-path="url(#tde-pl${tdePlUid})">${tdPlanetGira(222, 60, `${B(-100, -80, 110, 60, "#c4dbeb")}${B(110, 60, 120, 70, "#c4dbeb")}${B(-30, 140, 90, 40, "#cfe2ef")}${C.slice(0, n).join("")}${damunt}`, null, n < 5 ? "" : `${B(262, -96, 128, 74, "#7dbb5e")}${B(196, 96, 96, 52, "#5fa84c")}<path d="M206 -40L252 -132L284 -84L306 -112L352 -40Z" fill="#8a9a90"/><path d="M252 -132L234 -96L250 -104L262 -92L276 -98ZM306 -112L294 -92L306 -97L318 -92Z" fill="#fff"/>${B(640, -60, 120, 80, "#86c45e")}${B(704, 74, 84, 44, "#3fb4d8")}${B(612, 120, 74, 34, "#5fa84c")}<path d="M0 -26L11 0H-11Z" transform="translate(620 -40) scale(1.5)" fill="#2f6f44"/><path d="M0 -26L11 0H-11Z" transform="translate(652 -30) scale(1.8)" fill="#3a7f4e"/><path d="M0 -26L11 0H-11Z" transform="translate(690 -44) scale(1.5)" fill="#2f6f44"/>`)}<rect x="-230" y="-230" width="460" height="460" fill="#0a1430" opacity="${(0.62 * (1 - n / 7)).toFixed(2)}"/></g>`;
 }
 // L'Estació al mapa dels planetes (Marc, 26/12): l'anell, inclinat com el de Saturn: passa per darrere de la Glacera i per davant. Els trossos fets són
 // de llanda i llum; els que falten, un dibuix a ratlles. I la Glacera, viva segons les peces. Fins que no llegiu la nota del plànol, res
@@ -65,7 +65,7 @@ function tdEstacioMapa(gel) { // gel: el dibuix de la Glacera, per a quan encara
     : `<path d="${tdeTros(396, 312, a, b)}" fill="#bfa8ff" fill-opacity="0.1" stroke="#bfa8ff" stroke-width="9" stroke-dasharray="30 20" opacity="0.85"/>`);
   // mig anell: el de dalt (darrere) o el de baix (davant). El retall està quiet i el que hi ha dins gira
   const mig = k => `<g transform="rotate(-18) scale(0.205 0.072)"><clipPath id="tde-mig${k}"><rect x="-440" y="${k ? 0 : -440}" width="880" height="${k ? 900 : 440}"/></clipPath><g clip-path="url(#tde-mig${k})"><g transform="translate(0 95)"><g class="tdsp-anell">${cantell}</g></g><g class="tdsp-anell">${cara}</g></g></g>`;
-  return `${mig(0)}${n ? `<g transform="scale(0.165)">${tdPlanetaViu(n)}${tdPrimPlaneta()}${tdPobleAlPlanol()}</g>` : gel}${mig(1)}${tdFarMapa()}`;
+  return `${mig(0)}${n ? `<g transform="scale(0.165)">${tdPlanetaViu(n, tdPrimPlaneta() + tdPobleAlPlanol())}</g>` : gel}${mig(1)}${tdFarMapa()}`;
 }
 // Qui ix al plànol (Marc, 26/12): només qui ja viu a l'estació, a la seua sala. La resta de trossos no porten res; on està cada u ho diu el mapa dels
 // planetes (tdPlanetaGent), i s'hi parla allí on està: del plànol estant, no
@@ -80,7 +80,7 @@ function tdPlanolSvg(n, sel = null) {
     return `<g class="tde-tros${seg ? " seg" : ""}${sel === "p" + i ? " sel" : ""}" data-estacio="p${i}" tabindex="0" role="button" aria-label="${tdPecaTitol(i)}"><path d="${tdeTros(400, 304, a, b)}" fill="transparent"/>${dins}<path class="tde-vora" d="${tdeTros(400, 304, a, b)}"/></g>`; }).join("");
   const caps = TD_ESTACIO.map((e, i) => tdPlanolGent(e).map((w, k, G) => { const [x, y] = tdePol(351, (i + 0.5) * TDE_PAS + (G.length > 1 ? [1.6, 15][k] : 12.5)).split(" ").map(Number);
     return `<g class="tde-cap${sel === w ? " sel" : ""}" data-estacio="${w}" tabindex="0" role="button" aria-label="${TD_NPCS[w].nom}"><circle cx="${x}" cy="${y}" r="44" fill="transparent"/>${tdNpcCap(w, x, y, 37)}</g>`; }).join("")).join("");
-  return `<svg class="tde-planol" viewBox="-446 -446 892 892" role="group" aria-label="Plànol de l'estació: ${n} de 7 trossos">${tdPlanetaViu(n)}${tdPrimPlaneta()}${tdPobleAlPlanol()}<circle r="428" fill="none" stroke="#c08a30" stroke-width="3" stroke-dasharray="3 11"/>${trossos}${caps}<g class="tde-orbita"><g transform="translate(0 -428)"><circle r="17" fill="#ffc23f" opacity="0.3"/><circle r="11" fill="#ffe08a"/><circle r="7" fill="#fff8e0"/></g></g></svg>`;
+  return `<svg class="tde-planol" viewBox="-446 -446 892 892" role="group" aria-label="Plànol de l'estació: ${n} de 7 trossos">${tdPlanetaViu(n, tdPrimPlaneta() + tdPobleAlPlanol())}<circle r="428" fill="none" stroke="#c08a30" stroke-width="3" stroke-dasharray="3 11"/>${trossos}${caps}<g class="tde-orbita"><g transform="translate(0 -428)"><circle r="17" fill="#ffc23f" opacity="0.3"/><circle r="11" fill="#ffe08a"/><circle r="7" fill="#fff8e0"/></g></g></svg>`;
 }
 
 // ---------------------------------------------------------------- la sala de control: el pedestal del plànol i la pantalla dels missatges
@@ -156,7 +156,7 @@ function tdSalaEstacio(i) {
 }
 function tdMiraGlacera() { // pel telescopi o l'astrolabi: com està la Glacera ara
   const n = tdPecesFetes(), box = $("ship-info"), t = n ? TD_ESTACIO[n - 1].planeta : "Neu i nit.";
-  box.innerHTML = `<div class="td-card tde-card" role="dialog" aria-label="La Glacera, pel telescopi"><button class="small secondary hub-card-close" data-shipinfo="close" aria-label="Tancar">✕</button><h3>🔭 La Glacera</h3><svg class="tde-planol tde-ull" viewBox="-250 -250 500 500" aria-hidden="true">${tdPlanetaViu(n)}${tdPrimPlaneta()}${tdPobleAlPlanol()}</svg><div class="tde-text"><b>${n} de 7</b><p>${t}</p></div></div>`;
+  box.innerHTML = `<div class="td-card tde-card" role="dialog" aria-label="La Glacera, pel telescopi"><button class="small secondary hub-card-close" data-shipinfo="close" aria-label="Tancar">✕</button><h3>🔭 La Glacera</h3><svg class="tde-planol tde-ull" viewBox="-250 -250 500 500" aria-hidden="true">${tdPlanetaViu(n, tdPrimPlaneta() + tdPobleAlPlanol())}</svg><div class="tde-text"><b>${n} de 7</b><p>${t}</p></div></div>`;
   box.hidden = false;
 }
 

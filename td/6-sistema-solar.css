@@ -13,6 +13,9 @@
 @keyframes tdsp-tw { from { opacity: 0.15; } to { opacity: 0.9; } }
 .tdsp-bub { animation: tdsp-bub 3s ease-in-out infinite alternate; }
 @keyframes tdsp-bub { from { transform: translateY(2px); } to { transform: translateY(-3px); } }
+.tdsp-gir { animation: tdsp-gir var(--t, 30s) linear infinite; } /* els planetes, sobre si mateixos (act2.js, tdPlanetGira) */
+@keyframes tdsp-gir { from { transform: translateX(var(--w)); } to { transform: translateX(0); } }
+@media (prefers-reduced-motion: reduce) { .tdsp-gir { animation: none; } }
 .tdsp-card { background: #2b313b; border-left: 1px solid #4b5361; padding: 16px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
 .tdsp-card h3 { margin: 0; font-size: 1.3rem; }
 .tdsp-card h4 { margin: 4px 0 0; }
