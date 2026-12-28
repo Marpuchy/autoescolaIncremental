@@ -219,7 +219,7 @@ body.tdb-away #tdb-llum { display: none; }
 
 .tde-text button + button { margin-left: 8px; }
 /* l'Estació al mapa dels planetes */
-.tdsp-anell { transform-origin: 0 0; } @media (prefers-reduced-motion: no-preference) { .tdsp-anell { animation: mj-gira 150s linear infinite; } }
+.tdsp-anell, .tdsp-desgira, .tdsp-feix { transform-origin: 0 0; } @media (prefers-reduced-motion: no-preference) { .tdsp-anell { animation: mj-gira 150s linear infinite; } .tdsp-desgira { animation: mj-gira 150s linear infinite reverse; } .tdsp-feix { animation: mj-gira 7s linear infinite; } }
 .tde-reg { overflow-y: auto; } .tde-reg .tde-llista { max-height: none; overflow: visible; flex: none; }
 
 /* les missions dels 15 cors (missions-3.js, jocs-estacio-5.js): les postals, el far, el rellotge del planeta i els minijocs */

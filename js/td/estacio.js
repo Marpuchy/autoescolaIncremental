@@ -65,7 +65,7 @@ function tdEstacioMapa(gel) { // gel: el dibuix de la Glacera, per a quan encara
     : `<path d="${tdeTros(396, 312, a, b)}" fill="#bfa8ff" fill-opacity="0.1" stroke="#bfa8ff" stroke-width="9" stroke-dasharray="30 20" opacity="0.85"/>`);
   // mig anell: el de dalt (darrere) o el de baix (davant). El retall està quiet i el que hi ha dins gira
   const mig = k => `<g transform="rotate(-18) scale(0.205 0.072)"><clipPath id="tde-mig${k}"><rect x="-440" y="${k ? 0 : -440}" width="880" height="${k ? 900 : 440}"/></clipPath><g clip-path="url(#tde-mig${k})"><g transform="translate(0 95)"><g class="tdsp-anell">${cantell}</g></g><g class="tdsp-anell">${cara}</g></g></g>`;
-  return `${mig(0)}${n ? `<g transform="scale(0.165)">${tdPlanetaViu(n, tdPrimPlaneta() + tdPobleAlPlanol())}</g>` : gel}${mig(1)}${tdFarMapa()}`;
+  return `${mig(0)}${tdFarMapa(0)}${n ? `<g transform="scale(0.165)">${tdPlanetaViu(n, tdPrimPlaneta() + tdPobleAlPlanol())}</g>` : gel}${mig(1)}${tdFarMapa(1)}`;
 }
 // Qui ix al plànol (Marc, 26/12): només qui ja viu a l'estació, a la seua sala. La resta de trossos no porten res; on està cada u ho diu el mapa dels
 // planetes (tdPlanetaGent), i s'hi parla allí on està: del plànol estant, no

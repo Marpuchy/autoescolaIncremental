@@ -144,7 +144,11 @@ document.addEventListener("click", ev => {
   if (d.postal) tdPostalObri(+d.postal); else if (d.registre) tdRegistreOpen(); else if (d.farva) { tdOpenShip("sala3"); setTimeout(tdFarObri, 500); } else { const [, n, t] = TD_TROBALLES[+d.far]; b.closest(".tde-far").querySelector(".tde-farnom").textContent = `${n}. «${t}»`; }
 });
 // al mapa dels planetes: la llum del far, dalt de l'anell, i a la fitxa de la Glacera
-const tdFarMapa = () => tdMissio3("ona") ? `<g transform="translate(20 -36)"><g class="${tdFarTe() ? "tdsp-far te" : "tdsp-far"}"><path d="M0 0L-46 -13V13ZM0 0L46 -13V13Z" fill="#e8d0ff" opacity="0.4"/></g><circle r="9" fill="#d8b8ff" opacity="0.35"/><circle r="4.5" fill="#fff"/></g>` : "";
+// el far, al mapa: va enganxat al tros d'Ona i gira amb l'anell (.tdsp-anell), i la llum fa la volta sobre ella mateixa (Marc, 28/12). Per a anar per l'el·lipse sense
+// deformar-se, es desfà el gir i l'aixafament que li dona l'anell. mig: 0, la part de darrere del planeta; 1, la de davant (es pinta a totes dues, retallat)
+const tdFarMapa = mig => { if (!tdMissio3("ona")) return ""; const K = 0.072 / 0.205, R = 352 * 0.205, te = tdFarTe();
+  return `<clipPath id="tdsp-fm${mig}"><rect x="-300" y="${mig ? 0 : -300}" width="600" height="300"/></clipPath><g transform="rotate(-18)"><g clip-path="url(#tdsp-fm${mig})"><g transform="scale(1 ${K.toFixed(4)})"><g class="tdsp-anell"><g transform="rotate(${(2.5 * TDE_PAS - 90).toFixed(2)}) translate(${R.toFixed(1)} 0) rotate(${(90 - 2.5 * TDE_PAS).toFixed(2)})"><g class="tdsp-desgira">
+    <g transform="scale(1 ${(1 / K).toFixed(4)}) rotate(18)"><g transform="translate(0 -7) scale(1 0.42)"><g class="tdsp-feix"><path d="M0 0L-46 -15V15Z" fill="#e8d0ff" opacity="0.5"/><path d="M0 0L46 -15V15Z" fill="#e8d0ff" opacity="0.32"/></g></g><path d="M-3 0V-7H3V0Z" fill="#5a7aa8"/><g transform="translate(0 -8)"><circle r="9" fill="#d8b8ff" opacity="0.35" class="tdsp-far${te ? " te" : ""}"/><circle r="4.5" fill="#fff"/></g></g></g></g></g></g></g></g>`; };
 const tdFarFitxa = () => tdMissio3("ona") ? `<p class="tdsp-on">🏮 El far fa llum${tdFarTe() ? ". Ha arribat una cosa." : "."}</p>${tdFarTe() ? '<button class="secondary" data-farva="1">🏮 Vore què és</button>' : ""}` : "";
 
 // ---------------------------------------------------------------- després: el que diuen els que es queden
