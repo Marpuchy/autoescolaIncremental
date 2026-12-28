@@ -118,6 +118,6 @@ TD_MINI.quatremans = { titol: "A quatre mans", rondes: 1, ajuda: "Fes el teu pun
   } };
 
 // ---------------------------------------------------------------- la postal que contesta la bufanda (missions-3.js: tdPostals), i el racó, al final
-const TD_POSTAL_BAGA = TD_POSTALS.push(["La bufanda", "He rebut un paquet. És una bufanda de quatre dits. Em cap justa: el meu coll només en fa mig. Biel diu que m'afavorix. No me la lleve ni per a comptar.", "🧣"]) - 1;
+const TD_POSTAL_BAGA = TD_POSTALS.push(["La bufanda", "He rebut un paquet. És una bufanda de quatre dits. Em cap justa: el meu coll només en fa mig. Biel diu que m'afavorix. No me la lleve ni per a comptar.", "🧣"]) - 1; TD_POSTAL_QUAN[TD_POSTAL_BAGA] = () => tdMisFetes("baga") > 0;
 // el que queda al racó quan ja l'heu acabat: el jersei lleig, estés amb els altres
 const tdBagaRaco = () => { if (tdMisFetes("baga") < 3) return ""; const J = tdBagaJersei(); return `<g transform="translate(466 480) rotate(-4) scale(0.95)" pointer-events="none"><g class="gl-roba"><path d="M-13 0L-34 14L-28 24L-13 15V36L15 32V15L22 18L25 9L13 0Q0 8 -13 0Z" fill="${J[0]}" stroke="#1f1836" stroke-width="1.6"/><path d="M-13 9L14 10" stroke="${J[1]}" stroke-width="4"/><path d="M-13 18L15 20" stroke="${J[2]}" stroke-width="5"/><path d="M-13 28L15 27" stroke="${J[3]}" stroke-width="5"/><circle cx="-3" cy="14" r="2.6" fill="${J[4]}"/><circle cx="6" cy="24" r="3" fill="${J[4]}"/></g></g>`; };

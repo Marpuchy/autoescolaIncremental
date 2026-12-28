@@ -112,7 +112,7 @@ function tdEncTroba(k) { // tocar una cosa que es busca, a una sala
 const tdEncToca = id => { const P = tdEncPas(id), w = P?.amb; return !P ? "" : P.busca ? TD_OBJECTES[P.busca].pista : tdEncDema(id, P) ? `Torna demà amb ${TD_NPCS[w].nom}` : `Parla amb ${TD_NPCS[w].nom}, ${TD_ENC_ON[w]}`; };
 // al registre de Set: els encàrrecs a mitges i els fets
 function tdEncLlista() {
-  const K = Object.keys(TD_ENCARRECS), ob = K.filter(id => tdEncPot(id) && tdEncN(id) > 0), nous = K.filter(id => tdEncPot(id) && !tdEncN(id)), fets = K.filter(tdEncMeu); if (!ob.length && !nous.length && !fets.length) return "";
+  const K = Object.keys(TD_ENCARRECS), ob = K.filter(id => tdEncPot(id) && tdEncN(id) > 0), nous = K.filter(id => tdEncPot(id) && !tdEncN(id)), fets = K.filter(id => tdEncMeu(id) && Object.keys(TD_ENCARRECS[id].cor).every(tdNpcConegut)); if (!ob.length && !nous.length && !fets.length) return "";
   const fila = (id, i, t) => `<div class="tde-fila"><span aria-hidden="true">${i}</span><b>${TD_ENCARRECS[id].nom}</b><small>${t}</small></div>`;
   return `<h4 class="tde-enct">Encàrrecs</h4><div class="tde-llista">${ob.map(id => fila(id, "🧭", tdEncToca(id))).join("")}${nous.map(id => `<div class="tde-fila"><span aria-hidden="true">❗</span><b>${TD_NPCS[TD_ENCARRECS[id].passos[0].amb].nom} et vol dir una cosa</b><small>${TD_ENC_ON[TD_ENCARRECS[id].passos[0].amb].replace(/^./, c => c.toUpperCase())}</small></div>`).join("")}${fets.map(id => fila(id, "✦", "Fet")).join("")}</div>`;
 }

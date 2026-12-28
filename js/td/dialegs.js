@@ -19,9 +19,9 @@ function tdlgMunta() { // busca els que parlen; qui ve de visita (o ix a ensenya
   const posa = (q, L) => { const [x, y, h] = L, a = h * 240 / 256, g = document.createElementNS("http://www.w3.org/2000/svg", "g"); g.setAttribute("class", "dl-visita"); g.innerHTML = tdNpcAlLloc(q, L, `<svg data-viu="${q}" x="${x - a / 2}" y="${y - h}" width="${a}" height="${h}" viewBox="0 0 240 256"></svg>`); S.append(g); T.posats.push(g); return g.querySelector("[data-viu]"); };
   for (const q of D.qui) { const n = S.querySelector($("ship").hidden ? D.obj ? `.obj-${D.obj} svg` : `#npc-${q} svg` : `[data-viu="${q}"]`); if (n) T.viu[q] = n; }
   if (!$("ship").hidden) {
-    const amo = D.qui.find(q => T.viu[q]), altre = D.qui.find(q => !T.viu[q]);
+    const amo = D.qui.find(q => T.viu[q]), altres = D.qui.filter(q => !T.viu[q]);
     if (amo && D.canvi && TD_NPC_CANVI[amo]) { const g = T.viu[amo].closest(".npc-casa"); g.style.display = "none"; T.tapats.push(g); T.viu[amo] = posa(amo, TD_NPC_CANVI[amo]); }
-    if (amo && altre) { const V = [...TD_NPC_VISITA[altre]]; if (altre === "filo") { V[1] -= 110; V[3] = true; } T.viu[altre] = posa(altre, V); } // (Filomena, sempre pel fil)
+    if (amo) for (const altre of altres) { const V = [...TD_NPC_VISITA[altre]]; if (altre === "filo") { V[1] -= 110; V[3] = true; } T.viu[altre] = posa(altre, V); } // (Filomena, sempre pel fil)
   }
   for (const n of Object.values(T.viu)) n.classList.add("dl-viu");
 }
@@ -37,7 +37,7 @@ function tdlgLloc() {
 function tdDialegObri(id, meua = null) { // meua: una escena d'un sol ús (una ajuda), que no es guarda
   let D = meua || TD_DIALEGS[id]; if (D?.linF && tdA2Room() === "forestal") D = { ...D, lin: D.linF }; // (linF: el que li diu a Forestal)
   if (!D || tdlg || (!meua && !tdDialegObert(id)) || typeof TD_ESTACIO_ART === "undefined") return;
-  const el = document.createElement("div"), dos = D.qui.length > 1; el.id = "td-dialeg"; el.className = dos ? "dos" : ""; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-label", `${D.qui.map(q => TD_NPCS[q].nom).join(" i ")}: ${D.nom}`);
+  const el = document.createElement("div"), dos = D.qui.length > 1; el.id = "td-dialeg"; el.className = dos ? "dos" : ""; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-label", `${D.qui.map(q => TD_NPCS[q].nom).join(", ")}: ${D.nom}`);
   el.innerHTML = `<div class="dl-avis" role="status"></div>
     <div class="dl-baix"><div class="dl-dalt"><button class="secondary small" data-dl="bota">Botar ⏭</button><button class="secondary small" data-dl="tanca" aria-label="Tancar">✕</button></div><div class="dl-ret"></div><div class="dl-nom"></div><div class="dl-txt" aria-hidden="true"></div><p class="cm-live" aria-live="polite"></p><div class="dl-ops"></div><button class="dl-seg" data-dl="seg" aria-label="Següent">▼</button></div>`;
   document.body.append(el);
@@ -128,7 +128,7 @@ function tdRegistreOpen() {
   const box = tdCaixa(), W = tdNpcTots().filter(tdNpcConegut), esc = w => tdDialegsOberts(w).filter(id => tdDialegVist(id) && TD_DIALEGS[id].qui[0] === w);
   box.innerHTML = `<div class="td-card tde-card tde-reg" role="dialog" aria-label="El registre de Set"><button class="small secondary hub-card-close" data-shipinfo="close" aria-label="Tancar">✕</button><h3>📋 El registre</h3>
     <div class="tde-llista">${W.map(w => `<section><div class="tde-qui"><i style="background:${TD_ESTACIO_ART[w].fons[1]}">${tdNpcSvg(w, tdCor(w) >= 5 ? "content" : "normal", TDE_CAP[w])}</i><div><h4>${TD_NPCS[w].nom}</h4>${tdCors(tdAmistat(w))}</div></div>
-      ${esc(w).map(id => `<button class="tde-fila" data-dialeg="${id}"><span aria-hidden="true">💬</span><b>${TD_DIALEGS[id].nom}</b><small>${TD_DIALEGS[id].qui[1] ? `Amb ${TD_NPCS[TD_DIALEGS[id].qui[1]].nom}` : "Tornar a vore-la"}</small></button>`).join("")}</section>`).join("")}</div>${tdPostalsLlista()}${tdEncLlista()}</div>`;
+      ${esc(w).map(id => `<button class="tde-fila" data-dialeg="${id}"><span aria-hidden="true">💬</span><b>${TD_DIALEGS[id].nom}</b><small>${TD_DIALEGS[id].qui[1] ? `Amb ${TD_DIALEGS[id].qui.slice(1).map(q => TD_NPCS[q].nom).join(" i ")}` : "Tornar a vore-la"}</small></button>`).join("")}</section>`).join("")}</div>${tdPostalsLlista()}${tdEncLlista()}</div>`;
   box.hidden = false;
 }
 document.addEventListener("click", ev => {
