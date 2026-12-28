@@ -101,6 +101,7 @@ function tdNewsFor(spot) {
   }
   return false;
 }
+const TD_SOFT = '<filter id="pv-soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="6"/></filter>'; // l'ombra suau davall dels mobles
 function tdRenderLobby() {
   tdComicCheck(); tdPrimAvis(); // (un Cor nou: el còmic de com l'heu recuperat; js/td/comic.js)
   const student = tdStudentSvg(td.equipped, `x="0" y="0" width="100" height="105"`);
@@ -112,7 +113,7 @@ function tdRenderLobby() {
   const layers = ART.layers.map(l => {
     let svg = l.svg.replace("%STUDENT%", student).replace("%CRYSTAL%", crystal);
     if (!l.spot) return svg;
-    if (l.portal) svg = tdPortalLive(l.portal) + svg; // el combat en marxa, darrere del portal
+    if (l.portal) svg = svg.replace('<ellipse class="sl-portal-fill"', m => tdPortalLive(l.portal) + m); // el combat en marxa, darrere del vidre del portal (als planetes el marc és opac: si va davant de tot, el tapa)
     const [x, y, w, h] = l.hit;
     spots.push([w * h, `<rect class="hub-hit" data-td="${l.spot}" tabindex="0" role="button" aria-label="${l.title}" x="${x}" y="${y}" width="${w}" height="${h}" fill="transparent"></rect>`]);
     // la bústia (dibuixada en perspectiva amb la sala): la bandereta s'alça si hi ha alguna cosa nova
@@ -120,7 +121,7 @@ function tdRenderLobby() {
     return `<g class="hub-art td-art${tdNewsFor(l.spot) ? " td-news" : ""}" id="td-art-${l.spot}" data-spot="${l.spot}">${svg}</g>`;
   }).join("");
   document.querySelectorAll("#td-lobby [data-td]").forEach(b => { if (b.tagName === "BUTTON") b.classList.toggle("td-news", tdNewsFor(b.dataset.td)); }); // (la fila de botons del mòbil)
-  $("td-lobby-scene").innerHTML = `<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet" aria-label="${TD_ROOMS[tdRoom].label}"><defs>${ART.defs}</defs>${layers}${spots.sort((x, y) => y[0] - x[0]).map(x => x[1]).join("")}${tdNpcSala(tdRoom)}${tdEggsSvg(tdRoom)}</svg>`; hubFit($("td-lobby-scene"), tdRoom); tdNotesBadge(); // les zones menudes, damunt
+  $("td-lobby-scene").innerHTML = `<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet" aria-label="${TD_ROOMS[tdRoom].label}">${(`<defs>${ART.defs}${ART.defs.includes('"pv-soft"') ? "" : TD_SOFT}</defs>${layers}`).replaceAll("pv-soft", "tl-soft")}${spots.sort((x, y) => y[0] - x[0]).map(x => x[1]).join("")}${tdNpcSala(tdRoom)}${tdEggsSvg(tdRoom)}</svg>`; hubFit($("td-lobby-scene"), tdRoom); tdNotesBadge(); // les zones menudes, damunt (pv-soft: l'habitació, amagada, en té un altre amb el mateix nom)
   tdLobbyHud();
 }
 // Dins del portal es veu el combat que continua sol: una còpia del joc (#tdb-play-snap, que es refà quan es pinta el
@@ -372,7 +373,7 @@ function tdForgeAnim(k, replay = null) { // replay: { host, done }, el cine de l
   const box = document.createElement("div");
   box.id = "td-forge-show";
   box.setAttribute("role", "dialog"); box.setAttribute("aria-label", `Fusió: ${TD_DEFENDERS[k].name}`);
-  const S = 240, art = (id, x) => `<g class="fs-src" transform="translate(${x} 150) scale(${S / 132}) translate(6 10)"><g class="fs-root tdc tdc-${id}">${TD_ART[id].svg}</g></g>`;
+  const S = 240, art = (id, x) => `<g class="fs-src" transform="translate(${x} 150) scale(${S / 132}) translate(6 10)"><g class="fs-root tdc tdc-${id}">${tdIdsUnics(TD_ART[id].svg)}</g></g>`;
   const right = F.evolve ? `<g class="fs-src" transform="translate(900 150)"><g class="fs-root fs-gem"><circle cx="120" cy="120" r="70" fill="#7fe8ff" opacity="0.15"/>
       <path d="M120 40 L176 100 L120 200 L64 100 Z" fill="#12303f" stroke="#7fe8ff" stroke-width="6" stroke-linejoin="round"/><path d="M64 100 H176 M120 40 L96 100 L120 200 L144 100 Z" stroke="#bff4ff" stroke-width="3" fill="none"/></g></g>` : art(parts[1], 900);
   box.innerHTML = `<div class="fs-bg"></div><svg class="fs-stage" viewBox="0 0 1380 620" aria-hidden="true">
@@ -380,7 +381,7 @@ function tdForgeAnim(k, replay = null) { // replay: { host, done }, el cine de l
       <g class="fs-rays" transform="translate(690 300)">${Array.from({ length: 18 }, (_, i) => `<path d="M0 0 L${Math.cos(i / 18 * 6.283 - 0.06) * 900} ${Math.sin(i / 18 * 6.283 - 0.06) * 900} L${Math.cos(i / 18 * 6.283 + 0.06) * 900} ${Math.sin(i / 18 * 6.283 + 0.06) * 900} Z" fill="#ff3b4e" opacity="0.08"/>`).join("")}</g>
       <circle class="fs-core" cx="690" cy="300" r="70" fill="url(#fs-core-g)"/>
       ${art(parts[0], 240)}${right}
-      <g class="fs-new" transform="translate(${690 - 1.45 * S / 2} ${300 - 1.45 * S / 2 - 20}) scale(${1.45 * S / 132}) translate(6 10)"><g class="fs-root tdc tdc-${k}">${TD_ART[k].svg}</g></g></svg>
+      <g class="fs-new" transform="translate(${690 - 1.45 * S / 2} ${300 - 1.45 * S / 2 - 20}) scale(${1.45 * S / 132}) translate(6 10)"><g class="fs-root tdc tdc-${k}">${tdIdsUnics(TD_ART[k].svg)}</g></g></svg>
     <div class="fs-title"><div class="fs-kicker">Matrícula d'Honor</div><div class="fs-name">${TD_DEFENDERS[k].name}</div>
       <div class="fs-sub">${F.from ? parts.map(id => TD_DEFENDERS[id].name).join(" + ") : `${TD_DEFENDERS[F.evolve].name} + pedra`}</div></div>
     <div class="fs-btns"><button class="secondary small" data-fs="skip">Saltar ⏭</button><button data-fs="ok" hidden>✨ Continuar</button></div>`;

@@ -111,12 +111,18 @@ function tdbSpeedBtn() {
 // números de dany; sense espurnes, raigs ni ànimes; i si no es veu enlloc, res de res (td.css pausa les animacions: body.tdb-away)
 const tdbSeen = () => !$("td-battle").hidden;
 // La còpia del joc que mostra el portal de la sala (lobby.js): dins d'un <defs> del mateix #tdb-svg, després de l'original
-// (els id repetits troben primer l'original i els estils són els mateixos)
+// (els estils són els mateixos, però els noms dels degradats i dels retalls en són uns altres: si els compartiren amb l'original, que està en una pantalla amagada,
+// les capes que els usen es quedarien sense color)
+const TDB_SNAP_REF = ["fill", "stroke", "clip-path", "mask", "filter", "href"].map(a => `[${a}*="#"]`).join();
+function tdbSnapNoms(c) {
+  const ids = new Set(); for (const n of c.querySelectorAll("[id]")) { ids.add(n.id); n.id += "-snap"; } if (!ids.size) return;
+  for (const n of c.querySelectorAll(TDB_SNAP_REF)) for (const a of n.attributes) { const m = a.value.match(/^(?:url\()?#([^)]+)\)?$/); if (m && ids.has(m[1])) a.value = a.value.replace("#" + m[1], `#${m[1]}-snap`); }
+}
 function tdbPortalSnap() {
   const svg = $("tdb-svg"), play = $("tdb-play"); if (!svg || !play) return;
   let defs = svg.querySelector(":scope > defs.tdb-snap-defs");
   if (!defs) { defs = document.createElementNS("http://www.w3.org/2000/svg", "defs"); defs.setAttribute("class", "tdb-snap-defs"); svg.appendChild(defs); }
-  const c = play.cloneNode(true); c.id = "tdb-play-snap";
+  const c = play.cloneNode(true); tdbSnapNoms(c); c.id = "tdb-play-snap";
   defs.replaceChildren(c);
 }
 const tdbPortalSeen = () => typeof tdLobbyOpen === "function" && tdLobbyOpen() && $("td-dialog").hidden && !document.getElementById("td-forge-show") && !!document.querySelector("#td-lobby-scene.portal-live"); // amb una finestra damunt, el portal no es veu

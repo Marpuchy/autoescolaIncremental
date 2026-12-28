@@ -50,7 +50,7 @@ const TD_EGGS = [
   // ---- la Terra · sala d'estudi
   { id: "inf-flama", at: "informatic", x: 683, y: 88, r: 26, title: "La flama blava", hint: "Una de les espelmes crema d'un altre color.",
     text: "Nou espelmes i cap no s'apaga mai. La blava la vaig encendre jo, la nit que vaig oblidar el títol del primer llibre. Mentre creme, sabré que n'hi havia un.",
-    art: t => `<circle r="26" fill="#5ab8ff" opacity="0.16"/><path class="egg-flame" d="M0 -11 C6 -3 5 5 0 6 C-5 5 -6 -3 0 -11 Z" fill="#5ab8ff"/><path class="egg-flame" d="M0 -4 C3 0 2 5 0 5 C-2 5 -3 0 0 -4 Z" fill="#e8f8ff"/>` },
+    art: t => `<path class="egg-flame" d="M0 -11 C6 -3 5 5 0 6 C-5 5 -6 -3 0 -11 Z" fill="#5ab8ff"/><path class="egg-flame" d="M0 -4 C3 0 2 5 0 5 C-2 5 -3 0 0 -4 Z" fill="#e8f8ff"/>` },
   { id: "inf-estels", at: "informatic", x: 1150, y: 235, r: 34, title: "Una constel·lació que no és als mapes", hint: "Hi ha estreles que es poden unir, a la finestra de la dreta.",
     text: "He mirat tots els atles i esta constel·lació no hi és. Ahir tenia set estreles. Hui en té sis. No s'apaguen: és que ningú recorda que hi eren.",
     art: t => { const p = [[-26, 24], [-14, 2], [-2, -26], [10, 0], [26, 14], [2, 20]];
