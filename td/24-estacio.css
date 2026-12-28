@@ -224,11 +224,6 @@ body.tdb-away #tdb-llum { display: none; }
 @keyframes es-nit { 0% { opacity: 0; } 16%, 78% { opacity: 0.62; } 100% { opacity: 0; } } @keyframes es-alba { 0% { opacity: 0; } 25%, 65% { opacity: 0.16; } 100% { opacity: 0; } } @keyframes es-sol { 0% { transform: scale(0); } 22% { transform: scale(1.12); } 30%, 84% { transform: scale(1); } 92% { transform: scale(1.12); } 100% { transform: scale(0); } }
 @keyframes es-flor { 0% { transform: scale(0.1) rotate(-50deg); opacity: 1; } 55% { transform: scale(1.1); opacity: 1; } 100% { transform: scale(1.35) rotate(20deg); opacity: 0; } }
 
-/* l'escena del sol (js/td/escena-sol.js) */
-.esc-sol { position: absolute; inset: 0; overflow: hidden; background: #05040f; transition: opacity 0.36s; animation: es-entra 0.4s ease-out; } .esc-sol.fix { position: fixed; z-index: 75; } .esc-sol.fora { opacity: 0; } .esc-sol svg { display: block; } @keyframes es-entra { from { opacity: 0; } }
-.esc-salta { position: absolute; right: 14px; top: 14px; } .esc-va { position: absolute; left: 50%; bottom: max(18px, env(safe-area-inset-bottom)); transform: translateX(-50%); min-width: 150px; min-height: 46px; }
-.esc-noms { position: absolute; left: 0; right: 0; } .esc-noms b { position: absolute; top: 0; transform: translateX(-50%); opacity: 0; font-size: clamp(17px, 2.2vw, 28px); white-space: nowrap; color: #2a1608; background: #ffe9b0; padding: 4px 14px; border-radius: 6px; pointer-events: none; } @media (max-width: 700px) { .esc-noms b { font-size: 15px; padding: 4px 9px; } }
-
 .tde-text button + button { margin-left: 8px; }
 /* l'Estació al mapa dels planetes */
 .tdsp-anell, .tdsp-desgira, .tdsp-feix { transform-origin: 0 0; } @media (prefers-reduced-motion: no-preference) { .tdsp-anell { animation: mj-gira 150s linear infinite; } .tdsp-desgira { animation: mj-gira 150s linear infinite reverse; } .tdsp-feix { animation: mj-gira 7s linear infinite; } }

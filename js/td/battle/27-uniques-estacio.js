@@ -24,7 +24,7 @@ tdbSistema({ nom: "vols", quan: tdbHiHa("vols"), tick(dt) {
     V.px = x; V.py = y; if (V.k >= 1) V.fi?.();
   }
   const acaben = tdb.vols.filter(V => V.k >= 1).map(V => V.t); tdb.vols = tdb.vols.filter(V => V.k < 1);
-  for (const t of acaben) if (!tdb.vols.some(V => V.t === t)) { if (!(t.volFins > tdb.time)) { t.svg?.classList.remove("fora"); TD_VIU.mira(); } if (t.vol) t.vol.style.visibility = "hidden"; t.volR = null; }
+  for (const t of acaben) if (!tdb.vols.some(V => V.t === t)) { if (!(t.volFins > tdb.time)) { t.svg?.classList.remove("fora"); const v = t.svg?.querySelector(".viu"); if (v) v._t0 = performance.now() / 1000; TD_VIU.mira(); } if (t.vol) t.vol.style.visibility = "hidden"; t.volR = null; }
 } });
 // la flamarada que deixa darrere quan cau (en les coordenades del que vola: mira a la dreta)
 function tdbCuaFoc(g, k, t) { [...g.children].forEach((p, i) => { const L = [250, 180, 100][i] * k, h = [44, 28, 14][i] * k, o = q => Math.sin(t * 31 + q + i) * 9 * k; const d = k > 0.02 ? `M34 ${(-h * 0.6).toFixed(0)}C0 ${(-h * 1.3 + o(1)).toFixed(0)} ${(-L * 0.45).toFixed(0)} ${(-h * 0.8 + o(2)).toFixed(0)} ${(-L).toFixed(0)} ${o(3).toFixed(0)}C${(-L * 0.5).toFixed(0)} ${(h * 0.5 + o(4)).toFixed(0)} 0 ${(h * 1.3).toFixed(0)} 34 ${(h * 0.6).toFixed(0)}Q64 0 34 ${(-h * 0.6).toFixed(0)}Z` : "M0 0"; if (p._d !== d) p.setAttribute("d", p._d = d); }); }
@@ -33,7 +33,7 @@ function tdbCuaFoc(g, k, t) { [...g.children].forEach((p, i) => { const L = [250
 function tdbForma(t) {
   const manta = t.id === "mantalba", D = 2.1; t.cd += D; const v = t.svg?.querySelector(".viu"); if (!v || !tdbSeen() || tdbCalm?.matches) return;
   const [x, y] = tdbUqCasa(t), t0 = performance.now(), ms = D * 1000 / tdbUqSpd(), cy = y - 8, C = manta ? ["#ffd0a0", "#ff9ab0", "#fff2c4"] : ["#ffc23f", "#ff9a2a", "#fff6d0"];
-  v._viu = () => { const q = (performance.now() - t0) / ms; if (q >= 1.25) v._viu = null; const c = tdbLim(1.6 - q * 1.2); return manta ? { neix: Math.min(1, q), llum: 0.3 + c, amp: 0.2 + 0.9 * Math.max(0, Math.sin((q - 0.75) * Math.PI * 2)) * (q > 0.75 ? 1 : 0), w: q * 7, pols: q * 2.4 } : { neix: Math.min(1, q), carrega: q > 0.6 ? c : 0, obri: q > 0.8 ? Math.sin(tdbLim((q - 0.8) / 0.45) * Math.PI) : 0, foc: q > 0.8 ? Math.sin(tdbLim((q - 0.8) / 0.45) * Math.PI) : 0 }; };
+  v._viu = () => { const q = (performance.now() - t0) / ms; if (q >= 1.25) { v._viu = null; v._t0 = performance.now() / 1000; } const c = tdbLim(1.6 - q * 1.2); return manta ? { volta: 0, balanc: 0, neix: Math.min(1, q), llum: 0.3 + c, amp: 0.2 + 0.9 * Math.max(0, Math.sin((q - 0.75) * Math.PI * 2)) * (q > 0.75 ? 1 : 0), w: q * 7, pols: q * 2.4 } : { bat: 0.62 * tdbLim((q - 0.9) / 0.35), neix: Math.min(1, q), carrega: q > 0.6 ? c : 0, obri: q > 0.8 ? Math.sin(tdbLim((q - 0.8) / 0.45) * Math.PI) : 0, foc: q > 0.8 ? Math.sin(tdbLim((q - 0.8) / 0.45) * Math.PI) : 0 }; };
   v._viu(); TD_VIU[t.id].posa(v, { t: 0, neix: 0 }); TD_VIU.mira();
   setTimeout(() => { if (v.isConnected && typeof v._viu === "function") { v._viu = null; TD_VIU[t.id].posa(v, { t: 0 }); } }, ms * 1.6); // (passe el que passe, acaba sencera)
   // els rajos: cada un ve d'un punt distint del cel i toca un tros distint del cos

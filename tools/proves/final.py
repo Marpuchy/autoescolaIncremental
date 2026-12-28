@@ -10,7 +10,7 @@ def foto(pg, n):
 with sync_playwright() as p:
     for qui, id, vw, vh in (("comu", "falcosolar", 1440, 860), ("parella", "mantalba", 390, 844)):
         b, pg, er, _ = open_page(p, vw, vh); ev = pg.evaluate; N = f"{qui} {vw}"
-        ev("""async q => { await tdAct2Load(); tdDev.unlockAll(); setDevOpen(false); for (const k in TD_COMICS) if (!/estacio[23]/.test(k)) td.comics[k] = 1; localStorage.setItem(CLOUD_WHO_KEY, q); tdShareOther = { data: { glac6: true } }; tdShareFetch = async () => tdShareOther.data;
+        ev("""async q => { await tdAct2Load(); tdDev.unlockAll(); setDevOpen(false); for (const k in TD_COMICS) if (!/estacio[234]/.test(k)) td.comics[k] = 1; localStorage.setItem(CLOUD_WHO_KEY, q); tdShareOther = { data: { glac6: true } }; tdShareFetch = async () => tdShareOther.data;
           td.estacio = tdEstacioNet({ nota: 1, fetes: 6 }); td.estacio.niv[7] = { e: 2, falla: 0, ajuda: 0, llegida: 0 }; for (const w in TD_NPCS) td.npc.vist[TD_NPCS[w].trobat] = 1; td.saber = 9e6; for (const k of ['falcosolar', 'mantalba']) delete td.owned[k]; tdSave(); tdOpenShip('control'); tdPlanolOpen('p6'); }""", qui); pg.wait_for_timeout(900)
         pg.click("[data-nivell='munta']"); pg.wait_for_timeout(300); t = ev("document.querySelector('#ship-info .tde-text').innerText"); ok(f"{N}: amb la meua meitat, a esperar l'altra", "es farà de dia" in t and not ev("!!document.querySelector('[data-final]')"), t); foto(pg, f"espera_{vw}")
         ev("tdFinalVa()"); ok(f"{N}: i no comença sol", ev("!tdComic && !td.comics.estacio2"))
@@ -18,10 +18,12 @@ with sync_playwright() as p:
         pg.click("[data-final]"); pg.wait_for_timeout(300); ok(f"{N}: primer, la nit", ev("tdComic?.pl") == "estacio2"); ev("tdComicClose()"); pg.wait_for_timeout(200)
         ok(f"{N}: després, el dia", ev("tdComic?.pl") == "estacio3")
         # es talla a mitges: en tornar, seguix pel segon
-        ev("(() => { tdComic.after = null; const T = tdComic; delete td.comics.estacio3; T.el.remove(); tdComic = null; tdShareOther.data = { glac6: true }; tdPlanolOpen('p6'); })()"); ok(f"{N}: si es talla, el botó seguix", ev("!!document.querySelector('[data-final]')")); pg.click("[data-final]"); pg.wait_for_timeout(200); ok(f"{N}: i va pel segon", ev("tdComic?.pl") == "estacio3"); ev("tdComicClose()"); pg.wait_for_timeout(1900); foto(pg, f"naix_{vw}")
-        ok(f"{N}: naix la seua Única, i només la seua", ev("k => !!td.owned[k] && !td.owned[k === 'falcosolar' ? 'mantalba' : 'falcosolar'] && !!document.querySelector('.esc-sol')", id)); pg.wait_for_timeout(2000); ok(f"{N}: l'escena del sol avança", ev("!!document.querySelector('.esc-sol .dia')")); pg.wait_for_function("!document.querySelector('.esc-va').hidden", timeout=60000); foto(pg, f"nascuda_{vw}"); pg.click('.esc-va'); pg.wait_for_timeout(700)
+        ev("(() => { tdComic.after = null; const T = tdComic; delete td.comics.estacio3; T.el.remove(); tdComic = null; tdShareOther.data = { glac6: true }; tdPlanolOpen('p6'); })()"); ok(f"{N}: si es talla, el botó seguix", ev("!!document.querySelector('[data-final]')")); pg.click("[data-final]"); pg.wait_for_timeout(200); ok(f"{N}: i va pel segon", ev("tdComic?.pl") == "estacio3")
+        for k in ("estacio3", "estacio4"):
+            ok(f"{N}: {k}", ev("tdComic?.pl") == k); [(ev("tdComicNext()"), pg.wait_for_timeout(60)) for _ in range(9)]; pg.wait_for_timeout(3200); foto(pg, f"{k}_{vw}"); ev("tdComicClose()"); pg.wait_for_timeout(500)
+        ok(f"{N}: naix la seua Única, i només la seua", ev("k => !!td.owned[k] && !td.owned[k === 'falcosolar' ? 'mantalba' : 'falcosolar']", id))
         ok(f"{N}: la fitxa", ev("!!document.querySelector('#suit-dialog .uniq-card')")); foto(pg, f"fitxa_{vw}"); ev("document.querySelector('[data-suit=ok]')?.click()")
-        r = ev("k => { const S = JSON.parse(localStorage.getItem(TD_SAVE_KEY)); tdLoad(); return [!!S.owned[k], !!td.comics.estacio2 && !!td.comics.estacio3, Object.values(td.uniqTeam).some(L => L.includes(k)), tdFinalFet(), tdFinalPlanol() === null, td.npc.fets.some(f => f.k === 'dia')]; }", id); ok(f"{N}: tot guardat, i ja no hi torna", all(r), r)
+        r = ev("k => { const S = JSON.parse(localStorage.getItem(TD_SAVE_KEY)); tdLoad(); return [!!S.owned[k], !!td.comics.estacio2 && !!td.comics.estacio3 && !!td.comics.estacio4, Object.values(td.uniqTeam).some(L => L.includes(k)), tdFinalFet(), tdFinalPlanol() === null, td.npc.fets.some(f => f.k === 'dia')]; }", id); ok(f"{N}: tot guardat, i ja no hi torna", all(r), r)
         ev("tdCloseShip(false); tdRoom = tdA2Room(); tdOpenLobby(tdRoom)"); ok(f"{N}: al grimori, a les Úniques", ev("k => tdBookList('grimori', 'uniq').includes(k)", id)); ok(f"{N}: sense errors", not er, er[:3]); b.close()
     # es formen senceres, també quan es veuen menudes (mòbil i demostració)
     for vw, vh, url in ((390, 844, "index.html"), (420, 300, "tddemo.html?d=mantalba"), (420, 300, "tddemo.html?d=falcosolar")):
