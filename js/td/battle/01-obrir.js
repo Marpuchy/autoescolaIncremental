@@ -394,4 +394,5 @@ function tdbBuildView() {
   if (typeof tdbRelines === "function") tdbRelines(); // (07/12) i les estructures fixes: la cinta de l'Observatori, les boies, l'Ecoducte, el Contrafoc (es perdien en tornar a pintar el mapa)
   tdbAuraMarks(true); // en tornar a pintar el mapa (girar la pantalla), les arrels ja estan crescudes
   tdbDarkDraw(); tdb.vents = null; tdbBubblesDraw();
+  if (typeof tdbLlum !== "undefined") tdbLlum.munta(); // (la llum del món, si en té: 29-llum.js)
 }
