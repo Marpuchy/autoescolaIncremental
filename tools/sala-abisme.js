@@ -211,7 +211,6 @@ function estacio() {
     g += neon(pathOn(pl, [[0.28, 0.25], [0.28, 0.75]]), VI, 2.2) + neon(pathOn(pl, [[0.16, 0.5], [0.4, 0.5]]), VI, 2.2);
     for (let i = 0; i < 5; i++) g += `<path d="${pathOn(pl, [[0.52, 0.78 - i * 0.12], [0.52 + (i % 2 ? 0.2 : 0.32), 0.78 - i * 0.12]])}" stroke="${CY}" stroke-width="1.8" opacity="0.8"/>`;
     const [gx, gy] = P(x, 1.25, z), gk = cam.scale(z) / 100;
-    g += `<ellipse cx="${r(gx)}" cy="${r(gy)}" rx="${r(66 * gk)}" ry="${r(34 * gk)}" fill="${VI}" opacity="0.14"/>`;
     g += `<g class="sl-float" transform="translate(${r(gx)} ${r(gy - 30 * gk)}) scale(${gk.toFixed(3)})" font-family="ui-monospace, monospace" font-weight="700" font-size="13">
       <text class="sl-glyph" x="-22" y="-4" fill="${VI}">+</text><text class="sl-glyph" x="2" y="-12" fill="${GR}">;</text><text class="sl-glyph" x="20" y="-2" fill="${CY}">∫</text></g>`;
     add(g, { spot: "grimori", title: "Consola: les teues criatures i l'equip", hit: bbox([[x - 0.4, 0, z - 0.2], [x + 0.4, 0, z + 0.3], [x, 1.6, z]]) });
@@ -431,7 +430,6 @@ function cupula() {
       return t; };
     s += `<g transform="translate(${r(bx)} ${r(by - 30 * k)}) scale(${k.toFixed(3)})">${shell(true)}<ellipse cx="0" cy="-2" rx="50" ry="10" fill="#f6eaf2"/></g>`;
     const [cx, cy] = P(x, 1.0, z), kk = cam.scale(z) / 110;
-    s += `<ellipse cx="${r(cx)}" cy="${r(cy + 10 * k)}" rx="${r(50 * k)}" ry="${r(60 * k)}" fill="${LEAF}" opacity="0.12"/>`;
     s += `<g class="sl-crystal" transform="translate(${r(cx)} ${r(cy)}) scale(${kk.toFixed(3)})"><g class="sl-bob">%CRYSTAL%</g></g>`;
     s += `<g transform="translate(${r(bx)} ${r(by - 30 * k)}) scale(${k.toFixed(3)})">${shell(false)}</g>`;
     add(s, { spot: "upgrades", title: "Cristall de la cloïssa: millores (vida, maná, saber)", hit: bbox([[x - 0.6, 0, z], [x + 0.6, 0, z], [x, 2.3, z]]) });
@@ -482,7 +480,6 @@ function cupula() {
     g += ink([[0.36, 0.22], [0.4, 0.32], [0.44, 0.22], [0.36, 0.22]], 2, "#a8603a") + ink([[0.4, 0.22], [0.4, 0.3]], 1.4, "#a8603a"); // petxina
     for (let i = 0; i < 6; i++) g += `<path d="${pathOn(pl, [[0.56, 0.78 - i * 0.1], [0.56 + (i % 3 === 2 ? 0.2 : 0.3), 0.78 - i * 0.1]])}" stroke="#8a9a7a" stroke-width="1.6"/>`;
     const [gx, gy] = P(x, 1.2, z), gk = cam.scale(z) / 100;
-    g += `<ellipse cx="${r(gx)}" cy="${r(gy)}" rx="${r(62 * gk)}" ry="${r(34 * gk)}" fill="${LEAF}" opacity="0.14"/>`;
     add(g, { spot: "grimori", title: "Grimori: les teues criatures i l'equip", hit: bbox([[x - 0.3, 0, z - 0.2], [x + 0.3, 0, z + 0.2], [x, 1.6, z]]) });
   }
   // ---- pissarra de busseig clavada en un pal (dreta): el bestiari, amb el dibuix d'una bossa de plàstic i un llapis

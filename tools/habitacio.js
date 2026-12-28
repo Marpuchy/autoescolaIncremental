@@ -230,35 +230,29 @@ let plate;
 
 // ---------------------------------------------------------------- Guppy, el gat, dormint feta un rogle damunt del llit
 {
-  // atigrada gris i bruna amb el pit, la panxa i les potes blanques, el nas rosa i la cua amb anells
-  // menudet (encara és un gatet): uns 25 cm feta un rogle. Atigrada gris i bruna, ratlles fosques al llom (l'última,
-  // abans de la cua, és blanca) i la
-  // «M» al front, la ratlla blanca entre els ulls, el morro, el pit, la panxa i les potes blancs; nas i orelles roses; la punta de la cua, blanca
+  // Un gatet d'uns 25 cm fet un rogle, com a les fotos (Marc, 28/12): atigrat gris i bru, el cap fosc i les galtes brunes; blancs la ratlla
+  // del front, que s'obri fins al morro, el pit, les potes i dues taques al costat; la cua acaba en negre, amb la punteta blanca
   const GUPPY = `<g transform="scale(0.55)">
-    <ellipse cx="2" cy="1" rx="23" ry="5.5" fill="#000" opacity="0.18"/>
-    <ellipse cx="4" cy="-8" rx="20" ry="10.5" fill="#8f8676"/>
-    <ellipse cx="6" cy="-12" rx="15" ry="5.5" fill="#6e665a" opacity="0.6"/>
-    <path d="M-6 -17 Q-3 -10 -7 -2 M0 -18.5 Q3 -10 -0.5 -1 M6 -18.6 Q9 -10 5.5 -1 M12 -18 Q15 -10 12 -2 M18 -15.5 Q21 -9 18 -3" stroke="#2e2a26" stroke-width="2.2" fill="none" stroke-linecap="round"/>
-    <path d="M23 -11 Q24.5 -8 22.5 -5" stroke="#f8f6f2" stroke-width="2.4" fill="none" stroke-linecap="round"/>
-    <ellipse cx="10" cy="-3" rx="12" ry="5" fill="#f8f6f2"/>
-    <path d="M24 -6 Q27 2 12 3.4 Q2 4.4 -3 4" stroke="#857c6e" stroke-width="5" fill="none" stroke-linecap="round"/>
-    <path d="M22 -2 l-1.4 4.4 M16 0.4 l-0.8 4.4 M10 1.2 l-0.4 4.4 M4 1.4 l-0.2 4.4 M-1 1.6 l0.2 4.2" stroke="#2a2622" stroke-width="2.1"/>
-
-    <ellipse cx="-10" cy="-1.6" rx="7" ry="3.4" fill="#f8f6f2"/>
-    <ellipse cx="-6" cy="0.8" rx="3" ry="1.8" fill="#fbfaf8"/><ellipse cx="-1.4" cy="1.2" rx="3" ry="1.8" fill="#fbfaf8"/>
-    <path d="M-7.5 1.2 h-1 M-3 1.6 h-1" stroke="#e8c8c8" stroke-width="0.6"/>
-    <circle cx="-13" cy="-9" r="8.4" fill="#968c7c"/>
-    <path d="M-19.5 -13 L-21.5 -21.5 L-15 -16 Z M-9.5 -16.5 L-5.5 -22.5 L-5 -14 Z" fill="#968c7c"/>
-    <path d="M-19 -14.5 L-20.4 -19.6 L-16.4 -16.2 Z M-8.8 -16.4 L-6.4 -20.4 L-6 -15.2 Z" fill="#f0b8c0"/>
-    <path d="M-16.5 -15.5 l1.2 3.4 M-13.2 -17.2 l0 3.6 M-9.8 -15.6 l-1.2 3.4 M-19.5 -9.5 l2.6 0.6 M-6.5 -9.5 l-2.6 0.6" stroke="#2e2a26" stroke-width="1.3" stroke-linecap="round"/>
-    <path d="M-14.3 -17 Q-13 -13 -14.4 -6.8 L-11.6 -6.8 Q-13 -13 -11.7 -17 Z" fill="#f8f6f2"/>
-    <path d="M-17.4 -5.8 Q-13 -1 -8.6 -5.8 Q-11 -3.6 -13 -3.6 Q-15 -3.6 -17.4 -5.8 Z" fill="#f8f6f2"/>
-    <path d="M-17.8 -9.2 q1.7 1.4 3.4 0 M-11.6 -9.2 q1.7 1.4 3.4 0" stroke="#2a2622" stroke-width="1" fill="none" stroke-linecap="round"/>
-    <path d="M-13.9 -6.4 L-12.1 -6.4 L-13 -5.3 Z" fill="#f2a0aa"/>
-    <path d="M-13 -5.3 v0.9 M-13 -4.4 q-0.8 0.6 -1.5 0.2 M-13 -4.4 q0.8 0.6 1.5 0.2" stroke="#b07a7a" stroke-width="0.4" fill="none"/>
-    <circle cx="-4.2" cy="4" r="2.5" fill="#f8f6f2"/>
-    <path d="M-16.5 -5.4 l-6 -1 M-16.5 -4.5 l-6 0.4 M-16.5 -3.6 l-5.4 1.6 M-9.5 -5.4 l6 -1 M-9.5 -4.5 l6 0.4 M-9.5 -3.6 l5.4 1.6" stroke="#ffffff" stroke-width="0.35" opacity="0.9"/>
-  </g>`;
+<ellipse cx="2" cy="2" rx="25" ry="5.5" fill="#000" opacity=".18"/>
+<path d="M-15 -3 C-16 -13 -6 -20 6 -19.5 C18 -19 26 -12 25.5 -4 C25 2 16 3 6 3 C-4 3 -14 3 -15 -3Z" fill="#857a69"/>
+<path d="M-10 -15 C-4 -20 14 -21.5 21 -13.5 C14 -16.5 0 -17 -10 -15Z" fill="#2a2521" opacity=".75"/>
+<path d="M-1 -18.9 C3 -15 2.5 -8 -1 -2 L5.5 -2 C8.5 -8 8 -13 4.5 -16.5Z" fill="#faf8f4"/>
+<path d="M20.5 -14.6 C23.6 -11.6 25 -7.5 25 -4 L20 -2 C21.5 -7 21 -11 18 -14.5Z" fill="#faf8f4"/>
+<g stroke="#2a2521" stroke-width="2" fill="none" stroke-linecap="round"><path d="M-6.5 -16 Q-3.5 -11 -5.5 -6M9.5 -18 Q12.5 -12 10.5 -5M14 -17 Q17.6 -11 15.4 -4"/><path d="M11.8 -8 l1 2M7.9 -6 l.6 2M-3 -9 l.4 2M17.8 -9 l.4 2" stroke-width="1.6"/></g>
+<path d="M-12 -1 C-4 -6 14 -5 20 -1 C16 3.4 -6 3.6 -12 -1Z" fill="#faf8f4"/>
+<path d="M23.5 -5 C28 2.5 18 4.8 10 4.7" stroke="#6f665a" stroke-width="5" fill="none" stroke-linecap="round"/>
+<path d="M23.6 -.9 l-3 3.4M18.4 1.9 l-1.6 3.6M13.4 2.8 l-.9 3.7" stroke="#2a2521" stroke-width="2"/>
+<path d="M11.4 2.3 C7 2.4 2 2.2 -1.6 3.4 Q-3.2 4.8 -1.6 6 C2 7.2 7 7.3 10.6 7 Q12.4 4.6 11.4 2.3Z" fill="#1b1816"/><path d="M4.4 2.6 C2 2.5 .2 2.7 -1.6 3.4 Q-3.2 4.8 -1.6 6 C.4 6.7 2.4 7 4.2 7.1 Q5.6 4.8 4.4 2.6Z" fill="#faf8f4"/>
+<ellipse cx="-7.6" cy="2" rx="4.6" ry="2.3" fill="#faf8f4"/><path d="M-10.3 2.9v-1.3M-8.6 3.2v-1.3" stroke="#d9c9c4" stroke-width=".5" stroke-linecap="round"/>
+<path d="M-21 -10.5 L-23.8 -22.6 Q-18.5 -21 -14.6 -16Z M-11 -16.4 Q-7.2 -22.4 -2.4 -23.8 L-4.9 -11Z" fill="#5d5347"/>
+<path d="M-20.4 -13 L-22.2 -20.6 Q-18.8 -19.2 -16.4 -15.8Z M-9.6 -16 Q-7.2 -20.2 -4.1 -21.6 L-5.7 -13Z" fill="#e9b0ab"/>
+<path d="M-21.8 -8.5 C-21.8 -14.5 -17.8 -17.6 -13 -17.6 C-8.2 -17.6 -4.2 -14.5 -4.2 -8.5 C-4.2 -3.2 -8.4 -.4 -13 -.4 C-17.6 -.4 -21.8 -3.2 -21.8 -8.5Z" fill="#a68a66"/>
+<path d="M-21.2 -11.8 C-19.8 -15.9 -16.6 -17.7 -13 -17.7 C-9.4 -17.7 -6.2 -15.9 -4.8 -11.8 C-7.5 -13.2 -10 -13 -11.6 -11 L-14.4 -11 C-16 -13 -18.5 -13.2 -21.2 -11.8Z" fill="#2a2521" opacity=".82"/>
+<path d="M-13.2 -16 C-12.2 -13 -11.5 -9.5 -10.8 -7.4 C-9 -6.8 -6.6 -6 -5.6 -4.2 C-7.4 -1.4 -10.2 -.3 -13 -.3 C-15.8 -.3 -18.6 -1.4 -20.4 -4.2 C-19.4 -6 -17 -6.8 -15.2 -7.4 C-14.5 -9.5 -14 -13 -13.2 -16Z" fill="#faf8f4"/>
+<g stroke="#2a2521" fill="none" stroke-linecap="round"><path d="M-19.3 -8.6 q1.9 1.7 3.8 .3M-10.5 -8.3 q1.9 1.4 3.8 -.3" stroke-width="1.1"/><path d="M-19.4 -8.6 l-2 -.9M-6.6 -8.6 l2 -.9M-20.6 -6 l2.4 -.3M-5.4 -6 l-2.4 -.3" stroke-width=".9"/></g>
+<path d="M-14.4 -6 Q-13 -6.7 -11.6 -6 Q-11.9 -4.6 -13 -4.2 Q-14.1 -4.6 -14.4 -6Z" fill="#e8959a"/>
+<path d="M-13 -4.2v.9M-13 -3.3q-.8 .8 -1.8 .3M-13 -3.3q.8 .8 1.8 .3" stroke="#a87672" stroke-width=".45" fill="none" stroke-linecap="round"/>
+<path d="M-17 -4.6l-7.5 -1.2M-17 -3.8l-7.4 .8M-9 -4.6l7.5 -1.2M-9 -3.8l7.4 .8" stroke="#fff" stroke-width=".4" opacity=".9"/></g>`;
   add(figure(GUPPY, -0.75, 0.56, 0.95));
 }
 

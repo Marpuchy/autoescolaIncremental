@@ -126,11 +126,11 @@ const tdFusioReady = () => tdFusioKnown() && !td.owned.tioreis && !!td.owned.tio
 // a la fitxa del grimori de l'Estrella i del Tió (i a la de l'esdeveniment)
 const tdFusioHtml = () => td.owned.tioreis ? "" : tdFusioReady() ? `<button class="fusio-btn" data-fusio>🧪 Fusionar l'Estrella dels Reis i el Tió</button>`
   : tdFusioKnown() && !td.owned.tio ? `<p class="tdbook-text">🧪 Tens la fórmula de fusió, però et falta el Tió: recull-lo al correu de la sala.</p>` : "";
-function tdUniqDialog(kicker, title, art, text, btn = "D'acord") {
+function tdUniqDialog(kicker, title, art, text, btn = "D'acord", despres = null) {
   $("suit-dialog")?.remove();
   const back = document.activeElement, d = document.createElement("div"); d.id = "suit-dialog";
   d.innerHTML = `<div class="td-card suit-card uniq-card" role="dialog" aria-modal="true" aria-label="${title}"><p class="suit-kicker">${kicker}</p><h2>${title}</h2>${art}<p>${text}</p><div class="suit-btns"><button data-suit="ok">${btn}</button></div></div>`;
-  document.body.append(d); const close = () => { d.remove(); back?.isConnected && back.focus?.({ preventScroll: true }); };
+  document.body.append(d); const close = () => { d.remove(); back?.isConnected && back.focus?.({ preventScroll: true }); despres?.(); };
   d.addEventListener("click", ev => { if (ev.target === d || ev.target.closest('[data-suit="ok"]')) close(); }); d.addEventListener("keydown", ev => { ev.stopPropagation(); if (ev.key === "Escape") close(); });
   d.querySelector('[data-suit="ok"]').focus({ preventScroll: true }); return d;
 }

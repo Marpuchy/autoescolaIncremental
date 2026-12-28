@@ -390,12 +390,12 @@
 @media (prefers-reduced-motion: reduce) { .tdb-dark-mist { animation: none; } }
 /* hi ha alguna cosa nova o per fer: el punt de la sala (i el seu botó) brilla un poc */
 .td-art.td-news { animation: td-news calc(2.4s / var(--tv, 1)) ease-in-out infinite; }
-@keyframes td-news { 0%, 100% { filter: drop-shadow(0 0 2px #ffe27a66); } 50% { filter: drop-shadow(0 0 10px #ffe27a) brightness(1.12); } }
+@keyframes td-news { 0%, 100% { filter: none; } 50% { filter: drop-shadow(0 0 5px #ffe27a99) brightness(1.05); } }
 #td-lobby button.td-news { box-shadow: 0 0 0 2px #ffe27a88, 0 0 12px #ffe27a66; animation: td-news-btn calc(2.4s / var(--tv, 1)) ease-in-out infinite; }
 @keyframes td-news-btn { 50% { box-shadow: 0 0 0 2px #ffe27a, 0 0 18px #ffe27aaa; } }
 .tdbook-idx.td-news { box-shadow: inset 3px 0 0 #ffe27a; }
 .tdbook-idx.td-news .tdbook-idx-name::after { content: " ✨"; }
-@media (prefers-reduced-motion: reduce) { .td-art.td-news, #td-lobby button.td-news { animation: none; filter: drop-shadow(0 0 6px #ffe27a); } }
+@media (prefers-reduced-motion: reduce) { .td-art.td-news, #td-lobby button.td-news { animation: none; filter: drop-shadow(0 0 4px #ffe27a99); } }
 /* el correu: a partir de 5 missatges, la llista es desplaça cap avall */
 .td-mail.many { max-height: min(52vh, 430px); overflow-y: auto; overscroll-behavior: contain; padding-right: 4px; scrollbar-width: thin; }
 /* el grimori de la nau: totes les criatures per assignatura */

@@ -231,11 +231,7 @@
 @media (max-width: 700px) { .td-inv { grid-template-columns: 1fr; } .td-inv-stage { height: 250px; } .td-inv-student { width: 128px; } .td-inv-slot { width: 64px; height: 64px; } .td-inv-slot-1, .td-inv-slot-2 { top: 100px; } }
 /* demostració de λ: anell i enemics vulnerables */
 @keyframes tdbook-ring { 0% { transform: scale(0.3); opacity: 1; } 100% { transform: scale(9); opacity: 0; } }
-/* sala: el que es pot tocar brilla suau i poc sovint (abans cansava la vista) */
-.td-art { animation: td-hint calc(9s / var(--tv, 1)) ease-in-out infinite; }
-.td-art:nth-of-type(2n) { animation-delay: calc(3s / var(--tv, 1)); }
-.td-art:nth-of-type(3n) { animation-delay: calc(6s / var(--tv, 1)); }
-@keyframes td-hint { 0%, 86%, 100% { filter: none; } 93% { filter: drop-shadow(0 0 4px rgba(201, 191, 255, 0.45)); } }
+/* sala: brilla només en passar-hi per damunt o si hi ha alguna cosa nova (.td-news; Marc, 28/12) */
 .td-art.hot { animation: none; filter: drop-shadow(0 0 5px rgba(201, 191, 255, 0.7)); }
 
 /* millores: el cristall al centre s'encén a mesura que en compres */

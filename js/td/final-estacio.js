@@ -10,7 +10,7 @@ const tdFinalLlest = () => tdFinalMeitat() && !tdFinalFet() && (tdFinalAltra() |
 function tdFinalVa() {
   if (!tdFinalLlest() || tdComic) return; $("ship-info").hidden = true;
   const premi = () => { const base = tdA2Room(), id = TD_FINAL_PREMI[base]; if (td.owned[id]) return; tdUniqGive(id, base); tdFet("dia"); tdSave();
-    { if (!$("ship").hidden) tdShipGo(tdShipRoom); tdUniqDialog("Criatura Única", TD_DEFENDERS[id].name, `<div class="uniq-art rar-unica">${tdCreatureSvg(id)}</div>`, "Ha nascut amb el primer dia. És al grimori, a la pestanya de les Úniques, i va a totes les sales."); } };
+    { if (!$("ship").hidden) tdShipGo(tdShipRoom); tdUniqDialog("Criatura Única", TD_DEFENDERS[id].name, `<div class="uniq-art rar-unica">${tdCreatureSvg(id)}</div>`, "Ha nascut amb el primer dia. És al grimori, a la pestanya de les Úniques, i va a totes les sales.", "D'acord", () => { if (!$("ship").hidden) tdMissatgesOpen("final"); }); } }; // (i en tancar-lo arriba l'enhorabona de Blai i Quim: parella.js)
   const tercer = () => td.comics.estacio4 ? premi() : tdComicOpen("estacio4", premi), segon = () => td.comics.estacio3 ? tercer() : tdComicOpen("estacio3", tercer);
   if (td.comics.estacio2) segon(); else tdComicOpen("estacio2", segon);
 }

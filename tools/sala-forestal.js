@@ -174,7 +174,7 @@ const fern = (x, y, s, flip = 1) => { // falguera: fulles corbades amb folíols
   s += stump(x, z, 0.45, h, { side: "#553a26" });
   const [cx, cy] = P(x, 1.45, z), k = cam.scale(z) / 110;
   // la llum, centrada en l'ou de jade (el centre del dibuix de %CRYSTAL% queda 6 unitats amunt) i surant amb ell
-  s += `<g class="sl-crystal" transform="translate(${r(cx)} ${r(cy)}) scale(${k.toFixed(3)})"><g class="sl-bob"><ellipse cx="0" cy="-6" rx="56" ry="66" fill="${GLOW}" opacity="0.1"/>%CRYSTAL%</g></g>`;
+  s += `<g class="sl-crystal" transform="translate(${r(cx)} ${r(cy)}) scale(${k.toFixed(3)})"><g class="sl-bob">%CRYSTAL%</g></g>`;
   // arrels que pugen de la soca i abracen la base del cristall
   for (const sx of [-1, 1]) s += ribbon(curve([[x + sx * 0.3, h, z - 0.1], [x + sx * 0.32, h + 0.25, z - 0.1], [x + sx * 0.12, h + 0.42, z - 0.12], [x - sx * 0.05, h + 0.5, z - 0.12]], 6), 0.08, 0.02, BARK_L);
   add(s, { spot: "upgrades", title: "Cristall de la soca: millores (vida, maná, saber)", hit: bbox([[x - 0.5, 0, z], [x + 0.5, 2.2, z]]) });
@@ -274,14 +274,13 @@ const fern = (x, y, s, flip = 1) => { // falguera: fulles corbades amb folíols
   for (const [x, zz] of shrooms) { const [px, py] = P(x, 0, zz), k = cam.scale(zz) / 100; s += `<g class="fo-glow">${mushroom(px, py, 9 * k + 4, zz > z ? "#d8f088" : "#e8ff9a")}</g>`; }
   // pergamí d'escorça de bedoll amb un cordill i un segell de cera en forma de fulla
   const [px, py] = P(0, 0.75, z), k = cam.scale(z) / 100;
-  const halo = `<ellipse rx="64" ry="46" fill="${GLOW}" opacity="0.12"/>`;
   const paper = `<path d="M-30 -24 Q-8 -28 30 -24 L30 22 Q8 26 -30 22 Z" fill="#f2efe6" stroke="#c8c2b0" stroke-width="1.2"/>
     <g fill="#3a3530" opacity="0.7"><rect x="-24" y="-14" width="7" height="1.6" rx="0.8"/><rect x="10" y="-10" width="9" height="1.6" rx="0.8"/><rect x="-14" y="12" width="6" height="1.4" rx="0.7"/><rect x="18" y="14" width="5" height="1.4" rx="0.7"/></g>
     <circle cy="-2" r="11" fill="none" stroke="${LEAF}" stroke-width="1.2"/><path d="M0 -12 C6 -6 6 2 0 8 C-6 2 -6 -6 0 -12 Z M0 -10 V7" fill="none" stroke="${LEAF_D}" stroke-width="1"/>`;
   const roll = yy => `<rect x="-34" y="${yy - 4}" width="68" height="8" rx="4" fill="#6a4a2a"/><rect x="-34" y="${yy - 4}" width="68" height="3" rx="1.5" fill="#8a6a40" opacity="0.8"/>
     <circle cx="-36" cy="${yy}" r="4.2" fill="#5a3a20"/><circle cx="36" cy="${yy}" r="4.2" fill="#5a3a20"/>`;
   const seal = `<path d="M-2 24 C-8 30 -4 36 0 34 C4 36 8 30 2 24" fill="#c9a050"/><path d="M0 22 C5 26 5 31 0 35 C-5 31 -5 26 0 22 Z" fill="${LEAF}" stroke="${LEAF_D}" stroke-width="0.8"/>`;
-  s += `<g class="sl-scroll" transform="translate(${r(px)} ${r(py)}) scale(${k.toFixed(3)})"><g class="sl-bob">${halo}<g transform="rotate(-5)">
+  s += `<g class="sl-scroll" transform="translate(${r(px)} ${r(py)}) scale(${k.toFixed(3)})"><g class="sl-bob"><g transform="rotate(-5)">
     <g class="sl-paper">${paper}</g><g class="sl-roll-t">${roll(-26)}</g><g class="sl-roll-b">${roll(24)}${seal}</g></g></g></g>`;
   add(s, { spot: "gacha", title: "Cercle de bolets: invocar criatures amb pergamins", hit: bbox([[-rx - 0.1, 0, z - rz], [rx + 0.1, 0, z + rz], [0, 1.4, z]]) });
 }
@@ -325,7 +324,6 @@ function openBook(plane, { cover, page, line: lc, lines = [7, 7], ink = [] }) {
     ["#2f6a2a", 2.6, [[0.25, 0.3], [0.17, 0.55], [0.25, 0.85], [0.33, 0.55], [0.25, 0.3]]], ["#2f6a2a", 1.8, [[0.25, 0.3], [0.25, 0.8]]],
     ["#2f6a2a", 1.4, [[0.25, 0.45], [0.2, 0.52]]], ["#2f6a2a", 1.4, [[0.25, 0.6], [0.3, 0.67]]]] });
   const [gx, gy] = P(-2.3, 1.62, 2.5), gk = cam.scale(2.5) / 100;
-  g += `<ellipse cx="${r(gx)}" cy="${r(gy)}" rx="${r(62 * gk)}" ry="${r(34 * gk)}" fill="${GLOW}" opacity="0.12"/>`;
   // damunt, sura una fulla, una gla i una llavor (es mouen)
   g += `<g transform="translate(${r(gx)} ${r(gy - 20 * gk)}) scale(${gk.toFixed(3)})">
     <g class="sl-glyph">${leaf(-22, 0, 14, -20, LEAF_L)}</g>

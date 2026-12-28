@@ -218,7 +218,7 @@ Amagat a la web fins al final. Les mecàniques, amb `tdbSistema` (07b-sistemes.j
 ## Moll, amistat i joc de Set (ronda del 26/12)
 
 **Moll.** La forma ja val. L'estètica és de maquinària: engranatges, llautó, ferro fosc, ivori i tubs amb manòmetres (res de palau). Tot es mou amb sentit:
-- Els engranatges veïns giren al revés i a la mateixa velocitat a la vora; els pinyons de baix espenten la cremallera i la cremallera fa girar la comporta.
+- Els engranatges veïns giren al revés i a la mateixa velocitat a la vora; els pinyons de baix espenten la cremallera i la cremallera fa girar la roda gran.
 - Per les finestres: el planeta gira, l'aurora ondula, les estrelles passen, el sol menut passa flotant i de tant en tant cau un estel.
 - Només `transform` i `opacity`; es para si no es veu o si el mòbil demana menys moviment.
 

@@ -312,3 +312,10 @@ body.tdb-away #tdb-llum { display: none; }
 .mj-expl { margin: 12px 0 0; padding: 10px 14px; border-radius: 12px; background: #4a2f7a; color: #fff; font-size: 1.08rem; text-align: center; } .mj-carta ~ .mj-instr { grid-template-columns: 1fr 1fr; }
 .mj-qui { position: absolute; right: 2px; bottom: -4px; width: 108px; pointer-events: none; } .mj-qui svg { display: block; width: 100%; height: auto; } .mj-qui .dl-o { display: none; }
 @media (max-width: 480px) { .mj-paper { padding: 14px 78px 14px 14px; font-size: 1.05rem; } .mj-qui { width: 84px; } }
+/* l'enhorabona i les pedres de Blai i Quim (js/td/parella.js) */
+.tde-vin:not(.cm-panel) { flex: 0 1 auto; min-height: 90px; border: 3px solid #0b0d16; border-radius: 8px; overflow: hidden; } .tde-vin:not(.cm-panel) svg { display: block; width: 100%; height: 100%; }
+.tde-lletra { flex: 0 1 auto; min-height: 0; overflow-y: auto; line-height: 1.5; } .tde-lletra p { margin: 0 0 8px; }
+.tde-pedres { flex: 1 1 auto; min-height: 0; overflow-y: auto; margin: 0; padding: 0 6px 0 0; list-style: none; display: grid; gap: 8px; }
+.tde-pedres li { padding: 9px 12px; border-left: 4px solid #ffc88a; border-radius: 6px; background: rgba(255, 200, 138, 0.09); } .tde-pedres p { margin: 0; line-height: 1.45; } .tde-pedres b { display: block; margin-top: 3px; color: #ffc88a; font-size: 0.86rem; } .tde-pedres .falta { border-left-color: #4a4468; background: none; color: #a79fc4; padding-block: 4px; }
+#tdsp-ast .toc { display: none; } #tdsp-ast.porta .toc { display: block; cursor: pointer; } #tdsp-ast .nota { animation: tde-nota 1.4s ease-in-out infinite; } @keyframes tde-nota { 50% { opacity: 0.55; } } #tdsp-ast:focus-visible { outline: none; } #tdsp-ast:focus-visible .dit { stroke: #f2c200; stroke-width: 0.12; }
+@media (prefers-reduced-motion: reduce) { #tdsp-ast .nota { animation: none; } }

@@ -34,7 +34,7 @@ function tdCinturoMou(s) {
 // (El seu temps va més de pressa que el dels planetes: si no, tardaria hores a creuar el mapa)
 const TD_ASTEROIDE = { cada: 480, primer: 150, r: 40, v: 250, G: 9e6, pas: 1 / 30 };
 const TD_AST_MALLA = td3.malla(9241, [1.28, 0.92, 0.86], 0.3), TD_AST_TROSSOS = [[0.32, 26, 8, 3], [0.55, -22, 6, 5], [0.8, 12, 5, 7], [1.1, -10, 4, 4], [1.45, 20, 3.4, 6]]; // [quant de temps va darrere, a quin costat, mida, com de ràpid gira]
-const tdAsteroideSvg = () => `<g id="tdsp-ast" style="display:none" pointer-events="none"><path class="pols" fill="#cdb89a" opacity=".16"/><path class="pols" fill="#f0dfc4" opacity=".2"/>${TD_AST_TROSSOS.map(() => '<path class="tros" d="M-1 -.2L-.3 -.9L.7 -.6L1 .3L.2 .9L-.8 .6Z" fill="#8a7a70"/>').join("")}<g class="roca">${td3.pathsMalla(td3.tons(["#2a2430", "#5c5058", "#a08e84", "#e0cdb8"], 10), 0.02)}</g></g>`;
+const tdAsteroideSvg = () => `<g id="tdsp-ast" style="display:none"><g pointer-events="none"><path class="pols" fill="#cdb89a" opacity=".16"/><path class="pols" fill="#f0dfc4" opacity=".2"/>${TD_AST_TROSSOS.map(() => '<path class="tros" d="M-1 -.2L-.3 -.9L.7 -.6L1 .3L.2 .9L-.8 .6Z" fill="#8a7a70"/>').join("")}<g class="roca">${td3.pathsMalla(td3.tons(["#2a2430", "#5c5058", "#a08e84", "#e0cdb8"], 10), 0.02)}</g></g><g class="toc"><g class="nota" pointer-events="none"><circle r="1.5" fill="#ffe27a" opacity=".22"/><path d="M-.62 -.42H.62V.42H-.62Z" fill="#fff3cf" stroke="#5a3a1a" stroke-width=".1"/><path d="M-.6 -.38L0 .1L.6 -.38" fill="none" stroke="#5a3a1a" stroke-width=".1"/></g><circle class="dit" fill="transparent"/></g></g>`;
 // el camí: [x, y, z] cada TD_ASTEROIDE.pas segons
 function tdAsteroideCami(n, planetes) {
   const { v, G, pas } = TD_ASTEROIDE, z = td3.atzar(7919 * (n + 1) + 13); z(); const u = z() < 0.5 ? -1 : 1, A = [u * 3100, 300 + z() * 1300, -1900 + z() * 900], B = [-u * (250 + z() * 500), -500 + z() * 700, 500 + z() * 500], d = td3.unit(B.map((b, i) => b - A[i])), V = d.map(q => q * v), P = [...A], L = [];
@@ -47,10 +47,13 @@ function tdAsteroideCami(n, planetes) {
 }
 let tdAst = null; // la passada d'ara: { n, t0, L }
 function tdAsteroideMou(t) {
-  const g = document.getElementById("tdsp-ast"); if (!g || td3Quiet.matches) return; const { cada, primer, pas, r } = TD_ASTEROIDE;
-  tdAst ||= { n: Math.floor(t / 60) % 1000, t0: t + primer, L: null }; const s = t - tdAst.t0; if (s < 0) { if (g.style.display !== "none") g.style.display = "none"; return; }
+  const g = document.getElementById("tdsp-ast"), porta = typeof tdPedraPorta === "function" && tdPedraPorta(), quiet = td3Quiet.matches; if (!g || (quiet && !porta)) return; const { cada, primer, pas, r } = TD_ASTEROIDE;
+  if (g._porta !== porta) { g._porta = porta; g.classList.toggle("porta", porta); if (porta) { g.setAttribute("role", "button"); g.setAttribute("tabindex", "0"); g.setAttribute("aria-label", "Una pedra amb un missatge"); } else for (const q of ["role", "tabindex", "aria-label"]) g.removeAttribute(q); }
+  tdAst ||= { n: Math.floor(t / 60) % 1000, t0: t + primer, L: null }; let s = (t - tdAst.t0) * (porta ? 0.55 : 1); if (s < 0) { if (g.style.display !== "none") g.style.display = "none"; return; }
   tdAst.L ||= tdAsteroideCami(tdAst.n, tdMapaPlanetes().map(p => [tdOrbit3(p, tdOrbitE(p, t)), p.pes / TD_SOL_PES]));
   const L = tdAst.L, on = q => { const k = Math.max(0, Math.min(L.length - 1.001, q / pas)), i = Math.floor(k); return tdPla(L[i].map((v, j) => v + (L[i + 1][j] - v) * (k - i))); }, gran = z => 3600 / (3600 - Math.min(2600, z * 2300)); // (més prop, més gran)
+  // (la que porta un missatge va a poc més de la meitat de velocitat, que s'ha de poder tocar)
+  if (quiet) s = L.length * pas * 0.4; // (amb «reduir el moviment», la pedra que porta un missatge s'espera quieta)
   if (s > L.length * pas) { tdAst = { n: tdAst.n + 1, t0: t + cada, L: null }; g.style.display = "none"; return; }
   if (g.style.display) g.style.display = ""; const [x, y, z] = on(s), K = r * gran(z) * TD_MAPA.k, capa = document.getElementById(z < 0 ? "tdsp-ast-t" : "tdsp-ast-d"); if (g.parentNode !== capa) capa.append(g);
   const E = g._f ||= { pols: g.querySelectorAll(".pols"), tros: [...g.querySelectorAll(".tros")], roca: g.querySelector(".roca"), cares: [...g.querySelector(".roca").children] };
@@ -60,7 +63,10 @@ function tdAsteroideMou(t) {
   // la roca, que volta de dos maneres alhora
   const a = s * 0.9, b = s * 0.55, [c1, s1, c2, s2] = [Math.cos(a), Math.sin(a), Math.cos(b), Math.sin(b)], P = TD_AST_MALLA.V.map(([X, Y, Z]) => { const u = X * c1 + Z * s1, w = Z * c1 - X * s1; return [u * c2 - Y * s2, u * s2 + Y * c2, w]; });
   E.roca.setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${K.toFixed(2)})`); td3.pintaMalla(E.cares, P, TD_AST_MALLA.F, td3.unit([800 - x, 450 - y, Math.max(-250, -z * 2300) + 300]), 10);
+  if (porta) { const T = g._toc ||= [g.querySelector(".toc"), g.querySelector(".dit"), 24 / (g.ownerSVGElement.getScreenCTM()?.a || 1)]; T[0].setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${K.toFixed(2)})`); T[1].setAttribute("r", Math.max(1.8, T[2] / K).toFixed(2)); } // (amb el dit, un cercle de 24 px com a mínim)
 }
+// ja l'has llegida: esta pedra se'n va, i la pròxima tarda el de sempre
+function tdAsteroideFora() { if (!tdAst) return; tdAst = { n: tdAst.n + 1, t0: tdMapaHora() + TD_ASTEROIDE.cada, L: null }; const g = document.getElementById("tdsp-ast"); if (g) g.style.display = "none"; }
 // la fitxa d'un planeta que encara no està fet
 const tdPlanetaEsbos = () => `<p class="muted">🔒 Encara no s'hi pot anar.</p><p class="muted">🧪 Plantilla: només es veu en proves.</p>`;
 const tdMapaNous = () => tdNousVistos(); // (el cinturó va amb els planetes nous: mentre no se n'ha descobert cap, no es veu)

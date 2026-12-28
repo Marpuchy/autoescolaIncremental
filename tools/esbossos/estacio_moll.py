@@ -96,11 +96,9 @@ def moll():
     s+="".join(rebl([(800+(k+.5)*(120+q)+d,Y(800+(k+.5)*(120+q),yy)) for d in(-40-q*.3,40+q*.3)],3.2) for k in range(-9,9) for yy,q in((666,4),(740,24)))
     for x in A: s+=f'<path d="M{x-w} {Y(x,652):.0f}H{x+w}L{800+(x+w-800)*1.5:.0f} 900H{800+(x-w-800)*1.5:.0f}Z" fill="#cfeaff" opacity=".07"/>'
     s+=cinta(700,734,F1)+cinta(706,728,LL,.55)+"".join(en(x,0,f'<path d="M-3 700H3V734H-3Z" fill="{F3}"/>') for x in range(-30,1650,19))+cinta(699,703,B3)+cinta(731,735,B3)
-    # dreta: comporta amb corona dentada i diafragma
-    ir="".join(f'<path d="M0 0L{118*cos(radians(k*60)):.0f} {118*sin(radians(k*60)):.0f}A118 118 0 0 1 {118*cos(radians(k*60+60)):.0f} {118*sin(radians(k*60+60)):.0f}L{44*cos(radians(k*60+92)):.0f} {44*sin(radians(k*60+92)):.0f}Z" fill="{(I2,I1)[k%2]}" stroke="{F2}" stroke-width="4" stroke-linejoin="round"/>' for k in range(6))
-    # la comporta roda damunt de la cremallera, tota davant de la paret i per damunt del terra
-    ND=42;xd=PAS*52+22.5;R=ND*m/2
-    s+=f'<g transform="translate({xd} {Y(xd,610)-R:.1f})">'+cx(0,0,150,F1)+f'<g class="rd" style="--t:{T*ND/N:.1f}s;--s:reverse">{roda(ND,m,6,(B2,B3,B1),pi/2,0).split(">",2)[2][:-8]}</g>'+cx(0,0,136,F3)+cx(0,0,126,B3)+ir+cx(0,0,46,F2)+cx(0,0,38,B2)+cx(0,0,28,LC)+cx(-8,-9,8,"#fff")+rebl([(131*cos(radians(a)),131*sin(radians(a))) for a in range(0,360,30)],4)+"</g>"
+    # dreta: una roda gran que gira damunt de la cremallera, amb un rellotge al mig. (Marc, 28/12: abans era una comporta; ara la porta és com les altres, a la vora)
+    ND=28;xd=PAS*51+10;R=ND*m/2
+    s+=f'<g transform="translate({xd} {Y(xd,610)-R:.1f})">'+f'<g class="rd" style="--t:{T*ND/N:.1f}s;--s:reverse">{roda(ND,m,6,(B2,B3,B1),pi/2,0).split(">",2)[2][:-8]}</g>'+mano(0,0,34,250)+"</g>"
     return s
 def bastida(): # a l'esquerra del moll, fins que l'anell es tanca (va a banda: després, la sala continua)
     s='<path d="M-10 -10H182V910H-10Z" fill="#0b0a18"/>'+"".join(f'<circle cx="{rnd.uniform(0,176):.0f}" cy="{rnd.uniform(20,880):.0f}" r="{rnd.choice((1,1.6,2.4))}" fill="#fff" opacity=".7"/>' for _ in range(34))

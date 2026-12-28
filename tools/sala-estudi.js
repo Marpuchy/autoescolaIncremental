@@ -231,7 +231,6 @@ add(rugSvg(-W + 0.02, -2.6, 6.75, 7.65, { base: "#1f2a4a", inner: "#2a3a66", lin
   const gl = lectern({ x: -2.2, z: 2.3, top: 0.95 });
   g += gl.svg;
   const [gx, gy] = P(-2.2, 1.2, 2.3), gk = cam.scale(2.3) / 100;
-  g += `<ellipse cx="${r(gx)}" cy="${r(gy)}" rx="${r(62 * gk)}" ry="${r(34 * gk)}" fill="${V}" opacity="0.16"/>`;
   // a la pàgina de l'esquerra, el + d'una criatura dibuixat a tinta; a la dreta, el text
   g += openBook(gl.plane, { cover: "#3a2a7a", page: "#efe6d0", line: "#8a80c8", lines: [2, 7], ink: [
     ["#5a43d6", 3, [[0.25, 0.78], [0.25, 0.38]]], ["#5a43d6", 3, [[0.13, 0.58], [0.37, 0.58]]],
@@ -247,7 +246,6 @@ add(rugSvg(-W + 0.02, -2.6, 6.75, 7.65, { base: "#1f2a4a", inner: "#2a3a66", lin
   const bl = lectern({ x: 3.7, z: 4.6, top: 0.95 });
   s += bl.svg;
   const [bx, by] = P(3.7, 1.2, 4.6), bk = cam.scale(4.6) / 100;
-  s += `<ellipse cx="${r(bx)}" cy="${r(by)}" rx="${r(66 * bk)}" ry="${r(36 * bk)}" fill="${RED}" opacity="0.14"/>`;
   // a la pàgina dreta, la Notificació dibuixada a tinta (campana amb el «1»); a l'esquerra, les notes
   s += openBook(bl.plane, { cover: "#3a1414", page: "#c9b48e", line: "#7a2a22", lines: [7, 1], ink: [
     ["#5a2a1a", 2.4, [[0.64, 0.3], [0.67, 0.42], [0.67, 0.6], [0.7, 0.72], [0.75, 0.76], [0.8, 0.72], [0.83, 0.6], [0.83, 0.42], [0.86, 0.3], [0.64, 0.3]]],
@@ -271,7 +269,6 @@ add(rugSvg(-W + 0.02, -2.6, 6.75, 7.65, { base: "#1f2a4a", inner: "#2a3a66", lin
   // pergamí d'invocació que sura: paper vell desplegat entre dos rotlles de fusta amb poms, un cercle
   // d'invocació dibuixat a tinta que brilla i un segell de cera que el tanca per baix
   const sc = [];
-  sc.push(`<ellipse rx="64" ry="46" fill="${PINK}" opacity="0.13"/>`);
   sc.push(`<path d="M-30 -24 Q-8 -28 30 -24 L30 22 Q8 26 -30 22 Z" fill="#e9dcbc" stroke="#b89a6a" stroke-width="1.2"/>`); // paper, una mica corbat
   sc.push(`<path d="M-30 -24 Q-8 -28 30 -24 L30 -16 Q8 -20 -30 -16 Z" fill="#d6c49c" opacity="0.7"/>`); // ombra del rotlle de dalt
   sc.push(`<g fill="none" stroke="#a88a5a" stroke-width="0.8" opacity="0.6"><path d="M-24 14 h14 M-24 18 h10 M12 14 h12 M16 18 h8"/></g>`); // línies d'escriptura

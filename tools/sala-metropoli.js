@@ -196,7 +196,6 @@ function gratacel() {
       for (let i = 0; i < 4; i++) g += quad(face(sB, "front"), 0.12, 0.72 - i * 0.16, 0.12 + (i % 2 ? 0.4 : 0.65), 0.78 - i * 0.16, `fill="${dx < 0 ? CY : dx > 0 ? MG : GR}" opacity="0.7"`);
     }
     const [gx, gy] = P(x, 1.3, z), gk = cam.scale(z) / 100;
-    g += `<ellipse cx="${r(gx)}" cy="${r(gy)}" rx="${r(66 * gk)}" ry="${r(34 * gk)}" fill="${VI}" opacity="0.14"/>`;
     g += `<g class="sl-float" transform="translate(${r(gx)} ${r(gy - 30 * gk)}) scale(${gk.toFixed(3)})" font-family="ui-monospace, monospace" font-weight="700" font-size="13">
       <text class="sl-glyph" x="-22" y="-4" fill="${VI}">π</text><text class="sl-glyph" x="2" y="-12" fill="${GR}">{}</text><text class="sl-glyph" x="22" y="-2" fill="${CY}">∀</text></g>`;
     add(g, { spot: "grimori", title: "Escriptori de control: les teues criatures i l'equip", hit: bbox([[x - 0.5, 0, z - 0.2], [x + 0.5, 0, z + 0.3], [x, 1.6, z]]) });
@@ -448,7 +447,6 @@ function parc() {
     g += poly([pl(0, 0), pl(0.49, 0), pl(0.49, 1), pl(0, 1)], `fill="#f4ecd8"`) + poly([pl(0.51, 0), pl(1, 0), pl(1, 1), pl(0.51, 1)], `fill="#ece2c8"`);
     for (let i = 0; i < 4; i++) g += `<path d="${pathOn(pl, [[0.08, 0.78 - i * 0.16], [0.4, 0.78 - i * 0.16]])}" stroke="#7a6a4a" stroke-width="1.4"/><path d="${pathOn(pl, [[0.6, 0.78 - i * 0.16], [0.92, 0.78 - i * 0.16]])}" stroke="#7a6a4a" stroke-width="1.4"/>`;
     const [gx, gy] = P(x, 0.95, z), gk = cam.scale(z) / 100;
-    g += `<ellipse cx="${r(gx)}" cy="${r(gy)}" rx="${r(60 * gk)}" ry="${r(30 * gk)}" fill="${LEAF}" opacity="0.14"/>`;
     g += `<g class="sl-float" transform="translate(${r(gx)} ${r(gy - 20 * gk)}) scale(${gk.toFixed(3)})"><text class="sl-glyph" x="-20" y="-4" font-size="15" fill="${LEAF}">🍃</text><text class="sl-glyph" x="6" y="-12" font-size="13" fill="${AM}">✦</text></g>`;
     add(g, { spot: "grimori", title: "Banc del parc amb el grimori: les teues criatures i l'equip", hit: bbox([[x - 0.55, 0, z - 0.2], [x + 0.55, 0, z + 0.2], [x, 1.3, z]]) });
   }

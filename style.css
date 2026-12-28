@@ -613,17 +613,11 @@ button.lbtn:disabled { background: #555c68; color: #8893a3; }
 /* fora de l'escena (si la pantalla no és 16:9) continuen la paret i el terra */
 .hub-scene { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; background: linear-gradient(#ebe5d6 50%, #d6d2c8 50%); }
 .hub-scene svg { width: 100%; height: 100%; display: block; }
-/* punts interactius: la zona de toc (.hub-hit) va damunt de tot; el dibuix (.hub-art) brilla suaument de tant en tant */
+/* punts interactius: la zona de toc (.hub-hit) va damunt de tot; el dibuix (.hub-art) només brilla en passar-hi per damunt (Marc, 28/12) */
 .hub-hit { cursor: pointer; outline: none; }
 .hub-hit.locked { cursor: not-allowed; }
 .hub-hit:focus-visible { stroke: #f2c200; stroke-width: 3; stroke-dasharray: 8 6; }
-.hub-art { animation: hub-hint 3.2s ease-in-out infinite; }
-@keyframes hub-hint {
-  0%, 70%, 100% { filter: none; }
-  82%           { filter: drop-shadow(0 0 8px rgba(242, 194, 0, 0.75)); }
-}
-.hub-art.hot { animation: none; filter: drop-shadow(0 0 10px #f2c200) drop-shadow(0 0 2px #f2c200); }
-.hub-art.locked { animation: none; }
+.hub-art.hot { filter: drop-shadow(0 0 10px #f2c200) drop-shadow(0 0 2px #f2c200); }
 /* reflex de la granoteta a l'espill (girada, com en un espill de debò) */
 .hub-reflection {
   width: 100%; height: 100%; position: relative; overflow: hidden; transform: scaleX(-1); /* el fons és el del cristal */
