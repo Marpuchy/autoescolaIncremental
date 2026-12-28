@@ -20,12 +20,12 @@
  * @property {{ q: string, r: number, f: number, c?: string }[]} [decorat]   les coses dibuixades al fons que fan llum: q, el selector; el lloc i el color, els del dibuix (o c)
  */
 const TDB_LLUMS = {
-  1: { cami: 86, fosc: 0.5 }, // la Biblioteca Arcana: tancada i a les fosques. Només el cristall, la torre i les criatures
-  2: { cami: 80, fosc: 0.45, decorat: [{ q: ".tdb-led", r: 230, f: 0.6 }] }, // el Laboratori: els LED soldats a la placa
-  3: { cami: 84, fosc: 0.45, decorat: [{ q: ".tdb-led", r: 190, f: 0.3 }] }, // els Servidors: les llumetes dels racks
-  4: { cami: 92, fosc: 0.3, llums: [{ x: -260, y: -420, c: "196,214,255", r: 2500, f: 0.62 }] }, // el Núvol: a l'aire lliure, de nit. La lluna, dalt a l'esquerra
-  5: { cami: 90, fosc: 0.45, decorat: [{ q: ".tdb-jelly", r: 300, f: 0.6, c: "197,140,255" }, { q: ".tdb-led", r: 90, f: 0.2 }] }, // el Servidor Abissal: ací baix no arriba el sol. Les meduses i els racks enfonsats
-  6: { cami: 84, fosc: 0.5, decorat: [{ q: ".tdb-slide", r: 520, f: 0.8 }] }, // la Defensa del TFG: la sala d'actes amb els llums apagats, i la pantalla
+  1: { cami: 86, fosc: 0.57 }, // la Biblioteca Arcana: tancada i a les fosques. Només el cristall, la torre i les criatures
+  2: { cami: 80, fosc: 0.55, decorat: [{ q: ".tdb-led", r: 230, f: 0.6 }] }, // el Laboratori: els LED soldats a la placa
+  3: { cami: 84, fosc: 0.55, decorat: [{ q: ".tdb-led", r: 190, f: 0.3 }] }, // els Servidors: les llumetes dels racks
+  4: { cami: 92, fosc: 0.4, llums: [{ x: -260, y: -420, c: "196,214,255", r: 2500, f: 0.62 }] }, // el Núvol: a l'aire lliure, de nit. La lluna, dalt a l'esquerra
+  5: { cami: 90, fosc: 0.55, decorat: [{ q: ".tdb-jelly", r: 300, f: 0.6, c: "197,140,255" }, { q: ".tdb-led", r: 90, f: 0.2 }] }, // el Servidor Abissal: ací baix no arriba el sol. Les meduses i els racks enfonsats
+  6: { cami: 84, fosc: 0.6, decorat: [{ q: ".tdb-slide", r: 520, f: 0.8 }] }, // la Defensa del TFG: la sala d'actes amb els llums apagats, i la pantalla
 };
 // les criatures que fan llum, i quanta: les d'un element que brilla, i les que ja en fan a les fosques de l'Abisme (light)
 const TDB_BRILLA = { llum: 1, foc: 0.9, electric: 0.9, neo: 0.9, arca: 0.6, buit: 0.6 };
