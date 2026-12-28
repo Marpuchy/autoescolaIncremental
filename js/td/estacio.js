@@ -58,14 +58,14 @@ function tdPlanetaViu(n, damunt = "", t = 60) { // (damunt: les flors i les case
 // L'Estació al mapa dels planetes (Marc, 26/12): l'anell, inclinat com el de Saturn: passa per darrere de la Glacera i per davant. Els trossos fets són
 // de llanda i llum; els que falten, un dibuix a ratlles. I la Glacera, viva segons les peces. Fins que no llegiu la nota del plànol, res
 const tdEstacioAlMapa = () => tdEstacioOberta() && !!tdMeu().estacio.nota;
-function tdEstacioMapa(gel) { // gel: el dibuix de la Glacera, per a quan encara no hi ha cap peça
+function tdEstacioMapa(gel, llum = "") { // gel: el dibuix de la Glacera, per a quan encara no hi ha cap peça; llum: la del sol (planetes-llum.js)
   const n = tdPecesFetes(), T = f => TD_ESTACIO.map((_, i) => f(i * TDE_PAS + 1.5, (i + 1) * TDE_PAS - 1.5, i === 6, tdPecaTe(i))).join("");
   const cantell = T((a, b, sol, fet) => fet ? `<path d="${tdeTros(404, 300, a, b)}" fill="${sol ? "#8a5a14" : "#4a2f12"}"/>` : ""); // (el gruix, per davall)
   const cara = T((a, b, sol, fet) => fet ? `<path d="${tdeTros(404, 300, a, b)}" fill="#2a1b0c"/><path d="${tdeTros(396, 308, a, b)}" fill="${sol ? "#d99a28" : "#a8722a"}"/><path d="${tdeTros(396, 372, a, b)}" fill="${sol ? "#fff0b8" : "#ffd98a"}"/>${[6, 19, 32].map(g => `<path d="${tdeTros(362, 324, a + g, a + g + 10)}" fill="${sol ? "#fffbe6" : "#bff4ff"}"/>`).join("")}`
     : `<path d="${tdeTros(396, 312, a, b)}" fill="#bfa8ff" fill-opacity="0.1" stroke="#bfa8ff" stroke-width="9" stroke-dasharray="30 20" opacity="0.85"/>`);
   // mig anell: el de dalt (darrere) o el de baix (davant). El retall està quiet i el que hi ha dins gira
   const mig = k => `<g transform="rotate(-18) scale(0.205 0.072)"><clipPath id="tde-mig${k}"><rect x="-440" y="${k ? 0 : -440}" width="880" height="${k ? 900 : 440}"/></clipPath><g clip-path="url(#tde-mig${k})"><g transform="translate(0 95)"><g class="tdsp-anell">${cantell}</g></g><g class="tdsp-anell">${cara}</g></g></g>`;
-  return `${mig(0)}${tdFarMapa(0)}${n ? `<g transform="scale(0.165)">${tdPlanetaViu(n, tdPrimPlaneta() + tdPobleAlPlanol(), 22)}</g>` : gel}${mig(1)}${tdFarMapa(1)}`;
+  return `${mig(0)}${tdFarMapa(0)}${n ? `<g transform="scale(0.165)">${tdPlanetaViu(n, tdPrimPlaneta() + tdPobleAlPlanol(), 22)}</g>` : gel}${llum}${mig(1)}${tdFarMapa(1)}`;
 }
 // Qui ix al plànol (Marc, 26/12): només qui ja viu a l'estació, a la seua sala. La resta de trossos no porten res; on està cada u ho diu el mapa dels
 // planetes (tdPlanetaGent), i s'hi parla allí on està: del plànol estant, no

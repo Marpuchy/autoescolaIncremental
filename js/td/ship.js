@@ -7,13 +7,14 @@
 
 // la nau, menuda, al mapa (es pot tocar)
 function tdShipIcon() {
-  return `<g class="tdsp-ship" data-ship="1" tabindex="0" role="button" aria-label="Entrar a la nau" transform="translate(-960 1290) scale(1.9) rotate(-8)">
+  return `<g class="tdsp-ship" data-ship="1" tabindex="0" role="button" aria-label="Entrar a la nau" transform="translate(-1203 1406) scale(2.15) rotate(-8)">
     <ellipse cx="10" cy="0" rx="120" ry="70" fill="#f2c200" opacity="0.07"/>
     <path d="M-80 0 Q-70 -32 -30 -36 H60 L90 -26 V26 L60 36 H-30 Q-70 32 -80 0 Z" fill="#c8d0dc" stroke="#6b7480" stroke-width="3"/>
     <path d="M-30 -36 V36 M20 -36 V36" stroke="#8a94a4" stroke-width="2"/>
     ${[-50, -5, 40].map(x => `<circle cx="${x}" cy="-8" r="7" fill="#4ad8ff" stroke="#2b313b" stroke-width="2"/>`).join("")}
     <rect x="90" y="-22" width="16" height="14" fill="#6b7480"/><rect x="90" y="8" width="16" height="14" fill="#6b7480"/>
     <path class="tdsp-ship-fire" d="M106 -15 l26 0 -26 6 Z M106 15 l26 0 -26 6 Z" fill="#ff8a1f"/>
+    <path d="M-80 0 Q-70 -32 -30 -36 H60 L90 -26 V26 L60 36 H-30 Q-70 32 -80 0 Z" fill="url(#tdsp-llnau)" pointer-events="none"/>
     <circle class="tdsp-ship-led" cx="-60" cy="20" r="3.5" fill="#3cc46a"/>
     <text x="10" y="62" text-anchor="middle" font-size="20" font-weight="800" fill="#f2c200">La nau</text></g>`;
 }
@@ -80,7 +81,7 @@ function tdShipSpot(id) {
   else if (id.startsWith("plant:")) tdShipInfo(SHIP_PLANTS[id.slice(6)]);
   else if (id.startsWith("memo:")) tdShipInfo(SHIP_MEMOS[id.slice(5)]);
   else if (id.startsWith("case:")) { const c = id.slice(5), p = TD_PLANETS.find(x => x.id === c) || TD_PLANETS[/^p\d$/.test(c) ? c[1] - 1 : -1] || { name: "???" }; // (p3…: el número del planeta)
-    tdShipInfo(tdHeartHave(p.id) ? { ...TD_HEARTS[p.id], comic: TD_COMICS[p.id] ? p.id : null } : { name: "Vitrina buida", sci: p.hidden ? "???" : p.name, text: ["Quan salves este planeta, ací guardaràs el seu Cor."] }); }
+    tdShipInfo(tdHeartHave(p.id) ? { ...TD_HEARTS[p.id], comic: TD_COMICS[p.id] ? p.id : null } : { name: "Vitrina buida", sci: p.esbos || p.hidden ? "???" : p.name, text: ["Quan salves este planeta, ací guardaràs el seu Cor."] }); }
   else if (id === "cine" || id.startsWith("cine:")) tdCineOpen(id.slice(5) || undefined);
   else if (id === "notes") tdNotesOpen();
   else if (id === "estacio") tdPlanolOpen();
