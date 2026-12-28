@@ -58,7 +58,7 @@ const TD_OBJ_LLOC = { sac: [585, 775, 0.95], amaga1: [1112, 640, 0.52], amaga2: 
 const tdMisN = w => tdMeu().npc.mis[w] || 0, tdMisFetes = w => Math.floor(tdMisN(w) / 10), tdMisPas = w => tdMisN(w) % 10;
 const tdMissio = w => TD_MISSIONS[w]?.[tdMisFetes(w)] || null; // la que toca (o cap, si encara no n'hi ha més de fetes)
 const tdAmisSostre = w => { const M = tdMissio(w); return M ? M.cor * TD_COR : TD_AMIS_MAX; };
-function tdMissioFalta(w) { const M = tdMissio(w); if (!M) return "cors"; if (tdMisPas(w)) return null; /* (començada, ja no es para) */ if (tdCor(w) < M.cor) return "cors"; if (M.peca && tdMeu().estacio.niv[M.peca]?.e !== 3) return "peca"; return Object.keys(M.cal || {}).find(q => tdCor(q) < M.cal[q]) || (M.cor === 15 && TD_SEN_VAN.includes(w) ? tdFinalFalta(w) : null); }
+function tdMissioFalta(w) { const M = tdMissio(w); if (!M) return "cors"; if (tdMisPas(w)) return null; /* (començada, ja no es para) */ if (tdCor(w) < M.cor) return "cors"; if (M.peca && tdMeu().estacio.niv[M.peca]?.e !== 3) return "peca"; if (M.lluny && !tdNpcIdo(M.lluny)) return "ido"; return Object.keys(M.cal || {}).find(q => tdCor(q) < M.cal[q]) || (M.cor === 15 && TD_SEN_VAN.includes(w) ? tdFinalFalta(w) : null); }
 const tdMissioPosa = (w, n) => tdNpcFes(N => { N.mis[w] = n; });
 const tdMissioAvant = w => tdMissioPosa(w, tdMisN(w) + 1);
 const tdMissioBusca = w => { const M = tdMissio(w); return M && !tdMissioFalta(w) ? M.passos[tdMisPas(w)]?.busca || null : null; };
@@ -83,7 +83,7 @@ function tdPasFa(P, w, nom, seg, seguit = false) {
 }
 function tdMissioFi(w) {
   const n = tdMisFetes(w), M = tdMissio(w), ara = Date.now(); tdMissioPosa(w, (n + 1) * 10); tdAmistatPuja(w, TD_PUNTS.missio);
-  if (!n) { tdNpcFes(N => { N.viu[w] ||= ara; }); const i = tdNpcCasaN(w); if (tdViewingOf) { cloudTdLeave(); cloudVisitBanner(); } // (s'acaba la visita: a l'estació, a casa)
+  if (!n && !TD_NPCS[w].tard) { tdNpcFes(N => { N.viu[w] ||= ara; }); const i = tdNpcCasaN(w); if (tdViewingOf) { cloudTdLeave(); cloudVisitBanner(); } // (s'acaba la visita: a l'estació, a casa)
     tdFet("arriba", w); tdSave();
     if (!$("td-lobby").hidden) { $("td-lobby").hidden = true; document.body.classList.remove("td-open"); } tdOpenShip(tdSalaOberta(i) ? `sala${i + 1}` : "control"); toast(`🧳 ${TD_NPCS[w].nom} ja viu a l'estació`, "good"); }
   else if (tdNpcIdo(w)) { tdNpcFes(N => { N.dit[`ido${w}`] ||= ara; }); tdSave(); if (tdViewingOf) { cloudTdLeave(); cloudVisitBanner(); } tdOpenShip(`sala${tdNpcCasaN(w) + 1}`); } // (se n'ha anat: a la seua sala, sense dir res)
@@ -119,7 +119,7 @@ function tdNpcAlLloc(w, [x, y, h, penja], dibuix) {
   const banc = w === "tofol" && y === TD_NPC_CASA.tofol[1], g = `<g class="npc-casa">${penja ? `<path d="M${x} -900V${y - h + 14}" stroke="#f4e6d0" stroke-width="3"/>` : banc || y === TD_NPC_CASA.filo[1] ? "" : `<ellipse cx="${x}" cy="${y - 4}" rx="${h * 0.32}" ry="12" fill="#000" opacity="0.35"/>`}<g class="${penja ? "npc-sura" : "npc-viu"}">${dibuix}</g></g>`;
   return banc ? `${tdBanc()}<g clip-path="url(#npc-banc${tdBancId})">${g}</g>` : g;
 }
-const tdNpcCasa = i => [...tdFinalsSala(i), ...(typeof TD_ESTACIO_ART === "undefined" ? [] : (TD_ESTACIO[i].viu || []).filter(tdNpcViu).flatMap(tdNpcCasaDe))];
+const tdNpcCasa = i => [...tdFinalsSala(i), ...(typeof TD_ESTACIO_ART === "undefined" ? [] : (TD_ESTACIO[i].viu || []).filter(tdNpcViu).flatMap(tdNpcCasaDe)), ...tdBagaCistell(i)];
 function tdNpcCasaDe(w) {
   const [x, y, h, penja] = TD_NPC_CASA[w], a = h * 240 / 256;
   const R = tdNpcIdo(w) && TD_RECORDS[w], F = [{ svg: tdCasaCanvis(w) + tdEncCasa(w) }]; if (R) return [...F, { spot: `record:${w}`, title: R.title, hit: R.hit, svg: R.svg() }];

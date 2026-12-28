@@ -241,3 +241,11 @@ body.tdb-away #tdb-llum { display: none; }
 .co-f { animation: co-corre calc(1.5s / var(--tv, 1)) step-end infinite; } .co-f.k1 { animation-delay: calc(-1s / var(--tv, 1)); } .co-f.k2 { animation-delay: calc(-0.5s / var(--tv, 1)); }
 @keyframes co-corre { 0% { opacity: 1; } 34% { opacity: 0.45; } }
 @media (prefers-reduced-motion: reduce) { .co-f { animation: none; } }
+/* el cistell que es mou, i els minijocs de baga.js */
+@media (prefers-reduced-motion: no-preference) {
+  .bg-mou { transform-box: fill-box; transform-origin: 50% 100%; animation: bg-mou 2.6s ease-in-out infinite; }
+  .bg-torna { transform-box: fill-box; transform-origin: 50% 50%; animation: bg-torna 0.4s ease-out; }
+}
+@keyframes bg-mou { 0%, 52%, 100% { transform: none; } 60% { transform: translateY(-9px) rotate(-7deg); } 70% { transform: translateY(0) rotate(5deg); } 80% { transform: translateY(-6px) rotate(-3deg); } 90% { transform: translateY(0) rotate(2deg); } }
+@keyframes bg-torna { from { scale: 0.86; } 60% { scale: 1.04; } }
+.bg-espera { opacity: 0.55; }

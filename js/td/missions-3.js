@@ -113,7 +113,7 @@ const TD_POSTALS = [
   ["Hivern", "Biel camina més a poc a poc. Jo també he reduït la velocitat. El manual no ho diu, però s'entén.", "🧣"], ["La foto", "Hem pintat el meu retrat. Hi ixc amb huit dits. Diu que me'n va posar de més per si en perdia.", "🖍️"],
   ["Noranta-set", "Anit es va adormir al noranta-set. He dit jo els altres tres, fluixet.", "🌙"], ["Em quede", "Em quede ací. La cadira, la porta i la vela necessiten algú que els diga hola. No estigueu tristos: està a la pàgina 1.", "🚪"],
 ];
-const tdPostals = () => { const t = tdMeu().npc.dit.idoset; return t ? TD_POSTALS.map((_, i) => i).filter(i => Date.now() - t >= (2 + i * 4) * 864e5) : []; };
+const tdPostals = () => { const t = tdMeu().npc.dit.idoset; return t ? TD_POSTALS.map((_, i) => i).filter(i => i === TD_POSTAL_BAGA ? tdMisFetes("baga") > 0 : Date.now() - t >= (2 + i * 4) * 864e5) : []; };
 const tdPostalNoves = () => tdPostals().filter(i => !tdMeu().npc.dit[`postal${i}`]).length;
 function tdPostalsLlista() { // al registre
   if (!tdNpcIdo("set")) return ""; const L = tdPostals(), nova = i => !tdMeu().npc.dit[`postal${i}`]; if (!L.length) return '<h4 class="tde-enct">Postals</h4><p class="muted">Encara no n\'ha arribat cap.</p>';

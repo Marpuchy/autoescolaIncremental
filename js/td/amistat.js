@@ -15,6 +15,7 @@ const TD_NPCS = {}; // id → fitxa. trobat: el diàleg on us presenteu; des de 
  *  @typedef {{ qui: string[], niv: number, nom: string, per: string, lin: string[][], canvi?: string, avis?: string, joc?: string }} TdDialeg */
 const TD_DIALEGS = {}; // id → fitxa (els id es guarden a la partida: no es canvien mai)
 
+const tdNpcTots = () => Object.getOwnPropertyNames(TD_NPCS); // (també qui arriba més tard, que no ix en recórrer TD_NPCS)
 const tdNpcs = fitxes => Object.assign(TD_NPCS, fitxes);
 function tdDialegs(fitxes) {
   for (const [id, d] of Object.entries(fitxes)) {
@@ -26,7 +27,7 @@ function tdDialegs(fitxes) {
 
 const tdAmistat = npc => tdMeu().npc.amis[npc] || 0; // punts
 const tdCor = npc => Math.floor(tdAmistat(npc) / TD_COR); // cors sencers
-const tdDialegObert = id => !!TD_DIALEGS[id] && TD_DIALEGS[id].qui.every(q => tdCor(q) >= TD_DIALEGS[id].niv);
+const tdDialegObert = id => !!TD_DIALEGS[id] && TD_DIALEGS[id].qui.every(q => (!TD_NPCS[q].tard || tdMeu().npc.viu[q]) && tdCor(q) >= TD_DIALEGS[id].niv);
 const tdDialegVist = id => !!tdMeu().npc.vist[id];
 // els diàlegs que es poden tindre ara amb un personatge (o amb tots): primer els nous
 const tdDialegsOberts = (npc = null) => Object.keys(TD_DIALEGS).filter(id => tdDialegObert(id) && (!npc || TD_DIALEGS[id].qui.includes(npc))).sort((a, b) => tdDialegVist(a) - tdDialegVist(b));

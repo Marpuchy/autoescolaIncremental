@@ -114,7 +114,7 @@ const tdSalaOberta = i => i >= 0 && tdEstacioOberta() && tdPecaTe(i) && typeof T
 // siguen les secundàries, tdNpcViu dirà qui ja s'ha mudat; de moment, ningú (en proves es pot moblar: tdDev.mobles)
 let tdMoblesProva = false;
 const tdNpcCasaN = w => TD_ESTACIO.findIndex(e => e.viu?.includes(w)); // on viu (Marc, 28/12: Filomena, al mirador amb Ona)
-const tdNpcViu = w => tdMoblesProva || !!tdMeu().npc.viu[w];
+const tdNpcViu = w => (tdMoblesProva && !TD_NPCS[w].tard) || !!tdMeu().npc.viu[w];
 const tdSalaMoblada = i => !TD_ESTACIO[i].viu || TD_ESTACIO[i].viu.some(tdNpcViu);
 const tdMobles = (i, part) => { const m = tdSalaMoblada(i) ? TD_ESTACIO_SALES.mobles[TD_ESTACIO[i].art] || "" : "", [a, b = ""] = m.split("@@GENT@@"); return part === "davant" ? b : part === "darrere" ? a : a + b; }; // (els mobles que van davant de qui hi viu)
 const tdSalaDibuix = (i, part) => `<g class="ml-g${tdPecesFetes()}">${(TD_ESTACIO_SALES[TD_ESTACIO[i].art] + tdMobles(i, part)).replaceAll("@@CEL@@", tdCelAra)}</g>`; // (el planeta, segons les peces)

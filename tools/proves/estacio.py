@@ -64,7 +64,7 @@ with sync_playwright() as p:
     ev("td.estacio = tdEstacioNet({ nota: 1, fetes: 4 }); tdShipGo('control'); tdPlanolOpen('p3')"); pg.click("[data-shipspot='go:sala4']"); ok("del plànol, directe a una sala", aci() == noms[3]); pg.click("#ship-actions [data-shipspot=missatges]"); ok("a comunicacions, els missatges", ev("!!document.querySelector('[data-missatge]')"))
     ev("tdSave()"); pg.reload(); pg.wait_for_timeout(1500); pg.wait_for_function("tdShipRoom === 'sala4'", timeout=15000); ok("en recarregar, a la mateixa sala", ev("tdShipRoom") == "sala4", ev("tdShipRoom")); ev("td.comics.estacio1 = 1; td.estacio = tdEstacioNet({ nota: 1, fetes: 7 }); tdShipGo('sala1')")
     # tots els diàlegs, sencers, sense errors ni forats
-    ev("for (const q of Object.keys(TD_NPCS)) tdAmistatPuja(q, 150)")
+    ev("for (const q of tdNpcTots()) { if (TD_NPCS[q].tard) td.npc.viu[q] = 1; td.npc.amis[q] = 150; }")
     for id in ev("Object.keys(TD_DIALEGS)"):
         r = ev("""id => { tdDialegObri(id); const D = TD_DIALEGS[id], bad = []; let maxim = 0;
           for (let i = 0; i < D.lin.length; i++) { tdlgSencera(); const [w, c, , re] = D.lin[i]; if (!TD_ESTACIO_ART[w].car[c]) bad.push(w + ':' + c); if (re && !D.qui.some(q => q !== w && TD_ESTACIO_ART[q].car[re])) bad.push('reac:' + re);

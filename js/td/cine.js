@@ -35,7 +35,7 @@ const tdCineQuan = t => { if (!t) return ""; const d = Math.floor((new Date().se
 // en quin desplegable va un còmic: el del seu personatge, l'Estació o el planeta
 const tdCineGrup = m => { const C = TD_COMICS[m.id]; return tdCineTab === "comics" && C?.npc ? `npc:${C.npc}` : tdCineTab === "comics" && (C?.estacio || /^estacio/.test(m.id)) ? "estacio" : m.where || "terra-reis"; };
 const tdCineGrupNom = g => g.startsWith("npc:") ? ["💬", TD_NPCS[g.slice(4)]?.nom || g] : g === "estacio" ? ["🛰️", "L'Estació"] : g === "terra-reis" ? ["🎁", "Regals i premis"] : g === "ara" ? ["🕘", "Les últimes que has vist"] : g === "mai" ? ["✨", "Encara no les has tornat a vore"] : g === "tot" ? ["🔤", "Totes, per nom"] : g.startsWith("rar:") ? ["◆", TD_RARITIES[g.slice(4)]?.name || g] : [tdPlanetIcon(g), tdPlanetName(g)];
-const TD_CINE_ORDE = ["terra", "abisme", "metropoli", "glacera", "terra-reis", "estacio", "npc:tofol", "npc:ona", "npc:set", "npc:filo", "rar:mitic", "rar:mh", "rar:unica", "ara", "mai", "tot"];
+const TD_CINE_ORDE = ["terra", "abisme", "metropoli", "glacera", "terra-reis", "estacio", "npc:tofol", "npc:ona", "npc:set", "npc:filo", "npc:baga", "rar:mitic", "rar:mh", "rar:unica", "ara", "mai", "tot"];
 let tdCineL = []; // el que hi ha pintat, per a saber què s'ha triat
 function tdCineOpen(tab = tdCineTab) {
   if (TD_CINE_SEC[tab]) { tdCineF = { ...tdCineF0(), sec: tab }; tab = "criatures"; tdCineOb = null; } // (els cartells de la sala porten cada u a la seua secció)
