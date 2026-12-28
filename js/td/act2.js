@@ -115,32 +115,46 @@ function tdGoEarth() {
 // Planetes, de dins cap a fora. lore: el que diu el diari de bord de la nau
 // (la Invasió creuada no es veu ni al mapa ni a la nau fins que s'obri: `hidden`)
 const TD_PLANETS = [
-  { id: "terra", name: "La Terra", orbit: 310, ex: 0.05, per: 270, tilt: 0.48, rot: -3, r: 30, fase: 0.6, open: true,
+  { id: "terra", name: "La Terra", orbit: 310, ex: 0.05, per: 270, inc: 10, node: 240, r: 30, fase: 0.6, open: true,
     lore: "On va començar tot. Les distraccions dels sis mons eren l'avantguarda de l'Oblit, la força que es menja el que se sap. Ací ja l'hem fet recular.",
     look: "terra" },
-  { id: "abisme", name: "L'Abisme", orbit: 450, ex: 0.08, per: 290, tilt: 0.46, rot: 4, r: 52, fase: 2.4, open: true,
+  { id: "abisme", name: "L'Abisme", orbit: 366, ex: 0.05, per: 290, inc: 80, node: 243, r: 52, fase: 2.4, open: true,
     lore: "Un planeta d'oceà, fosc i fondo. L'Oblit hi té dues cares: el Silenci, que es menja el senyal dels cables submarins, i la Marea Negra, petroli i plàstic que ofeguen el bosc de kelp.",
     look: "abisme" },
   // (a la web publicada, mentre la Metròpoli no estiga oberta, es veu com abans: un planeta desconegut, tdPlanetView)
-  { id: "metropoli", name: "La Metròpoli", orbit: 590, ex: 0.11, per: 310, tilt: 0.47, rot: -4, r: 25, fase: 4.1, look: "metropoli",
+  { id: "metropoli", name: "La Metròpoli", orbit: 520, ex: 0.1, per: 310, inc: 45, node: 275, r: 25, fase: 4.1, look: "metropoli",
     lore: "Una ciutat-màquina que ho cobrix tot. L'Oblit hi té dues cares: l'Obsolescència, màquines fetes per a trencar-se que ho obliden tot en reiniciar, i la Ferralla, el que llancen, que s'amuntega i ofega els parcs.",
     hint: "Encara no se'n sap res. Els sensors de la nau només hi veuen boira." },
-  { id: "glacera", name: "La Glacera", orbit: 775, ex: 0.05, per: 320, tilt: 0.46, rot: 3, r: 23, fase: 5.6, look: "glacera",
+  { id: "glacera", name: "La Glacera", orbit: 775, ex: 0.05, per: 320, inc: 20, node: 45, r: 23, fase: 5.6, look: "glacera",
     lore: "Un planeta de gel i aurora. L'Oblit hi té dues cares contràries: el Zero Absolut, que ho congela tot perquè res no canvie, i el Desgel, que ho fon tot perquè res no quede.",
     hint: "Encara no se'n sap res. Arriben senyals estranys d'aquella òrbita." },
-  { id: "p5", name: "???", orbit: 800, tilt: 0.46, rot: 3, look: "unknown", lore: "Encara no se'n sap res. Està massa lluny per a veure'l bé." },
-  { id: "invasio", name: "La Invasió creuada", orbit: 830, tilt: 0.46, rot: 2, look: "invasio", hidden: true,
+  { id: "p5", name: "???", orbit: 800, inc: 5, node: 200, look: "unknown", lore: "Encara no se'n sap res. Està massa lluny per a veure'l bé." },
+  { id: "invasio", name: "La Invasió creuada", orbit: 830, inc: 5, node: 200, look: "invasio", hidden: true,
     lore: "L'origen de l'Oblit. Hi enfronta la natura i la màquina perquè les dues oblidin per què existixen. Només s'hi arriba havent salvat tots els altres planetes." },
 ];
-// Les òrbites (Marc, 28/12: irregulars però no massa, cap de dalt a baix, i com les de veritat). Són les lleis de Kepler: el·lipses amb el sol en un focus
+// Les òrbites (Marc, 28/12: cada una en el seu pla, amb un angle ben diferent, i com les de veritat). Són les lleis de Kepler: el·lipses amb el sol en un focus
 // (ex: com d'allargada; per: cap on té el punt més pròxim, en graus), que es recorren més de pressa com més prop del sol, i amb el període que puja com a³ᐟ²: com més
-// lluny, més lent (TD_KEPLER). Totes van en el mateix sentit i quasi en el mateix pla: tilt i rot són com es veu eixe pla. r: la mida.
+// lluny, més lent (TD_KEPLER). Cada una té el seu pla, que passa pel sol: inc és
+// quants graus s'inclina i node cap a on. Tot es calcula en 3D i es mira des d'un poc amunt (TD_VISTA). r: la mida.
 // Els de davant es veuen més grans que els de darrere: tdOrbitAt torna també la fondària. fase: on és en obrir el mapa
 const TD_KEPLER = 0.1 * 310 ** 1.5; // (la Terra, una volta cada minut)
-const tdOrbitPla = (p, E) => { const e = p.ex || 0, w = (p.per || 0) * Math.PI / 180, t = p.rot * Math.PI / 180, x = p.orbit * (Math.cos(E) - e), y = p.orbit * Math.sqrt(1 - e * e) * Math.sin(E), a = x * Math.cos(w) - y * Math.sin(w), b = (x * Math.sin(w) + y * Math.cos(w)) * p.tilt;
-  return [800 + a * Math.cos(t) - b * Math.sin(t), 450 + a * Math.sin(t) + b * Math.cos(t)]; };
-const tdOrbitAt = (p, s) => { const e = p.ex || 0, M = (p.fase || 0) + s * TD_KEPLER / p.orbit ** 1.5; let E = M; for (let i = 0; i < 4; i++) E -= (E - e * Math.sin(E) - M) / (1 - e * Math.cos(E)); const [x, y] = tdOrbitPla(p, E); return [x, y, (y - 450) / 390]; };
-const tdOrbitD = p => `M${Array.from({ length: 96 }, (_, i) => tdOrbitPla(p, i * Math.PI / 48).map(v => v.toFixed(1)).join(" ")).join("L")}Z`;
+const TD_VISTA = 28 * Math.PI / 180;
+// on és un planeta (E: angle dins de la seua el·lipse), en 3D: cap a la dreta, cap amunt i cap a qui mira
+const tdOrbit3 = (p, E) => { const G = Math.PI / 180, e = p.ex || 0, w = (p.per || 0) * G, i = (p.inc || 0) * G, o = (p.node || 0) * G, x = p.orbit * (Math.cos(E) - e), y = p.orbit * Math.sqrt(1 - e * e) * Math.sin(E), u = x * Math.cos(w) - y * Math.sin(w), v = x * Math.sin(w) + y * Math.cos(w);
+  return [u * Math.cos(o) - v * Math.sin(o) * Math.cos(i), v * Math.sin(i), u * Math.sin(o) + v * Math.cos(o) * Math.cos(i)]; };
+// i al mapa: [x, y, fondària] (de -1, darrere de tot, a 1, davant)
+const tdOrbitPla = (p, E) => { const [x, y, z] = tdOrbit3(p, E), c = Math.cos(TD_VISTA), s = Math.sin(TD_VISTA); return [800 + x, 450 - y * c + z * s, (z * c + y * s) / 800]; };
+const tdOrbitE = (p, s) => { const e = p.ex || 0, M = (p.fase || 0) + s * TD_KEPLER / p.orbit ** 1.5; let E = M; for (let i = 0; i < 4; i++) E -= (E - e * Math.sin(E) - M) / (1 - e * Math.cos(E)); return E; };
+const tdOrbitAt = (p, s) => tdOrbitPla(p, tdOrbitE(p, s));
+// la línia de l'òrbita, en dos trossos: el de davant es veu més que el de darrere
+const tdOrbitD = (p, davant) => { let d = "", dins = false; for (let i = 0; i <= 180; i++) { const [x, y, z] = tdOrbitPla(p, i * Math.PI / 90); if (z >= 0 === davant) { d += `${dins ? "L" : "M"}${x.toFixed(1)} ${y.toFixed(1)}`; dins = true; } else { if (dins) d += `L${x.toFixed(1)} ${y.toFixed(1)}`; dins = false; } } return d; };
+// si dos planetes es creuen a la vista, el de davant tapa l'altre. (Moure un dibuix torna a començar els seus girs: se'ls dona sempre la mateixa hora d'inici)
+const tdSpaceHora = g => g.getAnimations?.({ subtree: true }).forEach(a => { a.startTime = 0; });
+function tdSpaceTapa(L) { // L: [{ g, x, y, z }]
+  for (const a of L) for (const b of L) if (a.z > b.z && Math.hypot(a.x - b.x, a.y - b.y) < 190 && a.g.compareDocumentPosition(b.g) & Node.DOCUMENT_POSITION_FOLLOWING) {
+    const focus = document.activeElement === a.g; b.g.after(a.g); tdSpaceHora(a.g); if (focus) a.g.focus({ preventScroll: true });
+  }
+}
 // la Lluna: al voltant de la Terra, en el mateix pla. Dotze voltes i mitja per any, com la de veritat, i sempre amb la mateixa cara
 const TD_LLUNA = { orbit: 62, voltes: 12.4, r: 8 };
 const tdLlunaSvg = () => { const { r } = TD_LLUNA; return `<circle r="${r}" fill="#c9ccd4"/><circle cx="-2.6" cy="-2" r="2.4" fill="#a4a8b4"/><circle cx="2.8" cy="1.4" r="1.7" fill="#a4a8b4"/><circle cx="-1" cy="3.8" r="1.3" fill="#a4a8b4"/><circle cx="2.4" cy="-4" r="1" fill="#a4a8b4"/><path d="M${r * 0.3} ${-r * 0.954}A${r} ${r} 0 0 1 ${r * 0.3} ${r * 0.954}A${r * 1.25} ${r * 1.25} 0 0 0 ${r * 0.3} ${-r * 0.954}Z" fill="#04081a" opacity="0.4"/>`; };
@@ -198,10 +212,12 @@ function tdOpenSpace() {
   const spin = now => { // els planetes giren al voltant del sol
     if ($("space").hidden) return;
     const t = (now - t0) / 1000;
+    const L = [];
     tdPlanetsShown().forEach(p => {
       const [x, y, z] = tdOrbitAt(p, t), g = document.getElementById(`tdsp-${p.id}`);
-      if (g) g.setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${(1.08 + 0.42 * z).toFixed(3)})`);
+      if (g) { g.setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${(1.08 + 0.42 * z).toFixed(3)})`); L.push({ g, x, y, z }); }
     });
+    tdSpaceTapa(L);
     tdLlunaMou(t);
     tdSpaceRaf = requestAnimationFrame(spin);
   };
@@ -219,14 +235,15 @@ function tdCloseSpace() {
 function tdRenderSpace() {
   const stars = Array.from({ length: 220 }, (_, i) => { const x = (i * 977) % 2600 - 500, y = (i * 563) % 1900 - 500, r = 0.6 + (i % 5) * 0.35;
     return `<circle class="tdsp-star${i % 4 ? "" : " tw"}" cx="${x}" cy="${y}" r="${r}" fill="#fff" opacity="${0.25 + (i % 7) * 0.08}"/>`; }).join("");
-  const orbits = tdPlanetsShown().map(p => `<path d="${tdOrbitD(p)}" fill="none" stroke="url(#tdsp-o${p.id === tdSpaceSel ? 1 : 0})" stroke-width="${p.id === tdSpaceSel ? 3 : 2}" stroke-dasharray="${p.look === "unknown" ? "4 8" : "none"}" opacity="0.5"/>`).join("");
+  const orbits = tdPlanetsShown().map(p => [false, true].map(d => `<path d="${tdOrbitD(p, d)}" fill="none" stroke="${p.id === tdSpaceSel ? "#f2c200" : "#8f9aac"}" stroke-width="${p.id === tdSpaceSel ? 3 : 2}" stroke-dasharray="${p.look === "unknown" ? "4 8" : "none"}" opacity="${d ? 0.45 : 0.17}"/>`).join("")).join("");
   const planets = tdPlanetsShown().map(p => `<g id="tdsp-${p.id}" class="tdsp-planet${p.id === tdSpaceSel ? " sel" : ""}" data-planet="${p.id}" tabindex="0" role="button" aria-label="${p.name}">
       ${p.id === "terra" ? tdLlunaOrbita(false) : ""}${p.id === "glacera" && tdEstacioAlMapa() ? `<g transform="scale(0.74)">${tdEstacioMapa(tdPlanetSvg(p.look, 32))}</g>` : tdPlanetSvg(p.look, p.look === "unknown" ? 26 : p.r || 26)}${p.id === "terra" ? tdLlunaOrbita(true) : ""}${typeof tdPlanetaGent === "function" ? tdPlanetaGent(p.id) : ""}<circle r="${p.id === "glacera" && tdEstacioAlMapa() ? 72 : Math.max(66, (p.r || 0) * 1.15)}" fill="transparent"/></g>`).join("");
   $("space").innerHTML = `<div class="hub-top tdsp-top"><h2>🪐 El sistema solar</h2><button class="small secondary" data-space="close">↩ Tornar ${tdA2Home() && !tdOnEarth ? "a la nau" : "a l'habitació"}</button></div>
     <div class="tdsp-body"><svg class="tdsp-map" viewBox="-50 5 1700 890" preserveAspectRatio="xMidYMid meet" aria-label="Mapa del sistema solar">
-      <defs><radialGradient id="tdsp-sun"><stop offset="0" stop-color="#fff6c8"/><stop offset="0.4" stop-color="#ffd23f"/><stop offset="1" stop-color="#ff8a1f" stop-opacity="0"/></radialGradient>${["#8f9aac", "#f2c200"].map((c, i) => `<linearGradient id="tdsp-o${i}" gradientUnits="userSpaceOnUse" x1="800" y1="60" x2="800" y2="840"><stop offset="0" stop-color="${c}" stop-opacity="0.18"/><stop offset="1" stop-color="${c}" stop-opacity="0.95"/></linearGradient>`).join("")}</defs>
+      <defs><radialGradient id="tdsp-sun"><stop offset="0" stop-color="#fff6c8"/><stop offset="0.4" stop-color="#ffd23f"/><stop offset="1" stop-color="#ff8a1f" stop-opacity="0"/></radialGradient></defs>
       <rect x="-1000" y="-1000" width="3600" height="2900" fill="#070912"/>${stars}${orbits}<circle class="tdsp-sun" cx="800" cy="450" r="96" fill="url(#tdsp-sun)"/><circle cx="800" cy="450" r="38" fill="#ffe27a"/>${planets}${tdShipIcon()}</svg>
     <aside class="tdsp-card">${tdSpaceCard()}</aside></div>`;
+  document.querySelectorAll("#space .tdsp-planet").forEach(tdSpaceHora);
 }
 
 // Eixir d'un planeta cap al següent: es tria quina Matrícula d'Honor d'este planeta (de la teua carrera) t'endus. Hi
