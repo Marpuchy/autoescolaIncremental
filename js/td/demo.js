@@ -63,6 +63,9 @@ const TD_DEMO_SCENES = {
   estrellareis: { view: [380, 150, 780, 540], path: TD_DEMO_ROAD, slots: [[640, 330]], spawn: [["notificacio", "procrastinacio", "notificacio", "procrastinacio", "notificacio"], 2.4], gap: 0.4 },
   tioreis:   { view: [380, 150, 780, 540], path: TD_DEMO_ROAD, slots: [[640, 330]], spawn: [["notificacio", "notificacio", "notificacio", "procrastinacio", "notificacio", "notificacio"], 2.2], gap: 0.22 },
   tio:       { view: [380, 150, 780, 540], path: TD_DEMO_ROAD, slots: [[640, 330]], spawn: [["notificacio", "notificacio", "notificacio", "procrastinacio", "notificacio", "notificacio"], 2.2], gap: 0.22 },
+  // (28/12) les de l'Estació: aire damunt per al picat del Falcó, i camí per davant per a la Manta, que plana cap a l'entrada
+  falcosolar: { view: [300, 60, 880, 610], path: TD_DEMO_ROAD, slots: [[640, 330]], spawn: [["notificacio", "procrastinacio", "notificacio", "notificacio", "procrastinacio"], 2.4], gap: 0.45 },
+  mantalba:  { room: "forestal", view: [300, 90, 880, 610], path: TD_DEMO_ROAD, slots: [[640, 330]], spawn: [["notificacio", "notificacio", "procrastinacio", "notificacio", "notificacio", "notificacio"], 2.2], gap: 0.3 },
   // Matrícules d'Honor de l'Abisme
   espiral:     { view: [380, 150, 780, 540], path: TD_DEMO_ROAD, slots: [[640, 320]], spawn: [["procrastinacio", "notificacio", "notificacio", "procrastinacio", "notificacio"], 3], gap: 0.5 },
   // (15/12) el Cranc del camió del fem: les de metall deixen ferralla a terra; l'arreplega i, amb 5, fa la recollida
@@ -216,6 +219,7 @@ function tdDemoBoot() {
   const scene0 = (TD_DEMO_PHASE >= 3 && TD_DEMO_SCENES[TD_DEMO_ID + "Metro"]) || TD_DEMO_SCENES[TD_DEMO_ID] || // (15/12) les fases 3-4 a la Metròpoli poden tenir la seua
     TD_DEMO_SCENES[d.special?.type === "align" ? "lambda" : d.role] || TD_DEMO_SCENES.default;
   // (a la Metròpoli no hi ha corrents ni fumaroles de l'Abisme)
+  if (scene0.room) tdRoom = scene0.room; // (una Única no és de cap sala: la seua demostració, on toca)
   const scene = mtMH ? (({ currents, vents, ...rest }) => rest)(scene0) : scene0;
   const ids = [TD_DEMO_ID, ...(scene.allies || [])];
   td = tdNewState();

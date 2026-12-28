@@ -372,12 +372,12 @@ function tdbForestBackground(world) {
     .join("").replace(/<circle cx="0" cy="0" r="0"\/>/g, "");
   return `<rect x="-1600" y="-900" width="4800" height="2700" fill="#0c140c"/>
     <radialGradient id="tdb-vig" gradientUnits="userSpaceOnUse" cx="800" cy="450" r="1150"><stop offset="0.45" stop-color="#000" stop-opacity="0"/><stop offset="0.85" stop-color="#000" stop-opacity="0.6"/></radialGradient>
-    <radialGradient id="tdb-moon" gradientUnits="userSpaceOnUse" cx="1100" cy="250" r="900"><stop offset="0" stop-color="#9fd0ff" stop-opacity="0.08"/><stop offset="1" stop-color="#9fd0ff" stop-opacity="0"/></radialGradient>
+    <radialGradient id="tdb-moon" gradientUnits="userSpaceOnUse" cx="-100" cy="-100" r="1300"><stop offset="0" stop-color="#9fd0ff" stop-opacity="0.08"/><stop offset="1" stop-color="#9fd0ff" stop-opacity="0"/></radialGradient>
     ${dunes ? tdbSand() : burnt ? tdbAsh() : `${moss}<g>${leaves}</g>`}${river ? tdbRiver(PP) : ""}${heart ? tdbHeartRoots(world) : ""}
     ${lines(100, 'stroke="#1a120a" opacity="0.6"')}${lines(84, `stroke="${dunes ? "#8a7048" : pine ? "#4a3420" : "#3a2c1c"}"`)}${lines(56, `stroke="${dunes ? "#a08458" : pine ? "#5e4428" : "#4a3824"}" opacity="0.7"`)}
     ${lines(3, 'stroke="#6a5234" stroke-dasharray="4 26" opacity="0.6"')}
     ${river ? tdbBridgesArt(PP) : ""}${pebbles}${dunes ? tdbDuneDeco(free) : burnt ? tdbBurntDeco(free) : `${roots}${deco}${crowns}`}
-    <rect x="-1600" y="-900" width="4800" height="2700" fill="url(#tdb-moon)" pointer-events="none"/>
+    ${dunes || burnt || heart ? "" : `<rect x="-1600" y="-900" width="4800" height="2700" fill="url(#tdb-moon)" pointer-events="none"/>`}
     <g class="tdb-fflies">${flies}</g>
     <rect x="-1600" y="-900" width="4800" height="2700" fill="url(#tdb-vig)" pointer-events="none"/>`;
 }
@@ -454,7 +454,8 @@ function tdbRiver() {
     <path d="${TDB_RIVER}" stroke="#163a4a" stroke-width="120" fill="none" stroke-linecap="round"/>
     <path d="${TDB_RIVER}" stroke="#1f5a6a" stroke-width="80" fill="none" stroke-linecap="round" opacity="0.7"/>
     <path d="${TDB_RIVER}" stroke="#9fe0ff" stroke-width="3" fill="none" stroke-dasharray="22 60" opacity="0.5" class="tdb-flow"/>
-    <path d="${TDB_RIVER}" stroke="#cff4ff" stroke-width="2" fill="none" stroke-dasharray="8 90" stroke-dashoffset="30" opacity="0.45" class="tdb-flow slow"/>`;
+    <path d="${TDB_RIVER}" stroke="#cff4ff" stroke-width="2" fill="none" stroke-dasharray="8 90" stroke-dashoffset="30" opacity="0.45" class="tdb-flow slow"/>
+    ${[[-60, 452, 26], [-14, 470, 40], [40, 488, 22], [62, 458, 34], [118, 476, 48], [170, 496, 20], [186, 456, 30], [246, 474, 24], [300, 490, 16]].map(([x, y, w]) => `<path d="M${x - w} ${y} Q${x} ${y - 5} ${x + w} ${y} Q${x} ${y + 5} ${x - w} ${y} Z" fill="#e4f2ff" opacity="0.5"/>`).join("")}`; // (la lluna, trencada a l'aigua)
 }
 // Ponts de fusta on el sender creua el riu (busca els punts del camí que cauen damunt de l'aigua)
 function tdbBridgesArt(PP) {
