@@ -3,12 +3,12 @@
 //   · Volumètrica: boira i raigs al voltant del sol. Es pinten una sola vegada en un llenç davall del mapa. (Fer girar els raigs baixava el mapa de 60 a 30 quadres per segon)
 //   · Gradació: càlid prop del sol i blau verdós a les vores, en una capa fixa damunt del mapa.
 // Es carrega abans d'act2.js.
-const { tdLlumCapa, tdLlumPosa, tdLlumMunta, tdLlumSol, tdLlumNau } = (() => {
+const { tdSilueta, tdLlumCapa, tdLlumPosa, tdLlumMunta, tdLlumSol, tdLlumNau } = (() => {
   const bola = "M-1 0A1 1 0 0 1 1 0A1 1 0 0 1 -1 0Z";
   // la silueta de cada un (on cau la llum)
   const SIL = { terra: bola, abisme: bola, metropoli: bola, glacera: bola, formiguer: bola, lluna: bola, caseta: "M-1 0L-.4 -.05V-.5L-.08 -.9L.24 -.5V-.06L1 -.02L.72 .5L.1 .86L-.6 .6Z",
     diainit: "M-1.6 -.16A.72 .72 0 0 1 -.16 -.16A.72 .72 0 0 1 -1.6 -.16ZM.16 .16A.72 .72 0 0 1 1.6 .16A.72 .72 0 0 1 .16 .16Z",
-    ou: "M0 -1.12C.56 -1.12 .84 -.3 .84 .24C.84 .74 .48 1.04 0 1.04C-.48 1.04 -.84 .74 -.84 .24C-.84 -.3 -.56 -1.12 0 -1.12Z",
+    ou: TD_PLANETS_DIBUIX.sil.ou,
     geoda: "M-.98 .16L-.9 -.36L-.58 -.7L-.3 -.98L.24 -.9L.66 -1L1 -.6L1.06 -.02L.92 .5L.58 .72L.3 1L-.24 .88L-.7 .8Z", forja: "M-.37 -.96L-.26 -.62L-.39 -.21L-.18 .1L-.31 .52L-.15 .8L-.28 1A1 1 0 0 1 -.46 -.98ZM.36 -1L.48 -.59L.29 -.23L.44 .13L.25 .49L.35 .8L.19 .98A1 1 0 0 0 .36 -1Z" };
   let n = 0;
   // Una caiguda suau: com una campana, sense cap escaló. a: opacitat al mig; e: on acaba (0 … 1)
@@ -56,6 +56,6 @@ const { tdLlumCapa, tdLlumPosa, tdLlumMunta, tdLlumSol, tdLlumNau } = (() => {
     davant.style.background = `radial-gradient(circle at ${px(sx)} ${px(sy)}, rgba(255,150,60,.045) 0, rgba(200,100,100,.03) ${px(900 * k)}, rgba(60,100,130,.04) ${px(1600 * k)}, rgba(16,110,140,.06) ${px(2400 * k)}), radial-gradient(circle at ${px(sx)} ${px(sy)}, transparent ${px(1300 * k)}, rgba(2,3,14,.07) ${px(1900 * k)}, rgba(2,3,14,.26) ${px(3100 * k)})`;
     svg.before(darrere); svg.after(davant);
   }
-  return { tdLlumCapa: capa, tdLlumPosa: posa, tdLlumMunta: munta, tdLlumSol: sol, tdLlumNau: nau };
+  return { tdSilueta: look => SIL[look] || bola, tdLlumCapa: capa, tdLlumPosa: posa, tdLlumMunta: munta, tdLlumSol: sol, tdLlumNau: nau };
 })();
 addEventListener("resize", () => { const s = document.querySelector("#space:not([hidden]) .tdsp-map"); if (s) tdLlumMunta(s); });

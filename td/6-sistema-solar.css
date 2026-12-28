@@ -39,8 +39,9 @@
   .tdsp-retrat { width: 96px; height: 96px; align-self: flex-end; margin: -6px 0 -92px; } /* al costat del nom, perquè el botó de baixar quede a la vista */
   .tdsp-retrat + h3 { min-height: 76px; padding-right: 104px; display: flex; align-items: center; }
 }
-.tdsp-chips { display: flex; gap: 6px; flex-wrap: wrap; }
-.tdsp-chip { min-width: 40px; height: 36px; padding: 0 8px; border-radius: 8px; background: #3a4250; border: 2px solid #4b5361; font-size: 1.1rem; cursor: pointer; }
+.tdsp-chips { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; } /* dos files de cinc: la nau i els nou planetes */
+.tdsp-chip { height: 44px; padding: 0; display: grid; place-items: center; border-radius: 8px; background: #3a4250; border: 2px solid #4b5361; font-size: 1.25rem; cursor: pointer; }
+.tdsp-chip.nodesc { background: #161b26; } .tdsp-chip svg { width: 30px; height: 30px; }
 .tdsp-chip.sel { border-color: #f2c200; background: #424b5b; }
 /* la nau (js/td/ship.js) */
 #ship { position: fixed; inset: 0; z-index: 36; background: #070912; display: flex; flex-direction: column; animation: screen-in 0.25s var(--ease-out); }

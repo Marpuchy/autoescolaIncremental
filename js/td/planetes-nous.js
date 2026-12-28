@@ -2,20 +2,21 @@
 // De moment és una plantilla: només els dibuixos, al mapa i només en proves (esbos: true). Què hi passa en cada un, encara per decidir.
 // Es carrega abans d'act2.js, que els posa a TD_PLANETS darrere dels quatre primers.
 //
-// La plantilla d'un planeta: id, name, icon, look (el dibuix, a planetes-dibuix.js) · r (mida) · lore · l'òrbita (orbit, ex, per, inc, node, fase; act2.js).
+// La plantilla d'un planeta: id, name, icon, look (el dibuix, a planetes-dibuix.js) · lore · l'òrbita (orbit, ex, per, inc, node, fase; act2.js)
+// · pes i dens (la massa i la densitat, en Terres: d'ací ixen la mida i, amb la distància, la velocitat; tdPlanetR i tdOrbitW) · dia: segons que tarda a girar sobre si mateix.
 // Per a construir-ne un de veres: afegir-lo a TD_A2_PLANETS (data.js) i a tdA2Unlocked, i llevar-li esbos (docs/estudi.md, «Els planetes nous»).
 // La Glacera és sempre la de més enfora: els nous van pels buits de dins. Entre l'Abisme i la Metròpoli hi ha el cinturó d'asteroides (TD_CINTURO).
 const TD_PLANETS_NOUS = [
-  { id: "forja", name: "La Forja", icon: "🌋", look: "forja", orbit: 450, ex: 0.03, per: 60, inc: 60, node: 160, r: 30, fase: 3.6, esbos: true, lore: "Un planeta partit per la mitat. Entre els dos trossos, el nucli encara crema." },
-  { id: "geoda", name: "La Geoda", icon: "💎", look: "geoda", orbit: 1560, ex: 0.02, per: 200, inc: 40, node: 90, r: 32, fase: 4.9, esbos: true, lore: "Per fora, una pedra grisa. Pel forat del costat es veu que per dins és tota de cristall." },
-  { id: "ou", name: "L'Ou", icon: "🥚", look: "ou", orbit: 800, ex: 0.05, per: 120, inc: 30, node: 97, r: 31, fase: 0.2, esbos: true, lore: "Un ou tan gran que li ha crescut un bosc damunt. Ningú sap què hi ha dins." },
-  { id: "formiguer", name: "El Formiguer", icon: "🐜", look: "formiguer", orbit: 1740, ex: 0.02, per: 20, inc: 28, node: 285, r: 34, fase: 2.2, esbos: true, lore: "Un planeta buidat per dins. Una filera de formigues li fa la volta sense parar." },
-  { id: "diainit", name: "Dia i Nit", icon: "🌗", look: "diainit", orbit: 1940, ex: 0.03, per: 160, inc: 14, node: 0, r: 34, fase: 1.1, esbos: true, lore: "Dos móns bessons que giren junts. La llum passa de l'un a l'altre com si fora aigua, i la fosca torna per davall." },
+  { id: "forja", name: "La Forja", icon: "🌋", look: "forja", orbit: 400, ex: 0.03, inc: 60, per: 60, node: 160, pes: 0.35, dens: 1.4, dia: 72, fase: 3.6, esbos: true, lore: "Un planeta partit per la mitat. Entre els dos trossos, el nucli encara crema." },
+  { id: "geoda", name: "La Geoda", icon: "💎", look: "geoda", orbit: 1530, ex: 0.02, per: 200, inc: 40, node: 90, pes: 2.4, dens: 1.1, dia: 135, fase: 4.9, esbos: true, lore: "Per fora, una pedra grisa. Pel forat del costat es veu que per dins és tota de cristall." },
+  { id: "ou", name: "L'Ou", icon: "🥚", look: "ou", orbit: 715, ex: 0.04, per: 120, inc: 30, node: 97, pes: 0.4, dens: 0.55, dia: 95, fase: 0.2, esbos: true, lore: "Un ou tan gran que li ha crescut un bosc damunt. Ningú sap què hi ha dins." },
+  { id: "formiguer", name: "El Formiguer", icon: "🐜", look: "formiguer", orbit: 1830, ex: 0.02, per: 20, inc: 28, node: 285, pes: 5.5, dens: 0.65, dia: 54, fase: 2.2, esbos: true, lore: "Un planeta buidat per dins. Una filera de formigues li fa la volta sense parar." },
+  { id: "diainit", name: "Dia i Nit", icon: "🌗", look: "diainit", orbit: 1980, ex: 0.02, per: 160, inc: 14, node: 0, pes: 1.3, dens: 0.9, dia: 110, fase: 1.1, esbos: true, lore: "Dos móns bessons que giren junts. La llum passa de l'un a l'altre com si fora aigua, i la fosca torna per davall." },
 ];
 
 // ---------------------------------------------------------------- el cinturó d'asteroides, al voltant del sol i entre l'Abisme i la Metròpoli
 // Cada roca fa la seua òrbita (Kepler, com els planetes). Les de darrere van en un grup davall del sol i les de davant en un altre damunt. En una hi ha una caseta.
-const TD_CINTURO = { orbit: 1150, ample: 42, inc: 18, node: 30, n: 76 };
+const TD_CINTURO = { orbit: 1230, ample: 52, inc: 18, node: 30, n: 76 };
 const TD_ROQUES = Array.from({ length: TD_CINTURO.n }, (_, i) => { const z = n => { const v = Math.sin((i + 1) * n) * 43758.5453; return v - Math.floor(v); };
   return { orbit: TD_CINTURO.orbit + (z(12.9) + z(78.2) - 1) * TD_CINTURO.ample, ex: 0, inc: TD_CINTURO.inc, node: TD_CINTURO.node, fase: (i + z(39.3) * 0.9) / TD_CINTURO.n * Math.PI * 2, r: i ? 5 + z(4.1) ** 2 * 13 : 34, gir: z(9.7) * 50 - 25, casa: !i }; });
 const tdRocaSvg = p => p.casa ? `<g transform="scale(${p.r})"><circle r="1.5" fill="#ffd27a" opacity="0.1"/><path d="M-1 0L-.5 .1H.6L1 -.02L.72 .5L.1 .86L-.6 .6Z" fill="#6b7486"/><path d="M-.5 .1H.6L1 -.02L.72 .5L.1 .86Z" fill="#4f5868"/><path d="M-1.02 .02Q0 -.2 1.02 0L.6 .14H-.55Z" fill="#3cc46a"/><path d="M-.4 -.04V-.5H.24V-.06Z" fill="#fff0d0"/><path d="M-.54 -.46L-.08 -.9L.38 -.46Z" fill="#e0604a"/><path d="M-.02 -.3h.16v.16h-.16Z" fill="#ffc84a"/><path d="M-.3 -.04v-.26h.16v.25Z" fill="#8a5a34"/><path d="M.68 -.04V-.24" stroke="#8a5a34" stroke-width=".08"/><circle cx=".68" cy="-.38" r=".2" fill="#2fa85a"/></g>${tdLlumCapa("caseta", p.r)}`
@@ -28,15 +29,40 @@ function tdCinturoMou(s) {
     g.setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${tdSpaceK(z).toFixed(2)})${casa ? "" : ` rotate(${(Math.atan2(450 - y, 800 - x) * 180 / Math.PI + 145).toFixed(0)})`}`); if (casa) tdLlumPosa(g, x, y, z); }
 }
 
-// ---------------------------------------------------------------- el cometa: una el·lipse molt allargada, i la cua sempre cap al costat contrari del sol. Es veu un dia de cada cinc (en proves, sempre)
-const TD_COMETA = { orbit: 2000, ex: 0.7, per: 300, inc: 25, node: 240, fase: 5.6, cada: 5 };
-const tdCometaHui = () => tdA2Test() || Math.floor(Date.now() / 864e5) % TD_COMETA.cada === 0;
-const tdCometaSvg = () => `<g id="tdsp-cometa"><g class="cua"><path d="M0 -16Q160 -26 330 -4Q160 10 0 16Z" fill="#4ad8ff" opacity=".3"/><path d="M0 -10Q110 -14 220 0Q110 8 0 10Z" fill="#dff8ff" opacity=".45"/><path d="M0 14Q120 26 250 66Q110 50 -6 16Z" fill="#c9a0ff" opacity=".3"/></g><circle r="34" fill="#8fe8ff" opacity=".18"/><g class="nucli"><path d="M-20 -6L-8 -20L11 -18L21 -3L14 16L-5 20L-19 11Z" fill="#8fc8e0"/><path d="M-20 -6L-8 -20L11 -18L2 -2Z" fill="#e8faff"/><path d="M2 -2L21 -3L14 16Z" fill="#5f9ab8"/></g></g>`;
-function tdCometaMou(s) {
-  const g = document.getElementById("tdsp-cometa"); if (!g) return;
-  const [x, y, z] = tdOrbitAt(TD_COMETA, s); g.setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${tdSpaceK(z).toFixed(2)})`); // (com més lluny del sol, més curta la cua)
-  g.firstElementChild.setAttribute("transform", `rotate(${(Math.atan2(y - 450, x - 800) * 180 / Math.PI).toFixed(1)}) scale(${Math.max(0.15, Math.min(1.1, 900 / Math.hypot(x - 800, y - 450))).toFixed(2)} 1)`);
+// ---------------------------------------------------------------- l'asteroide (Marc, 28/12): no orbita. Passa de tant en tant, cada vegada per un lloc, i la gravetat li corba el camí
+// És una roca en 3D que dona voltes sobre si mateixa (planetes-3d.js). El camí es calcula sencer quan apareix: el sol i cada planeta l'estiren segons el que pesen.
+// (El seu temps va més de pressa que el dels planetes: si no, tardaria hores a creuar el mapa)
+const TD_ASTEROIDE = { cada: 45, primer: 6, r: 40, v: 250, G: 9e6, pas: 1 / 30 };
+const TD_AST_MALLA = td3.malla(9241, [1.28, 0.92, 0.86], 0.3), TD_AST_TROSSOS = [[0.32, 26, 8, 3], [0.55, -22, 6, 5], [0.8, 12, 5, 7], [1.1, -10, 4, 4], [1.45, 20, 3.4, 6]]; // [quant de temps va darrere, a quin costat, mida, com de ràpid gira]
+const tdAsteroideSvg = () => `<g id="tdsp-ast" style="display:none" pointer-events="none"><path class="pols" fill="#cdb89a" opacity=".16"/><path class="pols" fill="#f0dfc4" opacity=".2"/>${TD_AST_TROSSOS.map(() => '<path class="tros" d="M-1 -.2L-.3 -.9L.7 -.6L1 .3L.2 .9L-.8 .6Z" fill="#8a7a70"/>').join("")}<g class="roca">${td3.pathsMalla(td3.tons(["#2a2430", "#5c5058", "#a08e84", "#e0cdb8"], 10), 0.02)}</g></g>`;
+// el camí: [x, y, z] cada TD_ASTEROIDE.pas segons
+function tdAsteroideCami(n, planetes) {
+  const { v, G, pas } = TD_ASTEROIDE, z = td3.atzar(7919 * (n + 1) + 13); z(); const u = z() < 0.5 ? -1 : 1, A = [u * 3100, 300 + z() * 1300, -1900 + z() * 900], B = [-u * (250 + z() * 500), -500 + z() * 700, 500 + z() * 500], d = td3.unit(B.map((b, i) => b - A[i])), V = d.map(q => q * v), P = [...A], L = [];
+  const cossos = [[[0, 0, 0], 1], ...planetes];
+  for (let i = 0; i < 1200; i++) {
+    L.push([...P]); for (const [c, pes] of cossos) { const q = c.map((k, j) => k - P[j]), h = Math.max(160, Math.hypot(...q)), a = G * pes / h ** 3 * pas; for (let j = 0; j < 3; j++) V[j] += q[j] * a; }
+    for (let j = 0; j < 3; j++) P[j] += V[j] * pas; const [x, y] = tdPla(P); if (i > 200 && (Math.abs(x - 800) > 2900 || Math.abs(y - 450) > 1750)) break;
+  }
+  return L;
+}
+let tdAst = null; // la passada d'ara: { n, t0, L }
+function tdAsteroideMou(t) {
+  const g = document.getElementById("tdsp-ast"); if (!g || td3Quiet.matches) return; const { cada, primer, pas, r } = TD_ASTEROIDE;
+  tdAst ||= { n: Math.floor(t / 60) % 1000, t0: t + primer, L: null }; const s = t - tdAst.t0; if (s < 0) { if (g.style.display !== "none") g.style.display = "none"; return; }
+  tdAst.L ||= tdAsteroideCami(tdAst.n, tdMapaPlanetes().map(p => [tdOrbit3(p, tdOrbitE(p, t)), p.pes / TD_SOL_PES]));
+  const L = tdAst.L, on = q => { const k = Math.max(0, Math.min(L.length - 1.001, q / pas)), i = Math.floor(k); return tdPla(L[i].map((v, j) => v + (L[i + 1][j] - v) * (k - i))); }, gran = z => 3600 / (3600 - Math.min(2600, z * 2300)); // (més prop, més gran)
+  if (s > L.length * pas) { tdAst = { n: tdAst.n + 1, t0: t + cada, L: null }; g.style.display = "none"; return; }
+  if (g.style.display) g.style.display = ""; const [x, y, z] = on(s), K = r * gran(z) * TD_MAPA.k, capa = document.getElementById(z < 0 ? "tdsp-ast-t" : "tdsp-ast-d"); if (g.parentNode !== capa) capa.append(g);
+  const E = g._f ||= { pols: g.querySelectorAll(".pols"), tros: [...g.querySelectorAll(".tros")], roca: g.querySelector(".roca"), cares: [...g.querySelector(".roca").children] };
+  // la pols que va deixant pel camí
+  [[2.6, 0.8], [1.3, 0.45]].forEach(([dur, ample], q) => { const a = [], b = []; for (let i = 0; i <= 12; i++) { const h = Math.max(0, s - dur * i / 12), [X, Y, Z] = on(h), [X2, Y2] = on(h + 0.05), l = Math.hypot(X2 - X, Y2 - Y) || 1, w = r * gran(Z) * TD_MAPA.k * ample * (1 - i / 12) ** 0.8, nx = -(Y2 - Y) / l * w, ny = (X2 - X) / l * w; a.push([X + nx, Y + ny]); b.unshift([X - nx, Y - ny]); } E.pols[q].setAttribute("d", td3.pol([...a, ...b])); });
+  TD_AST_TROSSOS.forEach(([dt, costat, mida, gir], i) => { const [X, Y, Z] = on(Math.max(0, s - dt)), k = gran(Z) * TD_MAPA.k; E.tros[i].setAttribute("transform", `translate(${(X + costat * k * 0.7).toFixed(1)} ${(Y + costat * k * 0.8).toFixed(1)}) rotate(${(s * gir * 22).toFixed(0)}) scale(${(mida * k).toFixed(1)})`); });
+  // la roca, que volta de dos maneres alhora
+  const a = s * 0.9, b = s * 0.55, [c1, s1, c2, s2] = [Math.cos(a), Math.sin(a), Math.cos(b), Math.sin(b)], P = TD_AST_MALLA.V.map(([X, Y, Z]) => { const u = X * c1 + Z * s1, w = Z * c1 - X * s1; return [u * c2 - Y * s2, u * s2 + Y * c2, w]; });
+  E.roca.setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${K.toFixed(2)})`); td3.pintaMalla(E.cares, P, TD_AST_MALLA.F, td3.unit([800 - x, 450 - y, Math.max(-250, -z * 2300) + 300]), 10);
 }
 // la fitxa d'un planeta que encara no està fet
 const tdPlanetaEsbos = () => `<p class="muted">🔒 Encara no s'hi pot anar.</p><p class="muted">🧪 Plantilla: només es veu en proves.</p>`;
-const tdMapaNous = () => tdA2Test(); // (el cinturó i el cometa també són de la plantilla: a la web, quan s'òbriga el primer planeta nou)
+const tdMapaNous = () => tdNousVistos(); // (el cinturó va amb els planetes nous: mentre no se n'ha descobert cap, no es veu)
+// Els planetes sense descobrir (Marc, 28/12): al mapa i al menú només es veu la silueta negra. Ni el nom, ni cap pista, ni cap color. En proves es poden destapar
+let tdNousDestapats = false; const tdNousVistos = () => tdA2Test() && tdNousDestapats;
