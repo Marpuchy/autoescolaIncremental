@@ -79,3 +79,8 @@ Alguna pot eixir de les plantes màgiques (inspirades en Botania): **boca de lav
 - **Les huit mítiques**: al joc (29/12), amb els dibuixos de la segona versió (Marc encara els ha de mirar). `art/33-forja-mitiques.js`, `battle/36-forja-mitiques.js`, `td/31-forja-mitiques.css`; prova: `tools/proves/forja-llegendaries.py`. El Primer bosc florix quan ja han eixit totes les de l'onada (si ho fera en acabar, no hi hauria ningú a qui pegar).
 - Amb això l'equip de la Forja està sencer (32 criatures): ara sí que es pot mesurar el balanç de les onades altes.
 - (29/12) Canvis de Marc: el **Dimoni de Maxwell** torna al primer dibuix; el **Drago**, com el d'Icod (el que més s'assembla al de veres); el **Motor Stirling** se'n va i entra l'**Alt forn** (les que cauen a prop són mineral; amb huit, una colada pel camí). Les altres cinc, aprovades.
+
+## Matrícules d'Honor de la Forja: proposta (29/12, Marc encara ha de triar)
+Una per assignatura, fusió de les dues de les columnes èpica i llegendària, recepta a l'onada 100 dels mons 1-4. Tres d'Alba, de les plantes màgiques.
+- Marc: **Tempestat de foc** (Fourier + Lorenz) · **Gòlem de ferralla** (Bucle + Recol·lector) · **La Gran Campana** (Vàlvula + Martell) · **Esfinx de foc** (Arbre + Màrkov).
+- Alba: **Boca de lava** (Tajinaste + Sequoia) · **Zepelí explorador** (Dron + Guaita) · **Basilisc** (Milà + Iguana) · **Jardí de nèctar** (Caragol + Espasa; bassal de nèctar, llançapol·len i campana d'espines).
