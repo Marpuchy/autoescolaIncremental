@@ -938,6 +938,7 @@ function tdbAuraMarks(instant = false) {
 function tdbLineAt(t, x, y, ang, len, dps, dur = Infinity) {
   const L = TD_DEFENDERS.contrafoc.line;
   const l = { t, x, y, ang, len, half: L.width / 2 * Math.min(1.4, t.stats.ability), dps, dur, arm: t.lineFrom?.(x, y) };
+  if (l.arm) { const [hx, hy] = tdb.world.slots[t.slot]; l.gir = (Math.atan2(y - hy, x - hx) - ang) * 180 / Math.PI; } // (als trams torts, el braç pot no anar en línia amb el foc)
   tdbDrawLine(l, $("tdb-lines"));
   tdb.lines.push(l);
   return l;
@@ -954,7 +955,7 @@ function tdbDrawLine(l, layer) {
   l.el = el("g", { class: `tdb-fireline${ph != null ? ` ph${ph}` : ""}`, transform: `translate(${sx} ${sy}) rotate(${a.toFixed(1)})` }, layer);
  // el braç de la creu: terra cremada des de la plataforma fins al carrer
   const arm = l.arm ? `<path d="M${(-l.arm).toFixed(0)} 0 H${(-l.len / 2).toFixed(0)}" stroke="#1a0c04" stroke-width="12" stroke-linecap="round" opacity="0.55"/><path d="M${(-l.arm).toFixed(0)} 0 H${(-l.len / 2).toFixed(0)}" stroke="#ff8a3a" stroke-width="2" stroke-dasharray="4 14" opacity="0.6" class="tdb-embers"/>` : "";
-  l.el.innerHTML = arm + `<rect x="${-l.len / 2 - 10}" y="${-l.half}" width="${l.len + 20}" height="${l.half * 2}" rx="${l.half}" fill="#ff6a1a" opacity="0.14"/>
+  l.el.innerHTML = (l.gir ? `<g transform="rotate(${l.gir.toFixed(1)})">${arm}</g>` : arm) + `<rect x="${-l.len / 2 - 10}" y="${-l.half}" width="${l.len + 20}" height="${l.half * 2}" rx="${l.half}" fill="#ff6a1a" opacity="0.14"/>
     <path d="M${-l.len / 2} 0 H${l.len / 2}" stroke="#2a1206" stroke-width="16" stroke-linecap="round" opacity="0.75"/>
     <path d="M${-l.len / 2} 0 H${l.len / 2}" stroke="#ff8a3a" stroke-width="5" stroke-linecap="round" class="tdb-embers"/>${flames}`;
 }
@@ -967,22 +968,34 @@ function tdbDrawLine(l, layer) {
 // arriben no posen res. Els diagonals només compten trams diagonals (els camins rectes, com els de fins ara, donen els
 // mateixos llocs que abans); així també valen els camins diagonals que vinguen. L'Ecoducte fa servir el braç més curt.
 const TDB_ARMS = [[1, 0], [-1, 0], [0, 1], [0, -1]], TDB_DIAG = [[1, 1], [1, -1], [-1, 1], [-1, -1]].map(([x, y]) => [x / Math.SQRT2, y / Math.SQRT2]);
+// (29/12) Als trams torts, el braç només tria el tram: l'estructura va al punt més pròxim al buit, ben de través del camí, lluny dels
+// colzes (si el tram és prou llarg) i una per tram. Els trams rectes, com sempre.
 function tdbFireSpots(slot, range) {
-  const [x, y] = tdb.world.slots[slot], out = [];
+  const [x, y] = tdb.world.slots[slot], out = [], torts = new Map();
   for (const [rx, ry, diag] of [...TDB_ARMS, ...TDB_DIAG.map(a => [...a, true])]) {
     let best = null;
     for (const P of tdb.paths) for (const s of P.segs) {
       const dx = s.x1 - s.x0, dy = s.y1 - s.y0, den = rx * dy - ry * dx;
-      if (diag && Math.min(Math.abs(dx), Math.abs(dy)) < 0.2 * s.len) continue; // el braç diagonal només per als trams diagonals
+      if (diag && !tdbTort(s)) continue; // el braç diagonal només per als trams diagonals
       if (Math.abs(den) < 1e-6 * s.len || Math.abs(den / s.len) < 0.3) continue; // paral·lel al braç: no el creua
       const tr = ((s.x0 - x) * dy - (s.y0 - y) * dx) / den, u = ((s.x0 - x) * ry - (s.y0 - y) * rx) / den; // distància pel braç i punt del tram
       if (tr <= 0 || tr > range || u < 0 || u > 1) continue;
-      if (!best || tr < best.dist) best = { x: x + rx * tr, y: y + ry * tr, ang: Math.atan2(ry, rx), dist: tr, from: [x, y] };
+      if (!best || tr < best.dist) best = { x: x + rx * tr, y: y + ry * tr, ang: Math.atan2(ry, rx), dist: tr, from: [x, y], s, u };
     }
-    if (best && !out.some(o => Math.hypot(o.x - best.x, o.y - best.y) < 60)) out.push(best);
+    if (!best) continue; const { s, u, ...lloc } = best;
+    if (tdbTort(s)) { const k = [s.x0, s.y0, s.x1, s.y1].join(); if (!torts.has(k) || torts.get(k).dist > best.dist) torts.set(k, best); continue; }
+    if (!out.some(o => Math.hypot(o.x - lloc.x, o.y - lloc.y) < 60)) out.push(lloc);
+  }
+  for (const { s, u } of torts.values()) {
+    const dx = (s.x1 - s.x0) / s.len, dy = (s.y1 - s.y0) / s.len, m = Math.min(110, s.len / 2), peu = (x - s.x0) * dx + (y - s.y0) * dy;
+    let d = Math.max(m, Math.min(s.len - m, peu)); const q = k => [s.x0 + dx * k, s.y0 + dy * k], lluny = k => Math.hypot(q(k)[0] - x, q(k)[1] - y);
+    if (lluny(d) > range) d = u * s.len; // (lluny del colze no hi arriba: on el toca el braç)
+    const [a, b] = q(d), c = (a - x) * -dy + (b - y) * dx < 0 ? -1 : 1; // de través, i d'esquena al buit
+    if (!out.some(o => Math.hypot(o.x - a, o.y - b) < 60)) out.push({ x: a, y: b, ang: Math.atan2(dx * c, -dy * c), dist: lluny(d), from: [x, y] });
   }
   return out.sort((p, q) => p.dist - q.dist);
 }
+const tdbTort = s => Math.min(Math.abs(s.x1 - s.x0), Math.abs(s.y1 - s.y0)) >= 0.02 * s.len;
 // la previsualització de cada estructura: match(D) diu si la criatura en posa; html(slot, st, D) torna el que es veurà
 const tdbSpotAt = f => { const [sx, sy] = tdbS(f.x, f.y); return [sx.toFixed(0), sy.toFixed(0), (f.ang * 180 / Math.PI + (tdb.portrait ? 90 : 0)).toFixed(0)]; };
 const TD_STRUCTS = {
@@ -1010,6 +1023,7 @@ function tdbRelines() {
   if (typeof tdbParcRelines === "function") tdbParcRelines();
   if (typeof tdbMetroRelines === "function") tdbMetroRelines(); // (els semàfors i els anuncis de la Metròpoli, al camí nou) // (les arrels i l'heura del parc)
   for (const t of Object.values(tdb.towers)) if (TD_DEFENDERS[t.id].role === "bridge") { t.bridge?.el?.remove(); tdbPlaceBridge(t); }
+  tdb.tanques?.forEach(q => q.g.remove()); // (les tanques es tornen a posar soles: tdbTanquesTick)
   for (const t of Object.values(tdb.towers)) if (t.zone || t.tape || t.windEl || t.obs) { tdbClearMarine(t); tdbPlaceMarine(t); }
   for (const t of Object.values(tdb.towers)) if (TD_DEFENDERS[t.id].role === "line") {
     (t.lines || []).forEach(l => l.el?.remove());
