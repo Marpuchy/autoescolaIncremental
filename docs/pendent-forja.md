@@ -86,4 +86,11 @@ Una per assignatura, fusió de les dues de les columnes èpica i llegendària, r
 - Alba: `bocalava` (Tajinaste + Sequoia) · `zepeli` (Dron + Guaita) · `basilisc` (Milà + Iguana) · `jardinectar` (Caragol + Espasa; bassal, llançapol·len, campana d'espines i flor braser).
 - `art/34-forja-mh.js`, `battle/37-forja-mh.js`, `td/32-forja-mh.css`, `cerimonia-forja.js`; prova: `tools/proves/forja-mh.py`.
 - **Boca de lava**: va amb l'atrapamosques polida; Marc encara ha de triar entre esta (A), la planta cobra (C) i la rosada del sol (D): `tools/esbossos/forja-boca.js`.
-- Falten: les formes de la Forja de la Matrícula que t'emportes de la Glacera.
+- (29/12) Marc demana més dissenys: E Rafflesia, F boca de drac, G Tacca, H Hydnora (`tools/esbossos/forja-boca2.js`). Els números de les habilitats, aprovats.
+
+### Formes de la Forja de la Matrícula de la Glacera: proposta (29/12, Marc ha de triar A o B)
+Com les boreals: cinc fases (0-4), sempre es veu la base i canvia peça a peça; la 4, amb la Gemma del nucli. A la 0 arriba mig desfeta per la calor.
+- Guineu de l'aurora: A Kitsune de nou cues · B Guineu de la corona solar. Llop del gel: A Cèrber (tres branques) · B Llop de ferro colat.
+- Canó de raïls: A Canó de plasma · B Volcà rodant. Gran Arxivera: A l'Òliba d'Alexandria · B la Mestra dels segells.
+- Drac de l'hivern: A el Drac de Sant Jordi (roses) · B Drac de magma. Eruga d'expedició: A Papallona de foc (la metamorfosi) · B Perforadora del nucli.
+- Fenrir: A Fenrir desencadenat · B Sköll, el que perseguix el sol. Parc del permagel: A Parc del llac Natron (flamencs i elefants, un volcà de veres) · B Parc del Cretaci.
