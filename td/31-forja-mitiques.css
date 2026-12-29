@@ -41,11 +41,11 @@
 .tdc-stirling .gel { animation: gz-cool calc(2.8s / var(--tv, 1)) ease-in-out infinite; }
 
 /* Dimoni de Maxwell */
-.tdc-maxwell .ala { transform-origin: 70px 30px; animation: fm-dala calc(1.9s / var(--tv, 1)) ease-in-out infinite; } .tdc-maxwell .ala.e { transform-origin: 50px 30px; }
-.tdc-maxwell .cap { transform-origin: 60px 22px; animation: fm-mcap calc(3.8s / var(--tv, 1)) ease-in-out infinite; } @keyframes fm-mcap { 0%, 40%, 100% { transform: rotate(-3deg); } 50%, 90% { transform: rotate(4deg); } }
-.tdc-maxwell .rapides { transform-origin: 94px 78px; animation: fm-ball calc(0.9s / var(--tv, 1)) linear infinite; } .tdc-maxwell .lentes { transform-origin: 26px 78px; animation: fm-ball calc(5s / var(--tv, 1)) linear infinite; }
+.tdc-maxwell .cos { animation: fm-puja calc(2.6s / var(--tv, 1)) ease-in-out infinite; } .tdc-maxwell .cuadimoni { transform-origin: 78px 30px; animation: fm-dcua calc(2.2s / var(--tv, 1)) ease-in-out infinite; }
+.tdc-maxwell .cap { transform-origin: 60px 24px; animation: fm-mcap calc(3.8s / var(--tv, 1)) ease-in-out infinite; } @keyframes fm-mcap { 0%, 40%, 100% { transform: rotate(-3deg); } 50%, 90% { transform: rotate(4deg); } }
+.tdc-maxwell .rapides { transform-origin: 91px 70px; animation: fm-ball calc(0.9s / var(--tv, 1)) linear infinite; } .tdc-maxwell .lentes { transform-origin: 29px 70px; animation: fm-ball calc(5s / var(--tv, 1)) linear infinite; }
 @keyframes fm-ball { 0%, 100% { transform: none; } 25% { transform: translate(2px, -2px) rotate(9deg); } 50% { transform: translate(-2px, 1px) rotate(-6deg); } 75% { transform: translate(1px, 2px) rotate(5deg); } }
-.tdc-maxwell .palanca { transform-origin: 60px 60px; } .tdc-maxwell.fire .palanca { animation: fm-palanca calc(0.4s / var(--tv, 1)) ease-out; } @keyframes fm-palanca { 40% { rotate: 16deg; } }
+.tdc-maxwell .palanca { transform-origin: 55px 67px; } .tdc-maxwell.fire .palanca { animation: fm-palanca calc(0.4s / var(--tv, 1)) ease-out; } @keyframes fm-palanca { 40% { scale: 0.25 1; } }
 .fm-porta .ra { animation: gz-cool calc(1.6s / var(--tv, 1)) ease-in-out infinite; } .fm-porta .obri { animation: fm-porta calc(0.4s / var(--tv, 1)) ease-out; } @keyframes fm-porta { 35% { transform: scale(1.12); } }
 
 /* Drago mil·lenari */
