@@ -51,18 +51,42 @@ async function cloudMail(force = false) {
   } catch { /* sense connexió: es queden els que hi havia */ }
 }
 
+// ---- de qui és la partida d'estudi que hi ha en este dispositiu (29/12: en canviar de persona, la d'Alba va acabar al lloc
+// de la de Marc). CLOUD_LOCAL.estudi és un sol lloc per als dos: `estudi-nuvol-amo` diu de qui és el que hi ha, i en canviar
+// de persona cadascú té la seua guardada a part (`…-de-<qui>`). Mai es puja una partida que és de l'altre.
+const CLOUD_AMO = "estudi-nuvol-amo", CLOUD_JO = cloudWho(); // CLOUD_JO: qui era en carregar la pàgina (la partida en memòria és seua)
+function cloudDeQui(data) { // pels mons jugats: els de cada sala són d'un dels dos. null: encara no es pot saber
+  const n = { marc: 0, parella: 0 };
+  for (const id of Object.keys(data?.worlds || {})) { const w = TD_WORLDS.find(o => String(o.id) === id), o = w && ROOM_OWNER[tdBase(w.mode)]; if (o) n[o]++; }
+  return n.marc === n.parella ? null : n.marc > n.parella ? "marc" : "parella";
+}
+const cloudAltri = (who, raw) => { try { const o = cloudDeQui(typeof raw === "string" ? JSON.parse(raw) : raw); return !!o && o !== who; } catch { return false; } };
+function cloudCanviaAmo(de, a) { // guarda la de `de` a part i posa la de `a` (o res: la baixarà del núvol)
+  const K = TD_SAVE_KEY, T = "estudi-nuvol-estudi", raw = localStorage.getItem(K), t = localStorage.getItem(T);
+  if (raw) { localStorage.setItem(`${K}-de-${de}`, raw); if (t) localStorage.setItem(`${T}-de-${de}`, t); else localStorage.removeItem(`${T}-de-${de}`); }
+  const meua = localStorage.getItem(`${K}-de-${a}`), mt = localStorage.getItem(`${T}-de-${a}`), bona = meua && !cloudAltri(a, meua);
+  if (bona) localStorage.setItem(K, meua); else localStorage.removeItem(K);
+  if (bona && mt) localStorage.setItem(T, mt); else localStorage.removeItem(T);
+  localStorage.setItem(CLOUD_AMO, a);
+}
+// una altra pestanya ha canviat de persona: esta ja no guarda res i es torna a carregar
+addEventListener("storage", ev => { if (ev.key === CLOUD_WHO_KEY && cloudProd() && ev.newValue !== CLOUD_JO) { savingSuspended = true; tdSavingSuspended = true; for (const g of Object.keys(cloudTimers)) { clearTimeout(cloudTimers[g]); delete cloudPending[g]; } location.reload(); } });
+
 // ---- pujar: cada vegada que es guarda en local (amb un poc d'espera per no pujar a cada fotograma)
-const cloudTimers = {}, cloudPending = {}, cloudLast = {}; // cloudLast: l'últim text enviat (o que ve del núvol) de cada joc
+const cloudTimers = {}, cloudPending = {}, cloudSinc = {}, cloudLast = {}; let cloudProva = 0; // cloudLast: l'últim text enviat (o que ve del núvol) de cada joc
 function cloudSaved(game, json) {
-  if (!cloudProd() || !cloudCanWrite(game) || cloudViewing(game) || PLAYERS[cloudWho()].test) return;
+  if (!cloudProd() || !cloudCanWrite(game) || cloudViewing(game) || PLAYERS[cloudWho()].test || cloudWho() !== CLOUD_JO) return;
+  if (!cloudSinc[game]) { if (Date.now() - cloudProva > 30000) cloudBoot(); return; } // fins que no s'ha mirat què hi ha al núvol no s'hi escriu
   if (json === (cloudPending[game] ?? cloudLast[game])) return; // res nou: no es torna a enviar (abans, una petició cada 5 s)
   clearTimeout(cloudTimers[game]);
   cloudPending[game] = json;
   cloudTimers[game] = setTimeout(() => { delete cloudPending[game]; cloudPush(game, json); }, 4000);
 }
 async function cloudPush(game, json, keepalive = false) {
+  if (!CLOUD_JO || cloudWho() !== CLOUD_JO) return;
+  if (game === "estudi" && cloudAltri(CLOUD_JO, json)) { cloudStatus = "⚠️ Esta partida és de l'altra persona: no s'ha pujat al núvol"; return; }
   try {
-    const t = await cloudFetch("/rest/v1/rpc/save_game", { method: "POST", keepalive, body: JSON.stringify({ p_player: cloudWho(), p_game: game, p_data: JSON.parse(json) }) });
+    const t = await cloudFetch("/rest/v1/rpc/save_game", { method: "POST", keepalive, body: JSON.stringify({ p_player: CLOUD_JO, p_game: game, p_data: JSON.parse(json) }) });
     cloudLast[game] = json;
     localStorage.setItem(`estudi-nuvol-${game}`, String(Date.parse(t) || Date.now()));
     cloudStatus = `☁️ Guardat al núvol (${new Date().toLocaleTimeString()})`;
@@ -83,10 +107,17 @@ async function cloudBoot() {
     await cloudCopyReal(false);
     return;
   }
-  if (sessionStorage.getItem("estudi-sincronitzat")) return;
-  sessionStorage.setItem("estudi-sincronitzat", "1");
+  if (who !== CLOUD_JO) return;
+  const fets = (sessionStorage.getItem("estudi-sincronitzat") || "").split(","); cloudProva = Date.now();
   let changed = false;
+  if (PLAYERS[who].games.includes("estudi")) { // la que hi ha ací, és d'esta persona?
+    const raw = localStorage.getItem(TD_SAVE_KEY), amo = localStorage.getItem(CLOUD_AMO), altre = cloudOther();
+    if (raw && (cloudAltri(who, raw) || amo === altre && cloudDeQui(JSON.parse(raw)) !== who)) { cloudCanviaAmo(altre, who); fets.length = 0; changed = true; savingSuspended = true; tdSavingSuspended = true; }
+    else localStorage.setItem(CLOUD_AMO, who);
+  }
   for (const game of PLAYERS[who].games) {
+    if (cloudSinc[game]) continue;
+    if (fets.includes(game)) { cloudSinc[game] = true; continue; }
     try {
       const row = await cloudGet(who, game);
       const localT = Number(localStorage.getItem(`estudi-nuvol-${game}`)) || 0, cloudT = row ? Date.parse(row.updated_at) : 0;
@@ -104,6 +135,7 @@ async function cloudBoot() {
         const raw = localStorage.getItem(CLOUD_LOCAL[game]());
         if (raw) await cloudPush(game, raw); // primera vegada: la partida d'este dispositiu puja al núvol
       }
+      cloudSinc[game] = true; fets.push(game); sessionStorage.setItem("estudi-sincronitzat", fets.filter(Boolean).join(","));
     } catch { cloudStatus = "⚠️ Sense connexió amb el núvol: jugues en local"; }
   }
   if (changed) { savingSuspended = true; tdSavingSuspended = true; location.reload(); }
@@ -241,7 +273,15 @@ function cloudChooser() {
 }
 function cloudSetWho(id) {
   if (!PLAYERS[id] || (PLAYERS[id].test && cloudProd())) return;
-  try { localStorage.setItem(CLOUD_WHO_KEY, id); localStorage.removeItem("estudi-proves-copiat"); } catch {}
+  const abans = cloudWho();
+  try {
+    if (cloudProd() && abans && abans !== id) { // el que quede per pujar, amb el nom de qui ho ha jugat; i cadascú, la seua partida
+      if (!tdViewingOf) tdSave();
+      for (const g of Object.keys(cloudTimers)) { clearTimeout(cloudTimers[g]); if (cloudPending[g]) { cloudPush(g, cloudPending[g], true); delete cloudPending[g]; } }
+      cloudCanviaAmo(cloudAltri(abans, localStorage.getItem(TD_SAVE_KEY)) ? id : abans, id);
+    }
+    localStorage.setItem(CLOUD_WHO_KEY, id); localStorage.removeItem("estudi-proves-copiat");
+  } catch {}
   sessionStorage.removeItem("estudi-sincronitzat");
   savingSuspended = true; tdSavingSuspended = true;
   location.reload();
