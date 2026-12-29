@@ -190,7 +190,7 @@ function tdbPasCriatures(dt) {
     if (d.integral) tdbIntegrate(t, dt); // (l'Hipocamp i l'Espiral àuria)
     if (d.catch) tdbTryCatch(t, dt); // (el Cranc try/catch i el Cranc reial)
     if (d.parcT) tdbParcTower(t, dt); // (les del parc: el cérvol nerviós, l'índex de l'aire, l'horta…)
-    t.cd -= dt * tdbTideMult(t) * (t.lagT > 0 ? t.lagMult : 1) * (1 + tdbCleanBonus(t, "rate")) * (1 + (t.coolK || 0)) * (1 - (t.zeroK || 0)) * (t.llacR || 1) * (t.nivR || 1); if (t.lagT > 0) t.lagT -= dt; // (el «lag» del Router caigut; la neteja, més de pressa)
+    t.cd -= dt * tdbTideMult(t) * (t.lagT > 0 ? t.lagMult : 1) * (1 + tdbCleanBonus(t, "rate")) * (1 + (t.coolK || 0)) * (1 - (t.zeroK || 0)) * (t.llacR || 1) * (t.nivR || 1) * (t.calR || 1); if (t.lagT > 0) t.lagT -= dt; // (el «lag» del Router caigut; la neteja, més de pressa)
     if (t.cd <= 0 && tdbFire(t)) t.cd = 1 / t.stats.rate;
     else if (t.cd < 0) t.cd = 0;
   }

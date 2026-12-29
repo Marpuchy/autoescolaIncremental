@@ -1,10 +1,8 @@
 // ===== PLANETA 5: LA FORJA (en construcció) =====
 // De moment només el vestíbul i les dues sales, i només en proves: a la web publicada no se'n registra res (docs/pendent-forja.md). Dibuix: tools/sala-forja.js.
 // Es carrega darrere de cloud.js perquè tdA2Test ja puga dir si és la web publicada. Les sales: fji (la Fosa, Marc) i fjf (el Jardí de cendra, Alba).
-const TD_FORJA_LIVE = false, tdForjaOn = () => TD_FORJA_LIVE || tdA2Test();
+// (què es registra i quan: data-forja.js)
 if (tdForjaOn()) {
-  Object.assign(TD_MODE_BASE, { fji: "informatic", fjf: "forestal" }); Object.assign(TD_MODE_PLANET, { fji: "forja", fjf: "forja" }); TD_UP_ROOMS.push("fji", "fjf");
-  TD_A2_PLANETS.forja = { prev: "glacera", rooms: { informatic: "fji", forestal: "fjf" }, icon: "🌋", name: "La Forja", w0: 800 };
   Object.assign(TD_ROOMS, {
     fji: { art: () => TD_FORJA_I_ART, title: "🌋 La Fosa · Informàtica", label: "La Fosa, la foneria de dins de la Forja" },
     fjf: { art: () => TD_FORJA_F_ART, title: "🌋 El Jardí de cendra · Forestal", label: "El Jardí de cendra, a la vora de l'esquerda de la Forja" },

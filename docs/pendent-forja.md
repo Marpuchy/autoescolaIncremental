@@ -25,6 +25,11 @@ Al 6 els dos veuen el mateix Cor. En recuperar-lo, les dues mitats es tornen a a
 
 ## Fet
 - (29/12) **Les dues sales**, només en proves: `fji` (la Fosa) i `fjf` (el Jardí de cendra). Dibuix: `tools/sala-forja.js`; registre, llum i notes: `js/td/forja.js` (`TD_FORJA_LIVE = false`: a la web no se'n registra ni se'n descarrega res). Tres objectes amagats a cada una: Brau, el fonedor, i Alma, la jardinera. Prova: `tools/proves/forja.py`.
+- (29/12) **El món 1 de cada sala**, només en proves: 801, el Moll de càrrega, i 901, el Prat de cendra. Dades: `js/td/data-forja.js`; dibuixos: `js/td/art/28-forja.js`; combat i fons: `js/td/battle/30-forja.js`; moviment: `td/27-forja-combat.css`.
+  - **El Calor** (`lava` a la fitxa del món; sistema `calor`): a menys de 185 de la lava es dispara un 50 % més de pressa; amb 9 s seguits disparant, s'han d'aturar 2,6 s. Els buits calents tenen clavills al voltant. Les protegides no s'aturen.
+  - **Huit criatures:** Paràbola solar (més mal com més distraccions té a l'abast), Compilador en calent (els uns cremen), Soldador (solda amb la de prop), Porta NOT tèrmica (encén; si ja crema, ×1,6), Violeta del Teide (tres boles de màgia, com va dir Marc), Mostra de cendra (nuvolet que alentix), Sargantana de lava (la cua es queda al camí) i Lliri de foc (s'obri quan en cauen a prop).
+  - **Sis distraccions:** el Ventilador espenta les de davant; la Cafetera les accelera; el Procés se'n va al segon pla (−70 % de mal); l'Escarabat corre prop de la lava; la Crosta es trenca amb 16 colps i torna a eixir; el Núvol calfa les criatures.
+  - Tipus nou: `magma` (Soldador i Sargantana).
 - (29/12) **El vestíbul** (`TD_FORJA_HALL_ART`, `tdOpenShip('forja')`), només en proves: les dues portes, el raig de la nau i tres objectes amagats (la campaneta, el guant i el test), de Brau i Alma.
 
 ## Enemics i criatures (triats per Marc, 29/12)
@@ -58,9 +63,8 @@ Normal · cap de l'onada 50 · cap final:
 Alguna pot eixir de les plantes màgiques (inspirades en Botania): **boca de lava** (es beu la calor de les veïnes i la torna de colp), **llançapol·len** (no ataca: potencia una altra), **bassal de nèctar** (guarda maná i el torna amb interessos), **campana d'espines** (fa mal al que passa pel costat) i **flor brasera** (crema les restes i dona maná).
 
 ## Per aprovar
-- Els dibuixos quiets de la Violeta del Teide i del Lliri de foc.
-- Els dibuixos del món 1 que ja valen: les quatre de Marc i els sis enemics (`tools/esbossos/forja-mon1.js`).
+- **Els artefactes dels caps del món 1** (encara no en deixen cap) i el balanç de les onades altes: fins que no hi haja èpiques, llegendàries i mítiques no es pot mesurar.
 
 ## Falta
 - El viatge i el correu d'arribada.
-- Els mons (801-806 i 901-906; compte amb `tdPlanetOfWorld`).
+- Els mons 2 a 6 (802-806 i 902-906).

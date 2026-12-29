@@ -40,7 +40,7 @@ const TD_A2_PLANETS = {
   glacera:   { prev: "metropoli", rooms: { informatic: "gli", forestal: "glf" }, icon: "❄️", name: "La Glacera", w0: 600 },
 };
 const tdPlanetOf = mode => TD_MODE_PLANET[mode] || "terra";
-const tdPlanetOfWorld = id => id >= 1000 ? ["terra", "terra", "abisme", "abisme", "metropoli", "metropoli", "glacera"][id % 10 - 1] : id >= 600 && id < 900 ? "glacera" : id >= 400 ? "metropoli" : id >= 200 ? "abisme" : "terra"; // (mons i caps: 4xx-5xx la Metròpoli, 6xx-7xx la Glacera; els 9xx són de Nadal; 101n i 111n, els secrets de l'Estació)
+const tdPlanetOfWorld = id => (id > 800 && id < 807) || (id > 900 && id < 907) ? "forja" : id >= 1000 ? ["terra", "terra", "abisme", "abisme", "metropoli", "metropoli", "glacera"][id % 10 - 1] : id >= 600 && id < 900 ? "glacera" : id >= 400 ? "metropoli" : id >= 200 ? "abisme" : "terra"; // (mons i caps: 4xx-5xx la Metròpoli, 6xx-7xx la Glacera; els 9xx són de Nadal; 101n i 111n, els secrets de l'Estació)
 const tdPlanetIcon = pl => TD_A2_PLANETS[pl]?.icon || "🌍";
 const tdPlanetName = pl => TD_A2_PLANETS[pl]?.name || "La Terra";
 // «de la Terra», «de l'Abisme», «de la Metròpoli» i «a la Terra», «a l'Abisme»…
@@ -393,7 +393,7 @@ const TD_UP5_COST = 5000;
 // 15.000, sense límit de criatures iguals en aquell món ni de millores ◆ (tdb.nolim, en el snapshot)
 const TD_NOLIMIT_COST = 15000;
 // Has passat l'onada 100 del món n de la sala? (els del bosc són els mateixos números + 100)
-const tdClearedIn = (mode, n) => (td.worlds?.[({ informatic: 0, forestal: 100, abi: 200, abf: 300, mti: 400, mtf: 500, gli: 600, glf: 700 }[mode] || 0) + n]?.clears || 0) > 0;
+const tdClearedIn = (mode, n) => (td.worlds?.[({ informatic: 0, forestal: 100, abi: 200, abf: 300, mti: 400, mtf: 500, gli: 600, glf: 700, fji: 800, fjf: 900 }[mode] || 0) + n]?.clears || 0) > 0;
 // un planeta (una sala) està acabat quan s'han superat les 100 onades dels seus 6 mons: només llavors es pot passar d'acte
 const tdPlanetDone = mode => [1, 2, 3, 4, 5, 6].every(n => tdClearedIn(mode, n));
 const tdNoLimitOpen = mode => tdClearedIn(mode, 5);

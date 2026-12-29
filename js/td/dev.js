@@ -69,7 +69,9 @@ const tdDev = {
       for (const pl of ["terra", "abisme", ...(tdGlacOn() ? ["metropoli"] : [])]) { const id = td.a2.taken?.[pl]?.[base] || mh(pl, base); (td.a2.taken[pl] ||= {})[base] = id; td.owned[id] ||= { copies: 1, level: 1, stars: 1 }; }
       td.a2.arrived[base] = true; ((td.a2.reached ||= {}).metropoli ||= {})[base] = true;
       if (tdGlacOn()) (td.a2.reached.glacera ||= {})[base] = true;
+      if (tdForjaOn()) (td.a2.reached.forja ||= {})[base] = true;
     }
+    if (tdForjaOn()) for (const m of ["fji", "fjf"]) for (const id of Object.keys(TD_DEFENDERS)) if (TD_DEFENDERS[id].mode === m) { td.owned[id] ||= { copies: 1, level: 1, stars: 1 }; if (!td.team.includes(id) && tdTeam(m).length < tdTeamMax(m)) td.team.push(id); } // (la Forja encara no en regala cap)
     tdSave(); tdRefreshAll(); toast("🪐 L'Abisme, la Metròpoli i la Glacera, oberts", "good");
   },
   // els cristalls de les dues carreres, units (el premi del món 6 de la Metròpoli) i al màxim a tots els planetes

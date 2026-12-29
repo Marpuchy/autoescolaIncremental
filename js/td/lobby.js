@@ -665,7 +665,7 @@ function tdBookList(kind, tab) {
   if (kind === "bestiary") { // les de la Terra, les mateixes a les dues sales (al bosc, amb una altra pell); les de l'Abisme, les de la teua sala
     // (a la Metròpoli, les distraccions són les mateixes a les dues sales)
     const own = TD_A2_PLANETS[tab]?.rooms[tdBase(tdRoom)]; // (a l'Abisme i a la Glacera, cada sala té les seues)
-    return Object.keys(TD_ENEMIES).filter(id => { if (TD_ENEMIES[id].estacio && !td.seen.includes(id)) return false; const h = tdBeastHome(id); return h.planet === tab && (!["abisme", "glacera"].includes(tab) || h.mode === own); });
+    return Object.keys(TD_ENEMIES).filter(id => { if (TD_ENEMIES[id].estacio && !td.seen.includes(id)) return false; const h = tdBeastHome(id); return h.planet === tab && (!["abisme", "glacera", "forja"].includes(tab) || h.mode === own); });
   }
   // (les que s'han fusionat ja no hi són)
   // (només les de la sala on s'està: a l'Abisme, les seues i la Matrícula que t'has endut, ferida)
@@ -809,7 +809,8 @@ function tdBeastIndexPages(list, planet = "terra") {
       <p class="tdbook-text">Els joguets que ningú recordava. L'Oblit els ha donat corda, però encara saben jugar.</p>
       <p class="tdbook-intro-count">N'has vist <strong>${seen}</strong> de <strong>${list.length}</strong></p></div>`, `<h3 class="tdbook-name">Índex</h3><ol class="tdbook-index">${list.map(row).join("")}</ol>`];
   const forest = tdBase(tdRoom) === "forestal", intro = { metropoli: "L'Obsolescència i la Ferralla: màquines fetes per a trencar-se i tot el que la ciutat llança. Ataquen les dues sales.",
-    glacera: forest ? "El Desgel: el que ho fon tot. Quasi tot és de veres: passa ara mateix a la taigà, quan el gel del terra es desfà." : "El Zero Absolut: el que ho congela tot. Dades, pantalles i programes que es van quedar parats i no han tornat." }[planet];
+    glacera: forest ? "El Desgel: el que ho fon tot. Quasi tot és de veres: passa ara mateix a la taigà, quan el gel del terra es desfà." : "El Zero Absolut: el que ho congela tot. Dades, pantalles i programes que es van quedar parats i no han tornat.",
+    forja: forest ? "La Cendra: el que queda quan ho has cremat tot. Tapa el que volia tornar a créixer." : "El Sobreescalfament: màquines i programes que ja no saben parar. Són la cara de l'Oblit que crema el que més estima." }[planet];
   return [`<div class="tdbook-intro"><div class="tdbook-intro-icon">${planet === "terra" ? "🔔" : tdPlanetIcon(planet)}</div><h3 class="tdbook-name">Bestiari · ${tdPlanetName(planet)}</h3>
       <p class="tdbook-text">${intro || (planet === "abisme" ? (tdBase(tdRoom) === "forestal" ? "La Marea Negra: el petroli i el plàstic que ofeguen el bosc de kelp. Són la cara de l'Oblit que embruta el que toca." : "El Silenci: el que es menja el senyal dels cables submarins. Són la cara de l'Oblit que talla el que es diu.") : tdBase(tdRoom) === "forestal" ? "Les distraccions de sempre (notificacions, son, procrastinació…), però al bosc es disfressen de bestioles i plantes. Cada una té el seu truc." : "Les distraccions que intenten arribar al cristall mentre estudies: notificacions, son, procrastinació… Cada una té el seu truc.")}</p>
       <p class="tdbook-text muted">Una pàgina s'escriu sola la primera vegada que una t'ataca. Els caps apareixen a les onades 5 i 10 i deixen artefactes.</p>

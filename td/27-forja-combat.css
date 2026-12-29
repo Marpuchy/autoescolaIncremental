@@ -1,0 +1,43 @@
+/* ===== LA FORJA, en combat: el Calor, les criatures i les distraccions del món 1 (js/td/battle/30-forja.js, js/td/art/28-forja.js) ===== */
+.fj-bomb circle { transform-box: fill-box; transform-origin: 50% 50%; animation: fj-bomb calc(2.6s / var(--tv, 1)) ease-in-out infinite; }
+.fj-bomb circle + circle { animation-delay: calc(-1.2s / var(--tv, 1)); }
+@keyframes fj-bomb { 0% { transform: scale(0.2); } 70% { transform: scale(1.25); opacity: 1; } 85%, 100% { transform: scale(1.7); opacity: 0; } }
+.tdb-calor { transition: opacity calc(0.3s / var(--tv, 1)); }
+.cremada > svg { opacity: 0.62; }
+.tdb-fumera circle { transform-box: fill-box; transform-origin: 50% 50%; animation: fj-fum calc(1.4s / var(--tv, 1)) ease-out infinite; }
+@keyframes fj-fum { from { transform: translateY(16px) scale(0.4); opacity: 0.8; } to { transform: translateY(-46px) scale(1.7); opacity: 0; } }
+.tdb-solda { animation: fj-solda calc(0.42s / var(--tv, 1)) ease-in forwards; }
+@keyframes fj-solda { 40% { opacity: 1; } to { opacity: 0; } }
+.tdb-cua { transition: opacity calc(0.3s / var(--tv, 1)); }
+.tdb-cua.fora { opacity: 0; }
+.fj-cueta path { transform-box: fill-box; transform-origin: 50% 50%; animation: fj-cueta calc(0.5s / var(--tv, 1)) ease-in-out infinite alternate; }
+@keyframes fj-cueta { from { transform: rotate(-22deg); } to { transform: rotate(24deg); } }
+/* esclats: la cendra (nuvolet gris) i les brases del Núvol ardent */
+.fz-nuv { transform-box: fill-box; transform-origin: 50% 50%; animation: fz-nuv calc(0.8s / var(--tv, 1)) ease-out forwards; }
+@keyframes fz-nuv { from { transform: scale(0.3); opacity: 0.85; } to { transform: scale(1.15); opacity: 0; } }
+
+/* les criatures */
+.tdc-violeta .flo { transform-box: view-box; transform-origin: 60px 100px; animation: fj-vent calc(4.4s / var(--tv, 1)) ease-in-out infinite; }
+.tdc-violeta .f1 { animation-delay: calc(-1.5s / var(--tv, 1)); } .tdc-violeta .f2 { animation-delay: calc(-3s / var(--tv, 1)); }
+@keyframes fj-vent { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(2deg); } }
+.tdc-violeta.magia .flo { animation: fj-magia calc(0.45s / var(--tv, 1)) ease-out; }
+@keyframes fj-magia { 35% { transform: scale(1.1, 0.92); } }
+/* les boles de màgia: ixen cap amunt, fan una volta i se'n van a la seua */
+.pj-violeta .orb { animation: fj-orb0 calc(0.75s / var(--tv, 1)) ease-in-out; }
+.pj-violeta .o1 { animation-name: fj-orb1; } .pj-violeta .o2 { animation-name: fj-orb2; }
+@keyframes fj-orb0 { 0% { transform: translate(0, 0) scale(0.5); } 35% { transform: translate(-34px, -44px) scale(1.15); } 70% { transform: translate(14px, -26px); } }
+@keyframes fj-orb1 { 0% { transform: translate(0, 0) scale(0.5); } 35% { transform: translate(6px, -58px) scale(1.15); } 70% { transform: translate(-20px, -24px); } }
+@keyframes fj-orb2 { 0% { transform: translate(0, 0) scale(0.5); } 35% { transform: translate(34px, -40px) scale(1.15); } 70% { transform: translate(-10px, -30px); } }
+.tdc-lliri .tr { transform-origin: 0 0; transform: scaleX(0.5); transition: transform calc(0.6s / var(--tv, 1)) cubic-bezier(0.3, 1.6, 0.5, 1); }
+.tdc-lliri.obert .tr { transform: scale(1.16) rotate(0deg); }
+.tdbook .tdc-lliri .tr, .tds-cards .tdc-lliri .tr { transform: none; }
+.tdc-sarglava.fire { animation: none; }
+.tdc-parabola.focus .pc.pcgrow { animation-timing-function: ease-in; }
+
+/* les distraccions */
+.tde-ventiladortope .fan { transform-box: view-box; transform-origin: 50px 42px; animation: fj-fan calc(0.5s / var(--tv, 1)) linear infinite; }
+@keyframes fj-fan { to { transform: rotate(360deg); } }
+.tdb-enemy.segonpla > svg { opacity: 0.28; }
+.tde-procesfons { transition: opacity calc(0.35s / var(--tv, 1)); }
+.nua .tde-crostacendra { transform-box: fill-box; transform-origin: 50% 100%; transform: scale(0.88); }
+@media (prefers-reduced-motion: reduce) { .fj-bomb circle, .tdb-fumera circle, .fj-cueta path, .tdc-violeta .flo, .pj-violeta .orb, .tde-ventiladortope .fan { animation: none; } }
