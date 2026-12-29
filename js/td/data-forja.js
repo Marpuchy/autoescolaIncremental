@@ -11,7 +11,8 @@ if (tdForjaOn()) {
   TD_ELEMENTS.magma = { name: "Magma", icon: "🌋", color: "#ff5236", later: true };
 
   // ---- les criatures del món 1 (29/12): comunes i rares
-  const EL = { parabola: "buit", compcalent: "foc", soldador: "magma", portanot: "electric", violeta: "arca", mostracendra: "fisic", sarglava: "magma", lliri: "foc" };
+  const EL = { parabola: "buit", compcalent: "foc", soldador: "magma", portanot: "electric", violeta: "arca", mostracendra: "fisic", sarglava: "magma", lliri: "foc",
+    fourier: "buit", bucleforja: "magma", valvula: "aigua", arbredec: "arca", tajinaste: "natura", drontermic: "electric", milafoc: "foc" };
   const D = {
     parabola:     { mode: "fji", subj: "alg", rar: "rar", name: "Paràbola solar", dmg: 19, rate: 1.05, range: 260, cost: 55, role: "focus", focus: { per: 0.14, max: 5 },
                     desc: "Un forn solar amb forma de paràbola: tots els raigs que hi entren rectes van al mateix punt, el focus. D'allí ix la bola de foc. Cada distracció de més que té a l'abast és un raig de més: pega un 14 % més per cada una (fins a un 70 %)." },
@@ -30,6 +31,29 @@ if (tdForjaOn()) {
     lliri:        { mode: "fjf", subj: "cns", rar: "rar", name: "Lliri de foc", dmg: 15, rate: 1.25, range: 245, cost: 55, role: "lliri", lliri: { radius: 260, dur: 6, mult: 2.3 },
                     desc: "Un lliri que només florix després d'un incendi. Tancat, pega poc. Cada distracció que cau a prop (260) l'obri 6 s: les quatre trompetes s'alcen i peguen un 130 % més." },
   };
+  // les èpiques i llegendàries de la segona columna (29/12; el Caragol volcànic, quan estiga el dibuix nou). El que fan: battle/31-forja-epiques.js
+  Object.assign(D, {
+    fourier:      { mode: "fji", subj: "alg", rar: "epic", name: "Sèrie de Fourier", dmg: 28, rate: 0.95, range: 265, cost: 80, role: "fourier", fourier: { base: 0.7, per: 0.13 },
+                    special: { every: 6, type: "seriesencera", mult: 2.4, radius: 95, dps: 0.3, dur: 3 },
+                    desc: "Qualsevol forma es pot dibuixar sumant cercles que giren; esta dibuixa una flama. A cada tir suma un cercle més, la flama s'assembla més a la de veres i pega més fort. Al sisé, la sèrie està sencera: llança la flama gran, que esclata (95) amb ×2,4 i les deixa cremant 3 s." },
+    bucleforja:   { mode: "fji", subj: "prg", rar: "llegendari", name: "Bucle de forja", dmg: 26, rate: 0.6, range: 285, cost: 120, role: "bucleforja", bucle: { voltes: 2, max: 4, v: 430 },
+                    special: { every: 5, type: "whiletrue", voltes: 7, mult: 1.35 },
+                    desc: "Un aro de ferro roent damunt d'una enclusa. Ix rodant pel tros de camí que té a l'abast, va i torna, i crema tot el que troba. Cada volta que en toca alguna en guanya una més, fins a quatre. Cada 5 eixides, while(true): va blanc de calent, pega un 35 % més i en fa set." },
+    valvula:      { mode: "fji", subj: "maq", rar: "llegendari", name: "Vàlvula de pressió", dmg: 50, rate: 0.95, range: 280, cost: 120, role: "vapor", vapor: { side: 0.45, radius: 60, beu: 235, xucla: 0.35, puja: 0.11, mult: 2.6, ample: 62, back: 70, boss: 14 },
+                    desc: "Un manòmetre, un volant i dos escapaments. Llança bafarades de vapor que esguiten les del voltant (un 45 %). Es beu la calor de les criatures de prop (235): prop de la lava no s'han d'aturar. Amb cada tir i amb la calor que es beu, puja la pressió; quan l'agulla arriba al roig, un doll de vapor travessa tot el seu abast: ×2,6 i 70 arrere (els caps, 14)." },
+    arbredec:     { mode: "fji", subj: "dad", rar: "epic", name: "Arbre de decisió en flames", dmg: 20, rate: 0.95, range: 265, cost: 80, role: "arbredec", arbre: { cap: 1.5, remat: 2, crema: { dps: 0.45, dur: 3 }, radius: 80, side: 0.6 },
+                    special: { every: 5, type: "boscaleatori", mult: 1.1 },
+                    desc: "Fa dos preguntes de cada distracció: és un cap? Té més de mitja vida? Segons les respostes, tria una fulla: cap sencer, ×1,5; cap tocat, el remat, ×2; de les altres, si està sencera la deixa cremant 3 s, i si ja està tocada, esclata (80). Cada 5 tirs crema el bosc sencer: les quatre fulles alhora, a quatre distintes." },
+    tajinaste:    { mode: "fjf", subj: "mnt", rar: "epic", name: "Tajinaste roig", dmg: 27, rate: 0.95, range: 430, cost: 80, role: "espiga",
+                    special: { every: 6, type: "plujaflors", mult: 1.3, radius: 120, slow: 0.25, dur: 2.5 },
+                    desc: "Una torre de flors de tres metres que només creix als volcans de les Canàries. Com que és tan alta, arriba molt lluny. Cada 6 tirs espolsa l'espiga: cau una pluja de flors damunt del grup més atapeït (120), amb ×1,3, i les que hi ha davall caminen un 25 % més a poc a poc." },
+    drontermic:   { mode: "fjf", subj: "pin", rar: "epic", name: "Dron tèrmic", dmg: 27, rate: 0.95, range: 290, cost: 80, role: "termic", termic: { fred: 0.12, cremant: 0.3, dps: 0.2, dur: 2.5 },
+                    special: { every: 6, type: "escaneigtermic", mult: 0.8 },
+                    desc: "Mira el món en colors de calor. Apunta sempre a la que crema (si no n'hi ha cap, a la més forta) i la marca: rep un 12 % més de mal de totes, i si crema, un 30 %. Cada 6 tirs escaneja tot el seu abast: les calfa a totes i les deixa marcades." },
+    milafoc:      { mode: "fjf", subj: "fau", rar: "llegendari", name: "Milà del foc", dmg: 40, rate: 0.8, range: 300, cost: 120, role: "milafoc", mila: { len: 120, dur: 4.5, dps: 0.28, max: 4 },
+                    special: { every: 5, type: "incendi", dps: 0.38, dur: 5 },
+                    desc: "Diuen que hi ha milans que agarren una branca encesa d'un incendi i la solten en un altre lloc, per a fer eixir les preses. Este ho fa: vola fins a la distracció, li deixa caure la branca i eixe tros de camí es queda cremant 4,5 s. Cada 5 vols fa una passada rasant i encén tot el camí que té a l'abast." },
+  });
   for (const [id, d] of Object.entries(D)) { d.el = EL[id]; TD_DEFENDERS[id] = d; }
 
   // ---- les distraccions del món 1. El que fan, a battle/30-forja.js
@@ -54,21 +78,39 @@ if (tdForjaOn()) {
                     desc: "Cada 7 s es desfà un poc damunt de les criatures de prop (260) i les calfa: si ja anaven calentes, s'han d'aturar." },
   });
 
+  Object.assign(TD_ENEMIES, {
+    avistemp:       { name: "Avís de temperatura", hp: 24, speed: 80, lives: 1, mana: 3, saber: 1, size: 60, weak: "aigua", why: "Una mica d'aigua i es calla. És tan poca cosa que no és forta contra res.",
+                    lore: "El primer dia el vas llegir. El segon el vas tancar. Ara en ixen huit de colp i ja no saps ni què diuen.", desc: "Menut i ràpid. No ve mai sol." },
+    vagoneta:       { name: "Vagoneta desbocada", hp: 125, speed: 38, lives: 2, mana: 9, saber: 4, size: 96, weak: "magma", strong: "foc", why: "La roca fosa li desfà les rodes. El foc, en canvi, ja el porta a dalt.", aboca: { radius: 210, cal: 0.4 },
+                    lore: "Ningú li ha dit que ja no fa falta més carbó. Ella en continua portant.", desc: "Dura. En caure aboca les brases: calfa les criatures de prop (210)." },
+    volva:          { name: "Volva de cendra", hp: 23, speed: 84, lives: 1, mana: 3, saber: 1, size: 58, weak: "natura", why: "On arrela una planta, la cendra es fa terra. És tan lleugera que no és forta contra res.",
+                    lore: "Una no és res. El problema és que en cau una altra, i una altra, i al cap d'un any no recordes de quin color era el prat.", desc: "Menuda i ràpida. No ve mai sola." },
+    tortugatosca:   { name: "Tortuga de tosca", hp: 120, speed: 34, lives: 2, mana: 9, saber: 4, size: 98, weak: "arca", strong: "magma", why: "La màgia li passa pels forats. Ella mateixa va ser lava: la calor no li diu res.", closca: { at: 0.5, dur: 4, k: 0.7 },
+                    lore: "La pedra tosca sura. Ella també: fa anys que passa per damunt de tot sense tocar res.", desc: "Dura. Quan li queda mitja vida s'amaga: durant 4 s rep un 70 % menys de mal." },
+  });
+  // les peces dels caps finals (Marc, 29/12). calor: les criatures tarden més a sobreescalfar-se
+  const peca = (o, txt) => ({ ...o, stat: "dmg", value: 0.12, stat2: "calor", value2: 0.4, desc: lvl => `${txt} +${Math.round(0.12 * tdArtMult(lvl) * 100)} % de dany, i a la Forja les criatures es calfen un ${Math.round(Math.min(0.8, 0.4 * tdArtMult(lvl)) * 100)} % més a poc a poc.` });
+  Object.assign(TD_ARTIFACTS, {
+    branqbrasa:   peca({ name: "Branquies de brasa", icon: "🔥", slot: "branquies", boss: "procesfons", world: 801 }, "Les branquies de l'ajolot, fetes de carbó roent, amb una flama a cada punta."),
+    coronabrases: peca({ name: "Corona de brases", icon: "🔥", slot: "cap", boss: "nuvolardent", world: 901 }, "Una corona de carbons encesos que no crema qui la porta."),
+  });
+
   // ---- els mons. lava: els canals de lava, com a línies de punts del mapa (el Calor, battle/30-forja.js). Norma de Marc: dues entrades i 225 o més entre buits
-  // (norma de Marc, 29/12) a cada món només ixen les seues: ni les de sempre ni les d'un altre. De moment n'hi ha una de normal per sala (docs/pendent-forja.md)
-  const ones = (a, b, c) => [[[a, 6, 1.2]], [[a, 9, 1]], [[a, 5, 0.5], [a, 5, 0.5]], [[a, 11, 0.8]], [[a, 9, 0.8], [b, 1, 1]], [[a, 12, 0.65]], [[a, 8, 0.4], [a, 6, 1.2]], [[a, 14, 0.6]], [[a, 17, 0.5]], [[a, 15, 0.5], [c, 1, 1]]];
+  // (norma de Marc, 29/12) a cada món només ixen les seues: ni les de sempre ni les d'un altre. a: la del món · m: la menuda, en grup · d: la dura · b i c: els caps
+  const ones = (a, m, d, b, c) => [[[m, 9, 0.8]], [[m, 8, 0.7], [a, 3, 1.6]], [[a, 6, 1.1], [m, 6, 0.6]], [[m, 10, 0.5], [d, 2, 2.4]], [[a, 6, 0.9], [b, 1, 1], [m, 6, 0.7]],
+    [[a, 8, 0.8], [d, 2, 2.2]], [[d, 4, 1.8], [m, 12, 0.45]], [[a, 10, 0.6], [d, 3, 1.8], [m, 6, 0.6]], [[m, 16, 0.35], [a, 10, 0.6], [d, 3, 1.6]], [[a, 12, 0.5], [c, 1, 1], [d, 4, 1.6], [m, 8, 0.5]]];
   TD_WORLDS.push(
     { id: 801, mode: "fji", name: "El Moll de càrrega", layout: "Moll", hp: 0.3, hpRamp: 9, mana: 0, forja: true, fons: "moll", view: [-600, -300, 2800, 1575],
       paths: [[[-660, 120], [180, 120], [180, 520], [-220, 520], [-220, 900], [560, 900], [560, 380], [980, 380], [980, 760], [1560, 760]], [[2260, 60], [1420, 60], [1420, 440], [1900, 440], [1900, 1060], [1180, 1060], [1180, 760], [1560, 760]]],
       lava: [[[720, -460], [720, 120]], [[200, 1500], [200, 1130], [720, 1130]], [[2400, 250], [1680, 250]], [[-700, 320], [-420, 320]]],
       slots: [[1350, 930], [1190, 630], [770, 510], [-90, 690], [1550, 250], [30, 330], [1430, 570], [1050, 910], [1690, 570], [350, 390], [1690, 930], [830, 250], [430, 750], [-350, 690], [170, 690], [-310, 450], [1110, 410], [750, 750], [590, 250], [1150, 1170], [-330, 930], [2030, 910], [2030, 650], [310, 150], [2010, 410], [170, 1030]],
       crystal: [1560, 755], student: [1230, 250],
-      ext: { pres: [[[-1160, 560], [-860, 560], [-860, 120]], [[2380, 60]]], slots: [[-990, 390], [2190, -70], [-730, -10], [-950, 690], [-730, 470], [-970, 90]], view: [-1100, -440, 3420, 1924] }, waves: ones("ventiladortope", "cafeteramai", "procesfons") },
+      ext: { pres: [[[-1160, 560], [-860, 560], [-860, 120]], [[2380, 60]]], slots: [[-990, 390], [2190, -70], [-730, -10], [-950, 690], [-730, 470], [-970, 90]], view: [-1100, -440, 3420, 1924] }, waves: ones("ventiladortope", "avistemp", "vagoneta", "cafeteramai", "procesfons") },
     { id: 901, mode: "fjf", name: "El Prat de cendra", layout: "Prat", hp: 0.3, hpRamp: 12, mana: 0, forja: true, fons: "pratcendra", view: [-600, -300, 2800, 1575],
       paths: [[[-660, 1080], [-120, 1080], [-120, 620], [380, 620], [380, 1060], [900, 1060], [900, 560], [1340, 560], [1780, 560], [1780, 980], [1300, 980]], [[460, -360], [460, 60], [-160, 60], [-160, 320], [860, 320], [860, -60], [1340, -60], [1340, 560], [1780, 560], [1780, 980], [1300, 980]]],
       lava: [[[650, -460], [650, 130]], [[130, 1500], [130, 880]], [[1100, 120], [1100, 320]], [[2400, 250], [1660, 250]]],
       slots: [[1650, 770], [1550, 430], [1910, 770], [50, 190], [1410, 750], [1210, 430], [1710, 1110], [1010, 70], [250, 810], [10, 830], [1790, 430], [1090, 690], [1470, 1110], [510, 890], [330, -150], [970, 410], [770, 890], [-10, 450], [-250, 930], [730, 190], [270, 490], [-290, 230], [410, 190], [1930, 1010], [1050, -190], [-10, -70]],
       crystal: [1300, 975], student: [-440, 470],
-      ext: { pres: [[[-1160, 700], [-860, 700], [-860, 1080]], [[460, -500]]], slots: [[-730, 890], [-990, 910], [-670, 1210], [-950, 570], [-910, 1190], [-510, 950]], view: [-1100, -440, 3420, 1924] }, waves: ones("escarabatfoc", "crostacendra", "nuvolardent") },
+      ext: { pres: [[[-1160, 700], [-860, 700], [-860, 1080]], [[460, -500]]], slots: [[-730, 890], [-990, 910], [-670, 1210], [-950, 570], [-910, 1190], [-510, 950]], view: [-1100, -440, 3420, 1924] }, waves: ones("escarabatfoc", "volva", "tortugatosca", "crostacendra", "nuvolardent") },
   );
 }

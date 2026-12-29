@@ -28,6 +28,13 @@ const TD_DEMO_SCENES = {
   mostracendra: { view: [420, 150, 720, 500], path: TD_DEMO_ROAD, slots: [[720, 330]], spawn: [["notificacio", "notificacio", "procrastinacio", "notificacio"], 2.2], gap: 0.3 },
   sarglava:  { view: [420, 150, 720, 500], path: TD_DEMO_ROAD, slots: [[720, 330]], spawn: [["notificacio", "procrastinacio", "notificacio"], 2.2], gap: 0.6 },
   lliri:     { view: [420, 150, 720, 500], path: TD_DEMO_ROAD, slots: [[720, 330]], spawn: [["notificacio", "procrastinacio", "notificacio"], 5], gap: 0.6 }, // (amb una pausa: es veu com es torna a tancar)
+  fourier: { view: [340, 130, 840, 582], path: TD_DEMO_ROAD, slots: [[640, 330]], spawn: [["notificacio", "procrastinacio", "notificacio", "procrastinacio"], 3.6], gap: 0.4 },
+  bucleforja: { view: [340, 130, 840, 582], path: TD_DEMO_ROAD, slots: [[640, 330]], spawn: [["notificacio", "procrastinacio", "notificacio", "notificacio", "procrastinacio"], 3.6], gap: 0.6 },
+  valvula: { view: [340, 130, 840, 582], path: TD_DEMO_ROAD, slots: [[640, 330], [450, 330]], allies: ["soldador"], spawn: [["notificacio", "procrastinacio", "notificacio", "notificacio", "procrastinacio"], 3.6], gap: 0.4 },
+  arbredec: { view: [340, 130, 840, 582], path: TD_DEMO_ROAD, slots: [[640, 330]], spawn: [["procrastinacio", "notificacio", "procrastinacio", "notificacio"], 3.6], gap: 0.5 },
+  tajinaste: { view: [340, 130, 840, 582], path: TD_DEMO_ROAD, slots: [[760, 330]], spawn: [["notificacio", "procrastinacio", "notificacio", "notificacio", "procrastinacio"], 3.6], gap: 0.35 },
+  drontermic: { view: [340, 130, 840, 582], path: TD_DEMO_ROAD, slots: [[640, 330], [860, 330]], allies: ["milafoc"], spawn: [["notificacio", "procrastinacio", "notificacio", "procrastinacio"], 3.6], gap: 0.6 }, // (el Milà encén el camí: es veu com tria les que cremen)
+  milafoc: { view: [340, 130, 840, 582], path: TD_DEMO_ROAD, slots: [[640, 330]], spawn: [["notificacio", "procrastinacio", "notificacio", "notificacio", "procrastinacio"], 3.6], gap: 0.5 },
   // (23/12) la Glacera
   flockoch:  { view: [420, 150, 720, 500], path: TD_DEMO_ROAD, slots: [[720, 330]], spawn: [["procrastinacio", "notificacio", "procrastinacio"], 2.4], gap: 0.6 },
   dissipador:{ view: [420, 150, 720, 500], path: TD_DEMO_ROAD, slots: [[720, 330], [560, 330], [880, 330]], allies: ["pingui", "flockoch"], spawn: [["notificacio", "procrastinacio", "notificacio"], 2.2], gap: 0.5 }, // (les dues del costat, refredades)

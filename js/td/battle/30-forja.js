@@ -19,10 +19,11 @@ if (tdForjaOn()) {
   }
   tdbSistema(
     { nom: "calor", quan: W => W.lava || tdb.calfades, tir: t => { t.tirAt = tdb.time; }, tick: (dt, W) => {
+      const fresca = tdb.fresca ??= Math.min(0.8, tdArtBonus("calor")); // (les Branquies i la Corona de brases)
       for (const t of torres()) {
         const calent = !!W.lava && buitCalent(t.slot, W);
         if (t.calPara > 0) { t.calR = 1; if ((t.calPara -= dt) <= 0 || !tdbFree(t)) { t.calPara = 0; t.cal = 0; } }
-        else { t.calR = calent ? C.ritme : 1; t.cal = Math.max(0, Math.min(1, (t.cal || 0) + (calent && tdb.time - (t.tirAt ?? -9) < 1.4 ? C.puja : -C.baixa) * dt));
+        else { t.calR = calent ? C.ritme : 1; t.cal = Math.max(0, Math.min(1, (t.cal || 0) + (calent && tdb.time - (t.tirAt ?? -9) < 1.4 ? C.puja * (1 - fresca) : -C.baixa) * dt));
           if (t.cal >= 1 && tdbFree(t)) { t.calPara = C.para; t.sleepT = Math.max(t.sleepT || 0, C.para); if (tdbFxOn()) { const [x, y] = tdbS(...tdbTPos(t)); tdbNumber(x, y - 78, "fsss", "#ffd8c0"); } } }
         pinta(t);
       } } },
@@ -34,10 +35,13 @@ if (tdForjaOn()) {
           for (const o of tdb.enemies) if (o.hp > 0 && tdbDistTo(o, x, y) <= d.cafe.radius) { o.cafT = tdb.time + d.cafe.dur; o.cafK = d.cafe.mult; } }
         if (d.segonpla) { if (e.spFins > tdb.time) return; if (e.guarded) { e.guarded = 0; e.el?.classList.remove("segonpla"); } if ((e.spT = (e.spT || 0) + dt) >= d.segonpla.every) { e.spT = 0; e.spFins = tdb.time + d.segonpla.dur; e.guarded = d.segonpla.k; e.el?.classList.add("segonpla"); tdbTellE(e, "minimitzat", "#c8ceff"); } }
         if (d.crosta) { if (e.crN == null) crosta(e, d); else if (!e.guarded && (e.crT = (e.crT || 0) + dt) >= d.crosta.every) crosta(e, d); }
+        if (d.closca) { if (e.clFins) { if (e.clFins <= tdb.time) { e.clFins = -1; e.guarded = 0; e.el?.classList.remove("amagada"); } } else if (e.hp <= e.maxHp * d.closca.at) { e.clFins = tdb.time + d.closca.dur; e.guarded = d.closca.k; e.el?.classList.add("amagada"); } }
         if (d.nuvol && (e.nuT = (e.nuT || 0) + dt) >= d.nuvol.every) { e.nuT = 0; const L = tdbNearT(e, d.nuvol.radius); if (!L.length) return; const [sx, sy] = tdbS(...tdbPos(e)); tdbBurst("brases", sx, sy - e.size * 0.4, d.nuvol.radius * 0.8, "#ff7a3a"); tdb.calfades = true;
           for (const t of L) if (!(t.calPara > 0)) t.cal = Math.min(1, (t.cal || 0) + d.nuvol.cal); }
       },
-      mort: e => { if (!tdb.lliris) return; const [x, y] = tdbPos(e); for (const t of torres()) { const L = TD_DEFENDERS[t.id].lliri; if (L && Math.hypot(...tdbTPos(t).map((v, i) => v - [x, y][i])) <= L.radius) { t.obert = tdb.time + L.dur * Math.min(1.5, t.stats.ability); if (!t.obertC) { t.obertC = true; t.svg?.classList.add("obert"); } } } } },
+      mort: e => {
+        if (e.def.aboca) { const [x, y] = tdbPos(e), A = e.def.aboca; tdbBurst("brases", ...tdbS(x, y - 20), 90, "#ff7a3a"); tdb.calfades = true; for (const t of torres()) { const [a, b] = tdbTPos(t); if (!(t.calPara > 0) && Math.hypot(a - x, b - y) <= A.radius) t.cal = Math.min(1, (t.cal || 0) + A.cal); } }
+        if (!tdb.lliris) return; const [x, y] = tdbPos(e); for (const t of torres()) { const L = TD_DEFENDERS[t.id].lliri; if (L && Math.hypot(...tdbTPos(t).map((v, i) => v - [x, y][i])) <= L.radius) { t.obert = tdb.time + L.dur * Math.min(1.5, t.stats.ability); if (!t.obertC) { t.obertC = true; t.svg?.classList.add("obert"); } } } } },
   );
   // els trams del camí que passen prop de la lava (es calcula una vegada per camí)
   const aprop = e => { const P = tdbP(e), W = mon(); if (!W.lava) return false; P.lavaT ||= Array.from({ length: Math.ceil(P.total / 40) + 1 }, (_, i) => aLava(...P.at(Math.min(P.total, i * 40)), W) < C.r); return P.lavaT[Math.round(e.dist / 40)]; };

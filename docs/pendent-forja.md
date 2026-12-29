@@ -32,6 +32,9 @@ Al 6 els dos veuen el mateix Cor. En recuperar-lo, les dues mitats es tornen a a
   - **Huit criatures:** Paràbola solar (més mal com més distraccions té a l'abast), Compilador en calent (els uns cremen), Soldador (solda amb la de prop), Porta NOT tèrmica (encén; si ja crema, ×1,6), Violeta del Teide (tres boles de màgia, com va dir Marc), Mostra de cendra (nuvolet que alentix), Sargantana de lava (la cua es queda al camí) i Lliri de foc (s'obri quan en cauen a prop).
   - **Sis distraccions:** el Ventilador espenta les de davant; la Cafetera les accelera; el Procés se'n va al segon pla (−70 % de mal); l'Escarabat corre prop de la lava; la Crosta es trenca amb 16 colps i torna a eixir; el Núvol calfa les criatures.
   - Tipus nou: `magma` (Soldador i Sargantana).
+- (29/12) **Set de les huit èpiques i llegendàries**: `js/td/art/29-forja-epiques.js`, `js/td/battle/31-forja-epiques.js`, `td/28-forja-epiques.css`.
+  - Sèrie de Fourier (un cercle més per tir; al sisé, la flama sencera), Bucle de forja (l'aro roda pel camí, `t.aro`), Vàlvula de pressió (es beu la calor de les de prop i solta el doll, `t.pres`), Arbre de decisió (quatre fulles segons dues preguntes), Tajinaste (molt d'abast; pluja de flors), Dron tèrmic (marca; més si crema) i Milà del foc (vola de veres, `tdb.milans`, i encén trossos de camí, `tdb.focs`).
+- (29/12) **Cinc distraccions per sala** al món 1 (Avís, Vagoneta, Volva i Tortuga de tosca, noves) i **les peces dels caps finals**: `branqbrasa` i `coronabrases` (+12 % de dany i `calor`: es calfen un 40 % més a poc a poc).
 - (29/12) **El vestíbul** (`TD_FORJA_HALL_ART`, `tdOpenShip('forja')`), només en proves: les dues portes, el raig de la nau i tres objectes amagats (la campaneta, el guant i el test), de Brau i Alma.
 
 ## Enemics i criatures (triats per Marc, 29/12)
@@ -65,8 +68,7 @@ Normal · cap de l'onada 50 · cap final:
 Alguna pot eixir de les plantes màgiques (inspirades en Botania): **boca de lava** (es beu la calor de les veïnes i la torna de colp), **llançapol·len** (no ataca: potencia una altra), **bassal de nèctar** (guarda maná i el torna amb interessos), **campana d'espines** (fa mal al que passa pel costat) i **flor brasera** (crema les restes i dona maná).
 
 ## Per aprovar
-- **Dibuixos quiets** (`tools/esbossos/forja-epiques.js`): les huit èpiques i llegendàries de la segona columna, i les peces dels caps finals del món 1.
-- **Dues distraccions normals més per sala al món 1:** Avís de temperatura (en grup) i Vagoneta desbocada (dura); Volva de cendra (en grup) i Tortuga de tosca (dura). Mentrestant només ix la que hi ha.
+- **El Caragol volcànic:** Marc no volia el primer dibuix. Tres de nous (`tools/esbossos/forja-caragol.js`): A, closca de volcà; B, de plaques de basalt; C, de torre. Farà un rastre de lava i la closca protegirà les del costat.
 - El balanç de les onades altes: fins que no hi haja èpiques, llegendàries i mítiques no es pot mesurar.
 
 ## Falta
