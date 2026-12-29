@@ -10,15 +10,15 @@ if (tdForjaOn()) {
   function foc(t, P, d, F) {
     const a = Math.max(0, d - F.len / 2), b = Math.min(P.total, d + F.len / 2), q = (tdb.focs ||= []).find(o => o.t === t && o.P === P && Math.abs((o.a + o.b) / 2 - d) < F.len * 0.5);
     if (q) { q.fins = Math.max(q.fins, tdb.time + F.dur); q.dps = Math.max(q.dps, F.dps); return; } // (si ja crema ací, s'aviva)
-    const g = el("g", { class: "tdb-foc" }, $("tdb-lines")), pts = []; for (let s = a; s <= b; s += 14) pts.push(tdbS(...P.at(s)).map(v => v.toFixed(0)).join(","));
+    const g = el("g", { class: `tdb-foc${F.lava ? " lava" : ""}` }, $("tdb-lines")), pts = []; for (let s = a; s <= b; s += 14) pts.push(tdbS(...P.at(s)).map(v => v.toFixed(0)).join(","));
     const L = (w, c, o) => `<polyline points="${pts.join(" ")}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" opacity="${o}"/>`, n = Math.max(2, Math.round((b - a) / 30));
-    g.innerHTML = L(54, "#2a0c06", 0.55) + L(34, "#ff4a1e", 0.55) + L(14, "#ffb03a", 0.8) + Array.from({ length: n }, (_, i) => { const [x, y] = tdbS(...P.at(a + (b - a) * (i + 0.5) / n)); return `<g transform="translate(${(x + (i % 2 ? 9 : -9)).toFixed(0)} ${(y + (i % 2 ? 8 : -2)).toFixed(0)})"><path class="fl" style="animation-delay:calc(${(-i * 0.23).toFixed(2)}s / var(--tv, 1))" d="M0 0Q-13 -2 -12 -14Q-11 -22 -5 -27Q-2 -30 6 -38Q5 -28 10 -22Q14 -16 12 -9Q10 -1 0 0Z" fill="${i % 2 ? "#ff7a2a" : "#ff4a1e"}" stroke="#ffd25a" stroke-width="2"/></g>`; }).join("");
-    tdb.focs.push({ t, P, a, b, dps: F.dps, fins: tdb.time + F.dur, el: g });
+    g.innerHTML = F.lava ? L(62, "#3a1a2a", 0.6) + L(46, "#8a1c0c", 1) + L(34, "#ff5a1e", 1) + L(13, "#ffd25a", 0.9) : L(54, "#2a0c06", 0.55) + L(34, "#ff4a1e", 0.55) + L(14, "#ffb03a", 0.8) + Array.from({ length: n }, (_, i) => { const [x, y] = tdbS(...P.at(a + (b - a) * (i + 0.5) / n)); return `<g transform="translate(${(x + (i % 2 ? 9 : -9)).toFixed(0)} ${(y + (i % 2 ? 8 : -2)).toFixed(0)})"><path class="fl" style="animation-delay:calc(${(-i * 0.23).toFixed(2)}s / var(--tv, 1))" d="M0 0Q-13 -2 -12 -14Q-11 -22 -5 -27Q-2 -30 6 -38Q5 -28 10 -22Q14 -16 12 -9Q10 -1 0 0Z" fill="${i % 2 ? "#ff7a2a" : "#ff4a1e"}" stroke="#ffd25a" stroke-width="2"/></g>`; }).join("");
+    tdb.focs.push({ t, P, a, b, dps: F.dps, slow: F.slow || 0, fins: tdb.time + F.dur, el: g });
     const M = tdb.focs.filter(o => o.t === t); if (F.max && M.length > F.max) M[0].fins = 0;
   }
   const focsTick = dt => { for (const q of [...tdb.focs]) {
     if (tdb.time > q.fins || tdb.towers[q.t.slot] !== q.t) { q.el.classList.add("fora"); tdbT(() => q.el.remove(), 350); tdb.focs = tdb.focs.filter(o => o !== q); continue; }
-    for (const o of tdb.enemies) if (o.hp > 0 && !o.def.pile && tdbP(o) === q.P && o.dist >= q.a - 16 && o.dist <= q.b + 16) { o.dot = Math.max(o.dotT > 0 ? o.dot : 0, tdbDm(q.t) * q.dps); o.dotT = Math.max(o.dotT, 0.6); o.dotEl = "foc"; } } };
+    for (const o of tdb.enemies) if (o.hp > 0 && !o.def.pile && tdbP(o) === q.P && o.dist >= q.a - 16 && o.dist <= q.b + 16) { o.dot = Math.max(o.dotT > 0 ? o.dot : 0, tdbDm(q.t) * q.dps); o.dotT = Math.max(o.dotT, 0.6); o.dotEl = "foc"; if (q.slow) tdbPermet(() => tdbSlow(o, q.slow, 0.3)); } } };
 
   // ---- el Milà: vola de veres fins a la distracció, solta la branca i torna. En una passada rasant (rasa) encén el camí sencer
   function vola(t, e, rasa) {
@@ -86,6 +86,11 @@ if (tdForjaOn()) {
     termic: { objectius: [30, "first"], dispara(t, e, L) { if (salta(t)) return; const K = TD_DEFENDERS.drontermic.termic, o = L.find(crema) || [...L].sort((a, b) => b.hp - a.hp)[0] || e; mira(t, o); marca(o, K); tdbDamage(o, tdbDm(t), t); } },
     milafoc: { apunt: t => !tdb.milans?.some(m => m.t === t), dispara(t, e) { if (salta(t)) return; vola(t, e); } },
   });
+  // el Caragol volcànic: el rastre de lava, la closca que protegix i l'erupció
+  tdRols({ caragolvolc: {
+    viu: (t, d) => { if ((t.clT = (t.clT || 0) - 1) > 0) return; t.clT = 6; const [x, y] = tdbTPos(t); for (const o of torres()) { if (o === t) continue; const [a, b] = tdbTPos(o), si = Math.hypot(a - x, b - y) <= d.closca.radius; if (si) o.protectUntil = Math.max(o.protectUntil || 0, tdb.time + 0.8);
+      if (si && !o.el?.querySelector(".tdb-closca")) o.el?.insertAdjacentHTML("afterbegin", `<g class="tdb-closca"><path d="M-62 34A62 22 0 0 1 62 34A62 22 0 0 1 -62 34Z" fill="none" stroke="#c58cff" stroke-width="5" stroke-dasharray="34 9" opacity="0.6"/></g>`); } },
+    dispara(t, e) { if (salta(t)) return; const R = TD_DEFENDERS.caragolvolc.rastre; tdbProjectile(t, e, t.stats.dmg, { from: tdbThrowFrom(t, "c") }); ultim().onHit = (p, o) => { tdbBurst("brases", ...tdbS(...tdbPos(o)), 44, "#ff5a1e"); foc(t, tdbP(o), Math.max(0, o.dist - 30), { ...R, lava: true }); }; } } });
   // el raig del dron, i la marca de color (més forta si crema)
   function mira(t, o) { if (!tdbFxOn()) return; const [x, y] = tdbS(...tdbThrowFrom(t, "c")), [a, b] = tdbS(...tdbPos(o)); tdbGz("fj-laser", 0, 0, `<path d="M${x} ${y}L${a} ${b - o.size * 0.45}" stroke="#ff5a3a" stroke-width="12" opacity="0.35" stroke-linecap="round"/><path d="M${x} ${y}L${a} ${b - o.size * 0.45}" stroke="#ffe27a" stroke-width="4" stroke-linecap="round"/><circle cx="${a}" cy="${b - o.size * 0.45}" r="${o.size * 0.42}" fill="none" stroke="${crema(o) ? "#ffe27a" : "#ff6a8a"}" stroke-width="5" stroke-dasharray="${o.size * 0.4} ${o.size * 0.26}"/>`, 380); }
   const marca = (o, K) => { o.vuln = Math.max(o.vulnT > 0 ? o.vuln : 0, crema(o) ? K.cremant : K.fred); o.vulnT = Math.max(o.vulnT, 3); };
@@ -100,6 +105,9 @@ if (tdForjaOn()) {
       tdbLater(0.45, () => { if (!tdb || tdb.over) return; for (const q of prop(x, y, s.radius)) { tdbDamage(q, tdbDm(t) * s.mult * ab, t, true); tdbSlow(q, s.slow, s.dur); } }); },
     escaneigtermic: (t, s, e, ab) => { t.skip = true; const K = TD_DEFENDERS.drontermic.termic, [x, y] = tdbS(...tdbTPos(t)), R = t.stats.range; tdbRestart(t.svg, "escaneja"); tdbGz("fj-scan", x, y, `<ellipse rx="${R}" ry="${R * 0.94}" fill="#ff5a3a" fill-opacity="0.12" stroke="#ffe27a" stroke-width="7"/><ellipse rx="${R * 0.72}" ry="${R * 0.68}" fill="none" stroke="#d0305a" stroke-width="9"/><ellipse rx="${R * 0.44}" ry="${R * 0.41}" fill="none" stroke="#5a3ac8" stroke-width="10"/>`, 750);
       for (const o of tdbReal(t)) { tdbCrema(t, o, K.dps, K.dur); marca(o, K); tdbDamage(o, tdbDm(t) * s.mult * ab, t, true); } },
+    erupcio: (t, s, e, ab) => { t.skip = true; tdbRestart(t.svg, "erupcio"); tdbSay(t, "erupció!", "#ff9a5a"); tdbShakeMap?.(4, 260); const L = tdbReal(t).sort((a, b) => b.hp - a.hp), R = TD_DEFENDERS.caragolvolc.rastre; if (!L.length) L.push(e);
+      for (let i = 0; i < s.n; i++) tdbLater(0.15 + i * 0.09, () => { if (!tdb || tdb.over) return; const o = L[i % L.length], [x, y] = tdbPos(o), [sx, sy] = tdbS(x, y); tdbGz("fj-bomba", sx, sy, `<ellipse class="om" rx="${s.radius}" ry="${s.radius * 0.6}" fill="none" stroke="#ff7a3a" stroke-width="5" stroke-dasharray="16 10"/><g class="bo" style="--x:${(tdbS(...tdbTPos(t))[0] - sx).toFixed(0)}px"><g transform="scale(1.7)">${TD_ART.caragolvolc.proj}</g></g>`, 760);
+        tdbLater(0.5, () => { if (!tdb || tdb.over) return; tdbBurst("brases", sx, sy, s.radius, "#ff5a1e"); for (const q of prop(x, y, s.radius)) tdbDamage(q, tdbDm(t) * s.mult * ab, t, true); if (i < 2) foc(t, tdbP(o), o.dist, { ...R, lava: true }); }); }); },
     incendi: (t, s, e) => { t.skip = true; if (!tdb.milans?.some(m => m.t === t)) vola(t, e, true); tdbSay(t, "incendi!", "#ff9a5a"); },
   });
 }

@@ -12,7 +12,7 @@ if (tdForjaOn()) {
 
   // ---- les criatures del món 1 (29/12): comunes i rares
   const EL = { parabola: "buit", compcalent: "foc", soldador: "magma", portanot: "electric", violeta: "arca", mostracendra: "fisic", sarglava: "magma", lliri: "foc",
-    fourier: "buit", bucleforja: "magma", valvula: "aigua", arbredec: "arca", tajinaste: "natura", drontermic: "electric", milafoc: "foc" };
+    fourier: "buit", bucleforja: "magma", valvula: "aigua", arbredec: "arca", tajinaste: "natura", drontermic: "electric", milafoc: "foc", caragolvolc: "magma" };
   const D = {
     parabola:     { mode: "fji", subj: "alg", rar: "rar", name: "Paràbola solar", dmg: 19, rate: 1.05, range: 260, cost: 55, role: "focus", focus: { per: 0.14, max: 5 },
                     desc: "Un forn solar amb forma de paràbola: tots els raigs que hi entren rectes van al mateix punt, el focus. D'allí ix la bola de foc. Cada distracció de més que té a l'abast és un raig de més: pega un 14 % més per cada una (fins a un 70 %)." },
@@ -31,7 +31,7 @@ if (tdForjaOn()) {
     lliri:        { mode: "fjf", subj: "cns", rar: "rar", name: "Lliri de foc", dmg: 15, rate: 1.25, range: 245, cost: 55, role: "lliri", lliri: { radius: 260, dur: 6, mult: 2.3 },
                     desc: "Un lliri que només florix després d'un incendi. Tancat, pega poc. Cada distracció que cau a prop (260) l'obri 6 s: les quatre trompetes s'alcen i peguen un 130 % més." },
   };
-  // les èpiques i llegendàries de la segona columna (29/12; el Caragol volcànic, quan estiga el dibuix nou). El que fan: battle/31-forja-epiques.js
+  // les èpiques i llegendàries de la segona columna (29/12). El que fan: battle/31-forja-epiques.js
   Object.assign(D, {
     fourier:      { mode: "fji", subj: "alg", rar: "epic", name: "Sèrie de Fourier", dmg: 28, rate: 0.95, range: 265, cost: 80, role: "fourier", fourier: { base: 0.7, per: 0.13 },
                     special: { every: 6, type: "seriesencera", mult: 2.4, radius: 95, dps: 0.3, dur: 3 },
@@ -53,6 +53,9 @@ if (tdForjaOn()) {
     milafoc:      { mode: "fjf", subj: "fau", rar: "llegendari", name: "Milà del foc", dmg: 40, rate: 0.8, range: 300, cost: 120, role: "milafoc", mila: { len: 120, dur: 4.5, dps: 0.28, max: 4 },
                     special: { every: 5, type: "incendi", dps: 0.38, dur: 5 },
                     desc: "Diuen que hi ha milans que agarren una branca encesa d'un incendi i la solten en un altre lloc, per a fer eixir les preses. Este ho fa: vola fins a la distracció, li deixa caure la branca i eixe tros de camí es queda cremant 4,5 s. Cada 5 vols fa una passada rasant i encén tot el camí que té a l'abast." },
+    caragolvolc:  { mode: "fjf", subj: "cns", rar: "llegendari", name: "Caragol volcànic", dmg: 48, rate: 0.75, range: 275, cost: 120, role: "caragolvolc", rastre: { len: 150, dur: 5, dps: 0.22, slow: 0.25, max: 3 }, closca: { radius: 235 },
+                    special: { every: 6, type: "erupcio", n: 7, mult: 0.8, radius: 70 },
+                    desc: "Existix: viu a les fumaroles del fons de la mar i té la closca de ferro. Escup un glop de lava que cau al camí i hi deixa un rastre: durant 5 s, les que el xafen es cremen i s'apeguen (un 25 % més a poc a poc). La closca protegix les criatures de prop (235): res no les pot parar ni alentir, ni tan sols la calor. Cada 6 tirs entra en erupció: set bombes de lava damunt del seu abast (×0,8 cada una)." },
   });
   for (const [id, d] of Object.entries(D)) { d.el = EL[id]; TD_DEFENDERS[id] = d; }
 
@@ -112,5 +115,18 @@ if (tdForjaOn()) {
       slots: [[1650, 770], [1550, 430], [1910, 770], [50, 190], [1410, 750], [1210, 430], [1710, 1110], [1010, 70], [250, 810], [10, 830], [1790, 430], [1090, 690], [1470, 1110], [510, 890], [330, -150], [970, 410], [770, 890], [-10, 450], [-250, 930], [730, 190], [270, 490], [-290, 230], [410, 190], [1930, 1010], [1050, -190], [-10, -70]],
       crystal: [1300, 975], student: [-440, 470],
       ext: { pres: [[[-1160, 700], [-860, 700], [-860, 1080]], [[460, -500]]], slots: [[-730, 890], [-990, 910], [-670, 1210], [-950, 570], [-910, 1190], [-510, 950]], view: [-1100, -440, 3420, 1924] }, waves: ones("escarabatfoc", "volva", "tortugatosca", "crostacendra", "nuvolardent") },
+  );
+  // món 2: la Pluja de cendra. pluja: cada quant cau, quant dura i quant abans avisa (battle/32-forja-mons.js). Sense onades: les seues distraccions, quan Marc done el dibuix per bo
+  TD_WORLDS.push(
+    { id: 802, mode: "fji", soon: true, needs: 801, name: "La Sala de les xemeneies", layout: "Xemeneies", hp: 0.33, hpRamp: 9, mana: 0, forja: true, fons: "xemeneies", pluja: { cada: 24, dur: 9, avis: 4 }, view: [-600, -300, 2800, 1575],
+      paths: [[[500, -360], [500, 60], [-200, 60], [-200, 640], [300, 640], [300, 1060], [1000, 1060], [1000, 640], [1500, 640]], [[2260, 1100], [1400, 1100], [1400, 860], [1900, 860], [1900, 240], [1150, 240], [1150, 640], [1500, 640]]],
+      slots: [[1230, 770], [1290, 470], [1030, 510], [170, 850], [1170, 990], [1690, 730], [870, 870], [430, 870], [370, -130], [10, 510], [-70, 250], [1930, 970], [1770, 450], [630, -150], [1310, 1170], [1530, 450], [1030, 270], [250, 510], [-50, 770], [-330, 510], [2030, 750], [2030, 450], [-330, 270], [610, 90], [190, 1090], [1730, 110]],
+      crystal: [1500, 635], student: [830, 330],
+      ext: { pres: [[[-980, -160], [-980, -380], [500, -380]], [[2380, 1100]]], slots: [[2170, 1230], [2170, 970], [-770, -250], [-910, -70], [1550, 1230], [1330, 110]], view: [-1100, -440, 3420, 1924] }, waves: [] },
+    { id: 902, mode: "fjf", soon: true, needs: 901, name: "Les Dunes de cendra", layout: "Dunes", hp: 0.33, hpRamp: 12, mana: 0, forja: true, fons: "dunescendra", pluja: { cada: 24, dur: 9, avis: 4 }, view: [-600, -300, 2800, 1575],
+      paths: [[[-660, 200], [-200, 80], [200, 260], [240, 560], [-160, 700], [-180, 980], [260, 1120], [700, 980], [760, 640], [1120, 520], [1500, 640]], [[2260, -20], [1800, 120], [1720, 420], [2020, 640], [1900, 980], [1460, 1080], [1180, 880], [1500, 640]]],
+      slots: [[1230, 690], [1410, 850], [10, 830], [70, 430], [1870, 330], [1810, 770], [870, 770], [610, 830], [1250, 1070], [1650, 510], [330, 370], [-290, 910], [1650, 230], [1350, 470], [2070, 850], [-130, 570], [910, 470], [-110, 250], [210, 690], [290, 990], [-150, 1110], [110, 90], [1630, 910], [1570, 1170], [2090, 550], [670, 570]],
+      crystal: [1500, 640], student: [1080, 60],
+      ext: { pres: [[[-1160, 420], [-900, 360]], [[2380, -60]]], slots: [[2170, -110], [-910, 230], [2210, 130], [-770, 410], [-990, 510], [-550, 290]], view: [-1100, -440, 3420, 1924] }, waves: [] },
   );
 }

@@ -68,9 +68,11 @@ Normal · cap de l'onada 50 · cap final:
 Alguna pot eixir de les plantes màgiques (inspirades en Botania): **boca de lava** (es beu la calor de les veïnes i la torna de colp), **llançapol·len** (no ataca: potencia una altra), **bassal de nèctar** (guarda maná i el torna amb interessos), **campana d'espines** (fa mal al que passa pel costat) i **flor brasera** (crema les restes i dona maná).
 
 ## Per aprovar
-- **El Caragol volcànic:** Marc no volia el primer dibuix. Tres de nous (`tools/esbossos/forja-caragol.js`): A, closca de volcà; B, de plaques de basalt; C, de torre. Farà un rastre de lava i la closca protegirà les del costat.
+- **Les distraccions del món 2** (`tools/esbossos/forja-mon2.js`): les sis aprovades i quatre de noves (Marc: Fitxatge, en grup, i Raspall de sutge, dur; Alba: Papallona de cendra, en grup, i Escarabat piloter, dur).
+- **Les normals que falten als mons 3-6** (en grup · dura). Marc: 3 Rebló solt · Enclusa amb potes; 4 Rebava · Lingot mal fos; 5 Bateria unflada · Grua sense operari; 6 Bit fos · Turbina desbocada. Alba: 3 Ratapinyada de basalt · Armadillo de basalt; 4 Mosca de la salmorra · Cranc de sofre; 5 Cuca de brasa · Crosta flotant; 6 Fulla encesa · Soca que crema per dins.
 - El balanç de les onades altes: fins que no hi haja èpiques, llegendàries i mítiques no es pot mesurar.
 
 ## Falta
 - El viatge i el correu d'arribada.
-- Els mons 2 a 6 (802-806 i 902-906).
+- **Ordre de Marc (29/12): primer tots els mons, després la resta de criatures.** Món 2: fets els mapes, la llum i la Pluja de cendra (`js/td/battle/32-forja-mons.js`); falten les distraccions i les onades (`soon: true` fins aleshores). Mons 3 a 6: per fer.
+- Revisar les animacions de les criatures quan estiguen totes.

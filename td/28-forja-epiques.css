@@ -63,3 +63,32 @@
 .tdb-foc .fl { transform-box: fill-box; transform-origin: 50% 100%; animation: fj-fl calc(0.62s / var(--tv, 1)) ease-in-out infinite alternate; }
 @keyframes fj-fl { from { transform: scale(0.85, 0.75) skewX(-5deg); } to { transform: scale(1, 1.12) skewX(6deg); } }
 @media (prefers-reduced-motion: reduce) { .branqbrasa g, .tdc-fourier .punta, .tdc-bucleforja .aro, .tdb-aro .gir, .tdc-tajinaste .torre, .tdc-drontermic .vola, .tdc-drontermic .rot, .tdc-milafoc .au, .tdb-mila .dins, .tdb-foc .fl { animation: none; } }
+
+/* Caragol volcànic */
+.tdc-caragolvolc .fum circle { animation: fj-fumet calc(3s / var(--tv, 1)) ease-in-out infinite; } .tdc-caragolvolc .fum circle:nth-child(2) { animation-delay: calc(-1s / var(--tv, 1)); } .tdc-caragolvolc .fum circle:nth-child(3) { animation-delay: calc(-2s / var(--tv, 1)); }
+@keyframes fj-fumet { 0%, 100% { transform: none; } 50% { transform: translate(4px, -6px); } }
+.tdc-caragolvolc .cosc { transform-box: view-box; transform-origin: 60px 104px; animation: fj-estira calc(3.4s / var(--tv, 1)) ease-in-out infinite; }
+@keyframes fj-estira { 50% { transform: scale(1.03, 0.97); } }
+.tdc-caragolvolc .torre { transform-box: view-box; transform-origin: 74px 96px; }
+.tdc-caragolvolc.fire .torre { animation: fj-escup calc(0.4s / var(--tv, 1)) ease-out; }
+@keyframes fj-escup { 30% { transform: scale(1.08, 0.86); } 60% { transform: scale(0.96, 1.08); } }
+.tdc-caragolvolc.erupcio .torre { animation: fj-tremola calc(0.9s / var(--tv, 1)) linear; }
+.fj-bomba .bo { animation: fj-bomba calc(0.5s / var(--tv, 1)) ease-in forwards; }
+@keyframes fj-bomba { 0% { transform: translate(var(--x), -170px) scale(0.5); } 45% { transform: translate(calc(var(--x) * 0.4), -330px) scale(1); animation-timing-function: ease-in; } 98% { transform: none; opacity: 1; } 100% { transform: none; opacity: 0; } }
+.fj-bomba .om { animation: gz-in calc(0.2s / var(--tv, 1)) ease-out; }
+.tdb-closca { animation: gz-cool calc(2.6s / var(--tv, 1)) ease-in-out infinite; }
+
+/* la Pluja de cendra (món 2): una capa damunt del mapa que només es mou amb transform */
+#tdb-cendra { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+#tdb-cendra i { position: absolute; opacity: 0; transition: opacity 1s; }
+#tdb-cendra .cel { inset: 0; background: linear-gradient(#2a2228e0, #4a4048a0 45%, #4a404870); }
+#tdb-cendra .vo { inset: -640px -60px -10px -60px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420'%3E%3Cg fill='%23d8ced4'%3E%3Cpath d='M30 40l9 3 4 9-9 4-8-6zM190 90l7-5 9 5-3 9-10 1zM330 50l11 2 1 9-9 5-7-8zM90 190l10-3 6 8-7 8-9-4zM260 230l8 2 2 9-9 3-6-7zM390 300l8-4 6 8-7 7-8-4zM150 330l11 1 3 9-10 6-8-8zM40 300l7-2 5 7-6 6-8-4zM300 390l9-3 5 8-8 6-8-4z'/%3E%3Cg fill='%23a89ea6'%3E%3Ccircle cx='120' cy='60' r='4'/%3E%3Ccircle cx='250' cy='140' r='3'/%3E%3Ccircle cx='60' cy='120' r='3'/%3E%3Ccircle cx='360' cy='180' r='4'/%3E%3Ccircle cx='210' cy='290' r='3'/%3E%3Ccircle cx='100' cy='390' r='4'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"); animation: fj-plou calc(4s / var(--tv, 1)) linear infinite; }
+#tdb-cendra .vo { background-size: 290px 290px; } #tdb-cendra .vo.b { background-size: 440px 440px; animation: fj-plou2 calc(7.5s / var(--tv, 1)) linear infinite; }
+@keyframes fj-plou { from { transform: translate(0, 0); } to { transform: translate(-30px, 290px); } }
+@keyframes fj-plou2 { from { transform: translate(0, 0); } to { transform: translate(40px, 440px); } }
+#tdb-cendra.ve .cel { opacity: 0.5; } #tdb-cendra.ve .vo.b { opacity: 0.35; }
+#tdb-cendra.cau .cel { opacity: 0.8; } #tdb-cendra.cau .vo { opacity: 0.8; }
+#tdb-cendra b { position: absolute; left: 50%; top: 10px; max-width: 92%; box-sizing: border-box; transform: translateX(-50%); padding: 4px 14px; border-radius: 16px; background: #2a1c1ed9; border: 1px solid #ff9a5a; color: #fff0e4; font-size: 0.85rem; text-align: center; opacity: 0; transition: opacity 0.4s; }
+#tdb-cendra:is(.ve, .cau) b { opacity: 1; }
+body.tdb-away #tdb-cendra { display: none; } #tdb-svg.lleu ~ #tdb-cendra .vo.a { display: none; }
+@media (prefers-reduced-motion: reduce) { #tdb-cendra .vo, .tdc-caragolvolc *, .tdb-closca { animation: none !important; } }
