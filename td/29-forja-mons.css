@@ -1,0 +1,21 @@
+/* La Forja, mons 3 a 6: les encluses, el Cor i el Batec (battle/32-forja-mons.js i 33-forja-fons.js) */
+.fj-enc .ro { transition: opacity 0.6s; }
+.fj-enc .ma { transform-box: view-box; transform-origin: 62px -118px; }
+.fj-enc.colp .ma { animation: fj-martell calc(0.42s / var(--tv, 1)) ease-in; }
+@keyframes fj-martell { 0% { transform: none; } 45% { transform: rotate(34deg); } 70% { transform: rotate(-5deg); } 100% { transform: none; } }
+.fj-cor { animation: fj-respira 3.2s ease-in-out infinite; }
+@keyframes fj-respira { 50% { transform: scale(1.025); } }
+.fj-cor.avisa { animation: fj-tambor calc(0.9s / var(--tv, 1)) ease-in-out infinite; }
+@keyframes fj-tambor { 0%, 40%, 100% { transform: none; } 15% { transform: scale(1.06); } 28% { transform: scale(1.01); } 34% { transform: scale(1.045); } }
+.fj-cor.batega { animation: fj-batega calc(0.7s / var(--tv, 1)) ease-out; }
+@keyframes fj-batega { 0% { transform: scale(0.93); } 28% { transform: scale(calc(1.06 + var(--f, 0.1))); } 100% { transform: none; } }
+.fj-ona circle { animation: fj-ona calc(0.9s / var(--tv, 1)) ease-out forwards; } .fj-ona .s { animation-delay: calc(0.12s / var(--tv, 1)); }
+@keyframes fj-ona { from { transform: scale(0.12); opacity: 0.9; } to { transform: scale(1); opacity: 0; } }
+#tdb-batec { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+#tdb-batec i { position: absolute; inset: 0; background: radial-gradient(ellipse at center, transparent 45%, #d81e0eb0); opacity: 0; transition: opacity 0.5s; }
+#tdb-batec.ve i { opacity: calc(var(--f) * 0.45); } #tdb-batec.colp i { animation: fj-roig calc(0.9s / var(--tv, 1)) ease-out; }
+@keyframes fj-roig { 0% { opacity: var(--f); } 100% { opacity: 0; } }
+#tdb-batec b { position: absolute; left: 50%; top: 46px; max-width: 92%; box-sizing: border-box; transform: translateX(-50%); padding: 4px 14px; border-radius: 16px; background: #2c0e10e0; border: 1px solid #ff6a5a; color: #ffe8e4; font-size: 0.85rem; text-align: center; opacity: 0; transition: opacity 0.3s; }
+#tdb-batec.ve b { opacity: 1; }
+body.tdb-away #tdb-batec { display: none; } #tdb-svg.lleu .fj-cor:not(.avisa, .batega) { animation: none; }
+@media (prefers-reduced-motion: reduce) { .fj-cor, .fj-cor.avisa, .fj-cor.batega, .fj-enc .ma, .fj-ona circle, #tdb-batec i { animation: none !important; } }

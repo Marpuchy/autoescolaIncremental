@@ -67,12 +67,15 @@ Normal · cap de l'onada 50 · cap final:
 ## Recordar-li-ho a Marc en fer les Matrícules d'Honor de la Forja
 Alguna pot eixir de les plantes màgiques (inspirades en Botania): **boca de lava** (es beu la calor de les veïnes i la torna de colp), **llançapol·len** (no ataca: potencia una altra), **bassal de nèctar** (guarda maná i el torna amb interessos), **campana d'espines** (fa mal al que passa pel costat) i **flor brasera** (crema les restes i dona maná).
 
+## Aprovat i per fer (Marc, 29/12)
+- **Les distraccions del món 2** (dibuixos a `tools/esbossos/forja-mon2.js`): les sis d'abans i quatre de noves (Marc: Fitxatge, en grup, i Raspall de sutge, dur; Alba: Papallona de cendra, en grup, i Escarabat piloter, dur).
+- **Les normals que falten als mons 3-6** (en grup · dura; falta dibuixar-les). Marc: 3 Rebló solt · Enclusa amb potes; 4 Rebava · Lingot mal fos; 5 Bateria unflada · Grua sense operari; 6 Bit fos · Turbina desbocada. Alba: 3 Ratapinyada de basalt · Armadillo de basalt; 4 Mosca de la salmorra · Cranc de sofre; 5 Cuca de brasa · Crosta flotant; 6 Fulla encesa · Soca que crema per dins.
+- **Les peces dels caps finals del món 2**, per a la mà: raspall d'escurar xemeneies (Marc) i fanal de les dunes (Alba). Abans, el dibuix.
+
 ## Per aprovar
-- **Les distraccions del món 2** (`tools/esbossos/forja-mon2.js`): les sis aprovades i quatre de noves (Marc: Fitxatge, en grup, i Raspall de sutge, dur; Alba: Papallona de cendra, en grup, i Escarabat piloter, dur).
-- **Les normals que falten als mons 3-6** (en grup · dura). Marc: 3 Rebló solt · Enclusa amb potes; 4 Rebava · Lingot mal fos; 5 Bateria unflada · Grua sense operari; 6 Bit fos · Turbina desbocada. Alba: 3 Ratapinyada de basalt · Armadillo de basalt; 4 Mosca de la salmorra · Cranc de sofre; 5 Cuca de brasa · Crosta flotant; 6 Fulla encesa · Soca que crema per dins.
 - El balanç de les onades altes: fins que no hi haja èpiques, llegendàries i mítiques no es pot mesurar.
 
 ## Falta
 - El viatge i el correu d'arribada.
-- **Ordre de Marc (29/12): primer tots els mons, després la resta de criatures.** Món 2: fets els mapes, la llum i la Pluja de cendra (`js/td/battle/32-forja-mons.js`); falten les distraccions i les onades (`soon: true` fins aleshores). Mons 3 a 6: per fer.
+- **Ordre de Marc (29/12): primer tots els mons, després la resta de criatures.** Mons 2 a 6: fets els mapes, la llum i les mecàniques (`js/td/battle/32-forja-mons.js` i `33-forja-fons.js`); falten totes les distraccions i les onades (`soon: true` fins aleshores).
 - Revisar les animacions de les criatures quan estiguen totes.

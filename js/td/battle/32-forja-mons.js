@@ -21,9 +21,45 @@ if (tdForjaOn()) {
     const q = (tdb.cenT || 0) % (R.cada + R.dur), cau = q >= R.cada; tdb.cendra = cau; capa(cau ? "cau" : q >= R.cada - R.avis ? "ve" : "");
     if (cau) for (const e of tdb.enemies) if (!(e.cenOk > tdb.time)) { e.stunT = 0; e.slowT = 0; e.slowMult = 1; if (e.revT > 0) e.revT = 0; }
   } });
-  { const V = tdbBuildView; tdbBuildView = function () { $("tdb-cendra")?.remove(); return V.apply(this, arguments); }; }
+  { const V = tdbBuildView; tdbBuildView = function () { $("tdb-cendra")?.remove(); $("tdb-batec")?.remove(); return V.apply(this, arguments); }; }
 
-  // ---- els fons
+  // ---- les Encluses (món 3): cada distracció que cau a prop d'una enclusa la calfa, i les criatures del costat peguen més fort; es refreda a poc a poc
+  // r: fins on arriba a les criatures · cau: des d'on compta una caiguda · puja: per caiguda (cap: per cada cap o gegant) · baixa: per segon · mes: quant de més, roent del tot
+  const Q = { r: 205, cau: 350, puja: 0.1, cap: 0.4, baixa: 1 / 45, mes: 0.6 };
+  const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+  { const f = tdbAuraMult; tdbAuraMult = t => f(t) * (1 + (t.encK || 0)); }
+  const pintaEnc = (i, k, colp) => { const g = document.querySelector(`#tdb-bg .fj-enc[data-i="${i}"]`); if (!g) return; g.querySelector(".ro").style.opacity = k; if (colp && tdbFxOn()) tdbRestart(g, "colp"); };
+  tdbSistema({ nom: "encluses", quan: W => W.encluses, tick: (dt, W) => {
+    const E = tdb.enc ||= W.encluses.map(() => 0);
+    E.forEach((v, i) => { if (v > 0) E[i] = Math.max(0, v - Q.baixa * dt); const k = Math.round(E[i] * 10) / 10; if ((tdb.encK ||= [])[i] !== k) { tdb.encK[i] = k; pintaEnc(i, k); } });
+    for (const t of Object.values(tdb.towers)) { const S = tdb.world.slots[t.slot]; if (t.encS !== t.slot) { t.encS = t.slot; t.encI = W.encluses.findIndex(e => dist(e, S) <= Q.r); } t.encK = t.encI >= 0 ? E[t.encI] * Q.mes : 0; }
+  }, mort: e => { const W = tdb.world.base || tdb.world; if (e.def.fake || !tdb.enc || !W.encluses) return; const q = tdbPos(e); W.encluses.forEach((p, i) => { if (dist(p, q) > Q.cau) return; tdb.enc[i] = Math.min(1, tdb.enc[i] + (e.def.boss || e.def.giant ? Q.cap : Q.puja)); pintaEnc(i, tdb.enc[i], true); if (tdbFxOn()) { const [x, y] = tdbS(...p); tdbBurst("brases", x, y - 40, 46, "#ff9a2e"); } }); } });
+
+  // ---- el Batec (món 6): el Cor batega cada tant i canvia de lloc unes quantes criatures a l'atzar. Avisa abans. Cada onada en canvia més (2 a la primera, 20 a la 100) i
+  // el colp es nota més. Cada una es queda on ha caigut fins al batec següent (també en guardar: el lloc és el buit de la criatura)
+  const forca = () => Math.min(1, Math.max(0, (tdb.wave - 1) / 99)), quantes = () => Math.min(Object.keys(tdb.towers).length, Math.round(2 + 18 * forca()));
+  const batecCapa = k => { const map = $("tdb-map"); let L = $("tdb-batec"); if (!map || !tdbSeen()) return;
+    if (!L) { if (!k) return; L = document.createElement("div"); L.id = "tdb-batec"; L.innerHTML = "<i></i><b></b>"; $("tdb-svg").after(L); }
+    if (L.dataset.k === k) return; L.dataset.k = k; L.className = k; L.style.setProperty("--f", (0.35 + 0.65 * forca()).toFixed(2));
+    const n = quantes(); L.querySelector("b").textContent = k === "ve" ? `💓 El Cor bategarà: ${n > 1 ? `${n} criatures canviaran de lloc` : "calen dues criatures"}` : ""; document.querySelector("#tdb-bg .fj-cor")?.classList.toggle("avisa", k === "ve"); };
+  function tdbBatega() {
+    const f = forca(), T = Object.values(tdb.towers), n = quantes();
+    for (let i = T.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [T[i], T[j]] = [T[j], T[i]]; }
+    const M = T.slice(0, n), S = M.map(t => t.slot);
+    if (n > 1) { M.forEach((t, i) => { t.slot = S[(i + 1) % n]; }); for (const t of M) tdb.towers[t.slot] = t; }
+    M.forEach((t, i) => { if (n < 2 || !t.el) return; const [a, b] = tdbS(...tdb.world.slots[S[i]]), [x, y] = tdbS(...tdb.world.slots[t.slot]); t.el.dataset.slot = t.slot; t.el.setAttribute("transform", `translate(${x} ${y})`); t.throwAt = null;
+      if (tdbJuiceOn() && t.fx == null) t.el.animate([{ transform: `translate(${a}px, ${b}px)` }, { transform: `translate(${(a + x) / 2}px, ${(b + y) / 2 - 130}px)`, easing: "ease-in" }, { transform: `translate(${x}px, ${y}px)` }], { duration: 620 / (tdb.speed || 1), easing: "ease-out" }); });
+    if (n > 1) { tdbRelines(); tdbAuraMarks(); if (M.includes(tdb.selectedTower)) tdbCloseBottom(); }
+    if (!tdbFxOn()) return; const c = (tdb.world.base || tdb.world).cor, g = document.querySelector("#tdb-bg .fj-cor"); tdbShakeMap(3 + 11 * f, 260 + 260 * f);
+    if (g) { g.style.setProperty("--f", (0.06 + 0.12 * f).toFixed(2)); tdbRestart(g, "batega"); } if (c) { const [x, y] = tdbS(...c), R = 420 + 900 * f; tdbGz("fj-ona", x, y, `<circle r="${R}" fill="none" stroke="#ff5a3a" stroke-width="${(10 + 16 * f).toFixed(0)}"/>${f > 0.3 ? `<circle class="s" r="${R * 0.8}" fill="none" stroke="#ffb070" stroke-width="8"/>` : ""}`, 900, "tdb-lines"); }
+  }
+  tdbSistema({ nom: "batec", quan: W => W.batec, tick: (dt, W) => {
+    const R = W.batec; if (!tdb.enemies.length && !tdb.spawnQueue.length) return batecCapa(tdb.time < (tdb.batFins || 0) ? "colp" : "");
+    tdb.batT = (tdb.batT || 0) + dt; if (tdb.batT >= R.cada) { tdb.batT = 0; tdb.batFins = tdb.time + 0.9; tdb.batecs = (tdb.batecs || 0) + 1; tdbBatega(); }
+    batecCapa(tdb.time < (tdb.batFins || 0) ? "colp" : tdb.batT >= R.cada - R.avis ? "ve" : "");
+  } });
+
+  // ---- els fons (del món 3 en avant: 33-forja-fons.js)
   const kit = (world, seed) => { const K = tdbGlacKit(world, seed), alt = h => (x, y) => [[0, 0, 32], [-46, -14, 22], [46, -14, 22], [0, -h * 0.5, 36], [0, -h, 24]].every(([a, b, m]) => K.fr(x, y, a, b, m)); return { ...K, posa: (n, art, m, h) => K.drets(n, art, m, alt(h)) }; };
   // 2 · la sala de les xemeneies: rajola roja bruta de sutge, forns redons amb la boca encesa, xemeneies altes i muntons de cendra
   TDB_FONS.xemeneies = world => {

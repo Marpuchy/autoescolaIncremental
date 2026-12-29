@@ -1,5 +1,6 @@
 // ===== ESTUDI: COMBAT · la Forja (planeta 5): el Calor, les criatures, les distraccions i els fons del món 1 (l'ordre dels <script> importa) =====
 // S'enganxa als registres de sempre: tdbSistema (07b), tdRols (05b), TDB_FONS (25) i TDB_LLUMS (29). Res actiu durant l'onada (norma de Marc).
+let tdbForjaKit = null; // el que comparteixen els fons de la Forja: la lava, els buits calents i el kit que esquiva lava, encluses i cor (el fan servir 32 i 33)
 if (tdForjaOn()) {
   // ---- el Calor (món 1): prop de la lava les criatures disparen més de pressa, però es calfen i han de descansar
   // r: fins on arriba la calor · ritme: com disparen de més · puja: per segon disparant (1 = al límit) · baixa: per segon quan no · para: quant descansen
@@ -89,11 +90,12 @@ if (tdForjaOn()) {
     dispara(t, e) { const L = TD_DEFENDERS.lliri.lliri; tdbProjectile(t, e, t.stats.dmg * (t.obertC ? L.mult : 1), { from: tdbPc(t, 4) }); ultim().scale *= t.obertC ? 1.25 : 0.8; } } });
 
   // ---- els fons. La lava i els buits calents, iguals als dos; el lloc, distint
-  const lava = (K, L, vora, w = 62) => { const corba = p => { let q = `M${p[0].join(" ")}`; for (let i = 1; i < p.length - 1; i++) q += `Q${p[i].join(" ")} ${(p[i][0] + p[i + 1][0]) / 2} ${(p[i][1] + p[i + 1][1]) / 2}`; return `${q}L${p.at(-1).join(" ")}`; }, d = L.map(p => (K.world.base || K.world).fons === "moll" ? "M" + p.map(q => q.join(" ")).join("L") : corba(p)).join(""), at = `d="${d}" fill="none" stroke-linecap="round" stroke-linejoin="round"`;
+  const lava = (K, L, vora, w = 62) => { const corba = p => { let q = `M${p[0].join(" ")}`; for (let i = 1; i < p.length - 1; i++) q += `Q${p[i].join(" ")} ${(p[i][0] + p[i + 1][0]) / 2} ${(p[i][1] + p[i + 1][1]) / 2}`; return `${q}L${p.at(-1).join(" ")}`; }, d = L.map(p => (K.world.base || K.world).fons.startsWith("mo") ? "M" + p.map(q => q.join(" ")).join("L") : corba(p)).join(""), at = `d="${d}" fill="none" stroke-linecap="round" stroke-linejoin="round"`;
     return `<path ${at} stroke="${vora}" stroke-width="${w + 34}"/><path ${at} stroke="#5a1408" stroke-width="${w + 12}"/><path class="fj-lava" ${at} stroke="#ff5a1e" stroke-width="${w}"/><path ${at} stroke="#ff9a2e" stroke-width="${w * 0.6}"/><path ${at} stroke="#ffe27a" stroke-width="${w * 0.2}" stroke-dasharray="70 46 24 60"/>${L.map(p => { const [x, y] = p.at(-1); return `<g class="fj-bomb"><circle cx="${x - 9}" cy="${y - 5}" r="8" fill="#ffe27a"/><circle cx="${x + 11}" cy="${y + 7}" r="5" fill="#fff0b0"/></g>`; }).join("")}`; };
   const calents = (K, W) => K.world.slots.filter(([x, y]) => aLava(x, y, W) < C.r).map(([x, y]) => `<g transform="${K.dr(x, y, 34)}"><ellipse rx="76" ry="38" fill="#ff5a1e" opacity="0.2"/><path d="M-70 4L-46 -8L-30 6M70 -2L48 10L30 0M-8 34L4 22L24 30M-20 -34L-4 -24L14 -36" stroke="#ff9a2e" stroke-width="5" fill="none" stroke-linejoin="round" stroke-linecap="round"/></g>`).join("");
-  const mida = h => (K, x, y) => [[0, 0, 30], [-46, -14, 22], [46, -14, 22], [0, -h * 0.5, 34], [0, -h, 22]].every(([a, b, m]) => K.fr(x, y, a, b, m)) && aLava(x, y, K.W) > 95 && aLava(x, y - h * 0.6, K.W) > 60;
+  const mida = h => (K, x, y) => [[0, 0, 30], [-46, -14, 22], [46, -14, 22], [0, -h * 0.5, 34], [0, -h, 22]].every(([a, b, m]) => K.fr(x, y, a, b, m)) && aLava(x, y, K.W) > (K.W.ample || 60) / 2 + 65 && aLava(x, y - h * 0.6, K.W) > (K.W.ample || 60) / 2 + 30 && (K.W.encluses || []).every(([a, b]) => Math.hypot(a - x, b - y) > 125) && (!K.W.cor || Math.hypot(K.W.cor[0] - x, K.W.cor[1] - y) > 290);
   const kit = (world, seed) => { const K = tdbGlacKit(world, seed), W = world.base || world; return { ...K, W: { lava: W.lava }, world, posa: (n, art, m, h) => K.drets(n, art, m, (x, y) => mida(h)({ ...K, W }, x, y)) }; };
+  tdbForjaKit = { kit, lava, calents, clavill: (L, rnd) => clavill(L, rnd) };
   // 1 · el moll de càrrega: planxes de ferro, vies, muntons de carbó i vagonetes; els canals ixen dels forns de les vores
   TDB_FONS.moll = world => {
     const K = kit(world, 801), W = world.base || world, { lines, rnd, f, pick, vx, vy, vw, vh } = K;
