@@ -55,8 +55,8 @@ if (tdForjaOn()) {
   });
 
   // ---- els mons. lava: els canals de lava, com a línies de punts del mapa (el Calor, battle/30-forja.js). Norma de Marc: dues entrades i 225 o més entre buits
-  const ones = (a, b, c) => [[["notificacio", 8, 0.9]], [["notificacio", 8, 0.8], [a, 3, 1.6]], [[a, 6, 1.1], ["scroll", 3, 1.4]], [["notificacio", 10, 0.6], ["procrastinacio", 3, 2]], [[a, 6, 0.9], [b, 1, 1], ["notificacio", 6, 0.8]],
-    [["scroll", 6, 1], [a, 8, 0.8]], [["procrastinacio", 5, 1.6], ["notificacio", 12, 0.5]], [[a, 10, 0.6], ["scroll", 6, 0.9], ["procrastinacio", 3, 1.8]], [["notificacio", 14, 0.4], [a, 10, 0.6], ["procrastinacio", 5, 1.4]], [[a, 12, 0.5], [c, 1, 1], ["scroll", 6, 1], ["procrastinacio", 5, 1.5]]];
+  // (norma de Marc, 29/12) a cada món només ixen les seues: ni les de sempre ni les d'un altre. De moment n'hi ha una de normal per sala (docs/pendent-forja.md)
+  const ones = (a, b, c) => [[[a, 6, 1.2]], [[a, 9, 1]], [[a, 5, 0.5], [a, 5, 0.5]], [[a, 11, 0.8]], [[a, 9, 0.8], [b, 1, 1]], [[a, 12, 0.65]], [[a, 8, 0.4], [a, 6, 1.2]], [[a, 14, 0.6]], [[a, 17, 0.5]], [[a, 15, 0.5], [c, 1, 1]]];
   TD_WORLDS.push(
     { id: 801, mode: "fji", name: "El Moll de càrrega", layout: "Moll", hp: 0.3, hpRamp: 9, mana: 0, forja: true, fons: "moll", view: [-600, -300, 2800, 1575],
       paths: [[[-660, 120], [180, 120], [180, 520], [-220, 520], [-220, 900], [560, 900], [560, 380], [980, 380], [980, 760], [1560, 760]], [[2260, 60], [1420, 60], [1420, 440], [1900, 440], [1900, 1060], [1180, 1060], [1180, 760], [1560, 760]]],

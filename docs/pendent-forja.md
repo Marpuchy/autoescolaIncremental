@@ -9,6 +9,8 @@
   - **Pluja de cendra:** cau a estones i avisa uns segons abans. Mentre cau, a totes les distraccions no se les pot alentir ni controlar, menys les criatures de **foc**, les de **magma** i les estructures.
   - **Enclusa:** la criatura del costat pega més fort com més distraccions cauen prop.
 - **Tipus nou: magma.**
+- **Distraccions (Marc, 29/12): a cada món només ixen les seues.** Ni les de sempre (notificacions, scroll…) ni les d'un altre món.
+- **Peces dels caps finals del món 1:** Branquies de brasa (ell) i Corona de brases (Alba): les criatures aguanten més abans de sobreescalfar-se.
 - **La ruta** (cada món, un lloc distint):
 
 | Món | Marc, per dins i cap avall | Alba, per fora |
@@ -63,7 +65,9 @@ Normal · cap de l'onada 50 · cap final:
 Alguna pot eixir de les plantes màgiques (inspirades en Botania): **boca de lava** (es beu la calor de les veïnes i la torna de colp), **llançapol·len** (no ataca: potencia una altra), **bassal de nèctar** (guarda maná i el torna amb interessos), **campana d'espines** (fa mal al que passa pel costat) i **flor brasera** (crema les restes i dona maná).
 
 ## Per aprovar
-- **Els artefactes dels caps del món 1** (encara no en deixen cap) i el balanç de les onades altes: fins que no hi haja èpiques, llegendàries i mítiques no es pot mesurar.
+- **Dibuixos quiets** (`tools/esbossos/forja-epiques.js`): les huit èpiques i llegendàries de la segona columna, i les peces dels caps finals del món 1.
+- **Dues distraccions normals més per sala al món 1:** Avís de temperatura (en grup) i Vagoneta desbocada (dura); Volva de cendra (en grup) i Tortuga de tosca (dura). Mentrestant només ix la que hi ha.
+- El balanç de les onades altes: fins que no hi haja èpiques, llegendàries i mítiques no es pot mesurar.
 
 ## Falta
 - El viatge i el correu d'arribada.
