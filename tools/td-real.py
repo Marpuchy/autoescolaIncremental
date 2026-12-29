@@ -16,13 +16,13 @@ MONS = [int(x) for x in arg("mons", "1,2,3,4,5,6").split(",")]; PERFIL = arg("pe
 JS = r"""([mode, n, perfil, hpK, maxT, va]) => {
   let sd = 77; Math.random = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
   const base = tdBase(mode), pl = tdPlanetOf(mode), W = TD_WORLDS.filter(w => w.mode === mode && !w.soon && !w.event)[n - 1], [lv, st] = perfil === "fort" ? [15, 3] : [5, 1];
-  const offs = { informatic: 0, forestal: 100, abi: 200, abf: 300, mti: 400, mtf: 500, gli: 600, glf: 700 }, ordre = ["terra", "abisme", "metropoli", "glacera"], salaDe = p => p === "terra" ? base : TD_A2_PLANETS[p].rooms[base];
+  const offs = { informatic: 0, forestal: 100, abi: 200, abf: 300, mti: 400, mtf: 500, gli: 600, glf: 700, fji: 800, fjf: 900 }, ordre = ["terra", "abisme", "metropoli", "glacera", "forja"], salaDe = p => p === "terra" ? base : TD_A2_PLANETS[p].rooms[base];
   if (tdb) tdStopBattle(); td.worlds = {}; td.owned = {}; td.team = []; td.uniqTeam = {}; td.suits.on = {}; td.idle = { world: 0, at: 0 };
   td.a2 = { taken: {}, arrived: { [base]: true }, reached: {}, imbued: {}, last: pl };
   // els planetes d'abans, acabats; d'este, els mons anteriors
   for (const p of ordre.slice(0, ordre.indexOf(pl))) { for (let i = 1; i <= 6; i++) td.worlds[offs[salaDe(p)] + i] = { best: 100, clears: 1 }; td.a2.imbued[salaDe(p)] = true; }
   for (let i = 1; i < n; i++) td.worlds[offs[mode] + i] = { best: 100, clears: 1 };
-  if (n > 5) td.a2.imbued[mode] = true; for (const p of ["metropoli", "glacera"]) if (ordre.indexOf(p) <= ordre.indexOf(pl)) td.a2.reached[p] = { [base]: true };
+  if (n > 5) td.a2.imbued[mode] = true; for (const p of ["metropoli", "glacera", "forja"]) if (ordre.indexOf(p) <= ordre.indexOf(pl)) td.a2.reached[p] = { [base]: true };
   // les Matrícules que t'emportes: la del món 6 de cada planeta (o l'última que hi haja)
   const mhDe = m => Object.keys(TD_FORGE).filter(id => TD_DEFENDERS[id] && TD_MH_ORIG(id).rar === "mh" && TD_FORGE[id].world > offs[m] && TD_FORGE[id].world <= offs[m] + 6).sort((a, b) => TD_FORGE[a].world - TD_FORGE[b].world);
   const own = (id, l, s) => { td.owned[id] = { copies: 11, level: l, stars: s }; };
@@ -43,9 +43,9 @@ JS = r"""([mode, n, perfil, hpK, maxT, va]) => {
   const hp0 = W.hp; W.hp = (hp0 || 1) * hpK; tdOpenBattle(W.id, true); if (!tdb) { W.hp = hp0; return { wave: -1 }; } tdb.speed = 0;
   const deck = tdDeck(mode), cobr = (id, i) => { const [x, y] = tdb.world.slots[i], R = Math.min(tdStats(id, 0, tdbPl()).range, 420); let c = 0; for (const P of tdb.paths) for (let d = 0; d < P.total; d += 40) { const [a, b] = P.at(d); if (Math.hypot(a - x, b - y) <= R) c++; } return c; };
   let ns = 0, cob = {}; const millor = id => { const s = tdb.world.slots.length; if (s !== ns) { ns = s; cob = {}; } const C = cob[id] ||= tdb.world.slots.map((_, i) => cobr(id, i)); let b = -1; for (let i = 0; i < s; i++) if (!tdb.towers[i] && !tdbSandShut(i) && (b < 0 || C[i] > C[b])) b = i; return b; };
-  let fi = "", fails = 0, fw = 0, t = 0, q = 0, up5 = 0, dbl = 0; const cares = [...deck].sort((a, b) => TD_DEFENDERS[a].cost - TD_DEFENDERS[b].cost); tdbStartWave();
+  let fi = "", perd = [], fails = 0, fw = 0, t = 0, q = 0, up5 = 0, dbl = 0; const cares = [...deck].sort((a, b) => TD_DEFENDERS[a].cost - TD_DEFENDERS[b].cost); tdbStartWave();
   for (; t < maxT; t += 0.05) {
-    if (tdb.lost) { if (tdb.wave === fw) fails++; else { fails = 1; fw = tdb.wave; } if (fails >= 2) { fi = tdb.enemies.filter(e => e.hp > 0 && e.def.boss).map(e => `${e.type} ${Math.round(100 * e.hp / e.maxHp)} %`).join(); break; } tdbRestore(tdRun(W.id).run.snap); }
+    if (tdb.lost) { perd.push(tdb.wave); if (tdb.wave === fw) fails++; else { fails = 1; fw = tdb.wave; } if (fails >= 2) { fi = tdb.enemies.filter(e => e.hp > 0 && e.def.boss).map(e => `${e.type} ${Math.round(100 * e.hp / e.maxHp)} %`).join(); break; } tdbRestore(tdRun(W.id).run.snap); }
     if (tdb.over || tdRun(W.id).clears) break;
     if ((q -= 0.05) <= 0) { q = 0.4;
       const L = Object.values(tdb.towers), next = cares.find(id => tdbPlaced(id) === 0) || cares.filter(id => !tdbFull(id)).reverse()[0], sl = next ? millor(next) : -1;
@@ -56,7 +56,7 @@ JS = r"""([mode, n, perfil, hpK, maxT, va]) => {
         else if (!tdb.dbl) { if (tdb.mana >= TD_LIMIT_DOUBLE_COST) { tdb.mana -= TD_LIMIT_DOUBLE_COST; tdb.dbl = true; dbl = tdb.wave; } } } }
     tdbUpdate(0.05);
   }
-  const clears = tdRun(W.id).clears, r = { wave: clears ? 100 : tdRun(W.id).best, min: Math.round(t / 60), up5, dbl, fi, team: deck.map(k => TD_DEFENDERS[k].name).join(", ") }; tdStopBattle(); W.hp = hp0; return r; }"""
+  const clears = tdRun(W.id).clears, r = { wave: clears ? 100 : tdRun(W.id).best, min: Math.round(t / 60), up5, dbl, fi, perd: perd.join(" "), team: deck.map(k => TD_DEFENDERS[k].name).join(", ") }; tdStopBattle(); W.hp = hp0; return r; }"""
 with sync_playwright() as p:
     b = p.chromium.launch(); pg = b.new_page(viewport={"width": 1440, "height": 900}); errs = []
     pg.on("pageerror", lambda e: errs.append(str(e)[:160])); pg.route("**/*supabase*/**", lambda r: r.fulfill(status=200, body="[]", content_type="application/json"))
@@ -71,6 +71,6 @@ with sync_playwright() as p:
     for m in ROOMS:
         for n in MONS:
             for h, va in [(h, va) for h in HP for va in VAR]:
-                r = pg.evaluate(JS, [m, n, PERFIL, h, MAXT, va]); print(f"{m} món {n} {PERFIL} {va} hp×{h}: onada {r['wave']} · {r.get('min')} min · ◆5 a la {r.get('up5')} · ×2 a la {r.get('dbl')} · queda: {r.get('fi')} · {r.get('team')}", flush=True)
+                r = pg.evaluate(JS, [m, n, PERFIL, h, MAXT, va]); print(f"{m} món {n} {PERFIL} {va} hp×{h}: onada {r['wave']} · {r.get('min')} min · ◆5 a la {r.get('up5')} · ×2 a la {r.get('dbl')} · perdudes: {r.get('perd')} · queda: {r.get('fi')} · {r.get('team')}", flush=True)
     if errs: print("ERRORS", set(errs))
     b.close()

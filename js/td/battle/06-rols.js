@@ -155,7 +155,8 @@ function tdbSky(t, dt) {
     e.el?.classList.toggle("sky", e.skyT > 0);
   }
 }
-function tdbSlow(e, amount, dur) { e.slowMult = Math.min(e.slowMult, 1 - amount); e.slowT = Math.max(e.slowT, dur); }
+function tdbSlow(e, amount, dur) { if (!(amount > 0 && dur > 0)) return; // (un número que falta deixava la distracció sense lloc al mapa, i l'onada no s'acabava mai)
+  e.slowMult = Math.min(e.slowMult, 1 - amount); e.slowT = Math.max(e.slowT, dur); }
 // Resistència: la banda de color s'estreny al voltant de la distracció i hi queda mentre la frena (es lleva en acabar)
 function tdbBand(e, color) {
   if (!e.el) return;

@@ -50,7 +50,7 @@ const TD_MH_FORJA_DATA = !tdForjaOn() ? {} : {
     "La lluna s'ha fet roja, i el pèl, de color de brasa. Torna a devorar les que queden sense força.",
     "Ja no és una lluna. I ell ja no l'udola: la perseguix. Torna la cacera.",
     "Del nucli (imbuït amb la Gemma del nucli): Sköll, el fill de Fenrir, el llop que corre darrere del sol des que hi ha dies. Foc i ombra: cada mos seguit li dona un 6 % més de mal, fins a un 60 %. Devora les que queden per davall del 12 %. Cada 6 mossos creua el camí sencer, devora les que estan per davall del 20 % (els caps, no) i el deixa cremant 4 s."] },
-  parcgel: { name: "Parc del Cretaci", el: "magma", el2: "natura", phase4: { nocalor: true, envesti: { len: 300, speed: 420, mult: 1.3, knock: 80, boss: 8 }, bram: { stun: 0.8, respir: 4 }, special: { every: 6, type: "estampida", mult: 1.5, knock: 60, boss: 8, slow: 0.45, dur: 4, len: 760 } }, desc: [
+  parcgel: { name: "Parc del Cretaci", el: "magma", el2: "natura", phase4: { nocalor: true, envesti: { len: 300, speed: 420, mult: 1.3, knock: 80, boss: 8 }, bram: { stun: 0.8, respir: 4 }, special: { every: 6, type: "estampidatri", mult: 1.5, knock: 60, boss: 8, slow: 0.45, dur: 4, len: 760 } }, desc: [
     "Ha arribat a la Forja amb la terra gelada fent-se fang. El bou i el ren s'han quedat ben quiets. Només una potada fluixa, com qualsevol comuna.",
     "El gel s'ha fos del tot. Davall hi havia terra, un llac i dos ous que ningú sabia que hi eren. Fa més mal, però encara ataca una sola.",
     "Un dels ous s'ha obert. El ren ha preferit anar-se'n. Tornen les potades.",

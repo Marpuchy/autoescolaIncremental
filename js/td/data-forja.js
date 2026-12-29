@@ -57,7 +57,7 @@ if (tdForjaOn()) {
                     special: { every: 5, type: "incendi", dps: 0.38, dur: 5 },
                     desc: "Diuen que hi ha milans que agarren una branca encesa d'un incendi i la solten en un altre lloc, per a fer eixir les preses. Este ho fa: vola fins a la distracció, li deixa caure la branca i eixe tros de camí es queda cremant 4,5 s. Cada 5 vols fa una passada rasant i encén tot el camí que té a l'abast." },
     caragolvolc:  { mode: "fjf", subj: "cns", rar: "llegendari", name: "Caragol volcànic", dmg: 48, rate: 0.75, range: 275, cost: 120, role: "caragolvolc", rastre: { len: 150, dur: 5, dps: 0.22, slow: 0.25, max: 3 }, closca: { radius: 235 },
-                    special: { every: 6, type: "erupcio", n: 7, mult: 0.8, radius: 70 },
+                    special: { every: 6, type: "erupciocaragol", n: 7, mult: 0.8, radius: 70 },
                     desc: "Existix: viu a les fumaroles del fons de la mar i té la closca de ferro. Escup un glop de lava que cau al camí i hi deixa un rastre: durant 5 s, les que el xafen es cremen i s'apeguen (un 25 % més a poc a poc). La closca protegix les criatures de prop (235): res no les pot parar ni alentir, ni tan sols la calor. Cada 6 tirs entra en erupció: set bombes de lava damunt del seu abast (×0,8 cada una)." },
   });
   // les llegendàries de la tercera columna (29/12). El que fan: battle/35-forja-llegendaries.js
