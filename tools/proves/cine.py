@@ -11,7 +11,7 @@ with sync_playwright() as p:
         def foto(n):
             if D: pg.wait_for_timeout(300); ev("document.querySelectorAll('.toast').forEach(t => t.remove())"); pg.screenshot(path=f"{D}/{n}_{vw}.png")
         ev("async () => { await tdAct2Load(); tdDev.unlockAll(); tdDev.planets(); tdDev.evolved(); tdDev.uniques(); setDevOpen(false); for (const k in TD_COMICS) td.comics[k] = 1; tdOpenShip('cine'); tdCineOpen('comics'); }"); pg.wait_for_timeout(700)
-        G = ev("[...document.querySelectorAll('.cine-grup')].map(d => d.dataset.cineg)"); ok(f"{vw}: els còmics, per planeta i personatge", G == ["terra", "abisme", "metropoli", "glacera", "estacio", "npc:tofol", "npc:ona", "npc:set", "npc:filo", "npc:baga"], G)
+        G = ev("[...document.querySelectorAll('.cine-grup')].map(d => d.dataset.cineg)"); ok(f"{vw}: els còmics, per planeta i personatge", G == ["terra", "abisme", "metropoli", "glacera", "forja", "estacio", "npc:tofol", "npc:ona", "npc:set", "npc:filo", "npc:baga"], G)
         n = ev("document.querySelectorAll('.cine-film').length"); ok(f"{vw}: hi són tots", n == ev("tdComicKeys().length"), n); ok(f"{vw}: només el primer obert", ev("document.querySelectorAll('.cine-grup[open]').length") == 1); foto("comics")
         pg.click("[data-cineg='npc:ona'] summary"); pg.click("[data-cineg='npc:ona'] .cine-film"); pg.wait_for_timeout(300); ok(f"{vw}: s'obri el còmic triat", ev("TD_COMICS[tdComic?.pl]?.npc") == "ona"); ev("tdComicClose()")
         pg.click("[data-cinetab='criatures']"); pg.wait_for_timeout(300); foto("criatures"); T = ev("tdCineL.length"); ok(f"{vw}: criatures de tota mena", ev("new Set(tdCineL.map(m => m.sec)).size") == 4, T)
