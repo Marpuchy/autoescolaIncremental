@@ -48,7 +48,7 @@ function tdbThrowFrom(t, side, sel = null) { // (sel: una peça concreta, com el
   return tdbM(sx - 62 + (ax + 6) * k, sy + TDB_TOWER_Y + (ay + 10) * k);
 }
 // Límit de criatures iguals al mapa (TD_PLACE_LIMIT, el doble si s'ha pagat); la demostració del grimori no en té
-const tdbLimit = id => tdb.nolim ? Infinity : (TD_PLACE_LIMIT[TD_DEFENDERS[id].rar] || 1) * (tdb.dbl ? 2 : 1);
+const tdbLimit = id => tdb.nolim ? Infinity : (TD_PLACE_LIMIT[TD_DEFENDERS[id].rar] || 1) * (tdb.dbl ? 2 : 1) * (tdForjaDoble(tdRoom) ? 2 : 1);
 // (24/12) el Bessó digital que imita compta com a Bessó (realId), no com la que imita: si no, se'n podien posar tants com es volguera
 const tdbPlaced = id => Object.values(tdb.towers).filter(t => (t.realId || t.id) === id).length;
 const tdbFull = id => !tdb.demo && tdbPlaced(id) >= tdbLimit(id);

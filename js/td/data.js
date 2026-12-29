@@ -386,6 +386,8 @@ const TD_RARITIES = {
 // mateixa). Pagant 10.000 de maná en el combat, el límit es dobla per a aquella partida del món (es guarda amb l'onada).
 const TD_PLACE_LIMIT = { comu: 4, rar: 3, epic: 3, llegendari: 2, mitic: 1, mh: 1, unica: 1 };
 const TD_LIMIT_DOUBLE_COST = 10000;
+// (Marc, 29/12) En arribar al món 6 de la Forja (el 5, superat), de base ja en caben el doble, a tots els mons de la teua carrera; i el ×2 del combat dobla damunt d'això
+const tdForjaDoble = (mode = tdA2Room()) => typeof tdForjaOn === "function" && tdForjaOn() && tdClearedIn(tdBase(mode) === "forestal" ? "fjf" : "fji", 5);
 // Abans del ×2 de límit: pagant 5.000 de maná, les criatures d'aquell món es poden potenciar fins a ◆◆◆◆◆ (normalment, ◆◆◆).
 // Es guarda amb l'onada (tdb.up5, va en el snapshot). El ×2 de límit ix després d'este.
 const TD_UP5_COST = 5000;

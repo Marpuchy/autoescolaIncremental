@@ -535,6 +535,7 @@ primera versió era la mateixa història amb un altre fons):
 - Abisme: baixen els dos en una campana de bussejar, se'ls apaga la llum, troben el Silenci i la Marea Negra guardant el Cor;
   l'ajolot els enlluerna i la granoteta el trau amb màgia (fulles i estreles que ixen del llibre i un cercle màgic); pugen amb el Cor dins.
 - Les vinyetes ixen d'una en una; en pantalles menudes la càmera va de l'una a l'altra i al final es veu la pàgina sencera.
+- Forja: `forja1` («La corda», 8 vinyetes, `comic-forja.js`; la campana gran és `campana(x, y, s)`). Un planeta sense el còmic del Cor va al final de la llista (`tdComicKeys`).
 - **Quatre capítols per planeta** (ho va triar Marc, 23/12): 1 l'arribada, 2 en passar el món 3 (com aconseguir el Cor), 3 en passar el món 5
   (l'Oblit respon) i el del Cor. Entrades `terra1`, `terra2`, `terra3` amb `pl` i `part` (`js/td/comic-terra.js`); `tdComicReady` diu quan toquen.
   Amb el Cor ja aconseguit no ixen sols: són al cine de la nau. Fets: la Terra, l'Abisme (`comic-abisme.js`), la Metròpoli (`comic-metro.js`) i la Glacera (`comic-glacera.js`). **L'última vinyeta del capítol 3 ha

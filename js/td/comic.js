@@ -321,7 +321,7 @@ function tdComicClose() {
 let tdComicT = 0;
 // Els capítols d'un planeta: part 1 (en baixar-hi per primera vegada), 2 (món 3) i 3 (món 5); sense part, el del Cor. En l'ordre de la història
 const tdComicPl = k => TD_COMICS[k].pl || k;
-const tdComicKeys = () => { const P = Object.keys(TD_COMICS).filter(k => !TD_COMICS[k].part); return Object.keys(TD_COMICS).sort((a, b) => P.indexOf(tdComicPl(a)) - P.indexOf(tdComicPl(b)) || (TD_COMICS[a].part || 9) - (TD_COMICS[b].part || 9)); };
+const tdComicKeys = () => { const P = Object.keys(TD_COMICS).filter(k => !TD_COMICS[k].part); const lloc = k => P.indexOf(tdComicPl(k)) + 1 || 999; return Object.keys(TD_COMICS).sort((a, b) => lloc(a) - lloc(b) || (TD_COMICS[a].part || 9) - (TD_COMICS[b].part || 9)); };
 const tdComicOver = k => tdHeartHave(tdComicPl(k)) || !!td.comics[tdComicPl(k)]; // (amb el Cor aconseguit, els capítols d'abans no ixen sols: són al cine)
 const tdComicAlli = pl => $("ship").hidden ? !$("td-lobby").hidden && tdPlanetOf(tdRoom) === pl : tdShipRoom === pl; // ets al planeta: al vestíbul o a una de les seues sales
 function tdComicReady(k) {

@@ -16,7 +16,8 @@ const tdGlacOn = () => TD_GLAC_LIVE || tdA2Test();
 const tdA2Unlocked = pl => pl === "terra" || (pl === "abisme" ? tdA2Open()
   : pl === "metropoli" ? (TD_METRO_LIVE || tdA2Test()) && tdA2Open() && tdPlanetDone(TD_A2_PLANETS.abisme.rooms[tdA2Room()])
     && (typeof tdAbyssHeart !== "function" || tdAbyssHeart())
-  : pl === "glacera" ? tdGlacOn() && tdA2Open() && typeof tdMetroHeart === "function" && tdMetroHeart() : false); // (10/12) la Metròpoli, quan TOTS DOS heu passat el món 6 de l'Abisme
+  : pl === "glacera" ? tdGlacOn() && tdA2Open() && typeof tdMetroHeart === "function" && tdMetroHeart()
+  : pl === "forja" ? tdForjaOn() && tdA2Open() && tdGlacHeart() : false); // (la Forja, quan tots dos teniu el Cor de la Glacera; mentre es fa, només en proves) (10/12) la Metròpoli, quan TOTS DOS heu passat el món 6 de l'Abisme
 // ja hi has arribat (a l'Abisme, td.a2.arrived; als següents, td.a2.reached[planeta])
 const tdA2Arrived = (pl, room = tdA2Room()) => pl === "terra" || (pl === "abisme" ? !!td.a2?.arrived?.[room] : !!td.a2?.reached?.[pl]?.[room]);
 
@@ -185,7 +186,7 @@ function tdPlanetSvg(look, r, o) {
 
 let tdSpaceSel = "abisme", tdSpacePick = null, tdSpaceRaf = 0;
 // els planetes descoberts, i tots els del mapa: els que encara no ho estan, només amb el que cal per a posar-hi la silueta (desc: false)
-const tdPlanetDescobert = p => p.esbos ? tdNousVistos() : tdA2Unlocked(p.id) && !(p.id === "metropoli" && !(TD_METRO_LIVE || tdA2Test())) && !(p.id === "glacera" && !tdGlacOn());
+const tdPlanetDescobert = p => p.id === "forja" && tdA2Unlocked("forja") ? true : p.esbos ? tdNousVistos() : tdA2Unlocked(p.id) && !(p.id === "metropoli" && !(TD_METRO_LIVE || tdA2Test())) && !(p.id === "glacera" && !tdGlacOn());
 const tdPlanetsShown = () => TD_PLANETS.filter(p => !p.hidden && tdPlanetDescobert(p));
 const tdMapaPlanetes = () => TD_PLANETS.filter(p => !p.hidden).map(p => tdPlanetDescobert(p) ? { ...p, desc: true } : { ...p, desc: false, name: "???", lore: "", icon: "" });
 const tdSiluetaSvg = (look, r) => `<path d="${tdSilueta(look)}" transform="scale(${r.toFixed(2)})" fill="#010207" stroke="#8794b4" stroke-width=".055" stroke-linejoin="round"/>`;
@@ -204,7 +205,7 @@ function tdMapaMou(t, tot = false) {
 }
 function tdOpenSpace() {
   if (!tdA2Open()) return;
-  tdSpaceSel = tdA2Unlocked("glacera") && tdA2Arrived("glacera") ? "glacera" : tdA2Arrived("metropoli") ? "metropoli" : tdA2Carry() ? "abisme" : "terra"; tdSpacePick = null; tdAst = null;
+  tdSpaceSel = tdA2Unlocked("forja") && tdA2Arrived("forja") ? "forja" : tdA2Unlocked("glacera") && tdA2Arrived("glacera") ? "glacera" : tdA2Arrived("metropoli") ? "metropoli" : tdA2Carry() ? "abisme" : "terra"; tdSpacePick = null; tdAst = null;
   if (typeof closeRoom === "function") closeRoom();
   $("space").hidden = false;
   document.body.classList.add("space-open");
@@ -289,6 +290,11 @@ function tdSpaceCard() {
     const c3 = tdA2Carry(room, "glacera");
     act = c3 ? `<button data-space="enter" data-to="glacera">❄️ Baixar a la Glacera</button>`
       : `<p class="muted">Primer has d'eixir de la Metròpoli: tria a la seua fitxa quina Matrícula t'endus.</p><button class="secondary" data-planet="metropoli">🏙️ Anar a la Metròpoli</button>`;
+    // en eixir de la Glacera, amb el seu Cor: quina Matrícula del gel t'endus a la Forja
+    if (c3 && tdA2Unlocked("forja") && !tdA2Carry(room, "forja")) act += tdA2PickHtml("glacera", "forja");
+  } else if (p.id === "forja" && tdA2Unlocked("forja")) {
+    act = tdA2Carry(room, "forja") ? `<button data-space="enter" data-to="forja">🌋 Baixar a la Forja</button>`
+      : `<p class="muted">Primer has d'eixir de la Glacera: tria a la seua fitxa quina Matrícula t'endus.</p><button class="secondary" data-planet="glacera">❄️ Anar a la Glacera</button>`;
   } else act = p.esbos ? tdPlanetaEsbos() : `<p class="muted">🔒 Encara no s'hi pot anar.</p>`;
   if (tdA2Test() && typeof tdDev !== "undefined" && TD_A2_PLANETS[p.id] && p.look !== "unknown" && !tdA2Arrived(p.id)) act += `<button class="secondary" data-space="proves" data-to="${p.id}">🧪 Proves: entrar-hi ja</button>`;
   // el menú: dos files de cinc (Marc, 28/12). Primer la nau, i després els planetes; els que no s'han descobert, la silueta i prou
@@ -308,6 +314,10 @@ const tdA2Mail = () => [...(typeof td !== "undefined" && tdA2Open() ? [{ id: "a2
     text: "Has arribat al fons del Remolí i l'Oblit ha recular de la teua sala. Però el Cor de l'Abisme només el donem quan les dues sales, la Cúpula i l'Estació, han arribat al fons.\nQuan l'altra persona també acabe el món 6 de l'Abisme, us el confiarem.", local: true }] : []),
   ...(typeof td !== "undefined" && typeof tdMetroHeart === "function" && tdMetroHeart() ? [{ id: "a2-cor-metropoli", date: "", from: "Diari de bord de la nau", title: "El Cor de la Metròpoli",
     text: "El feien servir de pila. Quan heu apagat la Torre, la ciutat s'ha quedat a les fosques i s'han vist les estrelles.\nJa el tenim a la vitrina.", local: true }] : []),
+  ...(typeof td !== "undefined" && tdForjaOn() && tdForjaDoble() ? [{ id: "a2-forja-doble", date: "", from: "Diari de bord de la nau", title: "Hi caben el doble",
+    text: "A la porta del nucli fa tanta calor que tot es dilata. També els límits.\nD'ara en avant pots posar el doble de criatures iguals a tots els mons. I si pagues el ×2, el doble del doble.", local: true }] : []),
+  ...(typeof td !== "undefined" && tdForjaOn() && tdA2Arrived("forja") ? [{ id: "a2-forja-diari", date: "", from: "Diari de bord de la nau", title: "Arribada a la Forja",
+    text: "Venim del fred, i ací crema tot. El planeta està partit per la mitat: a un costat, una foneria que no sap parar; a l'altre, un jardí que creix damunt de la cendra.\nAlgú va lligar una corda entre els dos. Encara aguanta.", local: true }] : []),
   ...(typeof td !== "undefined" && tdGlacOn() && tdA2Arrived("glacera") ? [{ id: "a2-glacera-diari", date: "", from: "Diari de bord de la nau", title: "Arribada a la Glacera",
     text: "La ciutat s'ha quedat enrere. Ací no hi ha ni un llum: només neu, i l'aurora.\nL'Oblit hi té dues cares que no s'avenen. El Zero Absolut ho congela tot, i ha entrat a l'arxiu on es guarden les dades del món. El Desgel ho fon tot, i la taigà s'enfonsa.\nL'una fa massa fred; l'altra, massa calor. Qui els va separar?", local: true }] : []),
   ...(typeof td !== "undefined" && typeof tdA2Arrived === "function" && tdA2Arrived("metropoli") ? [{ id: "a2-metro-diari", date: "", from: "Diari de bord de la nau", title: "Arribada a la Metròpoli",

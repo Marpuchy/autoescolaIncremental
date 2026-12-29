@@ -73,7 +73,9 @@ Alguna pot eixir de les plantes màgiques (inspirades en Botania): **boca de lav
 - El balanç de les onades altes: fins que no hi haja èpiques, llegendàries i mítiques no es pot mesurar.
 
 ## Falta
-- El viatge i el correu d'arribada.
+- (29/12) **L'arribada: feta.** S'obri quan tots dos teniu el Cor de la Glacera (`tdA2Unlocked`); a la fitxa de la Glacera es tria la Matrícula, com sempre. Correu (`a2-forja-diari`) i còmic «La corda» (`js/td/comic-forja.js`), amb les campanes de bronze que guien al nucli. Prova: `tools/proves/forja-arribada.py`.
+- **El doble de criatures** (`tdForjaDoble`, data.js): en arribar al món 6 de la Forja, el límit de criatures iguals es dobla a tots els mons de la teua carrera, i el ×2 del combat dobla damunt (Matrícules: 2 i 4). Correu: `a2-forja-doble`.
+- Falten els còmics 2, 3 i el del Cor, i l'NPC (la història no es conta ací).
 - **Ordre de Marc (29/12): primer tots els mons, després la resta de criatures.** Mons 2 a 6: **fets** (mapes, llum, mecàniques, distraccions i onades; 29/12). Dibuixos a `art/30-forja-distraccions.js`; el que fan, a `battle/34-forja-distraccions.js`.
 - Revisar les animacions de les criatures quan estiguen totes.
 - **Les huit mítiques**: al joc (29/12), amb els dibuixos de la segona versió (Marc encara els ha de mirar). `art/33-forja-mitiques.js`, `battle/36-forja-mitiques.js`, `td/31-forja-mitiques.css`; prova: `tools/proves/forja-llegendaries.py`. El Primer bosc florix quan ja han eixit totes les de l'onada (si ho fera en acabar, no hi hauria ningú a qui pegar).
@@ -95,5 +97,5 @@ Animacions refetes el 29/12, aprovades per Marc.
 
 ## Balanç de les onades altes (29/12)
 Mesurat amb `tools/td-real.py fji|fjf` (juga i compra com una persona). Marc tria la «mixta»: de l'1 al 5 com la Glacera, i el 6 més dur. Com més Matrícules du l'equip, més maná costa: per això la pujada de vida (`hpRamp`) baixa als últims mons, com a la Glacera. El que feia de mur eren els gegants i els caps, no el Calor ni les encluses.
-- `hpRamp`: Marc 9, 9, 5, 9, 4, 4 · Alba 12, 12, 7, 3.5, 2.8, 5. **El Burnout**, a la mitat de vida (com estava, no el passava ni l'equip fort).
-- Equip normal (Matrícules a Nv. 5): 97-100 de l'1 al 5; al 6, Marc es queda al cap de la 100 i Alba a la 69. Equip fort (Nv. 15 ★3): 100 a tots.
+- `hpRamp`: Marc 9, 9, 5, 9, 4, 8 · Alba 12, 12, 7, 3.5, 2.8, 7. **El Burnout**, 1.900 de vida (en tenia 2.700 i no el passava ni l'equip fort).
+- Equip normal (Matrícules a Nv. 5): 97-100 de l'1 al 5; al 6, ja amb el doble de criatures, els dos es queden a la 79. Equip fort (Nv. 15 ★3): 100 a tots.
