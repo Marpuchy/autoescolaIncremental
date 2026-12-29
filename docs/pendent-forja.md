@@ -76,3 +76,4 @@ Alguna pot eixir de les plantes màgiques (inspirades en Botania): **boca de lav
 - El viatge i el correu d'arribada.
 - **Ordre de Marc (29/12): primer tots els mons, després la resta de criatures.** Mons 2 a 6: **fets** (mapes, llum, mecàniques, distraccions i onades; 29/12). Dibuixos a `art/30-forja-distraccions.js`; el que fan, a `battle/34-forja-distraccions.js`.
 - Revisar les animacions de les criatures quan estiguen totes.
+- **Les huit mítiques**: dibuixades (`tools/esbossos/forja-mitiques.js`), per aprovar.
