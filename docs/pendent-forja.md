@@ -68,7 +68,7 @@ Normal · cap de l'onada 50 · cap final:
 Alguna pot eixir de les plantes màgiques (inspirades en Botania): **boca de lava** (es beu la calor de les veïnes i la torna de colp), **llançapol·len** (no ataca: potencia una altra), **bassal de nèctar** (guarda maná i el torna amb interessos), **campana d'espines** (fa mal al que passa pel costat) i **flor brasera** (crema les restes i dona maná).
 
 ## Aprovat i per fer (Marc, 29/12)
-- **Les peces dels caps finals dels mons 3 a 6** (només la idea). Marc: 3 davantal de ferrer (pell) · 4 branquies de coure colat · 5 ganxo de grua (mà) · 6 pell de brasa viva. Alba: 3 plaques de basalt (pell) · 4 corona de sofre (cap) · 5 bastó de lava (mà) · 6 mantell de cendra (pell).
+- **Les peces dels caps finals dels mons 3 a 6**: dibuixades (`tools/esbossos/forja-peces-3a6.js`), per aprovar. Marc: davantal de ferrer · branquies de coure colat · ganxo de grua · pell de brasa viva. Alba: plaques de basalt · corona de terrasses (la «Corona de sofre» ja existix a l'Abisme) · bastó de lava · mantell de cendra.
 - El balanç de les onades altes: fins que no hi haja èpiques, llegendàries i mítiques no es pot mesurar.
 
 ## Falta

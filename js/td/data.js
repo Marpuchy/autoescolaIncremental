@@ -783,9 +783,9 @@ const TD_DEFENDERS = {
   falcosolar:  { uniq: true, estacio: true, subj: "maq", rar: "unica", name: "Falcó solar", dmg: 76, rate: 0.5, range: 460, cost: 170, role: "single", uqShot: "picat", carrega: { per: 0.2, max: 5 },
                  special: { every: 7, type: "migdia", n: 3, mult: 1.2, stun: 1.2 },
                  desc: "Va nàixer amb el primer sol de la Glacera. Cau en picat damunt de la distracció més forta de l'abast i torna. Mentre espera es carrega al sol: cada segon, un 20 % més de dany, fins al doble. Cada 7 atacs, «Migdia»: tres picats a plena càrrega per tot el mapa, i les deixa parades." },
-  mantalba:    { uniq: true, estacio: true, subj: "cns", rar: "unica", name: "Manta de l'alba", dmg: 30, rate: 0.5, range: 380, cost: 170, role: "single", uqShot: "plana", plana: { len: 400, slow: { k: 0.2, dur: 1.5 } },
+  mantalba:    { uniq: true, estacio: true, subj: "cns", rar: "unica", name: "Manta de l'alba", dmg: 30, rate: 0.5, range: 380, cost: 170, role: "single", uqShot: "plana", plana: { len: 400, slow: { k: 0.2, dur: 1.5 }, esclat: { k: 1.1, max: 2 } },
                  special: { every: 7, type: "primerallum", mult: 1.3, slow: { k: 0.4, dur: 3 } },
-                 desc: "Feta amb les línies de llum de la primera matinada. Plana per damunt del camí, toca totes les distraccions que té davall i les frena un poc. Cada 7 atacs, «Primera llum»: recorre un camí sencer, del cristall a l'entrada, i el deixa tot més lent." },
+                 desc: "Feta amb les línies de llum de la primera matinada. Plana per damunt del camí, toca totes les distraccions que té davall i les frena un poc. L'estela de llum que deixa a terra, després, esclata (si n'agafa més de dues, el mal es repartix). Cada 7 atacs, «Primera llum»: recorre un camí sencer, del cristall a l'entrada, i el deixa tot més lent." },
   // ---- ACTE 2, la Metròpoli (el parc de ferralla, Forestal): mode "mtf" (els dibuixos, de tools/esbossos/esb2.js; el codi, a battle/10-parc.js)
   dentlleo:    { mode: "mtf", subj: "mnt", rar: "comu", name: "Dent de lleó", dmg: 16, rate: 1.4, range: 240, cost: 30, role: "pcs", pcs: 12, projSpeed: 0.5,
                  desc: "Un dent de lleó que ha crescut entre dues lloses. Bufa les llavors de la bola d'una en una, que planegen amb el seu paracaigudes fins a la distracció; la bola es torna a omplir a poc a poc." },
