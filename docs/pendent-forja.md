@@ -69,10 +69,12 @@ Alguna pot eixir de les plantes màgiques (inspirades en Botania): **boca de lav
 
 ## Aprovat i per fer (Marc, 29/12)
 - **Les distraccions del món 2** (dibuixos a `tools/esbossos/forja-mon2.js`): les sis d'abans i quatre de noves (Marc: Fitxatge, en grup, i Raspall de sutge, dur; Alba: Papallona de cendra, en grup, i Escarabat piloter, dur).
-- **Les normals que falten als mons 3-6** (en grup · dura; falta dibuixar-les). Marc: 3 Rebló solt · Enclusa amb potes; 4 Rebava · Lingot mal fos; 5 Bateria unflada · Grua sense operari; 6 Bit fos · Turbina desbocada. Alba: 3 Ratapinyada de basalt · Armadillo de basalt; 4 Mosca de la salmorra · Cranc de sofre; 5 Cuca de brasa · Crosta flotant; 6 Fulla encesa · Soca que crema per dins.
+- **Les normals que falten als mons 3-6** (en grup · dura; falta dibuixar-les). Marc: 3 Rebló solt · Enclusa amb potes; 4 Rebava · Lingot mal fos; 5 Cable pelat (la «Bateria inflada» ja existix a la Metròpoli) · Grua sense operari; 6 Bit fos · Turbina desbocada. Alba: 3 Ratapinyada de basalt · Armadillo de basalt; 4 Mosca de la salmorra · Cranc de sofre; 5 Cuca de brasa · Crosta flotant; 6 Fulla encesa · Soca que crema per dins.
 - **Les peces dels caps finals del món 2**, per a la mà: raspall d'escurar xemeneies (Marc) i fanal de les dunes (Alba). Abans, el dibuix.
 
 ## Per aprovar
+- **Els dibuixos de les 40 distraccions dels mons 3 a 6** (`tools/esbossos/forja-mon3a6.js`) i **les dues peces del món 2** (`tools/esbossos/forja-peces-mon2.js`).
+- **Les peces dels caps finals dels mons 3 a 6** (només la idea). Marc: 3 davantal de ferrer (pell) · 4 branquies de coure colat · 5 ganxo de grua (mà) · 6 pell de brasa viva. Alba: 3 plaques de basalt (pell) · 4 corona de sofre (cap) · 5 bastó de lava (mà) · 6 mantell de cendra (pell).
 - El balanç de les onades altes: fins que no hi haja èpiques, llegendàries i mítiques no es pot mesurar.
 
 ## Falta
