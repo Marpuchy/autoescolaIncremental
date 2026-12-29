@@ -254,7 +254,7 @@ function tdbRenosTick(dt) {
     const gel = R.gel = (R.ice || R.patina) && tdbIceIv(R.P).some(([a, b]) => R.d >= a && R.d <= b); if (R.ice) R.el.classList.toggle("gel", gel);
     const rot = R.ice && Math.abs(ay - sy) > 2 ? (ay > sy ? -1 : 1) * (R.m || 1) * 62 : 0; // (el trineu s'inclina en pujar i baixar)
     R.el.style.opacity = on ? 1 : 0; R.el.setAttribute("transform", `translate(${sx.toFixed(0)} ${(sy + R.side).toFixed(0)}) rotate(${rot}) scale(${R.m || 1} 1)`);
-    if (on) for (const e of tdb.enemies) if (e.hp > 0 && !e.def.pile && !R.hit.has(e) && tdbDistTo(e, x, y) < 34) { tdbDamage(e, R.dmg * (gel && R.ice ? R.ice : 1) * Math.max(0.3, (R.fall || 1) ** R.hit.size), R.t, gel); R.hit.add(e); if (R.s) tdbSlow(e, R.s.slow, R.s.dur); if (R.devora) tdbGmDevora(R.t, e, R.devora);
+    if (on) for (const e of tdb.enemies) if (e.hp > 0 && !e.def.pile && !R.hit.has(e) && tdbDistTo(e, x, y) < 34) { tdbDamage(e, R.dmg * (gel && R.ice ? R.ice : 1) * Math.max(0.3, (R.fall || 1) ** R.hit.size), R.t, gel); R.hit.add(e); if (R.s) tdbSlow(e, R.s.slow, R.s.dur); if (R.devora) tdbGmDevora(R.t, e, R.devora); R.toca?.(e);
       if (R.knock && e.hp > 0) e.dist = Math.max(0, e.dist - (e.def.boss || e.def.giant ? R.boss : R.knock)); }
   }
 }

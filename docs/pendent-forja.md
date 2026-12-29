@@ -87,13 +87,8 @@ Una per assignatura, fusió de les dues de les columnes èpica i llegendària, r
 - `art/34-forja-mh.js`, `battle/37-forja-mh.js`, `td/32-forja-mh.css`, `cerimonia-forja.js`; prova: `tools/proves/forja-mh.py`.
 - **Boca de lava** (29/12): Marc tria la **Hydnora** (H), una planta d'Àfrica que viu davall de terra. En joc: tres valves que s'obrin per a escupir; per a engolir s'amaga i ix per davall de la presa.
 
-### Formes de la Forja de la Matrícula de la Glacera
-**Triades (29/12):** 1A Kitsune · 2A Cèrber · 3A Canó de plasma · 4B Mestra dels segells · 5A Drac de Sant Jordi · 6A Papallona de foc · 7B Sköll · 8B Parc del Cretaci. Esbós de la forma final a
-`tools/esbossos/forja-formes.js`; tria la **a** de totes, i ja hi ha les cinc fases dibuixades (foX0-foX4).
-**Habilitats proposades (Marc ha de dir):** Kitsune: cada 6 tirs, 9 focs que perseguixen (×0,6 i cremen 3 s) · Cèrber: tres branques (alentix 25 %, crema, +20 % de mal rebut), merge del 60 % · Plasma: el raig deixa foc 4 s; cada 4, una bola que es queda 3 s · Segells: marca 5 s i explota (×0,8, radi 80); cada 6, en segella 7 · Sant Jordi: cada 6, dos rosers de 260 durant 6 s (45 % més lentes, i punxen) · Papallona: vola sobre el grup, pols que crema 3 s; cada 7, colp d'ales que torna arrere fins a 150 (caps 26), ×2 · Sköll: +6 % per mos, fins a +60 %; cada 6 creua el camí i el deixa cremant · Cretaci: envestida que espenta; bram que atura 0,8 s; cada 6, estampida ×1,5. Totes, amb la Gemma, immunes a la Calor (per decidir). Després: les cinc fases, l'habilitat, els gestos i la imbuïció amb la Gemma del nucli. La proposta era:
-
-Com les boreals: cinc fases (0-4), sempre es veu la base i canvia peça a peça; la 4, amb la Gemma del nucli. A la 0 arriba mig desfeta per la calor.
-- Guineu de l'aurora: A Kitsune de nou cues · B Guineu de la corona solar. Llop del gel: A Cèrber (tres branques) · B Llop de ferro colat.
-- Canó de raïls: A Canó de plasma · B Volcà rodant. Gran Arxivera: A l'Òliba d'Alexandria · B la Mestra dels segells.
-- Drac de l'hivern: A el Drac de Sant Jordi (roses) · B Drac de magma. Eruga d'expedició: A Papallona de foc (la metamorfosi) · B Perforadora del nucli.
-- Fenrir: A Fenrir desencadenat · B Sköll, el que perseguix el sol. Parc del permagel: A Parc del llac Natron (flamencs i elefants, un volcà de veres) · B Parc del Cretaci.
+### Formes de la Forja de la Matrícula de la Glacera · FETES (29/12)
+Kitsune (guineuaurora) · Cèrber (llopgel) · Canó de plasma (canorails) · Mestra dels segells (granarxivera) · Drac de Sant Jordi (drachivern) · Papallona de foc (erugaexp) · Sköll (fenrir) · Parc del Cretaci (parcgel).
+Cinc fases (0 Fosa, 1 Eixuta, 2 Calenta, 3 Roent, 4 Del nucli), la 4 amb la **Gemma del nucli** (món 5). Marc: els dinosaures, amb l'anatomia de veres (de perfil); el Calor no afecta **només** les de tipus magma
+(`nocalor`: Cèrber i Parc del Cretaci). Mal (`abast.py`, Nv. 1): 1 a prop, 106-189; grup de 8, 490-790 (les natives de la Forja: 80-130 i 190-560). Prova: `tools/proves/forja-formes.py`.
+Falta: que Marc en revise les animacions, i les onades altes amb l'equip sencer.

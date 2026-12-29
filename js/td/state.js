@@ -373,14 +373,19 @@ function tdMhApply() {
     TD_DEFENDERS[id] = p == null ? o : tdMhPhaseDef(id, p);
     if (typeof TD_ART !== "undefined") {
       const forms = typeof TD_MH_FORMS !== "undefined" && TD_MH_FORMS[id], mt = typeof TD_MH_METRO !== "undefined" && TD_MH_METRO[id]; // (15/12) les de l'Abisme, a la Metròpoli
-      TD_ART[id] = p == null ? TD_ART_ORIG[id] : forms ? forms[p] : mt ? { ...TD_ART_ORIG[id], svg: p >= 4 ? mt.svg : mt.phases[p], cls: mt.cls + (p >= 4 ? " neo4" : "") } : tdPlanetOf(tdModeOf(id)) === "metropoli" && typeof tdMhGlac === "function" ? tdGlacArt(id, p) : { ...TD_ART_ORIG[id], cls: `ph${p} ph-generic` };
+      TD_ART[id] = p == null ? TD_ART_ORIG[id] : forms ? forms[p] : mt ? { ...TD_ART_ORIG[id], svg: p >= 4 ? mt.svg : mt.phases[p], cls: mt.cls + (p >= 4 ? " neo4" : "") } : tdPlanetOf(tdModeOf(id)) === "metropoli" && typeof tdMhGlac === "function" ? tdGlacArt(id, p) : tdForjaForma(id) ? tdForjaArt(id, p) : { ...TD_ART_ORIG[id], cls: `ph${p} ph-generic` };
     }
   }
 }
 // (24/12) les de la Metròpoli, a la Glacera: el dibuix de la fase (js/td/art/20-glacera-boreals.js)
 const tdGlacArt = (id, p) => { const o = TD_ART_ORIG[id] || TD_ART[id], M = tdMhGlac()[id]; return { ...o, svg: p >= 4 ? M.svg : M.phases[p], cls: `${o.cls || ""} glac-ph bor${p}`, ...(p >= 4 && M.proj ? { proj: M.proj, projs: null } : {}) }; };
+// (29/12) les de la Glacera, a la Forja (js/td/art/35-forja-formes.js); només en proves mentre la Forja estiga amagada
+const tdForjaForma = id => (typeof TD_MH_FORJA_DATA !== "undefined" && typeof tdMhForja === "function" && TD_MH_FORJA_DATA[id]) || null;
+const tdForjaArt = (id, p) => { const o = TD_ART_ORIG[id] || TD_ART[id], M = tdMhForja()[id]; return { ...o, ...(M.fases[p].art || {}), svg: M.fases[p].svg, cls: `${o.cls || ""} fj-ph fj${p}` }; };
+const tdFormName = id => (tdForjaForma(id) || TD_MH_GLAC_DATA[id] || TD_MH_METRO_DATA[id] || TD_MH_ABYSS[id])?.name || TD_DEFENDERS[id].name; // el nom de la forma final
 function tdMhPhaseDef(id, p) {
   const o = TD_DEF_ORIG[id], ab = TD_MH_ABYSS[id] || (typeof TD_MH_METRO_DATA !== "undefined" && TD_MH_METRO_DATA[id]) || TD_MH_GLAC_DATA[id] || {}, gl = TD_MH_GLAC_DATA[id] ? { glacMH: true } : {}; // (les de l'Abisme, a la Metròpoli: TD_MH_METRO_DATA)
+  const fo = tdForjaForma(id); if (fo) return tdForjaDef(o, fo, p);
   const desc = ab.desc?.[p] || o.desc;
   if (p <= 1) return { subj: o.subj, rar: o.rar, mode: o.mode, name: o.name, dmg: o.dmg, rate: o.rate, range: o.range, cost: o.cost, role: "single", el: o.el, phase: p, desc, ...gl, ...(TD_MH_METRO_DATA?.[id] ? { metroMH: true } : {}) }; // com una comuna
   if (p === 2) { const d = { ...o, phase: p, desc, ...gl, ...(TD_MH_METRO_DATA?.[id] ? { metroMH: true } : {}) }; delete d.special; delete d.sigma; return d; } // (el Sumatori: la Σ és el seu especial)
@@ -394,6 +399,12 @@ function tdMhPhaseDef(id, p) {
   }
   if (gl.glacMH) return { ...o, ...ab.phase4, phase: p, desc, ...gl, name: ab.name, el: ab.el, el2: ab.el2 }; // (la forma boreal)
   return { ...o, ...(ab.phase4 || {}), phase: p, desc, name: ab.name || o.name, el2: ab.el2 || o.el2, abyss: true };
+}
+function tdForjaDef(o, fo, p) { // les cinc fases a la Forja
+  const b = { phase: p, desc: fo.desc[p], forjaMH: true };
+  if (p <= 1) return { subj: o.subj, rar: o.rar, mode: o.mode, name: o.name, dmg: o.dmg, rate: o.rate, range: o.range, cost: o.cost, role: "single", el: o.el, ...b };
+  if (p < 4) { const d = { ...o, ...(p === 3 ? { el2: "foc" } : {}), ...(fo.fase?.[p] || {}), ...b }; if (p === 2) delete d.special; return d; }
+  return { ...o, ...fo.phase4, ...b, name: fo.name, el: fo.el, el2: fo.el2 };
 }
 function tdStats(id, up = 0, pl = null) { // pl: el planeta del combat (si no, el de la sala on estàs)
   const loan = !td.owned[id] ? tdLoanOf(id) : null; // la prestada va amb el nivell i les estrelles de l'amo

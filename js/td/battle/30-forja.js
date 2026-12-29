@@ -25,7 +25,8 @@ if (tdForjaOn()) {
       const fresca = tdb.fresca ??= Math.min(0.8, tdArtBonus("calor")); // (les Branquies i la Corona de brases)
       for (const t of torres()) {
         const calent = !!W.lava && buitCalent(t.slot, W);
-        if (t.calPara > 0) { t.calR = 1; if ((t.calPara -= dt) <= 0 || !tdbFree(t)) { t.calPara = 0; t.cal = 0; } }
+        if (TD_DEFENDERS[t.id].nocalor) { t.cal = 0; t.calPara = 0; t.calR = calent ? C.ritme : 1; } // (les formes de tipus magma: la calor les accelera i no les para)
+        else if (t.calPara > 0) { t.calR = 1; if ((t.calPara -= dt) <= 0 || !tdbFree(t)) { t.calPara = 0; t.cal = 0; } }
         else { t.calR = calent ? C.ritme : 1; t.cal = Math.max(0, Math.min(1, (t.cal || 0) + (calent && tdb.time - (t.tirAt ?? -9) < 1.4 ? C.puja * (1 - fresca) : -C.baixa) * dt));
           if (t.cal >= 1 && tdbFree(t)) { t.calPara = C.para; t.sleepT = Math.max(t.sleepT || 0, C.para); if (tdbFxOn()) { const [x, y] = tdbS(...tdbTPos(t)); tdbNumber(x, y - 78, "fsss", "#ffd8c0"); } } }
         pinta(t);

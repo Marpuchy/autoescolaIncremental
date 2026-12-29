@@ -732,10 +732,10 @@ function tdIndexPages(tab, list) {
 // a l'Abisme, la fase de la Matrícula de la Terra (i, en proves, triar-la i triar quina t'endus)
 function tdWoundHtml(id, r) {
   if (r.wound == null) return "";
-  const p = r.wound, carry = tdA2Carry(tdBase(tdRoom)) === id, neo = TD_MODE_PLANET[tdRoom] === "metropoli", gla = TD_MODE_PLANET[tdRoom] === "glacera", FS = gla ? TD_MH_PHASES_GLAC : neo ? TD_MH_PHASES_METRO : TD_MH_PHASES;
+  const p = r.wound, carry = tdA2Carry(tdBase(tdRoom)) === id, neo = TD_MODE_PLANET[tdRoom] === "metropoli", gla = TD_MODE_PLANET[tdRoom] === "glacera", forja = TD_MODE_PLANET[tdRoom] === "forja", FS = forja ? TD_MH_PHASES_FORJA : gla ? TD_MH_PHASES_GLAC : neo ? TD_MH_PHASES_METRO : TD_MH_PHASES;
   const ph = FS[p], next = FS[p + 1]; // (15/12) a la Metròpoli, noms de ciutat
   // (la fase abissal és una sorpresa: fins que arriba, la 3 es mostra com si fora l'última)
-  const what = ["tir normal, sense habilitat", "tir normal, sense habilitat", "habilitat, sense especial", "habilitat i especial: ja està adaptada", gla ? "forma final boreal, imbuïda amb la Gemma d'aurora, amb un element de gel" : neo ? "forma final de neó, imbuïda amb la Gemma de neó, amb un element de ciutat" : "forma final, fusionada amb l'Abisme, amb segon element"][p];
+  const what = ["tir normal, sense habilitat", "tir normal, sense habilitat", "habilitat, sense especial", "habilitat i especial: ja està adaptada", forja ? "forma final del nucli, imbuïda amb la Gemma del nucli, amb dos elements de la Forja" : gla ? "forma final boreal, imbuïda amb la Gemma d'aurora, amb un element de gel" : neo ? "forma final de neó, imbuïda amb la Gemma de neó, amb un element de ciutat" : "forma final, fusionada amb l'Abisme, amb segon element"][p];
   const state = `<p class="tdbook-text" style="color:${ph.color}"><strong>${p >= 3 ? "" : `Fase ${p} · `}${ph.name}</strong>: ${Math.round(ph.mult * 100)} % del mal, ${what}.${next && p < 3 ? ` Següent fase en superar el món ${next.worlds} ${tdPlanetDe(TD_MODE_PLANET[tdRoom])}.` : ""}</p>`;
   const test = cloudProd() ? "" : `<div class="tdbook-wtest"><span class="muted">🧪 Proves · fase:</span>${TD_MH_PHASES.slice(0, tdA2GemPlanet(tdRoom) ? 5 : 4).map((f, n) => `<button class="tdbook-filter${p === n ? " on" : ""}" data-wlvl="${n}" title="${f.name}" style="--fc:${f.color}">${n}</button>`).join("")}
       ${carry ? `<span class="muted">· és la que t'has endut</span>` : `<button class="tdbook-filter" data-wcarry="${id}">Endur-me-la</button>`}</div>`;
@@ -745,7 +745,7 @@ function tdWoundHtml(id, r) {
 // la categoria que es mostra (a l'Abisme, la Matrícula de la Terra en té una per fase, verdosa i grisenca; l'abissal, lila)
 function tdShownRar(id) {
   const d = TD_DEFENDERS[id];
-  if (d.phase != null) return { ...(d.glacMH ? TD_MH_PHASES_GLAC : d.metroMH ? TD_MH_PHASES_METRO : TD_MH_PHASES)[d.phase], wound: d.phase };
+  if (d.phase != null) return { ...(d.forjaMH ? TD_MH_PHASES_FORJA : d.glacMH ? TD_MH_PHASES_GLAC : d.metroMH ? TD_MH_PHASES_METRO : TD_MH_PHASES)[d.phase], wound: d.phase };
   return { ...TD_RARITIES[d.rar], wound: null };
 }
 function tdCreaturePages(id) {
