@@ -68,6 +68,8 @@ HTML + CSS + JavaScript sin dependencias ni compilación. Scripts clásicos que 
   **Nunca perder la partida de la autoescola de la pareja**: antes de sustituir una partida local se guarda una copia
   (`…-backup-nuvol-…`) y la primera vez en un dispositivo gana la más avanzada (`cloudProgress`). No probar escribiendo
   en la base de datos real: simular `fetch` en el navegador.
+  Marc y Alba pueden jugar en el **mismo dispositivo**: `estudi-nuvol-amo` dice de quién es la partida local; al cambiar de persona
+  cada uno conserva la suya (`…-de-<quién>`) y nunca se sube la del otro (`cloudAltri`). Prueba: `tools/proves/canvi_persona.py`.
 - Pruebas en navegador: `webapp-testing` (Playwright en Python, cualquier ancho, errores de consola) o `tools/captura.js`.
 - Toda interfaz nueva debe caber sin scroll (horizontal siempre; vertical en ventanas como el inventario) en
   escritorio, tablet y móvil (1440 / 820 / 390 px). Comprobarlo con captura.
