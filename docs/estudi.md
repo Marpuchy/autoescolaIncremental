@@ -282,6 +282,9 @@ El que fa cada tipus de criatura (`def.role`) és una entrada de `TD_ROLS`, amb 
 Els de la Terra, l'Abisme i el gratacel, a `05c-rols-base.js`; els del parc, a `10-parc.js`; els de la Glacera, a `17` i `19`. Un camp que pot dur
 qualsevol (`aim`, `sproutEvery`, `execute`, `randDmg`…) va al motor. **Després de reordenar codi:** `tools/proves/petjada.py` (abans i després: 688 combats, amb tots els mons).
 
+**Funcions globals:** els `<script>` compartixen l'espai de noms i una funció repetida substituïx la primera sense avisar (29/12: dos `tdbCel`, i el Generador d'aurora
+trencava el combat). Prova: `tools/proves/noms.py`.
+
 ## Estructures (10/12, `05-atacs.js`)
 
 Les criatures que posen coses al camí des del seu buit (Contrafoc i Brigada, Ecoducte, Reserves, Transecte,

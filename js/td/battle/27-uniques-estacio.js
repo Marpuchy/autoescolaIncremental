@@ -6,7 +6,7 @@ const tdbUqCasa = t => { const [x, y] = tdbS(...tdbTPos(t)); return [x, y - 14 -
 const { suau: tdbSuau, lim: tdbLim, mix: tdbMix } = TD_VIU;
 const tdbBez = (a, b, c, d, t) => { const u = 1 - t; return [0, 1].map(i => u * u * u * a[i] + 3 * u * u * t * b[i] + 3 * u * t * t * c[i] + t * t * t * d[i]); };
 // una capa entre les distraccions i els que volen: el cel que es fa fosc, el sol que s'obri…
-function tdbCel(html, ms) { if (!tdbSeen()) return null; const g = document.createElementNS("http://www.w3.org/2000/svg", "g"); g.setAttribute("class", "es-cel"); g.style.setProperty("--uqs", (1 / tdbUqSpd()).toFixed(2)); g.innerHTML = html; $("tdb-over").before(g); setTimeout(() => g.remove(), ms / tdbUqSpd()); return g; }
+function tdbUqCel(html, ms) { if (!tdbSeen()) return null; const g = document.createElementNS("http://www.w3.org/2000/svg", "g"); g.setAttribute("class", "es-cel"); g.style.setProperty("--uqs", (1 / tdbUqSpd()).toFixed(2)); g.innerHTML = html; $("tdb-over").before(g); setTimeout(() => g.remove(), ms / tdbUqSpd()); return g; }
 /** on(k): el punt de la pantalla quan va per k (0-1) · passa(k, x, y): el que fa pel camí · posa(k): la postura (P de TD_VIU) · mida(k): com de gran · cap(k): cap on mira ([dx, dy]), si no és cap on va · gira: volta sencer (la Manta) */
 function tdbVola(t, o) { (tdb.vols ||= []).push({ t, k: 0, n: 0, des: t.svg?.classList.contains("fora") ? null : t.svg?.querySelector(".viu")?._on, ...o }); /* (des: la Manta ix d'on nadava, no del seu lloc; només el dibuix) */ t.svg?.classList.add("fora"); }
 tdbSistema({ nom: "vols", quan: tdbHiHa("vols"), tick(dt) {
@@ -70,7 +70,7 @@ TDB_UQ_SHOT.picat = (t, e) => tdbPicat(t, tdbUqStrongest(tdbInRange(t)) || e);
 // el sol que s'obri dalt de tot, i la nit que fa al voltant. fi: quan es tanca (s)
 function tdbSolObert(x, y, fi) {
   const [vx, vy, vw, vh] = tdb.view, R = 74, raig = (n, a, b, w, c, o) => `<g>${Array.from({ length: n }, (_, i) => `<path transform="rotate(${(i * 360 / n).toFixed(1)})" d="M${-w} ${-a}L0 ${-(b * (i % 2 ? 0.72 : 1)).toFixed(0)}L${w} ${-a}Z" fill="${c}" opacity="${o}"/>`).join("")}</g>`;
-  return tdbCel(`<rect class="es-nit" x="${vx - 900}" y="${vy - 900}" width="${vw + 1800}" height="${vh + 1800}" fill="#0a0412"/><g transform="translate(${x} ${y})"><g class="es-sol" style="--fi:${fi}s"><circle r="330" fill="#ff8a2a" opacity=".07"/><circle r="220" fill="#ff9a3a" opacity=".1"/><circle r="145" fill="#ffb04a" opacity=".18"/><g class="es-volta">${raig(18, R, 330, 11, "#ffb04a", 0.28)}</g><g class="es-volta r">${raig(12, R, 230, 9, "#fff0b0", 0.4)}</g>
+  return tdbUqCel(`<rect class="es-nit" x="${vx - 900}" y="${vy - 900}" width="${vw + 1800}" height="${vh + 1800}" fill="#0a0412"/><g transform="translate(${x} ${y})"><g class="es-sol" style="--fi:${fi}s"><circle r="330" fill="#ff8a2a" opacity=".07"/><circle r="220" fill="#ff9a3a" opacity=".1"/><circle r="145" fill="#ffb04a" opacity=".18"/><g class="es-volta">${raig(18, R, 330, 11, "#ffb04a", 0.28)}</g><g class="es-volta r">${raig(12, R, 230, 9, "#fff0b0", 0.4)}</g>
     <g class="es-volta"><path d="${TD_VIU.corona(R, 40, 19, 1)}" fill="#ff6a1a"/></g><g class="es-volta r"><path d="${TD_VIU.corona(R, 24, 19, 2, 1)}" fill="#ffc23f"/></g><circle r="${R + 2}" fill="#ffe27a"/><circle r="${R - 14}" fill="#fff6d0"/><circle r="${R - 34}" fill="#fff"/></g></g>`, (fi + 0.5) * 1000);
 }
 // «Migdia»: es fa de nit, s'obri un sol, hi entra i en cau tres vegades, a les tres més fortes del mapa, a plena càrrega i les deixa parades un moment
@@ -104,5 +104,5 @@ function tdbPlana(t, P, d1, llarg, k = 1, slow = null, dur = 1.5) {
 TDB_UQ_SHOT.plana = (t, e) => { tdbUqTurn(t, e); const P = tdbP(e); tdbPlana(t, P, Math.min(P.total - 10, e.dist + 40), TD_DEFENDERS[t.id].plana.len); };
 // «Primera llum»: es fa clar, i recorre un camí sencer, del cristall a l'entrada, damunt d'una ona de llum
 TD_SPECIAL_FX.primerallum = (t, s, target, ab) => { const P = target?.hp > 0 ? tdbP(target) : tdb.paths[0], [x, y] = tdbUqCasa(t), [vx, vy, vw, vh] = tdb.view, dur = 3.2; t.cd = Math.max(t.cd, dur + 0.5); tdbNumber(x, y - 70, "🌅 primera llum!", "#ffe28a", true);
-  tdbCel(`<rect class="es-alba" x="${vx - 900}" y="${vy - 900}" width="${vw + 1800}" height="${vh + 1800}" fill="#ff9a5a"/>`, 3700);
+  tdbUqCel(`<rect class="es-alba" x="${vx - 900}" y="${vy - 900}" width="${vw + 1800}" height="${vh + 1800}" fill="#ff9a5a"/>`, 3700);
   tdbLater(0.15, () => { if (tdbLive() && tdb.towers[t.slot] === t) { tdb.vols = (tdb.vols || []).filter(V => V.t !== t || (V.fi?.(), false)); t.volR = null; tdbPlana(t, P, P.total - 10, P.total, s.mult * ab, s.slow, dur); } }); };
