@@ -89,7 +89,8 @@ Una per assignatura, fusió de les dues de les columnes èpica i llegendària, r
 
 ### Formes de la Forja de la Matrícula de la Glacera
 **Triades (29/12):** 1A Kitsune · 2A Cèrber · 3A Canó de plasma · 4B Mestra dels segells · 5A Drac de Sant Jordi · 6A Papallona de foc · 7B Sköll · 8B Parc del Cretaci. Esbós de la forma final a
-`tools/esbossos/forja-formes.js`; dos versions de cada una, a i b, i Marc ha de triar. Després: les cinc fases, l'habilitat, els gestos i la imbuïció amb la Gemma del nucli. La proposta era:
+`tools/esbossos/forja-formes.js`; tria la **a** de totes, i ja hi ha les cinc fases dibuixades (foX0-foX4).
+**Habilitats proposades (Marc ha de dir):** Kitsune: cada 6 tirs, 9 focs que perseguixen (×0,6 i cremen 3 s) · Cèrber: tres branques (alentix 25 %, crema, +20 % de mal rebut), merge del 60 % · Plasma: el raig deixa foc 4 s; cada 4, una bola que es queda 3 s · Segells: marca 5 s i explota (×0,8, radi 80); cada 6, en segella 7 · Sant Jordi: cada 6, dos rosers de 260 durant 6 s (45 % més lentes, i punxen) · Papallona: vola sobre el grup, pols que crema 3 s; cada 7, colp d'ales que torna arrere fins a 150 (caps 26), ×2 · Sköll: +6 % per mos, fins a +60 %; cada 6 creua el camí i el deixa cremant · Cretaci: envestida que espenta; bram que atura 0,8 s; cada 6, estampida ×1,5. Totes, amb la Gemma, immunes a la Calor (per decidir). Després: les cinc fases, l'habilitat, els gestos i la imbuïció amb la Gemma del nucli. La proposta era:
 
 Com les boreals: cinc fases (0-4), sempre es veu la base i canvia peça a peça; la 4, amb la Gemma del nucli. A la 0 arriba mig desfeta per la calor.
 - Guineu de l'aurora: A Kitsune de nou cues · B Guineu de la corona solar. Llop del gel: A Cèrber (tres branques) · B Llop de ferro colat.
