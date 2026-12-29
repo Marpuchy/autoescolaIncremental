@@ -68,10 +68,11 @@ Normal · cap de l'onada 50 · cap final:
 Alguna pot eixir de les plantes màgiques (inspirades en Botania): **boca de lava** (es beu la calor de les veïnes i la torna de colp), **llançapol·len** (no ataca: potencia una altra), **bassal de nèctar** (guarda maná i el torna amb interessos), **campana d'espines** (fa mal al que passa pel costat) i **flor brasera** (crema les restes i dona maná).
 
 ## Aprovat i per fer (Marc, 29/12)
-- **Les peces dels caps finals dels mons 3 a 6**: dibuixades (`tools/esbossos/forja-peces-3a6.js`), per aprovar. Marc: davantal de ferrer · branquies de coure colat · ganxo de grua · pell de brasa viva. Alba: plaques de basalt · corona de terrasses (la «Corona de sofre» ja existix a l'Abisme) · bastó de lava · mantell de cendra.
+- **Les peces dels caps finals dels mons 3 a 6**: fetes set (`art/31-forja-peces.js`). Falten les **branquies de coure** (Marc, món 4): les primeres no li van agradar; n'hi ha tres de noves a `tools/esbossos/forja-branquies-coure.js`, per triar.
+- **Les huit llegendàries de la tercera columna**: dibuixades (`tools/esbossos/forja-llegendaries.js`), per aprovar. Després, les huit mítiques.
 - El balanç de les onades altes: fins que no hi haja èpiques, llegendàries i mítiques no es pot mesurar.
 
 ## Falta
 - El viatge i el correu d'arribada.
-- **Ordre de Marc (29/12): primer tots els mons, després la resta de criatures.** Mons 2 a 6: **fets** (mapes, llum, mecàniques, distraccions i onades; 29/12). Dibuixos a `art/30-forja-distraccions.js`; el que fan, a `battle/34-forja-distraccions.js`. Falten els dibuixos i les dades de les peces dels caps dels mons 3 a 6.
+- **Ordre de Marc (29/12): primer tots els mons, després la resta de criatures.** Mons 2 a 6: **fets** (mapes, llum, mecàniques, distraccions i onades; 29/12). Dibuixos a `art/30-forja-distraccions.js`; el que fan, a `battle/34-forja-distraccions.js`.
 - Revisar les animacions de les criatures quan estiguen totes.

@@ -28,3 +28,6 @@ body.tdb-away #tdb-batec { display: none; } #tdb-svg.lleu .fj-cor:not(.avisa, .b
 /* el raspall i el fanal */
 .fanaldunes > g { transform-box: fill-box; transform-origin: 50% 0; animation: fj-penja calc(3.4s / var(--tv, 1)) ease-in-out infinite; } @keyframes fj-penja { 0%, 100% { rotate: -4deg; } 50% { rotate: 4deg; } }
 @media (prefers-reduced-motion: reduce) { .fj-toc *, .tdb-enemy.botant > svg, .fanaldunes > g { animation: none; } }
+/* les peces dels mons 3 a 6: les flametes */
+.fj-flam { animation: fj-flam 0.9s ease-in-out infinite alternate; } @keyframes fj-flam { from { transform: scale(0.94, 1.08) skewX(-4deg); } to { transform: scale(1.05, 0.92) skewX(5deg); } }
+@media (prefers-reduced-motion: reduce) { .fj-flam { animation: none; } }

@@ -27,11 +27,11 @@ if (tdForjaOn()) {
   // r: fins on arriba a les criatures · cau: des d'on compta una caiguda · puja: per caiguda (cap: per cada cap o gegant) · baixa: per segon · mes: quant de més, roent del tot
   const Q = { r: 205, cau: 350, puja: 0.1, cap: 0.4, baixa: 1 / 45, mes: 0.6 };
   const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
-  { const f = tdbAuraMult; tdbAuraMult = t => f(t) * (1 + (t.encK || 0)) * (tdb.cendra ? 1 + (tdb.cenArt ??= tdArtBonus("cendra")) : 1); }
+  { const f = tdbAuraMult; tdbAuraMult = t => f(t) * (1 + (t.encK || 0)) * (tdb.cendra ? 1 + (tdb.cenArt ??= tdArtBonus("cendra")) : 1) * (tdb.batArt && tdb.time < tdb.batFort ? 1 + tdb.batArt : 1); }
   const pintaEnc = (i, k, colp) => { const g = document.querySelector(`#tdb-bg .fj-enc[data-i="${i}"]`); if (!g) return; g.querySelector(".ro").style.opacity = k; if (colp && tdbFxOn()) tdbRestart(g, "colp"); };
   tdbSistema({ nom: "encluses", quan: W => W.encluses, tick: (dt, W) => {
     const E = tdb.enc ||= W.encluses.map(() => 0);
-    E.forEach((v, i) => { if (v > 0) E[i] = Math.max(0, v - Q.baixa * dt); const k = Math.round(E[i] * 10) / 10; if ((tdb.encK ||= [])[i] !== k) { tdb.encK[i] = k; pintaEnc(i, k); } });
+    E.forEach((v, i) => { if (v > 0) E[i] = Math.max(0, v - Q.baixa * (1 - (tdb.encArt ??= Math.min(0.8, tdArtBonus("enclusa")))) * dt); const k = Math.round(E[i] * 10) / 10; if ((tdb.encK ||= [])[i] !== k) { tdb.encK[i] = k; pintaEnc(i, k); } });
     for (const t of Object.values(tdb.towers)) { const S = tdb.world.slots[t.slot]; if (t.encS !== t.slot) { t.encS = t.slot; t.encI = W.encluses.findIndex(e => dist(e, S) <= Q.r); } t.encK = t.encI >= 0 ? E[t.encI] * Q.mes : 0; }
   }, mort: e => { const W = tdb.world.base || tdb.world; if (e.def.fake || !tdb.enc || !W.encluses) return; const q = tdbPos(e); W.encluses.forEach((p, i) => { if (dist(p, q) > Q.cau) return; tdb.enc[i] = Math.min(1, tdb.enc[i] + (e.def.boss || e.def.giant ? Q.cap : Q.puja)); pintaEnc(i, tdb.enc[i], true); if (tdbFxOn()) { const [x, y] = tdbS(...p); tdbBurst("brases", x, y - 40, 46, "#ff9a2e"); } }); } });
 
@@ -55,7 +55,7 @@ if (tdForjaOn()) {
   }
   tdbSistema({ nom: "batec", quan: W => W.batec, tick: (dt, W) => {
     const R = W.batec; if (!tdb.enemies.length && !tdb.spawnQueue.length) return batecCapa(tdb.time < (tdb.batFins || 0) ? "colp" : "");
-    tdb.batT = (tdb.batT || 0) + dt; if (tdb.batT >= R.cada) { tdb.batT = 0; tdb.batFins = tdb.time + 0.9; tdb.batecs = (tdb.batecs || 0) + 1; tdbBatega(); tdbForjaBatec?.(); }
+    tdb.batT = (tdb.batT || 0) + dt; if (tdb.batT >= R.cada) { tdb.batT = 0; tdb.batFins = tdb.time + 0.9; tdb.batecs = (tdb.batecs || 0) + 1; tdb.batFort = tdb.time + 6; tdb.batArt ??= tdArtBonus("batec"); tdbBatega(); tdbForjaBatec?.(); }
     batecCapa(tdb.time < (tdb.batFins || 0) ? "colp" : tdb.batT >= R.cada - R.avis ? "ve" : "");
   } });
 

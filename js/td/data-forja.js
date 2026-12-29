@@ -267,6 +267,19 @@ if (tdForjaOn()) {
     fanaldunes:     pecaCendra({ name: "Fanal de les dunes", icon: "🏮", slot: "ma", boss: "lahar", world: 902 }, "Un dels fanals que algú va anar deixant per a no perdre's. Ara el portes tu."),
   });
 
+  // les dels mons 3 a 6 (dibuixos: art/31). enclusa: es refreden més a poc a poc · batec: més dany uns segons després de cada batec del Cor
+  const pecaDe = (stat2, value2, max, com) => (o, txt) => ({ ...o, stat: "dmg", value: 0.12, stat2, value2, desc: lvl => `${txt} +${Math.round(0.12 * tdArtMult(lvl) * 100)} % de dany i, a la Forja, ${com(Math.round(Math.min(max, value2 * tdArtMult(lvl)) * 100))}.` });
+  const pecaEnclusa = pecaDe("enclusa", 0.35, 0.8, v => `les encluses es refreden un ${v} % més a poc a poc`), pecaBatec = pecaDe("batec", 0.25, 9, v => `les criatures peguen un ${v} % més durant 6 s després de cada batec`);
+  Object.assign(TD_ARTIFACTS, {
+    davantalferrer:  pecaEnclusa({ name: "Davantal de ferrer", icon: "🧑‍🏭", slot: "pell", skin: "davantalferrer", boss: "martinet", world: 803 }, "Cuiro gros, butxaca per al martell i les ulleres al barret."),
+    plaquesbasalt:   pecaEnclusa({ name: "Plaques de basalt", icon: "🪨", slot: "pell", boss: "gegantcolumnes", world: 903 }, "Una armadura de sis costats, com la penya."),
+    coronaterrasses: peca({ name: "Corona de terrasses", icon: "🏞️", slot: "cap", boss: "gueisercec", world: 904 }, "Sis basses menudes de colors que es vessen l'una en l'altra."),
+    ganxogrua:       pecaCendra({ name: "Ganxo de grua", icon: "🪝", slot: "ma", boss: "reunioeterna", world: 805 }, "El de la grua que anava sola. Ara el porta algú."),
+    bastolava:       pecaCendra({ name: "Bastó de lava", icon: "🌋", slot: "ma", boss: "riunosapaga", world: 905 }, "Una branca de pedra buida. Per dins, el riu encara baixa."),
+    pellbrasa:       pecaBatec({ name: "Pell de brasa viva", icon: "🔥", slot: "pell", skin: "pellbrasa", boss: "elburnout", world: 806 }, "Carbó per fora i foc per dins. Però aquest foc escalfa, no crema."),
+    mantellcendra:   pecaBatec({ name: "Mantell de cendra", icon: "🌱", slot: "pell", boss: "grancendra", world: 906 }, "Tot el que es va cremar, i un brot verd al mig."),
+  });
+
   // ---- els mons. lava: els canals de lava, com a línies de punts del mapa (el Calor, battle/30-forja.js). Norma de Marc: dues entrades i 225 o més entre buits
   // (norma de Marc, 29/12) a cada món només ixen les seues: ni les de sempre ni les d'un altre. a: la del món · m: la menuda, en grup · d: la dura · b i c: els caps
   const ones = (a, m, d, b, c) => [[[m, 9, 0.8]], [[m, 8, 0.7], [a, 3, 1.6]], [[a, 6, 1.1], [m, 6, 0.6]], [[m, 10, 0.5], [d, 2, 2.4]], [[a, 6, 0.9], [b, 1, 1], [m, 6, 0.7]],
