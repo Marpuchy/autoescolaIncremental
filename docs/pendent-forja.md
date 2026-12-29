@@ -91,4 +91,9 @@ Una per assignatura, fusió de les dues de les columnes èpica i llegendària, r
 Kitsune (guineuaurora) · Cèrber (llopgel) · Canó de plasma (canorails) · Mestra dels segells (granarxivera) · Drac de Sant Jordi (drachivern) · Papallona de foc (erugaexp) · Sköll (fenrir) · Parc del Cretaci (parcgel).
 Cinc fases (0 Fosa, 1 Eixuta, 2 Calenta, 3 Roent, 4 Del nucli), la 4 amb la **Gemma del nucli** (món 5). Marc: els dinosaures, amb l'anatomia de veres (de perfil); el Calor no afecta **només** les de tipus magma
 (`nocalor`: Cèrber i Parc del Cretaci). Mal (`abast.py`, Nv. 1): 1 a prop, 106-189; grup de 8, 490-790 (les natives de la Forja: 80-130 i 190-560). Prova: `tools/proves/forja-formes.py`.
-Animacions refetes el 29/12 (repòs, atac i habilitat de les 8, amb peces articulades). Falta: que Marc les aprove, i les onades altes amb l'equip sencer.
+Animacions refetes el 29/12, aprovades per Marc.
+
+## Balanç de les onades altes (29/12)
+Mesurat amb `tools/td-real.py fji|fjf` (juga i compra com una persona). Marc tria la «mixta»: de l'1 al 5 com la Glacera, i el 6 més dur. Com més Matrícules du l'equip, més maná costa: per això la pujada de vida (`hpRamp`) baixa als últims mons, com a la Glacera. El que feia de mur eren els gegants i els caps, no el Calor ni les encluses.
+- `hpRamp`: Marc 9, 9, 5, 9, 4, 4 · Alba 12, 12, 7, 3.5, 2.8, 5. **El Burnout**, a la mitat de vida (com estava, no el passava ni l'equip fort).
+- Equip normal (Matrícules a Nv. 5): 97-100 de l'1 al 5; al 6, Marc es queda al cap de la 100 i Alba a la 69. Equip fort (Nv. 15 ★3): 100 a tots.
