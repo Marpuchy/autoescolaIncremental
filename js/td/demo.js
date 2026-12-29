@@ -35,6 +35,14 @@ const TD_DEMO_SCENES = {
   tajinaste: { view: [340, 130, 840, 582], path: TD_DEMO_ROAD, slots: [[760, 330]], spawn: [["notificacio", "procrastinacio", "notificacio", "notificacio", "procrastinacio"], 3.6], gap: 0.35 },
   drontermic: { view: [340, 130, 840, 582], path: TD_DEMO_ROAD, slots: [[640, 330], [860, 330]], allies: ["milafoc"], spawn: [["notificacio", "procrastinacio", "notificacio", "procrastinacio"], 3.6], gap: 0.6 }, // (el Milà encén el camí: es veu com tria les que cremen)
   caragolvolc: { view: [340, 130, 840, 582], path: TD_DEMO_ROAD, slots: [[640, 330], [450, 330]], allies: ["violeta"], spawn: [["notificacio", "procrastinacio", "notificacio", "notificacio", "procrastinacio"], 3.6], gap: 0.5 },
+  lorenz: { view: [340, 130, 840, 582], path: TD_DEMO_ROAD, slots: [[640, 330]], spawn: [["notificacio", "procrastinacio", "notificacio", "notificacio", "procrastinacio"], 3.2], gap: 0.45 },
+  recollector: { view: [340, 130, 840, 582], path: TD_DEMO_ROAD, slots: [[640, 330], [450, 330]], allies: ["compcalent"], spawn: [["notificacio", "procrastinacio", "notificacio", "notificacio", "procrastinacio"], 3.2], gap: 0.45 },
+  martellpilo: { view: [340, 130, 840, 582], path: TD_DEMO_ROAD, slots: [[640, 330]], spawn: [["notificacio", "procrastinacio", "notificacio", "notificacio", "procrastinacio"], 3.2], gap: 0.45 },
+  markov: { view: [340, 130, 840, 582], path: TD_DEMO_ROAD, slots: [[640, 330]], spawn: [["notificacio", "procrastinacio", "notificacio", "notificacio", "procrastinacio"], 3.2], gap: 0.45 },
+  sequoia: { view: [340, 130, 840, 582], path: TD_DEMO_ROAD, slots: [[640, 330], [860, 330]], allies: ["lliri"], spawn: [["notificacio", "procrastinacio", "notificacio", "notificacio", "procrastinacio"], 3.2], gap: 0.45 },
+  guaita: { view: [340, 130, 840, 582], path: TD_DEMO_ROAD, slots: [[640, 330]], spawn: [["notificacio", "procrastinacio", "notificacio", "notificacio", "procrastinacio"], 3.2], gap: 0.45 },
+  iguanarosa: { view: [340, 130, 840, 582], path: TD_DEMO_ROAD, slots: [[640, 330]], spawn: [["notificacio", "procrastinacio", "notificacio", "notificacio", "procrastinacio"], 3.2], gap: 0.45 },
+  espasaplata: { view: [340, 130, 840, 582], path: TD_DEMO_ROAD, slots: [[640, 330]], spawn: [["notificacio", "procrastinacio", "notificacio", "notificacio", "procrastinacio"], 3.2], gap: 0.45 },
   milafoc: { view: [340, 130, 840, 582], path: TD_DEMO_ROAD, slots: [[640, 330]], spawn: [["notificacio", "procrastinacio", "notificacio", "notificacio", "procrastinacio"], 3.6], gap: 0.5 },
   // (23/12) la Glacera
   flockoch:  { view: [420, 150, 720, 500], path: TD_DEMO_ROAD, slots: [[720, 330]], spawn: [["procrastinacio", "notificacio", "procrastinacio"], 2.4], gap: 0.6 },

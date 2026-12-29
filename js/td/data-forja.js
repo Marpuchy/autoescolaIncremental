@@ -12,7 +12,8 @@ if (tdForjaOn()) {
 
   // ---- les criatures del món 1 (29/12): comunes i rares
   const EL = { parabola: "buit", compcalent: "foc", soldador: "magma", portanot: "electric", violeta: "arca", mostracendra: "fisic", sarglava: "magma", lliri: "foc",
-    fourier: "buit", bucleforja: "magma", valvula: "aigua", arbredec: "arca", tajinaste: "natura", drontermic: "electric", milafoc: "foc", caragolvolc: "magma" };
+    fourier: "buit", bucleforja: "magma", valvula: "aigua", arbredec: "arca", tajinaste: "natura", drontermic: "electric", milafoc: "foc", caragolvolc: "magma",
+    lorenz: "electric", recollector: "foc", martellpilo: "magma", markov: "arca", sequoia: "natura", guaita: "foc", iguanarosa: "foc", espasaplata: "fisic" };
   const D = {
     parabola:     { mode: "fji", subj: "alg", rar: "rar", name: "Paràbola solar", dmg: 19, rate: 1.05, range: 260, cost: 55, role: "focus", focus: { per: 0.14, max: 5 },
                     desc: "Un forn solar amb forma de paràbola: tots els raigs que hi entren rectes van al mateix punt, el focus. D'allí ix la bola de foc. Cada distracció de més que té a l'abast és un raig de més: pega un 14 % més per cada una (fins a un 70 %)." },
@@ -56,6 +57,25 @@ if (tdForjaOn()) {
     caragolvolc:  { mode: "fjf", subj: "cns", rar: "llegendari", name: "Caragol volcànic", dmg: 48, rate: 0.75, range: 275, cost: 120, role: "caragolvolc", rastre: { len: 150, dur: 5, dps: 0.22, slow: 0.25, max: 3 }, closca: { radius: 235 },
                     special: { every: 6, type: "erupcio", n: 7, mult: 0.8, radius: 70 },
                     desc: "Existix: viu a les fumaroles del fons de la mar i té la closca de ferro. Escup un glop de lava que cau al camí i hi deixa un rastre: durant 5 s, les que el xafen es cremen i s'apeguen (un 25 % més a poc a poc). La closca protegix les criatures de prop (235): res no les pot parar ni alentir, ni tan sols la calor. Cada 6 tirs entra en erupció: set bombes de lava damunt del seu abast (×0,8 cada una)." },
+  });
+  // les llegendàries de la tercera columna (29/12). El que fan: battle/35-forja-llegendaries.js
+  Object.assign(D, {
+    lorenz:       { mode: "fji", subj: "alg", rar: "llegendari", name: "Atractor de Lorenz", dmg: 37, rate: 1, range: 290, cost: 120, role: "lorenz", lorenz: { v: 0.85, mida: 8.5, radius: 46, cada: 0.45, dps: 0.12, dur: 2 },
+                    desc: "Tres equacions del temps que fa, i un dibuix que no es repetix mai: una papallona. Solta una brasa que la va dibuixant damunt del grup més atapeït, i crema totes les que creua. Qui la mira molt de temps creu que ja sap per on passarà. No ho sap ningú." },
+    recollector:  { mode: "fji", subj: "prg", rar: "llegendari", name: "Recol·lector de brossa", dmg: 56, rate: 0.85, range: 280, cost: 120, role: "recull", brossa: { at: 0.12, cada: 0.4, per: 0.3, max: 6, radius: 65, side: 0.4 },
+                    desc: "Recorre la memòria i s'endú el que ja no fa servir ningú. Es menja de colp les distraccions que tenen menys d'un 12 % de vida (menys els caps i els gegants), i per cada una el tir següent pega un 30 % més, fins a sis. El que llança és la brossa, premsada i roent: esguita les del voltant (65) amb un 40 %." },
+    martellpilo:  { mode: "fji", subj: "maq", rar: "llegendari", name: "Martell piló", dmg: 44, rate: 0.6, range: 235, cost: 120, role: "pilo", pilo: { para: 0.6, torna: 3.5, enclusa: 2 },
+                    desc: "El vapor puja la maça i la gravetat fa la resta. No llança res: colpeja a terra i pega a totes les que té a l'abast, i les deixa parades 0,6 s (a cada una, com a molt cada 3,5 s; els caps, un terç). Al costat d'una enclusa pega el doble." },
+    markov:       { mode: "fji", subj: "dad", rar: "llegendari", name: "Cadena de Màrkov", dmg: 44, rate: 0.95, range: 280, cost: 120, role: "markov", markov: { P: [[0.1, 0.7, 0.2], [0.2, 0.3, 0.5], [0.8, 0, 0.2]], mult: [1.4, 1, 0.8], carrega: 2.4, slow: 0.35, dps: 0.35, dur: 2.5, radius: 65, side: 0.4 },
+                    desc: "Tres estats i una regla: el que farà ara només depén del que acaba de fer. Després de cada tir bota a l'atzar. Foc: pega un 40 % més i crema. Gel: les alentix un 35 %. Brasa: pega poc, però carrega el tir següent (×2,4). Els números de les cadenes són les probabilitats, i són de veres." },
+    sequoia:      { mode: "fjf", subj: "mnt", rar: "llegendari", name: "Sequoia gegant", dmg: 46, rate: 0.85, range: 285, cost: 120, role: "sequoia", llavors: { radius: 65, side: 0.4, cada: 4, max: 2, dur: 6, para: 1.6, cap: 0.4, calor: 0.5 },
+                    desc: "Necessita el foc: les pinyes només s'obrin amb la calor. Llança pinyes que esguiten (65). La calor no la para mai: com més calenta, més de pressa dispara (fins a un 45 % més). Cada 4 tirs, si hi ha foc prop, les llavors cauen al camí i en un moment hi ha una fila d'arbres que tanca el pas 6 s: cada distracció s'hi queda 1,6 s; els caps, 0,4." },
+    guaita:       { mode: "fjf", subj: "pin", rar: "llegendari", name: "Torre de guaita", dmg: 56, rate: 0.7, range: 4000, cost: 120, role: "guaita", projSpeed: 1.6, guaita: { mes: 0.22 },
+                    desc: "La caseta de dalt del cim, des d'on es veu el primer fum. Veu tot el mapa: busca la distracció més forta, la marca i li tira bengales. Mentre està marcada, rep un 22 % més de mal de totes les criatures." },
+    iguanarosa:   { mode: "fjf", subj: "fau", rar: "llegendari", name: "Iguana rosa del volcà", dmg: 44, rate: 1, range: 240, cost: 120, role: "iguana", iguana: { beu: 235, xucla: 0.3, gasta: 0.18, mes: 1.3, radius: 60, side: 0.45, dps: 0.3, dur: 2.5 },
+                    desc: "Només viu dalt d'un volcà de les Galápagos, i en queden un parell de centenars. És de sang freda: es beu la calor de les criatures de prop (235), i la seua, i així no s'han d'aturar. Amb la calor els mossos són més forts, fins a un 130 % més, i cremen. Cada mos en gasta una mica." },
+    espasaplata:  { mode: "fjf", subj: "cns", rar: "llegendari", name: "Espasa de plata", dmg: 38, rate: 1, range: 270, cost: 120, role: "plata", plata: { temps: 16, n: 3, mult: 2.6, min: 8 },
+                    desc: "Creix damunt de la cendra d'un volcà de Hawaii, tarda fins a noranta anys a florir i només ho fa una vegada. Llança fulles de plata mentre l'espiga creix, tota l'onada. Quan està a punt, tria el moment i florix: tres pluges de plata damunt de totes les distraccions del mapa, ×2,6 cada una. Fins a l'onada següent, res més." },
   });
   for (const [id, d] of Object.entries(D)) { d.el = EL[id]; TD_DEFENDERS[id] = d; }
 

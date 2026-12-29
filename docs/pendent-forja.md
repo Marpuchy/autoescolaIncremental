@@ -69,11 +69,19 @@ Alguna pot eixir de les plantes màgiques (inspirades en Botania): **boca de lav
 
 ## Aprovat i per fer (Marc, 29/12)
 - **Les huit peces dels caps finals dels mons 3 a 6**: fetes (`art/31-forja-peces.js`).
-- **Les huit llegendàries de la tercera columna**: dibuixades (`tools/esbossos/forja-llegendaries.js`) i aprovades, amb l'habilitat: Lorenz, una brasa que vola per damunt del camí i no repetix mai; Recol·lector, es menja les de poca vida i carrega el tir; Martell piló, para les del voltant (el doble al costat d'una enclusa); Màrkov, tres estats a l'atzar (foc, gel, brasa); Sequoia, la calor l'accelera i les llavors tallen el pas; Guaita, ho veu tot i marca la més forta; Iguana, beu la calor de les del costat; Espasa de plata, floreix una vegada per onada. Després, les huit mítiques.
+- **Les huit llegendàries de la tercera columna**: al joc (29/12). `art/32-forja-llegendaries.js`, `battle/35-forja-llegendaries.js`, `td/30-forja-llegendaries.css`; prova: `tools/proves/forja-llegendaries.py`.
 - El balanç de les onades altes: fins que no hi haja èpiques, llegendàries i mítiques no es pot mesurar.
 
 ## Falta
 - El viatge i el correu d'arribada.
 - **Ordre de Marc (29/12): primer tots els mons, després la resta de criatures.** Mons 2 a 6: **fets** (mapes, llum, mecàniques, distraccions i onades; 29/12). Dibuixos a `art/30-forja-distraccions.js`; el que fan, a `battle/34-forja-distraccions.js`.
 - Revisar les animacions de les criatures quan estiguen totes.
-- **Les huit mítiques**: dibuixades (`tools/esbossos/forja-mitiques.js`), per aprovar.
+- **Les huit mítiques**: redibuixades amb volum (`tools/esbossos/forja-mitiques.js`, segona versió), per aprovar. Les habilitats, aprovades per Marc (29/12):
+  - Fènix fractal: cada ploma es partix en tres, i cada una en tres més; una vegada per onada crema sencer i torna a nàixer, i el foc recorre tots els camins.
+  - Drac del kernel: cada cert temps para totes les distraccions un moment i esborra la més dèbil.
+  - Motor Stirling: com més diferència hi ha entre criatures calentes i fredes, més de pressa ataquen totes.
+  - Dimoni de Maxwell: una porta al camí; a les ràpides les frena i a les lentes les crema.
+  - Drago mil·lenari: creix a cada onada; la saba roja corre pel camí, frena i fa mal.
+  - Mapa de colades: un riu de lava nou damunt del camí, cada onada en un lloc distint.
+  - Salamandra del nucli: entra a la lava i ix per un altre tros de camí mossegant; la calor no la para i refresca les del costat.
+  - Primer bosc: on cau una distracció naix un arbre que frena; en acabar l'onada florixen tots alhora i fan mal.
