@@ -89,7 +89,7 @@ Una per assignatura, fusió de les dues de les columnes èpica i llegendària, r
 
 ### Formes de la Forja de la Matrícula de la Glacera
 **Triades (29/12):** 1A Kitsune · 2A Cèrber · 3A Canó de plasma · 4B Mestra dels segells · 5A Drac de Sant Jordi · 6A Papallona de foc · 7B Sköll · 8B Parc del Cretaci. Esbós de la forma final a
-`tools/esbossos/forja-formes.js`; Marc ha de dir si li valen. Després: les cinc fases, l'habilitat, els gestos i la imbuïció amb la Gemma del nucli. La proposta era:
+`tools/esbossos/forja-formes.js`; dos versions de cada una, a i b, i Marc ha de triar. Després: les cinc fases, l'habilitat, els gestos i la imbuïció amb la Gemma del nucli. La proposta era:
 
 Com les boreals: cinc fases (0-4), sempre es veu la base i canvia peça a peça; la 4, amb la Gemma del nucli. A la 0 arriba mig desfeta per la calor.
 - Guineu de l'aurora: A Kitsune de nou cues · B Guineu de la corona solar. Llop del gel: A Cèrber (tres branques) · B Llop de ferro colat.
