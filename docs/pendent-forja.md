@@ -85,10 +85,12 @@ Una per assignatura, fusió de les dues de les columnes èpica i llegendària, r
 - Marc: `tempestafoc` (Fourier + Lorenz) · `golemferralla` (Bucle + Recol·lector) · `grancampana` (Vàlvula + Martell) · `esfinxfoc` (Arbre + Màrkov).
 - Alba: `bocalava` (Tajinaste + Sequoia) · `zepeli` (Dron + Guaita) · `basilisc` (Milà + Iguana) · `jardinectar` (Caragol + Espasa; bassal, llançapol·len, campana d'espines i flor braser).
 - `art/34-forja-mh.js`, `battle/37-forja-mh.js`, `td/32-forja-mh.css`, `cerimonia-forja.js`; prova: `tools/proves/forja-mh.py`.
-- **Boca de lava**: va amb l'atrapamosques polida; Marc encara ha de triar entre esta (A), la planta cobra (C) i la rosada del sol (D): `tools/esbossos/forja-boca.js`.
-- (29/12) Marc demana més dissenys: E Rafflesia, F boca de drac, G Tacca, H Hydnora (`tools/esbossos/forja-boca2.js`). Els números de les habilitats, aprovats.
+- **Boca de lava** (29/12): Marc tria la **Hydnora** (H), una planta d'Àfrica que viu davall de terra. En joc: tres valves que s'obrin per a escupir; per a engolir s'amaga i ix per davall de la presa.
 
-### Formes de la Forja de la Matrícula de la Glacera: proposta (29/12, Marc ha de triar A o B)
+### Formes de la Forja de la Matrícula de la Glacera
+**Triades (29/12):** 1A Kitsune · 2A Cèrber · 3A Canó de plasma · 4B Mestra dels segells · 5A Drac de Sant Jordi · 6A Papallona de foc · 7B Sköll · 8B Parc del Cretaci. Esbós de la forma final a
+`tools/esbossos/forja-formes.js`; Marc ha de dir si li valen. Després: les cinc fases, l'habilitat, els gestos i la imbuïció amb la Gemma del nucli. La proposta era:
+
 Com les boreals: cinc fases (0-4), sempre es veu la base i canvia peça a peça; la 4, amb la Gemma del nucli. A la 0 arriba mig desfeta per la calor.
 - Guineu de l'aurora: A Kitsune de nou cues · B Guineu de la corona solar. Llop del gel: A Cèrber (tres branques) · B Llop de ferro colat.
 - Canó de raïls: A Canó de plasma · B Volcà rodant. Gran Arxivera: A l'Òliba d'Alexandria · B la Mestra dels segells.
