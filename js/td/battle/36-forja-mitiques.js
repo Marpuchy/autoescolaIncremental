@@ -10,6 +10,8 @@ if (tdForjaOn()) {
   const punts = t => { const c = tdbTPos(t), K = `${t.slot}|${Math.round(t.stats.range)}`; if (t.fmK !== K) { t.fmK = K; t.fmP = tdb.paths.flatMap(P => { let m = 1e9, d = 0; for (let k = 60; k < P.total - 60; k += 12) { const v = D(P.at(k), c); if (v < m) { m = v; d = k; } } return m <= t.stats.range ? [{ P, d: Math.min(P.total - 60, d + 105) }] : []; }); } return t.fmP; };
   const normal = (P, d) => { const [x, y] = tdbS(...P.at(Math.min(P.total, d + 6))), [a, b] = tdbS(...P.at(Math.max(0, d - 6))), l = Math.hypot(x - a, y - b) || 1; return [-(y - b) / l, (x - a) / l]; };
 
+  tdbForjaPunts = punts; tdbForjaNormal = normal;
+
   // ---- Fènix fractal: la ploma es partix en tres, i cada una en tres més
   function parteix(t, o, niv) {
     const K = TD_DEFENDERS.fenix.fenix; if (niv > 2 || tdb.projs.length > 140) return; const [x, y] = tdbPos(o), L = prop(x, y, K.salt).filter(q => q !== o).sort((a, b) => tdbDistTo(a, x, y) - tdbDistTo(b, x, y)).slice(0, K.n);

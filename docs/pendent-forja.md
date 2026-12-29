@@ -80,7 +80,10 @@ Alguna pot eixir de les plantes màgiques (inspirades en Botania): **boca de lav
 - Amb això l'equip de la Forja està sencer (32 criatures): ara sí que es pot mesurar el balanç de les onades altes.
 - (29/12) Canvis de Marc: el **Dimoni de Maxwell** torna al primer dibuix; el **Drago**, com el d'Icod (el que més s'assembla al de veres); el **Motor Stirling** se'n va i entra l'**Alt forn** (les que cauen a prop són mineral; amb huit, una colada pel camí). Les altres cinc, aprovades.
 
-## Matrícules d'Honor de la Forja: les idees, aprovades (29/12). La flor braser, dins del Jardí de nèctar. Falta triar A o B de cada una (`tools/esbossos/forja-mh.js`)
-Una per assignatura, fusió de les dues de les columnes èpica i llegendària, recepta a l'onada 100 dels mons 1-4. Tres d'Alba, de les plantes màgiques.
-- Marc: **Tempestat de foc** (Fourier + Lorenz) · **Gòlem de ferralla** (Bucle + Recol·lector) · **La Gran Campana** (Vàlvula + Martell) · **Esfinx de foc** (Arbre + Màrkov).
-- Alba: **Boca de lava** (Tajinaste + Sequoia) · **Zepelí explorador** (Dron + Guaita) · **Basilisc** (Milà + Iguana) · **Jardí de nèctar** (Caragol + Espasa; bassal de nèctar, llançapol·len i campana d'espines).
+## Matrícules d'Honor natives de la Forja (29/12): al joc
+Una per assignatura, fusió de les dues de les columnes èpica i llegendària, recepta a l'onada 100 dels mons 1-4 (`TD_FORGE`, a data-forja.js). Triades per Marc.
+- Marc: `tempestafoc` (Fourier + Lorenz) · `golemferralla` (Bucle + Recol·lector) · `grancampana` (Vàlvula + Martell) · `esfinxfoc` (Arbre + Màrkov).
+- Alba: `bocalava` (Tajinaste + Sequoia) · `zepeli` (Dron + Guaita) · `basilisc` (Milà + Iguana) · `jardinectar` (Caragol + Espasa; bassal, llançapol·len, campana d'espines i flor braser).
+- `art/34-forja-mh.js`, `battle/37-forja-mh.js`, `td/32-forja-mh.css`, `cerimonia-forja.js`; prova: `tools/proves/forja-mh.py`.
+- **Boca de lava**: va amb l'atrapamosques polida; Marc encara ha de triar entre esta (A), la planta cobra (C) i la rosada del sol (D): `tools/esbossos/forja-boca.js`.
+- Falten: les formes de la Forja de la Matrícula que t'emportes de la Glacera.

@@ -14,7 +14,8 @@ if (tdForjaOn()) {
   const EL = { parabola: "buit", compcalent: "foc", soldador: "magma", portanot: "electric", violeta: "arca", mostracendra: "fisic", sarglava: "magma", lliri: "foc",
     fourier: "buit", bucleforja: "magma", valvula: "aigua", arbredec: "arca", tajinaste: "natura", drontermic: "electric", milafoc: "foc", caragolvolc: "magma",
     lorenz: "electric", recollector: "foc", martellpilo: "magma", markov: "arca", sequoia: "natura", guaita: "foc", iguanarosa: "foc", espasaplata: "fisic",
-    fenix: "foc", drackernel: "magma", altforn: "magma", maxwell: "buit", drago: "natura", mapacolades: "magma", salamandra: "magma", primerbosc: "natura" };
+    fenix: "foc", drackernel: "magma", altforn: "magma", maxwell: "buit", drago: "natura", mapacolades: "magma", salamandra: "magma", primerbosc: "natura",
+    tempestafoc: "foc", golemferralla: "fisic", grancampana: "magma", esfinxfoc: "foc", bocalava: "magma", zepeli: "foc", basilisc: "arca", jardinectar: "natura" };
   const D = {
     parabola:     { mode: "fji", subj: "alg", rar: "rar", name: "Paràbola solar", dmg: 19, rate: 1.05, range: 260, cost: 55, role: "focus", focus: { per: 0.14, max: 5 },
                     desc: "Un forn solar amb forma de paràbola: tots els raigs que hi entren rectes van al mateix punt, el focus. D'allí ix la bola de foc. Cada distracció de més que té a l'abast és un raig de més: pega un 14 % més per cada una (fins a un 70 %)." },
@@ -96,6 +97,35 @@ if (tdForjaOn()) {
                     desc: "Deien que naixia del foc, i esta sí. Es fica dins de la lava i ix per un altre tros de camí, mossegant: tres mossos seguits, cada un en un lloc, que esguiten (80) i cremen. La calor no la para mai, i refresca les criatures de prop (235)." },
     primerbosc:   { mode: "fjf", subj: "cns", rar: "mitic", name: "Primer bosc", dmg: 62, rate: 0.95, range: 320, cost: 150, role: "bosc", bosc: { max: 10, prop: 62, slow: 0.35, radius: 120, mult: 1.8, side: 0.45, esquit: 65 },
                     desc: "Damunt de la lava nova, el primer arbre que naix és l'ohia lehua, i amb ella torna tot. On cau una distracció, al seu abast, naix un arbre al costat del camí: les que hi passen van un 35 % més a poc a poc. Quan ja han eixit totes les de l'onada, el bosc sencer florix alhora i cada arbre fa ×1,8 a les del voltant (120). Si n'hi ha més de deu, florix el més vell." },
+  });
+  // les Matrícules d'Honor natives (29/12). El que fan: battle/37-forja-mh.js
+  Object.assign(D, {
+    tempestafoc:  { mode: "fji", subj: "alg", rar: "mh", name: "Tempesta de foc", dmg: 80, rate: 0.95, range: 320, cost: 170, role: "tempesta", remoli: { v: 210, radius: 85, cada: 0.4, k: 0.55, dps: 0.3, dur: 3, alca: 0.9, arrere: 190, torna: 7, esquit: 75, side: 0.5 },
+                    desc: "Dues equacions que no es posaven d'acord, i ara un huracà. El remolí passeja tot sol per tots els camins del mapa, a contracorrent: crema les que toca, les alça, les fa girar i les solta 190 més arrere (a cada una, com a molt cada 7 s; els caps no s'alcen). Mentrestant, des del seu lloc, llança flames que esguiten (75)." },
+    golemferralla:{ mode: "fji", subj: "prg", rar: "mh", name: "Gòlem de ferralla", dmg: 98, rate: 0.85, range: 300, cost: 170, role: "golem", golem: { menja: [3, 8, 15, 24, 35], ona: 12, radius: 85, side: 0.5, puny: 0.6, flama: 0.45, dps: 0.35, dur: 3, roda: 0.6, obus: 0.5, laser: 1.1 },
+                    desc: "Es munta amb el que es menja: cada distracció que cau al seu abast és ferralla. Comença amb un sol puny, que esclata (85). Cada peça nova li dona un atac més: l'altre puny, la caldera que crema al voltant, les rodes que travessen, els obusos de les xemeneies i, sencer, la mirada que ho talla tot. A les onades altes ja comença amb peces posades." },
+    grancampana:  { mode: "fji", subj: "maq", rar: "mh", name: "La Gran Campana", dmg: 62, rate: 0.5, range: 4000, cost: 170, role: "campana", campana: { k: [0.7, 0.85, 1, 1.25, 1.8], para: 1.1, v: 1700 },
+                    desc: "Fosa d'una sola colada i encara roent. Cada campanada és una ona que recorre tot el mapa i pega a totes. Cada toc és més fort que l'anterior, i el cinqué, el gros (×1,8), les para a totes 1,1 s (els caps, un terç). Després, torna a començar." },
+    esfinxfoc:    { mode: "fji", subj: "dad", rar: "mh", name: "Esfinx de foc", dmg: 86, rate: 1, range: 320, cost: 170, role: "esfinx", enigma: { cada: 8, falla: 0.5, mult: 14, radius: 75, side: 0.5, dps: 0.3, dur: 2.5 },
+                    desc: "Una gata que ho sap tot i no ho diu. Mira i crema, i esguita les del costat (75). Cada 8 s li fa una pregunta a la més forta de les que té a l'abast. Si falla (la mitat de les vegades), cendra; els caps i els gegants, ×14. Si l'encerta, només la mitat d'eixe mal. Les preguntes, no les ha contades mai." },
+    bocalava:     { mode: "fjf", subj: "mnt", rar: "mh", name: "Boca de lava", dmg: 84, rate: 0.95, range: 320, cost: 170, role: "boca", boca: { beu: 235, xucla: 0.35, sola: 0.07, len: 460, mult: 3, dps: 0.5, slow: 0.3, dur: 5, engol: 11, radius: 75, side: 0.5 },
+                    desc: "Una planta que es va cansar de les mosques. Es beu la calor de les criatures de prop (235), i la seua, i quan està plena ho torna tot de colp: un doll de lava camí amunt (×3) que hi cou 5 s. Cada 11 s s'engul sencera la més avançada que no siga un cap ni un gegant. Mentrestant escup, i esguita (75)." },
+    zepeli:       { mode: "fjf", subj: "pin", rar: "mh", name: "Zepelí explorador", dmg: 108, rate: 1.1, range: 360, cost: 170, role: "zepeli", fly: 300, roam: { orbit: true, speed: 0.26, height: 130 }, zepeli: { baix: 230, mes: 0.28, dura: 3.5, radius: 90, side: 0.6, dps: 0.3, dur: 3 },
+                    desc: "Està fet dels mapes de tots els llocs on ha estat, cosits. Fa la volta al mapa sense parar: les que li passen per davall (230) queden apuntades al quadern i, uns segons, reben un 28 % més de mal de totes. I solta bengales, que esclaten (90) i cremen." },
+    basilisc:     { mode: "fjf", subj: "fau", rar: "mh", name: "Basilisc", dmg: 88, rate: 1, range: 320, cost: 170, role: "basilisc", pedra: { cada: 7, n: 3, dur: 2.6, tapa: 62, para: 1.5, mult: 1.8, radius: 100, side: 0.5, esquit: 70, mes: 0.25 },
+                    desc: "El rei de les serps, amb la corona i tot. Cada 7 s mira fixament les tres més avançades i es tornen pedra 2,6 s (els caps, un terç): reben un 25 % més de mal i tapen el camí, i les que vénen darrere s'hi han d'esperar. En trencar-se, la pedra ferix les del voltant (×1,8, 100). La mirada de cada dia només fa mal, i esguita (70)." },
+    jardinectar:  { mode: "fjf", subj: "cns", rar: "mh", name: "Jardí de nèctar", dmg: 78, rate: 1, range: 320, cost: 170, role: "jardi", aura: { radius: 240, dmg: 0.22 }, jardi: { gota: 2, interes: 1.5, max: 400, punxa: 0.55, cada: 0.6, prop: 40, brasa: { len: 80, dur: 4, dps: 0.35, slow: 0, max: 4 }, radius: 70, side: 0.45 },
+                    desc: "Un caragol amb una muntanya de jardins al damunt, i cada planta fa la seua. El bassal guarda maná de cada distracció que cau a l'abast i, en acabar l'onada, el torna amb un 50 % més. El llançapol·len dona un 22 % més de dany a les veïnes (240). La campana d'espines punxa les que li passen per davant. I la flor braser crema les restes: on en cau una, queda una brasa." },
+  });
+  Object.assign(TD_FORGE, {
+    tempestafoc:   { world: 801, from: ["fourier", "lorenz"], key: "📜 Recepta de la tempesta de foc" },
+    golemferralla: { world: 802, from: ["bucleforja", "recollector"], key: "📜 Recepta del gòlem de ferralla" },
+    grancampana:   { world: 803, from: ["valvula", "martellpilo"], key: "📜 Recepta de la gran campana" },
+    esfinxfoc:     { world: 804, from: ["arbredec", "markov"], key: "📜 Recepta de l'esfinx de foc" },
+    bocalava:      { world: 901, from: ["tajinaste", "sequoia"], key: "📜 Recepta de la boca de lava" },
+    zepeli:        { world: 902, from: ["drontermic", "guaita"], key: "📜 Recepta del zepelí explorador" },
+    basilisc:      { world: 903, from: ["milafoc", "iguanarosa"], key: "📜 Recepta del basilisc" },
+    jardinectar:   { world: 904, from: ["caragolvolc", "espasaplata"], key: "📜 Recepta del jardí de nèctar" },
   });
   for (const [id, d] of Object.entries(D)) { d.el = EL[id]; TD_DEFENDERS[id] = d; }
 

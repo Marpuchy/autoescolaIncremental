@@ -1,0 +1,77 @@
+/* ===== LA FORJA, en combat: les Matrícules d'Honor natives (js/td/battle/37-forja-mh.js, js/td/art/34-forja-mh.js) ===== */
+/* El repòs amb transform; els gestos amb rotate, scale i translate solts: se sumen i no hi ha bots */
+:is(.tdc-tempestafoc, .tdc-golemferralla, .tdc-grancampana, .tdc-esfinxfoc, .tdc-bocalava, .tdc-zepeli, .tdc-basilisc, .tdc-jardinectar) g:where([class]:not(.heli, .ro, .fly)) { transform-box: view-box; }
+.fh-remoli, .fh-pedra, .fh-espines { transition: opacity calc(0.35s / var(--tv, 1)); } .fh-remoli.fora, .fh-pedra.fora, .fh-espines.fora { opacity: 0; }
+
+/* Tempesta de foc: cada banda, un poc més tard que la de baix */
+.tdc-tempestafoc .ba, .fh-remoli .ba { animation: fh-ba calc(1.5s / var(--tv, 1)) ease-in-out infinite; } .fh-remoli .ba { animation-duration: calc(0.8s / var(--tv, 1)); }
+@keyframes fh-ba { 0%, 100% { transform: translateX(-3.4px); } 50% { transform: translateX(3.4px); } }
+.tdc-tempestafoc .papa { transform-origin: 0 0; transform-box: fill-box; transform-origin: 50% 50%; animation: fh-papa calc(1.1s / var(--tv, 1)) ease-in-out infinite; } @keyframes fh-papa { 50% { transform: scale(0.7, 1.06) translateY(-3px); } }
+.tdc-tempestafoc .roques { transform-origin: 60px 64px; animation: fh-roques calc(4s / var(--tv, 1)) ease-in-out infinite; } @keyframes fh-roques { 0%, 100% { transform: rotate(-7deg); } 50% { transform: rotate(9deg) translateY(-5px); } }
+.tdc-tempestafoc.fire .remoli { transform-origin: 60px 100px; animation: fh-inclina calc(0.5s / var(--tv, 1)) ease-out; } @keyframes fh-inclina { 35% { rotate: -8deg; scale: 1.07 1; } 70% { rotate: 5deg; } }
+.fh-vol { animation: fh-vol calc(0.9s / var(--tv, 1)) ease-in-out; } @keyframes fh-vol { 0%, 100% { translate: 0 0; } 35% { translate: 26px -74px; } 55% { translate: -26px -92px; } 75% { translate: 14px -64px; } }
+
+/* Gòlem de ferralla: data-n diu quantes peces porta (fora del combat, sencer) */
+.tdc-golemferralla .cos { transform-origin: 60px 106px; animation: fh-resp calc(2.8s / var(--tv, 1)) ease-in-out infinite; } @keyframes fh-resp { 50% { transform: scale(1.015, 0.975); } }
+.tdc-golemferralla .ro { transform-box: fill-box; transform-origin: 50% 50%; animation: fj-gira calc(6s / var(--tv, 1)) linear infinite; }
+.tdc-golemferralla :is(.p1, .p2, .p3, .p4, .p5) { transition: opacity calc(0.3s / var(--tv, 1)); }
+.tdc-golemferralla[data-n="0"] :is(.p1, .p2, .p3, .p4), .tdc-golemferralla[data-n="1"] :is(.p2, .p3, .p4), .tdc-golemferralla[data-n="2"] :is(.p3, .p4), .tdc-golemferralla[data-n="3"] .p4 { opacity: 0; }
+.tdc-golemferralla:is([data-n="0"], [data-n="1"], [data-n="2"], [data-n="3"], [data-n="4"]) .p5 { opacity: 0.35; }
+.tdc-golemferralla .bra.d { transform-origin: 90px 26px; } .tdc-golemferralla .bra.e { transform-origin: 30px 26px; } .tdc-golemferralla .cap { transform-origin: 60px 40px; animation: fh-cap calc(4.2s / var(--tv, 1)) ease-in-out infinite; } @keyframes fh-cap { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(2.5deg) translateY(1px); } }
+.tdc-golemferralla.colpd .bra.d { animation: fh-colp calc(0.55s / var(--tv, 1)) ease-in-out; } .tdc-golemferralla.colpe .bra.e { animation: fh-colp2 calc(0.55s / var(--tv, 1)) ease-in-out; }
+@keyframes fh-colp { 30% { rotate: -58deg; translate: 0 -6px; } 52% { rotate: 12deg; translate: 0 4px; } } @keyframes fh-colp2 { 30% { rotate: 58deg; translate: 0 -6px; } 52% { rotate: -12deg; translate: 0 4px; } }
+.tdc-golemferralla.munta { transform-box: view-box; transform-origin: 60px 106px; animation: fh-munta calc(0.8s / var(--tv, 1)) ease-out; } @keyframes fh-munta { 20% { transform: scale(1.1, 0.86); } 45% { transform: scale(0.94, 1.14); } 70% { transform: scale(1.03, 0.98); } }
+.fh-puny .pu { animation: fh-puny calc(0.46s / var(--tv, 1)) ease-in both; } @keyframes fh-puny { 0% { transform: translateY(-150px); opacity: 0; } 24%, 70% { transform: none; opacity: 1; } 100% { transform: scale(1.06, 0.9); opacity: 0; } }
+.fh-caldera circle { animation: fl-ona calc(0.6s / var(--tv, 1)) ease-out forwards; }
+.fh-roda .va { animation: fh-va calc(0.7s / var(--tv, 1)) linear forwards; } @keyframes fh-va { from { transform: none; } 88% { opacity: 1; } to { transform: translateX(var(--l)); opacity: 0; } } .fh-roda .gi { animation: fh-gi calc(0.35s / var(--tv, 1)) linear infinite; } @keyframes fh-gi { from { transform: scale(1.9); } to { transform: scale(1.9) rotate(360deg); } }
+.fh-laser, .fh-mirada { animation: fh-laser calc(0.5s / var(--tv, 1)) ease-out forwards; } @keyframes fh-laser { 0% { opacity: 0; } 12%, 55% { opacity: 1; } 100% { opacity: 0; } }
+
+/* La Gran Campana */
+.tdc-grancampana .camp { transform-origin: 60px 4px; animation: fh-camp calc(3.6s / var(--tv, 1)) ease-in-out infinite; } @keyframes fh-camp { 0%, 100% { transform: rotate(-1.6deg); } 50% { transform: rotate(1.6deg); } }
+.tdc-grancampana .bat { transform-origin: 60px 20px; animation: fh-bat calc(3.6s / var(--tv, 1)) ease-in-out infinite; } @keyframes fh-bat { 0%, 100% { transform: rotate(4deg); } 50% { transform: rotate(-4deg); } }
+.tdc-grancampana .so { transform-origin: 60px 80px; opacity: 0.25; }
+.tdc-grancampana.toca .camp { animation: fh-camp calc(3.6s / var(--tv, 1)) ease-in-out infinite, fh-toca calc(1.3s / var(--tv, 1)) ease-in-out; } @keyframes fh-toca { 14% { rotate: calc(-11deg * var(--toc, 1)); } 38% { rotate: calc(9deg * var(--toc, 1)); } 62% { rotate: calc(-6deg * var(--toc, 1)); } 82% { rotate: calc(3deg * var(--toc, 1)); } }
+.tdc-grancampana.toca .so { animation: fh-so calc(1s / var(--tv, 1)) ease-out; } @keyframes fh-so { 12% { opacity: 0; scale: 0.7; } 30% { opacity: 1; scale: 1; } 100% { opacity: 0.25; scale: 1.2; } }
+.fh-ona circle { animation: fl-ona calc(1s / var(--tv, 1)) linear forwards; }
+
+/* Esfinx de foc */
+.tdc-esfinxfoc .cua { transform-origin: 80px 98px; animation: fh-cua calc(3.4s / var(--tv, 1)) ease-in-out infinite; } @keyframes fh-cua { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(8deg); } }
+.tdc-esfinxfoc .cap { transform-origin: 60px 42px; animation: fh-gata calc(5.6s / var(--tv, 1)) ease-in-out infinite; } @keyframes fh-gata { 0%, 38%, 100% { transform: none; } 48%, 82% { transform: rotate(6deg) translateX(1px); } }
+.tdc-esfinxfoc .crin { transform-origin: 60px 18px; animation: fh-crin calc(0.75s / var(--tv, 1)) ease-in-out infinite alternate; } @keyframes fh-crin { from { transform: scale(0.96, 0.97) rotate(-1.5deg); } to { transform: scale(1.03, 1.06) rotate(1.5deg); } }
+.tdc-esfinxfoc.fire .crin { animation: fh-crin calc(0.75s / var(--tv, 1)) ease-in-out infinite alternate, fh-crinf calc(0.4s / var(--tv, 1)) ease-out; } @keyframes fh-crinf { 35% { scale: 1.22; } }
+.tdc-esfinxfoc.pregunta .cap { animation: fh-gata calc(5.6s / var(--tv, 1)) ease-in-out infinite, fh-preg calc(1.5s / var(--tv, 1)) ease-in-out; } @keyframes fh-preg { 18%, 58% { rotate: -14deg; translate: 0 2px; } 74% { rotate: 4deg; translate: 0 -3px; } }
+.fh-enigma .bo { animation: fh-bo calc(1.45s / var(--tv, 1)) ease-out forwards; } @keyframes fh-bo { 0% { transform: scale(0); } 14% { transform: scale(1.14); } 22%, 86% { transform: none; opacity: 1; } 100% { transform: translateY(-20px); opacity: 0; } }
+.fh-enigma .q { animation: fh-q calc(0.8s / var(--tv, 1)) steps(1, end) forwards; } @keyframes fh-q { to { opacity: 0; } } .fh-enigma .r { animation: fh-r calc(0.8s / var(--tv, 1)) steps(1, end) both; } @keyframes fh-r { from { opacity: 0; } to { opacity: 1; } }
+.fh-cendra .ce { animation: fm-px calc(0.85s / var(--tv, 1)) ease-out forwards; }
+
+/* Boca de lava: la lava de dins, més encesa com més calor porta (--brasa) */
+.tdc-bocalava .mare { transform-origin: 60px 60px; animation: fh-mare calc(3.6s / var(--tv, 1)) ease-in-out infinite; } @keyframes fh-mare { 0%, 100% { transform: rotate(-2.5deg); } 50% { transform: rotate(2.5deg) translateY(1.5px); } }
+.tdc-bocalava .mare .dalt { animation: fh-dalt calc(3.6s / var(--tv, 1)) ease-in-out infinite; } @keyframes fh-dalt { 0%, 60%, 100% { transform: none; } 80% { transform: translateY(5px); } }
+.tdc-bocalava .filla { transform-origin: 40px 100px; animation: fh-filla calc(2.7s / var(--tv, 1)) ease-in-out infinite; } .tdc-bocalava .f2 { transform-origin: 80px 100px; animation-delay: calc(-1.2s / var(--tv, 1)); } @keyframes fh-filla { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+.tdc-bocalava.fire .mare .dalt { animation: fh-dalt calc(3.6s / var(--tv, 1)) ease-in-out infinite, fh-obri calc(0.45s / var(--tv, 1)) ease-out; } @keyframes fh-obri { 25% { translate: 0 9px; } 55% { translate: 0 -8px; } }
+.tdc-bocalava.engul .mare .dalt { animation: fh-queixal calc(0.9s / var(--tv, 1)) ease-in-out; } @keyframes fh-queixal { 20% { translate: 0 -12px; } 36%, 62% { translate: 0 17px; } 74% { translate: 0 12px; } 84% { translate: 0 17px; } }
+.tdc-bocalava.escup .mare { animation: fh-escup calc(1.1s / var(--tv, 1)) ease-in-out; } @keyframes fh-escup { 25% { scale: 1.12 1.16; rotate: -5deg; } 45%, 70% { scale: 0.96 0.9; rotate: 4deg; } }
+.fh-engul .cb { animation: fh-cb calc(0.74s / var(--tv, 1)) ease-in-out both; } @keyframes fh-cb { 0% { transform: translateY(90px) scale(0.4); opacity: 0; } 34% { transform: scale(1.7); opacity: 1; } 66% { transform: scale(1.6, 1.3); opacity: 1; } 100% { transform: translateY(80px) scale(0.5); opacity: 0; } }
+.fh-engul .dalt { animation: fh-tanca calc(0.74s / var(--tv, 1)) ease-in-out both; } @keyframes fh-tanca { 0%, 34% { transform: translateY(-14px); } 46%, 100% { transform: translateY(17px); } }
+
+/* Zepelí explorador */
+.tdc-zepeli .hover { animation: fh-sura calc(4.4s / var(--tv, 1)) ease-in-out infinite; transform-origin: 60px 40px; } @keyframes fh-sura { 0%, 100% { transform: translateY(-2px) rotate(-1.2deg); } 50% { transform: translateY(3px) rotate(1.4deg); } }
+.tdc-zepeli .heli { transform-box: fill-box; transform-origin: 50% 50%; animation: fh-heli calc(0.22s / var(--tv, 1)) linear infinite; } @keyframes fh-heli { 50% { transform: scaleY(0.15); } }
+
+/* Basilisc */
+.tdc-basilisc .coll { transform-origin: 78px 84px; animation: fh-coll calc(4s / var(--tv, 1)) ease-in-out infinite; } @keyframes fh-coll { 0%, 100% { transform: rotate(-2.6deg); } 50% { transform: rotate(3deg); } }
+.tdc-basilisc .ala { transform-origin: 74px 52px; animation: fh-ala calc(2.2s / var(--tv, 1)) ease-in-out infinite; } .tdc-basilisc .ala.e { transform-origin: 46px 52px; animation-name: fh-ala2; } @keyframes fh-ala { 50% { transform: rotate(9deg) scale(0.94, 1); } } @keyframes fh-ala2 { 50% { transform: rotate(-9deg) scale(0.94, 1); } }
+.tdc-basilisc .lleng { transform-origin: 60px 20px; animation: fh-lleng calc(2.4s / var(--tv, 1)) ease-in-out infinite; } @keyframes fh-lleng { 0%, 55%, 100% { transform: scaleY(0.1); } 62%, 72% { transform: none; } 67% { transform: scaleY(0.6); } }
+.tdc-basilisc.fire .coll { animation: fh-coll calc(4s / var(--tv, 1)) ease-in-out infinite, fh-picada calc(0.45s / var(--tv, 1)) ease-out; } @keyframes fh-picada { 25% { rotate: -5deg; } 55% { rotate: 6deg; scale: 1.05; } }
+.tdc-basilisc.mira .cap { transform-origin: 60px 4px; animation: fh-mira calc(0.9s / var(--tv, 1)) ease-in-out; } @keyframes fh-mira { 25%, 65% { scale: 1.2; translate: 0 -4px; } }
+.fh-pedra .pd { animation: fl-creix calc(0.3s / var(--tv, 1)) cubic-bezier(0.3, 1.4, 0.5, 1) both; transform-origin: 0 34px; } .fh-trenca .tr { animation: fm-px calc(0.6s / var(--tv, 1)) ease-out forwards; }
+
+/* Jardí de nèctar: el bassal, més ple com més nèctar guarda (--nectar) */
+.tdc-jardinectar .ulls { transform-origin: 114px 84px; animation: fh-filla calc(3.8s / var(--tv, 1)) ease-in-out infinite; }
+.tdc-jardinectar .nec { opacity: calc(0.4 + var(--nectar, 1) * 0.6); transition: opacity calc(0.4s / var(--tv, 1)); }
+.tdc-jardinectar .cm { transform-origin: 16px 84px; animation: fh-filla calc(2.6s / var(--tv, 1)) ease-in-out infinite; } .tdc-jardinectar .po { transform-origin: 84px 34px; animation: fh-pol calc(2.2s / var(--tv, 1)) ease-in-out infinite; } @keyframes fh-pol { 0%, 60%, 100% { transform: none; } 75% { transform: scale(1.12, 0.84); } 88% { transform: scale(0.92, 1.14); } }
+.tdc-jardinectar .br { transform-origin: 24px 60px; animation: fm-flam calc(0.8s / var(--tv, 1)) ease-in-out infinite alternate; }
+.tdc-jardinectar .papallona { transform-origin: 40px 10px; animation: fh-papallona calc(7s / var(--tv, 1)) ease-in-out infinite; } @keyframes fh-papallona { 0%, 100% { transform: none; } 25% { transform: translate(16px, 9px) rotate(10deg); } 50% { transform: translate(5px, 20px) rotate(-8deg); } 75% { transform: translate(-9px, 8px); } }
+.tdc-jardinectar.collita { transform-box: view-box; transform-origin: 60px 106px; animation: fh-munta calc(0.8s / var(--tv, 1)) ease-out; }
+.fh-espines .punxa { animation: fm-porta calc(0.4s / var(--tv, 1)) ease-out; }
+@media (prefers-reduced-motion: reduce) { :is(.tdc-tempestafoc, .tdc-golemferralla, .tdc-grancampana, .tdc-esfinxfoc, .tdc-bocalava, .tdc-zepeli, .tdc-basilisc, .tdc-jardinectar) *, .fh-remoli .ba, .fh-vol { animation: none !important; } }
