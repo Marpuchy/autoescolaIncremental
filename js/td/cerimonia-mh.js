@@ -221,9 +221,9 @@ Object.assign(TD_MUNTES_BOR, {
     tdMhV(nus, 0, 0, null, 3950, 0, "", 700); tdMhV(tdMhQ(g, ":scope > .rune"), 0, 0, null, 0, 0, "", 200);
     tdMhV(q(".volta"), 60, 92, ["translateY(34px) rotate(-150deg) scale(0.3)", ["rotate(8deg) scale(1.03)", 0.8], "none"], 1450, 1100, "ease-out", 350); tdMhV(q(".cua"), 60, 104, ["translate(40px, 26px) rotate(60deg) scale(0.4)", "none"], 1750, 1000, "ease-out", 350);
     tdMhV(colls, 100, 92, ["translate(10px, 70px) rotate(50deg) scale(0.5)", ["rotate(7deg)", 0.75], "none"], 2200, 1000, "ease-out", 350);
-    [3250, 3800, 4350].forEach((at, i) => { tdMhMou(colls, 104, 80, ["none", "rotate(9deg) translate(3px, -3px)", "rotate(-9deg) translate(-3px, 3px)", "none"], at, 480); tdMhEsclat(svg, 46, 38 - i * 4, at + 240, { n: 9, c: ["#3dbb6a", "#8affd4", "#6b4326"], r: 34 }); });
+    [3250, 3800, 4350].forEach((at, i) => { tdMhMou(colls, 92, 58, ["none", "rotate(7deg)", "rotate(-7deg)", "none"], at, 480); tdMhEsclat(svg, 46, 38 - i * 4, at + 240, { n: 9, c: ["#3dbb6a", "#8affd4", "#6b4326"], r: 34 }); });
     copa.forEach(n => tdMuA(n, 44, 44, [{ transform: "none", opacity: 1 }, { transform: "none", offset: 0.12, easing: "ease-in" }, { transform: "scale(0.68)", offset: 0.2 }, { transform: "scale(0.68)", offset: 0.5, easing: "ease-in" }, { transform: "scale(0.36)", offset: 0.58 }, { transform: "scale(0.36)", offset: 0.88, easing: "ease-in" }, { transform: "scale(0)", opacity: 1 }], 3300, 1420, "linear"));
-    tdMhFora(W, 4150, 700); tdMhV(q(".ala.far"), 50, 26, ["scale(0.08) rotate(-50deg)", ["scale(1.06)", 0.7], "none"], 4950, 750); tdMhV(q(".ala.prop"), 98, 45, ["scale(0.08) rotate(60deg)", ["scale(1.07)", 0.7], "none"], 5050, 750);
+    tdMhFora(W, 4150, 700); tdMhV(q(".ala.far"), 90, 63, ["scale(0.08) rotate(-50deg)", ["scale(1.06)", 0.7], "none"], 4950, 750); tdMhV(q(".ala.prop"), 93, 64, ["scale(0.08) rotate(60deg)", ["scale(1.07)", 0.7], "none"], 5050, 750);
     tdMhMou(D, 60, 104, ["none", "scale(1.03)", "translateX(1.5px) scale(1.04)", "translateX(-1.5px) scale(1.04)", "none"], 5750, 650);
     return 6500;
   },

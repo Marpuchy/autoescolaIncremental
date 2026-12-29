@@ -197,12 +197,12 @@ const TD_MH_GLAC_DATA = {
     "L'asfalt s'ha fet riba nevada i el riu torna a córrer, amb els primers blocs. Tornen les ones.",
     "Han crescut cristalls als costats i baixen més blocs. Torna la plaga de mosquits.",
     "Boreal (imbuït amb la Gemma d'aurora): el riu del desgel, davall de l'aurora. Gel i natura: les ones i els mosquits de sempre i, cada 7 s, quatre blocs de gel baixen pel camí cap a l'entrada i s'emporten arrere el que troben (els caps, molt poc)."] },
-  selvaurbana: { name: "Nidhogg", el: "gel", el2: "ombra", phase4: { mtShot: "alenegre", special: { every: 6, type: "engolix", mult: 5, per: 0.08, max: 10 } }, desc: [
+  selvaurbana: { name: "Nidhogg", el: "gel", el2: "ombra", phase4: { dmg: 55, ivy: null, ale: { w: 66, k: 0.65 }, mtShot: "alenegre", special: { every: 6, type: "engolix", mult: 5, per: 0.08, max: 10 } }, desc: [
     "Ha arribat a la Glacera dins d'un bloc de gel sencer. L'arbre dorm. Només li cau una fulla, com a qualsevol comuna.",
     "El bloc s'ha partit i la copa és blanca. Fa més mal, però encara llança a una sola.",
     "Les plaques d'asfalt s'han fet de gel i a la copa han nascut tres llumetes: són mons. Torna l'heura.",
     "És Yggdrasil, l'arbre que aguanta els nou mons. Tornen les arrels que esclaten. Entre elles, si mires bé, hi ha un ull blau.",
-    "Boreal (imbuïda amb la Gemma d'aurora): Nidhogg, el drac que rosegava les arrels, s'ha menjat l'arbre. Gel i ombra: el que en queda encara cobrix el camí i, cada 6 tirs, ix de davall de terra i mossega la més forta amb ×5. Si se la menja, pega un 8 % més durant l'onada (fins a un 80 %). Als caps, només els mossega."] },
+    "Boreal (imbuïda amb la Gemma d'aurora): Nidhogg, el drac que rosegava les arrels, s'ha menjat l'arbre. Gel i ombra: tira un alé negre que travessa tot el que troba fins a la distracció (a la resta, un 65 %). Cada 6 tirs crida i la seua ombra ix de davall de terra i mossega la més forta amb ×5. Si se la menja, pega un 8 % més durant l'onada (fins a un 80 %). Als caps, només els mossega."] },
 };
 const TD_MH_PHASES_GLAC = [
   { name: "Congelada", color: "#7f9fb4", bolt: ["#7f9fb4", "#e6f2f8", "#b4ccd8"] }, { name: "Desgelant-se", color: "#7fb8d4", bolt: ["#7fb8d4", "#eaf8ff", "#b8e0f0"] },

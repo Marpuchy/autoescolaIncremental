@@ -104,19 +104,53 @@
 @keyframes b4-tremola { 10%, 30% { transform: translateX(-2px); } 20%, 40% { transform: translateX(2px); } 55% { transform: scale(1.05, 0.96); } }
 @keyframes b4-creix { 0% { transform: scale(0.8, 0.05); opacity: 0; } 20% { opacity: 1; } 45% { transform: scale(1.12, 1.06); opacity: 1; } 100% { transform: scale(1.2, 1.12); opacity: 0; } }
 
-/* ---- Nidhogg: bat les ales, el coll li ondeja, belluga la punta de la cua i la llengua. Atac: tira el cap arrere, obri la boca i mossega l'aire amb l'alé */
-.tdc-selvaurbana.bor4 { animation: none; } .tdc-selvaurbana.bor4 .ala { animation: b4-ala calc(2.8s / var(--tv, 1)) ease-in-out infinite; } .tdc-selvaurbana.bor4 .ala.far { animation-delay: calc(-0.25s / var(--tv, 1)); }
-@keyframes b4-ala { 0%, 100% { transform: rotate(3deg); } 45% { transform: rotate(-13deg) scaleY(0.8); } 62% { transform: rotate(5deg) scaleY(1.06); } }
-.tdc-selvaurbana.bor4 .colls { animation: b4-coll calc(3.8s / var(--tv, 1)) ease-in-out infinite; } .tdc-selvaurbana.bor4 .cap { transform-box: view-box; transform-origin: 52px 16px; animation: b4-cap calc(3.8s / var(--tv, 1)) calc(-0.5s / var(--tv, 1)) ease-in-out infinite; }
-@keyframes b4-coll { 0%, 100% { transform: rotate(-2.5deg); } 50% { transform: rotate(4.5deg) translateY(-2px); } }
-@keyframes b4-cap { 0%, 100% { transform: rotate(4deg); } 50% { transform: rotate(-7deg); } }
-.tdc-selvaurbana.bor4 .volta { transform-box: view-box; transform-origin: 60px 100px; animation: b4-volta calc(3.8s / var(--tv, 1)) ease-in-out infinite; } @keyframes b4-volta { 50% { transform: scale(1.02, 1.045); } }
-.tdc-selvaurbana.bor4 .cua > path:first-child { transform-box: fill-box; } .tdc-selvaurbana.bor4 .mand { transform-box: view-box; transform-origin: 6px 6px; animation: b4-mand calc(3.8s / var(--tv, 1)) ease-in-out infinite; }
-@keyframes b4-mand { 0%, 60%, 100% { transform: none; } 78% { transform: rotate(-9deg); } }
-.tdc-selvaurbana.bor4.atk .colls { animation: b4-mos calc(0.95s * var(--ns, 1)) ease-in-out; } .tdc-selvaurbana.bor4.atk .mand { animation: b4-boca calc(0.95s * var(--ns, 1)) ease-in-out; } .tdc-selvaurbana.bor4.atk .ala { animation: b4-colpala calc(0.95s * var(--ns, 1)) ease-in-out; animation-delay: 0s; }
-@keyframes b4-mos { 24% { transform: rotate(17deg) translate(5px, -5px); } 38%, 58% { transform: rotate(-15deg) translate(-7px, 5px); } }
-@keyframes b4-boca { 20% { transform: rotate(-4deg); } 32%, 60% { transform: rotate(-30deg); } }
-@keyframes b4-colpala { 24% { transform: rotate(-24deg) scale(1.1, 0.8); } 42% { transform: rotate(12deg) scale(1.08, 1.12); } }
+/* ---- Nidhogg (refet el 29/12): el coll són huit vèrtebres (.v1-.v8), una dins de l'altra, i les ales braç (.a) i mà (.m), que ixen del llom.
+   El repòs va amb transform i els gestos amb rotate/scale: se sumen, i així no fa bots en començar ni en acabar. L'origen de cada peça és el seu 0 0 */
+.tdc-selvaurbana.bor4 { animation: none; } .tdc-selvaurbana.bor4 :is(.ala, .colls) { animation: none; }
+.tdc-selvaurbana.bor4 .v { animation: b4-vert calc(4.6s / var(--tv, 1)) ease-in-out infinite; }
+.tdc-selvaurbana.bor4 .v2 { animation-delay: calc(-0.68s / var(--tv, 1)); } .tdc-selvaurbana.bor4 .v3 { animation-delay: calc(-1.02s / var(--tv, 1)); } .tdc-selvaurbana.bor4 .v4 { animation-delay: calc(-1.36s / var(--tv, 1)); } .tdc-selvaurbana.bor4 .v5 { animation-delay: calc(-1.70s / var(--tv, 1)); } .tdc-selvaurbana.bor4 .v6 { animation-delay: calc(-2.04s / var(--tv, 1)); } .tdc-selvaurbana.bor4 .v7 { animation-delay: calc(-2.38s / var(--tv, 1)); } .tdc-selvaurbana.bor4 .v8 { animation-delay: calc(-2.72s / var(--tv, 1)); }
+@keyframes b4-vert { 0%, 100% { transform: rotate(1.3deg); } 50% { transform: rotate(-1.3deg); } }
+.tdc-selvaurbana.bor4 .cap { transform-box: view-box; transform-origin: 52px 16px; rotate: var(--mira, 0deg); transition: rotate calc(0.24s / var(--tv, 1)) ease-in-out; animation: b4-cap calc(4.6s / var(--tv, 1)) calc(-2.9s / var(--tv, 1)) ease-in-out infinite; }
+@keyframes b4-cap { 0%, 100% { transform: rotate(2.4deg); } 50% { transform: rotate(-3.4deg); } }
+.tdc-selvaurbana.bor4 .a { animation: b4-brac calc(4.2s / var(--tv, 1)) ease-in-out infinite; } .tdc-selvaurbana.bor4 .m { animation: b4-ma calc(4.2s / var(--tv, 1)) calc(-3.75s / var(--tv, 1)) ease-in-out infinite; }
+.tdc-selvaurbana.bor4 .far .a { animation-name: b4-brac2; animation-delay: calc(-0.2s / var(--tv, 1)); }
+@keyframes b4-brac { 0%, 100% { transform: rotate(-5deg); } 42% { transform: rotate(9deg); } } @keyframes b4-brac2 { 0%, 100% { transform: rotate(-4deg); } 42% { transform: rotate(6deg); } }
+@keyframes b4-ma { 0%, 100% { transform: rotate(7deg) scale(0.95, 0.98); } 42% { transform: rotate(-8deg); } }
+.tdc-selvaurbana.bor4 .volta { transform-box: view-box; transform-origin: 60px 100px; }
+.tdc-selvaurbana.bor4 .mand { transform-box: view-box; transform-origin: 6px 6px; animation: b4-mand calc(4.6s / var(--tv, 1)) ease-in-out infinite; }
+@keyframes b4-mand { 0%, 60%, 100% { transform: none; } 78% { transform: rotate(-7deg); } }
+/* l'atac: arreplega el coll cap arrere (les de baix pugen, les de dalt compensen i el cap no perd la mira), l'allarga i aguanta mentre ix l'alé */
+.tdc-selvaurbana.bor4.atk :is(.v1, .v2, .v3, .v4) { animation-name: b4-vert, b4-tira; animation-duration: calc(4.6s / var(--tv, 1)), calc(1.1s * var(--ns, 1)); animation-iteration-count: infinite, 1; }
+.tdc-selvaurbana.bor4.atk :is(.v5, .v6, .v7, .v8) { animation-name: b4-vert, b4-tira2; animation-duration: calc(4.6s / var(--tv, 1)), calc(1.1s * var(--ns, 1)); animation-iteration-count: infinite, 1; }
+.tdc-selvaurbana.bor4:is(.atk, .hab) .v1 { animation-delay: calc(0.00s / var(--tv, 1)), 0s; } .tdc-selvaurbana.bor4:is(.atk, .hab) .v2 { animation-delay: calc(-0.68s / var(--tv, 1)), 0s; } .tdc-selvaurbana.bor4:is(.atk, .hab) .v3 { animation-delay: calc(-1.02s / var(--tv, 1)), 0s; } .tdc-selvaurbana.bor4:is(.atk, .hab) .v4 { animation-delay: calc(-1.36s / var(--tv, 1)), 0s; } .tdc-selvaurbana.bor4:is(.atk, .hab) .v5 { animation-delay: calc(-1.70s / var(--tv, 1)), 0s; } .tdc-selvaurbana.bor4:is(.atk, .hab) .v6 { animation-delay: calc(-2.04s / var(--tv, 1)), 0s; } .tdc-selvaurbana.bor4:is(.atk, .hab) .v7 { animation-delay: calc(-2.38s / var(--tv, 1)), 0s; } .tdc-selvaurbana.bor4:is(.atk, .hab) .v8 { animation-delay: calc(-2.72s / var(--tv, 1)), 0s; }
+@keyframes b4-tira { 0%, 100% { rotate: 0deg; } 24% { rotate: 4.5deg; animation-timing-function: cubic-bezier(0.3, 0, 0.2, 1); } 36% { rotate: -5deg; } 44%, 68% { rotate: -4.2deg; } }
+@keyframes b4-tira2 { 0%, 100% { rotate: 0deg; } 24% { rotate: -3deg; animation-timing-function: cubic-bezier(0.3, 0, 0.2, 1); } 36% { rotate: 5.4deg; } 44%, 68% { rotate: 4.6deg; } }
+.tdc-selvaurbana.bor4.atk .mand { animation: b4-boca calc(1.1s * var(--ns, 1)) ease-in-out; } @keyframes b4-boca { 0%, 100% { rotate: 0deg; } 22% { rotate: -5deg; } 34%, 70% { rotate: -27deg; } }
+.tdc-selvaurbana.bor4:is(.atk, .hab) .llengua { animation: b4-llengua calc(1.1s * var(--ns, 1)) ease-in-out; } @keyframes b4-llengua { 0%, 100% { transform: none; } 20%, 78% { transform: scaleX(0.15); } }
+.tdc-selvaurbana.bor4.atk .a { animation-name: b4-brac, b4-colpala; animation-duration: calc(4.2s / var(--tv, 1)), calc(1.1s * var(--ns, 1)); animation-iteration-count: infinite, 1; animation-delay: 0s, 0s; } .tdc-selvaurbana.bor4.atk .far .a { animation-name: b4-brac2, b4-colpala; animation-delay: calc(-0.2s / var(--tv, 1)), 0s; }
+@keyframes b4-colpala { 0%, 100% { rotate: 0deg; } 24% { rotate: -10deg; } 42% { rotate: 13deg; } 68% { rotate: 8deg; } }
+/* l'habilitat: s'alça, obri les ales i crida cap amunt; la seua ombra mossega davall de l'altra */
+.tdc-selvaurbana.bor4.hab .v { animation-name: b4-vert, b4-crida; animation-duration: calc(4.6s / var(--tv, 1)), calc(1.5s * var(--ns, 1)); animation-iteration-count: infinite, 1; }
+@keyframes b4-crida { 0%, 100% { rotate: 0deg; } 14% { rotate: -2.4deg; } 30%, 62% { rotate: 5.2deg; } 40%, 52% { rotate: 5.8deg; } 46% { rotate: 5deg; } }
+.tdc-selvaurbana.bor4.hab .mand { animation: b4-boca2 calc(1.5s * var(--ns, 1)) ease-in-out; } @keyframes b4-boca2 { 0%, 100%, 14% { rotate: 0deg; } 30%, 60% { rotate: -30deg; } 38%, 52% { rotate: -25deg; } 45% { rotate: -31deg; } 70% { rotate: 2deg; } }
+.tdc-selvaurbana.bor4.hab .a { animation-name: b4-brac, b4-obriala; animation-duration: calc(4.2s / var(--tv, 1)), calc(1.5s * var(--ns, 1)); animation-iteration-count: infinite, 1; animation-delay: 0s, 0s; } .tdc-selvaurbana.bor4.hab .far .a { animation-name: b4-brac2, b4-obriala2; animation-delay: calc(-0.2s / var(--tv, 1)), 0s; }
+@keyframes b4-obriala { 0%, 100% { rotate: 0deg; } 16% { rotate: 7deg; } 32%, 62% { rotate: 14deg; scale: 1.08; } } @keyframes b4-obriala2 { 0%, 100% { rotate: 0deg; } 16% { rotate: 5deg; } 32%, 62% { rotate: -12deg; scale: 1.08; } }
+/* «glup»: les llums del coll s'encenen del cap cap avall */
+.tdc-selvaurbana.bor4 .mon { transform-box: fill-box; transform-origin: center; }
+.tdc-selvaurbana.bor4.caca .m3 { animation: b4-glup calc(0.42s / var(--tv, 1)) ease-in-out; } .tdc-selvaurbana.bor4.caca .m2 { animation: b4-glup calc(0.42s / var(--tv, 1)) calc(0.14s / var(--tv, 1)) ease-in-out; } .tdc-selvaurbana.bor4.caca .m1 { animation: b4-glup calc(0.42s / var(--tv, 1)) calc(0.28s / var(--tv, 1)) ease-in-out; } .tdc-selvaurbana.bor4.caca .m0 { animation: b4-glup calc(0.42s / var(--tv, 1)) calc(0.42s / var(--tv, 1)) ease-in-out; }
+@keyframes b4-glup { 50% { transform: scale(2); } }
+/* l'alé: un doll que ix de la boca, s'eixampla i se'n va pel davant */
+.gb-doll .dl { animation: b4-doll calc(0.56s / var(--tv, 1)) cubic-bezier(0.15, 0.8, 0.3, 1) both; } @keyframes b4-doll { 0% { transform: scale(0.04, 0.3); } 24% { transform: scale(1, 0.9); opacity: 1; } 62% { transform: scale(1.02, 1.06); opacity: 1; } 100% { transform: translateX(46px) scale(1, 0.25); opacity: 0; } }
+.gb-doll .on { animation: b4-flamer calc(0.11s / var(--tv, 1)) steps(1) infinite alternate; } .gb-doll .on + .on { animation-direction: alternate-reverse; } @keyframes b4-flamer { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+.gb-doll .gl { animation: b4-glop2 calc(0.42s / var(--tv, 1)) linear both; } @keyframes b4-glop2 { 0% { transform: translate(0, 0) scale(0.2); opacity: 0; } 15% { opacity: 1; } 80% { opacity: 0.9; } 100% { transform: translate(var(--dx), var(--dy)) scale(1.3); opacity: 0; } }
+/* la mossegada: el terra es clavilla, l'ombra puja amb la boca oberta, tanca de colp, sacseja i se l'emporta avall */
+.gb-mos .cl { transform-box: view-box; animation: b4-mclot calc(1.45s / var(--tv, 1)) ease-out both; } @keyframes b4-mclot { 0% { transform: scale(0.05); } 20% { transform: scale(1); } 86% { transform: scale(1); opacity: 1; } 100% { transform: scale(0.1); opacity: 0; } }
+.gb-mos .cos { animation: b4-mpuja calc(1.45s / var(--tv, 1)) both; }
+@keyframes b4-mpuja { 0%, 18% { transform: translateY(215px); animation-timing-function: cubic-bezier(0.15, 0.9, 0.3, 1); } 36%, 42% { transform: translateY(0); animation-timing-function: ease-in; } 49% { transform: translateY(12px); } 55% { transform: translateY(4px) rotate(-5deg); } 61% { transform: translateY(8px) rotate(5deg); } 67% { transform: translateY(6px) rotate(-2deg); animation-timing-function: ease-in; } 92%, 100% { transform: translateY(225px); } }
+.gb-mos .ma { animation: b4-mesq calc(1.45s / var(--tv, 1)) both; } .gb-mos .mb { animation: b4-mdre calc(1.45s / var(--tv, 1)) both; }
+@keyframes b4-mesq { 0%, 24% { transform: rotate(-8deg); } 36%, 42% { transform: rotate(-37deg); animation-timing-function: cubic-bezier(0.7, 0, 1, 0.6); } 49%, 100% { transform: none; } }
+@keyframes b4-mdre { 0%, 24% { transform: rotate(8deg); } 36%, 42% { transform: rotate(40deg); animation-timing-function: cubic-bezier(0.7, 0, 1, 0.6); } 49%, 100% { transform: none; } }
+.gb-mos .ros { animation: b4-mros calc(1.45s / var(--tv, 1)) ease-out both; } @keyframes b4-mros { 0%, 17% { transform: translate(0, 0) scale(0); opacity: 0; } 20% { opacity: 1; transform: translate(0, 0) scale(1); } 44% { transform: translate(var(--dx), var(--dy)) rotate(160deg); opacity: 1; } 58%, 100% { transform: translate(calc(var(--dx) * 1.3), 14px) rotate(260deg); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .tdc.bor4, .tdc.bor4 * { animation: none !important; } }
 
 /* ---- el que es veu al mapa: punxes que broten, anells, el bloc que cau, la columna d'aurora, l'urpada i la bola que esclata */
@@ -128,4 +162,4 @@
 .gb-urpa .ur { stroke-dasharray: 1; animation: b4-urpa calc(0.45s / var(--tv, 1)) ease-out both; } @keyframes b4-urpa { 0% { stroke-dashoffset: 1; } 35%, 60% { stroke-dashoffset: 0; opacity: 1; } 100% { opacity: 0; } }
 .gb-esclat .es { animation: b4-neuesc calc(0.55s / var(--tv, 1)) ease-out both; } @keyframes b4-neuesc { 60% { opacity: 1; } 100% { transform: translate(var(--dx), var(--dy)) scale(0.4); opacity: 0; } }
 .gb-creix { animation: b4-bolac calc(0.46s / var(--tv, 1)) ease-in both; } @keyframes b4-bolac { from { transform: scale(0.45); } to { transform: scale(1.35); } }
-.gb-ale { animation: b4-alep calc(0.26s / var(--tv, 1)) ease-out both; } @keyframes b4-alep { from { transform: scale(0.4); } }
+@media (prefers-reduced-motion: reduce) { .gb-doll *, .gb-mos * { animation: none !important; } }

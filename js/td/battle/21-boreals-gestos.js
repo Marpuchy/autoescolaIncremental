@@ -9,7 +9,7 @@ Object.assign(TD_BOR_ACT, {
   parallamps: { w: 0.3, d: 0.95, hw: 0.5, hd: 1.6, boca: () => ".punta", hboca: ".punta" },
   gatscarrer: { w: 0.18, d: 0.95, hw: 0.45, hd: 1.2, k: tdbNeoCostat, boca: k => `.gg${k}`, hboca: ".mir" },
   riurenat: { w: 0.1, d: 0.6, hw: 0.4, hd: 1.4 },
-  selvaurbana: { w: 0.3, d: 0.95, hw: 0.2, hd: 1.3, boca: () => ".mand", hboca: ".mand" },
+  selvaurbana: { w: 0.38, d: 1.1, hw: 0.3, hd: 1.5, boca: () => ".gola", hboca: ".gola" },
 });
 const tdbPeu = e => tdbS(...tdbPos(e));
 // punxes de gel que ixen de terra (n, de colors cols, fins a h d'altes)
@@ -49,11 +49,17 @@ tdbBorTir("gat", (t, [e], D) => { const a = tdbMtTop(t), b = tdbHead(e), r = b[0
 // Ciutat en una bola de neu: una bola de neu com un cap, que creix pel camí i esclata
 TDB_MT_SHOT.globus = (t, [e]) => { const a = tdbMtTop(t); tdbMtFly([a[0], a[1] - 6], tdbHead(e), `<g class="gb-creix">${MN_ART.bolaNeu}</g>`, 0.46, () => { const [x, y] = tdbHead(e), [px, py] = tdbPeu(e); if (e.hp > 0) tdbDamage(e, t.stats.dmg, t);
     tdbGz("gb-esclat", x, y, Array.from({ length: 11 }, (_, i) => { const A = i / 11 * 6.28; return `<g class="es" style="--dx:${(Math.cos(A) * (40 + i % 3 * 14)).toFixed(0)}px;--dy:${(Math.sin(A) * (30 + i % 3 * 10) - 12).toFixed(0)}px"><circle r="${5 + i % 3 * 2.4}" fill="${i % 3 ? "#fff" : "#cfeaf8"}"/></g>`; }).join(""), 620); tdbBorAnell(px, py, "#ffe14a", 0.9); }, 0.45, true); };
-// Nidhogg: gira el cap cap a la distracció i li tira l'alé, negre i blau, que deixa el terra glaçat
-TDB_MT_SHOT.alenegre = (t, [e]) => { const a = tdbMtTop(t), b = tdbHead(e), N = 10;
-  for (let i = 0; i < N; i++) tdbLater(i * 0.03, () => { if (!tdbLive()) return; const s = 1.15 + i * 0.12, o = (i % 3 - 1) * 14; tdbMtFly(a, [b[0] + o, b[1] + o * 0.6], `<g class="gb-ale"><g transform="scale(${s.toFixed(2)})"><path d="M-22 0 C-12 -15 8 -15 17 0 C8 15 -12 15 -22 0 Z" fill="${["#0b1226", "#1f55c8", "#4a9cff"][i % 3]}" stroke="#8fd8ff" stroke-width="2.4"/><path d="M-6 0 C-1 -6 7 -6 11 0 C7 6 -1 6 -6 0 Z" fill="#dff6ff"/></g></g>`, 0.26, i === 0 ? () => { if (e.hp > 0) tdbDamage(e, t.stats.dmg, t); tdbBorPunxes(e, 6, 54, ["#1f3f8a", "#6ab0ff"]); } : null, 0.04); }); };
+// Nidhogg: allarga el coll i tira un doll d'alé negre i blau que travessa tot el que hi ha fins a la distracció (ale.w: mig ample · ale.k: el mal a les altres)
+const tdbNidDoll = (L, w, ph) => { const n = 9, m = s => Array.from({ length: n + 1 }, (_, i) => { const k = i / n; return [L * k, s * (w * (0.14 + 0.86 * Math.pow(k, 0.75)) + Math.sin(i * 2.3 + ph + (s > 0 ? 1.4 : 0)) * w * 0.2 * k)]; }), corba = p => p.slice(1, -1).map((q, i) => `Q${q.map(v => v.toFixed(0)).join(" ")} ${((q[0] + p[i + 2][0]) / 2).toFixed(0)} ${((q[1] + p[i + 2][1]) / 2).toFixed(0)}`).join(""), a = m(-1), b = m(1).reverse(), e = b[0];
+  return `M0 ${a[0][1].toFixed(0)}${corba(a)}Q${(L + w * 0.9).toFixed(0)} ${(-w * 0.5).toFixed(0)} ${(L + w * 0.5).toFixed(0)} ${(Math.sin(ph) * w * 0.2).toFixed(0)}Q${(L + w * 1.1).toFixed(0)} ${(w * 0.5).toFixed(0)} ${e[0].toFixed(0)} ${e[1].toFixed(0)}${corba(b)}L0 ${b[n][1].toFixed(0)}Z`; };
+TDB_MT_SHOT.alenegre = (t, [e], D) => { const a = tdbMtTop(t), b = tdbHead(e), A = Math.atan2(b[1] - a[1], b[0] - a[0]), L = Math.max(60, Math.hypot(b[0] - a[0], b[1] - a[1])), W = D.ale, c = Math.cos(A), s = Math.sin(A);
+  const capa = (w, col, at = "") => [0, 2.2].map(ph => `<path class="on" d="${tdbNidDoll(L, w, ph)}" fill="${col}" ${at}/>`).join("");
+  tdbGz("gb-doll", ...a, `<g transform="rotate(${(A * 180 / Math.PI).toFixed(1)})"><g class="dl"><g>${capa(37, "#0a1024", 'stroke="#4a9cff" stroke-width="4" stroke-linejoin="round"')}</g><g>${capa(25, "#1b48b0")}</g><g>${capa(14, "#58b4ff")}</g><g>${capa(6, "#eafaff")}</g></g>
+    ${Array.from({ length: 9 }, (_, i) => `<g class="gl" style="--dx:${(L * (0.75 + i % 4 * 0.12)).toFixed(0)}px;--dy:${((i % 3 - 1) * 30).toFixed(0)}px;animation-delay:calc(${(i * 0.035).toFixed(3)}s / var(--tv, 1))"><circle r="${7 + i % 3 * 3}" fill="${["#0a1024", "#1f55c8", "#bfeaff"][i % 3]}" stroke="#8fd8ff" stroke-width="2"/></g>`).join("")}</g>`, 720);
+  tdbLater(0.13, () => { if (!tdbLive()) return; const [hx, hy] = tdbHead(e); tdbBurst("gelcrac", hx, hy, 58, "#8fd0ff"); if (e.hp > 0) tdbDamage(e, t.stats.dmg, t);
+    for (const o of [...tdb.enemies]) { if (o === e || o.hp <= 0 || o.def.pile || !tdbVisible(o)) continue; const [x, y] = tdbHead(o), u = (x - a[0]) * c + (y - a[1]) * s, v = Math.abs((y - a[1]) * c - (x - a[0]) * s); if (u > 0 && u < L + 50 && v <= W.w * (0.35 + 0.65 * u / L)) tdbDamage(o, t.stats.dmg * W.k, t); } }); };
 // abans d'agafar impuls, Nidhogg es gira cap a la distracció (.dir, com les natives)
 const tdbNeoDo0 = tdbNeoDo;
-tdbNeoDo = (t, cls, e, fes) => { if (e && t.id === "selvaurbana" && tdbBor(t)) tdbGmMira(t, e); tdbNeoDo0(t, cls, e, fes); };
+tdbNeoDo = (t, cls, e, fes) => { if (e && t.id === "selvaurbana" && tdbBor(t)) { tdbGmMira(t, e); const [x0, y0] = tdbGmPt(t, 45, 45), [x1, y1] = tdbHead(e); t.svg.style.setProperty("--mira", cls === "hab" ? "0deg" : `${Math.max(-34, Math.min(58, Math.atan2(y0 - y1, Math.abs(x1 - x0)) * 180 / Math.PI + 8)).toFixed(0)}deg`); } tdbNeoDo0(t, cls, e, fes); };
 // les habilitats: primer el gest
 for (const type of ["palauglac", "trencaglac", "potadagel", "bolaneu", "tempestasolar2", "carrofreyja", "engolix"]) { const fx = TD_SPECIAL_FX[type]; TD_SPECIAL_FX[type] = (t, s, target, ab, tx, ty) => { tdbNeoDo(t, "hab", target, e => { if (!e) return; fx(t, s, e, ab, tx, ty); t.skip = false; }); t.skip = true; }; }
