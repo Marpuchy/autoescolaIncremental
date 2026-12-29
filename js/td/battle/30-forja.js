@@ -1,5 +1,6 @@
 // ===== ESTUDI: COMBAT · la Forja (planeta 5): el Calor, les criatures, les distraccions i els fons del món 1 (l'ordre dels <script> importa) =====
 // S'enganxa als registres de sempre: tdbSistema (07b), tdRols (05b), TDB_FONS (25) i TDB_LLUMS (29). Res actiu durant l'onada (norma de Marc).
+let tdbForjaAprop = null; // (e): el tram del camí on és passa prop de la lava
 let tdbForjaKit = null; // el que comparteixen els fons de la Forja: la lava, els buits calents i el kit que esquiva lava, encluses i cor (el fan servir 32 i 33)
 if (tdForjaOn()) {
   // ---- el Calor (món 1): prop de la lava les criatures disparen més de pressa, però es calfen i han de descansar
@@ -32,7 +33,7 @@ if (tdForjaOn()) {
     { nom: "forja", tick: dt => { if (tdb.cues?.length) cues(); if (tdb.lliris) lliris(); }, velocitat: e => (e.empT > tdb.time ? e.empK : 1) * (e.cafT > tdb.time ? e.cafK : 1) * (e.def.lavarush && aprop(e) ? e.def.lavarush : 1),
       enemic: (e, d, dt) => {
         if (d.empeny && (e.emT = (e.emT || 0) - dt) <= 0) { e.emT = 0.4; const P = tdbP(e); for (const o of tdb.enemies) if (o !== e && !o.def.empeny && tdbP(o) === P && o.dist > e.dist && o.dist - e.dist < d.empeny.len) { o.empT = tdb.time + 0.55; o.empK = d.empeny.mult; } }
-        if (d.cafe && (e.cfT = (e.cfT || 0) + dt) >= d.cafe.every) { e.cfT = 0; const [x, y] = tdbPos(e), [sx, sy] = tdbS(x, y); tdbFx("ring", sx, sy - e.size * 0.4, "#ffb060", d.cafe.radius); tdbTellE(e, "un altre!", "#ffd8a0");
+        if (d.cafe && (e.cfT = (e.cfT || 0) + dt) >= d.cafe.every) { e.cfT = 0; const [x, y] = tdbPos(e), [sx, sy] = tdbS(x, y); tdbFx("ring", sx, sy - e.size * 0.4, "#ffb060", d.cafe.radius); tdbTellE(e, d.cafe.txt || "un altre!", "#ffd8a0");
           for (const o of tdb.enemies) if (o.hp > 0 && tdbDistTo(o, x, y) <= d.cafe.radius) { o.cafT = tdb.time + d.cafe.dur; o.cafK = d.cafe.mult; } }
         if (d.segonpla) { if (e.spFins > tdb.time) return; if (e.guarded) { e.guarded = 0; e.el?.classList.remove("segonpla"); } if ((e.spT = (e.spT || 0) + dt) >= d.segonpla.every) { e.spT = 0; e.spFins = tdb.time + d.segonpla.dur; e.guarded = d.segonpla.k; e.el?.classList.add("segonpla"); tdbTellE(e, "minimitzat", "#c8ceff"); } }
         if (d.crosta) { if (e.crN == null) crosta(e, d); else if (!e.guarded && (e.crT = (e.crT || 0) + dt) >= d.crosta.every) crosta(e, d); }
@@ -46,6 +47,7 @@ if (tdForjaOn()) {
   );
   // els trams del camí que passen prop de la lava (es calcula una vegada per camí)
   const aprop = e => { const P = tdbP(e), W = mon(); if (!W.lava) return false; P.lavaT ||= Array.from({ length: Math.ceil(P.total / 40) + 1 }, (_, i) => aLava(...P.at(Math.min(P.total, i * 40)), W) < C.r); return P.lavaT[Math.round(e.dist / 40)]; };
+  tdbForjaAprop = aprop;
   // la crosta: para un 60 % del mal i es trenca a colps (els compta tdbHitFlash, que només salta amb un colp de veres)
   function crosta(e, d) { e.crN = d.crosta.hits; e.crT = 0; e.guarded = d.crosta.k; e.el?.classList.remove("nua"); }
   { const abans = tdbDamage; tdbDamage = function (e, amount, src, big, tick) { const viva = e.crN > 0 && e.guarded && !tick && amount > 0 && e.hp > 0; abans.apply(this, arguments);

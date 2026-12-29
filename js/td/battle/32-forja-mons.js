@@ -17,7 +17,7 @@ if (tdForjaOn()) {
     if (L.dataset.k !== k) { L.dataset.k = k; L.className = k; L.querySelector("b").textContent = k === "ve" ? "🌋 Ve cendra…" : k === "cau" ? "🌫️ Cau cendra: només el foc i el magma les frenen" : ""; if (!k) tdbT(() => { if (!L.dataset.k) L.remove(); }, 1200); } };
   tdbSistema({ nom: "pluja-cendra", abans: true, quan: W => W.pluja || tdb.cenT != null, tick: (dt, W) => {
     const R = W.pluja; if (!R) { tdb.cendra = false; tdb.cenT = null; return $("tdb-cendra")?.remove(); }
-    if (tdb.enemies.length || tdb.spawnQueue.length) tdb.cenT = (tdb.cenT || 0) + dt; else if (!tdb.cendra) return capa(""); // (el rellotge només corre amb distraccions al mapa)
+    if (tdb.enemies.length || tdb.spawnQueue.length) tdb.cenT = (tdb.cenT || 0) + dt * (tdb.cendra ? 1 : 1 + (tdb.plouK || 0)); else if (!tdb.cendra) return capa(""); // (el rellotge només corre amb distraccions al mapa)
     const q = (tdb.cenT || 0) % (R.cada + R.dur), cau = q >= R.cada; tdb.cendra = cau; capa(cau ? "cau" : q >= R.cada - R.avis ? "ve" : "");
     if (cau) for (const e of tdb.enemies) if (!(e.cenOk > tdb.time)) { e.stunT = 0; e.slowT = 0; e.slowMult = 1; if (e.revT > 0) e.revT = 0; }
   } });
@@ -27,7 +27,7 @@ if (tdForjaOn()) {
   // r: fins on arriba a les criatures · cau: des d'on compta una caiguda · puja: per caiguda (cap: per cada cap o gegant) · baixa: per segon · mes: quant de més, roent del tot
   const Q = { r: 205, cau: 350, puja: 0.1, cap: 0.4, baixa: 1 / 45, mes: 0.6 };
   const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
-  { const f = tdbAuraMult; tdbAuraMult = t => f(t) * (1 + (t.encK || 0)); }
+  { const f = tdbAuraMult; tdbAuraMult = t => f(t) * (1 + (t.encK || 0)) * (tdb.cendra ? 1 + (tdb.cenArt ??= tdArtBonus("cendra")) : 1); }
   const pintaEnc = (i, k, colp) => { const g = document.querySelector(`#tdb-bg .fj-enc[data-i="${i}"]`); if (!g) return; g.querySelector(".ro").style.opacity = k; if (colp && tdbFxOn()) tdbRestart(g, "colp"); };
   tdbSistema({ nom: "encluses", quan: W => W.encluses, tick: (dt, W) => {
     const E = tdb.enc ||= W.encluses.map(() => 0);
@@ -55,7 +55,7 @@ if (tdForjaOn()) {
   }
   tdbSistema({ nom: "batec", quan: W => W.batec, tick: (dt, W) => {
     const R = W.batec; if (!tdb.enemies.length && !tdb.spawnQueue.length) return batecCapa(tdb.time < (tdb.batFins || 0) ? "colp" : "");
-    tdb.batT = (tdb.batT || 0) + dt; if (tdb.batT >= R.cada) { tdb.batT = 0; tdb.batFins = tdb.time + 0.9; tdb.batecs = (tdb.batecs || 0) + 1; tdbBatega(); }
+    tdb.batT = (tdb.batT || 0) + dt; if (tdb.batT >= R.cada) { tdb.batT = 0; tdb.batFins = tdb.time + 0.9; tdb.batecs = (tdb.batecs || 0) + 1; tdbBatega(); tdbForjaBatec?.(); }
     batecCapa(tdb.time < (tdb.batFins || 0) ? "colp" : tdb.batT >= R.cada - R.avis ? "ve" : "");
   } });
 
