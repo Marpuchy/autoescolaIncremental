@@ -13,7 +13,8 @@ if (tdForjaOn()) {
   // ---- les criatures del món 1 (29/12): comunes i rares
   const EL = { parabola: "buit", compcalent: "foc", soldador: "magma", portanot: "electric", violeta: "arca", mostracendra: "fisic", sarglava: "magma", lliri: "foc",
     fourier: "buit", bucleforja: "magma", valvula: "aigua", arbredec: "arca", tajinaste: "natura", drontermic: "electric", milafoc: "foc", caragolvolc: "magma",
-    lorenz: "electric", recollector: "foc", martellpilo: "magma", markov: "arca", sequoia: "natura", guaita: "foc", iguanarosa: "foc", espasaplata: "fisic" };
+    lorenz: "electric", recollector: "foc", martellpilo: "magma", markov: "arca", sequoia: "natura", guaita: "foc", iguanarosa: "foc", espasaplata: "fisic",
+    fenix: "foc", drackernel: "magma", stirling: "electric", maxwell: "buit", drago: "natura", mapacolades: "magma", salamandra: "magma", primerbosc: "natura" };
   const D = {
     parabola:     { mode: "fji", subj: "alg", rar: "rar", name: "Paràbola solar", dmg: 19, rate: 1.05, range: 260, cost: 55, role: "focus", focus: { per: 0.14, max: 5 },
                     desc: "Un forn solar amb forma de paràbola: tots els raigs que hi entren rectes van al mateix punt, el focus. D'allí ix la bola de foc. Cada distracció de més que té a l'abast és un raig de més: pega un 14 % més per cada una (fins a un 70 %)." },
@@ -76,6 +77,25 @@ if (tdForjaOn()) {
                     desc: "Només viu dalt d'un volcà de les Galápagos, i en queden un parell de centenars. És de sang freda: es beu la calor de les criatures de prop (235), i la seua, i així no s'han d'aturar. Amb la calor els mossos són més forts, fins a un 130 % més, i cremen. Cada mos en gasta una mica." },
     espasaplata:  { mode: "fjf", subj: "cns", rar: "llegendari", name: "Espasa de plata", dmg: 38, rate: 1, range: 270, cost: 120, role: "plata", plata: { temps: 16, n: 3, mult: 2.6, min: 8 },
                     desc: "Creix damunt de la cendra d'un volcà de Hawaii, tarda fins a noranta anys a florir i només ho fa una vegada. Llança fulles de plata mentre l'espiga creix, tota l'onada. Quan està a punt, tria el moment i florix: tres pluges de plata damunt de totes les distraccions del mapa, ×2,6 cada una. Fins a l'onada següent, res més." },
+  });
+  // les mítiques (29/12). El que fan: battle/36-forja-mitiques.js
+  Object.assign(D, {
+    fenix:        { mode: "fji", subj: "alg", rar: "mitic", name: "Fènix fractal", dmg: 57, rate: 0.85, range: 310, cost: 150, role: "fenix", fenix: { n: 3, k: 0.45, salt: 190, temps: 18, min: 8, mult: 4, dps: 0.5, dur: 4, torna: 1.8 },
+                    desc: "Cada ploma és una còpia menuda de l'ala, i cada barba, una còpia menuda de la ploma. En tocar, la ploma es partix en tres més menudes, i cada una d'eixes, en tres més (cada una, un 45 % de l'anterior). Una vegada per onada crema sencer i torna a nàixer: el foc recorre tots els camins de punta a punta (×4) i les deixa cremant 4 s." },
+    drackernel:   { mode: "fji", subj: "prg", rar: "mitic", name: "Drac del kernel", dmg: 66, rate: 0.85, range: 310, cost: 150, role: "drac", drac: { radius: 80, side: 0.5, cada: 14, para: 1.3 },
+                    desc: "El nucli del sistema és el seu cor: és l'únic que pot parar-ho tot. Les alenades esclaten (80) amb un 50 % per a les del costat. Cada 14 s fa un kernel panic: totes les distraccions del mapa es queden clavades 1,3 s (els caps, un terç), i la més dèbil que no siga un cap, esborrada." },
+    stirling:     { mode: "fji", subj: "maq", rar: "mitic", name: "Motor Stirling", dmg: 58, rate: 1.15, range: 300, cost: 150, role: "stirling", stirling: { per: 0.05, max: 0.4, dps: 0.35, slow: 0.3, dur: 2.5, radius: 65, side: 0.5 },
+                    desc: "Només li cal una cosa: que un costat estiga calent i l'altre fred. Per cada parella d'una criatura calenta (de foc, de magma o prop de la lava) i una de freda (les altres), totes les del mapa ataquen un 5 % més de pressa, fins a un 40 %. Els seus tirs s'alternen: un crema i l'altre alentix, i esguiten (65)." },
+    maxwell:      { mode: "fji", subj: "dad", rar: "mitic", name: "Dimoni de Maxwell", dmg: 60, rate: 1, range: 300, cost: 150, role: "maxwell", porta: { v: 42, slow: 0.5, dps: 0.8, dur: 4, mult: 2.5, radius: 60, side: 0.4 },
+                    desc: "Va nàixer en un experiment imaginari: un ser menut que obri i tanca una porteta i tria qui passa. En posa una a cada camí que té a l'abast. Totes les que la travessen reben ×2,5; a les ràpides, a més, les frena a la mitat, i a les lentes les crema 4 s. Mentrestant llança partícules, que esguiten (60)." },
+    drago:        { mode: "fjf", subj: "mnt", rar: "mitic", name: "Drago mil·lenari", dmg: 56, rate: 0.9, range: 310, cost: 150, role: "drago", saba: { per: 0.01, max: 0.6, cada: 3, len: 190, dur: 6, dps: 0.35, slow: 0.35, n: 3, radius: 65, side: 0.45 },
+                    desc: "No fa anells: ningú sap ben bé quants anys té. Cada onada creix una mica i pega un 1 % més, fins a un 60 %. Si el ferixen, sagna roig. Llança gotes de saba que esguiten (65), i cada 3 tirs la saba corre pel camí 6 s: les que la xafen reben mal i caminen un 35 % més a poc a poc." },
+    mapacolades:  { mode: "fjf", subj: "pin", rar: "mitic", name: "Mapa de colades", dmg: 60, rate: 0.9, range: 320, cost: 150, role: "colades", colada: { len: 480, dps: 0.5, slow: 0.2, radius: 75, side: 0.5 },
+                    desc: "Un quadern que s'obri i el volcà ix del paper. On dibuixa un riu de lava, n'hi ha un: cada onada, en un lloc distint del camí, estiga a l'abast o no, i dura fins a la següent. Les que el travessen es cremen i van un 20 % més a poc a poc. Mentrestant llança llapis, que esclaten (75)." },
+    salamandra:   { mode: "fjf", subj: "fau", rar: "mitic", name: "Salamandra del nucli", dmg: 37, rate: 0.5, range: 330, cost: 150, role: "salamandra", salama: { n: 3, radius: 80, side: 0.6, dps: 0.3, dur: 3, beu: 235, xucla: 0.35, baixa: 0.35 },
+                    desc: "Deien que naixia del foc, i esta sí. Es fica dins de la lava i ix per un altre tros de camí, mossegant: tres mossos seguits, cada un en un lloc, que esguiten (80) i cremen. La calor no la para mai, i refresca les criatures de prop (235)." },
+    primerbosc:   { mode: "fjf", subj: "cns", rar: "mitic", name: "Primer bosc", dmg: 62, rate: 0.95, range: 320, cost: 150, role: "bosc", bosc: { max: 10, prop: 62, slow: 0.35, radius: 120, mult: 1.8, side: 0.45, esquit: 65 },
+                    desc: "Damunt de la lava nova, el primer arbre que naix és l'ohia lehua, i amb ella torna tot. On cau una distracció, al seu abast, naix un arbre al costat del camí: les que hi passen van un 35 % més a poc a poc. Quan ja han eixit totes les de l'onada, el bosc sencer florix alhora i cada arbre fa ×1,8 a les del voltant (120). Si n'hi ha més de deu, florix el més vell." },
   });
   for (const [id, d] of Object.entries(D)) { d.el = EL[id]; TD_DEFENDERS[id] = d; }
 

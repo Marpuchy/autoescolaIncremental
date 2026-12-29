@@ -12,13 +12,14 @@ if (tdForjaOn()) {
     if (q) { q.fins = Math.max(q.fins, tdb.time + F.dur); q.dps = Math.max(q.dps, F.dps); return; } // (si ja crema ací, s'aviva)
     const g = el("g", { class: `tdb-foc${F.lava ? " lava" : ""}` }, $("tdb-lines")), pts = []; for (let s = a; s <= b; s += 14) pts.push(tdbS(...P.at(s)).map(v => v.toFixed(0)).join(","));
     const L = (w, c, o) => `<polyline points="${pts.join(" ")}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" opacity="${o}"/>`, n = Math.max(2, Math.round((b - a) / 30));
-    g.innerHTML = F.lava ? L(62, "#3a1a2a", 0.6) + L(46, "#8a1c0c", 1) + L(34, "#ff5a1e", 1) + L(13, "#ffd25a", 0.9) : L(54, "#2a0c06", 0.55) + L(34, "#ff4a1e", 0.55) + L(14, "#ffb03a", 0.8) + Array.from({ length: n }, (_, i) => { const [x, y] = tdbS(...P.at(a + (b - a) * (i + 0.5) / n)); return `<g transform="translate(${(x + (i % 2 ? 9 : -9)).toFixed(0)} ${(y + (i % 2 ? 8 : -2)).toFixed(0)})"><path class="fl" style="animation-delay:calc(${(-i * 0.23).toFixed(2)}s / var(--tv, 1))" d="M0 0Q-13 -2 -12 -14Q-11 -22 -5 -27Q-2 -30 6 -38Q5 -28 10 -22Q14 -16 12 -9Q10 -1 0 0Z" fill="${i % 2 ? "#ff7a2a" : "#ff4a1e"}" stroke="#ffd25a" stroke-width="2"/></g>`; }).join("");
-    tdb.focs.push({ t, P, a, b, dps: F.dps, slow: F.slow || 0, fins: tdb.time + F.dur, el: g });
+    g.innerHTML = F.saba ? L(40, "#3a0410", 0.6) + L(28, "#a00c22", 1) + L(12, "#ff4a62", 0.85) : F.lava ? L(62, "#3a1a2a", 0.6) + L(46, "#8a1c0c", 1) + L(34, "#ff5a1e", 1) + L(13, "#ffd25a", 0.9) : L(54, "#2a0c06", 0.55) + L(34, "#ff4a1e", 0.55) + L(14, "#ffb03a", 0.8) + Array.from({ length: n }, (_, i) => { const [x, y] = tdbS(...P.at(a + (b - a) * (i + 0.5) / n)); return `<g transform="translate(${(x + (i % 2 ? 9 : -9)).toFixed(0)} ${(y + (i % 2 ? 8 : -2)).toFixed(0)})"><path class="fl" style="animation-delay:calc(${(-i * 0.23).toFixed(2)}s / var(--tv, 1))" d="M0 0Q-13 -2 -12 -14Q-11 -22 -5 -27Q-2 -30 6 -38Q5 -28 10 -22Q14 -16 12 -9Q10 -1 0 0Z" fill="${i % 2 ? "#ff7a2a" : "#ff4a1e"}" stroke="#ffd25a" stroke-width="2"/></g>`; }).join("");
+    tdb.focs.push({ t, P, a, b, dps: F.dps, slow: F.slow || 0, saba: F.saba, fins: tdb.time + F.dur, el: g });
     const M = tdb.focs.filter(o => o.t === t); if (F.max && M.length > F.max) M[0].fins = 0;
   }
+  tdbForjaFoc = foc;
   const focsTick = dt => { for (const q of [...tdb.focs]) {
     if (tdb.time > q.fins || tdb.towers[q.t.slot] !== q.t) { q.el.classList.add("fora"); tdbT(() => q.el.remove(), 350); tdb.focs = tdb.focs.filter(o => o !== q); continue; }
-    for (const o of tdb.enemies) if (o.hp > 0 && !o.def.pile && tdbP(o) === q.P && o.dist >= q.a - 16 && o.dist <= q.b + 16) { o.dot = Math.max(o.dotT > 0 ? o.dot : 0, tdbDm(q.t) * q.dps); o.dotT = Math.max(o.dotT, 0.6); o.dotEl = "foc"; if (q.slow) tdbPermet(() => tdbSlow(o, q.slow, 0.3)); } } };
+    for (const o of tdb.enemies) if (o.hp > 0 && !o.def.pile && tdbP(o) === q.P && o.dist >= q.a - 16 && o.dist <= q.b + 16) { o.dot = Math.max(o.dotT > 0 ? o.dot : 0, tdbDm(q.t) * q.dps); o.dotT = Math.max(o.dotT, 0.6); o.dotEl = q.saba ? "natura" : "foc"; if (q.slow) tdbPermet(() => tdbSlow(o, q.slow, 0.3)); } } };
 
   // ---- el Milà: vola de veres fins a la distracció, solta la branca i torna. En una passada rasant (rasa) encén el camí sencer
   function vola(t, e, rasa) {

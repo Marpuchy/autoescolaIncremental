@@ -1,5 +1,6 @@
 // ===== ESTUDI: COMBAT · la Forja (planeta 5): el Calor, les criatures, les distraccions i els fons del món 1 (l'ordre dels <script> importa) =====
 // S'enganxa als registres de sempre: tdbSistema (07b), tdRols (05b), TDB_FONS (25) i TDB_LLUMS (29). Res actiu durant l'onada (norma de Marc).
+let tdbForjaFoc = null, tdbForjaLlista = null; // (els trossos de camí que cremen, de 31; i les llistes de coses al mapa, de 35)
 let tdbForjaAprop = null; // (e): el tram del camí on és passa prop de la lava
 let tdbForjaKit = null; // el que comparteixen els fons de la Forja: la lava, els buits calents i el kit que esquiva lava, encluses i cor (el fan servir 32 i 33)
 if (tdForjaOn()) {

@@ -76,12 +76,5 @@ Alguna pot eixir de les plantes màgiques (inspirades en Botania): **boca de lav
 - El viatge i el correu d'arribada.
 - **Ordre de Marc (29/12): primer tots els mons, després la resta de criatures.** Mons 2 a 6: **fets** (mapes, llum, mecàniques, distraccions i onades; 29/12). Dibuixos a `art/30-forja-distraccions.js`; el que fan, a `battle/34-forja-distraccions.js`.
 - Revisar les animacions de les criatures quan estiguen totes.
-- **Les huit mítiques**: redibuixades amb volum (`tools/esbossos/forja-mitiques.js`, segona versió), per aprovar. Les habilitats, aprovades per Marc (29/12):
-  - Fènix fractal: cada ploma es partix en tres, i cada una en tres més; una vegada per onada crema sencer i torna a nàixer, i el foc recorre tots els camins.
-  - Drac del kernel: cada cert temps para totes les distraccions un moment i esborra la més dèbil.
-  - Motor Stirling: com més diferència hi ha entre criatures calentes i fredes, més de pressa ataquen totes.
-  - Dimoni de Maxwell: una porta al camí; a les ràpides les frena i a les lentes les crema.
-  - Drago mil·lenari: creix a cada onada; la saba roja corre pel camí, frena i fa mal.
-  - Mapa de colades: un riu de lava nou damunt del camí, cada onada en un lloc distint.
-  - Salamandra del nucli: entra a la lava i ix per un altre tros de camí mossegant; la calor no la para i refresca les del costat.
-  - Primer bosc: on cau una distracció naix un arbre que frena; en acabar l'onada florixen tots alhora i fan mal.
+- **Les huit mítiques**: al joc (29/12), amb els dibuixos de la segona versió (Marc encara els ha de mirar). `art/33-forja-mitiques.js`, `battle/36-forja-mitiques.js`, `td/31-forja-mitiques.css`; prova: `tools/proves/forja-llegendaries.py`. El Primer bosc florix quan ja han eixit totes les de l'onada (si ho fera en acabar, no hi hauria ningú a qui pegar).
+- Amb això l'equip de la Forja està sencer (32 criatures): ara sí que es pot mesurar el balanç de les onades altes.

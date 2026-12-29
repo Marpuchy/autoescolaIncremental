@@ -6,6 +6,8 @@ if (tdForjaOn()) {
   // una llista de coses al mapa (tdb[nom]) que un sistema fa avançar i neteja: pas(o, dt) torna true quan s'acaba
   const llista = (nom, pas) => tdbSistema({ nom, quan: tdbHiHa(nom), tick: dt => { for (const o of [...tdb[nom]]) if (!viva(o.t) || pas(o, dt)) { o.el?.classList.add("fora"); const g = o.el; if (g) tdbT(() => g.remove(), 350); tdb[nom] = tdb[nom].filter(q => q !== o); } } });
 
+  tdbForjaLlista = llista;
+
   // ---- Atractor de Lorenz: la brasa seguix les equacions de veres (σ 10, ρ 28, β 8/3), centrada en el grup més atapeït. Crema el que creua
   function lorenz(q, dt) {
     const t = q.t, L = TD_DEFENDERS.lorenz.lorenz, S = L.mida; if (t.sleepT > 0) return;
