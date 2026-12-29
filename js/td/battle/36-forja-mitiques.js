@@ -31,10 +31,13 @@ if (tdForjaOn()) {
     if (m) tdbLater(0.35, () => { if (!tdbLive() || !(m.hp > 0)) return; const [x, y] = tdbHead(m); tdbGz("fm-rm", x, y, Array.from({ length: 14 }, (_, i) => `<rect class="px" style="--x:${(i * 37 % 90) - 45}px;--y:${-30 - i * 53 % 70}px" x="${(i % 4) * 15 - 30}" y="${Math.floor(i / 4) * 15 - 30}" width="13" height="13" fill="${i % 3 ? "#3fdc8a" : "#eafff2"}"/>`).join(""), 800); tdbDamage(m, m.hp * 60 + 1, t, true); });
   }
 
-  // ---- Motor Stirling: per cada parella de calenta i freda, totes van més de pressa
-  const calenta = t => ["foc", "magma"].includes(TD_DEFENDERS[t.id].el) || t.calR > 1 || t.cal > 0.15;
-  tdbSistema({ nom: "stirling", quan: () => tdb.stirling, tick: dt => { if ((tdb.stT = (tdb.stT || 0) - dt) > 0) return; tdb.stT = 0.5; const T = torres(), M = T.filter(t => TD_DEFENDERS[t.id].stirling && !(t.sleepT > 0)), K = TD_DEFENDERS.stirling.stirling; if (!T.some(t => TD_DEFENDERS[t.id].stirling)) tdb.stirling = false;
-    const c = T.filter(calenta).length, n = Math.min(c, T.length - c), k = M.length ? Math.min(K.max, n * K.per * ab(M[0])) : 0; for (const t of T) t.stirR = 1 + k; for (const t of M) if (t.stK !== k) { t.stK = k; t.svg?.style.setProperty("--volta", F(2.6 - k * 5)); } } });
+  // ---- Alt forn: les que cauen a prop són mineral; en omplir-se, el ferro líquid ix pel camí cap a les que vénen
+  tdbSistema({ nom: "altforn", mort: e => { if (e.def.fake || e.def.pile) return; const c = tdbPos(e); for (const t of torres()) { const K = TD_DEFENDERS[t.id].forn; if (!K || D(tdbTPos(t), c) > t.stats.range) continue; t.mineral = Math.min(K.ple, (t.mineral || 0) + (gros(e) ? K.gros : 1)); t.svg?.style.setProperty("--mineral", (t.mineral / K.ple).toFixed(2)); tdbRestart(t.svg, "menja"); } } });
+  function colada(t) {
+    const K = TD_DEFENDERS.altforn.forn, L = punts(t).filter(({ P, d }) => vives().some(o => tdbP(o) === P && o.dist < d && o.dist > d - 105 - K.len)); if (!L.length) return; t.mineral = 0; t.svg?.style.setProperty("--mineral", 0); tdbRestart(t.svg, "cola"); tdbSay(t, "colada!", "#ffb03a"); if (tdbFxOn()) tdbShakeMap?.(4, 260);
+    for (const { P, d } of L) { const b = d - 60, a = Math.max(0, b - K.len); tdbForjaFoc(t, P, (a + b) / 2, { len: b - a, dur: K.dur, dps: K.dps, slow: K.slow, lava: true, corre: true }); (tdb.colades5 ||= []).push({ t, P, d: b, b, a, toc: new Set() }); }
+  }
+  tdbForjaLlista("colades5", (q, dt) => { const K = TD_DEFENDERS.altforn.forn; q.d -= dt * K.len / 1.1; for (const o of vives()) if (tdbP(o) === q.P && o.dist >= q.d - 20 && o.dist <= q.b + 20 && !q.toc.has(o)) { q.toc.add(o); tdbDamage(o, tdbDm(q.t) * K.mult * ab(q.t), q.t, true); } return q.d <= q.a; });
 
   // ---- Dimoni de Maxwell: una porta a cada camí que té a l'abast
   tdbForjaLlista("portes5", q => { const t = q.t, K = TD_DEFENDERS.maxwell.porta; if (q.k !== t.fmK) return true; for (const o of vives()) { if (tdbP(o) !== q.P) continue; const abans = q.on.get(o); q.on.set(o, o.dist); if (abans == null || abans >= q.d || o.dist < q.d || q.toc.has(o)) continue; q.toc.add(o); const rapida = o.def.speed * (o.speedMult || 1) >= K.v;
@@ -70,7 +73,7 @@ if (tdForjaOn()) {
   tdRols({
     fenix: { viu: t => renaix(t), dispara(t, e) { tdbProjectile(t, e, t.stats.dmg, { from: tdbThrowFrom(t, "c") }); ultim().onHit = (p, o) => parteix(t, o, 1); } },
     drac: { viu: (t, d, dt) => panic(t, dt), dispara(t, e) { const K = TD_DEFENDERS.drackernel.drac; tdbProjectile(t, e, t.stats.dmg, { from: tdbThrowFrom(t, "c") }); ultim().onHit = (p, o) => esguita(p, o, K.radius, K.side, t, "#ff7a3a"); } },
-    stirling: { viu: () => { tdb.stirling = true; }, dispara(t, e) { const K = TD_DEFENDERS.stirling.stirling, i = (t.shots - 1) % 2; tdbProjectile(t, e, t.stats.dmg, { from: tdbThrowFrom(t, "c"), html: TD_ART.stirling.projs[i] }); ultim().onHit = (p, o) => esguita(p, o, K.radius, K.side, t, i ? "#8fe4ff" : "#ff7a3a", q => i ? tdbSlow(q, K.slow, K.dur * ab(t)) : tdbCrema(t, q, K.dps, K.dur)); } },
+    altforn: { viu: t => { if ((t.mineral || 0) >= TD_DEFENDERS.altforn.forn.ple) colada(t); }, dispara(t, e) { const K = TD_DEFENDERS.altforn.forn; tdbProjectile(t, e, t.stats.dmg, { from: tdbThrowFrom(t, "c") }); ultim().onHit = (p, o) => esguita(p, o, K.radius, K.side, t, "#ff7a3a", q => tdbCrema(t, q, K.crema, 2)); } },
     maxwell: { viu: portes, dispara(t, e) { const K = TD_DEFENDERS.maxwell.porta; tdbProjectile(t, e, t.stats.dmg, { from: tdbThrowFrom(t, "c") }); ultim().onHit = (p, o) => esguita(p, o, K.radius, K.side, t, "#ffd23f"); } },
     drago: { dispara(t, e) { const K = TD_DEFENDERS.drago.saba, k = 1 + Math.min(K.max, K.per * tdb.wave), n = (t.saN = (t.saN || 0) + 1) % K.cada === 0; tdbProjectile(t, e, t.stats.dmg * k, { from: tdbThrowFrom(t, "c"), big: n }); if (n) ultim().scale *= 1.4;
       ultim().onHit = (p, o) => { esguita(p, o, K.radius, K.side, t); tdbBurst("brases", ...tdbHead(o), 44, "#d01030"); if (n) tdbForjaFoc(t, tdbP(o), Math.max(0, o.dist - 40), { len: K.len, dur: K.dur * ab(t), dps: K.dps, slow: K.slow, max: K.n, saba: true }); }; } },

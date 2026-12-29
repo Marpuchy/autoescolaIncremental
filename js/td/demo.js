@@ -45,7 +45,7 @@ const TD_DEMO_SCENES = {
   espasaplata: { view: [340, 130, 840, 582], path: TD_DEMO_ROAD, slots: [[640, 330]], spawn: [["notificacio", "procrastinacio", "notificacio", "notificacio", "procrastinacio"], 3.2], gap: 0.45 },
   fenix: { view: [340, 130, 840, 582], path: TD_DEMO_ROAD, slots: [[640, 330]], spawn: [["notificacio", "procrastinacio", "notificacio", "notificacio", "procrastinacio"], 3.2], gap: 0.45 },
   drackernel: { view: [340, 130, 840, 582], path: TD_DEMO_ROAD, slots: [[640, 330]], spawn: [["notificacio", "procrastinacio", "notificacio", "notificacio", "procrastinacio"], 3.2], gap: 0.45 },
-  stirling: { view: [340, 130, 840, 582], path: TD_DEMO_ROAD, slots: [[640, 330], [450, 330], [860, 330]], allies: ["compcalent", "parabola"], spawn: [["notificacio", "procrastinacio", "notificacio", "notificacio", "procrastinacio"], 3.2], gap: 0.45 },
+  altforn: { view: [340, 130, 840, 582], path: TD_DEMO_ROAD, slots: [[640, 330], [860, 330]], allies: ["martellpilo"], spawn: [["notificacio", "procrastinacio", "notificacio", "notificacio", "procrastinacio"], 3.2], gap: 0.45 },
   maxwell: { view: [340, 130, 840, 582], path: TD_DEMO_ROAD, slots: [[640, 330]], spawn: [["notificacio", "procrastinacio", "notificacio", "notificacio", "procrastinacio"], 3.2], gap: 0.45 },
   drago: { view: [340, 130, 840, 582], path: TD_DEMO_ROAD, slots: [[640, 330]], spawn: [["notificacio", "procrastinacio", "notificacio", "notificacio", "procrastinacio"], 3.2], gap: 0.45 },
   mapacolades: { view: [340, 130, 840, 582], path: TD_DEMO_ROAD, slots: [[640, 330]], spawn: [["notificacio", "procrastinacio", "notificacio", "notificacio", "procrastinacio"], 3.2], gap: 0.45 },

@@ -53,7 +53,7 @@ Normal · cap de l'onada 50 · cap final:
 |---|---|---|---|---|
 | Matemàtiques | Paràbola solar | Sèrie de Fourier | Atractor de Lorenz | Fènix fractal |
 | Programació | Compilador en calent | Bucle de forja | Recol·lector de brossa | Drac del kernel |
-| Màquina | Soldador | Vàlvula de pressió | Martell piló | Motor Stirling |
+| Màquina | Soldador | Vàlvula de pressió | Martell piló | Alt forn |
 | Lògica i dades | Porta NOT tèrmica | Arbre de decisió en flames | Cadena de Màrkov | Dimoni de Maxwell |
 | Monts | **Violeta del Teide** | **Tajinaste roig** | Sequoia gegant | Drago mil·lenari |
 | Quadern | Mostra de cendra | Dron tèrmic | Torre de guaita | Mapa de colades |
@@ -78,4 +78,4 @@ Alguna pot eixir de les plantes màgiques (inspirades en Botania): **boca de lav
 - Revisar les animacions de les criatures quan estiguen totes.
 - **Les huit mítiques**: al joc (29/12), amb els dibuixos de la segona versió (Marc encara els ha de mirar). `art/33-forja-mitiques.js`, `battle/36-forja-mitiques.js`, `td/31-forja-mitiques.css`; prova: `tools/proves/forja-llegendaries.py`. El Primer bosc florix quan ja han eixit totes les de l'onada (si ho fera en acabar, no hi hauria ningú a qui pegar).
 - Amb això l'equip de la Forja està sencer (32 criatures): ara sí que es pot mesurar el balanç de les onades altes.
-- (29/12) Marc: el Dimoni de Maxwell torna al primer dibuix (fet). El Drago canvia de dibuix i el Motor Stirling se'n va: vol una màquina de forja. Opcions per triar a `tools/esbossos/forja-canvis.js`.
+- (29/12) Canvis de Marc: el **Dimoni de Maxwell** torna al primer dibuix; el **Drago**, com el d'Icod (el que més s'assembla al de veres); el **Motor Stirling** se'n va i entra l'**Alt forn** (les que cauen a prop són mineral; amb huit, una colada pel camí). Les altres cinc, aprovades.
