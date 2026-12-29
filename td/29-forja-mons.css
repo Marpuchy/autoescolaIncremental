@@ -31,3 +31,6 @@ body.tdb-away #tdb-batec { display: none; } #tdb-svg.lleu .fj-cor:not(.avisa, .b
 /* les peces dels mons 3 a 6: les flametes */
 .fj-flam { animation: fj-flam 0.9s ease-in-out infinite alternate; } @keyframes fj-flam { from { transform: scale(0.94, 1.08) skewX(-4deg); } to { transform: scale(1.05, 0.92) skewX(5deg); } }
 @media (prefers-reduced-motion: reduce) { .fj-flam { animation: none; } }
+/* les branquies de coure: ondulen com el metall caldo */
+.fj-coure { animation: fj-coure 2.4s ease-in-out infinite; } .fj-coure.c1 { animation-delay: -0.8s; } .fj-coure.c2 { animation-delay: -1.6s; } @keyframes fj-coure { 0%, 100% { transform: rotate(-3deg) scale(0.98, 1.04); } 50% { transform: rotate(4deg) scale(1.04, 0.96); } }
+@media (prefers-reduced-motion: reduce) { .fj-coure { animation: none; } }

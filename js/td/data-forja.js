@@ -273,6 +273,7 @@ if (tdForjaOn()) {
   Object.assign(TD_ARTIFACTS, {
     davantalferrer:  pecaEnclusa({ name: "Davantal de ferrer", icon: "🧑‍🏭", slot: "pell", skin: "davantalferrer", boss: "martinet", world: 803 }, "Cuiro gros, butxaca per al martell i les ulleres al barret."),
     plaquesbasalt:   pecaEnclusa({ name: "Plaques de basalt", icon: "🪨", slot: "pell", boss: "gegantcolumnes", world: 903 }, "Una armadura de sis costats, com la penya."),
+    branqcoure:      peca({ name: "Branquies de coure colat", icon: "🔥", slot: "branquies", boss: "copiamil", world: 804 }, "Tres llengües de coure líquid a cada costat. Cap és còpia d'una altra."),
     coronaterrasses: peca({ name: "Corona de terrasses", icon: "🏞️", slot: "cap", boss: "gueisercec", world: 904 }, "Sis basses menudes de colors que es vessen l'una en l'altra."),
     ganxogrua:       pecaCendra({ name: "Ganxo de grua", icon: "🪝", slot: "ma", boss: "reunioeterna", world: 805 }, "El de la grua que anava sola. Ara el porta algú."),
     bastolava:       pecaCendra({ name: "Bastó de lava", icon: "🌋", slot: "ma", boss: "riunosapaga", world: 905 }, "Una branca de pedra buida. Per dins, el riu encara baixa."),

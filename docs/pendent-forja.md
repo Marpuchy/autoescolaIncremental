@@ -68,8 +68,8 @@ Normal · cap de l'onada 50 · cap final:
 Alguna pot eixir de les plantes màgiques (inspirades en Botania): **boca de lava** (es beu la calor de les veïnes i la torna de colp), **llançapol·len** (no ataca: potencia una altra), **bassal de nèctar** (guarda maná i el torna amb interessos), **campana d'espines** (fa mal al que passa pel costat) i **flor brasera** (crema les restes i dona maná).
 
 ## Aprovat i per fer (Marc, 29/12)
-- **Les peces dels caps finals dels mons 3 a 6**: fetes set (`art/31-forja-peces.js`). Falten les **branquies de coure** (Marc, món 4): les primeres no li van agradar; n'hi ha tres de noves a `tools/esbossos/forja-branquies-coure.js`, per triar.
-- **Les huit llegendàries de la tercera columna**: dibuixades (`tools/esbossos/forja-llegendaries.js`), per aprovar. Després, les huit mítiques.
+- **Les huit peces dels caps finals dels mons 3 a 6**: fetes (`art/31-forja-peces.js`).
+- **Les huit llegendàries de la tercera columna**: dibuixades (`tools/esbossos/forja-llegendaries.js`) i aprovades, amb l'habilitat: Lorenz, una brasa que vola per damunt del camí i no repetix mai; Recol·lector, es menja les de poca vida i carrega el tir; Martell piló, para les del voltant (el doble al costat d'una enclusa); Màrkov, tres estats a l'atzar (foc, gel, brasa); Sequoia, la calor l'accelera i les llavors tallen el pas; Guaita, ho veu tot i marca la més forta; Iguana, beu la calor de les del costat; Espasa de plata, floreix una vegada per onada. Després, les huit mítiques.
 - El balanç de les onades altes: fins que no hi haja èpiques, llegendàries i mítiques no es pot mesurar.
 
 ## Falta
