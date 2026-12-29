@@ -16,7 +16,7 @@ const gmPetal = (R, h = 30) => { const p = []; for (let i = 0; i <= 24; i++) { c
 function tdbGmRosa(t, a, k, full) {
   const [sx, sy] = tdbS(...tdbTPos(t)), R = t.stats.range, hit = new Set();
   for (const o of tdbReal(t)) { const [x, y] = tdbS(...tdbPos(o)); let q = Math.atan2(y - sy, x - sx) - a, d = Math.hypot(x - sx, y - sy); q = Math.atan2(Math.sin(q), Math.cos(q)); if (full || (Math.abs(q) < Math.PI / 6 && d <= R * Math.cos(q * 3) + o.size * 0.35)) hit.add(o); }
-  tdbGz(`gm-petal${full ? " tot" : ""}`, sx, sy, `<g transform="rotate(${(a * 57.2958).toFixed(1)})">${(full ? [0, 1, 2, 3, 4, 5, 6] : [0]).map(i => `<g transform="rotate(${(i * 360 / 7).toFixed(1)})"><g class="pe" style="animation-delay:calc(${(i * 0.06).toFixed(2)}s / var(--tv, 1))"><path d="${gmPetal(R, full ? 25 : 30)}" fill="${(TD_DEFENDERS[t.id].petals || ["#b46aff", "#4ac0ff", "#3dffa8"])[(i + (t.shots || 0)) % 3]}" opacity="0.42" stroke="#f0e8ff" stroke-width="4" stroke-linejoin="round"/><path d="M30 0 H${(R * 0.86).toFixed(0)}" stroke="#fff" stroke-width="3" stroke-dasharray="3 16" stroke-linecap="round" opacity="0.8"/></g></g>`).join("")}</g>`, full ? 1200 : 650, "tdb-lines");
+  if (!TD_DEFENDERS[t.id].petals) tdbGz(`gm-petal${full ? " tot" : ""}`, sx, sy, `<g transform="rotate(${(a * 57.2958).toFixed(1)})">${(full ? [0, 1, 2, 3, 4, 5, 6] : [0]).map(i => `<g transform="rotate(${(i * 360 / 7).toFixed(1)})"><g class="pe" style="animation-delay:calc(${(i * 0.06).toFixed(2)}s / var(--tv, 1))"><path d="${gmPetal(R, full ? 25 : 30)}" fill="${["#b46aff", "#4ac0ff", "#3dffa8"][(i + (t.shots || 0)) % 3]}" opacity="0.42" stroke="#f0e8ff" stroke-width="4" stroke-linejoin="round"/><path d="M30 0 H${(R * 0.86).toFixed(0)}" stroke="#fff" stroke-width="3" stroke-dasharray="3 16" stroke-linecap="round" opacity="0.8"/></g></g>`).join("")}</g>`, full ? 1200 : 650, "tdb-lines");
   for (const o of hit) tdbDamage(o, tdbDm(t) * k, t, full);
   return hit;
 }
@@ -99,9 +99,9 @@ function tdbGmEruga(t, dt) {
 }
 
 // ---- Fenrir: la mossegada i la cacera
-function tdbGmBoca(x, y, s) { // les dues mandíbules que es tanquen
+function tdbGmBoca(x, y, s, c = TD_GLOW.fau, f = "#0c2a30") { // les dues mandíbules que es tanquen
   const d = n => Array.from({ length: 5 }, (_, i) => `L${-34 + i * 17 + 8.5} ${n * 4} L${-34 + (i + 1) * 17} ${n * -14}`).join(" ");
-  tdbGz("gm-boca", x, y, `<g transform="scale(${s})"><g class="bs"><path d="M-44 -30 Q0 -58 44 -30 L34 -14 ${[4, 3, 2, 1, 0].map(i => `L${-34 + i * 17 + 8.5} 6 L${-34 + i * 17} -14`).join(" ")} Z" fill="#0c2a30" stroke="${TD_GLOW.fau}" stroke-width="4" stroke-linejoin="round"/></g><g class="bi"><path d="M-40 28 Q0 52 40 28 L34 14 ${[4, 3, 2, 1, 0].map(i => `L${-34 + i * 17 + 8.5} -5 L${-34 + i * 17} 14`).join(" ")} Z" fill="#0c2a30" stroke="${TD_GLOW.fau}" stroke-width="4" stroke-linejoin="round"/></g></g>`, 520);
+  tdbGz("gm-boca", x, y, `<g transform="scale(${s})"><g class="bs"><path d="M-44 -30 Q0 -58 44 -30 L34 -14 ${[4, 3, 2, 1, 0].map(i => `L${-34 + i * 17 + 8.5} 6 L${-34 + i * 17} -14`).join(" ")} Z" fill="${f}" stroke="${c}" stroke-width="4" stroke-linejoin="round"/></g><g class="bi"><path d="M-40 28 Q0 52 40 28 L34 14 ${[4, 3, 2, 1, 0].map(i => `L${-34 + i * 17 + 8.5} -5 L${-34 + i * 17} 14`).join(" ")} Z" fill="${f}" stroke="${c}" stroke-width="4" stroke-linejoin="round"/></g></g>`, 520);
 }
 const tdbGmFuria = t => tdb.torbOn > tdb.time ? 1 + TD_DEFENDERS.fenrir.furia : 1; // (al Torb, dins de la ràfega)
 function tdbGmDevora(t, o, at) { if (o.hp <= 0 || tdbGmBoss(o) || o.hp > o.maxHp * at) return; tdbTellE(o, "nyac!", TD_GLOW.fau); tdbDamage(o, o.hp * 25, t, true); }

@@ -7,7 +7,7 @@ const TD_MH_PHASES_FORJA = [
   { name: "Calenta", color: "#e08a4a", bolt: ["#e08a4a", "#fff0e0", "#ffc890"] }, { name: "Roent", color: "#ff7a2e", bolt: ["#ff7a2e", "#fff3e0", "#ffe27a"] },
   { name: "Del nucli", color: "#ffb03a", bolt: ["#ff5a1e", "#fff3c0", "#ffe27a"] }].map((m, i) => ({ ...TD_MH_PHASES[i], ...m }));
 const TD_MH_FORJA_DATA = !tdForjaOn() ? {} : {
-  guineuaurora: { name: "Kitsune", el: "foc", el2: "arca", phase4: { dmg: 62, petals: ["#ff5a1e", "#ffb03a", "#ffe27a"], special: { every: 6, type: "noufocs", n: 9, mult: 0.6, dps: 0.35, dur: 3, rosa: 1.4, slow: 0.35, slowDur: 3 } }, desc: [
+  guineuaurora: { name: "Kitsune", el: "foc", el2: "arca", phase4: { dmg: 62, petals: true, special: { every: 6, type: "noufocs", n: 9, mult: 0.6, dps: 0.35, dur: 3, rosa: 1.4, slow: 0.35, slowDur: 3 } }, desc: [
     "Ha arribat a la Forja damunt d'un bassal: el seu iceberg. Li queden tres cues, i mullades. Només llança una espurna fluixa, com qualsevol comuna.",
     "S'ha eixugat damunt d'una roca i li ha crescut una cua que no és d'aurora: és de foc. Fa més mal, però encara dispara a una sola.",
     "Ja en té tres. Li han eixit les marques roges a la cara i torna a dibuixar pètals de la rosa polar.",

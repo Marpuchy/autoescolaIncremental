@@ -91,4 +91,4 @@ Una per assignatura, fusió de les dues de les columnes èpica i llegendària, r
 Kitsune (guineuaurora) · Cèrber (llopgel) · Canó de plasma (canorails) · Mestra dels segells (granarxivera) · Drac de Sant Jordi (drachivern) · Papallona de foc (erugaexp) · Sköll (fenrir) · Parc del Cretaci (parcgel).
 Cinc fases (0 Fosa, 1 Eixuta, 2 Calenta, 3 Roent, 4 Del nucli), la 4 amb la **Gemma del nucli** (món 5). Marc: els dinosaures, amb l'anatomia de veres (de perfil); el Calor no afecta **només** les de tipus magma
 (`nocalor`: Cèrber i Parc del Cretaci). Mal (`abast.py`, Nv. 1): 1 a prop, 106-189; grup de 8, 490-790 (les natives de la Forja: 80-130 i 190-560). Prova: `tools/proves/forja-formes.py`.
-Falta: que Marc en revise les animacions, i les onades altes amb l'equip sencer.
+Animacions refetes el 29/12 (repòs, atac i habilitat de les 8, amb peces articulades). Falta: que Marc les aprove, i les onades altes amb l'equip sencer.
