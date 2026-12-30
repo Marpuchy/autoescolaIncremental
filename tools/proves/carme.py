@@ -17,7 +17,7 @@ with sync_playwright() as p:
         ev("() => { for (const k in TD_DIALEGS) td.npc.vist[k] ||= 1; for (const k in TD_ENCARRECS) td.npc.enc[k] = 90; td.npc.amis.carme = 200; tdSave(); }")
         for m in range(3):
             ev("m => { td.npc.amis.carme = Math.max(td.npc.amis.carme, (m + 1) * 50); }", m); ok(f"{vw}: el sostre és als {(m + 1) * 5} cors", ev("tdAmisSostre('carme')") == (m + 1) * 50 and not ev("tdMissioFalta('carme')"), ev("tdMissioFalta('carme')"))
-            for pas in range(40):
+            for pas in range(44):
                 if ev("tdMisFetes('carme')") > m: break
                 if ev("!!tdMini"):
                     n = ev("tdMini.nom"); ev("""async () => { const J0 = tdMini; for (let i = 0; i < 5000 && tdMini === J0; i++) { if (!J0.feta) { if (J0.colp) { if (Math.abs(J0.fase() - 1) < 0.05) { J0.colp(); } } else { const r = [...J0.cos.querySelectorAll('[data-ona]:not(:disabled)')]; for (const q of r) { q.value = J0.vol[+q.dataset.ona]; q.dispatchEvent(new Event('input', { bubbles: true })); } r[0]?.dispatchEvent(new Event('change', { bubbles: true })); } } await new Promise(r => setTimeout(r, 25)); } }""")

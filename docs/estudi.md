@@ -602,6 +602,10 @@ Tot amagat a la web, com la resta de l'Estació.
 - **On:** el taller de l'Estació (`js/td/carme.js`): Carme es posa darrere de Tòfol, amb la seua forja i la seua taula, i ell es fa a un costat (`TD_NPC_CASA`). Mentre Tòfol no hi viu, la sala està buida i no es pot fer res.
 - Es pot fer des de la primera missió de Carme (els 5 cors), com les fusions dels altres (`tdMetallPot`).
 
+### Quan es crea un personatge nou (norma de Marc, 30/12)
+
+Sempre, sense que ho demane: **interaccions amb tots els altres**. La llista: una escena amb cada un; dues frases seues de cada un i dues de cada un d'ell o ella (`altre`); què diu quan Set o Filomena ja no hi són (`ido`), tant si els va conéixer com si no; que algú isca en les seues missions; i que els altres comenten que ha arribat (`tdFet("arriba", …)`). `tools/proves/xarrada.py` comprova les frases.
+
 ### Carme, personatge de l'Estació (30/12, només en proves)
 
 - **Com Baga**: no ix en recórrer `TD_NPCS`, però té cors, missions, encàrrecs i xarrades amb els mateixos motors (`tdNpcTots` torna els que tenen `TD_MISSIONS`). Es presenta (`carme0`) quan la forja està encesa; llavors es posa `npc.viu.carme`.

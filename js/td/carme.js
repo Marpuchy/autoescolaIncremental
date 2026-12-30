@@ -51,7 +51,7 @@ const tdCarmeAzar = L => { let i; do i = Math.floor(Math.random() * L.length); w
 function tdCarmeParla() { // la porta de xarrada.js
   if (tdlg || !tdCarmeOn()) return; const N = tdMeu().npc, diu = (t, o = {}) => tdDialegObri("xarrada", { qui: ["carme"], nom: "Carme", lin: tdXarraLin("carme", t), ...o });
   if (!tdCarmeFoc()) return N.dit.carmesola ? diu(tdCarmeAzar(TD_CARME_DIU.espera)) : diu(TD_CARME_DIU.sola, { ultima: () => tdNpcFes(q => { q.dit.carmesola = Date.now(); }), despres: () => { if (!$("ship").hidden) tdShipGo(tdShipRoom); } });
-  if (!tdNpcConegut("carme")) { tdNpcFes(q => { q.viu.carme ||= Date.now(); }); return tdDialegObri("carme0"); } // (es presenta)
+  if (!tdNpcConegut("carme")) { tdNpcFes(q => { q.viu.carme ||= Date.now(); }); tdFet("arriba", "carme"); return tdDialegObri("carme0"); } // (es presenta)
   if (!tdMetallPot() || tdViewingOf || !tdMetallLlista().some(k => !tdMetallFet(k))) return tdXarraVa("carme");
   diu(tdCarmeAzar(TD_CARME_DIU.hola), { ultima: () => tdlgTria([["Parlem", () => { tdDialegTanca(); tdXarraVa("carme"); }], ["Blindar una peça", () => { tdDialegTanca(); tdMetallObri(); }]]) });
 }
