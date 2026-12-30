@@ -109,22 +109,23 @@ const tdPlanetaGent = pl => { const w = tdPlanetaNpc(pl); if (!w) return ""; if 
 const tdPlanetaOn = pl => { const w = tdPlanetaNpc(pl); return w ? `<p class="tdsp-on">${tdNpcConegut(w) ? `<b>${TD_NPCS[w].nom}</b> està ${TD_NPC_LLOC[w]?.on || "ací"}.` : "❔ Hi ha algú amagat."}</p>` : ""; };
 
 // ---------------------------------------------------------------- les notes de paper, al quadern (js/td/notes.js)
-// (Marc, 30/12: les pistes no eren clares) davall de l'endevinalla, on és i en què t'has de fixar; i, quan ho has provat prou, la solució
+// (Marc, 30/12) De primeres, només l'endevinalla. Les pistes es demanen una a una (niv[n].clau: 0, 1 on és, 2 en què t'has de fixar); quan ho has provat prou, la solució
 const TDN_INTENTS = 3, tdDeNom = w => (/^[AEIOUÀÈÉÍÒÓÚ]/.test(TD_NPCS[w].nom) ? "d'" : "de ") + TD_NPCS[w].nom;
-const tdNotaClau = P => { const w = TD_WORLDS.find(o => o.id === P.mon), pl = TD_PLANETS.find(o => o.id === tdPlanetOf(w.mode)); return `<div class="tdn-clau"><p>📍 <b>${w.name}</b> · ${pl.name}, món ${w.id % 100} · ${P.quan || `onada ${P.onada}`}</p><p>💡 ${P.clau}</p></div>`; };
+const tdNotaClau = (P, k) => { if (!k) return ""; const w = TD_WORLDS.find(o => o.id === P.mon), pl = TD_PLANETS.find(o => o.id === tdPlanetOf(w.mode)); return `<div class="tdn-clau"><p>📍 <b>${w.name}</b> · ${pl.name}, món ${w.id % 100} · ${P.quan || `onada ${P.onada}`}</p>${k > 1 ? `<p>💡 ${P.clau}</p>` : ""}</div>`; };
+const tdNotaPista = n => { const k = td.estacio.niv[n]?.clau || 0; return tdViewingOf || tdNivellEstat(n) !== "pista" || k > 1 ? "" : `<button class="secondary tdn-ajuda" data-pista="${n}">💡 ${k ? "Una altra pista" : "Una pista"}</button>`; };
 function tdNotaSol(n) {
   if (tdViewingOf || tdNivellEstat(n) !== "pista") return ""; const f = td.estacio.niv[n]?.falla || 0;
-  return tdAjudaToca(n) === 2 ? `<button class="secondary tdn-ajuda" data-solucio="${n}">👁️ Veure la solució</button>` : `<p class="tdn-espera">👁️ La solució, ${n === 7 ? "demà" : `després de ${TDN_INTENTS} combats provant-ho (en portes ${f}) o demà`}.</p>`;
+  return tdAjudaToca(n) === 2 ? `<button class="secondary tdn-ajuda" data-solucio="${n}">👁️ Veure la solució</button>` : (td.estacio.niv[n]?.clau || 0) < 2 ? "" : `<p class="tdn-espera">👁️ La solució, ${n === 7 ? "demà" : `després de ${TDN_INTENTS} combats provant-ho (en portes ${f}) o demà`}.</p>`;
 }
 const tdNotaCos = (n, S = tdMeu()) => { const P = TD_NIVELLS[n].pista[tdNivellMeu()], k = S.estacio.niv[n]?.ajuda || 0;
-  return `<div class="tdn-nota"><svg viewBox="0 0 320 204" aria-hidden="true">${P.dibuix()}</svg><p>«${P.frase}»</p></div>${tdNotaClau(P)}${k ? `<p class="tdn-dit"><b>${TD_NPCS[tdNivellNpc(n)].nom}:</b> ${P.mes.slice(0, k).join(" ")}</p>` : ""}`; };
+  return `<div class="tdn-nota"><svg viewBox="0 0 320 204" aria-hidden="true">${P.dibuix()}</svg><p>«${P.frase}»</p></div>${tdNotaClau(P, S.estacio.niv[n]?.clau || 0)}${k ? `<p class="tdn-dit"><b>${TD_NPCS[tdNivellNpc(n)].nom}:</b> ${P.mes.slice(0, k).join(" ")}</p>` : ""}`; };
 const tdNotaTens = n => { const S = tdMeu(); return tdEstacioOberta() && (n < 7 || tdPecesFetes() >= 6) && (tdNpcConegut(tdNivellNpc(n)) || (S.estacio.niv[n]?.e || 0) > 0); };
 // es pot demanar ajuda mentre no l'has resolta
 const tdNotaAjuda = n => !tdViewingOf && tdNivellEstat(n) === "pista" ? `<button class="tdn-ajuda" data-ajuda="${n}">💬 Demanar ajuda a ${TD_NPCS[tdNivellNpc(n)].nom}</button>` : "";
 function tdPaperets() {
   const S = tdMeu(); if (!tdEstacioOberta() || !S.estacio.nota) return [];
   return [{ id: "planol", html: `<article class="nt-entry"><h4>La nota del plànol</h4><div class="tdn-nota"><p>«${TDN_PLANOL}»</p></div></article>` },
-    ...Object.keys(TD_NIVELLS).map(Number).filter(tdNotaTens).map(n => ({ id: "n" + n, html: `<article class="nt-entry" id="nota-${n}"><h4>La nota ${tdDeNom(tdNivellNpc(n))}${(S.estacio.niv[n]?.e || 0) > 0 ? " ✓" : ""}</h4>${tdNotaCos(n, S)}${tdNotaAjuda(n)}${tdNotaSol(n)}</article>` }))];
+    ...Object.keys(TD_NIVELLS).map(Number).filter(tdNotaTens).map(n => ({ id: "n" + n, html: `<article class="nt-entry" id="nota-${n}"><h4>La nota ${tdDeNom(tdNivellNpc(n))}${(S.estacio.niv[n]?.e || 0) > 0 ? " ✓" : ""}</h4>${tdNotaCos(n, S)}${tdNotaPista(n)}${tdNotaAjuda(n)}${tdNotaSol(n)}</article>` }))];
 }
 function tdNotaObri(n) { tdNotesOpen("estacio"); requestAnimationFrame(() => document.getElementById(`nota-${n}`)?.scrollIntoView({ block: "start" })); }
 function tdNotaDona(n, ...mes) { // acabada de rebre: es veu sola (si n'hi ha més d'una, la resta ja són al quadern)
@@ -144,6 +145,7 @@ function tdAjudaDemana(n) {
   tdNotesClose(); tdDialegObri("ajuda", { qui: [w], nom: "Ajuda", lin: lin.map(l => [w, ...l]), despres: () => tdNotaObri(n) });
 }
 document.addEventListener("click", ev => { const b = ev.target.closest?.("#notes-dialog [data-ajuda]"); if (b) tdAjudaDemana(+b.dataset.ajuda);
+  const q = ev.target.closest?.("#notes-dialog [data-pista]"); if (q) { const n = +q.dataset.pista, v = tdNiv(n), a = q.closest("article"); v.clau = Math.min(2, (v.clau || 0) + 1); tdSave(); a.outerHTML = tdPaperets().find(o => o.id === `n${n}`).html; const c = document.querySelector(`#nota-${n} .tdn-clau p:last-child`); if (c) { c.tabIndex = -1; c.focus({ preventScroll: true }); } return; }
   const s = ev.target.closest?.("#notes-dialog [data-solucio]"); if (s) { const { sol } = TD_NIVELLS[+s.dataset.solucio].pista[tdNivellMeu()], p = document.createElement("p"); p.className = "tdn-sol"; p.tabIndex = -1; p.innerHTML = `<b>La solució:</b> ${typeof sol === "function" ? sol() : sol}`; s.replaceWith(p); p.focus({ preventScroll: true }); } });
 
 // ---------------------------------------------------------------- descobrir-lo: mentre jugues al món de la pista
@@ -162,7 +164,7 @@ tdbSistema({
     const f = tdPistaFirma(); S.quietes = f === S.firma ? S.quietes + 1 : 0; S.firma = f; S.noves = ids.some(id => !S.vistes.has(id)) ? S.noves + 1 : 0; for (const id of ids) S.vistes.add(id);
     if (tdb.wave < q.P.onada) return;
     if (q.P.val(ids, tdb)) return tdNivellObri(q.n);
-    if (q.n !== 7 && !tdb.pistaFalla) { tdb.pistaFalla = true; const f = ++tdNiv(q.n).falla; toast(`📔 La nota ${tdDeNom(tdNivellNpc(q.n))} parla d'este món, però així no s'obri${f < TDN_INTENTS ? ` (intent ${f} de ${TDN_INTENTS})` : ". Al quadern ja pots veure la solució"}`, "info"); } // (un intent per combat, no per onada)
+    if (q.n !== 7 && !tdb.pistaFalla) { tdb.pistaFalla = true; tdNiv(q.n).falla++; } // (un intent per combat, no per onada)
   },
 });
 function tdNivellObri(n) {

@@ -7,7 +7,7 @@ const TD_SAVE_KEY = "estudi-save-v1";
 // Es fan en l'orde que es vulga. (Les partides de proves del 26/12 al matí ho portaven en ordre: fetes, obert, peca)
 function tdEstacioNet(E) {
   const net = (v, m) => Math.max(0, Math.min(m, Math.floor(Number(v)) || 0)), niv = {}, fetes = net(E?.fetes, 7);
-  for (let n = 1; n <= 7; n++) { const v = E?.niv?.[n], e = Math.max(net(v?.e, 3), n <= fetes ? 3 : E?.peca === n ? 2 : E?.obert === n ? 1 : 0), falla = net(v?.falla, 99), ajuda = net(v?.ajuda, 2), llegida = net(v?.llegida, 1); const dia = n === 7 && /^\d{4}-\d\d-\d\d$/.test(v?.dia) ? { dia: v.dia } : null; /* (el dia de la teua agulla: nivells-pistes.js) */ if (e || falla || ajuda || llegida || dia) niv[n] = { e, falla, ajuda, llegida, ...dia }; }
+  for (let n = 1; n <= 7; n++) { const v = E?.niv?.[n], e = Math.max(net(v?.e, 3), n <= fetes ? 3 : E?.peca === n ? 2 : E?.obert === n ? 1 : 0), falla = net(v?.falla, 99), ajuda = net(v?.ajuda, 2), llegida = net(v?.llegida, 1), clau = net(v?.clau, 2); const dia = n === 7 && /^\d{4}-\d\d-\d\d$/.test(v?.dia) ? { dia: v.dia } : null; /* (el dia de la teua agulla: nivells-pistes.js) */ if (e || falla || ajuda || llegida || clau || dia) niv[n] = { e, falla, ajuda, llegida, ...(clau ? { clau } : {}), ...dia }; }
   return { nota: net(E?.nota, 1e14) || (Object.values(niv).some(v => v.e) ? 1 : 0), niv };
 }
 
