@@ -45,6 +45,9 @@ with sync_playwright() as p:
     # sense connexió en obrir, en un dispositiu nou
     N = base(); F = [True]; b, c, pg, pu = nova(p, N, {"estudi-qui": "marc"}, F); juga(pg, 5); pg.wait_for_timeout(5000); F[0] = False; pg.evaluate("cloudProva = 0"); juga(pg, 1); pg.wait_for_timeout(5000)
     ok("sense connexió, una partida buida no xafa la del núvol", len(N[("marc", "estudi")]["data"]["worlds"]) == 4 and mons(pg) == 4, (mons(pg), pu)); b.close()
+    # (30/12) entrar de visita i eixir abans que arribe la partida de l'altre: no ha de tapar la teua
+    N = base(); b, c, pg, pu = nova(p, N, {"estudi-qui": "marc"}); pg.evaluate("() => { const g = cloudGet; cloudGet = async (...a) => { const r = await g(...a); await new Promise(k => setTimeout(k, 900)); return r; }; tdOpenLobby('forestal'); setTimeout(() => tdCloseLobby(), 150); }"); pg.wait_for_timeout(700); pg.evaluate("tdViewingOf && cloudTdLeave()"); pg.wait_for_timeout(2500); juga(pg, 5); pg.wait_for_timeout(5000)
+    ok("eixir d'una visita abans que carregue no tapa la teua", mons(pg) == 4 and len(N[("marc", "estudi")]["data"]["worlds"]) == 4, (mons(pg), pu)); b.close()
     # el de sempre: el mateix dispositiu, tancar i obrir
     N = base(); b, c, pg, pu = nova(p, N, {"estudi-qui": "marc"}); juga(pg, 50); pg.wait_for_timeout(5500); pg.close(); pg = c.new_page(); obri(pg); ok("tancar i obrir: tot igual i es continua guardant", mons(pg) == 4 and saber(pg) >= 1050, saber(pg)); b.close()
 print("\nTOT BÉ" if not mal else f"\n{len(mal)} MAL")

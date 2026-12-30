@@ -246,9 +246,10 @@ async function cloudTdEnter(room) {
   tdSavingSuspended = true;
   td = tdNewState();
   try {
-    const row = await cloudGet(owner, "estudi");
+    const meu = td, row = await cloudGet(owner, "estudi");
+    if (tdViewingOf !== owner || td !== meu) return; // (30/12: has eixit abans que arribara; si la carregara ara, taparia la teua)
     if (row) tdLoad(JSON.stringify(row.data));
-  } catch { toast("⚠️ Sense connexió: no es pot veure la partida", "bad"); }
+  } catch { if (tdViewingOf === owner) toast("⚠️ Sense connexió: no es pot veure la partida", "bad"); }
   if (tdLobbyOpen()) tdRenderLobby();
 }
 function cloudTdLeave() {
