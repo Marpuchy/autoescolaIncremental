@@ -241,3 +241,12 @@ Amagat a la web fins al final. Les mecàniques, amb `tdbSistema` (07b-sistemes.j
 
 **Fet a la sala de control:** pedestal amb el plànol i una tele a la paret esquerra amb els missatges (`js/td/estacio.js`). També el moll, la finestra de diàlegs amb les 12 escenes, l'amistat, els canvis per a sempre i el joc de Set. **Les set sales també estan fetes** (Marc, 26/12: sense personatges, de moment) i s'obrin amb les peces. Les de Set (moll), Ona (mirador), Tòfol (taller) i Filomena (sol; repartiment de Marc, 26/12) estan **buides fins que cada un hi arribe amb el seu equipatge** (secundàries); els mobles dels tres primers ja estan dibuixats, falten els de Filomena. **La part 1 està acabada** (amagada a la web); el que ve és la part 2: els nivells 1 i 2, a la Terra.
 
+
+## Repàs abans d'obrir-la a la web (30/12)
+Provat amb la web simulada, `TD_ESTACIO_LIVE = true` i les partides de veres (només lectura): sense obrir la Glacera sencera no ix res; en acabar-la, còmic, plànol, nota i els quatre personatges, per als dos i també de visita. Cap error. Ni la Forja ni la seua gent hi ixen.
+- **Quan s'obri:** quan tots dos tenen el món 6 de la Glacera (Marc ja el té; Alba anava per la 69 el 30/12 al matí).
+- **Dificultat** (`td-secret.py`, equips de veres del 30/12, sense artefactes ni Úniques; onada on arriben): 1: 30 i 30 · 2: 28 i 30 · 3: 30 i 30 · 4: 30 i 30 · 5: **19** i 30 · 6: 27 i 30 · 7: 44 i 39 (només cal la 20 el mateix dia).
+- **Preus:** les sis primeres peces sumen 425.000 de saber, i ja en tenen 493.000 i 429.000: es podrien pagar totes de colp. Per decidir.
+- **Pes:** l'Estació suma 1,1 MB sense comprimir; els fitxers de la Forja, amagats, 160 KB comprimits de més.
+- **Mòbil** (CPU a un quart): les set sales, a 54-60 quadres per segon. Falta mirar-ho en un de veres.
+- **Falta:** decidir preus i el nivell 5 de Marc, un correu de notes del pegat, i publicar (posar `TD_ESTACIO_LIVE` a true).
