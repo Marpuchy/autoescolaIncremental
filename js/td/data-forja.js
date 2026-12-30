@@ -1,8 +1,8 @@
 // ===== PLANETA 5: LA FORJA · les dades (en construcció) =====
-// Sales, criatures, distraccions i mons. A la web publicada no se'n registra res (TD_FORJA_LIVE, docs/pendent-forja.md). Es carrega darrere de cloud.js perquè
+// Sales, criatures, distraccions i mons. Oberta a la web el 30/12 (amb TD_FORJA_LIVE false no se'n registra res). Es carrega darrere de cloud.js perquè
 // tdA2Test ja puga dir si és la web publicada; a la demostració del grimori (tddemo.html) no hi ha cloud.js i es registra sempre: només s'obri si la criatura ja hi és.
 // Dibuixos: art/28-forja.js · el que fan: battle/30-forja.js · sales i notes: forja.js
-const TD_FORJA_LIVE = false, tdForjaOn = () => TD_FORJA_LIVE || typeof tdA2Test !== "function" || tdA2Test();
+const TD_FORJA_LIVE = true, tdForjaOn = () => TD_FORJA_LIVE || typeof tdA2Test !== "function" || tdA2Test();
 if (tdForjaOn()) {
   Object.assign(TD_MODE_BASE, { fji: "informatic", fjf: "forestal" }); Object.assign(TD_MODE_PLANET, { fji: "forja", fjf: "forja" }); TD_UP_ROOMS.push("fji", "fjf");
   TD_A2_PLANETS.forja = { prev: "glacera", rooms: { informatic: "fji", forestal: "fjf" }, icon: "🌋", name: "La Forja", w0: 800 };

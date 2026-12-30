@@ -1,4 +1,4 @@
-# Planeta 5: la Forja (en preparació, 29/12/2026)
+# Planeta 5: la Forja (oberta a la web el 30/12/2026)
 
 ## Decidit per Marc (29/12)
 - És el primer dels planetes nous.
@@ -26,7 +26,8 @@ Al 6 els dos veuen el mateix Cor. En recuperar-lo, les dues mitats es tornen a a
 - Descartades: la lava que es refreda, els ponts que cauen i els guèisers que espenten.
 
 ## Fet
-- (29/12) **Les dues sales**, només en proves: `fji` (la Fosa) i `fjf` (el Jardí de cendra). Dibuix: `tools/sala-forja.js`; registre, llum i notes: `js/td/forja.js` (`TD_FORJA_LIVE = false`: a la web no se'n registra ni se'n descarrega res). Tres objectes amagats a cada una: Brau, el fonedor, i Alma, la jardinera. Prova: `tools/proves/forja.py`.
+- **Oberta a la web el 30/12** (`TD_FORJA_LIVE = true`, Marc). Fins que els dos no teniu la Glacera, només la silueta (tampoc les notes compten).
+- (29/12) **Les dues sales**: `fji` (la Fosa) i `fjf` (el Jardí de cendra). Dibuix: `tools/sala-forja.js`; registre, llum i notes: `js/td/forja.js` (`TD_FORJA_LIVE = false`: a la web no se'n registra ni se'n descarrega res). Tres objectes amagats a cada una: Brau, el fonedor, i Alma, la jardinera. Prova: `tools/proves/forja.py`.
 - (29/12) **El món 1 de cada sala**, només en proves: 801, el Moll de càrrega, i 901, el Prat de cendra. Dades: `js/td/data-forja.js`; dibuixos: `js/td/art/28-forja.js`; combat i fons: `js/td/battle/30-forja.js`; moviment: `td/27-forja-combat.css`.
   - **El Calor** (`lava` a la fitxa del món; sistema `calor`): a menys de 185 de la lava es dispara un 50 % més de pressa; amb 9 s seguits disparant, s'han d'aturar 2,6 s. Els buits calents tenen clavills al voltant. Les protegides no s'aturen.
   - **Huit criatures:** Paràbola solar (més mal com més distraccions té a l'abast), Compilador en calent (els uns cremen), Soldador (solda amb la de prop), Porta NOT tèrmica (encén; si ja crema, ×1,6), Violeta del Teide (tres boles de màgia, com va dir Marc), Mostra de cendra (nuvolet que alentix), Sargantana de lava (la cua es queda al camí) i Lliri de foc (s'obri quan en cauen a prop).

@@ -226,7 +226,7 @@ const tdNotesOther = () => { const who = cloudWho(); if (!who || PLAYERS[who]?.t
 const tdNotesHave = id => !!(tdNotesMine()[id] || tdNotesOther()[id]);
 const tdNotesCount = () => tdEggsOn().filter(e => tdNotesHave(e.id)).length;
 // (mentre la Glacera no estiga oberta, ni es compten ni es veu que hi haurà un altre lloc)
-const tdPlaceOn = place => { const P = TD_NOTE_PLACES[place]; return (P?.pl !== "glacera" || (typeof tdGlacOn === "function" && tdGlacOn())) && (!P?.quan || !!P.quan()); };
+const tdPlaceOn = place => { const P = TD_NOTE_PLACES[place]; return (P?.pl !== "glacera" || (typeof tdGlacOn === "function" && tdGlacOn())) && (P?.pl !== "forja" || tdA2Unlocked("forja")) && (!P?.quan || !!P.quan()); };
 const tdEggHi = e => !e.quan || !!e.quan() || tdNotesHave(e.id); // (ja hi és? les del desgel ixen amb els dies)
 const tdEggsOn = () => TD_EGGS.filter(e => tdPlaceOn(tdEggPlace(e)) && tdEggHi(e));
 const tdPlaceDone = place => tdNotesOf(place).every(e => tdNotesHave(e.id));
