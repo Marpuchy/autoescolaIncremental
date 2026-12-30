@@ -11,6 +11,9 @@
  * @property {number} onada              a partir de quina onada compta
  * @property {(ids: string[], B) => boolean} val   si les criatures que hi ha posades en acabar l'onada (i el combat, B) la resolen
  * @property {string} frase              el que diu la nota
+ * @property {string} clau               la pista clara, davall de l'endevinalla: en què t'has de fixar (30/12)
+ * @property {string|(() => string)} sol la solució sencera (el botó «Veure la solució»)
+ * @property {string} [quan]             com es diu l'onada, si el número no ho explica
  * @property {string[]} mes              el que et diu qui te la va donar si li demanes ajuda (dues vegades)
  * @property {() => string} dibuix       el dibuix de la nota (320×200)
  */
@@ -19,12 +22,14 @@ const TDN_FULLA = (x, y, c, r) => `<path transform="translate(${x} ${y}) rotate(
 const TD_NIVELLS = {
   1: {
     pista: [
-      { mon: 1, onada: 15, val: ids => ids.length > 0 && ids.length <= 3, frase: "Este prestatge només s'obri quan ningú crida.",
+      { mon: 1, onada: 15, clau: "No importa quines criatures poses: importa quantes.",
+        sol: "Acaba l'onada 15, o una de després, amb 3 criatures o menys al mapa.", val: ids => ids.length > 0 && ids.length <= 3, frase: "Este prestatge només s'obri quan ningú crida.",
         mes: ["És a la Biblioteca Arcana. Quanta menys gent, menys soroll.", "Tres com a molt. I paciència, fins al número del prestatge."],
         // tots els llibres dormen, menys tres; el prestatge és el 15
         dibuix: () => `<path d="M30 168H290" stroke="#6a4a2c" stroke-width="9" stroke-linecap="round"/>${[[34, 150, 58], [34, 133, 50], [34, 116, 55], [224, 150, 60], [230, 133, 48]].map(([x, y, w], i) => `<rect x="${x}" y="${y - 3}" width="${w}" height="15" rx="2" fill="${["#8a7a64", "#9a8a72", "#7d6e5a"][i % 3]}"/><path d="M${x + 8} ${y - 3}v15" stroke="#5d5040" stroke-width="2"/>`).join("")}
           ${TDN_LLIBRE(112, 163, 22, 92, "#a8432f")}${TDN_LLIBRE(142, 163, 26, 106, "#2f6a5a")}${TDN_LLIBRE(178, 163, 20, 84, "#4a559a")}<rect x="138" y="172" width="44" height="24" rx="3" fill="#d9b04a" stroke="#6a4a2c" stroke-width="2.5"/><text x="160" y="190" text-anchor="middle" font-size="18" font-weight="800" fill="#4a3520">15</text>` },
-      { mon: 101, onada: 15, val: ids => { const F = tdFieldsOf("forestal"); return ids.length === F.length && F.every(f => ids.some(id => TD_DEFENDERS[id].subj === f)); }, frase: "Un arbre sense nom és el primer que es talla.",
+      { mon: 101, onada: 15, clau: "Els símbols de les fulles són els camps de les teues criatures.",
+        sol: "Acaba l'onada 15, o una de després, amb 4 criatures justes: una de Gestió de monts, una de Quadern de camp, una de Fauna i una de Conservació.", val: ids => { const F = tdFieldsOf("forestal"); return ids.length === F.length && F.every(f => ids.some(id => TD_DEFENDERS[id].subj === f)); }, frase: "Un arbre sense nom és el primer que es talla.",
         mes: ["És a la Sendera de les Arrels. Cada fulla ve d'una banda diferent.", "Una de cada camp i cap més, fins al número de l'arbre."],
         // un arbre amb un 15 a la placa i quatre fulles als marges, una de cada camp (el seu símbol al costat)
         dibuix: () => `<path d="M146 186Q152 130 148 96H172Q168 130 176 186Z" fill="#7a5a38"/><path d="M160 14C118 12 100 44 112 66C92 84 112 112 140 106C152 116 170 116 182 106C210 112 228 84 208 66C220 44 202 12 160 14Z" fill="none" stroke="#6a8a4a" stroke-width="5" stroke-dasharray="9 7" stroke-linejoin="round"/><rect x="141" y="122" width="38" height="24" rx="3" fill="#e9d8b0" stroke="#4a3520" stroke-width="2.5"/><text x="160" y="140" text-anchor="middle" font-size="17" font-weight="800" fill="#4a3520">15</text>
@@ -104,24 +109,31 @@ const tdPlanetaGent = pl => { const w = tdPlanetaNpc(pl); if (!w) return ""; if 
 const tdPlanetaOn = pl => { const w = tdPlanetaNpc(pl); return w ? `<p class="tdsp-on">${tdNpcConegut(w) ? `<b>${TD_NPCS[w].nom}</b> està ${TD_NPC_LLOC[w]?.on || "ací"}.` : "❔ Hi ha algú amagat."}</p>` : ""; };
 
 // ---------------------------------------------------------------- les notes de paper, al quadern (js/td/notes.js)
+// (Marc, 30/12: les pistes no eren clares) davall de l'endevinalla, on és i en què t'has de fixar; i, quan ho has provat prou, la solució
+const TDN_INTENTS = 3, tdDeNom = w => (/^[AEIOUÀÈÉÍÒÓÚ]/.test(TD_NPCS[w].nom) ? "d'" : "de ") + TD_NPCS[w].nom;
+const tdNotaClau = P => { const w = TD_WORLDS.find(o => o.id === P.mon), pl = TD_PLANETS.find(o => o.id === tdPlanetOf(w.mode)); return `<div class="tdn-clau"><p>📍 <b>${w.name}</b> · ${pl.name}, món ${w.id % 100} · ${P.quan || `onada ${P.onada}`}</p><p>💡 ${P.clau}</p></div>`; };
+function tdNotaSol(n) {
+  if (tdViewingOf || tdNivellEstat(n) !== "pista") return ""; const f = td.estacio.niv[n]?.falla || 0;
+  return tdAjudaToca(n) === 2 ? `<button class="secondary tdn-ajuda" data-solucio="${n}">👁️ Veure la solució</button>` : `<p class="tdn-espera">👁️ La solució, ${n === 7 ? "demà" : `després de ${TDN_INTENTS} combats provant-ho (en portes ${f}) o demà`}.</p>`;
+}
 const tdNotaCos = (n, S = tdMeu()) => { const P = TD_NIVELLS[n].pista[tdNivellMeu()], k = S.estacio.niv[n]?.ajuda || 0;
-  return `<div class="tdn-nota"><svg viewBox="0 0 320 204" aria-hidden="true">${P.dibuix()}</svg><p>«${P.frase}»</p></div>${k ? `<p class="tdn-dit"><b>${TD_NPCS[tdNivellNpc(n)].nom}:</b> ${P.mes.slice(0, k).join(" ")}</p>` : ""}`; };
+  return `<div class="tdn-nota"><svg viewBox="0 0 320 204" aria-hidden="true">${P.dibuix()}</svg><p>«${P.frase}»</p></div>${tdNotaClau(P)}${k ? `<p class="tdn-dit"><b>${TD_NPCS[tdNivellNpc(n)].nom}:</b> ${P.mes.slice(0, k).join(" ")}</p>` : ""}`; };
 const tdNotaTens = n => { const S = tdMeu(); return tdEstacioOberta() && (n < 7 || tdPecesFetes() >= 6) && (tdNpcConegut(tdNivellNpc(n)) || (S.estacio.niv[n]?.e || 0) > 0); };
 // es pot demanar ajuda mentre no l'has resolta
 const tdNotaAjuda = n => !tdViewingOf && tdNivellEstat(n) === "pista" ? `<button class="tdn-ajuda" data-ajuda="${n}">💬 Demanar ajuda a ${TD_NPCS[tdNivellNpc(n)].nom}</button>` : "";
 function tdPaperets() {
   const S = tdMeu(); if (!tdEstacioOberta() || !S.estacio.nota) return [];
   return [{ id: "planol", html: `<article class="nt-entry"><h4>La nota del plànol</h4><div class="tdn-nota"><p>«${TDN_PLANOL}»</p></div></article>` },
-    ...Object.keys(TD_NIVELLS).map(Number).filter(tdNotaTens).map(n => ({ id: "n" + n, html: `<article class="nt-entry" id="nota-${n}"><h4>La nota de ${TD_NPCS[tdNivellNpc(n)].nom}${(S.estacio.niv[n]?.e || 0) > 0 ? " ✓" : ""}</h4>${tdNotaCos(n, S)}${tdNotaAjuda(n)}</article>` }))];
+    ...Object.keys(TD_NIVELLS).map(Number).filter(tdNotaTens).map(n => ({ id: "n" + n, html: `<article class="nt-entry" id="nota-${n}"><h4>La nota ${tdDeNom(tdNivellNpc(n))}${(S.estacio.niv[n]?.e || 0) > 0 ? " ✓" : ""}</h4>${tdNotaCos(n, S)}${tdNotaAjuda(n)}${tdNotaSol(n)}</article>` }))];
 }
 function tdNotaObri(n) { tdNotesOpen("estacio"); requestAnimationFrame(() => document.getElementById(`nota-${n}`)?.scrollIntoView({ block: "start" })); }
 function tdNotaDona(n, ...mes) { // acabada de rebre: es veu sola (si n'hi ha més d'una, la resta ja són al quadern)
   const d = tdNotesBox(), w = tdNivellNpc(n); tdNotesBack ||= document.activeElement;
-  d.innerHTML = `<div class="nt-note new" role="dialog" aria-modal="true" aria-label="La nota de ${TD_NPCS[w].nom}" style="--nc:#c08a30"><p class="nt-kicker">${TD_NPCS[w].nom} t'ha donat ${mes.length ? `${mes.length + 1} notes · són` : "una nota · és"} al quadern</p>${tdNotaCos(n)}<div class="nt-btns"><button class="secondary" data-notes="book" data-place="estacio">📔 Obrir el quadern</button><button data-notes="close">Tancar</button></div></div>`;
+  d.innerHTML = `<div class="nt-note new" role="dialog" aria-modal="true" aria-label="La nota ${tdDeNom(w)}" style="--nc:#c08a30"><p class="nt-kicker">${TD_NPCS[w].nom} t'ha donat ${mes.length ? `${mes.length + 1} notes · són` : "una nota · és"} al quadern</p>${tdNotaCos(n)}<div class="nt-btns"><button class="secondary" data-notes="book" data-place="estacio">📔 Obrir el quadern</button><button data-notes="close">Tancar</button></div></div>`;
   d.hidden = false; d.querySelector('[data-notes="close"]').focus({ preventScroll: true });
 }
 // Demanar ajuda: si veu que no te'n surts, t'ho diu més clar (dues vegades). Ho veu pels combats que has provat i pel temps que fa que tens la nota
-const tdAjudaToca = n => { const f = td.estacio.niv[n]?.falla || 0, h = (Date.now() - (td.npc.vist[TD_NPCS[tdNivellNpc(n)].trobat] || Date.now())) / 36e5; return f >= 3 || h >= 24 ? 2 : f >= 1 || h >= 1 ? 1 : 0; };
+const tdAjudaToca = n => { const f = td.estacio.niv[n]?.falla || 0, h = (Date.now() - (td.npc.vist[TD_NPCS[tdNivellNpc(n)].trobat] || Date.now())) / 36e5; return f >= TDN_INTENTS || h >= 24 ? 2 : f >= 1 || h >= 1 ? 1 : 0; };
 const TD_AJUDA = { tofol: {
   encara: [["enfadat", "Ja? Si encara no ho has provat! Els rellotges tampoc s'arreglen mirant-los."], ["normal", "Torna a llegir-la. I mira bé el dibuix, que l'Elna no feia ni una ratlla de més."]],
   si: [["pensa", "No et surt, eh? A vore… què deia ella, d'això…"]], // (després ve la frase de la pista)
@@ -131,7 +143,8 @@ function tdAjudaDemana(n) {
   if (dona) { v.ajuda++; tdSave(); }
   tdNotesClose(); tdDialegObri("ajuda", { qui: [w], nom: "Ajuda", lin: lin.map(l => [w, ...l]), despres: () => tdNotaObri(n) });
 }
-document.addEventListener("click", ev => { const b = ev.target.closest?.("#notes-dialog [data-ajuda]"); if (b) tdAjudaDemana(+b.dataset.ajuda); });
+document.addEventListener("click", ev => { const b = ev.target.closest?.("#notes-dialog [data-ajuda]"); if (b) tdAjudaDemana(+b.dataset.ajuda);
+  const s = ev.target.closest?.("#notes-dialog [data-solucio]"); if (s) { const { sol } = TD_NIVELLS[+s.dataset.solucio].pista[tdNivellMeu()], p = document.createElement("p"); p.className = "tdn-sol"; p.tabIndex = -1; p.innerHTML = `<b>La solució:</b> ${typeof sol === "function" ? sol() : sol}`; s.replaceWith(p); p.focus({ preventScroll: true }); } });
 
 // ---------------------------------------------------------------- descobrir-lo: mentre jugues al món de la pista
 const tdPistaAqui = W => { if (tdbViewing() || !tdb.idle) return null; for (const n of Object.keys(TD_NIVELLS).map(Number)) { const P = tdNivellEstat(n) === "pista" && TD_NIVELLS[n].pista.find(p => p.mon === W.id); if (P) return { n, P }; } return null; };
@@ -149,7 +162,7 @@ tdbSistema({
     const f = tdPistaFirma(); S.quietes = f === S.firma ? S.quietes + 1 : 0; S.firma = f; S.noves = ids.some(id => !S.vistes.has(id)) ? S.noves + 1 : 0; for (const id of ids) S.vistes.add(id);
     if (tdb.wave < q.P.onada) return;
     if (q.P.val(ids, tdb)) return tdNivellObri(q.n);
-    if (q.n !== 7 && !tdb.pistaFalla) { tdb.pistaFalla = true; tdNiv(q.n).falla++; } // (un intent per combat, no per onada)
+    if (q.n !== 7 && !tdb.pistaFalla) { tdb.pistaFalla = true; const f = ++tdNiv(q.n).falla; toast(`📔 La nota ${tdDeNom(tdNivellNpc(q.n))} parla d'este món, però així no s'obri${f < TDN_INTENTS ? ` (intent ${f} de ${TDN_INTENTS})` : ". Al quadern ja pots veure la solució"}`, "info"); } // (un intent per combat, no per onada)
   },
 });
 function tdNivellObri(n) {
@@ -193,7 +206,7 @@ function tdNivellMunta(n) {
 // ---------------------------------------------------------------- què diu el plànol del tros que toca: [títol, text, botó]
 function tdNivellPlanol(n) {
   const e = TD_ESTACIO[n - 1], on = { terra: "a la Terra", abisme: "a l'Abisme", metropoli: "a la Metròpoli", glacera: "a la Glacera" }[e.on], est = tdNivellEstat(n), w = tdNivellMon(n), T = "Un tros per descobrir";
-  if (est === "pista") return [T, n === 7 && td.estacio.niv[7]?.dia ? `Tens la nota de Filomena. La teua agulla es va fer el ${td.estacio.niv[7].dia.split("-").reverse().slice(0, 2).join("/")}; cal que les dues siguen del mateix dia.` : `Tens la nota de ${TD_NPCS[e.npc].nom}. Diu on buscar, més o menys.`, `<button data-nota="${n}">📔 Llegir la nota</button>`];
+  if (est === "pista") return [T, n === 7 && td.estacio.niv[7]?.dia ? `Tens la nota de Filomena. La teua agulla es va fer el ${td.estacio.niv[7].dia.split("-").reverse().slice(0, 2).join("/")}; cal que les dues siguen del mateix dia.` : `Tens la nota ${tdDeNom(e.npc)}. Diu on buscar, més o menys.`, `<button data-nota="${n}">📔 Llegir la nota</button>`];
   if (est === "obert") { const r = td.worlds[w.id], ara = r?.run?.snap?.wave; return [w.name, `${w.waves.length} onades. La peça és al fons.${ara > 1 ? ` Vas per la ${ara}.` : ""}`, `<button data-nivell="entra" data-n="${n}">⚔️ ${ara > 1 ? "Continuar" : "Entrar"}</button>`]; }
   if (est === "peca") return [tdNivellPeca(w), "Ja la tens. Només falta muntar-la.", `<button data-nivell="munta" data-n="${n}">🔧 Muntar · ✨ ${fmtNum(tdNivellPreu())}</button>`];
   if (n === 7 && tdPecesFetes() < 6) return [T, "És l'última. Abans falten les altres sis.", ""];

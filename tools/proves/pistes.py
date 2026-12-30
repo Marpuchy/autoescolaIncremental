@@ -56,3 +56,11 @@ with sync_playwright() as p:
     r = ev("TD_WORLDS.filter(w => w.secret > 1).map(w => { let m = 1e9; w.slots.forEach((a, i) => w.slots.forEach((b, j) => { if (j > i) m = Math.min(m, Math.hypot(a[0] - b[0], a[1] - b[1])); })); return [w.paths.length, m >= 225, w.slots.length, w.waves.length]; })"); ok("dotze mapes de dues entrades, amb els buits a 225 o més", len(r) == 12 and all(q[:3] == [2, True, 26] for q in r), r)
     ok("cada distracció té dibuix, feblesa i text", ev("TD_WORLDS.filter(w => w.secret).flatMap(w => [...tdWorldTypes(w), ...tdWorldBosses(w)]).every(k => TD_ENEMY_ART[k] && TD_ENEMIES[k].weak)")); b.close()
 print("\nTOT BÉ" if not mal else f"\n{len(mal)} MAL")
+# les pistes clares i la solució (30/12)
+from base import *
+with sync_playwright() as p:
+    b, pg, er, _ = open_page(p, 390, 844, mobile=True); ev = pg.evaluate
+    r = ev("""async () => { await tdAct2Load(); tdDev.unlockAll(); setDevOpen(false); tdFestes = () => []; closeRoom(); tdDev.estacio(0); td.estacio.nota = 1; for (const w of ['tofol', 'ona', 'set', 'filo']) td.npc.vist[TD_NPCS[w].trobat] = Date.now(); const o = [];
+      for (const q of ['informatic', 'forestal']) for (let n = 1; n <= 7; n++) { const P = TD_NIVELLS[n].pista[q === 'forestal' ? 1 : 0], w = TD_WORLDS.find(x => x.id === P.mon); if (!P.clau || !(typeof P.sol === 'function' ? P.sol() : P.sol) || !tdNotaClau(P).includes(w.name)) o.push(n + q); }
+      td.estacio.niv = { 1: { e: 0, falla: 2, ajuda: 0 }, 2: { e: 0, falla: 3, ajuda: 0 } }; tdOpenShip('control'); tdNotesOpen('estacio'); const a = [!!document.querySelector('[data-solucio="1"]'), !!document.querySelector('[data-solucio="2"]')]; document.querySelector('[data-solucio="2"]').click(); return [o, a, !!document.querySelector('#nota-2 .tdn-sol')?.textContent, document.documentElement.scrollWidth <= innerWidth]; }""")
+    bona = r == [[], [False, True], True, True] and not er; print("OK  pistes clares i solució" if bona else f"MAL pistes clares i solució {r} {er}"); b.close()
