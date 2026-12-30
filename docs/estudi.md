@@ -725,6 +725,7 @@ joguets, tres nivells en ordre (`TD_XMAS_LV`; cada un s'obri en acabar l'anterio
 - **Pistes:** el sistema `pistes` mira, en acabar cada onada del món de la pista, si les criatures posades la complixen (`val`).
 - **Notes i missatges:** les de paper, al quadern (`tdPaperets`, pestanya «L'Estació», no compten per al total); a la pantalla de la nau, només els que arriben per holograma (`TD_MISSATGES`).
 - **Pistes** (Marc, 30/12): de primeres només es veu l'endevinalla; res ix sense demanar-ho. El botó «Una pista» ensenya on és (món i onada) i, a la segona, en què t'has de fixar (`clau`; es guarda a `niv[n].clau`). Després de 3 combats provant-ho o d'un dia, el botó «Veure la solució» (`sol`, `tdNotaSol`).
+- **×4** (Marc, 30/12): als nivells secrets i als de la primavera, des de la primera onada (`tdbSpeeds`, 01-obrir.js).
 - **Demanar ajuda** (`tdAjudaDemana`): un botó a cada nota sense resoldre. Et diu una frase més clara si veu que ho has provat (1 combat o 1 hora; la segona, 3 combats o un dia); si no, t'envia a provar-ho.
   - Nivell 1, Marc: Biblioteca Arcana, onada 15 o més, amb tres criatures o menys. Alba: Sendera de les Arrels, onada 15 o més, amb quatre criatures, una de cada camp.
 - **El silenci** (`js/td/battle/24-silenci.js`, `silenci: true`): cada tir suma 1 a la barra (`TD_SOROLL`: 45, baixa 3 per segon). Plena, callen 7 s les tres que més n'han fet, i mentrestant no puja. `soroll`, `crit` i `vibra` a la fitxa d'una distracció la fan créixer.

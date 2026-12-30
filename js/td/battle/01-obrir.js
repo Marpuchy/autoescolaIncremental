@@ -94,8 +94,8 @@ function tdbBossImpact(e) { // cau un cap: pausa d'impacte de 60 ms, sacsejada m
 
 // ---------------------------------------------------------------- obrir i tancar
 // Botó de velocitat: ×1 / ×2, amb la que va marcada. Cada combat comença a ×1 (també el botó)
-// ×4 quan el món ja ha arribat a l'onada 50
-const tdbSpeeds = () => tdb?.idle && (td.worlds[tdb.world.id]?.best || 0) >= TD_IDLE.fastAt ? [1, 2, 4] : [1, 2];
+// ×4 quan el món ja ha arribat a l'onada 50; als nivells de l'Estació i de la primavera, que en tenen 30, des del principi (Marc, 30/12)
+const tdbSpeeds = () => tdb?.idle && (tdb.world.secret || tdb.world.primavera || (td.worlds[tdb.world.id]?.best || 0) >= TD_IDLE.fastAt) ? [1, 2, 4] : [1, 2];
 function tdbSpeedBtn() {
   const b = $("tdb-speed"), sp = tdbSpeeds(), cur = tdb?.speed || 1;
   b.innerHTML = sp.map(v => `<span class="${v === cur ? "sel" : ""}">${v === 1 ? "▶" : v === 2 ? "⏩" : "⏭"} ×${v}</span>`).join("");
