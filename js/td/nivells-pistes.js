@@ -6,8 +6,15 @@ const TDN_L = (d, c = "#6a4a2c", w = 4, ex = "") => `<path d="${d}" fill="none" 
 const TDN_F = (d, f, ex = "") => `<path d="${d}" fill="${f}" ${ex}/>`;
 const TDN_ROB = (x, y, k, gorra) => `<g transform="translate(${x} ${y}) scale(${k})"><rect x="-26" y="-22" width="52" height="42" rx="9" fill="#7a96b8" stroke="#33445a" stroke-width="3"/><rect x="-18" y="-12" width="36" height="17" rx="5" fill="#16202e"/><circle cx="-8" cy="-4" r="4" fill="#6af0ff"/><circle cx="8" cy="-4" r="4" fill="#6af0ff"/>${gorra ? '<path d="M-31 -20Q-30 -44 0 -44T31 -20Z" fill="#24365a"/><path d="M-36 -19H36" stroke="#16202e" stroke-width="7" stroke-linecap="round"/><path d="M0 -40l7 4v7l-7 6l-7 -6v-7Z" fill="#ffd24a"/>' : ""}</g>`;
 const tdnRar = (ids, L) => ids.every(id => L.includes(TD_DEFENDERS[id].rar));
-// els n buits que estan més lluny de qualsevol camí
-function tdnLluny(W, n) { const P = tdb.paths, d = W.slots.map(([x, y], i) => { let m = Infinity; for (const p of P) for (let k = 0; k <= p.total; k += 25) { const [a, b] = p.at(k); m = Math.min(m, Math.hypot(a - x, b - y)); } return [m, i]; }); return d.sort((a, b) => b[0] - a[0]).slice(0, n).map(q => q[1]); }
+// La Deixalleria del Parc: els quatre buits on plantava (els de la vora de fora). (30/12, Alba) Abans eren «els 4 més lluny del camí», però 11 dels 15 estan a la
+// mateixa distància, i el plànol de la nota no era el mapa: no es podia deduir. Ara la nota ensenya el mapa de veres, girat com es veu en este dispositiu.
+const TDN_VORA = [6, 7, 10, 13];
+function tdnPlanol(mon, bons, onada) {
+  const W = TD_WORLDS.find(w => w.id === mon), dret = innerWidth < innerHeight * 0.9, V = W.view, vx = dret ? Math.min(...W.slots.map(p => p[0])) - 110 : V[0], vy = V[1], vw = V[0] + V[2] - vx, vh = V[3], /* (dret, sense el tros d'entrada, on no hi ha buits: es veu més gran) */ S = (x, y) => dret ? [900 - y, x] : [x, y], [ax, ay] = S(vx, dret ? vy + vh : vy), w = dret ? vh : vw, h = dret ? vw : vh, k = Math.min(284 / w, (dret ? 192 : 176) / h);
+  const L = (c, g) => W.paths.map(p => `<path d="M${p.map(q => S(...q).join(" ")).join("L")}" fill="none" stroke="${c}" stroke-width="${g}" stroke-linejoin="round"/>`).join(""), P = ([x, y], i) => { const [a, b] = S(x, y); return bons.includes(i) ? `<circle cx="${a}" cy="${b}" r="46" fill="#3f8a4a" stroke="#1f4a2a" stroke-width="12"/><path d="M${a} ${b + 22}V${b - 8}M${a} ${b}Q${a - 26} ${b - 4} ${a - 24} ${b - 26}Q${a - 2} ${b - 24} ${a} ${b}Q${a + 26} ${b - 4} ${a + 24} ${b - 26}Q${a + 2} ${b - 24} ${a} ${b}" fill="#d8f0b0" stroke="#d8f0b0" stroke-width="7"/>` : `<circle cx="${a}" cy="${b}" r="32" fill="none" stroke="#8a9a78" stroke-width="9" stroke-dasharray="20 14"/>`; };
+  const [cx, cy] = S(...W.crystal), X = 160 - w * k / 2, Y = 100 - h * k / 2;
+  return `<svg x="${X}" y="${Y}" width="${w * k}" height="${h * k}" viewBox="${ax} ${ay} ${w} ${h}"><rect x="${ax}" y="${ay}" width="${w}" height="${h}" fill="#dfe6d0"/>${L("#9a8a68", 112)}${L("#c8b890", 84)}${W.slots.map(P).join("")}<ellipse cx="${cx}" cy="${cy}" rx="44" ry="66" fill="#4ad07a" stroke="#1f6a3a" stroke-width="12"/></svg><rect x="${dret ? 252 : 24}" y="${dret ? 160 : 158}" width="36" height="22" rx="3" fill="#9a8a68"/>${TDN_T(dret ? 270 : 42, dret ? 176 : 174, 15, onada, "#fff")}`;
+}
 Object.assign(TD_NIVELLS, {
   2: { pista: [
     { mon: 5, onada: 15, clau: "Compta quantes n'hi ha d'iguals.",
@@ -53,11 +60,11 @@ Object.assign(TD_NIVELLS, {
       mes: ["Al Desballestament! Joc: hi ha un color que ningú tria mai. Quin és?", "Les comunes i les rares! Només elles, fins a l'onada deu! Elles també volen jugar!"],
       // el registre: les inicials de les línies fan C O M U N E S
       dibuix: () => `<rect x="34" y="8" width="252" height="186" rx="4" fill="#f6eed8" stroke="#b8a070" stroke-width="3"/><path d="M66 8V194" stroke="#d87a6a" stroke-width="2"/>${["Cap visita en tot el torn.", "Onze passos fins a la porta.", "Mire per la finestra.", "Una llum s'apaga, lluny.", "No brilla res, ací.", "Escric açò.", "Set, onada 10."].map((t, i) => `<path d="M40 ${36 + i * 25}H280" stroke="#c8d4e0" stroke-width="1.6"/><text x="74" y="${32 + i * 25}" font-size="15" font-weight="700" fill="#3a4a6a">${t}</text>`).join("")}` },
-    { mon: 504, onada: 10, clau: "No importa què poses: importa on, i com de lluny del camí.",
-        sol: "Acaba l'onada 10, o una de després, amb criatures només als 4 buits més allunyats del camí.", val: (ids, B) => { const S = Object.keys(B.towers).map(Number); return S.length > 0 && S.length <= 4 && S.every(s => tdnLluny(B.world, 4).includes(s)); }, frase: "Algú plantava on ningú plantaria. No ho vaig entendre. Ara tampoc.",
-      mes: ["A la Deixalleria del Parc! La gent es posa sempre al costat del camí. Ell no!", "Hi ha quatre llocs, els més lluny de tot. Només ahí! Fins a l'onada deu!"],
-      // el plànol d'un camí i, molt lluny d'ell, quatre puntets quasi invisibles
-      dibuix: () => `<rect x="16" y="10" width="288" height="180" rx="4" fill="#dfe6d0"/>${TDN_L("M16 74H92V122H176V66H244V140H304", "#9a8a68", 17)}${TDN_L("M16 74H92V122H176V66H244V140H304", "#c8b890", 10)}${[[42, 170], [132, 28], [290, 32], [208, 176]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="4" fill="#7a9a5a" opacity="0.5"/>`).join("")}<rect x="262" y="162" width="34" height="20" rx="3" fill="#9a8a68"/>${TDN_T(279, 177, 14, "10", "#fff")}` },
+    { mon: 504, onada: 10, clau: "La nota és el mapa de veres. Quatre buits hi tenen una planta.",
+        sol: "Acaba l'onada 10, o una de després, amb criatures només als 4 buits que al dibuix de la nota tenen una planta. No cal omplir-los tots, però fora d'ells no n'hi pot haver cap.", val: (ids, B) => ids.length > 0 && Object.keys(B.towers).every(s => TDN_VORA.includes(+s)), frase: "Algú plantava on ningú plantaria. No ho vaig entendre. Ara tampoc.",
+      mes: ["A la Deixalleria del Parc! El plànol és de veres: compara'l amb el mapa!", "Quatre llocs, els que tenen una planta al plànol. Només ahí! Fins a l'onada deu!"],
+      // el mapa de veres, amb una planta en cada un dels quatre buits
+      dibuix: () => tdnPlanol(504, TDN_VORA, 10) },
   ] },
   6: { pista: [
     { mon: 403, onada: 15, clau: "No mires les criatures: mira què portes posat tu.",

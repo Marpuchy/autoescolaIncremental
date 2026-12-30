@@ -112,7 +112,7 @@ Cap no demana estudiar, tindre una criatura concreta ni tocar res durant l'onada
 | A2 | Tòfol | «Els anells es fan a poc a poc. Els rellotges també.» | El número de pàgina: «×1» | El Cor del Bosc, onada 15 sempre a ×1 |
 | A3 | Ona | «Una fulla cada dia, i el dia sis, un bosc!» | El dibuix del kelp té una fulla més en cada racó del full, d'una a sis | La Fosa de la Marea Negra: una criatura nova cada onada, sis seguides |
 | A4 | Ona | «L'aigua, amb aigua. I el que és verd, amb verd.» | Dues taques de tinta: una gota i una fulla | Els Escalons de la Marea Negra, onada 15 només amb Aigua i Natura |
-| A5 | Set | «Algú plantava on ningú plantaria. No ho vaig entendre. Ara tampoc.» | Al plànol del fons, quatre puntets quasi invisibles, lluny del camí | La Deixalleria, onada 10 només als quatre buits més allunyats |
+| A5 | Set | «Algú plantava on ningú plantaria. No ho vaig entendre. Ara tampoc.» | El dibuix és el mapa de veres (girat com al dispositiu), amb una planta en quatre buits de la vora | La Deixalleria, onada 10 només en eixos quatre buits (`TDN_VORA`). Fins al 30/12 eren «els més allunyats», però 11 dels 15 empataven i no es podia deduir |
 | A6 | Set | «Ordre: que no s'adorma ningú. Jo no dorm. Problema resolt.» | Totes les finestres del dibuix són a fosques, menys les que tenen un generador al costat | El Parc a les Fosques, una apagada sencera sense cap criatura adormida |
 | 7 | Filomena | «Dos agulles, un sol fil. Primer l'una i després l'altra, el mateix dia; si no, es desfà tot.» | Al mànec de les agulles: l'esquerra, una mina de gel, amb un punt fet; la dreta, un pi, amb dos | Marc passa l'onada 20 del Cor del glaciar i, el mateix dia, Alba la de la Boca |
 
