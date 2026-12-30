@@ -30,8 +30,8 @@ function tdShareLocal(who) { try { const d = JSON.parse(localStorage.getItem(tdS
 function tdShareStore() {
   if (!tdShareTest() || !tdShareOn()) return;
   const owned = Object.fromEntries(Object.entries(td.owned).filter(([id]) => !tdUniq(id) && tdBase(tdModeOf(id)) === tdLoanRoom()));
-  const abyss6 = tdClearedIn(tdLoanRoom() === "forestal" ? "abf" : "abi", 6), metro6 = tdClearedIn(tdLoanRoom() === "forestal" ? "mtf" : "mti", 6), glac6 = tdClearedIn(tdLoanRoom() === "forestal" ? "glf" : "gli", 6); // (per als Cors dels planetes)
-  try { localStorage.setItem(tdShareKey(tdShareWho()), JSON.stringify({ share: td.share, loan: td.loan, loan2: td.loan2, owned, abyss6, metro6, glac6, estacio: td.estacio })); } catch {}
+  const abyss6 = tdClearedIn(tdLoanRoom() === "forestal" ? "abf" : "abi", 6), metro6 = tdClearedIn(tdLoanRoom() === "forestal" ? "mtf" : "mti", 6), glac6 = tdClearedIn(tdLoanRoom() === "forestal" ? "glf" : "gli", 6), forja6 = tdClearedIn(tdLoanRoom() === "forestal" ? "fjf" : "fji", 6); // (per als Cors dels planetes)
+  try { localStorage.setItem(tdShareKey(tdShareWho()), JSON.stringify({ share: td.share, loan: td.loan, loan2: td.loan2, owned, abyss6, metro6, glac6, forja6, estacio: td.estacio })); } catch {}
 }
 function tdShareRestore() {
   if (!tdShareTest() || !tdShareOn()) return;
@@ -41,7 +41,7 @@ function tdShareRestore() {
 
 // (26/12) el mapa i la nau depenen de la partida de l'altre (els Cors, la Glacera, l'Estació): en obrir-los es demana i, si canvia alguna cosa, es
 // tornen a pintar. Abans només es demanava en entrar a una sala d'estudi, i fins llavors al mapa faltaven planetes
-const tdAltreClau = () => JSON.stringify([tdPlanetsShown().map(p => p.id), ["abisme", "metropoli", "glacera"].map(tdHeartHave), tdEstacioOberta(), tdShareOther?.data?.npc?.mis, tdShareOther?.data?.npc?.tria]);
+const tdAltreClau = () => JSON.stringify([tdPlanetsShown().map(p => p.id), ["abisme", "metropoli", "glacera", "forja"].map(tdHeartHave), tdEstacioOberta(), tdShareOther?.data?.npc?.mis, tdShareOther?.data?.npc?.tria]);
 function tdAltreMira(id, pinta) { if (!tdShareOn()) return; const abans = tdAltreClau(); tdShareFetch().then(() => { if (!$(id).hidden && !tdViewingOf && tdAltreClau() !== abans) pinta(); }).catch(() => {}); }
 async function tdShareFetch(force = false) {
   if (!tdShareOn()) return null;
@@ -51,7 +51,7 @@ async function tdShareFetch(force = false) {
     tdShareOther = { data: row?.data && typeof row.data === "object" ? row.data : {}, at: Date.now(), ok: true };
   } catch { tdShareOther = { data: tdShareOther?.data || {}, at: Date.now(), ok: tdShareTest() }; }
   const local = tdShareTest() && tdShareLocal(cloudOther()); // proves: el que ha fet l'altre perfil en este navegador
-  if (local) tdShareOther.data = { ...tdShareOther.data, share: local.share, owned: { ...(tdShareOther.data.owned || {}), ...(local.owned || {}) }, abyss6: !!local.abyss6 || tdShareOther.data.abyss6, metro6: !!local.metro6 || tdShareOther.data.metro6, glac6: !!local.glac6 || tdShareOther.data.glac6, estacio: local.estacio || tdShareOther.data.estacio };
+  if (local) tdShareOther.data = { ...tdShareOther.data, share: local.share, owned: { ...(tdShareOther.data.owned || {}), ...(local.owned || {}) }, abyss6: !!local.abyss6 || tdShareOther.data.abyss6, metro6: !!local.metro6 || tdShareOther.data.metro6, glac6: !!local.glac6 || tdShareOther.data.glac6, forja6: !!local.forja6 || tdShareOther.data.forja6, estacio: local.estacio || tdShareOther.data.estacio };
   if (tdShareSync()) tdSave();
   if (typeof tdComicCheck === "function") tdComicCheck(); // (si l'altre ha acabat el món 6 de l'Abisme, ja teniu el Cor)
   if (typeof tdAgullaMira === "function") tdAgullaMira(); if (typeof tdFinalMira === "function") tdFinalMira(); // (la setena peça de l'Estació, entre els dos)

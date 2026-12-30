@@ -101,3 +101,7 @@
 .now .ck-ones { animation: ck-ones 1.5s calc(var(--i, 0) * .22s) ease-out infinite; } @keyframes ck-ones { from { opacity: 1; transform: scale(.7); } to { opacity: 0; transform: scale(1.5); } }
 .now .ck-maca { animation: ck-maca 1.3s .3s cubic-bezier(.7,0,.9,.3) infinite alternate; } @keyframes ck-maca { from { transform: translateY(-54px); } 85%, to { transform: none; } }
 .now .ck-tira { animation: ck-tira 1.4s ease-in-out infinite alternate; } @keyframes ck-tira { from { transform: translateX(0); } to { transform: translateX(var(--x)); } }
+.now .cm-beat2 { transform-origin: 0 0; animation: cm-beat2 1.1s ease-in-out infinite; } @keyframes cm-beat2 { 0%, 45%, 100% { transform: none; } 15% { transform: scale(1.07); } 30% { transform: scale(1.02); } }
+.now .ck-tros { animation: ck-tros .9s .15s cubic-bezier(.1,.8,.3,1) backwards; } @keyframes ck-tros { from { transform: translate(var(--x), var(--y)) scale(.4); opacity: 0; } }
+.now .ck-vola { animation: ck-vola .8s .1s cubic-bezier(.1,.7,.3,1) backwards; } @keyframes ck-vola { from { transform: translate(110px, 40px); } }
+.now .ck-neva { animation: ck-neva 9s linear infinite; } @keyframes ck-neva { from { transform: translateY(-70px); } to { transform: translateY(70px); } }

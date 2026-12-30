@@ -120,6 +120,7 @@ const TD_HEARTS = {
   terra: { name: "El Cor de la Terra", sci: "Te'l van confiar els savis de la Terra", text: ["Un cristall facetat que sura, amb tota la Terra dins: els mars, els boscos i les arrels que la sostenen.", "Guarda el Saber que vau salvar als sis mons. Mentre el tingueu a la nau, la Terra no oblidarà.", "Els savis van dir que cada planeta en té un, i que l'Oblit els busca tots."] },
   abisme: { name: "El Cor de l'Abisme", sci: "Te'l van confiar els savis de l'Abisme, quan tots dos vau arribar al fons", text: ["Una perla negra facetada que sura. Dins, el fons del mar gira com un remolí, ple de llumetes que són els peixos que hi viuen.", "Guarda tot el que vau salvar a l'Abisme: els corrents, la marea, les fumaroles i la foscor on encara hi ha vida.", "Només es pot guanyar entre dos: la Cúpula i l'Estació, alhora."] },
   metropoli: { name: "El Cor de la Metròpoli", sci: "El feien servir de pila, dalt de la Torre central", text: ["Un cristall de neó que sura. Dins hi ha tota la ciutat de nit, amb les finestres enceses.", "El Nucli l'havia endollat per a alimentar els anuncis. Quan el vau traure, la ciutat es va apagar i, per primera vegada en vint anys, s'hi van vore les estrelles.", "Descansa damunt d'una llanda florida: alguna cosa del parc havia de quedar-s'hi."] },
+  forja: { name: "El que queda del Cor de la Forja", sci: "La Forja el va trencar ella mateixa, per a no parar", text: ["Mig vas de ferro, fred i negre. Dins es veu la meitat de les xemeneies; la de les flors ja no hi és.", "Encara té una veta encesa. No crema: només batega, molt a poc a poc.", "La línia de punts és el que falta. No tot el que es trenca es pot tornar a ajuntar."] },
   glacera: { name: "El Cor de la Glacera", sci: "Era al fons del llac, davall de tot el gel", text: ["Un cristall de gel de sis puntes que sura. Dins sempre és la mateixa nit: pins, neu i una aurora que no para de moure's.", "L'Oblit volia desfer-lo amb un sol engabiat. Vau furtar-li'l disfressats de ninots de neu.", "Descansa damunt d'un monticle de neu que no es fon. La flor va eixir sola."] },
 };
 // el Cor de l'Abisme: una perla negra facetada que sura, amb el fons del mar girant dins (remolí i llumetes de
@@ -134,7 +135,7 @@ function tdAbyssHeartSvg() {
     <path d="M-32 -24 L0 -50 L-12 -30 Z" fill="#fff" opacity="0.2"/></g>
     <path d="M-16 56 l2 -8 l3 8 Z M-6 56 l2 -12 l3 12 Z M10 56 l2 -9 l3 9 Z" fill="#f2d23a" stroke="#8a7010" stroke-width="0.8"/><path d="M4 56 q-2 -6 2 -10 M6 52 q4 -2 6 -6" stroke="#ff8ab0" stroke-width="2.4" fill="none" stroke-linecap="round"/>`;
 }
-const tdHeartHave = pl => pl === "terra" ? typeof tdPlanetDone === "function" && tdPlanetDone(tdA2Room()) : pl === "abisme" ? tdAbyssHeart() : pl === "metropoli" ? tdMetroHeart() : pl === "glacera" ? tdGlacHeart() : false;
+const tdHeartHave = pl => pl === "terra" ? typeof tdPlanetDone === "function" && tdPlanetDone(tdA2Room()) : pl === "abisme" ? tdAbyssHeart() : pl === "metropoli" ? tdMetroHeart() : pl === "glacera" ? tdGlacHeart() : pl === "forja" ? tdForjaHeart() : false;
 // (08/12) el Cor de l'Abisme: només quan TOTS DOS heu superat el món 6 de l'Abisme (el de la teua sala i el de l'altre; ho
 // mirem a la partida de l'altre que hi ha al núvol: tdShareOther). El perfil comú de proves té les dues sales a la seua.
 const tdAbyssMine = () => tdClearedIn(tdA2Room() === "forestal" ? "abf" : "abi", 6);
@@ -156,6 +157,12 @@ function tdMetroOther() {
 }
 const tdMetroHeart = () => tdMetroMine() && (tdA2Arrived("glacera") || tdMetroOther());
 // (23/12) el de la Glacera: igual, el món 6 dels dos (606 i 706)
+// el Cor de la Forja (30/12): quan tots dos heu passat el món 6. Es trenca, i a la vitrina només en queda la mitat
+function tdForjaHeart() {
+  const deMarc = tdA2Room() !== "forestal"; if (!tdForjaOn() || !tdClearedIn(deMarc ? "fji" : "fjf", 6)) return false;
+  const who = tdShareWho(); if (!["marc", "parella"].includes(who)) return tdClearedIn(deMarc ? "fjf" : "fji", 6);
+  const D = tdShareOther?.data; return !!D && (!!D.forja6 || (+(D.worlds?.[who === "marc" ? 906 : 806]?.clears) || 0) > 0);
+}
 function tdGlacHeart() {
   if (!tdGlacOn() || !tdClearedIn(tdA2Room() === "forestal" ? "glf" : "gli", 6)) return false;
   const who = typeof tdShareWho === "function" ? tdShareWho() : null;
@@ -188,6 +195,7 @@ function tdHeartSvg(pl) {
   if (pl === "abisme") return tdAbyssHeartSvg();
   if (pl === "metropoli") return tdMetroHeartSvg();
   if (pl === "glacera") return tdGlacHeartSvg();
+  if (pl === "forja") return tdForjaCorSvg("restes");
   if (pl !== "terra") return "";
   // un cristall facetat que sura (no cal que siga un cor): dins, la Terra, que gira a poc a poc; davall, les arrels que la sostenen
   return `<circle r="56" fill="#7fffd0" opacity="0.1"/><circle r="44" fill="#7fffd0" opacity="0.12" class="sh-heart-glow"/>

@@ -1,5 +1,5 @@
 // ===== ESTUDI: DIBUIXOS · Carme, la ferrera de la Forja (picot garser). La va triar Marc el 30/12, amb el davantal de cuir i el martell plantat =====
-// tdCarme({ postura, cara }): postura «dreta» (martell a terra, les mans damunt) o «colpeja» (martell a l'aire; el grup .carme-bra es mou); cara «normal», «cansada» o «por».
+// tdCarme({ postura, cara }): postura «dreta» (martell a terra, les mans damunt), «guarda» (les mans juntes, sense martell) o «colpeja» (martell a l'aire; el grup .carme-bra es mou); cara «normal», «cansada» o «por».
 // El quadre és de 240×256, amb els peus a y = 246. Mentre la Forja no està oberta, a la web no se'n registra res.
 const tdCarme = tdForjaOn() ? (() => {
   const S = (d, f, x = "") => `<path d="${d}" fill="${f}" ${x}/>`, L = (d, c, w, x = "") => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${x}/>`, C = (x, y, r, f, e = "") => `<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${e}/>`;
@@ -28,8 +28,8 @@ const tdCarme = tdForjaOn() ? (() => {
     ${/* cinturó i eines */S("M80 174Q120 186 160 174L161.6 184Q120 197 78.4 184Z", "#3a241a")}${S("M76 184H94V204Q85 209 76 204Z", CU3)}${L("M80 184V174M85 184V170M90 184V175", AC, 3)}${S("M146 184H164V206Q155 211 146 206Z", CU)}${L("M151 186L149 168M158 186L161 168", AC2, 3.6)}${C(155, 180, 2.6, AC3)}
     ${/* cremades del davantal */C(102, 208, 2.6, "#3a1e10", 'opacity=".6"')}${C(136, 212, 3.2, "#3a1e10", 'opacity=".5"')}${C(141, 204, 1.8, "#3a1e10", 'opacity=".5"')}
 `;
-  const dreta = `    ${/* martell plantat */`<g transform="translate(120 146) rotate(180)">${martell(76)}</g>`}
-    ${/* braços: mànega arremangada, avantbraç negre amb les ratlles i mà */S("M80 118Q52 124 46 152Q48 164 60 168L82 158Q86 140 90 130Z", "#3f7f8c")}${S("M160 118Q188 124 194 152Q192 164 180 168L158 158Q154 140 150 130Z", "#2f6470")}
+  const plantat = `<g transform="translate(120 146) rotate(180)">${martell(76)}</g>`;
+  const bracos = `    ${/* braços: mànega arremangada, avantbraç negre amb les ratlles i mà */S("M80 118Q52 124 46 152Q48 164 60 168L82 158Q86 140 90 130Z", "#3f7f8c")}${S("M160 118Q188 124 194 152Q192 164 180 168L158 158Q154 140 150 130Z", "#2f6470")}
     ${S("M46 154Q48 176 66 180Q90 180 112 164L106 148Q88 158 74 156Z", N)}${S("M194 154Q192 176 174 180Q150 180 128 164L134 148Q152 158 166 156Z", N2)}${L("M62 178Q66 170 68 160M78 178Q80 170 81 160M94 173Q94 166 92 158", W, 4)}${L("M178 178Q174 170 172 160M162 178Q160 170 159 160M146 173Q146 166 148 158", W2, 4)}
     ${S("M43 150L78 158L75 168L44 162Z", "#5fa0ac")}${S("M197 150L162 158L165 168L196 162Z", "#3f7f8c")}
     ${ma(118, 170, 0, -1, N2, "#33334a")}${ma(122, 153, 0, 1)}
@@ -39,5 +39,5 @@ const tdCarme = tdForjaOn() ? (() => {
     ${S("M160 118Q186 118 196 138Q200 152 192 162L166 160Q154 146 148 132Z", "#2f6470")}${S("M196 146Q208 158 200 170Q190 178 172 170L176 154Q182 158 180 148Z", N2)}${L("M199 160Q193 160 187 156M190 172Q187 167 183 163", W2, 4)}${S("M199 142L170 154L173 165L201 155Z", "#3f7f8c")}
     ${S("M80 118Q58 126 58 148Q62 164 78 166L98 152Q96 138 92 130Z", "#3f7f8c")}${S("M62 154Q74 178 104 172Q136 164 164 148L156 134Q124 152 98 152Z", N)}${L("M92 173Q94 166 93 156M112 169Q113 161 110 152M132 162Q132 154 127 146", W, 4)}${S("M56 148L84 146L92 158L64 168Z", "#5fa0ac")}
     ${ma(177, 152, 24, -1, N2, "#33334a")}${ma(172, 164, 24, 1)}</g></g></g>`;
-  return ({ postura = "dreta", cara = "normal" } = {}) => `${cosCarme}${postura === "colpeja" ? colpeja : dreta}${mocador}${cap(cara)}${ulleres(46)}`;
+  return ({ postura = "dreta", cara = "normal" } = {}) => `${cosCarme}${postura === "colpeja" ? colpeja : (postura === "dreta" ? plantat : "") + bracos}${mocador}${cap(cara)}${ulleres(46)}`;
 })() : null;
