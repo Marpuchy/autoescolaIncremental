@@ -11,8 +11,39 @@ with sync_playwright() as p:
         b, pg, er, _ = open_page(p, vw, vh, mobile=vw < 500); ev = pg.evaluate; ev(PREP); pg.wait_for_timeout(500)
         ok(f"{vw}: hi és, amb la farga apagada", ev("!!document.querySelector('#ship-scene [data-viu=carme]') && !tdCarmeFoc() && !tdSalaMoblada(4)"))
         ev("tdXarra('carme')"); t = ev("tdlg.D.lin.map(l => l[2]).join(' ')"); ok(f"{vw}: diu que li falta un ajudant", "ajudant" in t, t); ok(f"{vw}: i no obri res", ev(diu) is None and ev("!tdMetallPot() && !tdMetallFes('fusremoli')"))
-        ev("() => { tdDev.carme(true); $('ship-info').hidden = true; tdXarra('carme'); }"); ok(f"{vw}: amb Tòfol, la farga encesa", ev("tdCarmeFoc() && TD_NPC_CASA.tofol[0] > 500 && document.querySelectorAll('#ship-scene [data-viu]').length === 2")); ok(f"{vw}: ho conta i es pot entrar", ev(diu) == ["Vejam-ho", "Més tard"])
-        pg.click("[data-op='0']"); pg.wait_for_timeout(200); n = ev("document.querySelectorAll('[data-mt]').length"); ok(f"{vw}: ixen les dotze", n == 12, n)
+        # es presenta, i les tres missions senceres
+        ev("tdDev.carme(true)"); pg.wait_for_timeout(700); ok(f"{vw}: amb Tòfol, la farga encesa", ev("tdCarmeFoc() && TD_NPC_CASA.tofol[0] > 500 && document.querySelectorAll('#ship-scene [data-viu]').length === 2"))
+        ev("tdXarra('carme')"); ev(diu); ok(f"{vw}: es presenta, i encara no blinda", ev("tdNpcConegut('carme') && tdCor('carme') === 1 && !tdMetallPot()"))
+        ev("() => { for (const k in TD_DIALEGS) td.npc.vist[k] ||= 1; for (const k in TD_ENCARRECS) td.npc.enc[k] = 90; td.npc.amis.carme = 200; tdSave(); }")
+        for m in range(3):
+            ev("m => { td.npc.amis.carme = Math.max(td.npc.amis.carme, (m + 1) * 50); }", m); ok(f"{vw}: el sostre és als {(m + 1) * 5} cors", ev("tdAmisSostre('carme')") == (m + 1) * 50 and not ev("tdMissioFalta('carme')"), ev("tdMissioFalta('carme')"))
+            for pas in range(40):
+                if ev("tdMisFetes('carme')") > m: break
+                if ev("!!tdMini"):
+                    n = ev("tdMini.nom"); ev("""async () => { const J0 = tdMini; for (let i = 0; i < 5000 && tdMini === J0; i++) { if (!J0.feta) { if (J0.colp) { if (Math.abs(J0.fase() - 1) < 0.05) { J0.colp(); } } else { const r = [...J0.cos.querySelectorAll('[data-ona]:not(:disabled)')]; for (const q of r) { q.value = J0.vol[+q.dataset.ona]; q.dispatchEvent(new Event('input', { bubbles: true })); } r[0]?.dispatchEvent(new Event('change', { bubbles: true })); } } await new Promise(r => setTimeout(r, 25)); } }""")
+                    ok(f"{vw}: el joc «{n}» es pot guanyar", not ev("!!tdMini"))
+                elif ev("!!tdComic"): ev("() => { for (let i = 0; i < 12; i++) tdComicNext(); tdComicClose(); }")
+                elif ev("!!tdlg"):
+                    o = ev(diu)
+                    if o: ev("m => { const b = document.querySelectorAll('#td-dialeg [data-op]'); b[m === 1 && tdlg.ops[1][0] !== 'Blindar una peça' ? b.length - 1 : 0].click(); }", m); ev(diu)
+                else:
+                    k = ev("tdMissioBusca('carme')")
+                    if k: ev("k => { const O = TD_OBJECTES[k]; tdOpenShip(O.sala); $('ship-info').hidden = true; }", k); pg.wait_for_timeout(250); ok(f"{vw}: el tros «{k}» es veu i es toca", ev("k => { const r = document.querySelector(`#ship-scene [data-shipspot=\"obj:${k}\"]`); if (!r) return false; tdShipSpot('obj:' + k); return tdMissioBusca('carme') !== k; }", k))
+                    else: ev("() => { tdOpenShip('sala5'); $('ship-info').hidden = true; tdXarra('carme'); const p = document.querySelector('#td-dialeg [data-op]'); }")
+                pg.wait_for_timeout(130)
+                if ev("!!tdlg && tdlg.ops?.[1]?.[0] === 'Blindar una peça'"): ev("document.querySelectorAll('#td-dialeg [data-op]')[0].click()"); pg.wait_for_timeout(80)
+            ev("() => { while (tdlg) tdDialegTanca(); tdOpenShip('sala5'); $('ship-info').hidden = true; }"); pg.wait_for_timeout(300)
+            ok(f"{vw}: missió {m + 1}, feta", ev("tdMisFetes('carme')") == m + 1, ev("td.npc.mis.carme")); ok(f"{vw}: i es veu a la sala", ev("m => m === 0 ? tdMetallPot() && document.querySelectorAll('#ship-scene .npc-sala').length === 0 : !!document.querySelector('#ship-scene .cr-hora')", m))
+            if len(sys.argv) > 1: pg.screenshot(path=f"{sys.argv[1]}/carme-{vw}-m{m + 1}.png")
+        ok(f"{vw}: la tria de la campana", ev("tdTria('campana')") == 2); ok(f"{vw}: a la campana es pot tocar", ev("() => { tdShipSpot('campana'); return document.querySelector('.cr-toc').classList.contains('on'); }"))
+        # escenes, encàrrecs i xarrades
+        ok(f"{vw}: totes les cares existixen", ev("""() => { const C = new Set(TD_CARME_CARES), mal = []; const mira = L => { for (const l of L) { if (l[0] === 'carme' && !C.has(l[1])) mal.push(l[1]); if (l[0] !== 'carme' && TD_ESTACIO_ART[l[0]] && !TD_ESTACIO_ART[l[0]].car[l[1]] && l[1] !== 'curiosa') mal.push(l[0] + l[1]); if (l[3]) { const q = l[3]; } } }; for (const D of Object.values(TD_DIALEGS)) if (D.qui.includes('carme')) mira(D.lin); for (const M of TD_MISSIONS.carme) for (const P of M.passos) if (P.lin) mira(P.qui ? P.lin : P.lin.map(l => ['carme', ...l])); const X = TD_XARRA.carme, T = [...X.normal, ...X.prou, ...[X.festa, X.fet, X.altre].flatMap(o => Object.values(o).flat())]; for (const F of T) { mira(tdXarraLin('carme', F.t)); for (const o of F.o || []) mira(tdXarraLin('carme', o[2])); } return mal; }""") == [], "")
+        for e in ("ratlla", "malla"):
+            r = ev("""async e => { const N = td.npc, E = TD_ENCARRECS[e]; N.viu.baga = N.vist.baga0 = 1; N.amis.baga = N.amis.carme = N.amis.tofol = 150; N.mis.baga = 30; N.mis.tofol = 30; delete N.enc[e]; let n = 0; while (!tdEncMeu(e) && n++ < 12) { const P = tdEncPas(e); if (!P) return 'no pot ' + tdEncN(e); N.dit['enc' + e] = 1; tdOpenShip(P.amb === 'baga' ? 'sala3' : 'sala5'); $('ship-info').hidden = true; if (!tdEncFes(P.amb, e)) return 'no fa ' + n; let k = 0; while (tdlg && k++ < 60) { if (tdlg.estat === 'tria') document.querySelector('#td-dialeg [data-op]').click(); else tdlgAvanca(); } await new Promise(r => setTimeout(r, 120)); while (tdlg) tdDialegTanca(); } return tdEncMeu(e); }""", e); ok(f"{vw}: l'encàrrec «{e}»", r is True, r)
+        for d in ("carmetofol", "carmeona", "carmebaga", "carmeset", "carmefilo"):
+            r = ev("""async d => { const D = TD_DIALEGS[d]; delete td.npc.vist[d]; for (const q of D.qui) { td.npc.viu[q] ||= 1; td.npc.vist[TD_NPCS[q].trobat] ||= 1; td.npc.amis[q] = 150; } tdOpenShip('sala' + ({ ona: 3, baga: 3, set: 1, filo: 3 }[D.qui[0]] || 5)); $('ship-info').hidden = true; tdDialegObri(d); if (!tdlg) return 'no obri'; const n = Object.keys(tdlg.viu).length; if (D.qui[0] !== 'filo' && n < 2) { const v = Object.keys(tdlg.viu).join(); tdDialegTanca(); return 'nomes ' + v; } let k = 0; while (tdlg && k++ < 60) tdlgAvanca(); return tdDialegVist(d); }""", d); ok(f"{vw}: l'escena «{d}»", r is True, r)
+        ev("() => { tdOpenShip('sala5'); $('ship-info').hidden = true; tdDev.fusions(true); tdMetallObri(); }"); pg.wait_for_timeout(200)
+        n = ev("document.querySelectorAll('[data-mt]').length"); ok(f"{vw}: ixen les dotze", n == 12, n)
         s = ev("td.saber")
         pg.click("[data-mt='fusremoli']"); pg.click("[data-mtno]"); ok(f"{vw}: es pot dir que no", ev("td.saber") == s and not ev("td.metall.fusremoli"))
         pg.click("[data-mt='fusremoli']"); pg.click("[data-mtfes='fusremoli']"); ok(f"{vw}: paga i és de metall", ev("td.saber") == s - ev("TD_METALL_PREU") and ev("td.metall.fusremoli > 0"))

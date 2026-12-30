@@ -21,7 +21,7 @@ function tdShipIcon() {
 
 // ---- l'interior: cada sala és una escena en perspectiva (tools/nau.js → js/data/ship-art.js); les portes porten d'una a l'altra
 let tdShipRoom = "control";
-const TD_SHIP_BTN = { "sala:abi": "🟣 Estació del Silenci", "sala:abf": "🟢 Cúpula de kelp", "sala:mti": "🏢 El gratacel", "sala:mtf": "🌳 El parc", "sala:gli": "🧊 L'arxiu", "sala:glf": "🌲 La taigà", "sala:fji": "⚒️ La Fosa", "sala:fjf": "🌺 El Jardí", pc: "💻 Informàtica", bag: "🎒 Forestal", grimori: "📖 Grimori", notes: "📔 Notes", estacio: "🛰️ L'Estació", missatges: "📨 Missatges", "npc:tofol": "💬 Tòfol", "npc:ona": "💬 Ona", "npc:set": "💬 Set", "npc:filo": "💬 Filomena", "npc:baga": "💬 Baga", "npc:carme": "💬 Carme", cistell: "🧺 El cistell", "record:set": "📋 El registre", "record:filo": "🧶 El racó de Filomena", far: "🏮 El far", hora: "🕰️ L'hora", mirar: "🔭 Telescopi", cat: "🐈 Guppy", exit: "🪐 Mapa", lock: "🔒 Tancada", cine: "🎬 Cartellera", "cine:comics": null, "cine:mitics": null, "cine:fusions": null, "cine:gemmes": null, plant: null, case: null, memo: null };
+const TD_SHIP_BTN = { "sala:abi": "🟣 Estació del Silenci", "sala:abf": "🟢 Cúpula de kelp", "sala:mti": "🏢 El gratacel", "sala:mtf": "🌳 El parc", "sala:gli": "🧊 L'arxiu", "sala:glf": "🌲 La taigà", "sala:fji": "⚒️ La Fosa", "sala:fjf": "🌺 El Jardí", pc: "💻 Informàtica", bag: "🎒 Forestal", grimori: "📖 Grimori", notes: "📔 Notes", estacio: "🛰️ L'Estació", missatges: "📨 Missatges", "npc:tofol": "💬 Tòfol", "npc:ona": "💬 Ona", "npc:set": "💬 Set", "npc:filo": "💬 Filomena", "npc:baga": "💬 Baga", "npc:carme": "💬 Carme", obj: null, campana: null, cistell: "🧺 El cistell", "record:set": "📋 El registre", "record:filo": "🧶 El racó de Filomena", far: "🏮 El far", hora: "🕰️ L'hora", mirar: "🔭 Telescopi", cat: "🐈 Guppy", exit: "🪐 Mapa", lock: "🔒 Tancada", cine: "🎬 Cartellera", "cine:comics": null, "cine:mitics": null, "cine:fusions": null, "cine:gemmes": null, plant: null, case: null, memo: null };
 function tdOpenShip(roomId = "control") {
   $("space").hidden = true; cancelAnimationFrame(tdSpaceRaf); document.body.classList.remove("space-open");
   $("ship").hidden = false; tdOnEarth = false;
@@ -51,7 +51,7 @@ function tdShipGo(roomId) {
     return `<g class="sh-exhibit"><svg x="${x}" y="${y}" width="${w}" height="${w}" viewBox="-60 -60 120 120">${tdHeartSvg(pl)}</svg></g>`; };
   const shown = l => !l.memo || tdHeartHave(l.memo) || (tdMemoAll && tdGlacOn()); // els records de cada planeta (Informàtica i Botànica), quan en tens el Cor
   // (el quadern de notes, damunt de la consola de la sala de control; js/td/notes.js)
-  const L = roomId === "control" ? R.layers.flatMap(l => l.also === "exit" ? [l, TD_NOTES_PROP, ...(tdEstacioOberta() ? [tdMissatgesPantalla()] : [])] : l.spot === "cat" && tdEstacioOberta() ? [l, tdEstacioTaula()] : [l]) : [...R.layers, ...tdForjaRecords(roomId)]; // (i el pedestal del plànol i la pantalla dels missatges de l'Estació; js/td/estacio.js)
+  const L = roomId === "control" ? R.layers.flatMap(l => l.also === "exit" ? [l, TD_NOTES_PROP, ...(tdEstacioOberta() ? [tdMissatgesPantalla()] : [])] : l.spot === "cat" ? [...(tdGuppyTaller() ? [] : [l]), ...(tdEstacioOberta() ? [tdEstacioTaula()] : [])] : [l]) : [...R.layers, ...tdForjaRecords(roomId)]; // (i el pedestal del plànol i la pantalla dels missatges de l'Estació; js/td/estacio.js)
   const layers = tdSalaLlum(roomId, L).map((l, i) => {
     const after = R.slotAfter?.[R.layers.indexOf(l)] != null ? item(R.slotAfter[R.layers.indexOf(l)]) : "";
     if (!shown(l)) return after;
@@ -104,6 +104,8 @@ function tdShipSpot(id) {
   else if (id === "notes") tdNotesOpen();
   else if (id === "estacio") tdPlanolOpen();
   else if (id.startsWith("npc:")) tdXarra(id.slice(4));
+  else if (id.startsWith("obj:")) tdObjToca(id.slice(4));
+  else if (id === "campana") tdCarmeToca();
   else if (id.startsWith("record:")) tdRecordObri(id.slice(7));
   else if (id === "far") tdFarObri();
   else if (id === "cistell") tdBagaObri();

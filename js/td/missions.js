@@ -58,7 +58,7 @@ const TD_OBJ_LLOC = { sac: [585, 775, 0.95], amaga1: [1112, 640, 0.52], amaga2: 
 const tdMisN = w => tdMeu().npc.mis[w] || 0, tdMisFetes = w => Math.floor(tdMisN(w) / 10), tdMisPas = w => tdMisN(w) % 10;
 const tdMissio = w => TD_MISSIONS[w]?.[tdMisFetes(w)] || null; // la que toca (o cap, si encara no n'hi ha més de fetes)
 const tdAmisSostre = w => { const M = tdMissio(w); return M ? M.cor * TD_COR : TD_AMIS_MAX; };
-function tdMissioFalta(w) { const M = tdMissio(w); if (!M) return "cors"; if (tdMisPas(w)) return null; /* (començada, ja no es para) */ if (tdCor(w) < M.cor) return "cors"; if (M.peca && tdMeu().estacio.niv[M.peca]?.e !== 3) return "peca"; if (M.lluny && !tdNpcIdo(M.lluny)) return "ido"; return Object.keys(M.cal || {}).find(q => tdCor(q) < M.cal[q]) || (M.cor === 15 && TD_SEN_VAN.includes(w) ? tdFinalFalta(w) : null); }
+function tdMissioFalta(w) { const M = tdMissio(w); if (!M) return "cors"; if (tdMisPas(w)) return null; /* (començada, ja no es para) */ if (tdCor(w) < M.cor) return "cors"; if (M.peca && [].concat(M.peca).some(p => tdMeu().estacio.niv[p]?.e !== 3)) return "peca"; if (M.lluny && !tdNpcIdo(M.lluny)) return "ido"; return Object.keys(M.cal || {}).find(q => tdCor(q) < M.cal[q]) || (M.cor === 15 && TD_SEN_VAN.includes(w) ? tdFinalFalta(w) : null); }
 const tdMissioPosa = (w, n) => tdNpcFes(N => { N.mis[w] = n; });
 const tdMissioAvant = w => tdMissioPosa(w, tdMisN(w) + 1);
 const tdMissioBusca = w => { const M = tdMissio(w); return M && !tdMissioFalta(w) ? M.passos[tdMisPas(w)]?.busca || null : null; };
@@ -100,7 +100,7 @@ function tdObjSvg(sala) { return tdObjAci(sala).map(k => { const O = TD_OBJECTES
   return `${tdObjDibuix(k)}<rect class="hub-hit" data-td="obj:${k}" tabindex="0" role="button" aria-label="${O.nom}" x="${x - 75}" y="${y - (O.treu ? 150 : 90)}" width="150" height="${O.treu ? 155 : 105}" fill="transparent"></rect>`; }).join(""); }
 function tdObjToca(k) {
   const O = TD_OBJECTES[k]; if (tdlg || !tdObjCal(k)) return; if (O.enc) return tdEncTroba(k);
-  const seg = () => { tdMissioAvant(O.de); tdRenderLobby(); };
+  const seg = () => { tdMissioAvant(O.de); if ($("ship").hidden) tdRenderLobby(); else tdShipGo(tdShipRoom); };
   if (!O.lin) { seg(); toast(O.trobat, "good"); return; }
   let fet = false; tdDialegObri("missio", { qui: [O.de], obj: k, nom: "T'he trobat", lin: O.lin.map(l => [O.de, ...l]), ultima: () => { fet = true; }, despres: () => { if (!fet) return; seg(); const P = tdMissio(O.de)?.passos[tdMisPas(O.de)]; if (P && !P.busca) setTimeout(() => tdMissioFes(O.de), 200); } });
 }

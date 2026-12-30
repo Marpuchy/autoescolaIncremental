@@ -24,8 +24,13 @@ const tdDev = {
     tdSave(); tdRefreshAll();
   },
   // les fusions: totes fetes, o totes per fer (amb les peces a nivell 3 i qui les fa, a l'estació)
-  // Carme, al taller. foc: Tòfol hi viu (la farga, encesa); metall: totes les fusionades, ja de metall
-  carme(foc = true, metall = false) { for (const w of [606, 706, 806, 906]) td.worlds[w] = { ...td.worlds[w], best: 100, clears: td.worlds[w]?.clears || 1 }; tdDev.altre({ glac6: 1, forja6: 1 }); if (tdPecesFetes() < 7) tdDev.estacio(7); tdDev.fusions(true); const N = td.npc, ara = Date.now(); if (foc) { N.viu.tofol ||= ara; N.vist[TD_NPCS.tofol.trobat] ||= ara; } else delete N.viu.tofol; if (metall) { N.vist.carme0 ||= ara; N.dit.carme1 ||= ara; } else { delete N.vist.carme0; delete N.dit.carme1; } td.metall = metall ? Object.fromEntries(Object.keys(TD_FUSIONS).map(k => [k, ara])) : {}; td.saber = Math.max(td.saber, 1e6); tdSave(); tdOpenShip("sala5"); },
+  // Carme, al taller. foc: Tòfol hi viu (la farga, encesa); mis: quantes missions seues heu fet (null: encara no us coneixeu); pas: per on va la següent; metall: totes les peces, blindades
+  carme(foc = true, mis = null, pas = 0, metall = false) {
+    if (foc) tdDev.missio10("tofol"); for (const w of [606, 706, 806, 906]) td.worlds[w] = { ...td.worlds[w], best: 100, clears: td.worlds[w]?.clears || 1 }; tdDev.altre({ glac6: 1, forja6: 1, npc: {} }); if (tdPecesFetes() < 7) tdDev.estacio(7); tdDev.fusions(true);
+    const N = td.npc, ara = Date.now(); for (const k of ["viu", "vist"]) for (const q in N[k]) if (q.startsWith("carme")) delete N[k][q]; delete N.dit.carmesola; for (const k of ["ratlla", "malla"]) delete N.enc[k];
+    if (foc) { N.viu.tofol ||= ara; N.mis.tofol = 30; N.amis.tofol = N.amis.ona = 120; } else { delete N.viu.tofol; }
+    N.mis.carme = (mis || 0) * 10 + pas; N.amis.carme = mis == null ? 0 : Math.min(TD_AMIS_MAX, (mis + 1) * 50); if (mis != null) { N.viu.carme = N.vist.carme0 = ara; for (const k in TD_DIALEGS) if (TD_DIALEGS[k].qui.includes("tofol") || TD_DIALEGS[k].qui.includes("carme")) N.vist[k] ||= ara; for (const k in TD_ENCARRECS) if (!["ratlla", "malla"].includes(k)) N.enc[k] = TD_ENC_FET; }
+    td.metall = metall ? Object.fromEntries(Object.keys(TD_FUSIONS).map(k => [k, ara])) : {}; td.saber = Math.max(td.saber, 1e6); tdSave(); setTimeout(() => { $("ship-info").hidden = true; }, 450); tdOpenShip("sala5"); },
   fusions(fetes = true) { if (!fetes) { for (const T of [td, ...Object.values(td.artBank)]) { for (const k in TD_FUSIONS) delete T.artifacts[k]; T.equipped = T.equipped.filter(q => T.artifacts[q]); } for (const w of ["tofol", "ona", "filo", "baga"]) delete td.npc.dit[`fus${w}`]; }
     for (const id of tdDevArts()) td.artifacts[id] = Math.max(td.artifacts[id] || 0, 3); tdSortRoomArtifacts(); if (fetes) for (const k in TD_FUSIONS) tdFusFes(k); tdSave(); tdRefreshAll(); toast(fetes ? "⚗️ Les dotze fusions, fetes" : "⚗️ Les dotze fusions, per fer", "good"); },
   // Desbloqueja tot el joc d'estudi (les dues sales): criatures a ★5 i nivell màxim, artefactes (i pells) de cada
@@ -167,7 +172,7 @@ const tdDev = {
   primavera(dia = null, hora = null) { tdPrimForca = dia === null && hora === null ? null : { ...(dia === null ? {} : { dia }), ...(hora === null ? {} : { hora }) }; if (!$("ship").hidden) tdShipGo(tdShipRoom); else if (!$("td-lobby").hidden) tdRenderLobby(); toast(tdPrimForca ? `🌱 Glacera: ${dia === null ? "" : `dia ${dia} `}${hora === null ? "" : `a les ${hora}`}` : "🌱 Glacera: el dia de veres", "good"); },
   dia() { const N = td.npc, d = 864e5; N.dia = { d: "", n: {}, on: 0 }; for (const k of Object.keys(N.dit)) if (/^(enc|sopar|ido|fardia|primavera|poble)/.test(k)) N.dit[k] -= d; for (const k of Object.keys(N.ult)) N.ult[k] -= d; tdSave(); toast("🌙 Ha passat un dia", "good"); },
   // una missió gran (n: 0, la dels 5 cors; 1, la dels 10), a punt des del pas que es diga
-  mis(w, n = 0, pas = 0) { if (w === "baga") tdDev.baga(n, pas); else if (n === 2) tdDev.missio15(w, pas); else if (n) tdDev.missio10(w, pas); else tdDev.missio(w, pas); },
+  mis(w, n = 0, pas = 0) { if (w === "carme") tdDev.carme(true, n, pas); else if (w === "baga") tdDev.baga(n, pas); else if (n === 2) tdDev.missio15(w, pas); else if (n) tdDev.missio10(w, pas); else tdDev.missio(w, pas); },
   // fer com si fóra una festa ("" per a tornar a la data de veres)
   festa(k = "") { tdDevFesta0 ||= tdFestes; tdFestes = k ? () => [k] : tdDevFesta0; tdDevFesta = k; toast(k ? `🎉 Fem com si fóra: ${k}` : "📅 La data de veres", "good"); },
   // fins on ha arribat l'altra persona (només fins que es recarregue)

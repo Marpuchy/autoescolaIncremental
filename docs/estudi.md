@@ -600,6 +600,15 @@ Tot amagat a la web, com la resta de l'Estació.
 - **Partida:** `td.metall[id]` = quan. A `td.look`, `id` és la peça com era i `m:id` la de metall; sense triar res es veu la de metall (`tdLook`, `tdDeMetall`, `tdSenseM`).
 - **Dibuix:** `TD_METALLS` (`art/38-metalls.js`) va damunt de la peça de sempre; el posa `tdStudentSvg` amb els ids `m:`. El casc d'una pell (`.mt-cap`) no ix si al cap hi ha una altra cosa.
 - **On:** el taller de l'Estació (`js/td/carme.js`): Carme es posa darrere de Tòfol, amb la seua forja i la seua taula, i ell es fa a un costat (`TD_NPC_CASA`). Mentre Tòfol no hi viu, la sala està buida i no es pot fer res.
+- Es pot fer des de la primera missió de Carme (els 5 cors), com les fusions dels altres (`tdMetallPot`).
+
+### Carme, personatge de l'Estació (30/12, només en proves)
+
+- **Com Baga**: no ix en recórrer `TD_NPCS`, però té cors, missions, encàrrecs i xarrades amb els mateixos motors (`tdNpcTots` torna els que tenen `TD_MISSIONS`). Es presenta (`carme0`) quan la forja està encesa; llavors es posa `npc.viu.carme`.
+- **On és cada cosa:** qui és, com es pinta i el metall, `js/td/carme.js`; missions, encàrrecs, escenes, els dos jocs (`colps`, `afinar` i `vent`) i el que canvia a la sala (`tdCarmeCoses`), `carme-missions.js`; xarrades, `carme-xarrades.js`; còmics, `comic-carme.js`. Cares: `TD_CARME_CARES`.
+- **Coses per trobar a les sales de l'Estació:** una fitxa de `TD_OBJECTES` amb `sala: "sala1"`…`"sala7"` (abans, només a les sales d'estudi). `peca` d'una missió pot ser una llista.
+- **La campana** es gronxa a les hores en punt amb CSS (`.cr-hora`: una animació d'una hora, començada amb retard negatiu), sense rellotge.
+- **Guppy** dorm al taller de nit i a la migdiada (`tdGuppyTaller`); mentrestant no és a la sala de control.
 - Proves: `tools/proves/carme.py`. En el mode proves, Estació → Carme.
 
 ### El final de l'Estació i les seues Úniques (26/12)

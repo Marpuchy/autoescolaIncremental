@@ -2,8 +2,9 @@
 // Ve a viure al taller quan teniu les restes del Cor de la Forja (tdForjaHeart). Es posa darrere de Tòfol, amb la forja i la taula d'ell, que li fa lloc.
 // Mentre Tòfol no hi viu, la sala està buida: ni foc ni taula, i diu que li falta un ajudant. Quan hi són els dos, blinda les peces ja fusionades: es tria, es paga en
 // saber i ixen de metall. Una de metall fa el mateix efecte a tots els planetes (tdArtAway, state.js). No es desfà; a l'armari es pot triar quin dels dos aspectes es veu.
-// Partida: td.metall[id] = quan es va fer; npc.vist.carme0, que ja s'ha presentat; npc.dit.carme1, que ja t'ha contat el que fa.
-// No ix en recórrer TD_NPCS (com Baga): no té cors ni missions. Mentre la Forja no està oberta, a la web no n'hi ha res.
+// (Marc, 30/12) Ho fa des de la seua primera missió, com les fusions dels altres. Les missions, els jocs i el que canvia al taller, a carme-missions.js; les xarrades, a carme-xarrades.js.
+// Partida: td.metall[id] = quan es va fer; npc.vist.carme0 i npc.viu.carme, que ja s'ha presentat; npc.dit.carmesola, que la vas trobar sense foc; la resta, com els altres.
+// No ix en recórrer TD_NPCS (com Baga). Mentre la Forja no està oberta, a la web no n'hi ha res.
 const TD_METALL_PREU = 75000;
 const tdCarmeOn = () => tdForjaOn() && !!tdCarme && tdEstacioOberta() && tdForjaHeart(), tdCarmeFoc = () => tdCarmeOn() && tdNpcViu("tofol");
 if (tdForjaOn()) {
@@ -13,8 +14,10 @@ if (tdForjaOn()) {
   Object.defineProperty(TDE_CAP, "carme", { value: "40 -14 160 160" });
 }
 // (s'afig als dibuixos dels altres quan es descarreguen: lobby.js, tdAct2Load)
-function tdCarmeDibuix() { if (tdForjaOn() && typeof TD_ESTACIO_ART !== "undefined" && !("carme" in TD_ESTACIO_ART)) Object.defineProperty(TD_ESTACIO_ART, "carme", { value: { nom: "Carme", fons: ["#2a1a14", "#5a2f1c"], car: {} } }); }
-const tdCarmeSvg = (cara, vb = "0 0 240 256", o = {}) => tdIdsUnics(`<svg viewBox="${vb}" aria-hidden="true">${tdCarme({ postura: "dreta", ...o, cara: cara === "cansada" || cara === "trist" ? "cansada" : cara === "por" || cara === "preocupat" ? "por" : "normal", boca: true })}</svg>`);
+function tdCarmeDibuix() { if (tdForjaOn() && typeof TD_ESTACIO_ART !== "undefined" && !("carme" in TD_ESTACIO_ART)) Object.defineProperty(TD_ESTACIO_ART, "carme", { value: { nom: "Carme", fons: ["#2a1a14", "#5a2f1c"], cos: `<g>${tdCarme({ postura: "guarda" })}</g>`, car: Object.fromEntries(TD_CARME_CARES.map(c => [c, ["", "", ""]])) } }); }
+const TD_CARME_CARES = ["normal", "content", "riu", "cansada", "trist", "preocupat", "por", "sorpres", "enfadat", "pensa"];
+const tdCarmeSvg = (cara, vb = "0 0 240 256", o = {}) => tdIdsUnics(`<svg viewBox="${vb}" aria-hidden="true">${tdCarme({ postura: "dreta", ...o, cara: { trist: "cansada", preocupat: "por", sorpres: "por", riu: "content" }[cara] || cara, boca: true, malla: tdEncFet("malla"), penjoll: tdCarmeFet(3) })}</svg>`);
+const tdCarmeFet = n => tdMisFetes("carme") >= n || Number(tdShareOther?.data?.npc?.mis?.carme) >= n * 10; // (els canvis són dels dos)
 
 // ---------------------------------------------------------------- el taller (Marc, 30/12): darrere de Tòfol, amb la seua forja i la seua taula; ell es fa a un costat
 const TD_CARME_COSES = (() => { // el que ha portat: una campaneta de bronze amb verdet i l'enclusa (només mentre la sala està buida: després fa servir la de Tòfol)
@@ -26,18 +29,15 @@ function tdCarmeCasa(i) { // les capes que posa al taller (la cinquena sala), ab
   if (i !== 4 || !tdCarmeOn() || typeof TD_ESTACIO_ART === "undefined") return [];
   const foc = tdCarmeFoc(), [x, y, h] = TD_NPC_CASA.carme, a = h * 240 / 256, dibuix = `<svg data-viu="carme" x="${x - a / 2}" y="${y - h}" width="${a}" height="${h}" viewBox="0 0 240 256">${tdNpcDins("carme", "fora")}</svg>`;
   return [{ svg: `<g pointer-events="none">${foc ? `<g transform="translate(270 540) scale(.8)">${tdIdsUnics(tdForjaTros(0, -26, 0, -12, "M-5 -4L1 1L6 4") + tdForjaTros(3, 14, 2, 10, "M-7 -2L0 -1L6 3"))}</g><g transform="translate(689 616)">${TD_CARME_COSES.campana}</g>` : `<g transform="translate(${x - 150} ${y})">${TD_CARME_COSES.enclusa}</g><g transform="translate(${x - 150 + 34} ${y - 73}) scale(.6)">${TD_CARME_COSES.campana}</g>`}</g>` },
-    { spot: "npc:carme", title: "Carme", hit: [x - 74, y - h, 148, foc ? 602 - y + h : h], svg: (foc ? `${tdBanc()}<g clip-path="url(#npc-banc${tdBancId})"><g class="npc-casa"><g class="npc-viu">${dibuix}</g></g></g>` : tdNpcAlLloc("carme", TD_NPC_CASA.carme, dibuix)) + (tdCarmeAvis() ? `<g transform="translate(${x - 74} ${y - h * 0.94})"><g class="npc-sura"><path d="M0 26L-9 14H9Z" fill="#ffc23f"/><circle r="18" fill="#ffc23f" stroke="#2a1b0c" stroke-width="3"/><path d="M0 -10V3" stroke="#2a1b0c" stroke-width="6" stroke-linecap="round"/><circle cy="11" r="3.6" fill="#2a1b0c"/></g></g>` : "") }];
+    { spot: "npc:carme", title: "Carme", hit: [x - 74, y - h, 148, foc ? 602 - y + h : h], svg: (foc ? `${tdBanc()}<g clip-path="url(#npc-banc${tdBancId})"><g class="npc-casa"><g class="npc-viu">${dibuix}</g></g></g>` : tdNpcAlLloc("carme", TD_NPC_CASA.carme, dibuix)) + (tdCarmeAvis() ? `<g transform="translate(${x - 74} ${y - h * 0.94})"><g class="npc-sura"><path d="M0 26L-9 14H9Z" fill="#ffc23f"/><circle r="18" fill="#ffc23f" stroke="#2a1b0c" stroke-width="3"/><path d="M0 -10V3" stroke="#2a1b0c" stroke-width="6" stroke-linecap="round"/><circle cy="11" r="3.6" fill="#2a1b0c"/></g></g>` : "") }, ...tdCarmeCoses()];
 }
 
 // ---------------------------------------------------------------- què diu
 const TD_CARME_DIU = {
   // sense Tòfol: el foc, apagat
-  sola: ["normal: He plantat l'enclusa ací. Si no molesta. I si molesta, també, que pesa molt. ¶ cansada: Però ací no hi ha ni foc ni taula. I encara que n'hi haguera: una ha de colpejar i un altre ha de manxar, i jo només tinc dos braços. ¶ normal: Em falta un ajudant. Algú que entenga de ferro i que no parle massa."],
+  sola: "normal: He plantat l'enclusa ací. Si no molesta. I si molesta, també, que pesa molt. ¶ cansada: Però ací no hi ha ni foc ni taula. I encara que n'hi haguera: una ha de colpejar i un altre ha de manxar, i jo només tinc dos braços. ¶ normal: Em falta un ajudant. Algú que entenga de ferro i que no parle massa.",
   espera: ["cansada: Encara no. Sense foc, un martell és un bastó que pesa.", "normal: Vaig fent net. Tinc els reblons per mides. I per colors. I per simpatia.", "normal: No busque un fort. Busque un que sàpia quan ha de parar.", "cansada: He provat a manxar amb el peu i colpejar amb la mà. No ho proves."],
-  // amb Tòfol: el que fa
-  foc: ["normal: El teu amic m'ha fet lloc. Ha rondinat, però m'ha fet lloc. ¶ normal: A la seua forja he posat les restes del Cor. Allà baix ja no podien fer res. Ací sí. ¶ normal: Porta'm les peces que t'han ajuntat. Els posaré metall pel mig, i faran el mateix efecte a qualsevol planeta. ¶ cansada: No et cobraré ferro, que en sobra. Em pagues en saber, que d'això no en tinc."],
   hola: ["normal: Bon foc hui. Què portes?", "normal: Deixa-la damunt de l'enclusa. Amb el mànec cap a tu.", "normal: Si t'arribe a cremar alguna cosa, m'ho dius abans que faça olor."],
-  parla: ["normal: Tòfol diu que colpege massa fort. Jo dic que ell sent massa bé.", "normal: La mitat de la taula és meua. La mitat bona. No li ho digues.", "cansada: A la Forja no hi havia nits. Ací, quan s'apaga la llum, encara em quede dreta una estona.", "normal: El bronze sona i el ferro contesta. Ja ho sentiràs.", "normal: La campaneta de la taula és d'allà baix. Quan passa la nau, tremola una miqueta.", "cansada: Vaig arribar un colp tard. Per això ara els conte. Un, dos i tres. Ni un més.", "normal: Saps què m'agrada d'ací? Que el foc s'apaga quan jo vull.", "normal: M'he fet amiga de les tomaqueres. Els va bé la calor de la forja.", "normal: Un picot fa forats. Jo els tape. A ma casa no ho entenien."],
   nega: "normal: Fas bé. El metall no té marxa arrere.", fent: "normal: Aparta't. Un…", tot: "normal: No queda res per blindar. Hauré de fer cassoles.", res: "normal: Encara no en tens cap d'ajuntada. Primer que te la solden, i després vens.",
 };
 const TD_CARME_FET = {
@@ -45,19 +45,19 @@ const TD_CARME_FET = {
   fuscosmos: "normal: Dins del metall també hi ha nit. L'he polida fins que han eixit les estreles.", fuscircuit: "normal: Li he deixat un forat a cada fulla. Per a que continuen eixint.", fuslliris: "normal: Els lliris, de tres colps cadascun. Els pètals no en volen més.", fuscalfanal: "normal: El calamar no ha volgut eixir. L'he forjat per fora i ell tan tranquil.",
   fusbanyes: "normal: Les flors, d'esmalt. No es marciran. ¶ cansada: Ja n'he vist prou, de coses que s'apaguen.", fuscoral: "normal: Pica el nas, eh? El sofre i jo som vells coneguts.", fusbolet: "normal: Els topos són reblons. De nit fan llum, no t'espantes.", fusnacre: "normal: Tretze plaques. Un, dos i tres a cada una. Compta.",
 };
-const tdCarmeAvis = () => !tdMeu().npc.vist.carme0 || (tdCarmeFoc() && !tdMeu().npc.dit.carme1);
+const tdCarmeAvis = () => !tdCarmeFoc() ? !tdMeu().npc.dit.carmesola : !tdNpcConegut("carme") || tdTeCosa("carme");
 let tdCarmeUlt = -1;
 const tdCarmeAzar = L => { let i; do i = Math.floor(Math.random() * L.length); while (L.length > 1 && i === tdCarmeUlt); tdCarmeUlt = i; return L[i]; };
 function tdCarmeParla() { // la porta de xarrada.js
-  if (tdlg || !tdCarmeOn()) return; const N = tdMeu().npc, diu = (t, o = {}) => tdDialegObri("xarrada", { qui: ["carme"], nom: "Carme", lin: tdXarraLin("carme", t), ...o }), apunta = f => { tdNpcFes(f); };
-  const torna = () => { if (!$("ship").hidden) tdShipGo(tdShipRoom); }, obri = () => { tdDialegTanca(); tdMetallObri(); };
-  if (!tdCarmeFoc()) { if (N.vist.carme0) return diu(tdCarmeAzar(TD_CARME_DIU.espera)); return diu(TD_CARME_DIU.sola[0], { ultima: () => apunta(q => { q.vist.carme0 ||= Date.now(); }), despres: torna }); }
-  if (!N.dit.carme1) return diu(TD_CARME_DIU.foc[0], { ultima: () => { apunta(q => { q.vist.carme0 ||= Date.now(); q.dit.carme1 = Date.now(); }); tdlgTria([["Vejam-ho", obri], ["Més tard", () => tdDialegTanca()]]); }, despres: torna });
-  diu(tdCarmeAzar(TD_CARME_DIU.hola), { ultima: () => tdlgTria([["Blindar una peça", obri], ["Parlem", () => { tdDialegTanca(); diu(tdCarmeAzar(TD_CARME_DIU.parla)); }]]) });
+  if (tdlg || !tdCarmeOn()) return; const N = tdMeu().npc, diu = (t, o = {}) => tdDialegObri("xarrada", { qui: ["carme"], nom: "Carme", lin: tdXarraLin("carme", t), ...o });
+  if (!tdCarmeFoc()) return N.dit.carmesola ? diu(tdCarmeAzar(TD_CARME_DIU.espera)) : diu(TD_CARME_DIU.sola, { ultima: () => tdNpcFes(q => { q.dit.carmesola = Date.now(); }), despres: () => { if (!$("ship").hidden) tdShipGo(tdShipRoom); } });
+  if (!tdNpcConegut("carme")) { tdNpcFes(q => { q.viu.carme ||= Date.now(); }); return tdDialegObri("carme0"); } // (es presenta)
+  if (!tdMetallPot() || tdViewingOf || !tdMetallLlista().some(k => !tdMetallFet(k))) return tdXarraVa("carme");
+  diu(tdCarmeAzar(TD_CARME_DIU.hola), { ultima: () => tdlgTria([["Parlem", () => { tdDialegTanca(); tdXarraVa("carme"); }], ["Blindar una peça", () => { tdDialegTanca(); tdMetallObri(); }]]) });
 }
 
 // ---------------------------------------------------------------- la finestra: les peces ja fusionades, i com queden de metall
-const tdMetallPot = () => tdCarmeFoc() && !!tdMeu().npc.dit.carme1;
+const tdMetallPot = () => tdCarmeFoc() && tdMisFetes("carme") > 0;
 const tdMetallLlista = () => Object.keys(TD_FUSIONS).filter(k => tdFusBases().includes(tdFusBase(k)) && tdFusEstat(k) === "feta" && TD_METALLS[k]);
 const tdMetallFet = k => !!tdMeu().metall?.[k];
 if (tdForjaOn()) TD_FUS_FONS.carme = { d: `<path d="M0 0H600V200H0Z" fill="#2c1a14"/><path d="M0 40H600M0 80H600M0 120H600M80 0V40M220 0V40M360 0V40M500 0V40M20 40V80M160 40V80M300 40V80M440 40V80M560 40V80M80 80V120M220 80V120M360 80V120M500 80V120" stroke="#1e110c" stroke-width="3"/><circle cx="470" cy="110" r="120" fill="#ff8a2a" opacity=".2"/><path d="M394 150V74Q470 20 546 74V150Z" fill="#5a4a42"/><path d="M412 150V84Q470 44 528 84V150Z" fill="#1a0e08"/><path class="fus-foc" d="M424 150Q420 110 446 92Q446 110 462 102Q458 72 484 60Q482 90 502 100Q522 122 512 150Z" fill="#ff8a2a"/><path class="fus-foc b" d="M442 150Q442 122 464 108Q488 124 492 150Z" fill="#ffe27a"/><path d="M40 0V26M112 0V18" stroke="#8a93a2" stroke-width="4"/><path d="M22 60Q26 52 27 40Q28 26 40 25Q52 26 53 40Q54 52 58 60Z" fill="#a87a3a"/><path d="M25 55H55M28 38H52" stroke="#5fae96" stroke-width="3"/><path d="M99 46Q102 40 103 32Q104 19 112 18Q120 19 121 32Q122 40 125 46Z" fill="#8a6230"/><path d="M101 42H123" stroke="#5fae96" stroke-width="3"/>`,

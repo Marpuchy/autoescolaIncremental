@@ -102,3 +102,6 @@ Mesurat amb `tools/td-real.py fji|fjf` (juga i compra com una persona). Marc tri
 
 ## El taller i les peces de metall (30/12): fet
 `js/td/carme.js` i `art/38-metalls.js` (vegeu «Les peces de metall» a `docs/estudi.md`). Correu: `a2-forja-carme`. Prova: `tools/proves/carme.py`. Els records de la nau, **fets** (30/12, triats per Marc): la llum de lava (Informàtica) i l'espasa de plata (hivernacle), a `art/39-forja-records.js` (`tdForjaRecords`). **Arreglat:** els còmics de la Forja s'oblidaven en recarregar (`td.comics`, state.js).
+
+## Carme, amb cors (30/12): fet
+Tres missions, sis escenes amb els altres i dues a soles, dos encàrrecs, dos minijocs i xarrades. Detall: «Carme, personatge de l'Estació» a `docs/estudi.md`. Prova: `tools/proves/carme.py`.

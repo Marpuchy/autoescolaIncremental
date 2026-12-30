@@ -151,6 +151,7 @@ function tdSalaEstacio(i) {
   }
   if (tdSalaMoblada(i)) L.push(...(TD_SALA_PUNTS[e.art]?.() || []));
   L.push(...tdCarmeCasa(i), ...tdNpcCasa(i)); // (carme.js: darrere de Tòfol) (js/td/missions.js)
+  for (const k of tdObjAci(`sala${i + 1}`)) { const [x, y] = TD_OBJ_LLOC[k]; L.push({ spot: `obj:${k}`, title: TD_OBJECTES[k].nom, hit: [x - 70, y - 90, 140, 105], svg: tdObjDibuix(k) }); } // (una cosa per trobar, a les sales)
   if (tdMobles(i, "davant")) L.push({ svg: `<svg x="0" y="0" width="1600" height="900" viewBox="0 0 1600 900" pointer-events="none">${tdMobles(i, "davant")}</svg>` });
   return { name: e.sala, estacio: true, layers: L, defs: '<linearGradient id="ml-ombra" x2="0" y2="1"><stop stop-color="#0b0a18" stop-opacity="0"/><stop offset="0.6" stop-color="#0b0a18" stop-opacity="0.75"/></linearGradient>' };
 }

@@ -349,3 +349,11 @@ body.tdb-away #tdb-llum { display: none; }
   .rf-b { animation: rf-b calc(7s + var(--i) * 1.7s) calc(var(--i) * -2.3s) ease-in-out infinite alternate; } @keyframes rf-b { from { transform: translateY(34px); } to { transform: translateY(-26px); } }
   .rf-vara { transform-origin: 0 -78px; animation: rf-vara 5s ease-in-out infinite alternate; } @keyframes rf-vara { from { transform: rotate(-1deg); } to { transform: rotate(1deg); } }
 }
+/* la campana, el joc dels colps (30/12, js/td/carme-missions.js) */
+.cr-hora, .cr-toc { transform-box: view-box; transform-origin: 0 0; } .mj-colps { display: block; width: 100%; padding: 0; background: none; border: 0; box-shadow: none; touch-action: manipulation; } .mj-colps:focus-visible { outline: 3px solid #ffd27a; border-radius: 18px; }
+.mj-compte { display: flex; justify-content: center; gap: 10px; margin-top: 12px; } .mj-compte i { width: 20px; height: 20px; border-radius: 50%; border: 3px solid #a8683c; } .mj-compte .on { background: #ffd25a; border-color: #ffd25a; } .mj-esp { opacity: 0; } .mj-npc { transform-box: fill-box; transform-origin: 50% 100%; } .mj-npc .dl-o { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .cr-hora { animation: cr-hora 3600s linear infinite; } @keyframes cr-hora { 0%, 0.36%, 100% { transform: none; } 0.02%, 0.1%, 0.18%, 0.26% { transform: rotate(13deg); } 0.06%, 0.14%, 0.22%, 0.3% { transform: rotate(-13deg); } }
+  .cr-toc.on { animation: cr-toc 2.6s ease-in-out; } @keyframes cr-toc { 15% { transform: rotate(15deg); } 35% { transform: rotate(-12deg); } 55% { transform: rotate(8deg); } 75% { transform: rotate(-4deg); } }
+  .mj-esp.on { animation: mj-esp 0.45s ease-out; } @keyframes mj-esp { 0% { opacity: 1; } 100% { opacity: 0; } } .mj-encl.on { animation: mj-encl 0.2s; } @keyframes mj-encl { 40% { transform: translateY(5px); } } .mj-npc.on { animation: mj-npc 0.32s; } @keyframes mj-npc { 40% { transform: translateY(6px) scaleY(0.94); } }
+}
