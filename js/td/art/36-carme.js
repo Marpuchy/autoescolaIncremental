@@ -1,0 +1,43 @@
+// ===== ESTUDI: DIBUIXOS · Carme, la ferrera de la Forja (picot garser). La va triar Marc el 30/12, amb el davantal de cuir i el martell plantat =====
+// tdCarme({ postura, cara }): postura «dreta» (martell a terra, les mans damunt) o «colpeja» (martell a l'aire; el grup .carme-bra es mou); cara «normal», «cansada» o «por».
+// El quadre és de 240×256, amb els peus a y = 246. Mentre la Forja no està oberta, a la web no se'n registra res.
+const tdCarme = tdForjaOn() ? (() => {
+  const S = (d, f, x = "") => `<path d="${d}" fill="${f}" ${x}/>`, L = (d, c, w, x = "") => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${x}/>`, C = (x, y, r, f, e = "") => `<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${e}/>`;
+  const N = "#20202f", N2 = "#15151f", W = "#f4eee2", W2 = "#dcd2c2", R = "#e2402e", R2 = "#bb2f22", O = "#ff9440", CU = "#8a4f2c", CU2 = "#6b3a1e", CU3 = "#a8683c", BR = "#d8a04a", BR2 = "#a87430", AC = "#97a3b5", AC2 = "#667286", AC3 = "#c9d3df";
+  // martell: el mànec puja per l'eix y; el cap, a dalt, amb una cara plana i un pic (com el seu bec)
+  const martell = (l) => `${S(`M-5 ${-l}H5V0H-5Z`, CU3)}${S(`M0 ${-l}H5V0H0Z`, CU)}${[8, 15, 22].map(d => L(`M-5 ${-d}L5 ${-d - 4}`, CU2, 2.2)).join("")}${S("M-6 -3H6V4Q0 7 -6 4Z", BR)}
+    ${S(`M-28 ${-l - 24}H18L38 ${-l - 8}L18 ${-l + 6}H-28Z`, AC)}${S(`M0 ${-l - 9}H37L38 ${-l - 8}L18 ${-l + 6}H-28V${-l - 9}Z`, AC2)}${S(`M-35 ${-l - 27}H-25V${-l + 9}H-35Z`, AC3)}${S(`M-9 ${-l - 27}H9V${-l + 9}H-9Z`, BR)}${S(`M0 ${-l - 27}H9V${-l + 9}H0Z`, BR2)}${C(0, -l - 9, 3.6, "#5a3a18")}${L(`M-21 ${-l - 18}H-13M14 ${-l - 18}L19 ${-l - 17}`, "#eef3f8", 3)}`;
+  // mà: tres plomes que tanquen damunt del mànec, i el polze per davall; (x, y) és el punt que agarra i «a» l'angle del mànec
+  const ma = (x, y, a, s = 1, c = N, l = "#3a3a50") => `<g transform="translate(${x} ${y}) rotate(${a}) scale(${s} 1)">${[-9, 0, 9].map((d, i) => S(`M-15 ${d - 5}Q-4 ${d - 8} 9 ${d - 4.6}Q14 ${d} 8 ${d + 4.4}Q-4 ${d + 5} -15 ${d + 5}Z`, c) + L(`M-9 ${d - 3.4}Q0 ${d - 5} 7 ${d - 2.6}`, l, 1.6)).join("")}</g>`;
+  const pota = (x, bota) => `${L(`M${x} 218V234`, "#c98a3a", 7)}${bota ? S(`M${x - 9} 216H${x + 9}L${x + 7} 232H${x - 7}Z`, CU) + S(`M${x} 216H${x + 9}L${x + 7} 232H${x}Z`, CU2) + L(`M${x - 8} 222H${x + 8}`, BR, 2.4) : ""}${L(`M${x - 14} 243L${x} 235L${x + 1} 246M${x} 235L${x + 14} 243`, "#c98a3a", 6)}`;
+  const cua = `${S("M98 196L78 240L98 235L120 246L142 235L162 240L142 196Z", N2)}${L("M96 208L90 230M144 208L150 230", W, 4)}`;
+  const cos = `${S("M70 156Q66 118 92 110H148Q174 118 170 156Q176 204 148 224H92Q64 204 70 156Z", W)}${S("M120 110H148Q174 118 170 156Q176 204 148 224H120Z", W2)}`;
+  const cresta = `${S("M84 46Q74 26 58 18Q84 12 97 22Q95 4 86 -8Q114 -2 123 15Q132 1 148 -2Q142 12 146 22Q164 18 176 27Q160 34 157 50Z", R)}${S("M123 15Q132 1 148 -2Q142 12 146 22Q164 18 176 27Q160 34 157 50H124Z", R2)}${S("M106 42Q101 22 110 8Q122 18 127 27Q134 17 141 13Q138 28 146 42Z", O)}${S("M116 42Q113 30 118 21Q126 30 130 42Z", "#ffd070")}`;
+  const cap = e => `${e === "cansada" ? `<g transform="translate(120 46) scale(1.06 .62) rotate(-9) translate(-120 -46)" opacity=".92">${cresta}</g>` : cresta}
+    ${S("M74 74Q72 32 120 30Q168 32 166 74Q166 120 120 122Q74 120 74 74Z", W)}${S("M120 30Q168 32 166 74Q166 120 120 122Z", W2)}${S("M76 62Q82 33 120 32Q158 33 164 62Q144 49 120 49Q96 49 76 62Z", R)}${S("M120 32Q158 33 164 62Q144 49 120 49Z", R2)}
+    ${S("M74 80Q90 86 99 101Q93 112 88 115Q75 101 74 80ZM166 80Q150 86 141 101Q147 112 152 115Q165 101 166 80Z", N)}
+    ${/* ulls amb pestanyes */[[96, 1], [144, -1]].map(([x, k]) => C(x, 77, 11.4, "#fff") + C(x + 1.4 * k, 78, 8.6, "#2a1a1c") + C(x + 3, 74.4, 3.2, "#fff") + C(x - 2.6, 81.6, 1.5, "#fff", 'opacity=".7"') + L(`M${x - 11.5 * k} 75Q${x - 6 * k} 65 ${x + 6 * k} 66.4Q${x + 9 * k} 67.4 ${x + 11 * k} 71`, N, 3.6) + L(`M${x - 11 * k} 74l${-5.5 * k} -3.4M${x - 9 * k} 70l${-4.4 * k} -5`, N, 2.6)).join("")}${L(e === "normal" ? "M84 60Q93 54 105 59M156 60Q147 54 135 59" : "M83 62Q93 55 106 54M157 62Q147 55 134 54", N, 4.2)}
+    ${e === "cansada" ? S("M83 64H109V77.5Q96 82 83 77.5ZM131 64H157V77.5Q144 82 131 77.5Z", "#cfc4b2") + L("M84 77Q96 82 108 77M132 77Q144 82 156 77", N, 3.4) + L("M87 90q8 4 17 0M136 90q8 4 17 0", "#b0a494", 2.4) : ""}${C(83, 93, 5.4, "#f29a8a", 'opacity=".85"')}${C(157, 93, 5.4, "#f29a8a", 'opacity=".85"')}${/* sutge */L("M150 104l7 -3M153 109l6 -2", "#6a5a52", 2.6, 'opacity=".6"')}
+    ${/* bec amb punta d'acer i mig somriure */S("M104 85Q120 77 136 85L126 113Q120 121 114 113Z", "#59637a")}${S("M120 79.6Q129 80 136 85L126 113Q123 117 120 118Z", "#434c60")}${S("M112.6 106H127.6L126 113Q120 121 114 113Z", AC3)}${S("M120 106H127.6L126 113Q123 117 120 118Z", AC)}${L(e === "cansada" ? "M108 96Q120 91 132 96" : e === "por" ? "M110 98Q120 90 130 98" : "M107 93Q119 101 133 91", "#262d3c", 2.8)}${C(113, 87, 1.5, "#262d3c")}${C(127, 87, 1.5, "#262d3c")}`;
+  const ulleres = (y, k = 1) => `${L(`M74 ${y + 9}Q120 ${y - 13} 166 ${y + 9}`, "#4a2a1a", 7.6)}${[[101, y - 1], [139, y - 1]].map(([x, z]) => C(x, z, 15, BR) + C(x, z, 11, "#1c2438") + S(`M${x - 10} ${z + 3}A10.4 10.4 0 0 0 ${x + 10} ${z + 3}Z`, "#ff8a3a", 'opacity=".85"') + L(`M${x - 5} ${z - 5}l5 -2.6`, "#cfeaff", 2.8)).join("")}${L(`M115 ${y - 3}H125`, BR, 5)}`;
+  const mocador = `${S("M86 114Q120 136 154 114L150 128Q120 146 90 128Z", "#e8b23a")}${S("M120 126Q138 125 154 114L150 128Q136 137 120 138Z", "#c48f24")}${S("M112 134L98 158L116 152L122 138ZM126 136L132 160L142 148L134 134Z", "#e8b23a")}${C(121, 135, 6.4, "#c48f24")}${[[98, 125], [109, 131], [136, 130], [146, 123], [108, 148], [135, 150]].map(([x, y]) => C(x, y, 1.7, "#fff6d8")).join("")}`;
+
+  const cosCarme = `${cua}${cos}${/* camisa */S("M70 156Q66 118 92 110H148Q174 118 170 156L172 184H68Z", "#3f7f8c")}${S("M120 110H148Q174 118 170 156L172 184H120Z", "#2f6470")}
+    ${pota(96, 1)}${pota(144, 1)}
+    ${/* davantal */S("M88 134H152L158 172Q168 200 166 222Q120 236 74 222Q72 200 82 172Z", CU)}${S("M120 134H152L158 172Q168 200 166 222Q143 229 120 229Z", CU2)}${L("M90 138H150", CU3, 3.4)}${L("M78 217Q120 230 162 217", CU3, 2.4, 'stroke-dasharray="5 5"')}${L("M90 136L97 116M150 136L143 116", CU2, 8)}${C(91, 141, 4, BR)}${C(149, 141, 4, BR)}
+    ${/* cinturó i eines */S("M80 174Q120 186 160 174L161.6 184Q120 197 78.4 184Z", "#3a241a")}${S("M76 184H94V204Q85 209 76 204Z", CU3)}${L("M80 184V174M85 184V170M90 184V175", AC, 3)}${S("M146 184H164V206Q155 211 146 206Z", CU)}${L("M151 186L149 168M158 186L161 168", AC2, 3.6)}${C(155, 180, 2.6, AC3)}
+    ${/* cremades del davantal */C(102, 208, 2.6, "#3a1e10", 'opacity=".6"')}${C(136, 212, 3.2, "#3a1e10", 'opacity=".5"')}${C(141, 204, 1.8, "#3a1e10", 'opacity=".5"')}
+`;
+  const dreta = `    ${/* martell plantat */`<g transform="translate(120 146) rotate(180)">${martell(76)}</g>`}
+    ${/* braços: mànega arremangada, avantbraç negre amb les ratlles i mà */S("M80 118Q52 124 46 152Q48 164 60 168L82 158Q86 140 90 130Z", "#3f7f8c")}${S("M160 118Q188 124 194 152Q192 164 180 168L158 158Q154 140 150 130Z", "#2f6470")}
+    ${S("M46 154Q48 176 66 180Q90 180 112 164L106 148Q88 158 74 156Z", N)}${S("M194 154Q192 176 174 180Q150 180 128 164L134 148Q152 158 166 156Z", N2)}${L("M62 178Q66 170 68 160M78 178Q80 170 81 160M94 173Q94 166 92 158", W, 4)}${L("M178 178Q174 170 172 160M162 178Q160 170 159 160M146 173Q146 166 148 158", W2, 4)}
+    ${S("M43 150L78 158L75 168L44 162Z", "#5fa0ac")}${S("M197 150L162 158L165 168L196 162Z", "#3f7f8c")}
+    ${ma(118, 170, 0, -1, N2, "#33334a")}${ma(122, 153, 0, 1)}
+`;
+  // els dos braços agarren el mànec a la dreta; tot el grup gira al voltant del muscle
+  const colpeja = `<g transform="translate(150 134)"><g class="carme-bra" style="transform-origin:0 0"><g transform="translate(-150 -134)"><g transform="translate(166 176) rotate(24)">${martell(112)}</g>
+    ${S("M160 118Q186 118 196 138Q200 152 192 162L166 160Q154 146 148 132Z", "#2f6470")}${S("M196 146Q208 158 200 170Q190 178 172 170L176 154Q182 158 180 148Z", N2)}${L("M199 160Q193 160 187 156M190 172Q187 167 183 163", W2, 4)}${S("M199 142L170 154L173 165L201 155Z", "#3f7f8c")}
+    ${S("M80 118Q58 126 58 148Q62 164 78 166L98 152Q96 138 92 130Z", "#3f7f8c")}${S("M62 154Q74 178 104 172Q136 164 164 148L156 134Q124 152 98 152Z", N)}${L("M92 173Q94 166 93 156M112 169Q113 161 110 152M132 162Q132 154 127 146", W, 4)}${S("M56 148L84 146L92 158L64 168Z", "#5fa0ac")}
+    ${ma(177, 152, 24, -1, N2, "#33334a")}${ma(172, 164, 24, 1)}</g></g></g>`;
+  return ({ postura = "dreta", cara = "normal" } = {}) => `${cosCarme}${postura === "colpeja" ? colpeja : dreta}${mocador}${cap(cara)}${ulleres(46)}`;
+})() : null;

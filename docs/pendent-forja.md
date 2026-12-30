@@ -75,7 +75,7 @@ Alguna pot eixir de les plantes màgiques (inspirades en Botania): **boca de lav
 ## Falta
 - (29/12) **L'arribada: feta.** S'obri quan tots dos teniu el Cor de la Glacera (`tdA2Unlocked`); a la fitxa de la Glacera es tria la Matrícula, com sempre. Correu (`a2-forja-diari`) i còmic «La corda» (`js/td/comic-forja.js`), amb les campanes de bronze que guien al nucli. Prova: `tools/proves/forja-arribada.py`.
 - **El doble de criatures** (`tdForjaDoble`, data.js): en arribar al món 6 de la Forja, el límit de criatures iguals es dobla a tots els mons de la teua carrera, i el ×2 del combat dobla damunt (Matrícules: 2 i 4). Correu: `a2-forja-doble`.
-- Falten els còmics 2, 3 i el del Cor, i l'NPC (la història no es conta ací).
+- (30/12) **Còmics 2 i 3: fets** («Les campanes callen», amb el món 3, i «Toquen soles», amb el 5), amb la ferrera (`tdCarme`, `js/td/art/36-carme.js`: postura dreta o colpeja; cara normal, cansada o por). Falten el del Cor, ella a la nau i les 12 peces de metall (la història no es conta ací).
 - **Ordre de Marc (29/12): primer tots els mons, després la resta de criatures.** Mons 2 a 6: **fets** (mapes, llum, mecàniques, distraccions i onades; 29/12). Dibuixos a `art/30-forja-distraccions.js`; el que fan, a `battle/34-forja-distraccions.js`.
 - Revisar les animacions de les criatures quan estiguen totes.
 - **Les huit mítiques**: al joc (29/12), amb els dibuixos de la segona versió (Marc encara els ha de mirar). `art/33-forja-mitiques.js`, `battle/36-forja-mitiques.js`, `td/31-forja-mitiques.css`; prova: `tools/proves/forja-llegendaries.py`. El Primer bosc florix quan ja han eixit totes les de l'onada (si ho fera en acabar, no hi hauria ningú a qui pegar).

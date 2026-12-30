@@ -93,3 +93,11 @@
 .now .cg-tira { animation: cg-tira 2.6s .3s cubic-bezier(.4,0,.3,1) backwards; } @keyframes cg-tira { from { transform: translateX(-70px); } 40% { transform: translateX(-30px); } 60% { transform: translateX(-42px); } }
 .now .cb-respira { transform-box: fill-box; transform-origin: 50% 100%; animation: cb-respira 4.4s ease-in-out infinite; } @keyframes cb-respira { 50% { transform: scale(1.012, .985); } }
 .now .cb-cau { animation: cb-cau .9s .8s cubic-bezier(.6,0,.9,.6) backwards; } @keyframes cb-cau { from { transform: translate(-40px, -120px) rotate(-70deg); } }
+/* La Forja, capítols 2 i 3: Carme, la campana que cau i les que toquen soles */
+.now .ck-toca { transform-origin: 0 0; animation: ck-toca 1.5s calc(var(--i, 0) * .22s) ease-in-out infinite alternate; } @keyframes ck-toca { from { transform: rotate(-9deg); } to { transform: rotate(9deg); } }
+.now .ck-cau { animation: ck-cau .7s .3s cubic-bezier(.6,0,.9,.5) backwards; } @keyframes ck-cau { from { transform: translateY(-420px) rotate(-14deg); } }
+.now .ck-puja { animation: ck-puja 2.8s .4s cubic-bezier(.4,0,.2,1) backwards; } @keyframes ck-puja { from { transform: translateY(var(--y)); } }
+.now .ck-colp .carme-bra { animation: ck-colp .95s .3s cubic-bezier(.6,0,.9,.4) infinite alternate; } @keyframes ck-colp { from { transform: rotate(-8deg); } to { transform: rotate(66deg); } }
+.now .ck-ones { animation: ck-ones 1.5s calc(var(--i, 0) * .22s) ease-out infinite; } @keyframes ck-ones { from { opacity: 1; transform: scale(.7); } to { opacity: 0; transform: scale(1.5); } }
+.now .ck-maca { animation: ck-maca 1.3s .3s cubic-bezier(.7,0,.9,.3) infinite alternate; } @keyframes ck-maca { from { transform: translateY(-54px); } 85%, to { transform: none; } }
+.now .ck-tira { animation: ck-tira 1.4s ease-in-out infinite alternate; } @keyframes ck-tira { from { transform: translateX(0); } to { transform: translateX(var(--x)); } }

@@ -18,6 +18,8 @@ with sync_playwright() as p:
         pg.locator('#space [data-space="enter"][data-to="forja"]').click(); pg.wait_for_timeout(1800)
         ok(pg.evaluate("tdComic?.pl === 'forja1' && tdShipRoom === 'forja'"), f"{w}: al vestíbul, i ix el còmic")
         pg.evaluate("() => { tdComicClose(); }"); pg.wait_for_timeout(900); ok(pg.evaluate("!!td.comics.forja1 && !tdComic"), f"{w}: una vegada i prou")
+        C = pg.evaluate("""() => { const m = tdA2Room() === "forestal" ? 900 : 800, o = [], R = () => ["forja2", "forja3"].map(k => tdComicReady(k)).join(); o.push(R()); td.worlds[m + 3] = { best: 100, clears: 1 }; o.push(R()); td.worlds[m + 5] = { best: 100, clears: 1 }; o.push(R()); delete td.worlds[m + 3]; delete td.worlds[m + 5]; return o; }""")
+        ok(C == ["false,false", "true,false", "true,true"], f"{w}: el capítol 2, amb el món 3; el 3, amb el món 5 {C}")
         L = pg.evaluate("""() => { const id = Object.keys(TD_DEFENDERS).find(i => TD_DEFENDERS[i].rar === "mh" && TD_DEFENDERS[i].mode === "fji"), o = []; tdRoom = "fji"; tdb = { dbl: false }; o.push(tdbLimit(id)); tdb.dbl = true; o.push(tdbLimit(id));
           td.worlds[805] = { best: 100, clears: 1 }; tdb.dbl = false; o.push(tdbLimit(id)); tdb.dbl = true; o.push(tdbLimit(id)); tdRoom = "informatic"; o.push(tdbLimit(id)); tdRoom = "fjf"; o.push(tdbLimit(id)); tdb = null; tdRoom = "informatic"; return o; }""")
         ok(L == [1, 2, 2, 4, 4, 2], f"{w}: el límit d'una Matrícula {L} (abans, abans ×2, després, després ×2, a la Terra, a l'altra carrera)")
