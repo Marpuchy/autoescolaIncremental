@@ -101,4 +101,4 @@ Mesurat amb `tools/td-real.py fji|fjf` (juga i compra com una persona). Marc tri
 - Equip normal (Matrícules a Nv. 5): 97-100 de l'1 al 5; al 6, ja amb el doble de criatures, els dos es queden a la 79. Equip fort (Nv. 15 ★3): 100 a tots.
 
 ## El taller i les peces de metall (30/12): fet
-`js/td/carme.js` i `art/38-metalls.js` (vegeu «Les peces de metall» a `docs/estudi.md`). Correu: `a2-forja-carme`. Prova: `tools/proves/carme.py`. Falten els records de la Forja a les sales de la nau (per proposar). **Arreglat:** els còmics de la Forja s'oblidaven en recarregar (`td.comics`, state.js).
+`js/td/carme.js` i `art/38-metalls.js` (vegeu «Les peces de metall» a `docs/estudi.md`). Correu: `a2-forja-carme`. Prova: `tools/proves/carme.py`. Els records de la nau, **fets** (30/12, triats per Marc): la llum de lava (Informàtica) i l'espasa de plata (hivernacle), a `art/39-forja-records.js` (`tdForjaRecords`). **Arreglat:** els còmics de la Forja s'oblidaven en recarregar (`td.comics`, state.js).

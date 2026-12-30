@@ -51,7 +51,7 @@ function tdShipGo(roomId) {
     return `<g class="sh-exhibit"><svg x="${x}" y="${y}" width="${w}" height="${w}" viewBox="-60 -60 120 120">${tdHeartSvg(pl)}</svg></g>`; };
   const shown = l => !l.memo || tdHeartHave(l.memo) || (tdMemoAll && tdGlacOn()); // els records de cada planeta (Informàtica i Botànica), quan en tens el Cor
   // (el quadern de notes, damunt de la consola de la sala de control; js/td/notes.js)
-  const L = roomId === "control" ? R.layers.flatMap(l => l.also === "exit" ? [l, TD_NOTES_PROP, ...(tdEstacioOberta() ? [tdMissatgesPantalla()] : [])] : l.spot === "cat" && tdEstacioOberta() ? [l, tdEstacioTaula()] : [l]) : R.layers; // (i el pedestal del plànol i la pantalla dels missatges de l'Estació; js/td/estacio.js)
+  const L = roomId === "control" ? R.layers.flatMap(l => l.also === "exit" ? [l, TD_NOTES_PROP, ...(tdEstacioOberta() ? [tdMissatgesPantalla()] : [])] : l.spot === "cat" && tdEstacioOberta() ? [l, tdEstacioTaula()] : [l]) : [...R.layers, ...tdForjaRecords(roomId)]; // (i el pedestal del plànol i la pantalla dels missatges de l'Estació; js/td/estacio.js)
   const layers = tdSalaLlum(roomId, L).map((l, i) => {
     const after = R.slotAfter?.[R.layers.indexOf(l)] != null ? item(R.slotAfter[R.layers.indexOf(l)]) : "";
     if (!shown(l)) return after;

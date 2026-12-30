@@ -344,3 +344,8 @@ body.tdb-away #tdb-llum { display: none; }
   .mt-fent .fus-flaix { animation: fus-flaix 1s 3.6s ease-out both; } .mt-fent .fus-nova { animation: fus-nova 0.7s 3.85s cubic-bezier(.2, 1.5, .4, 1) both; } .mt-fent .fus-rajos { animation: fus-ple 0.6s 4s ease-out backwards, tde-volta 40s linear infinite; } .mt-fent .fus-fi { animation: fus-ple 0.5s 4.4s ease-out both; }
 }
 @media (max-width: 480px) { .mt-escena > .mt-carme { right: -11%; width: 66%; overflow: hidden; } .mt-escena > .fus-rajos { inset: 4% !important; } .mt-escena > .mt-farga { left: -18%; } .fus-escena > .mt-peca { left: 26%; } .mt-escena > .mt-guspires { left: 43%; } }
+/* els records de la Forja (30/12, art/39-forja-records.js) */
+@media (prefers-reduced-motion: no-preference) {
+  .rf-b { animation: rf-b calc(7s + var(--i) * 1.7s) calc(var(--i) * -2.3s) ease-in-out infinite alternate; } @keyframes rf-b { from { transform: translateY(34px); } to { transform: translateY(-26px); } }
+  .rf-vara { transform-origin: 0 -78px; animation: rf-vara 5s ease-in-out infinite alternate; } @keyframes rf-vara { from { transform: rotate(-1deg); } to { transform: rotate(1deg); } }
+}
