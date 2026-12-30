@@ -123,7 +123,7 @@ body:has(#td-dialeg) #ship-info { visibility: hidden; } /* (la sala es queda com
 
 /* trobar els personatges: a la sala, al mapa dels planetes i les notes al quadern */
 #tde-caixa { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; background: rgba(5, 7, 12, 0.6); padding: 12px; }
-#notes-dialog .tdn-nota { margin: 10px auto 12px; } .tdn-dit { margin: 6px 0 10px; } .tdn-ajuda { min-height: 44px; margin: 2px 0 10px; } .tdn-clau { margin: 0 0 10px; } .tdn-clau p { margin: 4px 0; } .tdn-espera { margin: 0 0 10px; opacity: 0.75; font-size: 0.92rem; }
+#notes-dialog .tdn-nota { margin: 10px auto 12px; } .tdn-dit { margin: 6px 0 10px; } .tdn-ajuda { min-height: 44px; margin: 2px 0 10px; } .tdn-clau { margin: 0 0 10px; } #notes-dialog .tdn-clau p { margin: 4px 0; outline: none; } .tdn-espera { margin: 0 0 10px; opacity: 0.75; font-size: 0.92rem; }
 #notes-dialog .tdn-sol { margin: 4px 0 12px; padding: 10px 12px; border-radius: 10px; background: rgba(255, 210, 122, 0.14); outline: none; } #notes-dialog article .tdn-ajuda + .tdn-ajuda { margin-left: 8px; }
 .tdsp-npc { pointer-events: none; } .tdsp-chip.falta { position: relative; } .tdsp-chip.falta::after { content: "?"; position: absolute; right: -6px; top: -8px; width: 20px; height: 20px; line-height: 20px; border-radius: 50%; background: #ffd27a; color: #1c1838; font-size: 0.85rem; font-weight: 800; }
 .tdsp-on { margin: 8px 0; color: #ffd27a; }
