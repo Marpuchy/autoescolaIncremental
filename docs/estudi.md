@@ -599,7 +599,7 @@ Tot amagat a la web, com la resta de l'Estació.
 - **Què són** (Marc): una peça **ja fusionada** es pot blindar pagant saber (`TD_METALL_PREU`). De metall fa el mateix a tots els planetes (`tdArtAway`). No es desfà, però **els dos aspectes es conserven** a l'armari.
 - **Partida:** `td.metall[id]` = quan. A `td.look`, `id` és la peça com era i `m:id` la de metall; sense triar res es veu la de metall (`tdLook`, `tdDeMetall`, `tdSenseM`).
 - **Dibuix:** `TD_METALLS` (`art/38-metalls.js`) va damunt de la peça de sempre; el posa `tdStudentSvg` amb els ids `m:`. El casc d'una pell (`.mt-cap`) no ix si al cap hi ha una altra cosa.
-- **On:** el taller de l'Estació (`js/td/carme.js`): la farga enmig dels dos bancs. Mentre Tòfol no hi viu, està apagada i no es pot fer res.
+- **On:** el taller de l'Estació (`js/td/carme.js`): Carme es posa darrere de Tòfol, amb la seua forja i la seua taula, i ell es fa a un costat (`TD_NPC_CASA`). Mentre Tòfol no hi viu, la sala està buida i no es pot fer res.
 - Proves: `tools/proves/carme.py`. En el mode proves, Estació → Carme.
 
 ### El final de l'Estació i les seues Úniques (26/12)

@@ -150,9 +150,8 @@ function tdSalaEstacio(i) {
     L.push({ spot: "go:control", title: "La nau", hit: [206, 338, 132, 318], svg: `<g transform="${tdPortaPosa(272, 654)}"><path d="M-66 654V400Q-66 340 0 340Q66 340 66 400V654Z" fill="#8a5e20"/><path d="M-66 654V400Q-66 340 0 340V350Q-56 350 -56 402V654Z" fill="#ffd98a"/><path d="M-52 654V404Q-52 356 0 356Q52 356 52 404V654Z" fill="#2b313d"/><path d="M-45 654V406Q-45 364 0 364V654Z" fill="#d8dee8"/><path d="M45 654V406Q45 364 0 364V654Z" fill="#b8c0cc"/><path d="M0 364V654" stroke="#2b313d" stroke-width="4"/><path d="M-34 420H-12V520H-34ZM12 420H34V520H12Z" fill="#9adcf0"/><rect x="-24" y="372" width="48" height="13" rx="4" fill="#4aa8ff"/>${[[-59, 430], [-59, 520], [-59, 610], [59, 430], [59, 520], [59, 610]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3.5" fill="#fff0c8"/>`).join("")}</g>` });
   }
   if (tdSalaMoblada(i)) L.push(...(TD_SALA_PUNTS[e.art]?.() || []));
-  L.push(...tdNpcCasa(i)); // (js/td/missions.js)
+  L.push(...tdCarmeCasa(i), ...tdNpcCasa(i)); // (carme.js: darrere de Tòfol) (js/td/missions.js)
   if (tdMobles(i, "davant")) L.push({ svg: `<svg x="0" y="0" width="1600" height="900" viewBox="0 0 1600 900" pointer-events="none">${tdMobles(i, "davant")}</svg>` });
-  L.push(...tdCarmeCasa(i)); // (davant de tot: la farga, el seu banc i ella; carme.js)
   return { name: e.sala, estacio: true, layers: L, defs: '<linearGradient id="ml-ombra" x2="0" y2="1"><stop stop-color="#0b0a18" stop-opacity="0"/><stop offset="0.6" stop-color="#0b0a18" stop-opacity="0.75"/></linearGradient>' };
 }
 function tdMiraGlacera() { // pel telescopi o l'astrolabi: com està la Glacera ara

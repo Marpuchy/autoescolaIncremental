@@ -9,9 +9,9 @@ diu = "() => { let n = 0; while (tdlg && tdlg.estat !== 'tria' && n++ < 40) { td
 with sync_playwright() as p:
     for vw, vh in ((1440, 900), (820, 1100), (390, 844)):
         b, pg, er, _ = open_page(p, vw, vh, mobile=vw < 500); ev = pg.evaluate; ev(PREP); pg.wait_for_timeout(500)
-        ok(f"{vw}: hi és, amb la farga apagada", ev("!!document.querySelector('#ship-scene [data-viu=carme]') && !tdCarmeFoc() && document.querySelectorAll('#ship-scene .fus-foc').length === 0"))
+        ok(f"{vw}: hi és, amb la farga apagada", ev("!!document.querySelector('#ship-scene [data-viu=carme]') && !tdCarmeFoc() && !tdSalaMoblada(4)"))
         ev("tdXarra('carme')"); t = ev("tdlg.D.lin.map(l => l[2]).join(' ')"); ok(f"{vw}: diu que li falta un ajudant", "ajudant" in t, t); ok(f"{vw}: i no obri res", ev(diu) is None and ev("!tdMetallPot() && !tdMetallFes('fusremoli')"))
-        ev("() => { tdDev.carme(true); $('ship-info').hidden = true; tdXarra('carme'); }"); ok(f"{vw}: amb Tòfol, la farga encesa", ev("tdCarmeFoc() && document.querySelectorAll('#ship-scene .fus-foc').length > 0")); ok(f"{vw}: ho conta i es pot entrar", ev(diu) == ["Vejam-ho", "Més tard"])
+        ev("() => { tdDev.carme(true); $('ship-info').hidden = true; tdXarra('carme'); }"); ok(f"{vw}: amb Tòfol, la farga encesa", ev("tdCarmeFoc() && TD_NPC_CASA.tofol[0] > 500 && document.querySelectorAll('#ship-scene [data-viu]').length === 2")); ok(f"{vw}: ho conta i es pot entrar", ev(diu) == ["Vejam-ho", "Més tard"])
         pg.click("[data-op='0']"); pg.wait_for_timeout(200); n = ev("document.querySelectorAll('[data-mt]').length"); ok(f"{vw}: ixen les dotze", n == 12, n)
         s = ev("td.saber")
         pg.click("[data-mt='fusremoli']"); pg.click("[data-mtno]"); ok(f"{vw}: es pot dir que no", ev("td.saber") == s and not ev("td.metall.fusremoli"))

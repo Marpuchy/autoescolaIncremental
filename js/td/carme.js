@@ -1,6 +1,6 @@
 // ===== ESTUDI: Carme, al taller de l'Estació, i les peces de metall (Marc, 30/12) =====
-// Ve a viure al taller quan teniu les restes del Cor de la Forja (tdForjaHeart). Té el seu banc, i la farga va enmig, entre el de Tòfol i el d'ella.
-// Mentre Tòfol no hi viu, la farga està apagada i diu que li falta un ajudant. Quan hi són els dos, blinda les peces ja fusionades: es tria, es paga en
+// Ve a viure al taller quan teniu les restes del Cor de la Forja (tdForjaHeart). Es posa darrere de Tòfol, amb la forja i la taula d'ell, que li fa lloc.
+// Mentre Tòfol no hi viu, la sala està buida: ni foc ni taula, i diu que li falta un ajudant. Quan hi són els dos, blinda les peces ja fusionades: es tria, es paga en
 // saber i ixen de metall. Una de metall fa el mateix efecte a tots els planetes (tdArtAway, state.js). No es desfà; a l'armari es pot triar quin dels dos aspectes es veu.
 // Partida: td.metall[id] = quan es va fer; npc.vist.carme0, que ja s'ha presentat; npc.dit.carme1, que ja t'ha contat el que fa.
 // No ix en recórrer TD_NPCS (com Baga): no té cors ni missions. Mentre la Forja no està oberta, a la web no n'hi ha res.
@@ -8,54 +8,36 @@ const TD_METALL_PREU = 75000;
 const tdCarmeOn = () => tdForjaOn() && !!tdCarme && tdEstacioOberta() && tdForjaHeart(), tdCarmeFoc = () => tdCarmeOn() && tdNpcViu("tofol");
 if (tdForjaOn()) {
   Object.defineProperty(TD_NPCS, "carme", { value: { nom: "Carme", trobat: "carme0", tard: true } });
-  Object.defineProperty(TD_NPC_CASA, "carme", { value: [958, 872, 262] }); // x, peus, alçària
+  Object.defineProperty(TD_NPC_CASA, "carme", { get: () => tdCarmeFoc() ? [386, 686, 268] : [470, 760, 262] }); // x, peus, alçària: darrere de la taula o, amb la sala buida, dreta
+  { const L = TD_NPC_CASA.tofol, x0 = L[0]; Object.defineProperty(TD_NPC_CASA, "tofol", { enumerable: true, get: () => tdCarmeFoc() ? [578, 654, L[2]] : L }); } // (Tòfol li fa lloc)
   Object.defineProperty(TDE_CAP, "carme", { value: "40 -14 160 160" });
 }
 // (s'afig als dibuixos dels altres quan es descarreguen: lobby.js, tdAct2Load)
 function tdCarmeDibuix() { if (tdForjaOn() && typeof TD_ESTACIO_ART !== "undefined" && !("carme" in TD_ESTACIO_ART)) Object.defineProperty(TD_ESTACIO_ART, "carme", { value: { nom: "Carme", fons: ["#2a1a14", "#5a2f1c"], car: {} } }); }
 const tdCarmeSvg = (cara, vb = "0 0 240 256", o = {}) => tdIdsUnics(`<svg viewBox="${vb}" aria-hidden="true">${tdCarme({ postura: "dreta", ...o, cara: cara === "cansada" || cara === "trist" ? "cansada" : cara === "por" || cara === "preocupat" ? "por" : "normal", boca: true })}</svg>`);
 
-// ---------------------------------------------------------------- el taller: la farga enmig i el seu banc
-const tdFargaSvg = foc => { // peus a (0,0)
-  const M = "#4a4450", M2 = "#332e3a", ll = "#d8a04a", P = (d, f, x = "") => `<path d="${d}" fill="${f}" ${x}/>`, L = (d, c, w, x = "") => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${x}/>`;
-  return `<ellipse cx="0" cy="-2" rx="104" ry="13" fill="#000" opacity=".35"/>
-    ${/* campana i fumeral, que va al sostre */P("M-20 -900H20V-318H-20Z", M)}${P("M4 -900H20V-318H4Z", M2)}${[-760, -640, -520, -400].map(y => P(`M-25 ${y}H25V${y + 14}H-25Z`, "#94692a") + P(`M-25 ${y}H25V${y + 4}H-25Z`, "#f0cf86")).join("")}
-    ${P("M-24 -322H24L88 -214H-88Z", M)}${P("M4 -322H24L88 -214H16Z", M2)}${P("M-94 -220H94V-202H-94Z", "#94692a")}${P("M-94 -220H94V-214H-94Z", "#f0cf86")}${[-70, -35, 0, 35, 70].map(x => `<circle cx="${x}" cy="-208" r="3" fill="#2a1b0c"/>`).join("")}
-    ${L("M-80 -204V-116M80 -204V-116", "#6a5a4a", 9)}${L("M-82 -204V-116", "#9a8468", 3)}
-    ${/* la pica, amb les restes del Cor */foc ? '<ellipse cx="0" cy="-128" rx="78" ry="46" fill="#ff8a2a" opacity=".22"/>' : ""}${P("M-86 -122H86L72 -84H-72Z", "#5a4238")}${P("M10 -122H86L72 -84H14Z", "#40302a")}
-    ${foc ? `<g transform="translate(-30 -116)"><path class="fus-foc" d="M-34 0Q-40 -34 -16 -56Q-16 -36 -4 -42Q-8 -70 16 -84Q14 -56 32 -46Q50 -26 40 0Z" fill="#ff8a2a"/></g><g transform="translate(26 -116)"><path class="fus-foc b" d="M-30 0Q-32 -26 -12 -40Q-10 -26 0 -32Q0 -54 18 -62Q16 -40 28 -32Q40 -18 34 0Z" fill="#ff6a1e"/></g><path class="fus-foc b" d="M-34 -116Q-34 -142 -10 -156Q8 -142 26 -150Q40 -134 34 -116Z" fill="#ffe27a"/>` : ""}
-    ${[[-58, -118, 15], [-34, -122, 13], [-12, -118, 16], [14, -122, 14], [38, -118, 16], [60, -119, 13]].map(([x, y, r], i) => `<path d="M${x - r} ${y + 5}L${x - r * .6} ${y - r * .6}L${x + r * .3} ${y - r * .8}L${x + r} ${y}L${x + r * .6} ${y + 8}Z" fill="${foc ? ["#7a2a14", "#c8481c", "#a03a18"][i % 3] : ["#3a3440", "#2a2530", "#453e4a"][i % 3]}"/>${foc ? L(`M${x - r * .5} ${y + 1}L${x} ${y - r * .4}L${x + r * .5} ${y}`, "#ffc45a", 2) : ""}`).join("")}
-    <g transform="translate(2 ${foc ? -136 : -130}) scale(.62)">${tdForjaTros(0, -24, 0, -12, foc ? "M-5 -4L1 1L6 4" : "")}${tdForjaTros(3, 12, 2, 10, foc ? "M-7 -2L0 -1L6 3" : "")}</g>
-    ${P("M-90 -124H90V-112H-90Z", "#8a93a2")}${P("M-90 -124H90V-120H-90Z", "#c4ccd8")}
-    ${/* el cos, de pedra */P("M-76 -88H76V0H-76Z", "#6a5a50")}${P("M16 -88H76V0H16Z", "#54463e")}${L("M-76 -58H76M-76 -30H76M-40 -88V-58M4 -88V-58M46 -88V-58M-58 -58V-30M-16 -58V-30M26 -58V-30M58 -58V-30M-40 -30V0M4 -30V0M46 -30V0", "#3a302a", 3)}
-    ${/* la manxa: qui falta */`<g transform="translate(-112 -58)">${P("M-30 -26L34 -8V8L-30 26Z", "#8a4f2c")}${L("M-22 -23V23M-10 -19V19M2 -15V15M14 -12V12", "#5a2f18", 3)}${P("M-34 -30L36 -9V-3L-34 -22ZM-34 30L36 9V3L-34 22Z", ll)}${L("M-34 -26L-52 -44", "#a8743f", 7)}${P("M34 -6H46V6H34Z", "#8a93a2")}</g>`}`;
-};
-const tdCarmeBanc = foc => { // dalt a l'esquerra, (0,0) és a terra, enmig
-  const P = (d, f, x = "") => `<path d="${d}" fill="${f}" ${x}/>`, L = (d, c, w, x = "") => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${x}/>`;
-  return `<ellipse cx="0" cy="0" rx="132" ry="13" fill="#000" opacity=".35"/>
-    ${P("M-112 -92H112V-4H-112Z", "#6b3f22")}${P("M20 -92H112V-4H20Z", "#54301a")}${L("M-112 -48H112M-6 -92V-4", "#3a2010", 4)}${[[-60, -70], [54, -70], [-60, -26], [54, -26]].map(([x, y]) => P(`M${x - 16} ${y - 4}H${x + 16}V${y + 4}H${x - 16}Z`, "#e8b45a")).join("")}
-    ${P("M-126 -108H126V-90H-126Z", "#a8683c")}${P("M-126 -108H126V-102H-126Z", "#cf9058")}${P("M-104 -4H-86V4H-104ZM86 -4H104V4H86Z", "#3a2010")}
-    ${/* l'enclusa, a la vora */P("M-78 -108H-20L-28 -118H-36V-132H-12Q-14 -144 -34 -146H-92Q-106 -146 -116 -154Q-114 -134 -86 -132H-64V-118H-72Z", "#667286")}${P("M-116 -154Q-106 -146 -92 -146H-34Q-20 -145 -14 -138H-88Q-108 -140 -116 -154Z", "#c9d3df")}
-    ${foc ? P("M-74 -152H-34V-146H-74Z", "#ff7a2a") + P("M-70 -152H-46V-149H-70Z", "#ffe27a") : ""}
-    ${/* tenalles, un pot de reblons i una campaneta de bronze amb verdet */L("M14 -112L50 -128M14 -124L50 -112", "#8a93a2", 5)}<circle cx="31" cy="-119.6" r="4" fill="#4a5262"/>${P("M62 -136H86V-108H62Z", "#b87a3a")}${P("M62 -136H86V-130H62Z", "#e8b45a")}${[[67, -138], [74, -141], [81, -138]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="4.4" fill="#aeb9c8"/>`).join("")}
-    <g transform="translate(108 -108)">${P("M-16 0Q-12 -6 -11 -18Q-10 -30 0 -31Q10 -30 11 -18Q12 -6 16 0Z", "#a87a3a")}${P("M3 -31Q10 -30 11 -18Q12 -6 16 0H5Z", "#7f5a26")}${L("M-13 -4H13M-10 -20H10", "#5fae96", 2.6)}${L("M0 -31v-6", "#5a3a18", 4)}</g>`;
-};
-function tdCarmeCasa(i) { // les capes que posa al taller (la cinquena sala)
+// ---------------------------------------------------------------- el taller (Marc, 30/12): darrere de Tòfol, amb la seua forja i la seua taula; ell es fa a un costat
+const TD_CARME_COSES = (() => { // el que ha portat: una campaneta de bronze amb verdet i l'enclusa (només mentre la sala està buida: després fa servir la de Tòfol)
+  const P = (d, f, x = "") => `<path d="${d}" fill="${f}" ${x}/>`, L = (d, c, w) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+  return { campana: `${P("M-16 0Q-12 -6 -11 -18Q-10 -30 0 -31Q10 -30 11 -18Q12 -6 16 0Z", "#a87a3a")}${P("M3 -31Q10 -30 11 -18Q12 -6 16 0H5Z", "#7f5a26")}${L("M-13 -4H13M-10 -20H10", "#5fae96", 2.6)}${L("M0 -31v-6", "#5a3a18", 4)}`,
+    enclusa: `<ellipse cx="4" cy="0" rx="72" ry="9" fill="#000" opacity=".35"/>${P("M-34 0V-34H42V0Z", "#6b3f22")}${P("M8 -34H42V0H8Z", "#54301a")}${L("M-34 -24H42M-34 -10H42", "#8a93a2", 4)}${P("M-26 -34H34L26 -44H18V-58H42Q40 -70 20 -72H-38Q-52 -72 -62 -80Q-60 -60 -32 -58H-10V-44H-18Z", "#667286")}${P("M-62 -80Q-52 -72 -38 -72H20Q34 -71 40 -64H-34Q-54 -66 -62 -80Z", "#c9d3df")}` };
+})();
+function tdCarmeCasa(i) { // les capes que posa al taller (la cinquena sala), abans de Tòfol
   if (i !== 4 || !tdCarmeOn() || typeof TD_ESTACIO_ART === "undefined") return [];
-  const foc = tdCarmeFoc(), [x, y, h] = TD_NPC_CASA.carme, a = h * 240 / 256, avis = tdCarmeAvis();
-  return [{ svg: `<g pointer-events="none"><g transform="translate(786 846)">${tdIdsUnics(tdFargaSvg(foc))}</g></g>` }, { svg: `<g transform="translate(1170 872)" pointer-events="none">${tdCarmeBanc(foc)}</g>` },
-    { spot: "npc:carme", title: "Carme", hit: [x - 80, y - h, 160, h], svg: tdNpcAlLloc("carme", TD_NPC_CASA.carme, `<svg data-viu="carme" x="${x - a / 2}" y="${y - h}" width="${a}" height="${h}" viewBox="0 0 240 256">${tdNpcDins("carme", "fora")}</svg>`) + (avis ? `<g transform="translate(${x + 78} ${y - h * 0.98})"><g class="npc-sura"><path d="M0 26L-9 14H9Z" fill="#ffc23f"/><circle r="18" fill="#ffc23f" stroke="#2a1b0c" stroke-width="3"/><path d="M0 -10V3" stroke="#2a1b0c" stroke-width="6" stroke-linecap="round"/><circle cy="11" r="3.6" fill="#2a1b0c"/></g></g>` : "") }];
+  const foc = tdCarmeFoc(), [x, y, h] = TD_NPC_CASA.carme, a = h * 240 / 256, dibuix = `<svg data-viu="carme" x="${x - a / 2}" y="${y - h}" width="${a}" height="${h}" viewBox="0 0 240 256">${tdNpcDins("carme", "fora")}</svg>`;
+  return [{ svg: `<g pointer-events="none">${foc ? `<g transform="translate(270 540) scale(.8)">${tdIdsUnics(tdForjaTros(0, -26, 0, -12, "M-5 -4L1 1L6 4") + tdForjaTros(3, 14, 2, 10, "M-7 -2L0 -1L6 3"))}</g><g transform="translate(689 616)">${TD_CARME_COSES.campana}</g>` : `<g transform="translate(${x - 150} ${y})">${TD_CARME_COSES.enclusa}</g><g transform="translate(${x - 150 + 34} ${y - 73}) scale(.6)">${TD_CARME_COSES.campana}</g>`}</g>` },
+    { spot: "npc:carme", title: "Carme", hit: [x - 74, y - h, 148, foc ? 602 - y + h : h], svg: (foc ? `${tdBanc()}<g clip-path="url(#npc-banc${tdBancId})"><g class="npc-casa"><g class="npc-viu">${dibuix}</g></g></g>` : tdNpcAlLloc("carme", TD_NPC_CASA.carme, dibuix)) + (tdCarmeAvis() ? `<g transform="translate(${x - 74} ${y - h * 0.94})"><g class="npc-sura"><path d="M0 26L-9 14H9Z" fill="#ffc23f"/><circle r="18" fill="#ffc23f" stroke="#2a1b0c" stroke-width="3"/><path d="M0 -10V3" stroke="#2a1b0c" stroke-width="6" stroke-linecap="round"/><circle cy="11" r="3.6" fill="#2a1b0c"/></g></g>` : "") }];
 }
 
 // ---------------------------------------------------------------- què diu
 const TD_CARME_DIU = {
   // sense Tòfol: el foc, apagat
-  sola: ["normal: He plantat l'enclusa ací. Si no molesta. I si molesta, també, que pesa molt. ¶ cansada: Però el foc està apagat. Una ha de colpejar i un altre ha de manxar, i jo només tinc dos braços. ¶ normal: Em falta un ajudant. Algú que entenga de ferro i que no parle massa."],
-  espera: ["cansada: Encara no. Sense algú a la manxa, açò és un banc amb molta cendra.", "normal: Vaig fent net. Tinc els reblons per mides. I per colors. I per simpatia.", "normal: No busque un fort. Busque un que sàpia quan ha de parar.", "cansada: He provat a manxar amb el peu i colpejar amb la mà. No ho proves."],
+  sola: ["normal: He plantat l'enclusa ací. Si no molesta. I si molesta, també, que pesa molt. ¶ cansada: Però ací no hi ha ni foc ni taula. I encara que n'hi haguera: una ha de colpejar i un altre ha de manxar, i jo només tinc dos braços. ¶ normal: Em falta un ajudant. Algú que entenga de ferro i que no parle massa."],
+  espera: ["cansada: Encara no. Sense foc, un martell és un bastó que pesa.", "normal: Vaig fent net. Tinc els reblons per mides. I per colors. I per simpatia.", "normal: No busque un fort. Busque un que sàpia quan ha de parar.", "cansada: He provat a manxar amb el peu i colpejar amb la mà. No ho proves."],
   // amb Tòfol: el que fa
-  foc: ["normal: Mira'l! Encés a la primera. El teu amic manxa com si li haguera fet alguna cosa. ¶ normal: A dins he posat les restes del Cor. Allà baix ja no podien fer res. Ací sí. ¶ normal: Porta'm les peces que t'han ajuntat. Els posaré metall pel mig, i faran el mateix efecte a qualsevol planeta. ¶ cansada: No et cobraré ferro, que en sobra. Em pagues en saber, que d'això no en tinc."],
+  foc: ["normal: El teu amic m'ha fet lloc. Ha rondinat, però m'ha fet lloc. ¶ normal: A la seua forja he posat les restes del Cor. Allà baix ja no podien fer res. Ací sí. ¶ normal: Porta'm les peces que t'han ajuntat. Els posaré metall pel mig, i faran el mateix efecte a qualsevol planeta. ¶ cansada: No et cobraré ferro, que en sobra. Em pagues en saber, que d'això no en tinc."],
   hola: ["normal: Bon foc hui. Què portes?", "normal: Deixa-la damunt de l'enclusa. Amb el mànec cap a tu.", "normal: Si t'arribe a cremar alguna cosa, m'ho dius abans que faça olor."],
-  parla: ["normal: Tòfol diu que colpege massa fort. Jo dic que ell sent massa bé.", "cansada: A la Forja no hi havia nits. Ací, quan s'apaga la llum, encara em quede dreta una estona.", "normal: El bronze sona i el ferro contesta. Ja ho sentiràs.", "normal: La campaneta de la vora és d'allà baix. Quan passa la nau, tremola una miqueta.", "cansada: Vaig arribar un colp tard. Per això ara els conte. Un, dos i tres. Ni un més.", "normal: Saps què m'agrada d'ací? Que el foc s'apaga quan jo vull.", "normal: M'he fet amiga de les tomaqueres. Els va bé la calor de la farga.", "normal: Un picot fa forats. Jo els tape. A ma casa no ho entenien."],
+  parla: ["normal: Tòfol diu que colpege massa fort. Jo dic que ell sent massa bé.", "normal: La mitat de la taula és meua. La mitat bona. No li ho digues.", "cansada: A la Forja no hi havia nits. Ací, quan s'apaga la llum, encara em quede dreta una estona.", "normal: El bronze sona i el ferro contesta. Ja ho sentiràs.", "normal: La campaneta de la taula és d'allà baix. Quan passa la nau, tremola una miqueta.", "cansada: Vaig arribar un colp tard. Per això ara els conte. Un, dos i tres. Ni un més.", "normal: Saps què m'agrada d'ací? Que el foc s'apaga quan jo vull.", "normal: M'he fet amiga de les tomaqueres. Els va bé la calor de la forja.", "normal: Un picot fa forats. Jo els tape. A ma casa no ho entenien."],
   nega: "normal: Fas bé. El metall no té marxa arrere.", fent: "normal: Aparta't. Un…", tot: "normal: No queda res per blindar. Hauré de fer cassoles.", res: "normal: Encara no en tens cap d'ajuntada. Primer que te la solden, i després vens.",
 };
 const TD_CARME_FET = {
