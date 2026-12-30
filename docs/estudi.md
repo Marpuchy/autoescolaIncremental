@@ -553,6 +553,10 @@ primera versió era la mateixa història amb un altre fons):
   A `tdHeartHave`, `TD_HEARTS`, la vitrina i el diari de bord (`a2-cor-metropoli`).
 - Tentacles i liana: `cmLong` (grossària que s'aprima, passa per darrere i per davant amb `from`/`to`). Res de braços que isquen dels personatges: la liana ix de terra i la màgia són fulles soltes que ixen del llibre (ni llengua ni cinta: ho va demanar Marc).
 
+## El que una versió no coneix (30/12, `tdCalaix`, `state.js`)
+En carregar, `tdLoad` lleva els ids que no existixen. Abans, si la web amagava un planeta (o una pestanya vella obria una partida nova), en guardar es perdien les criatures, les peces i on havies arribat.
+Ara van a `td.calaix` i tornen soles quan es tornen a conéixer. Un camp nou que es neteja per id ha d'entrar a la llista `TD_CALAIX`. Prova: `tools/proves/calaix.py`.
+
 ## Qui ix a les vinyetes de grup (30/12, `js/td/comic-colla.js`)
 Cap vinyeta amb més d'un personatge porta els noms escrits: els demana a `caColla({ fixos, no, max, lluny })`. Ixen els que ja tens (trobats i mudats, i que no se n'han
 anat); si passen de `max` (4, els `fixos` inclosos), uns quants a l'atzar, sempre els mateixos per còmic i sala. Es pinten amb `caDeColla(w, cara, x, y, h, cls)`, tots amb la postura de la vinyeta,

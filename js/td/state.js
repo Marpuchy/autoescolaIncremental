@@ -41,6 +41,7 @@ function tdNewState() {
     notes: {},                                        // (22/12) notes perdudes trobades: id → quan (js/td/notes.js)
     npc: { v: 2, amis: {}, vist: {}, viu: {}, mis: {}, ult: {}, usat: {}, tria: {}, enc: {}, dia: { d: "", n: {}, on: 0 }, dit: {}, rec: {}, fets: [] },                      // (26/12) amistat amb els personatges de l'Estació i diàlegs ja vistos (js/td/amistat.js)
     estacio: { nota: 0, niv: {} },                    // (26/12) l'Estació: quan has agafat la nota del plànol, i cada peça (1-7) amb el seu estat (js/td/nivells.js)
+    calaix: {},                                       // (30/12) el que esta versió no coneix i no ha de perdre (tdCalaix)
     log: [],                                          // què s'ha estudiat (els 40 últims)
     daily: { date: "", alg: 0, prg: 0 },
     missions: { date: "", list: [] },                 // missions diàries (pergamins extra si es fan abans de mitjanit)
@@ -76,6 +77,32 @@ function tdSave() {
   if (typeof tdbRefreshStats === "function") tdbRefreshStats(); // les criatures del combat en marxa, al dia
   if (typeof cloudSaved === "function") cloudSaved("estudi", json); // i al núvol (js/cloud.js)
 }
+// (30/12) El que la partida porta i esta versió no coneix (d'un planeta encara amagat, o una pestanya vella que obri una partida nova) no es llança:
+// va a td.calaix i, quan una versió que sí que ho coneix obri la partida, torna al seu lloc. Una entrada per camp: [camí, es coneix?]. Es fa abans de netejar res.
+const TD_CALAIX = (() => {
+  const def = id => TD_DEFENDERS[id] || TD_MERGED[id], art = id => TD_ARTIFACTS[tdSenseM(String(id))], mode = m => TD_UP_ROOMS.includes(m), planeta = p => TD_PLANETS.some(o => o.id === p), aRes = v => v === "res" || /^v:/.test(v);
+  return [["owned", def], ["seenDef", def], ["team", def], ["favs", def], ["forge", id => TD_FORGE[id]], ["seen", id => TD_ENEMIES[id]], ["artifacts", art], ["equipped", art], ["metall", art], ["upBank", mode], ["uniqTeam", mode], ["a2.imbued", mode],
+    ["a2.taken", planeta], ["a2.reached", p => TD_A2_PLANETS[p]], ...["informatic", "forestal"].flatMap(b => [[`artBank.${b}.artifacts`, art], [`artBank.${b}.equipped`, art], [`look.${b}`, (k, v) => aRes(v) || art(v)]])];
+})();
+function tdCalaix(data) {
+  const C = data.calaix && typeof data.calaix === "object" && !Array.isArray(data.calaix) ? data.calaix : {}, nou = {}, es = o => !!o && typeof o === "object", net = k => /^[\w:-]{1,40}$/.test(k), mons = {};
+  if (typeof data.upRoom === "string" && net(data.upRoom) && !TD_UP_ROOMS.includes(data.upRoom)) { // (el cristall que hi ha posat és d'una sala que no es coneix: al banc, i es posa el de la carrera)
+    const B = es(data.upBank) ? data.upBank : {}, base = data.artRoom === "forestal" ? "forestal" : "informatic"; data.upBank = { ...B, [data.upRoom]: data.upgrades }; data.upgrades = B[base] || {}; data.upRoom = base; delete data.upBank[base]; }
+  for (const [cami, coneix] of TD_CALAIX) {
+    const P = cami.split("."), k = P.pop(); let pare = data; const vell = C[cami];
+    if (es(vell)) { for (const p of P) pare = es(pare[p]) ? pare[p] : (pare[p] = {}); if (!es(pare[k])) pare[k] = Array.isArray(vell) ? [] : {};
+      if (Array.isArray(vell)) { if (Array.isArray(pare[k])) for (const v of vell) pare[k].includes(v) || pare[k].push(v); } else for (const x in vell) if (!(x in pare[k])) pare[k][x] = vell[x]; }
+    else for (const p of P) pare = es(pare?.[p]) ? pare[p] : null;
+    const ara = pare?.[k]; if (!es(ara)) continue;
+    const fora = Array.isArray(ara) ? ara.filter(v => typeof v === "string" && net(v) && !coneix(v)) : Object.fromEntries(Object.entries(ara).filter(([x, v]) => net(x) && !coneix(x, v)));
+    if (Object.keys(fora).length) nou[cami] = JSON.parse(JSON.stringify(fora));
+  }
+  // el combat a mitges d'un món que no es coneix, tal com estava
+  if (es(data.worlds)) { for (const w in C.mons || {}) if (es(data.worlds[w])) data.worlds[w].run = C.mons[w];
+    for (const w in data.worlds) if (es(data.worlds[w]?.run) && !TD_WORLDS.some(o => String(o.id) === w)) mons[w] = data.worlds[w].run; if (Object.keys(mons).length) nou.mons = JSON.parse(JSON.stringify(mons)); }
+  for (const l of ["loan", "loan2"]) { if (C[l] && !data[l]) data[l] = C[l]; if (es(data[l]) && net(String(data[l].def)) && !TD_DEFENDERS[data[l].def]) nou[l] = data[l]; }
+  return JSON.stringify(nou).length < 60000 ? nou : {};
+}
 function tdLoad(fromRaw = null) { // fromRaw: una partida que no és la d'este dispositiu (mode visita)
   let raw = fromRaw;
   if (raw == null) try { raw = localStorage.getItem(TD_SAVE_KEY); } catch {}
@@ -83,6 +110,7 @@ function tdLoad(fromRaw = null) { // fromRaw: una partida que no és la d'este d
   try {
     const data = JSON.parse(raw);
     if (!data || typeof data !== "object") return;
+    try { data.calaix = tdCalaix(data); } catch { data.calaix = {}; }
     const base = tdNewState();
     // Només els camps coneguts; els desconeguts o malformats es queden amb el valor per defecte
     for (const k of Object.keys(base)) if (data[k] !== undefined && typeof data[k] === typeof base[k]) td[k] = data[k];

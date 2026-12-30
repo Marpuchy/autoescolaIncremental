@@ -106,9 +106,10 @@ Mesurat amb `tools/td-real.py fji|fjf` (juga i compra com una persona). Marc tri
 ## Carme, amb cors (30/12): fet
 Tres missions, cinc escenes amb els altres i dues a soles, dos encàrrecs, dos minijocs i xarrades. Detall: «Carme, personatge de l'Estació» a `docs/estudi.md`. Prova: `tools/proves/carme.py`.
 
-## Repàs abans d'obrir-la a la web (30/12): per decidir
+## Repàs abans d'obrir-la a la web (30/12)
 Web simulada amb `TD_FORJA_LIVE = true` i les partides de veres (només lectura): abans, silueta i prou; en tindre tots dos la Glacera, mapa, tria de Matrícula, vestíbul, còmic, sala i combat, per als dos, al mòbil i al PC, sense errors.
-- **Quan:** s'obri amb la mateixa condició que l'Estació (`tdA2Unlocked`): eixirien les dues coses de colp.
+- **Quan** (Marc, 30/12): alhora que l'Estació, com està (`tdA2Unlocked`). El món 6, com està.
 - **Dificultat** (`td-real.py`, equip normal): Marc 100, 100, 100, 99, 99, 79 · Alba 91 (sense perdre: s'acaba el temps de la prova), 100, 100, 97, 99, 79. Començar de zero, com a la Glacera: onada 18.
 - **Rendiment** (390 px, CPU a un quart, 26 criatures i 20 distraccions): 15-22 quadres per segon; la Glacera, en igual cas, 21-29. Les sales, a 60.
-- **Si es tanca després d'obrir-la** (o si una versió vella obri la partida), en guardar es perden les criatures de la Forja, les peces de metall i Carme: `tdLoad` descarta el que no coneix. Cal guardar-ho abans d'obrir.
+- **El que una versió no coneix no es perd** (Marc, 30/12: fet): `tdCalaix` (state.js) ho guarda a `td.calaix` i ho torna al seu lloc quan es torna a conéixer. Ha d'estar a la web abans que s'òbriga la Forja. Prova: `tools/proves/calaix.py`.
+- **Què la frena** (30/12): 26 criatures en lloc de 23, i les d'Alba tenen més peces (2.650 elements; a la Glacera, 1.750). I la qualitat automàtica no coneix els adorns de la Forja: `TDB_ADORN` (16-qualitat.js) no en té cap, i al primer nivell no estalvia res. Parant `fj-fl`, `fh-ba`, `fj-cueta`, `fj-bomb`, `fj-fumet`, `fm-fum`, `fl-llu`, `fl-tr`, `fl-vent` i `fj-vent`, de 9 a 17 % menys de faena per fotograma. Només les flames, res. Proposat a Marc.
