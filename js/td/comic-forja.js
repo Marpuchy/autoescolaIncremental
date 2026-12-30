@@ -3,6 +3,7 @@
 // campanes gegants d'una civilització antiga, de bronze, guien cap al nucli per dins i per fora. 
 // Capítols 2 («Les campanes callen», en superar el món 3) i 3 («Toquen soles», el món 5): Carme, la ferrera (art/36-carme.js). L'últim («L'últim colp», quan tots dos passeu el món 6): la Forja trenca el seu Cor (art/37-forja-cor.js).
 // Peces compartides: comic.js, comic-abisme.js (cmNau, cmLlum), comic-terra.js (cmInkSky). Mentre la Forja no està oberta, a la web no se'n registra res.
+const TD_FORJA_PECES = {};
 if (tdForjaOn()) (() => {
   const I = CM_INK, F = cmF, neg = "#12131c";
   const planeta = (x, y, r) => { const z = (d, k) => `M${d * 9} ${-r * 1.02}L${d * 9 + k * 12} ${-r * .66}L${d * 9 - k * 10} ${-r * .3}L${d * 9 + k * 13} ${r * .06}L${d * 9 - k * 8} ${r * .42}L${d * 9 + k * 10} ${r * .74}L${d * 9} ${r * 1.02}`, m = d => `${z(d, 1)}A${r * 1.02} ${r * 1.02} 0 0 ${d < 0 ? 1 : 0} ${d * 9} ${-r * 1.02}Z`;
@@ -110,4 +111,5 @@ if (tdForjaOn()) (() => {
     { cap: "—En tinc prou per a una farga menuda.", at: "tl", draw: (W, H) => `${cmRect(W, H, "#3a2430")}${cmDots(W, H, "#1c1018", .4)}${cmLlum(0, H * .36, 190, "#ff9a3a", .85)}${carme(0, H * .92, H * 1.06, { postura: "guarda" })}<g transform="translate(0 ${F(H * .4)})"><g class="cm-beat2">${tros(0, 0, 0, 8, 2.9, BRASA)}</g></g>` },
     { cap: "Toquen una última vegada.", at: "bl", draw: (W, H) => `${cmInkSky(W, H, "#141a34", "#8a6a7a")}${cmStars(W, H * .8, 34, 6)}${toca(-W * .37, -H * .3, .4, 0, -H / 2 - 6)}${toca(W * .4, -H * .34, .28, 2, -H / 2 - 6)}<path d="${cmBlob(-W * .2, H * .5, W * .46, H * .16, 13, .2, 4)}" fill="#3a3448" stroke="${I}" stroke-width="4"/><path d="${cmBlob(W * .34, H * .54, W * .36, H * .16, 13, .2, 9)}" fill="#46405a" stroke="${I}" stroke-width="4"/><g class="cm-float">${carme(W * .03, -H * .06, H * .3, { postura: "guarda" })}${cmNau(W * .04, H * .03, .84, 12)}</g>${cendra(W, H, 22, 40, "#e4e2ec")}` },
   ] } });
+  Object.assign(TD_FORJA_PECES, { cendra, brases, flor, lava, corda, so, campana, cadena, carme, toca, muda, pou, terra, enclusa, espurnes, fons, tros, ferro, jardi, planeta }); // (per als còmics de les missions de Carme: comic-carme.js)
 })();
