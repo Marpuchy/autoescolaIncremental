@@ -3,13 +3,15 @@ import os, re, json, mimetypes
 from playwright.sync_api import sync_playwright
 R = os.path.abspath(os.path.join(os.path.dirname(__file__), "../..")); HOST = re.search(r'CLOUD_PROD_HOST = "([^"]+)"', open(R + "/js/cloud.js").read()).group(1)
 ok = lambda n, v, x="": print("bé " if v else "MAL", n, "" if v else x)
-def web(ctx, demanats): # la web publicada, servida des del disc; la resta de la xarxa, tallada
+def web(ctx, demanats, oberta=False): # la web publicada, servida des del disc; la resta de la xarxa, tallada
     def f(r):
         u = r.request.url
         if HOST not in u: return r.abort()
         p = re.sub(r"[?#].*", "", u.split(HOST, 1)[1]).lstrip("/"); p = p.split("autoescolaIncremental/", 1)[-1] or "index.html"; demanats.append(p)
         if not os.path.isfile(R + "/" + p): return r.fulfill(status=404)
-        r.fulfill(body=open(R + "/" + p, "rb").read(), content_type=mimetypes.guess_type(p)[0] or "text/plain")
+        d = open(R + "/" + p, "rb").read()
+        if p == "js/td/estacio.js": assert b"TD_ESTACIO_LIVE = true" in d; d = d if oberta else d.replace(b"TD_ESTACIO_LIVE = true", b"TD_ESTACIO_LIVE = false")
+        r.fulfill(body=d, content_type=mimetypes.guess_type(p)[0] or "text/plain")
     ctx.route("**/*", f)
 PLE = "for (const m of [0,100,200,300,400,500,600,700]) for (let i = 1; i <= 6; i++) td.worlds[m + i] = { best: 100, clears: 1 }; for (const k of tdComicKeys()) if (k !== 'estacio1') td.comics[k] = 1;"
 with sync_playwright() as p:
@@ -23,6 +25,11 @@ with sync_playwright() as p:
     ok("web: ni taula, ni botó, ni còmic", pg.evaluate("!document.querySelector('[data-shipspot=estacio], [data-shipspot=missatges]') && !document.getElementById('td-comic')"))
     ok("web: els nivells secrets, tampoc", pg.evaluate("(() => { td.estacio = { nota: 1, niv: { 1: { e: 1 } } }; const r = [!tdWorldsHtml().includes('1011'), !tdBookList('bestiary', 'terra').includes('xiuxiueig'), tdNivellEstat(1) === 'res', !tdMissioFes('tofol') && !tdMissioBusca('set'), (tdOpenBattle(1011, true), tdb?.world.id !== 1011)]; return r.every(Boolean); })()"))
     ok("web: el dibuix no es descarrega", not [x for x in D if "estacio-art" in x or "sales-art" in x]); ok("web: el cine no l'ensenya", pg.evaluate("(tdCineOpen('comics'), !$('ship-info').textContent.includes('El missatge'))")); ok("web: cap error", not er, er); ctx.close()
+    # oberta (30/12): fins que els dos no tenen la Glacera, res; en tindre-la, el còmic i el plànol
+    for fet in (False, True):
+        ctx = b.new_context(viewport={"width": 1280, "height": 800}); web(ctx, [], True); pg = ctx.new_page(); er = []; pg.on("pageerror", lambda e: er.append(str(e))); pg.goto(f"https://{HOST}/autoescolaIncremental/"); pg.wait_for_timeout(1500); pg.evaluate("localStorage.setItem(CLOUD_WHO_KEY, 'marc')"); pg.reload(); pg.wait_for_timeout(1500)
+        pg.evaluate("tdShareOther = { data: { glac6: %s, metro6: true, abyss6: true, worlds: { 706: { clears: %d } } } }; tdSavingSuspended = true; " % (("true", 1) if fet else ("false", 0)) + PLE); pg.evaluate("tdAct2Load()"); pg.evaluate("tdOpenShip('control')"); pg.wait_for_timeout(3000)
+        ok(f"web oberta, Glacera {'dels dos' if fet else 'a mitges'}: {'ix' if fet else 'no ix res'}", pg.evaluate("[!!document.querySelector('[data-shipspot=estacio]'), tdComic?.pl === 'estacio1']") == [fet, fet], pg.evaluate("[!!document.querySelector('[data-shipspot=estacio]'), tdComic?.pl]")); ok("web oberta: la Forja, no", pg.evaluate("!tdForjaOn() && !tdCarme && !TD_COMICS.forja1")); ok("web oberta: cap error", not er, er); ctx.close()
     # --- local
     for nom, w, h in (("PC", 1440, 860), ("mòbil", 390, 844)):
         pg = b.new_page(viewport={"width": w, "height": h}); er = []; pg.on("pageerror", lambda e: er.append(str(e))); pg.goto(f"file://{R}/index.html"); pg.wait_for_timeout(1000); pg.click("text=Comú (proves)"); pg.wait_for_timeout(1500)

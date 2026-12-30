@@ -66,7 +66,7 @@ with sync_playwright() as p:
             ok(f"{N}: a la 30, el cap i la peça", w == [1, True, 2, "La lent" if sala == "informatic" else "Terra viva", True], w); pg.wait_for_timeout(1500); foto(pg, f"final_{sala}_{vw}")
             pg.click("#tdb-end-lobby"); pg.wait_for_timeout(700); ok(f"{N}: del final, al plànol", ev("!$('ship').hidden && !$('ship-info').hidden && !!document.querySelector(\"[data-nivell='munta']\")")); foto(pg, f"munta_{sala}_{vw}")
             ev("td.saber = 10"); pg.click("[data-nivell='munta']"); ok(f"{N}: sense saber no es munta", ev("!tdPecaTe(0) && td.saber === 10"))
-            ev("td.saber = 50000; tdSave()"); pg.click("[data-nivell='munta']"); pg.wait_for_timeout(1100); foto(pg, f"muntada_{sala}_{vw}"); ample("plànol")
+            ev("td.saber = TD_PECES_PREU[0] + 10000; tdSave()"); pg.click("[data-nivell='munta']"); pg.wait_for_timeout(1100); foto(pg, f"muntada_{sala}_{vw}"); ample("plànol")
             ok(f"{N}: muntada, pagada, i un cor més", ev("tdPecaTe(0) && td.saber === 10000 && tdAmistat('tofol') === 40 && !tdSecretObert(TD_WORLDS.find(w => w.secret))"), ev("[td.estacio, td.saber, tdAmistat('tofol')]"))
             ok(f"{N}: es guarda", ev("() => { const r = JSON.parse(localStorage.getItem(TD_SAVE_KEY)).estacio; return r.niv[1].e === 3; }"))
         # partides velles i trencades, i la web

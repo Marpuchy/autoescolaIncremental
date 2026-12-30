@@ -256,7 +256,7 @@ function cmPageHtml(pl) {
       ${P.cap ? `<figcaption style="margin:0 ${cmF(Math.max(0, x + w - pts[P.at?.[0] === "b" ? 2 : 1][0]))}px 0 ${cmF(Math.max(0, pts[P.at?.[0] === "b" ? 3 : 0][0] - x))}px">${P.cap}</figcaption>` : ""}</figure>`;
   }).join("");
 }
-function tdComicOpen(pl, after) {
+function tdComicOpen(pl, after, ara = null) { // ara: es repetix i passa hui (qui hi ix, el d'ara: comic-colla.js)
   if (!TD_COMICS[pl] || tdComic) return;
   const C = TD_COMICS[pl], el = document.createElement("div");
   el.id = "td-comic"; el.style.setProperty("--cb", C.bg);
@@ -264,7 +264,7 @@ function tdComicOpen(pl, after) {
   el.innerHTML = `<h2 class="cm-title">${C.title}</h2><div class="cm-view"><div class="cm-page"></div></div>
     <p class="cm-live" aria-live="polite"></p><div class="cm-bar"><button class="secondary small" data-cm="skip">Saltar</button><button data-cm="next">Següent ▸</button></div>`;
   document.body.append(el);
-  tdComic = { pl, n: 0, el, after, back: document.activeElement, tall: null };
+  tdComic = { pl, n: 0, el, after, ara, back: document.activeElement, tall: null };
   el.addEventListener("click", ev => { const b = ev.target.closest("[data-cm]")?.dataset.cm; if (b === "skip" || (b === "next" && tdComic.n > C.panels.length)) tdComicClose(); else { tdComicNext(); el.querySelector('[data-cm="next"]').focus(); } }); // (tocar la pàgina no ha de llevar el focus del botó)
   addEventListener("keydown", tdComicKey, true); addEventListener("resize", tdComicFit);
   tdComicFit(); tdComicNext();

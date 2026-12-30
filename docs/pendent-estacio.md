@@ -174,7 +174,7 @@ Les sales i els sis mons de la Glacera es queden com estan.
 Com les altres Úniques: ocupen un buit normal, van a totes les sales i pugen amb saber.
 
 ## Preus en saber (per a ajustar amb partides de veritat)
-La primera, 40.000 (provisional; el 26/12 Marc en tenia 268.000 i Alba 214.000). De la primera a la sèptima, en augment. S'han de calcular mirant quant guanyeu per dia quan arribeu ací.
+La primera, 120.000 des del 30/12 (abans, 40.000; el 26/12 Marc en tenia 268.000 i Alba 214.000). De la primera a la sèptima, en augment. S'han de calcular mirant quant guanyeu per dia quan arribeu ací.
 
 ## Per parts
 1. El plànol, els diàlegs, els quatre personatges, el moll i el còmic d'inici.
@@ -246,7 +246,7 @@ Amagat a la web fins al final. Les mecàniques, amb `tdbSistema` (07b-sistemes.j
 Provat amb la web simulada, `TD_ESTACIO_LIVE = true` i les partides de veres (només lectura): sense obrir la Glacera sencera no ix res; en acabar-la, còmic, plànol, nota i els quatre personatges, per als dos i també de visita. Cap error. Ni la Forja ni la seua gent hi ixen.
 - **Quan s'obri:** quan tots dos tenen el món 6 de la Glacera (Marc ja el té; Alba anava per la 69 el 30/12 al matí).
 - **Dificultat** (`td-secret.py`, equips de veres del 30/12, sense artefactes ni Úniques; onada on arriben): 1: 30 i 30 · 2: 28 i 30 · 3: 30 i 30 · 4: 30 i 30 · 5: **19** i 30 · 6: 27 i 30 · 7: 44 i 39 (només cal la 20 el mateix dia).
-- **Preus:** les sis primeres peces sumen 425.000 de saber, i ja en tenen 493.000 i 429.000: es podrien pagar totes de colp. Per decidir.
+- **Preus** (Marc, 30/12: el triple): 120.000, 150.000, 180.000, 225.000, 270.000, 330.000 i 450.000; en total, 1.725.000. Tenien 493.000 i 429.000: les tres primeres.
 - **Pes:** l'Estació suma 1,1 MB sense comprimir; els fitxers de la Forja, amagats, 160 KB comprimits de més.
 - **Mòbil** (CPU a un quart): les set sales, a 54-60 quadres per segon. Falta mirar-ho en un de veres.
-- **Falta:** decidir preus i el nivell 5 de Marc, un correu de notes del pegat, i publicar (posar `TD_ESTACIO_LIVE` a true).
+- **Decidit** (Marc, 30/12): el nivell 5 es queda com està i s'obri ja: `TD_ESTACIO_LIVE = true`.

@@ -2,7 +2,7 @@
 // Pla complet a docs/pendent-estacio.md. Quan TOTS DOS heu recuperat la Glacera, a la sala de control de la nau hi ha una taula
 // amb un holograma: el plànol de l'estació, un anell de set trossos al voltant del planeta. Els nivells secrets, a js/td/nivells.js.
 // Tancada a la web publicada fins que estiga tota la missió: amb TD_ESTACIO_LIVE false ni es veu ni es descarrega.
-const TD_ESTACIO_LIVE = false;
+const TD_ESTACIO_LIVE = true;
 const tdMeu = () => tdViewingOf && tdPropia || td; // la teua partida, encara que estigues de visita a l'altra sala
 const tdEstacioOn = () => TD_ESTACIO_LIVE || tdA2Test();
 const tdEstacioOberta = () => tdEstacioOn() && (!!tdMeu().comics.estacio1 || (!tdViewingOf && tdGlacHeart())); // (una vegada començada no es tanca, encara que la partida de l'altre no haja arribat del núvol)

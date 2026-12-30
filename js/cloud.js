@@ -87,8 +87,8 @@ async function cloudPush(game, json, keepalive = false) {
   if (game === "estudi" && cloudAltri(CLOUD_JO, json)) { cloudStatus = "⚠️ Esta partida és de l'altra persona: no s'ha pujat al núvol"; return; }
   try {
     const t = await cloudFetch("/rest/v1/rpc/save_game", { method: "POST", keepalive, body: JSON.stringify({ p_player: CLOUD_JO, p_game: game, p_data: JSON.parse(json) }) });
-    cloudLast[game] = json;
-    localStorage.setItem(`estudi-nuvol-${game}`, String(Date.parse(t) || Date.now()));
+    cloudLast[game] = json; const altre = cloudWho() !== CLOUD_JO; // (30/12: ha canviat de persona mentre pujava; la data va amb la partida de qui l'ha jugada, no amb la nova, que si no semblaria al dia i eixiria buida)
+    if (!altre || game === "estudi") localStorage.setItem(`estudi-nuvol-${game}${altre ? `-de-${CLOUD_JO}` : ""}`, String(Date.parse(t) || Date.now()));
     cloudStatus = `☁️ Guardat al núvol (${new Date().toLocaleTimeString()})`;
   } catch { cloudStatus = "⚠️ No s'ha pogut guardar al núvol (es tornarà a provar)"; }
 }
@@ -126,7 +126,7 @@ async function cloudBoot() {
       // (la del dispositiu puja). Mai es perd res: abans de substituir la local se'n guarda una còpia.
       const firstHere = !localT && localRaw && row && cloudProgress(game, localRaw) > cloudProgress(game, JSON.stringify(row.data));
       if (firstHere) { await cloudPush(game, localRaw); }
-      else if (row && cloudT > localT) {
+      else if (row && (cloudT > localT || !localRaw)) { // (sense partida ací, sempre la del núvol, diga el que diga la data)
         if (localRaw) localStorage.setItem(`${CLOUD_LOCAL[game]()}-backup-nuvol-${Date.now()}`, localRaw);
         localStorage.setItem(CLOUD_LOCAL[game](), JSON.stringify(row.data));
         localStorage.setItem(`estudi-nuvol-${game}`, String(cloudT));

@@ -48,6 +48,13 @@ with sync_playwright() as p:
     # (30/12) entrar de visita i eixir abans que arribe la partida de l'altre: no ha de tapar la teua
     N = base(); b, c, pg, pu = nova(p, N, {"estudi-qui": "marc"}); pg.evaluate("() => { const g = cloudGet; cloudGet = async (...a) => { const r = await g(...a); await new Promise(k => setTimeout(k, 900)); return r; }; tdOpenLobby('forestal'); setTimeout(() => tdCloseLobby(), 150); }"); pg.wait_for_timeout(700); pg.evaluate("tdViewingOf && cloudTdLeave()"); pg.wait_for_timeout(2500); juga(pg, 5); pg.wait_for_timeout(5000)
     ok("eixir d'una visita abans que carregue no tapa la teua", mons(pg) == 4 and len(N[("marc", "estudi")]["data"]["worlds"]) == 4, (mons(pg), pu)); b.close()
+    # (30/12) la pujada d'Alba acaba quan ja s'ha triat Marc: la data no ha de quedar com si fora la de Marc
+    N = base(); b, c, pg, pu = nova(p, N, {"estudi-qui": "parella"}); juga(pg, 500)
+    d = pg.evaluate("async () => { const j = cloudPending.estudi, P = cloudPush('estudi', j, true); delete cloudPending.estudi; cloudCanviaAmo('parella', 'marc'); localStorage.setItem(CLOUD_WHO_KEY, 'marc'); savingSuspended = tdSavingSuspended = true; await P; return [localStorage.getItem('estudi-nuvol-estudi'), !!localStorage.getItem('estudi-nuvol-estudi-de-parella')]; }")
+    ok("la data de la pujada va amb qui l'ha jugada", d == [None, True], d); pg.evaluate("sessionStorage.removeItem('estudi-sincronitzat')"); obri(pg); ok("i Marc té la seua", mons(pg) == 4, mons(pg)); b.close()
+    # un dispositiu que ja hi havia quedat: sense partida i amb una data nova
+    N = base(); b, c, pg, pu = nova(p, N, {"estudi-qui": "marc", "estudi-nuvol-estudi": "1900000000000"}); pg.wait_for_timeout(1500); juga(pg, 5); pg.wait_for_timeout(5000)
+    ok("sense partida ací, sempre la del núvol", mons(pg) == 4 and len(N[("marc", "estudi")]["data"]["worlds"]) == 4, (mons(pg), pu)); b.close()
     # el de sempre: el mateix dispositiu, tancar i obrir
     N = base(); b, c, pg, pu = nova(p, N, {"estudi-qui": "marc"}); juga(pg, 50); pg.wait_for_timeout(5500); pg.close(); pg = c.new_page(); obri(pg); ok("tancar i obrir: tot igual i es continua guardant", mons(pg) == 4 and saber(pg) >= 1050, saber(pg)); b.close()
 print("\nTOT BÉ" if not mal else f"\n{len(mal)} MAL")

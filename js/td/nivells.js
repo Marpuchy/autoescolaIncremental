@@ -33,7 +33,7 @@ const TD_NIVELLS = {
 };
 
 // el que costa muntar una peça: com que l'orde és lliure, depén de quantes n'hi ha ja (saber)
-const TD_PECES_PREU = [40000, 50000, 60000, 75000, 90000, 110000, 150000];
+const TD_PECES_PREU = [120000, 150000, 180000, 225000, 270000, 330000, 450000];
 const tdNivellPreu = () => TD_PECES_PREU[Math.min(6, tdPecesFetes())];
 
 // ---------------------------------------------------------------- en quin estat està

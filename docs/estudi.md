@@ -553,6 +553,12 @@ primera versió era la mateixa història amb un altre fons):
   A `tdHeartHave`, `TD_HEARTS`, la vitrina i el diari de bord (`a2-cor-metropoli`).
 - Tentacles i liana: `cmLong` (grossària que s'aprima, passa per darrere i per davant amb `from`/`to`). Res de braços que isquen dels personatges: la liana ix de terra i la màgia són fulles soltes que ixen del llibre (ni llengua ni cinta: ho va demanar Marc).
 
+## Qui ix a les vinyetes de grup (30/12, `js/td/comic-colla.js`)
+Cap vinyeta amb més d'un personatge porta els noms escrits: els demana a `caColla({ fixos, no, max, lluny })`. Ixen els que ja tens (trobats i mudats, i que no se n'han
+anat); si passen de `max` (4, els `fixos` inclosos), uns quants a l'atzar, sempre els mateixos per còmic i sala. Es pinten amb `caDeColla(w, cara, x, y, h, cls)`, tots amb la postura de la vinyeta,
+o amb `caDarrere(…)` si s'afigen darrere dels que la història ja hi posa. Al cine ixen els que hi eren quan es va llegir; el sopar dels dies de festa es torna a triar cada vegada.
+La nit de l'Estació (`cfTorn`): si falta algú per a comptar fins a quatre, compta un altre que tingues o un de vosaltres. Un personatge nou hi entra a soles. Prova: `tools/proves/colla.py`.
+
 ## L'Estació: còmic, plànol i missatges (26/12, `js/td/estacio.js`, `td/24-estacio.css`)
 Tancada a la web publicada: amb `TD_ESTACIO_LIVE = false` ni es veu ni es descarrega `js/data/td-estacio-art.js`. En proves s'obri (`tdEstacioOberta`) quan
 tots dos heu recuperat la Glacera. A la sala de control hi ha, com a punts de la nau:
