@@ -37,7 +37,7 @@ with sync_playwright() as p:
         # moure-la, tecla i persistència
         if not mob: B = pg.locator(".dp-cap b").bounding_box(); pg.mouse.move(B["x"] + 5, B["y"] + 5); pg.mouse.down(); pg.mouse.move(300, 200); pg.mouse.up(); ok("moure la finestra", abs(ev("tdPanell.getBoundingClientRect().left") - 280) < 30, ev("tdPanell.getBoundingClientRect().left"))
         ev("setDevOpen(false)"); pg.keyboard.press("º") if False else ev("document.body.dispatchEvent(new KeyboardEvent('keydown', { key: 'º', bubbles: true }))"); ok(f"{vw}: la tecla º", ev("!!tdPanell")); ev("setDevOpen(false)")
-        ev("tdCloseLobby(); tdOpenShip('control')"); pg.wait_for_timeout(300); pg.click("#dp-boto"); ok(f"{vw}: a la nau, el botó flotant", ev("!!tdPanell")); ok(f"{vw}: sense desplaçament de costat", ev("document.documentElement.scrollWidth <= innerWidth"))
+        ev("for (const k in TD_COMICS) td.comics[k] ||= 1; tdComic && tdComicClose(); tdCloseLobby(); tdOpenShip('control')"); pg.wait_for_timeout(300); pg.click("#dp-boto"); ok(f"{vw}: a la nau, el botó flotant", ev("!!tdPanell")); ok(f"{vw}: sense desplaçament de costat", ev("document.documentElement.scrollWidth <= innerWidth"))
         # cada acció, una a una (menys les que recarreguen)
         L = ev("tdpAccions().map(x => x.id).filter(i => !/partida d'abans|Recarregar|Copiar/.test(i))"); mals = []
         for i in L:
