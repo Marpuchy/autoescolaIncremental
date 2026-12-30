@@ -304,3 +304,5 @@ tdRols({
   observatory: { viu: t => { tdbObserve(t); } },
   crowd: { viu: t => { t.svg?.style.setProperty("--crowd", Math.min(1, tdb.enemies.length / 25).toFixed(2)); } },
 });
+// (30/12) en vendre el Mapa de calor, els trossos pintats se'n van amb ell
+tdRols({ heat: { treu: t => $("tdb-lines").querySelector(`.tdb-heat[data-s="${t.slot}"]`)?.remove() } });

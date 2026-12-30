@@ -13,13 +13,14 @@
  * @property {(c: Colp) => any} [colp]       en tocar: canvia c.dmg, posa zones, marques… Si torna true, el colp s'acaba ací
  * @property {(c: Colp) => any} [estat]      just abans del mal: frenar, atordir, mal en zona. Si torna true, el mal ja està fet
  * @property {(c: Colp) => void} [despres]   després del mal: cadenes, divisions
+ * @property {(t) => void} [treu]           ix del mapa (venuda, o fora de l'equip): lleva el que tenia solt pel camí
  * @property {boolean} [recte]               el projectil va recte i travessa
  * @property {boolean} [especialPropi]       l'habilitat no va cada N tirs: la llança ell quan toca
  * @typedef {{p, e, d, t, ab: number, dmg: number, color: string, big: boolean}} Colp  p: projectil, e: distracció, d: fitxa, t: criatura
  */
 const TD_ROLS = {}, TD_ROL_BUIT = {}, TDB_SEGUIX = Symbol("seguix"), TDB_ESPERA = Symbol("espera");
 const tdRolDe = d => TD_ROLS[d.role] || TD_ROL_BUIT;
-const TD_ROL_PARTS = ["viu", "objectius", "pols", "apunt", "cadaTir", "dispara", "colp", "estat", "despres", "recte", "especialPropi"];
+const TD_ROL_PARTS = ["viu", "treu", "objectius", "pols", "apunt", "cadaTir", "dispara", "colp", "estat", "despres", "recte", "especialPropi"];
 // Apunta rols al registre: { nom: { parts } }. Si el rol ja hi és, s'hi sumen les parts (una part repetida substituïx l'anterior)
 function tdRols(defs) {
   for (const [rol, parts] of Object.entries(defs)) {
