@@ -114,7 +114,7 @@ function tdbSell(t) {
   delete tdb.towers[t.slot];
   if (t.lines) { t.lines.forEach(l => l.el?.remove()); tdb.lines = tdb.lines.filter(l => !t.lines.includes(l)); }
   t.bridge?.el?.remove();
-  tdbClearMarine(t);
+  tdbClearMarine(t); tdRolDe(TD_DEFENDERS[t.id]).treu?.(t);
   tdbAuraMarks();
 }
 

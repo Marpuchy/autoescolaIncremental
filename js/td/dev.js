@@ -24,6 +24,8 @@ const tdDev = {
     tdSave(); tdRefreshAll();
   },
   // les fusions: totes fetes, o totes per fer (amb les peces a nivell 3 i qui les fa, a l'estació)
+  // Carme, al taller. foc: Tòfol hi viu (la farga, encesa); metall: totes les fusionades, ja de metall
+  carme(foc = true, metall = false) { for (const w of [606, 706, 806, 906]) td.worlds[w] = { ...td.worlds[w], best: 100, clears: td.worlds[w]?.clears || 1 }; tdDev.altre({ glac6: 1, forja6: 1 }); if (tdPecesFetes() < 7) tdDev.estacio(7); tdDev.fusions(true); const N = td.npc, ara = Date.now(); if (foc) { N.viu.tofol ||= ara; N.vist[TD_NPCS.tofol.trobat] ||= ara; } else delete N.viu.tofol; if (metall) { N.vist.carme0 ||= ara; N.dit.carme1 ||= ara; } else { delete N.vist.carme0; delete N.dit.carme1; } td.metall = metall ? Object.fromEntries(Object.keys(TD_FUSIONS).map(k => [k, ara])) : {}; td.saber = Math.max(td.saber, 1e6); tdSave(); tdOpenShip("sala5"); },
   fusions(fetes = true) { if (!fetes) { for (const T of [td, ...Object.values(td.artBank)]) { for (const k in TD_FUSIONS) delete T.artifacts[k]; T.equipped = T.equipped.filter(q => T.artifacts[q]); } for (const w of ["tofol", "ona", "filo", "baga"]) delete td.npc.dit[`fus${w}`]; }
     for (const id of tdDevArts()) td.artifacts[id] = Math.max(td.artifacts[id] || 0, 3); tdSortRoomArtifacts(); if (fetes) for (const k in TD_FUSIONS) tdFusFes(k); tdSave(); tdRefreshAll(); toast(fetes ? "⚗️ Les dotze fusions, fetes" : "⚗️ Les dotze fusions, per fer", "good"); },
   // Desbloqueja tot el joc d'estudi (les dues sales): criatures a ★5 i nivell màxim, artefactes (i pells) de cada

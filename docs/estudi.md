@@ -594,6 +594,14 @@ Tot amagat a la web, com la resta de l'Estació.
 - **Cada parada és diferent** (Marc): fons, colors, marcs, botons, el que diuen (`TD_FUS_QUI`) i com ho fan (`TD_FUS_MANERA`: a colps, dins del got o amb un fil). El resultat és una silueta fins que es fa.
 - Proves: `tools/proves/fusions.py`. En el mode proves, Estació → Fusions.
 
+### Les peces de metall (30/12, només en proves, amb la Forja)
+
+- **Què són** (Marc): una peça **ja fusionada** es pot blindar pagant saber (`TD_METALL_PREU`). De metall fa el mateix a tots els planetes (`tdArtAway`). No es desfà, però **els dos aspectes es conserven** a l'armari.
+- **Partida:** `td.metall[id]` = quan. A `td.look`, `id` és la peça com era i `m:id` la de metall; sense triar res es veu la de metall (`tdLook`, `tdDeMetall`, `tdSenseM`).
+- **Dibuix:** `TD_METALLS` (`art/38-metalls.js`) va damunt de la peça de sempre; el posa `tdStudentSvg` amb els ids `m:`. El casc d'una pell (`.mt-cap`) no ix si al cap hi ha una altra cosa.
+- **On:** el taller de l'Estació (`js/td/carme.js`): la farga enmig dels dos bancs. Mentre Tòfol no hi viu, està apagada i no es pot fer res.
+- Proves: `tools/proves/carme.py`. En el mode proves, Estació → Carme.
+
 ### El final de l'Estació i les seues Úniques (26/12)
 
 - **El final** (`final-estacio.js`): quan els dos teniu muntada la setena, al plànol ix «Que es faça de dia» (`tdFinalLlest`; la de l'altre es llig de la seua partida). Són dos còmics seguits, `estacio2` i `estacio3`, i després naix l'Única de cada u. Si es talla, el botó seguix on era.

@@ -7,6 +7,7 @@ let tdlgUid = 0;
 
 // el dibuix d'un personatge amb una cara; ocult: no li poses encara el canvi (dins de l'escena on passa)
 function tdNpcSvg(w, cara, vb = "0 0 240 256", ocult = false) {
+  if (w === "carme") return tdCarmeSvg(cara, vb); // (la dibuixa 36-carme.js)
   const A = tdRoba(w, TD_ESTACIO_ART[w], cara, ocult), [ulls, boca, oberta] = A.car[cara] || A.car.normal, c = A.canvi, x = c && ocult !== c.id && tdCanviFet(c.id) ? c.svg : "", k = `dl${++tdlgUid}-`;
   const cos = A.cos.replace("@@D@@", c?.darrere ? x : "").replace("@@U@@", ulls).replace("@@B@@", `<g class="dl-t">${boca}</g><g class="dl-o">${oberta}</g>`) + (c?.darrere ? "" : x);
   return `<svg viewBox="${vb}" aria-hidden="true">${cos.replace(/(\bid="|url\(#)/g, `$1${k}`)}</svg>`;
@@ -63,7 +64,7 @@ function tdlgPinta(w, cara, reac) {
   if (tdlg.escena !== tdlgEscena()) { tdlgMunta(); tdlgLloc(); } // (la sala s'ha tornat a pintar)
   const { D, el, fi, viu } = tdlg, oc = !!D.canvi && !fi && D.canvi, r = tdlgQ(".dl-ret"), dins = (n, q, c) => { if (n) n.innerHTML = tdNpcSvg(q, c, undefined, oc).replace(/^<svg[^>]*>|<\/svg>$/g, ""); };
   el.classList.toggle("dreta", D.qui.length > 1 && w === D.qui[1]); dins(viu[w], w, cara); for (const q of D.qui) if (q !== w) dins(viu[q], q, reac || "normal");
-  r.innerHTML = tdNpcSvg(w, cara, "54 14 132 157", oc); r.style.background = TD_ESTACIO_ART[w].fons[1]; tdlgQ(".dl-nom").textContent = TD_NPCS[w].nom;
+  r.innerHTML = tdNpcSvg(w, cara, w === "carme" ? "44 -14 152 181" : "54 14 132 157", oc); r.style.background = TD_ESTACIO_ART[w].fons[1]; tdlgQ(".dl-nom").textContent = TD_NPCS[w].nom;
   tdlg.parlen = [viu[w], r]; r.classList.remove("dl-pop"); void r.offsetWidth; r.classList.add("dl-pop");
 }
 const tdlgBoca = on => { for (const n of [...Object.values(tdlg.viu), tdlgQ(".dl-ret")]) n.classList.toggle("parla", on && tdlg.parlen.includes(n)); };

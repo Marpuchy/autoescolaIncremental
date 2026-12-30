@@ -82,10 +82,11 @@ function tdbGmBosc(t, P, d, F) { // un tram gelat amb bedolls a les vores: les q
 function tdbGmEruga(t, dt) {
   const D = TD_DEFENDERS.erugaexp.eruga;
   let R = t.er; const dins = R && tdb.paths.includes(R.P);
-  if (!dins || R.r !== t.stats.range) { const [x, y] = tdb.world.slots[t.slot], r = t.stats.range; let best = null; // el tros de camí més llarg que té a l'abast
+  if (!dins || R.r !== t.stats.range || R.lloc !== t.slot) { const [x, y] = tdb.world.slots[t.slot], r = t.stats.range; let best = null; // el tros de camí més llarg que té a l'abast
     for (const P of tdb.paths) { let a = null; for (let d = 0; d <= P.total + 10; d += 10) { const [u, v] = P.at(Math.min(d, P.total)), on = d <= P.total && Math.hypot(u - x, v - y) <= r; if (on && a == null) a = d; if (!on && a != null) { if (!best || d - a > best.d1 - best.d0) best = { P, d0: a, d1: d - 10 }; a = null; } } }
-    if (!best) return; R?.g?.remove(); R = t.er = { ...best, r: t.stats.range, d: best.d1, s: 0, pal: new Map(), tic: 0 }; if (R.d1 - R.d0 > D.len) { const m = (R.d0 + R.d1) / 2; R.d0 = m - D.len / 2; R.d1 = m + D.len / 2; } R.d = R.d1; }
-  if (!R.g?.isConnected) { R.g = el("g", { class: "tdb-gmeruga" }, $("tdb-fx")); R.g.innerHTML = `<g transform="scale(0.72) translate(-60 -92)">${TD_ART.erugaexp.cotxe}</g>`; t.svg?.classList.add("fora"); }
+    if (!best) return; R?.g?.remove(); R = t.er = { ...best, r: t.stats.range, lloc: t.slot, d: best.d1, s: 0, pal: new Map(), tic: 0 }; if (R.d1 - R.d0 > D.len) { const m = (R.d0 + R.d1) / 2; R.d0 = m - D.len / 2; R.d1 = m + D.len / 2; } R.d = R.d1; }
+  if (!R.g?.isConnected) { R.g = el("g", { class: "tdb-gmeruga" }, $("tdb-fx")); R.g.innerHTML = `<g transform="scale(0.72) translate(-60 -92)">${TD_ART.erugaexp.cotxe}</g>`; }
+  if (t.svg && !t.svg.classList.contains("fora")) t.svg.classList.add("fora"); // (en potenciar-la es torna a pintar)
   const viu = tdb.enemies.length > 0, k = t.turbo > tdb.time ? 2.6 : 1, para = t.sleepT > 0;
   if (R.s === 0 && viu && !para) { R.s = -1; }
   if (!para) { R.d += R.s * (R.s < 0 ? D.v * k : D.torna) * dt; if (R.s < 0 && R.d <= R.d0) { R.d = R.d0; R.s = 1; } if (R.s > 0 && R.d >= R.d1) { R.d = R.d1; R.s = viu ? -1 : 0; } }
@@ -112,6 +113,7 @@ function tdbGmGebre(t, big) {
   tdbGz(`gm-gebre${big ? " big" : ""}`, sx, sy, `<circle class="ge" r="${R}" fill="#a8ecff" fill-opacity="${big ? 0.22 : 0.1}" stroke="#e8fbff" stroke-width="${big ? 9 : 5}"/>${Array.from({ length: big ? 14 : 8 }, (_, i) => { const a = i * 2.4, r = R * (0.35 + (i * 29 % 60) / 100); return `<g transform="translate(${(Math.cos(a) * r).toFixed(0)} ${(Math.sin(a) * r).toFixed(0)})"><path class="cr" style="animation-delay:calc(${(r / R * 0.3).toFixed(2)}s / var(--tv, 1))" d="M-9 4 L-5 -20 L0 -30 L5 -18 L10 4 Z M8 5 L13 -12 L18 5 Z" fill="#c8f2ff" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></g>`; }).join("")}`, big ? 1300 : 750, "tdb-lines");
 }
 
+tdRols({ eruga: { treu: t => { t.er?.g?.remove(); t.er = null; } } }); // (Marc, 30/12: en vendre-la es quedava al camí)
 tdRolsTir({
   rosa(t, e) { if (t.skip) { t.skip = false; return; } const [sx, sy] = tdbS(...tdbTPos(t)), [x, y] = tdbS(...tdbPos(e)), n = (t.shots - 1) % 7; tdbGmRosa(t, Math.atan2(y - sy, x - sx), 1); const q = t.svg?.querySelector(`.cu.k${n}`); if (q) tdbRestart(q, "bat"); },
   branques(t, e) { tdbGmMira(t, e); if (t.skip) { t.skip = false; return; } tdbGmBranques(t, e, TD_DEFENDERS.llopgel.branques.len, 1); },

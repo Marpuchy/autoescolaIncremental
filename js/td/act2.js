@@ -316,6 +316,8 @@ const tdA2Mail = () => [...(typeof td !== "undefined" && tdA2Open() ? [{ id: "a2
     text: "El feien servir de pila. Quan heu apagat la Torre, la ciutat s'ha quedat a les fosques i s'han vist les estrelles.\nJa el tenim a la vitrina.", local: true }] : []),
   ...(typeof td !== "undefined" && tdForjaOn() && tdForjaHeart() ? [{ id: "a2-cor-forja", date: "", from: "Diari de bord de la nau", title: "El que queda del Cor",
     text: "Esta vegada no hem arribat a temps. La Forja ha trencat el seu Cor abans que parar.\nHem guardat els trossos. A la vitrina hi ha la mitat; l'altra mitat, ningú sap on és.\nLa Forja està apagada. Per primera vegada, s'hi sent el vent.", local: true }] : []),
+  ...(typeof td !== "undefined" && tdForjaOn() && tdSalaOberta(4) && tdCarmeOn() ? [{ id: "a2-forja-carme", date: "", from: "Carme", title: "He plantat l'enclusa",
+    text: "Soc al taller de l'Estació. He trobat un racó entre el banc i les tomaqueres.\nHi cap la farga, hi cap el martell i, si m'encongisc, hi cap jo.\nPassa quan pugues.", local: true }] : []),
   ...(typeof td !== "undefined" && tdForjaOn() && tdForjaDoble() ? [{ id: "a2-forja-doble", date: "", from: "Diari de bord de la nau", title: "Hi caben el doble",
     text: "A la porta del nucli fa tanta calor que tot es dilata. També els límits.\nD'ara en avant pots posar el doble de criatures iguals a tots els mons. I si pagues el ×2, el doble del doble.", local: true }] : []),
   ...(typeof td !== "undefined" && tdForjaOn() && tdA2Arrived("forja") ? [{ id: "a2-forja-diari", date: "", from: "Diari de bord de la nau", title: "Arribada a la Forja",

@@ -99,3 +99,6 @@ Animacions refetes el 29/12, aprovades per Marc.
 Mesurat amb `tools/td-real.py fji|fjf` (juga i compra com una persona). Marc tria la «mixta»: de l'1 al 5 com la Glacera, i el 6 més dur. Com més Matrícules du l'equip, més maná costa: per això la pujada de vida (`hpRamp`) baixa als últims mons, com a la Glacera. El que feia de mur eren els gegants i els caps, no el Calor ni les encluses.
 - `hpRamp`: Marc 9, 9, 5, 9, 4, 8 · Alba 12, 12, 7, 3.5, 2.8, 7. **El Burnout**, 1.900 de vida (en tenia 2.700 i no el passava ni l'equip fort).
 - Equip normal (Matrícules a Nv. 5): 97-100 de l'1 al 5; al 6, ja amb el doble de criatures, els dos es queden a la 79. Equip fort (Nv. 15 ★3): 100 a tots.
+
+## El taller i les peces de metall (30/12): fet
+`js/td/carme.js` i `art/38-metalls.js` (vegeu «Les peces de metall» a `docs/estudi.md`). Correu: `a2-forja-carme`. Prova: `tools/proves/carme.py`. Falten els records de la Forja a les sales de la nau (per proposar). **Arreglat:** els còmics de la Forja s'oblidaven en recarregar (`td.comics`, state.js).

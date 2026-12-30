@@ -32,7 +32,7 @@ const tdAct2Ready = () => typeof TD_ABYSS_I_ART !== "undefined" && typeof SHIP_A
   && (!tdGlacOn() || typeof TD_GLAC_I_ART !== "undefined") && (!tdForjaOn() || typeof TD_FORJA_I_ART !== "undefined") && (!tdEstacioOn() || (typeof TD_ESTACIO_ART !== "undefined" && typeof TD_ESTACIO_SALES !== "undefined" && "baga" in TD_ESTACIO_ART)); // (la Glacera, mentre no estiga oberta, ni es descarrega)
 function tdAct2Load() {
   return tdAct2Promise ||= Promise.all(["js/data/td-abyss-art.js", "js/data/ship-art.js", "js/data/td-metro-art.js", ...(tdGlacOn() ? ["js/data/td-glacera-art.js"] : []), ...(tdForjaOn() ? ["js/data/td-forja-art.js"] : []), ...(tdEstacioOn() ? ["js/data/td-estacio-art.js", "js/data/td-estacio-sales-art.js", "js/data/td-baga-art.js"] : [])].map(src => new Promise((ok, ko) => {
-    const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = () => { tdAct2Promise = null; ko(); }; document.head.appendChild(s); }))).then(tdBagaDibuix);
+    const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = () => { tdAct2Promise = null; ko(); }; document.head.appendChild(s); }))).then(() => { tdBagaDibuix(); tdCarmeDibuix(); });
 }
 addEventListener("load", () => setTimeout(() => tdAct2Load().catch(() => {}), 1500));
 
@@ -1081,8 +1081,8 @@ let tdLookTab = false; // la finestra de l'estudiant: l'equip (els efectes) o l'
 function tdLookSideHtml(slot, own) { // el costat dret, a l'aparença
   const v = tdLookOf(slot.id), eq = td.equipped.find(id => tdArtSlot(id) === slot.id), posat = slot.id === "pell" && tdSuitOn();
   const it = (val, svg, name, sub, on) => `<button class="td-look${on ? " on" : ""}" data-look="${slot.id}|${val}" aria-pressed="${on}"><span class="td-look-mini">${svg}</span><strong>${name}</strong><small>${on ? "✔ Es veu" : sub}</small></button>`;
-  return `<div class="td-looks">${it("", posat ? tdSuitSvg(posat) : tdStudentSvg(eq ? [eq] : []), "Com l'equip", posat ? TD_SUITS[posat].name : eq ? TD_ARTIFACTS[eq].name : "Ara, res", !v)}${it("res", tdStudentSvg([]), slot.id === "pell" ? "La pell de sempre" : "Res a la vista", "", v === "res")}
-    ${own.map(id => it(id, tdStudentSvg([id]), TD_ARTIFACTS[id].name, "", v === id)).join("")}</div>
+  return `<div class="td-looks">${it("", posat ? tdSuitSvg(posat) : tdStudentSvg(eq ? [tdDeMetall(eq)] : []), "Com l'equip", posat ? TD_SUITS[posat].name : eq ? TD_ARTIFACTS[eq].name : "Ara, res", !v)}${it("res", tdStudentSvg([]), slot.id === "pell" ? "La pell de sempre" : "Res a la vista", "", v === "res")}
+    ${own.flatMap(id => [...(td.metall?.[id] ? [it(`m:${id}`, tdStudentSvg([`m:${id}`]), `⚒️ ${TD_ARTIFACTS[id].name}`, "De metall", v === `m:${id}`)] : []), it(id, tdStudentSvg([id]), TD_ARTIFACTS[id].name, td.metall?.[id] ? "Com era" : "", v === id)]).join("")}</div>
     <p class="td-hint">Ací només tries què es veu. Els efectes ixen del que portes a «Equip», encara que quede amagat.</p>`;
 }
 // els vestits dels esdeveniments, a l'aparença: ixen sempre, siga quin siga l'espai obert (29/12: només eren a la pell i no es trobaven)
@@ -1096,7 +1096,7 @@ function tdStudentHtml() {
   const worn = sid => td.equipped.find(id => tdArtSlot(id) === sid);
   const own = Object.keys(td.artifacts).filter(id => tdArtSlot(id) === slot.id);
   const cur = worn(slot.id), open = tdLookOpen(), look = open && tdLookTab;
-  const seen = sid => { const v = tdLookOf(sid); return !v ? sid === "pell" && tdSuitOn() ? TD_SUITS[tdSuitOn()].icon : worn(sid) && TD_ARTIFACTS[worn(sid)].icon : v === "res" ? "🚫" : v.startsWith("v:") ? TD_SUITS[v.slice(2)]?.icon : TD_ARTIFACTS[v]?.icon; };
+  const seen = sid => { const v = tdLookOf(sid); return !v ? sid === "pell" && tdSuitOn() ? TD_SUITS[tdSuitOn()].icon : worn(sid) && TD_ARTIFACTS[worn(sid)].icon : v === "res" ? "🚫" : v.startsWith("v:") ? TD_SUITS[v.slice(2)]?.icon : TD_ARTIFACTS[tdSenseM(v)]?.icon; };
   return `<div class="td-inv">
     <div class="td-inv-left">${open ? `<div class="td-inv-tabs" role="group" aria-label="Què vols canviar">${[["", "⚔️ Equip", "els efectes"], ["1", "👕 Aparença", "el que es veu"]].map(([k, n, s]) => `<button data-looktab="${k}" aria-pressed="${!!k === look}">${n}<small>${s}</small></button>`).join("")}</div>` : ""}<div class="td-inv-stage${look ? " look" : ""}"><div class="td-inv-student">${tdStudentSvg(td.equipped)}</div>
       ${slots.map((x, i) => { const id = worn(x.id);
@@ -1106,7 +1106,7 @@ function tdStudentHtml() {
       ${look ? tdLookSideHtml(slot, own) + "</div></div>" : `${own.length ? `<div class="td-inv-items">${own.map(id => { const a = TD_ARTIFACTS[id], on = td.equipped.includes(id);
         return `<button class="td-inv-item${on ? " equipped" : ""}" data-equip="${id}" aria-pressed="${on}" title="${on ? "Llevar" : "Posar"}">
           <span class="td-inv-icon">${a.icon}</span><span><strong>${a.name}</strong> <span class="muted">Nv. ${td.artifacts[id]}</span>
-          <span class="td-inv-desc">${a.desc(td.artifacts[id])}</span>${tdArtAway(id) ? `<span class="td-inv-away">${a.de ? "🪐 Fora dels seus planetes: fa un 25 % menys d'efecte" : `${tdArtHome(id) === "terra" ? "🌍" : "🌊"} Fora del seu planeta: fa la meitat d'efecte`}</span>` : ""}</span>${on ? `<span class="td-inv-check">✔ Posat</span>` : ""}</button>`; }).join("")}</div>`
+          <span class="td-inv-desc">${a.desc(td.artifacts[id])}</span>${td.metall?.[id] ? '<span class="td-inv-away metall">⚒️ De metall: fa el mateix a tots els planetes</span>' : ""}${tdArtAway(id) ? `<span class="td-inv-away">${a.de ? "🪐 Fora dels seus planetes: fa un 25 % menys d'efecte" : `${tdArtHome(id) === "terra" ? "🌍" : "🌊"} Fora del seu planeta: fa la meitat d'efecte`}</span>` : ""}</span>${on ? `<span class="td-inv-check">✔ Posat</span>` : ""}</button>`; }).join("")}</div>`
         : `<p class="muted">Encara no tens res per a aquest espai.</p>`}
       ${cur ? "" : own.length ? `<p class="muted">Toca un artefacte per a posar-lo.</p>` : ""}${tdLookOf(slot.id) ? `<p class="muted">👕 En aquest espai, el que es veu el tries a «Aparença».</p>` : ""}
       <p class="td-hint">Els caps dels mons deixen artefactes; si en tornes a derrotar un, el seu puja de nivell (fins al 5). Milloren totes les criatures.</p></div></div>`}`;

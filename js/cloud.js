@@ -201,6 +201,7 @@ function tdMergeRooms(a, b) {
   r.artBank = r.artBank || {};
   if (r.artRoom === F) { r.artifacts = bF?.artifacts || {}; r.equipped = bF?.equipped || []; } else if (bF) r.artBank[F] = bF;
   r.look = { ...(a.look?.informatic ? { informatic: a.look.informatic } : {}), ...(b.look?.[F] ? { [F]: b.look[F] } : {}) };
+  r.metall = Object.fromEntries([[a, false], [b, true]].flatMap(([x, f]) => Object.entries(x.metall || {}).filter(([k]) => (tdArtMode(k) === F) === f))); // (les peces de metall, cadascú les seues)
   // cristalls: el d'Informàtica de la primera i el de Forestal de la segona
   const upsOf = (x, room) => (x.upRoom || x.artRoom || "informatic") === room ? x.upgrades : x.upBank?.[room];
   r.upgrades = upsOf(a, "informatic") || { vida: 0, mana: 0, saber: 0 }; r.upRoom = "informatic";

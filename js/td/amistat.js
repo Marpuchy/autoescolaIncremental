@@ -15,7 +15,7 @@ const TD_NPCS = {}; // id → fitxa. trobat: el diàleg on us presenteu; des de 
  *  @typedef {{ qui: string[], niv: number, nom: string, per: string, lin: string[][], canvi?: string, avis?: string, joc?: string }} TdDialeg */
 const TD_DIALEGS = {}; // id → fitxa (els id es guarden a la partida: no es canvien mai)
 
-const tdNpcTots = () => Object.getOwnPropertyNames(TD_NPCS); // (també qui arriba més tard, que no ix en recórrer TD_NPCS)
+const tdNpcTots = () => Object.getOwnPropertyNames(TD_NPCS).filter(w => TD_MISSIONS[w]); // (també qui arriba més tard, que no ix en recórrer TD_NPCS)
 const tdNpcs = fitxes => Object.assign(TD_NPCS, fitxes);
 function tdDialegs(fitxes) {
   for (const [id, d] of Object.entries(fitxes)) {

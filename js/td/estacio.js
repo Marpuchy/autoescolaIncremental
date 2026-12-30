@@ -152,6 +152,7 @@ function tdSalaEstacio(i) {
   if (tdSalaMoblada(i)) L.push(...(TD_SALA_PUNTS[e.art]?.() || []));
   L.push(...tdNpcCasa(i)); // (js/td/missions.js)
   if (tdMobles(i, "davant")) L.push({ svg: `<svg x="0" y="0" width="1600" height="900" viewBox="0 0 1600 900" pointer-events="none">${tdMobles(i, "davant")}</svg>` });
+  L.push(...tdCarmeCasa(i)); // (davant de tot: la farga, el seu banc i ella; carme.js)
   return { name: e.sala, estacio: true, layers: L, defs: '<linearGradient id="ml-ombra" x2="0" y2="1"><stop stop-color="#0b0a18" stop-opacity="0"/><stop offset="0.6" stop-color="#0b0a18" stop-opacity="0.75"/></linearGradient>' };
 }
 function tdMiraGlacera() { // pel telescopi o l'astrolabi: com està la Glacera ara

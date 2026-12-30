@@ -524,11 +524,14 @@ function tdStudentSvg0(equipped = [], attrs = "", force = null) { // force: un v
   const druid = typeof tdRoom !== "undefined" && tdBase(tdRoom) === "forestal"; // al bosc, l'Alba (granoteta druida)
   // (22/12) amb un vestit posat (16-vestits.js), la pell i el que es porta al cap no es veuen: només el vestit i la mà
   let suit = force, capTriat = false; if (typeof tdSuitOn === "function" && typeof td !== "undefined" && td && equipped === td.equipped) { const [L, v, c] = tdLook(); equipped = L; suit = force || v; capTriat = c && !force; } // (el que es veu: l'armari d'aparença, state.js)
+  // (30/12) «m:id»: la peça, de metall (38-metalls.js); el metall va damunt del seu dibuix
+  const metall = new Set(equipped.filter(id => id.startsWith("m:")).map(id => id.slice(2))); if (metall.size) equipped = equipped.map(id => id.replace(/^m:/, ""));
+  const ferro = id => metall.has(id) && typeof TD_METALLS !== "undefined" && TD_METALLS[id]?.svg || "";
   const S = suit && TD_SUIT_ART[suit], SX = suit && tdSuitFx(suit); // (SX: els efectes, només per Nadal)
   if (S) equipped = equipped.filter(id => TD_ARTIFACTS[id]?.slot !== "pell" && (capTriat || TD_ARTIFACTS[id]?.slot !== "cap"));
   if (!druid) { // a Informàtica, en Marc (ajolot)
     // el que va a la pell (la túnica) es pinta primer: el bastó o l'orbe i la mà queden per damunt
-    const w = [...equipped].sort((a, b) => (TD_ARTIFACTS[b]?.slot === "pell") - (TD_ARTIFACTS[a]?.slot === "pell")).map(id => TD_AXO_WEAR[id]).filter(Boolean), skin = equipped.map(id => TD_ARTIFACTS[id]?.skin).find(Boolean);
+    const w = [...equipped].sort((a, b) => (TD_ARTIFACTS[b]?.slot === "pell") - (TD_ARTIFACTS[a]?.slot === "pell")).flatMap(id => [TD_AXO_WEAR[id], ferro(id) && { front: ferro(id) }]).filter(Boolean), skin = equipped.map(id => TD_ARTIFACTS[id]?.skin).find(Boolean);
     const part = x => typeof x === "function" ? x() : x || "";
     if (S) w.unshift(S);
     const hatK = S ? suit : equipped.find(id => TD_AXO_HATS.includes(id)); // (un cap que canvia el barret)
@@ -542,14 +545,17 @@ function tdStudentSvg0(equipped = [], attrs = "", force = null) { // force: un v
     art = art.replace(/(id="|url\(#)axo-/g, `$1${uid}-axo-`);
     return `<svg viewBox="2 -32 196 196" preserveAspectRatio="xMidYMax meet" class="td-student-svg axolot${skin ? ` skin-${skin}` : ""}" aria-label="Estudiant (ajolot)" overflow="visible" ${attrs}>${SX ? `<g class="sfx">${SX.back}</g>${art}<g class="sfx">${SX.front}</g>` : art}</svg>`;
   }
-  const w = [...equipped].sort((a, b) => (TD_ARTIFACTS[a]?.slot === "ma") - (TD_ARTIFACTS[b]?.slot === "ma")).map(id => TD_ARTIFACT_WEAR[id]).filter(Boolean); // (el de la mà, damunt de tot)
+  const w = [...equipped].sort((a, b) => (TD_ARTIFACTS[a]?.slot === "ma") - (TD_ARTIFACTS[b]?.slot === "ma")).map(id => TD_ARTIFACT_WEAR[id] || ferro(id) ? { ...TD_ARTIFACT_WEAR[id], id } : null).filter(Boolean); // (el de la mà, damunt de tot)
   const skin = S?.skin || equipped.map(id => TD_FROG_SKINS[id]).find(Boolean) || {}; // pell: canvia els colors de la granoteta
   const paint = str => Object.entries(skin).reduce((t, [a, b]) => t.split(a).join(b), str);
   const skinId = equipped.find(id => TD_FROG_SKINS[id]) || "base", K = TD_SKIN_KIT[skinId]; // (la pell també canvia la diadema i el llibre)
   const front = paint(tdDruidBook(TD_STUDENT_FRONT, skinId, S || K));
+  const pinta = L => L.map(x => paint(x.front || "") + ferro(x.id)).join(""), slot = x => TD_ARTIFACTS[x.id]?.slot, pell = [...metall].find(id => TD_ARTIFACTS[id]?.slot === "pell" && equipped.includes(id));
   const FX = S || TD_FROG_SKIN_FX[skinId] || {}; // (15/12) la pell: detall i efectes (cuques de llum que volen, molsa que creix)
+  // (amb la pell de metall: la pell, el del cap i, damunt, el de la mà. Si al cap hi ha una altra cosa, el casc de la pell no ix)
+  const davant = !pell ? pinta(w) + (FX.over || "") : pinta(w.filter(x => slot(x) === "pell").map(x => ({ front: x.front }))) + (FX.over || "") + (w.some(x => slot(x) === "cap") ? ferro(pell).replace(/<g class="mt-cap">/g, '<g display="none">') : ferro(pell)) + pinta(w.filter(x => slot(x) !== "pell"));
   return `<svg viewBox="-4 -12 152 160" class="td-student-svg druid" aria-label="Estudiant (granoteta)" overflow="visible" ${attrs}>${SX ? `<g class="sfx">${SX.back}</g>` : ""}${S ? S.back : K?.back || tdDruidBack(skinId)}${paint(TD_STUDENT_BACK)}${FX.body || ""}
-    ${w.map(x => x.back || "").join("")}${S && !capTriat ? S.hat : w.some(x => x.noHat) ? "" : K?.hat || tdDruidHat(skinId)}${w.flatMap(x => x.hides || []).reduce((f, cls) => f.replace(new RegExp(`<ellipse class="${cls}"[^>]*/>`), ""), front)}${w.map(x => paint(x.front || "")).join("")}${FX.over || ""}${SX ? `<g class="sfx">${SX.front}</g>` : ""}</svg>`;
+    ${w.map(x => x.back || "").join("")}${S && !capTriat ? S.hat : w.some(x => x.noHat) ? "" : K?.hat || tdDruidHat(skinId)}${w.flatMap(x => x.hides || []).reduce((f, cls) => f.replace(new RegExp(`<ellipse class="${cls}"[^>]*/>`), ""), front)}${davant}${SX ? `<g class="sfx">${SX.front}</g>` : ""}</svg>`;
 }
 // ---- (15/12) la Metròpoli, peces noves de l'ajolot (en Marc va triar les idees): branquies de cables i de pantalla, l'esprai
 // de grafiti i el comandament de la tele a la pota, i la pell de rètol de neó. Les de la pota l'alcen i l'agafen de veritat:

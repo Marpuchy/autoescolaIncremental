@@ -78,6 +78,7 @@ function tdXarraPunts(w, p) { // apuntar-ho, i un cor que puja o es trenca
   c.textContent = p > 0 ? "💛" : "💔"; c.classList.remove("on"); void c.offsetWidth; c.classList.add("on");
 }
 function tdXarra(w) {
+  if (w === "carme") return tdCarmeParla();
   if (w === "baga" && !tdlg && tdBagaParlen()) return;
   if (tdlg || !tdNpcConegut(w) || tdNpcIdo(w)) return;
   if (w === "set" && tdNpcViu("set")) return tdSetMenu();
